@@ -47,9 +47,25 @@ const socialName = instance.getEnum('social-media', {
 // a cui il disegno non risponde e il codice sì:
 // facebook, twitter e linkedin stanno in ENTRAMBE le barre, e per loro la
 // deduzione non poteva funzionare.
-const condividi = instance.getBoolean('Condividi')
+//
+// ⚠ `Condividi` NON C'È PIÙ come property (dichiarata oggi: la sola
+// `social-media`): leggerla darebbe sempre `undefined`, cioè sempre la
+// forma "Visita il nostro canale" — che è comunque il caso di gran lunga
+// più frequente e anche quello del `source=` citato in testa a questo
+// file: il footer (`footer-content-main.html`) è incluso su tutte le
+// pagine del kit, la barra Condividi (`pills-light-content-social.html`)
+// su una sola (`hub-scheda.shtml`). Per facebook/twitter/linkedin —
+// presenti in entrambe le barre — resta quindi il footer; per instagram e
+// youtube, che esistono solo lì, non cambia nulla; solo per `mail`, che
+// esiste solo nella barra Condividi, la deduzione via `isMail` sotto
+// continua a funzionare da sola.
+const condividi = false
 const isMail = socialName === 'Mail'
-const linkTitle = condividi
+// `mail` esiste solo nella barra Condividi: anche con `condividi` fisso a
+// `false`, per quel caso la frase resta "Condividi via Mail" e non
+// "Visita il nostro canale Mail", che sarebbe scorretta.
+const isCondividiContext = condividi || isMail
+const linkTitle = isCondividiContext
   ? `Condividi via ${socialName}, in una nuova finestra del browser`
   : `Visita il nostro canale ${socialName}, in una nuova finestra del browser`
 const href = isMail
@@ -57,7 +73,7 @@ const href = isMail
   : condividi
     ? 'http://www.facebook.com/sharer.php?u=http://www.poste.it'
     : '#'
-const srText = condividi ? `via ${socialName}` : socialName
+const srText = isCondividiContext ? `via ${socialName}` : socialName
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 

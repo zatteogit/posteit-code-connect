@@ -41,8 +41,21 @@ const placement = instance.getEnum('placement', {
 // sul figcaption discendente, dove decide `padding: 16px 24px` col filetto su tre
 // lati invece di `16px 0` senza filetto (11829 e 11855). Per questo in Figma è una
 // BOOLEAN e non produce alcuna differenza visiva sulla figure stessa.
-// Nel kit è la forma più comune — 3 occorrenze su 5 — da cui il default `true`.
-const bordered = instance.getBoolean('bordered')
+//
+// ⚠ `bordered` NON È PIÙ dichiarata QUI (dichiarate oggi: Figcaption, Table,
+// placement). Prima duplicava a mano l'omonima VARIANT dell'atomo annidato
+// `table-figcaption` (atom-table-figcaption.figma.ts), e quel file avvertiva
+// di tenerle allineate a mano — un accoppiamento fragile. Ora la leggo
+// direttamente dall'istanza dentro lo slot `Figcaption`, con
+// `findConnectedInstance` (istanza annidata, non un id fisso di layer): le
+// due non possono più disallinearsi, perché ce n'è una sola. Nel kit la
+// forma bordata resta la più comune — 3 occorrenze su 5 — da cui il
+// fallback `true` se lo slot risultasse vuoto.
+const figcaptionInstance = instance.findConnectedInstance('atom-table-figcaption')
+const bordered =
+  (figcaptionInstance && figcaptionInstance.type === 'INSTANCE'
+    ? figcaptionInstance.getEnum('bordered', { no: false, yes: true })
+    : undefined) ?? true
 const figureClass = bordered ? 'figure-table figure-table-bordered' : 'figure-table'
 
 const example =
@@ -60,12 +73,14 @@ const example =
 //    giusto ma senza sfondo, senza filetto e senza padding. Serve una property
 //    (BOOLEAN `bottom` o VARIANT `placement`) su `.table/figcaption`, tenuta
 //    allineata a questa — oppure, meglio, spostare qui la resa del figcaption.
-// 2) `figure-table-bordered` non ha property in Figma, ed è la forma PIÙ COMUNE
-//    nel kit (3 occorrenze su 5: righe 236, 355, 590). Serve a rimettere il bordo
-//    attorno al caption in basso (`.figure-table-bordered .figcaption.caption-bottom`,
-//    _base-element.scss 4561); senza di essa il DLS azzera il border-top
-//    (`.figure-table:not(.figure-table-bordered) …`, riga 4532). Va aggiunta come
-//    BOOLEAN, tipicamente in coppia con una tabella `table-bordered`.
+// 2) ✅ CHIUSA (02/09): `figure-table-bordered` non ha una regola propria — è
+//    la forma PIÙ COMUNE nel kit (3 occorrenze su 5: righe 236, 355, 590) e
+//    rimette il bordo attorno al caption in basso
+//    (`.figure-table-bordered .figcaption.caption-bottom`, _base-element.scss
+//    4561; senza, il DLS azzera il border-top, riga 4532) — ma non serve più
+//    una BOOLEAN propria: la property "bordered" di questo componente è
+//    stata rimossa da Figma, e ora la leggo dall'atomo `table-figcaption`
+//    dentro lo slot (v. sopra), che la porta già.
 // 3) `figcaption-light` (sfondo bianco invece di $color_neutral_97,
 //    _base-element.scss 4556) è usata su tre dei quattro caption in basso del kit
 //    e non è modellata né qui né sull'atomo.

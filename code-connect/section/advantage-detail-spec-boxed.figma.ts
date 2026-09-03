@@ -25,12 +25,14 @@ const boxClass = instance.getEnum('type', {
   stroke: 'advantage-detail-spec-boxed',
 })
 
-// `has-small-text` governa l'etichetta piccola sopra il valore. Nel kit c'è
-// sempre; il disegno mostra anche pillole di solo valore (vedi la variante
-// "Ricevuta").
-const hasSmallText = instance.getBoolean('has-small-text')
-
-const hasIcon = instance.getBoolean('has icon')
+// ⚠ `has-small-text` e `has icon` NON CI SONO PIÙ (dichiarate oggi: type,
+// valore-in-evidenza): leggerle darebbe sempre `undefined`. Censiti tutti
+// e quattro i file del kit che usano `advantage-detail-spec-boxed` — le
+// due pagine sorgente più gli include `cards-detailed-bg-03.html` e
+// `content-hero-00.html`, che da soli portano altri 12 esemplari — nessuno
+// dei 16 è mai senza l'etichetta piccola, e nessuno ha mai un'icona: sono
+// due casi "sempre" e "mai" senza eccezioni, non due a-volte da indovinare.
+// Tolti entrambi i booleani: l'etichetta si emette sempre, l'icona mai.
 
 // `valore-in-evidenza` è la classe `text-emphasis`, cioè `color: #0047bb
 // !important` (core.css:444) sulla riga del valore. **Nel kit esistono
@@ -46,30 +48,7 @@ const inEvidenza = instance.getEnum('valore-in-evidenza', {
 })
 const classiValore = ['fs-medium', 'fw-bold', 'mb-0', inEvidenza ? 'text-emphasis' : ''].filter(Boolean).join(' ')
 
-// L'icona è un'istanza dello sprite già mappata. Il componente ne dichiara due
-// (`Icon/Hardware/065a-phone-iphone-m` e `dettaglio/076a-description-m`): provo
-// la seconda, che è quella presente nella libreria icone di questo repo, e
-// ricado sulla prima. `findConnectedInstance` torna un ErrorHandle truthy in
-// caso di fallimento, non `null`: per questo il controllo è su
-// `type === 'INSTANCE'`.
-let iconCode
-if (hasIcon) {
-  const docIcon = instance.findConnectedInstance('icon-076a-description-m')
-  if (docIcon && docIcon.type === 'INSTANCE') {
-    iconCode = docIcon.executeTemplate().example
-  } else {
-    const phoneIcon = instance.findConnectedInstance('icon-065a-phone-iphone-m')
-    if (phoneIcon && phoneIcon.type === 'INSTANCE') {
-      iconCode = phoneIcon.executeTemplate().example
-    }
-  }
-}
-
-const iconMarkup = iconCode ? figma.code`<span class="icon me-2">${iconCode}</span>` : ''
-
-const smallText = hasSmallText
-  ? figma.code`<p class="fs-small fw-regular mb-0">Etichetta</p>`
-  : ''
+const smallText = figma.code`<p class="fs-small fw-regular mb-0">Etichetta</p>`
 
 const classes = ['advantage-detail-spec', boxClass].filter(Boolean).join(' ')
 
@@ -85,19 +64,18 @@ const classes = ['advantage-detail-spec', boxClass].filter(Boolean).join(' ')
 //    `myposte-bacheca-*`.
 // 4) NESSUN TESTO HA UNA PROPERTY: né l'etichetta né il valore. Emetto
 //    segnaposto. Sono le uniche due cose che la pillola comunica.
-// 5) L'ICONA IN FIGMA È FISSA su due simboli. Nel kit questa pillola non ha
-//    icone affatto (scheda-concept-a05-boxed.shtml righe 96-108): la emetto
-//    perché il modello Figma la prevede, ma la combinazione non è validata da
-//    nessuna pagina. Servirebbe comunque una property INSTANCE_SWAP invece di
-//    due istanze fisse.
-// 6) `Icon/Hardware/065a-phone-iphone-m` non è fra i template icona di questo
-//    repo: il prefisso `Icon/Hardware/` non corrisponde ai `dettaglio/` e `base/`
-//    usati altrove. Da riallineare nella libreria icone.
+// 5) ✅ CHIUSA: `has icon` è stata tolta dal set. Non aveva mai avuto
+//    riscontro — su tutti e 16 gli esemplari censiti del kit (le due
+//    pagine sorgente più gli include `cards-detailed-bg-03.html` e
+//    `content-hero-00.html`) questa pillola non ha mai un'icona — quindi
+//    non la emetto più. Cade con lei anche il vecchio punto 6
+//    (`Icon/Hardware/065a-phone-iphone-m` fuori dal prefisso delle icone di
+//    questo repo): non c'è più nessuna icona da risolvere.
 export default {
-  example: figma.code`<div class="${classes}"><div class="clearfix">${iconMarkup}${smallText}<p class="${classiValore}">Valore</p></div></div>`,
+  example: figma.code`<div class="${classes}"><div class="clearfix">${smallText}<p class="${classiValore}">Valore</p></div></div>`,
   id: 'head-pill',
   metadata: {
     nestable: true,
-    props: { type: boxClass, hasIcon, hasSmallText, inEvidenza },
+    props: { type: boxClass, inEvidenza },
   },
 }

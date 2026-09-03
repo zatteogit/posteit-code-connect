@@ -14,7 +14,18 @@ const instance = figma.selectedInstance
 // `data-parent="#accordion-footer-info"` più `panel-group-unique` sono l'idioma
 // Bootstrap dell'accordion a voce singola: aprendone una si chiude l'altra.
 const label = instance.getString('label')
-const idSuffix = instance.getString('Id suffix')
+
+// ⚠ `Id suffix` NON C'È PIÙ (dichiarate oggi: label, Voci, Focus Ring,
+// state): leggerla darebbe `undefined`, cioè id tipo "headingFooterundefined"
+// su TUTTE le istanze — peggio del difetto che risolveva. Nel kit
+// (footer-content-info.html) le cinque colonne del piede portano i suffissi
+// "01".."05", uno diverso per istanza, perché sono cinque voci di
+// accordion sulla stessa pagina e gli id devono restare unici. Non c'è un
+// unico valore corretto: emetto "01" — la prima colonna, quella del
+// `source=` citato in testa — come segnaposto dichiarato, da rendere unico
+// in integrazione se più istanze coesistono nella stessa pagina (come già
+// accade sempre nel kit).
+const idSuffix = '01'
 
 // IL CORPO È UNO SLOT, e la ragione è editoriale prima che tecnica: le cinque
 // colonne del piede hanno link diversi e in numero diverso l'una dall'altra.

@@ -12,9 +12,11 @@ const instance = figma.selectedInstance
 // orizzontale — vedi DIVERGENZE punto 1.
 const hasCta = instance.getBoolean('has-CTA')
 
-// `has price info` in Figma mostra un blocco prezzo. Nel box del consulente non
-// esiste nulla del genere — vedi DIVERGENZE punto 3.
-const hasPriceInfo = instance.getBoolean('has price info')
+// ⚠ `has price info` NON C'È PIÙ (dichiarate oggi: has-CTA, breakpoint) —
+// v. DIVERGENZE punto 3, che ne chiedeva la rimozione perché nel box del
+// consulente non esisteva nessun blocco prezzo da mostrare: non produceva
+// mai markup, solo un valore in metadata.props. Ora è stata tolta anche da
+// Figma; tolgo la lettura di conseguenza.
 
 // ATTENZIONE — varianti breakpoint.
 // Il responsive è nelle utility già nel markup e nelle classi `hidden-xs
@@ -54,11 +56,8 @@ const ctaBlock = hasCta
 //    finanziario"), né il nome, né la label della CTA. Emetto segnaposto.
 //    Servono property TEXT — e il nome del consulente è un dato applicativo,
 //    quindi è la property più necessaria di tutte.
-// 3) `has price info` NON HA CONTROPARTE. Nel box del consulente il kit non ha
-//    nessun blocco prezzo, e non esiste nemmeno una variante che lo preveda: la
-//    property sembra copiata da `box-message-frame`. Espongo il valore in
-//    metadata.props ma non emetto nulla. Va rimossa, oppure va definito che cosa
-//    dovrebbe mostrare.
+// 3) ✅ CHIUSA: `has price info` è stata rimossa dal set — copiata per errore
+//    da `box-message-frame`, non aveva mai avuto una controparte nel kit.
 // 4) `button/href` è dichiarato fra le dipendenze ma è di una LIBRERIA ESTERNA,
 //    senza Code Connect. Nel kit la CTA è `<a class="btn btn-xs btn-default m-0">`,
 //    cioè `button/text/on-white` di questo file. Va sostituito.
@@ -81,6 +80,6 @@ export default {
   id: 'box-message-head-my-poste',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasCta, hasPriceInfo },
+    props: { breakpoint, hasCta },
   },
 }

@@ -9,7 +9,16 @@ const date = instance.getString('data')
 const heading = instance.getString('heading')
 const summary = instance.getString('p')
 const body = instance.getSlot('Corpo')
-const cardId = instance.getString('Card ID')
+// ⚠ `Card ID` NON C'È come property dichiarata (dichiarate: Corpo, data,
+// heading, p): leggerla darebbe `undefined`, cioè letteralmente
+// "…-news-undefined" nell'id emesso sotto. Nel kit il valore non è nemmeno
+// un contenuto statico: è `01<!--#echo var="id" -->`
+// (cards-default-news.html riga 7), dove "01" è la parte letterale della
+// demo e il resto lo scrive il motore SSI per rendere l'id unico quando la
+// card si ripete in lista — un valore che Figma non può rappresentare
+// senza una property dedicata (v. DIVERGENZA 3, sotto). Emetto solo la
+// parte letterale del kit, non un valore inventato.
+const cardId = '01'
 
 // Gruppo bottoni riusato via id Code Connect: `button-group-default` emette già
 // il proprio `<div class="btn-container clearfix">`, quindi qui va avvolto solo

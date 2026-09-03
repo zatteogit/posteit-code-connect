@@ -15,8 +15,13 @@ const heading = instance.getString('heading')
 // la property "orfana" lato Figma.
 const hasP = instance.getBoolean('has-p')
 
-// `has-cta` controlla la visibilità dell'istanza `button-group`.
-const hasCta = instance.getBoolean('has-cta')
+// ⚠ `has-cta` NON C'È PIÙ come property dichiarata (dichiarate oggi: heading,
+// has-p, Image Type, Flush Image Type, breakpoint, img-position): leggerla
+// darebbe sempre `undefined`, cioè il footer non sarebbe mai emesso — che è
+// comunque il caso reale: i due soli consumatori di questo `bg-config-default`
+// non-stretch (cards-bg-00.html e cards-bg-02.html) NON hanno mai un
+// `.panel-footer`. Tolti la lettura, il blocco footer e il gruppo bottoni
+// che lo alimentava — nessuna pagina di produzione ne ha bisogno.
 
 // ATTENZIONE — varianti breakpoint.
 // Nel kit `.panel-cards-bg` NON ha classi per breakpoint: tutto il
@@ -99,22 +104,6 @@ if (secondLink && secondLink.type === 'INSTANCE') {
 const firstItem = firstLinkCode ? figma.code`<li>${firstLinkCode}</li>` : ''
 const secondItem = secondLinkCode ? figma.code`<li>${secondLinkCode}</li>` : ''
 
-// Gruppo bottoni del footer: istanza figlia fissa, risolta per id Code
-// Connect così il template non si rompe se il layer viene rinominato.
-// `button-group-default` emette già il proprio `<div class="btn-container
-// clearfix">`, quindi qui va avvolto solo nel `.panel-footer`. Nel kit il
-// contenitore porta anche `mt-2` (cards-bg-01.html riga 16): una classe di
-// spaziatura che un template genitore non può iniettare nell'output del
-// figlio.
-const buttonGroup = instance.findConnectedInstance('button-group-default')
-let buttonGroupCode
-if (hasCta && buttonGroup && buttonGroup.type === 'INSTANCE') {
-  buttonGroupCode = buttonGroup.executeTemplate().example
-}
-const footer = buttonGroupCode
-  ? figma.code`<div class="panel-footer">${buttonGroupCode}</div>`
-  : ''
-
 const paragraph = hasP
   ? figma.code`<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>`
   : ''
@@ -146,7 +135,6 @@ export default {
             </div>
           </div>
         </div>
-        ${footer}
       </div>
     </div>
   `,
@@ -157,7 +145,6 @@ export default {
       breakpoint,
       imgPosition: imgPositionClass,
       hasP,
-      hasCta,
       imageType: heroImageName,
       flushImageType: flushImageName,
     },

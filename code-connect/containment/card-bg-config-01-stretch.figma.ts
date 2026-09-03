@@ -33,11 +33,14 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// INSTANCE_SWAP dell'illustrazione: nel kit è una `background-image` inline
-// su `.cards-wrap.panel-wrap` (cards-bg-03.html riga 2), non un nodo del
-// DOM. Non interpolabile come markup: espongo solo il nome in props.
-const heroImage = instance.getInstanceSwap('Image Type')
-const heroImageName = heroImage && heroImage.type === 'INSTANCE' ? heroImage.name : ''
+// L'illustrazione: nel kit è una `background-image` inline su
+// `.cards-wrap.panel-wrap` (cards-bg-03.html riga 2), non un nodo del DOM,
+// quindi non era comunque interpolabile come markup — l'unico uso di questa
+// lettura era esporne il nome in metadata.props.
+// ⚠ `Image Type` NON C'È PIÙ come property dichiarata (dichiarate oggi:
+// heading, Hover Border, Focus Ring, breakpoint): leggerla darebbe sempre
+// `undefined`. Tolta la lettura; l'URL segnaposto del kit resta cablato
+// come prima, perché non dipendeva da questo valore.
 
 // Footer: gruppo bottoni riusato via id Code Connect, mai hardcoded.
 const buttonGroup = instance.findConnectedInstance('button-group-default')
@@ -82,7 +85,6 @@ export default {
     nestable: true,
     props: {
       breakpoint,
-      imageType: heroImageName,
     },
   },
 }

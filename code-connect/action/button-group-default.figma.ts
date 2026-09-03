@@ -18,7 +18,6 @@ const instance = figma.selectedInstance
 // etichette per pagina. Quante ce ne sono, di che famiglia e con che etichetta
 // lo decide la PAGINA. `getSlot` torna un `ResultSection[]`: va solo
 // interpolato, mai concatenato con `+` o `.join()`.
-const bottoni = instance.getSlot('Bottoni')
 
 // `responsive` = i bottoni portano `.btn-responsive` (36 a xs e sm, 52 da md,
 // `core.css` media query :6393). ⚠ La classe va sul singolo `.btn`, non sul
@@ -44,6 +43,17 @@ const layout = instance.getEnum('layout', {
   stacked: 'stacked',
 })
 const impila = layout === 'stacked'
+
+// ⚠ LO SLOT E' PER VARIANTE, e ce ne sono QUATTRO — `Bottoni Inline`,
+// `Bottoni Inline Responsive`, `Bottoni Stacked`, `Bottoni Stacked Responsive`.
+// E' il debito di `createSlot()`, che genera un id di property nuovo a ogni
+// chiamata: le varianti nate per clone hanno preso il loro. Il template ne
+// leggeva uno chiamato `Bottoni`, che non esiste — `getSlot` tornava
+// `undefined` e il gruppo usciva VUOTO, su una famiglia con 685 istanze.
+// Il nome si compone dai due assi, che il template gia' legge piu' sotto:
+// vanno quindi letti PRIMA di qui (v. `layout` e `responsive`).
+const nomeSlotBottoni = `Bottoni ${layout === 'stacked' ? 'Stacked' : 'Inline'}${responsive ? ' Responsive' : ''}`
+const bottoni = instance.getSlot(nomeSlotBottoni)
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `layout=stacked` NON È UNO STATO STABILE, È UNA BANDA. Il `block-xs` che

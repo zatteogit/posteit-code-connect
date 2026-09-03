@@ -12,8 +12,18 @@ const instance = figma.selectedInstance
 // L'ultima non è un link, perché è la pagina in cui ci si trova già.
 //
 const label = instance.getString('label')
-const href = instance.getString('href')
-const title = instance.getString('title')
+
+// ⚠ `href` e `title` NON CI SONO PIÙ come property (dichiarate oggi: label,
+// Focus Ring, current, first, trim): leggerle darebbe `undefined`, cioè un
+// `href="undefined"` che rompe il link. Nel kit variano voce per voce e
+// pagina per pagina — ui-elements-components.shtml riga 61 dà `href="/"` e
+// `title="Index Html-kit"` per la voce "Html-kit" — quindi non c'è un
+// contenuto letterale unico da riportare come per un id fisso. Uso la
+// stessa convenzione già in casa in questo file (`link-default`,
+// `list-item`, …): `href="#"` come segnaposto e `title` uguale
+// all'etichetta, finché le property non tornano.
+const href = '#'
+const title = label
 
 // I tre assi sono ortogonali. `current` governa il contratto semantico;
 // `first` documenta la posizione che il CSS usa per non disegnare il prefisso;

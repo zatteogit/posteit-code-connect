@@ -55,7 +55,19 @@ const shapeClass = instance.getEnum('shape', {
 })
 
 const hasIcon = instance.getBoolean('Has icon')
-const icon = hasIcon ? instance.getInstanceSwap('Leading Icon Type') : null
+// `Leading Icon Type` NON C'È PIÙ come property. Sul gemello `multiple`
+// (verificato con get_context_for_code_connect) il nodo icona è ora un
+// layer chiamato "icon" con un mainComponent FISSO e `properties: {}`,
+// cioè nessuno scambio esposto: non ho potuto riverificare `single` nello
+// stesso modo (il nodo non era selezionabile in questa sessione), ma la
+// struttura è la stessa famiglia con lo stesso pattern di icona guida —
+// v. anche la nota sul checkbox gemello, sopra. La risolvo per NOME DI
+// LAYER — non cercando "una qualunque icona connessa" — proprio perché sul
+// gemello, quando il chip è selezionato, quel layer sparisce e al suo
+// posto compare il segno di spunta (nel kit un `:after` CSS, mai
+// un'icona nel markup): un match generico lo scambierebbe per icona
+// guida, la stessa trappola già pagata il 26/08.
+const icon = hasIcon ? instance.findInstance('icon') : null
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example

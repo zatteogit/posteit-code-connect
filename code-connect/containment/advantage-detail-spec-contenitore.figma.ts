@@ -42,12 +42,14 @@ const hasSubinfo = instance.getBoolean('has subinfo')
 // un equivalente, esposta solo in metadata.props.
 const hasInfo = instance.getBoolean('has info')
 const hasRegularPrice = instance.getBoolean('has regular price')
-// "has border" non ha una classe nel building block stesso: nel kit il
-// bordo (`border-sm-left` / `border-md-left`) sta sul contenitore
-// `.advantage-detail-spec` che è ESTERNO a questo componente (vive nel
-// genitore `building-block/card/details-content`). Qui viene solo esposta
-// via metadata.props perché il genitore la applichi al proprio wrapper.
-const hasBorder = instance.getBoolean('has border')
+// "has border" NON C'È PIÙ: era una property ORFANA (nessun nodo la
+// referenziava — v. CLAUDE.md, atto del 02/09) ed è stata cancellata in
+// Figma. Il bordo (`border-sm-left` / `border-md-left`) resta esterno a
+// questo componente (vive sul contenitore `.advantage-detail-spec` nel
+// genitore `building-block/card/details-content`), ma nel kit su 36
+// occorrenze 21 non lo hanno affatto: non è un booleano, lo governa un
+// token responsivo sul genitore. Tolta la lettura e l'esposizione in
+// metadata.props: leggerla oggi darebbe sempre `undefined`.
 
 const type = instance.getEnum('type', {
   value: 'value',
@@ -120,6 +122,6 @@ export default {
   id: 'building-blocks-advantage',
   metadata: {
     nestable: true,
-    props: { type, color, hasBorder, hasInfo },
+    props: { type, color, hasInfo },
   },
 }

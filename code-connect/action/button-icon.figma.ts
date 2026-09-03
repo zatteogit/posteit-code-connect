@@ -27,7 +27,21 @@ const stateClass = instance.getEnum('State', {
   disabled: 'disabled',
 })
 
-const icon = instance.getInstanceSwap('Icon Type')
+// `Icon Type` NON C'È PIÙ come property dichiarata sul set (dichiarate:
+// Focus Ring, Is Link, Type, Size, State). Verificato con
+// get_context_for_code_connect (nodo 9175:59885): l'unico discendente è
+// un'istanza chiamata "dettaglio/019a-plus-m" — il glifo di default della
+// library, non uno scelto per questo bottone — presente su TUTTE le
+// varianti, con `properties: {}`: nessuno scambio esposto. La risolvo
+// cercando la prima istanza connessa il cui id Code Connect è un'icona
+// (`icon-*`): non ce n'è un'altra candidata in questo componente, quindi
+// il match generico non rischia di prendere il nodo sbagliato, e un
+// override manuale sull'istanza (icona diversa dal default) resta
+// comunque riflesso.
+const icon = instance.findConnectedInstances((node) => {
+  const id = node.codeConnectId()
+  return typeof id === 'string' && id.indexOf('icon-') === 0
+})[0]
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example

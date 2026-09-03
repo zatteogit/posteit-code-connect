@@ -25,9 +25,21 @@ const iconClose = instance.getBoolean('chiusura-icona')
 const diskClose = instance.getBoolean('chiusura-disco')
 const profileName = instance.getString('Profile name')
 const profileLevel = instance.getString('Profile level')
-const panelId = instance.getString('Panel ID')
-const accessibleName = instance.getString('Accessible name')
-const title = instance.getString('Title')
+
+// ⚠ `Panel ID`, `Accessible name` e `Title` NON CI SONO PIÙ come property
+// (dichiarate oggi: Primary items, Secondary items, mostra-intro,
+// mostra-pannello-1, mostra-back, chiusura-icona, chiusura-disco, Profile
+// name, Profile level): leggerle darebbe `undefined`, cioè id e aria-label
+// letteralmente "undefined". Questo guscio ne serve QUATTRO diversi nel
+// kit (assistenza-side / bacheca-side / menu-profilo / siti-navigazione,
+// ognuno col proprio id, `data-menu-pnl` e aria-label — v. DIVERGENZE 2),
+// quindi non c'è un unico valore letterale corretto per tutti: emetto
+// quello del consumatore citato in testa a questo file
+// (right-side-offcanvas.html riga 1, il pannello Assistenza), che è anche
+// l'unico rappresentato dallo screenshot Figma di questo componente.
+const panelId = 'assistenza-side'
+const accessibleName = 'lorem ipsum area assistenza'
+const title = 'Assistenza'
 
 // DIVERGENZE FIGMA/CODICE residue.
 // 1) `side-offcanvas-close` E `offcanvas-panel-show` SONO STATO, non forma.
@@ -35,8 +47,22 @@ const title = instance.getString('Title')
 //    `aria-hidden="true"`) e il JS le scambia; il disegno mostra l'aperto. Se
 //    il template emettesse lo stato del disegno emetterebbe markup che il kit
 //    non ha a riposo: emetto quello del kit e lo dichiaro qui.
-// 2) ID, titolo e nome accessibile del guscio sono property Figma non visuali:
-//    restano configurabili per istanza senza diventare slot di contenuto.
+// 2) ID, TITOLO E NOME ACCESSIBILE ERANO PROPERTY, E SONO STATE TOLTE. Il kit
+//    ne ha bisogno di quattro combinazioni distinte, una per pannello:
+//      assistenza: id `assistenza-side`, pnl `assistenza-default-panel`,
+//        aria-label "lorem ipsum area assistenza", titolo "Assistenza"
+//        (right-side-offcanvas.html, quello emesso qui);
+//      bacheca:    id `bacheca-side`, pnl `panel-bacheca-default`,
+//        aria-label "lorem ipsum side bacheca" (right-side-offcanvas-bacheca.html);
+//      profilo:    id `menu-profilo`, pnl `panel-profilo-default`,
+//        aria-label "lorem ipsum menu profilo" (right-side-offcanvas-profilo.html);
+//      siti:       id `siti-navigazione`, pnl `panel-default-sites`,
+//        aria-label "Menu di navigazione siti poste lorem ipsum"
+//        (left-side-offcanvas-sites.html).
+//    Da notare che negli ultimi tre `data-menu-pnl` non segue il pattern
+//    `${id}-default-panel` che questo template ancora emette: è
+//    `panel-<nome>-default`. Finché le property non tornano, questo
+//    template può emettere una sola di queste quattro combinazioni.
 // 3) L'OMBRA IN FIGMA È ILLUSTRATIVA: il kit non ne ha, usa solo l'overlay.
 //    Va tolta o dichiarata, altrimenti chi implementa la riproduce.
 // 4) IL PANNELLO STA FUORI DAL `<main>`, prima del footer, dentro un `<aside

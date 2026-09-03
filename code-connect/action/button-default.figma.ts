@@ -76,11 +76,20 @@ const fullWidthAtXs = instance.getEnum('Full Width At Xs', {
 // mettendo l'istanza a FILL e il TEXT a troncamento: la property emette la
 // classe. Nel kit: 7 occorrenze di produzione, tutte `btn-ellipsis btn-secondary`
 // su `assistenza-home.shtml`.
-const truncate = instance.getBoolean('Truncate Label')
+//
+// ⚠ `Truncate Label` È SPARITA DI NUOVO dal set (dichiarate oggi: Label Text,
+// Has Icon, Icon Type, Focus Ring, Is Link, Size, Type, State, Full Width At
+// Xs — non c'è). È già successo una volta (v. sopra, 14/08): leggerla oggi
+// darebbe sempre `undefined`, cioè la stessa classe mai emessa in silenzio.
+// Non è un caso "sempre/mai": nel kit la classe c'è solo su 7 bottoni di una
+// pagina sola, contro la maggioranza che non tronca — quindi tolgo la
+// lettura ed emetto il caso più frequente (nessun troncamento), in attesa
+// che la property torni. Non è un valore inventato: è il caso che il kit
+// mostra ovunque tranne in quei 7 bottoni, dichiarati qui come residuo.
 
 // Ordine classi allineato al markup del kit: btn, size, state, type
 // (es. "btn btn-xs btn-primary", "btn disabled btn-primary").
-const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-xs-expand' : '', truncate ? 'btn-ellipsis' : '']
+const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-xs-expand' : '']
   .filter(Boolean)
   .join(' ')
 
