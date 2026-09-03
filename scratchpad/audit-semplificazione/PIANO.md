@@ -1,0 +1,189 @@
+# Audit di semplificazione — piano (03/09)
+
+Nasce da sei domande dell'utente sull'albero dei componenti, con l'invito a
+essere contraddetto. Le misure qui sotto sono su **un quarto delle pagine di
+esempio** (51 frame su 204, taglio interlacciato `i % 4 === 0`): moltiplicare
+per ~4 per la stima sul file, e **ri-misurare prima di eseguire** — in questo
+repo una voce di backlog ri-misurata cambia causa una volta su tre.
+
+## 0. Il predicato che NON funziona, e quello che funziona
+
+L'istinto «questo livello ha un figlio solo, quindi e' inutile» e' lo stesso che
+il 02/09 ha rotto sedici righe su `hero-intro`: l'involucro era puro **sulla
+main** e portava il padding come override su **ogni istanza**. Il figlio unico
+non e' il test.
+
+Il test che regge ha tre domande, in quest'ordine:
+
+1. **Il nodo porta un valore su UNA QUALUNQUE delle sue istanze?**
+   `instance.overrides` su tutti i consumatori, guardando i **campi** — non il
+   conteggio: dopo la perturbazione del 02/09 quasi tutti portano
+   `itemSpacing` + `primaryAxisSizingMode`, che su un frame monofiglio non
+   dicono niente.
+2. **Il nodo nomina un elemento che il kit ha?** Un `row` attorno a una `col`
+   e' la griglia Bootstrap: toglierlo perde l'ancora anche se in Figma non porta
+   valori.
+3. **Il nodo e' il portatore di una property o di un riferimento?**
+   `componentPropertyReferences` — e' quello che ha salvato `hamburger`.
+
+Se le tre risposte sono no, il livello si scioglie.
+
+## 1. Grezzi con il nome di un componente, sulle PAGINE DI ESEMPIO
+
+**26 su 51 frame → stima ~104.** `button/default/on-light` 14, `link/default` 8,
+`link/lever` 2, `button/text/default` 2 — tutti nello **schema vecchio con lo
+slash**, cioe' nomi che nel file non esistono piu'.
+
+> Il censimento dei componenti scollegati del 02/09 (59 → 0) guardava le page di
+> **libreria**. Le pagine di esempio non sono mai state censite per questa
+> classe, e un predicato scritto sui nomi di **oggi** non le vede: i nomi
+> storici stanno nel diario, e vanno cercati anche quelli.
+
+Sono involucri lasciati dietro dalla rinomina, spesso con l'istanza vera dentro
+(`btn-container` › `button/default/on-light` [FRAME] › `building-block-button-solid`
+[INSTANCE]). Si sciolgono: l'istanza prende il posto del guscio.
+
+**Rischio**: basso, ma il guscio puo' portare padding/allineamento — passo 0 del
+predicato prima di ogni scioglimento. **Cancello**: le 204 altezze devono restare
+identiche alla cifra.
+
+## 2. Le larghezze di colonna letterali — la classe piu' grossa
+
+**457 `col-*` su 51 frame, e solo 128 hanno `width`/`minWidth`/`maxWidth`
+legata**: **329 portano un numero scritto a mano**, cioe' ~1300 sul file.
+
+E' la forma piu' consequenziale dello «spacing hardcoded»: una larghezza di
+colonna sbagliata non muove l'altezza finche' il testo non cambia riga, quindi
+sopravvive a tutti e tre i cancelli del ciclo. Il file ha gia' il carrier giusto
+(`tech/grid/width/{container,content}/col-N` e i gemelli con l'infisso, es.
+`col-md-10`): manca il cablaggio.
+
+**Come**: per combinazione di classi, non per nodo. Si legge il nome (che *e'* la
+lista delle classi), si risolve la rampa attesa per modo, si confronta col valore
+reso, e si lega solo dove coincidono — dove non coincidono e' un difetto di resa
+e va misurato contro il kit.
+
+## 3. `col-*` NON si componentizza, e il numero lo dice
+
+**117 combinazioni di classi distinte su un quarto del file** (`col-md-2`,
+`col-md-10 col-md-push-1`, `col-xs-12 col-sm-6 col-md-3`, …): un component set
+avrebbe ~200 varianti per un componente il cui unico lavoro e' una larghezza. E
+`width`/`minWidth`/`maxWidth` **non si scrivono dentro un'istanza**, quindi una
+`col` componentizzata non potrebbe esprimere la propria larghezza per
+consumatore.
+
+> **La griglia e' gia' componentizzata — come VARIABILI, non come componenti**, e
+> quello e' l'unico carrier che funziona. La voce 2 e' il completamento di questa
+> risposta, non la sua alternativa.
+
+Stessa risposta per `panel-group`: **9 occorrenze** su 51 frame, cioe' non e' una
+struttura ricorrente. Non paga un componente.
+
+## 4. Le strutture che invece SONO ricorrenti
+
+| nome | n | un figlio | nudi (no padding, gap, fill, stroke) |
+|---|---:|---:|---:|
+| `box-editable-area` | 43 | 3 | 1 |
+| `btn-container` | 32 | 27 | 0 |
+| `panel-wrap` | 27 | 3 | 10 |
+| `panel-body` | 16 | 10 | 0 |
+| `content-wrap` | 15 | 1 | 1 |
+| `fieldset` | 12 | 0 | **9** |
+
+Due letture diverse:
+
+- **`btn-container` esiste gia' come componente** (`building-block-button-group`,
+  con lo SLOT `Bottoni` dal 19/08) e queste 32 occorrenze sono frame grezzi che
+  lo duplicano. Non e' «da componentizzare»: e' la voce 1 su un'altra famiglia.
+- **`fieldset` e' 9 volte su 12 completamente nudo**: o e' un livello che
+  documenta il markup (e allora la sua ragione va nel nome), o e' un candidato
+  vero a diventare un componente con uno slot. Lo decide il kit — `fieldset` ha
+  regole CSS proprie? — e il censimento delle firme di contenuto.
+- `box-editable-area` e `panel-wrap` sono i due piu' frequenti e portano quasi
+  sempre valori: prima si censiscono le firme, poi si decide.
+
+**Il predicato che autorizza uno slot non e' «ha piu' di un figlio», e' «quanti
+contenuti DIVERSI ci mettono i consumatori»**: e' cosi' che si e' deciso lo slot
+di `button-group` (20 firme su 171 istanze) e quello di `Card/service` (5 firme
+su 10).
+
+## 5. Gli slot `wrap` e `content` sono giustificati; il livello di troppo e' altrove
+
+| slot | n | un figlio | firme distinte | layout proprio |
+|---|---:|---:|---:|---|
+| `wrap` | 158 | 140 | **18** | nessuno: 158/158 `VERTICAL/FILL/gap0/pad0` |
+| `content` | 185 | 165 | **55** | nessuno: 176/185 |
+
+- **`wrap` resta**: 18 firme, e 18 consumatori ci mettono piu' di un figlio —
+  che e' esattamente `.content-multiwrap`, cioe' una cardinalita' che il kit ha.
+  Un `INSTANCE_SWAP` non la esprime.
+- **`content` resta a maggior ragione**: 55 firme.
+- **Il livello di troppo e' la coppia `container` [FRAME] + `content` [SLOT]**:
+  lo slot non porta niente in 176 casi su 185, e un SLOT sa portare auto-layout e
+  legami. In teoria si fondono.
+  ⚠ **Ma il costo e' asimmetrico e non ha undo.** Ricreare lo slot sul
+  `container` rigenera l'id della property e **svuota il contenuto autorato di
+  185 consumatori** — e' il disastro del 02/09 a dieci volte la scala. L'unica
+  strada e' spostare **il nodo SLOT** su per un livello conservandone l'identita'
+  e cancellare il `container`, e va provata su una copia usa-e-getta con N>1
+  consumatori e M>1 varianti prima di toccare la main.
+
+## 6. `row`: non e' un livello inutile, ma un terzo non porta niente
+
+**514 su 51 frame**; 235 con gap, 133 con padding, 55 `WRAP` — e **189 senza
+niente**, 284 con un figlio solo.
+
+Un `row` nomina `.row`, quindi il passo 2 del predicato lo salva: toglierlo perde
+la lettura della griglia. Ma un `.row` in Bootstrap porta **sempre**
+`margin: 0 -12`, e un `row` che in Figma non porta niente e' il segnale che
+quel gutter e' modellato altrove (nel padding della `col`) — oppure che non e'
+modellato affatto. I 189 sono una lista da **verificare**, non da cancellare.
+
+## 7. I pin di modo sulle istanze
+
+**1162 pin `Responsive` su istanze**, di cui **21 discordi dall'antenato**.
+
+La stragrande maggioranza ripete la banda che il frame di pagina gia' dichiara —
+compreso il `main-pills md` da cui e' partita la domanda (misurato: su
+`landing — xs` pin `xs` e variante `xs`, su `sm` pin `sm` e variante `sm`).
+Vale la regola del 14/08: *un pin che ripete l'antenato non ha ragione di
+esistere, e finche' esiste la classe puo' ricomparire*.
+
+I **21 discordi** vanno letti uno per uno prima di qualunque passata: alcuni sono
+legittimi (`card-bg-stretch` non ha una variante `md`, quindi a md usa la `sm` —
+ma il pin dovrebbe restare `md`, perche' il kit a md risolve le variabili di md),
+altri no (`main-pills` variante `lg` pinnata `lg` dentro un frame `sm`).
+
+⚠ **Un pin sulle page di LIBRERIA non e' ridondante**: li' non c'e' nessun frame
+che dichiara la banda, ed e' il pin a far rendere la variante alla sua. Il
+perimetro della passata sono le pagine di esempio.
+
+## 8. Spacing letterale, il resto
+
+Censimento del 27/08 (`tools/gate/censimento_letterali.js`): **2646 spaziature**,
+1118 colori, 788 raggi, 636 morsetti, 558 stroke, 264 tipografia — e le
+**26 rampe `utility/spacing/*` su 33 non hanno un solo legame**, mentre il kit
+quelle utility le usa 2799 volte. Non e' inventario morto: e' **cablaggio non
+finito**.
+
+Non e' automatizzabile: `itemSpacing = 16` ha quattro candidati e la scelta
+dipende dal **ruolo**. Si fa per famiglia, leggendo il markup — che pero' e'
+esattamente cio' che rende la voce 2 (le larghezze di colonna) piu' conveniente:
+li' il nome del nodo *e'* la classe, quindi la rampa attesa si deriva.
+
+## Ordine proposto
+
+| | classe | stima | rischio | cancello |
+|---|---|---:|---|---|
+| 1 | grezzi col nome di componente (voce 1) | ~104 | basso | 204 altezze ferme |
+| 2 | pin di modo ridondanti (voce 7) | ~4600 | basso | 204 altezze ferme |
+| 3 | larghezze di colonna letterali (voce 2) | ~1300 | **medio** | altezze ferme + resa per banda |
+| 4 | firme di contenuto delle 6 strutture (voce 4) | — | nullo | e' un censimento |
+| 5 | `fieldset` / `box-editable-area` → componente (voce 4) | — | medio | dipende dal 4 |
+| 6 | `container` + `content` (voce 5) | 185 | **alto** | prova controllata prima |
+| 7 | i 189 `row` senza valori (voce 6) | ~750 | basso | verifica, non passata |
+
+I primi due sono meccanici e si verificano dal fatto che **non muovono niente**;
+il terzo e' quello che paga di piu' e va fatto per combinazione di classi; il
+sesto va toccato solo dopo una prova controllata che conservi l'identita' dello
+slot.
