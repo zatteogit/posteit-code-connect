@@ -13792,3 +13792,62 @@ identiche alla cifra** (556.345,4052).
 > variante non esiste — il nome è condiviso — quindi il nome deve essere vero per **tutto il
 > set**, e ora elenca il gap per famiglia: 0 su check/arrow/arrow-large, 8 su
 > inline/applfunction, 17,6 su file/icon (`core.css:10757`), 18,4 su bordered.
+
+## Il cancello visivo di `scheda-default` (03/09) — sette correzioni, zero pixel
+
+L'ultima delle tre `✅⚠`, cioè delle schermate chiuse sui numeri col gate **ereditato**
+invece che eseguito. Blocchi 8×8 **10,47 / 8,47 → 8,41 / 8,32 → 8,29 / 7,62 → 7,32 %**, e le
+**quattro parti del cancello identiche riga per riga al baseline (556 345,4052) dopo ognuna
+delle sette correzioni**. Con questa il ciclo per schermata non ha più nessuna schermata da
+rivalidare: `SENZA_GATE` è vuoto, e i 54 marcatori di gruppo sulla page concordano con la
+tavola (48 ✅ · 2 ✂ · 4 ⬜, che sono i drawer e non sono schermate). Dettaglio in
+[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md).
+
+**Quattro delle sette erano «totale giusto, distribuzione sbagliata»**, la classe già nominata
+qui tre volte in tre giorni: il `button-group` di `card-reactive-icon` a `8/8` dove il kit dà
+`16/0`; il gap di `card-bg-stretch` che contava **due volte** il `margin-bottom` dell'heading;
+il suo `Corpo` a gap 8 e piede 52 invece di 16 e 44. Due erano **contenuto di default mai
+autorato** (30 CTA comparison con icona ed etichetta «Button»; 12 illustrazioni
+`Badge-80x80` dove il kit carica il **proprio** segnaposto, `ico-generic-placeholder`), e una
+era il float del logo cdp, non modellato a sm.
+
+> **Le coordinate assolute in Figma sono PER PAGE, quindi proiettare un pin fra page è
+> aritmetica senza significato.** Tre commenti risultavano «dentro `scheda-default`» e due
+> erano ancorati alle page `Card` e `Section`, dove la stessa `x` capita di sovrapporsi. Il
+> passo che manca al censimento non è una tolleranza: è **risolvere la page dell'ancora** e
+> restringere a quella. Con quello i pin veri erano uno.
+
+> ⚠ **Un `return` dopo una corrispondenza di nome perde ciò che sta dentro.** Il censimento
+> `/reactive/i` si fermava su un'istanza chiamata `content (reactive-basic)` che **contiene**
+> le quattro card: quattro per banda invisibili. E il nome non è nemmeno una chiave affidabile
+> — su `assistenza-recupero-credenziali` le stesse istanze si chiamano `cards-reactive-03`,
+> cioè col nome dell'**include**. Il predicato che regge è `mainComponent`.
+
+> **Tre righe si sono mosse mentre la somma di parte restava identica alla cifra, perché si
+> annullavano dentro la stessa parte** (`assistenza-recupero-credenziali −16`, `landing +8`,
+> `premium +8`). Le ha viste solo il `diff` riga per riga. La causa era per consumatore, e sta
+> nel markup: `cards-reactive-basic-02` non ha `mt-2` (padding-top 8), e a **xs** ogni
+> `.btn-container` porta il `margin-bottom: 8` di `core.css:12744`. *Il cancello non è il
+> totale, e non è nemmeno la somma di parte.*
+
+> ⚠ **`remove()` su un clone dentro un COMPONENT è vietato — e siccome `use_figma` è
+> transazionale, la chiamata intera si annulla.** Le prove di rottura del testo (il punto in
+> cui una riga va a capo) vanno fatte sulla page `sandbox` (`6650:2723`), non dentro il
+> componente che stai misurando.
+
+> **Cambiare `layoutMode` reinterpreta il sizing dei figli — quarta volta.** Il `FILL` scritto
+> sulla riga del float è diventato «dividetevi l'altezza» appena il genitore è passato a
+> `VERTICAL`, e il testo è collassato a larghezza 1. Dopo un cambio di `layoutMode` si
+> riscrivono **tutti e due** gli assi su **ogni** figlio. E `figma.createFrame()` nasce
+> ritagliando: nel kit `.row` non ritaglia.
+
+> **La banda in cui sta un difetto si trova scansionando lo scostamento verticale in finestre
+> lungo la pagina, non guardando il diff totale.** `scostamento.py` su una regione dice se è
+> rasterizzazione (`dy = ±1` che dimezza la differenza) o contenuto (nessuno scostamento la
+> abbassa); ripetuto su finestre successive, stampa il **perimetro** della banda spostata,
+> cioè il nodo. È così che sono usciti i due −8 a lg.
+
+⚠ **Voce di sistema aperta dal gate**: **69 bottoni su 9 pagine** portano a lg il contenuto di
+default dello slot mai autorato — la firma è `Label Text === "Button"` **e** `Has Icon ===
+true` insieme. È un giro di famiglia, non di schermata. E resta il marchio del piede a xs (117
+contro 124), aperto dal 21/08 su tutte e 50 le pagine.

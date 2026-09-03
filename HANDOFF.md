@@ -1,19 +1,26 @@
-# Stato al 02/09 (ventiduesimo giro) — il ciclo per schermata è finito, e si lavora sui componenti
+# Stato al 03/09 (ventitreesimo giro) — il ciclo per schermata è finito, gate visivi compresi
 
-**Il ciclo per schermata è chiuso su 49 schermate su 50.** `classifica.py --form` dà Σ 0 o un
+**Il ciclo per schermata è chiuso su 48 schermate su 48.** `classifica.py --form` dà Σ 0 o un
 residuo dichiarato su tutte: la peggiore è `vol-01` a **3,63** (−0,91 alle quattro bande, causa
 scritta), poi `conti` 2,06 e `carte` 2,00 (il debito dell'atomo `pagination`, dichiarato nel
 componente), `appuntamenti-home` 1,81 (l'equalizzazione di `doEqualize`), `assistenza-home`
 1,57. Restano `menu` e `menu-detail`, tagliate al viewport di proposito e fuori classifica.
+`banner` è uscita dalla page il 03/09 (sottoinsieme proprio di `home`).
 
-⚠ **Tre schermate portano il cancello visivo EREDITATO e non eseguito**: `landing`, `premium`,
-`scheda-default` (`✅⚠`). Ereditare un gate non è eseguirlo, ed è il gate che trova le cose che
-i numeri non vedono.
+**Le tre schermate col cancello visivo EREDITATO sono state eseguite tutte e tre**: `landing` e
+`premium` il 03/09 (sei correzioni), `scheda-default` lo stesso giorno (sette). `SENZA_GATE` è
+ora vuoto, e la tavola STATO dice **48 chiuse verificate · 0 gate da rivalidare · 0 in corso ·
+0 da fare · 2 tagliate**, coi 54 marcatori di gruppo sulla page che concordano (48 ✅ · 2 ✂ ·
+4 ⬜, che sono i drawer e non sono schermate del ciclo).
 
-**Cancello delle 204 altezze: `559 878,4052`** — 168 658,6424 · 131 318,0096 · 130 040,3335 ·
-129 861,4197, verificato riga per riga contro
-`scratchpad/ciclo-schermate/grezzo/parti/p{0..3}.txt` dopo ogni scrittura di questo giro; zero
-stantie e zero sbordi.
+**Cancello delle 200 altezze: `556 345,4052`** — 167 650,6424 · 130 525,0096 · 129 174,3335 ·
+128 995,4197, verificato **riga per riga** contro
+`scratchpad/ciclo-schermate/grezzo/parti/p{0..3}.txt` dopo ogni scrittura; zero stantie e zero
+sbordi.
+
+> ⚠ **Il totale non è il cancello: lo è l'insieme delle righe che non devono muoversi.** Tre
+> righe si sono mosse una volta mentre la somma di parte restava identica alla cifra, perché
+> si annullavano dentro la stessa parte. Il confronto che tiene è `diff` su TSV ordinati.
 
 > ⚠ **L'FNV per parte è sensibile all'ORDINE di camminata, la somma no.** Il 02/09 le quattro
 > somme combaciavano e due impronte no: il diff ordinato dice che righe e valori sono
