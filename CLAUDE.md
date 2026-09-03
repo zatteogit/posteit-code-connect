@@ -13966,3 +13966,70 @@ lo trova chi interroga le property.*
 ⚠ **Restano in italiano, dichiarati**: i nomi di file del `scratchpad/` (sonde e misure di giri
 passati — `sonda-piede3.mjs`, `sonda-campagna*.mjs`), che sono materiale di lavoro citato nei
 diari, non vocabolario del sistema.
+
+## Legare una variabile su una MAIN sovrascrive l'override d'istanza (03/09)
+
+Seconda metà della voce «niente valori hard coded»: dopo il cartiglio (3053 legami, arredo
+della documentazione), il **prodotto**. Su 11 page di libreria, **4350 letterali di
+spaziatura** dentro i component set; **540 legati**, con le quattro parti del cancello
+identiche alla cifra al baseline (**556 345,4052**). Dettaglio, tabella per page e residuo in
+[`scratchpad/spaziature-legate.md`](scratchpad/spaziature-legate.md); passata rieseguibile in
+`tools/gate/lega_spaziature.js`.
+
+> **`itemSpacing = 16` ha quattro candidati e la scelta dipende dal ruolo — tranne quando la
+> STESSA famiglia lega già un token su quello stesso campo con quello stesso valore.** Lì
+> l'ambiguità che rende non automatizzabili le spaziature l'ha già sciolta un essere umano
+> dentro quello stesso componente, e il letterale accanto è una dimenticanza. È l'unica fetta
+> automatica difendibile: **642 univoci su 4350**, e fuori da quella si riporta invece di
+> scrivere (86 ambigui, **3622 senza precedente** — il backlog vero, che chiede la misura
+> kit-side per famiglia).
+
+> ⚠ **Un token PER MODO non si lega su questo criterio, e la guardia non è il valore: è la
+> costanza.** `resolveForConsumer` sulla main risolve al modo della main; un'istanza che pinna
+> un'altra banda leggerebbe un altro numero. Si segue la catena di alias e si scrive solo se
+> **nessuna** variabile della catena varia fra i propri modi — le **102 rampe** trovate
+> (`component/button/group/margin`, `component/card/default/panel-padding`, …) sono precedenti
+> validi e vanno legate a mano, dove il consumatore la rampa la vuole davvero.
+
+> ⚠ **E la guardia che mancava: scrivere `setBoundVariable` su un nodo di una MAIN CANCELLA
+> l'override che un'istanza porta su quel campo.** La verifica «risolve al letterale» vale sul
+> main; l'istanza che sovrascriveva con un valore *diverso* prende il valore del token. Costo:
+> **5 righe su 200** — `login` −4 a xs·sm, `assistenza-recupero-credenziali` +6 a sm·md·lg —
+> su due schermate **chiuse a Σ 0**.
+
+> **Le altezze sono il rilevatore COMPLETO di questa classe per i campi che governano
+> un'altezza**: un override sovrascritto con lo stesso valore non muove niente, uno con un
+> valore diverso muove la geometria e il cancello lo vede. Il residuo è la **larghezza**, e si
+> censisce a parte: dei **2246** nodi d'istanza con un override su un campo ora legato,
+> **nessuno è un padding** (tutti `itemSpacing`) e **222** stanno su un contenitore orizzontale
+> in `HUG`, cioè gli unici in cui il gap decide una larghezza. Sono **cinque nodi distinti,
+> ognuno con un solo valore su tutte e 200 le bande**. *Un clobbering produce DUE valori per
+> lo stesso nodo — le pagine che l'override ce l'avevano contro quelle che no: l'uniformità è
+> la prova che non è successo.*
+
+> **La riparazione non è rimettere l'override: è chiedersi perché l'istanza sovrascriveva.**
+> Due volte su due l'override mascherava un difetto della **main** contro il kit.
+> `abstract-login`: le varianti `md` e `lg` legano `component/main/heading/margin-bottom` (=8
+> ai quattro modi), **`xs` e `sm` portavano un letterale 4** e `login` compensava con 8 — il
+> kit dà `margin-bottom: 8` all'`h1` a ogni banda (`.abstract-heading` = 42+8+56+8+24+8 =
+> **146**). `media-wizard layout=media`: `breakpoint=xs` gap 8 e **`sm` gap 16**, e il kit dà
+> **8 a ogni banda** (a 768 `media-wrap` = 36+8+24+8 = **76**, `.media-wizard` **78**, cioè
+> l'altezza dell'icona). *L'incoerenza fra varianti sorelle nominava tutte e due senza il kit;
+> il kit ha detto solo quale delle due avesse ragione.*
+
+> ⚠ **Il censimento dei consumatori si fa PER VARIANTE.** `media-wizard` ha due consumatori
+> vivi — `assistenza-recupero-credenziali` (`layout=media`) e `cerca-risultati`
+> (`layout=grid`) — e correggere le quattro varianti `media` non tocca l'altro di un pixel.
+> Contarli per *famiglia* avrebbe fatto sembrare la correzione rischiosa quanto non era.
+
+> ⚠ **Dopo aver corretto una main, le istanze restano stantie e NESSUNA LETTURA le scioglie**
+> — nemmeno il BFS del cancello, che legge `absoluteBoundingBox` su ogni discendente: le
+> quattro istanze di ARC davano 84 col gap già a 8. Le scioglie la **scrittura di
+> perturbazione** (`itemSpacing = v + 0,01` e ritorno), che va poi seguita dal **ri-legamento**,
+> perché scrivere `itemSpacing` dentro un'istanza cancella il legame a variabile.
+
+> ⚠ **La `fnv` scritta in JS con `(h * 0x01000193) >>> 0` non è confrontabile con la stessa
+> in Python**: `h * 16777619` supera 2^53 e il double perde precisione. Le somme di parte sì —
+> e il confronto che tiene resta **riga per riga**, perché due errori di segno opposto dentro
+> la stessa parte danno la stessa somma (`login` −4 e `assistenza-recupero-credenziali` +6
+> stavano tutti e due in `p1`, che è uscita a +2 invece che a zero).
