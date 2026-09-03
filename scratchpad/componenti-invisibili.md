@@ -59,3 +59,43 @@ censimento costruito su una delle due definizioni ne perde meta' senza fallire.*
    consumatore prima di proporlo.
 
 **Non eseguito**: e' una decisione di vocabolario, e le tre non costano lo stesso.
+
+---
+
+## La forma scelta: il layer «anatomia» (decisione dell'utente, 03/09)
+
+> *«Io pensavo a un layer assoluto sul frame del tier con le "guide" e i fill che
+> ne rendano visibile l'anatomia»*
+
+Nessuna delle tre che avevo proposto — ed e' migliore di tutte e tre, per una
+ragione che vale la pena scrivere: **non sposta e non rinomina, MOSTRA**. Le tre
+mie risposte erano tutte di catalogazione (dove metterlo, come chiamarlo); la
+domanda vera di chi apre il file non e' «in che page sta» ma «che cosa c'e'
+dentro, visto che non vedo niente». E' lo stesso spirito della scacchiera del
+vassoio: rendere visibile cio' che non si vede, invece di dichiararlo a parole.
+
+### Prototipo su `form-fieldset` — `scratchpad/anatomia-form-fieldset.png`
+
+Dentro il vassoio, **dopo** il campione (quindi sopra), un FRAME `ABSOLUTE` con
+vincoli `STRETCH/STRETCH` senza fill, e dentro **un rettangolo per ogni figlio
+diretto di ogni variante**: fill del token `accent/info` (`#0f52e0`) al **7 %**,
+tratto **tratteggiato** `[4,3]` 1px `INSIDE` allo stesso token al **55 %**,
+raggio 2.
+
+Il risultato mostra i tre box che prima non esistevano per l'occhio: `Legend`,
+lo **SLOT** `Content` (vuoto), e il `separator`. E nella variante `legend=sr-only`
+la legend e' un box **senza testo dentro** — cioe' il layer non solo mostra
+l'anatomia, mostra *la differenza fra le due varianti*, che era invisibile.
+
+⚠ **`figma.util.solidPaint(hex)` con `opacity` impostata PRIMA non sopravvive a
+`setBoundVariableForPaint`**: il paint esce pieno. L'opacita' si applica **dopo**,
+sul paint gia' legato (`Object.assign({}, p, {opacity})`). Il primo tentativo ha
+disegnato sei rettangoli blu pieni che coprivano il campione — e il legame alla
+variabile era gia' corretto, quindi nessuna lettura dei `boundVariables` lo
+avrebbe detto: si vede solo nel raster.
+
+⚠ E `variable.resolveForConsumer(figma.root)` restituisce **null**: il consumatore
+dev'essere un NODO vero. Con `figma.root` l'errore e' un `TypeError` su `.value`,
+che non nomina la causa.
+
+**Non ancora applicato agli altri 10** — il prototipo va guardato prima.
