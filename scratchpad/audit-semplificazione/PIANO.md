@@ -107,6 +107,49 @@ contenuti DIVERSI ci mettono i consumatori»**: e' cosi' che si e' deciso lo slo
 di `button-group` (20 firme su 171 istanze) e quello di `Card/service` (5 firme
 su 10).
 
+## 4-bis. `panel-body`: la variante per xs e' il carrier sbagliato, il resto e' gia' li'
+
+Proposta dell'utente: componente di Layout, variante per xs, spacing legato a
+variabili responsive, slot per i fieldset. Misurata pezzo per pezzo.
+
+**Nel kit `.panel-body` non ha una geometria propria: ne ha una per OSPITE.**
+In `core.css` non esiste **nessuna** regola `.panel-body` nuda — sono tutte
+scopate a chi la contiene:
+
+| ospite | padding | responsive? |
+|---|---|---|
+| `.panel-cards .panel-body` (`:9052`) | `0` | no |
+| `.panel-group-accordion .panel-body` (`:10708`) | `8 0 16 0` | no |
+| `.panel-pills .panel-body` (`:9719`) | `0 32 24 32` → **`0 16 16 16` a xs** (`:13425`) | **si', `xs \| sm-md-lg`** |
+| `.panel-group .panel-tile … .panel-body` (`:5803`) | `24` + fondo `#f2f8ff` + border-top | no |
+
+La base `padding: 15px` la da' Bootstrap (`vendor/bootstrap/css/bootstrap.css:5441`)
+e **nessun consumatore la usa nuda**. Misurato dal DOM su `vol-01` a 414·768·1024·1334:
+`0/16/16/16` · `0/32/24/32` · `0/32/24/32` · `0/32/24/32`.
+
+Ne discendono tre risposte:
+
+1. **Un componente unico avrebbe bisogno di un asse `ospite` a quattro valori**,
+   non di una variante di banda. Senza, appiattirebbe quattro geometrie in una.
+2. **La variante per xs serve a UN ospite su quattro, e per due numeri.** Un
+   valore che cambia col breakpoint senza cambiare la struttura e' una
+   **variabile per modo** — e' la regola del file (*«misure → FLOAT per modo; solo
+   cio' che resta e' variante»*). Una variante raddoppierebbe il set per portare
+   `32→16` e `24→16`.
+3. **Lo spacing e' gia' legato in 15 casi su 16** (banda xs, quarto dei frame).
+   Quello che manca non e' il legame: e' che i valori resi **non tornano col kit**
+   — `8/0/8/0` e `16/0/8/0` dove le regole danno `0` e `8/0/16/0`. Cioe' sono
+   legati al token **sbagliato**, che nessun censimento sui letterali trova.
+
+**Sugli slot**: sui 16 `panel-body` della banda xs ci sono **3 firme di contenuto**,
+e quella del caso in questione (`context-abstract + fieldset + fieldset +
+btn-container`) compare **una volta**. Con un consumatore solo uno slot non si
+ripaga — il censimento va rifatto sulle quattro bande e su tutte le pagine con
+`panel-group-pills` (`vol-01`, `form-01`, `form-privacy`) prima di decidere.
+E i `fieldset` sono **12** sui 51 frame ma solo **1** sta dentro un `panel-body`:
+gli altri 11 vivono altrove, quindi «slot per i fieldset» e «componentizzare
+fieldset» sono due voci diverse.
+
 ## 5. Gli slot `wrap` e `content` sono giustificati; il livello di troppo e' altrove
 
 | slot | n | un figlio | firme distinte | layout proprio |
