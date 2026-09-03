@@ -12717,3 +12717,117 @@ Gate 204 altezze **559 878,4052**, identico riga per riga.
 ⚠ **Aperta**: `component/header/main/show-{collapsed,extended}-menu` sono a zero consumatori
 sui tre carrier di Navigation dopo che il menu è diventato una istanza sola, ma la
 cancellazione chiede il censimento su **tutte** le page — non eseguito.
+
+## Il guscio vuoto col nome di un componente (03/09)
+
+Rilievo dell'utente: *«problemi su myposte index, prendi appuntamento, e sulle
+trendy della hp»*. Tutte e tre la stessa classe — un **FRAME senza figli che
+porta il nome di un componente vivo**, alla scatola esatta della card — e la
+misura ne ha trovata una quarta (`scheda-default`). Sono **37**, con gli id in un
+blocco contiguo: un evento unico, non un accumulo. Ricomposte 24 (home 8, index
+12, appuntamenti-home 4), **gate identico alla cifra su tutte e quattro le parti**
+(559 878,4052). Dettaglio in
+[`scratchpad/gusci-vuoti/RAPPORTO.md`](scratchpad/gusci-vuoti/RAPPORTO.md).
+
+> **È l'alibi perfetto in forma pura: il contenitore non è congelato al totale
+> giusto, *è* il totale giusto.** Su `home` i gusci misurano
+> 390×518,62 · 348×525,54 · 458×545,69 · 558×620 contro i 518,61 · 525,53 ·
+> 545,69 · 620 del kit. Nessuna delle tre misure del ciclo poteva vederli: le
+> altezze tornano, le fasce non li toccano, il diff a blocchi vede una card che
+> manca come una regione di antialiasing in meno.
+
+> **Nessuno dei due censimenti che avrebbero dovuto trovarli poteva.** Quello dei
+> gusci vuoti (26/08) chiede «senza fill» e le otto trendy il fondo della card ce
+> l'hanno; quello dei componenti scollegati (02/09) guardava le **page di
+> libreria**. *Quando una classe chiusa ricompare, il sospettato è il predicato
+> che l'ha chiusa* — e qui i predicati erano due, e sbagliavano in due modi
+> diversi. Il predicato che li trova è il terzo: **FRAME senza figli col nome di
+> un componente vivo**.
+
+> ⚠ **E dieci portano il nome nello schema VECCHIO, con lo slash** (`bg/stretch`,
+> `button-group/default`, `button/text/default`): nomi che nel file non esistono
+> più, quindi il predicato non li vede. Su `scheda-default` il censimento dava 3
+> bande su 4 — la quarta era lì col nome di prima. *Un censimento per nome misura
+> i nomi di oggi; i nomi storici stanno nel diario, e vanno cercati anche quelli.*
+
+> **L'altezza esce da sé, e vale più del gate.** Non è stato scritto un solo
+> numero: `HUG` verticale sull'istanza produce 620 a lg, 545,69 a md, 525,54 a sm.
+> Un totale si azzecca col valore sbagliato; tre altezze naturali diverse per
+> banda no.
+
+> **La variante `breakpoint` si sceglie dalla BANDA DEL FRAME, non dalla larghezza
+> della card.** A lg la card del carosello di `index` è larga 558 e la variante
+> `lg` del main 1135: a divergere è il contenitore. Quello che le varianti portano
+> è il **padding-right, cioè la banda dell'immagine**, e quello sì cambia col
+> breakpoint (240 a sm e lg, **180** a md sulla stretch).
+
+> **Il +24 della prima lettura era CONTENUTO.** Appena create, le `bg-config-01`
+> uscivano 208 a lg contro i 184 del kit: il paragrafo di default va su tre righe
+> invece di due. Scritto il testo, l'altezza è scesa da sé. *Prima di ritarare una
+> scatola appena ricomposta, mettici dentro il contenuto vero.*
+
+> **In tutte e sedici lo slot `Bottoni` conteneva DUE bottoni**, uno il default
+> mai autorato — quarta occorrenza della firma, dopo `Card/picture` (che lo
+> sovrascrive) e `simple/default` (che lo subisce).
+
+⚠ Difetto del kit registrato di passaggio (`CENSIMENTO.md` **29**):
+`cards-trendy-03.html` scrive `Pu&egrave;` dove serve `Pu&ograve;` — riprodotto
+per fedeltà.
+
+## Le icone nere: il difetto era nei main, e il predicato deve filtrare sulla RESA (03/09)
+
+Terza segnalazione dello stesso rilievo. Censimento dei `VECTOR` sui 204 frame in
+due popolazioni: nero puro senza legame, e legato a **`🎨 Illu_Cross/Nero`**
+(`#1a1a1a`, la variabile della library illustrazioni).
+
+> **Filtrando su ciò che RENDE davvero — nodo e antenati visibili — i neri puri
+> scendono da 28 a UNO.** Gli altri 27 stanno dentro l'icona segnaposto di
+> `link-lever`, dove `icon-wrap` è spento e cablato a `Has icon` (default
+> `false`) — e nel kit `.link-lever` **in produzione non ha nessuna icona**:
+> l'icona esiste solo nella galleria. *Un predicato che non filtra sulla resa
+> conta il materiale morto insieme a quello vivo.*
+
+> **Il difetto vero era nei MAIN**: ~85 vettori su 20 famiglie legavano il colore
+> che l'icona remota si porta invece del token di ruolo. Correggendo il main, ogni
+> istanza che non lo sovrascrive segue — *source before instances*, e il conto
+> passa da centinaia di istanze a 55 nodi.
+
+**La ricetta viene dal kit e non si inventa**: `a svg { fill: #0047bb; color:
+#0047bb }` (`core.css:149`), più `.icon.icon-black svg` → `#1a1c1e` e
+`.icon.icon-blue svg` → `#0047bb`. Cioè **l'svg segue `currentColor`**: in Figma
+l'icona prende il token **gemello** di quello del testo che le sta accanto
+(`label/enabled` → `icon/enabled`, `label-on-fill` → `icon-on-fill`, `interaction/
+label` → `interaction/icon`, `text` → `interaction/icon`).
+
+> ⚠ **Ma il kit rende davvero nere alcune icone, e la ricetta non vale ovunque.**
+> `.icon.icon-round` delle card service non è né `.icon-black` né dentro un `<a>`:
+> cade sul nero dell'user agent, che è il **difetto del kit n. 27** già
+> registrato. Il residuo sono le icone **scambiate** dal consumatore, dove il
+> componente remoto nuovo arriva col proprio colore e il legame del main non lo
+> raggiunge — il nodo è un altro.
+
+## I commenti dicono una cosa sola, e un pin lo dichiara (03/09)
+
+**145 radici aperte su 504, 70 scritte oggi**, e raggruppate per testo sono tre:
+«sfondo» ~40 · «tagliato» 12 · «collocare / dovrebbero essere in layout» 7. Uno
+dei pin lo scrive: **«sfondo (vale ovunque)»**.
+
+> **Quaranta commenti che dicono la stessa parola non sono quaranta lavori: sono
+> una decisione presa una volta.** Il valore del raggruppamento per testo non è
+> l'ordinamento, è che riduce una coda di 145 voci a **tre domande**.
+
+Proiettati, i pin cadono sul **contenitore del campione** (`col` figlio di
+`corpo`, la struttura dei cartigli di libreria). Censimento su dieci page: **416
+contenitori, 395 ritagliano, 404 senza fondo, 44 campioni in cui non dipinge
+nulla**; per fondo del campione **347 trasparenti e 58 bianchi**.
+
+> **Il trasparente è la norma, non l'eccezione — l'82 %.** Ed è corretto: un
+> bottone dipinge dentro, il suo frame radice no. Quello che manca non è un fondo
+> *al componente*, è un **piano di appoggio** che dica dove comincia e finisce.
+
+Proposta e prova in
+[`scratchpad/gusci-vuoti/STUDIO-vassoio.md`](scratchpad/gusci-vuoti/STUDIO-vassoio.md):
+vassoio a **scacchiera** 16×16 in `TILE` + bordo 1px tratteggiato + padding 16 +
+`clipsContent: false`. La scacchiera risponde da sé a «è bianco o trasparente?»
+— la domanda scritta due volte nei commenti — e togliere il ritaglio chiude i
+«tagliato» senza toccare una misura.

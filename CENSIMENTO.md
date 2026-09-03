@@ -786,3 +786,7 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
 2. L'analisi copre le **86 appena ancorate**; le altre 113 sono classificate col join di
    stamattina, che e' piu' grossolano (per classe, non per markup). Le conclusioni valgono
    su entrambe solo perche' **entrambe danno zero** sul bucket che conta.
+
+29. **`cards-trendy-03.html` scrive `Pu&egrave;` dove serve `Pu&ograve;`** — la card
+    «Nuova Postepay Digital» della home rende «**Puè** essere tua in pochi click».
+    Unica occorrenza in tutto il kit; riprodotta in Figma per fedeltà.
