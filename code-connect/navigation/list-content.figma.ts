@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=587-4441
 // source=kit_posteit_current/includes-da/object/pills-light-infotabs.html
-// component=list/content
+// component=list-content
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -14,7 +14,7 @@ const instance = figma.selectedInstance
 // Gli item sono una property SLOT: la risolvo con getSlot e la interpolo dentro
 // figma.code. È un ResultSection[], quindi va SOLO interpolato e mai concatenato
 // con `+` o `.join()` (produrrebbe [object Object]). Lo slot rende le istanze di
-// `.atom/list/content-item`, che ha già un template: non lo riscrivo.
+// `.list/content-item`, che ha già un template: non lo riscrivo.
 const items = instance.getSlot('items')
 
 // `breakpoint` ha UN SOLO valore — vedi DIVERGENZE punto 1. È mappato a stringa
@@ -42,10 +42,10 @@ const breakpoint = instance.getEnum('breakpoint', {
 //    Figma non esiste — vedi punto 1.
 // 4) `vertical-nav-tabs-left` suggerisce l'esistenza di una variante `-right`, che
 //    nel kit non compare mai e in Figma non è modellata. Da verificare col team.
-// 5) IL NOME È GENERICO. `list/content` non dice che si tratta di una
+// 5) IL NOME È GENERICO. `list-content` non dice che si tratta di una
 //    navigazione a tab: convive nella stessa libreria con `List/Default` della
 //    page Display, che è tutt'altra cosa. Da rinominare, per esempio
-//    `tab/vertical`.
+//    `tab-vertical`.
 export default {
   example: figma.code`<ul aria-labelledby="vertical-nav-tabs-01" class="nav nav-tabs vertical-nav-tabs vertical-nav-tabs-left">${items}</ul>`,
   id: 'list-content',

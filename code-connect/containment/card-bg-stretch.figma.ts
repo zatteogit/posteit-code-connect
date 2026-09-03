@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9403-14532
 // source=kit_posteit_current/includes-da/object/cards-bg-01.html
-// component=bg/stretch
+// component=card-bg-stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -49,7 +49,7 @@ const heroImageName = heroImage && heroImage.type === 'INSTANCE' ? heroImage.nam
 //    troverebbe. Emetto perciò il markup del kit
 //    (`<a class="btn btn-xs btn-primary">`, riga 15) con label segnaposto. Da
 //    notare che nel kit quella CTA è un BOTTONE primario, non un link: il
-//    componente Figma corretto sarebbe `button-group/default`, come su
+//    componente Figma corretto sarebbe `button-group`, come su
 //    `Card/bg/default`. Va sostituito in Figma; finché resta `link` esterno,
 //    questo template non può riusare il figlio.
 // 3) Non essendoci property per la CTA (né per la sua presenza né per la label),

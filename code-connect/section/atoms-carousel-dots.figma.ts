@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14378-122150
 // source=kit_posteit_current/includes-da/object/pills-campaign-alfa-03.html
-// component=atom/carousel-dots
+// component=.carousel-dots
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11314-461
 // source=kit_posteit_current/includes-da/object/pills-light-infotabs.html
-// component=tab/vertical
+// component=tab-vertical
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -15,7 +15,7 @@ const instance = figma.selectedInstance
 // non gli stessi 8 (i padding del `<li>` fanno parte dell'area cliccabile).
 //
 // Il componente padre governa il wrapper semantico; lo slot contiene solo le
-// istanze `.atom/tab/vertical-item`, in numero libero.
+// istanze `.tab/vertical-item`, in numero libero.
 const items = instance.getSlot('Items')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

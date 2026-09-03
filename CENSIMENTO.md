@@ -323,6 +323,28 @@ altrove: *un fatto vero che non sta nel campo giusto è un fatto che il sistema 
     colore fuori palette. ⚠ Il conto è dei soli `button.close`: il censimento di **tutte** le
     `.icon` senza modificatore non è stato fatto.
 
+28. **La stessa classe `.navbar-object` rende DIVERSA su `<a>` e su `<button>`, e la differenza
+    non è voluta.** `core.css:8523` le dà `display: flex; padding: 6px` e `:8533` porta il
+    padding a `6px 10px` a chi non ha `.icon-round`. Su un `<button>` è quello che succede. Su
+    un `<a>` no: vincono due regole più specifiche che parlano di *link di navigazione*, non di
+    questo componente — `.nav > li > a` di Bootstrap (`display: block`, 0,2,1) e
+    `#content-navbar .navbar-nav > li > a:not(.btn-link) { line-height: 35px }`
+    (`core.css:8508`, 1,3,1). Conseguenze misurate dal DOM (`home` e `form-01`, 414·768·1024·1334):
+
+    | | `button.navbar-object` | `a.navbar-object` |
+    |---|---|---|
+    | display | flex | **block** |
+    | altezza | **44** | **47** |
+    | padding senza `.icon-round` | 6/10 | **6/6** |
+    | spazio bianco fra i due `<span>` | assorbito dal flex | **~4px veri** |
+
+    Quindi la lente della testata pubblica esce **47,98 × 47** invece di 44×44 (il markup ha un
+    a capo fra `</span>` e `<span class="obj-label">`), e il «Chiudi» della barra app esce
+    **36 × 47** invece di 44×44 — 36 e non 40 perché lì i due span sono scritti attaccati. Due
+    bottoni della stessa barra, con le stesse classi, larghi 44 e 36. In Figma è modellata la
+    resa del `<button>`, che è quella voluta, e le due deviazioni stanno come override
+    dichiarati sulle istanze (v. descrizione del set `navbar-object`).
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.
@@ -764,3 +786,7 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
 2. L'analisi copre le **86 appena ancorate**; le altre 113 sono classificate col join di
    stamattina, che e' piu' grossolano (per classe, non per markup). Le conclusioni valgono
    su entrambe solo perche' **entrambe danno zero** sul bucket che conta.
+
+29. **`cards-trendy-03.html` scrive `Pu&egrave;` dove serve `Pu&ograve;`** — la card
+    «Nuova Postepay Digital» della home rende «**Puè** essere tua in pochi click».
+    Unica occorrenza in tutto il kit; riprodotta in Figma per fedeltà.

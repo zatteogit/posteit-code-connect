@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36225
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=.atom/carousel-b
+// component=.carousel-b
 import figma from 'figma'
 
 const instance = figma.selectedInstance

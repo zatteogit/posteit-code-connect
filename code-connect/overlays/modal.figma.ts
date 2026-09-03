@@ -95,7 +95,7 @@ const footer = basic ? '' : figma.code`<div class="modal-footer">${actions}</div
 //    `form=basic` non ha `Actions`, perché nel kit quella forma non ha footer.
 // 6) `single-button/on-light` è dichiarato fra le dipendenze ma è di una LIBRERIA
 //    ESTERNA, senza Code Connect. Nel kit i bottoni del footer sono
-//    `btn btn-default` e `btn btn-primary`, cioè `button-group/default` di questo
+//    `btn btn-default` e `btn btn-primary`, cioè `button-group` di questo
 //    file.
 // 7) Backdrop (#000000 all'opacità 0.5, z-index 1040): raggio del riquadro **6**
 //    (Bootstrap) contro **8** dell'header (kit), col riquadro che NON ritaglia →

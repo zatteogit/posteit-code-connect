@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10712-139
 // source=kit_posteit_current/includes-da/object/pills-light-accordion-more.html
-// component=accordion/default
+// component=accordion
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -8,10 +8,10 @@ const instance = figma.selectedInstance
 // Gli item sono una property SLOT: la risolvo con getSlot e la interpolo dentro
 // figma.code. È un ResultSection[], quindi va SOLO interpolato e mai concatenato
 // con `+` o `.join()` (produrrebbe [object Object]). Lo slot rende le istanze di
-// `.building-blocks/accordion/item`, che ha già un template: non lo riscrivo.
+// `building-block-accordion-item`, che ha già un template: non lo riscrivo.
 const items = instance.getSlot('Items')
 
-// Questo è il componente che mancava a `.building-blocks/accordion/item`
+// Questo è il componente che mancava a `building-block-accordion-item`
 // (vedi DIVERGENZE punto 2 di building-blocks-accordion-item.figma.ts): la
 // classe che governa davvero la resa delle due presentation sta QUI, sul
 // contenitore, non sull'item.
@@ -48,7 +48,7 @@ const classes = ['panel-group', presentation].filter(Boolean).join(' ')
 //    (pills-light-accordion-more.html riga 7), e il template dell'item non può
 //    conoscere l'id del genitore. Finché in Figma non esiste una property TEXT
 //    `group-id` sul gruppo, il `data-parent` va aggiunto a mano sugli item.
-// 3) `presentation` è duplicata: sta qui E su `.building-blocks/accordion/item`
+// 3) `presentation` è duplicata: sta qui E su `building-block-accordion-item`
 //    (dove decide solo `panel-pills` sul .panel). Le due vanno tenute allineate a
 //    mano e nulla lo impone. Va tolta dall'item e lasciata solo sul gruppo, con
 //    l'item che eredita la resa dal contenitore — che è già come funziona il CSS.

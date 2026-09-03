@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8841-158115
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=text-area/text-area
+// component=text-area
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -58,7 +58,7 @@ const groupClasses = ['form-group', 'form-group-abs', feedbackClass, isDisabled 
   .join(' ')
 
 // Il contenuto di una <textarea> sta TRA i tag, non nell'attributo `value`: è la
-// differenza di markup che la distingue da `text-field/text-field`.
+// differenza di markup che la distingue da `text-field`.
 const textareaContent = content === 'value' ? value : ''
 const textareaPlaceholder = content === 'placeholder' ? placeholder : ''
 
@@ -68,7 +68,7 @@ const textareaPlaceholder = content === 'placeholder' ? placeholder : ''
 //    determina l'altezza iniziale, dato che il DLS non la fissa via CSS. In Figma
 //    l'altezza è un valore di auto-layout senza property corrispondente: emetto
 //    `rows="6"` come il kit, ma serve una property.
-// 2) NON C'È IL TESTO DI SUPPORTO. `text-field/text-field` e `select` hanno
+// 2) NON C'È IL TESTO DI SUPPORTO. `text-field` e `select` hanno
 //    `has-supporting-text` + `supporting-text`; la textarea no, benché il DLS
 //    accetti lo stesso `<small class="note">` con `aria-describedby`. Se la
 //    mancanza è voluta va confermata; altrimenti va allineata agli altri campi.

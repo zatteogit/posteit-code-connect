@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=184-2583
 // source=kit_posteit_current/includes-da/object/cards-reactive-01.html
-// component=reactive/default
+// component=card-reactive
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -26,10 +26,13 @@ const ctaOnHeading = instance.getEnum('cta-on-heading', {
   true: 'true',
 })
 
-// Il link dentro l'heading è l'istanza già collegata `link/default`
-// (id link-default): la risolviamo dinamicamente, mai hardcoded. Vedi
-// DIVERGENZE punto 1 per la discrepanza di markup che ne risulta.
-const headingLink = instance.findConnectedInstance('link-default')
+// Il link dentro l'heading è l'istanza già collegata: la risolviamo
+// dinamicamente, mai hardcoded. Vedi DIVERGENZE punto 1 per la discrepanza di
+// markup che ne risulta.
+// Aggiornato il 02/09: era `link-default` e il nodo era un FRAME STACCATO, quindi
+// non risolveva. Ora è un'istanza di `building-block-title-link` (id `title-link`):
+// un `<a>` dentro `h3.cards-text-heading` è 20/30, non il 16/24 di `.btn-link`.
+const headingLink = instance.findConnectedInstance('title-link')
 let headingLinkCode
 if (headingLink && headingLink.type === 'INSTANCE') {
   headingLinkCode = headingLink.executeTemplate().example
@@ -73,12 +76,12 @@ const footer =
 const classes = ['panel', 'panel-cards', 'panel-cards-reactive', mode].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) Il CTA-on-heading usa l'istanza `link/default`, che nel kit produce un
+// 1) Il CTA-on-heading usa l'istanza `building-block/link/base/base`, che nel kit produce un
 //    link "pillola" (`btn btn-xs btn-default btn-link`, vedi
 //    link-default.figma.ts). Nella card reactive il CTA in heading è invece
 //    un `<a>` NUDO senza classi bottone, solo `<span class="icon">`
 //    (cards-reactive-02.html riga 12): due componenti Figma diversi puntano
-//    oggi allo stesso `link/default`, che qui produce quindi markup non
+//    oggi allo stesso `building-block/link/base/base`, che qui produce quindi markup non
 //    fedele al kit. Servirebbe una variante di link dedicata (senza le classi
 //    btn) o un componente Figma diverso per questo slot.
 // 2) L'allineamento del button-group nel footer non ha una property propria e

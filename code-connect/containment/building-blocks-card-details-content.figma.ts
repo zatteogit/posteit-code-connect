@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=647-17891
 // source=kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
-// component=building-blocks/details-content
+// component=building-block-card-detailed-content
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -41,7 +41,7 @@ if (tag && tag.type === 'INSTANCE') {
   tagCode = tag.executeTemplate().example
 }
 
-// La lista puntata (list/container > .atom/list/item-container) non ha
+// La lista puntata (list/container > .list/item-container) non ha
 // ancora un Code Connect proprio: è fuori dallo scope di questo task. Viene
 // comunque risolta dinamicamente (mai hardcoded) via findInstance; finché
 // non verrà mappata, il runtime userà il suo fallback di default al posto
@@ -53,7 +53,7 @@ if (list && list.type === 'INSTANCE') {
   listCode = list.executeTemplate().example
 }
 
-// Il blocco prezzo/vantaggio è la nostra `.building-blocks/advantage`,
+// Il blocco prezzo/vantaggio è la nostra `building-block/advantage`,
 // mappata in questa stessa sessione come `building-blocks-advantage`.
 const advantage = instance.findConnectedInstance('building-blocks-advantage')
 let advantageCode

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2276-11097
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=.atom/slider-item
+// component=.slider-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -45,7 +45,7 @@ const example = labelCode || figma.code`<option value="0"></option>`
 // 1) LA TACCA NON ESISTE COME ELEMENTO AUTONOMO. Nel kit tutte le tacche sono
 //    `<option>` dentro un'unica `<datalist>`, che il browser disegna sul binario:
 //    non c'è un elemento per tacca da posizionare. La scomposizione di Figma —
-//    slider fatto di n `.atom/slider-item` più n `.atom/slider-item/track` — non
+//    slider fatto di n `.slider-item` più n `.slider-item-track` — non
 //    corrisponde al DOM. Il modello giusto sarebbe un solo componente `slider`
 //    con property per `min`, `max`, `step` e l'elenco dei marcatori.
 // 2) `valued=false` NON HA UN VALORE DA EMETTERE. Se la tacca non porta
@@ -53,7 +53,7 @@ const example = labelCode || figma.code`<option value="0"></option>`
 //    emetto `value="0"`, che è un segnaposto e va corretto. Il valore numerico
 //    dovrebbe essere una property della tacca, indipendente dal fatto che sia
 //    etichettata o meno.
-// 3) `state` è duplicata su tre livelli (qui, su `.atom/slider-item/track` e su
+// 3) `state` è duplicata su tre livelli (qui, su `.slider-item-track` e su
 //    `slider`) e in codice esiste solo sul terzo. Va dichiarata una volta sola.
 export default {
   example,

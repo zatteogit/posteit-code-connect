@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2-16846
 // source=kit_posteit_current/includes-da/object/cards-picture-01.html
-// component=picture/default
+// component=card-picture
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -27,7 +27,7 @@ const panelClasses = ['panel', 'panel-cards', 'panel-cards-picture', modeClass]
   .filter(Boolean)
   .join(' ')
 
-// L'immagine è l'istanza `.building-blocks/media/picture/image`, già mappata:
+// L'immagine è l'istanza `building-block/media/picture/image`, già mappata:
 // la risolvo per id Code Connect ed eseguo il suo template, che emette
 // `<picture><img ...></picture>`. Il wrapper `.cards-wrap.picture-wrap`
 // (_base-element.scss 1921-1938) appartiene alla card, non al building block.
@@ -50,7 +50,7 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma / da verificare col team.
 // 1) SPAZIATURA DEL FOOTER. Nel kit il contenitore dei bottoni è
 //    `btn-container mt-2 clearfix` (cards-picture-01.html riga 24), mentre
-//    `button-group/default` emette `btn-container clearfix`. `mt-2` è deciso
+//    `button-group` emette `btn-container clearfix`. `mt-2` è deciso
 //    dalla card e un genitore non può iniettare classi nell'output di un figlio:
 //    va aggiunto in integrazione (stessa nota di `card-simple-default`).
 // 2) LA GRIGLIA INTERNA NON HA PROPERTY. Nel kit body e footer avvolgono il
@@ -60,7 +60,7 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
 // 3) `picture-wrap-left` / `panel-wrap-right` NON VANNO QUI. Compaiono in
 //    cards-picture-center-01.html e in tutte le `cards-picture-stretch-*`, ma
 //    servono solo al layout affiancato (_base-element.scss 6136-6168 e
-//    7197-7222): nella card `picture/default` non stretch il kit usa i wrapper
+//    7197-7222): nella card `card-picture` non stretch il kit usa i wrapper
 //    semplici (cards-picture-00/01/02/03/04.html). Da notare che
 //    cards-picture-center-01.html combina `mode-center` CON i wrapper -left/
 //    -right: è un terzo layout ("center affiancato") che in Figma non esiste

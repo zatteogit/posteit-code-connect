@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8841-166211
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=text-field/text-field
+// component=text-field
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -46,7 +46,7 @@ const content = instance.getEnum('content', {
   value: 'value',
 })
 
-// L'icona di stato è un figlio già mappato (`.atom/input/state`): la riuso invece
+// L'icona di stato è un figlio già mappato (`.input-state`): la riuso invece
 // di riscrivere lo <span class="icon"><img>. `findConnectedInstance` torna un
 // ErrorHandle truthy in caso di fallimento, non `null`: per questo il controllo è
 // su `type === 'INSTANCE'`.
@@ -56,7 +56,7 @@ if (feedbackClass && stateAtom && stateAtom.type === 'INSTANCE') {
   stateIconCode = stateAtom.executeTemplate().example
 }
 
-// Il prefisso è un figlio già mappato (`.atom/text-input/input-field/prefix`).
+// Il prefisso è un figlio già mappato (`.text-input-input-field-prefix`).
 const prefixAtom = instance.findConnectedInstance('atom-text-input-input-field-prefix')
 let prefixCode
 if (hasPrefix && prefixAtom && prefixAtom.type === 'INSTANCE') {
@@ -150,7 +150,7 @@ const control = needsGroup
 //    nome accessibile.
 // 4) LO STATO DISABILITATO NON SCENDE NEGLI ATOMI. `input-group-addon-disabled`
 //    (righe 136, 250, 273) la aggiungo io sugli addon che emetto direttamente,
-//    ma NON posso iniettarla nell'output di `.atom/text-input/input-field/prefix`,
+//    ma NON posso iniettarla nell'output di `.text-input-input-field-prefix`,
 //    che non ha una property `state`. Un campo con prefisso e `state=disabled`
 //    esce quindi con il prefisso ancora acceso. Va aggiunta la property all'atomo.
 // 5) `form-group-abs` è la classe dell'etichetta flottante ed è su TUTTI i campi

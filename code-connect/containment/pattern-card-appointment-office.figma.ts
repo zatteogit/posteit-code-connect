@@ -1,13 +1,13 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8775-196883
 // source=kit_posteit_current/includes-da/object/cards-default-appuntamento-up.html
-// component=appointment/office
+// component=card-appointment-office
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // Le tre INSTANCE_SWAP (`Icon 1/2/3 Type`) scelgono le icone delle tre azioni
 // rapide. Non le leggo direttamente: le icone arrivano già risolte dentro le tre
-// istanze di `link/icon` che le contengono — vedi sotto. Ne leggo solo i nomi
+// istanze di `building-block/link/base/icon` che le contengono — vedi sotto. Ne leggo solo i nomi
 // per esporli in metadata.props, così la scelta fatta in Figma resta visibile.
 function swapName(propName: string): string {
   const handle = instance.getInstanceSwap(propName)
@@ -17,7 +17,7 @@ const icon1Name = swapName('Icon 1 Type')
 const icon2Name = swapName('Icon 2 Type')
 const icon3Name = swapName('Icon 3 Type')
 
-// Il tag della distanza è l'istanza di `.atom/tag`, già mappata: la riuso invece
+// Il tag della distanza è l'istanza di `.tag`, già mappata: la riuso invece
 // di riscrivere `<span class="tag tag-info fs-extrasmall distance">`.
 const tag = instance.findConnectedInstance('atom-tag')
 let tagCode
@@ -25,7 +25,7 @@ if (tag && tag.type === 'INSTANCE') {
   tagCode = tag.executeTemplate().example
 }
 
-// Le tre azioni rapide sono tre istanze di `link/icon`, già mappato: le risolvo
+// Le tre azioni rapide sono tre istanze di `building-block/link/base/icon`, già mappato: le risolvo
 // per id Code Connect — hanno nomi di layer diversi ("Action / Visit",
 // "Action / Schedule", "Action / Map") ma cercarle per nome legherebbe il
 // template a quei nomi — e le tengo in variabili separate.
@@ -65,24 +65,24 @@ const footer = buttonGroupCode
 //    selezionato"), nome dell'ufficio e indirizzo sono cablati nel disegno: le
 //    uniche property sono le tre icone. Servono tre property TEXT (`kind`,
 //    `heading`, `address`). Finché non ci sono, emetto testo segnaposto.
-// 2) `link/icon` emette `<a href="#"><span class="icon">…</span></a>`, mentre
+// 2) `building-block/link/base/icon` emette `<a href="#"><span class="icon">…</span></a>`, mentre
 //    nel kit le tre azioni usano `<span class="icon icon-black">` (righe 33, 41,
 //    49): `icon-black` forza il nero sull'icona, che altrimenti eredita il
-//    colore del link. Il componente `link/icon` non ha una property per il tono,
+//    colore del link. Il componente `building-block/link/base/icon` non ha una property per il tono,
 //    quindi le icone escono nel colore sbagliato. Riuso comunque il figlio
 //    mappato — mai markup hardcoded — e segnalo lo scarto: serve una variante
-//    `tone` su `link/icon`.
+//    `tone` su `building-block/link/base/icon`.
 // 3) L'`aria-labelledby` della CTA "Prenota" punta all'id dell'<h3>
 //    (`cards-text-heading-up-01b`, righe 17 e 60): senza quel legame la CTA è
 //    indistinguibile fra più uffici in elenco. L'attributo vive dentro
-//    `button-group/default` e l'id qui: nessuno dei due lo modella, va aggiunto
+//    `button-group` e l'id qui: nessuno dei due lo modella, va aggiunto
 //    in integrazione.
 // 4) Le tre azioni rapide sono tre SLOT FISSI in Figma (`Icon 1/2/3 Type`), non
 //    una lista: non se ne possono avere due o quattro, e non c'è property per il
 //    `title` di ciascun link (nel kit sono tutti "Lorem Ipusm", refuso incluso).
 //    Servirebbe uno slot ripetibile.
 // 5) `.distance` sul tag non ha regole nel DLS: è un hook di markup. Arriva
-//    dall'atomo `.atom/tag` solo se quello lo emette; qui non lo aggiungo.
+//    dall'atomo `.tag` solo se quello lo emette; qui non lo aggiungo.
 export default {
   example: figma.code`
     <div class="panel panel-cards panel-cards-default panel-cards-default-up">

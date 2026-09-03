@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10711-50
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=.atom/accordion/indicator
+// component=.accordion-indicator
 import figma from 'figma'
 
 const instance = figma.selectedInstance

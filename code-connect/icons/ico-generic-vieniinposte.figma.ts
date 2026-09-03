@@ -14,7 +14,7 @@ import figma from 'figma'
 // 2) essendo un fondo, non ha testo alternativo — l'accessibilita' la porta
 //    l'elemento che lo ospita, non l'immagine.
 //
-// E' la stessa divergenza gia' dichiarata su `.atom/carousel-servizio`: e' un
+// E' la stessa divergenza gia' dichiarata su `.carousel-servizio`: e' un
 // valore che il DLS dovrebbe assorbire in una classe, e finche' non lo fa questi
 // template devono emettere lo stile inline.
 export default {

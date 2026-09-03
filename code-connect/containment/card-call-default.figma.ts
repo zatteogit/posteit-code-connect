@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=633-9270
 // source=kit_posteit_current/includes-da/object/cards-default-call-01.html
-// component=call/default
+// component=card-default-call
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -89,7 +89,7 @@ const secondContact = hasSecondContact
 //    property: sottotitolo, testo esplicativo, numero di telefono e `href="tel:"`
 //    sono tutti segnaposto. Servono, per ciascuna riga, tre property TEXT
 //    (`subtitle`, `p`, `phone`) — oppure il contatto va estratto in un
-//    `.building-blocks/card/call/contact` con uno slot ripetibile, che è la
+//    `building-block/card/call/contact` con uno slot ripetibile, che è la
 //    forma giusta visto che il kit ne mostra da uno a due.
 // 2) L'illustrazione non ha property per `src`/`srcset`/`alt`: l'INSTANCE_SWAP
 //    sceglie l'asset in Figma ma il nome del componente non è un percorso.

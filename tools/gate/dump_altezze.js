@@ -104,7 +104,7 @@ for (const f of miei) {
 // (`primaryAxisSizingMode: FIXED` + `clipsContent`). La guardia sullo sbordamento
 // deve saperlo, altrimenti riporta `ok: false` per sempre — e il 26/08 il taglio e'
 // stato scambiato per il difetto «frame di pagina FIXED» del 19/08 e disfatto.
-const TAGLIATE = /^menu · /;
+const TAGLIATE = /^menu(-detail)? · /;
 
 const sbordi = [];
 for (const f of miei) {
@@ -128,7 +128,16 @@ for (const f of miei) {
 // mentre stava fuori — e la deroga aveva gia' pagato il suo prezzo, perche' una
 // schermata che sparisce per intero non e' «monca», e' assente, e senza questo
 // totale il dump la perde in silenzio.
-const ATTESI = 200;
+// 204 da quando `menu-detail` (il drilldown al LIVELLO 2) e' entrata nella page,
+// il 02/09. Prima erano 200; e prima ancora 196, mentre `menu` stava fuori. Il
+// numero cambia con la page, e questa riga e' l'unico posto che se ne accorge:
+// il 14/08 il dump ha perso `menu` (4 righe su 200) con `monche` vuoto, cioe'
+// senza che niente lo dicesse.
+// ⚠ I quattro frame nuovi sono nati con lo STESSO NOME dei vecchi, e il nome e'
+// la chiave del ciclo: `unisci_altezze.py` si rifiutava sui duplicati e
+// `classifica.py` avrebbe visto due righe `menu` indistinguibili. Rinominati con
+// lo slug proprio (decisione dell'utente, 02/09).
+const ATTESI = 204;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
 // ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una

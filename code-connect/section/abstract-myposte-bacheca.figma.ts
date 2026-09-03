@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3988-100021
 // source=kit_posteit_current/pages/posteit-area/private/myposte/bacheca.shtml
-// component=abstract/myposte-bacheca
+// component=abstract-myposte-bacheca
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -29,7 +29,7 @@ const option = instance.getEnum('option', {
   close: 'close',
 })
 
-// La ricerca è un figlio già mappato (`text-field/search`, page Input): la
+// La ricerca è un figlio già mappato (`text-field-search`, page Input): la
 // risolvo per id Code Connect. `findConnectedInstance` torna un ErrorHandle
 // truthy in caso di fallimento, non `null`: per questo il controllo è su
 // `type === 'INSTANCE'`.
@@ -39,7 +39,7 @@ if (searchField && searchField.type === 'INSTANCE') {
   searchFieldCode = searchField.executeTemplate().example
 }
 
-// I filtri sono istanze di `.atom/button-group/chip/single`, già mappato.
+// I filtri sono istanze di `.button-group-chip-single`, già mappato.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
 const chips = instance.findConnectedInstances(
@@ -78,7 +78,7 @@ const filterBlock =
 //    quindi è riusabile.
 // 2) NEL KIT I FILTRI NON SONO CHIP. Sono `<a class="link-lever">` dentro una
 //    `ul.list-inline-basic`, cioè link a pastiglia — non gli `switch`/`lever`
-//    con input nascosto dei chip. La famiglia corretta `link/lever` (11696:282)
+//    con input nascosto dei chip. La famiglia corretta `building-block/link/base/lever` (11696:282)
 //    ora esiste: resta da sostituire le istanze chip presenti in questa
 //    composizione, senza modellare i due costrutti come equivalenti.
 // 3) `option` HA UN SOLO VALORE (`close`), e per di più il nome non dice cosa
@@ -90,7 +90,7 @@ const filterBlock =
 //    `breadcrumb/2`, `text-field/search/filled/option`, `list/box-multi`,
 //    `single-button/on-light`, `back-sm-xs`,
 //    `accordion-search-sm-xs-a/xs/close`. Alcune hanno un equivalente interno
-//    già mappato (`breadcrumbs`, `text-field/search`, `button/default/on-light`)
+//    già mappato (`breadcrumbs`, `text-field-search`, `button/default/on-light`)
 //    e vanno sostituite; le altre due — la lista multipla e l'accordion di
 //    ricerca — non hanno controparte nemmeno nel kit.
 export default {

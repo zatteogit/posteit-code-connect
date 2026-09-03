@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11465-333
 // source=kit_posteit_current/includes-da/header/navbar-content-carrello.html
-// component=header/cart-bar
+// component=header-cart-bar
 import figma from 'figma'
 
 const instance = figma.selectedInstance

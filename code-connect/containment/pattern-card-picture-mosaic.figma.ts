@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=417-4370
 // source=kit_posteit_current/includes-da/object/cards-picture-mosaic-01.html
-// component=picture/mosaic
+// component=card-picture-mosaic
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -22,7 +22,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// L'immagine è un figlio già mappato (`.building-blocks/media/picture/image`):
+// L'immagine è un figlio già mappato (`building-block/media/picture/image`):
 // mai markup hardcoded. Il wrapper `.cards-wrap.mosaic-picture-wrap.picture-wrap`
 // appartiene alla card, non all'atomo: se l'immagine manca, sparisce il blocco.
 const media = instance.findConnectedInstance('building-blocks-media-picture-image')
@@ -56,9 +56,9 @@ const footer = buttonGroupCode
 // 2) L'`aria-label` della CTA nel kit ripete il titolo della card ("Consulta
 //    l'offerta di Poste Delivery Standard", riga 34) per renderla distinguibile
 //    in una griglia di card identiche. Quel testo attraversa DUE componenti — il
-//    titolo sta qui, l'attributo dentro `button-group/default` — e nessuno dei
+//    titolo sta qui, l'attributo dentro `button-group` — e nessuno dei
 //    due lo modella: va aggiunto in integrazione.
-// 3) `.building-blocks/media/picture/image` emette un `<picture>` con un solo
+// 3) `building-block/media/picture/image` emette un `<picture>` con un solo
 //    `<img>`, mentre il mosaico nel kit usa DUE `<source media>` con ritagli
 //    diversi sopra e sotto i 992px (righe 4-9): è proprio il crop a fare il
 //    "mosaico". La property `formato` dell'atomo (estesa/verticale/orizzontale)

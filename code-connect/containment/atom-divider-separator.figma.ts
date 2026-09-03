@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10700-13707
 // source=kit_posteit_current/assets-da/core/css/dls/_forms.scss
-// component=atom/divider/separator
+// component=divider-separator
 import figma from 'figma'
 
 // Componente senza property.

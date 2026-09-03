@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10663-83375
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-table.html
-// component=building-blocks/table/row-bordered
+// component=building-block-table-row-bordered
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -14,7 +14,7 @@ const columns = instance.getEnum('columns', {
   '6': 6,
 })
 
-// Rispetto a `.building-blocks/table/row` qui manca il valore `striped`:
+// Rispetto a `building-block-table-row` qui manca il valore `striped`:
 // le opzioni sono solo queste quattro (`type`) e sono tutte mappate.
 // Le celle seguono le stesse regole semantiche del kit:
 //   header      -> <th scope="col">
@@ -59,7 +59,7 @@ const cellsMarkup = cells
 // border 1px su TUTTE le celle di thead/tbody/tfoot:
 //     <table class="table table-hover table-bordered"> ... </table>
 // Di conseguenza l'output di questo template è byte-per-byte identico a quello
-// di `.building-blocks/table/row`: non esiste alcuna classe da aggiungere al
+// di `building-block-table-row`: non esiste alcuna classe da aggiungere al
 // <tr> o alle celle. In Figma i due componenti andrebbero unificati in uno solo,
 // spostando `bordered` su una property del componente Table.
 //

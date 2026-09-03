@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8762-177038
 // source=kit_posteit_current/includes-da/object/cards-default-00.html
-// component=simple/default
+// component=card-default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -62,10 +62,10 @@ const linkCorrelati =
 // DIVERGENZE FIGMA/CODICE — da verificare col team.
 // 1) SPAZIATURA DEL FOOTER. Nel kit il contenitore dei bottoni è
 //    `<div class="btn-container clearfix mt-2">` (cards-default-00.html riga
-//    16), mentre `button-group/default` emette `btn-container clearfix` senza
+//    16), mentre `button-group` emette `btn-container clearfix` senza
 //    `mt-2`. `mt-2` è un'utility di spaziatura decisa dalla card, non dal
 //    gruppo, ma un template genitore non può iniettare classi nell'output di un
-//    figlio. Finché la property non esiste su `button-group/default`, il margine
+//    figlio. Finché la property non esiste su `button-group`, il margine
 //    va aggiunto in integrazione. Servirebbe una property `margin` sul gruppo.
 // 2) CENTRATURA RESPONSIVE NON MODELLATA. Il kit ha `mode-xs-center`
 //    (_base-element.scss 5991-5993, dentro `@media (max-width: 767px)`) e

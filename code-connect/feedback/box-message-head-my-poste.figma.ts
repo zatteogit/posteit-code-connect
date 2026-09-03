@@ -1,13 +1,13 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3447-67134
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=box-message/head-my-poste
+// component=box-message-head-my-poste
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // Il box del consulente nell'intestazione dell'area MyPoste: è un `.box-frame`
 // giallo con l'icona del volto, occhiello, nome e CTA di contatto
-// (myposte/index.shtml righe 58-86). Struttura identica a `box-message/frame`,
+// (myposte/index.shtml righe 58-86). Struttura identica a `box-message-frame`,
 // da cui differisce solo per il colore fisso e per la disposizione sempre
 // orizzontale — vedi DIVERGENZE punto 1.
 const hasCta = instance.getBoolean('has-CTA')
@@ -45,9 +45,9 @@ const ctaBlock = hasCta
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NON È UN COMPONENTE DIVERSO DA `box-message/frame`. Stesso `.box-frame`,
+// 1) NON È UN COMPONENTE DIVERSO DA `box-message-frame`. Stesso `.box-frame`,
 //    stessa tripletta picture-wrap / box-wrap / CTA: cambiano solo il colore
-//    (`box-yellow` invece di `box-cyan`) e l'icona. Se `box-message/frame`
+//    (`box-yellow` invece di `box-cyan`) e l'icona. Se `box-message-frame`
 //    avesse le property `tone` e `icon` che oggi gli mancano, questo componente
 //    sarebbe una sua istanza. Da valutare l'accorpamento.
 // 2) NESSUN TESTO HA UNA PROPERTY: né l'occhiello ("Il tuo consulente
@@ -56,7 +56,7 @@ const ctaBlock = hasCta
 //    quindi è la property più necessaria di tutte.
 // 3) `has price info` NON HA CONTROPARTE. Nel box del consulente il kit non ha
 //    nessun blocco prezzo, e non esiste nemmeno una variante che lo preveda: la
-//    property sembra copiata da `box-message/frame`. Espongo il valore in
+//    property sembra copiata da `box-message-frame`. Espongo il valore in
 //    metadata.props ma non emetto nulla. Va rimossa, oppure va definito che cosa
 //    dovrebbe mostrare.
 // 4) `button/href` è dichiarato fra le dipendenze ma è di una LIBRERIA ESTERNA,

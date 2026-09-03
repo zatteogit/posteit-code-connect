@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8775-191216
 // source=kit_posteit_current/includes-da/object/cards-bg-00.html
-// component=bg/default
+// component=card-bg-default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -15,7 +15,7 @@ const heading = instance.getString('heading')
 // la property "orfana" lato Figma.
 const hasP = instance.getBoolean('has-p')
 
-// `has-cta` controlla la visibilità dell'istanza `button-group/default`.
+// `has-cta` controlla la visibilità dell'istanza `button-group`.
 const hasCta = instance.getBoolean('has-cta')
 
 // ATTENZIONE — varianti breakpoint.
@@ -68,13 +68,13 @@ const backgroundUrl =
     ? '/assets-da/core/img/ico/ico-flush-ufficio-postale@2x.png'
     : '/assets-da/core/img/ico/ico-cloud-ufficio-postale@2x.png'
 
-// Il corpo della card contiene due istanze `link/default` (le due voci della
+// Il corpo della card contiene due istanze `building-block/link/base/base` (le due voci della
 // `ul.list-arrow`). Le risolvo per id Code Connect invece che per nome layer
 // — condividono lo stesso nome, quindi `findConnectedInstance` restituirebbe
 // sempre la prima — e le tengo in due variabili separate: le sezioni
 // restituite da `executeTemplate()` sono `ResultSection[]` e non vanno mai
 // concatenate con `+` o `.join()`.
-// DIVERGENZA: in Figma queste voci sono istanze di `link/default`, il cui
+// DIVERGENZA: in Figma queste voci sono istanze di `building-block/link/base/base`, il cui
 // Code Connect emette `<a class="btn btn-xs btn-default btn-link ...">`;
 // nel kit le voci di `list-arrow` sono invece semplici
 // `<a class="text-decoration-none">` (cards-bg-00.html righe 10-11).

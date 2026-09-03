@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14807
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button-group/default
+// component=button-group
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -14,7 +14,7 @@ const instance = figma.selectedInstance
 // ⚠ I BOTTONI SONO UNO SLOT dal 19/08, non due istanze figlie fisse. Il
 // censimento che ha deciso il cambio: su un quarto delle bande, 171 istanze
 // producevano **20 firme di contenuto distinte** — uno o due bottoni, tre
-// famiglie diverse (`button/default`, `button/text/default`, `button/icon`),
+// famiglie diverse (`building-block-button-solid`, `building-block-button-default`, `building-block-button-icon`),
 // etichette per pagina. Quante ce ne sono, di che famiglia e con che etichetta
 // lo decide la PAGINA. `getSlot` torna un `ResultSection[]`: va solo
 // interpolato, mai concatenato con `+` o `.join()`.

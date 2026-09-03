@@ -28,7 +28,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
 })
 
-// Le voci sono istanze figlie ripetute di `.atom/carousel-servizio/sm-xs`, già
+// Le voci sono istanze figlie ripetute di `.carousel-servizio/sm-xs`, già
 // mappato: le risolvo per id Code Connect — condividono il nome del layer,
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo

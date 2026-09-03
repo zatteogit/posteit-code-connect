@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=6283-102526
 // source=kit_posteit_current/includes-da/navigation/right-side-offcanvas.html
-// component=wizard/default
+// component=card-wizard
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -72,10 +72,10 @@ if (hasCtas && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    restare a sinistra dell'illustrazione. Rispetto la struttura del kit, ma è
 //    un'eccezione da confermare col team: tutte le altre card usano il footer.
 // 3) Nel kit la CTA è `<a class="btn btn-xs btn-default btn-link">` con icona
-//    freccia (riga 16), cioè un LINK testuale, mentre `button-group/default` è
+//    freccia (riga 16), cioè un LINK testuale, mentre `button-group` è
 //    modellato sui bottoni pieni. Riuso comunque il figlio mappato — mai markup
 //    hardcoded — e segnalo lo scarto: o Figma usa il componente sbagliato, o a
-//    `button-group/default` manca la variante link.
+//    `button-group` manca la variante link.
 // 4) Il markup del kit ha un `</span>` di troppo alla riga 24 (chiude due volte
 //    lo `<span class="icon">`): non lo riproduco. Da correggere nel kit.
 export default {

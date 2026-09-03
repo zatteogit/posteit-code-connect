@@ -1,9 +1,9 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=631-4648
 // source=kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
-// component=building-blocks/advantage-detail-spec/contenitore
+// component=.advantage-detail-spec-contenitore
 import figma from 'figma'
 
-// Il componente `.building-blocks/advantage-detail-spec/contenitore` modella
+// Il componente `building-block/advantage-detail-spec/contenitore` modella
 // il contenitore `div.advantage-detail-spec` (`col-xs-6 col-sm-4`, con
 // `pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left`) che ospita o la forma
 // prezzo — `p.price-info` + `p.price-detail` con `.price-value`/`.price-supvalue`/`.price-currency` —
@@ -45,7 +45,7 @@ const hasRegularPrice = instance.getBoolean('has regular price')
 // "has border" non ha una classe nel building block stesso: nel kit il
 // bordo (`border-sm-left` / `border-md-left`) sta sul contenitore
 // `.advantage-detail-spec` che è ESTERNO a questo componente (vive nel
-// genitore `.building-blocks/card/details-content`). Qui viene solo esposta
+// genitore `building-block/card/details-content`). Qui viene solo esposta
 // via metadata.props perché il genitore la applichi al proprio wrapper.
 const hasBorder = instance.getBoolean('has border')
 
@@ -94,7 +94,7 @@ const wordBlock = figma.code`<p class="fs-small fw-regular mb-0">${label}</p><p 
 
 // type=level: blocco level-range (cards-detailed-levelrange-01.html righe
 // 26-42). L'elenco dei valori non è hardcoded: risolvo l'istanza figlia
-// "list/level/4/3" (un raggruppamento fisso di .atom/level-range/value, non
+// "list/level/4/3" (un raggruppamento fisso di .level-range/value, non
 // esposto come property) ed eseguo il suo template dinamicamente. Questo
 // sotto-componente non ha ancora un Code Connect proprio (fuori scope in
 // questo task): finché non viene mappato, il runtime userà il suo fallback

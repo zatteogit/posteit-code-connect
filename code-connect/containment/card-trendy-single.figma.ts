@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=454-4286
 // source=kit_posteit_current/includes-da/object/cards-trendy-01.html
-// component=trendy/single
+// component=card-trendy-single
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -28,7 +28,7 @@ const breakpoint = instance.getEnum('breakpoint', {
 })
 
 // "background-color" è l'equivalente per questa card della property "theme"
-// del building-block figlio (.building-blocks/media/trendy/background, id
+// del building-block figlio (building-block/media/trendy/background, id
 // building-blocks-media-trendy-background): entrambe pilotano la stessa
 // classe `mode-dark` sullo stesso elemento (_base-element.scss 2084-2086).
 // Per non riderivare due volte la stessa mappa, leggiamo la classe già

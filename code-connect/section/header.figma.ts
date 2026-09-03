@@ -101,7 +101,7 @@ const icona = (id: string, titolo: string, classi = 'icon') =>
 const SR_LG = 'sr-xs-only sr-sm-only sr-md-only'
 
 // Le voci della barra federata sono istanze figlie ripetute di
-// `.atom/top-menu-item`, già mappato: le risolvo per id Code Connect —
+// `.top-menu-item`, già mappato: le risolvo per id Code Connect —
 // condividono il nome del layer, quindi `findConnectedInstance` restituirebbe
 // sempre la prima. `executeTemplate()` torna `ResultSection[]`: le sezioni vanno
 // solo interpolate, mai concatenate con `+` o `.join()`.
@@ -272,8 +272,8 @@ const stickyCtaBar = hasStickyCta
 // 1) ~~`state` governa troppe cose insieme~~ CHIUSA il 05/08 col rifacimento ad
 //    assi ortogonali.
 // 2) IL NUMERO DI VOCI DELLA FEDBAR È FISSO NEL DISEGNO. Non essendoci uno slot,
-//    risolvo fino a cinque `.atom/top-menu-item`, quante ne ha il kit. Serve una
-//    property SLOT — stessa mancanza già segnalata su `tab/tab`, `pagination` e
+//    risolvo fino a cinque `.top-menu-item`, quante ne ha il kit. Serve una
+//    property SLOT — stessa mancanza già segnalata su `tab`, `pagination` e
 //    `breadcrumbs`. ⚠ La quinta voce del kit è il marchio TG Poste, ed è mezza
 //    commentata nel sorgente: se l'istanza non c'è, non emetto niente.
 // 3) DUE DIPENDENZE VENGONO DA LIBRERIE ESTERNE e non sono risolvibili da qui:
@@ -283,14 +283,14 @@ const stickyCtaBar = hasStickyCta
 //    booleano `show-search` che il template non leggeva.
 // 5) ~~IL SECONDO `.fedbar-wrap` NON VIENE EMESSO~~ CHIUSA il 27/08: i tre wrap
 //    del kit ci sono tutti e tre. Le azioni non passano più per un atomo
-//    connesso — `.atom/top-menu-action` è stato ritirato il 01/08 — quindi il
+//    connesso — `.top-menu-action` è stato ritirato il 01/08 — quindi il
 //    loro markup è costante, e le classi `sr-*-only` sono quelle misurate.
 // 6) ~~L'AMBITO `my` HA UN'ALTRA VOCE A SINISTRA~~ CHIUSA il 27/08: i tre ambiti
 //    emettono ora tre navbar diverse, come i tre include del kit.
 // 7) I PANNELLI LATERALI NON SONO NEL COMPONENTE. Ogni bottone apre un
 //    `.side-offcanvas` (`aria-controls` lo nomina: `assistenza-side`,
 //    `bacheca-side`, `menu-profilo`, `siti-navigazione`, `drilldown-menu`), e
-//    quei pannelli sono componenti a sé (`offcanvas/default`, `drilldown-menu`).
+//    quei pannelli sono componenti a sé (`offcanvas`, `drilldown-menu`).
 //    Chi istanzia la testata deve montarli accanto, o i bottoni non aprono nulla.
 // 8) IL BERSAGLIO DI OGNI AZIONE NON HA PROPERTY: `aria-controls` e
 //    `data-menu-pnl` sono l'unica cosa che distingue un'azione dall'altra, e in

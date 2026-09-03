@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8847-27602
 // source=kit_posteit_current/includes-da/object/cards-default-news.html
-// component=news/default
+// component=card-default-news
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -35,7 +35,7 @@ const footer = buttonGroupCode
 // 2) L'`aria-labelledby` della CTA punta all'id dell'<h3> della card
 //    (`cards-text-heading-news-01`, riga 9 e 23): è ciò che rende leggibile
 //    "Leggi la notizia" fuori contesto. Quel legame attraversa DUE componenti —
-//    l'id sta qui, l'attributo dentro `button-group/default` — e nessuno dei due
+//    l'id sta qui, l'attributo dentro `button-group` — e nessuno dei due
 //    lo modella. Emetto l'id ma non posso iniettare l'`aria-labelledby`
 //    nell'output del figlio: va aggiunto in integrazione, altrimenti la CTA
 //    resta generica per gli screen reader.

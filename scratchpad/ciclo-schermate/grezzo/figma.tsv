@@ -12,6 +12,7 @@ appuntamenti-home	xs	414	1933.65
 home · Homepage	xs	414	6702.8408
 banner · Homepage con banner	xs	414	1008
 menu · Menu (drilldown aperto)	xs	414	736
+menu-detail · Menu (drilldown, livello 2)	xs	414	736
 hub-indice	xs	414	2611.2813
 hub-scheda	xs	414	2984.5
 landing	xs	414	11528.9844
@@ -62,6 +63,7 @@ appuntamenti-home	sm	768	1710.1
 home · Homepage	sm	768	5236.5386
 banner · Homepage con banner	sm	768	793
 menu · Menu (drilldown aperto)	sm	768	1194
+menu-detail · Menu (drilldown, livello 2)	sm	768	1194
 hub-indice	sm	768	1907.25
 hub-scheda	sm	768	3314.5
 landing	sm	768	7520
@@ -112,6 +114,7 @@ appuntamenti-home	md	1024	1188.55
 home · Homepage	md	1024	5569.6924
 banner · Homepage con banner	md	1024	866
 menu · Menu (drilldown aperto)	md	1024	1024
+menu-detail · Menu (drilldown, livello 2)	md	1024	1024
 hub-indice	md	1024	1769.25
 hub-scheda	md	1024	3296.9688
 landing	md	1024	6341
@@ -162,6 +165,7 @@ appuntamenti-home	lg	1334	1214.55
 home · Homepage	lg	1334	5138
 banner · Homepage con banner	lg	1334	866
 menu · Menu (drilldown aperto)	lg	1334	1334
+menu-detail · Menu (drilldown, livello 2)	lg	1334	1334
 hub-indice	lg	1334	1811.25
 hub-scheda	lg	1334	3508.5
 landing	lg	1334	6245

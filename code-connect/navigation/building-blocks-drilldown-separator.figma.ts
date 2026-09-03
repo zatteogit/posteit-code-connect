@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11317-460
 // source=kit_posteit_current/includes-da/navigation/drilldown-menu.html
-// component=.building-blocks/drilldown/separator
+// component=building-block-drilldown-separator
 import figma from 'figma'
 
 // Il separatore fra due sezioni del menu a livelli: una linea con una parola in

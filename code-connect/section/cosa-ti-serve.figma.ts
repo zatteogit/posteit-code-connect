@@ -25,7 +25,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il tag accanto al titolo di una voce è un figlio già mappato (`.atom/tag`,
+// Il tag accanto al titolo di una voce è un figlio già mappato (`.tag`,
 // page Display): lo riuso invece di riscrivere lo <span>.
 // `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
 // `null`: per questo il controllo è su `type === 'INSTANCE'`.
@@ -56,7 +56,7 @@ const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 // 4) `single-button/on-light` è dichiarato fra le dipendenze ma è di una LIBRERIA
 //    ESTERNA, senza Code Connect. Nel kit le CTA sono due — `btn-primary` e
 //    `btn-secondary` con icona — dentro `.btn-container.btn-container-right`,
-//    cioè `button-group/default` di questo file. Va sostituito; nel frattempo
+//    cioè `button-group` di questo file. Va sostituito; nel frattempo
 //    emetto il markup del kit.
 // 5) `.media-object` NON HA UNA TAGLIA DICHIARATA in questo uso: le illustrazioni
 //    del kit (`ico-generic-spid-logo`, `ico-generic-documento`,

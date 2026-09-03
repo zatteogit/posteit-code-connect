@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=250-3377
 // source=kit_posteit_current/includes-da/object/cards-default-icon-00a.html
-// component=simple/icon
+// component=card-default-icon
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -42,9 +42,9 @@ const iconSizeClass = instance.getEnum('Icon size', {
 
 // `CTA-on-title` cambia la struttura della card, non una classe:
 //   true  -> il titolo È il link (in Figma il layer TEXT "title" non esiste in
-//            queste varianti: al suo posto c'è l'istanza `link/default`) e la
+//            queste varianti: al suo posto c'è l'istanza `building-block/link/base/base`) e la
 //            card non ha bottoni.
-//   false -> titolo di testo semplice + `button-group/default` dentro il
+//   false -> titolo di testo semplice + `button-group` dentro il
 //            `.panel-body` (cards-default-icon-02.html righe 12-21: nelle card
 //            con icona i bottoni stanno nel body, NON in un `.panel-footer`).
 const ctaOnTitle = instance.getEnum('CTA-on-title', {
@@ -74,15 +74,19 @@ const iconSwap = instance.getInstanceSwap('Icon Type')
 const hasIconSwap = !!iconSwap && iconSwap.type === 'INSTANCE'
 
 // --- CTA sul titolo ----------------------------------------------------------
-// L'istanza `link/default` è già mappata: la risolvo per id Code Connect e ne
+// L'istanza `building-block/link/base/base` è già mappata: la risolvo per id Code Connect e ne
 // riuso label e icona, senza hardcodare nulla. NON eseguo però il suo template:
 // vedi DIVERGENZE 2 (nel kit il CTA sul titolo è `.stretched-link` dentro l'<h3>,
 // non un `.btn.btn-link`).
-// ⚠ L'etichetta NON si legge piu' da qui: il nodo «link/default» delle varianti
-// `CTA-on-title=true` e' un FRAME staccato, quindi `findConnectedInstance` non lo
-// trova e `ctaLabel` restava vuota. Il titolo e' `heading` (v. sopra); l'istanza
-// resta interrogata solo per l'ICONA, se e quando tornera' a essere un'istanza.
-const link = instance.findConnectedInstance('link-default')
+// ⚠ L'etichetta NON si legge da qui: il titolo e' `heading` (v. sopra), che dal
+// 02/09 e' una property cablata del set. L'istanza resta interrogata solo per
+// l'ICONA.
+// Aggiornato il 02/09: il nodo delle varianti `CTA-on-title=true` era un FRAME
+// STACCATO — `findConnectedInstance('link-default')` non lo trovava e l'icona non
+// veniva emessa. Ora e' un'istanza di `building-block-title-link` (id `title-link`),
+// che e' la famiglia giusta: un `<a>` dentro `h3.cards-text-heading` e' 20/30, non
+// il 16/24 di `.btn-link`. Ed e' proprio per la tipografia che era stato scollegato.
+const link = instance.findConnectedInstance('title-link')
 const ctaLabel = heading
 let ctaIconCode
 if (link && link.type === 'INSTANCE') {
@@ -91,7 +95,8 @@ if (link && link.type === 'INSTANCE') {
   // scritta a mano. Il wrapper `<span class="icon">` lo mette il genitore
   // (`.panel-cards .cards-text-heading .icon`, _base-element.scss 1656), come
   // negli altri template di code-connect/action/.
-  if (link.getBoolean('Has Trailing Icon')) {
+  // Nel set title-link la presenza e' `Has Icon` e la posizione un asse VARIANTE.
+  if (link.getBoolean('Has Icon') && link.getEnum('Icon Position', { leading: 'leading', trailing: 'trailing' }) === 'trailing') {
     const ctaIcon = link.getInstanceSwap('Icon Type')
     if (ctaIcon && ctaIcon.type === 'INSTANCE') {
       ctaIconCode = ctaIcon.executeTemplate().example
@@ -128,8 +133,8 @@ if (!ctaOnTitle && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    property TEXT `icon-src` (l'INSTANCE_SWAP, così com'è, non è mappabile).
 //    Il badge ha inoltre una variante `BG Color` (Default/Grigio/Rosso/Verde/
 //    Viola) che non ha nessuna classe nel DLS delle card.
-// 2) IL CTA SUL TITOLO NON È UN `link/default`. In Figma la variante
-//    CTA-on-title=true usa l'istanza `link/default`, il cui Code Connect emette
+// 2) IL CTA SUL TITOLO NON È UN `building-block/link/base/base`. In Figma la variante
+//    CTA-on-title=true usa l'istanza `building-block/link/base/base`, il cui Code Connect emette
 //    `<a class="btn btn-xs btn-default btn-link">`. Nel kit il titolo-CTA delle
 //    card con icona è invece `<a class="stretched-link">` dentro l'`<h3
 //    class="cards-text-heading">` (cards-default-icon-00a.html righe 4-13): due
@@ -138,7 +143,7 @@ if (!ctaOnTitle && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    markup che nel kit non esiste, quindi riuso l'istanza solo per label e
 //    icona e costruisco il guscio secondo il kit. Lato Figma servirebbe un
 //    componente dedicato (p.es. `link/stretched`) invece di riusare
-//    `link/default`.
+//    `building-block/link/base/base`.
 // 3) POSIZIONE DEI BOTTONI. Con CTA-on-title=false il kit mette il
 //    `.btn-container` dentro il `.panel-body`, subito dopo `.cards-content`
 //    (cards-default-icon-02.html righe 12-21): le card con icona non hanno

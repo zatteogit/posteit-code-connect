@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=417-4584
 // source=kit_posteit_current/includes-da/object/cards-picture-stretch-01.html
-// component=picture/stretch
+// component=card-picture-stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -36,7 +36,7 @@ const panelClasses = ['panel', 'panel-cards', 'panel-cards-picture', breakpointC
 // .picture-wrap-left { float: left; width: 150px }`, riga 6145-6151): senza di
 // essi il layout affiancato non si attiva. cards-picture-stretch-01.html righe 2 e 13.
 
-// Immagine: istanza `.building-blocks/media/picture/image` già mappata, risolta
+// Immagine: istanza `building-block/media/picture/image` già mappata, risolta
 // per id Code Connect. `executeTemplate().example` è un ResultSection[]: solo
 // interpolato, mai concatenato con `+` o `.join()`.
 const picture = instance.findConnectedInstance('building-blocks-media-picture-image')
@@ -84,8 +84,8 @@ const paragraphClasses = 'line-clamp line-clamp-2 line-clamp-xs-3'
 //    di pagina, non dalla card: non li emetto.
 // 5) TIPO DI BOTTONE. Nel kit le card stretch usano un solo CTA
 //    (`btn btn-xs btn-default` con freccia, o `btn-link` in stretch-00), mentre
-//    `button-group/default` emette sempre la coppia primario + testuale. La
-//    differenza va gestita a livello di `button-group/default`, non qui.
+//    `button-group` emette sempre la coppia primario + testuale. La
+//    differenza va gestita a livello di `button-group`, non qui.
 // 6) `src` / `alt` / `href` / `title` non hanno property in Figma: restano i
 //    segnaposto dei template figli.
 export default {

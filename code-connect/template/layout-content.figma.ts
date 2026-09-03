@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12580-43
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=.layout/content
+// component=.layout-content
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -27,7 +27,7 @@ const wrap = instance.getSlot('wrap')
 //    ha regole proprie — quindi non è un dettaglio di implementazione. Emetto
 //    `content-main`, che è il corpo della pagina; serve una property TEXT.
 // 2) Le composizioni con pattern non usano più questo guscio generico:
-//    `.layout/content-multiwrap` possiede i due pseudo-elementi e lascia nello
+//    `.layout-content-multiwrap` possiede i due pseudo-elementi e lascia nello
 //    slot soltanto le fasce `.content-wrap`. Questo slot resta volutamente
 //    permissivo per ricerca, hero e carrier storici ancora presenti nel kit.
 export default {

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2935-57382
 // source=kit_posteit_current/pages/posteit-area/form-generic/vol-01.shtml
-// component=abstract/vol
+// component=abstract-vol
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -68,7 +68,7 @@ const detailPanel = listCode
 //    property e una regola di formattazione.
 // 2) Il set espone le varianti per `breakpoint = xs | sm | md` e `accordion = closed | open`.
 // 3) IL BREADCRUMB VIENE DA UNA LIBRERIA ESTERNA (`breadcrumb/2`), benché questo
-//    file abbia `breadcrumbs` e `.atom/breadcrumbs-item` mappati. Va sostituito.
+//    file abbia `breadcrumbs` e `.breadcrumbs-item` mappati. Va sostituito.
 //    Nel kit il breadcrumb è `hidden-sm hidden-xs`, quindi sotto sm sparisce
 //    senza sostituto.
 // 4) `list/container` È ESTERNO. Nel kit il dettaglio dell'offerta è una lista

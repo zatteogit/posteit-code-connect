@@ -175,7 +175,7 @@ const body = figma.code`${fasciaSuperiore}${extraBlock}`
 // 2) SOTTO sm LE COLONNE DIVENTANO UN ACCORDION. Il kit nasconde la riga di
 //    colonne con `hidden-sm hidden-xs` (footer-content-info.html riga 67) e ne
 //    mostra una seconda con un `.panel-group.panel-group-accordion`. La forma
-//    mobile è ora modellata da `footer/accordion`; resta nel kit la duplicazione
+//    mobile è ora modellata da `footer-accordion`; resta nel kit la duplicazione
 //    dei contenuti fra colonne desktop e item mobile.
 // 3) LE COLONNE DI LINK NON HANNO PROPERTY. Né i titoli, né le voci, né il numero
 //    di colonne: emetto una colonna segnaposto. È il contenuto principale del

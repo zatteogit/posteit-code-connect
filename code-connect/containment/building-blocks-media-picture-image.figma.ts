@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8820-26685
 // source=kit_posteit_current/includes-da/object/cards-picture-00.html
-// component=.atom/media/picture/image
+// component=.media-picture-image
 import figma from 'figma'
 
 const instance = figma.selectedInstance

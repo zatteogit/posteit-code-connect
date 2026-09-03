@@ -12,6 +12,7 @@ appuntamenti-home	lg	1334	1214.55
 home · Homepage	lg	1334	5138
 banner · Homepage con banner	lg	1334	866
 menu · Menu (drilldown aperto)	lg	1334	1334
+menu-detail · Menu (drilldown, livello 2)	lg	1334	1334
 hub-indice	lg	1334	1811.25
 hub-scheda	lg	1334	3508.5
 landing	lg	1334	6245

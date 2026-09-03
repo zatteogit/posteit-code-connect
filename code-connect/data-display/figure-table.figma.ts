@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10698-192
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-table.html
-// component=figure/table
+// component=figure-table
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -8,15 +8,15 @@ const instance = figma.selectedInstance
 // I due contenuti sono property SLOT: li risolvo con getSlot e li interpolo
 // dentro figma.code. Sono ResultSection[], quindi vanno SOLO interpolati e mai
 // concatenati con `+` o `.join()`.
-//   Figcaption -> l'istanza di `.atom/table/figcaption`, che emette già il suo
+//   Figcaption -> l'istanza di `.table/figcaption`, che emette già il suo
 //                 <figcaption class="figcaption"> completo: qui non va riavvolto.
-//   Table      -> l'istanza di `Table/Default` (o del `.building-blocks/table/
+//   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
 //                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
 const figcaption = instance.getSlot('Figcaption')
 const table = instance.getSlot('Table')
 
 // Questo è il `<figure class="figure-table">` che mancava a
-// `.building-blocks/table/responsive-viewport` (suo punto 3) e a `Table/Default`
+// `building-block-table-responsive-viewport` (suo punto 3) e a `Table/Default`
 // (suo punto 5).
 //
 // `placement` nel kit è PRIMA DI TUTTO ordine nel DOM, e solo in seconda battuta
@@ -53,12 +53,12 @@ const example =
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `placement=bottom` È INCOMPLETO E LO RESTERÀ finché non si tocca l'atomo.
 //    L'ordine nel DOM lo controllo da qui, ma la classe `caption-bottom` va
-//    sull'elemento <figcaption>, che è emesso da `.atom/table/figcaption` — il
+//    sull'elemento <figcaption>, che è emesso da `.table/figcaption` — il
 //    quale non ha nessuna property per dichiararla e scrive sempre e solo
 //    `class="figcaption"`. Da dentro uno slot non posso riscrivere il markup del
 //    figlio. Risultato: con `placement=bottom` il figcaption finisce nel posto
 //    giusto ma senza sfondo, senza filetto e senza padding. Serve una property
-//    (BOOLEAN `bottom` o VARIANT `placement`) su `.atom/table/figcaption`, tenuta
+//    (BOOLEAN `bottom` o VARIANT `placement`) su `.table/figcaption`, tenuta
 //    allineata a questa — oppure, meglio, spostare qui la resa del figcaption.
 // 2) `figure-table-bordered` non ha property in Figma, ed è la forma PIÙ COMUNE
 //    nel kit (3 occorrenze su 5: righe 236, 355, 590). Serve a rimettere il bordo
@@ -77,7 +77,7 @@ const example =
 // 5) Lo slot `Table` in Figma punta direttamente a `Table/Default`, ma nel kit il
 //    <table> dentro una figure è SEMPRE avvolto da
 //    `<div class="table-wrap table-responsive">` (righe 237, 477, 592) — cioè da
-//    `.building-blocks/table/responsive-viewport`. Se in Figma si inserisce la
+//    `building-block-table-responsive-viewport`. Se in Figma si inserisce la
 //    tabella nuda, il markup emesso perde lo scroll orizzontale. Il viewport
 //    andrebbe reso obbligatorio nello slot (o assorbito qui).
 // 6) Il legame `aria-describedby` fra <table> e <figcaption> (e gli `id`

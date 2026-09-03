@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=13279-1441
 // source=kit_posteit_current/includes-da/header/header-content-fedbar.html
-// component=.atom/top-menu-action
+// component=.top-menu-action
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -61,7 +61,7 @@ const label = figma.code`<span class="obj-label"><span class="${classiEtichetta}
 //    disegno ricalcola e sbaglia.
 // 4) IL TERZO PADDING DEL KIT NON È QUI. `:has(.icon-circle-progress)` porta
 //    `6px 8px` (core.css 8338-8340) ed è il bollino dell'utente loggato, che
-//    ha già il suo atomo `.atom/user`: va avvolto in un contenitore con quel
+//    ha già il suo atomo `.user`: va avvolto in un contenitore con quel
 //    padding, non modellato su questo componente.
 export default {
   example: isLogin

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2076-4704
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=toggle/boxed-group
+// component=toggle-boxed-group
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -66,7 +66,7 @@ const subtitleBlock = hasSubtitle ? figma.code`<div class="ms-5 ps-1">${subtitle
 //    `reccomended`; è stato rinominato `recommended` (due `m`) in Figma.
 //    Stesso refuso già corretto su `Card/detailed/bg` (property, non valore).
 // 2) ~~Manca l'etichetta~~ RISOLTA il 05/08 senza aggiungere una property: il
-//    testo principale vive nel controllo annidato `toggle/single/checkbox-radio`,
+//    testo principale vive nel controllo annidato `toggle-single-checkbox-radio`,
 //    che ha già la sua property TEXT `value`, e lo leggo da lì. Aggiungerne una
 //    seconda sul genitore avrebbe creato l'ennesima property duplicata fra
 //    genitore e figlio (`DIVERGENZE-FIGMA.md` A5), da tenere allineata a mano.
@@ -84,7 +84,7 @@ const subtitleBlock = hasSubtitle ? figma.code`<div class="ms-5 ps-1">${subtitle
 //    la sua `<legend>` (righe 1000-1064), ed è la legend a dare il nome al gruppo
 //    per gli screen reader. Qui emetto il singolo `.box-rack`. Va rinominato in
 //    `toggle/boxed` e creato un vero gruppo, oppure aggiunto uno slot `Items`.
-// 5) Il controllo NON è un'istanza di `toggle/element/checkbox-radio`, benché sia
+// 5) Il controllo NON è un'istanza di `toggle-element-checkbox-radio`, benché sia
 //    lo stesso `<input type="radio">`: in Figma è disegnato a parte. Non posso
 //    quindi riusare quel template e scrivo l'input qui. Va sostituito con
 //    l'istanza dell'atomo.

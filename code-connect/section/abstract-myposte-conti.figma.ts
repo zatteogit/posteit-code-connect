@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=4028-131786
 // source=kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
-// component=abstract/myposte-conti
+// component=abstract-myposte-conti
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -78,7 +78,7 @@ const buttons = hasButton
 //    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
 //    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
 //    casi, ma la combinazione non è validata.
-// 4) Il selettore di conto è coperto da `link/lever` (11696:282), con
+// 4) Il selettore di conto è coperto da `building-block/link/base/lever` (11696:282), con
 //    gli stessi stati e misure di `a.link-lever`. Questo template si ferma
 //    deliberatamente a `#content-abstract` (conti.shtml righe 40-80).
 // 5) Dipendenze esterne: `breadcrumb/2` e `back-sm-xs`.

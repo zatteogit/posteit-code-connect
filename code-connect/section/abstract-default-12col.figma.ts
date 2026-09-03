@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3155-74312
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract/default-12col
+// component=abstract-default-12col
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -31,11 +31,11 @@ const hasSecondButton = instance.getBoolean('has second button')
 // 2) IL NUMERO DEL PATTERN CE L'HA L'ISTANZA ANNIDATA, non questo componente.
 //    Il kit ha due disegni — `pattern-01` su assistenza-recupero-credenziali,
 //    myposte/index e profilo, `pattern-02` su form-02 — e il booleano qui non
-//    sa sceglierli; ma l'asse `pattern` sta su `.atom/content-pattern`, di cui
+//    sa sceglierli; ma l'asse `pattern` sta su `.content-pattern`, di cui
 //    ogni variante da sm in su contiene un'istanza. Il template la legge.
 const hasContentPattern = instance.getBoolean('content-pattern')
 // IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
-// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// ogni variante da sm in su c'è un'istanza di `.content-pattern`
 // (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
 // booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
 // invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e
@@ -104,7 +104,7 @@ const buttons = hasButton
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) TRE DIPENDENZE VENGONO DA LIBRERIE ESTERNE e non sono risolvibili da qui:
 //    `breadcrumb/2` (benché questo file abbia `breadcrumbs` e
-//    `.atom/breadcrumbs-item` mappati), `single-button/on-light` (nel kit è
+//    `.breadcrumbs-item` mappati), `single-button/on-light` (nel kit è
 //    `button/default/on-light`) e `back-sm-xs`. Vanno sostituiti con gli
 //    equivalenti interni.
 // 2) `back-sm-xs` NON HA RISCONTRO IN QUESTA PAGINA. È il link "torna indietro"
@@ -119,7 +119,7 @@ const buttons = hasButton
 // 4) NESSUN TESTO HA UNA PROPERTY: titolo (che è l'`<h1>` della pagina),
 //    sottotitolo, corpo, label dei due bottoni, voci del breadcrumb. Emetto
 //    segnaposto. Sono cinque property TEXT mancanti.
-// 5) `12col` E `6col` DIFFERISCONO SOLO PER LA COLONNA. `abstract/default-6col`
+// 5) `12col` E `6col` DIFFERISCONO SOLO PER LA COLONNA. `abstract-default-6col`
 //    ha esattamente le stesse property e lo stesso markup, a meno di
 //    `col-sm-12` contro `col-sm-6`. Con una VARIANT `width` sarebbero un
 //    componente solo — e la larghezza è comunque una responsabilità della

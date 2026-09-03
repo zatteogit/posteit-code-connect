@@ -12,6 +12,7 @@ appuntamenti-home	md	1024	1188.55
 home · Homepage	md	1024	5569.6924
 banner · Homepage con banner	md	1024	866
 menu · Menu (drilldown aperto)	md	1024	1024
+menu-detail · Menu (drilldown, livello 2)	md	1024	1024
 hub-indice	md	1024	1769.25
 hub-scheda	md	1024	3296.9688
 landing	md	1024	6341

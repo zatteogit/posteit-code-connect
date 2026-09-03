@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14384-5688
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=building-blocks/hero-slide
+// component=building-block-hero-homepage-slide
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -30,7 +30,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il blocco vantaggi è un'istanza figlia di `.building-blocks/abstract-advantage`,
+// Il blocco vantaggi è un'istanza figlia di `building-block-abstract-advantage`,
 // già mappata: la risolvo per id Code Connect invece che per nome layer, così il
 // template non si rompe se il layer viene rinominato. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena.
@@ -60,7 +60,7 @@ const BG = `${PRODOTTO}/bg-gradient-7f00d9-580097.svg`
 //    i due stop), senza property in Figma. Emetto quello del kit.
 // 5) LE BOLLE NON SONO IN QUESTO COMPONENTE. Nel kit la colonna immagine porta
 //    `.animation-area > .animation-objgroup` coi dieci `<span>`
-//    (righe 84-96), che in Figma è `.atom/animation-objgroup`, un componente a
+//    (righe 84-96), che in Figma è `.animation-objgroup`, un componente a
 //    parte: qui dentro non c'è. Le emetto perché sono markup del pannello, ma
 //    la dipendenza non è dichiarata.
 // 6) IL PATTERN HA DUE PEZZI E UNO NON SI VEDE: l'`<img>` di

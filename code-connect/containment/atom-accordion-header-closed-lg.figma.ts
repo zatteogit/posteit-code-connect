@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2448-21952
 // source=kit_posteit_current/pages/posteit-area/form-generic/vol-01.shtml
-// component=atom/accordion-header/closed/lg
+// component=building-block-accordion-header-closed-lg
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -14,7 +14,7 @@ const title = instance.getString('title')
 // LA SPUNTA È IL SEGNO DELLO STEP COMPLETATO, non una decorazione: è
 // `<span class="icon icon-success">` con `sprite.svg#010a-check-m`, e compare
 // solo sugli step già validati. È anche l'unica cosa che distingue questa
-// famiglia da `.building-blocks/accordion/item` — stessa classe, stesse righe
+// famiglia da `building-block-accordion-item` — stessa classe, stesse righe
 // di CSS, stesso markup, ma il building block la spunta non ce l'ha. L'ancora
 // dice QUALE pezzo di kit modelli, non QUANTO: è la ragione per cui questi due
 // atomi non sono doppioni e non sono stati ritirati.

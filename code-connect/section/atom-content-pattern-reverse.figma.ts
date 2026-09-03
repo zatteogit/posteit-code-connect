@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14014-5341
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=.atom/content-pattern/reverse
+// component=.content-pattern-reverse
 import figma from 'figma'
 
 // IL GEMELLO REVERSE DELLA SAGOMA — `#content-abstract.concept-app.mode-reverse
 // .content-pattern::after` (core.css 8695-8703).
 //
-// ⚠ NON È UNA VARIANTE DI `.atom/content-pattern`, ed è la ragione per cui è un
+// ⚠ NON È UNA VARIANTE DI `.content-pattern`, ed è la ragione per cui è un
 // componente a parte. Le due forme condividono la classe e nient'altro:
 //   onda     -> azzurra, alta 120, `bottom: -120px`: SBORDA sotto la fascia e la
 //               card ci si appoggia sopra;
@@ -28,14 +28,14 @@ import figma from 'figma'
 //    (core.css 12901-12920). È la stessa tecnica dell'ellisse di Concept A, e
 //    la stessa trappola: leggere i numeri dell'elemento descrive con precisione
 //    una figura che non c'è. Quella forma è modellata come VECTOR dentro
-//    `abstract/my-poste` variante xs e **non passa da qui** — quindi questo
+//    `abstract-my-poste` variante xs e **non passa da qui** — quindi questo
 //    componente non va istanziato a xs.
 // 2) NON ESISTE UN `pattern-02` REVERSE. Entrambe le pagine reverse del kit —
 //    `myposte/index` e `myposte/profilo` — sono `pattern-01`, e per questo qui
 //    non c'è l'asse `pattern` che il gemello ha. Se ne comparisse un secondo,
 //    l'asse va aggiunto qui e non lì.
 // 3) `myposte/profilo` NON PUÒ USARLO OGGI. È modellata con
-//    `abstract/default-12col`, che non ha nessun nodo reverse: a xs non può
+//    `abstract-default-12col`, che non ha nessun nodo reverse: a xs non può
 //    mostrare la sagoma e a sm+ mostrava quella sbagliata. Non è un valore da
 //    cambiare, è il componente sbagliato per quella pagina.
 // 4) IL FONDO DELLA FASCIA È `#F2F8FF` a tutte le bande, e non è di questo

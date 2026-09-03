@@ -12,6 +12,7 @@ appuntamenti-home	xs	414	1933.65
 home · Homepage	xs	414	6702.8408
 banner · Homepage con banner	xs	414	1008
 menu · Menu (drilldown aperto)	xs	414	736
+menu-detail · Menu (drilldown, livello 2)	xs	414	736
 hub-indice	xs	414	2611.2813
 hub-scheda	xs	414	2984.5
 landing	xs	414	11528.9844
