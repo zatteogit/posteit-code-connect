@@ -13612,3 +13612,78 @@ Stato dopo il giro: **155 radici aperte, 96 con risposta e 59 senza** — 15 rec
 (31/08–02/09) e 44 storiche del 2024-2025, che sono la popolazione già nominata
 qui: *aperto non vuol dire azionabile*, e su quelle il pin in metà dei casi non
 risolve più a nessun nodo.
+
+## I quindici recenti, e il predicato che descriveva sé stesso (03/09)
+
+Chiusi i thread aperti che restavano del 31/08–02/09: **zero commenti del 2026 senza
+risposta** (155 radici aperte, 111 con risposta; le 44 mute sono tutte del 2024-2025,
+la popolazione già nominata qui — *aperto non vuol dire azionabile*, e su metà di
+quelle il pin non risolve più a nessun nodo). Cancello **identico riga per riga** al
+baseline dopo ognuna delle tre correzioni.
+
+> ⚠ **Correzione a me stesso: le bande del ciclo sono 200, non 204.** Le note recenti
+> di questo file scrivono «204 altezze»; il dump misura `frameTotali: 200`, il TSV ha
+> 50 righe per parte e il baseline in repo somma 200 righe. Il numero cambia con la
+> page (196 mentre `menu` stava fuori, 200 dopo, meno `banner`, più `menu-detail`), e
+> l'unico posto che se ne accorge è la guardia sul totale — che infatti dice 200.
+
+**Sette pin su quindici non risolvono, e non è il caricamento delle page.** Riprovati
+con tutte e diciotto le page caricate (`getNodeByIdAsync` risponde `null` su una page
+non caricata, ed è la prima cosa da escludere): le tre ancore sono cancellate davvero.
+Il rilievo però non si butta — dove il testo nomina una **classe** misurabile in
+generale la si censisce, invece di indovinare il bersaglio.
+
+> **Un FRAME con fill `tier/cs/surface` e stroke `#9747ff` dichiara di essere un
+> COMPONENT_SET senza esserlo.** Quattro casi, tutti su Feedback, **id contigui** —
+> cioè un evento unico, non un accumulo — ognuno con dentro **un solo COMPONENT**
+> (`stepper`, `steps`, `progress-bar-divider`, `profile-completion-ring`). Non è
+> arredo casuale: qualcuno ha vestito un frame col token della superficie di un set.
+> Sciolti col predicato dei tre passi (non porta valori sulle istanze — non ne ha;
+> non nomina un elemento del kit — ripete il nome del figlio; non porta property —
+> sta in un vassoio): **campioni fermi al pixel**, vassoi che si stringono di 82.
+> Il difetto si vedeva come un fondo bianco su `.steps`, che nel kit è **trasparente**
+> a tutti e tre i livelli (`ol`, `li`, `span.step-desc`, misurato su `cerca-spedizioni`
+> a 414 e 1334 coi collapse aperti).
+
+> **Un censimento che accusa un terzo della popolazione descrive il proprio predicato
+> — settima volta, e stavolta il colpevole era il MECCANISMO.** «Icona accesa, con una
+> scatola, e `absoluteRenderBounds` nullo» dava **255 casi su 725**: 252 erano nodi
+> **`isMask`** («Icon library mask»), che per contratto non dipingono — il colore lo
+> mette il rettangolo fratello. Escluse le maschere restano **tre**, e sono due cose
+> diverse: una voce del carosello fuori pista (attesa) e **due frecce vere**.
+
+> **La tela di un COMPONENT_SET che ritaglia mozza ciò che una variante disegna fuori
+> dalla propria scatola.** Le frecce di `carousel-servizi` rendevano **80×7** invece
+> di 80×36 nella sola variante `xs` — e il modello era già giusto: lo slot `Services`
+> ritaglia (è la `.slick-list`) e le frecce sono `ABSOLUTE` a `y=-45`, che è il
+> `top: -53px` del kit. A tagliarle era il **set**, con `clipsContent: true` e la
+> variante `xs` posata a 16px dal bordo. Il difetto compare su una variante sola
+> perché è l'unica abbastanza vicina al bordo: le sorelle, più in basso, stavano
+> dentro. *Il ritaglio di prodotto va sullo slot; la tela del set non è un contenitore
+> di prodotto e non deve ritagliare.*
+
+> **Il portatore del gap in un contenitore a slot è lo SLOT, non il COMPONENT.** Su
+> `list family=icon` il componente dichiarava `itemSpacing 17,6` e il layout lo faceva
+> lo slot `Items` con 16: ho scritto il valore giusto sul nodo sbagliato e la misura
+> non si è mossa. Un COMPONENT con un figlio solo ha il gap **inerte** — e un valore
+> impostato e inerte è peggio di uno mancante, perché il pannello lo mostra come se
+> governasse il layout. Ora è a 0 e la ragione sta nel nome dello slot.
+
+**`.list-icon` si riconduce a `list family=icon`, e la variante c'era già** — ma tre
+valori divergevano dal kit e andavano allineati prima di poterlo dire: `meta` era
+14/20 dove il kit dà **16/24 peso 400** (nel `.list-icon` il secondo `<p>` ha lo stesso
+corpo del primo, cambia solo il peso del primo), il gap fra i due paragrafi era 4 dove
+`li p { margin-bottom: 0 }`, e quello fra le voci 16 dove il `margin-bottom: 1.1rem`
+dà **17,6** (e sull'ultima 0, che è esattamente ciò che fa `itemSpacing`). Dopo: voce
+**54** a due righe e **78** a tre, e sul kit la lista di `form-01` fa
+`54 + 17,6 + 54 + 17,6 + 78 = 221,19`, che è il numero del DOM. ⚠ La correzione dello
+stile **non si è propagata** alle quattro varianti `file` sorelle — verificato dopo la
+scrittura, ed è la ragione per cui questo stato era modellabile.
+
+> **«Ombra croppata» era il kit, e l'aritmetica lo dimostra senza guardare.** Tre card
+> comparison da 298 con gutter 24 chiedono **942** di contenuto e ne hanno **940**: la
+> terza sborda di 2, e siccome l'ombra `2px 2px 8px 8px` si estende **18 a destra**
+> (e 14 a sinistra), la sua ombra destra esce a 978 contro un ritaglio a 976. Nel kit
+> le card stanno a `x = 18, 340, 662` dentro una `.slick-list` da 976, e in Figma
+> **agli stessi identici numeri** — `absoluteRenderBounds` 330 · 330 · **328**.
+> Allargare il gioco o togliere il ritaglio ci allontanerebbe dal kit.
