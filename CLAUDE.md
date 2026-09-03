@@ -13302,3 +13302,62 @@ a 336) ma il punto di andata a capo è quello di 390. Il kit su `form-esito-01` 
 `#content-outcome` **largo 414** e il `<p>` a **x=12 w=390 h=48**: **390 è giusto**, a
 essere stretta è la variante, e l'altezza (48 contro 144) dice che è anche contenuto
 diverso. Quattro istanze vive: è il giro di `form-esito-01`.
+
+## Voce 9: lo slot al primo livello, e il controllo positivo che conteneva la metà giusta (03/09)
+
+Direttiva dell'utente: **se il team vuole meno attrito nella composizione, la strada non è
+togliere frame — è esporre il contenuto come slot o property al primo livello.** Dettaglio
+in [`scratchpad/audit-semplificazione/voce-9.md`](scratchpad/audit-semplificazione/voce-9.md).
+
+Sulle cinque schermate form/VOL le foglie navigabili sono 23 e il cammino muore a
+profondità **5**, su `content-wrap` — non perché lì finisca il contenuto, ma perché il
+figlio diretto di quell'istanza è un **FRAME**, non uno slot. Sette espansioni prima del
+contenuto, e **sei su sette sono elementi del kit**: l'unica riducibile è la coppia
+`container`[FRAME] + `content`[SLOT]. Censita, la forma dà **22 casi, non 185**, e nessuno
+è puro — ma `.layout-content-wrap` è il guscio di tutte e 204 le bande, con **744
+consumatori**.
+
+> **Uno SLOT sa portare tutto ciò che un container porta**, e il controllo positivo lo
+> prova: `paddingLeft/Right`, `minWidth`/`maxWidth`, `clipsContent` e **`layoutGrids`**. E
+> **spostarlo** al primo livello conserva id di nodo e id di property, quindi i consumatori
+> conservano il contenuto autorato — mentre **ricrearlo** lo svuoterebbe. Su uno SLOT il
+> nome del nodo **è** il nome della property: si chiama `container` perché *è* il
+> `.container`, e il template Code Connect risolve `getSlot('container')`.
+
+> ⚠ **Il controllo positivo prova ciò che contiene, e il mio conteneva la metà giusta.**
+> Aveva N>1 consumatori con contenuto autorato nello slot — e infatti il contenuto è
+> sopravvissuto, che era il rischio dichiarato. **Non aveva un consumatore con un override
+> sul nodo da CANCELLARE**, ed è esattamente lì che si è rotto: −550 sul cancello. La regola
+> era già scritta il 02/09 (*«il predicato non è "questo nodo porta qualcosa?" ma "porta
+> qualcosa su una qualunque delle sue ISTANZE?"»*) e l'ho applicata alla main invece che ai
+> 744 consumatori. *Il controllo deve contenere un consumatore che sovrascriva proprio il
+> nodo che stai per togliere.*
+
+> **Ma i 98 override orfani si dividono in due popolazioni disuguali, e i campi lo dicono:
+> 94 su 98 sono `itemSpacing` + `primaryAxisSizingMode`** — il rumore della perturbazione
+> del 02/09, che su un frame monofiglio non porta niente — e 4 portano `paddingLeft/Right`
+> legati. A muovere le altezze è `primaryAxisSizingMode`: dove un consumatore aveva
+> **congelato** il container, cancellarlo libera il contenuto.
+
+> **E il congelamento era un alibi: dieci schermate chiuse erano due errori che si
+> annullavano.** Su `a01 — xs` il `content-wrap (wizard)` era congelato a **66 con dentro
+> 58**, e il kit dà **58**: Figma adesso è giusto, e la pagina tornava a 2323 perché *un'altra*
+> fascia era corta di 8 — la bg-cyan del titolo, **52 contro i 60 del kit**, cioè
+> l'`h2.content-heading` senza il suo `margin-bottom: 8`. Rimesso il margine come
+> `paddingBottom` sullo slot (che è il container, quindi cade dentro la fascia cyan come nel
+> kit) su **40 nodi**, `a01` torna a **2323, il kit al pixel**, e con lei le altre nove.
+
+⚠ **Tre pagine restano fuori, misurate**: `landing` e `premium` (+24 / −23 / 0 / 0) e
+`bacheca-messaggio` (−48 / −56 / −64 / −64). Sono difetti **preesistenti** che il
+congelamento nascondeva. Su `landing` a xs le fasce divergono **238→222 · 1150→1190 ·
+2048→2032**; su `bacheca-messaggio` il kit dà la fascia bg-cyan a **2275,16** (`padding
+16/0/32/0`) e Figma **2227,17** con padding di radice **64** e contenuto **64 corto** — e
+2227,17 è *esattamente* il contenuto del kit, cioè il modello è sfasato di un livello.
+Ripristinare il congelamento avrebbe restituito l'alibi, e non era comunque disponibile:
+l'override viveva su un nodo che non esiste più.
+
+> ⚠ **E `p0` torna a delta 0 ESATTO per coincidenza**: `landing +24`, `premium +24` e
+> `bacheca-messaggio −48` si annullano dentro la stessa somma di parte. *Il cancello non è
+> il totale, è l'insieme delle pagine che non devono muoversi* — la firma dei due errori che
+> si annullano, stavolta sulla somma di parte invece che dentro un blocco. Il confronto che
+> tiene è **riga per riga**.

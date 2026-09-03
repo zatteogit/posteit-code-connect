@@ -19,7 +19,15 @@ const instance = figma.selectedInstance
 // In Figma la larghezza è legata a `tech/container/{min,max}-width`, che è il
 // modo di dire la stessa cosa: il fluido a xs non è un valore, è l'assenza di
 // un valore.
-const contenuto = instance.getSlot('content')
+//
+// ⚠ LO SLOT SI CHIAMA `container` PERCHÉ È IL `.container` (03/09, voce 9).
+// Prima c'era un FRAME `container` in mezzo e lo slot dentro: un livello in più
+// che il designer doveva aprire per arrivare al contenuto, su tutte e 204 le
+// bande. Lo slot è stato spostato al primo livello conservando la propria
+// identità — stesso id di nodo, stessa property `12580:0` — e porta ora lui il
+// padding 12/12, i morsetti 336/767 e la griglia a 12 colonne. Su uno SLOT il
+// nome del nodo È il nome della property: `getSlot('container')`.
+const contenuto = instance.getSlot('container')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) LO SFONDO NON HA PROPERTY. È la ragione per cui questo componente esiste
