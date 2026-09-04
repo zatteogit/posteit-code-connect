@@ -14974,3 +14974,63 @@ variabile senza consumatori non può muovere un pixel, ed è la sola verifica ch
 allineamento, non un valore), il `padding-bottom: 10` della `.social-bar` (`core.css:11531`)
 non è un passo della scala, e il `-12` del margine negativo della `.row` questo file lo modella
 col padding della colonna.
+
+## Un censimento che conta le ISTANZE è cieco ai grezzi, per costruzione (04/09)
+
+Ri-censito il residuo della voce 1 — *«dove il kit ha un `.btn-xs.btn-default` e Figma lo
+modella con un'altra famiglia o non lo modella: `home` 17 contro 10, `brand` 13 contro 8»* —
+e **nessuno di quei numeri si riproduce**: `home` è 17 contro 17, `brand` 13 contro 13. Il
+censimento che li aveva prodotti non contava `button-default-on-intro` e non scendeva negli
+slot. Lo scarto vero a xs è **11 nodi su 7 pagine**. Diario in
+[`scratchpad/famiglia-button-default-mappa.md`](scratchpad/famiglia-button-default-mappa.md).
+
+> **«Figma non modella questo bottone» e «Figma lo modella con un FRAME grezzo» danno lo
+> stesso numero, e sono due lavori diversi** — costruire contro ricomporre. «Nascondi saldi»
+> risultava mancante su conti e carte, e c'è su tutte e otto le bande: è un frame grezzo che
+> si chiama `button .btn.btn-default.btn-xs (Nascondi saldi)`, cioè un'istanza scollegata **col
+> selettore nel nome**. I due predicati del 04/09 non lo prendono: quello per **nome** cerca il
+> nome di un componente, quello per **anatomia** aveva per perimetro le page di libreria.
+
+> **Il join va corretto in tre punti prima di leggerlo, e ognuno produce falsi positivi con una
+> firma sua.** `title-link` va **escluso** (modella l'`<a>` dentro `h3.cards-text-heading`, che
+> nel kit non è un `.btn-default`): senza, cinque pagine risultano in scarto di un numero
+> **esattamente pari ai loro `title-link`**. Gli **slug divergono** fra i due lati (`bpol/carte`
+> ↔ `carte`, `index` ↔ `myposte-index`): senza la mappa, tre pagine risultano interamente
+> sbagliate. E `.btn-responsive` va sommato a `button-default`, che lo porta come
+> `Margin=responsive`.
+
+> ⚠ **E ho ri-digitato a mano il TSV della camminata, perdendo un token** (`link:1` su
+> `vol-01`), che si è presentato come un difetto — **quinta volta**. Un dato prodotto dalla
+> macchina non si ricopia: si salva e si rilegge.
+
+**Fatti del kit da non ri-derivare** (`button.btn.btn-default.btn-xs.m-0` «Nascondi saldi»,
+`conti.shtml:160-176` e `carte` uguale, DOM a 414·768·1024·1334): con l'etichetta
+`display:none` a xs il bottone è **34 × 30** e l'icona sta a **5** da entrambi i lati; da sm
+l'etichetta è `block` e il bottone è **133,05 × 36**, con **104,05** dall'icona al bordo destro
+= `4,05` di whitespace fra i due `«span»` più i **100** dell'etichetta. La colonna è 38 a xs e
+36 da sm.
+
+> **`ms-1` / `me-1` sull'icona valgono +4, ed è il discriminante fra un icon-only da 30 e uno
+> da 34.** «Nascondi saldi» e «Contatta» hanno `class="icon ms-1"` e rendono **34**; Condividi
+> e Copia, nella stessa riga, hanno `class="icon me-1"` e rendono 30 e 38. Chi tara un bottone
+> icon-only sulla misura di `button-icon` — 30, e quella famiglia modella **`.btn-cta`**, che
+> nel kit è un altro elemento — sbaglia di 4 proprio dove il markup porta l'utility.
+
+**Corretti 8 nodi al kit alla cifra**, con l'aritmetica che il modello impone:
+`34 = 1 + 4 + 24 + 4 + 1` e `133,05 = 1 + 4 + 24 + 3,05 + 100 + 0 + 1` — **due wrap annidati**
+e il bordo di 1px **incluso nel layout**. Il bordo destro non si è mosso su nessuno (il bottone
+è allineato a destra e cresce verso sinistra, come nel kit), e il gate delle 200 altezze è
+**identico riga per riga**: una larghezza non muove un'altezza, ed è la ragione per cui il
+difetto era sopravvissuto a ogni cancello numerico.
+
+> ⚠ **Due tentativi sbagliati prima di quello giusto, per due ragioni già scritte in questo
+> file**: ho messo il padding sulla **radice** invece che sul `wrap` (la ricetta della famiglia
+> era già misurata il 04/09 — *«il padding orizzontale di questo bottone è la SOMMA di due wrap
+> annidati»*), e ho letto il risultato **nella stessa chiamata della scrittura**, che è stantia.
+> I 2px che restavano erano il bordo incluso nel layout.
+
+> ⚠ E i `36×36` / `52×52` che sembravano «Nascondi saldi» modellato male **non sono lui**: il
+> loro nome dice `.btn-cta.btn-secondary.btn-responsive`, sono il pulsante flottante; i `30×30`
+> e `38×30` sono Condividi e Copia, corretti, con la ragione già scritta nel nome. *Prima di
+> attribuire un nodo a un elemento del kit, leggi il nome che porta: in questo file il nome
+> spesso È l'ancora.*

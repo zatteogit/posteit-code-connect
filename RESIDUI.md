@@ -34,10 +34,13 @@ gemello per modo di `responsive-size`. Corretta anche l'ancora falsa del templat
 (`Margin=none` → `m-0`, che è un'utility di margine ortogonale). Larghezze contro il kit
 entro 0,9 su tutti e 96.
 
-⚠ **Resta la mappa delle famiglie**, che è un'altra voce: dove il kit ha un
-`.btn-xs.btn-default` e Figma lo modella con un'altra famiglia o non lo modella —
-`home` 17 contro 10, `brand` 13 contro 8, `posteid` 2 contro **0**, `menu` e `b01` md·lg
-1 contro **0**, `gamma` sm 6 contro 5. Va misurata per nodo, non per conteggio.
+⚠ **La mappa delle famiglie è stata ri-censita il 04/09, e nessuno dei suoi numeri si
+riproduceva**: `home` è **17 contro 17** e `brand` **13 contro 13** — il censimento che aveva
+prodotto il «17 contro 10» non contava `button-default-on-intro` e non scendeva negli slot.
+Lo scarto vero a xs è **11 nodi su 7 pagine**, e il difetto grosso era che «Nascondi saldi»
+(conti e carte, 8 bande) risulta *mancante* perché è un **FRAME grezzo col selettore nel
+nome** — e un censimento che conta le istanze per famiglia è cieco ai grezzi per costruzione.
+Corretti gli 8 al kit alla cifra (34 / 133,05); il resto sta nella voce 12-ter.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §6
 
@@ -306,6 +309,34 @@ identica alla cifra (v. `CLAUDE.md`).
 `Le tue prenotazioni`) che non compaiono fra le istanze rese. Il join geometrico per nodo è la
 strada; la base kit con le coordinate è `scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4
 larghezze), e il lato Figma si estrae con lo stesso script del giro del 04/09.
+
+### 12-ter. I bottoni grezzi col SELETTORE nel nome — ~44, censiti il 04/09
+
+Popolazione **diversa** dalle ~104 con il nome nello schema vecchio (voce 13): questi si
+chiamano col tag e il selettore (`button .btn.btn-default.btn-xs (Nascondi saldi)`,
+`a.btn.btn-cta.btn-md.btn-primary (036a-delete-m)`, `label.btn.btn-xs.btn-default.btn-link`),
+quindi **nessuno dei due predicati del 04/09 li vede** — quello per nome cerca il nome di un
+componente, quello per anatomia aveva per perimetro le page di libreria.
+
+Predicato che li trova: **nome = tag seguito da selettore**
+(`/^(a|button|label|span|p|div)[. ]\s*[.a-z]/` **e** il nome contiene `.btn`; il secondo
+termine esclude `button-group/…`, dove dopo «button» c'è un trattino). Su due bande sono
+**22** — `bacheca-messaggio` 3 `.btn-cta` 52×52, `conti` e `carte` 3 ciascuna, `login` 2
+`a.btn-link` — cioè ~44 in tutto. ⚠ Senza il secondo termine il predicato ne riporta **180**,
+quasi tutti contenitori (`btn-container`, `panel-footer`, `.box-footer`) che nominano `.btn`
+nella propria ragione.
+
+Uno degli 8 è già stato corretto **nella geometria** (v. voce 1: «Nascondi saldi» al kit alla
+cifra), non nella **famiglia**: resta un frame grezzo. Ricomporlo chiede il modello per banda
+che i suoi fratelli già usano — `button-icon` a xs, dove l'etichetta è `display:none` e
+`button-default` non ha una property per spegnerla, e `button-default` da sm.
+
+**E tre difetti di resa misurati, che aspettano lo stesso giro**: «Contatta» su
+`myposte-index` (4 nodi, kit 34×30 a xs·md e 93,52×36 a sm·lg, Figma 30×30 e 90×36 — è di
+nuovo il `ms-1`); il `.btn-link` «Alfredo Cutolo» di `posteid` (140,28×24), assente; i due
+`.btn-link` 24×24 di `bacheca`, da verificare.
+
+📄 [`scratchpad/famiglia-button-default-mappa.md`](scratchpad/famiglia-button-default-mappa.md)
 
 ### 13. Firme condivise ancora da componentizzare
 

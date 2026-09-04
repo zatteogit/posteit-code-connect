@@ -1,0 +1,604 @@
+{
+ "conti": {
+  "414": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi saldi",
+    "etDisplay": "none",
+    "btn": {
+     "w": 34,
+     "h": 30,
+     "x": 351.98,
+     "y": 532.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 39.66,
+     "h": 30,
+     "x": 346.33,
+     "y": 532.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 63.66,
+     "h": 38,
+     "x": 334.33,
+     "y": 532.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 356.98,
+     "y": 535.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "testo": "Condividi",
+    "etDisplay": "none",
+    "btn": {
+     "w": 30,
+     "h": 30,
+     "x": 28,
+     "y": 688.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 358,
+     "h": 46,
+     "x": 28,
+     "y": 680.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 382,
+     "h": 46,
+     "x": 16,
+     "y": 696.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 29,
+     "y": 691.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs",
+    "testo": "Copia",
+    "etDisplay": "none",
+    "btn": {
+     "w": 38,
+     "h": 30,
+     "x": 62.5,
+     "y": 688.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 358,
+     "h": 46,
+     "x": 28,
+     "y": 680.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 382,
+     "h": 46,
+     "x": 16,
+     "y": 696.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 67.5,
+     "y": 691.27
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 594.94,
+     "y": 448.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 213.33,
+     "h": 36,
+     "x": 514.66,
+     "y": 448.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 237.33,
+     "h": 36,
+     "x": 502.66,
+     "y": 448.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 599.94,
+     "y": 454.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "testo": "Condividi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 94.13,
+     "h": 36,
+     "x": 40,
+     "y": 566.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 322.09,
+     "h": 52,
+     "x": 40,
+     "y": 558.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 346.09,
+     "h": 44,
+     "x": 28,
+     "y": 582.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 41,
+     "y": 572.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs",
+    "testo": "Copia",
+    "etDisplay": "block",
+    "btn": {
+     "w": 77.38,
+     "h": 36,
+     "x": 154.63,
+     "y": 566.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 322.09,
+     "h": 52,
+     "x": 40,
+     "y": 558.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 346.09,
+     "h": 44,
+     "x": 28,
+     "y": 582.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 159.63,
+     "y": 572.27
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 511.59,
+     "y": 498.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 179.55,
+     "h": 36,
+     "x": 465.09,
+     "y": 498.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 203.55,
+     "h": 36,
+     "x": 453.09,
+     "y": 498.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 516.59,
+     "y": 504.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "testo": "Condividi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 94.13,
+     "h": 36,
+     "x": 58,
+     "y": 624.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 272.84,
+     "h": 52,
+     "x": 58,
+     "y": 616.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 296.84,
+     "h": 44,
+     "x": 46,
+     "y": 640.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 59,
+     "y": 630.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs",
+    "testo": "Copia",
+    "etDisplay": "block",
+    "btn": {
+     "w": 77.38,
+     "h": 36,
+     "x": 172.63,
+     "y": 624.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 272.84,
+     "h": 52,
+     "x": 58,
+     "y": 616.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 296.84,
+     "h": 44,
+     "x": 46,
+     "y": 640.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 177.63,
+     "y": 630.27
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 699.95,
+     "y": 486.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 224,
+     "h": 36,
+     "x": 609,
+     "y": 486.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 248,
+     "h": 36,
+     "x": 597,
+     "y": 486.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 704.95,
+     "y": 492.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "testo": "Condividi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 94.13,
+     "h": 36,
+     "x": 113,
+     "y": 612.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 337.66,
+     "h": 52,
+     "x": 113,
+     "y": 604.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 361.66,
+     "h": 44,
+     "x": 101,
+     "y": 628.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 114,
+     "y": 618.27
+    }
+   },
+   {
+    "cls": "btn btn-default btn-xs",
+    "testo": "Copia",
+    "etDisplay": "block",
+    "btn": {
+     "w": 77.38,
+     "h": 36,
+     "x": 227.63,
+     "y": 612.27
+    },
+    "cont": {
+     "cls": "btn-container mt-n3 mt-sm-n4 mb-3",
+     "w": 337.66,
+     "h": 52,
+     "x": 113,
+     "y": 604.27
+    },
+    "col": {
+     "cls": "col-xs-12",
+     "w": 361.66,
+     "h": 44,
+     "x": 101,
+     "y": 628.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 232.63,
+     "y": 618.27
+    }
+   }
+  ]
+ },
+ "carte": {
+  "414": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi\n                                                                                saldi",
+    "etDisplay": "none",
+    "btn": {
+     "w": 34,
+     "h": 30,
+     "x": 351.98,
+     "y": 575.02
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 39.66,
+     "h": 30,
+     "x": 346.33,
+     "y": 575.02
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 63.66,
+     "h": 38,
+     "x": 334.33,
+     "y": 575.02
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 356.98,
+     "y": 578.02
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi\n                                                                                saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 594.94,
+     "y": 629.09
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 213.33,
+     "h": 36,
+     "x": 514.66,
+     "y": 629.09
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 237.33,
+     "h": 36,
+     "x": 502.66,
+     "y": 629.09
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 599.94,
+     "y": 635.09
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi\n                                                                                saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 832.92,
+     "y": 344.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 125.98,
+     "h": 36,
+     "x": 839.98,
+     "y": 344.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 149.98,
+     "h": 36,
+     "x": 827.98,
+     "y": 344.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 837.92,
+     "y": 350.27
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "btn btn-default btn-xs m-0",
+    "testo": "Nascondi\n                                                                                saldi",
+    "etDisplay": "block",
+    "btn": {
+     "w": 133.05,
+     "h": 36,
+     "x": 1087.94,
+     "y": 356.27
+    },
+    "cont": {
+     "cls": "btn-container btn-container-right clearfix",
+     "w": 191.66,
+     "h": 36,
+     "x": 1029.33,
+     "y": 356.27
+    },
+    "col": {
+     "cls": "col-xs-2 col-sm-4",
+     "w": 215.66,
+     "h": 36,
+     "x": 1017.33,
+     "y": 356.27
+    },
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 1092.94,
+     "y": 362.27
+    }
+   }
+  ]
+ },
+ "myposte-index": {
+  "414": [
+   {
+    "cls": "btn btn-xs btn-default m-0",
+    "testo": "Contatta",
+    "etDisplay": "none",
+    "btn": {
+     "w": 34,
+     "h": 30,
+     "x": 351,
+     "y": 204
+    },
+    "cont": null,
+    "col": null,
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 356,
+     "y": 207
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "btn btn-xs btn-default m-0",
+    "testo": "Contatta",
+    "etDisplay": "block",
+    "btn": {
+     "w": 93.52,
+     "h": 36,
+     "x": 625.48,
+     "y": 241
+    },
+    "cont": null,
+    "col": null,
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 690,
+     "y": 247
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "btn btn-xs btn-default m-0",
+    "testo": "Contatta",
+    "etDisplay": "none",
+    "btn": {
+     "w": 34,
+     "h": 30,
+     "x": 922.98,
+     "y": 170
+    },
+    "cont": null,
+    "col": null,
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 927.98,
+     "y": 173
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "btn btn-xs btn-default m-0",
+    "testo": "Contatta",
+    "etDisplay": "block",
+    "btn": {
+     "w": 93.52,
+     "h": 36,
+     "x": 1118.48,
+     "y": 167
+    },
+    "cont": null,
+    "col": null,
+    "icona": {
+     "w": 24,
+     "h": 24,
+     "x": 1183,
+     "y": 173
+    }
+   }
+  ]
+ }
+}
