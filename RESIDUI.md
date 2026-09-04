@@ -66,11 +66,26 @@ d'inchiostro distano lo **0,64 %**.
 
 📄 [`scratchpad/schermata-form-esito-01.md`](scratchpad/schermata-form-esito-01.md)
 
-### 3. Il separatore del breadcrumb, 3–4px più largo su 34 schermate
+### 3. ~~Il separatore del breadcrumb, 3–4px più largo su 34 schermate~~ — CHIUSA il 04/09
 
-Kit: `/` **12,78** e `→` ~18,9, con **4,5** di whitespace fra i `li`. Figma: `wrap` 16 e 23 con
-`itemSpacing` 0. A lg la terza voce parte a **294** dove il kit la mette a **297,95**.
-Correzione di famiglia, **solo orizzontale** → nessuna altezza si muove.
+**Il verso era sbagliato, e la voce si contraddiceva da sé** («più largo» e «parte a 294 dove
+il kit la mette a 297,95» non stanno insieme). Il termine di paragone non è il `::before`
+(12,78) ma la **giunzione** — che comprende i **4,5** di whitespace fra due `li`, resi al font
+della `ol` e non a quello del `li` — e vale **17,28** per lo `/` e **23,88** per la freccia,
+costante su tre pagine × due larghezze. Figma dava 16 e 23: più **stretto** di 1,28 e 0,88.
+
+Portato il `wrap` a `FIXED` sulla giunzione del kit con `paddingLeft` 6,5 (5 varianti), e
+sciolte le **124 istanze** che avevano tenuto la larghezza vecchia — la camminata del cancello
+non scioglie un `HUG` dentro un'istanza, serve la perturbazione. Gate identico riga per riga,
+zero sbordi su 80 breadcrumb resi.
+
+⚠ **Residuo dichiarato, e la correzione lo fa PEGGIORARE**: l'inchiostro delle etichette
+combacia col kit alla cifra, ma Figma arrotonda all'intero superiore la scatola di ogni TEXT,
+e il separatore stretto compensava quell'accumulo (posizioni entro ±0,5 prima, entro +1,6
+ora). Tenuta lo stesso perché la compensazione **dipendeva dal contenuto**: l'arrotondamento
+vale fra 0 e 1 a seconda del testo, il separatore era fisso.
+
+📄 [`scratchpad/famiglia-breadcrumb-separatore.md`](scratchpad/famiglia-breadcrumb-separatore.md)
 
 ### 4. La pista `slick-list` è modellata in DUE modi
 

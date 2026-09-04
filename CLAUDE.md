@@ -14470,3 +14470,59 @@ censimento la legge prima di cancellare.
 > `img-wrap`** — gli unici sono `itemSpacing`+`primaryAxisSizingMode`, il rumore della
 > perturbazione del 02/09. Da lì si sa *prima* di scrivere che una correzione sulla main arriva
 > a tutte e quattro e non tocca nient'altro.
+
+## Il termine di paragone di un separatore è la GIUNZIONE, non lo pseudo-elemento (04/09)
+
+Chiusa la voce 3 di `RESIDUI.md`. Cancello **identico riga per riga** su tutte e quattro le
+parti (impronte 3722701944 · 3799039282 · 3548158092 · 3036692565), zero stantie, zero sbordi
+su 80 breadcrumb resi. Dettaglio in
+[`scratchpad/famiglia-breadcrumb-separatore.md`](scratchpad/famiglia-breadcrumb-separatore.md).
+
+**Fatti del kit da non ri-derivare** (`.breadcrumb`, DOM su `a01` · `profilo` ·
+`bacheca-messaggio` a 1024 e 1334, **costanti**): la giunzione fra il contenuto di un `li` e
+quello del successivo è **17,28** per lo `/` e **23,88** per il `→`, e si scompone in
+`4,5 whitespace + 2 padding + glifo (5,31 · 13,38) + 3,48 spazio (solo per lo /) + 2 · 4`.
+Glifi allo stile del `li` (Inter 600 14px): `/` 5,31 · spazio 3,48 · `→` 13,38 · `...` 12,20.
+
+> **Il whitespace fra due `li` inline-block è reso al font del CONTENITORE, non a quello del
+> `li`.** Sono **4,5** perché `.breadcrumb` eredita i 16px del corpo, non 3,48 come sarebbe a
+> 14px. Un conto fatto col font dell'elemento sbaglia di 1,02 per giunzione e non torna con
+> nessuna misura — e la tentazione è forte, perché il `li` è il nodo che si sta guardando.
+
+> **`content: " / "` ha due spazi e ne rende uno**: quello iniziale **collassa** con il
+> whitespace del markup che lo precede sulla stessa riga. Per questo il `::before` misura
+> 12,78 e non 16,26, e per questo `2 + 12,25 + 2` non torna. Senza questo passaggio
+> l'aritmetica resta aperta di 3,5 e si finisce a cercare un padding che non c'è.
+
+> **Una voce di backlog che si contraddice al proprio interno va ri-misurata, non eseguita.**
+> Diceva «il separatore è ~3–4px **più largo** del kit» e, nella riga dopo, «a lg la terza
+> voce parte a **294** dove il kit la mette a **297,95**» — cioè più **stretto**. Le due
+> affermazioni convivono perché il termine di paragone cambia in mezzo: il `wrap` (16) contro
+> il `::before` (12,78) dice «più largo», il `wrap` contro la **giunzione** (17,28) dice «più
+> stretto». *Quando due numeri della stessa voce puntano in direzioni opposte, non è un refuso:
+> è che stanno misurando due rettangoli diversi.*
+
+> ⚠ **La correzione fa PEGGIORARE la posizione, e si tiene lo stesso.** L'inchiostro delle
+> etichette combacia col kit alla cifra (59,39 · 86,08 · 45,31 contro 59,39 · 86,08 · 45,33),
+> ma Figma arrotonda **all'intero superiore la scatola di ogni TEXT**: l'errore si accumula
+> lungo la riga, e il separatore stretto lo compensava — posizioni entro ±0,5 prima, entro
+> +1,6 dopo. Si tiene perché **la compensazione dipendeva dal contenuto**: l'arrotondamento
+> vale fra 0 e 1 a seconda del testo dell'etichetta, il separatore è fisso, quindi era tarato
+> su *quelle* etichette e sbagliato su qualunque altra. Il residuo ha ora un nome; il numero
+> che tornava non ne aveva uno.
+
+> **La camminata BFS del cancello non scioglie un `HUG` dentro un'istanza.** Corretto il
+> `wrap` sulle main, **124 istanze su 124** hanno tenuto la larghezza vecchia — e il
+> `label-clamp` finiva a *sovrapporsi* al separatore di 1,28. Le ha sciolte la perturbazione
+> (`itemSpacing ± 0,01` e ritorno, con la guardia sui legami): 0 legate, 124 mosse, tutte di
+> 0,88 o 1,28 **esatti**, cioè il delta atteso — che è anche la prova che la passata ha toccato
+> quello che doveva.
+
+> **Una geometria che diverge fra due bande con i campi identici è stantia; se fosse un
+> override, a divergere sarebbero i campi.** Su `a01` la voce 2 si era mossa a lg (104,28) e
+> non a md (103) *con lo stesso `wrap` a 17,28 su tutte e due*. Il controllo costa una lettura
+> e separa due diagnosi che chiedono lavori opposti.
+
+⚠ E la trappola delle entità è tornata nello stesso giro: `set.description = vecchia + nota`
+è un giro **leggi → modifica → riscrivi**, quindi ri-scappa la parte vecchia (qui due `&quot;`).
+Si scioglie prima di riscrivere, e la nota nuova si scrive già in forma stabile.
