@@ -541,6 +541,24 @@ I 4 «non risolti» e i 4 «orfani» sono gli stessi quattro, e sono **dichiarat
 ricetta di composizione. Restano da rieseguire dopo ogni giro — *un gate che legge un dump stale
 non è silenzioso: è verde.*
 
+### 19-bis. `.pill-showcase-image`: l’asse `asset` ha un valore, il kit ne ha due
+
+Trovato il 04/09 dal gate degli enum (chiave morta `02`). **Non e’ un difetto di resa**, ed e’
+la ragione per cui e’ una voce ⚪ e non 🔴: il set vive in un `sample tray` — arredo della
+documentazione — e ha **zero istanze di pagina**. Le pagine usano `pill-showcase`, dove l’asset
+non e’ un asse ma il **contenuto** del nodo, e le due posizioni portano due `imageHash` diversi
+su tutte e quattro le bande (verificato su `brand` e `scheda-default`).
+
+**Il kit pero’ ne ha due, e sono due fotografie**: `pills-showcase-01a/01b` e `02a/02b` esistono
+tutti e quattro in `assets-da/publisher/img/prodotto/generic/`, con diff medio **122,1** per
+canale (e `01a` e’ 310x650 mentre `02a` e’ 308x650). `pills-light-showcase-right.html` e’
+incluso da `brand`, `scheda-default` e dalla galleria.
+
+**Fatto**: il template e’ stato allineato al set (mappa il solo `01`) e porta la misura, cosi’
+il gate torna verde senza nascondere il fatto. **Da decidere**: se l’asse debba essere completato
+— e allora la domanda non e’ il valore ma il **modello**, perche’ due set descrivono lo stesso
+oggetto in due modi (asse contro contenuto del nodo).
+
 ### 20. `node.description` si ri-scappa a ogni scrittura
 
 Sciolte tutte il 02/09 (222 → 2) e di nuovo il 04/09 sulle descrizioni toccate. **La classe si

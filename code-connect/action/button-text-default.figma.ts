@@ -105,17 +105,43 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
 // modellata dall'asse Margin.
 const isLink = instance.getBoolean('Is Link')
 
+// [Has Label] Property BOOLEAN (default true), costruita il 04/09. Decide se
+// l'etichetta e' VISIBILE, non se esiste: nel kit un `.btn-default` sola-icona
+// ha SEMPRE il testo nel markup, nascosto da un'utility. Censite tutte le
+// occorrenze sul markup, **31**, e si dividono in due classi:
+//   · `sr-only` (24) — l'etichetta non si rende MAI, a nessuna banda: e' un
+//     bottone icon-only e il testo resta per i lettori di schermo;
+//   · `hidden-*` (7) — si rende a certe bande e non ad altre: `hidden-xs` (6,
+//     conti e carte) e `hidden-md hidden-xs` (1, «Contatta» su myposte/index).
+// Il template non sa a quale banda appartiene l'istanza, quindi emette il caso
+// che vale sempre e non toglie mai il nome accessibile: `sr-only`. E' la stessa
+// scelta gia' fatta su `navbar-object` — un bottone sola-icona senza nome
+// accessibile non e' ammissibile, quindi `false` produce `sr-only` e non
+// l'assenza dell'etichetta. Il caso responsive resta a chi compone: nel markup
+// e' la coppia di utility, in Figma il valore per banda.
+//
+// ⚠ SENZA QUESTA PROPERTY il caso si modellava con `button-icon`, la cui ancora
+// e' `.btn-cta` — un'ancora falsa — oppure con un override `visible` muto sul
+// TEXT. E il margine dell'icona (`ms-1` / `me-1`, 4px) NON e' esprimibile qui:
+// con l'etichetta accesa e' il gap fra i due, spenta diventa il padding del
+// wrap. Il markup lo porta comunque, perche' la classe sta sull'icona.
+const hasLabel = instance.getBoolean('Has Label')
+const labelMarkup = hasLabel
+  ? figma.code`${label}`
+  : figma.code`<span class="sr-only">${label}</span>`
+
+
 export default {
   example: isLink
     ? figma.code`<a class="${classes}" href="#" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
-      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`
+      }${labelMarkup}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
-      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
+      }${labelMarkup}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
   id: 'button-text-default',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, state: stateClass, iconPosition, element: isLink ? 'a' : 'button' },
+    props: { size: sizeClass, state: stateClass, iconPosition, hasLabel, element: isLink ? 'a' : 'button' },
   },
 }

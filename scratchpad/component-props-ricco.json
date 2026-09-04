@@ -244,6 +244,10 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "Has Label#19356:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "Size": {
      "type": "VARIANT",
      "options": [
