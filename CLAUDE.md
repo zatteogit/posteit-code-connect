@@ -14909,3 +14909,25 @@ e il **padding della radice**, che su `card-wizard` portava l'8 del `margin-top`
 ed è scrivibile sull'istanza (verificato: `paddingTop = 8` attecchisce e la scatola resta
 61×32). `insertChild` dentro un COMPONENT rigenera gli id dei vicini, quindi la passata
 ri-cerca il candidato a ogni giro invece di iterare una lista raccolta prima.
+
+## Le due notazioni della stessa rampa, e le tre cancellazioni che ne uscivano (04/09)
+
+Voce 7 chiusa nella sua domanda: le rampe `utility/spacing/*` senza un legame sono **31** (la
+voce ne dichiarava 25) e **nessuna va tolta** — il kit le usa tutte. Il censimento kit-side è
+`scratchpad/btnd/rampe_kit.py`: per ogni elemento delle 50 pagine assemblate ricostruisce la
+rampa di ogni proprietà di spaziatura nella forma `N-sm-M-md-K`, che *è* il nome del token —
+53 rampe distinte, 325 usi sulle 28 con consumatori diretti.
+
+> **Tre risultavano a zero, e il difetto era nel JOIN: il kit omette il valore base quando è 0,
+> il token lo esplicita.** `0-sm-2-md-3` nel markup è `my-sm-2 my-md-3` — 33 usi, tutti sul
+> `wrap-logo` del footer. Confrontare due notazioni della stessa cosa produce esattamente il
+> numero di cancellazioni sbagliate che la notazione più lunga non copre; e la firma è che il
+> «senza consumatori» compaia **solo** nella forma con lo zero davanti, mentre la forma corta
+> ha decine di occorrenze poche righe sotto nello stesso rapporto.
+
+> **La stessa misura ha prodotto il dato che nessuno cercava: 14 rampe che il KIT usa e il file
+> non ha**, fra cui `sm-0` con **82** usi e `md-1` con **41**. Sono rampe **senza base
+> dichiarato** — «da questa banda vale N» sopra il margine che l'elemento ha di suo — e non si
+> normalizzano a `0-…` senza guardare l'elemento. *Un censimento fatto per decidere se togliere
+> qualcosa ha risposto «no» e ha consegnato una lista di cose da aggiungere: è il valore
+> collaterale di misurare il lato kit invece del solo lato Figma.*

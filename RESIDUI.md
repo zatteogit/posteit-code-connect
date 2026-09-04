@@ -163,11 +163,33 @@ campi che governano un'altezza; il residuo di larghezza va censito a parte.
 🔧 Passata rieseguibile: `tools/gate/lega_spaziature.js`
 📄 [`scratchpad/spaziature-legate.md`](scratchpad/spaziature-legate.md)
 
-### 7. 25 rampe `utility/spacing/*` senza un solo legame
+### 7. 31 rampe `utility/spacing/*` senza un legame — la domanda e chiusa: **si collegano tutte**
 
-Non è inventario morto: il kit usa quelle utility **2799 volte**. È **cablaggio non finito**, e
-si fa per combinazione di classi leggendo il markup. ⚠ Le due letture dello stesso zero —
-«togliamola» contro «colleghiamola» — si distinguono **solo guardando il kit**.
+Ri-censita il 04/09 sui quattro carrier (35 048 nodi delle page di libreria + alias + stili):
+le orfane sono **31, non 25** — e le 7 costanti sono tutte vive.
+
+E il kit-side dice che **nessuna va tolta**. `scratchpad/btnd/rampe_kit.py` ricostruisce, per
+ogni elemento delle 50 pagine assemblate, la rampa di ogni proprietà di spaziatura nella forma
+`N-sm-M-md-K` — che è esattamente il nome del token: **53 rampe distinte, 28 delle 31 orfane
+con consumatori diretti** (325 usi in tutto: `3-sm-0` 65, `3-sm-2` 54, `2-sm-3` 41,
+`4-md-3` 33, `3-sm-4-md-0` 32, `1-sm-2` 25 …).
+
+⚠ Le tre che risultavano a zero — `0-sm-2-md-3`, `0-sm-4-md-5`, `0-sm-5-md-2` — **hanno
+consumatori**: il kit **omette il valore base quando è 0** e scrive `my-sm-2 my-md-3`, mentre
+il token lo esplicita. Normalizzando il base implicito sono **33, 3 e 33 usi**, tutti sul
+`wrap-logo` del footer. *Un join che confronta due notazioni della stessa cosa produce tre
+cancellazioni sbagliate, e la firma è che il «senza consumatori» compaia solo nella forma con
+lo zero davanti.*
+
+**Dato nuovo, dalla stessa misura: il kit usa 14 rampe che il file NON ha** — `sm-0` **82**,
+`md-1` **41**, `sm-2` 21, `sm-5` 17, `md-3`, `md-2`, `lg-3`, `md-4`, `md-5`, `sm-3`, `sm-1`,
+`sm-4-md-5`. Sono rampe **senza valore base dichiarato**, cioè «da questa banda in poi vale N»
+sopra il margine che l'elemento ha di suo: non si normalizzano a `0-…` senza guardare
+l'elemento, e ognuna è una domanda kit-side.
+
+**Che cosa resta**: il cablaggio vero, 325+ nodi, che si fa per combinazione di classi leggendo
+il markup — non automatizzabile, perché lo stesso valore ha più candidati e la scelta dipende
+dal ruolo.
 
 ### 8. ~1300 `col-*` con la larghezza scritta a mano
 
