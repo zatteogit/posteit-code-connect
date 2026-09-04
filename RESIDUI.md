@@ -757,6 +757,28 @@ schermata — tutte e quattro sono chiuse.
 sono in questa lista — il loro `.slick-list` non ritaglia e non ha il gioco per lato.
 
 
+### 29 · `navigation-lever-strip` ha un consumatore su cinque
+
+Nel kit la striscia `.scroll-content-x › ul.list-inline-basic › li › a.link-lever` sta su
+**cinque** pagine — `brand` (5 voci, `mode-center`), `hub-indice` (2, `mode-center`),
+`bacheca` (5), `conti` (2), `carte` (4) — e in Figma il componente ne serve **una sola**:
+`brand`, su tutte e quattro le bande. Le altre quattro compongono la `ul` direttamente in
+pagina.
+
+Non è un difetto del set — misurato e chiuso il 04/09, geometria al kit e verifica visiva
+allineata a `(0,0)` a 768 — è **copertura**: finché quelle quattro restano composte a mano,
+una correzione alla famiglia non le raggiunge. Si chiude nel giro delle loro schermate
+(`hub-indice` è aperta; `bacheca`, `conti` e `carte` sono chiuse, quindi lì la migrazione va
+fatta a geometria verificata).
+
+⚠ E porta con sé un residuo già dichiarato nella descrizione del set: **lo scorrimento non è
+congelato**. Su `brand` a 414 il JS (`scrollTabsCentered`, `utilita.js:950`) porta
+`scrollLeft` a **150**, e in Figma non è scrivibile per istanza — un offset dentro uno slot
+chiederebbe un padding negativo o un figlio `ABSOLUTE`, e `relative-transform` non è
+sovrascrivibile su un'istanza. Prove in
+[`scratchpad/famiglia-lever-strip.md`](scratchpad/famiglia-lever-strip.md).
+
+
 ---
 
 ## Archivi separati, che restano dove sono

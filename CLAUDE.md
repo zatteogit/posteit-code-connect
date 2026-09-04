@@ -15759,3 +15759,70 @@ sottotitolo di default sono alti **134** dove b05 ne fa **106** — testo segnap
 da tutte e 18 le varianti. A sm·md·lg non si vede, perché il `min-height` della colonna
 immagine fa da tetto: è la stessa ragione per cui il difetto grosso era invisibile su tre
 bande su quattro finché il contenuto non lo ha superato.
+
+## `mode-center` non centra: è l'aggancio di uno script (04/09, `navigation-lever-strip`)
+
+Commento dell'utente — **«fix»**, poi **«fai verifica visiva»**. La verifica ha trovato un
+asse che modellava un centraggio che il kit **non fa**, e un difetto di sola larghezza su
+una schermata chiusa. Dettaglio in
+[`scratchpad/famiglia-lever-strip.md`](scratchpad/famiglia-lever-strip.md).
+
+**Fatti del kit da non ri-derivare.** `.scroll-content-x > ul` (`core.css:632-637`) è
+`overflow-x: auto`, `flex`, `nowrap`; `.list-inline-basic` (`:10781-10801`) ha `padding: 8 0`,
+`margin-top: 8` e `li` con `margin: 0 4` — 0 sul primo a sinistra e sull'ultimo a destra,
+quindi **il passo fra due voci è 8**; `.link-lever` (`:5913-5940`) è bordo 1px, padding
+0,125/20, **14/29,008 peso 600**, raggio 30, e su hover `#4270E4`, su `.active` `#0047BB`.
+Da cui voce **31,27** e striscia **51,27** = 8 + 31,27 + 4 + 8, col `margin-top: 8` della
+`ul` **fuori** dal wrapper. Consumatori: **cinque** — `brand`, `hub-indice`, `bacheca`,
+`conti`, `carte`.
+
+> **Una classe che sembra un allineamento può essere l'aggancio di uno script, e il
+> censimento lo dice senza aprire il JS.** Su **venti rilievi** (5 pagine × 4 bande) la `ul`
+> ha `justify-content: normal` e la prima voce sta al bordo sinistro **anche dove il markup
+> porta `.mode-center`**. Quella classe non ha nessuna regola CSS su questo elemento — le
+> otto occorrenze in `core.css` sono tutte su `.panel-cards-*` — ed è il selettore di
+> `start-script.js:77-84` → `scrollTabsCentered` (`utilita.js:950`), che **scorre** la `ul`
+> finché la voce `.active` non è al centro. *Prima di modellare una classe come geometria,
+> chiedi quale regola la produce: se non c'è, il portatore è il JS.*
+
+> **Il modello giusto è la FINESTRA, non l'allineamento — e con quello le due varianti
+> collassano da sole.** Portando lo slot `Items` a `FILL` + ritaglio (cioè l'`overflow-x:
+> auto`), `alignment=center` e `alignment=start` diventano **identiche** e differiscono solo
+> per la larghezza del frame, che è del consumatore. *Un asse che sparisce appena il modello
+> è corretto era un asse falso*, e questa è la prova più economica che esista: non serve il
+> kit per vederla, serve solo avere già corretto il meccanismo.
+
+> **E il difetto era di sola larghezza, su una schermata chiusa.** La variante `center`
+> teneva lo slot `HUG` a 614 in un frame da 390, a `x = −112`, **senza ritagliare**:
+> rendeva **502 di inchiostro in una scatola da 390**, e su `brand — xs` l'istanza usciva
+> **414 dentro una colonna da 390**. Le 200 altezze non potevano vederlo (la striscia è
+> 51,25 in ogni caso), le fasce nemmeno, e il diff a blocchi annega 24px di sbordo
+> nell'antialiasing. L'ha nominato qualcuno che guardava.
+
+> **La verifica visiva si chiude con l'offset che allinea, non con la percentuale.** A 768
+> il minimo cade a **(0, 0)** con diff 7,22; a 414 a **dx = −148** con diff 12,98 — cioè
+> esattamente lo `scrollLeft: 150` che il JS scrive. Il numero non dice solo «combacia»:
+> dice **di quanto** e **perché**, e trasforma il residuo in una misura invece che in
+> un'impressione.
+
+> ⚠ **Lo scorrimento è uno stato a runtime e dipende dal TEMPO.** Due corse della stessa
+> sonda hanno dato la prima voce a `x = 4` e a `x = 12` sulla stessa pagina, senza che
+> niente fosse cambiato: `scrollTabsCentered` usa `jQuery.animate()`, quindi la posizione è
+> funzione dell'istante in cui misuri — 0 appena caricata la pagina, **150 stabile da 1,5 s**.
+> Una sonda che legge una posizione dentro un contenitore scorribile deve dichiarare
+> **quando** legge.
+
+> **Il carrier di una classe non visiva è una BOOLEAN, e la sua difesa è scritta in due
+> posti.** `mode-center` è ora una BOOLEAN con default `false`: emette la classe e non muove
+> un pixel (nel kit la portano `brand` e `hub-indice`, non `bacheca`/`conti`/`carte`).
+> Nessun nodo può referenziarla, quindi **ogni censimento delle property orfane la proporrà
+> per la cancellazione** — è la stessa forma di `Is Link`, e la ragione sta nella
+> descrizione del set *e* nel template Code Connect, che sono i due posti dove chi cancella
+> guarda prima.
+
+⚠ **L'ancora dichiarata era falsa**: la descrizione indicava
+`includes-da/navigation/drilldown-menu.html`, dove `.link-lever` compare **zero** volte. Il
+markup vero è `brand.shtml:228-247`, `hub-indice.shtml:97-107`, `bacheca.shtml:92-111`,
+`conti.shtml`, `carte.shtml`. ⚠ E la striscia in Figma ha **un consumatore su cinque**: le
+altre quattro pagine compongono la `ul` in pagina — copertura da chiudere, non un difetto
+del set.

@@ -3682,11 +3682,14 @@
      "type": "SLOT",
      "options": null
     },
-    "alignment": {
+    "mode-center#19502:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "overflow": {
      "type": "VARIANT",
      "options": [
-      "center",
-      "start"
+      "auto"
      ]
     }
    }
