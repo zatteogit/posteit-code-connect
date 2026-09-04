@@ -496,6 +496,43 @@ impilando: si chiude trovando chi calcola quella larghezza. Elenco riproducibile
 
 ---
 
+### 14-quinquies. Gli 843 elementi che il kit non mostra mai — censiti il 04/09
+
+Nasce dal thread «vanno resi tutti visibili come fatto per fieldset». Censito il kit su tutte e
+50 le pagine (`scratchpad/btnd/sonda_sronly.mjs`, `sronly.json`): **1146 elementi con una classe
+`sr-*`, di cui 843 non resi mai** e 303 resi (i `sr-xs-only` sono nascondimento *responsive*, e
+in Figma sono gia' booleani per modo).
+
+| forma | n | pagine | esempio | in Figma |
+|---|---:|---:|---|---|
+| `span.sr-only` | 563 | 50 | «di navigazione» | property `Label` con `Has Label=false` |
+| `span.slick-sr-only` | 115 | 14 | «Precedente» | — |
+| `p.sr-only` | 65 | 31 | «Primo livello lorem ipsum del menu» | — |
+| `h2.sr-only` | 49 | 48 | «Lorem ipsum footer titulum» | — |
+| `legend.sr-only` | 31 | 17 | «Condizioni di servizio» | segnaposto generico su `form-fieldset` |
+| `h1.sr-only` | 17 | 17 | «Poste.it Homepage» | — |
+| `label.sr-only` | 16 | 15 | «Cerca in Poste Italiane» | ✅ disegnata su `abstract-search` |
+| `div`/`ol.sr-only` | 4 | 4 | i `carousel-indicators` | set dedicato, zero istanze |
+
+**La regola proposta, che spiega perche' il fieldset e' giusto**: si disegna cio' che e'
+**contenuto** della pagina (h1, h2, legend, label, p) — chi compone deve sapere che c'e' — e
+resta **property** cio' che e' il **nome accessibile** di un controllo (lo `span` dentro un
+bottone), dove il pannello e' il posto giusto e disegnarlo stamperebbe un'etichetta che il kit
+non mostra mai.
+
+⚠ **Il costo va deciso prima di eseguire.** Disegnare in flusso h1, h2 di footer, legend e p fa
+crescere l'altezza di **48 pagine su 50**, cioe' sposta la base del ciclo — che e' misurata
+contro il kit, dove quegli elementi non occupano nulla. La forma a costo zero e' un BOOLEAN
+`show sr-only` sui set che li portano, **default false**, acceso sul campione della libreria.
+In attesa della risposta sul thread.
+
+⚠ **E non e' la stessa cosa dei 91 nodi `metadata/*`** (tab 70 · offcanvas-panel 8 · tab-panel 6
+· tab-tab-item 6 · tab-content 1), che non sono elementi del kit ma i **portatori** di sette
+property — e su `metadata/active` e `metadata/vertical` «visibile» *e' il valore del flag*, non
+una scelta di resa.
+
+---
+
 ## ⚪ Coerenza e debito dichiarato
 
 ### 15. ~~22 stili di testo senza descrizione~~ — CHIUSA il 04/09: **120 su 120**
