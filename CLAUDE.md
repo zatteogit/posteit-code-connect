@@ -15710,3 +15710,52 @@ mentre il wrap comincia a 29, e in mezzo restava un pixel che lasciava vedere il
 > annullano è la ragione per cui un censimento va letto sulle anomalie E sui conformi.*
 
 Esito: **44 onde su 44 con giunzione a 0**, e le quattro impronte del gate ferme.
+
+## Il default di uno slot è un'anteprima, e su un consumatore solo è una misura (04/09)
+
+Commento dell'utente su `hero-intro`, variante `sm · b-promo`: *«il problema credo sia
+nell'immagine che è troppo bassa per i contenuti proposti a sinistra»*. La foto era della
+misura giusta e ancorata bene; a essere più alta di qualunque consumatore era **la colonna
+di testo**, e la causa è il **contenuto di default dello slot**. Dettaglio e tabelle in
+[`scratchpad/schermata-b05.md`](scratchpad/schermata-b05.md).
+
+**Fatti del kit da non ri-derivare** (undici pagine concept a 768,
+`scratchpad/btnd/sonda_concept_colonne.mjs`): la colonna di testo dell'hero misura
+**400 · 350 · 397 · 210 · 308 · 436 · 402 · 350 · 377 · 336 · 216** (a01…b05), quindi in
+**cinque casi su undici la foto è più corta della riga** e il vuoto in cima *è* il kit. La
+colonna immagine di Concept B ha `min-height` **290 a sm** e **356 da md**, e la foto è
+`bottom: -40`, alta 370 a sm e 470 da md. Su `b05` il testo è **216**: la riga resta al
+`min-height` 290 e la foto **copre esattamente la sezione**, che è `40 + 290 + 40 = 370`.
+
+> **Il default di uno slot non è contenuto: è l'anteprima del componente, e su una variante
+> con UN solo consumatore è una misura — quindi si verifica come una misura.** Tutte e
+> diciotto le varianti portavano `template=elenco`, che è il template di `a01`, `a06` e
+> `b01`; `concept-b mode-promo` esiste su **una** pagina del kit (`b05`) e lì il template è
+> `base` con la nota. Col default sbagliato l'anteprima mostrava una colonna da 452 e 122px
+> vuoti sopra la foto, cioè uno stato che nessun consumatore rende. Corretto: variante
+> **370 a sm** e **469 a lg**, il kit alla cifra.
+
+> **La coerenza fra le diciotto varianti non era l'argomento, e il censimento dice perché.**
+> `concept=a` serve cinque pagine con cinque template diversi e `concept=b` quattro: lì
+> `elenco` è un rappresentante come un altro, e `a-promo` — un consumatore solo, `a06` — ha
+> `elenco` per davvero. L'unica variante il cui default poteva essere *esatto* invece che
+> rappresentativo è quella che aveva un consumatore solo con un template diverso. *Prima di
+> uniformare un default, conta i consumatori della variante: sotto due, il default non è una
+> scelta editoriale ma un dato.*
+
+> **Il cambio è a zero pixel per una ragione censita, non sperata**: le quattro istanze di
+> pagina di `b05` **autorano** lo slot (98 · 102 · 118 · 118, i valori del kit), quindi il
+> default non le raggiunge. Gate delle 200 altezze identico riga per riga su tutte e quattro
+> le parti (impronte 3722701944 · 3799039282 · 3548158092 · 3036692565).
+
+> **Il cancello visivo ha una firma pulita quando il difetto è di una colonna sola**:
+> affiancando variante e kit a scala 1, **ogni** regione accesa sta a x ≤ 391 a sm e ≤ 575 a
+> lg — la colonna di testo, dove le stringhe segnaposto del set differiscono da quelle di
+> b05 — e la metà destra, quella della foto, è pulita. *Un diff che si ferma a una metà è la
+> prova che il pezzo corretto è quello giusto*, e vale più della percentuale complessiva.
+
+⚠ **Residuo dichiarato**: a xs la variante esce 558 contro i 530 del kit, perché l'`h1` più
+sottotitolo di default sono alti **134** dove b05 ne fa **106** — testo segnaposto condiviso
+da tutte e 18 le varianti. A sm·md·lg non si vede, perché il `min-height` della colonna
+immagine fa da tetto: è la stessa ragione per cui il difetto grosso era invisibile su tre
+bande su quattro finché il contenuto non lo ha superato.

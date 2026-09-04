@@ -104,3 +104,74 @@ riempimenti immagine **1 · 2 · 2 · 2**.
 
 Il `.picture-pattern` resta **spento** su tutte e quattro le bande: nel markup di `b05` è
 commentato via (`scheda-concept-b05-base.shtml:129-131`), come già censito nel giro di `b03`.
+
+## L'anteprima di `b-promo`, e il default che nessun consumatore rende (04/09)
+
+Commento dell'utente sulla variante `breakpoint=sm, concept=b-promo, columns=5+7` del set
+`hero-intro` — *«fixare»*, poi *«il problema credo sia nell'immagine che è troppo bassa per
+i contenuti proposti a sinistra»*. La foto era della misura giusta; a essere più alta di
+qualunque consumatore era **la colonna di testo**, e la causa è il contenuto di **default**
+dello slot.
+
+**Il kit, misurato dal DOM su tutte e undici le pagine concept a 768** (sonda
+`scratchpad/btnd/sonda_concept_colonne.mjs`, che stampa riga · heading · advantage · foto ·
+colonna immagine per pagina):
+
+| pag | classi | riga | head | adv | testo | foto |
+|---|---|---:|---:|---:|---:|---:|
+| a01 | concept-a | 400 | 106 | 286 | 400 | 375 |
+| a02 | concept-a | 350 | 106 | 236 | 350 | 375 |
+| a03 | concept-a | 397 | 78 | 311 | 397 | 375 |
+| a04 | concept-a | 210 | 134 | 68 | 210 | 375 |
+| a05 | concept-a | 308 | 78 | 222 | 308 | 375 |
+| a06 | concept-a mode-promo | 436 | 106 | 322 | 436 | 375 |
+| b01 | concept-b mode-dark | 402 | 106 | 288 | 402 | 370 |
+| b02 | concept-b mode-dark | 350 | 106 | 236 | 350 | 370 |
+| b03 | concept-b mode-light | 377 | 78 | 291 | 377 | 370 |
+| b04 | concept-b mode-light | 336 | 106 | 222 | 336 | 370 |
+| **b05** | **concept-b mode-promo** | **290** | 106 | **102** | **216** | **370** |
+
+E la sezione di `b05` (sonda `scratchpad/btnd/sonda_b05_colonne.mjs`, quattro larghezze):
+`min-height` della colonna immagine **290 a sm** e **356 a md·lg** (assente a xs, dove le
+colonne si impilano); foto **764,16×270 · 738,42×370 · 938×470 · 938×470** con
+`bottom: -40`; sezione **530 · 370 · 470,19 · 469**. A sm il testo è 216, quindi la riga
+resta al `min-height` 290 e la foto (370) sporge 40 sopra e 40 sotto: copre **esattamente**
+la sezione, che è `40 + 290 + 40`.
+
+**In Figma** tutte e diciotto le varianti portavano come default `template=elenco` — il
+template di `a01`, `a06` e `b01`. Su `b-promo` quel default fa la colonna di testo **452**,
+la riga si allunga con lei, e la foto (ancorata al fondo col vincolo `MAX`, che era già
+giusto) lascia **122px vuoti in cima**. Corretto: le quattro varianti `b-promo` hanno ora
+`template=base, note=true`, che è ciò che b05 rende.
+
+| banda | variante prima | variante dopo | sezione del kit |
+|---|---:|---:|---:|
+| xs | 794 | 558 | 530 |
+| sm | **532** | **370** | **370** |
+| md | 513 | **469** | 470,19 (con breadcrumb) |
+| lg | 565 | **469** | **469** |
+
+E il fondo della foto: `picTopSuVariante` **0** e `picFondoOltreVariante` **0** a sm, `−1`
+e `0` a md·lg — cioè la foto copre la sezione dal bordo al bordo, e il pixel di sfasamento
+a lg **è del kit** (sezione 469 = 40+33+356+40, foto a `y=−1` alta 470).
+
+**Costo zero.** Le quattro istanze di pagina di `b05` autorano lo slot (98 · 102 · 118 ·
+118, i valori del kit), quindi il gate delle 200 altezze è identico riga per riga —
+impronte 3722701944 · 3799039282 · 3548158092 · 3036692565 — e `b05` resta a
+2039 · 1697 · 1919,1875 · 1946.
+
+**Cancello visivo**: affiancata al kit a scala 1, `sm` accende 589 blocchi su 4416 e `lg`
+1225 su 8700, e **ogni regione accesa sta nella colonna di testo** (x fino a 391 a sm e 575
+a lg): la metà destra, quella della foto, è pulita a tutte e due le bande.
+
+⚠ **Le altre quattordici varianti tengono `elenco` di proposito**: `concept=a` serve cinque
+pagine con cinque template diversi e `concept=b` quattro, quindi lì `elenco` è un
+rappresentante come un altro; `a-promo` ha un consumatore solo (`a06`) e il suo template
+**è** `elenco`. La ragione sta nella descrizione del set, così un giro di uniformazione non
+la disfa.
+
+⚠ **Residuo dichiarato**: a xs la variante esce 558 contro i 530 del kit. La differenza è
+l'`h1` più sottotitolo di default del set, alti **134** dove `b05` ne fa **106** (il
+sottotitolo segnaposto va su tre righe invece di due). È testo condiviso da tutte e 18 le
+varianti, e a sm·md·lg non si vede perché il `min-height` della colonna immagine fa da
+tetto.
