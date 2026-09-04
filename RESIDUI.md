@@ -61,20 +61,6 @@ censimento di quante istanze stanno in un `.btn-container-flow` e quante no.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §2
 
-### 4. La pista `slick-list` è modellata in DUE modi
-
-Otto righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); **sei** — `home` xs
-×2 e tutte e quattro le bande di `brand` — senza il padding del vendor, quindi 23px più corte,
-e **tre di quelle non ritagliano affatto** dove nel kit `.slick-list` è uno dei due soli
-elementi che ritagliano. ⚠ La correzione è a geometria invariata ma **cambia il render**: il
-ritaglio nasconde contenuto che oggi si vede.
-
-⚠ Resta anche un **8 senza causa**: a xs la slide del kit è `card + 8` (422 contro 414),
-costante a 360 · 375 · 600 · 767, e da sm slide == card. Non è margine, non è padding, non è
-discesa di riga: è un'altezza che slick scrive **inline**. Va chiuso prima di eseguire.
-
-📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md)
-
 ### 5. Il marchio del footer a xs: 117 contro 124
 
 Su **tutte e 50 le pagine**, aperta dal 21/08. Il PNG del kit è 128×16 **con 2px trasparenti
@@ -86,6 +72,35 @@ un box fisso interposto fa **crescere di 0,85 due schermate chiuse**.
 ---
 
 ## 🟡 Chiedono una misura kit-side o una decisione
+
+### 4-bis. La pista `slick-list`: tre forme sul verticale, e una fedeltà da scegliere
+
+**Ri-censita il 04/09** — la voce vecchia descriveva la ripartizione al contrario e va letta
+nella tabella qui sotto, non nei suoi numeri. Trenta piste sulle 200 bande:
+
+| padY | righe | dove | scarto dal netto del kit |
+|---|---:|---|---:|
+| **0/7** | 8 | `a02` ×4, `scheda-default` ×4 | ✓ |
+| **8/15** | 16 | `index · MyPoste` ×12, `home` sm ×2 · md · lg | +16 |
+| **0/0** | 6 | `home` xs ×2, `brand` ×4 | −7 |
+
+Il netto del kit è **0/7**, il **border box** — quello che ritaglia — è `traccia + 23`
+(`padding 8/6/15/6` + `margin -8/-6/-8/-6`, `core.css:12694`). In Figma un nodo solo non può
+essere tutti e due. I compensi delle 22 righe divergenti sono **ricostruiti e tornano alla
+cifra** nel genitore (`index` xs padTop 8 = `16 − 8`, padBottom 24 = `32 − 8`; `brand`
+padBottom 39 = `32 + 7`).
+
+⚠ **La forma fedele al ritaglio non è universale**, ed è per questo che la voce non è più 🔴:
+portare `a02`/`scheda-default` a `8/15` chiede **−8 sopra** al genitore, e il primo antenato
+con un padTop è `content-wrap content-bg`, **legato a variabile e condiviso**. ⚠ E le tre
+forme non sono lo stesso tipo di nodo: su `index` la pista è un'**INSTANCE**, altrove un
+**FRAME**.
+
+**La decisione**: flusso (`0/7`, e il ritaglio rasa l'ombra più del kit) contro ritaglio
+(`8/15`, col compenso nel genitore dove è rappresentabile). Va presa per tutte e 30 insieme —
+una famiglia con due modelli dichiarati è peggio di una con un modello imperfetto.
+
+📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md) §04/09
 
 ### 6. Le spaziature senza precedente: 3622 letterali di prodotto
 
@@ -294,6 +309,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | **voce 2: `outcome breakpoint=xs`** | **la ri-misura del 04/09**: la variante xs è **390** (non 336) e le larghezze del `Description` combaciano **alle quattro bande**; il contenuto diverso è **solo sulla main**, mentre le 4 istanze vive hanno il testo e le altezze del kit. Il difetto vero era accanto e ora è chiuso: il bottone a xs largo 390 dove il kit lo tiene a **172,36 centrato** — main `FILL` contro le tre sorelle `HUG`, più un override sull'istanza |
 | **voce 1: il padding di `button-default`** | **il join del 04/09: 215 istanze rese su 215, ZERO divergenti.** Il «133 contro 64» contava i nodi che **non rendono** — i secondi bottoni dello slot, spenti per contratto (631 dichiarate, 217 rese). E il «terzo caso da decidere» era già costruito: il set ha 36 varianti e `Margin = default \| none \| responsive`, coi tre padding a 0 · 4 · 8 come il kit |
 | **voce 3: il separatore del breadcrumb** | **la ri-misura del 04/09**: il `wrap` di `.atom/breadcrumbs-item` vale **17,28** (`/`) e **23,88** (`→`), cioè `12,78 + 4,5` e `19,37 + 4,5` — il kit al centesimo, su **ogni voce delle 35 breadcrumb rese**. Il «16 e 23» descriveva un modello che il file non ha più, e i due numeri della voce avevano **segno opposto** (wrap più largo ⇒ voce più a destra, non a 294 contro 297,95): il confronto ometteva il whitespace dal lato kit. Il residuo di ≤1,6px è l'arrotondamento delle scatole dei TEXT precedenti, il pavimento già dichiarato |
+| **voce 4: l'«8 senza causa» della slide** | **la misura del 04/09**: non è di slick e non è un'altezza inline. È il `margin-bottom: 8` che `core.css:12744` dà al `.btn-container` **solo a xs**, che attraversa `panel-footer` → `cards-wrap` → `.panel-cards-basic` — `padding-bottom: 0` e `border-bottom: 0` su tutti e tre — ed esce fino alla `col`: card 414, colonna 422. Succede **solo su `.panel-cards-basic`**, l'unica card che il kit lascia senza bordo, perché un bordo blocca il collasso. Il resto della voce è ri-censito come **4-bis** |
 
 ---
 

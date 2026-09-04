@@ -14237,7 +14237,7 @@ erano già state chiuse dai giri successivi** — la PILA, l'illustrazione sopra
 
 **La raccolta è `RESIDUI.md`: 26 vivi** (27 quando è nata, meno le tre chiuse dai giri del
 04/09 e più una aperta da loro), ognuno con la misura, dove sta la prova e cosa serve
-per chiuderlo — 4 🔴 (resa, misura pronta), 9 🟡 (chiedono una misura kit-side o una
+per chiuderlo — 3 🔴 (resa, misura pronta), 10 🟡 (chiedono una misura kit-side o una
 decisione), 13 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
 dichiaravano aperte, scritte apposta per non farle ri-aprire.
 
@@ -14461,3 +14461,65 @@ con **un figlio solo**. Portato a 0 sulle 5 varianti che hanno il wrap, larghezz
 ⚠ **Il predicato «l'etichetta è il TEXT più a sinistra dell'item» prende il SEPARATORE**, che
 in Figma è un TEXT anche lui: il primo censimento dava un wrap di 6,5 e sembrava un difetto da
 11px. Si distinguono per i `characters` (`/` e `→`), non per la posizione.
+
+## L'«8 senza causa» era un margine che esce dalla card (04/09)
+
+Quarta voce di `RESIDUI.md`, che poneva un prerequisito esplicito — *«resta un 8 senza causa:
+a xs la slide del kit è `card + 8`, ed è un'altezza che slick scrive inline. Va chiuso prima
+di eseguire»*. Chiuso, e **non era di slick**. Sonda nuova
+`scratchpad/sonda-slick-verticale.mjs` (50 pagine × 4 larghezze: genitore · `.slick-list` ·
+`.slick-track` · `.slick-slide` · card, più la **catena di fuoriuscita** dei margini) →
+`slick-verticale-kit.json`; dettaglio in
+[`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md) §04/09.
+
+**Fatto del kit da non ri-derivare.** Sul carosello `equalize-group-3` di `home` e `brand`, a
+414, la `col-xs-12` misura **422** e la `.panel-cards-basic` dentro **414**. È il
+`margin-bottom: 8` che `core.css:12744` dà al `.btn-container` **solo a xs**, che attraversa
+`panel-footer` → `cards-wrap` → `.panel-cards-basic` — **`padding-bottom: 0` e
+`border-bottom: 0` su tutti e tre**, verificato livello per livello — ed esce fino alla `col`.
+
+> **L'ipotesi «un valore che slick scrive inline» era l'unica che non chiedeva di guardare
+> DENTRO la card.** `.slick-slide` ha `margin: 0` e il suo `style` inline porta solo `width`:
+> bastava leggerlo. Una causa attribuita al vendor chiude la domanda senza risolverla, perché
+> il vendor è il posto dove nessuno va a controllare.
+
+> **Succede su una card sola, e la ragione è la ricetta della superficie.** A xs le altre card
+> prendono il bordo di `.panel-cards:not(.panel-cards-basic)` (`core.css:13160`), e **un bordo
+> blocca il collasso del margine**: sul carosello gemello della stessa pagina, con card
+> `picture`, colonna e card misurano 389 tutte e due. `basic` è l'unica che il kit lascia senza
+> padding e senza bordo.
+
+> **E le due condizioni si spengono insieme, il che fa sembrare il fenomeno legato al
+> breakpoint.** Da sm `doEqualize` scrive un `min-height` sulla card *e* il `margin-bottom` del
+> `.btn-container` è già 0: nessuna delle due regge, e l'8 non c'è. *Quando un difetto compare
+> a una banda sola, conta quante cause cambiano a quella banda prima di attribuirlo a una.*
+
+### Il verticale delle piste: la voce chiamava «giuste» le righe sbagliate
+
+Censite tutte e **30 le piste** sulle 200 bande: **8 a `0/7`** (il netto del kit),
+**16 a `8/15`** (+16), **6 a `0/0`** (−7). La voce diceva *«otto righe come la scatola CSS
+(`padding 8/·/15/·`); sei senza il padding del vendor»* — cioè dava per buone le `8/15` e per
+difettose le `0/0`, e **le otto a `0/7` non le nominava**. Eseguita alla lettera avrebbe
+portato sei righe in una **terza** forma.
+
+> **I compensi si ricostruiscono, e tornare alla cifra è ciò che prova la lettura.** `index`
+> xs ha padTop **8** = `16 − 8` del `.row-space` e padBottom **24** = `32 − 8` del
+> `.slick-dotted` (**0** dove i dots non ci sono); `brand` e `home` xs hanno padBottom **39** =
+> `32 + 7`. Ogni consumatore aveva assorbito nel proprio genitore l'esatto scarto della propria
+> forma — ed è per questo che tutte e trenta le righe stanno su schermate a Σ 0.
+
+> ⚠ **La fedeltà al ritaglio non è universale, e questo declassa la voce da «si esegue» a «si
+> decide».** Il netto è `0/7` ma il **border box** — quello che ritaglia — è `traccia + 23`, e
+> un nodo solo non può essere tutti e due. Portare `a02`/`scheda-default` a `8/15` chiede
+> **−8 sopra** al genitore: `row` è a 0, `col-sm-12` è a 0, e il primo antenato con un padTop è
+> `content-wrap content-bg`, **legato a variabile e condiviso**. Un padding negativo non esiste
+> e un legame condiviso non si rompe per un consumatore.
+
+> ⚠ **Le tre forme non sono nemmeno lo stesso tipo di nodo**: su `index · MyPoste` la pista è
+> un'**INSTANCE**, altrove un **FRAME** — la prima si corregge con un override, la seconda con
+> una scrittura. *Prima di preventivare una passata su una popolazione «uniforme», guarda il
+> `type` dei suoi membri.*
+
+⚠ **E il predicato `^slick-list` prende due popolazioni**: lo stesso nome lo porta anche il
+**nodo da 4px** che sulla campagna trasporta il `margin-bottom: 4` della `.slick-list` del
+vendor — 8 nodi `388×4` senza figli, che non sono piste. Si separano contando i figli.
