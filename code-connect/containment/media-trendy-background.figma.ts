@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8847-24784
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11680
 // source=kit_posteit_current/includes-da/object/cards-trendy-01.html
 // component=.media-trendy-background
 import figma from 'figma'

@@ -153,81 +153,17 @@ problema: usano un altro abstract e il breadcrumb ce l'hanno a tutte le bande.
 
 ---
 
-# Il separatore: la voce era vera quando è stata scritta, e il modello oggi è esatto (04/09)
+# Il separatore, chiuso il 04/09 → [`famiglia-breadcrumb-separatore.md`](famiglia-breadcrumb-separatore.md)
 
-**Voce 3 di `RESIDUI.md`, chiusa senza scrivere niente.** Diceva: *«il separatore del
-breadcrumb è 3–4px più largo del kit su 34 schermate — kit `/` 12,78 e `→` ~18,9 con 4,5 di
-whitespace fra i `li`; Figma `wrap` 16 e 23 con `itemSpacing` 0; a lg la terza voce parte a
-294 dove il kit la mette a 297,95»*. Ri-misurati oggi tutti e due i lati: **il wrap di Figma
-vale 17,28 e 23,88**, cioè il valore del kit al centesimo, su **ogni voce di ogni pagina**.
+La voce 3 di `RESIDUI.md` è stata chiusa quel giorno **da due sessioni in parallelo, che sono
+arrivate alla stessa conclusione**: il `wrap` di `.atom/breadcrumbs-item` vale 17,28 e 23,88,
+cioè `12,78 + 4,5` e `19,37 + 4,5` del kit, e il verso della voce era sbagliato. Il diario che
+resta è quello della famiglia, che scompone anche i glifi; qui basta il rimando.
 
-## Il kit, misurato
-
-`scratchpad/sonda-breadcrumb-separatore.mjs` → `breadcrumb-separatore-kit.json`, 34 pagine
-alla larghezza lg di ognuna (dieci sono a 1200). **Il kit è uniforme**:
-
-| | valore | ancora |
-|---|---:|---|
-| separatore delle voci di mezzo | **12,78** = 2 + 8,78 + 2 | `li + li::before`, `content: " / "`, `padding: 0 .125rem` — `core.css:8910` |
-| separatore della voce corrente | **19,37** = 2 + 13,37 + 4 | `li + li:last-child::before`, `content: "→"`, `padding: 0 .25rem 0 .125rem` — `:8916` |
-| gap fra due `li` | **4,5** | whitespace inline fra due inline-block, a Inter 14 |
-
-Nessuna variazione: `12,78` su tutte le voci di mezzo di tutte le pagine, `19,37`/`19,38`
-sull'ultima, `4,5` costante. La distanza dalla fine di una voce all'inizio dell'etichetta
-successiva è quindi **17,28** e **23,87**.
-
-## Figma, misurato
-
-`.atom/breadcrumbs-item` (`11805:1531`) ha un frame **`wrap`** `FIXED` prima dell'etichetta:
-**17,28** con `paddingLeft 6,5` + TEXT `/` (6) + `paddingRight 4,78`; **23,88** con
-`paddingLeft 6,5` + TEXT `→` (14) + `paddingRight 3,38`. Censite le **35 breadcrumb rese**
-sui frame di pagina a lg: `label.x − item.x` vale **17,28 su ogni `current=false` e 23,88 su
-ogni `current=true`**, senza una sola eccezione.
-
-> **I due `paddingRight` frazionari non sono arbitrari, ed è la parte del modello che si
-> legge come un errore.** Il `paddingLeft` di 6,5 è `4,5 di whitespace + 2 di padding-left`;
-> il `paddingRight` **compensa la differenza d'inchiostro fra i due rasterizzatori** — il kit
-> scrive `" / "` **con gli spazi** (8,78) e il TEXT qui è `"/"` nudo (6), quindi
-> `2 + 2,78 = 4,78`; sulla freccia il kit rende 13,37 e Figma 14, quindi `4 − 0,62 = 3,38`.
-> Il totale resta il valore del kit. Si tocca il totale, mai un addendo da solo — e ora è
-> scritto nella descrizione del set, perché senza quella riga il primo che «pulisce» i
-> decimali rompe due valori giusti.
-
-## Il residuo, che non è il separatore
-
-L'etichetta dell'ultima voce cade fino a **1,6px** più a destra del kit: su `a01` a lg il kit
-la mette a 269,56 e Figma a 271,16. Scomposto, è la somma degli **arrotondamenti di scatola
-dei TEXT precedenti** — `Home privati` 86,08 → **87** (+0,92), `Pacchi` 45,33 → **46** (+0,67):
-`0,92 + 0,67 = 1,59`. Su `glossario`, che ha quattro voci con testi più corti, l'accumulo è
-**+1,35**. È il pavimento già dichiarato per `pagination` (+0,16 per riga) e per la striscia
-dei tab (21 lettere invece di 22), non un difetto del separatore.
-
-> **La voce era vera quando è stata scritta**: descriveva un wrap di **16 e 23**, cioè valori
-> arrotondati che sbagliavano di 1,28 e 0,4 per voce. Quel modello non c'è più, e nessuno ha
-> chiuso la voce — la seconda patologia che `RESIDUI.md` esiste per nominare, dopo quella del
-> residuo con un nome sbagliato.
-
-> ⚠ **E l'aritmetica della voce si contraddiceva da sola.** Se i wrap di Figma fossero stati
-> *più larghi* del kit, la terza voce partirebbe **più a destra**; la voce diceva 294 contro
-> 297,95, cioè più a **sinistra**. I due numeri sono compatibili solo con wrap più *stretti* —
-> ed è quello che erano, perché il confronto ometteva i 4,5 di whitespace dal lato kit.
-> *Quando una voce di backlog porta due numeri, controlla che abbiano lo stesso segno prima di
-> eseguirla.*
-
-**Corretto strada facendo, a costo zero**: il `wrap` portava `itemSpacing: 16` con **un solo
-figlio**, cioè un valore impostato e inerte — il pannello lo mostra come se governasse il
-layout. Portato a 0 sulle 5 varianti che hanno il wrap: larghezze invariate (17,28 · 17,28 ·
-23,88 · 23,88 · 17,28).
-
-**Cancello**: 200 altezze, quattro parti **identiche riga per riga** al baseline
-(167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197 = **556 345,4052**), zero stantie
-e zero sbordi.
-
-> **Il confronto riga per riga si fa senza ricopiare il TSV.** Ri-digitare a mano un TSV
-> prodotto dalla macchina è già costato un errore a questo progetto; e un confronto sulla sola
-> **somma di parte** non tiene, perché due errori di segno opposto dentro la stessa parte
-> danno lo stesso numero. La forma che regge è un **hash polinomiale** calcolato dentro la
-> chiamata Figma e confrontato con quello del file committato:
-> `h = (h * 31 + charCode) % 1000000007`, esatto in double su tutti e due i lati
-> (`h < 1e9` ⇒ `h*31 < 3,1e10`, dentro 2^53) — a differenza dell'FNV, che in JS con
-> `h * 0x01000193` sfonda la precisione.
+Aggiunto dall'altra sessione, e non è nel diario di famiglia: il frame `wrap` portava
+`itemSpacing: 16` con **un figlio solo** — un valore impostato e inerte, che il pannello mostra
+come se governasse il layout. Portato a 0 sulle 5 varianti che il wrap ce l'hanno, larghezze
+invariate (17,28 · 17,28 · 23,88 · 23,88 · 17,28). E l'ancora del separatore, con la ragione dei
+due `paddingRight` frazionari (il `paddingLeft` 6,5 è `4,5 + 2`; il destro **compensa la
+differenza d'inchiostro fra i due rasterizzatori**: il kit scrive `” / ”` con gli spazi, il TEXT
+qui è `”/”` nudo), sta ora nella descrizione del set.

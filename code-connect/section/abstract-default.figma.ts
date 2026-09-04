@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3155-74312
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract-default-12col
+// component=abstract-default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -119,11 +119,20 @@ const buttons = hasButton
 // 4) NESSUN TESTO HA UNA PROPERTY: titolo (che è l'`<h1>` della pagina),
 //    sottotitolo, corpo, label dei due bottoni, voci del breadcrumb. Emetto
 //    segnaposto. Sono cinque property TEXT mancanti.
-// 5) `12col` E `6col` DIFFERISCONO SOLO PER LA COLONNA. `abstract-default-6col`
-//    ha esattamente le stesse property e lo stesso markup, a meno di
-//    `col-sm-12` contro `col-sm-6`. Con una VARIANT `width` sarebbero un
-//    componente solo — e la larghezza è comunque una responsabilità della
-//    pagina che ospita l'intestazione, non dell'intestazione.
+// 5) IL CASO A SEI COLONNE NON HA UN COMPONENTE PROPRIO, ed è la risoluzione
+//    della divergenza che questa nota portava fino al 04/09. `abstract-default-6col`
+//    aveva le stesse property e lo stesso markup a meno di `col-sm-12` contro
+//    `col-sm-6`, ed è stato CANCELLATO: il censimento sui quattro carrier dava
+//    zero istanze su tutte le page (16 di libreria più le 200 bande), e le 40
+//    istanze vive di questo componente sono tutte `FILL`, cioè prendono già la
+//    larghezza dal contenitore. Nel kit a distinguere i due casi non è un
+//    componente ma la colonna che ospita l'intestazione, che è contenuto di
+//    pagina — quindi `col-sm-6` si ottiene mettendo l'istanza in una colonna da
+//    sei, e questo template emette `col-sm-12` perché è ciò che rende ogni
+//    consumatore vivo.
+//    ⚠ Le varianti portano un `minWidth` di radice (360 · 768 · 992 · 1200): in
+//    una colonna più stretta va azzerato sull'istanza, che è contenuto di pagina
+//    e quindi scrivibile.
 export default {
   example: figma.code`
     <div class="${abstractClasses}" id="content-abstract">
@@ -145,7 +154,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'abstract-default-12col',
+  id: 'abstract-default',
   metadata: {
     nestable: true,
     props: { breakpoint, hasBreadcrumb, hasSubtitle, hasBodyText, hasButton, hasSecondButton, contentPattern: hasContentPattern },

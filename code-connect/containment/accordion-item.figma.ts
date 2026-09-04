@@ -41,6 +41,29 @@ const disabled = instance.getEnum('disabled', {
   true: true,
 })
 
+// LA SPUNTA DELLO STEP COMPLETATO — `has check`, aggiunta il 04/09. Nel kit e'
+// `<span class="icon icon-success">` con `sprite.svg#010a-check-m`, e compare a
+// sinistra del titolo solo sugli step gia' validati del wizard VOL
+// (vol-01.shtml 179-260; core.css 9682-9765). Reso: 24x34, fill #006d36.
+//
+// ⚠ ERA L'UNICA COSA che distingueva i due componenti sciolti
+// `accordion-header-closed-lg` e `.accordion-header-VOL-open-true` da questo
+// building block: stessa classe, stesse righe di CSS, stesso markup, e la
+// spunta solo li'. Ora che la porta anche l'item, quei due sono doppioni di
+// due punti dello spazio di stati `state` x `has check`.
+//
+// ⚠ MA NON SONO ANCORA RITIRATI, e la ragione e' una misura: `getInstancesAsync`
+// li dava a sedici istanze TUTTE ghost, e camminando i frame di pagina se ne
+// trovano di VIVE su `vol-01` — che e' una schermata chiusa. Migrarle e'
+// un giro di famiglia (geometria da conservare), non una cancellazione.
+// Numeri in RESIDUI.md; punto 1 di DIVERGENZE-FIGMA.md ancora aperto.
+const hasCheck = instance.getBoolean('has check')
+
+const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
+const check = hasCheck
+  ? figma.code`<span class="icon icon-success"><svg viewBox="0 0 24 24"><use xlink:href="${SPRITE}#010a-check-m"></use></svg></span> `
+  : ''
+
 const isOpen = state === 'open'
 
 // Ordine classi allineato al markup del kit: panel, presentation, disabled.
@@ -98,10 +121,10 @@ const collapseClasses = ['panel-collapse', 'collapse', isOpen ? 'in' : '', 'nojs
 //    la variante pills reale usa <h2> (posteid.shtml riga 278): il livello di
 //    heading dipende dalla gerarchia di pagina e non è modellato in Figma.
 export default {
-  example: figma.code`<div class="${panelClasses}"><div class="panel-heading" id="heading-accordion-item-01"><h3 class="panel-title"><a class="${toggleClasses}" role="button" data-toggle="collapse" href="#accordion-item-01" aria-expanded="${isOpen}" aria-controls="accordion-item-01" title="${label}">${label}</a></h3></div><div id="accordion-item-01" class="${collapseClasses}" role="region" aria-labelledby="heading-accordion-item-01"><div class="panel-body">${content}</div></div></div>`,
+  example: figma.code`<div class="${panelClasses}"><div class="panel-heading" id="heading-accordion-item-01"><h3 class="panel-title"><a class="${toggleClasses}" role="button" data-toggle="collapse" href="#accordion-item-01" aria-expanded="${isOpen}" aria-controls="accordion-item-01" title="${label}">${check}${label}</a></h3></div><div id="accordion-item-01" class="${collapseClasses}" role="region" aria-labelledby="heading-accordion-item-01"><div class="panel-body">${content}</div></div></div>`,
   id: 'building-blocks-accordion-item',
   metadata: {
     nestable: true,
-    props: { presentation, state, disabled },
+    props: { presentation, state, disabled, hasCheck },
   },
 }

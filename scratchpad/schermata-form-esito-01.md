@@ -131,17 +131,63 @@ bande: antialiasing del testo (titolo, descrizione, footer), il marchio «Poste 
 > quindi la larghezza del testo ha un **minimo proprio a sm**. Il numero di righe è una
 > funzione non monotona della banda.
 
-### L'illustrazione: buco di library, dichiarato e non nascosto
+### ~~L'illustrazione: buco di library~~ — la diagnosi era sbagliata, e l'ha detto l'inchiostro (04/09)
 
-Il kit usa `/assets-da/app/generic/img/form-esito-confirm.png`, **161×141** (rapporto
-1,1418, verificato sul file). L'illustrazione della library esterna
-**«Operazione - Completata - C»** ha rapporto **1,4375** (230×160): stesso soggetto, ritaglio
-più largo. È scalata all'**altezza** del kit (141) senza deformarla → 202,69×141. L'immagine
-è centrata e `img-wrap` hugga, quindi la larghezza non tocca l'impaginazione.
+Quel che c'era scritto qui — *«l'illustrazione della library ha rapporto **1,4375** (230×160):
+stesso soggetto, **ritaglio più largo**; non si deforma un'illustrazione remota per farla
+combaciare, la lacuna sta nella descrizione»* — chiudeva la voce senza correggere niente, e
+poggiava su un confronto fra due quantità diverse.
 
-> **Non si deforma un'illustrazione remota per farla combaciare.** Portarla a 161×141
-> avrebbe dato il numero giusto e una figura schiacciata del 20 %: un glifo plausibile che
-> nasconde la lacuna. La lacuna sta nella descrizione del set.
+**Misurato.** Il PNG del kit non ha bordi trasparenti: il bbox alpha di
+`form-esito-confirm@2x.png` è `0,0..322,282` a ogni soglia, quindi l'inchiostro **riempie la
+scatola** e vale 161×141. L'illustrazione di library ha canvas **202,69×141** e inchiostro
+**142,1×125,25** — cioè margine trasparente, non un ritaglio. I due rapporti d'**inchiostro**
+sono `142,1/125,25 = 1,1345` e `161/141 = 1,1418`: differiscono dello **0,64 %**, non del 26 %.
+Ed è la stessa illustrazione: ritagliato l'inchiostro Figma e riportato a 161×141, il diff
+medio col PNG del kit è **4,06** per pixel (per confronto, due asset diversi davano 37÷172 nei
+giri precedenti).
+
+Quindi l'illustrazione era resa **11,5 % più piccola del kit**, su tutte e quattro le bande.
+
+**Corretto** con un frame `img` che dichiara la scatola dell'elemento del kit (161×141), con
+dentro l'istanza riscalata di `141/125,25 = 1,12575` e posata in assoluto perché il suo
+inchiostro cada al centro. `img-wrap` resta **181** di altezza — le quattro bande restano
+802 · 824 · 989 · 1001, il kit alla cifra — e passa da 202,69 a **161** di larghezza.
+
+Verifica sul render, a 414: il disco verde della spunta sta a `y 152..191` **in entrambi** e
+largo 97 nel kit contro 95 in Figma, centro `203,0` contro `202,0`.
+
+> **La scatola di un asset e il suo inchiostro sono due cose diverse — e qui lo scambio stava
+> nella DIAGNOSI, non nel modello.** Chi ha scritto la voce ha confrontato il *canvas*
+> dell'illustrazione remota (1,4375) con l'*inchiostro* del PNG (1,1418), ne ha ricavato «due
+> ritagli diversi» e da lì «non si può fare senza deformare». I due rapporti da confrontare
+> erano quelli dell'inchiostro, e distano lo 0,64 %: la correzione **non deforma niente**,
+> scala uniformemente e dichiara la scatola con un frame.
+
+> **Residuo dichiarato, ed è una scelta fra due assi.** Con un fattore uniforme i due rapporti
+> non possono combaciare entrambi: sul fattore d'**altezza** (1,12575) l'inchiostro esce
+> `159,97 × 141` — altezza esatta, larghezza a −1,03; su quello di **larghezza** (1,133)
+> uscirebbe `161 × 141,91`, cioè 0,91 fuori dalla scatola che il flusso usa. Vince l'altezza,
+> perché è l'asse che impagina.
+
+⚠ E il frame `img` è **esattamente** la firma dell'involucro monofiglio puro che un censimento
+di semplificazione proporrebbe di sciogliere (nessun fill, nessuno stroke, nessun padding, un
+figlio solo). La ragione sta nel nome del nodo e nella descrizione del set: *scioglierlo
+rimette l'inchiostro all'11,5 % in meno.*
+
+### La tela della variante xs: 336 dove il kit dà 390
+
+La variante `breakpoint=xs` era `FIXED 336` con dentro il TEXT `Description` **FIXED 390** —
+che è il valore giusto — quindi il testo veniva **ritagliato** (`absoluteRenderBounds` 336).
+Sulle istanze, che sono `FILL`, la resa era già `390 · 356 · 478,22 · 589,33`, cioè il kit al
+centesimo: il difetto viveva **solo sulla tela del set**. Portata a 390 (la larghezza che il
+kit dà alla `.main-pills` a 414: 414 − 12 − 12), il `Description` rende 375,34 di inchiostro e
+**nessuna istanza si muove**.
+
+> **La tela di una variante è la cella d'autorazione, non un contratto — ma una cella più
+> stretta del proprio contenuto mente a chi apre il set.** Il numero 336 non ha nessuna ancora
+> nel kit; 390 sì. Chiudere la voce dicendo «tanto le istanze rendono bene» avrebbe lasciato
+> il set illeggibile per la ragione opposta a quella scritta nel backlog.
 
 ### Due difetti trovati dal passo 5, e nessuno dei due era dove guardavo
 

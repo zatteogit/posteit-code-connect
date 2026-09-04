@@ -808,3 +808,27 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     il valore di Bootstrap e non quello del kit. Due sono già registrati insieme al §
     «stati nascosti»; il terzo è nuovo. In Figma sono modellati come sono, perché
     unificarli sarebbe una decisione del kit e non del design system.
+
+32. **`.previous-offer s` è CSS morto, e disegna un barrato che il kit non rende mai.**
+    `core.css:11599-11612` azzera la decorazione del tag `s` e mette al suo posto una riga
+    ruotata di −30° con un `::after`; `:11595` gli dà anche un corpo dedicato
+    (`.offer-box.previous-offer s span { font-size: 1.25rem }`). Ma nel markup del kit quel
+    tag **non compare mai**: le sei occorrenze del prezzo barrato sono tutte `<del>`
+    (`cards-detailed-recommended-01.html:37`, `cards-comparison-01.html:25`, `vol-01.shtml:89`,
+    `scheda-default.shtml:127`, `scheda-concept-b03.shtml:131`, `scheda-concept-a03.shtml:141`).
+    Misurato dal DOM su `gamma` e `scheda-default` a 414 e 1334: `.previous-offer s` = **0 nodi**,
+    e il barrato reso è il `line-through` di default del `<del>`. O il markup doveva usare `s`,
+    o le tre regole vanno tolte: finché convivono, chi legge il CSS modella una figura che non
+    esiste. In Figma è modellato ciò che il kit **rende** (`.component/pricing/discount`,
+    16/24 peso 400 con `line-through`).
+
+33. **`brand` include tre volte la stessa card, e le due varianti pronte non le usa nessuno.**
+    `brand.shtml:184-190` include `cards-default-icon-00a.html` **tre volte** dentro la riga
+    `hidden-xs` di «Servizi online utili»: tre card identiche col titolo **«Paga»** e l'icona
+    `ico-generic-document`. Accanto, nella stessa cartella, `cards-default-icon-00a1.html`
+    («Spedisci») e `-00a2.html` («Vieni in Poste») esistono, sono scritte, e **non le include
+    nessuna pagina** — verificato su tutto `pages/` e `includes-da/`: zero consumatori. La
+    firma e' quella di un copia-incolla: la riga `visible-xs` accanto rende invece i tre
+    `.keybtn`, che sono tre servizi **diversi**. In Figma e' riprodotto com'e' (tre «Paga»),
+    perche' il criterio e' la fedelta' alla resa; ma se i tre servizi dovevano essere diversi,
+    e' il markup a essere sbagliato, non il design.

@@ -1,0 +1,1550 @@
+{
+ "home": {
+  "414": {
+   "hero h2.h1": {
+    "n": 5,
+    "resi": 5,
+    "testo": "PosteMobile. 100% Cool, ",
+    "fontSize": "28px",
+    "lineHeight": "36px",
+    "letterSpacing": "0.24px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(255, 255, 255)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     390,
+     72
+    ]
+   }
+  },
+  "768": {
+   "hero h2.h1": {
+    "n": 5,
+    "resi": 5,
+    "testo": "PosteMobile. 100% Cool, ",
+    "fontSize": "28px",
+    "lineHeight": "36px",
+    "letterSpacing": "0.24px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(255, 255, 255)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     410,
+     72
+    ]
+   }
+  },
+  "1024": {
+   "hero h2.h1": {
+    "n": 5,
+    "resi": 5,
+    "testo": "PosteMobile. 100% Cool, ",
+    "fontSize": "36px",
+    "lineHeight": "44px",
+    "letterSpacing": "0.24px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(255, 255, 255)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     538.33,
+     88
+    ]
+   }
+  },
+  "1334": {
+   "hero h2.h1": {
+    "n": 5,
+    "resi": 5,
+    "testo": "PosteMobile. 100% Cool, ",
+    "fontSize": "48px",
+    "lineHeight": "56px",
+    "letterSpacing": "0.32px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(255, 255, 255)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     655,
+     112
+    ]
+   }
+  }
+ },
+ "myposte-index": {
+  "414": {
+   "consultant name": {
+    "n": 2,
+    "resi": 2,
+    "testo": "Roberta Bianchi",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.17px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   },
+   "consultant label": {
+    "n": 1,
+    "resi": 1,
+    "testo": "Il tuo consulente finanz",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   }
+  },
+  "768": {
+   "consultant name": {
+    "n": 2,
+    "resi": 2,
+    "testo": "Roberta Bianchi",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.17px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   },
+   "consultant label": {
+    "n": 1,
+    "resi": 1,
+    "testo": "Il tuo consulente finanz",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   }
+  },
+  "1024": {
+   "consultant name": {
+    "n": 2,
+    "resi": 2,
+    "testo": "Roberta Bianchi",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.17px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   },
+   "consultant label": {
+    "n": 1,
+    "resi": 1,
+    "testo": "Il tuo consulente finanz",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   }
+  },
+  "1334": {
+   "consultant name": {
+    "n": 2,
+    "resi": 2,
+    "testo": "Roberta Bianchi",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.17px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   },
+   "consultant label": {
+    "n": 1,
+    "resi": 1,
+    "testo": "Il tuo consulente finanz",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     190.09,
+     20
+    ]
+   }
+  }
+ },
+ "gamma": {
+  "414": {
+   "price-value": {
+    "n": 3,
+    "resi": 3,
+    "testo": "9",
+    "fontSize": "36px",
+    "lineHeight": "34px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "700",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     23.17,
+     34
+    ]
+   },
+   "price-supvalue": {
+    "n": 3,
+    "resi": 3,
+    "testo": ",00",
+    "fontSize": "20px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     36.02,
+     34
+    ]
+   },
+   "price-currency": {
+    "n": 3,
+    "resi": 3,
+    "testo": "€",
+    "fontSize": "20px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     13.59,
+     34
+    ]
+   },
+   "price-value-text": {
+    "n": 1,
+    "resi": 0,
+    "testo": "Gratuita",
+    "fontSize": "32px",
+    "lineHeight": "30px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     0,
+     0
+    ]
+   },
+   "previous-offer p": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     44.47,
+     24
+    ]
+   },
+   "previous-offer del": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "line-through",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     44.47,
+     20
+    ]
+   },
+   "price-info": {
+    "n": 3,
+    "resi": 3,
+    "testo": "A partire da",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     166,
+     20
+    ]
+   },
+   "price-subinfo": {
+    "n": 4,
+    "resi": 3,
+    "testo": "(iva inclusa)",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     166,
+     24
+    ]
+   }
+  },
+  "768": {
+   "price-value": {
+    "n": 3,
+    "resi": 3,
+    "testo": "9",
+    "fontSize": "40px",
+    "lineHeight": "34px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "700",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     25.81,
+     34
+    ]
+   },
+   "price-supvalue": {
+    "n": 3,
+    "resi": 3,
+    "testo": ",00",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     42.42,
+     34
+    ]
+   },
+   "price-currency": {
+    "n": 3,
+    "resi": 3,
+    "testo": "€",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     16.3,
+     34
+    ]
+   },
+   "price-value-text": {
+    "n": 1,
+    "resi": 0,
+    "testo": "Gratuita",
+    "fontSize": "32px",
+    "lineHeight": "30px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     0,
+     0
+    ]
+   },
+   "previous-offer p": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     44.47,
+     24
+    ]
+   },
+   "previous-offer del": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "line-through",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     44.47,
+     20
+    ]
+   },
+   "price-info": {
+    "n": 3,
+    "resi": 3,
+    "testo": "A partire da",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     182.33,
+     20
+    ]
+   },
+   "price-subinfo": {
+    "n": 4,
+    "resi": 3,
+    "testo": "(iva inclusa)",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     182.33,
+     24
+    ]
+   }
+  },
+  "1024": {
+   "price-value": {
+    "n": 3,
+    "resi": 3,
+    "testo": "9",
+    "fontSize": "40px",
+    "lineHeight": "34px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "700",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     25.81,
+     34
+    ]
+   },
+   "price-supvalue": {
+    "n": 3,
+    "resi": 3,
+    "testo": ",00",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     42.42,
+     34
+    ]
+   },
+   "price-currency": {
+    "n": 3,
+    "resi": 3,
+    "testo": "€",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     16.3,
+     34
+    ]
+   },
+   "price-value-text": {
+    "n": 1,
+    "resi": 0,
+    "testo": "Gratuita",
+    "fontSize": "32px",
+    "lineHeight": "30px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     0,
+     0
+    ]
+   },
+   "previous-offer p": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     44.47,
+     24
+    ]
+   },
+   "previous-offer del": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "line-through",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     44.47,
+     20
+    ]
+   },
+   "price-info": {
+    "n": 3,
+    "resi": 3,
+    "testo": "A partire da",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     247.66,
+     20
+    ]
+   },
+   "price-subinfo": {
+    "n": 4,
+    "resi": 3,
+    "testo": "(iva inclusa)",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     247.66,
+     24
+    ]
+   }
+  },
+  "1334": {
+   "price-value": {
+    "n": 3,
+    "resi": 3,
+    "testo": "9",
+    "fontSize": "40px",
+    "lineHeight": "34px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "700",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     25.81,
+     34
+    ]
+   },
+   "price-supvalue": {
+    "n": 3,
+    "resi": 3,
+    "testo": ",00",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     42.42,
+     34
+    ]
+   },
+   "price-currency": {
+    "n": 3,
+    "resi": 3,
+    "testo": "€",
+    "fontSize": "24px",
+    "lineHeight": "26px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "top",
+    "display": "table-cell",
+    "box": [
+     16.3,
+     34
+    ]
+   },
+   "price-value-text": {
+    "n": 1,
+    "resi": 0,
+    "testo": "Gratuita",
+    "fontSize": "32px",
+    "lineHeight": "30px",
+    "letterSpacing": "-0.6px",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "bottom",
+    "display": "table-cell",
+    "box": [
+     0,
+     0
+    ]
+   },
+   "previous-offer p": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     44.47,
+     24
+    ]
+   },
+   "previous-offer del": {
+    "n": 1,
+    "resi": 1,
+    "testo": "8,99€",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "line-through",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     44.47,
+     20
+    ]
+   },
+   "price-info": {
+    "n": 3,
+    "resi": 3,
+    "testo": "A partire da",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "letterSpacing": "0.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     314.33,
+     20
+    ]
+   },
+   "price-subinfo": {
+    "n": 4,
+    "resi": 3,
+    "testo": "(iva inclusa)",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     314.33,
+     24
+    ]
+   }
+  }
+ },
+ "scheda-default": {
+  "414": {
+   "offer-box previous": {
+    "n": 11,
+    "resi": 11,
+    "testo": "4€al mese",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "middle",
+    "display": "inline-block",
+    "box": [
+     90.23,
+     56
+    ]
+   },
+   "offer-box previous s": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "offer-box previous s span": {
+    "assente": true,
+    "nelDom": 0
+   }
+  },
+  "768": {
+   "offer-box previous": {
+    "n": 11,
+    "resi": 11,
+    "testo": "4€al mese",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "middle",
+    "display": "inline-block",
+    "box": [
+     90.23,
+     56
+    ]
+   },
+   "offer-box previous s": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "offer-box previous s span": {
+    "assente": true,
+    "nelDom": 0
+   }
+  },
+  "1024": {
+   "offer-box previous": {
+    "n": 11,
+    "resi": 11,
+    "testo": "4€al mese",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "middle",
+    "display": "inline-block",
+    "box": [
+     90.23,
+     56
+    ]
+   },
+   "offer-box previous s": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "offer-box previous s span": {
+    "assente": true,
+    "nelDom": 0
+   }
+  },
+  "1334": {
+   "offer-box previous": {
+    "n": 11,
+    "resi": 11,
+    "testo": "4€al mese",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "middle",
+    "display": "inline-block",
+    "box": [
+     90.23,
+     56
+    ]
+   },
+   "offer-box previous s": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "offer-box previous s span": {
+    "assente": true,
+    "nelDom": 0
+   }
+  }
+ },
+ "ui-elements-form": {
+  "414": {
+   "otp small": {
+    "n": 2,
+    "resi": 2,
+    "testo": "tentativo 1 di 3",
+    "fontSize": "13.6px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     95.03,
+     16
+    ]
+   },
+   "small.note": {
+    "n": 6,
+    "resi": 5,
+    "testo": "Numero da\n              ",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     356,
+     18
+    ]
+   },
+   "span.note": {
+    "n": 7,
+    "resi": 7,
+    "testo": "Condizioni generali di s",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     321,
+     18
+    ]
+   },
+   "form-control-static": {
+    "n": 17,
+    "resi": 17,
+    "testo": "Maschile",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     356,
+     40
+    ]
+   },
+   "fcs uppercase": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "label-like": {
+    "n": 24,
+    "resi": 24,
+    "testo": "Sesso",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     40.08,
+     24
+    ]
+   }
+  },
+  "768": {
+   "otp small": {
+    "n": 2,
+    "resi": 2,
+    "testo": "tentativo 1 di 3",
+    "fontSize": "13.6px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     95.03,
+     16
+    ]
+   },
+   "small.note": {
+    "n": 6,
+    "resi": 5,
+    "testo": "Numero da\n              ",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     323,
+     18
+    ]
+   },
+   "span.note": {
+    "n": 7,
+    "resi": 7,
+    "testo": "Condizioni generali di s",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     288,
+     18
+    ]
+   },
+   "form-control-static": {
+    "n": 17,
+    "resi": 17,
+    "testo": "Maschile",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     323,
+     40
+    ]
+   },
+   "fcs uppercase": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "label-like": {
+    "n": 24,
+    "resi": 24,
+    "testo": "Sesso",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     40.08,
+     24
+    ]
+   }
+  },
+  "1024": {
+   "otp small": {
+    "n": 2,
+    "resi": 2,
+    "testo": "tentativo 1 di 3",
+    "fontSize": "13.6px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     95.03,
+     16
+    ]
+   },
+   "small.note": {
+    "n": 6,
+    "resi": 5,
+    "testo": "Numero da\n              ",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     433,
+     18
+    ]
+   },
+   "span.note": {
+    "n": 7,
+    "resi": 7,
+    "testo": "Condizioni generali di s",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     398,
+     18
+    ]
+   },
+   "form-control-static": {
+    "n": 17,
+    "resi": 17,
+    "testo": "Maschile",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     433,
+     40
+    ]
+   },
+   "fcs uppercase": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "label-like": {
+    "n": 24,
+    "resi": 24,
+    "testo": "Sesso",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     40.08,
+     24
+    ]
+   }
+  },
+  "1334": {
+   "otp small": {
+    "n": 2,
+    "resi": 2,
+    "testo": "tentativo 1 di 3",
+    "fontSize": "13.6px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     95.03,
+     16
+    ]
+   },
+   "small.note": {
+    "n": 6,
+    "resi": 5,
+    "testo": "Numero da\n              ",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     533,
+     18
+    ]
+   },
+   "span.note": {
+    "n": 7,
+    "resi": 7,
+    "testo": "Condizioni generali di s",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     498,
+     18
+    ]
+   },
+   "form-control-static": {
+    "n": 17,
+    "resi": 17,
+    "testo": "Maschile",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(93, 94, 97)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     533,
+     40
+    ]
+   },
+   "fcs uppercase": {
+    "assente": true,
+    "nelDom": 0
+   },
+   "label-like": {
+    "n": 24,
+    "resi": 24,
+    "testo": "Sesso",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(26, 28, 30)",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "box": [
+     40.08,
+     24
+    ]
+   }
+  }
+ },
+ "cerca-spedizioni": {
+  "414": {
+   "list-arrow a": {
+    "n": 33,
+    "resi": 33,
+    "testo": "Link che apre una voce d",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     294.42,
+     44
+    ]
+   }
+  },
+  "768": {
+   "list-arrow a": {
+    "n": 33,
+    "resi": 33,
+    "testo": "Link che apre una voce d",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     136.69,
+     68
+    ]
+   }
+  },
+  "1024": {
+   "list-arrow a": {
+    "n": 33,
+    "resi": 33,
+    "testo": "Link che apre una voce d",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     195.44,
+     44
+    ]
+   }
+  },
+  "1334": {
+   "list-arrow a": {
+    "n": 33,
+    "resi": 33,
+    "testo": "Link che apre una voce d",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "600",
+    "fontStyle": "normal",
+    "fontFamily": "Inter, sans-serif",
+    "textDecorationLine": "none",
+    "textTransform": "none",
+    "color": "rgb(0, 71, 187)",
+    "verticalAlign": "baseline",
+    "display": "inline",
+    "box": [
+     276.52,
+     44
+    ]
+   }
+  }
+ }
+}

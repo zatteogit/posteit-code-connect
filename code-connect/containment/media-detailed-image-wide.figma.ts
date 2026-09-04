@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8750-12966
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11487
 // source=kit_posteit_current/includes-da/object/cards-detailed-bg-02.html
 // component=.media-detailed-image-wide
 import figma from 'figma'

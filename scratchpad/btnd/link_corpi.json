@@ -1,0 +1,199 @@
+[
+ {
+  "metriche": "16/24 w600",
+  "n": 487,
+  "pagine": 12,
+  "esempi": [
+   "fedbar-object | Area personale\n       ",
+   "A | Privati",
+   "A | Premium",
+   "btn btn-xs btn-default btn-link | Gestorum nominem\n     "
+  ]
+ },
+ {
+  "metriche": "16/24 w400",
+  "n": 243,
+  "pagine": 12,
+  "esempi": [
+   "skip-link sr-only-focusable-abs | Passa al contenuto pri",
+   "skip-link sr-only-focusable-abs | Passa al footer di pag",
+   "A | Facebook, link etserno",
+   "A | homepage poste.it"
+  ]
+ },
+ {
+  "metriche": "14/22 w400",
+  "n": 200,
+  "pagine": 8,
+  "esempi": [
+   "A | Chi siamo",
+   "A | Sala stampa",
+   "A | Forniture e gare immob"
+  ]
+ },
+ {
+  "metriche": "14/30 w600",
+  "n": 198,
+  "pagine": 10,
+  "esempi": [
+   "btn btn-responsive btn-primary | Acquista online",
+   "btn btn-xs btn-secondary m-0 | Vedi tutti",
+   "btn btn-xs btn-default | segui il link: \n      ",
+   "btn btn-xs btn-primary | Scopri l'offerta"
+  ]
+ },
+ {
+  "metriche": "16/20 w600",
+  "n": 92,
+  "pagine": 12,
+  "esempi": [
+   "accordion-toggle | Lorem ipsum\n          ",
+   "accordion-toggle collapsed | Lorem ipsum\n          ",
+   "accordion-toggle | Tempi",
+   "accordion-toggle collapsed | Prezzi"
+  ]
+ },
+ {
+  "metriche": "16/22.8571 w400",
+  "n": 79,
+  "pagine": 5,
+  "esempi": [
+   "A | Presso gli ATM",
+   "A | In ufficiopostale",
+   "A | Da casa",
+   "text-uppercase | a"
+  ]
+ },
+ {
+  "metriche": "14/20 w600",
+  "n": 63,
+  "pagine": 3,
+  "esempi": [
+   "keybtn keybtn-large | Preventivoluce e gas",
+   "keybtn keybtn-large | Invio pacchi",
+   "keybtn keybtn-large | Bollo auto",
+   "keybtn keybtn-large | Preventivoluce\n       "
+  ]
+ },
+ {
+  "metriche": "16/20 w400",
+  "n": 40,
+  "pagine": 8,
+  "esempi": [
+   "accordion-toggle collapsed | Lorem ipsum",
+   "accordion-toggle collapsed | Area personale",
+   "accordion-toggle collapsed | Assistenza"
+  ]
+ },
+ {
+  "metriche": "14/20 w400",
+  "n": 34,
+  "pagine": 12,
+  "esempi": [
+   "block fs-small text-xs-center text-sm-right | Preferenze Cookie",
+   "A | Nuove condizioni econo",
+   "A | Maiores alias consequa",
+   "A | Quis autem vel eum iur"
+  ]
+ },
+ {
+  "metriche": "16/26 w600",
+  "n": 32,
+  "pagine": 8,
+  "esempi": [
+   "pi-targetarea active | Privati",
+   "pi-targetarea | Premium",
+   "pi-targetarea | Chi siamo"
+  ]
+ },
+ {
+  "metriche": "16/46 w600",
+  "n": 25,
+  "pagine": 4,
+  "esempi": [
+   "btn btn-responsive btn-primary | Acquista online",
+   "btn btn-responsive btn-primary | Spedisci online",
+   "btn btn-responsive btn-default | Scopri di più\n        ",
+   "btn btn-primary btn-responsive | Spedisci online"
+  ]
+ },
+ {
+  "metriche": "18/20 w400",
+  "n": 24,
+  "pagine": 12,
+  "esempi": [
+   "navbar-brand | "
+  ]
+ },
+ {
+  "metriche": "20/30 w600",
+  "n": 21,
+  "pagine": 3,
+  "esempi": [
+   "stretched-link | Paga\n                 ",
+   "A | Lorem\n                ",
+   "A | Scrivi\n               ",
+   "A | Vieni in Poste\n       "
+  ]
+ },
+ {
+  "metriche": "14/29.008 w600",
+  "n": 20,
+  "pagine": 2,
+  "esempi": [
+   "link-lever | Carte",
+   "link-lever | Paga con Postepay",
+   "link-lever active | POS e incassi",
+   "link-lever active | Tutti"
+  ]
+ },
+ {
+  "metriche": "16/35 w600",
+  "n": 18,
+  "pagine": 9,
+  "esempi": [
+   "navbar-object | Cerca nel sito\n       ",
+   "navbar-object | Chiudi\n               "
+  ]
+ },
+ {
+  "metriche": "18/26 w400",
+  "n": 16,
+  "pagine": 3,
+  "esempi": [
+   "A | homepage poste.it",
+   "A | non consectetur nibh i",
+   "A | link a voce accordion ",
+   "A | Poste Delivery Web"
+  ]
+ },
+ {
+  "metriche": "14/24 w600",
+  "n": 13,
+  "pagine": 8,
+  "esempi": [
+   "A | Home privati",
+   "A | Pacchi",
+   "A | MyPoste",
+   "A | Mutui"
+  ]
+ },
+ {
+  "metriche": "16/22.8571 w600",
+  "n": 4,
+  "pagine": 2,
+  "esempi": [
+   "text-uppercase | f",
+   "A | Beni e animali"
+  ]
+ },
+ {
+  "metriche": "16/20 w700",
+  "n": 4,
+  "pagine": 1,
+  "esempi": [
+   "accordion-toggle | Lorem Ipsum Sic",
+   "accordion-toggle collapsed | Excepteur sint sunt"
+  ]
+ }
+]

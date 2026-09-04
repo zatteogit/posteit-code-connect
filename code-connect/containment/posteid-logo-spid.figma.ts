@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=15960-4452
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11807
 // source=kit_posteit_current/pages/posteit-area/iniziative/posteid/posteid.shtml
 // component=posteid-logo-spid
 import figma from 'figma'

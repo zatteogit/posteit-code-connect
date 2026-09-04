@@ -92,20 +92,70 @@ i totali tornano — sono tutte schermate a Σ 0. Correggerlo muove le altezze, 
 > che il ritaglio verticale sia 8 corto per lato — che e' la stessa scelta gia' scritta il
 > 21/08, e che sull'ombra costa quanto costava l'orizzontale.
 
----
+## Ri-censita il 04/09: la voce era stale, e l'«8 senza causa» non si riproduce
 
-# L'«8 senza causa» chiuso, e il verticale non è la voce che era scritta (04/09)
+Il giro del 02/09 ha chiuso l'orizzontale su 38 nodi; la voce 4 di `RESIDUI.md` descriveva
+ancora lo stato **precedente** («otto righe come la scatola CSS, sei senza il padding del
+vendor, tre che non ritagliano»). Censimento di oggi sui 200 frame — **69 `slick-list`, 11
+firme**:
 
-Ripresa della **voce 4 di `RESIDUI.md`**, che poneva un prerequisito esplicito: *«resta un 8
-senza causa — a xs la slide del kit è `card + 8` (422 contro 414) … è un'altezza che slick
-scrive inline. Va chiuso prima di eseguire»*. È chiuso, e **non era di slick**. Sonda nuova:
-`scratchpad/sonda-slick-verticale.mjs` → `slick-verticale-kit.json` (50 pagine × 4 larghezze,
-genitore · `.slick-list` · `.slick-track` · `.slick-slide` · card, con la catena di
-fuoriuscita dei margini).
+| firma | n | che cos'è |
+|---|---:|---|
+| `padV 0/0 · padH 0/0 · clip=false`, più **stretta** del genitore di 2÷1060 | **32** | caroselli **fade** (hero, `banner-campaign`): una slide alla volta, la pista non scorre |
+| `padV 8/15 · padH 18/18 · clip=true · +36` | **16** | la ricetta CSS completa ✓ |
+| `padV 0/0 · padH 18/18 · clip=true · +36` | 6 | orizzontale giusto, verticale a 0 |
+| `padV 0/0 · padH 8/8 · clip=true · +0` | 3 | `home` sm·md·lg |
+| `padV 0/0 · padH 0/0 · clip=false · +0` | 8 | `a02` |
+| `padV 0/33 · padH 0/0 · clip=false · +0` | 3 | `scheda-default` |
+| `padV 0/21 · padH 0/0 · clip=true · +0` | 1 | `carte` xs |
 
-## L'8 è un margine che esce dalla card, e succede su una card sola
+> **Le 32 «piste senza padding» non sono un difetto: sono un altro carosello.** Un `fade` non
+> ha una traccia che scorre — mostra una slide alla volta — quindi la `.slick-list` non
+> sborda e non ritaglia. Un censimento che le mette nella stessa lista degli `slick-h-scroll`
+> accusa metà della popolazione e nasconde i 21 casi veri.
 
-Misurato su `home` e `brand` a 414 (carosello `equalize-group-3`):
+## Il modello della slide, misurato
+
+Su `home` (Notizie) e `myposte-index` («Potrebbe interessarti»), a 360 · 375 · 414 · 600 ·
+767 · 768 · 1024 · 1334:
+
+```
+.slick-list   box = contenuto + 12 (margin 0 -6 + padding 0 6) e + 23 (margin -8/-8 + padding 8/15)
+              contenuto = il BOX del .container
+.slick-track  larghezza = slide × numero di slide, scritta INLINE da slick
+.slick-slide  larghezza = contenuto della lista / slidesToShow, scritta INLINE
+  > div       wrapper senza classe
+  > .col-*    padding 0 12
+  > la card   = slide − 24
+```
+
+`slidesToShow` misurato: **1,2 a xs** (414 → 345, si vede una card e un quinto), **2 da sm**
+(744 → 372, 964 → 482, 1164 → 582).
+
+> **L'«8 senza causa» — «a xs la slide del kit è card + 8, 422 contro 414» — non si
+> riproduce.** Su due caroselli × otto larghezze la card è sempre `slide − 24`, mai `slide − 8`,
+> e nessuna coppia dà 422/414. La descrizione della voce si contraddiceva già («è un'**altezza**
+> che slick scrive inline» per spiegare una differenza di **larghezza**). Il numero resta
+> senza provenienza: chi lo ritrova lo scriva con la pagina e la larghezza da cui viene.
+
+## Che cosa blocca ancora l'esecuzione, e non è l'«8»
+
+La tensione dichiarata il 02/09: il **border box** della `.slick-list` è `traccia + 23` — è
+quello a ritagliare, 8 sopra e 15 sotto — mentre lo **spazio che occupa nel flusso** è
+`traccia + 7`, perché i margini negativi tolgono 16. In Figma un nodo solo non può essere
+tutti e due, e ogni consumatore ha compensato nel proprio genitore: i totali tornano, e sono
+tutte schermate a Σ 0. Si fa **per schermata**, con la scomposizione, non in blocco.
+
+## L'«8 senza causa» si riproduce, e non è una larghezza (04/09, seconda sessione)
+
+Il censimento qui sopra lo dava **senza provenienza**: *«su due caroselli × otto larghezze la
+card è sempre `slide − 24`, mai `slide − 8`»*. È vero — in **larghezza**. Il numero della voce
+è un'**altezza**, e lì si riproduce alla cifra. Sonda:
+`scratchpad/sonda-slick-verticale.mjs` (50 pagine × 4 larghezze: genitore · `.slick-list` ·
+`.slick-track` · `.slick-slide` · card, più la **catena di fuoriuscita** dei margini) →
+`slick-verticale-kit.json`.
+
+Su `home` e `brand` a 414, carosello `equalize-group-3`:
 
 | | 414 | 768 |
 |---|---:|---:|
@@ -117,71 +167,21 @@ Misurato su `home` e `brand` a 414 (carosello `equalize-group-3`):
 È il `margin-bottom: 8` che `core.css:12744` dà al `.btn-container` **solo a xs**, che
 attraversa `panel-footer` → `cards-wrap` → `.panel-cards-basic` — **`padding-bottom: 0` e
 `border-bottom: 0` su tutti e tre**, verificato livello per livello — ed esce fino alla `col`.
-La card resta 414, la colonna diventa 422, e la traccia con lei.
+La card resta 414, la colonna e la traccia diventano 422.
 
-> **Non è una proprietà della slide né un valore che slick scrive**: `.slick-slide` ha
-> `margin: 0` e il suo `style` inline porta solo `width`. L'ipotesi «un'altezza inline» era
-> l'unica che non richiedeva di guardare **dentro** la card.
+> **La voce diceva «slide» e il numero era della COLONNA; diceva «un'altezza che slick scrive
+> inline» e slick non c'entra.** Due imprecisioni che hanno mandato la ri-misura a cercare in
+> larghezza e nel vendor — cioè nei due posti dove non era. Il predicato che l'ha trovato non
+> confronta slide e card: confronta **la card con il proprio genitore**, e poi scende dentro la
+> card a cercare chi ha un margine e chi non lo blocca.
 
-> **Succede solo su `.panel-cards-basic`, e la ragione è la ricetta della superficie.** Le
-> altre card a xs prendono il bordo di `.panel-cards:not(.panel-cards-basic)`
-> (`core.css:13160`), e **un bordo blocca il collasso del margine**: sul carosello
-> `equalize-group-4` della stessa pagina, con card `picture`, colonna e card misurano 389
-> tutte e due. `basic` è l'unica card che il kit lascia senza padding e senza bordo.
+> **Succede su una card sola, e la ragione è la ricetta della superficie.** A xs le altre card
+> prendono il bordo di `.panel-cards:not(.panel-cards-basic)` (`core.css:13160`), e **un bordo
+> blocca il collasso del margine**: sul carosello gemello della stessa pagina, con card
+> `picture`, colonna e card misurano 389 tutte e due. `basic` è l'unica che il kit lascia senza
+> padding e senza bordo.
 
-> **E si vede a xs perché a xs `doEqualize` è spenta.** Da sm il JS scrive un `min-height`
-> sulla card e il margine del `.btn-container` è già 0: nessuna delle due condizioni regge, e
-> l'8 non c'è. Le due cause si spengono insieme, il che è anche il motivo per cui il fenomeno
-> sembrava legato al breakpoint invece che al contenuto.
-
-## Il verticale: tre forme, e la voce chiamava «giuste» quelle sbagliate
-
-Censite tutte e **30 le piste** sulle 200 bande (predicato `^slick-list` con figli > 0 — ⚠ lo
-stesso nome lo porta anche il **nodo da 4px** che sulla campagna trasporta il
-`margin-bottom: 4` della `.slick-list` del vendor: 8 nodi `388×4` senza figli, che non sono
-piste).
-
-| padY | righe | dove | scarto dal netto del kit |
-|---|---:|---|---:|
-| **0/7** | 8 | `a02` ×4, `scheda-default` ×4 | ✓ |
-| **8/15** | 16 | `index · MyPoste` ×12, `home` sm ×2 · md · lg | +16 |
-| **0/0** | 6 | `home` xs ×2, `brand` ×4 | −7 |
-
-⚠ **La voce 4 descriveva la ripartizione al contrario**: *«otto righe come la scatola CSS
-(`padding 8/·/15/·`); sei senza il padding del vendor, quindi 23px più corte»* — cioè dava per
-buone le `8/15` e per difettose le `0/0`, ignorando le otto a `0/7`. È **stale**, e in un modo
-che costa: eseguita alla lettera porterebbe sei righe in una **terza** forma invece che nella
-maggioritaria.
-
-## Il compenso, ricostruito — e il vincolo che decide
-
-Il netto del kit è **0 sopra / 7 sotto** (`padding 8/15` più `margin -8/-8`), mentre il
-**border box** — quello che ritaglia — è `traccia + 23`. In Figma un nodo solo non può essere
-tutti e due, e il costo si sposta ma non sparisce:
-
-- chi porta **`8/15`** ha il ritaglio del kit e deve togliere 16 al genitore. Ricostruito, e
-  torna alla cifra: `index` xs padTop **8** = `16 − 8` del `.row-space`, padBottom **24** =
-  `32 − 8` del `.slick-dotted`, **0** = `8 − 8` dove i dots non ci sono.
-- chi porta **`0/0`** deve dare 7 in più al genitore: `brand` e `home` xs hanno padBottom
-  **39** = `32 + 7`.
-- chi porta **`0/7`** non chiede compenso: `a02` e `scheda-default` hanno il genitore a `0/0`.
-
-> **La forma fedele al ritaglio non è universale, ed è questo a rendere la voce una decisione
-> e non un'esecuzione.** Portare `a02`/`scheda-default` a `8/15` chiede **−8 sopra** al
-> genitore: `row` è a 0, `col-sm-12` è a 0, e il primo antenato con un padTop è
-> `content-wrap content-bg`, che ce l'ha **legato a variabile e condiviso**. Un padding
-> negativo non esiste e un legame condiviso non si rompe per un consumatore: **su quelle otto
-> righe la fedeltà del ritaglio non è rappresentabile.**
-
-> ⚠ **E le tre forme non sono nemmeno lo stesso tipo di nodo.** Su `index · MyPoste` la pista
-> è un'**INSTANCE**, su `home`/`brand`/`a02` un **FRAME**: correggere le prime è un override,
-> le seconde una scrittura. *Prima di preventivare una passata su una popolazione «uniforme»,
-> guarda il `type` dei suoi membri.*
-
-**Che cosa resta da decidere** (voce spostata a 🟡): quale delle due fedeltà vince dove non
-possono stare insieme — il **flusso** (`0/7`, e il ritaglio rasa l'ombra 8 sopra e 8 sotto più
-del kit) o il **ritaglio** (`8/15`, e il compenso va nel genitore dove è rappresentabile). La
-maggioranza oggi porta la seconda; il precedente dell'orizzontale — dove il gioco di 18 è stato
-tenuto **proprio per non rasare l'ombra** — tira dalla stessa parte. Ma su otto righe non si
-può, e una famiglia con due modelli dichiarati è peggio di una con un modello imperfetto: la
-scelta va presa per tutte e 30 insieme.
+> **E le due condizioni si spengono insieme, il che fa sembrare il fenomeno legato al
+> breakpoint.** Da sm `doEqualize` scrive un `min-height` sulla card *e* il `margin-bottom` del
+> `.btn-container` è già 0: nessuna delle due regge, e l'8 non c'è. *Quando un difetto compare a
+> una banda sola, conta quante cause cambiano a quella banda prima di attribuirlo a una.*
