@@ -377,13 +377,29 @@ Il `label-container` delle tre famiglie di input; `Copyright`/`List` fra `footer
 `footer-milano-cortina`; il corpo di `card-trendy-single`/`-stretch`; `title + subtitlexx` fra
 `abstract-default-12col` e `-6col`.
 
-### 14. Lo SLOT al primo livello: `container`[FRAME] + `content`[SLOT]
+### 14. ~~Lo SLOT al primo livello: `container`[FRAME] + `content`[SLOT]~~ — CHIUSA il 04/09, **era già fatta**
 
-Il livello di troppo è quella coppia — **22 casi**, nessuno puro, ma `.layout-content-wrap` è
-il guscio di tutte e 204 le bande con **744 consumatori**. ⚠ Ricreare lo slot sul container
-**rigenera l'id della property e svuota il contenuto autorato** dei 744: l'unica strada è
-spostare il **nodo** slot conservandone l'identità, e va provata su materiale usa-e-getta con
-N>1 consumatori **e un override sul nodo da togliere** — il controllo che è mancato il 02/09.
+`.content-wrap` (`12580:40`) ha **un figlio solo, ed è già lo SLOT `container`**: porta lui
+`paddingLeft/Right`, `minWidth`, `maxWidth` e `layoutGrids`, tutti e cinque **legati**. Lo
+spostamento era stato eseguito nel giro sulla voce 9 il 03/09 — *«uno SLOT sa portare tutto ciò
+che un container porta, e spostarlo conserva id di nodo e id di property»* — e la voce non era
+stata chiusa. La prova controllata che questa voce chiedeva non serve più: il lavoro è fatto e
+verificato dal gate.
+
+**Verificato che i consumatori non siano stati svuotati**: sui 200 frame ci sono **736 slot
+`container`, 734 con contenuto e 2 vuoti** — e i due vuoti sono corretti. Sono i
+`.content-wrap content-bg bg-cyan sr-only` di `assistenza-home` (larghi **1**, il `margin: -1px`
+di Bootstrap già documentato): un wrap per soli lettori di schermo non ha contenuto visibile.
+
+**E il censimento della forma su tutte le page di libreria dice che non ne restano.** FRAME
+monofiglio il cui unico figlio è uno SLOT, dentro un componente: **39 casi, zero puri**. 16 su
+Overlay (`body`/`footer` del modal: `pad` + `gap` + `paddingBottom` legato), 2 su Card
+(`box-summary`: `pad`, `gap`, `fill`, raggio legato), 2 su Navigation (i pannelli
+dell'offcanvas: `pad`, `gap`, un `componentPropertyReferences`), 1 su Section (`panel-body`
+dell'accordion: `pad`). I **18 rimanenti** sono gli `abstract-advantage` di `hero-intro`, che
+non portano niente sul main **e sono il caso del 02/09**: portano l'utility di pagina come
+override su ogni istanza, e la ragione sta scritta nel nome del nodo — `NON rimuovere`, che è
+il posto dove il prossimo censimento la legge prima di cancellare.
 
 ---
 

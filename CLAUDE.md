@@ -15074,3 +15074,33 @@ difetto di resa.
 sulla cella e `margin: 0 -8` sulla riga, misurato su `bacheca` alle quattro larghezze. Il
 contenuto di una cella `gx-3` è `box − 16`; chi applica la convenzione `contenuto = box − 24` di
 `tech/grid/width/*` a una riga `gx-3` sbaglia di 8. Le `.row` normali restano 12/12.
+
+## Una voce eseguita e non chiusa costa quanto una sbagliata (04/09, lo SLOT al primo livello)
+
+Voce 14 di `RESIDUI.md` — *«il livello di troppo è la coppia `container`[FRAME] +
+`content`[SLOT], 744 consumatori, e va provata su materiale usa-e-getta con N>1 consumatori e
+un override sul nodo da togliere»*. Aperto il componente: **`.content-wrap` ha un figlio solo,
+ed è già lo SLOT**, che porta padding, morsetti e `layoutGrids` tutti legati. Lo spostamento era
+stato fatto il 03/09 nel giro sulla voce 9, e nessuno aveva chiuso la voce.
+
+> **La prova controllata più cara è quella che si progetta per un lavoro già fatto.** Stavo per
+> costruire materiale usa-e-getta con più consumatori e un override sul nodo da rimuovere — il
+> controllo che il 02/09 era mancato e che ha rotto sedici righe. Il passo che l'ha evitato non
+> è un'intuizione: è *aprire il componente prima di progettare*, che è il primo passo del ciclo
+> di questo file e l'ho saltato perché la voce sembrava già misurata.
+
+**Le due verifiche che chiudono, e valgono più della chiusura.** Sui 200 frame ci sono **736
+slot `container`, 734 con contenuto e 2 vuoti** — e i due vuoti sono la resa giusta: sono i
+`.content-wrap … sr-only` di `assistenza-home`, larghi 1, dove un wrap per soli lettori di
+schermo non ha contenuto visibile. E il censimento della **forma** su tutte le page di libreria
+— FRAME monofiglio il cui unico figlio è uno SLOT, dentro un componente — dà **39 casi e zero
+puri**: 16 su Overlay, 2 su Card, 2 su Navigation, 1 su Section portano `pad`/`gap`/`fill`/
+riferimenti; i **18 rimanenti** sono gli `abstract-advantage` di `hero-intro`, che sul main non
+portano niente **ed è il caso del 02/09** — l'utility di pagina la portano come override su ogni
+istanza, e la ragione sta scritta nel nome del nodo (`NON rimuovere`).
+
+> **La difesa di un nodo che un censimento proporrebbe di sciogliere è la ragione NEL NOME, non
+> la memoria di chi l'ha misurato.** Diciotto nodi che un predicato strutturale accusa da solo
+> sono sopravvissuti a questo censimento perché il giro che li aveva quasi persi ha scritto lì
+> perché esistono. È la stessa forma del grigio «Crescere sostenibili» e del frame `img` di
+> `outcome`, ed è l'unica che regge a distanza di settimane.
