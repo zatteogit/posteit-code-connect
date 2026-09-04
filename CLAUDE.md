@@ -14617,3 +14617,57 @@ volte. Dettaglio in [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli
 > è `traccia + 7`. Un nodo Figma non può essere tutti e due, ogni consumatore ha compensato nel
 > proprio genitore, e i totali tornano — quindi si fa per schermata, non in blocco. *Quando una
 > voce elenca due ostacoli, controlla quale dei due è ancora vero prima di attaccare il primo.*
+
+## Il componente c'era, con la variante giusta: mancava chi lo montasse (04/09, le onde di `home`)
+
+Ri-censita la voce 11 di `RESIDUI.md` prima di eseguirla — *«la fascia del multiwrap occupa 592
+dove il kit ne dà 530, 29 di bianco sopra e 33 sotto mancano»* — e **diceva il difetto
+sbagliato**: i vuoti c'erano (lo slot rendeva `566 · 574 · 626 · 592`, il `#content-main` del kit
+alla cifra, col `45/33` e `45/41` che sono `1+28+16` e `32+1`). Mancavano **le due onde**, su
+tutte e quattro le bande. È la settima volta che una voce di backlog ri-misurata cambia causa, e
+la seconda in cui metà della voce descrive una cosa che non c'è. Diario in
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+**Fatti del kit da non ri-derivare** (`home`, DOM alle quattro larghezze). `#content-main` è
+`content-multiwrap content-multiwrap-pattern **pattern-02** mosaic-content` con `padding: 1px 0`;
+il primo `.content-wrap` ha `margin-top: 28` e `padding-top: 16`; le onde sono il `::before` del
+primo wrap (`top: -28`) e l'`::after` dell'ultimo (`bottom: -28`), alte **28**, con
+`bg-pattern-content-02-cyan.png` 3300×100 a grandezza naturale. ⚠ E l'onda **bassa si rende solo
+da md**: sotto 992 il `.content-wrap` che porta l'`::after` misura `h=0` a `y=0` nel documento.
+
+> **«Manca un pezzo» e «manca chi lo monta» sono due lavori diversi, e il secondo costa un
+> decimo.** Il set `.content-multiwrap` ha l'asse `pattern` con **già la variante `02`** e l'asset
+> giusto; nove pagine su dieci la usavano. Non c'era niente da costruire: il blocco di `home`
+> montava `.content` generico. *Prima di progettare un pezzo mancante, apri il set che modella
+> quella combinazione di classi e guarda i valori del suo asse* — è la stessa lezione già pagata
+> su `b05`, dove la variante che serviva era esatta e bastava montarla.
+
+> **Il fondo colorato lo dipinge il `.content-wrap`, non il blocco: spostare un padding da un
+> nodo che dipinge a uno che non dipinge conserva il totale e sposta il bordo del colore.** Alla
+> prima passata avevo dato allo slot `pad 28/32` a tutte le bande, come la variante: a xs la
+> fascia cyan è finita **29 px prima** del kit con l'altezza del blocco **esatta**. A xs e sm quel
+> 32 non ha controparte (l'ultimo wrap reso non ha `margin-bottom`) e va restituito al `col`. Il
+> cancello delle altezze non poteva vederlo; l'ha nominato il campionamento del raster.
+
+> **La verifica di una posa periodica è la FASE, non l'estensione.** Campionando le due giunzioni
+> riga per riga, i conteggi di pixel cyan sono identici alla cifra (108, 101, 95, 91, 87, …) con
+> uno scarto costante di **1 px** — il `padding: 1px` del blocco, che il modello non porta e che
+> era già accettato su `a01`. Un'onda larga giusta ma sfasata darebbe gli stessi totali e una
+> sequenza diversa. E la conferma indipendente, ottenuta **senza guardare un pixel**: le `y` del
+> blocco rispetto al frame di pagina coincidono col kit alla cifra (1563 · 1254 · 1219 · 1201).
+
+> ⚠ **`swapComponent` fra due componenti con property SLOT diverse svuota lo slot — ma il
+> contenuto NON è perso: diventa un frame orfano recuperabile per il suo id LOCALE**, cioè
+> l'ultimo segmento del percorso `I…;…` letto **prima** dello swap. L'id letto *dopo* aver toccato
+> lo slot nella stessa chiamata è un altro e non risolve, e la procedura che regge è in due
+> chiamate: una fa lo swap e restituisce l'id, la seconda recupera e ri-appende. Vale anche la
+> trappola gemella: leggere `anchor.visible` su un fratello raccolto **prima** di scrivere i
+> padding solleva *«node does not exist»*, perché una scrittura dentro un'istanza rigenera gli id
+> dei fratelli.
+
+> ⚠ **`scatta_pagine.mjs` riscrive `kit-altezze.tsv` anche quando gli si chiede una pagina sola**,
+> e in questa sessione quella base è in sola lettura: la corsa ha riportato
+> `bacheca-messaggio 1334` da 1987,19 a **1703,19**, cioè il valore corto già noto del segnaposto
+> `fakeimg.pl` misurato senza il generatore locale. Ripristinato con `git checkout`. *Uno
+> strumento che scrive una base derivata come effetto collaterale di uno scatto va eseguito
+> sapendo che cosa tocca.*

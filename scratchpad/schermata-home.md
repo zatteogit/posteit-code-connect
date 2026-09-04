@@ -774,3 +774,96 @@ slide è 389 come la card, non c'è.
 > **Prima di unificare un modello, chiedi che cosa il modello sbagliato sta perdendo.** Qui la
 > risposta è «qualche pixel di una card che non ha ombra», e cambia la priorità del lavoro. La
 > misura resta buona: costava un'ora e vale finché nessuno tocca le piste.
+
+---
+
+## Le due onde del multiwrap, montate (04/09)
+
+Ri-censita la voce 11 di `RESIDUI.md` prima di eseguirla, e **diceva il difetto sbagliato**.
+La voce: *«la fascia del multiwrap occupa 592 dove il kit ne dà 530 … 29 di bianco sopra e 33
+sotto mancano, col totale che torna perché il contenuto interno è 62 più alto»*.
+
+**I vuoti c'erano.** Lo slot `wrap` del blocco rendeva **566 · 574 · 626 · 592**, cioè il
+`#content-main` del kit alla cifra, e il `col-xs-12` dentro portava `45/33` a xs·sm e `45/41` a
+md·lg — dove **45 = 1 + 28 + 16** (padding del blocco + `margin-top` del primo wrap +
+`padding-top`) e **33 = 32 + 1**. Numeri del kit, al posto giusto.
+
+**Mancavano le onde**, su tutte e quattro le bande.
+
+### Il kit, misurato (`scratchpad/btnd/sonda_onde_y.mjs`)
+
+`#content-main` è `content display-pop content-multiwrap content-multiwrap-pattern pattern-02
+mosaic-content`, `padding: 1px 0`; il primo `.content-wrap` ha `margin-top: 28` e
+`padding-top: 16`; le onde sono il `::before` del primo wrap (`top: -28`) e l'`::after`
+dell'ultimo (`bottom: -28`), alte **28**, con `bg-pattern-content-02-cyan.png` (3300×100) a
+grandezza naturale.
+
+y assolute nel documento, e **il fatto che decide il modello**:
+
+| banda | blocco | onda alta | wrap che porta l'`::after` | onda bassa |
+|---|---|---|---|---|
+| xs 414 | 1563..2129 | **1564..1592** | `h=0` a `y=0` | **non si rende** |
+| sm 768 | 1254..1828 | **1255..1283** | `h=0` a `y=0` | **non si rende** |
+| md 1024 | 1219..1845 | **1220..1248** | 1308..1812 | **1812..1840** |
+| lg 1334 | 1201..1793 | **1202..1230** | 1296..1760 | **1760..1788** |
+
+Cioè: l'onda **alta** c'è a tutte e quattro le bande, quella **bassa** solo da md — perché
+sotto 992 il wrap che la porta è nascosto.
+
+### Il componente c'era già, con la variante giusta
+
+`.content-multiwrap` (set 18027:63) ha l'asse `pattern` con i valori `01` e `02`, e la variante
+`02` porta l'asset `bg-pattern-content-02-cyan`. Struttura: SLOT `wraps` con `pad 28/32` (il
+`margin-top` del primo wrap e il `margin-bottom` dell'ultimo), `::before` **ABSOLUTE** a `y=0`,
+e un `FRAME « ::after flow anchor »` alto 32 **in flusso** con `itemSpacing: -32` sulla radice,
+che è il meccanismo con cui l'onda bassa si posa a filo dell'ultimo wrap senza allungare il
+blocco.
+
+Il blocco di `home` montava **`.content` generico**. Nove pagine su dieci avevano già le onde
+(`a01`–`a06`, `index`, `bacheca-messaggio`, `scheda-default` ×2): `home` era la decima.
+
+### Che cosa è stato scritto
+
+| banda | slot `wraps` | `col-xs-12` (da → a) | `::after flow anchor` | blocco |
+|---|---|---|---|---|
+| xs | 28/**0** | 45/33 → **17/33** | **spento** | 582 → 582 |
+| sm | 28/**0** | 45/33 → **17/33** | **spento** | 598 → 598 |
+| md | 28/32 | 45/41 → **17/9** | acceso, `y=594` | 658 → 658 |
+| lg | 28/32 | 45/41 → **17/9** | acceso, `y=560` | 624 → 624 |
+
+Il `17` è il `45` meno i 28 che ora porta lo slot: il contenuto resta **esattamente dov'era**.
+
+### Le verifiche
+
+- **Cancello**: quattro parti identiche alla cifra al baseline — `167 650,6424` /
+  `130 525,0096` / `129 174,3335` / `128 995,4197` = **556 345,4052**, impronte
+  `3722701944 · 3799039282 · 3548158092 · 3036692565`, zero stantie e zero sbordi. Un
+  decoratore assoluto non può muovere un'altezza, ed è la ragione per cui l'assenza era
+  sopravvissuta a ogni cancello numerico.
+- **Le y del blocco rispetto al frame di pagina coincidono col kit alla cifra** su tutte e
+  quattro le bande (1563 · 1254 · 1219 · 1201): conferma indipendente, ottenuta senza guardare
+  un pixel.
+- **Campionamento riga per riga delle due giunzioni a lg**: i conteggi dei pixel cyan sono
+  **identici alla cifra** (108, 101, 95, 91, 87, 83, 80, 77, 74, 71, 69, 66, 63, …) con uno
+  scarto costante di **1 px** — il `padding: 1px` del blocco, che il modello non porta e che su
+  `a01` era già stato accettato. La *fase* del motivo combacia, che è la prova che l'asset e la
+  posa sono quelli giusti.
+- **A xs** l'onda alta combacia allo stesso modo e in fondo il kit non ne ha nessuna, come il
+  modello.
+
+### Due lezioni
+
+> **Il fondo cyan lo dipinge il `.content-wrap`, non il blocco: accorciarlo per far posto al
+> padding dello slot accorcia la VERNICE.** Alla prima passata avevo dato allo slot `pad 28/32`
+> a tutte e quattro le bande, come la variante; a xs la fascia cyan è finita **29 px prima** del
+> kit (2098 contro 2127) con l'altezza del blocco esatta. A xs e sm il 32 dello slot non ha
+> controparte nel kit — l'ultimo wrap reso lì non ha `margin-bottom` — e va restituito al `col`,
+> che è il nodo che dipinge. *Un padding spostato da un nodo che dipinge a uno che non dipinge
+> conserva il totale e sposta il bordo del colore.*
+
+> ⚠ **Lo `swapComponent` fra due componenti con property SLOT diverse svuota lo slot — ma il
+> contenuto NON è perso: diventa un frame orfano recuperabile per il suo id LOCALE**, cioè
+> l'ultimo segmento del percorso `I…;…` letto **prima** dello swap (`12604:40567`,
+> `12704:65543`, …). L'id letto *dopo* aver toccato lo slot nella stessa chiamata è un altro e
+> non risolve. La procedura che regge è in due chiamate: una fa lo swap e restituisce l'id, la
+> seconda recupera e ri-appende.

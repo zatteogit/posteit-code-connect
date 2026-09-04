@@ -184,12 +184,23 @@ Figma **36** dal bordo dove il kit dà **33** (bordo 1 + padding 32). Famiglia c
 istanze**, nessuna altezza lo vede. ⚠ Da riverificare: il padding letto oggi sulla prima
 variante è `1/4`, non il `4` che la voce dichiarava.
 
-### 11. `home`: la fascia del multiwrap occupa 592 dove il kit ne dà 530
+### 11. ~~`home`: la fascia del multiwrap occupa 592 dove il kit ne dà 530~~ — CHIUSA il 04/09
 
-È l'undicesima pagina con `.content-multiwrap-pattern` e **non ha preso l'onda**, perché il suo
-`content-main` non porta i `component/main/multiwrap/*`: 29 di bianco sopra e 33 sotto mancano,
-col totale che torna perché il contenuto interno è 62 più alto. **Due errori che si annullano,
-su una schermata dichiarata chiusa.**
+**La voce diceva il difetto sbagliato, e per metà descriveva una cosa che non c'era.** I vuoti
+non mancavano: lo slot rendeva 566 · 574 · 626 · 592, cioè il `#content-main` del kit **alla
+cifra**, e il `col-xs-12` portava `45/33` a xs·sm e `45/41` a md·lg — dove 45 è `1 + 28 + 16` e
+33 è `32 + 1`, i numeri del kit. Mancavano invece **le due onde**: il blocco montava `.content`
+generico invece di `.content-multiwrap`, che l'asse `pattern` ce l'ha e ha **già la variante
+`02`** con l'asset giusto (`bg-pattern-content-02-cyan`). Nove pagine su dieci l'avevano; `home`
+era la decima.
+
+Fatto: swap del blocco a `.content-multiwrap pattern=02` sulle quattro bande, padding
+riequilibrati perché la geometria non si muova, e l'onda inferiore **spenta a xs e sm**, dove il
+kit non la rende (il `.content-wrap` che porta l'`::after` lì misura `h=0` a `y=0` nel
+documento). Verifica: le quattro parti del cancello identiche alla cifra, e le due giunzioni
+campionate riga per riga contro il kit — **conteggi di pixel identici, scarto di 1 px** (il
+`padding: 1px` del blocco, già accettato su `a01`). Diario in
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
 
 ### 12. `advantage-detail-spec/contenitore`: tre portatori della stessa presenza
 
