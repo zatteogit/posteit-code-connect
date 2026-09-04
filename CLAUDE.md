@@ -15826,3 +15826,88 @@ markup vero è `brand.shtml:228-247`, `hub-indice.shtml:97-107`, `bacheca.shtml:
 `conti.shtml`, `carte.shtml`. ⚠ E la striscia in Figma ha **un consumatore su cinque**: le
 altre quattro pagine compongono la `ul` in pagina — copertura da chiudere, non un difetto
 del set.
+
+## Figma non impagina cio' che non renderizza — e vale anche per le SCRITTURE (04/09)
+
+Chiuso il thread «fai verifica visiva» sul drawer Profilo (`offcanvas`, 14 pagine). Banda
+intro e contenuto al kit alle quattro bande, due template Code Connect riscritti, due difetti
+di passaggio chiusi sul drawer bacheca, e le **200 altezze identiche alla cifra** — impronte
+`3722701944 · 3799039282 · 3548158092 · 3036692565`. Diario in
+[`scratchpad/drawer-profilo.md`](scratchpad/drawer-profilo.md).
+
+> **La regola era gia' scritta qui per le LETTURE — un nodo invisibile tiene geometria stantia
+> per sempre — e vale identica per le scritture di LAYOUT.** La banda intro e' `visible: false`
+> sulla main (il booleano ha default `false`): `layoutSizingHorizontal = 'FILL'` su di lei e'
+> un **no-op silenzioso**, nessun errore, e la rilettura conferma il valore vecchio. La
+> sequenza che funziona e' **accendere → lasciar impaginare → posare gli strati assoluti contro
+> la scatola vera → rispegnere**.
+
+> **Figma non ha margini negativi, ma ha `itemSpacing` NEGATIVO — ed e' il carrier di un
+> margine che deve annullare il padding del genitore.** Nel kit la banda esce dal padding del
+> drawer (`margin: -84px -24px 24px -48px` con `padding: 84px 24px 0 48px`,
+> `core.css:12054-12063`): il margine negativo lo annulla, la banda dipinge da bordo a bordo e
+> se lo riapplica. In Figma il padding era applicato **due volte** — banda 476x220 a (48,84)
+> invece di 548x246 a (0,0), e tutto il resto 34px piu' in basso. Il modello: **il guscio porta
+> solo il `padding-bottom`**, banda e contenuto scorrevole riapplicano i tre padding ognuno per
+> se', e il gap del guscio e' il `margin-bottom` della banda **meno** il `padding-top` che il
+> contenuto riapplica. ⚠ Il valore (−60) e' costante alle quattro bande **per coincidenza del
+> kit**: se una delle due rampe cambia, il conto va rifatto, e sta scritto nella descrizione.
+
+> **Il costo per i consumatori senza quella banda e' zero per COSTRUZIONE, non per fortuna: un
+> gap non si applica fra un elemento e se' stesso.** Con il booleano spento il guscio ha un
+> figlio solo di flusso e il contenuto riparte dal `padding-top` come prima — verificato,
+> coordinate assolute invariate su tutte e **12** le istanze degli altri tre drawer.
+
+> **Un vincolo `MAX` non trattiene una larghezza legata a variabile, perche' quella cresce
+> verso destra.** L'illustrazione usciva a `x=388` con bordo destro 598 in una banda da 548. Il
+> portatore che regge e' un **contenitore steso a tutta la banda**, `ABSOLUTE`, auto-layout con
+> `primaryAxisAlignItems: MAX`: li' e' l'**allineamento** a fare il lavoro che il vincolo non
+> puo' fare, e la larghezza resta libera di crescere. E' la stessa mossa gia' scritta per le
+> posizioni di `hero/intro` — *dove cambia una posizione, si sposta la domanda su una proprieta'
+> che una variabile sa portare*.
+
+> ⚠ **Un drawer si misura aprendo SOLO quello che serve.** Il kit li rende tutti chiusi
+> (`side-offcanvas-close`) e li apre il JS; i quattro pannelli stanno tutti a
+> `position: fixed` nello stesso punto, quindi aprendoli insieme **si impilano e lo scatto
+> mostra il drawer sbagliato** — nel primo giro e' uscito il pannello assistenza, e ci ho
+> costruito sopra mezza diagnosi. E lo scatto va fatto **sull'elemento**: un `position: fixed`
+> in uno screenshot a pagina intera compare una volta sola e non dove lo si cerca.
+
+**Fatti del kit da non ri-derivare** (drawer profilo, DOM aperto a 414 e 768). Le quattro righe
+dell'intro: occhiello `span.fs-small` **14/20 in una line box da 24**, `h2.title-large`
+**28/42** con `mb-2 mb-sm-3`, e due `span.block` 16/24, il secondo dentro uno `strong`. Le
+etichette del riepilogo sono `.label-like` **14/24**. Le tre voci `ul.list-icon` portano
+l'icona come `background-image` inline, 24px a `left 2px` — e la semantica **e' sfasata nel
+kit**: Email ha `064a-sim-card-m`, Telefono `066a-credit-card-m`. L'onda e' il `::after`
+largo `100% + 48 + 24` a `left: -48`, cioe' una **finestra da 28 sul bordo superiore** di un
+pattern 3300x100 centrato. Geometria finale: banda 414x230 e 548x246 a (0,0), wrap 390x146 e
+476x162, intro 286,5x122 e 351x130, pannello scorrevole a 230 e 270.
+
+> **Il cancello delle 200 altezze non poteva vedere niente di tutto questo: un drawer non e' nel
+> flusso di pagina.** E' la ragione per cui il difetto e' sopravvissuto a ogni giro numerico, ed
+> e' la direttiva del 19/08 in forma di conto — *attenzione alle cose che sfuggono alle misure
+> ma non a una comparazione visiva accurata*.
+
+> **L'illustrazione non era «mancante», era di un'altra cosa** — `Impostazioni` della library al
+> posto di `bg-sidebar-profilo`, che e' un **`background-image`, non un'illustrazione di
+> libreria**: la cascata si chiude al **secondo** gradino, la scheda era gia' nella page
+> `Asset`. Diff dell'area **29,24 → 0,10**. *Prima di salire il terzo gradino, chiedi che
+> genere di asset e': un fondo CSS non e' in library per costruzione, e cercarlo li' produce un
+> «non c'e'» che manda a caricarne una copia.*
+
+**E i due template emettevano markup inventato**, che nessun gate poteva vedere perche' `tsc` e
+il gate degli enum leggono i **nomi** delle property, non le classi emesse:
+`offcanvas-default` metteva l'intro dentro il pannello scorrevole e usava
+`close-disk`/`close-icon`, che **non esistono in nessun foglio**; `offcanvas-profile-content`
+emetteva un `<dl class="summary-list">` — ne' la classe ne' il tag esistono nel kit.
+
+⚠ **`setProperties({'Icon Position': 'leading'})` su `button-default` SOLLEVA**: quel set ha
+`default | trailing`, `link/default` ha `leading | trailing`. Due famiglie, due vocabolari per
+lo stesso asse, e `default` e' per giunta la parola che questo file riserva all'ancora —
+`RESIDUI.md` §30.
+
+⚠ E tre trappole minori, tutte pagate: **`figma.createText()` riempie `#000000`** e uno stile
+di testo **non porta il fill** (i due TEXT nuovi sono nati nella classe del «nero puro»);
+**un IIFE `async` dentro uno script `use_figma` ritorna prima di completare** e il risultato
+esce con gli array vuoti — il ciclo va in linea, con `await`; **`execSync(..., {stdio:'inherit'})`**
+sporca lo stdout e rende illeggibile il JSON di una sonda.

@@ -779,6 +779,33 @@ sovrascrivibile su un'istanza. Prove in
 [`scratchpad/famiglia-lever-strip.md`](scratchpad/famiglia-lever-strip.md).
 
 
+### 30 · `Icon Position` ha due vocabolari, e uno dei due usa la parola riservata
+
+`button-default` (e i suoi fratelli che emettono `.btn`) porta l'asse
+**`Icon Position = default | trailing`**; `link/default` e `title-link` portano
+**`leading | trailing`**. Stessa domanda — dove sta l'icona rispetto all'etichetta — e due
+enumerazioni.
+
+⚠ Il costo è immediato e l'ho pagato il 04/09: `setProperties({'Icon Position': 'leading'})` su
+un `button-default` **solleva** *«Unable to find a variant with those property values»*, e chi
+scrive una passata su famiglie miste deve ricordare quale delle due sta toccando. Un template
+che leggesse il valore sbagliato non solleverebbe affatto: emetterebbe una classe vuota.
+
+E `default` qui è la **parola riservata** di questo file: la regola del 02/09 dice che «default»
+lo porta solo chi nel kit ha davvero una classe che finisce in `-default`, mentre il caso base di
+un ramo si chiama **`base`**. Qui non nomina nessuna classe — nomina «icona in testa», che è
+esattamente ciò che `leading` dice.
+
+**Non eseguito**, perché è una decisione di vocabolario su un asse pubblicato con centinaia di
+consumatori, e tocca tre cose insieme: le varianti dei set che emettono `.btn`, il **gate degli
+enum** di Code Connect (che confronta i valori del codice con quelli di Figma, quindi diventa
+rosso finché i template non seguono) e i template stessi. Rinominare il valore di una variante
+**non cambia gli id**, quindi le istanze seguono da sole: il lavoro è tutto nel codice.
+
+Il conto prima di eseguire: quali set portano l'asse, quanti valori ciascuno, e quali template
+lo leggono — `check_template_enums` lo dice in una corsa.
+
+
 ---
 
 ## Archivi separati, che restano dove sono
