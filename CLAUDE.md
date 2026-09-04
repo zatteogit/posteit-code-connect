@@ -14579,3 +14579,41 @@ inchiostro **124 × 16**. Il `.wrap-logo` invece cambia: 390×16 centrato a xs, 
 monofiglio che un censimento di semplificazione proporrebbe di sciogliere**. La ragione sta nel
 nome del nodo e nella descrizione del set: scioglierlo rimette l'inchiostro a 117,33 × 15,19
 sulle due varianti xs.
+
+## Un censimento che accusa metà della popolazione ha messo insieme due componenti (04/09)
+
+Ri-censita la voce 4 di `RESIDUI.md` invece di eseguirla, e la lista dei lavori è cambiata due
+volte. Dettaglio in [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md).
+
+> **Le 32 «piste senza padding» non sono un difetto: sono un altro carosello.** Su 69
+> `.slick-list`, trentadue sono **più strette del genitore** e non ritagliano — e sono i
+> caroselli **fade** (hero, `banner-campaign`), dove una slide sostituisce l'altra e la traccia
+> non scorre. Un predicato che cerca «pista senza il padding del vendor» le prende tutte e
+> accusa il 46 % della popolazione, nascondendo i **21** casi veri. Il discriminante non è il
+> padding: è se la pista **sborda** dal proprio contenitore.
+
+**Fatti del kit da non ri-derivare** (`home` Notizie e `myposte-index`, otto larghezze):
+
+```
+.slick-list   box = contenuto + 12 in orizzontale (margin 0 -6 + padding 0 6)
+                    e + 23 in verticale (margin -8/-8 + padding 8/15)
+              contenuto = il BOX del .container
+.slick-track  larghezza = slide × N, scritta INLINE da slick
+.slick-slide  larghezza = contenuto della lista / slidesToShow, scritta INLINE
+  > div wrapper senza classe  >  .col-* (padding 0 12)  >  la card = slide − 24
+```
+
+`slidesToShow` misurato: **1,2 a xs** (414 → 345: si vede una card e un quinto), **2 da sm**.
+
+> **Il numero che teneva bloccata la voce non si riproduce, e la voce si contraddiceva già.**
+> Diceva *«a xs la slide del kit è card + 8, 422 contro 414 … è un'ALTEZZA che slick scrive
+> inline»* — un'altezza per spiegare una differenza di larghezza. Su due caroselli × otto
+> larghezze la card è sempre `slide − 24`, mai `slide − 8`, e nessuna coppia dà 422/414. *Un
+> residuo senza provenienza non si eredita: si dichiara tale, con l'invito a riscriverlo con
+> la pagina e la larghezza da cui viene.*
+
+> **E il blocco vero era un altro, di modello, già scritto il 02/09**: il border box della
+> `.slick-list` è `traccia + 23` (è quello a ritagliare) mentre lo spazio che occupa nel flusso
+> è `traccia + 7`. Un nodo Figma non può essere tutti e due, ogni consumatore ha compensato nel
+> proprio genitore, e i totali tornano — quindi si fa per schermata, non in blocco. *Quando una
+> voce elenca due ostacoli, controlla quale dei due è ancora vero prima di attaccare il primo.*

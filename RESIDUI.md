@@ -89,15 +89,23 @@ vale fra 0 e 1 a seconda del testo, il separatore era fisso.
 
 ### 4. La pista `slick-list` è modellata in DUE modi
 
-Otto righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); **sei** — `home` xs
-×2 e tutte e quattro le bande di `brand` — senza il padding del vendor, quindi 23px più corte,
-e **tre di quelle non ritagliano affatto** dove nel kit `.slick-list` è uno dei due soli
-elementi che ritagliano. ⚠ La correzione è a geometria invariata ma **cambia il render**: il
-ritaglio nasconde contenuto che oggi si vede.
+**Ri-censita il 04/09**: la descrizione era precedente al giro del 02/09, che ha chiuso
+l'orizzontale su 38 nodi. Oggi sono **69 `slick-list` in 11 firme**, e **32 non sono un
+difetto** — sono caroselli **fade** (hero, `banner-campaign`), dove la pista non scorre e
+quindi non sborda né ritaglia. I casi veri sono **21**: 6 con l'orizzontale giusto e il
+verticale a 0, 3 su `home` con `padH 8/8`, 8 su `a02`, 3 su `scheda-default`, 1 su `carte`.
+La ricetta completa (`padV 8/15 · padH 18/18 · clip`) ce l'hanno **16**.
 
-⚠ Resta anche un **8 senza causa**: a xs la slide del kit è `card + 8` (422 contro 414),
-costante a 360 · 375 · 600 · 767, e da sm slide == card. Non è margine, non è padding, non è
-discesa di riga: è un'altezza che slick scrive **inline**. Va chiuso prima di eseguire.
+⚠ **L'«8 senza causa» NON si riproduce** — su due caroselli × otto larghezze la card è sempre
+`slide − 24` (il gutter della `.col`), mai `slide − 8`, e nessuna coppia dà 422/414. La
+descrizione si contraddiceva già da sé («è un'**altezza** che slick scrive inline» per spiegare
+una differenza di **larghezza**). Il numero resta senza provenienza.
+
+⚠ **Quel che blocca è un'altra cosa, ed è di modello**: il border box della `.slick-list` è
+`traccia + 23` — è quello a ritagliare — mentre lo spazio che occupa nel flusso è `traccia + 7`.
+In Figma un nodo solo non può essere tutti e due, e ogni consumatore ha compensato nel proprio
+genitore: i totali tornano e sono tutte schermate a Σ 0. **Si fa per schermata**, con la
+scomposizione, non in blocco.
 
 📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md)
 

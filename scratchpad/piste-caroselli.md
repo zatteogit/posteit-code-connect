@@ -91,3 +91,57 @@ i totali tornano — sono tutte schermate a Σ 0. Correggerlo muove le altezze, 
 > non puo' essere tutti e due. La convenzione del file modella il flusso (0/7) e accetta
 > che il ritaglio verticale sia 8 corto per lato — che e' la stessa scelta gia' scritta il
 > 21/08, e che sull'ombra costa quanto costava l'orizzontale.
+
+## Ri-censita il 04/09: la voce era stale, e l'«8 senza causa» non si riproduce
+
+Il giro del 02/09 ha chiuso l'orizzontale su 38 nodi; la voce 4 di `RESIDUI.md` descriveva
+ancora lo stato **precedente** («otto righe come la scatola CSS, sei senza il padding del
+vendor, tre che non ritagliano»). Censimento di oggi sui 200 frame — **69 `slick-list`, 11
+firme**:
+
+| firma | n | che cos'è |
+|---|---:|---|
+| `padV 0/0 · padH 0/0 · clip=false`, più **stretta** del genitore di 2÷1060 | **32** | caroselli **fade** (hero, `banner-campaign`): una slide alla volta, la pista non scorre |
+| `padV 8/15 · padH 18/18 · clip=true · +36` | **16** | la ricetta CSS completa ✓ |
+| `padV 0/0 · padH 18/18 · clip=true · +36` | 6 | orizzontale giusto, verticale a 0 |
+| `padV 0/0 · padH 8/8 · clip=true · +0` | 3 | `home` sm·md·lg |
+| `padV 0/0 · padH 0/0 · clip=false · +0` | 8 | `a02` |
+| `padV 0/33 · padH 0/0 · clip=false · +0` | 3 | `scheda-default` |
+| `padV 0/21 · padH 0/0 · clip=true · +0` | 1 | `carte` xs |
+
+> **Le 32 «piste senza padding» non sono un difetto: sono un altro carosello.** Un `fade` non
+> ha una traccia che scorre — mostra una slide alla volta — quindi la `.slick-list` non
+> sborda e non ritaglia. Un censimento che le mette nella stessa lista degli `slick-h-scroll`
+> accusa metà della popolazione e nasconde i 21 casi veri.
+
+## Il modello della slide, misurato
+
+Su `home` (Notizie) e `myposte-index` («Potrebbe interessarti»), a 360 · 375 · 414 · 600 ·
+767 · 768 · 1024 · 1334:
+
+```
+.slick-list   box = contenuto + 12 (margin 0 -6 + padding 0 6) e + 23 (margin -8/-8 + padding 8/15)
+              contenuto = il BOX del .container
+.slick-track  larghezza = slide × numero di slide, scritta INLINE da slick
+.slick-slide  larghezza = contenuto della lista / slidesToShow, scritta INLINE
+  > div       wrapper senza classe
+  > .col-*    padding 0 12
+  > la card   = slide − 24
+```
+
+`slidesToShow` misurato: **1,2 a xs** (414 → 345, si vede una card e un quinto), **2 da sm**
+(744 → 372, 964 → 482, 1164 → 582).
+
+> **L'«8 senza causa» — «a xs la slide del kit è card + 8, 422 contro 414» — non si
+> riproduce.** Su due caroselli × otto larghezze la card è sempre `slide − 24`, mai `slide − 8`,
+> e nessuna coppia dà 422/414. La descrizione della voce si contraddiceva già («è un'**altezza**
+> che slick scrive inline» per spiegare una differenza di **larghezza**). Il numero resta
+> senza provenienza: chi lo ritrova lo scriva con la pagina e la larghezza da cui viene.
+
+## Che cosa blocca ancora l'esecuzione, e non è l'«8»
+
+La tensione dichiarata il 02/09: il **border box** della `.slick-list` è `traccia + 23` — è
+quello a ritagliare, 8 sopra e 15 sotto — mentre lo **spazio che occupa nel flusso** è
+`traccia + 7`, perché i margini negativi tolgono 16. In Figma un nodo solo non può essere
+tutti e due, e ogni consumatore ha compensato nel proprio genitore: i totali tornano, e sono
+tutte schermate a Σ 0. Si fa **per schermata**, con la scomposizione, non in blocco.
