@@ -14798,3 +14798,23 @@ descrive.**
 > scritti a mano. *Il censimento che serve non è «chi consuma questo token» ma «per ogni
 > proprietà di questa famiglia, quali consumatori la legano»*: la prima domanda dà due elenchi
 > disgiunti che sembrano completi, la seconda dà la matrice coi buchi.
+
+## Una rampa senza ancora non è falsificabile (04/09, voce 15)
+
+Chiusi **10 dei 22 stili di testo senza descrizione**, fra cui **tutti e sei gli `heading/*`**,
+che era la parte che la voce nominava per nome — aperta dal 16/08 con la ragione già scritta:
+*senza l'ancora la loro rampa non è verificabile contro il kit*. Ancore verificate contro il CSS
+**prima** di scriverle, e le metriche combaciano al centesimo: `h1`/`.title-extralarge` 28/42
+ls 0,19 peso 600 (`core.css:289-296`), `.title-large` uguale ma peso 700, `h2` 24/36 ls 0,16
+peso 700 **pop-condizionato a lg** (`:301` + `:14377`), `h3` 20/30, `h5` 16/20 ls 0,17,
+`.btn` 16/46 (`:9931-9940`), `.btn-xs` 14/30 (`:9953-9957`), `.disclaimer`/`.note` 12/18
+(`:339-343`). Gate: quattro parti identiche alla cifra (**556 345,4052**) — una descrizione non
+muove un pixel, ed è ciò che rende questa la classe col miglior rapporto valore/rischio.
+
+> **I dodici rimasti non sono stati chiusi di proposito, e la ragione è la stessa per cui la
+> voce esisteva.** Per `.component/pricing/*` la mappa c'è (`.price-detail .price-value` 40/34
+> ls −0,6 peso 700, 36/34 a xs; `.price-value-text` 32/30 peso 600) ma **non è verificata**, e
+> `.previous-offer s` dichiara addirittura `text-decoration: none` — quindi il barrato di
+> `pricing/discount` viene da un'altra regola che non ho ancora trovato. *Una descrizione
+> scritta su un'ancora non verificata è peggio di una mancante: chi la legge la usa come prova,
+> e il difetto diventa non falsificabile due volte.*

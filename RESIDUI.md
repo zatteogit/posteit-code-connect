@@ -297,10 +297,30 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 
 ## ⚪ Coerenza e debito dichiarato
 
-### 15. 22 stili di testo senza descrizione
+### 15. 12 stili di testo senza descrizione — era 22, il 04/09
 
-Fra cui tutti e sei gli `heading/*` (voce aperta dal 16/08). Senza l'ancora la loro rampa **non
-è falsificabile** contro il kit.
+**Chiusi tutti e sei gli `heading/*`** (voce aperta dal 16/08), più quattro fra bottoni e note.
+Le ancore sono state verificate contro il CSS prima di scriverle, e **le metriche combaciano col
+kit al centesimo**: `heading/extralarge` = `h1, .h1, .title-extralarge` 28/42 ls 0,19 peso 600
+(`core.css:289-296`), `heading/large` = `.title-large` stesse metriche peso 700,
+`heading/medium` = `h2` 24/36 ls 0,16 peso 700 **pop-condizionato a lg** (`:301`, `:14377`),
+`heading/small` = `h3` 20/30, `heading/extrasmall` = `h5` 16/20 ls 0,17,
+`.component/button/label/md` = `.btn` 16/46 (`:9931-9940`), `.component/button/label/xs` =
+`.btn-xs` 14/30 (`:9953-9957`), `.component/note/regular` = `.disclaimer`/`.note` 12/18
+(`:339-343`), più i due gemelli `-hover`.
+
+**Restano 12, tutti `.component/*`**: `abstract/hero-heading`, `consultant-name/bold`,
+`data/body`, `form/supporting-text`, `link/large`, `link/large-hover`, `link/medium-hover`,
+`link/small`, `pricing/detail-cent`, `pricing/detail-unit`, `pricing/detail-word`,
+`pricing/discount`. Mappa parziale già raccolta e **non ancora verificata** — quindi non
+scritta: `.price-detail .price-value` 40/34 ls −0,6 peso 700, con 36/34 a xs
+(`core.css:11704-11710` e `:13134`); `.price-detail .price-value-text` 32/30 peso 600
+(`:11713-11717`). ⚠ Da misurare prima di chiudere: il letter-spacing di `pricing/detail-word`,
+e **in quale contesto `.previous-offer` rende davvero barrato** — `.previous-offer s` dichiara
+`text-decoration: none`, quindi il barrato di `pricing/discount` viene da un'altra regola.
+
+> *Una descrizione scritta su un'ancora non verificata è peggio di una descrizione mancante:
+> chi la legge la usa come prova.*
 
 ### 16. ~~`component/search-filter/button-height` è orfana e ha il valore giusto~~ — CHIUSA il 04/09
 
