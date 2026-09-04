@@ -15104,3 +15104,30 @@ istanza, e la ragione sta scritta nel nome del nodo (`NON rimuovere`).
 > sono sopravvissuti a questo censimento perché il giro che li aveva quasi persi ha scritto lì
 > perché esistono. È la stessa forma del grigio «Crescere sostenibili» e del frame `img` di
 > `outcome`, ed è l'unica che regge a distanza di settimane.
+
+## Un addon di troppo, non un numero da ritarare (04/09, il tile di `bacheca`)
+
+Il reperto della voce 8, isolato fino alla causa. `bacheca` a sm: la riga annidata dentro il
+tile è **590 in Figma e 586,81 nel kit**, e le celle `FIXED` che ne derivano sbagliano
+proporzionalmente. **Lo spazio disponibile è lo stesso in tutti e due — 670 — e a divergere è
+come lo si spende**: il kit `586,81 + 16 + 16 (margini) + 27,19 + 24 (due addon) = 670`, Figma
+`pad 0/46 + gap 16 + un addon da 18 = 80` contro gli 83,19 del kit.
+
+> **Quando un contenitore ha il numero giusto e il contenuto no, il difetto è nella
+> ripartizione — e la ripartizione si legge sommando i pezzi, non confrontando il totale.**
+> Il 670 combacia alla cifra: chi si fermasse lì chiuderebbe il caso. La differenza compare solo
+> scrivendo i due addendi accanto, e allora nomina anche la causa: **il kit ha due addon, Figma
+> uno.** Non è un numero da correggere di 3,19, è un elemento che manca — e ritararlo
+> nasconderebbe la struttura invece di ripararla.
+
+> ⚠ **Decima volta che un predicato sui nomi risponde «niente» senza fallire, e due volte di
+> fila nello stesso giro.** Cercavo i frame di `bacheca` con `nome.indexOf('bacheca —')`: il
+> frame si chiama **`bacheca · Bacheca — sm`**, quindi la risposta è stata `[]` — che si legge
+> come «quel nodo non c'è» e manda a cercare altrove. *Lo slug del ciclo non è il prefisso del
+> nome del frame*: fra i due c'è il titolo umano della schermata, e il predicato che regge è la
+> regex completa oppure `startsWith(slug + ' ')`.
+
+Non corretto qui, di proposito: `tile/content` ha **64 istanze vive su 5 slug**, e il 16/08 il
+censimento aveva già mostrato che i quattro consumatori rifluiscono a **tre soglie diverse** —
+quindi è un giro di famiglia che comincia misurando gli altri quattro, non una scrittura.
+Aperto in `RESIDUI.md` §8-bis con tutta l'aritmetica, così chi lo apre non ri-misura.

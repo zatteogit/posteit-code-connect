@@ -247,17 +247,35 @@ puo' portare**, perche' sono frazioni di righe **annidate** (`.tile-col.flex-gro
 `.panel-body`, celle dentro celle) o di ripartizioni miste - lo stesso limite gia' scritto per
 `.building-blocks/table/row`. Cablarli chiede un carrier nuovo per famiglia, non `tech/grid/*`.
 
-⚠ **Il sedicesimo e' il reperto, ed e' su una schermata CHIUSA a Sigma 0.** `bacheca` a sm: la
-riga annidata `.row.gx-3` dentro il tile e' **590 in Figma e 586,81 nel kit** (+3,19), e le sue
-celle ne derivano proporzionalmente - `col-sm-10` 491,67 contro 486,34 (+5,33), `col-sm-8`
-393,33 contro 385,88. A divergere non e' la cella: e' il contenitore, che nel kit e'
-`.tile-col.flex-grow-2`. Un difetto di sola larghezza, invisibile a tutti e tre i cancelli:
-e' la classe che questa voce esisteva per trovare. Da chiudere nel giro di `bacheca`.
+⚠ **Il sedicesimo e' il reperto, ed e' su una schermata CHIUSA a Sigma 0** - v. 8-bis.
 
 ⚠ **Fatto del kit da non ri-derivare: `gx-3` e' un gutter di 16 (8+8), non 24** - `padding: 8px`
 sulla cella e `margin: 0 -8` sulla riga, misurato su `bacheca` alle quattro larghezze. Quindi
 il contenuto di una cella `gx-3` e' `box - 16`; chi applica la convenzione `contenuto = box - 24`
 di `tech/grid/width/*` a una riga `gx-3` sbaglia di 8. Le righe `.row` normali restano 12/12.
+
+### 8-bis. `bacheca`: la riga annidata del tile e' +3,19, su una schermata chiusa a Sigma 0
+
+Trovato il 04/09 misurando i campioni della voce 8 **contro il kit** invece di classificarli.
+Difetto di **sola larghezza**: invisibile alle 200 altezze, alle fasce e al diff a blocchi.
+
+**Il kit** (`bacheca` a 768, DOM): `.tile-col.flex-grow-2` **586,81** con `margin: 0 16px`,
+piu' due `.tile-col-addon` da **27,19** e **24**. Lo spazio disponibile nel `.panel-heading` e'
+**670** e si ripartisce `586,81 + 16 + 16 + 27,19 + 24 = 670` alla cifra. Dentro la colonna, la
+`.row.gx-3` e' 602,81 di box (`margin: 0 -8`) e la cella `col-sm-12` ha contenuto **586,81**.
+
+**Figma**: `.building-blocks/tile/content` e' 670 - **lo stesso numero** - ma lo ripartisce
+`pad 0/46 + gap 16 + addon 18 = 80` dove il kit ne spende **83,19**. Da cui `Fields` e la
+`row gx-3` a **590** invece di 586,81, e le celle `FIXED` che ne derivano: `col-sm-10` 491,67
+contro 486,34, `col-sm-8` 393,33 contro 385,88.
+
+**Non e' un numero da ritarare: e' un addon di troppo.** Il kit ne ha **due** (27,19 e 24),
+Figma **uno** da 18. Rifarlo chiede di rimodellare gli addon di `tile/content`, che ha **64
+istanze vive su 5 slug**: e' un giro di famiglia, e va aperto misurando prima gli altri quattro
+consumatori (`cerca-risultati-luoghi`, `conti`, `carte`, `posteid`), perche' il 16/08 il
+censimento aveva gia' mostrato che i quattro rifluiscono a **tre soglie diverse**.
+
+⚠ **Fatto del kit gia' misurato**: `gx-3` e' un gutter di **16** (8+8), non 24 - v. voce 8.
 
 ### 9. ~~`profilo`: 30px che si compensano dentro una schermata a Σ 0~~ — CHIUSA il 04/09
 
