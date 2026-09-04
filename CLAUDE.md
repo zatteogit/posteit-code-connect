@@ -15911,3 +15911,40 @@ di testo **non porta il fill** (i due TEXT nuovi sono nati nella classe del «ne
 **un IIFE `async` dentro uno script `use_figma` ritorna prima di completare** e il risultato
 esce con gli array vuoti — il ciclo va in linea, con `await`; **`execSync(..., {stdio:'inherit'})`**
 sporca lo stdout e rende illeggibile il JSON di una sonda.
+
+## Una prova distruttiva dentro una passata mista non ha perimetro (04/09)
+
+Costo: **−4430 su 16 frame di quattro schermate chiuse** (`bacheca` 1163,91 → 879,89 a xs,
+`cerca-risultati-luoghi` 2131 → 1675, `bpol/conti`, `bpol/carte`), nessun undo via Plugin API, e
+il file ripristinato dalla cronologia versioni — che riporta indietro anche le scritture buone
+dello stesso giorno. Quelle stanno in `scratchpad/ripristino-04-09.js`, idempotente.
+
+Volevo sapere se lo slot `Content` delle istanze di `tile` fosse autorato o ereditato, e ho usato
+il predicato distruttivo: `try { slot.children[0].remove() } catch { 'ereditato' }`. La chiamata
+faceva anche altro (tre rinomine), e' andata in timeout, e aveva gia' applicato.
+
+> **Un `try/catch` non e' una guardia contro la distruzione: qui l'effetto collaterale sta
+> esattamente nel ramo che il test voleva riconoscere.** `remove()` **riesce** sul contenuto
+> autorato e **fallisce** su quello ereditato, cioe' il catch scatta solo nel caso in cui non fa
+> danno. Un predicato costruito cosi' non ha un caso sicuro: distrugge tutto cio' che identifica.
+
+> **E il predicato non distruttivo era a portata**: `instance.overrides` elenca i nodi
+> sovrascritti, e un figlio di slot autorato compare li'; in alternativa si confronta
+> `slot.children` con quelli della main. La regola gia' scritta qui — *la prova va fatta su
+> materiale usa-e-getta* — ha un corollario che mancava: **se la prova e' distruttiva, la
+> passata deve contenere SOLO la prova.** Non perche' sia piu' pulito: perche' cosi' un
+> fallimento ha un perimetro, e il ripristino non porta via nient'altro.
+
+> **Il gate lo ha nominato in dieci minuti, ed e' l'unica ragione per cui il danno e'
+> recuperabile.** L'impronta di p0 e' uscita 2868773095 contro le 3722701944 attese; senza il
+> confronto riga per riga la somma di parte sarebbe stata comunque diversa, ma il ripristino
+> sarebbe arrivato dopo altre ore di scritture sopra il danno. *La regola «dopo un errore si
+> rilegge lo stato» vale anche quando l'errore e' un timeout su una passata che credi in sola
+> lettura: se dentro c'e' una scrittura, non lo e'.*
+
+**E una lezione indipendente, dallo stesso giro: una passata che corregge il CONTENUTO non
+corregge il NOME del layer.** Il 03/09 le 121 pill `COMPONENTE` → `COMPONENT` erano state
+sistemate nei `characters`; il censimento del 04/09, che legge `n.name`, ne ha trovate **84**, e
+**81 su 84 avevano il testo gia' inglese e il nome ancora italiano**. Un TEXT ha due stringhe e
+una passata ne tocca una: il censimento successivo, se legge l'altra, le ritrova tutte e sembra
+che il lavoro non sia mai stato fatto.

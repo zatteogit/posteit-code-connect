@@ -808,6 +808,67 @@ lo leggono — `check_template_enums` lo dice in una corsa.
 
 ---
 
+---
+
+### 31. Il ripristino del 04/09, e le sei decisioni che aspettano — aperta il 04/09
+
+✅ **Ripristino ESEGUITO il 04/09.** L’utente ha ripristinato dalla cronologia versioni e le
+dieci scritture buone dello stesso giorno sono state rifatte con
+`scratchpad/ripristino-04-09.js` (idempotente): gate a **quattro impronte identiche al
+baseline** — 3722701944 · 3799039282 · 3548158092 · 3036692565 — 200 frame, zero sbordi,
+`bacheca` 1163,89 e `cerca-risultati-luoghi` 2131 di nuovo al loro valore. La ragione del
+ripristino e’ in `CLAUDE.md`, sezione «Una prova distruttiva dentro una passata mista non ha
+perimetro»: una prova con `remove()` aveva svuotato lo slot `Content` di 64 istanze di `tile`,
+per −4430 su 16 frame di quattro schermate chiuse. Lo script resta come traccia di che cosa il
+ripristino porta via insieme al danno.
+
+**Le sei decisioni prese il 04/09 e non ancora eseguite** (l’utente ha risposto, il lavoro no):
+
+1. **Tiles — un asse in un posto solo.** `tile` e `tile-content` non coincidono (uno dipinge il
+   pannello con fondo bianco, stroke `#e2e2e6` e padding 8/16, l’altro e’ la riga e non dipinge
+   niente), ma portano **gli stessi due assi**, `layout` × `expanded`, e i consumatori li
+   impostano sempre uguali: e’ questo a farli sembrare lo stesso componente. Da fare: `tile`
+   tiene solo `expanded` (accende lo slot `Details`), `tile-content` solo `layout` (le tre forme
+   sono strutturalmente diverse). Da 4+4 varianti a 2+3.
+   ⚠ Misurato prima di scrivere: su 50 frame le istanze sono `tile` 16 (varianti usate: solo
+   `fluid/false` 14 e `selectable/false` 2), `tile-content` 12, `tile-field` 46. `fixed` e
+   `expanded=true` **non li usa nessuno**. Le due istanze `selectable` vanno migrate PRIMA di
+   cancellare la variante che le ospita. E `expanded` su `tile-content` e’ **inerte**: le due
+   varianti `fixed` differiscono per l’etichetta dell’azione (contenuto dello slot `Actions`) e
+   per un FRAME grezzo (`Field / Stato`), che e’ un’istanza scollegata da ricomporre.
+   ⚠ Resta da misurare: gli slot delle istanze sono autorati o ereditati? **Il predicato NON e’
+   distruttivo**: `instance.overrides` elenca i nodi sovrascritti, oppure si confronta
+   `slot.children` con quelli della main.
+2. **Vetrina dei contenitori di famiglia**: blocco EXAMPLE / DOC accanto al campione per
+   `.tab-content`, `.offcanvas-item`, `.offcanvas-panel` (lo slot vuoto e i metadata spenti non
+   si mostrano nudi). I tre hanno gia’ il prefisso «.» dallo script di ripristino.
+3. **Il predicato del tier guadagna un secondo criterio**: «lo usa l’utente?» **E** «ha una resa
+   propria?» — un contenitore che esiste solo per contenere va in «.» anche se composto in
+   pagina. ⚠ Da misurare quante famiglie cadono nel criterio nuovo **prima** di applicarlo, e da
+   scrivere nella sezione Tassonomia di Foundations.
+4. **Anteprime per modo come blocchi EXAMPLE / DOC**, ma solo dove l’aspetto cambia davvero fra
+   le bande («tipo header», direttiva utente): non un numero ma un predicato. Le candidate sono
+   le 32 famiglie che rispondono al breakpoint **per modo** senza asse variante; fra queste
+   vanno tenute quelle che legano BOOLEAN o STRING per modo (cioe’ cambiano la composizione),
+   non quelle che legano solo FLOAT o COLOR (cioe’ cambiano un numero). Le 51 con asse
+   `breakpoint` l’anteprima ce l’hanno gia’ dentro; le 80 mute non ne hanno bisogno.
+5. **`.media-detailed-image-vertical`**: il fill e’ un segnaposto grigio `#cdd1d8` 310×500.
+   Va la fotografia **`generic/`** (decisione utente), che e’ la piu’ neutra; la scelta per
+   consumatore resta sull’istanza. ⚠ Lo stesso nome di file esiste in `postepay/`,
+   `bancoposta/` e `generic/` con fotografie diverse: la cartella fa parte dell’identita’.
+6. **`.ripple` — atomo + blocco EXAMPLE / DOC** (decisione utente): il prefisso lo mette lo
+   script di ripristino, il blocco che ne dichiara durata, easing e i quattro colori no.
+
+**E una convenzione di naming proposta dall’utente**, da confermare prima di applicarla:
+`accordion` base · `accordion_posteid-credentials` specializzazione · `accordion-item` building
+block · `.accordion-indicator` atomo. Misurato: **250 nomi su 257 sono gia’ kebab** (194 piani
++ 56 col punto) e gli underscore sono **zero**, quindi il carattere e’ libero. L’underscore
+porta una distinzione che il kebab non ha — nel kit la specializzazione condivide la classe
+base (`class="panel-cards panel-cards-detailed"`) mentre il pezzo e’ un’altra classe — e non
+perde la proprieta’ «il nome e’ il selettore», perche’ per una specializzazione il nome non era
+gia’ un selettore singolo. ⚠ Vincolo da scrivere nella regola: **`_` come PRIMO carattere
+esclude dalla pubblicazione**, esattamente come `.`.
+
 ## Archivi separati, che restano dove sono
 
 | archivio | contenuto | stato |
