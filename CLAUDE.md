@@ -14526,3 +14526,56 @@ Glifi allo stile del `li` (Inter 600 14px): `/` 5,31 · spazio 3,48 · `→` 13,
 ⚠ E la trappola delle entità è tornata nello stesso giro: `set.description = vecchia + nota`
 è un giro **leggi → modifica → riscrivi**, quindi ri-scappa la parte vecchia (qui due `&quot;`).
 Si scioglie prima di riscrivere, e la nota nuova si scrive già in forma stabile.
+
+## Il difetto era di due varianti su sei, e le altre quattro lo nascondevano in due decimali (04/09)
+
+Chiusa la voce 5 di `RESIDUI.md`, aperta il 21/08: **192 bande su 200** rendono ora il marchio
+del footer con inchiostro `124 × 16,06` a `x = 2`, dove il kit dà `124 × 16` a `x = 2`.
+Cancello **identico riga per riga** su tutte e quattro le parti. Dettaglio in
+[`scratchpad/famiglia-footer-marchio.md`](scratchpad/famiglia-footer-marchio.md).
+
+**Fatti del kit da non ri-derivare**: `<img>` del footer **128 × 16 a tutte e quattro le
+bande** (nessuna regola lo ridimensiona), PNG 128×16 con **2px trasparenti per lato** →
+inchiostro **124 × 16**. Il `.wrap-logo` invece cambia: 390×16 centrato a xs, 128×16 con
+`float: left` e margini 8/32/8/0 a sm, 128,66×20 con `pt-md-1` e margini 16/8/16/0 da md.
+
+> ⚠ **I due file di un `srcset` non sono lo stesso disegno scalato, e il confronto va fatto col
+> 1x.** Il `logo-poste-italiane-medium.png` ha 2px trasparenti per lato e altezza 16; il `@2x`,
+> riportato a scala 1, ne ha **1** ed è alto **16,5**. È il file 1x che il browser serve a
+> `deviceScaleFactor: 1`, cioè alla scala a cui questo progetto scatta il kit — e misurare
+> l'@2x qui dà 126×16,5, che non è il numero da inseguire.
+
+> **Il difetto era di due varianti su sei, e le quattro corrette lo erano con la scatola del
+> kit nascosta in due compensatori.** `sm` e `md` avevano l'istanza a `125,13 × 16,85` —
+> misura che rende `124 × 16` alla cifra — dentro un wrap con `paddingLeft/Right` **1,43**
+> (cioè `(128 − 125,13)/2`) e `paddingTop/Bottom` **7,57** e **3,15** (cioè 8 e 4, meno lo 0,85
+> di troppo dell'istanza). *Valori a due decimali che non stanno su nessuna scala sono la firma
+> di un aggiustamento fatto per far tornare un totale*, e vanno letti come una domanda: quale
+> numero stanno compensando?
+
+> **La voce diceva «quattro varianti su sei si correggono col padding, le due col wrap fluido
+> no» — e il conto era all'incontrario.** Le quattro col padding **rendevano già giusto**; a
+> sbagliare erano proprio le due col wrap fluido. Il ribaltamento nasce dalla stessa causa del
+> caso `outcome` dello stesso giorno: `absoluteRenderBounds` su un'istanza scalata è
+> inaffidabile (dava 125,4×17,66 dove l'inchiostro vero è 124×16), e da lì «tutte e sei
+> sbagliano di poco» invece di «due sbagliano di sette». *Il rapporto fra la scatola
+> dell'istanza e l'inchiostro della sua main è l'unica lettura che regge.*
+
+> **Il residuo che resta è una deformazione dello 0,35 %, ed è dello stesso ordine della
+> differenza fra i due disegni.** L'istanza sta a `125,13 × 16,85`, che non è un rescale
+> uniforme (0,84547 contro 0,8425); il rapporto d'inchiostro della library è 7,724 e quello del
+> kit 7,75, cioè **0,33 %**. Non si sta piegando un'illustrazione per farla combaciare: si sta
+> assorbendo lo scarto fra due disegni quasi identici, e le alternative uniformi darebbero
+> `124 × 16,06` o `123,57 × 16`.
+
+> ⚠ **Il render di PAGINA mentiva, quello del NODO no.** Dopo la correzione il PNG del frame
+> dava ancora `145..262 = 118`, e due richieste con `maxDimension` diverso hanno restituito lo
+> stesso file (**md5 identico**): cache. Rasterizzato il solo frame `logo` — chiave di cache
+> diversa — l'inchiostro esce `124 × 16 a x = 2`. E la geometria lo diceva già: *quando un
+> raster sbaglia solo una delle due estremità (x d'inizio giusta, larghezza vecchia), non è la
+> geometria a essere sbagliata.*
+
+⚠ E il frame `logo` è, per la seconda volta in un giorno, **esattamente la firma dell'involucro
+monofiglio che un censimento di semplificazione proporrebbe di sciogliere**. La ragione sta nel
+nome del nodo e nella descrizione del set: scioglierlo rimette l'inchiostro a 117,33 × 15,19
+sulle due varianti xs.

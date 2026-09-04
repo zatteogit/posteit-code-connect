@@ -101,13 +101,31 @@ discesa di riga: è un'altezza che slick scrive **inline**. Va chiuso prima di e
 
 📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md)
 
-### 5. Il marchio del footer a xs: 117 contro 124
+### 5. ~~Il marchio del footer a xs: 117 contro 124~~ — CHIUSA il 04/09
 
-Su **tutte e 50 le pagine**, aperta dal 21/08. Il PNG del kit è 128×16 **con 2px trasparenti
-per lato** → inchiostro 124; Figma scala sulla **scatola** della main remota (148×20) invece
-che sul suo inchiostro (146,66×18,99). Quattro varianti su sei si correggono col padding del
-`wrap-logo`; le due col wrap **fluido** no — `resize()` propaga la scatola e non la vernice, e
-un box fisso interposto fa **crescere di 0,85 due schermate chiuse**.
+**192 bande su 200** rendono ora l'inchiostro `124 × 16,06` a `x = 2`; il kit dà `124 × 16` a
+`x = 2`. Gate identico riga per riga.
+
+Il difetto era di **due varianti su sei** (le `xs`, istanza a 118,4×16 → inchiostro
+117,33×15,19); le altre quattro erano **già giuste** nella resa, con la scatola del kit
+nascosta in due compensatori a due decimali (`pad` 1,43 orizzontale, 7,57 e 3,15 verticale).
+Ora un frame **`logo` 128×16** dichiara la scatola dell'`img` e i padding del `wrap` tornano ai
+valori del kit — **zero pixel di altezza**, perché le due varianti `HUG` perdono 0,85 dal
+figlio e lo riprendono nel padding.
+
+⚠ **Il render di pagina mentiva**: dopo la correzione dava ancora 118, e due richieste con
+`maxDimension` diverso hanno restituito lo stesso file (md5 identico). Il raster del **nodo**
+dà 124×16.
+
+📄 [`scratchpad/famiglia-footer-marchio.md`](scratchpad/famiglia-footer-marchio.md)
+
+### 5-bis. `milano-cortina`: il marchio del footer è un TEXT dove il kit ha l'immagine
+
+`footer-milano-cortina` rende «Poste Italiane» come **TEXT 111×20**; il kit
+(`footer-content-info-milano-cortina.html:174-176`) ha lo **stesso** `<img>` dentro lo stesso
+`.wrap-logo` di tutti gli altri footer, cioè 128×16 di scatola e **124×16** di inchiostro.
+Sostituirlo cambia 111→124 di larghezza e 20→16 di altezza su una schermata **chiusa**: chiede
+prima la misura kit-side di quel footer, banda per banda.
 
 ---
 
