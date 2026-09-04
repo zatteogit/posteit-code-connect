@@ -14235,9 +14235,9 @@ erano già state chiuse dai giri successivi** — la PILA, l'illustrazione sopra
 > ogni giro chiude qualcosa e scrive la chiusura *nella propria sezione*, mai in quella dove
 > la voce era stata aperta.
 
-**La raccolta è `RESIDUI.md`: 26 vivi**, ognuno con la misura, dove sta la prova e cosa serve
+**La raccolta è `RESIDUI.md`: 27 vivi**, ognuno con la misura, dove sta la prova e cosa serve
 per chiuderlo — 5 🔴 (resa, misura pronta), 9 🟡 (chiedono una misura kit-side o una
-decisione), 12 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
+decisione), 13 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
 dichiaravano aperte, scritte apposta per non farle ri-aprire.
 
 > **Le verifiche fatte per scriverla valgono quanto la raccolta.** Due voci si sono chiuse
@@ -14256,3 +14256,30 @@ lo smistamento è quello di sempre: difetto del **kit** in `CENSIMENTO.md`, buco
 volte il numero era vecchio e due volte cambiava la causa — e il costo non è la precisione: è
 che una lista sbagliata manda a lavorare su un difetto che non c'è, che è il modo più caro di
 sbagliare che questo progetto conosca.
+
+## Il predicato per «è mergiato» non è il diff dei contenuti (04/09)
+
+Chiudendo il giro, l'utente ha chiesto che **gh sia allineato**. Main è allineata (zero PR
+aperte, `main` e il ramo allo stesso SHA), ma restano **28 rami remoti**. Per sapere quali si
+possono cancellare ho confrontato ogni ramo con `main` col diff dei contenuti: **27 su 28
+«divergono», con centinaia di file ciascuno**.
+
+> **Era il predicato sbagliato, e la sua risposta si legge come un allarme.** Quei rami sono
+> fermi a un punto vecchio della storia, quindi il diff contro una `main` andata avanti di
+> centinaia di commit è enorme **per costruzione** — non dice niente su cosa sia stato
+> mergiato. Letta com'era, quella lista significava «27 rami hanno lavoro non mergiato», che è
+> falso. Col predicato giusto — un PR con `merged_at` — sono **28 su 28 mergiati, zero
+> divergenti**.
+
+Ed è la terza forma della stessa trappola, già scritta qui due volte: `merge-base
+--is-ancestor` **vale solo se il merge è un merge commit**, e su uno **squash merge** l'SHA
+cambia, quindi risponde «non mergiato» su un ramo mergiato. Il segnale che regge è il **numero
+del PR nel log di `main`** (`git log origin/main --oneline | grep '(#58)'`) oppure `merged_at`
+sul PR. E per «il ramo è tutto su main» il predicato è il **diff vuoto**, che è la cosa
+opposta a quella che avevo misurato: `git diff --stat origin/main HEAD` senza righe.
+
+⚠ **La cancellazione dei rami resta fuori portata**: `git push origin --delete` risponde **403**
+dal proxy anche su un ramo completamente mergiato (verificato di nuovo il 04/09, con
+`__agentproxy/status` che non riporta failure), e nessun tool MCP GitHub espone il delete di un
+ref — c'è `create_branch`, non il suo inverso. Si ripulisce dall'interfaccia; la lista
+verificata sta in `RESIDUI.md` §27.

@@ -109,14 +109,14 @@ dichiaravano aperte in `CLAUDE.md` e sei erano già state chiuse dai giri succes
 che niente lo dicesse — e una lista che contiene lavori già fatti costa un giro a chi la
 esegue.
 
-Ora la lista è una sola: **26 residui vivi**, ognuno con la misura, dove sta la prova e cosa
+Ora la lista è una sola: **27 residui vivi**, ognuno con la misura, dove sta la prova e cosa
 serve per chiuderlo, più le otto voci **chiuse** che i diari dichiaravano aperte.
 
 | | n | |
 |---|---:|---|
 | 🔴 resa, misura pronta | 5 | `button-default` (tre padding, 133 istanze sbagliate), `outcome` xs, separatore breadcrumb (34 schermate), pista `slick-list` (due modi), marchio del footer a xs (50 pagine) |
 | 🟡 chiedono misura kit-side o una decisione | 9 | 3622 spaziature senza precedente, ~1300 `col-*` con la larghezza a mano, 25 rampe `utility/spacing/*` da cablare, lo SLOT al primo livello (744 consumatori) |
-| ⚪ coerenza e debito dichiarato | 12 | descrizioni degli stili, dump Code Connect, i sei italianismi della prosa, Motion |
+| ⚪ coerenza e debito dichiarato | 13 | descrizioni degli stili, dump Code Connect, i sei italianismi della prosa, Motion |
 
 Restano **archivi separati**, e lo smistamento è una regola: difetto del **kit** in
 [`CENSIMENTO.md`](CENSIMENTO.md) (29 voci), buco della **library** in
