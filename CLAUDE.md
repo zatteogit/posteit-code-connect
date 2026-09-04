@@ -15385,3 +15385,71 @@ Chiuso nello stesso giro il segnaposto che l'utente aveva nominato: lo slot di `
 portava **«0,00€»** dove il kit dà **«15.430,20€»** (`myposte/index.shtml:481`; le altre
 quattro card 180,90€ · 1 · 1 · 1). Zero pixel — i cinque consumatori accesi hanno autorato il
 proprio contenuto, i cinque spenti lo ereditano e non lo mostrano.
+
+## Il vuoto di un blocco non e' del blocco: e' del piu' largo della sua sezione (04/09)
+
+Quattro commenti dicevano «impaginare meglio», «tutto sto spazio?», e la mia risposta
+precedente — la stessa su tutti e tre — parlava del **padding del sample tray**, che con
+quello spazio non c'entrava: tutti e tre avevano risposto «lo vedo ancora». Diario in
+[`scratchpad/gusci-vuoti/RAPPORTO.md`](scratchpad/gusci-vuoti/RAPPORTO.md); gate a quattro
+impronte identiche (3722701944 · 3799039282 · 3548158092 · 3036692565), zero sbordi.
+
+> **Il meccanismo e' una catena di tre nodi, e il vuoto lo eredita chi non lo causa.** Il
+> contenitore di sezione e' `FIXED`, i blocchi sono `FILL`: **ogni blocco della sezione e'
+> largo quanto il piu' largo**. Censite tutte le page, **17 sezioni** hanno piu' di 300px di
+> vuoto, e il caso peggiore era `footer-social-link` con **32px di contenuto in un blocco da
+> 4248** — il 99%. La leva non e' sul blocco che mostra il vuoto: e' sul **dettatore**, e una
+> correzione sola libera tutti i suoi fratelli.
+
+**I due dettatori erano difetti veri, non componenti grandi.**
+
+- **`drilldown-layer`**: 4 varianti larghe 388 in una tela **2763x2417**, con **tre
+  sovrapposte al pixel a (0,0)** e la quarta a (2375, 2151) — la firma del `clone()` in un
+  set `layoutMode: NONE`, gemella di quella gia' pagata sui set in `GRID`. Disposte in
+  colonna col passo della sorella `drilldown-menu` (VERTICAL, gap 64): **516x2220**, e la
+  sezione da **3311 a 1872** con sei blocchi liberati insieme.
+- **`footer-link`**: un COMPONENT **`FIXED 3780`** con dentro un TEXT `FILL` — cioe' un
+  *link di colonna del footer* largo quanto quattro schermi. Nel kit `.footer-column li a` e'
+  `display: inline` e largo quanto il testo (64,78 · 80,89 · 179,7 · 142,69 su `home` a 1334,
+  dentro un `li` da 299,33; `core.css:12577-12594`). Portato a `HUG`: **155**. Sezione Footer
+  da **4328 a 2148**; le tre istanze, che sono `FILL w=720`, non si sono mosse.
+
+> ⚠ **Il primo calcolo di «quanto serve» ha rotto cinque page, e la firma era un numero
+> assurdo.** Cercavo il `sample tray` di ogni blocco, ma su alcune page i blocchi stanno
+> dentro `row › column` e il mio filtro guardava i **figli diretti** della sezione: il massimo
+> veniva da un sottoinsieme. Esito: **66 sbordi**, con la riga di `hero-intro` fuori dalla
+> propria sezione di **11715px** — `Abstract` era passata da 13443 a 1688. Ripristinato ai
+> valori di partenza (catturati nei log dei giri precedenti: *«stampa lo stato di partenza»
+> non e' igiene, e' l'undo*) e rifatto il conto col predicato giusto: **il massimo di
+> `x + width` fra i nodi che NON sono `FILL`**, perche' un `FILL` segue la sezione e non puo'
+> dettarla. E la verifica degli sbordi va **dentro** la passata, subito dopo il resize, con il
+> ripristino automatico se ne trova.
+
+### «Non dipinge» non vuol dire «e' layout»
+
+Tre thread chiedevano di spostare componenti su `Layout`. Il predicato strutturale —
+*un pezzo di layout non dipinge* — applicato a tutte le page da' **43 candidati**, e quasi
+nessuno lo e': sono icone (`.icon-link-document`, `.input-state`), atomi (`.slider-item`),
+link (`footer-link`, `posteid-user-link`), contenitori di famiglia (`tab-content`,
+`offcanvas-item`). *Un censimento che accusa un quinto della popolazione descrive il proprio
+predicato* — e quello che discrimina non e' la geometria ma **l'ancora**: e' un contenitore
+strutturale del kit senza resa propria?
+
+Con quella: **due**, ed erano i due che l'utente aveva indicato — `content-editable-area`
+(`.box-editable-area` non ha nessuna regola CSS di base) e `form-fieldset` (il `«fieldset»`
+raggruppa e non rende). Spostato il **blocco intero**, cosi' il cartiglio viaggia col
+componente e l'id del COMPONENT non cambia: nessuna istanza se ne accorge. `main-pills`
+resta invece su Section, e la ragione e' la stessa misura: **dipinge** — fondo, bordo 1px,
+raggio 8, ombra e padding proprio.
+
+> **Fra due page proposte, a decidere e' l'ancora.** `social-bar` («action o navigation?»)
+> e' `ul.social-bar » li » a » svg`: una lista di **link a destinazioni esterne**, non
+> un'azione — nel kit le azioni sono i `.btn`, che hanno un'altra ancora. Spostata la
+> **sezione intera** invece del solo componente, perche' dentro c'era anche `.social-icons` e
+> smembrarla avrebbe separato l'atomo dalla sua famiglia.
+
+⚠ **E il gate d'igiene ha trovato due difetti preesistenti su page che non avevo toccato**:
+un COMPONENT `Ripple` **sciolto al primo livello** di Action, a `(28, 4900)`, cioe' fuori da
+ogni sezione (il gate lo vieta al punto 3) — spostato dentro `Buttons`, che e' la sezione
+della sua famiglia; e su `Card` **tre sovrapposizioni da 6px** fra sezioni adiacenti, con la
+fila a gutter `76 · −6 · 74`. Ricollocate: tredici page a gutter uniforme e `y = 0`.
