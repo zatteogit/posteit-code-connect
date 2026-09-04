@@ -177,30 +177,19 @@ N>1 consumatori **e un override sul nodo da togliere** — il controllo che è m
 
 ---
 
-### 14-bis. 🔴 190 istanze di pagina rendono da un componente GHOST
+### 14-bis. ~~190 istanze di pagina rendono da un componente GHOST~~ — quasi chiusa il 04/09
 
-Trovata dal riallineamento Code Connect del 04/09. Censimento su **metà dei frame** (100 su
-200, 9204 istanze, 437 main distinte): **94 istanze puntano a 9 ghost** — main cancellate che
-sopravvivono perché hanno istanze (`parent === null && !remote && !removed`) — su 14 pagine,
-quasi tutte chiuse. Sul totale sono ~190.
+**9 ghost e ~190 istanze → 3 ghost e 10 istanze**, con il gate identico riga per riga. Lo
+swap è stato reso sicuro dal confronto della **firma strutturale** ghost ⇄ vivo: cinque
+coppie su sei erano identiche nodo per nodo. La sesta —
+`advantage-detail-spec-boxed`, 84 istanze — **non lo era, e il vivo era quello giusto**
+(124,7 contro 122, cioè il 124,67 del kit): dopo lo swap i box rendono il kit al centesimo.
 
-| ghost | istanze (metà dei frame) | pagine |
-|---|---:|---|
-| `building-block-advantage-detail-spec-boxed` | 42 | gamma · home · landing · premium · milano-cortina · a05 · b04 |
-| `.button-group-chip-single` | 30 | cerca-mappa · conti · carte |
-| `.media-detailed-image-wide` | 7 | cerca-risultati · gamma · brand |
-| `.media-trendy-background` | 6 | home |
-| `posteid-user-link` · `posteid-logo-spid` | 3 | posteid |
-| `pill-showcase/xs/right` + due `.pill-showcase-image/*` | 6 | brand · scheda-default |
-
-**Ognuno ha un gemello vivo con lo stesso nome** (i sei ripuntati dai template stanno in un
-blocco di id contiguo, `18462:*`): il rimedio è `swapComponent` verso il vivo. ⚠ Due famiglie
-hanno le property **rinominate** fra ghost e vivo (`mostra-specifica` → `show-spec`), quindi
-lo swap perde l'override di quella property e va riscritto dopo — e `swapComponent` rigenera
-gli id annidati, quindi la passata va scritta idempotente.
-
-⚠ **Un fix al componente vivo non raggiunge nessuna di quelle istanze**: è la ragione per cui
-questa voce è 🔴 anche se oggi non muove un pixel.
+⚠ **Restano i tre `pill-showcase`** (10 istanze, `brand` e `scheda-default`): lì il vivo ha
+un **modello diverso**, non lo stesso nome — `pill-showcase` con assi `breakpoint` ×
+`picture-position` contro il ghost `pill-showcase/xs/right`, e `.pill-showcase-image` con
+`asset` × `preview` × `focus` contro `.pill-showcase-image/02/mobile/top`. Mappare i nomi
+vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermate.
 
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
 

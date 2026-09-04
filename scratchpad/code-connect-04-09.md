@@ -79,7 +79,27 @@ puntano a 9 ghost**, su 14 pagine quasi tutte chiuse.
 | `posteid-user-link` · `posteid-logo-spid` | 3 | posteid |
 | `pill-showcase/xs/right` + due `.pill-showcase-image/*` | 6 | brand · scheda-default |
 
-⚠ **Un fix al componente vivo non raggiunge nessuna di quelle istanze**, e il ghost muore
-quando l'ultima se ne va. Il rimedio è `swapComponent` verso il gemello vivo — ma due
-famiglie hanno le **property rinominate** fra ghost e vivo (`mostra-specifica` → `show-spec`),
-quindi lo swap perde l'override di quella property e va riscritto dopo. È un giro suo.
+### Eseguito lo stesso giorno: 9 ghost → 3, ~190 istanze → 10
+
+**Ricensimento su tutti e 200 i frame: 18 521 istanze, 539 main distinte, 3 ghost e 10
+istanze**, tutte della famiglia `pill-showcase` su `brand` e `scheda-default`. Il gate delle
+altezze è **identico riga per riga** dopo ognuno dei due lotti.
+
+Il criterio che ha reso sicuro lo swap è il **confronto della firma strutturale** ghost ⇄
+vivo, non il nome: cinque coppie su sei sono risultate **identiche nodo per nodo** (25, 3, 7,
+4 e 1 nodi), quindi lo swap non poteva muovere un pixel — e infatti non l'ha mosso.
+
+> **La sesta non era identica, ed è il caso interessante:** `advantage-detail-spec-boxed`
+> vivo è **124,7** dove il ghost è **122**, col TEXT `servizio` a 20 (una riga) invece di 40
+> (due). Il kit dà **124,67 × 54 a xs** e **175,28 × 78 a lg** — cioè **il vivo è quello
+> corretto**, ed era già stato costruito da un giro precedente senza migrare le istanze. Dopo
+> lo swap i box rendono **124,67 × 54** a xs e **175,27 × 78** a lg: il kit al centesimo.
+> ⚠ E il gate non si è mosso, perché le istanze erano `FILL` e prendevano già la larghezza
+> dalla riga: **il difetto viveva sulla tela della variante**, che è esattamente il posto in
+> cui nessuna misura di pagina lo poteva vedere.
+
+⚠ **Restano i tre `pill-showcase`** (10 istanze): lì il vivo non ha lo stesso nome ma un
+**altro modello** — `pill-showcase` con assi `breakpoint` × `picture-position` contro il
+ghost `pill-showcase/xs/right`, e `.pill-showcase-image` con `asset` × `preview` × `focus`
+contro `.pill-showcase-image/02/mobile/top`. Lo swap chiede di mappare i nomi vecchi sui
+valori nuovi, e va fatto col kit davanti: è il giro di `brand` e `scheda-default`.

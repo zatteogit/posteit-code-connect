@@ -14376,10 +14376,34 @@ accordo e 10 orfani** → **0 e 4**, e i 4 sono gli stessi quattro dichiarati. D
 > che li elenca a parte ed esce 0; mutation test eseguito. È la regola del grigio «Crescere
 > sostenibili» applicata a un gate invece che a un nodo.
 
-⚠ **Aperta, con la misura: 190 istanze di pagina rendono da un componente ghost** (94 su metà
-dei frame, 9 famiglie, 14 pagine quasi tutte chiuse) — `RESIDUI.md` §14-bis. *Un fix al
-componente vivo non raggiunge nessuna di quelle istanze*, ed è questo, non un pixel, a
-renderla urgente.
+### E le pagine rendevano da nove componenti morti
+
+Censite tutte e 200 le bande: **18 521 istanze, 539 main distinte, e ~190 istanze puntavano a
+9 GHOST** su 14 pagine quasi tutte chiuse — main cancellate che sopravvivono perché hanno
+istanze. *Un fix al componente vivo non ne raggiunge nessuna*, ed è questo, non un pixel, a
+renderlo urgente. Dopo il giro: **3 ghost e 10 istanze**, gate identico riga per riga.
+
+> **Il criterio che rende sicuro uno `swapComponent` di massa non è il nome: è la FIRMA
+> STRUTTURALE.** Confrontando ghost e vivo nodo per nodo, cinque coppie su sei sono risultate
+> **identiche** (25, 3, 7, 4 e 1 nodi) — quindi lo swap non poteva muovere un pixel, e infatti
+> non l'ha mosso. Senza quel confronto la stessa passata sarebbe stata una scommessa su 190
+> istanze.
+
+> **La sesta non era identica, ed è il caso che insegna.** `advantage-detail-spec-boxed` vivo
+> è **124,7** dove il ghost è 122, col TEXT `servizio` su una riga invece di due; il kit dà
+> **124,67 × 54 a xs** e **175,28 × 78 a lg**, cioè **il vivo era quello corretto** e un giro
+> precedente l'aveva costruito senza migrare le 84 istanze. Dopo lo swap i box rendono il kit
+> **al centesimo** — e il gate non si è mosso, perché le istanze erano `FILL` e la larghezza
+> la prendevano già dalla riga: **il difetto viveva sulla tela della variante**, che è
+> esattamente il posto in cui nessuna misura di pagina lo può vedere.
+
+⚠ **Nono `use_figma` andato in timeout che aveva applicato TUTTO**: la rilettura ha trovato
+zero istanze residue sui cinque ghost. *Dopo un errore si rilegge lo stato, non si ri-esegue.*
+
+⚠ **Restano i tre `pill-showcase`** (10 istanze): lì il vivo non ha lo stesso nome ma un
+**modello diverso** — assi `breakpoint` × `picture-position` contro un ghost che la variante
+la porta nel nome (`pill-showcase/xs/right`). Mappare i nomi vecchi sui valori nuovi chiede il
+kit davanti: `RESIDUI.md` §14-bis.
 
 ⚠ **E il censimento che parte dal codice non vede un componente NUOVO**: tre asset aggiunti
 alla page `Asset` in giri recenti (`logo-tg-poste`, `cart-promo`, `ico-consulente`) erano
