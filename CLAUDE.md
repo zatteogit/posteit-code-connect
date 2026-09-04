@@ -14237,7 +14237,7 @@ erano già state chiuse dai giri successivi** — la PILA, l'illustrazione sopra
 
 **La raccolta è `RESIDUI.md`: 26 vivi** (27 quando è nata, meno le tre chiuse dai giri del
 04/09 e più una aperta da loro), ognuno con la misura, dove sta la prova e cosa serve
-per chiuderlo — 3 🔴 (resa, misura pronta), 10 🟡 (chiedono una misura kit-side o una
+per chiuderlo — 2 🔴 (resa, misura pronta), 10 🟡 (chiedono una misura kit-side o una
 decisione), 13 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
 dichiaravano aperte, scritte apposta per non farle ri-aprire.
 
@@ -14523,3 +14523,46 @@ portato sei righe in una **terza** forma.
 ⚠ **E il predicato `^slick-list` prende due popolazioni**: lo stesso nome lo porta anche il
 **nodo da 4px** che sulla campagna trasporta il `margin-bottom: 4` della `.slick-list` del
 vendor — 8 nodi `388×4` senza figli, che non sono piste. Si separano contando i figli.
+
+## «La scatola dell'asset» e «l'inchiostro dell'asset» sono due numeri (04/09)
+
+Quinta voce di `RESIDUI.md` ri-misurata e **chiusa senza scrivere niente**: diceva «il `logo`
+del footer rende 117 dove il kit dà 124, su tutte e 50 le pagine, aperta dal 21/08». Oggi
+Figma rende **123,997×16,056 a dx = 2** contro i **124×16 a x = 2** del kit, con **una firma
+sola su 184 bande su 184**. Dettaglio in
+[`scratchpad/footer-logo.md`](scratchpad/footer-logo.md); sonda nuova
+`scratchpad/sonda-footer-logo.mjs` → `footer-logo-kit.json`.
+
+**Fatti dell'asset da non ri-derivare**, letti decodificando il PNG a mano (nel container non
+c'è PIL): `logo-poste-italiane-medium.png` è **128×16 con inchiostro 124×16 a x = 2** — due
+pixel trasparenti per lato, verticalmente pieno; il gemello `@2x` è **256×33**, *non* il
+doppio, con inchiostro **252×33**. I due file non hanno nemmeno lo stesso rapporto (7,75
+contro 7,64). Il kit rende l'`<img>` **128×16 a tutte e quattro le bande su 47 pagine su 47**.
+
+> **La distinzione fra scatola e inchiostro è la ragione per cui questa voce è esistita, ed è
+> la stessa già pagata sul marchio Milano Cortina e sulle illustrazioni stirate.** Il kit
+> misura l'inchiostro; un nodo dimensionato sulla **scatola** di una main remota — che
+> comprende un margine che l'asset del kit non ha — rende più piccolo, **con ogni numero
+> dell'API che torna**. La struttura che chiude il caso è quella che c'è oggi: un frame `logo`
+> alla scatola del kit (128×16) con l'istanza remota posata dentro, così la scatola porta il
+> numero del kit e il vettore ci cade con il proprio inchiostro — nessuna scala da calibrare.
+
+> **`milano-cortina` non ha il `logo` in nessuno dei due lati, e il markup dice perché: è
+> dentro un commento HTML** (`footer-content-info-milano-cortina.html:173-179`). Quinta volta
+> che la regola dell'ancora vale sui commenti come sul CSS morto — e la prima in cui è servita
+> a **non** aprire un difetto.
+
+> ⚠ **Due artefatti di sonda, e nessuno era un difetto.** Otto bande risultavano «senza
+> vettore»: era `figma.skipInvisibleInstanceChildren`, che in questo runtime vale **`true`** —
+> col flag a `false` il vettore c'è su tutte e otto. E su quelle otto
+> `absoluteRenderBounds` del frame è **`null`** con il vettore visibile: è il **taglio al
+> viewport** che `menu` e `menu-detail` portano per decisione dell'utente, e il footer sta
+> sotto il taglio. *Un `rb: null` non è un difetto finché la ragione per cui il nodo non
+> arriva al raster è dichiarata.*
+
+> **Tre voci 🔴 su tre, la ri-misura le ha chiuse invece di eseguirle** — il separatore del
+> breadcrumb, l'«8 senza causa» della pista, il `logo` del footer. Non è che i numeri fossero
+> invecchiati: due su tre descrivevano un **modello che il file non ha più**, e la terza
+> attribuiva il difetto al vendor. La riga in testa a `RESIDUI.md` regge, e va letta come una
+> misura del costo: *una lista di lavori scritta su misure vecchie manda a lavorare su difetti
+> che non ci sono*, che è il modo più caro di sbagliare che questo progetto conosca.

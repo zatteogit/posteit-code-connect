@@ -61,14 +61,6 @@ censimento di quante istanze stanno in un `.btn-container-flow` e quante no.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §2
 
-### 5. Il marchio del footer a xs: 117 contro 124
-
-Su **tutte e 50 le pagine**, aperta dal 21/08. Il PNG del kit è 128×16 **con 2px trasparenti
-per lato** → inchiostro 124; Figma scala sulla **scatola** della main remota (148×20) invece
-che sul suo inchiostro (146,66×18,99). Quattro varianti su sei si correggono col padding del
-`wrap-logo`; le due col wrap **fluido** no — `resize()` propaga la scatola e non la vernice, e
-un box fisso interposto fa **crescere di 0,85 due schermate chiuse**.
-
 ---
 
 ## 🟡 Chiedono una misura kit-side o una decisione
@@ -310,6 +302,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | **voce 1: il padding di `button-default`** | **il join del 04/09: 215 istanze rese su 215, ZERO divergenti.** Il «133 contro 64» contava i nodi che **non rendono** — i secondi bottoni dello slot, spenti per contratto (631 dichiarate, 217 rese). E il «terzo caso da decidere» era già costruito: il set ha 36 varianti e `Margin = default \| none \| responsive`, coi tre padding a 0 · 4 · 8 come il kit |
 | **voce 3: il separatore del breadcrumb** | **la ri-misura del 04/09**: il `wrap` di `.atom/breadcrumbs-item` vale **17,28** (`/`) e **23,88** (`→`), cioè `12,78 + 4,5` e `19,37 + 4,5` — il kit al centesimo, su **ogni voce delle 35 breadcrumb rese**. Il «16 e 23» descriveva un modello che il file non ha più, e i due numeri della voce avevano **segno opposto** (wrap più largo ⇒ voce più a destra, non a 294 contro 297,95): il confronto ometteva il whitespace dal lato kit. Il residuo di ≤1,6px è l'arrotondamento delle scatole dei TEXT precedenti, il pavimento già dichiarato |
 | **voce 4: l'«8 senza causa» della slide** | **la misura del 04/09**: non è di slick e non è un'altezza inline. È il `margin-bottom: 8` che `core.css:12744` dà al `.btn-container` **solo a xs**, che attraversa `panel-footer` → `cards-wrap` → `.panel-cards-basic` — `padding-bottom: 0` e `border-bottom: 0` su tutti e tre — ed esce fino alla `col`: card 414, colonna 422. Succede **solo su `.panel-cards-basic`**, l'unica card che il kit lascia senza bordo, perché un bordo blocca il collasso. Il resto della voce è ri-censito come **4-bis** |
+| **voce 5: il `logo` del footer a xs** | **la ri-misura del 04/09**: Figma rende **123,997×16,056 a dx = 2** dove il kit dà **124×16 a x = 2** (inchiostro letto sull'alpha del PNG) — una firma sola su **184 bande su 184**. Il modello descritto dalla voce (istanza remota scalata sulla scatola 148×20) non c'è più: oggi è un frame `logo` **128×16**, la scatola del kit, con l'istanza posata dentro. Le otto bande che risultavano «senza vettore» erano il flag `skipInvisibleInstanceChildren`, e `milano-cortina` non ce l'ha **nemmeno nel kit** — è dentro un commento HTML |
 
 ---
 
