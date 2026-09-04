@@ -1,7 +1,7 @@
 # Sezione: Scheda prodotto (concept a01-a06, b01-b05)
 Riquadri esaminati: 98 su 98
 
-## Testata e piede (difetti comuni a tutte le pagine)
+## Header e footer (difetti comuni a tutte le pagine)
 
 - **Icone social del footer sbagliate, su tutte le 11 pagine, tutte le bande.** L'icona
   Facebook è sostituita da un glifo diverso dalla "f" (una forma simile a un fulmine/lettera
@@ -12,7 +12,7 @@ Riquadri esaminati: 98 su 98
   elemento non risolto) o nulla. Presente in modo ricorrente su quasi tutte le pagine a
   sm/md/xs (es. b01, b02, b03, b04, b05). Vedi nota in "Da verificare misurando": non è chiaro
   se sia un difetto del componente o un artefatto dello strumento di cattura su elementi fissi.
-- Per il resto testata (menu, ricerca, breadcrumb) e piede (colonne link, logo, copyright)
+- Per il resto header (menu, ricerca, breadcrumb) e footer (colonne link, logo, copyright)
   corrispondono correttamente al kit su tutte le pagine e bande esaminate.
 
 ## Difetti che valgono su più pagine
@@ -38,7 +38,7 @@ Riquadri esaminati: 98 su 98
 
 ## Corretti
 
-- Testata, piede (a parte le icone social) e struttura generale della sezione "L'offerta"
+- Header, footer (a parte le icone social) e struttura generale della sezione "L'offerta"
   (titoli "Convenienza e velocità" / "Anche online" / "Restituzione gratuita e Monitoraggio",
   paragrafi, elenchi puntati) corrispondono bene al kit su tutte e 11 le pagine, in tutte le
   bande dove il testo non è affetto dal difetto di sovrapposizione sopra citato.
@@ -55,6 +55,6 @@ Riquadri esaminati: 98 su 98
   (sm/md/lg) il titolo è centrato su entrambi i lati. Non certo per la bassa risoluzione
   dell'immagine, da confermare misurando l'allineamento reale.
 - Il placeholder "cerchio nero con X" che compare ripetutamente sul lato Figma vicino al
-  pulsante "torna su" (vedi sezione Testata e piede): non è chiaro se indichi un componente
+  pulsante "torna su" (vedi sezione Header e footer): non è chiaro se indichi un componente
   rotto/non risolto in Figma o sia un artefatto dello strumento di confronto su elementi a
   posizione fissa: da verificare guardando direttamente il nodo in Figma.

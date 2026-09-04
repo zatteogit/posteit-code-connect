@@ -174,7 +174,7 @@ E ne esce un difetto separato, più grosso di questo censimento: **il main dice 
 | `abstract/vol` | 32 | `spacing/0` padding ×4 su 8 istanze `link/default` |
 | `abstract/login` | 20 | `spacing/0` padding ×4 (16) + `line-height/3` maxHeight (4) |
 | `hero-homepage` | 12 | `spacing/2` itemSpacing+paddingTop (6), `spacing/1` paddingBottom (3), `grid-content` (3) |
-| `pill-showcase`, `banner-campagna`, `hero/scheda-prodotto/tabella`, `abstract/my-poste`, `box-message/head-my-poste` | 23 | `color/transparent/full/0` strokes, **tutti figli d'istanza** |
+| `pill-showcase`, `banner-campaign`, `hero/scheda-prodotto/tabella`, `abstract/my-poste`, `box-message/head-my-poste` | 23 | `color/transparent/full/0` strokes, **tutti figli d'istanza** |
 | `abstract/myposte-bacheca`, `abstract/myposte-conti` | 23 | `fontWeight` — **letture dello stile lever**, non legami |
 
 `Footer` e `Footer-MiCo` sono l'unico posto del file dove `spacing/1` è legato, e sono
@@ -402,7 +402,7 @@ Sono salti di tier veri, di un quinto tipo, e **non sono nel conteggio dei nodi*
 
 7. **Il difetto di `tab/tab` è più grosso del salto di tier.** Main a 24, 200 consumatori
    a 16: nessuna delle due cifre è stata confrontata col kit. Ripuntare i 200 a
-   `spacing/padding/md` è a resa zero **e lascia in piedi la contraddizione**.
+   `spacing/padding/md` è a resa zero **e lascia in footer la contraddizione**.
 
 8. **Una previsione d'impatto sui soli legami diretti è un limite inferiore.** Vale qui
    come per la griglia `tech`: prima di scrivere, la chiusura transitiva degli alias

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3969-30230
 // source=kit_posteit_current/includes-da/header/navbar-content-default-logged.html
-// component=progress-livello-profilo
+// component=progress-profile-level
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -54,7 +54,7 @@ if (circle && circle.type === 'INSTANCE') {
 //    navbar-object.figma.ts, punto 3.
 export default {
   example: figma.code`<button class="navbar-object offcanvas-toggle ms-1" aria-labelledby="profilo-01" aria-controls="menu-profilo" aria-expanded="false" aria-haspopup="true" data-menu-pnl="panel-profilo-default">${circleCode}<span class="obj-label"><span id="profilo-01" class="navbar-object-login sr-xs-only sr-sm-only" title="profilo di Nome">Nome</span></span></button>`,
-  id: 'progress-livello-profilo',
+  id: 'progress-profile-level',
   metadata: {
     nestable: true,
     props: { breakpoint },

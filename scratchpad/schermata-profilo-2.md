@@ -20,7 +20,7 @@ tutte e sei le varianti legano il vettore a `color/interaction/default/icon/enab
 
 Il kit non lascia margine: su `profilo` a 414/768/1024/1334 l'`svg` dentro
 `a.btn.btn-xs.btn-default.btn-link` rende **`fill: rgb(0,71,187)`**, cioè lo stesso `color` del
-link. Unica eccezione misurata: il link «Vai a Poste.it» della testata, che è `rgb(26,28,30)` —
+link. Unica eccezione misurata: il link «Vai a Poste.it» dell'header, che è `rgb(26,28,30)` —
 non è un `.btn-link` di contenuto.
 
 Rilegati **16 vettori** (4 per banda), con la guardia *«si tocca solo se l'etichetta è legata a
@@ -86,7 +86,7 @@ Position=trailing`, poi etichetta «Lorem ipsum» e `Has Icon = true`. La card �
 
 ## Le regioni residue, verificate
 
-Con `scostamento.py` a lg: `dx=-1 dy=-1` sulla testata (diff 11,01), `dx=0 dy=0` con diff medio
+Con `scostamento.py` a lg: `dx=-1 dy=-1` sulla header (diff 11,01), `dx=0 dy=0` con diff medio
 fra 5,04 e 14,01 sulle altre — antialiasing e sub-pixel, nessuno scostamento vero. Il link
 «Gestorum nominem →» ora è blu con la freccia blu su entrambi i lati.
 

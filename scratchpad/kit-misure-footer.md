@@ -11,7 +11,7 @@ inesistente, scrivendo 36 byte di `<!-- MISSING -->` — ora si rifiuta):
 
 > ⚠ **Il logo «Crescere sostenibili» è `loading="lazy"` e il footer sta sotto la piega.**
 > Senza portare `#footer` in viewport e attendere il `load`, l'immagine non carica e il
-> piede misura **25px in meno a xs e 1px in meno da sm** (161→136, 97→96). È la ragione
+> footer misura **25px in meno a xs e 1px in meno da sm** (161→136, 97→96). È la ragione
 > per cui in giro circolavano i numeri «96/97» e «240·176·176»: erano misure a immagine
 > scarica. Con l'immagine caricata `a01` dà 541/443/597/597, cioè esattamente il
 > riferimento di SHOWCASE §4-quinquies — conferma indipendente della sonda.
@@ -88,7 +88,7 @@ Riga `my-4 my-md-3` → margine **24/24 a xs·sm, 16/16 a md·lg**
 | `pubblica/xs` | 572 | **380** | 380 |
 | `pubblica/sm` | 536 | **346** | 346 |
 | `pubblica/md` | 440 | **500** | 500 |
-| piede intero xs · sm · md | 733 · 633 · 537 | **541 · 443 · 597** | 541 · 443 · 597 |
+| footer intero xs · sm · md | 733 · 633 · 537 | **541 · 443 · 597** | 541 · 443 · 597 |
 
 Dettaglio md: `col-md-2` 242, `col-md-10` 468, colonne **424 · 460 · 448**; voce a due
 righe **60**. xs/sm: pannelli **42 · 45 · 45 · 45 · 45**, gruppo 222 + 20 = 242.

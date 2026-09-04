@@ -3,7 +3,7 @@
 Cancello visivo su 4 pagine (`landing`, `premium`, `posteid`, `milano-cortina`), 4 bande
 (xs/sm/md/lg), 69 riquadri esaminati integralmente.
 
-## Testata e piede
+## Header e footer
 
 - **Header/topbar** (☰ Menu · logo Posteitaliane · 🔍): corretto su tutte le pagine e
   bande, incluse le varianti senza "Menu" testuale a sm/xs. `milano-cortina` ha un
@@ -59,7 +59,7 @@ nessuna differenza aggiuntiva propria della pagina. Verificato integralmente su 
 ## milano-cortina
 
 Header (mega-menu) e struttura generale corretti. Unici difetti sono quelli di footer
-già elencati in "Testata e piede" (logo sostenibilità assente, ordine icone, anno
+già elencati in "Header e footer" (logo sostenibilità assente, ordine icone, anno
 copyright).
 
 ## Corretti

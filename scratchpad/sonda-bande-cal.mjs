@@ -24,7 +24,7 @@ for (const nome of PAGINE) {
     if (!r || !r.ok()) throw new Error(`HTTP ${r && r.status()} su ${nome} @${w}`);
     await pg.waitForTimeout(500);
 
-    // porta il piede in viewport e attendi le lazy
+    // porta il footer in viewport e attendi le lazy
     await pg.evaluate(() => {
       const f = document.querySelector('footer');
       if (f) f.scrollIntoView({ block: 'end' });

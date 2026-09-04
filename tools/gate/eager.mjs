@@ -11,13 +11,13 @@
 // proprieta' JS. Ridefinire la proprieta' fa solo mentire chi la interroga —
 // compresa la sonda che «verifica» che sia eager.
 //
-// COSTO REALE, misurato il 12/08: il logo «Crescere sostenibili» del piede e'
+// COSTO REALE, misurato il 12/08: il logo «Crescere sostenibili» del footer e'
 // `loading="lazy"`. Su una pagina corta (`form-02`, 1161) rientra nella soglia
 // di Chromium e carica; su una lunga (`form-01`, 2598) no, e rende **0x0**.
-// Stesso include, due altezze di piede: **265 contro 240**. Cioe' le altezze
+// Stesso include, due altezze di footer: **265 contro 240**. Cioe' le altezze
 // del kit erano corte di 25px su tutte le pagine alte, e gli scatti avevano un
 // buco al posto del logo. E' la stessa classe di difetto gia' pagata a giugno
-// («il piede di ogni pagina misurato 25px corto per giorni»), tornata sotto un
+// («il footer di ogni pagina misurato 25px corto per giorni»), tornata sotto un
 // altro nome: allora si scorreva la pagina, adesso si credeva di non doverlo
 // piu' fare.
 //

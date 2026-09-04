@@ -35,12 +35,12 @@ const stateClass = instance.getEnum('State', {
 // modificatore alla RADICE, perché a xs il cerchio del menu si stringe sul
 // glifo (`#content-navbar .navbar .nav > li .navbar-object-mainmenu span.icon`,
 // core.css:12721, dentro max-width:767).
-const iconaSpan = instance.getEnum('icona', {
+const iconaSpan = instance.getEnum('icon', {
   plain: 'icon',
   round: 'icon icon-round icon-round-yellow',
   'round-menu': 'icon icon-round icon-round-yellow icon-round-xs-trasparent',
 })
-const iconaRoot = instance.getEnum('icona', {
+const iconaRoot = instance.getEnum('icon', {
   plain: '',
   round: '',
   'round-menu': ' navbar-object-mainmenu',
@@ -65,7 +65,7 @@ const labelMarkup = hasLabel
   : figma.code`<span class="obj-label"><span class="sr-only">${label}</span></span>`
 
 // AGGIORNAMENTO 02/09: il set aveva ZERO istanze e gli undici bottoni della
-// testata erano frame grezzi. Ricomposti: ora ne ha 480 (le quattro bande di
+// header erano frame grezzi. Ricomposti: ora ne ha 480 (le quattro bande di
 // ogni pagina d'esempio). Il menu e' UNA istanza per tutte e quattro le bande —
 // `Has Label` e' legato per alias a component/header/main/show-label-menu, il
 // cerchio a component/header/menu-icon/{bg,padding-x}.

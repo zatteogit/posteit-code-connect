@@ -44,15 +44,15 @@ const layout = instance.getEnum('layout', {
 })
 const impila = layout === 'stacked'
 
-// ⚠ LO SLOT E' PER VARIANTE, e ce ne sono QUATTRO — `Bottoni Inline`,
-// `Bottoni Inline Responsive`, `Bottoni Stacked`, `Bottoni Stacked Responsive`.
+// ⚠ LO SLOT E' PER VARIANTE, e ce ne sono QUATTRO — `Buttons Inline`,
+// `Buttons Inline Responsive`, `Buttons Stacked`, `Buttons Stacked Responsive`.
 // E' il debito di `createSlot()`, che genera un id di property nuovo a ogni
 // chiamata: le varianti nate per clone hanno preso il loro. Il template ne
 // leggeva uno chiamato `Bottoni`, che non esiste — `getSlot` tornava
 // `undefined` e il gruppo usciva VUOTO, su una famiglia con 685 istanze.
 // Il nome si compone dai due assi, che il template gia' legge piu' sotto:
 // vanno quindi letti PRIMA di qui (v. `layout` e `responsive`).
-const nomeSlotBottoni = `Bottoni ${layout === 'stacked' ? 'Stacked' : 'Inline'}${responsive ? ' Responsive' : ''}`
+const nomeSlotBottoni = `Buttons ${layout === 'stacked' ? 'Stacked' : 'Inline'}${responsive ? ' Responsive' : ''}`
 const bottoni = instance.getSlot(nomeSlotBottoni)
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

@@ -5,7 +5,7 @@ Scelta con la misura: Σ|Δ| = 119, la più vicina fra quelle aperte.
 
 ## Passo 1-2 — il totale mentiva a due bande su quattro
 
-Testata e piede **combaciano al pixel** alle quattro bande (96·108·108·108 e
+Header e footer **combaciano al pixel** alle quattro bande (96·108·108·108 e
 541·443·597·597), quindi tutto il difetto sta in `main`. Tre blocchi
 `main > .content`.
 

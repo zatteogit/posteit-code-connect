@@ -44,7 +44,7 @@ const JSONOUT = arg('json', '')
 // `--js=<espressione>` viene valutata NELLA PAGINA subito prima di misurare, e
 // serve agli STATI DINAMICI. Il kit ne ha parecchi che nel markup nascono spenti
 // e che nessuna misura statica puo' vedere: i cinque drawer (`.side-offcanvas`
-// nasce con `side-offcanvas-close` su tutte e 50 le pagine), la testata scrolled,
+// nasce con `side-offcanvas-close` su tutte e 50 le pagine), l'header scrolled,
 // i pannelli dell'accordion. La regola del progetto e' gia' scritta — «gli stati
 // sticky esistono solo scrollando» — e questo e' il gancio che la rende eseguibile
 // senza scrivere una sonda nuova ogni volta (una sonda parallela e' un secondo

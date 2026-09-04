@@ -88,7 +88,7 @@ e' la prima cosa che il peso dice, e da sola dimezza il lavoro.
 | 16 | 1 | `Card/call/default` |
 | 16 | 1 | `.atom/animation-objgroup` |
 | 12 | 2 | `pagination` |
-| 12 | 1 | `carousel-servizi` |
+| 12 | 1 | `carousel-services` |
 | 8 | 2 | `.pattern/card/picture/mosaic` |
 | 8 | 1 | `Box summary/Default` |
 | 8 | 1 | `.pattern/card/wizard` |
@@ -140,7 +140,7 @@ A **zero istanze** (le voci restano vere, ma non muovono nessun pixel oggi): `.a
 - **.atom/content-pattern** (`13803:5119`) — IL CARRIER SUI CONSUMATORI È QUESTA STESSA ISTANZA. Sui tre `abstract/*` che ospitano l'onda la property è un BOOLEAN `content-pattern`, che non sa dire quale dei due disegni; ma ogni variante da sm in su **contiene un'istanza di questo set** (il layer `content-pattern ::after`), che l'asse ce l'ha.
 - **.atom/top-menu-item** (`2904:6468`) — NEL RAMO CON TENDINA `active` NON È EMETTIBILE. Il kit non mette mai `active` sul `<button>`: la classe esiste solo sull'`<a>`. Espongo comunque il valore in metadata.props, ma con `has-dropdown=true` non produce markup.
 - **.atoms/carousel-arrow** (`13465:5144`) — `disabled` NON TOGLIE IL BOTTONE, lo spegne: resta focalizzabile e nel flusso. Nel kit non porta `disabled` né `aria-disabled` — solo la classe. Emetto la classe del kit senza inventare l'attributo, ma un bottone che sembra disattivato e resta premibile è un difetto, del kit.
-- **carousel-servizi** (`3514:50248`) — `equalize-group` NON È MODELLATA. È la classe che pareggia l'altezza delle voci (`equalize-group-1` sulla home, `equalize-group-2` più `equalize-forced` nell'area riservata): senza, le voci con etichetta su due righe sballano l'allineamento. La emetto, ma il numero del gruppo dipende da quanti grupp
+- **carousel-services** (`3514:50248`) — `equalize-group` NON È MODELLATA. È la classe che pareggia l'altezza delle voci (`equalize-group-1` sulla home, `equalize-group-2` più `equalize-forced` nell'area riservata): senza, le voci con etichetta su due righe sballano l'allineamento. La emetto, ma il numero del gruppo dipende da quanti grupp
 - **.atom/skip-link** (`12579:46`) — QUALE BOTTONE, NON SOLO CHE È UN BOTTONE. `tipo=azione` copre due casi che il JS tiene distinti, `skipBtnHelp` e `skipMenu`, con etichette e bersagli diversi. Emetto il primo, che è quello presente ovunque; se servono entrambi, l'asse deve avere tre valori e non due.
 
 #### Il nome dice il contesto, non la forma — 26 voci
@@ -246,7 +246,7 @@ qualcosa che dovrebbe essere una property.
   sul bottone. Quattro componenti producono markup identico. Vanno unificati in un solo
   `button/text` e `button/default`, spostando la scelta del fondo su un componente di
   sezione con variante `mode`.
-- **`.atom/user` (Section) e `progress-livello-profilo` (Feedback)** — lo stesso
+- **`.atom/user` (Section) e `progress-profile-level` (Feedback)** — lo stesso
   `.navbar-object` con lo stesso cerchio di avanzamento e lo stesso nome utente.
 - ~~`codice-OTP`/`OTP-item` duplicati della famiglia OTP Input~~ — **smentito dal
   gate A-02 del 03/08/2026**. I due componenti Section rendono un CAPTCHA
@@ -283,8 +283,8 @@ Il numero di figli è cablato nel disegno: non se ne possono aggiungere né togl
 
 `toggle/group`,
 `button-group/chip`, `Box-Rack`, `pagination`, `breadcrumbs`, `slider`, `text-field/OTP`,
-`header/pubblica`, `Footer`, `Accordion/Default`, `carousel-servizi` (dieci voci),
-`banner-campagna` (n pannelli), `hero/scheda-prodotto/boxed` (tre pillole),
+`header/pubblica`, `Footer`, `Accordion/Default`, `carousel-services` (dieci voci),
+`banner-campaign` (n pannelli), `hero/scheda-prodotto/boxed` (tre pillole),
 `hero/scheda-prodotto/tabella` (quattro righe), `cosa-ti-serve`,
 `.atom/carousel-scroll`.
 
@@ -328,8 +328,8 @@ Componenti senza **nessuna** property di testo, quindi non utilizzabili così co
 `abstract/login`, `abstract/logo-PosteID-Prelogin`, `abstract/my-poste`,
 `abstract/myposte-bacheca`, `abstract/VOL`, `hero-homepage`,
 `hero/scheda-prodotto/*` (tutti e quattro), `head-pill`, `list`, `media-wizard`,
-`outcome`, `pill-showcase`, `carousel-servizi`, `cosa-ti-serve`, `.atoms/modal-header`,
-`.atom/carousel-servizio/sm-xs`, `footer` (colonne di link).
+`outcome`, `pill-showcase`, `carousel-services`, `cosa-ti-serve`, `.atoms/modal-header`,
+`.atom/carousel-serviceso/sm-xs`, `footer` (colonne di link).
 
 Fa eccezione **`abstract/registrazione-prelogin`**, che le property TEXT ce le ha
 (`h1`, `subtitle`): è il modello da estendere agli altri dodici abstract. Il nome `h1`
@@ -393,7 +393,7 @@ modella soltanto il layout compositivo con SLOT.
   `.atom/pill-showcase/image/*`, `hero/scheda-prodotto/*`, `media-wizard`,
   `abstract/logo-postepay-text` (che esiste **per** mostrare un logo),
   `Footer-MiCo` (che esiste **per** mostrare il logo di un partner),
-  `.atom/carousel-servizio/sm-xs`.
+  `.atom/carousel-serviceso/sm-xs`.
 - `.atoms/social-icons` non ha property per l'`href`: su un link social l'URL è il
   contenuto principale.
 - `outcome` non ha una VARIANT `state`: sa rappresentare solo il successo (vedi A10).
@@ -536,7 +536,7 @@ l'underscore fuori convenzione.
 classe `.ratio-2-1`: vanno rinominati per rapporto (`4-3` / `2-1`), non per taglia.
 
 **Nomi automatici** — `Property 1` su `popover`, `popover-link` e `template-form`: è il
-nome che Figma assegna a una variante senza nome. Su `carousel-servizi` il terzo valore di
+nome che Figma assegna a una variante senza nome. Su `carousel-services` il terzo valore di
 `breakpoint` si chiama letteralmente `breakpoint3`, segnaposto mai rinominato.
 
 **Numeri di versione nel nome** — nove dei trenta componenti della page Pagine portano un
@@ -545,7 +545,7 @@ coerenti (`template-Form - VOL -1.10` contro `template-Form - Base -1.11`). È u
 versionamento manuale che rende i nomi instabili: la cronologia dei file Figma lo fa già.
 
 **Il contesto o il breakpoint nel nome** — dice *dove* si usa il componente, non *com'è
-fatto*, e quasi sempre è impreciso. `.atom/carousel-servizio/sm-xs` (nel kit la voce è la
+fatto*, e quasi sempre è impreciso. `.atom/carousel-serviceso/sm-xs` (nel kit la voce è la
 stessa a tutti i breakpoint: cambia solo `slidesToShow` lato JS), `head-pill` con
 `myposte-bacheca-lg` e `-sm`, `square-controls/lg`,
 `header/privata/xs`, `header/VOL-dispositive-preventivi/xs`, `tab/tab/xs`,
@@ -576,7 +576,7 @@ abstract; `.atoms/` e `.atom/` convivono come prefisso, così come
 
 ### A9. Componenti nella page sbagliata
 
-- **`button/text/on-brand`** (Action) e **`progress-livello-profilo`** (Feedback) sono
+- **`button/text/on-brand`** (Action) e **`progress-profile-level`** (Feedback) sono
   oggetti della barra di navigazione: il loro CSS vive nel blocco navbar e vale solo dentro
   `#content-navbar`. Vanno in Navigation o Section.
 - **`template-modale`** (Pagine) è l'unico componente vero di quella page: è un pannello
@@ -659,7 +659,7 @@ emettono il markup del kit invece di comporre figli.
 | `.atom/card-picture/image` (in `.pattern/card/picture/mosaic-stretch`) | `.building-blocks/media/picture/image` |
 | `button/href` (in tutti i `box-message/*`, `file-upload`, `hero-homepage`, `header/pubblica`, `codice-OTP`) | `button/default/on-light` o `button/text/on-white` |
 | `single-button/on-light` (in `text-field/search`, `abstract/default-*`, `abstract/logo-PosteID-Prelogin`, `abstract/myposte-bacheca`, `cosa-ti-serve`, `hero/scheda-prodotto/*`, `outcome`, `template-modale`) | `button/icon/on-light` o `button/default/on-light` |
-| `.atom/button-href-group` (in `banner-campagna`, `pill-showcase`) | `button-group/default` |
+| `.atom/button-href-group` (in `banner-campaign`, `pill-showcase`) | `button-group/default` |
 | `breadcrumb`, `breadcrumb/2`, `breadcrumb/3` (in otto componenti) | `breadcrumbs` + `.atom/breadcrumbs-item` |
 | `CTA` (in `abstract/login`, `abstract/VOL`) | `button/text/on-white` o `button/default/on-light` |
 | `input-field/default`, `input-field/special/*` (nei template di form) | `text-field/text-field` |
@@ -667,7 +667,7 @@ emettono il markup del kit invece di comporre figli.
 | `accordion-search-sm-xs-a/xs/close` | `.context-specific/accordion-header/search/*` |
 | `Link-switch` (in `abstract/myposte-conti`) | non esiste ancora: va estratto (vedi A14) |
 | `atoms/carousel-dots` | `.atoms/carosusel-b-item` |
-| `banner md`, `banner-campaign-alfa/left/lg` | `banner-campagna` |
+| `banner md`, `banner-campaign-alfa/left/lg` | `banner-campaign` |
 | `card/default/icon-center/default`, `appuntamento` | `Card/simple/*` |
 | `card-trendy/trendy/{lg,md,sm,xs}/dark` | `card/trendy/single` e `/stretch` (quattro componenti per un breakpoint: nel kit `.panel-cards-trendy` è uno solo con media query) |
 | `Dividers` (in `popover-link`, `template-cerca`) | nel DLS il separatore è un `border-top`, non un componente |
@@ -726,7 +726,7 @@ non ha alcuna resa — ma in Figma non c'è modo di configurarlo.
 **Le classi `equalize-*` sono un contratto di integrazione, non una property.**
 `equalize-group-1`, `equalize-wrap-11` e simili portano un numero che dipende da quanti
 gruppi ci sono *nella pagina*: nessun componente può conoscerlo. Compaiono su
-`carousel-servizi`, `pill-showcase`, `abstract/logo-PosteID-Prelogin`,
+`carousel-services`, `pill-showcase`, `abstract/logo-PosteID-Prelogin`,
 `.atom/carousel-scroll`. Vanno documentate come tali.
 
 ### A15. Componenti senza controparte nel kit

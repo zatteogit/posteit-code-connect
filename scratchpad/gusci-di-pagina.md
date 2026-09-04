@@ -42,7 +42,7 @@ misurato.
 
 | elemento | bg reso | posizione | scatola (414 · 768 · 1024 · 1334) | riga core.css |
 |---|---|---|---|---|
-| `#content-menu` (`.content` che avvolge il nav) | `rgba(0,0,0,0.5)` | `fixed`, z-index 2, `left:0`, `top:auto`→risolve alla posizione statica (96/108/108/108px, cioè subito sotto la testata) | w=100% viewport, h=100vh (1000, la viewport della sonda) a tutte e quattro | 12121→`#overlay` è un'altra regola; il guscio è **12135** `#content-menu {…}` |
+| `#content-menu` (`.content` che avvolge il nav) | `rgba(0,0,0,0.5)` | `fixed`, z-index 2, `left:0`, `top:auto`→risolve alla posizione statica (96/108/108/108px, cioè subito sotto l'header) | w=100% viewport, h=100vh (1000, la viewport della sonda) a tutte e quattro | 12121→`#overlay` è un'altra regola; il guscio è **12135** `#content-menu {…}` |
 | `#drilldown-menu` (`nav.drilldown-menu`) | `rgba(0,0,0,0)` — **nessun fondo proprio** | `static` (nessuna regola CSS lo tocca affatto: `grep` su `core.css` non trova mai `#drilldown-menu` o `.drilldown-menu` come selettori, solo `.drilldown-menu-content …`) | 390×904 · 720×892 · 940×892 · 1140×892 | — (nessuna riga: il nodo non è stilato) |
 | `.drilldown-menu-content` | `rgba(0,0,0,0)` | `static` | identica al nav | — |
 | `#layer-01` (col-md-4, primo livello) | `rgba(0,0,0,0)` | `relative`; **`display:none` a 414 e 768** (classi Bootstrap `hidden-xs hidden-sm`), visibile da 1024 | 0×0 a xs/sm; 321,33×892 a 1024; 388×892 a 1334 | classi Bootstrap, non core.css |
@@ -84,7 +84,7 @@ Quindi: **ciò che si vede dietro il drilldown NON è direttamente il `body`
 `#FDFDFD`**, ma lo scrim nero al 50% (`rgba(0,0,0,.5)`) di `#content-menu`; il
 `#FDFDFD` è un livello ancora più sotto, sempre coperto dallo scrim ovunque
 `#content-menu` sia presente (cioè su tutta l'altezza della viewport dalla
-testata in giù).
+header in giù).
 
 ---
 
@@ -193,7 +193,7 @@ sotto lo scrim, sempre coperto da lui su tutta l'altezza della viewport.
 
 | guscio | dietro necessario | valori |
 |---|---|---|
-| **drilldown-menu** | **fondo di pagina + scrim**, in quest'ordine dal basso: `#FDFDFD` (pagina) sotto uno scrim `rgba(0,0,0,0.5)` esteso a tutta la viewport dalla testata in giù (`#content-menu`, che è il vero "guscio" dipingente — il `<nav>` stesso è trasparente e va modellato come tale, coi suoi pannelli bianchi sopra). Se il campione mostra solo `layer-03` (xs/sm) lo scrim resta visibile ai lati della colonna; se mostra tutti e tre i layer (md/lg) i pannelli bianchi riempiono l'intero `.container`, e lo scrim resta visibile solo nei margini esterni del `.container` centrato. |
+| **drilldown-menu** | **fondo di pagina + scrim**, in quest'ordine dal basso: `#FDFDFD` (pagina) sotto uno scrim `rgba(0,0,0,0.5)` esteso a tutta la viewport dall'header in giù (`#content-menu`, che è il vero "guscio" dipingente — il `<nav>` stesso è trasparente e va modellato come tale, coi suoi pannelli bianchi sopra). Se il campione mostra solo `layer-03` (xs/sm) lo scrim resta visibile ai lati della colonna; se mostra tutti e tre i layer (md/lg) i pannelli bianchi riempiono l'intero `.container`, e lo scrim resta visibile solo nei margini esterni del `.container` centrato. |
 | **side-offcanvas** | **fondo di pagina + scrim**: `#FDFDFD` sotto `#overlay` `rgba(26,28,30,0.5)` = `#1A1C1E` @ 50%, fixed, 100vw×100vh, z-index 1040 (l'offcanvas è 1041). A xs l'offcanvas riempie tutta la larghezza quindi lo scrim non è visibile lateralmente (solo se il campione mostra meno del 100% della larghezza va disegnato); da sm in su lo scrim va disegnato negli spazi laterali (viewport − 548px). |
 | **modal** | **fondo di pagina + scrim**: qualunque cosa ci sia sotto (pagina, con tutti i suoi elementi), coperta da `.modal-backdrop` `rgb(0,0,0)` @ 0.5, fixed, 100vw×100vh, z-index 1040 (il modal è 1050). A differenza degli altri due il colore dello scrim è **`#000000` puro**, non `#1A1C1E`: sono due velature diverse per lo stesso ruolo (coerente con quanto già registrato altrove nel progetto per `#overlay` vs `.modal-backdrop` — due scrim diversi per la stessa funzione, su tutte le 50 pagine per il primo, sulle 2 col modale per il secondo). |
 
@@ -208,11 +208,11 @@ campione fedele di ciascuno deve portare il proprio, non un valore comune.
 L'utente aveva scelto tutte e tre le letture di «mancano sfondi "di pagina"».
 La misura dal DOM ne ha eseguite due e ne ha **chiusa una**.
 
-1. ✅ **Il vassoio porta il fondo di pagina.** `sample/surface` aliasa
+1. ✅ **Il sample tray porta il fondo di pagina.** `sample/surface` aliasa
    `color/display/surface/page` = `#FDFDFD`, cioe' il `<body>` del kit.
-2. ✅ **Scrim dietro i gusci a tutto schermo.** Dentro il vassoio, un rettangolo
+2. ✅ **Scrim dietro i gusci a tutto schermo.** Dentro il sample tray, un rettangolo
    `ABSOLUTE` con vincoli `STRETCH/STRETCH` sotto il campione, e padding 24 sul
-   vassoio perche' il velo si veda attorno. La pila risultante e' quella del kit:
+   sample tray perche' il velo si veda attorno. La pila risultante e' quella del kit:
    **pagina → velo → guscio**. Verificato sul raster: il velo rende
    `(139,140,141)`, che e' `#1A1C1E` al 50 % su `#FDFDFD` **al livello**.
 3. ⛔ **«Il guscio dipinge il suo fondo» — NON eseguita, e la misura dice perche'.**

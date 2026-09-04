@@ -15,7 +15,7 @@ const title = instance.getString('Title')
 // Il nome si compone dalle due varianti, che il template gia' legge.
 const corpoBanda = instance.getEnum('breakpoint', { lg: 'LG', sm: 'SM', xs: 'XS' })
 const corpoLato = instance.getEnum('picture-position', { left: 'Left', right: 'Right' })
-const corpo = instance.getSlot(`Corpo ${corpoBanda ?? 'LG'} ${corpoLato ?? 'Left'}`)
+const corpo = instance.getSlot(`Body ${corpoBanda ?? 'LG'} ${corpoLato ?? 'Left'}`)
 
 // La vetrina: immagine a tutta altezza da un lato, testo dall'altro. Nel kit i
 // due blocchi sono FRATELLI, non annidati (pills-light-showcase-left.html):

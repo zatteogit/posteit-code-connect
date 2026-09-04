@@ -22,7 +22,7 @@ const instance = figma.selectedInstance
 //                Bootstrap all'apertura di una modale: 2 pagine.
 // Il template emette quindi il nodo che l'iniettore produce, non un frammento da
 // scrivere a mano: un consumatore non lo compone, lo riconosce.
-const markup = instance.getEnum('tipo', {
+const markup = instance.getEnum('type', {
   offcanvas: figma.code`<div id="overlay" class="overlay" aria-hidden="true"></div>`,
   modal: figma.code`<div class="modal-backdrop fade in"></div>`,
 })

@@ -12,7 +12,7 @@ alla cifra con quello di `copertura_cc.mjs`).
 
 | prefisso | n | esempi |
 |---|---:|---|
-| *nessuno* | **154** | `list/default`, `header`, `footer`, `main-pills`, `pagination`, `banner-campagna`, + **37 asset** |
+| *nessuno* | **154** | `list/default`, `header`, `footer`, `main-pills`, `pagination`, `banner-campaign`, + **37 asset** |
 | `.atom/` | **55** | `breadcrumbs-item`, `carousel-dot`, `tab/tab-item`, `pagination/item`, `tag`, `user` |
 | `.building-blocks/` | **22** | `list/item`, `accordion/item`, `tile/field`, `table/row`, `campaign-slide` |
 | `.pattern/` | **1** | `page-background` |
@@ -95,7 +95,7 @@ asset/ico-pin-locker          ← catalogo immagini
 Costo: **77 rinomine**. Rischio: **basso e misurato** — rinominare un set non cambia gli id,
 quindi istanze e template Code Connect (che legano per `url=`) non se ne accorgono; è la
 stessa proprietà già sfruttata il 21/08 su `Card/picture/stretch` e il 27/08 su
-`.atom/carousel-servizio`, in entrambi i casi a cancello fermo alla cifra. Cascata: i
+`.atom/carousel-serviceso`, in entrambi i casi a cancello fermo alla cifra. Cascata: i
 `// component=` dei template vanno riallineati, e il gate dei nomi lo verifica in una riga.
 
 ⚠ **Da decidere prima di eseguire**, perché nessuna misura può deciderlo: se un building
@@ -178,7 +178,7 @@ nove `// component=` riallineati, e le quattro parti del dump identiche alla cif
 
 > **Rinominare un set non cambia gli id**, quindi istanze e template — che legano per `url=`
 > — non se ne accorgono: è la stessa proprietà già sfruttata il 21/08 su
-> `Card/picture/stretch` e il 27/08 su `.atom/carousel-servizio`, ogni volta a cancello
+> `Card/picture/stretch` e il 27/08 su `.atom/carousel-serviceso`, ogni volta a cancello
 > fermo. Il costo vero della rinomina non è il rischio: è la **cascata sui nomi dichiarati**,
 > e quella la verifica un gate in una riga.
 

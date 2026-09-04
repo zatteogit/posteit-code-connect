@@ -20,7 +20,7 @@ Non ho scritto nulla in Figma.
 
 **Consumatori**: 0 su tutte le 220 bande di "Pagine di esempio" (compresa `vol-01`, presente nel censimento). Controllo positivo (`ComponentNode.instances`): **8 istanze totali nel file**, tutte e otto dentro `Navigation > Headers > anteprima — xs/sm/md/lg` (le 4 colonne di anteprima del componente `header`), **zero** composte su una pagina reale.
 
-**Risposta**: la struttura del kit lo tratta come `<div>` **fratello** della testata, non annidato dentro il markup dell'header — quindi il modello a **componente** (piazzato direttamente in pagina, non in uno SLOT dell'header) è quello giusto per come il kit lo genera. Non è un building block né un atom: l'utente lo comporrebbe direttamente. Il fatto che nessuna pagina assemblata lo abbia — nemmeno `vol-01`, l'unica che potrebbe — è un **buco di copertura** (manca l'istanza), non un errore di tier: coerente con la regola già scritta in questo file ("il criterio resta l'ancora nel kit, mai il conteggio").
+**Risposta**: la struttura del kit lo tratta come `<div>` **fratello** dell'header, non annidato dentro il markup dell'header — quindi il modello a **componente** (piazzato direttamente in pagina, non in uno SLOT dell'header) è quello giusto per come il kit lo genera. Non è un building block né un atom: l'utente lo comporrebbe direttamente. Il fatto che nessuna pagina assemblata lo abbia — nemmeno `vol-01`, l'unica che potrebbe — è un **buco di copertura** (manca l'istanza), non un errore di tier: coerente con la regola già scritta in questo file ("il criterio resta l'ancora nel kit, mai il conteggio").
 
 **Azione proposta**: nessuna rinomina/cambio tier. Segnalare (in `CENSIMENTO.md`, non qui) che `#content-cart` è irraggiungibile via JS — è già la classe di difetti "da segnalare al team HTML, non da modellare" di questo progetto. Se si vuole chiudere il buco di copertura, aggiungere un'istanza a `vol-01` in Figma.
 
@@ -34,7 +34,7 @@ Non ho scritto nulla in Figma.
 
 **Consumatori**:
 - `steps`: **`ComponentNode.instances` = 0 in tutto il file** — non un'istanza da nessuna parte, nemmeno in un'anteprima di documentazione.
-- `.steps-item`: 6 istanze totali, **tutte e sei dentro il corpo di `steps` stesso** (il vassoio del campione su Feedback) — mai composta altrove, né in pagina né in uno SLOT.
+- `.steps-item`: 6 istanze totali, **tutte e sei dentro il corpo di `steps` stesso** (il sample tray su Feedback) — mai composta altrove, né in pagina né in uno SLOT.
 - Verificato puntualmente su `cerca-spedizioni` (le 4 bande sono nel censimento): **zero istanze di `steps`**, pur essendo l'unica pagina la cui ancora nel kit lo richiede 5 volte.
 
 **Risposta**: la classificazione dei DUE nodi è corretta rispetto al predicato — `.steps-item` non ha mai un uso proprio (vive solo dentro `steps`), quindi l'atom è giusto e non ha bisogno di essere pubblico. Il dubbio legittimo sta su `steps`: l'ancora esiste nel kit (quindi merita di esistere in libreria), ma **zero istanze in tutto il file**, e la sua struttura a 6 elementi fissi senza SLOT non permette di comporlo con un numero variabile di step — cioè non è nemmeno praticamente usabile come "componente" nel senso in cui questo file intende il termine (l'utente lo compone in pagina). Il predicato "è composto direttamente in pagina?" oggi risponde **no, mai**, su nessuna pagina — nemmeno quella (`cerca-spedizioni`) che ne avrebbe bisogno cinque volte.
@@ -69,9 +69,9 @@ Nota di sistema trovata cercando: esistono **altre due cose** chiamate "separato
 
 **Misura**: cercato il pattern `esempi —`/`esempio —` su tutte le 13 page di libreria: **18 occorrenze**, di cui 17 su **Foundations** (le schede Motion) e **questa è l'unica altrove**. Tutte e 18 sono FRAME semplici, mai componenti, mai con marcatore di tier.
 
-**Risposta**: non è un componente e non deve avere una classificazione — è la stessa convenzione documentale di "vassoio del campione" (arredo, non design di prodotto), applicata qui a un **esempio composto** (più componenti assieme) invece che al campionario di un singolo set. Il fatto che compaia solo qui e su Foundations conferma che è una convenzione deliberata e rara, non un frame lasciato "senza classificazione" per dimenticanza.
+**Risposta**: non è un componente e non deve avere una classificazione — è la stessa convenzione documentale di "sample tray" (arredo, non design di prodotto), applicata qui a un **esempio composto** (più componenti assieme) invece che al campionario di un singolo set. Il fatto che compaia solo qui e su Foundations conferma che è una convenzione deliberata e rara, non un frame lasciato "senza classificazione" per dimenticanza.
 
-**Azione proposta**: nessuna. Se si vuole renderlo riconoscibile quanto "vassoio del campione", si può allineare la sua descrizione/etichetta a quella convenzione — ma non è un problema di tassonomia.
+**Azione proposta**: nessuna. Se si vuole renderlo riconoscibile quanto "sample tray", si può allineare la sua descrizione/etichetta a quella convenzione — ma non è un problema di tassonomia.
 
 ---
 

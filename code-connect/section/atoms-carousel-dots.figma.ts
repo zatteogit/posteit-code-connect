@@ -22,10 +22,10 @@ const dots = instance.getSlot('Dots')
 //    NON si vedono affatto (pills-campaign-alfa-03.html e -04.html). Il
 //    componente non ha un asse breakpoint, quindi il disegno non dice che a xs e
 //    sm questa fila non esiste. Emetto il `<ul>` nudo — il div che lo nasconde
-//    lo mette `banner-campagna` — ma chi guarda il componente da solo non può
+//    lo mette `banner-campaign` — ma chi guarda il componente da solo non può
 //    saperlo.
 // 2) NON EMETTERLO DENTRO IL BANNER. Nel kit `campaign-slick-dots` è vuoto e lo
-//    riempie slick a runtime: `banner-campagna` emette il contenitore vuoto e
+//    riempie slick a runtime: `banner-campaign` emette il contenitore vuoto e
 //    NON risolve questa istanza, altrimenti in pagina i puntini sarebbero due
 //    volte. Questo template serve a chi legge il componente in Dev Mode.
 export default {

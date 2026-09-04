@@ -8,7 +8,7 @@
 // nodo-per-elemento fra i due lati non esiste.
 //
 // L'invariante che si confronta senza join e' la lista delle fasce dipinte
-// **a tutta larghezza**: header, fedbar, blocchi hero, fasce concept, piede.
+// **a tutta larghezza**: header, fedbar, blocchi hero, fasce concept, footer.
 // Per ogni banda si ottiene una firma 1-D (y0, y1, colore) che dice
 // esattamente «fin dove dipinge chi dipinge», e che i due lati producono con
 // definizioni indipendenti.

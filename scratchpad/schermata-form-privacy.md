@@ -128,7 +128,7 @@ col round-trip di sizing.
 Alle quattro bande ogni regione accesa ricade in una delle tre classi note:
 
 - il marchio **«Posteitaliane»** (vettore remoto: regioni 1 e 4 a xs, 3 e 5 a lg);
-- **antialiasing del testo** (paragrafi, etichette dei controlli, piede — picchi ≤38);
+- **antialiasing del testo** (paragrafi, etichette dei controlli, footer — picchi ≤38);
 - lo scarto di **1px** della scatola di testo: l'inchiostro degli `h2` comincia a 1360 nel
   kit e 1361 in Figma, con lo stesso numero di righe. Stessa firma su tutti i titoli.
 
@@ -143,7 +143,7 @@ spaziatura 0): i 5px di inchiostro in meno sono hinting, non geometria.
 ## Il kit scorre in orizzontale a xs, e non per colpa di questa pagina
 
 Lo scatto del kit a 414 è largo **420**. Sonda sul DOM: `document.scrollWidth = 420`, e
-l'unico elemento che sborda è la `.row` dentro `.content-navbar-wrap` — **la testata**,
+l'unico elemento che sborda è la `.row` dentro `.content-navbar-wrap` — **l'header**,
 a `x = −6`, larga 426. È la composizione già nota (`wrap margin 0 −6` + `.row margin 0 −12`
 dentro un `.col` con `padding 0 12`) e vale su **tutte e 50 le pagine**.
 

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12580-47
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=.layout-body
+// component=.body
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -30,7 +30,7 @@ const footer = instance.getSlot('footer')
 // da tastiera riparte dall'inizio della pagina — il link sembra funzionare e
 // non fa nulla. Per questo è cablato qui e non è un parametro.
 // ⚠ NON e' un parametro, e il gate lo ha detto: il template leggeva
-// `mostra-skip-link`, che il componente NON dichiara — `getBoolean` su una
+// `show-skip-link`, che il componente NON dichiara — `getBoolean` su una
 // property inesistente torna `undefined`, cioe' falsy, quindi i tre skip link
 // non venivano emessi MAI. Il markup restava valido e nessuno se ne accorgeva.
 // Nel kit `nav#skiplink` sta su 55 pagine su 55: e' incondizionato, e per
@@ -40,7 +40,7 @@ const footer = instance.getSlot('footer')
 // un elemento: è `.pattern/page-background` a modellarlo. Qui il booleano dice
 // solo se la pagina ne ha uno — 15 delle 54 ce l'hanno — e la scelta di quale
 // sta su quel componente. Emetto `pattern-simple-01`, che ne copre 13 su 15.
-const mostraSfondo = instance.getBoolean('mostra-sfondo')
+const mostraSfondo = instance.getBoolean('show-bg')
 const bodyClasses = ['no-js', mostraSfondo ? 'pattern-simple-01' : ''].filter(Boolean).join(' ')
 
 const skipLinks = figma.code`

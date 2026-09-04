@@ -53,7 +53,7 @@ stirano davvero»: almeno 3 istanze e almeno il 60% in `FILL`.
 | `placement=bottom` | `Figure/Table` | 8 (8) | FIXED/HUG | `Table` FIXED |
 | `style=bordered` | `Table/Default` | 8 (8) | FIXED/HUG | `Caption` FIXED |
 | `Variant=UP` | `Hero/Cross` | 8 (6) | FIXED/FIXED | `CROSS` FIXED |
-| `breakpoint=md-lg` · `sm` | `carousel-servizi` | 6+3 (9) | **FILL**/HUG | item FIXED |
+| `breakpoint=md-lg` · `sm` | `carousel-services` | 6+3 (9) | **FILL**/HUG | item FIXED |
 | `formato=orizzontale` | `.building-blocks/media/picture/image` | 4 (4) | FIXED/FIXED | segnaposto FIXED |
 | `Social bar/Default` | `Social bar` | 4 (4) | HUG/HUG | `Label` HUG |
 | `action=download` | `list/file/item` | 4 (4) | FIXED/HUG | `box-body` HUG |
@@ -63,7 +63,7 @@ stirano davvero»: almeno 3 istanze e almeno il 60% in `FILL`.
 
 **Non sono 21 difetti identici**, e la lista serve a decidere, non a eseguire in blocco.
 
-- **Le tre righe `FILL/HUG` alla radice** (`link/default`, i due `carousel-servizi`) sono la
+- **Le tre righe `FILL/HUG` alla radice** (`link/default`, i due `carousel-services`) sono la
   classe già chiusa oggi sui bottoni: la scatola si stira, il contenuto resta a sinistra.
   Si risolve con l'allineamento, non con un wrapper.
 - **I segnaposto immagine** (`picture/image`, `trendy/background`, `detailed/image/wide`:

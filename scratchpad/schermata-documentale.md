@@ -3,9 +3,9 @@
 Settima schermata del ciclo, dopo `login`, `banner`, `form-02`, `form-01`,
 `approfondimento`, `form-esito-01`. Σ|Δ| = 147,6 all'apertura.
 
-## Passo 1-2 — testata, piede e primo blocco erano già esatti
+## Passo 1-2 — header, footer e primo blocco erano già esatti
 
-Il kit ha **tre** blocchi `main > .content`. Testata (96·108·108·108), piede
+Il kit ha **tre** blocchi `main > .content`. Header (96·108·108·108), footer
 (541·443·597·597) e `content-abstract` (238·214·253·281) **combaciano al pixel** su tutte e
 quattro le bande — l'abstract lo deve alla correzione del `container` fatta al turno di
 `approfondimento`.

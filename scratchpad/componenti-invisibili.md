@@ -50,7 +50,7 @@ censimento costruito su una delle due definizioni ne perde meta' senza fallire.*
    ospita*).
 2. **Lasciarli e MARCARLI.** Il cartiglio dichiara gia' il tier; si aggiunge il
    fatto che il componente non dipinge — ed e' cio' che la **scacchiera** del
-   vassoio fa gia' per i campioni che rendono chiaro. Costo: nessuno spostamento,
+   sample tray fa gia' per i campioni che rendono chiaro. Costo: nessuno spostamento,
    e la famiglia resta intera.
 3. **Marcatore nel nome** (il punto, cioe' atom non pubblicato). ⚠ Ma
    `form-fieldset`, `tab-panel` e `offcanvas-panel` sono **usati negli slot**,
@@ -72,11 +72,11 @@ ragione che vale la pena scrivere: **non sposta e non rinomina, MOSTRA**. Le tre
 mie risposte erano tutte di catalogazione (dove metterlo, come chiamarlo); la
 domanda vera di chi apre il file non e' «in che page sta» ma «che cosa c'e'
 dentro, visto che non vedo niente». E' lo stesso spirito della scacchiera del
-vassoio: rendere visibile cio' che non si vede, invece di dichiararlo a parole.
+sample tray: rendere visibile cio' che non si vede, invece di dichiararlo a parole.
 
 ### Prototipo su `form-fieldset` — `scratchpad/anatomia-form-fieldset.png`
 
-Dentro il vassoio, **dopo** il campione (quindi sopra), un FRAME `ABSOLUTE` con
+Dentro il sample tray, **dopo** il campione (quindi sopra), un FRAME `ABSOLUTE` con
 vincoli `STRETCH/STRETCH` senza fill, e dentro **un rettangolo per ogni figlio
 diretto di ogni variante**: fill del token `accent/info` (`#0f52e0`) al **7 %**,
 tratto **tratteggiato** `[4,3]` 1px `INSIDE` allo stesso token al **55 %**,

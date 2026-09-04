@@ -14,14 +14,14 @@ Frame di pagina: xs `12704:56592` · sm `12704:56646` · md `12704:56700` · lg 
 Kit misurato dal DOM (`tools/gate/sonda_dom.mjs`, protocollo `--fermo`), Figma dai quattro
 frame.
 
-| banda | testata kit/Figma | `main` kit/Figma | piede kit/Figma | **Δ `main`** |
+| banda | header kit/Figma | `main` kit/Figma | footer kit/Figma | **Δ `main`** |
 |---|---|---|---|---|
 | xs 414 | 96 / 96 | 850,02 / **700** | 541 / 541 | **−150,02** |
 | sm 768 | 108 / 108 | 1052,02 / **986** | 443 / 443 | **−66,02** |
 | md 1024 | 108 / 108 | 1070,02 / **1004** | 597 / 597 | **−66,02** |
 | lg 1200 | 108 / 108 | 1048,02 / **1024** | 597 / 597 | **−24,02** |
 
-> **Testata e piede combaciano al pixel a tutte e quattro le bande**: l'intero Σ306 sta
+> **Header e footer combaciano al pixel a tutte e quattro le bande**: l'intero Σ306 sta
 > dentro `main`. È la stessa firma con cui si è aperta `banner`, e vale come il risultato
 > più utile del primo passo — dice dove *non* misurare.
 

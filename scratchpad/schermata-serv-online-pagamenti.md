@@ -367,6 +367,6 @@ saperlo non è indovinare, è ri-censire.
 ## Residui dichiarati
 
 - **+0,05 a xs**: float.
-- **Il marchio del piede** è il grigio dichiarato (logo deprecato, censura voluta).
+- **Il marchio del footer** è il grigio dichiarato (logo deprecato, censura voluta).
 - **xs resta al 15,71 %**: banda da 414 e pagina da 4020, quasi tutta testo — ogni regione
   in cima al diff ha il minimo a `dy=+1`, cioè rasterizzazione.

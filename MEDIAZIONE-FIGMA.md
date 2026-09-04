@@ -137,13 +137,13 @@ I componenti colpiti sono quelli che aprono le pagine, cioè i più visibili del
 - `hero-homepage`
 - `abstract/default-12col`, `abstract/default-6col`, `abstract/search`,
   `abstract/registrazione-prelogin`, `abstract/logo-PosteID-Prelogin`
-- `carousel-servizi` (la variante `md-lg`)
+- `carousel-services` (la variante `md-lg`)
 
 **Corretto**: tutte e undici ripuntate sul modo `lg` reale, e riverificate — ora risolvono
 620. Le altre cinque page (Display, Input, Feedback, Navigation, Action) sono state
 scandite e sono pulite.
 
-Una nota sulla dodicesima: `carousel-servizi` ha la variante chiamata `md-lg`, che per nome
+Una nota sulla dodicesima: `carousel-services` ha la variante chiamata `md-lg`, che per nome
 copre due modi mentre Figma ne ammette uno solo. È stata puntata su `lg`, che è
 certamente meglio del `xs` su cui ricadeva, ma **quale dei due modi debba coprire è una
 domanda aperta**.
@@ -327,7 +327,7 @@ property**. Due di questi — `.atom/tab/line` e `progress-bar/divider` — è c
 ne abbiano, perché sono documentali. Gli altri tredici sono `Card/comparison/default`,
 `.building-blocks/media/trendy/subject`, `.building-blocks/media/detailed/image/wide`,
 `.pattern/card/news`, `.atom/divider/separator`, `.atom/pills-showcase/image/estesa`,
-`.atom/carousel-servizio/sm-xs`, `OTP-item`, `codice_OTP`, `progress-bar/blu-stimato-25%`,
+`.atom/carousel-serviceso/sm-xs`, `OTP-item`, `codice_OTP`, `progress-bar/blu-stimato-25%`,
 `progress-bar/blu-reale-extra`, `stepper` e `breadcrumbs`.
 
 ### Maiuscole incoerenti nei nomi di property
@@ -380,7 +380,7 @@ passaggio.
 | `abstract/logo-PosteID-Prelogin` | `has-breacrumb-back` | `has-breadcrumb-back` | refuso |
 | `popover` | valore `botton` | `bottom` | refuso |
 | `popover`, `popover-link` | `Property 1` | `placement` | nome automatico di Figma |
-| `carousel-servizi` | valore `breakpoint3` | `sm` | segnaposto mai rinominato; verificato che fissa il modo `sm` |
+| `carousel-services` | valore `breakpoint3` | `sm` | segnaposto mai rinominato; verificato che fissa il modo `sm` |
 | `Card/bg/stretch` | `Breakpoint` | `breakpoint` | unico fuori riga contro ~65 |
 | `Card/picture/default` | `Mode` | `mode` | unico fuori riga |
 | `Card/trendy/single` | `Heading` | `heading` | unico fuori riga |
@@ -556,7 +556,7 @@ forma corretta è `expanded` come property BOOLEAN invece che come variante.
 ### 4. `breakpoint` che conflà viewport e span di colonna
 
 Separare `lg-col-8` / `md-col-8` in una seconda property, contro lasciarli dove sono. Si
-aggiunge qui `carousel-servizi`, la cui variante si chiama `md-lg` e per nome copre due
+aggiunge qui `carousel-services`, la cui variante si chiama `md-lg` e per nome copre due
 modi mentre Figma ne ammette uno: va deciso quale dei due.
 
 ### 5. Le icone che non si possono correggere senza una decisione

@@ -151,7 +151,7 @@ sembrava omogenea.
 ### `1a1c1f` (59) e `b9ccec` (52) sono il CARTIGLIO, non i componenti
 
 I 59 nodi `1a1c1f` sono TEXT chiamati come il componente, tutti sullo stesso percorso —
-`blocco — COMPONENTE · X > Frame 1 > testata` — e i 52 `b9ccec` sono il `filo` colorato e lo
+`blocco — COMPONENTE · X > Frame 1 > header` — e i 52 `b9ccec` sono il `filo` colorato e lo
 stroke degli stessi blocchi. **Nessuno dei due sta dentro un componente**: sono l'intestazione
 del cartiglio di documentazione, ripetuta a mano su ogni blocco di Card, Containment e Action.
 

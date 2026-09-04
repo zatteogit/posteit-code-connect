@@ -239,11 +239,11 @@ if (modo === 'discrimina') {
     // (`Footer-MiCo` → `.content.content-footer.content-footer-info`). Se una
     // classe in più compare nel selettore di QUALCUN ALTRO, non è una variante:
     // è il vicino. Senza questo, `abstract/login` passava con `.content`, che su
-    // login.shtml prende tre scatole più il piede della pagina.
+    // login.shtml prende tre scatole più il footer della pagina.
     // L'elenco dei vicini sono i candidati di QUESTO giro **più le ancore già
     // scritte**: `Footer-MiCo` è stato ancorato in una tornata precedente, non è
     // nel TSV, e senza i dump `abstract/login` passava con `.content` — che su
-    // login.shtml prende tre scatole e il piede della pagina.
+    // login.shtml prende tre scatole e il footer della pagina.
     const cs = c.sel.split('.').filter(Boolean)
     const altrui = new Set()
     const aggiungi = (nome, sel) => {

@@ -1,4 +1,4 @@
-# `milano-cortina` — Σ 52 → 0, e il piede che nessuna pagina condivide
+# `milano-cortina` — Σ 52 → 0, e il footer che nessuna pagina condivide
 
 Trentatreesima schermata del ciclo. **1765 · 1167 · 1366 · 1366**, il kit al pixel alle quattro
 bande; diff a blocchi 8×8 **16,53 / 11,34 / 14,14 / 11,21 % → 6,92 / 5,14 / 6,00 / 5,25 %**.
@@ -11,10 +11,10 @@ schermata si è mossa.
 cadono su `index · MyPoste`, `login`, `cerca-mappa`, `hub-scheda`, `bacheca-messaggio`,
 `glossario`, `brand`, `cerca-spedizioni` e uno sulla page Section.
 
-## Il delta era tutto nel piede, e valeva +26 a xs e sm
+## Il delta era tutto nel footer, e valeva +26 a xs e sm
 
 `main` era **giusto a tutte e quattro le bande** (795 · 588 · 661 · 661, il kit alla cifra), e
-la testata pure. Il piede: kit **874 · 471 · 597 · 597**, Figma **900 · 497 · 597 · 597**.
+l'header pure. Il footer: kit **874 · 471 · 597 · 597**, Figma **900 · 497 · 597 · 597**.
 
 `Footer-MiCo` (set `7153:133065`, `area × breakpoint`) ha **un consumatore solo**, verificato
 camminando i 200 frame di pagina: le quattro bande di `milano-cortina`. Correggerlo è scoped
@@ -52,7 +52,7 @@ column-heading`, con in descrizione `footer .content-footer-info h3.h6.block —
 > con la famiglia sbagliata non si vede nella struttura: si vede nel corpo del testo* — qui
 > nell'interlinea, e solo dove la colonna non è la più alta.
 
-## Il piede a md: tre colonne congelate a 468
+## Il footer a md: tre colonne congelate a 468
 
 md era a **delta 0** e non voleva dire niente: le tre colonne di link erano
 `layoutSizingVertical: FIXED` a **468** ciascuna, con dentro 382 · 408 · 382 di contenuto. Il
@@ -66,11 +66,11 @@ deriva 468 invece di dichiararlo.
 
 > **Un contenitore congelato al numero giusto è l'alibi perfetto**, ed è la terza volta che
 > compare in questo progetto (il blocco 2 di `landing`, la riga di `card-picture`, ora il
-> piede). La firma è sempre la stessa: il totale torna e la distribuzione no.
+> footer). La firma è sempre la stessa: il totale torna e la distribuzione no.
 
 ### La voce di lista: 14/22 in una line box da 24
 
-L'`a` del piede è **14/22 peso 400 ls normale** (`core.css:12585`), dentro un `li` **16/24** con
+L'`a` del footer è **14/22 peso 400 ls normale** (`core.css:12585`), dentro un `li` **16/24** con
 `padding: 6px 0`. Il **line box è quello del `li`**: un elemento inline non accorcia la riga del
 blocco che lo contiene.
 

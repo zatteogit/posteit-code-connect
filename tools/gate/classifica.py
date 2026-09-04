@@ -27,11 +27,11 @@ Nessuna delle due appartenenze si decide a occhio: le dice
 `scratchpad/censimento-form.json`, prodotto da `scratchpad/censimento-form.py`.
 
 - **form**: conta i controlli DENTRO `<main>` sugli include SSI risolti. Fuori
-  dal `main` la risposta sarebbe «sono tutte form», perche' testata e piede
+  dal `main` la risposta sarebbe «sono tutte form», perche' header e footer
   portano una form di ricerca su tutte e 50. Al gruppo appartengono anche le
   pagine del funnel senza controlli (`form-esito-01` e' l'esito di un form: e'
   il «o simili» della direttiva).
-- **post login**: e' la TESTATA a dirlo, non il percorso del file. Il kit ha
+- **post login**: e' la HEADER a dirlo, non il percorso del file. Il kit ha
   include distinti per lo stato loggato (`navbar-content-default-logged`,
   `header-content-fedbar-logged`), e vanno cercati nel SORGENTE: `ssi_inline`
   risolve gli include e nel file prodotto quel percorso non esiste piu'.
@@ -45,7 +45,7 @@ LG1200 = {'assistenza-home', 'assistenza-chiamaci', 'assistenza-recupero-credenz
           'cerca', 'cerca-mappa', 'cerca-mappa-risultati', 'cerca-risultati',
           'cerca-risultati-luoghi', 'cerca-spedizioni', 'login'}
 # SCHERMATE TAGLIATE DI PROPOSITO (decisione dell'utente, 26/08). `menu` rende il
-# drilldown, che nel kit e' `position: fixed` e copre dal fondo della testata al
+# drilldown, che nel kit e' `position: fixed` e copre dal fondo dell'header al
 # fondo del VIEWPORT: sotto, la pagina continua e resta scoperta. Su una tavola
 # statica le due cose non stanno insieme — «o copri tutto col bianco o va
 # tagliato» — e la scelta e' stata il taglio, con `primaryAxisSizingMode: FIXED`

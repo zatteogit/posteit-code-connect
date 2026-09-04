@@ -12,8 +12,8 @@ const instance = figma.selectedInstance
 // Il «concept» è una proprietà di QUESTA sezione e di nient'altro: nessuna
 // regola `.concept-a` / `.concept-b` tocca i blocchi sotto. È la ragione per
 // cui è un asse di questo componente e non una classe di pagina.
-const titolo = instance.getString('Titolo')
-const sottotitolo = instance.getString('Sottotitolo')
+const titolo = instance.getString('Title')
+const sottotitolo = instance.getString('Subtitle')
 
 // TRE RESE COMPLETE E DIVERSE (44 e 45 regole CSS), non tre skin.
 // `mode-promo` NON è di concept A: nel kit sta su `a06` (A) e su `b05` (B),
@@ -35,7 +35,7 @@ const concept = instance.getEnum('concept', {
 //          (485+582 = 1067 su 1164, 97px vuoti). È il kit: le colonne Bootstrap
 //          flottano e non devono riempire la riga;
 //   6+6 -> b03 e b05, con `col-lg-6` su entrambe: 582+582+24 = 1140 = la riga.
-const colonne = instance.getEnum('colonne', {
+const colonne = instance.getEnum('columns', {
   '5+7': ['col-sm-5 col-sm-push-7', 'col-sm-7 col-sm-pull-5'],
   '5+6': ['col-sm-5 col-sm-push-7', 'col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5'],
   '6+6': ['col-sm-5 col-sm-push-7 col-lg-6', 'col-sm-7 col-sm-pull-5 col-lg-6'],
@@ -62,7 +62,7 @@ const breakpoint = instance.getEnum('breakpoint', {
 // Le bolle sono `.animation-objgroup`, un'animazione infinita: il booleano
 // dice solo se il gruppo c'è. Nel markup sono `<span>` vuoti dentro
 // `.animation-objgroup`.
-const mostraBolle = instance.getBoolean('mostra-bolle')
+const mostraBolle = instance.getBoolean('show-bubbles')
 
 // Il contenuto sotto il titolo è uno SLOT, non un asse: come contenuto
 // costerebbe 30 varianti. Ci va un'istanza di
@@ -76,7 +76,7 @@ const mostraBolle = instance.getBoolean('mostra-bolle')
 // Misurato variante per variante: cinque combinazioni hanno uno slot proprio
 // (xs con a-promo e b, sm con a, a-promo e b) e le altre tredici condividono
 // quello originale. I nomi seguono ora la convenzione gia' usata su
-// `pill-showcase` («Corpo XS Left») e `banner-campagna» («Slide Left XS»).
+// `pill-showcase` («Corpo XS Left») e `banner-campaign» («Slide Left XS»).
 // ⚠ E SERVONO I VALORI GREZZI DELLE VARIANTI, non quelli gia' mappati: sopra
 // `breakpoint` mappa TUTTE le bande a stringa vuota (nel markup non cambia
 // nulla) e `concept` mappa a una classe CSS. Confrontare quelli darebbe sempre

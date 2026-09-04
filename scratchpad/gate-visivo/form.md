@@ -2,7 +2,7 @@
 
 Riquadri esaminati: 35 (tutti quelli elencati in `form.lista`).
 
-## Testata e piede
+## Header e footer
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Riquadri esaminati: 35 (tutti quelli elencati in `form.lista`).
 
 ## Difetti che valgono su più pagine
 
-- Icona banner errore, icone footer, badge sostenibilità, bottone "torna su", icona mirino sul campo errore, ordine bottoni a xs: vedi tabella sopra (Testata e piede).
+- Icona banner errore, icone footer, badge sostenibilità, bottone "torna su", icona mirino sul campo errore, ordine bottoni a xs: vedi tabella sopra (Header e footer).
 - **Overflow di testo a sm/xs (form-02, form-privacy)**: paragrafi ed etichette che nel kit vanno regolarmente a capo dentro il contenitore, in figma non vanno a capo ed escono tagliati dal bordo destro del frame.
 
 ## form-01

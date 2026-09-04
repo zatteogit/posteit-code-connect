@@ -6,7 +6,7 @@ cose diverse**, e due erano regressioni contro il kit.
 
 | | che cosa | Σ contro il kit |
 |---|---|---|
-| 1 | **46 schermate su 50 accorciate a xs** di −58 (31, piede pubblico) o −48 (15, piede ridotto) | +2482 |
+| 1 | **46 schermate su 50 accorciate a xs** di −58 (31, footer pubblico) o −48 (15, footer ridotto) | +2482 |
 | 2 | **`home` +16 a sm · md · lg** | +48 |
 | 3 | **secondo gruppo `menu`** (204 frame invece di 200) | — non è un difetto |
 
@@ -14,12 +14,12 @@ cose diverse**, e due erano regressioni contro il kit.
 Dopo il giro: **tornata a 14,81**, cioè al valore di prima, con le quattro parti identiche
 alla cifra al netto esatto del secondo `menu` (736 + 1194 + 1024 + 1334 = 4288).
 
-## 1. Il piede a xs: `HUG` su una colonna che contiene uno strato ASSOLUTO
+## 1. Il footer a xs: `HUG` su una colonna che contiene uno strato ASSOLUTO
 
-La partizione dei due gruppi è **perfetta e la fa il piede**: footer 483 → −58,
+La partizione dei due gruppi è **perfetta e la fa il footer**: footer 483 → −58,
 footer 217 → −48, footer 161 (`banner`, `login`) e 874 (`milano-cortina`) → **fermi**.
 
-Misurato dal DOM a 414: il piede del kit è **541** (pubblico: 380 + 161) e **265**
+Misurato dal DOM a 414: il footer del kit è **541** (pubblico: 380 + 161) e **265**
 (ridotto: 104 + 161). **Le main Figma sono giuste** — `area=pubblica, breakpoint=xs`
 misura 541 e `privata…/xs` 265, il kit al pixel. A divergere erano le **istanze**.
 
@@ -27,7 +27,7 @@ misura 541 e `privata…/xs` 265, il kit al pixel. A divergere erano le **istanz
 > quel contenuto, e il numero che ne esce è plausibile.** In `col-md-2` la `social-bar` è
 > **assoluta** (sulla main *e* sull'istanza): con `FIXED 90` la main riserva lo spazio, con
 > `HUG` l'istanza conta solo il marchio (16) più il padding (16) e dichiara **32**. Il kit
-> dà 74 + 16. Stessa forma sul piede ridotto: `main-content` 24 invece di 72.
+> dà 74 + 16. Stessa forma sul footer ridotto: `main-content` 24 invece di 72.
 
 > **La firma che distingue questa classe dalla geometria stantia è
 > `absoluteRenderBounds`**: il nodo dichiarava `absoluteBoundingBox` **32** e rendeva

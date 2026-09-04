@@ -1,4 +1,4 @@
-// Stato APERTO dell'accordion del piede: il kit lo rende chiuso, si apre con un click.
+// Stato APERTO dell'accordion del footer: il kit lo rende chiuso, si apre con un click.
 import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'

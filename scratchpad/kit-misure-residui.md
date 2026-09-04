@@ -266,7 +266,7 @@ Non ho aperto Figma. Ordinate per costo.
    sempre** nella variante basic. Tre valori, due assi.
 4. **Il bordo modellato come un colore solo.** È **#E2E2E6 a xs** e **#F3F3F3 da 768** — e
    `#F3F3F3` è già il valore di `semantic/elevation/responsive/border-color`, il token che il
-   ciclo Containment ha lasciato in piedi dopo aver rimosso `component/card/default/border-color`.
+   ciclo Containment ha lasciato in footer dopo aver rimosso `component/card/default/border-color`.
    **Questa card va legata a quel token, non a un letterale.**
 5. **L'ombra modellata come una sola ombra su tutte le varianti.** A xs **non c'è**; da 768 è
    `2px 2px 8px 8px rgba(0,0,0,0.05)` — offset **asimmetrico** (2/2) e **spread 8**, che in

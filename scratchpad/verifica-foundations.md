@@ -239,7 +239,7 @@ niente. ~11 occorrenze fra scala primitiva e frecce dei semantici. Radius scrive
 | Elevation | 36 | 28 |
 | Stroke | 25 | 20 |
 
-Portano lo stile solo i titoli `_Status` / `Content` / testata di gruppo. `PIANO.md` registra,
+Portano lo stile solo i titoli `_Status` / `Content` / header di gruppo. `PIANO.md` registra,
 della tavola precedente: *«Verificato dopo il redesign: **893 nodi di testo, 0 senza style**»*.
 
 Il caso peggiore è la **tavola Typography stessa**: ogni campione «Poste» ha `fontSize` e
@@ -1175,7 +1175,7 @@ il difetto è nato. Modello:
 
 ```
 scheda   VERTICAL, padding 28/40/40/40, gap 32, HUG in altezza
-  ├ testata  HORIZONTAL, gap 24, FILL
+  ├ header  HORIZONTAL, gap 24, FILL
   │   ├ testi  VERTICAL, gap 4, FILL      → Titolo + sottotitolo (FILL)
   │   └ miniatura di easing  64×64        ← NEL FLUSSO
   ├ esempi   HORIZONTAL (o VERTICAL di righe, dove ce ne sono due)

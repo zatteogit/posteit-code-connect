@@ -91,6 +91,6 @@ Spostato: `paddingTop` sulla riga delle card, e in cambio la colonna perde il su
   kit): su 22 voci l'arrotondamento accumula ~7px e la `V` non entra più nel ritaglio. È il
   pavimento già dichiarato per la paginazione — si chiuderebbe solo con 26 larghezze fisse
   frazionarie per banda, cioè 104 scritture per una lettera al bordo del taglio.
-- **Il marchio del piede** è il grigio dichiarato (logo deprecato, censura voluta).
+- **Il marchio del footer** è il grigio dichiarato (logo deprecato, censura voluta).
 - La sottolineatura del breadcrumb è a **y 167 su entrambi i lati**; il testo è 1px più
   basso in Figma. Rasterizzazione.

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=17982-61
 // source=kit_posteit_current/assets-da/vendor/bootstrap/css/bootstrap.css
-// component=.layout-grid-column
+// component=.grid-column
 import figma from 'figma'
 
 const instance = figma.selectedInstance

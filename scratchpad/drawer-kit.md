@@ -63,7 +63,7 @@ Cinque voci = `5×40 + 4×2` = **208**, esattamente la `ul` del kit.
 Il `drilldown-menu` **non è un `.side-offcanvas`**: sta dentro `<header>`, è `position: fixed`
 a tutto schermo (`#content-menu`, 1000 di altezza sul viewport) e **non contribuisce all'altezza
 del documento**. La pagina sotto è una Concept B con tre blocchi di `main`
-(`#content-abstract` dark, `#content-main` multiwrap, un terzo `.content`), più testata e piede:
+(`#content-abstract` dark, `#content-main` multiwrap, un terzo `.content`), più header e footer:
 è da lì che vengono i 2261 · 1809 · 1979,19 · 2034 della base.
 
 ⚠ Quindi `menu` si costruisce come **pagina normale + uno strato assoluto** sopra, non come
@@ -83,7 +83,7 @@ Costo del non averlo cercato: la riga `menu` della tavola portava **Σ 508** (+5
 riportato è un numero di cui nessuno ha verificato l'ipotesi che lo genera.*
 
 Il drilldown è un **velo assoluto**, non un blocco: `#content-menu` è `position: fixed`, `top`
-= altezza della testata (96 a xs, 108 da sm), altezza = **viewport** (1000), fondo
+= altezza dell'header (96 a xs, 108 da sm), altezza = **viewport** (1000), fondo
 **`rgba(0,0,0,.5)`** — è lo scrim — e le colonne bianche dentro sono alte quanto la banda
 visibile (**904 · 892 · 892 · 892**). Non contribuisce all'altezza del documento, e infatti i
 quattro frame non si sono mossi di un pixel aggiungendolo.

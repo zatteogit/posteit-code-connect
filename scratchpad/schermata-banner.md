@@ -35,7 +35,7 @@ Figma. Struttura del kit (`__struttura`, 4 larghezze):
 | **`main`** | **795** | **588** | **661** | **661** |
 | documento | 1008 | 793 | 866 | 866 |
 
-**Testata e piede combaciano al pixel** a tutte e quattro le bande (kit 52·108·108·108 e
+**Header e footer combaciano al pixel** a tutte e quattro le bande (kit 52·108·108·108 e
 161·97·97·97, identici in Figma): **tutto il difetto della pagina sta in `main`**.
 
 ## Blocco 2 — chiuso, delta 0 alle quattro bande ✅
@@ -553,7 +553,7 @@ Direttiva dell'utente: *«non dobbiamo ricondurre ma copiare»* — Concept B re
 ## Il cerchio decorativo: non andava costruito, andava acceso
 
 `banner` ha `body class="pattern-simple-01"`, **la stessa di `login`**. Il componente
-`.pattern/page-background` e il booleano `mostra-sfondo` su `layout/page-shell` esistevano già
+`.pattern/page-background` e il booleano `show-bg` su `layout/page-shell` esistevano già
 dal giro `login`, spenti di default. Bastava accenderli sulle quattro bande.
 
 Due cose sono venute dietro:
@@ -1129,10 +1129,10 @@ sbloccate **tutte insieme**, senza toccare una sola istanza.
 
 | banda | regioni lette | esito |
 |---|---|---|
-| xs | marchio · piede ×2 · foto hero ×2 | vettore remoto (1-2px), testo, ricampionamento |
-| sm | marchio · «Area personale» · voce fedbar · piede · foto hero | idem |
-| md | marchio · piede · «Area personale» · TG Poste · «Chi siamo» | idem |
-| lg | 14 regioni: fedbar ×6, marchio, titolo hero ×3, piede ×2, freccia, puntini | v. sotto |
+| xs | marchio · footer ×2 · foto hero ×2 | vettore remoto (1-2px), testo, ricampionamento |
+| sm | marchio · «Area personale» · voce fedbar · footer · foto hero | idem |
+| md | marchio · footer · «Area personale» · TG Poste · «Chi siamo» | idem |
+| lg | 14 regioni: fedbar ×6, marchio, titolo hero ×3, footer ×2, freccia, puntini | v. sotto |
 
 - **Il marchio «Posteitaliane»**: kit `x417..606 y64..88`, Figma `x415..606 y63..87` — 2px più
   largo, 1px più in alto. Geometria interna di un vettore remoto.

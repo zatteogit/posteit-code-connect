@@ -16,7 +16,7 @@ Aperta il 19/08 con Σ **9923** — la piu' lontana dal kit fra le schermate con
 
 ## 1. La scomposizione, e i dieci blocchi contro nove
 
-Testata e piede combaciano al pixel (96/108/108/108 e 541/443/597/597): **tutto il
+Header e footer combaciano al pixel (96/108/108/108 e 541/443/597/597): **tutto il
 delta sta in `main`**. Il kit rende **nove** blocchi `main > .content`, Figma ne ha
 **dieci** — e non e' un blocco in piu' a caso: Figma spezza in due il blocco che nel kit
 contiene sia «Cerca spedizioni» (una `.row.visible-md.visible-lg`) sia «Servizi in
@@ -268,8 +268,8 @@ Contenuto = `30 + 8 + 8 + 60 = 106` a tutte e quattro le bande.
 `padding-top: 4`, raggio 8, etichetta **14/20 semibold** centrata, icona **80×80** in alto al
 centro (`background-size: 80px`, `background-position: center 0`), `padding: 92px 8px 8px`.
 
-> **E i componenti ci sono gia'.** `carousel-servizi` (set `3514:50248`, varianti
-> `breakpoint = xs | sm | md-lg`) e `.atom/carousel-servizio/sm-xs` (`3514:49867`) hanno
+> **E i componenti ci sono gia'.** `carousel-services` (set `3514:50248`, varianti
+> `breakpoint = xs | sm | md-lg`) e `.atom/carousel-serviceso/sm-xs` (`3514:49867`) hanno
 > **l'ancora di questa riga scritta in descrizione**, `home.shtml:117-121` compreso. Prima di
 > costruire la pista, si istanzia quella.
 
@@ -289,7 +289,7 @@ Figma sono diventati uno; `abstract/search` — che e' un'altra cosa, la sezione
 `main-pills tone=default` con dentro un `h3` `heading/small` (20/30) e un `text-field/search`
 (60), che misurano `30 + 16 + 60 = 106` di contenuto **a tutte e quattro le bande**, e la
 larghezza esce 356 · 670 · 327,66 · 411 — i numeri del kit. La pista dei servizi e'
-`carousel-servizi`, che gia' portava l'ancora di questa riga in descrizione.
+`carousel-services`, che gia' portava l'ancora di questa riga in descrizione.
 
 > **Il `counterAxisSpacing` e il `paddingBottom` sono lo stesso margine visto in due
 > regimi.** Le due celle di R_cerca hanno `margin-bottom` 16 · 24 · 32 · 32: a xs e sm si
@@ -346,7 +346,7 @@ pixel di altezza**, e li ha trovati tutti e tre in un riquadro:
 2. **I puntini del carosello mosaic erano sette.** Erano il clone di quelli di Notizie, che ha
    sette card; il mosaic ne ha **tre**.
 3. **Le frecce del carosello servizi non si vedevano.** ⚠ `figma.createAutoLayout()` crea un
-   frame con **`clipsContent: true`**, e le frecce di `carousel-servizi` sono `ABSOLUTE`
+   frame con **`clipsContent: true`**, e le frecce di `carousel-services` sono `ABSOLUTE`
    **sopra** la scatola del componente (stanno nella riga dell'intestazione, che e' il motivo
    dei 116px). Dieci righe nuove per banda ritagliavano; nel kit `.row` e `.col-*` **non hanno
    `overflow`** — misurato 282/282 e 403/403 l'08/08. Tolto il ritaglio da tutte tranne la
@@ -372,7 +372,7 @@ immagine**, quasi tutti segnaposto dichiarati, e ognuno accende la sua area inte
 
 2. **La pista dei servizi parte 12px piu' a destra del kit.** Le voci sono larghe 119 in
    entrambi, ma nel kit la prima sta a `x=0` — la `.slick-list` esce dal container a
-   sinistra — e in Figma al bordo del contenuto. E' una proprieta' di `carousel-servizi`,
+   sinistra — e in Figma al bordo del contenuto. E' una proprieta' di `carousel-services`,
    condivisa con `myposte-index`, `conti` e `carte`: si tocca in un giro suo.
 3. **Le `content-heading` centrate a xs non sono solo di `home`.** Un censimento parziale (5
    sezioni su 15) trova `appuntamenti-home` 1, `landing` 3, `premium` 3, `brand` 5. Ma la
@@ -442,7 +442,7 @@ Figma aveva `24/16/24/16` a sm e su tutte le bande di `mosaic-stretch`. Legato a
 `cards-picture-mosaic-04a` (≤991) e `-04c` (≥992) per la mosaic; `cards-picture-01b` / `-01a`
 per la stretch. I segnaposto grigi erano posizionati **alla misura nativa e all'offset giusto**:
 bastava sostituire la vernice. Le finestre di ritaglio combaciano col kit al pixel su tutte le
-bande. Spenta anche la property `mostra-specifica`, che disegnava il rettangolo tratteggiato
+bande. Spenta anche la property `show-spec`, che disegnava il rettangolo tratteggiato
 della focus area sopra la foto.
 
 `ico-flush-ufficio-postale@2x` **non era in library né nella page Asset**: aggiunto alla page
@@ -602,7 +602,7 @@ kit. Nient'altro si è mosso: il totale delle 200 altezze passa da 557.250,8827 
 > non chiede il kit per essere vista.** Due varianti in `FIXED` a un valore misurato e due in
 > `HUG` sull'altezza naturale dell'asset: il kit è servito solo a dire **quali due numeri**
 > mettere nelle seconde. È la stessa forma già pagata su `Card/simple/icon` (dieci in `HUG`,
-> due in `FIXED`) e su `banner-campagna` (sei varianti col booleano cablato, due no).
+> due in `FIXED`) e su `banner-campaign` (sei varianti col booleano cablato, due no).
 
 > **Un delta che compare solo alle due bande larghe è una scatola che a xs e sm era già
 > clampata.** A xs e sm il ritaglio c'era; a md e lg no, e l'asset ci metteva la propria

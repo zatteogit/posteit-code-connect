@@ -28,7 +28,7 @@ su una famiglia con 685 istanze.
 **1. Lo SLOT e' per VARIANTE — il debito di `createSlot()`.** Ogni chiamata
 genera un id di property nuovo, quindi una variante nata per clone ha il suo
 slot. Sei famiglie: `hero-homepage` (3), `pill-showcase` (6),
-`button-group-default` (4), `banner-campagna` (8), `hero-intro` (6),
+`button-group-default` (4), `banner-campaign` (8), `hero-intro` (6),
 `.carousel-b` (3). Il template ne leggeva **uno**, col nome generico, che non
 esiste. Il rimedio e' comporre il nome dagli assi che il template gia' legge.
 
@@ -59,4 +59,4 @@ ricerca gia' fatta.
 zero stantie e zero sbordi. E' la verifica giusta per l'intera giornata: 41
 rinomine di set, 39 nomi di blocco, 39 titoli di cartiglio, 9 property
 rinominate, `show-search` ricablata, 19 label legate, la sezione Tassonomia
-nuova e 25 vassoi portati a HUG **non muovono un pixel**.
+nuova e 25 sample tray portati a HUG **non muovono un pixel**.

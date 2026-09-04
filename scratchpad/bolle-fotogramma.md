@@ -158,7 +158,7 @@ serve tutte e cinque le larghezze**, xs fluido compreso.
 - Un'istanza per ognuna delle **5 varianti `concept=b`** di `hero/intro`, dentro `col-picture`,
   a `x = −12` e larga `col + 24` (il contenitore del kit e' la colonna **col gutter**), **a
   indice 0** — nel kit la foto sta sopra (`elementsFromPoint`: `img → picture →
-  animation-objgroup`). Accesa da un BOOLEAN **`mostra-bolle`** di default `false`; il gruppo si
+  animation-objgroup`). Accesa da un BOOLEAN **`show-bubbles`** di default `false`; il gruppo si
   sceglie per pagina.
 
 ## Cancelli

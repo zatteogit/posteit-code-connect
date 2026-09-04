@@ -10,7 +10,7 @@ const label = instance.getString('label')
 // L'oggetto profilo della navbar da loggati: nel kit è un `.navbar-object` con
 // dentro il cerchio di avanzamento del profilo e il nome dell'utente
 // (navbar-content-default-logged.html righe 56-66). È lo STESSO markup di
-// `progress-livello-profilo` della page Feedback — vedi DIVERGENZE punto 1.
+// `progress-profile-level` della page Feedback — vedi DIVERGENZE punto 1.
 //
 // `position` dice in QUALE BARRA sta l'oggetto: `top` è la barra federata,
 // `main` la navbar principale. Nel kit la differenza non è una classe
@@ -44,10 +44,10 @@ const avatar =
   circleCode || figma.code`<span class="icon icon-round icon-round-white"></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) È LO STESSO COMPONENTE DI `progress-livello-profilo`. Quello sta in
+// 1) È LO STESSO COMPONENTE DI `progress-profile-level`. Quello sta in
 //    "Feedback", questo in "Section", ma nel kit sono lo stesso `.navbar-object`
 //    con lo stesso cerchio e lo stesso nome utente. Uno dei due va eliminato: il
-//    candidato è `progress-livello-profilo`, che è per di più nella page
+//    candidato è `progress-profile-level`, che è per di più nella page
 //    sbagliata (vedi il suo punto 1).
 // 2) `position` NON È UNA PROPERTY DI QUESTO COMPONENTE. Nel kit la posizione la
 //    decide il `.navbar-wrap` che lo contiene, con `justify-content-start` o

@@ -47,7 +47,38 @@ CHIUSE = {
 # possono restare nella banda «chiuse» in attesa del solo controllo visivo.
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
-RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
+RIAPERTE_NUMERI = set()
+# VUOTO dal 03/09: le tre riaperte dalla voce 9 sono state richiuse contro il kit.
+# Non erano una regressione della scrittura ma un ALIBI che quella aveva tolto —
+# togliendo il FRAME `container` sono caduti gli override dei consumatori, e fra
+# quelli c'erano dei `primaryAxisSizingMode: FIXED`, cioe' container CONGELATI.
+# Dove il congelamento reggeva un contenuto sbagliato, toglierlo fa dire alla
+# pagina la verita', e la verita' era questa:
+#
+#   bacheca-messaggio  -48/-56/-64/-64, tutto in un blocco solo (`content-main`).
+#     Lo SLOT `container` rendeva l'altezza del `.main-pills` invece che quella del
+#     `.container`: mancavano il `pt-5` (32) del container e il `margin-bottom`
+#     del `.main-pills` (16·24·32·32) — 48/56/64/64 esatti. Legati a
+#     `utility/spacing/5` e `component/main-pills/margin-bottom`. Sigma 232 -> 0,05.
+#
+#   landing e premium  +24 / -23 / 0 / 0, tutto nel blocco 2 (le tre card reactive).
+#     La `.row` era larga il CONTENUTO (390·720·940·1140) mentre nel kit e' larga il
+#     BOX (414·744·964·1164, il margine negativo `margin: 0 -12`), e le celle
+#     portavano il gutter nel proprio padding 12/12 con `minWidth 248` — che e' la
+#     cella COL gutter. A sm tre celle da 248 non stanno in 720: wrap, la terza
+#     collassava a 1px. A md e lg le celle sono FILL e l'altezza tornava per caso;
+#     a xs il testo andava a capo di piu' in una card larga 366 invece di 390.
+#     Portate alla convenzione del file (quella che `bacheca` usa gia' sullo stesso
+#     `col-sm-4`): celle a larghezza di CONTENUTO, padding 0, gutter come
+#     `itemSpacing` legato a `tech/grid/gutter-width`, e la soglia di wrap su
+#     `tech/grid/wrap/min-width/sm-4` (creata: xs->content/col-6, sm+->content/col-4).
+#     Le celle escono 390 / 224 / 297,33 / 364 — il contenuto del kit alla cifra — e
+#     le altezze naturali seguono da se': riga 1166/482/466/442, celle 370/426/370 a
+#     xs. Nessun numero di altezza scritto. Sigma 47 -> 0,05 su tutte e due.
+#
+# Le altre dieci pagine mosse dallo stesso giro (le concept) erano gia' state
+# riparate contro il kit — mancava il `margin-bottom: 8` dell'h2.content-heading.
+# `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
 # `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
 # Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
 # perche' la CTA era un `button/default/on-light Size=xs` (36) mentre il kit da'
@@ -72,7 +103,7 @@ RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo
 # in Figma — la scatola di un TEXT si arrotonda a intero (22,844 -> 23), il pavimento gia'
 # dichiarato per la paginazione e per `glossario`.
 # `cerca-mappa-risultati` RICHIUSA il 26/08: Sigma 79,94 -> 0 (1948 · 1470 · 1650 · 1670,
-# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel piede delle 16
+# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel footer delle 16
 # card: 16 dove il kit da' 8 — `.panel-footer > .btn-container.clearfix` non porta nessuna
 # utility `mt-*`, quindi l'unico contributo e' il `margin-top: 8` del `.btn`.
 # Cancello visivo ESEGUITO alle quattro bande: 13,99 / 9,36 / 9,68 / 8,55 %
@@ -192,7 +223,7 @@ CHIUSE -= RIAPERTE_NUMERI
 # dx0/dy0): al netto di quella la schermata sta al 7,4 %.
 # `milano-cortina` chiusa il 27/08: Sigma 52 -> 0 (1765 · 1167 · 1366 · 1366, il kit al
 # pixel) e cancello visivo ESEGUITO alle quattro bande, 16,53/11,34/14,14/11,21 % ->
-# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel piede — `Footer-MiCo`, che ha un
+# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel footer — `Footer-MiCo`, che ha un
 # consumatore solo — e valeva +26 a xs e sm con pezzi DIVERSI: l'intestazione di colonna
 # vestiva `component/button/label/xs` (14/30) invece di `component/footer/column-heading`
 # (14/20, che esisteva e non usava nessuno), la `social-bar` non azzerava il padding a sm
@@ -255,7 +286,7 @@ RIAPERTE_VISIVO = set()
 # ultime due schermate col cancello visivo non eseguito, e ora lo e'.
 #
 # `cerca-risultati-luoghi`: blocchi 8x8 7,92 / 5,20 / 5,89 / 4,81 %, Sigma 0. Il cancello ha
-# trovato DUE difetti che nessun numero poteva vedere. (1) Nel piede a xs il marchio e la
+# trovato DUE difetti che nessun numero poteva vedere. (1) Nel footer a xs il marchio e la
 # barra social si SOVRAPPONGONO: `footer-social-bar` e' `layoutPositioning: ABSOLUTE` nella
 # sola variante `area=pubblica, breakpoint=xs`, mentre le sorelle sm e md l'hanno nel flusso —
 # incoerenza fra fratelli, e qui la minoranza aveva torto. Rimessa nel flusso tenendo FISSA
@@ -558,9 +589,33 @@ IN_CORSO = {
 # le card del carosello Notizie a 232 invece di 364 a lg, i titoli delle tre `simple/icon`
 # al DEFAULT della property, e 17 icone che portavano un'equivalente di libreria dove
 # l'asset vero ora esiste. Diario: `scratchpad/schermata-brand.md`.
-SENZA_GATE = {
-    'scheda-default', 'landing', 'premium',
-}
+# `landing` e `premium` escono dalle SENZA_GATE il 03/09: cancello visivo ESEGUITO alle
+# quattro bande. landing 25,75 / 20,32 / 17,10 / 14,74 % -> 7,96 / 6,46 / 5,96 / 4,58 %,
+# premium -> 7,91 / 6,46 / 6,05 / 5,04 %, con le QUATTRO PARTI del gate identiche alla
+# cifra al baseline (556.345,4052) dopo ognuna delle sei correzioni. Nessuna muoveva un
+# pixel: erano tutte distribuzioni sbagliate a totale giusto — i due margini del kit
+# (h2 mb 8, .panel-group mb 20) ripiegati dentro la prima voce dell'accordion, gli 8 di
+# `mt-2` sul btn-container delle card reactive spostati dal fondo alla testa, il
+# margin -4/+4 di `ul.list-check`, il `btn-container-left` allineato a CENTER mentre il
+# NOME del nodo dichiarava `-left`, la `h2` di `main-pills` non centrata a xs. Piu' due
+# difetti di LARGHEZZA che nessuna delle tre misure poteva vedere: il `footer-accordion`
+# FIXED 743 sulla MAIN (la larghezza della tela di autorazione a xs, che sull'istanza da
+# 414 sbordava di 341px su 19 frame su 200) e sei `Heading 2` di `campaign-slide`
+# congelati a 44, due dei quali tagliavano il titolo `pop` da 42.
+# `scheda-default` esce dalle SENZA_GATE il 03/09: cancello visivo ESEGUITO alle quattro
+# bande, ed era l'ultima delle tre. xs 10,47 % (invariato) / sm 8,47 -> 8,41 / md 8,32 ->
+# 8,29 / lg 7,62 -> 7,32, con le QUATTRO PARTI del gate identiche riga per riga al baseline
+# (556.345,4052) dopo ognuna delle sette correzioni — nessuna muoveva un pixel. Quattro
+# erano distribuzioni sbagliate a totale giusto (il `button-group` di `card-reactive-icon`
+# a 8/8 invece di 16/0; il gap di `card-bg-stretch` che contava due volte il margin-bottom
+# dell'heading; il suo `Corpo` a gap 8 e footer 52 invece di 16 e 44), due erano contenuto di
+# default mai autorato (le 30 CTA comparison con icona ed etichetta «Button», le 12
+# illustrazioni `Badge-80x80` dove il kit carica il PROPRIO segnaposto) e una era il float
+# del logo cdp non modellato a sm. Restano accesi il marchio del footer a xs (117 contro
+# 124, voce di sistema aperta dal 21/08, vale su tutte e 50 le pagine) e la
+# rasterizzazione: sulle regioni piu' accese i bordi d'inchiostro coincidono entro 1-3 px.
+# Il ciclo per schermata non ha piu' nessuna schermata con il gate da rivalidare.
+SENZA_GATE = set()
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente

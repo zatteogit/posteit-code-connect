@@ -120,7 +120,7 @@ Su tutte le regioni in testa al diff delle quattro bande lo scostamento minimizz
 `(0,+1)` con diff medio 6÷8 — antialiasing **sub-pixel** del kit contro quello in **scala di
 grigi** di Figma. Le due sole differenze di contenuto sono voci aperte note:
 
-- **il marchio del piede a xs** (117 di inchiostro contro i 124 del kit, su tutte e 50 le
+- **il marchio del footer a xs** (117 di inchiostro contro i 124 del kit, su tutte e 50 le
   pagine, aperta dal 21/08);
 - il badge **«Crescere sostenibili»**, grigio **deliberato** (decisione dell'utente, 26/08).
 

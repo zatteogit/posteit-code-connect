@@ -62,7 +62,7 @@ Anteprime per modo della sezione Headers: **138 / 170** a lg, **44 / 170** a md 
 
 Sui frame di pagina, dopo la riconciliazione: **278 istanze**, 138 a 44 (sola icona), 35 a
 138 («Assistenza» a lg), 105 a 170 («Area personale» da sm). I conti tornano da soli: 139
-testate con fedbar, 35 frame lg, 3 × 35 = 105.
+header con fedbar, 35 frame lg, 3 × 35 = 105.
 
 Su `banner`, contro il kit:
 

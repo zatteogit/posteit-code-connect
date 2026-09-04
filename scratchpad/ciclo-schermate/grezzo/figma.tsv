@@ -27,14 +27,14 @@ bpol/carte · Carte	xs	414	3459.6682
 brand · Pagina Brand	xs	414	6489.2446
 a01 · Concept A (Elenco)	xs	414	2323
 a02 · Concept A (Elenco, no prezzo)	xs	414	2475
-a05 · Concept A (Boxed)	xs	414	2179
 a03 · Concept A (Tabella)	xs	414	2368
 a04 · Concept A (Base)	xs	414	2117
+a05 · Concept A (Boxed)	xs	414	2179
 a06 · Concept A (Promo)	xs	414	2335
 b01 · Concept B (Elenco)	xs	414	2261
 b02 · Concept B (Elenco, no prezzo)	xs	414	2209
-b04 · Concept B (Boxed)	xs	414	2135
 b03 · Concept B (Tabella)	xs	414	2252
+b04 · Concept B (Boxed)	xs	414	2135
 b05 · Concept B (Base)	xs	414	2039
 scheda-default · Scheda prodotto	xs	414	16253.9844
 approfondimento · Approfondimento	xs	414	2451
@@ -77,14 +77,14 @@ bpol/carte · Carte	sm	768	2885.0801
 brand · Pagina Brand	sm	768	5401.25
 a01 · Concept A (Elenco)	sm	768	1853
 a02 · Concept A (Elenco, no prezzo)	sm	768	2125
-a05 · Concept A (Boxed)	sm	768	1761
 a03 · Concept A (Tabella)	sm	768	1850
 a04 · Concept A (Base)	sm	768	1663
+a05 · Concept A (Boxed)	sm	768	1761
 a06 · Concept A (Promo)	sm	768	1889
 b01 · Concept B (Elenco)	sm	768	1809
 b02 · Concept B (Elenco, no prezzo)	sm	768	1757
-b04 · Concept B (Boxed)	sm	768	1743
 b03 · Concept B (Tabella)	sm	768	1784
+b04 · Concept B (Boxed)	sm	768	1743
 b05 · Concept B (Base)	sm	768	1697
 scheda-default · Scheda prodotto	sm	768	11083.6904
 approfondimento · Approfondimento	sm	768	2115
@@ -127,14 +127,14 @@ bpol/carte · Carte	md	1024	2377.25
 brand · Pagina Brand	md	1024	5617.25
 a01 · Concept A (Elenco)	md	1024	2025.1875
 a02 · Concept A (Elenco, no prezzo)	md	1024	2451.1875
-a05 · Concept A (Boxed)	md	1024	1959.1875
 a03 · Concept A (Tabella)	md	1024	2048.1875
 a04 · Concept A (Base)	md	1024	1833.1875
+a05 · Concept A (Boxed)	md	1024	1959.1875
 a06 · Concept A (Promo)	md	1024	2025.1875
 b01 · Concept B (Elenco)	md	1024	1979.1875
 b02 · Concept B (Elenco, no prezzo)	md	1024	1979.1875
-b04 · Concept B (Boxed)	md	1024	1919.1875
 b03 · Concept B (Tabella)	md	1024	1982.1875
+b04 · Concept B (Boxed)	md	1024	1919.1875
 b05 · Concept B (Base)	md	1024	1919.1875
 scheda-default · Scheda prodotto	md	1024	10611.7773
 approfondimento · Approfondimento	md	1024	2297.1875
@@ -177,14 +177,14 @@ bpol/carte · Carte	lg	1334	2265.25
 brand · Pagina Brand	lg	1334	5087.25
 a01 · Concept A (Elenco)	lg	1334	2080
 a02 · Concept A (Elenco, no prezzo)	lg	1334	2412
-a05 · Concept A (Boxed)	lg	1334	2006
 a03 · Concept A (Tabella)	lg	1334	2151
 a04 · Concept A (Base)	lg	1334	1888
+a05 · Concept A (Boxed)	lg	1334	2006
 a06 · Concept A (Promo)	lg	1334	2080
 b01 · Concept B (Elenco)	lg	1334	2034
 b02 · Concept B (Elenco, no prezzo)	lg	1334	2034
-b04 · Concept B (Boxed)	lg	1334	1960
 b03 · Concept B (Tabella)	lg	1334	2085
+b04 · Concept B (Boxed)	lg	1334	1960
 b05 · Concept B (Base)	lg	1334	1946
 scheda-default · Scheda prodotto	lg	1334	10557.5996
 approfondimento · Approfondimento	lg	1334	2338

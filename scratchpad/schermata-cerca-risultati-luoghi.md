@@ -11,9 +11,9 @@ Frame: xs `12704:56970` · sm `12704:57007` · md `12704:57044` · lg `12603:284
 > da entrambi i lati alle quattro bande e ogni delta ha la sua causa. Chi riprende esegue,
 > non indaga.
 
-## Passo 1 — testata e piede combaciano, il difetto è tutto in `main`
+## Passo 1 — header e footer combaciano, il difetto è tutto in `main`
 
-| | testata | `main` kit/Figma | piede | **Δ** |
+| | header | `main` kit/Figma | footer | **Δ** |
 |---|---|---|---|---|
 | xs 414 | 96 = 96 | 1494 / 1298 | 541 = 541 | **−196** |
 | sm 768 | 108 = 108 | 1336 / 1202 | 443 = 443 | **−134** |
@@ -508,7 +508,7 @@ Regular. Corretto con `setRangeFontName` sui quattro frame.
 
 ## E un falso allarme, chiuso dal pixel
 
-Guardando l'affiancamento della testata avrei giurato che mancasse la **sottolineatura blu di
+Guardando l'affiancamento dell'header avrei giurato che mancasse la **sottolineatura blu di
 «Privati»** nella fedbar. Campionando la colonna x=66: `(0,71,187)` a y 41·42·43 **in
 entrambi**. Il componente era giusto, l'istanza pure — era il ritaglio a 1× troppo piccolo
 per far vedere 3 pixel.

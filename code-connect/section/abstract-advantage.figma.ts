@@ -28,12 +28,12 @@ const utility =
 // `Voci` contiene esattamente un list/default; `Box` il riquadro; `Righe` le
 // righe della tabella. Il padre limita tipo e cardinalità, mentre list/default
 // possiede semanticamente l'<ul> e il proprio slot Items.
-const listaSlot = instance.getSlot('Voci')
+const listaSlot = instance.getSlot('Items')
 const box = instance.getSlot('Box')
-const righe = instance.getSlot('Righe')
+const righe = instance.getSlot('Rows')
 
 const hasCta = instance.getBoolean('has-cta')
-const nota = instance.getBoolean('nota')
+const nota = instance.getBoolean('note')
 // `elenco-np` non implica da solo una larghezza: a02 usa `col-xs-12`, mentre
 // b02 conserva `col-xs-12 col-md-8` anche senza la cella prezzo. La property
 // descrive questa differenza di consumer senza sdoppiare il template.

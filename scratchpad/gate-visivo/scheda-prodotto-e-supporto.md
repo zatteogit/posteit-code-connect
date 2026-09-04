@@ -4,10 +4,10 @@ Confronto kit (sinistra, verità) ⇄ Figma (destra, ricostruzione) sui 65 riqua
 `scheda-prodotto-e-supporto.lista`, quattro pagine: `approfondimento`, `documentale`,
 `glossario`, `scheda-default`.
 
-## Testata e piede
+## Header e footer
 
 Header (fedbar + navbar + menu) risulta fedele su tutte le pagine e tutte le bande — nessun
-difetto trovato. Il piede (footer) ha due difetti costanti, identici su ogni pagina e ogni banda:
+difetto trovato. Il footer (footer) ha due difetti costanti, identici su ogni pagina e ogni banda:
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ prima della fine della pagina kit.
 
 - **documentale** — tutte le bande, corrisponde interamente al kit.
 - **glossario** — tutte le bande, corrisponde interamente al kit.
-- **approfondimento** — struttura, breadcrumb, testi introduttivi e testata/piede corrispondono; unico difetto le due tabelle (vedi sopra).
+- **approfondimento** — struttura, breadcrumb, testi introduttivi e header/footer corrispondono; unico difetto le due tabelle (vedi sopra).
 - **scheda-default** — hero (titolo, sottotitolo, bullet list, immagine, CTA), header e footer del componente, e la parte iniziale della sezione "I vantaggi"/"Link utili" impaginano correttamente; è il contenuto e l'estensione della pagina a mancare.
 
 ## Da verificare misurando

@@ -189,7 +189,7 @@ quindi niente frecce e niente puntini. Corretto: `false` sui due, `true` sul ter
 33 come `paddingBottom` della colonna.
 
 ⚠ **Aperta, misurata**: i tre blocchi campagna restano a **+4,01 a xs**. Il portatore è il
-`paddingBottom: 4` del nodo `panel` sulla main di `banner-campagna` — il
+`paddingBottom: 4` del nodo `panel` sulla main di `banner-campaign` — il
 `margin-bottom: 4` di `.slick-list`, che nel kit esiste **solo dove slick è
 inizializzato** e da sm se lo mangia il `max-height: 362`. Il carrier giusto è un nodo
 gated da `has carousel` sulla variante xs della main, ma la main è condivisa da 8 pagine
@@ -311,8 +311,8 @@ mangia esattamente quello dell'ultima riga di celle. Soglia di wrap per banda �
 sm e 4 a md è vuoto.
 
 > **Il totale giusto va scomposto anche quando torna.** A xs la card è uscita 383 come il
-> kit *senza* che io toccassi il piede, e la tentazione era fermarsi lì. Scomposta:
-> 38 · 56 · 60 contro 30+8 · 56 · 60 del kit — combacia parte per parte, e i 60 del piede a
+> kit *senza* che io toccassi il footer, e la tentazione era fermarsi lì. Scomposta:
+> 38 · 56 · 60 contro 30+8 · 56 · 60 del kit — combacia parte per parte, e i 60 del footer a
 > xs vengono da `component/button/group/margin` (8 a xs, 0 da sm) che il componente porta
 > già. Se non avessi guardato, avrei archiviato come «giusto» un numero che poteva essere
 > giusto per compensazione.
@@ -512,7 +512,7 @@ bottone spento.
 **Residuo dichiarato**: **−2 a sm · md · lg** e **+6 a xs** sulla card (`content` 638/622/710/638
 contro 632/624/712/640), più i **+4,01 ×2** dei due blocchi campagna a xs — che sono il
 `margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
-`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+`banner-campaign`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
 quelle.
 
 ⚠ **`a02` non si è mossa di un pixel** pur condividendo `cards-comparison-01`: le sue card sono
@@ -524,7 +524,7 @@ cosa è già condiviso.
 
 **Σ 20 → 12** (`+6 / −2 / −2 / −2`). I `+4,01 ×2` che il §16 lasciava aperti — «il
 `margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
-`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+`banner-campaign`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
 quelle» — sono chiusi, e le due gemelle sono andate a **Σ 0** invece di muoversi in male.
 Misura e correzione in [`schermata-landing.md`](schermata-landing.md), sezione del 20/08.
 
@@ -698,7 +698,7 @@ mentire erano le **16 istanze**, che portavano un `fills` sovrascritto e **legat
 |---|---|---|---|
 | lg | `y 3672..4143` | 2360 | il `<p>` della seconda showcase: picco sceso da 239 a **100,8** dopo link e grassetto — resta da capire se è andata a capo diversa o solo antialiasing |
 | lg | `y 5720..5783` · `7736..7783` · `9600..9751` | 599 · 497 · 467 | i `.btn-container` (picco 167-169): scostamento piccolo e costante, da misurare per colonne d'inchiostro |
-| lg | `y 368..503` | 454 | la testata dell'abstract |
+| lg | `y 368..503` | 454 | l'header dell'abstract |
 | xs | `y 5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |
 
 ## §20 — l'allineamento dei bottoni, e il bordo che nessuno aveva cablato (20/08)
@@ -1188,7 +1188,7 @@ giudice: l'inchiostro dell'illustrazione sulla pagina è ora `x 131..275, y 1003
 
 ## Il marchio del footer, più piccolo del kit su tutte e 50 le pagine
 
-Il diff a regioni a **sm** ha messo in cima una regione con `picco 150` sul piede: il marchio
+Il diff a regioni a **sm** ha messo in cima una regione con `picco 150` sul footer: il marchio
 `Posteitaliane`. Misurato l'inchiostro sui due PNG, `x 26..149` nel kit (**124 × 16**) e
 `x 24..140` in Figma (**117 × 15**) — il 5,4 % più piccolo, e 2px più a sinistra.
 
@@ -1218,7 +1218,7 @@ due strade e fallite entrambe:
   `pubblica xs` e il cui `wrap-logo` sull'istanza resta `HUG` mentre sulla main è `FIXED`).
 
 Ripristinate a `118,4 × 16`, Σ torna alla cifra. **Voce aperta con la misura**: a xs il marchio del
-piede è 117 dove il kit dà 124, su tutte le 50 pagine.
+footer è 117 dove il kit dà 124, su tutte le 50 pagine.
 
 > **Il fattore di scala giusto non è quello che fa combaciare le scatole.** Il kit misura
 > l'inchiostro (il PNG ha un margine trasparente), la library misura la scatola (il vettore ha
@@ -1264,7 +1264,7 @@ Residui dichiarati, tutti misurati:
    contenuto.
 2. **±2px sui paragrafi centrati** della pillola showcase: a scatola identica, Figma e Chromium
    centrano una riga in punti che distano fino a 2px, e lo scostamento **cambia riga per riga**.
-3. **Il marchio del piede a xs**, 117 contro 124 (v. sopra: la correzione non propaga, ed è una
+3. **Il marchio del footer a xs**, 117 contro 124 (v. sopra: la correzione non propaga, ed è una
    voce di sistema, non di questa schermata).
 4. **La foto della pillola showcase a md**, che differisce di ~2px nel crop interno a scatola
    uguale (regione larga e tenue, `picco 44`).
@@ -1293,7 +1293,7 @@ tutte sul quadratino `.icon.icon-small-square` di `box-message/default/small`.
 > a 20 e chiude il difetto senza toccare l'icona. Il rapporto giusto è la prova che la libreria
 > ha il glifo giusto: a sbagliare era solo la misura in cui era stato messo.
 
-⚠ **E il glifo ha richiesto la stessa leva del marchio del piede**: un `resize()` sull'istanza
+⚠ **E il glifo ha richiesto la stessa leva del marchio del footer**: un `resize()` sull'istanza
 dell'icona ha spostato la **scatola** e non la **vernice** — l'inchiostro è rimasto 16, in alto a
 sinistra invece che centrato. Ha funzionato dare l'**auto-layout** al quadratino (`HORIZONTAL`,
 `CENTER`/`CENTER`, padding 4, 32×32 fisso) con l'icona a `FILL`, cioè far calcolare la misura al
@@ -1355,3 +1355,141 @@ e' sul nodo di pagina piu' alto che contiene cio' che e' cambiato.*
 Esito: **16253,98 · 11083,69 · 10611,78 · 10557,60**, il kit al pixel, **Σ 0,06**. E la
 stessa correzione ha mosso nella direzione giusta le altre tre consumatrici: `landing`
 148 → 48, `premium` 152 → 48, `myposte-index` 38 → 18.
+
+---
+
+## Il cancello visivo eseguito (03/09) — sette correzioni, zero pixel
+
+`scheda-default` era l'ultima delle tre schermate `✅⚠`: chiusa sui numeri col cancello
+visivo **ereditato, non eseguito**. Eseguito alle quattro bande.
+
+| banda | prima | dopo |
+|---|---:|---:|
+| xs | 10,47 % | **10,47 %** |
+| sm | 8,47 % | **8,41 %** |
+| md | 8,32 % | **8,29 %** |
+| lg | 7,62 % | **7,32 %** |
+
+**Le quattro parti del cancello sono identiche riga per riga al baseline dopo ognuna delle
+sette correzioni** — 167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197 =
+**556 345,4052** — e le altezze restano 16253,98 · 11083,69 · 10611,78 · 10557,60, il kit
+al pixel. Nessuno dei sette difetti era visibile a una misura di altezza.
+
+**Passo 0**: 155 radici aperte sul file, proiettate; sull'intera schermata cade **un solo
+pin**, ed è il thread `ul` chiuso poche ore prima.
+
+### Le sette correzioni
+
+1. **`card-reactive-icon`, la main**: `button-group` con padding **8/8** dove il kit dà
+   **16/0**, e nello slot **due** bottoni entrambi a `Size=default` (52) dove il kit ha un
+   solo `.btn.btn-xs`. Tutte e 52 le istanze vive mostravano un bottone solo, a 36:
+   *quando ogni consumatore corretto sovrascrive la stessa cosa, l'override è la firma di
+   una main sbagliata.*
+2. **Il padding delle 28 istanze di `scheda-default`**: `16/8` a xs (il `margin-bottom: 8`
+   che `core.css:12744` dà al `.btn-container` solo lì) e `16/0` da sm.
+3. **`card-bg-stretch`**: il `gap` del wrap contava **due volte** il `margin-bottom: 8`
+   dell'heading — 16 e 32 dove il kit dà il solo `mt-2`/`mt-sm-4` (8 e 24).
+4. **Il `Corpo` della stessa card**: gap **8 → 16** e footer **52 → 44** (a xs 44 + gli 8 del
+   margin-bottom).
+5. **Le 30 CTA delle card comparison** (11 su `scheda-default`, 4 su `a02`, × md e lg):
+   portavano il **contenuto di default dello slot** — icona `019a-plus-m` ed etichetta
+   «Button» — dove il kit dà `<a class="btn btn-responsive btn-primary">Button label</a>`.
+6. **Le 12 illustrazioni di `cards-reactive-03`**: `Badge-80x80/Prodotti Type=Luce` (una
+   lampadina) dove il kit carica `ico-generic-placeholder.png`, che è **il segnaposto del
+   kit**. Stessa correzione già fatta il 29/08 su `assistenza-recupero-credenziali` e mai
+   estesa qui.
+7. **Lo spec prezzo dell'hero a sm** e **il float del logo cdp a sm** (§ sotto).
+
+### Fatti del kit da non ri-derivare
+
+`.panel-cards-reactive .btn-container.btn-container-center.mt-2` misura **44 a tutte e
+quattro le bande** con `margin-top: 8`; il `.panel-footer` che lo contiene è **60 a xs** e
+**52 da sm**, perché a xs il container prende anche il proprio `margin-bottom: 8`. Il `.btn`
+è `.btn-xs` (36) su `cards-reactive-03` («Prosegui») e su `-basic-01` («Button label»).
+
+`.panel-cards-bg`: fra il fondo del `.cards-text-heading` e l'inizio del `.cards-content`
+corrono **16 a xs** e **32 da sm** — cioè il `margin-bottom: 8` dell'heading *più* il
+`mt-2`/`mt-sm-4` dell'h3. Il `.panel-footer` misura **44**; a xs il `.btn-container` ci
+aggiunge fuori il proprio `margin-bottom: 8`, e il `.panel-wrap` lo assorbe.
+
+`cards-comparison-01.html` dà `<a class="btn btn-responsive btn-primary">Button label</a>`,
+**senza icona**: a lg il bottone rende **142,88 × 52**.
+
+L'hero di `scheda-default` (`scheda-default.shtml:105-141`): `price-info` «A partire da»,
+`price-detail text-emphasis` **250 / mila / €** (blu), `previous-offer` `<del>8,99€</del>`,
+`price-subinfo` «fino al 31/12/2016», CTA **«Spedisci online»** `.btn-primary.btn-responsive`
+dentro `span.block-xs`.
+
+`p.clearfix` col logo cdp: **670×96 a 768**, **729,33×72 a 1024**, **896×78 a 1334**;
+l'`img` è 100×55 con `my-2 mx-4`, quindi il float è alto 71 e le prime **tre** righe gli
+stanno accanto (larghezza 522 a sm), mentre la quarta scorre **sotto**, a tutta larghezza.
+
+### Le lezioni
+
+> **Un difetto con il totale giusto e la distribuzione sbagliata sopravvive a ogni cancello
+> numerico, e qui se ne sono trovati QUATTRO in fila.** `8/8` invece di `16/0` (il bottone 8px
+> più in alto, gruppo 52 in entrambi); il gap che conta due volte gli 8 (distacco 40 invece di
+> 32, card `FILL` quindi invariata); il `Corpo` con gap 8 e footer 52 invece di 16 e 44 (146 in
+> entrambi); il `paddingBottom` di coda che compensava. La misura che li nomina non è
+> l'altezza del contenitore: è la **scomposizione contro il kit voce per voce**.
+
+> **La stessa correzione fatta su una pagina non arriva alle sorelle, e il censimento lo dice
+> prima di scrivere.** Il segnaposto del kit era stato messo su `assistenza-recupero-credenziali`
+> il 29/08 e non su `scheda-default`, che usa lo **stesso include**. *Una voce di diario che
+> chiude un difetto su una pagina non lo chiude sulla famiglia: il perimetro va censito
+> sull'include, non sullo slug.*
+
+> **L'incoerenza fra bande della stessa pagina ha nominato tre difetti su sette, senza il
+> kit.** Le CTA comparison erano già giuste a xs e sm e sbagliate a md e lg; lo spec prezzo
+> era `color=accent` a xs, md e lg e `default` a sm; il float del logo era modellato a xs e
+> non a sm. In tutti e tre il kit è servito solo a dire **quale** delle due bande avesse
+> ragione.
+
+> ⚠ **Il `return` dopo il match di un censimento per nome ha perso quattro card per banda.**
+> Cercando le istanze `/reactive/i` mi fermavo al primo nodo che combaciava: le quattro
+> `cards-reactive-basic-01` stanno **dentro** un'istanza chiamata `content (reactive-basic)`,
+> che il filtro intercettava. Non fallisce — risponde 3 invece di 7. E le due di
+> `assistenza-recupero-credenziali` si chiamano **`cards-reactive-03`**, il nome dell'include:
+> un censimento per nome di componente non le vedeva affatto. *Il predicato che regge è il
+> `mainComponent`, e la camminata non si ferma sul primo nome che assomiglia.*
+
+> **Un `sizH: HUG` con la scatola più stretta del proprio figlio è geometria stantia, e il
+> figlio porta già il numero del kit.** Dopo lo `setProperties` sulle CTA il bottone leggeva
+> **130** con dentro un wrap da **143** — che è il 142,88 del kit. Il round-trip
+> `HUG → FIXED → HUG` lo scioglie su tutti e 30.
+
+> ⚠ **Una prova distruttiva dentro una main non si può ripulire**: `remove()` su un nodo
+> clonato dentro un COMPONENT risponde *«Removing this node is not allowed»* e — siccome
+> `use_figma` è transazionale — **annulla l'intera chiamata**. La prova del punto di rottura
+> del float è stata rifatta su `sandbox`, dove il nodo si crea e si toglie.
+
+> **Il punto di rottura di un float si misura, e la misura è anche la verifica.** A 522 di
+> larghezza il prefisso fino a «relinqueret ea» fa **72** (3 righe) e «eiusmod.» a 670 fa
+> **24**: 96 in tutto, che è l'altezza del `p.clearfix` nel kit. Costruita la struttura, il
+> reso combacia alla cifra — `p.clearfix` 670×96 a (49, 1405), img a (73, 1413), testo accanto
+> a x 197, coda a x 49 y 1477.
+
+> ⚠ **Cambiare `layoutMode` reinterpreta il sizing dei figli — anche quello appena scritto.**
+> Il `FILL` orizzontale messo sulla riga del float è diventato «dividetevi l'altezza» quando
+> il padre è passato a `VERTICAL`, e il testo è collassato a larghezza 1. Dopo un cambio di
+> `layoutMode` si riscrivono **entrambi** gli assi, su ogni figlio.
+
+### Che cosa resta acceso, e perché
+
+**Il marchio del footer a xs è 117 contro i 124 del kit** — misurato sull'inchiostro blu
+(kit 145..268, Figma 148..264), mentre le icone social coincidono alla cifra (106..307 in
+entrambi). È la voce già aperta e argomentata il 21/08: le due varianti col wrap fluido non
+si lasciano correggere (`resize()` propaga la scatola e non la vernice; un box fisso
+interposto fa crescere di 0,85 due schermate chiuse). Vale su tutte e 50 le pagine, non è di
+questa schermata.
+
+Il resto è **rasterizzazione**, e lo dicono i bordi d'inchiostro: sulle regioni più accese
+di ogni banda kit e Figma coincidono entro 1-3 px, con lo scostamento che minimizza a
+`(0,0)` o a `dy=±1`. Il diff resta sopra il 7 % perché la pagina è per tre quarti prosa, e
+l'antialiasing **sub-pixel** del kit contro quello in **scala di grigi** di Figma accende
+ogni glifo. Sul blocco di testo centrato a xs le singole righe divergono di 2-3 px perché
+l'avanzamento del testo differisce di 1 px e la riga è centrata — ma il **blocco** ha bordi
+identici (37..375 in entrambi).
+
+**Guardie di forma, lato Figma**: 19 blocchi e 37 riempimenti immagine, **costanti alle
+quattro bande**.

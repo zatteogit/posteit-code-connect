@@ -56,7 +56,7 @@ for (const nick of NICKS) {
       .map(i => i.getAttribute('src'));
     const footer = document.querySelector('#footer') || document.querySelector('footer');
     const main = document.querySelector('main');
-    // La testata NON si misura su <header>: la sua sticky-wrap e' `position: fixed`,
+    // La header NON si misura su <header>: la sua sticky-wrap e' `position: fixed`,
     // quindi il box di <header> vale 0 su quasi tutte le pagine. Lo spazio davvero
     // occupato e' la y di <main> a scroll azzerato — ed e' il numero che da' 108
     // dove la fedbar e' resa e 64/52 sulle landing.

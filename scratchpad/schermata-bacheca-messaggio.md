@@ -20,15 +20,15 @@ schermata: 5172,75 → **5936,06**.
 
 ## 1. La scomposizione: un blocco solo
 
-| banda | testata | `#content-abstract` | `#content-main` | piede | doc |
+| banda | header | `#content-abstract` | `#content-main` | footer | doc |
 |---|---|---|---|---|---|
 | xs | 52 | 73 | **2337,16** | 265 | 2727,16 |
 | sm | 64 | 105 | **1739,58** | 177 | 2085,58 |
 | md | 64 | 113 | **1668,14** | 177 | 2022,14 |
 | lg | 64 | 113 | **1633,19** | 177 | 1987,19 |
 
-Figma: testata **52 · 64 · 64 · 64**, `abstract/default-12col` **73 · 105 · 113 · 113**,
-piede **265 · 177 · 177 · 177** — cioè **tutti e tre esatti alle quattro bande**.
+Figma: header **52 · 64 · 64 · 64**, `abstract/default-12col` **73 · 105 · 113 · 113**,
+footer **265 · 177 · 177 · 177** — cioè **tutti e tre esatti alle quattro bande**.
 `content-main` sta a **454 · 324 · 332 · 332**: il delta di pagina
 (−1883,16 · −1415,58 · −1336,14 · −1301,19) è **tutto e solo suo**.
 
@@ -233,7 +233,7 @@ alle quattro varianti `trim=true` e riscritta la descrizione.
   Conseguenza: «Messaggio» parte 4 px prima del kit a xs e sm;
 - **−1,16 sulla seconda voce a tutte e quattro le bande**, cioè la spaziatura accumulata dei
   separatori. Costante, quindi una causa sola;
-- il resto delle regioni accese è antialiasing: `dy = ±1` dimezza la differenza su testata,
+- il resto delle regioni accese è antialiasing: `dy = ±1` dimezza la differenza su header,
   `h2` e paragrafi (diff medio 6-13), e il 22,8 % di xs è la densità della pagina — 1573 px
   di testo su 2727. *La percentuale non è un voto e non è confrontabile fra pagine.*
 
@@ -286,8 +286,8 @@ tutta la classe.
 | | dove | causa |
 |---|---|---|
 | il blocco legale in corsivo | ~500px a xs, ~200 a lg | **antialiasing**: il kit è sub-pixel (frange colorate), Figma in scala di grigi. A 4× le due rese sono identiche per forma e posizione; il diff è alto perché il corsivo è tutto diagonali. Righe di base identiche (1484 · 1508 · 1532 · 1556 …) |
-| il badge «Crescere sostenibili» | piede, tutte le bande | grigio **deliberato** (decisione dell'utente, 26/08) |
-| il breadcrumb | testata | avanzamento sub-pixel: i token misurano uguale (My Poste 62, Bacheca 57, Messaggio 71) e i **gap** differiscono di 1px, cumulando 2. A xs c'è anche l'ellissi del `trim=dots`, più stretta in Figma (residuo già dichiarato: due build di Inter) |
+| il badge «Crescere sostenibili» | footer, tutte le bande | grigio **deliberato** (decisione dell'utente, 26/08) |
+| il breadcrumb | header | avanzamento sub-pixel: i token misurano uguale (My Poste 62, Bacheca 57, Messaggio 71) e i **gap** differiscono di 1px, cumulando 2. A xs c'è anche l'ellissi del `trim=dots`, più stretta in Figma (residuo già dichiarato: due build di Inter) |
 | il segnaposto `fakeimg.pl` | y 455..553 a xs | **identico**: `#DDDDDD` in tutti e due — è la tinta del nostro generatore locale, non di fakeimg |
 
 **Guardie di forma**: blocchi `main > .content` **2 costanti** su tutte e quattro le bande in

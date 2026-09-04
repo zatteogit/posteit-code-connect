@@ -12,7 +12,7 @@ condividono la struttura, quindi quello che si impara qui si spende quattro volt
 ## Che cosa è la pagina
 
 Due blocchi `main > .content`: l'abstract (`concept-app content-pattern pattern-02`) e il
-form dentro una `.main-pills`. Nessuna immagine. Testata 52·64·64·64 e piede 265·177·177·177
+form dentro una `.main-pills`. Nessuna immagine. Header 52·64·64·64 e footer 265·177·177·177
 combaciavano già: **tutto il difetto stava in `main`**.
 
 | | blocco 1 kit/Figma | blocco 2 kit/Figma |

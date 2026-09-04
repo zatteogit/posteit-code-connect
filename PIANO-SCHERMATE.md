@@ -14,7 +14,7 @@ esempio»). Se divergono, ha ragione la tavola: è quella che si vede aprendo il
 
 1. **Misura del kit** dal DOM renderizzato, protocollo `--fermo`
    (`tools/gate/scatta_pagine.mjs`, `tools/gate/sonda_dom.mjs`): altezza documento,
-   testata / `main` / piede, e **ogni blocco `main > .content`**.
+   header / `main` / footer, e **ogni blocco `main > .content`**.
 2. **Confronto blocco per blocco** contro Figma. *Mai solo il totale di pagina*: due difetti
    di segno opposto si cancellano, e il totale torna mentendo.
 3. **Correzione al tier giusto** — token → main → variante → istanza, in quest'ordine, e
@@ -45,8 +45,8 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | 7 | ▸ `cerca` | ✅ | −3 / **−8** / **−8** / 0 | 18,7 / 17,2 / 11,4 / 6,4 % (senza il segnaposto) | **passo 5 completo alle quattro bande**, da Σ249 a **Σ19**. Il difetto piu' grosso era nella sonda: `ssi_inline.py` buttava `#set`/`#echo` come «direttive innocue» e il titolo della campagna perdeva il tag `<h2>`. Poi `col-md-10 col-md-push-1` applicato gia' a sm (le due variabili c'erano gia'), la lista dei link utili `FIXED 448` invece che `col-sm-6` col wrap, i 33 di coda sotto `campaign-alfa`, il `display-pop` preso da un blocco che non ce l'ha, `.fs-large` a 24/36 fuori da lg, e `fw-semibold` sulle voci. Il segnaposto della Campaign Alfa vale da solo 36-59 % dei blocchi accesi. **Residuo dichiarato**: i −8 a sm e md sono l'impacchettamento dei float, che apre un buco di 8px nella colonna e cambia l'ordine — un wrap per righe non lo esprime, e i due coincidono solo a lg dove le voci sono tutte alte uguale |
 | 8 | ▸ `glossario` | ✅ | **+0,16 ×4** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa a Σ1,6, riaperta a Σ50 e **richiusa a Σ0,63** (`scratchpad/due-regressioni.md`): a xs le card erano `FIXED` alla soglia di wrap (360 in un contenitore da 390), la barra tab aveva margini tarati a mano invece di `component/tabs/container/margin-bottom`, mancava il `mb-3` del `tab-content`, e a md·lg il `padding-bottom` del `content` era 32 dove il kit dà 40 — nascosto da un +7 che lo compensava. Residuo: la barra tab rende 74 contro 73,84 |
 | 9 | ▸ `vol-01` | ✅ | **−0,91 ×4** · Σ301,63 → **3,63** | **12,6 / 8,8 / 7,5 / 6,0 %** | `scratchpad/schermata-vol-01.md`. Chiuso il punto 4: il blocco prezzo del carrello è ora **un'istanza di `advantage-detail-spec`** (tre autorate, xs·sm·md-lg). Con essa tre difetti che si nascondevano a vicenda. **Il prezzo blu**: `.text-emphasis` è una utility *opzionale* (6 sì, 7 no) e l'asse `color=accent` esisteva già — ma le varianti `accent` chiamavano i nodi con **altri nomi**, e gli override sopravvivono al cambio di variante *per nome*: allineati 11 nomi, lo switch conserva tutto. **Il gap del prezzo**: i 2px sono il `padding` di `.price-supvalue`, che `.abstract-cart` **azzera a xs·sm** → gap 2 a md·lg, 0 sotto. **`justify-content-between` a xs**, l'ellisse da 192 a **302**. Poi le colonne di **`box-message`** (16 varianti): Bootstrap divide la **riga** (630) e restituisce 12+12 per colonna → 396/186, non il contenuto (606) diviso 2:1 → 404/202. Ricetta senza numeri nuovi: `wrap` a **44** (56 meno il gutter) + **12/12 su ogni colonna**, esatta a qualunque larghezza, con la ragione scritta nella descrizione del set. Quella scrittura ha fatto emergere il difetto più grosso: i due **`panel panel-pills`** avevano la `width` **legata** a `tech/grid/width/content/col-10` (615 · 596 · 779 · 946), residuo del modello vecchio in cui era il pannello a portare la colonna — e finché il legame c'è il `FILL` **non regge**, perché al ricalcolo la variabile riscrive la width. *La prova sta nella banda risparmiata*: a lg il valore legato coincide con quello giusto, ed è l'unica che non tornava indietro. Tolto il legame: **390 · 720 · 940 · 946**, le larghezze del kit. Infine l'**icona dell'accordion** (il kit dà `-` aperto e `+` chiuso, `core.css:9728` e `:9741`; `dettaglio/020a-minus-m` importata dalla library esterna e verificata `remote`) e i **due campi del form**: l'icona dentro il controllo in errore, che il kit non ha, e la label del telefono, che il kit tiene **in alto** (`control-label stable`, per via del prefisso `+39`) e Figma affiancava al prefisso → `content=placeholder`. **Le altre 199 bande della page non si sono mosse.** Residui dichiarati: il **−0,91** (line box delle intestazioni) e il break di `col-xs-12`, che a scatola identica è line-breaking di Figma, non geometria |
-| 10 | ▸ `cerca-mappa` | ✅ | −0,02 ×4 · Σ306,06 → **0,06** | **8,8 / 5,9 / 5,9 / 5,1 %** | `scratchpad/schermata-cerca-mappa.md`. Testata e piede combaciavano già al pixel: tutto il Σ306 stava in `main`, e la scomposizione dei tre blocchi ha chiuso al centesimo. **La legenda c'era** — a dire il contrario era la mia sonda, ferma a `d < 5` proprio sul nodo che esaminavo; a salvarla una guardia scritta per altro (*«già popolata (5)»* invece di cinque doppioni). I difetti veri erano di configurazione: `NO_WRAP` (una riga alta 24 dove il kit ne fa **4 · 2 · 1**), gap 24 invece di **28,5** (`me-4` + lo spazio fra due `inline-block`), segnaposti 24×24 invece di 35×43 e 34×42, allineamento `CENTER` anche a xs. Dopo: blocco **217 · 133 · 133 · 91**, il kit al pixel. Il passo 5 ha poi trovato il testo a **`#000000`** — nero puro, non legato: ora `color/text/hint`. Il residuo **−5,02** era `padding: 3px 0` su `.slick-list`, la pista del carosello che protegge il focus ring delle pillole: un solo padding × quattro bande. ⚠ Il «blocco 2 −8/+8» del passo 2 era un **artefatto**: `.map` era già esatto, e il `.content` misura meno del contenuto perché `mb-4` sporge — si confronta la posizione del blocco dopo, non l'altezza dichiarata. Residui: la frazione `,02`, i cinque pin (segnaposti, buco di library) e il bottone filtro a 36 contro 35 |
-| 11 | ▸ `assistenza-home` | ✅ | −2,28 / −10 / −9 / −1 · Σ316,28 → **22,28** | — | `scratchpad/schermata-assistenza-home.md`. Testata e piede al pixel, sei blocchi attribuiti. Chiuse due cause: il **margine** dei blocchi 4-5 (portano `mb-4 mb-sm-5`, il `paddingBottom` era legato a `component/main/section/margin-bottom` — **errore di ruolo**, invisibile ai censimenti sui letterali) e il **`content-wrap sr-only`** spento in Figma (`position: relative`, occupa **31** ovunque). ⚠ **Il Σ160,28 non era lo stato del file, era lo stato di una lettura**: la card che credevo sbagliata di −16/+6 rende **236 e 510**, i numeri esatti del kit, e la griglia **1260/1068**. L'aritmetica che sembrava confermare il difetto (−16 × 5 card = il −80 della griglia) veniva dalla **stessa lettura stale**, quindi concordava per costruzione. Resta il titolo del blocco 4 (68 a xs·sm·md contro **36** del kit a xs) — ma a xs sono +32 su un delta di −2,28, quindi si compensa con altro: **rifare l'attribuzione dei sei blocchi sui numeri nuovi** prima di toccare. Rilievo aperto: `ul.list-arrow` larga 574 in un panel di 356 a xs |
+| 10 | ▸ `cerca-mappa` | ✅ | −0,02 ×4 · Σ306,06 → **0,06** | **8,8 / 5,9 / 5,9 / 5,1 %** | `scratchpad/schermata-cerca-mappa.md`. Header e footer combaciavano già al pixel: tutto il Σ306 stava in `main`, e la scomposizione dei tre blocchi ha chiuso al centesimo. **La legenda c'era** — a dire il contrario era la mia sonda, ferma a `d < 5` proprio sul nodo che esaminavo; a salvarla una guardia scritta per altro (*«già popolata (5)»* invece di cinque doppioni). I difetti veri erano di configurazione: `NO_WRAP` (una riga alta 24 dove il kit ne fa **4 · 2 · 1**), gap 24 invece di **28,5** (`me-4` + lo spazio fra due `inline-block`), segnaposti 24×24 invece di 35×43 e 34×42, allineamento `CENTER` anche a xs. Dopo: blocco **217 · 133 · 133 · 91**, il kit al pixel. Il passo 5 ha poi trovato il testo a **`#000000`** — nero puro, non legato: ora `color/text/hint`. Il residuo **−5,02** era `padding: 3px 0` su `.slick-list`, la pista del carosello che protegge il focus ring delle pillole: un solo padding × quattro bande. ⚠ Il «blocco 2 −8/+8» del passo 2 era un **artefatto**: `.map` era già esatto, e il `.content` misura meno del contenuto perché `mb-4` sporge — si confronta la posizione del blocco dopo, non l'altezza dichiarata. Residui: la frazione `,02`, i cinque pin (segnaposti, buco di library) e il bottone filtro a 36 contro 35 |
+| 11 | ▸ `assistenza-home` | ✅ | −2,28 / −10 / −9 / −1 · Σ316,28 → **22,28** | — | `scratchpad/schermata-assistenza-home.md`. Header e footer al pixel, sei blocchi attribuiti. Chiuse due cause: il **margine** dei blocchi 4-5 (portano `mb-4 mb-sm-5`, il `paddingBottom` era legato a `component/main/section/margin-bottom` — **errore di ruolo**, invisibile ai censimenti sui letterali) e il **`content-wrap sr-only`** spento in Figma (`position: relative`, occupa **31** ovunque). ⚠ **Il Σ160,28 non era lo stato del file, era lo stato di una lettura**: la card che credevo sbagliata di −16/+6 rende **236 e 510**, i numeri esatti del kit, e la griglia **1260/1068**. L'aritmetica che sembrava confermare il difetto (−16 × 5 card = il −80 della griglia) veniva dalla **stessa lettura stale**, quindi concordava per costruzione. Resta il titolo del blocco 4 (68 a xs·sm·md contro **36** del kit a xs) — ma a xs sono +32 su un delta di −2,28, quindi si compensa con altro: **rifare l'attribuzione dei sei blocchi sui numeri nuovi** prima di toccare. Rilievo aperto: `ul.list-arrow` larga 574 in un panel di 356 a xs |
 | 12 | ▸ `cerca-risultati-luoghi` | ✅ | **0 / 0 / 0 / 0** | — | chiusa il 13/08 — la tabella e tre correzioni all'API. Dettaglio in `CLAUDE.md`, «`cerca-risultati-luoghi` chiusa a Σ 0» |
 | 13 | `a01` | ✅ | **0 / 0 / 0 / 0** | — | chiusa il 13/08, da Σ238 → Σ126 → 0. Vedi la sezione `a01` più sotto e `scratchpad/schermata-a01.md`; la lezione è «due regole gemelle sono una decisione sola» |
 | 14 | `approfondimento` | ✅ | **0 / 0 / 0 / 0** | 14,3 / 9,7 / 14,9 / 7,9 % | chiusa il 12/08 — la tabella che non si lascia misurare, e `abstract/default-12col` che era la scatola sbagliata sotto sei pagine. Dettaglio in `CLAUDE.md` |
@@ -216,7 +216,7 @@ non si vede. L'ordine si rigenera con:
 
 Il grappolo lo misura `tools/gate/condivisione.py` sugli **include SSI del `main`** — che è
 ciò che in Figma diventa un blocco, quindi due pagine che includono lo stesso file hanno per
-forza lo stesso blocco. Testata e piede sono esclusi: stanno su tutte e 50 e non
+forza lo stesso blocco. Header e footer sono esclusi: stanno su tutte e 50 e non
 discriminano. Dentro il grappolo si parte dal **mozzo** (grado più alto) e poi si sceglie
 ogni volta la pagina che condivide di più con le già chiuse; a parità, la più vicina al kit.
 
@@ -247,7 +247,7 @@ rigenerava con `python3 tools/gate/classifica.py --form`:
 | fascia | quante | come si riconosce |
 |---|---|---|
 | **▸ con form** | 23 | controlli dentro `<main>` |
-| **● post login** | 4 | testata «logged», e non hanno già un form |
+| **● post login** | 4 | header «logged», e non hanno già un form |
 | il resto | 23 | — |
 
 Dentro ciascuna fascia vale quello di prima, cioè la **distanza dal kit**, dalla più vicina
@@ -259,10 +259,10 @@ grandi (la sezione Form ne è la prova: `form-02` ha pagato metà di `form-01`).
 `scratchpad/censimento-form.json`, prodotto da `scratchpad/censimento-form.py`:
 
 - **form** — conta i controlli **dentro `<main>`** sugli include SSI risolti. Contarli
-  sull'intero documento avrebbe risposto «sono tutte form»: testata e piede portano una
+  sull'intero documento avrebbe risposto «sono tutte form»: header e footer portano una
   form di ricerca su tutte e 50. Al gruppo appartengono anche le pagine del funnel che di
   controlli non ne hanno — `form-esito-01` è l'esito di un form, ed è il «o simili».
-- **post login** — non è il percorso del file né un elenco a memoria: è la **testata**. Il
+- **post login** — non è il percorso del file né un elenco a memoria: è la **header**. Il
   kit ha include distinti per lo stato loggato (`navbar-content-default-logged`,
   `header-content-fedbar-logged`), e sono quelli a dirlo. Sette pagine: `conti`, `carte`,
   `bacheca`, `profilo`, `myposte-index`, `bacheca-messaggio`, `appuntamenti-home` — le
@@ -286,7 +286,7 @@ miglioramento in un posto diventa una regressione invisibile in un altro.
 
 ## Trovato di passaggio, e non è il turno di quelle schermate
 
-- **33 frame delle pagine concept** (`a01`–`a06`, `b01`–`b05` a xs · sm · md) hanno il piede
+- **33 frame delle pagine concept** (`a01`–`a06`, `b01`–`b05` a xs · sm · md) hanno il footer
   pinnato a **1200** dentro frame da 414 · 768 · 1024: sborda di 786 al massimo. Un
   componente più largo del suo frame è un difetto **per costruzione**, non serve il kit per
   dirlo. Fix noto (togliere il tetto sull'istanza del `Footer`), ma cambia l'altezza di
@@ -310,7 +310,7 @@ miglioramento in un posto diventa una regressione invisibile in un altro.
 - 📐 **`glossario`**: la barra tab rende 75 invece di 74, e il margine sotto è 8 a tutte le
   bande dove il kit dà 8 a xs e **16 da sm**.
 - 📐 **Il kit scorre in orizzontale a xs su tutte e 50 le pagine**: `scrollWidth` 420 contro
-  414, per la `.row` dentro `.content-navbar-wrap` della testata (`x = −6`, larga 426 — è la
+  414, per la `.row` dentro `.content-navbar-wrap` dell'header (`x = −6`, larga 426 — è la
   composizione `wrap margin 0 −6` + `.row margin 0 −12` dentro un `.col` con `padding 0 12`).
   Non falsa il confronto (la finestra di scorrimento parte da `x = 0`) ma è un difetto del
   kit da segnalare, non da riprodurre.
@@ -388,7 +388,7 @@ giusto per l'unica tabella a due colonne delle pagine d'esempio e **sbagliato pe
 altra**. La correzione strutturale è fare della cella un COMPONENTE: le istanze, quelle sì,
 si ridimensionano. Allora il token si ritira.
 
-## `banner-campagna` allineato al kit (12/08)
+## `banner-campaign` allineato al kit (12/08)
 
 Rilievo dell'utente. `.campaign-alfa` misurato dal DOM alle quattro bande
 (`cerca.shtml`, protocollo `--fermo`) e confrontato col CSS: **il kit ha quattro
@@ -432,7 +432,7 @@ il kit li rende **fuori** dal blocco, dentro il `margin-bottom: 32`, e in Figma 
 
 ### `.atoms/carousel-arrows` rifatto sulle misure (12/08)
 
-Rilievo dell'utente, subito dopo `banner-campagna`. Il kit (`core.css:6886-6928`,
+Rilievo dell'utente, subito dopo `banner-campaign`. Il kit (`core.css:6886-6928`,
 misurato dal DOM a 414·768·1024·1334 — **identico a tutte e quattro**):
 
 - il `<button>` è **36×36**, sfondo e bordo **nulli**: è il bersaglio tattile;
@@ -495,7 +495,7 @@ due è disabilitata* — cioè la combinazione, mentre lo stato del singolo vive
 Corretto anche il difetto che il rilievo ha fatto emergere: **clonare una variante non
 porta i `componentPropertyReferences`**, quindi le due `md` create poco prima mostravano
 il rettangolo della focus area in ogni istanza. Ri-legate, e il default di
-`mostra-specifica` portato a **false**: è un'annotazione di produzione, non contenuto.
+`show-spec` portato a **false**: è un'annotazione di produzione, non contenuto.
 
 ## `glossario` (12/08) — da Σ295 a Σ1,6, e l'ombra tranciata dalle pillole
 
@@ -527,7 +527,7 @@ Cinque correzioni, tutte in `content-main`:
 
 ### L'ombra tranciata dalle pillole (rilievo dell'utente)
 
-`banner-campagna` perdeva l'ombra sul lato alto: a tagliarla erano i **due antenati
+`banner-campaign` perdeva l'ombra sul lato alto: a tagliarla erano i **due antenati
 immediati** — `main-pills` e il suo SLOT `Content` — che ritagliavano pur essendo
 esattamente la scatola del banner. Nel kit `.main-pills` **non ha `overflow` a nessun
 tono** (misurato 08/08: il wrap è `visible` 100 % dei casi).

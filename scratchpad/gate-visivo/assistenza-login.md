@@ -3,14 +3,14 @@
 Riquadri esaminati: 39 (33 di `assistenza.lista` + 6 di `login.lista`), tutti aperti in ordine.
 Pagine coperte: `assistenza-chiamaci` (lg/md/sm/xs), `assistenza-home` (lg/md/sm/xs), `assistenza-recupero-credenziali` (lg/md/sm/xs), `login` (lg/md/sm/xs).
 
-## Testata e piede
+## Header e footer
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
-| alta | lg/md/sm/xs, tutte le pagine | piede — badge sostenibilità | logo "Crescere sostenibili." + "Per un 2030 a zero emissioni" nell'angolo del piede | placeholder "⊗" al posto del logo, su ogni pagina e ogni banda esaminata |
+| alta | lg/md/sm/xs, tutte le pagine | footer — badge sostenibilità | logo "Crescere sostenibili." + "Per un 2030 a zero emissioni" nell'angolo del footer | placeholder "⊗" al posto del logo, su ogni pagina e ogni banda esaminata |
 
-Testata: nessun difetto rilevato — logo, menu "Privati/Business/Premium", icone aiuto/area personale, barra gialla di ricerca corrispondono su tutte le pagine e bande.
-Resto del piede (colonne link, social, copyright): corrisponde al kit, inclusa l'etichetta "Lorem ipsum" letterale come voce d'accordion a sm/xs — è testo del kit stesso, non un'invenzione di Figma.
+Header: nessun difetto rilevato — logo, menu "Privati/Business/Premium", icone aiuto/area personale, barra gialla di ricerca corrispondono su tutte le pagine e bande.
+Resto del footer (colonne link, social, copyright): corrisponde al kit, inclusa l'etichetta "Lorem ipsum" letterale come voce d'accordion a sm/xs — è testo del kit stesso, non un'invenzione di Figma.
 
 ## assistenza-chiamaci
 
@@ -19,7 +19,7 @@ Resto del piede (colonne link, social, copyright): corrisponde al kit, inclusa l
 | media | lg/md/sm/xs | accordion "Scopri di più" → "Tempi" | paragrafo lorem ipsum esteso + 2 voci con segno di spunta + secondo paragrafo | una sola riga placeholder "Contenuto espandibile dell'accordion.", checklist assente |
 | media | xs | titolo sezione "Chiama" | centrato, come "Chiamaci" e il sottotitolo sopra | allineato a sinistra |
 
-Corretti: le 4 card "Poste Assicura"/"Pacchi e Corrispondenza" (con relative illustrazioni colorate) sono duplicate identicamente in kit e figma a tutte le bande; il blocco "Cliente Business??" (comprese le tre voci e l'icona) corrisponde; l'elenco link del piede corrisponde riga per riga.
+Corretti: le 4 card "Poste Assicura"/"Pacchi e Corrispondenza" (con relative illustrazioni colorate) sono duplicate identicamente in kit e figma a tutte le bande; il blocco "Cliente Business??" (comprese le tre voci e l'icona) corrisponde; l'elenco link del footer corrisponde riga per riga.
 
 ## assistenza-home
 
@@ -62,9 +62,9 @@ Corretti: i testi placeholder latini ("Sed adescevit ut MyPoste…", "Inserisci 
 - Griglia "Sicurezza online n" e "Link utili" a lg/md (assistenza-home).
 - Layout responsive (2 col → 1 col a xs) delle card "Lorem ipsum"/"Prosegui" (assistenza-recupero-credenziali).
 - Form di login (campi, checkbox, bottone) a tutte le bande.
-- Piede: colonne link, social, copyright (a parte il badge sostenibilità).
+- Footer: colonne link, social, copyright (a parte il badge sostenibilità).
 
 ## Da verificare misurando
 
-- Icona social "LinkedIn" nel piede: nelle viste a lg/md il terzo pittogramma sembra leggermente diverso da quello a sm/xs, ma alla risoluzione disponibile non è leggibile con certezza — va confrontato a piena risoluzione.
+- Icona social "LinkedIn" nel footer: nelle viste a lg/md il terzo pittogramma sembra leggermente diverso da quello a sm/xs, ma alla risoluzione disponibile non è leggibile con certezza — va confrontato a piena risoluzione.
 - Dimensione esatta dei placeholder "⊗" di login rispetto agli asset reali del kit (BP, pp, QR, PosteID): visivamente occupano uno spazio comparabile, ma un confronto pixel andrebbe fatto prima di dichiarare il gate chiuso.

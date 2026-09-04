@@ -15,7 +15,7 @@ const instance = figma.selectedInstance
 // 1:1 ai tre valori "estesa/verticale/orizzontale". Nessuna classe viene
 // quindi emessa qui: la property resta priva di controparte nel codice
 // (da segnalare come fix lato Figma).
-const formatoClass = instance.getEnum('formato', {
+const formatoClass = instance.getEnum('format', {
   estesa: '',
   verticale: '',
   orizzontale: '',

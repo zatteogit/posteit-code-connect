@@ -34,7 +34,7 @@ Il set aveva **due generazioni al proprio interno**, e si distinguono dal portat
 | `area=vol` (slim) | FRAME | `visible: false` **a mano** ✗ |
 
 Cablate tutte e tre. Effetto: a lg la fedbar loggata mostra «Assistenza» come nel kit, e a md
-la barra slim mostra la sua. **Zero pixel di altezza** — la testata e' alta 64 fissi, quindi
+la barra slim mostra la sua. **Zero pixel di altezza** — l'header e' alta 64 fissi, quindi
 nessun cancello numerico poteva vedere il difetto.
 
 ### `cta/label` era il caso da manuale, e non era cablato
@@ -114,7 +114,7 @@ Nessuna cancellata: la library e' pubblicata, quindi «zero consumatori in quest
 
 E' la famiglia su tutte e 50 le pagine, e in `code-connect/navigation/` non c'e'
 `header.figma.ts` — ci sono `header-cart-bar`, `atom-top-menu-action`, `offcanvas-default`,
-ma non la testata. La mappa degli include e' pronta:
+ma non l'header. La mappa degli include e' pronta:
 
 | variante | fedbar | navbar |
 |---|---|---|
@@ -137,7 +137,7 @@ listato `code-connect/navigation/` e concluso «non c'è». È la quarta volta i
 costo è aver scritto un doppione: due file con lo stesso `id` sarebbero stati un difetto vero.
 Il duplicato è stato cancellato e il lavoro **fuso** in quello esistente, che ha la storia.
 
-Il template c'era e **descriveva la testata a metà**: leggeva 4 property su 7 ed emetteva la
+Il template c'era e **descriveva l'header a metà**: leggeva 4 property su 7 ed emetteva la
 **stessa navbar per tutti e tre gli ambiti**, cioè disegnava la pubblica anche per `my` e per
 il flusso. Le sue stesse DIVERGENZE lo dicevano — punti 4 («manca la ricerca»), 5 («il secondo
 `.fedbar-wrap` non viene emesso») e 6 («l'ambito `my` ha un'altra voce a sinistra») — ed erano
@@ -191,7 +191,7 @@ arrivate ai template**, quasi tutte mie, delle ultime due settimane.
 | `button-text-on-intro` (= `button/text/on-intro`) | `State` mappava `disabled`, **morto** | — |
 | `atom-tab-tab-item` | `tab state` non mappava `hover` | costruito il 27/08 |
 | tre `// component=` | `button/default/on-light`, `button/icon/on-light`, `button/text/on-concept` | rinomine dei set |
-| `atom-carousel-servizio-sm-xs` | `// url=` puntava a una **VARIANTE** | — |
+| `atom-carousel-serviceso-sm-xs` | `// url=` puntava a una **VARIANTE** | — |
 
 > **Un gate che legge un dump stale non e' silenzioso: e' verde.** I dump erano
 > fermi da giorni perche' `dump_component_props_rest.mjs` chiede il token, e senza
@@ -203,7 +203,7 @@ arrivate ai template**, quasi tutte mie, delle ultime due settimane.
 
 > **Il `// url=` che punta a una VARIANTE mappa una variante sola.** `3514:49867` e'
 > `size=large, State=enabled`, non il set: la mappatura non valeva per `size=default`
-> ne' per `hover`. Ora punta a `16317:4312` `.atom/carousel-servizio` — e il
+> ne' per `hover`. Ora punta a `16317:4312` `.atom/carousel-serviceso` — e il
 > censimento rifatto dice che era **l'unico** dei 303 in quella condizione (i 152
 > `PUNTA A COMPONENT` sono componenti senza varianti, che un set non ce l'hanno).
 
@@ -237,7 +237,7 @@ che il giro ha nominato e che non erano nella lista di partenza:
   `.cards-wrap.panel-wrap` gli altri) e sono serviti **solo in @2x** — nessun
   `srcset`, nessun fallback di densita', nessun testo alternativo. Il template
   emette l'attributo `style`, che e' quello che il kit scrive davvero. Stessa
-  divergenza gia' dichiarata su `.atom/carousel-servizio`.
+  divergenza gia' dichiarata su `.atom/carousel-serviceso`.
 - **`qr-login` sta nel kit in DUE versioni divergenti**, e quella con due attributi
   `class` (il secondo lo ignora il parser) vive in `pills-light-login.html`, che
   **nessuna pagina include**. Il template emette la forma di produzione,

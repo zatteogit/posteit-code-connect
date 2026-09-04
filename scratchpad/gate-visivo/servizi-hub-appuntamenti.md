@@ -3,7 +3,7 @@
 Confronto kit (sinistra, verità) ⇄ Figma (destra) su 54 riquadri: servizi-online-pagamenti
 (13), servizi-online-spedizioni (14), hub-indice (8), hub-scheda (13), appuntamenti-home (6).
 
-## Testata e piede
+## Header e footer
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|

@@ -74,5 +74,5 @@ di `landing` lo è. Ora aliasa il gemello pop-condizionato
 
 **+8,04 a xs**, identico a `landing`: i due `campaign-alfa` rendono le frecce del carosello
 **in flusso** (`.atoms/carousel-arrows` dentro `content-wrap`), dove nel kit sono fuori flusso e
-sulla card senza carosello non ci sono affatto. La famiglia `banner-campagna` è condivisa da
+sulla card senza carosello non ci sono affatto. La famiglia `banner-campaign` è condivisa da
 otto pagine: va misurata prima di toccarla.

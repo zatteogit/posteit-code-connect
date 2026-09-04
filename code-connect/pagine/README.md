@@ -105,7 +105,7 @@ sono componenti di **librerie esterne**: `pattern/*`, `main-header-DTO`,
 
 Sono le stesse cose già mappate in questa libreria, prese da un altro file. Su
 `Homepage` compaiono **nello stesso elenco** `Footer` e `footer`,
-`banner-campagna` e `banner-campaign-alfa/left/lg`, `card/bg` insieme a
+`banner-campaign` e `banner-campaign-alfa/left/lg`, `card/bg` insieme a
 `card/bg/lg/default` e `card/bg/lg/flush`.
 
 La conseguenza pratica: **chi copia da una pagina esempio porta a casa
@@ -165,5 +165,5 @@ prefisso `template-`.
 > famiglia unica: dal 31/07 esiste **un solo set `header`** con gli assi `area` (public · my ·
 > vol) × `logged-user` × `sticky-cta` più il booleano `show-top-bar`, e i vecchi
 > `header/pubblica`, `header/privata`, `header/VOL-…` non esistono più. Le due osservazioni
-> qui sotto — «dichiara la testata pubblica ma il kit ne usa un'altra» — restano vere e ora
+> qui sotto — «dichiara l'header pubblica ma il kit ne usa un'altra» — restano vere e ora
 > si esprimono come un valore sbagliato dell'asse `area`, non come un componente sbagliato.

@@ -968,7 +968,7 @@ Nessun token nuovo, nessun numero che incorpora un dettaglio d'implementazione.
 | pagina | pannelli con bordo | portati a `OUTSIDE` |
 |---|---|---|
 | Containment | 88 | **24** (`Card/detailed/bg` e `/bg-stretch`, `Card/bg/default`, `.pattern/card/wizard`, `Tile/Default`, `box-message/frame`, `Box summary/Default`) |
-| Section | 44 | **4** (`banner-campagna`, `box-message/head-my-poste`) |
+| Section | 44 | **4** (`banner-campaign`, `box-message/head-my-poste`) |
 | `main-pills` | 4 varianti `tone=default` | **4** |
 
 > **Un censimento sulla prima variante di ogni set sotto-riporta, e non fallisce.** La
@@ -989,8 +989,8 @@ Sono voci che chiedono una misura kit-side per famiglia, non una passata meccani
   Containment) e `color/display/border/default` costante (11). Entrambi possono essere
   giusti: il kit dà `.panel-tile` a `#E2E2E6` costante e le superfici elevate al valore
   responsive. Va deciso **per famiglia, leggendo il kit**, non uniformato d'ufficio;
-- **ombre letterali** su `outcome`, `pill-showcase` e `banner-campagna`. Attenzione:
-  `banner-campagna` ha i suoi `component/banner/campaign/elevation-*`, quindi **non** è
+- **ombre letterali** su `outcome`, `pill-showcase` e `banner-campaign`. Attenzione:
+  `banner-campaign` ha i suoi `component/banner/campaign/elevation-*`, quindi **non** è
   l'elevazione responsive — applicarla d'ufficio sarebbe un errore;
 - **`Modal › dialog` è interamente letterale** (bordo, raggio, ombra): è la superficie
   meno formata del file;
@@ -1215,7 +1215,7 @@ Costruito `.pattern/page-background` (set **12890:116781**, page Template) con
 `pattern = simple-01 | full-01` — le due sole classi che il kit usa davvero: 13 pagine
 `simple-01`, `brand.shtml` `full-01`, 12 pagine senza pattern. Installato in
 `layout/page-shell` come istanza **ABSOLUTE in fondo allo z-order**, con il booleano
-`mostra-sfondo` (default **false**, quindi le altre 49 pagine non si muovono).
+`show-bg` (default **false**, quindi le altre 49 pagine non si muovono).
 
 > **`background-position: 50% 0%` si traduce in un VINCOLO, non in un frame da 2300.**
 > Il file è centrato sul viewport, quindi l'ascissa di ogni bolla rispetto al centro vale

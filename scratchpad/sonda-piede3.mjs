@@ -1,4 +1,4 @@
-// Scomposizione del PIEDE di una pagina del kit, a profondita' scelta.
+// Scomposizione del FOOTER di una pagina del kit, a profondita' scelta.
 // USO: SEL='<css>' node scratchpad/sonda-piede3.mjs <shtml> <larghezze> <profondita'>
 import { spawn, execFileSync } from 'node:child_process';
 import { join } from 'node:path';

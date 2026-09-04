@@ -97,10 +97,10 @@ Il **−3 a xs** è la scatola dell'immagine della campagna (Figma 187,03 contro
 
 ## Aperti, misurati, non chiusi qui
 
-- 📐 **Il piede si sposta di ~20px al suo interno a sm** (regione 2 del passo 5: le cinque
-  voci dell'accordion del piede sono le stesse e stanno più in basso in Figma). L'altezza
-  totale del piede combacia, quindi sopra e sotto si compensano. È l'include condiviso da
-  **tutte e 50 le pagine**: va misurato al turno di una schermata dove il piede è il
+- 📐 **Il footer si sposta di ~20px al suo interno a sm** (regione 2 del passo 5: le cinque
+  voci dell'accordion del footer sono le stesse e stanno più in basso in Figma). L'altezza
+  totale del footer combacia, quindi sopra e sotto si compensano. È l'include condiviso da
+  **tutte e 50 le pagine**: va misurato al turno di una schermata dove il footer è il
   soggetto, non qui.
 - 📐 **Il main `main-pills` della banda lg porta `display-pop` cablato**, mentre nel kit il
   pop dipende dal `.content` che contiene la pillola.
@@ -112,7 +112,7 @@ Il **−3 a xs** è la scatola dell'immagine della campagna (Figma 187,03 contro
 ## Riapertura e chiusura del +4 a xs (13/08)
 
 Rimisurata dopo le correzioni di sonda del 12/08, `cerca` risultava **+4 a xs** (Σ20). Il
-delta era **tutto dentro il blocco campagna** — testata, `content-main` e «link utili»
+delta era **tutto dentro il blocco campagna** — header, `content-main` e «link utili»
 combaciavano al centesimo — e si scomponeva in **due difetti di segno opposto**:
 
 | | kit | Figma | Δ |
@@ -136,7 +136,7 @@ del gruppo **scollegato e messo a 0** sulle due varianti xs.
 
 ## Correggere `cerca` ha aperto tre difetti della main, che `cerca` mascherava
 
-`banner-campagna` (set **3416:10480**, 8 varianti) e' condiviso da **8 pagine** e 14 istanze a
+`banner-campaign` (set **3416:10480**, 8 varianti) e' condiviso da **8 pagine** e 14 istanze a
 xs. `cerca` era l'unica ad avere gli override che nascondevano il resto:
 
 1. il `.btn` della campagna e' `btn btn-xs btn-primary` (**36**), la main diceva `Size=default`
@@ -211,11 +211,11 @@ consumatore che non era stato corretto.
 > verticale, `FILL` è diventato «dividetevi l'altezza» e sono collassate a 20 ciascuna, con la
 > lista a 100. Vanno rimesse a `HUG` **dopo** lo spostamento.
 
-## Il `+` dell'accordion nel piede (16/08) — rilievo dell'utente
+## Il `+` dell'accordion nel footer (16/08) — rilievo dell'utente
 
 Il marker era **2px più in alto e 2px più vicino all'etichetta** del kit. Misurato campionando
 le colonne di inchiostro sulla riga «Lorem ipsum» a sm, in coordinate **relative
-all'etichetta** — perché il blocco del piede in Figma sta 1px più a sinistra, e in coordinate
+all'etichetta** — perché il blocco del footer in Figma sta 1px più a sinistra, e in coordinate
 assolute i due errori si confondono:
 
 | | asta del `+` | etichetta | Δ |
@@ -225,7 +225,7 @@ assolute i due errori si confondono:
 | Figma dopo | x 33,5 · top **1193** | x 49 | **−15,5** ✓ |
 
 Nel kit il `+` è un `::after` — `font-size: 30`, `line-height: 12`, `top: 6`, `left: 0` dentro
-un `padding-left: 24` (`core.css:10691` con l'override del piede: `left` invece di `right`,
+un `padding-left: 24` (`core.css:10691` con l'override del footer: `left` invece di `right`,
 nero invece di blu). In Figma è un'istanza remota `dettaglio/019a-plus-m` 24×24 in
 `layoutPositioning: ABSOLUTE`, che era a `(0,0)`: portata a **`(−2, +2)`** sulle **due sole
 varianti** del set `Footer` che hanno l'accordion (`area=pubblica`, `breakpoint=xs` e `sm`),
@@ -240,14 +240,14 @@ l'impaginazione, ed è il motivo per cui questo difetto era sopravvissuto a ogni
 > discriminato è stato **guardare il ritaglio**, che mostrava due righe diverse. *Un
 > rilevatore geometrico senza un'ancora semantica misura l'oggetto sbagliato senza fallire.*
 
-> **In coordinate assolute i due difetti si sommavano e si mascheravano**: il blocco del piede
+> **In coordinate assolute i due difetti si sommavano e si mascheravano**: il blocco del footer
 > in Figma sta 1px a sinistra (sub-pixel del contenitore), quindi il `+` sembrava sbagliato di
 > 1 invece che di 2. È la stessa lezione della sagoma di `mode-reverse`: *verificare in
 > coordinate relative separa due difetti invece di sommarli.*
 
-## Lo stato aperto dell'accordion del piede, disegnato (16/08)
+## Lo stato aperto dell'accordion del footer, disegnato (16/08)
 
-Richiesta dell'utente. In Figma il `panel-collapse` **non esisteva**: il piede aveva solo lo
+Richiesta dell'utente. In Figma il `panel-collapse` **non esisteva**: il footer aveva solo lo
 stato chiuso, costruito a mano dentro la main del `Footer` (un FRAME `accordion-toggle` con
 `label` e `marker`, senza corpo). Ora c'è il set
 **`.building-blocks/footer/accordion-item`** (`14246:119148`) con `state = closed | open` e
@@ -272,7 +272,7 @@ sm**, nessuna regola responsive:
 > scritta nel nome del nodo.
 
 Il corpo dello stato aperto è uno **SLOT** (`Voci`): il contenuto delle cinque colonne del
-piede è **editoriale** — link diversi e in numero diverso per colonna — quindi lo autora chi
+footer è **editoriale** — link diversi e in numero diverso per colonna — quindi lo autora chi
 usa il componente. Le tre voci di `cerca` restano come contenuto di default, ed è su quelle
 che il pannello è verificato (3 × 36 = 108). Provato su un'istanza: aggiungendo una quarta
 voce cresce di **esattamente 36**.
@@ -289,11 +289,11 @@ varianti del `Footer` che hanno l'accordion (`area=pubblica`, xs e sm) sono dive
 con l'etichetta passata come property e il padding per posizione (1/1 sul primo, 2/3 dal
 secondo) come override.
 
-Cancello: **196 altezze identiche alla cifra** (534.566,4715 prima e dopo), e il piede reso
+Cancello: **196 altezze identiche alla cifra** (534.566,4715 prima e dopo), e il footer reso
 combacia con quello di prima.
 
 > **Un componente nuovo può finire fuori dal contenitore che ritaglia, e lo screenshot lo dice
 > con un numero strano.** Il set risultava largo **40** invece di 1560, e
 > `absoluteRenderBounds` era `null`: non era un difetto del componente, era che il contenitore
-> del piede ritaglia a 2648 e il set cominciava a 2608. I 40 erano *esattamente* la parte
+> del footer ritaglia a 2648 e il set cominciava a 2608. I 40 erano *esattamente* la parte
 > dentro. Allargata la sezione e rimessi i margini a 80 su tutti e quattro i lati.

@@ -26,7 +26,7 @@ Trenta variabili in `Responsive`. Il censimento del 27/08 sui quattro carrier ne
 
 E nel CSS non c'è **una sola regola** che dia a `.content` un bordo, un'ombra o un
 raggio: le uniche tre righe che la nominano sono `core.css:7993` (`margin-bottom`),
-`:8002` e `:8006` (il piede dell'ultimo blocco).
+`:8002` e `:8006` (il footer dell'ultimo blocco).
 
 ## Le otto deprecate
 
@@ -109,7 +109,7 @@ quattro gruppi, e due dei tre nomi del backlog dell'08/08 non compaiono più:
 | **`wizard/default`** (Card) | 1 | `r8 s8 2,2 a.05` | **corretta** — v. sotto |
 | Section, sciolto | 1 | `r24 0,6 a.12` | decorazione, non una superficie |
 
-`outcome` e `banner-campagna` — le altre due voci aperte l'08/08 — **non hanno più ombre
+`outcome` e `banner-campaign` — le altre due voci aperte l'08/08 — **non hanno più ombre
 letterali**: erano già state portate allo stile in un giro precedente senza che la voce
 venisse chiusa.
 

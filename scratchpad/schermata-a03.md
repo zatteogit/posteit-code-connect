@@ -231,7 +231,7 @@ minimizzano a `dy=+1` con la differenza che crolla da 16÷22 a 4÷6, cioè raste
 
 - il marchio **«Crescere sostenibili»** è il grigio **deliberato** (deprecato, 26/08) — 114
   blocchi su 1819 a xs, cioè il 6 % da solo;
-- il **marchio del piede a xs** rende inchiostro **117 contro i 124 del kit** (misurato:
+- il **marchio del footer a xs** rende inchiostro **117 contro i 124 del kit** (misurato:
   148..264 contro 145..268) — voce aperta dal 21/08 **su tutte e 50 le pagine**;
 - il resto è antialiasing: il kit rasterizza in **sub-pixel** (frange colorate), Figma in
   **scala di grigi**, e su una banda stretta e densa di testo la percentuale parte alta per

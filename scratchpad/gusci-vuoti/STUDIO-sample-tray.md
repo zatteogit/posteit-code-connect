@@ -27,7 +27,7 @@ Le sezioni di libreria hanno la forma:
 FRAME «<Sezione>»              padding 70/40/40/40
   _Status · Divider · Title
   FRAME «blocco — <TIER> · <nome>»   fill = colore del tier
-    Frame 1 → testata: pill (COMPONENTE / BUILDING BLOCK / ATOM) + titolo + filo
+    Frame 1 → header: pill (COMPONENTE / BUILDING BLOCK / ATOM) + titolo + filo
     Frame 2 → corpo (H, gap 24)
       col  ← IL CAMPIONE          nessun fondo, clipsContent: true
       col  ← la descrizione       FIXED 380
@@ -54,16 +54,16 @@ E per fondo del campione: **347 trasparenti · 58 bianchi** · 4 chiarissimi ·
 > radice no. Quello che manca non è un fondo *al componente*: è un **piano di
 > appoggio** che dica dove il componente comincia e finisce.
 
-## La proposta: il vassoio del campione
+## La proposta: il sample tray
 
-Il primo `col` di ogni `corpo` diventa un **vassoio dichiarato**:
+Il primo `col` di ogni `corpo` diventa un **sample tray dichiarato**:
 
 | proprietà | valore | perché |
 |---|---|---|
 | fill | **scacchiera 16×16** (`#ffffff` / `#f2f2f4`) in `TILE` a 0,5 | è la convenzione universale per «qui non c'è niente»: risponde da sola a «è bianco o trasparente?», che è la domanda scritta due volte nei commenti |
 | stroke | 1px `utility/border/color`, `INSIDE`, **tratteggio 4/4** | il perimetro del campione si vede anche quando il componente è bianco |
 | padding | 16 | il campione non tocca il bordo |
-| radius | 4 | distingue il vassoio dal componente, che ha i raggi del kit |
+| radius | 4 | distingue il sample tray dal componente, che ha i raggi del kit |
 | `clipsContent` | **false** | chiude i «tagliato» senza toccare le misure |
 
 Il tratteggio e la scacchiera sono **arredo della documentazione**, non design
@@ -77,7 +77,7 @@ e il tratteggio ne dà il perimetro.
 
 ## Che cosa NON risolve, e va deciso a parte
 
-- **«dovrebbero essere in layout» / «collocare» (7 commenti).** Il vassoio rende
+- **«dovrebbero essere in layout» / «collocare» (7 commenti).** Il sample tray rende
   visibile un componente; non dice se sta nella page giusta. I 44 campioni che
   non dipingono nulla sono di due specie diverse:
   - **gusci strutturali** — `.layout-content`, `.layout-content-wrap`,
@@ -85,7 +85,7 @@ e il tratteggio ne dà il perimetro.
     è **Layout**, ed è la proposta dell'utente;
   - **componenti veri senza fondo** — `breadcrumbs`, `tab`, `.carousel-arrow`,
     `.carousel-dots`, `building-block-link-lever`, `.icon-link-*`: restano dove
-    sono, e il vassoio basta.
+    sono, e il sample tray basta.
 
   La lista completa è nel censimento; lo spostamento è una decisione di
   tassonomia e va presa prima di eseguirla.
@@ -107,7 +107,7 @@ aspetta il via libera.
 
 ## Applicato (03/09) — e tre correzioni al mio stesso predicato
 
-**210 vassoi su 11 page**, bianco (`sample/surface`) + tratteggio 1px
+**210 sample tray su 11 page**, bianco (`sample/surface`) + tratteggio 1px
 (`sample/border`), raggio 4, `clipsContent: false`. Cancello delle 204 altezze
 **identico alla cifra su tutte e quattro le parti** (168 658,6424 · 131 318,0096 ·
 130 040,3335 · 129 861,4197 = **559 878,4052**), zero stantie, zero sbordi.
@@ -124,7 +124,7 @@ dei due livelli dipinge, e la scacchiera finiva sotto card bianche visibilissime
 > scacchiere sono **zero**.
 
 Poi la classe che la scacchiera serve davvero: il campione **rende, e rende solo
-chiaro** — invisibile su un vassoio bianco. Sono **10**: `divider-separator`,
+chiaro** — invisibile su un sample tray bianco. Sono **10**: `divider-separator`,
 `content-editable-area`, `tab-panel`, `tab-content`, `offcanvas-item`,
 `offcanvas-panel`, `.carousel-indicator`, `.layout-body`, `.layout-content-wrap`,
 `.layout-content`.
@@ -134,9 +134,9 @@ chiaro** — invisibile su un vassoio bianco. Sono **10**: `divider-separator`,
 > fotografia (`Trendy media`, `.content-pattern`, `.content-multiwrap-pattern`,
 > `.pill-showcase-image`).
 
-### 2. Il padding orizzontale del vassoio non e' additivo
+### 2. Il padding orizzontale del sample tray non e' additivo
 
-Il vassoio e' `FILL` in una riga la cui larghezza la decide un contenitore
+Il sample tray e' `FILL` in una riga la cui larghezza la decide un contenitore
 **FIXED** due livelli piu' su (`BG` 1763, `Buttons` 1320…): i 16+16 non allargano
 la riga, li paga il **campione**. La firma e' aritmetica — **24 sbordi su 33
 valevano esattamente 32**.
@@ -147,7 +147,7 @@ arbitrario. Sbordi **33 → 12**.
 
 ### 3. I 12 rimasti c'erano da prima, e li nascondeva il ritaglio
 
-Non li ha creati il vassoio: li ha **resi visibili** `clipsContent: false`.
+Non li ha creati il sample tray: li ha **resi visibili** `clipsContent: false`.
 Il nodo che decide la larghezza e' il contenitore di gruppo (FIXED) sopra il
 blocco; allargato esattamente dello sbordo, i blocchi (FILL) seguono.
 
@@ -163,7 +163,7 @@ blocco; allargato esattamente dello sbordo, i blocchi (FILL) seguono.
 
 Dopo: **sbordi 0 su 210**, margini di sezione non negativi su tutte e 11 le page.
 
-> **Il vassoio ha ripagato il proprio costo prima di essere finito.** Dodici
+> **Il sample tray ha ripagato il proprio costo prima di essere finito.** Dodici
 > sbordi vivevano da mesi dentro un `clipsContent: true` — cioe' la classe dei
 > dodici commenti «tagliato» — e nessuna delle tre misure del ciclo poteva
 > vederli: le altezze tornano, le fasce non li toccano, il diff a blocchi vede una
@@ -173,7 +173,7 @@ Dopo: **sbordi 0 su 210**, margini di sezione non negativi su tutte e 11 le page
 
 ## Secondo giro (03/09, pomeriggio): il fondo e la larghezza
 
-Il vassoio era stato applicato alle **07:23**. Dei 73 commenti aperti scritti
+Il sample tray era stato applicato alle **07:23**. Dei 73 commenti aperti scritti
 dall'utente quel giorno, **72 sono di prima e uno solo di dopo** — ed e' l'unico
 che giudica l'intervento: *«mancano sfondi "di pagina"»*, pinnato in cima alla
 sezione Drilldown alle 07:37.
@@ -182,10 +182,10 @@ sezione Drilldown alle 07:37.
 > due popolazioni con due destini diversi.** Quelli di prima si **verificano**
 > contro lo stato attuale; solo quello di dopo e' un giudizio sul lavoro. Qui la
 > verifica ha chiuso 35 voci in una riga — **210 blocchi su 210 hanno il
-> vassoio** — e ha lasciato in piedi una domanda sola. Senza la partizione
+> sample tray** — e ha lasciato in footer una domanda sola. Senza la partizione
 > temporale sarebbero stati 73 lavori.
 
-### Il fondo: il vassoio non e' bianco, e' la pagina
+### Il fondo: il sample tray non e' bianco, e' la pagina
 
 Misure che decidono, tutte kit-side:
 
@@ -202,11 +202,11 @@ Misure che decidono, tutte kit-side:
 `(255,255,255)` a `(252,252,252)` — il livello di scarto gia' dichiarato fra il
 token e il rasterizzatore di Figma.
 
-> **Un vassoio bianco puro non e' un piano neutro: e' un'affermazione falsa.**
+> **Un sample tray bianco puro non e' un piano neutro: e' un'affermazione falsa.**
 > Dice «qui sotto c'e' il bianco», e la meta' dei componenti del kit un fondo
 > bianco ce l'ha davvero — per questo la domanda *«e' bianco o trasparente?»*
-> compare piu' volte nei commenti. Col vassoio a `#FDFDFD` la scala si legge da
-> se': **page 245 → vassoio 252 → componente bianco 255**, e un componente che
+> compare piu' volte nei commenti. Col sample tray a `#FDFDFD` la scala si legge da
+> se': **page 245 → sample tray 252 → componente bianco 255**, e un componente che
 > dipinge si distingue dal piano su cui sta.
 
 ⚠ **E la trappola del 27/08 non ha morso, ma andava verificata.** Quella nota dice
@@ -218,19 +218,19 @@ su ogni paint legato. *Una nota che generalizza da una popolazione difettosa
 descrive il difetto, non il meccanismo* — e il modo di saperlo e' campionare il
 render, non rileggere la nota.
 
-### La larghezza: 120 vassoi su 210 erano quasi tutti vuoti
+### La larghezza: 120 sample tray su 210 erano quasi tutti vuoti
 
-Censimento sull'inchiostro reso contro la scatola del vassoio: **120 su 210 hanno
+Censimento sull'inchiostro reso contro la scatola del sample tray: **120 su 210 hanno
 piu' di 300px di vuoto**, e i peggiori sono grotteschi — **12768x76 per un
 puntino di carosello da 72x44** (`.carousel-indicator`, Section), 3780x64 per
 un'icona social da 32x32, 2763x63 per una voce da 80x31.
 
-La causa e' una sola e non e' il padding: **il vassoio e' `FILL` dentro una riga
+La causa e' una sola e non e' il padding: **il sample tray e' `FILL` dentro una riga
 larga quanto la sezione**, e una sezione e' larga quanto il campione piu' largo
-che contiene. Su `Section`, dove `Abstract` misura 13316, ogni vassoio eredita
+che contiene. Su `Section`, dove `Abstract` misura 13316, ogni sample tray eredita
 12768.
 
-| vassoio | figli | n | esito |
+| sample tray | figli | n | esito |
 |---|---|---:|---|
 | `FILL` | `FIXED` | 128 | → **HUG** |
 | `FILL` | `HUG` | 47 | → **HUG** |
@@ -247,18 +247,18 @@ nodo non si compongono): **151 mossi**, 1 saltato perche' `FILL`, 23 gia' `HUG`,
 **Cancello: 204 altezze identiche ALLA CIFRA su tutte e quattro le parti**
 (168 658,6424 · 131 318,0096 · 130 040,3335 · 129 861,4197 = **559 878,4052**),
 `ok: true`, zero stantie, zero sbordi. Ed e' una verifica per costruzione: il
-vassoio e' il **contenitore dell'arredo**, la main sta dentro — stringere il
+sample tray e' il **contenitore dell'arredo**, la main sta dentro — stringere il
 primo non puo' toccare la seconda, e il cancello e' cio' che lo dimostra invece
 di assumerlo.
 
 > **Il predicato che decide non e' «quanto e' vuoto» ma «chi detta la
-> larghezza».** Un vassoio vuoto al 99% e uno pieno hanno lo stesso difetto se
+> larghezza».** Un sample tray vuoto al 99% e uno pieno hanno lo stesso difetto se
 > tutti e due prendono la misura dalla sezione; e i 6 che restano `FILL` sono
 > vuoti quanto gli altri, ma li' il vuoto e' del **campione**, che quella
 > larghezza la vuole per mostrarsi responsive. Un censimento ordinato sullo
 > spreco avrebbe messo in cima i casi giusti e in mezzo quelli da non toccare.
 
-⚠ **Nota di ripristino**: il 03/09 il padding orizzontale del vassoio era stato
+⚠ **Nota di ripristino**: il 03/09 il padding orizzontale del sample tray era stato
 azzerato perche' «un contenitore `FILL` non lo somma, lo paga il figlio». Con
 `HUG` quel vincolo cade e il padding tornerebbe additivo — non e' stato rimesso
 in questo giro, ma ora e' una scelta disponibile e non piu' un difetto.
@@ -273,14 +273,14 @@ da `grezzo/figma.tsv`.
 
 > *«prevederei un padding per staccare il sample border»*
 
-Il tratteggio viola che si vede attorno al campione **non e' il vassoio**: e' il
-bordo nativo che Figma disegna attorno a ogni COMPONENT_SET. Il vassoio ci stava a
+Il tratteggio viola che si vede attorno al campione **non e' il sample tray**: e' il
+bordo nativo che Figma disegna attorno a ogni COMPONENT_SET. Il sample tray ci stava a
 filo perche' il suo padding orizzontale era stato azzerato il 03/09 mattina, quando
 era `FILL` e «il padding non e' additivo: lo paga il figlio».
 
 Con `HUG` quel vincolo cade — ed era gia' scritto in questo stesso file come *«una
 scelta disponibile e non piu' un difetto»*. Rimesso: **padding orizzontale 16 su
-177 vassoi**, i due dei gusci restano a 24 (ci sta lo scrim), e **31 sono stati
+177 sample tray**, i due dei gusci restano a 24 (ci sta lo scrim), e **31 sono stati
 saltati** perche' ancora `FILL` — sono Overlay e Card, il lotto che aspetta.
 
 > **Una nota che dichiara una scelta come «ora disponibile» e' meta' del lavoro
@@ -294,13 +294,13 @@ saltati** perche' ancora `FILL` — sono Overlay e Card, il lotto che aspetta.
 I 31 saltati del giro precedente — «ancora `FILL`, il lotto che aspetta» — chiusi:
 **25 portati a HUG + padding 16**, 6 lasciati `FILL` perche' hanno un figlio `FILL`
 (li' l'HUG non ha significato), 1 gia' HUG, 1 `FIXED` dichiarato. Lo spreco cala
-dove serve — `Overlay` 772 → 265 e 1232 → 630 — e su `Card` un vassoio *cresce*
+dove serve — `Overlay` 772 → 265 e 1232 → 630 — e su `Card` un sample tray *cresce*
 (1295 → 1329), che e' il comportamento giusto: li' il campione era piu' largo del
 contenitore e il tratteggio lo tagliava.
 
 **Cancello: zero sbordi su Overlay e Card** (confronto dei bordi di ogni blocco col
 box del suo container), e le 200 altezze delle Pagine di esempio non sono in gioco —
-il vassoio vive sulle page di libreria.
+il sample tray vive sulle page di libreria.
 
 ⚠ **Overlay e Card non hanno SECTION di primo livello ma FRAME** (`Popovers`,
 `Modals`, `Scrim`; `Default`, `BG`, `Picture`, …). Il gate d'igiene scritto per
@@ -326,7 +326,7 @@ con una nota in piu'): `pill` + `titolo` + `filo`, e accanto al campione una col
 | colore per tier | `surface` 210/210 · `pill` 210/210 · `border` (il filo) 210/210 · `label` **191/210** |
 
 > **La domanda «e' povero?» aveva una risposta contro-intuitiva: no, e' completo.**
-> Tier, nome, descrizione, ancora, campione su vassoio — e il colore che codifica il
+> Tier, nome, descrizione, ancora, campione su sample tray — e il colore che codifica il
 > livello percorre gia' fondo, pill, filo ed etichetta. Il vocabolario
 > `tier/<livello>/{surface,border,pill,label}` non e' un'intenzione scritta a meta':
 > e' applicato su 210 blocchi su 210. *Quello che manca a un cartiglio rispetto a una

@@ -63,9 +63,9 @@ file.**
 
 | asset | dove il kit lo usa | nota |
 |---|---|---|
-| **Marchi social**: Facebook, Instagram, X, YouTube, LinkedIn | piede di **tutte** le pagine | v. §1 |
+| **Marchi social**: Facebook, Instagram, X, YouTube, LinkedIn | footer di **tutte** le pagine | v. §1 |
 | **Launcher BancoPosta** (quadrato giallo «BP») | `login` | i launcher pubblicati sono P · ID · TG · Postego · NoidiPoste · Poste Business · Postepay tandem · **BPIOL key** — che è un'altra cosa |
-| **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
+| **Logo «Crescere sostenibili»** | footer di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
 | **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **chiusa il 27/08 dalla page `Asset`** — v. §7 |
@@ -98,7 +98,7 @@ e servono **solo** a verificare che il marchio nuovo renda la stessa figura.
 
 ## 2. Badge «Crescere sostenibili» — **CHIUSA il 26/08: non è un buco, è una censura voluta**
 
-Piede di ogni pagina: un frame grigio 152×49 in **sei** main del piede (`Section`).
+Footer di ogni pagina: un frame grigio 152×49 in **sei** main del footer (`Section`).
 **Il marchio è DEPRECATO e il grigio è deliberato** (decisione dell'utente, 26/08): non
 va chiesto alla library, non va aggiunto alla page `Asset`, non va colmato. La ragione è
 ora scritta nel **nome dei sei nodi** e nella **descrizione del set `Footer`**.
@@ -153,7 +153,7 @@ lì; altrimenti frame grigio.**
   slot da 24 e il segnaposto della library ci sta bene — oggi un solo caso in `login`,
   il `business-account.svg`.
 - L'eccezione che ha fatto cambiare idea: sui **social** il segnaposto a croce, ripetuto
-  cinque volte in ogni piede di 50 pagine, non leggeva come lacuna ma come guasto. *Un
+  cinque volte in ogni footer di 50 pagine, non leggeva come lacuna ma come guasto. *Un
   segnaposto deve dichiararsi, non gridare*: a 24×24 riempiva il cerchio e sembrava un
   fondo, a 20×20 lascia vedere l'anello blu e si legge per quello che è.
 

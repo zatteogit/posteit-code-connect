@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3514-50248
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=carousel-servizi
+// component=carousel-services
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -28,7 +28,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
 })
 
-// Le voci sono istanze figlie ripetute di `.carousel-servizio/sm-xs`, già
+// Le voci sono istanze figlie ripetute di `.carousel-serviceso/sm-xs`, già
 // mappato: le risolvo per id Code Connect — condividono il nome del layer,
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
@@ -66,7 +66,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'carousel-servizi',
+  id: 'carousel-services',
   metadata: {
     nestable: true,
     props: { breakpoint },

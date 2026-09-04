@@ -147,7 +147,7 @@ Due strade, entrambe legittime, e la scelta è di coerenza non di fedeltà:
 2. **sciogliere**: sostituire le 10 istanze con un'istanza diretta di
    `base/001b-arrow-forward-m` + fill legato, cioè la forma che `link/default` usa già.
 La (1) è preferibile solo se si applica **anche** a `link/default`, altrimenti si tengono in
-piedi due tecniche. In entrambi i casi il ghost muore.
+footer due tecniche. In entrambi i casi il ghost muore.
 
 ---
 

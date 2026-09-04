@@ -3,7 +3,7 @@
 //
 // PERCHE' LE 200 ALTEZZE NON BASTANO. E' la lezione piu' ripetuta di questo
 // repo: *un contenitore congelato al totale giusto e' l'alibi perfetto*. Il
-// blocco 2 di `landing`, la riga di `card-picture`, il piede di
+// blocco 2 di `landing`, la riga di `card-picture`, il footer di
 // `milano-cortina` — tre volte una pagina ha misurato il numero del kit con
 // ogni pezzo dentro sbagliato. Un cambio di motore rompe esattamente li':
 // dentro, a totale invariato.

@@ -29,7 +29,7 @@ descrizioni delle famiglie.
 | 8 | `[type=checkbox]` / `[type=radio]` `GEO` | 11 / 4 | `toggle/single/*` · `toggle/element/*` | ✅ |
 | 9 | `.lever` (switch) | 4 | `toggle/element/switch` | ✅ — hover/active **non esistono** (misurato 05/08) |
 | 10 | `.link-lever` `GEO` | 5 | `link/lever` `State=enabled\|hover\|active` | ✅ — l'attiva **non fa hover** (misurato) |
-| 11 | `.keybtn` `GEO` | 5 | `.atom/carousel-servizio/sm-xs` `State=enabled\|hover` | ✅ (giro 1) |
+| 11 | `.keybtn` `GEO` | 5 | `.atom/carousel-serviceso/sm-xs` `State=enabled\|hover` | ✅ (giro 1) |
 | 12 | `.stretched-link` `GEO` | 4 | `service` · `bg/config-01-stretch` · `simple/icon` · `Box-message/rack/payment-card` — `Hover Border` + `Focus Ring` | ✅ (giro 4) |
 | 13 | `.pi-targetarea` — `#1A1C1E → #0047BB`, **nessuna geometria** | 37 | `.atom/top-menu-item` `active=false\|true × state=default\|hover` | ✅ **chiusa §3.1** |
 | 14 | `.fedbar-object` — `#1A1C1E → #0047BB` | 37 | `.atom/top-menu-action` `State=enabled\|hover` | ✅ **costruito ora** |
@@ -226,7 +226,7 @@ valore del kit**. Il totale scende da 557 378,2825 a **555 600,8827**.
 ## 6. La passata visiva sulle famiglie con stati (27/08)
 
 Richiesta dell'utente: *«sì, lancia la passata visiva»*, dopo che quattro difetti di
-`.atom/carousel-servizio` — il cerchio di hover sfalsato di 8px, poi non concentrico —
+`.atom/carousel-serviceso` — il cerchio di hover sfalsato di 8px, poi non concentrico —
 erano stati trovati **guardando**, non misurando. Il controllo proposto e approvato:
 *per ogni variante, centro e scatola di ogni figlio, confrontati fra le varianti dello
 stesso set*.

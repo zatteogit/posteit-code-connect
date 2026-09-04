@@ -9,7 +9,7 @@ che condivide con piu' altre — e non sulla sola distanza dal kit.
 
 L'unita' di condivisione e' l'**include SSI del `main`**: e' cio' che in Figma
 diventa un blocco, quindi due pagine che includono lo stesso file hanno per
-forza lo stesso blocco. Gli include di testata e piede sono esclusi: ci sono su
+forza lo stesso blocco. Gli include di header e footer sono esclusi: ci sono su
 tutte e 50 e quindi non discriminano niente — un predicato vero per tutti non
 partiziona.
 
@@ -29,7 +29,7 @@ import re
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 KIT = os.path.join(RADICE, 'kit_posteit_current')
 RE_INC = re.compile(r'<!--#include\s+virtual="([^"]+)"')
-# testata, piede e navigazione: presenti ovunque, non discriminano
+# header, footer e navigazione: presenti ovunque, non discriminano
 ESCLUSI = ('header', 'footer', 'fedbar', 'navbar', 'menu-', 'includes-da/head', 'script', 'meta')
 
 
@@ -41,7 +41,7 @@ def _includes(path, prof=0, visti=None):
         return []
     visti.add(p)
     txt = open(p, encoding='utf-8', errors='replace').read()
-    # al primo livello si guarda SOLO il <main>: fuori ci sono testata e piede
+    # al primo livello si guarda SOLO il <main>: fuori ci sono header e footer
     if prof == 0:
         m = re.search(r'<main\b.*?</main>', txt, re.S)
         if m:

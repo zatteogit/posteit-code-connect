@@ -70,7 +70,7 @@ righe (**48**) e bottone a destra: box `16+48+16` = **80**, più `mb-3` = 96 di 
 A xs il wrap è `column`: paragrafo **96** (4 righe) + `mb 8` + `.box-footer` **25,64** →
 129,64, box **161,64**, riga 177,64.
 
-> Il 25,64 del piede non è il bottone: il `.btn` è alto 24 ed è **inline-block dentro un
+> Il 25,64 del footer non è il bottone: il `.btn` è alto 24 ed è **inline-block dentro un
 > blocco**, quindi la line box prende ascendente e discendente del 16/24 attorno alla
 > baseline. È lo stesso 25,64 già misurato su `bacheca`.
 
@@ -684,7 +684,7 @@ saperlo non era guardare meglio, era misurare.
   carosello, quindi ci sono a tutte le bande: 36x36, `right: 68`/`24` dalla riga slick,
   `top: -43` (`-53` da 1200, core.css:14459) col `translateY(-50%)`. Il componente esisteva
   gia' — `.atoms/carousel-arrows` `active=next` — e non era mai stato messo. Aggiunto a
-  `carousel-servizi` (3 varianti) e al carosello `carte payment` di xs: x resa **310 · 652 ·
+  `carousel-services` (3 varianti) e al carosello `carte payment` di xs: x resa **310 · 652 ·
   890 · 1145**, il kit al pixel.
 - **L'asse icona dei tab mancava, ed era gia' scritto nella descrizione del set** come 📐 dal
   giro precedente. Costruito su `.atom/tab/tab-item`: `Has Icon` + `Icon Type`, gap 4, e il
@@ -714,7 +714,7 @@ saperlo non era guardare meglio, era misurare.
 
 Geometria del `box-rack · Cerca operazioni` misurata su entrambi i lati: 1140x80 a lg,
 padding 16, colonna icona 28 (24 + il `margin-left: 4` di `.icon.ms-1`), gap 16, testo 904 e
-piede 160 — **tutto esatto**. A divergere era l'icona: `dettaglio/076a-description-m` (un
+footer 160 — **tutto esatto**. A divergere era l'icona: `dettaglio/076a-description-m` (un
 documento) dove `carte.shtml:614` e `conti.shtml:497` dichiarano `042a-panorama-m`.
 
 > **Un glifo sbagliato a scatola uguale non muove nessun numero** — e' la stessa classe della
@@ -1095,7 +1095,7 @@ Regioni ancora in cima, misurate e classificate:
 
 | | banda | causa |
 |---|---|---|
-| marchio del piede | xs (regione n. 1) | la voce di sistema già aperta: **117 contro 124** |
+| marchio del footer | xs (regione n. 1) | la voce di sistema già aperta: **117 contro 124** |
 | riga «Numero movimenti / Risultati per pagina» | lg | scostamento verticale di ~5px **dentro** il blocco `Movimenti`, che nel totale è a −0,50: qualcosa sopra è più alto e qualcosa sotto più basso — da scomporre |
 | chip delle carte | lg | `dx = +2` |
 | **freccia di «Cerca operazioni»** | tutte | **+6px**, e la causa è di famiglia (sotto) |

@@ -8,16 +8,16 @@ Scelta con `python3 tools/gate/classifica.py --form`: prima aperta dopo la chius
 
 Frame: xs `12704:75321` · sm `12704:75412` · md `12704:75503` · lg `12602:25249`.
 
-## Passo 1 — testata e piede combaciano, il difetto è tutto in `main`
+## Passo 1 — header e footer combaciano, il difetto è tutto in `main`
 
-| | testata | `main` kit/Figma | piede | **Δ** |
+| | header | `main` kit/Figma | footer | **Δ** |
 |---|---|---|---|---|
 | xs 414 | 96 = 96 | 3981,28 / 3830 | 541 = 541 | **−151,28** |
 | sm 768 | 108 = 108 | 4019 / 3958 | 443 = 443 | **−61** |
 | md 1024 | 108 = 108 | 3395 / 3351 | 597 = 597 | **−44** |
 | lg 1200 | 108 = 108 | 3219 / 3159 | 597 = 597 | **−60** |
 
-Terza schermata di fila con questa firma (dopo `banner` e `cerca-mappa`): testata e piede
+Terza schermata di fila con questa firma (dopo `banner` e `cerca-mappa`): header e footer
 al pixel, tutto il delta dentro `main`.
 
 ## I sei blocchi, e dove sta il difetto
@@ -508,8 +508,8 @@ altezze invariate, testi al posto giusto.
 - **200 altezze identiche alla base**: nessuna delle correzioni tocca l'impaginazione
   verticale — sono larghezze, indentazioni e ordine. Le 12 schermate chiuse restano ferme.
 - Blocchi 8×8: **18,56 % xs · 17,22 % sm · 14,04 % md · 11,50 % lg** (xs era 18,69 %, lg
-  11,5 %). Le regioni accese al piede sono il ~20px di scorrimento interno dell'**include del
-  piede**, già aperto e condiviso da tutte e 50 le pagine; quelle a metà lista sono lo
+  11,5 %). Le regioni accese al footer sono il ~20px di scorrimento interno dell'**include del
+  footer**, già aperto e condiviso da tutte e 50 le pagine; quelle a metà lista sono lo
   scorrimento del −8.
 - Geometria della lista, kit contro Figma alle quattro bande: freccia **0 · 0 · 0 · 0**, testo
   **0 · 0 · 0,33 · 0** in x e **0 · 0 · 0,16 · 0** in larghezza.
@@ -532,8 +532,8 @@ il ciclo per schermata non finisce quando Σ smette di scendere.
 
 1. **Il −8 di sm e md** su `assistenza-home` e `cerca`: clearing dei float, dichiarato.
 2. **Il residuo 0,55 per card icona** (−2,28 xs, −1 lg): line box del CSS contro `max(figli)`.
-3. **L'include del piede** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
-   pagine, va misurato al turno di una schermata dove il piede è il soggetto.
+3. **L'include del footer** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
+   pagine, va misurato al turno di una schermata dove il footer è il soggetto.
 4. **Lo stesso blocco su `gamma` e `scheda-default`.** Il kit include
    `pills-light-usefull-link-01` anche lì. In Figma su `gamma` il blocco esiste ma si chiama
    `content (Link utili)`, usa `col-sm-10 col-sm-push-1` (il kit dice `col-md-*`) e il
@@ -574,8 +574,8 @@ La scomposizione a due livelli l'ha ridotta a **due cause**, e nessuna delle due
 questa pagina: una è di una **famiglia di card con 72 istanze**, l'altra è un padding
 d'istanza a due bande su quattro.
 
-**Livello 1 — testata e piede combaciano, tutto il delta è in `main`.** Testata 96·108·108·108
-e piede 541·443·597·597, il kit al pixel: quindi il delta di pagina
+**Livello 1 — header e footer combaciano, tutto il delta è in `main`.** Header 96·108·108·108
+e footer 541·443·597·597, il kit al pixel: quindi il delta di pagina
 (+82,02 / +48,65 / +145,10 / +25,10) sta tutto dentro `main`.
 
 **Livello 2 — sei blocchi, e uno spiega il 100 %.**
@@ -691,9 +691,9 @@ difetti era visibile a un cancello numerico: è la direttiva del 19/08 in forma 
 > alte — cioè quello che si ottiene copiando il testo *reso* da un browser configurato in
 > un'altra lingua, o scrivendolo a mano.
 
-**Due regioni verificate e archiviate come rasterizzazione, non come difetto**: la testata
+**Due regioni verificate e archiviate come rasterizzazione, non come difetto**: l'header
 (picco 101,7, ma righe e colonne d'inchiostro **identiche** — 9..47 e 43..48 in entrambi) e il
-piede. E i chip delle FAQ, che *sembravano* più leggeri in Figma: le larghezze sono
+footer. E i chip delle FAQ, che *sembravano* più leggeri in Figma: le larghezze sono
 265 · 566 · 419 · 385 · 471 · 492 · 693 contro 264,88 · 565,5 · 418,88 … del kit, cioè **il peso
 è quello giusto** — un font più leggero darebbe scatole più strette.
 

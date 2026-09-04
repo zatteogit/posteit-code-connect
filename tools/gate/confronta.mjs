@@ -139,7 +139,7 @@ for (const [nome, g] of figma) {
       // larghezza (che sembrava piu' giusta: la decorazione e' stretta, l'icona di
       // `link/default` e' larga 14 dentro 142) le differenze sono passate da 17 a
       // 20, perche' una fascia interna larga quanto la radice — l'intestazione di
-      // un accordion, il piede di una card — veniva presa per la scatola.
+      // un accordion, il footer di una card — veniva presa per la scatola.
       // Il prezzo del vincolo: dove la radice porta del padding verticale, la
       // scatola vera viene scartata. `.atom/divider/separator` ha radice 800x16
       // (regola + spazio sotto) e regola 800x8: il confronto ricade sulla radice,

@@ -138,9 +138,9 @@ Le famiglie con più spaziature sciolte, da cui conviene partire una alla volta:
 | Containment | | Section | |
 |---|---|---|---|
 | `Card/detailed/bg` | 194 | `.building-blocks/abstract-advantage` | 278 |
-| `.building-blocks/card/details-content` | 166 | `carousel-servizi` | 263 |
+| `.building-blocks/card/details-content` | 166 | `carousel-services` | 263 |
 | `Card/trendy/single` | 109 | `hero/intro` | 230 |
-| `Card/call/default` | 107 | `banner-campagna` | 219 |
+| `Card/call/default` | 107 | `banner-campaign` | 219 |
 | `Card/bg/default` | 102 | `Footer` | 204 |
 
 Il lavoro giusto è **per famiglia**: si misura dal DOM che cosa porta quella

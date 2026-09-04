@@ -26,7 +26,7 @@ nome.
 Le regioni superstiti sono, in ordine di estensione, **i quattro segnaposto dichiarati**
 (QR 240×240, launcher BP e pp, «Crescere sostenibili», `business-account.svg`) più una:
 l'**header**, v. sotto. Tutto il resto — intestazioni, campi, link, bottoni, pillola
-extra-service, piede — combacia.
+extra-service, footer — combacia.
 
 ## Corretti in questo giro (otto)
 
@@ -50,7 +50,7 @@ extra-service, piede — combacia.
 
 ## Due falsi positivi dell'occhio, smontati dai pixel
 
-- **il piede «bianco» in Figma contro l'azzurro del kit**: falso. Campionati, sono
+- **il footer «bianco» in Figma contro l'azzurro del kit**: falso. Campionati, sono
   **entrambi `(242,248,255)`**. Stavo per correggere un componente sano;
 - **lo sfondo di pagina `#FDFDFD`**: falso in effetto. Il `body` dichiara `#FDFDFD`, ma ci
   poggia sopra `bg-poste-simple-01.svg` (2300×6000) che comincia con un **rettangolo

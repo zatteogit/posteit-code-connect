@@ -11,7 +11,7 @@ distinto perché è la ragione per cui la domanda sembrava avere risposta:
 |---|---|---|
 | bottone «Guarda il TG Poste» | ✗ | ✓ `#floatingBtn.floating-tgposte`, modulo `test-tgposte`, **solo home** |
 | player PIP del TG Poste | ✗ | ✗ — non esiste (v. §3) |
-| banner cookie | ✗ (solo il link «Preferenze Cookie» del piede) | ✓ widget **TrustArc**, su **tutte** le pagine |
+| banner cookie | ✗ (solo il link «Preferenze Cookie» del footer) | ✓ widget **TrustArc**, su **tutte** le pagine |
 
 Nel kit «TG Poste» compare in tre punti e nessuno è il bottone: il marchio in fedbar
 (`includes-da/header/header-content-fedbar.html:29` e la gemella `-logged`), con la voce
@@ -57,7 +57,7 @@ CSS: `assets-custom/override-css/custom.min.css` (`.floating-tgposte`) sopra `co
 Collocazione (fuori dal componente, sta nella descrizione): `#floatingBtn` è
 `position: fixed; left: 12; bottom: 20; z-index: 99; max-width: 270`, e
 `assets-custom/oneweb-js/tgposte-position.js` lo alza sopra `.content-footer-extra`
-quando il piede entra in viewport (`bottom = offset + 16`) — stesso identico meccanismo
+quando il footer entra in viewport (`bottom = offset + 16`) — stesso identico meccanismo
 di `back-to-top-position.js`.
 
 > **Il bottone è solo sulla home.** Verificato su quattro URL di produzione: il modulo
@@ -105,7 +105,7 @@ iniettato da Adobe Launch (`launch-EN592261e36dc14b10a9936e854a4b30db`, regola
 `[TRUSTARC] - Cookie Consent Manager`, azione `trustarc-notice/…/noticeDetailInput.js`
 con `domain: "posteitaliane.com", banner: true, text: true, container: "teconsent"`).
 Nel markup di poste.it esistono **solo i due contenitori vuoti**: `#consent_blackbar`
-dentro `.content-alert-browser` in cima al `<body>`, e `#teconsent` nel piede — che
+dentro `.content-alert-browser` in cima al `<body>`, e `#teconsent` nel footer — che
 `header-area-pubblica-completo.bundle.js` riposiziona dentro lo shadow DOM del footer
 (`preferenzeCookiePosition`).
 

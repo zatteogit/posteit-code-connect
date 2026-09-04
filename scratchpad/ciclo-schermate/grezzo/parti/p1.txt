@@ -27,14 +27,14 @@ bpol/carte · Carte	sm	768	2885.0801
 brand · Pagina Brand	sm	768	5401.25
 a01 · Concept A (Elenco)	sm	768	1853
 a02 · Concept A (Elenco, no prezzo)	sm	768	2125
-a05 · Concept A (Boxed)	sm	768	1761
 a03 · Concept A (Tabella)	sm	768	1850
 a04 · Concept A (Base)	sm	768	1663
+a05 · Concept A (Boxed)	sm	768	1761
 a06 · Concept A (Promo)	sm	768	1889
 b01 · Concept B (Elenco)	sm	768	1809
 b02 · Concept B (Elenco, no prezzo)	sm	768	1757
-b04 · Concept B (Boxed)	sm	768	1743
 b03 · Concept B (Tabella)	sm	768	1784
+b04 · Concept B (Boxed)	sm	768	1743
 b05 · Concept B (Base)	sm	768	1697
 scheda-default · Scheda prodotto	sm	768	11083.6904
 approfondimento · Approfondimento	sm	768	2115

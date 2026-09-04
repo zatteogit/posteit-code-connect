@@ -7,7 +7,7 @@ const instance = figma.selectedInstance
 
 // Un'azione della fedbar: icona 24 sopra, etichetta 16/32 semibold accanto
 // (`.fedbar-object`, core.css 8249-8258 base, 8334-8336 login).
-const etichetta = instance.getString('Etichetta')
+const etichetta = instance.getString('Label')
 
 // ⚠ IL TAG CAMBIA COL VALORE, e non è una preferenza stilistica: cambia cosa
 // fa l'elemento.
@@ -27,7 +27,7 @@ const isLogin = tipo === 'login'
 
 // L'ICONA È UN'ISTANZA, non un glifo cablato: la risolvo dallo swap. Nel kit
 // è `028a-help-m` per l'assistenza e `027a-account-circle-m` per il login.
-const iconSwap = instance.getInstanceSwap('Icona')
+const iconSwap = instance.getInstanceSwap('Icon')
 let iconId = isLogin ? '027a-account-circle-m' : '028a-help-m'
 if (iconSwap && iconSwap.type === 'INSTANCE') {
   const ccId = iconSwap.codeConnectId()

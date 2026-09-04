@@ -21,7 +21,7 @@ censimento dei gusci del 26/08 non poteva vederli: camminava le page.
 `002a-edit-m` · `019a-plus-m` · `020a-minus-m`, su
 `a.btn.btn-xs.btn-default.btn-link.m-0` 24x24).
 
-> **Il difetto era in tutti e due i set, e correggerne uno solo lascia in piedi la causa.**
+> **Il difetto era in tutti e due i set, e correggerne uno solo lascia in footer la causa.**
 > Il building block e' cio' da cui i gusci sono stati ricostruiti: se l'icona sbagliata
 > resta li', ogni ricostruzione successiva la ripropone. Corretti tutti e due.
 

@@ -29,7 +29,7 @@ template leggono il nome generico, che non esiste.
 | template | legge | il set dichiara |
 |---|---|---|
 | `action/button-group-default` | `Bottoni` | `Bottoni Inline`, `Bottoni Inline Responsive`, `Bottoni Stacked`, `Bottoni Stacked Responsive` |
-| `section/banner-campagna` | `Slide` | `Slide Left/Right × XS/SM/MD/LG` (8) |
+| `section/banner-campaign` | `Slide` | `Slide Left/Right × XS/SM/MD/LG` (8) |
 | `section/hero-homepage` | `Slide` | `Slide Default`, `Slide MD`, `Slide MD Wide` |
 | `section/pill-showcase` | `Corpo` | `Corpo XS/SM/LG × Left/Right` (6) |
 
@@ -37,7 +37,7 @@ template leggono il nome generico, che non esiste.
 
 `carousel-h-scroll-{news,mosaic,promotion,box-message}` puntano a `18205:*`, che **erano
 nel dump del 31/08 e oggi non risolvono**. In Figma non esiste **nessun** `carousel/h-scroll/*`
-(cercato su tutte le page: ci sono `carousel-servizi`, `carousel-b`, `carousel-arrows`,
+(cercato su tutte le page: ci sono `carousel-services`, `carousel-b`, `carousel-arrows`,
 `carousel-dots`, `carousel-indicator` e nient'altro). Sono anche i 4 ORFANI della copertura.
 
 > Il kit compone la ricetta `slick-h-scroll` **in pagina** (`row row-space` + pista che

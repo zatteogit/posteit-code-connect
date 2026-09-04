@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14381-122266
 // source=kit_posteit_current/includes-da/object/pills-campaign-alfa-01.html
-// component=banner-campagna-slide
+// component=banner-campaign-slide
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -8,7 +8,7 @@ const instance = figma.selectedInstance
 // UN pannello del banner di campagna: nel kit è `.campaign-alfa-element`
 // (pills-campaign-alfa-00.html righe 5-30, ripetuto due volte in -01.html),
 // cioè la coppia immagine + blocco di testo. Il contenitore che li mette in
-// sequenza è `banner-campagna`, che lo ospita in uno SLOT `Slide`.
+// sequenza è `banner-campaign`, che lo ospita in uno SLOT `Slide`.
 //
 // Il testo appartiene al singolo pannello e il contenitore gestisce la sequenza:
 // ogni slide ha i propri testi (`title`, `lead`, `p`, `note`).
@@ -17,14 +17,14 @@ const lead = instance.getString('lead')
 const paragraph = instance.getString('p')
 const note = instance.getString('note')
 
-// `mostra-specifica` NON HA CONTROPARTE NEL KIT, ed è corretto che non ce
+// `show-spec` NON HA CONTROPARTE NEL KIT, ed è corretto che non ce
 // l'abbia: accende il rettangolo `SPECIFICA FOCUS — 350×360 @ X85 Y0` sopra il
 // segnaposto dell'immagine, cioè la focus area che `ASSET-GRAFICI.md` prescrive
 // a chi consegna l'asset. È annotazione di documentazione dentro il disegno, non
 // markup. La leggo per dichiarare che la conosco e non emetto niente: un
 // template che la ignorasse in silenzio lascerebbe il dubbio che sia un pezzo
 // dimenticato. Stessa forma su `Card/comparison/default`.
-const mostraSpecifica = instance.getBoolean('mostra-specifica')
+const mostraSpecifica = instance.getBoolean('show-spec')
 
 // `position` NON è del pannello: la classe speculare (`campaign-alfa-left` /
 // `-right`) sta sulla RADICE `.campaign-alfa` (_campaign.scss 20-32 e 60-63), e
@@ -60,7 +60,7 @@ if (cta && cta.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) L'OCCHIELLO NON ESISTE (ereditata da banner-campagna, e ancora vera). Il
+// 1) L'OCCHIELLO NON ESISTE (ereditata da banner-campaign, e ancora vera). Il
 //    blocco di testo del kit ha `<h2>`, due `<p>` (`fs-large` e `fs-small`) e il
 //    `.disclaimer`: nessun testo sopra il titolo. Grep su tutto il kit per
 //    `occhiello`, `eyebrow`, `kicker`: zero. Mappo `lead` sul `<p class="fs-large">`,

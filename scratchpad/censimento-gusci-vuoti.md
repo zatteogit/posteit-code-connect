@@ -228,7 +228,7 @@ accorgersi ne' del difetto ne' della correzione**.
 
 ### Altri due falsi positivi, verificati come `Track`
 
-- **`left`** (18 nodi, header, sm·md·lg e **mai a xs**). E' il gruppo di sinistra della testata,
+- **`left`** (18 nodi, header, sm·md·lg e **mai a xs**). E' il gruppo di sinistra dell'header,
   che su `login`, `form-*` e le pagine slim non ha contenuto: il frame resta vivo **apposta**,
   perche' nasconderlo rompe la simmetria che centra il marchio (regola scritta in `CLAUDE.md`
   il 31/07). Che sia assente a xs e' la conferma: li' `component/header/main/show-left-group`
