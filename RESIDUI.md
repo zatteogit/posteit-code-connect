@@ -297,30 +297,49 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 
 ## ⚪ Coerenza e debito dichiarato
 
-### 15. 12 stili di testo senza descrizione — era 22, il 04/09
+### 15. ~~22 stili di testo senza descrizione~~ — CHIUSA il 04/09: **120 su 120**
 
-**Chiusi tutti e sei gli `heading/*`** (voce aperta dal 16/08), più quattro fra bottoni e note.
-Le ancore sono state verificate contro il CSS prima di scriverle, e **le metriche combaciano col
-kit al centesimo**: `heading/extralarge` = `h1, .h1, .title-extralarge` 28/42 ls 0,19 peso 600
-(`core.css:289-296`), `heading/large` = `.title-large` stesse metriche peso 700,
-`heading/medium` = `h2` 24/36 ls 0,16 peso 700 **pop-condizionato a lg** (`:301`, `:14377`),
-`heading/small` = `h3` 20/30, `heading/extrasmall` = `h5` 16/20 ls 0,17,
-`.component/button/label/md` = `.btn` 16/46 (`:9931-9940`), `.component/button/label/xs` =
-`.btn-xs` 14/30 (`:9953-9957`), `.component/note/regular` = `.disclaimer`/`.note` 12/18
-(`:339-343`), più i due gemelli `-hover`.
+Ogni ancora verificata contro il CSS o **misurata dal DOM** prima di scriverla, e ogni misura
+combacia con lo stile alla cifra. In due tornate: dieci il mattino (i sei `heading/*` — la parte
+che la voce nominava, aperta dal 16/08 — più i due label dei bottoni e le due note), dodici il
+pomeriggio.
 
-**Restano 12, tutti `.component/*`**: `abstract/hero-heading`, `consultant-name/bold`,
-`data/body`, `form/supporting-text`, `link/large`, `link/large-hover`, `link/medium-hover`,
-`link/small`, `pricing/detail-cent`, `pricing/detail-unit`, `pricing/detail-word`,
-`pricing/discount`. Mappa parziale già raccolta e **non ancora verificata** — quindi non
-scritta: `.price-detail .price-value` 40/34 ls −0,6 peso 700, con 36/34 a xs
-(`core.css:11704-11710` e `:13134`); `.price-detail .price-value-text` 32/30 peso 600
-(`:11713-11717`). ⚠ Da misurare prima di chiudere: il letter-spacing di `pricing/detail-word`,
-e **in quale contesto `.previous-offer` rende davvero barrato** — `.previous-offer s` dichiara
-`text-decoration: none`, quindi il barrato di `pricing/discount` viene da un'altra regola.
+**Le sette misurate dal DOM** (`scratchpad/btnd/sonda_stili12.mjs`, `stili12.json`):
 
-> *Una descrizione scritta su un'ancora non verificata è peggio di una descrizione mancante:
-> chi la legge la usa come prova.*
+| stile | ancora | resa |
+|---|---|---|
+| `abstract/hero-heading` | `#content-abstract-hero h2.h1` | 28/36 ls 0,24 (xs `:7247`, sm `:7315`) · 36/44 base `:6965` · 48/56 ls 0,32 lg `:14455` |
+| `pricing/detail-unit` | `.price-detail .price-value` | 40/34 ls −0,6 peso 700 `:11704`, 36/34 a xs `:13134` |
+| `pricing/detail-cent` | `.price-currency\|supcurrency\|subcurrency` `:11696` **e** `.price-supvalue\|subvalue` `:11719` | 24/26 peso 600, 20/26 a xs |
+| `pricing/detail-word` | `.price-value-text` `:11712` | 32/30 peso 600; l'ls −0,6 arriva da `.price-value`, con cui la classe è **sempre accoppiata** |
+| `pricing/discount` | `p.previous-offer.fw-regular > del` | 16/24 peso 400, barrato dal `line-through` di default del `del` |
+| `form/supporting-text` | `.form-group .note` `:4839` | corsivo 12/18 ls 0,6 — il corsivo lo dà il **contenitore**: `span.note` fuori dal form non è corsivo |
+| `link/medium-hover` | `.btn-link:hover`, `.list-arrow li a:hover`, `.menu-navigazione li a:hover` | 16/24 peso 600 + underline; il colore resta al nodo |
+
+**Un difetto di resa trovato misurando**: `.component/consultant-name/bold` portava peso **700**
+dove il kit dà **600** — ed era per giunta un doppione, perché `span.h3.title-extrasmall` *è*
+l'ancora di `heading/extrasmall`. I dieci consumatori sono stati ripuntati (sei main su Section,
+quattro istanze di pagina che hanno seguito): **Semi Bold su tutte e quattro le bande**, gate
+identico alla cifra.
+
+### 15-bis. Cinque stili senza consumatori di prodotto — cancellazione da decidere
+
+Censiti sui due carrier (nodi delle 200 bande in quattro parti · nodi delle page di libreria):
+**zero istanze di prodotto**, l'unico nodo che li indossa è il campione della tavola Typography.
+
+| stile | perché | prova |
+|---|---|---|
+| `consultant-name/bold` | doppione di `heading/extrasmall` col peso sbagliato | ripuntato il 04/09, ora orfano |
+| `link/large` | doppione di `heading/small` | il 20/30 peso 600 del kit **esiste** (21 occorrenze, il titolo-link) ed è già modellato da `heading/small` |
+| `link/large-hover` | doppione di `heading/small-hover` | idem, con la underline di `a:hover` |
+| `link/small` | **nessuna ancora** | 12/18 semibold non compare mai in ~1600 link resi; controllo positivo passato (16/24 w600 = 487) |
+| `data/body` | **nessuna ancora** | 16/24 regular **maiuscolo**: nel kit `.text-uppercase` compare 3 volte e sempre in peso 700 |
+
+⚠ **Non eseguita di mia iniziativa**: cancellare uno stile **pubblicato** è una decisione di
+vocabolario, come la rinomina delle primitive `typography/size/N` del 03/09 — lì si era rinominata
+la collection privata e lasciate stare le primitive per la stessa ragione. Togliendone uno va
+tolta anche la sua riga dalla tavola Typography. La descrizione di ognuno porta già il censimento
+e la parola `⛔`/`⚠`, quindi il prossimo che li incontra non deve ri-misurare.
 
 ### 16. ~~`component/search-filter/button-height` è orfana e ha il valore giusto~~ — CHIUSA il 04/09
 

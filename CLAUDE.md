@@ -14811,10 +14811,56 @@ peso 700 **pop-condizionato a lg** (`:301` + `:14377`), `h3` 20/30, `h5` 16/20 l
 (`:339-343`). Gate: quattro parti identiche alla cifra (**556 345,4052**) — una descrizione non
 muove un pixel, ed è ciò che rende questa la classe col miglior rapporto valore/rischio.
 
-> **I dodici rimasti non sono stati chiusi di proposito, e la ragione è la stessa per cui la
-> voce esisteva.** Per `.component/pricing/*` la mappa c'è (`.price-detail .price-value` 40/34
-> ls −0,6 peso 700, 36/34 a xs; `.price-value-text` 32/30 peso 600) ma **non è verificata**, e
-> `.previous-offer s` dichiara addirittura `text-decoration: none` — quindi il barrato di
-> `pricing/discount` viene da un'altra regola che non ho ancora trovato. *Una descrizione
-> scritta su un'ancora non verificata è peggio di una mancante: chi la legge la usa come prova,
-> e il difetto diventa non falsificabile due volte.*
+> **I dodici rimasti non sono stati chiusi nella stessa passata, di proposito.** Per
+> `.component/pricing/*` la mappa c'era ma **non era verificata**, e non si scrive un'ancora su
+> una mappa: *una descrizione scritta su un'ancora non verificata è peggio di una mancante —
+> chi la legge la usa come prova, e il difetto diventa non falsificabile due volte.* Misurati
+> dal DOM lo stesso giorno, sono scesi a **zero: 120 stili su 120 hanno l'ancora.**
+
+## Sette ancore misurate, e la domanda aperta era CSS morto (04/09, voce 15 chiusa)
+
+`scratchpad/btnd/sonda_stili12.mjs` misura le sette ancore che il grep non poteva confermare;
+tutte e sette combaciano con lo stile **alla cifra**. Gate: quattro parti identiche
+(**556 345,4052**), zero stantie e zero sbordi.
+
+**Fatti del kit da non ri-derivare.** `#content-abstract-hero h2.h1` — il titolo dello hero è un
+`h2` che porta la classe `h1` — è **28/36 ls 0,24** a xs (`core.css:7247`) e a sm (`:7315`),
+**36/44** da md (`:6965`, che è il valore *base*, senza media query) e **48/56 ls 0,32** a lg
+(`:14455`); ⚠ non è l'`h1` di Concept A/B, che è 28/42. `.price-detail .price-value` è 40/34
+ls −0,6 peso 700 e **36**/34 a xs; currency, supcurrency, subcurrency, supvalue e subvalue sono
+tutti 24/26 peso 600 e **20**/26 a xs. `.form-group .note` è corsivo 12/18 ls 0,6 (`:4839`) —
+e **il corsivo lo dà il contenitore**: lo stesso `span.note` fuori da un `.form-group` rende
+12/18 non corsivo.
+
+> **La domanda che teneva aperta la voce aveva per risposta «quella regola non rende mai».**
+> `.previous-offer s` dichiara `text-decoration: none` e disegna al suo posto una riga ruotata
+> di −30° con un `::after`: da lì «il barrato di `pricing/discount` viene da un'altra regola che
+> non ho trovato». La regola non esiste — nel markup il tag è **sempre `<del>`** (sei
+> occorrenze, zero `<s>`), quindi il barrato che il kit rende è il `line-through` di *default*
+> del `del` e le tre regole su `s` sono **CSS morto** (`CENSIMENTO.md` §32). *Una regola CSS
+> elaborata è la spiegazione più attraente di un fenomeno che nessuno ha ancora misurato: il
+> controllo è contare i nodi che il selettore trova nel DOM, e qui erano zero.*
+
+> **Un'ancora si conferma misurando; un'ASSENZA di ancora si dimostra con un censimento che ha
+> un positivo di controllo.** Per decidere se `link/small` (12/18 semibold) avesse un'ancora ho
+> censito **tutti** i corpi di link resi dal kit — 12 pagine × 2 larghezze, ~1600 `<a>`,
+> raggruppati per (corpo/interlinea/peso, `sonda_link_corpi.mjs`): il 12/18 semibold non compare
+> mai, e il 16/24 peso 600 compare **487 volte su 12 pagine**. Senza quel secondo numero
+> l'assenza è indistinguibile da un selettore rotto. Lo stesso censimento ha *confermato*
+> l'ancora di `link/large` — 20/30 peso 600 esiste, 21 occorrenze — e ha mostrato che è **già
+> modellata** da `heading/small`: non due ancore che convergono, la stessa.
+
+> **Il difetto di resa è saltato fuori confrontando la firma metrica, non il valore.**
+> `consultant-name/bold` portava peso 700 dove il kit dà 600, e cercandone il gemello metrico si
+> vede che il suo consumatore è `span.h3.title-extrasmall`, cioè **l'ancora di
+> `heading/extrasmall`**. Ripuntati i dieci consumatori (sei main su Section, quattro istanze di
+> pagina che hanno seguito): Semi Bold su tutte e quattro le bande, gate identico alla cifra —
+> il peso su una riga sola non muove un'altezza, ed è la ragione per cui il difetto era
+> sopravvissuto a ogni cancello numerico.
+
+> ⚠ **Cinque stili restano con zero consumatori di prodotto e non sono stati cancellati.** La
+> direttiva del 28/08 dice «deprecata = cancellata», e il censimento sui carrier è stato fatto;
+> ma cancellare uno stile **pubblicato** è una decisione di vocabolario, come la rinomina delle
+> primitive `typography/size/N` del 03/09 — e ne toglie una riga alla tavola Typography. La
+> descrizione di ognuno porta il censimento e la parola `⛔`/`⚠`, così il prossimo non ri-misura.
+> Elenco e prove in `RESIDUI.md` §15-bis.
