@@ -15453,3 +15453,59 @@ un COMPONENT `Ripple` **sciolto al primo livello** di Action, a `(28, 4900)`, ci
 ogni sezione (il gate lo vieta al punto 3) — spostato dentro `Buttons`, che e' la sezione
 della sua famiglia; e su `Card` **tre sovrapposizioni da 6px** fra sezioni adiacenti, con la
 fila a gutter `76 · −6 · 74`. Ricollocate: tredici page a gutter uniforme e `y = 0`.
+
+## Il nero puro LEGATO: la quarta volta che la classe torna, e il predicato che la vede (04/09)
+
+Trovata aprendo un commento su tutt'altro. Tre TEXT dentro il frame `esempi` di Uploads
+rendevano `#000000` **con un legame ben formato** — a `color/neutral/0`, il primitivo nero
+puro — mentre i loro fratelli nello stesso frame legano `color/text/default` (#1A1C1E).
+Censita su tutto il file: **25 TEXT su 4 page**, fra cui il **nome utente dell'header**
+(«Pierferdinando», 10 nodi), che sta su tutte le pagine loggate.
+
+> **E' la quarta volta che questa classe si chiude e ricompare, e ogni volta il predicato
+> precedente era cieco alla forma nuova.** Le passate del 20/08 e del 26/08 filtravano «un
+> solo paint, SOLID, visibile, **non legato**» e chiudevano ~930 TEXT; quella del 27/08
+> cercava «legato ma con il **grezzo diverso dal risolto**» e ne chiudeva 381. Questi 25 sono
+> il caso che sfugge a tutti e tre: **legato, grezzo uguale al risolto, e il token sbagliato**
+> — perche' a sbagliare non e' il valore ma il **ruolo**. Il predicato che li vede e' «un TEXT
+> legato a un PRIMITIVO invece che a un semantico», e vale a prescindere dal colore.
+
+> **A nominarlo, come sempre, e' l'incoerenza fra fratelli**: nello stesso frame, otto TEXT
+> su undici legano `text/default` o `text/accent` e tre il primitivo. E il kit chiude il caso
+> senza margine — il nome utente rende **`rgb(26,28,30)`** su `.fedbar-object-login` e
+> `.navbar-object-login` (misurato su `myposte-index` e `appuntamenti-home` a 1334), e `#000`
+> compare **una volta sola** in tutto `core.css`, come fondo di un segnaposto.
+
+Gate: quattro impronte identiche — *un colore non impagina*, ed e' esattamente la ragione per
+cui la classe sopravvive a ogni cancello numerico e ricompare.
+
+### Due convenzioni che esistevano gia' con un consumatore solo
+
+Lo stesso giro ha chiuso due commenti la cui risposta era **gia' nel file**, e in tutt'e due
+i casi il valore del censimento e' stato trovare il precedente invece di progettare:
+
+- **`EXAMPLE / DOC` e' un tier di cartiglio che esiste**, e su 209 blocchi ha **un solo
+  consumatore**: `Action :: block — EXAMPLE / DOC · button on dark` — cioe' esattamente il
+  blocco che l'utente aveva citato come modello («mi sembrano piu' esempi di utilizzo, come i
+  button su fondo scuro in action»). Il frame `esempi` di Uploads era l'unico materiale senza
+  cartiglio su una page di componenti; ora e' un blocco `EXAMPLE / DOC` clonato dal modello.
+  *Quando un utente dice «come quello la'», la prima misura e' contare quanti «quelli la'»
+  esistono: se e' uno, la convenzione c'e' e non e' stata estesa.*
+- **`.divider` era l'unica sezione col punto su 58.** E il punto in questo file non e'
+  decorazione: **il primo carattere `.` e' la classificazione del tier**, e su una sezione —
+  che non e' pubblicabile comunque — dichiara una cosa falsa. Era il residuo di quando il
+  componente dentro si chiamava `.atom/divider/separator`. Rinominata `Dividers`, col plurale
+  inglese delle sorelle su Containment.
+
+### E un «manca una variante» che il kit non ha
+
+«Mi pare che manchino le arancioni con la x» sul file upload: nel kit ci sono **tre** blocchi
+`dragging-upload` (`pills-light-genericform.html` 577-660) — default, default e «54%» con
+Annulla — e le classi sono `dragging-upload-percentage` (#f6f6f6, hover #eef0ff) e
+`dragging-upload-bordered` (tratteggio 2px #0047bb, `core.css:6640-6670`): **nessuno stato
+arancione, nessuna x**. Stessa cosa per l'elenco: `.list-file` ha varianti per **tipo**
+(`-pdf`, `-doc`, `-excel`) e `list-black`, non per stato (`:11062-11145`) — mentre in Figma
+`list-file-item` ha gia' `action = download | downloaded | delete`, cioe' e' **piu' ricco del
+kit**. L'arancione del kit e' `#DF7400` (bordo dei campi in warning) e `#E47701` (anello di
+focus), e nessuno dei due tocca mai un file. Riportato come decisione da prendere, non come
+lacuna da colmare.
