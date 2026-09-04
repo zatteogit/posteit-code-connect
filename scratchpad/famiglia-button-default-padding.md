@@ -148,3 +148,105 @@ Per pagina e banda (kit `solo/dopo/responsive` contro Figma `none/default`):
 `serv-online-spedizioni` — **tutte chiuse**. La verifica è che le 200 altezze non si
 muovano (un padding orizzontale non impagina) **e** che le larghezze rese combacino col kit
 bottone per bottone.
+
+---
+
+## 6. Eseguita (04/09) — 96 nodi, zero pixel
+
+**Stato: CHIUSA** per la parte eseguibile. Cancello delle 200 altezze **identico riga per
+riga** al baseline dopo ognuno dei tre interventi — quattro parti a
+167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197, impronte FNV
+3722701944 · 3799039282 · 3548158092 · 3036692565.
+
+| intervento | nodi | verso |
+|---|---:|---|
+| `Margin` per posizione sui consumatori | **85** | home −36 · brand −26 · cerca-risultati −12 (default→none); conti +7 · carte +4 (none→default) |
+| override di padding 4/4 tolti dalla radice | **11** | conti 7 · carte 4 |
+| `Margin=responsive` legato per modo | **13** | a03 · b01 · b03 · gamma, xs·sm·md·lg |
+
+**Larghezze rese contro il kit, dopo**: home «Consulta l'offerta» 148 contro 147,2 ·
+«Lorem ipsum eius» 149 contro 148,81 · «Leggi la notizia» 132 contro 131,61; brand e
+cerca-risultati 122/114 contro 121,97/113,97; conti «Scarica Excel» 121 contro 120,14,
+«Scarica Pdf» 115 contro 115,03, «Condividi» 95 contro 94,13, «Copia» 78 contro 77,38;
+a03/b03 xs·sm **205** contro 204,3 e md·lg 259 contro 258,9; b01/gamma **130** contro 130,0.
+Tutte entro **0,9**, che è l'arrotondamento della scatola del TEXT.
+
+### Il carrier era la posizione, e in Figma si legge senza trasportare il kit
+
+Il join geometrico non è servito. Nel kit il discriminante fra `padding: 2px 0` e
+`2px 4px` è il **fratello adiacente** (`.btn + .btn-xs.btn-default`), e in Figma la stessa
+domanda si fa sull'albero: *dentro il contenitore, un fratello precedente contiene un
+bottone?* La regola è locale, quindi la correzione si calcola dove si applica — e i
+conteggi del kit (`home` 17/0, `brand` 11/2, `cerca-risultati` 3/2, `conti` 3/2,
+`carte` 2/1, `gamma` 0/5, `serv-online-spedizioni` 0/4) restano la **guardia**, non
+l'input: la passata si rifiuta se la ripartizione che calcola non è quella misurata.
+
+⚠ **Ma il fratello va cercato dopo aver risalito i wrapper monofiglio.** In Figma
+«Scarica Excel» e «Scarica Pdf» stanno in due FRAME grezzi separati, mentre nel kit sono
+fratelli adiacenti: fermandosi al genitore diretto, il secondo risulta «da solo» e la
+regola sbaglia su 8 nodi. Si risale finché il nodo è **figlio unico di un FRAME grezzo**
+— mai attraverso uno SLOT o un'INSTANCE, che è dove il contenuto cambia proprietario.
+
+### Il compensatore era un letterale sull'istanza, e il nome del nodo lo dichiarava
+
+Portati i due «Scarica Pdf» a `Margin=default`, la larghezza è uscita **123 contro i 115,03
+del kit**: +8 esatti. Il padding della variante si sommava a un **override di 4/4 sulla
+radice dell'istanza**, e il nome del nodo lo diceva per esteso — *«button/text/default
+(padding 4/4: è il secondo .btn della riga — .btn + .btn-xs.btn-default:not(.btn-cta),
+core.css:9974)»*. Qualcuno aveva già trovato questo stesso difetto e l'aveva chiuso col
+valore scritto a mano invece che con la property che esisteva per portarlo.
+
+> **Due errori che si annullano, in forma di carrier: il valore era giusto e il
+> portatore no.** Con `Margin=none` (padX 0) più l'override (4/4) la larghezza totale
+> combaciava col kit, quindi nessuna misura poteva vederlo — e la mia correzione l'ha
+> reso visibile *sembrando* una regressione. Gli override sono **11**, tutti su conti e
+> carte, tutti `4/4` contro `main=0/0`: si tolgono scrivendo **il valore della main**,
+> perché azzerare non toglie un override, ne crea uno.
+
+> **Il nome del nodo portava anche il nome VECCHIO del set** (`button/text/default`, che
+> nel file non esiste più): la firma di un intervento fatto quando la famiglia si chiamava
+> così. Rinominati a `button-default`.
+
+### Il terzo caso: 4 varianti e una variabile per modo
+
+`Margin` ha ora **tre** valori. `responsive` esiste per `Size=xs` × i quattro `State` ×
+`Icon Position=default` × `Full Width At Xs=false` — **4 varianti**, che è esattamente la
+forma delle sorelle `Margin=default`: il set era **già parziale** (32 varianti su 64
+combinazioni possibili), quindi realizzare solo ciò che il codice usa è la sua convenzione,
+non un'eccezione.
+
+Il carrier del valore è **`component/button/group/responsive-margin`** (STRING per modo:
+xs·sm → `responsive`, md·lg → `default`), gemello di `responsive-size` che porta già `Size`
+sulle stesse istanze. Con le due legate insieme una sola istanza esprime la rampa del kit
+— padX 8 con h 36 sotto 992, padX 24 con h 52 sopra — e il letterale per banda sparisce.
+
+⚠ `clone()` perde i `componentPropertyReferences` dei discendenti: rimessi **per percorso**
+con la guardia `rimessi === attesi` (3 su 3 per variante). E la griglia del set si estende
+in due passi — prima `resize`, poi `gridColumnCount`, poi `gridColumnSizes`, che è
+vincolato al conteggio.
+
+### Il template dichiarava un'ancora falsa
+
+`button-text-default.figma.ts` (che punta a `button-default`: il nome del file è quello
+vecchio) mappava `Margin=none` → **`m-0`**. È un'utility di **margine**, ortogonale, che
+nel kit sta su alcune istanze e non su tutte quelle a padding 0: emetterla per ogni bottone
+primo della riga stampa una classe che il kit non ha. La mappatura giusta non emette niente
+per `default` e `none` — **il padding lo dà la cascata, non il markup** — ed emette
+`btn-responsive` per il terzo valore, che è l'unico dei tre a essere davvero una classe.
+
+### Che cosa resta, ed è la mappa delle famiglie
+
+I conteggi kit e Figma non coincidono, e la differenza è dove il kit ha un
+`.btn-xs.btn-default` che Figma modella con un'altra famiglia (o non modella):
+
+| pagina | kit | Figma |
+|---|---:|---:|
+| `home` | 17 | 10 (8 a xs·sm) |
+| `brand` | 13 | 8-9 |
+| `posteid` | 2 | **0** |
+| `menu` | 1 (responsive) | **0** |
+| `b01` md·lg | 1 (responsive) | **0** |
+| `gamma` sm | 6 | 5 |
+
+Non è un difetto di padding: è il punto 2 del piano di questo diario — *la mappa delle
+famiglie* — e va misurato per nodo, non per conteggio.

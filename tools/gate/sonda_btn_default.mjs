@@ -54,6 +54,7 @@ const RACCOGLI = () => {
       cls: cls.join(' '),
       testo: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
       w: r2(b.width), h: r2(b.height),
+      x: r2(b.left + window.scrollX), y: r2(b.top + window.scrollY),
       padX: r2(parseFloat(s.paddingLeft)), padY: r2(parseFloat(s.paddingTop)),
       raggio: r2(parseFloat(s.borderTopLeftRadius)),
       fs: r2(parseFloat(s.fontSize)), lh: r2(parseFloat(s.lineHeight)),

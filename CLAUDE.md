@@ -14283,3 +14283,68 @@ dal proxy anche su un ramo completamente mergiato (verificato di nuovo il 04/09,
 `__agentproxy/status` che non riporta failure), e nessun tool MCP GitHub espone il delete di un
 ref — c'è `create_branch`, non il suo inverso. Si ripulisce dall'interfaccia; la lista
 verificata sta in `RESIDUI.md` §27.
+
+## Il compensatore era un letterale sull'istanza, e il nome del nodo lo dichiarava (04/09)
+
+Chiusa la voce 1 di `RESIDUI.md` — la ripartizione invertita dei padding di
+`button-default`. **96 nodi corretti, cancello identico riga per riga** (quattro parti a
+167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197). Dettaglio in
+[`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §6.
+
+> **Quando il discriminante del kit è la POSIZIONE, il join non serve: la regola è locale e
+> si calcola dove si applica.** `.btn + .btn-xs.btn-default` (`core.css:9974`) chiede se il
+> fratello adiacente è un `.btn`, e in Figma la stessa domanda si fa sull'albero — *dentro il
+> contenitore, un fratello precedente contiene un bottone?* I conteggi del kit (`home` 17/0,
+> `brand` 11/2, `cerca-risultati` 3/2, `conti` 3/2, `carte` 2/1) restano allora la **guardia**
+> e non l'input: la passata si rifiuta se la ripartizione che calcola non è quella misurata.
+> ⚠ Il fratello va cercato **dopo aver risalito i wrapper monofiglio** — mai attraverso uno
+> SLOT o un'INSTANCE, dove il contenuto cambia proprietario: in Figma «Scarica Excel» e
+> «Scarica Pdf» stanno in due FRAME grezzi separati mentre nel kit sono adiacenti, e
+> fermandosi al genitore diretto la regola sbaglia su otto nodi.
+
+> **Due errori che si annullano, in forma di CARRIER: il valore era giusto e il portatore
+> no.** Portati i «Scarica Pdf» a `Margin=default`, la larghezza è uscita **123 contro i
+> 115,03 del kit** — il padding della variante si sommava a un **override 4/4 sulla radice
+> dell'istanza**, e il nome del nodo lo dichiarava per esteso, riga di CSS compresa. Qualcuno
+> aveva già trovato questo difetto e l'aveva chiuso col letterale invece che con la property
+> che esisteva per portarlo: con `Margin=none` + override la larghezza totale combaciava,
+> quindi **nessuna misura poteva vederlo**, e la correzione lo ha reso visibile *sembrando*
+> una regressione. Gli override erano 11, tutti `4/4` contro `main=0/0`, e si tolgono
+> scrivendo **il valore della main** — azzerare non toglie un override, ne crea uno.
+
+> **Il nome del nodo portava anche il nome VECCHIO del set** (`button/text/default`, che nel
+> file non esiste più): la firma di un intervento fatto quando la famiglia si chiamava così.
+> *Un nome scritto a mano è la data dell'ultima volta che qualcuno ha guardato quel nodo.*
+
+**Il terzo caso costruito**: `Margin` ha ora tre valori, e `responsive` esiste per
+`Size=xs` × i quattro `State` × `Icon Position=default` × `FW=false` — **4 varianti**, che è
+la forma delle sorelle `Margin=default`. Il set era **già parziale** (32 su 64 combinazioni),
+quindi realizzare solo ciò che il codice usa è la sua convenzione, non un'eccezione. Il
+valore lo porta **`component/button/group/responsive-margin`** (STRING per modo, xs·sm →
+`responsive`, md·lg → `default`), gemello di `responsive-size` che porta già `Size` sulle
+stesse istanze: legate insieme, una sola istanza esprime la rampa del kit — padX 8 con h 36
+sotto 992, padX 24 con h 52 sopra — e il letterale per banda sparisce.
+
+> **E il template dichiarava un'ancora falsa.** `Margin=none` era mappato su **`m-0`**, che è
+> un'utility di **margine**, ortogonale, presente su alcune istanze e non su tutte quelle a
+> padding 0. La mappatura giusta non emette niente per `default` e `none` — *il padding lo dà
+> la cascata, non il markup* — ed emette `btn-responsive` per il terzo valore, che è l'unico
+> dei tre a essere davvero una classe.
+
+⚠ **`--pagine=` della sonda accetta gli slug di `pagine.tsv`, non quelli di Figma** (`carte`
+non `bpol/carte`, `myposte-index` non `index`); e in un container fresco `npm install` va
+fatto prima, perché senza `playwright-core` tutta la catena di misura del kit muore prima di
+misurare — *uno strumento che non si rialza da un clone pulito non è rieseguibile.*
+
+### Il gate delle altezze in un numero: l'impronta
+
+`dump_altezze.js` calcola ora un'**impronta FNV-1a a 32 bit** delle righe ordinate, e
+`tools/gate/impronta_altezze.py` la ricalcola sul baseline in repo. Le somme di parte non
+bastano — due errori di segno opposto dentro la stessa parte la lasciano identica alla cifra,
+com'è successo il 03/09 con `landing` +24, `premium` +24 e `bacheca-messaggio` −48 tutti in
+`p1`. L'impronta rende il confronto **riga per riga** un intero solo, quindi eseguibile senza
+ricucire il TSV a mano.
+
+> ⚠ **Va calcolata con `Math.imul`**: `h * 0x01000193` sfonda i 2^53 del double e il valore
+> non è confrontabile con la stessa funzione in Python. E le **quattro parti stanno in una
+> sola chiamata** — il taglio interlacciato serviva al tempo, non alla memoria.

@@ -12,11 +12,29 @@ const sizeClass = instance.getEnum('Size', {
   xs: 'btn-xs',
 })
 
-// Margin=none corrisponde all'utility `m-0` usata nel kit
-// (es. "btn btn-xs btn-default btn-link m-0").
+// [Margin] L'asse porta il PADDING ORIZZONTALE, non un'utility di margine, e due
+// dei suoi tre valori non emettono nessuna classe — perche' nel kit a sceglierli
+// e' la POSIZIONE, non il markup:
+//
+//   .btn-xs.btn-default:not(.btn-cta)          padding: 2px 0     core.css:9967
+//   .btn + .btn-xs.btn-default:not(.btn-cta)   padding: 2px 4px   core.css:9974
+//   .btn-responsive.btn-default                padding: 2px 8px   core.css:13494 · :13705
+//                                                                 (bande CHIUSE xs e sm)
+//
+// La seconda e' una regola sul FRATELLO ADIACENTE: al secondo `.btn` della riga
+// la cascata da' 4px da sola, quindi `Margin=default` non ha una classe da
+// emettere. Misurato dal DOM su 50 pagine x 4 larghezze (502 `.btn-default` resi,
+// tools/gate/sonda_btn_default.mjs): 164 «da solo» a padX 0, 64 «dopo un .btn» a
+// padX 4, 10 `.btn-responsive` a padX 8.
+//
+// ⚠ La mappatura precedente diceva `none: 'm-0'`. E' un'ancora falsa: `m-0` e'
+// un'utility di MARGINE, ortogonale, che nel kit compare su alcune istanze
+// (`btn btn-xs btn-default btn-link m-0`) e non su tutte quelle a padding 0.
+// Emetterla per ogni bottone primo della riga stampa una classe che il kit non ha.
 const marginClass = instance.getEnum('Margin', {
   default: '',
-  none: 'm-0',
+  none: '',
+  responsive: 'btn-responsive',
 })
 
 const stateClass = instance.getEnum('State', {

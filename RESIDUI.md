@@ -22,21 +22,24 @@ di eseguirla* — sei volte su venticinque il numero era vecchio, e due volte ca
 
 ## 🔴 Resa — la misura c'è, si esegue
 
-### 1. `button-default`: il kit ha TRE padding orizzontali, Figma ne applica uno
+### 1. ~~`button-default`: il kit ha TRE padding orizzontali~~ — CHIUSA il 04/09
 
-`.btn-xs.btn-default` da solo = **0**; dopo un `.btn` = **4** (`core.css:9974`, regola sul
-**fratello adiacente**); `.btn-responsive` a xs·sm = **8** (`:13494`, `:13705`, bande chiuse).
-Resi sul kit: **164 · 64 · 10 · 22**, misurati su 50 pagine × 4 larghezze con
-`tools/gate/sonda_btn_default.mjs`.
+**96 nodi corretti, zero pixel di altezza**, cancello identico riga per riga (impronte FNV
+3722701944 · 3799039282 · 3548158092 · 3036692565). 85 istanze portate al valore di `Margin`
+che la **posizione** impone (il fratello adiacente del kit, cercato in Figma dopo aver
+risalito i wrapper monofiglio), 11 override di padding `4/4` tolti dalla radice — erano il
+compensatore che rendeva il difetto invisibile — e il terzo caso costruito:
+`Margin=responsive` (4 varianti) legato a **`component/button/group/responsive-margin`**,
+gemello per modo di `responsive-size`. Corretta anche l'ancora falsa del template
+(`Margin=none` → `m-0`, che è un'utility di margine ortogonale). Larghezze contro il kit
+entro 0,9 su tutti e 96.
 
-L'asse **esiste già** — `Margin = default | none` dà 4 e 0 — e a mancare è **chi lo usa**:
-delle **165** istanze rese a `Size=xs`, **133 sono `Margin=default`** dove il kit ne vuole 64.
-Su `home` il kit dà 17 «da solo» e Figma zero: ogni bottone è 8 troppo largo.
+⚠ **Resta la mappa delle famiglie**, che è un'altra voce: dove il kit ha un
+`.btn-xs.btn-default` e Figma lo modella con un'altra famiglia o non lo modella —
+`home` 17 contro 10, `brand` 13 contro 8, `posteid` 2 contro **0**, `menu` e `b01` md·lg
+1 contro **0**, `gamma` sm 6 contro 5. Va misurata per nodo, non per conteggio.
 
-**Difetto di sola larghezza**, quindi invisibile alle 200 altezze — e infatti sopravvive su
-tredici schermate chiuse a Σ 0. Manca il terzo caso (padX 8, responsive: 10 nodi su 5 pagine).
-
-📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md)
+📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §6
 
 ### 2. `outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata
 
@@ -136,6 +139,27 @@ Il nodo `border` spento con un `maxWidth: 1` residuo del morsetto; il suo `visib
 `component/card/detailed/advantage-has-border-left` — un token di un'**altra famiglia**; e la
 property orfana `has border`, che ha default `true` e accenderebbe un bordo su ogni istanza (il
 kit ne ha 21 su 36 senza).
+
+### 12-bis. La mappa delle famiglie dei bottoni: dove il kit ne ha uno e Figma no
+
+Aperta dal giro del 04/09 su `button-default`. I `.btn-xs.btn-default` del kit e le istanze
+Figma **non si contano uguali**, e la differenza non è un difetto di padding: è che una
+parte di quei bottoni in Figma è modellata da un'altra famiglia (`building-block-link`,
+`button-text-*`) o non è modellata affatto.
+
+| pagina | kit | Figma |
+|---|---:|---:|
+| `home` | 17 | 10 (8 a xs·sm) |
+| `brand` | 13 | 8-9 |
+| `posteid` | 2 | **0** |
+| `menu` | 1 (`.btn-responsive`) | **0** |
+| `b01` md·lg | 1 (`.btn-responsive`) | **0** |
+| `gamma` sm | 6 | 5 |
+
+Si misura **per nodo** (join geometrico kit ⇄ Figma sulle x/y, che sui frame di pagina
+coincidono alla cifra), non per conteggio: un conteggio dice che manca qualcosa, non quale
+famiglia lo stia rendendo. La base kit con le coordinate c'è già:
+`scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4 larghezze).
 
 ### 13. Firme condivise ancora da componentizzare
 
