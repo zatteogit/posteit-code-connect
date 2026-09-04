@@ -361,33 +361,35 @@ identica alla cifra (v. `CLAUDE.md`).
 strada; la base kit con le coordinate è `scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4
 larghezze), e il lato Figma si estrae con lo stesso script del giro del 04/09.
 
-### 12-ter. I bottoni grezzi col SELETTORE nel nome — ~44; «Contatta» CHIUSA il 04/09
+### 12-ter. ~~I bottoni grezzi col SELETTORE nel nome — ~44~~ — CHIUSA il 04/09: **erano 8**
 
-**Chiuso «Contatta»** (`myposte-index`, 4 bande): il difetto era nelle **due varianti del main**
-`box-message-head-my-poste`, non nelle istanze. Ora `md-xs` rende **34x30 con l’icona a 5 da
-entrambi i lati** — il kit alla cifra — e `lg-sm` **94x36** contro i 93,52 del kit, dove lo 0,48
-e’ l’arrotondamento della scatola del TEXT (l’etichetta e’ 59,52 nel kit e 60 in Figma): il
-pavimento gia’ dichiarato per la paginazione e il breadcrumb. Gate identico su tutte e quattro
-le parti.
+**Il numero era il predicato, per la terza volta in un giorno.** «Nome = tag seguito da
+selettore, e il nome contiene `.btn`» prende anche i **contenitori** (`p.btn-container.my-2`,
+`p.text-md-right`, `p.btn-container-center`) e gli **involucri** — un FRAME il cui unico figlio
+e’ gia’ un’istanza di bottone. A xs dava **12**; i grezzi veri erano **2**.
 
-**Costruita la BOOLEAN `Has Label` su `button-default`** (36 varianti cablate, default `true`,
-zero consumatori mossi). Serviva perche’ il kit nasconde l’etichetta di un `.btn-default` con
-un’utility responsive, e senza la property il caso si modellava con `button-icon` — la cui
-ancora e’ **`.btn-cta`**, un’ancora falsa — oppure con un override `visible` muto sul TEXT.
-Censimento kit-side: **31 casi**, `sr-only` **24** (l’etichetta non si rende mai: e’ un bottone
-icon-only a tutte le bande) e `hidden-*` **7** (`hidden-xs` 6, `hidden-md hidden-xs` 1), che
-sono quelli che chiedono il carrier.
+**Il predicato che regge e’ l’ANATOMIA**, lo stesso del 04/09 sulle page di libreria: un FRAME
+con un figlio diretto chiamato `focus-ring`. Su tutti e 200 i frame: **8 grezzi**, e sono tutti
+lo stesso bottone — «Nascondi saldi» di `conti` e `carte` × 4 bande. Gli **involucri sono 209
+alla sola banda xs e sono legittimi**: `left`/`right` dell’header, `heading` con la ragione nel
+nome, `content-filter-button`, `col-*`, `btn-container` — contenitori del kit che *contengono*
+un bottone.
 
-⚠ **Il margine dell’icona (`ms-1` / `me-1`, 4px) non si esprime con un valore solo**: con
-l’etichetta accesa e’ il **gap** fra i due, spenta diventa **padding** del wrap. Va scritto
-sull’istanza, per banda, con la ragione nel nome del nodo — ed e’ il motivo per cui la BOOLEAN
-da sola non basta.
+**Ricomposti**: il grezzo era uno solo, dentro il main `box-summary-account`, con l’anatomia
+completa (root `HUG` + stroke incluso, due `wrap`, icona, TEXT `label` spento, `motion · ripple`,
+`focus-ring`). Sostituito con un’istanza di `button-default` (`Size=xs, Margin=none,
+Icon Position=default, Is Link=false` — nel kit e’ un «button»), e le 8 istanze riportate ai
+valori per banda: **34x30 con l’icona a 5 da entrambi i lati** a xs, **133,05x36 con l’icona a 5
+e 104,05 a destra** da sm — il kit alla cifra su 8 su 8. Il main rende **26x30**, identico al
+grezzo che sostituisce, e il gate e’ identico su tutte e quattro le parti.
 
-**Restano** (misurati, non eseguiti): il `.btn-link` «Alfredo Cutolo» di `posteid`
-(140,28x24), assente; `menu` senza `.btn-responsive` «Scopri di piu’» (129,97x36) e `.btn-link`
-«Torna a tutti i prodotti e servizi» (206,27x24); i **~44 bottoni grezzi** col selettore nel
-nome, fra cui «Nascondi saldi», gia’ corretto nella **geometria** (voce 1) e non nella
-**famiglia** — ricomporlo ora e’ possibile, perche’ `Has Label` esiste.
+⚠ **`Has Label` ha reso possibile la ricomposizione**: senza, il caso a xs non era esprimibile
+se non con un override `visible` muto. E il `ms-1` dell’icona resta scritto sull’istanza per
+banda — gap 3,05 con l’etichetta, padding 4 senza — perche’ cambia carrier con la presenza.
+
+**Restano** (misurati, non eseguiti): il `.btn-link` «Alfredo Cutolo» di `posteid` (140,28x24),
+assente; `menu` senza `.btn-responsive` «Scopri di piu’» (129,97x36) e `.btn-link` «Torna a
+tutti i prodotti e servizi» (206,27x24).
 
 📄 [`scratchpad/famiglia-button-default-mappa.md`](scratchpad/famiglia-button-default-mappa.md)
 

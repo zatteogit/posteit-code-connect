@@ -15178,3 +15178,36 @@ tutte e quattro le bande, quindi chi cerca un padding non lo trova e il numero r
 > dà 0 perché il contenitore è `box-message-head-my-poste`. In tutti e due i casi la risposta
 > vuota si legge come «quel nodo non c'è». Il predicato che regge non indovina il contesto:
 > **elenca tutte le istanze di una famiglia e stampa il percorso**, poi si filtra guardando.
+
+## Quattro volte in un giorno il predicato era il difetto (04/09)
+
+Chiusa la voce sui bottoni grezzi: **erano 8, non ~44**, e sono tutti lo stesso bottone
+(«Nascondi saldi» di `conti` e `carte` × 4 bande). Ricomposti in istanze di `button-default`:
+**34×30 con l'icona a 5 da entrambi i lati** a xs e **133,05×36** da sm — il kit alla cifra su
+8 su 8 — con il main che rende **26×30**, identico al grezzo che sostituisce, e le quattro parti
+del gate ferme.
+
+> **Il predicato «nome = tag seguito da selettore» conta tre popolazioni diverse.** I
+> **contenitori** (`p.btn-container.my-2`) nominano `.btn` perché modellano il `.btn-container`;
+> gli **involucri** hanno già un'istanza dentro; i **grezzi** hanno l'anatomia. A xs il predicato
+> dava 12 e i grezzi erano 2. Quello che regge è l'**anatomia** — un FRAME con figlio diretto
+> `focus-ring` — e va misurato insieme al suo complemento: **209 involucri alla sola banda xs, e
+> sono tutti legittimi** (`left`/`right` dell'header, `col-*`, `btn-container`, `heading`). *Un
+> censimento che non conta anche la popolazione sana non sa dire se il suo numero è grande.*
+
+**Il conto della giornata, che è il risultato più utile**: su venti voci ri-censite prima di
+eseguirle, **dodici non descrivevano il difetto che dicevano**, e in **quattro** casi la causa
+era la stessa — un predicato più largo o più stretto di quello che serviva:
+
+| voce | il predicato contava | il numero vero |
+|---|---|---:|
+| 8, le `col-*` hardcoded | anche i `FILL`, che sono la forma giusta | 137 su 523 |
+| etichette nascoste nel kit | anche gli artefatti `__*.html` delle sonde | 31 su 132 |
+| 12-ter, i bottoni grezzi | anche contenitori e involucri | 8 su ~44 |
+| 14, lo SLOT al primo livello | una forma già sciolta il giorno prima | 0 su 22 |
+
+> **La firma è sempre la stessa: il numero è plausibile e la lista che ne esce è di lavori che
+> non esistono.** Il costo non è la precisione — è che una voce sbagliata manda a costruire dove
+> si deve ricomporre, o a ricomporre dove non c'è niente. E il rimedio non è scrivere meglio le
+> voci: è **ri-censire prima di eseguire**, che costa dieci minuti e in questa giornata ha
+> risparmiato quattro giri.
