@@ -15211,3 +15211,100 @@ era la stessa — un predicato più largo o più stretto di quello che serviva:
 > si deve ricomporre, o a ricomporre dove non c'è niente. E il rimedio non è scrivere meglio le
 > voci: è **ri-censire prima di eseguire**, che costa dieci minuti e in questa giornata ha
 > risparmiato quattro giri.
+
+## Il nome del layer è il nome dell'elemento (direttiva utente, 04/09)
+
+> **«Vedo che ci sono delle note applicate al nome del layer… cerchiamo di evitare. Anzi,
+> terrei fin dove possibile il nome ORIGINALE del layer, e aggiungerei solo quando ci sono
+> degli override LEGITTIMI (quelli non legittimi, o quelli costanti, sono da verificare).»**
+> E, poco dopo: **«ok la fedeltà al kit, ma non dobbiamo ripetere tutte le classi CSS.»**
+
+La regola che ne esce, e che è verificabile: **il nome porta l'elemento — il suo ruolo, o
+l'unica classe del kit che lo identifica. Tutto il resto (l'aritmetica, la riga di `core.css`,
+la ragione, la cascata delle classi) sta nella DESCRIZIONE del set.** Un nome è un
+identificatore, non una specifica: la specifica ha già un posto, ed è lo stesso in cui ogni
+censimento di questo file va a leggere le ragioni.
+
+Eseguito: **1972 nomi**, 852 sulle page di libreria e 1120 sulle Pagine di esempio, con le
+**quattro impronte del cancello identiche al baseline** (3722701944 · 3799039282 · 3548158092 ·
+3036692565) — una rinomina non muove un pixel, ed è la sola verifica che serve. Restano 133
+nodi annotati e sono tutti legittimi: `SEGNAPOSTO — <asset>` e `SPECIFICA FOCUS — <misura>`
+(annotazioni di documentazione), i quattro `ico-… → X (equivalente di libreria)` che una
+direttiva del 16/08 vuole scritti nel nome, `offcanvas-panel [data-menu-lv=N]` e i due
+`::before`/`::after`.
+
+> **Prima di togliere una ragione da un nome, guarda se quella ragione è una PROIBIZIONE.** Il
+> censimento che decide non è «quali nomi sono lunghi» ma «quali contengono `non rimuovere`,
+> `di proposito`, `deprecato`, `override dichiarato`»: erano **57 nodi in 12 set**, e per
+> cinque la descrizione lo diceva già. Gli altri sette l'hanno ricevuta prima della rinomina —
+> il titolo-link di `card-default-icon` e `card-reactive`, il pallino `::before` che non occupa
+> spazio, l'asset trendy che non va mai scalato, il padding 6/6 del bottone «chiudi». *Una
+> ragione che vive solo in un nome è a un censimento di distanza dall'essere cancellata* — ed è
+> esattamente la classe del grigio «Crescere sostenibili».
+
+> **La riduzione di un dump di classi si automatizza scartando le UTILITY e tenendo la più
+> lunga di quelle che restano.** `main-pills.main-pills-collection-link.obj-wrap` →
+> `main-pills-collection-link`; `row.mt-4.mt-sm-6.mb-1.mb-sm-3` → `row` (tutte utility, resta
+> il tag); `a.btn.btn-xs.btn-default.btn-link.stretched-link` → `stretched-link`. La regola
+> «tieni la più lunga» non è estetica: in questo kit il modificatore è per costruzione più
+> lungo della classe base, quindi la lunghezza *è* la specificità. Su 289 nomi distinti la
+> mano è servita per dieci.
+
+### ⚠ E il predicato ha cancellato la chiave del ciclo, in silenzio
+
+Un frame di pagina si chiama `slug · Titolo — banda`: contiene un `·`, contiene un `—`, ed è
+lungo più di 30 caratteri. Cioè **soddisfa il predicato «nome con una nota»**, e la passata
+l'ha troncato allo slug su **29 dei 200 frame** — distruggendo il nome che *è* la chiave del
+ciclo per schermata, quella su cui il cancello, `classifica.py` e la tavola STATO si
+indirizzano.
+
+> **Il rilevatore non è stata l'impronta: è il CONTEGGIO.** Il gate ha risposto
+> `frameTotali: 171` e `n: 43` invece di 200 e 50 — le impronte erano diverse, e da sole si
+> sarebbero lette come «qualcosa si è mosso», che manda a cercare una geometria. È il totale
+> atteso, la guardia che questo file si è dato dopo aver perso `menu` il 14/08, ad aver detto
+> *che cosa* era successo.
+
+> **Il ripristino è stato possibile solo perché la base è in repo.** I nomi veri stanno in
+> `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`, colonna 0 + colonna 1 — ricostruiti come
+> `«col0» — «col1»` e riappaiati per (capo, larghezza), che è unica dentro un gruppo di quattro
+> bande. 29 su 29, e le quattro impronte sono tornate identiche. *Una base derivata tracciata
+> non è ridondanza: è l'undo di una passata che non ne ha uno.*
+
+> **E la previsione locale diceva 44 danneggiati, quelli veri erano 29.** Ogni parte
+> ricalcolava la lista dei frame con la stessa regex, quindi i frame rinominati nella parte 0
+> uscivano dalla lista della parte 1 e **l'interlacciamento si spostava**: quali frame vengano
+> colpiti non è deducibile: si misura. Regola generale: **una passata che rinomina non deve
+> poter toccare i nodi il cui nome è una chiave** — si escludono per tipo e per posizione
+> (i frame di pagina, gli SLOT, i COMPONENT e i COMPONENT_SET), non per fiducia nel predicato.
+
+⚠ Danno collaterale identico e più piccolo: un blocco di documentazione su Action è finito
+troncato a `block`, perché la guardia proteggeva `block — COMPONENT · x` e i tre tier fratelli
+ma non `block — EXAMPLE / DOC · x`. Ricostruito dal cartiglio, che porta pill e titolo. *Una
+guardia scritta enumerando i valori noti fallisce sul primo valore nuovo.*
+
+## L'icona della fedbar segue l'etichetta, non il link (04/09)
+
+Commento dell'utente: «colore icone errato», due pin su altrettanti `Vector` dentro
+`.top-menu-action`. Misurato dal DOM su `home`, `myposte-index` e `appuntamenti-home` a 414 e
+1334: il `fill` dell'svg è **`rgb(26,28,30)`** a tutte e quattro le occorrenze e a tutte e due
+le larghezze — perché nel kit l'`<svg>` segue `currentColor`, e il `color` del bottone è
+`#1A1C1E`. Figma lo dipingeva **`#0047BB`**.
+
+> **L'incoerenza era dentro il set e non chiedeva il kit: `State=enabled` aveva l'etichetta
+> neutra e l'icona blu.** Il kit dice qual è la giusta — è la regola già scritta per la fedbar,
+> *l'hover PROMUOVE un'etichetta neutra a `#0047BB`, non porta un'etichetta già blu a
+> `#4270E4`* — quindi a riposo sono neutre tutte e due e su `hover` diventano blu tutte e due.
+
+Il portatore è **`Theme/text`**, cioè lo stesso token dell'etichetta: ha i due modi del tema e
+gli scope `SHAPE_FILL, TEXT_FILL`, quindi è legale su un vettore. È il modello fedele, perché
+in CSS quel colore *è* letteralmente lo stesso valore — non due token che convergono.
+
+> **Corretto il main, 152+152 icone sulle 200 bande hanno seguito e solo 4 avevano un legame
+> proprio** (su Navigation). È la quarta volta che un legame d'istanza divergente produce un
+> difetto di colore, e la firma non cambia: non compare in `overrides`, si vede solo
+> confrontando l'**id della variabile** fra istanza e main. Gate identico alla cifra: un colore
+> non impagina.
+
+**Chiusa nello stesso giro la «specifica focus» accesa** (terzo commento): 63 nodi
+`SPECIFICA FOCUS`, **18 ancora visibili**, tutti su Card. Spenti — il nodo resta, quindi la
+misura resta leggibile nell'albero, e la resa torna quella del kit su ogni istanza.

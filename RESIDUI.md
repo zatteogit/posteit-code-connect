@@ -455,6 +455,47 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 
 ---
 
+### 14-ter. La page di esempio che manca: `ui-elements-form.shtml` — aperta il 04/09
+
+Richiesta dell'utente: **aggiungere a «Pagine di esempio» `pages/ui-elements-form.shtml`, da cui
+potremmo imparare qualcosa di interessante. Escludere pero' la parte in fondo con lo sprite delle
+icone («Iconset»).**
+
+E' una pagina di **galleria**, non di produzione: le 50 schermate del ciclo vengono tutte da
+`pages/posteit*`, e questa e' la vetrina dei form. Il valore sta proprio li' — rende combinazioni
+di campo, fieldset e messaggi che nessuna pagina di produzione mette insieme, quindi e' il posto
+dove i buchi della famiglia Input si vedono tutti in una volta.
+
+Da decidere prima di costruire, e sono due domande, non una: **entra nel ciclo** (cioe' fra le
+righe del cancello, che oggi sono 200 e diventerebbero 204) **oppure resta una page a se'**? La
+prima la mette sotto il gate delle altezze e le da' una riga nella tavola STATO; la seconda la
+lascia come materiale di studio. E il taglio dell'Iconset va fatto **lato kit** — nella copia
+assemblata da `ssi_inline.py` — non nascondendo un nodo in Figma: uno scatto del kit che contiene
+lo sprite e un frame Figma che non ce l'ha non sono confrontabili.
+
+---
+
+### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
+
+Il commento «quando c'e' cosi' poco spazio, spostiamo la didascalia sotto» ha aperto un censimento
+che dice due cose diverse. La prima e' che **la colonna della didascalia e' 332 su 193 blocchi su
+193**: «stretta» non e' l'eccezione, e' la convenzione. La seconda e' che **34 blocchi su 170 con
+il `body` orizzontale sbordano davvero** — il `sample tray` piu' la colonna superano il box del
+`body`.
+
+Due dei 34 sbordavano di **+268** e **+225,5** (`button on dark` e `button-default`, cioe' i due
+che l'utente ha visto): li' il campione non lascia spazio alla didascalia, e sono stati portati a
+`body` VERTICALE con la colonna sotto e `maxWidth 1000`, che e' la misura di prosa gia' usata su
+Foundations. Il gutter della fila di Action e' tornato a 76.
+
+**Gli altri 32 sbordano di 32, 34 o 36** — un valore *sistematico*, quindi una causa sola: quasi
+certamente il padding del `body` (16+16) che il `sample tray` non sottrae quando si dimensiona
+sulla larghezza della sezione. Non e' il caso della didascalia schiacciata e non si chiude
+impilando: si chiude trovando chi calcola quella larghezza. Elenco riproducibile col censimento
+`figli contro il box del body` (§ diario del 04/09).
+
+---
+
 ## ⚪ Coerenza e debito dichiarato
 
 ### 15. ~~22 stili di testo senza descrizione~~ — CHIUSA il 04/09: **120 su 120**
