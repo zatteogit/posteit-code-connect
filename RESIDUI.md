@@ -533,6 +533,36 @@ una scelta di resa.
 
 ---
 
+### 14-sexies. Le otto istanze di `accordion-header-closed-lg` su `vol-01` — aperta il 04/09
+
+Nasce dal thread «unificare» → **«perche’ closed e open dovrebbero essere due cose diverse?»**.
+Non dovrebbero: `accordion-item` ha gia’ l’asse `state = closed | open`, e i due componenti
+sciolti — `accordion-header-closed-lg` e `.accordion-header-VOL-open-true` — **dichiarano la
+stessa ancora** (`.pills-wrap-accordion .accordion-toggle .icon-success` dentro
+`.panel-group-pills`, `core.css:9682-9765`, `vol-01.shtml` 179-260). L’unica cosa che avevano in
+piu’ era la **spunta di passo completato**, che la descrizione di `accordion-item` gia’
+prometteva («icona +/-, **o check di stato per i pills**») e che non era mai stata costruita.
+
+**Fatto il 04/09**: `accordion-item` ha ora la BOOLEAN **`has check`** (default `false`) sulle tre
+varianti `presentation=pills`, con l’istanza remota `dettaglio/010a-check-m` 24×24 legata a
+`color/feedback/icon/success`. Altezze delle varianti invariate (45 · 106 · 45), gate identico.
+Misura del kit: toggle **356×36,45** a 414 (`24px/36px 700`, padding `0 24 0 0`), spunta **24×34**
+`#006d36`, pannello chiuso 86,45.
+
+**Ritirato** `.accordion-header-VOL-open-true`: zero consumatori vivi (censiti su 12 page di
+libreria e su tutte e 200 le bande). ⚠ `remove()` su un COMPONENT con istanze ghost non cancella:
+lo rende **ghost** (`removed: false`, `parent: null`, 6 istanze ghost). Tolti il blocco di
+cartiglio rimasto vuoto e il template Code Connect.
+
+⚠ **Resta `accordion-header-closed-lg`, e la ragione e’ una misura che smentisce lo strumento.**
+`getInstancesAsync` lo dava a **10 istanze tutte ghost**; camminando i frame di pagina ce ne sono
+**8 VIVE, tutte su `vol-01`** (2 per banda) — la trappola nota, in versione peggiore, perche’ qui
+il conteggio sbagliato autorizzava una cancellazione. `vol-01` e’ **chiusa a Σ 3,63**, quindi la
+migrazione a `accordion-item presentation=pills, state=closed, has check=true` va fatta
+conservando la geometria: e’ un giro di famiglia, non una cancellazione.
+
+---
+
 ## ⚪ Coerenza e debito dichiarato
 
 ### 15. ~~22 stili di testo senza descrizione~~ — CHIUSA il 04/09: **120 su 120**

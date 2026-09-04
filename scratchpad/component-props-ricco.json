@@ -531,6 +531,10 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "has check#19399:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "presentation": {
      "type": "VARIANT",
      "options": [
@@ -618,16 +622,6 @@
      "options": null
     },
     "title#6234:1": {
-     "type": "TEXT",
-     "options": null
-    }
-   }
-  },
-  "2448:21959": {
-   "name": ".accordion-header-VOL-open-true",
-   "type": "COMPONENT",
-   "props": {
-    "title#6234:2": {
      "type": "TEXT",
      "options": null
     }

@@ -113,6 +113,7 @@
     "label#10711:10",
     "Content#10711:11",
     "Focus Ring#16319:47",
+    "has check#19399:0",
     "presentation",
     "state",
     "disabled"
@@ -131,9 +132,6 @@
    "2448:21952": [
     "has check icon#3239:1",
     "title#6234:1"
-   ],
-   "2448:21959": [
-    "title#6234:2"
    ],
    "10711:50": [
     "state",
