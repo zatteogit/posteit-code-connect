@@ -1,0 +1,1134 @@
+{
+ "menu": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 182.58,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "Poste Delivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "gamma": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 64.7,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Pacchi",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "scheda-default": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "approfondimento": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 93.17,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Moneygram",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 285.25,
+    "w": 144.38,
+    "etichetta": 304.63,
+    "sepW": 19.38,
+    "testo": "Moneygram tariffe",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "documentale": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 165.98,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Trasparenza bancaria",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "glossario": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 51.48,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Mutui",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 243.56,
+    "w": 140.66,
+    "etichetta": 256.34,
+    "sepW": 12.78,
+    "testo": "Mutuo BancoPosta",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 388.72,
+    "w": 83.23,
+    "etichetta": 408.09,
+    "sepW": 19.37,
+    "testo": "Glossario",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5,
+   4.5
+  ]
+ },
+ "a01": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "a02": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 105.88,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Conti correnti",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 297.95,
+    "w": 144.91,
+    "etichetta": 317.33,
+    "sepW": 19.38,
+    "testo": "Conto BancoPosta",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.49
+  ]
+ },
+ "a03": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "a04": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "a05": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "a06": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 179.09,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "PosteDelivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "b01": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 58.11,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Pacchi",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 250.19,
+    "w": 182.58,
+    "etichetta": 269.56,
+    "sepW": 19.37,
+    "testo": "Poste Delivery Standard",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "b02": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 166.55,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Offerte voce e internet",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 358.63,
+    "w": 162.89,
+    "etichetta": 378,
+    "sepW": 19.38,
+    "testo": "Creami Extra wow 50",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "b03": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 166.55,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Offerte voce e internet",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 358.63,
+    "w": 162.89,
+    "etichetta": 378,
+    "sepW": 19.38,
+    "testo": "Creami Extra wow 50",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "b04": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 166.55,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Offerte voce e internet",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 358.63,
+    "w": 162.89,
+    "etichetta": 378,
+    "sepW": 19.38,
+    "testo": "Creami Extra wow 50",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "b05": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 166.55,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Offerte voce e internet",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 358.63,
+    "w": 162.89,
+    "etichetta": 378,
+    "sepW": 19.38,
+    "testo": "Creami Extra wow 50",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "form-01": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 1140,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 226.11,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Registrazione account Po",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "form-privacy": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 1140,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 226.11,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Registrazione account Po",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "form-02": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 1140,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 87.48,
+    "etichetta": 200.36,
+    "sepW": 12.78,
+    "testo": "Assistenza",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 279.56,
+    "w": 69.2,
+    "etichetta": 298.94,
+    "sepW": 19.38,
+    "testo": "Scrivici",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "form-esito-01": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 1140,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 226.11,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Registrazione account Po",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "vol-01": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 1140,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 226.11,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Registrazione account Po",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "profilo": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 752,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 59.39,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "MyPoste",
+    "bfContent": "none"
+   },
+   {
+    "x": 160.89,
+    "w": 99.75,
+    "etichetta": 180.27,
+    "sepW": 19.38,
+    "testo": "Il tuo profilo",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "bacheca": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 62.88,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "My Poste",
+    "bfContent": "none"
+   },
+   {
+    "x": 164.38,
+    "w": 77.72,
+    "etichetta": 183.75,
+    "sepW": 19.38,
+    "testo": "Bacheca",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "bacheca-messaggio": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 62.88,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "My Poste",
+    "bfContent": "none"
+   },
+   {
+    "x": 164.38,
+    "w": 71.13,
+    "etichetta": 177.16,
+    "sepW": 12.78,
+    "testo": "Bacheca",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 240,
+    "w": 93.45,
+    "etichetta": 259.38,
+    "sepW": 19.38,
+    "testo": "Messaggio",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.49
+  ]
+ },
+ "conti": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 62.88,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "My Poste",
+    "bfContent": "none"
+   },
+   {
+    "x": 164.38,
+    "w": 55.81,
+    "etichetta": 183.75,
+    "sepW": 19.38,
+    "testo": "Conti",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "carte": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 62.88,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "My Poste",
+    "bfContent": "none"
+   },
+   {
+    "x": 164.38,
+    "w": 57.34,
+    "etichetta": 183.75,
+    "sepW": 19.38,
+    "testo": "Carte",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "serv-online-pagamenti": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 100.09,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Paga Online",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "serv-online-spedizioni": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 124.39,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Spedisci Online",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "assistenza-home": {
+  "larghezza": 1200,
+  "reso": true,
+  "olX": 30,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 30,
+    "w": 86.08,
+    "etichetta": 30,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 120.58,
+    "w": 94.08,
+    "etichetta": 139.95,
+    "sepW": 19.37,
+    "testo": "Assistenza",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "assistenza-chiamaci": {
+  "larghezza": 1200,
+  "reso": true,
+  "olX": 30,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 30,
+    "w": 86.08,
+    "etichetta": 30,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 120.58,
+    "w": 87.48,
+    "etichetta": 133.36,
+    "sepW": 12.78,
+    "testo": "Assistenza",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 212.56,
+    "w": 82.41,
+    "etichetta": 231.94,
+    "sepW": 19.38,
+    "testo": "Chiamaci",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "assistenza-recupero-credenziali": {
+  "larghezza": 1200,
+  "reso": true,
+  "olX": 30,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 30,
+    "w": 86.08,
+    "etichetta": 30,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 120.58,
+    "w": 87.48,
+    "etichetta": 133.36,
+    "sepW": 12.78,
+    "testo": "Assistenza",
+    "bfContent": "\" / \""
+   },
+   {
+    "x": 212.56,
+    "w": 176.8,
+    "etichetta": 231.94,
+    "sepW": 19.38,
+    "testo": "Recupera le credenziali",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5,
+   4.5
+  ]
+ },
+ "hub-indice": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 105.47,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Hub Content",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ },
+ "hub-scheda": {
+  "larghezza": 1334,
+  "reso": true,
+  "olX": 97,
+  "olW": 655,
+  "olH": 33,
+  "voci": [
+   {
+    "x": 97,
+    "w": 86.08,
+    "etichetta": 97,
+    "sepW": 0,
+    "testo": "Home privati",
+    "bfContent": "none"
+   },
+   {
+    "x": 187.58,
+    "w": 105.47,
+    "etichetta": 206.95,
+    "sepW": 19.37,
+    "testo": "Hub Content",
+    "bfContent": "\"→\""
+   }
+  ],
+  "gap": [
+   4.5
+  ]
+ }
+}

@@ -61,12 +61,6 @@ censimento di quante istanze stanno in un `.btn-container-flow` e quante no.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §2
 
-### 3. Il separatore del breadcrumb, 3–4px più largo su 34 schermate
-
-Kit: `/` **12,78** e `→` ~18,9, con **4,5** di whitespace fra i `li`. Figma: `wrap` 16 e 23 con
-`itemSpacing` 0. A lg la terza voce parte a **294** dove il kit la mette a **297,95**.
-Correzione di famiglia, **solo orizzontale** → nessuna altezza si muove.
-
 ### 4. La pista `slick-list` è modellata in DUE modi
 
 Otto righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); **sei** — `home` xs
@@ -299,6 +293,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
 | **voce 2: `outcome breakpoint=xs`** | **la ri-misura del 04/09**: la variante xs è **390** (non 336) e le larghezze del `Description` combaciano **alle quattro bande**; il contenuto diverso è **solo sulla main**, mentre le 4 istanze vive hanno il testo e le altezze del kit. Il difetto vero era accanto e ora è chiuso: il bottone a xs largo 390 dove il kit lo tiene a **172,36 centrato** — main `FILL` contro le tre sorelle `HUG`, più un override sull'istanza |
 | **voce 1: il padding di `button-default`** | **il join del 04/09: 215 istanze rese su 215, ZERO divergenti.** Il «133 contro 64» contava i nodi che **non rendono** — i secondi bottoni dello slot, spenti per contratto (631 dichiarate, 217 rese). E il «terzo caso da decidere» era già costruito: il set ha 36 varianti e `Margin = default \| none \| responsive`, coi tre padding a 0 · 4 · 8 come il kit |
+| **voce 3: il separatore del breadcrumb** | **la ri-misura del 04/09**: il `wrap` di `.atom/breadcrumbs-item` vale **17,28** (`/`) e **23,88** (`→`), cioè `12,78 + 4,5` e `19,37 + 4,5` — il kit al centesimo, su **ogni voce delle 35 breadcrumb rese**. Il «16 e 23» descriveva un modello che il file non ha più, e i due numeri della voce avevano **segno opposto** (wrap più largo ⇒ voce più a destra, non a 294 contro 297,95): il confronto ometteva il whitespace dal lato kit. Il residuo di ≤1,6px è l'arrotondamento delle scatole dei TEXT precedenti, il pavimento già dichiarato |
 
 ---
 

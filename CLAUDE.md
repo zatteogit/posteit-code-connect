@@ -14235,8 +14235,9 @@ erano già state chiuse dai giri successivi** — la PILA, l'illustrazione sopra
 > ogni giro chiude qualcosa e scrive la chiusura *nella propria sezione*, mai in quella dove
 > la voce era stata aperta.
 
-**La raccolta è `RESIDUI.md`: 27 vivi**, ognuno con la misura, dove sta la prova e cosa serve
-per chiuderlo — 5 🔴 (resa, misura pronta), 9 🟡 (chiedono una misura kit-side o una
+**La raccolta è `RESIDUI.md`: 26 vivi** (27 quando è nata, meno le tre chiuse dai giri del
+04/09 e più una aperta da loro), ognuno con la misura, dove sta la prova e cosa serve
+per chiuderlo — 4 🔴 (resa, misura pronta), 9 🟡 (chiedono una misura kit-side o una
 decisione), 13 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
 dichiaravano aperte, scritte apposta per non farle ri-aprire.
 
@@ -14399,3 +14400,64 @@ contro `HUG` nelle tre sorelle.
 > testa a `RESIDUI.md` («prima di eseguire una voce, ri-censirla») va letta più forte di come
 > è scritta: non è che il numero invecchia, è che **la causa cambia**, e con lei il tier e il
 > costo.
+
+## Il separatore del breadcrumb: la voce si contraddiceva da sola (04/09)
+
+Terza voce di `RESIDUI.md` ri-misurata e **chiusa senza scrivere niente**: diceva «3–4px più
+largo su 34 schermate», e il modello Figma combacia col kit **al centesimo su ogni voce di
+ogni pagina**. Dettaglio e prove in
+[`scratchpad/breadcrumb-riconciliazione.md`](scratchpad/breadcrumb-riconciliazione.md) §04/09;
+sonda nuova `scratchpad/sonda-breadcrumb-separatore.mjs` (34 pagine alla larghezza lg di
+ognuna) → `breadcrumb-separatore-kit.json`.
+
+**Fatti del kit da non ri-derivare.** Il separatore non è un elemento: è un `::before` del
+`li` che **segue** — `content: " / "` con `padding: 0 .125rem` → **12,78** reso
+(`core.css:8910`), e sull'ultima voce `content: "→"` con `padding: 0 .25rem 0 .125rem` →
+**19,37** (`:8916`). Fra due `li` c'è il **whitespace inline** di due inline-block, **4,5** a
+Inter 14. Nessuna variazione su nessuna delle 34 pagine.
+
+> **Due quantità che in Figma le porta un nodo solo vanno misurate insieme, o il confronto
+> accusa il modello giusto.** La distanza fra la fine di una voce e l'inizio dell'etichetta
+> successiva è `4,5 + 12,78 = 17,28` e `4,5 + 19,37 = 23,87`, ed è **esattamente** la
+> larghezza del frame `wrap` di `.atom/breadcrumbs-item` (17,28 e 23,88). Confrontando il
+> solo `::before` con il wrap, Figma risulta più largo di 4,5 su ogni voce — che è la forma
+> in cui la voce era stata scritta.
+
+> **E l'aritmetica della voce si contraddiceva da sola: due numeri con segno opposto.** Se i
+> wrap fossero stati più *larghi*, la terza voce partirebbe più a **destra**; la voce diceva
+> 294 contro 297,95, cioè più a sinistra. I due numeri stanno insieme solo con wrap più
+> *stretti* — ed è quello che erano (16 e 23, arrotondati), prima che qualcuno li portasse ai
+> valori esatti senza chiudere la voce. *Quando una voce di backlog porta due numeri,
+> controlla che abbiano lo stesso segno prima di eseguirla.*
+
+> **I due `paddingRight` frazionari del wrap sono un compenso, non un residuo d'autorazione.**
+> Il `paddingLeft` 6,5 è `4,5 di whitespace + 2 di padding-left`; il `paddingRight` **assorbe
+> la differenza d'inchiostro fra i due rasterizzatori** — il kit scrive `" / "` **con gli
+> spazi** (8,78) dove il TEXT è `"/"` nudo (6), quindi `2 + 2,78 = 4,78`; sulla freccia il kit
+> rende 13,37 e Figma 14, quindi `4 − 0,62 = 3,38`. Il totale resta il valore del kit: **si
+> tocca il totale, mai un addendo da solo**. Scritto nella descrizione del set, perché un 4,78
+> senza spiegazione si legge come un errore e il primo che «pulisce» i decimali rompe due
+> valori giusti.
+
+> **Il residuo è il pavimento già dichiarato, e la sua scomposizione lo dimostra.**
+> L'etichetta dell'ultima voce cade fino a **1,6px** più a destra: su `a01` a lg il kit dà
+> 269,56 e Figma 271,16, e `Home privati` 86,08 → **87** (+0,92) più `Pacchi` 45,33 → **46**
+> (+0,67) fanno **1,59**. Su `glossario`, quattro voci con testi più corti, l'accumulo è
+> +1,35. È l'arrotondamento della scatola di un TEXT, lo stesso di `pagination` e della
+> striscia dei tab — non il separatore, che combacia.
+
+Corretto a costo zero un valore **impostato e inerte**: il `wrap` portava `itemSpacing: 16`
+con **un figlio solo**. Portato a 0 sulle 5 varianti che hanno il wrap, larghezze invariate.
+
+> **Il confronto riga per riga si fa senza ricopiare il TSV.** Ri-digitare a mano un TSV
+> prodotto dalla macchina è già costato un errore a questo progetto, e la **somma di parte**
+> non basta — due errori di segno opposto dentro la stessa parte danno lo stesso numero. La
+> forma che regge è un **hash polinomiale** calcolato dentro la chiamata Figma e confrontato
+> con quello del file committato: `h = (h * 31 + charCode) % 1000000007`, esatto in double su
+> tutti e due i lati (`h < 1e9` ⇒ `h*31 < 3,1e10`, dentro 2^53) — a differenza dell'FNV, che
+> in JS con `h * 0x01000193` sfonda la precisione. Le quattro parti: **identiche**
+> (167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197 = **556 345,4052**).
+
+⚠ **Il predicato «l'etichetta è il TEXT più a sinistra dell'item» prende il SEPARATORE**, che
+in Figma è un TEXT anche lui: il primo censimento dava un wrap di 6,5 e sembrava un difetto da
+11px. Si distinguono per i `characters` (`/` e `→`), non per la posizione.
