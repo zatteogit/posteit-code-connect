@@ -14770,3 +14770,31 @@ restava **uno**, che era un nome.
 > consumatori è la verifica** — terza volta dopo `fedbar/show-assistenza-label` e
 > `top/show-label-user`. Il costo di lasciarlo sbagliato non è di resa: è che chi cerca la
 > regola dell'advantage sotto la sua famiglia non la trova e ne crea una nuova.
+
+## Un token orfano è una domanda su chi avrebbe dovuto consumarlo (04/09, la barra filtri)
+
+Chiuse le voci 16 e 17 di `RESIDUI.md`, che erano la stessa domanda con due risposte opposte:
+**un token a zero consumatori si cancella oppure si cabla, e a decidere è se il kit ha ciò che
+descrive.**
+
+- `component/header/main/show-{collapsed,extended}-menu` **non descrivono più niente** — il menu
+  è diventato una istanza sola nel giro su `navbar-object` — e il censimento sui quattro
+  carrier, che mancava, ora c'è: **146 135 nodi** (le 200 bande in quattro parti con
+  `skipInvisibleInstanceChildren = false`, più tutte le page di libreria) più alias e stili,
+  **zero**. Cancellate.
+- `component/search-filter/button-height` = **35** descrive `.btn-filter-search`
+  (`assets-da/app/cerca/css/cerca.css:10`), che nel kit c'è: cablata sugli otto bottoni.
+
+> **Cablare un token orfano trova il difetto che la sua assenza nascondeva.** Il
+> `.content-filter-button` di `cerca-mappa` era **35** dove il kit dà **41**: mancava il
+> `padding: .1875rem 0` (`cerca.css:44`), e il token che lo porta —
+> `component/search-filter/padding-y` — esisteva **ed era già legato sull'altra pagina**. Sei
+> pixel su una riga che non guida l'altezza: nessun cancello numerico poteva vederli, e infatti
+> il gate è rimasto identico alla cifra dopo la correzione.
+
+> **Due consumatori della stessa famiglia possono essere incompleti in modi diversi, e allora
+> nessuno dei due è il modello.** `cerca-mappa` legava larghezza ma non padding;
+> `cerca-mappa-risultati` legava il padding ma non larghezza né altezza — coi valori giusti,
+> scritti a mano. *Il censimento che serve non è «chi consuma questo token» ma «per ogni
+> proprietà di questa famiglia, quali consumatori la legano»*: la prima domanda dà due elenchi
+> disgiunti che sembrano completi, la seconda dà la matrice coi buchi.

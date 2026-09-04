@@ -302,18 +302,26 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 Fra cui tutti e sei gli `heading/*` (voce aperta dal 16/08). Senza l'ancora la loro rampa **non
 è falsificabile** contro il kit.
 
-### 16. `component/search-filter/button-height` è orfana e ha il valore giusto
+### 16. ~~`component/search-filter/button-height` è orfana e ha il valore giusto~~ — CHIUSA il 04/09
 
-**35**, cioè 1px meno dei 36 di `.btn-xs`: va **cablata** sul bottone «Filtri», non cancellata.
+Cablata sugli **otto** bottoni «Filtri» (`cerca-mappa` e `cerca-mappa-risultati` × 4 bande), e
+nel farlo è saltato fuori un difetto di resa: su `cerca-mappa` il `.content-filter-button` era
+**35** dove il kit dà **41** — mancava il `padding: .1875rem 0` (`cerca.css:44`), che il token
+`component/search-filter/padding-y` portava già e che nessuno aveva legato. Ora
+`3 + 35 + 3 = 41`, il kit alla cifra, **senza muovere la pagina**: quella riga è guidata dalla
+pista, non dal bottone.
 
-### 17. `component/header/main/show-{collapsed,extended}-menu`
+⚠ E i due consumatori erano incompleti in **due modi diversi**: `cerca-mappa` non legava il
+padding, `cerca-mappa-risultati` non legava larghezza e altezza (i valori erano giusti ma
+letterali). Completati tutti e due; gate identico alla cifra.
 
-**Verificate oggi**: 0 consumatori su variabili, stili e su tutta la page `Navigation` (4274
-nodi, non troncato) — cioè il set `header`, dove vivrebbero. ⚠ Manca il censimento sugli
-**override d'istanza** delle 200 bande, che va a **timeout** con
-`skipInvisibleInstanceChildren = false` e chiede un taglio a lotti. Finché quel censimento non
-c'è, non si cancellano: la mitigazione della regola «deprecata = cancellata» *è* il censimento
-sui quattro carrier.
+### 17. ~~`component/header/main/show-{collapsed,extended}-menu`~~ — CANCELLATE il 04/09
+
+Eseguito il censimento che mancava: **146 135 nodi** con
+`skipInvisibleInstanceChildren = false` — le 200 bande in quattro parti (27 052 · 27 109 ·
+28 472 · 28 472) più tutte le page di libreria (35 030) — più gli alias fra variabili e i
+legami da stile. **Zero consumatori su tutti e quattro i carrier.** Cancellate: 930 → 928
+variabili locali. Gate identico alla cifra.
 
 ### 18. `header` non ha un template Code Connect
 
