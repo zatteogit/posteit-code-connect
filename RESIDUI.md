@@ -218,13 +218,46 @@ col padding della colonna.
 il markup — non automatizzabile, perché lo stesso valore ha più candidati e la scelta dipende
 dal ruolo.
 
-### 8. ~1300 `col-*` con la larghezza scritta a mano
+### 8. Le `col-*` con la larghezza scritta a mano — ridotta il 04/09: **il numero era il predicato**
 
-Su 457 censiti, **128 hanno la larghezza legata e 329 portano un numero**. È la forma più
-consequenziale dello spacing hardcoded: una larghezza sbagliata non muove l'altezza finché il
-testo non cambia riga, quindi sopravvive a tutti e tre i cancelli. Il carrier esiste
-(`tech/grid/width/*` e i gemelli con l'infisso): si fa **per combinazione di classi**, perché
-lì il nome del nodo *è* la lista delle classi e la rampa attesa si deriva.
+**Fatto**: 42 conversioni `FIXED -> FILL` neutre, gate identico alla cifra su tutte e quattro
+le parti (3722701944 / 3799039282 / 3548158092 / 3036692565, somma 556 345,4052), zero stantie
+e zero sbordi. Restano **97 `FIXED` senza carrier**, e non sono un difetto di resa.
+
+**La popolazione vera** (censita sui 200 frame, dentro gli SLOT e fuori dalle istanze):
+**1289 `col-*` di pagina** - **1107 `FILL`**, 81 `FIXED` legati, **97 `FIXED` senza carrier**,
+4 `HUG`. Il «329 su 457 portano un numero» contava anche i `FILL`, che sono la forma **giusta**
+per una colonna piena e non chiedono nessun token: il predicato che ordina il lavoro non e'
+«ha un carrier» ma `layoutSizingHorizontal`.
+
+**Il rilevatore che ha partizionato i 137** e' quello che questo progetto usa quando il valore
+da solo non si giudica: **scrivi `FILL` e guarda se si muove**, ripristinando chi si muove.
+42 neutri (il congelamento se ne va senza muovere un pixel: quella cella e' piena, e `FILL` da'
+lo stesso numero), 94 che si muovono - colonne **non piene** in righe con fratelli disuguali,
+dove Figma divide lo spazio libero in parti **uguali** e `FILL` e' sbagliato per costruzione
+(`col-sm-3` di `cerca-spedizioni` a sm: 149,5 -> 323).
+
+**E i numeri congelati sono quelli del kit.** Misurati dal DOM 16 campioni su 5 pagine x 4
+larghezze (`scratchpad/btnd/sonda_colfix.mjs`, dati in `colfix.json`), **15 combaciano al
+centesimo**: `scheda-default` `col-sm-3` 149,5 / 164,33 / 206 e `col-sm-7` 410 / 444,59 /
+541,83; `login` `col-sm-9` 496,5 / 661,5 / 811,5 e `col-md-5` 468,5 / 250 / 312,5; `posteid`
+`col-md-7` 538,33 e `col-md-5` 377,66; `cerca-spedizioni` `col-sm-3` 149,5 / 204,5 / 254,5.
+**Non e' un difetto di resa: e' un difetto di modello su valori che nessun token di griglia
+puo' portare**, perche' sono frazioni di righe **annidate** (`.tile-col.flex-grow-2`,
+`.panel-body`, celle dentro celle) o di ripartizioni miste - lo stesso limite gia' scritto per
+`.building-blocks/table/row`. Cablarli chiede un carrier nuovo per famiglia, non `tech/grid/*`.
+
+⚠ **Il sedicesimo e' il reperto, ed e' su una schermata CHIUSA a Sigma 0.** `bacheca` a sm: la
+riga annidata `.row.gx-3` dentro il tile e' **590 in Figma e 586,81 nel kit** (+3,19), e le sue
+celle ne derivano proporzionalmente - `col-sm-10` 491,67 contro 486,34 (+5,33), `col-sm-8`
+393,33 contro 385,88. A divergere non e' la cella: e' il contenitore, che nel kit e'
+`.tile-col.flex-grow-2`. Un difetto di sola larghezza, invisibile a tutti e tre i cancelli:
+e' la classe che questa voce esisteva per trovare. Da chiudere nel giro di `bacheca`.
+
+⚠ **Fatto del kit da non ri-derivare: `gx-3` e' un gutter di 16 (8+8), non 24** - `padding: 8px`
+sulla cella e `margin: 0 -8` sulla riga, misurato su `bacheca` alle quattro larghezze. Quindi
+il contenuto di una cella `gx-3` e' `box - 16`; chi applica la convenzione `contenuto = box - 24`
+di `tech/grid/width/*` a una riga `gx-3` sbaglia di 8. Le righe `.row` normali restano 12/12.
 
 ### 9. ~~`profilo`: 30px che si compensano dentro una schermata a Σ 0~~ — CHIUSA il 04/09
 
@@ -399,24 +432,22 @@ l'ancora di `heading/extrasmall`. I dieci consumatori sono stati ripuntati (sei 
 quattro istanze di pagina che hanno seguito): **Semi Bold su tutte e quattro le bande**, gate
 identico alla cifra.
 
-### 15-bis. Cinque stili senza consumatori di prodotto — cancellazione da decidere
+### 15-bis. ~~Cinque stili senza consumatori di prodotto~~ — CANCELLATI il 04/09 (decisione dell'utente)
 
-Censiti sui due carrier (nodi delle 200 bande in quattro parti · nodi delle page di libreria):
-**zero istanze di prodotto**, l'unico nodo che li indossa è il campione della tavola Typography.
+`.component/consultant-name/bold` · `.component/data/body` · `.component/link/small` ·
+`.component/link/large` · `.component/link/large-hover`. **Stili 120 → 115**, tavola Typography
+248 → 243 righe, SECTION riportata all'altezza del contenuto (12909 → 12249, margine inferiore
+da 693 a 33, che è il residuo preesistente); gutter 80 uniformi e fila a y=0. Gate delle 200
+altezze **identico riga per riga**.
 
-| stile | perché | prova |
-|---|---|---|
-| `consultant-name/bold` | doppione di `heading/extrasmall` col peso sbagliato | ripuntato il 04/09, ora orfano |
-| `link/large` | doppione di `heading/small` | il 20/30 peso 600 del kit **esiste** (21 occorrenze, il titolo-link) ed è già modellato da `heading/small` |
-| `link/large-hover` | doppione di `heading/small-hover` | idem, con la underline di `a:hover` |
-| `link/small` | **nessuna ancora** | 12/18 semibold non compare mai in ~1600 link resi; controllo positivo passato (16/24 w600 = 487) |
-| `data/body` | **nessuna ancora** | 16/24 regular **maiuscolo**: nel kit `.text-uppercase` compare 3 volte e sempre in peso 700 |
+La guardia eseguita prima di cancellare: **111 185 nodi** — le 200 bande in quattro parti con
+`skipInvisibleInstanceChildren = false`, più tutte le page di libreria — e **un solo
+consumatore per stile, il campione della tavola**.
 
-⚠ **Non eseguita di mia iniziativa**: cancellare uno stile **pubblicato** è una decisione di
-vocabolario, come la rinomina delle primitive `typography/size/N` del 03/09 — lì si era rinominata
-la collection privata e lasciate stare le primitive per la stessa ragione. Togliendone uno va
-tolta anche la sua riga dalla tavola Typography. La descrizione di ognuno porta già il censimento
-e la parola `⛔`/`⚠`, quindi il prossimo che li incontra non deve ri-misurare.
+⚠ **E il primo censimento ha risposto «STILE ASSENTE» su tutti e cinque**, perché cercava
+`link/small` mentre il nome vero è `.component/link/small`: un «assente» che si legge come
+«già cancellato» e avrebbe chiuso la voce senza fare niente. **Nona volta** che un predicato
+per nome risponde niente senza fallire.
 
 ### 16. ~~`component/search-filter/button-height` è orfana e ha il valore giusto~~ — CHIUSA il 04/09
 

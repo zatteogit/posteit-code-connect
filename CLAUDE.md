@@ -15034,3 +15034,43 @@ difetto era sopravvissuto a ogni cancello numerico.
 > e `38×30` sono Condividi e Copia, corretti, con la ragione già scritta nel nome. *Prima di
 > attribuire un nodo a un elemento del kit, leggi il nome che porta: in questo file il nome
 > spesso È l'ancora.*
+
+## Il numero congelato era quello del kit (04/09, le `col-*` hardcoded)
+
+Voce 8 di `RESIDUI.md` ridotta: **42 conversioni `FIXED → FILL` neutre**, gate identico alla
+cifra su tutte e quattro le parti (3722701944 · 3799039282 · 3548158092 · 3036692565), zero
+stantie e zero sbordi. Restano **97 `FIXED` senza carrier**, e la misura dice che non sono un
+difetto di resa.
+
+> **Il predicato che ordina il lavoro non è «ha un carrier» ma `layoutSizingHorizontal`.** «Senza
+> carrier» accusava 523 su 804, e **1107 dei 1289 `col-*` di pagina sono `FILL`** — la forma
+> giusta per una colonna piena, che non chiede nessun token. Contarli come hardcoded è il
+> censimento che descrive il proprio predicato, per l'ennesima volta; il conto vero era **137**.
+
+> **Quando il valore da solo non si giudica, il rilevatore è quello che questo progetto usa già:
+> scrivi e guarda se qualcosa si muove.** Convertita ogni colonna a `FILL` e ripristinata quella
+> che cambiava larghezza: **42 neutre** (la cella è piena, `FILL` dà lo stesso numero e il
+> congelamento se ne va senza muovere un pixel) e **94 che si muovono** — colonne **non piene**
+> in righe con fratelli disuguali, dove Figma divide lo spazio libero in parti **uguali** e
+> `FILL` è sbagliato per costruzione (`col-sm-3` di `cerca-spedizioni` a sm: 149,5 → 323).
+
+> **E i 97 che restano portano il numero del kit al centesimo.** Misurati dal DOM 16 campioni su
+> 5 pagine × 4 larghezze, **15 combaciano esatti** — `scheda-default` `col-sm-3` 149,5 · 164,33 ·
+> 206 e `col-sm-7` 410 · 444,59 · 541,83, `login` `col-sm-9` 496,5 · 661,5 · 811,5, `posteid`
+> `col-md-7` 538,33. *Non è un difetto di resa: è un difetto di modello su valori che nessun
+> token di griglia può portare*, perché sono frazioni di righe **annidate** (`.tile-col.flex-grow-2`,
+> celle dentro celle) o di ripartizioni miste — lo stesso limite già scritto per
+> `.building-blocks/table/row`. La voce chiedeva di cablarli «per combinazione di classi»: la
+> combinazione di classi non basta, serve la **riga madre**, e quella non è una classe.
+
+> ⚠ **Il sedicesimo è il reperto, ed è su una schermata chiusa a Σ 0.** `bacheca` a sm: la riga
+> annidata dentro il tile è **590 in Figma e 586,81 nel kit**, e le sue celle ne derivano
+> proporzionalmente (`col-sm-10` 491,67 contro 486,34). A divergere non è la cella, è il
+> contenitore. Un difetto di sola larghezza, invisibile a tutti e tre i cancelli: è esattamente
+> la classe che la voce esisteva per trovare, ed è saltata fuori solo perché il campione è stato
+> misurato **contro il kit** invece che classificato.
+
+**Fatto del kit da non ri-derivare**: **`gx-3` è un gutter di 16 (8+8), non 24** — `padding: 8px`
+sulla cella e `margin: 0 -8` sulla riga, misurato su `bacheca` alle quattro larghezze. Il
+contenuto di una cella `gx-3` è `box − 16`; chi applica la convenzione `contenuto = box − 24` di
+`tech/grid/width/*` a una riga `gx-3` sbaglia di 8. Le `.row` normali restano 12/12.
