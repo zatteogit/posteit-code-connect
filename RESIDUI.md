@@ -163,7 +163,7 @@ campi che governano un'altezza; il residuo di larghezza va censito a parte.
 🔧 Passata rieseguibile: `tools/gate/lega_spaziature.js`
 📄 [`scratchpad/spaziature-legate.md`](scratchpad/spaziature-legate.md)
 
-### 7. 31 rampe `utility/spacing/*` senza un legame — la domanda e chiusa: **si collegano tutte**
+### 7. Le rampe `utility/spacing/*`: 31 orfane si collegano tutte, e le 8 che mancavano ora ci sono
 
 Ri-censita il 04/09 sui quattro carrier (35 048 nodi delle page di libreria + alias + stili):
 le orfane sono **31, non 25** — e le 7 costanti sono tutte vive.
@@ -181,11 +181,35 @@ il token lo esplicita. Normalizzando il base implicito sono **33, 3 e 33 usi**, 
 cancellazioni sbagliate, e la firma è che il «senza consumatori» compaia solo nella forma con
 lo zero davanti.*
 
-**Dato nuovo, dalla stessa misura: il kit usa 14 rampe che il file NON ha** — `sm-0` **82**,
-`md-1` **41**, `sm-2` 21, `sm-5` 17, `md-3`, `md-2`, `lg-3`, `md-4`, `md-5`, `sm-3`, `sm-1`,
-`sm-4-md-5`. Sono rampe **senza valore base dichiarato**, cioè «da questa banda in poi vale N»
-sopra il margine che l'elemento ha di suo: non si normalizzano a `0-…` senza guardare
-l'elemento, e ognuna è una domanda kit-side.
+**Le 14 rampe «senza base» erano 8, ed è una misura, non una deduzione.** Le rampe sono
+variabili **per modo** della collection `Responsive`: il valore a xs di una rampa senza base non
+è indefinito, è **quello che l'elemento ha di suo**, e si legge dal DOM.
+`scratchpad/btnd/rampe_senza_base.mjs` (50 pagine × 414·768·1024·1334) dà la quadrupla di
+ognuna, e il join **per valori** coi 41 token esistenti dice che **sei delle quattordici non
+mancavano affatto**:
+
+| dichiarata nel markup | quadrupla misurata | token |
+|---|---|---|
+| `md-2` · `md-4` · `sm-4-md-5` · `sm-2-md-3` · `sm-5-md-2` | 0/0/8/8 · 0/0/24/24 · 0/24/32/32 · 0/8/16/16 · 0/32/8/8 | **esistono** (`0-…`) |
+| `sm-2` (`my-1 mt-sm-2`) · `sm-3` (`my-1 mt-sm-3`) | 4/8/8/8 · 4/16/16/16 | **esistono** (`1-sm-2`, `1-sm-3`) |
+| `md-1` (`pt-3 py-md-1`, lato top) · `sm-2` (`mb-3 my-sm-2`, bottom) · `sm-0` (bottom) | 16/16/4/4 · 16/8/8/8 · 8/0/0/0 | **esistono** (`3-md-1`, `3-sm-2`, `2-sm-0`) |
+
+**Create le 8 che mancavano davvero**, per alias ai costanti come le sorelle, scopes
+`WIDTH_HEIGHT, GAP`, con l'ancora misurata in descrizione:
+`0-md-1` (0/0/4/4) · `0-md-3` (0/0/16/16) · `0-md-5` (0/0/32/32) · `0-sm-3` (0/16/16/16) ·
+`0-sm-5` (0/32/32/32) · **`2-lg-3`** (8/8/8/16) · **`2-sm-1`** (8/4/4/4) · **`4-sm-0`**
+(24/0/0/0). Famiglia **41 → 49**; gate identico riga per riga su tutte e quattro le parti — una
+variabile senza consumatori non muove un pixel.
+
+⚠ **Le ultime tre portano una dichiarazione, perché il loro nome mente sul markup**: il valore
+base non viene da un'utility ma dal CSS dell'elemento — gli 8 di `2-lg-3` sono il
+`margin-bottom` dell'`h2`, i 24 di `4-sm-0` il suo `margin-top`, gli 8 di `2-sm-1` un `mb-2`
+su un'altra proprietà. Chi cerca `mb-2` o `mt-4` nel markup non li trova, ed è corretto così.
+
+**Fuori dalla tokenizzazione, e dichiarato**: `m-auto` (è una **centratura**, in Figma un
+allineamento, non un valore), il `padding-bottom: 10` della `.social-bar` (`core.css:11531`,
+non un passo della scala) e il `-12` del margine negativo della `.row`, che questo file modella
+col padding della colonna.
 
 **Che cosa resta**: il cablaggio vero, 325+ nodi, che si fa per combinazione di classi leggendo
 il markup — non automatizzabile, perché lo stesso valore ha più candidati e la scelta dipende

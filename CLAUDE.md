@@ -14927,7 +14927,50 @@ rampa di ogni proprietà di spaziatura nella forma `N-sm-M-md-K`, che *è* il no
 
 > **La stessa misura ha prodotto il dato che nessuno cercava: 14 rampe che il KIT usa e il file
 > non ha**, fra cui `sm-0` con **82** usi e `md-1` con **41**. Sono rampe **senza base
-> dichiarato** — «da questa banda vale N» sopra il margine che l'elemento ha di suo — e non si
-> normalizzano a `0-…` senza guardare l'elemento. *Un censimento fatto per decidere se togliere
+> dichiarato** — «da questa banda vale N» sopra il margine che l'elemento ha di suo. ⚠ La frase
+> che seguiva qui («non si normalizzano a `0-…`») è **falsa**: si normalizzano misurando il
+> valore reso a xs, e sei delle quattordici esistevano già — v. l'ultima sezione di questo file.
+> *Un censimento fatto per decidere se togliere
 > qualcosa ha risposto «no» e ha consegnato una lista di cose da aggiungere: è il valore
 > collaterale di misurare il lato kit invece del solo lato Figma.*
+
+## Il valore a xs di una rampa senza base non è indefinito: si misura (04/09)
+
+Correttivo dell'utente sul giro precedente — *«per le rampe puoi sfruttare i modi della
+collection responsive»* — e chiude la domanda che avevo lasciato aperta. Avevo scritto che le
+14 rampe che il kit usa senza valore base «non si normalizzano a `0-…` senza guardare
+l'elemento, e ognuna è una domanda kit-side»: è la conclusione sbagliata di una premessa
+giusta. **Guardare l'elemento è precisamente ciò che si fa** — le rampe *sono* variabili per
+modo, quindi il valore a xs è quello che l'elemento rende di suo, e si legge dal DOM come tutti
+gli altri fatti di questo progetto. `scratchpad/btnd/rampe_senza_base.mjs`, 50 pagine ×
+414·768·1024·1334.
+
+> **Il join va fatto per VALORI, e allora sei delle quattordici non mancavano affatto.**
+> `md-2` è `0/0/8/8`, cioè `0-md-2`, che esiste; `sm-4-md-5` è `0/24/32/32`, che esiste; e
+> `sm-2` scritto `my-1 mt-sm-2` è `4/8/8/8`, cioè **`1-sm-2`**, che esiste. Confrontare i
+> **nomi** dichiarati nel markup con i nomi dei token li dà tutti e quattordici per mancanti —
+> è la stessa trappola del giro prima, dove tre token risultavano orfani perché il kit omette
+> lo zero, vista dall'altro verso.
+
+> **E il mio predicato sbagliava una seconda volta: raggruppavo per PREFISSO DI CLASSE invece
+> che per proprietà CSS.** In Figma il binding è su `paddingTop`, `paddingBottom`,
+> `itemSpacing`: la rampa che serve è quella della **proprietà**, non della classe che la
+> scrive. `my-1 mt-sm-2` sono due classi e su `marginTop` una rampa sola. Le quadruple che la
+> sonda misurava erano già giuste — a essere incompleto era il nome che ci attaccavo sopra.
+
+**Create le 8 che mancavano davvero** (famiglia **41 → 49**), per alias ai costanti come le
+sorelle, scopes `WIDTH_HEIGHT, GAP`: `0-md-1` · `0-md-3` · `0-md-5` · `0-sm-3` · `0-sm-5` ·
+`2-lg-3` · `2-sm-1` · `4-sm-0`. Gate identico riga per riga su tutte e quattro le parti — una
+variabile senza consumatori non può muovere un pixel, ed è la sola verifica che serve.
+
+> **Tre delle otto portano una dichiarazione, perché il loro nome mente sul markup.** In
+> `2-lg-3` (8/8/8/16) e `4-sm-0` (24/0/0/0) il valore base **non viene da un'utility**: sono il
+> `margin-bottom` e il `margin-top` che l'`h2` ha di suo, e nel markup c'è il solo `mb-lg-3` /
+> `mt-sm-0`. Chi cerca `mb-2` o `mt-4` non li trova, ed è corretto. *Un nome che segue una
+> grammatica derivata dalle classi va dichiarato ogni volta che una delle sue parti non è una
+> classe* — altrimenti il prossimo censimento lo legge come un token inventato.
+
+⚠ **Fuori dalla tokenizzazione, e dichiarato**: `m-auto` è una **centratura** (in Figma un
+allineamento, non un valore), il `padding-bottom: 10` della `.social-bar` (`core.css:11531`)
+non è un passo della scala, e il `-12` del margine negativo della `.row` questo file lo modella
+col padding della colonna.
