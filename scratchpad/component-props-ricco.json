@@ -457,6 +457,11 @@
     }
    }
   },
+  "19417:23": {
+   "name": "Ripple",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "18625:592": {
    "name": "title-link",
    "type": "COMPONENT_SET",
@@ -4774,6 +4779,16 @@
       "xs",
       "sm"
      ]
+    }
+   }
+  },
+  "19441:4986": {
+   "name": "carousel-track",
+   "type": "COMPONENT",
+   "props": {
+    "Slides#19441:0": {
+     "type": "SLOT",
+     "options": null
     }
    }
   },

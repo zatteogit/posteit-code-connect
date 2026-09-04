@@ -15509,3 +15509,91 @@ arancione, nessuna x**. Stessa cosa per l'elenco: `.list-file` ha varianti per *
 kit**. L'arancione del kit e' `#DF7400` (bordo dei campi in warning) e `#E47701` (anello di
 focus), e nessuno dei due tocca mai un file. Riportato come decisione da prendere, non come
 lacuna da colmare.
+
+## La pista del carosello e' un componente, e il suo markup non esiste (04/09)
+
+Terza formulazione dello stesso rilievo dell'utente — «slot?» → «intendevo slot per contenuto
+carousel» → **«io intendevo gli ELEMENTI dei carousel (vale anche per gli altri)»**. Fatto:
+`carousel-track` (COMPONENT su Section, SLOT `Slides`), **16 consumatori migrati** e le
+**quattro impronte del gate identiche al baseline** (3722701944 · 3799039282 · 3548158092 ·
+3036692565): un cambio di carrier si verifica dal fatto che NON muove niente.
+
+**Il censimento che ha deciso la forma.** Sulle 200 bande ci sono **39 piste con contenuto**:
+**3 erano gia' un componente con lo slot** (`carousel-services` → `Services`) e **36 erano
+frame di pagina** con la ricetta del vendor scritta a mano — in **tre forme diverse per una
+regola sola**: `8/18/15/18` ×16, `0/18/0/18` ×6, `0/18/7/18` ×8 (piu' 6 `0/0/0/0` che sono i
+caroselli **fade**, dove la traccia non scorre). Il contenuto va da **3 a 11 slide** e da sei
+famiglie diverse: nessuna e' un asse, quindi e' uno slot e non varianti.
+
+> **La domanda non era «serve uno slot» ma «esiste il contenitore su cui metterlo».** Dove il
+> carosello e' un componente lo slot c'era gia' — `hero-homepage` → `Slide Default`,
+> `banner-campaign` → `Slide Left XS`, `.carousel-b` e `.carousel-dots` → `Dots`. Dove il pin
+> cadeva, il contenitore era un FRAME di pagina, quindi non c'era **niente su cui** mettere lo
+> slot. Il file lo dichiarava pure — quattro template Code Connect con
+> `// cc-gate: nodo-assente-dichiarato` e la frase «o si componentizza la pista (decisione di
+> design, non di manutenzione), o questo template resta senza bersaglio». La decisione l'ha
+> presa l'utente, chiedendo tre volte.
+
+> ⚠ **`.slick-list` non compare NEMMENO UNA VOLTA nel markup del kit.** Lo inietta slick sopra
+> i figli della riga su cui e' inizializzato (`$('.slick-h-scroll .slick-h-scroll-items').slick(...)`,
+> poste-it.js:264); nel sorgente le card sono figlie **dirette** della riga. Quindi il
+> componente modella un **elemento di runtime**, e il suo template Code Connect **non emette
+> markup proprio** — emetterlo produrrebbe un `<div>` che il kit non scrive e che slick
+> riscriverebbe. Stessa forma per `Ripple`, che il JS crea al `mouseup` e rimuove dopo 1500 ms.
+> *Un componente che non ha markup non e' un componente sbagliato: e' un componente il cui
+> contributo e' la geometria, e il template deve dirlo invece di inventarne uno.*
+
+> **I 14 non migrati non sono un residuo di pigrizia: sono le altre due risoluzioni di un
+> conflitto di modello.** Il border box della pista vale `contenuto + 23` (e' quello a
+> ritagliare) mentre lo spazio che occupa **nel flusso** vale `contenuto + 7`, perche' il
+> `margin: -8px -6px` del vendor ne toglie 16 e Figma non ha margini negativi. La compensazione
+> sta nel **genitore**, ogni consumatore l'ha risolta a modo suo e i totali tornano: migrarli
+> muove il flusso, quindi si fa nel giro della schermata. `RESIDUI.md` §28 col conto gia' fatto
+> per `brand`.
+
+**Tre trappole dell'API, e la seconda e' nuova.**
+
+> ⚠ **Ri-camminare un frame che hai appena modificato non funziona nemmeno ri-risolvendolo per
+> id**: `getNodeByIdAsync` restituisce un albero **in cache**, e la camminata muore su un
+> discendente che non esiste piu'. La forma che regge non e' «ri-risolvi la radice», e' **una
+> migrazione per frame per passata**, ripetuta finche' non ne resta nessuna — cioe' la passata
+> idempotente, dove pero' l'idempotenza vale *fra* le chiamate e non dentro.
+
+> ⚠ **Dopo aver spostato dei nodi in uno SLOT, `slot.children` restituisce proxy STANTII nella
+> stessa chiamata**: leggerne `.name` solleva «node does not exist», e siccome il codice era
+> nel `return`, la chiamata **transazionale ha annullato anche le scritture riuscite**. La
+> verifica si fa in una chiamata pulita; nella chiamata che scrive si leggono solo i campi del
+> nodo che hai creato (`inst.width`, `inst.height`, `parent.height`), che bastano a provare che
+> la geometria non si e' mossa.
+
+> **Uno SLOT vuoto non ha la trappola del primo append.** La regola «il primo `appendChild` deve
+> stare DA SOLO nella sua chiamata» nasce dalla **materializzazione** di uno slot con contenuto
+> di default: senza default non c'e' niente da materializzare, e undici slide sono entrate in
+> una passata sola. E' anche la ragione per cui il componente nasce **con lo slot vuoto**: un
+> default ereditato sarebbe la classe «contenuto di default mai autorato» gia' pagata quattro
+> volte.
+
+> ⚠ **E un predicato sul nome ha preso un elemento diverso: `/^slick-list\b/` cattura anche
+> `slick-list margin-bottom`**, che non e' la pista ma il distanziatore da 4px del vendor
+> (`.slick-slider .slick-list { margin-bottom: 4px }`). Sette nodi rinominati per sbaglio,
+> ripristinati con un predicato di **forma** — FRAME senza figli e alto 4 — che e' esatto e non
+> chiede il kit. *Quando si accorcia un nome in blocco, il predicato va scritto sulla cosa, non
+> sul prefisso.*
+
+**Di passaggio**: le piste portavano la ricetta **nel nome del layer** (una riga da 200
+caratteri, ripetuta su ogni banda). Ora sta nella descrizione del componente e i layer si
+chiamano `slick-list` — che e' la direttiva dell'utente sui nomi, ottenuta come effetto
+collaterale della componentizzazione invece che con una passata di rinomina. E due etichette
+stale corrette: i blocchi di cartiglio dicevano `carousel-servizi` mentre i set si chiamano
+`carousel-services`.
+
+**`Ripple` chiuso nello stesso giro**, perche' era l'unico «scoperto produttivo» del gate di
+copertura: COMPONENT vivo con 6 istanze, **senza descrizione e senza template**. Fatti del kit
+da non ri-derivare (core.css:712): 140x140, raggio 140, `position:absolute`, `margin -70/-70`
+— quindi **centrato sul punto del click** —, `opacity: 0` a riposo, `border-width: 20`, cioe'
+un **anello** e non un disco; `pulse` 1100 ms `cubic-bezier(.165,.84,.44,1)` a iterazione
+singola, che anima anche il `border-width` da 20 a 0. Colore in quattro casi: bianco di base,
+`#4270e4` su `.btn-default` (:742), `#5d5e61` dentro `.concept-b`/`.panel-cards-trendy` non
+scuri (:746), bianco sotto `.mode-dark` (:751). Il JS lo esclude da `.btn-cta`, `.btn-link`,
+`.back-side-panel` e da ogni bottone con `disabled` o `readonly`: **l'assenza dell'anello su
+`State=disabled`, su `link-default` e su `button-icon` e' fedele, non una dimenticanza.**

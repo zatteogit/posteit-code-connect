@@ -726,6 +726,37 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
+### 28. Le 14 piste di carosello nelle altre due ricette
+
+Il 04/09 e' nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e sono stati
+migrati i **16 consumatori gia' nella ricetta canonica** — `8/18/15/18`, gap 24, clip — su
+`home` e `index · MyPoste`: **quattro impronte del gate identiche al baseline**, zero pixel.
+
+Restano **14 piste di pagina** in due ricette diverse, e sono le altre due risoluzioni dello
+stesso conflitto:
+
+| ricetta | n | dove |
+|---|---:|---|
+| `0/18/0/18` | 6 | `home` xs ×2, `brand` ×4 |
+| `0/18/7/18` | 8 | `a02` ×4, `scheda-default` ×4 |
+
+⚠ **Non si migrano in blocco, e la ragione e' di modello, non di prudenza.** Il border box di
+`.slick-list` vale `contenuto + 23` (e' quello a ritagliare: `padding 8px 6px 15px 6px`), mentre
+lo spazio che occupa **nel flusso** vale `contenuto + 7`, perche' il `margin: -8px -6px` del
+vendor ne toglie 16 — e Figma non ha margini negativi. La compensazione sta quindi nel
+**genitore**, ogni consumatore l'ha risolta a modo suo, e i totali tornano: `brand` porta la
+pista `FIXED` con la riga a `pad 24/39`, `scheda-default` la tiene a `y=0` con la riga a pad 0.
+Portarle alla ricetta canonica **muove il flusso**, quindi si fanno nel giro della loro
+schermata — tutte e quattro sono chiuse.
+
+> Il conto per `brand` sm, gia' fatto: pista `0/18/0/18` h 390 dentro una riga `pad 24/0/39/0`
+> (453). Con la ricetta canonica la pista va a 413 e la riga a `pad 24/0/16/0`, che lascia 453.
+
+⚠ E lo stesso giro ha lasciato **6 piste con `pad 0/0/0/0` e un figlio solo**: sono i caroselli
+**fade** (`banner-campaign`), dove una slide sostituisce l'altra e la traccia non scorre. Non
+sono in questa lista — il loro `.slick-list` non ritaglia e non ha il gioco per lato.
+
+
 ---
 
 ## Archivi separati, che restano dove sono
