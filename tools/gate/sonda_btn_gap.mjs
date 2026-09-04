@@ -36,11 +36,27 @@ const RACCOGLI = () => {
       // il wrapper: <span class="block-xs"> oppure il .btn nudo
       const wa = btn[i - 1].parentElement, wb = btn[i].parentElement
       const spanA = wa && wa !== c ? wa.className : null
+      // IL GAP SI SCOMPONE, NON SI DEDUCE. Fra due bottoni affiancati la distanza
+      // e' `margin-right del primo + margin-left del secondo + whitespace inline`,
+      // e ognuno dei tre ha un portatore diverso. Dedurre il discriminante dalla
+      // classe del contenitore e' costato una voce di backlog sbagliata (04/09):
+      // `.btn-container-flow` sta su 4 pagine e il gap 8 su 4 pagine, ma
+      // l'intersezione e' 2 — `landing` e `premium` rendono 8 senza quella classe.
+      const sa = getComputedStyle(btn[i - 1]), sb = getComputedStyle(btn[i])
+      const sc = getComputedStyle(c)
       out.push({
         gap: r2(b.x - (a.x + a.width)),
         span: spanA, n: btn.length,
         cls: btn[i].className,
-        fs: r2(parseFloat(getComputedStyle(c).fontSize)),
+        clsPrec: btn[i - 1].className,
+        contCls: String(c.className || ''),
+        // i tre addendi, misurati invece che dedotti
+        mrPrec: r2(parseFloat(sa.marginRight)), mlSucc: r2(parseFloat(sb.marginLeft)),
+        floatPrec: sa.float, floatSucc: sb.float, dispPrec: sa.display,
+        contDisp: sc.display, contGap: sc.gap, contTa: sc.textAlign,
+        // il wrapper fra il .btn e il .btn-container, se c'e'
+        wrapPrec: wa && wa !== c ? wa.tagName.toLowerCase() + '.' + String(wa.className || '') : null,
+        fs: r2(parseFloat(sc.fontSize)),
       })
     }
   }

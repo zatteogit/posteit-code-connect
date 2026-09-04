@@ -150,24 +150,67 @@ c'è.
 
 ---
 
-### 5-ter. Il gap fra due bottoni affiancati: il kit ne ha DUE, Figma ne applica uno
+### ~~5-ter. Il gap fra due bottoni affiancati~~ — CHIUSA il 04/09
 
-Misurato il 04/09 con `scratchpad/sonda_btn_gap.mjs` (50 pagine × 4 larghezze): delle **74
-coppie di `.btn` davvero adiacenti** dentro un `.btn-container`, **59 rendono gap 4,5** (11
-pagine) e **14 rendono gap 8** (4 pagine). Il discriminante ha un'ancora:
-`.btn-container-flow .btn { float: left; margin-right: 8px }` (**`core.css:9921`**) — dove
-quella classe c'è i bottoni **flottano** e il margine è dichiarato; dove non c'è, a separarli è
-il **whitespace inline** fra due elementi inline-block, che a Inter 16 vale 4,5.
+Il kit ha **tre** gap fra due `.btn` adiacenti, e si scompongono invece di dedursi:
+`gap = margin-right del primo + margin-left del secondo + whitespace inline`, dove il
+whitespace vale **4,5** (l'avanzamento del carattere spazio in Inter Regular a 16) e c'e'
+solo se nessuno dei due flotta e il contenitore non e' flex. Misurato su 50 pagine x 4
+larghezze (`tools/gate/sonda_btn_gap.mjs`, base `scratchpad/btn-default/gap-kit.json`):
 
-L'`itemSpacing` dello slot `Bottoni` di `button-group` vale **8 su tutti**: è il valore di
-`-flow` applicato anche ai 59 che non lo sono. Effetto misurato su `gamma` sm: il secondo
-bottone parte a **177** dove il kit lo mette a **173,19**.
+| gap | n | causa |
+|---:|---:|---|
+| **4,5** | 59 | solo whitespace (nessuna classe di allineamento) |
+| **8** | 14 | `float: left` + `margin-right: 8` — `btn-container-left` (`landing`, `premium`) e `-flow` (`form-01`, `form-privacy`) |
+| 20,5 | 3 | `me-3` (16) + whitespace, su `conti` |
+| 16 | 1 | contenitore **flex** con `column-gap-3`, su `menu` a lg |
+| negativi | 9 | il primo flotta a **destra**: ordine visivo invertito (`-flow`) |
 
-**Difetto di sola larghezza** — invisibile alle 200 altezze, alle fasce e quasi al diff a
-blocchi. È un giro di **famiglia** (`button-group` ha ~685 istanze): chiede il censimento di
-quante istanze stanno in un `.btn-container-flow` e quante no.
+**Il predicato che ha ordinato il lavoro non e' «e' un letterale»: e' «morde».** Sulle 200
+bande `button-group` ha **144 istanze** e **124 hanno un bottone solo**, quindi il gap e'
+inerte: quelle che mordono sono **20**, su sei pagine (`gamma`, `menu`, `menu-detail`,
+`a03`, `b01`, `b03`) — e sono tutte e sei nel gruppo che il kit rende a **4,5**.
+
+Fatto: creato **`measure/inline-space`** = 4,5 in `.Primitives` e legato all'`itemSpacing`
+dei due slot `layout=inline` della main. ⚠ **Non in `spacing/gap/*`**: quella e' una scala
+scelta (2·4·8·12·16·24·32) e un valore misurato che prende un nome di scala la fa sembrare
+piu' fitta di quanto sia — la regola del 14/08 sulle frazioni, applicata a un valore che non
+e' nemmeno una spaziatura ma una **metrica del carattere**. Il `layout=stacked` resta a 16,
+che e' corretto (8+8 dei margini degli span `block-xs`).
+
+Le 133 istanze inline hanno seguito la main: **6 override** (a 4, su `menu`, `menu-detail` e
+`b01` a md e lg) ri-legati al token. **Cancello: 200 righe, quattro parti identiche riga per
+riga** (556 345,4052) — un gap di 3,5px su bottoni corti non muove nessuna altezza, ed e'
+esattamente la ragione per cui era sopravvissuto su sei schermate chiuse.
+
+⚠ Aperta di striscio, e non e' questa voce: su `landing`, `premium`, `form-01` e
+`form-privacy` il kit rende **due** bottoni affiancati e in Figma quelle istanze di
+`button-group` ne hanno **uno solo** visibile — o il secondo e' un frame grezzo fuori dal
+componente (documentato per `form-01`/`form-privacy`/`vol-01`), o manca. Da censire.
+
+📄 [`scratchpad/btn-default/gap-kit.json`](scratchpad/btn-default/gap-kit.json)
+
+---
 
 ## 🟡 Chiedono una misura kit-side o una decisione
+
+### 5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra — aperta il 04/09
+
+Rinominata la famiglia col doppio vocabolario (`title-extralarge-h1` … `title-h4` …
+`title-extrasmall-h5`), il picker legge **h1, h2, h3, h4, h5 e si ferma**: `h6, .h6` del kit
+e' **14/20 letter-spacing 0,17 peso 600** (`core.css:317-340`) e non ha uno stile `heading/*`.
+
+⚠ **Non e' automaticamente un buco.** Il suo unico consumatore noto — l'intestazione di
+colonna del footer — ha gia' `component/footer/column-heading`, creato il 27/08 proprio con
+quei valori. Prima di crearlo va censito chi altro nel kit rende `h6`/`.h6`, e se sono tutti
+coperti da stili di componente lo stile generico e' inventario morto.
+
+E resta il gemello della domanda: `title-large` e' l'unico della famiglia **senza tag**
+(`.title-large` 28/42 peso **700** costante) e `title-extralarge-h1` e' l'unico **responsive**
+(28/42 → 36/44 da 992, via `semantic/typography/heading/*/extralarge`). Nel picker i due
+rendono identici, perche' l'anteprima mostra il valore a xs: la distinzione vive solo nelle
+descrizioni, ed e' la coppia in cui sbagliare costa di piu'.
+
 
 ### 6. Le spaziature senza precedente: 3622 letterali di prodotto
 

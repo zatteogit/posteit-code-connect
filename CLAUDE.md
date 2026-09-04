@@ -16063,13 +16063,20 @@ il **genitore** e la **catena di fuoriuscita** dei margini.
 
 ### Il gap fra due bottoni: il kit ne ha due, e Figma applica il minoritario
 
-Misurato su 50 pagine × 4 larghezze (`scratchpad/sonda_btn_gap.mjs`): delle **74 coppie di
-`.btn` davvero adiacenti** dentro un `.btn-container`, **59 rendono gap 4,5** e **14 gap 8**. Il
-discriminante ha un'ancora — `.btn-container-flow .btn { float: left; margin-right: 8px }`
-(`core.css:9921`): dove quella classe c'è i bottoni **flottano** e il margine è dichiarato; dove
-non c'è, a separarli è il **whitespace inline** fra due inline-block, 4,5 a Inter 16.
-L'`itemSpacing` dello slot `Bottoni` di `button-group` vale **8 su tutti**. Voce 5-ter di
-`RESIDUI.md`: è un giro di famiglia (~685 istanze), non una coda.
+Misurato su 50 pagine × 4 larghezze (`tools/gate/sonda_btn_gap.mjs`): delle **74 coppie di
+`.btn` davvero adiacenti** dentro un `.btn-container`, **59 rendono gap 4,5** e **14 gap 8**.
+Dove il gap è 4,5 a separare i bottoni è il **whitespace inline** fra due inline-block, 4,5 a
+Inter 16; l'`itemSpacing` dello slot di `button-group` vale **8 su tutti** ed è legato a una
+variabile. Voce 5-ter di `RESIDUI.md`: è un giro di famiglia (~685 istanze), non una coda.
+
+> ⚠ **E il discriminante che avevo scritto era una correlazione, non una causa.** «Il gap 8 sta
+> dove c'è `.btn-container-flow`» regge su un conteggio — quella classe è su 4 pagine e il gap 8
+> su 4 pagine — e **l'intersezione è 2**: `landing` e `premium` rendono 8 con `.btn.btn-primary`
+> e senza quella classe. È la trappola già scritta in questo file *(«una correlazione perfetta
+> su sei casi si verifica cercando l'implicazione inversa»)*, ripetuta nello stesso giorno in
+> cui l'ho citata. Il portatore non si deduce dalla classe del contenitore: **si scompone il gap
+> nei suoi tre addendi** — `margin-right` del primo, `margin-left` del secondo, whitespace — e
+> ognuno ha un portatore diverso.
 
 ### Due correzioni eseguite, e la seconda vale per come si decide se è sicura
 
@@ -16087,3 +16094,113 @@ sulle 5 varianti che il wrap ce l'hanno, larghezze invariate. E la scomposizione
 è ora nella descrizione del set, coi due `paddingRight` frazionari spiegati: **compensano la
 differenza d'inchiostro fra i due rasterizzatori** (il kit scrive `” / ”` con gli spazi, il TEXT
 è `”/”` nudo), quindi si tocca il totale e mai un addendo da solo.
+
+## Il gap fra due bottoni si scompone, e 124 istanze su 144 non lo usano (04/09)
+
+Chiusa la voce 5-ter. Il kit ha **tre** gap fra due `.btn` adiacenti, e la formula che li
+spiega tutti e' `gap = margin-right del primo + margin-left del secondo + whitespace inline`,
+dove il whitespace vale **4,5** — l'avanzamento del carattere spazio in Inter Regular a 16
+(0,28125em) — e c'e' **solo** se nessuno dei due flotta e il contenitore non e' flex.
+Misurato su 50 pagine x 4 larghezze: **59 coppie a 4,5**, **14 a 8** (`float: left` +
+`margin-right: 8`, che danno `btn-container-left` e `-flow`), 3 a 20,5 (`me-3` + whitespace),
+1 a 16 (contenitore flex con `column-gap-3`), 9 negative (il primo flotta a **destra**,
+quindi l'ordine visivo e' invertito).
+
+> **Il discriminante non e' una classe: e' l'aritmetica dei tre addendi.** Per due ore questa
+> voce ha dichiarato che a decidere fosse `.btn-container-flow`, perche' quella classe sta su
+> 4 pagine e il gap 8 su 4 pagine — ma **l'intersezione e' 2**: `landing` e `premium` rendono
+> 8 senza quella classe. *Una correlazione perfetta su quattro casi si verifica cercando
+> l'implicazione inversa, non ricontando gli stessi quattro.*
+
+> **Il predicato che ordina il lavoro e' «morde», non «e' un letterale» — e qui ha diviso per
+> sette.** Su 200 bande `button-group` ha **144 istanze** e **124 hanno un bottone solo**: con
+> un figlio solo l'`itemSpacing` non separa niente. Quelle che mordono sono **20**, su sei
+> pagine, e sono tutte e sei nel gruppo che il kit rende a 4,5. Senza quella colonna il
+> censimento e' una lista di 144 lavori indistinti.
+
+Portatore: **`measure/inline-space`** = 4,5 in `.Primitives`, legato all'`itemSpacing` dei due
+slot `layout=inline`. ⚠ **Non in `spacing/gap/*`**: quella e' una scala scelta
+(2·4·8·12·16·24·32), e un valore misurato che prende un nome di scala la fa sembrare piu'
+fitta di quanto sia — la regola del 14/08 sulle frazioni, applicata a un valore che non e'
+nemmeno una spaziatura ma una **metrica del carattere**. Lo `stacked` resta 16 (8+8 dei
+margini degli span `block-xs`), che e' gia' giusto.
+
+Le 133 istanze inline hanno seguito la main; **6 override** (a 4) ri-legati al token. Cancello:
+**200 righe, quattro parti identiche riga per riga** (556 345,4052). *Un gap di 3,5px su
+bottoni corti non muove nessuna altezza* — ed e' la ragione per cui sopravviveva su sei
+schermate chiuse.
+
+## `h3` e `h4` differiscono per la sola interlinea, e il conto dice di tenerli (04/09)
+
+Domanda dell'utente: e' un refuso del kit — lo collassiamo su `small`? **No, e la misura lo
+dice.** Nella scala (`core.css:309-322`, **nessuna media query**) h2 24/36, h3 **20/30**, h4
+**20/28**, h5 16/20, h6 14/20: h3 e h4 hanno lo stesso corpo, la stessa spaziatura e lo stesso
+peso, e differiscono per 2px di interlinea — l'unico gradino che non cambia corpo, per giunta
+stringendo l'interlinea su un livello piu' piccolo. E' un refuso, ed e' registrato come tale
+(`CENSIMENTO.md` §34).
+
+Ma non si collassa, e le tre ragioni sono in ordine di forza: **8 dei 9 elementi che rendono
+20/28 vengono da un COMPONENTE** (`<h4 class="cards-text-heading">` in `cards-default-call-01/02`
+e `cards-default-up`), quindi un override non e' un'opzione; sono **2px per riga su cinque
+schermate chiuse**, su titoli che vanno a capo; e **«poi correggo solo l'interlinea» non e'
+disponibile** — sovrascrivere una proprieta' dopo `setTextStyleIdAsync` butta via l'intero
+stile, quindi «`small` con un'interlinea diversa» *e'* uno stile separato, scritto peggio.
+
+Misura, da non ri-derivare (`scratchpad/sonda-h4.mjs`, 50 pagine x 4 larghezze, 957 elementi a
+corpo 20): rampa **h4 resa da 9 elementi per banda su 4 pagine**, rampa **h3 da 229 per banda
+su 36 pagine**, e **zero elementi su 139 cambiano firma fra le bande** — a corpo 20 il kit e'
+interamente costante.
+
+> ⚠ **Un predicato sul VALORE conta anche chi ci arriva per un'altra regola.** «Interlinea 28»
+> ha pescato un `<h1 class="clearfix">` di `vol-01` a xs, che rende 20/28 per
+> `.abstract-cart .price-detail` (`core.css:6738`) e non e' un h4. Il conto onesto e' 9, non 10.
+
+> **E la sonda si e' smentita da sola sul caso responsive.** Il `.h4.content-heading` di
+> `profilo` **esce** dalla popolazione a corpo 20 a 1334: e' l'unico dei dieci che a lg passa a
+> 28/42, perche' li' vince `/* Pop - cross */` (`core.css:14377`) su `.h4` per ordine di
+> sorgente a pari specificita' — e ha il suo stile, `.component/section/heading-h4`. Un'assenza
+> in un conteggio puo' essere la conferma di un'ipotesi che stavi cercando altrove.
+
+### Le SETTE rampe, e perche' nessuno dei due vocabolari le copre
+
+| metriche | peso | tag | classe `.title-*` | stile |
+|---|---:|---|---|---|
+| 28/42/0,19 → **36/44 da 992** | 600 | `h1` `.h1` | `.title-extralarge` | `heading/title-extralarge-h1` |
+| 28/42/0,19 **costante** | **700** | — | **`.title-large`** | `heading/title-large` |
+| 24/36/0,16 | 700 | `h2` | `.title-medium` | `heading/title-medium-h2` |
+| 20/30/0 | 600 | `h3` | `.title-small` | `heading/title-small-h3` |
+| 20/28/0 | 600 | **`h4`** | — | `heading/title-h4` |
+| 16/20/0,17 | 600 | `h5` | `.title-extrasmall` | `heading/title-extrasmall-h5` |
+| 14/20/0,17 | 600 | **`h6`** | — | *(manca)* |
+
+> **Chiamarli `h1..h6` lascia `.title-large` senza nome; chiamarli `.title-*` lascia h4 e h6
+> senza.** Quindi il vocabolario misto non e' sciatteria: e' la forma del kit che affiora, e
+> cio' che mancava era la **regola scritta** — *lo stile porta il nome della classe `.title-*`
+> quando il kit ce l'ha, e il nome del tag quando non c'e'.* Ora e' in testa a tutte e sette le
+> descrizioni, e i nomi la portano tutti e due (decisione dell'utente: il doppio nome sta nel
+> **picker**, cioe' dove la scelta si fa, non solo nella descrizione che nessuno apre).
+
+> ⚠ **`.title-large` e `h1` rendono identici sotto 992 e sono cose diverse** (peso 700 contro
+> 600, costante contro responsive): il picker mostra il valore a xs, quindi la distinzione vive
+> solo nelle descrizioni. E' la coppia in cui sbagliare costa di piu'.
+
+> **E stavo per aprire un difetto che non esiste: «`heading/extralarge` e' piatto 28/42».**
+> Falso — la catena arriva a `semantic/typography/heading/*/extralarge` in `Responsive`, che
+> vale 28·28·**36**·36 e 42·42·**44**·44. A essere piatto era il mio risolutore, che segue gli
+> alias sul modo **default** di ogni collection. E' la trappola gia' scritta
+> (`Object.values(v.valuesByMode)[0]` da' un riferimento, non un numero; l'API che risolve nel
+> contesto e' `variable.resolveForConsumer(nodo)`), e la sua firma e' che il valore risolto
+> coincide con quello di **xs**.
+
+> **Un'etichetta di specimen e' una copia in cache del nome: ogni rinomina la fa divergere.**
+> Le sette righe della Scala Tipografica su Foundations portavano il nome vecchio come
+> etichetta **e** come nome del frame, su due livelli (riga + frame-etichetta). Si rigenerano
+> dallo stile che il **campione** indossa — non dal nome del frame, che e' proprio la cosa
+> stale. ⚠ E non si rigenerano mentre qualcuno rinomina: l'ho fatto due volte inseguendo
+> modifiche in corso, e la seconda ha scritto nomi gia' vecchi.
+
+> **Una rinomina che lascia il nome vecchio nelle descrizioni e' mezza rinomina**: 22
+> descrizioni citavano gli heading col nome di prima, e chi le legge cerca uno stile che non
+> esiste. ⚠ La passata che le ha aggiornate ne ha pero' riscritte **652**, perche' la
+> condizione «e' cambiato qualcosa» comprendeva anche lo scioglimento delle entita' accumulate:
+> il risultato e' giusto e il raggio d'azione era piu' largo di quello che intendevo.

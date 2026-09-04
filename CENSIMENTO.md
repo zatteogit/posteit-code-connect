@@ -832,3 +832,24 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     `.keybtn`, che sono tre servizi **diversi**. In Figma e' riprodotto com'e' (tre «Paga»),
     perche' il criterio e' la fedelta' alla resa; ma se i tre servizi dovevano essere diversi,
     e' il markup a essere sbagliato, non il design.
+
+34. **`h4` e `h3` differiscono per la sola interlinea, e nel verso sbagliato.** Nella scala
+    tipografica (`core.css:309-322`, **nessuna media query**) `h3, .h3, .title-small` vale
+    `1.25rem / 1.875rem` = **20/30** e `h4, .h4` vale `1.25rem / 1.75rem` = **20/28**: stesso
+    corpo, stessa spaziatura (0), stesso peso (600). E' l'unico gradino della scala che **non
+    cambia corpo** — h2 24, h3 20, h4 **20**, h5 16, h6 14 — e cambia l'interlinea *stringendola*
+    su un livello piu' piccolo, mentre la convenzione tipografica e' l'opposto (piu' il corpo
+    scende, piu' l'interlinea si allarga in proporzione). Le due rampe sono anche l'unica coppia
+    della scala che un lettore non puo' distinguere guardando un titolo isolato.
+    Misurato dal DOM su 50 pagine x 4 larghezze: la rampa **h4 e' resa da 9 elementi per banda su
+    4 pagine** (`assistenza-chiamaci` ×6 e `myposte-index` ×2 via `cards-default-call-01/02` e
+    `cards-default-up`, `bacheca-messaggio` ×1), la rampa **h3 da ~229 per banda su 36 pagine**;
+    e **nessuno dei 139 elementi a corpo 20 cambia firma fra le quattro bande**. Se i due gradini
+    dovevano essere lo stesso, la correzione costa una riga di CSS e in Figma un token; se
+    dovevano essere diversi, e' il **corpo** a dover cambiare, non l'interlinea. In Figma sono
+    modellati tutti e due (`heading/small` 20/30 e `heading/h4` 20/28), perche' il criterio e' la
+    fedelta' alla resa — ma la voce resta aperta finche' il team non decide.
+    ⚠ Da non confondere con `.h4.content-heading` (solo `profilo`): li' il 20/28 sotto 1200 e il
+    **28/42** da 1200 vengono da `/* Pop - cross */` (`core.css:14377`), che vince su `.h4` per
+    ordine di sorgente a pari specificita' — quella e' una rampa vera e ha il suo stile
+    (`.component/section/heading-h4`).
