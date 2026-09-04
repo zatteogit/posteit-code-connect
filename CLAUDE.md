@@ -15948,3 +15948,61 @@ sistemate nei `characters`; il censimento del 04/09, che legge `n.name`, ne ha t
 **81 su 84 avevano il testo gia' inglese e il nome ancora italiano**. Un TEXT ha due stringhe e
 una passata ne tocca una: il censimento successivo, se legge l'altra, le ritrova tutte e sembra
 che il lavoro non sia mai stato fatto.
+
+## L'underscore dice «stesso componente, altro contesto» (direttiva utente, 04/09)
+
+Convenzione proposta dall'utente e applicata: `accordion` base ·
+**`accordion_posteid-credentials`** specializzazione · `accordion-item` building block ·
+`.accordion-indicator` atom. **L'underscore separa la base dal CONTESTO in cui quella base
+si specializza; dentro ognuno dei due resta il kebab.** Il tier continua a stare nella pill
+del cartiglio e nel primo carattere; l'underscore aggiunge una distinzione che il kebab non
+sa esprimere.
+
+⚠ **Come il punto, un `_` come PRIMO carattere esclude dalla library pubblicata** — è la
+stessa condizione tecnica, non una convenzione grafica. Nella grammatica l'underscore sta
+sempre in mezzo: chi scrivesse `_accordion` credendo di fare stile toglierebbe un
+componente dalla libreria senza accorgersene.
+
+> **Il discriminante non è la forma del nome, è il KIT — e i due casi sono
+> indistinguibili a occhio.** `card-default-icon` (specializzazione) e `tile-content`
+> (pezzo) hanno la stessa identica forma: un nome il cui prefisso proprio è a sua volta una
+> famiglia. A separarli è l'**ancora**: una specializzazione condivide la classe base
+> **sullo stesso elemento** (`class="panel-cards panel-cards-default panel-cards-default-icon"`,
+> cioè classi concatenate col punto nel selettore); un pezzo è un'altra classe o un
+> discendente (`.panel-tile .tile-row`, cioè uno spazio nel selettore). Il censimento si
+> scrive su quello e non sui nomi: **84 candidati, 14 concatenati → underscore, 70
+> discendenti → invariati**.
+
+> **La rinomina non perde la proprietà «il nome è il selettore», perché per una
+> specializzazione il nome non era già un selettore singolo**: nel kit quella resa la
+> producono **due** classi sullo stesso elemento, quindi `card-default-icon` era comunque
+> una compressione. L'underscore la rende leggibile invece di lasciarla implicita.
+
+⚠ **E la metà della regola che si perde scrivendo è la seconda.** Tre nomi su quattordici
+sono nati `accordion_posteid_credentials`, `footer_milano_cortina`,
+`button-default_on_intro` — con l'underscore *dentro* il contesto, contro la regola che
+avevo appena scritto io. `posteid-credentials`, `milano-cortina` e `on-intro` sono **un**
+contesto ciascuno, non due livelli; `card-picture_mosaic_stretch` ne ha due davvero, ed è
+l'unico con due underscore legittimi. *Quando una regola ha due metà, quella che nessuno
+ripete è quella che si dimentica: va scritta come esempio, non come principio.*
+
+> **Una tavola che documenta i nomi è una cache dei nomi, e diverge a ogni rinomina.** La
+> sezione Tassonomia di Foundations citava `building-block-button-default` e
+> `building-block-table-row-cap` — il prefisso `building-block-` non esiste più nei nomi
+> dei set — e teneva fra le «eccezioni dichiarate» il `.layout/` che il 03/09 era stato
+> sciolto. Nessuno dei tre produceva un difetto di resa: producevano un lettore che cerca
+> un set col nome sbagliato. Corretti nello stesso giro, e al posto di `.layout/` ci sta
+> ora il vincolo dell'underscore in testa.
+
+**Cancello**: quattro impronte identiche al baseline (3722701944 · 3799039282 · 3548158092 ·
+3036692565), 200 frame, zero sbordi; `npx tsc --noEmit` pulito; i due gate Code Connect a
+**349 template confrontati** e **189 enum**, zero drift. *Un cambio di vocabolario si
+verifica dal fatto che NON muove niente* — e i 17 template allineati con una passata che
+ordina le chiavi **per lunghezza decrescente**, altrimenti `card-picture-mosaic` si mangia
+`card-picture-mosaic-stretch`.
+
+I quattordici: `accordion_posteid-credentials` · `box-summary_account` ·
+`button-default_on-intro` · `card-bg-config-01_stretch` · `card-default_call` ·
+`card-default_icon` · `card-default_news` · `card-detailed-bg_stretch` ·
+`card-picture_mosaic` · `card-picture_mosaic_stretch` · `card-picture_stretch` ·
+`card-reactive_icon` · `footer_milano-cortina` · `media_wizard`.

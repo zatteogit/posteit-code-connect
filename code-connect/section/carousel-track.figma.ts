@@ -6,9 +6,9 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 // Le slide. Sono contenuto: quante e di quale famiglia lo decide la pagina —
-// sui consumatori vivi si va da 3 a 11, e le famiglie sono card-default-news,
-// card-comparison, card-picture, card-picture-mosaic,
-// card-bg-config-01-stretch, box-message-frame.
+// sui consumatori vivi si va da 3 a 11, e le famiglie sono card-default_news,
+// card-comparison, card-picture, card-picture_mosaic,
+// card-bg-config-01_stretch, box-message-frame.
 const slides = instance.getSlot('Slides')
 
 // ⚠ QUESTO COMPONENTE NON EMETTE MARKUP PROPRIO, ED E' CORRETTO COSI'.

@@ -859,15 +859,18 @@ ripristino porta via insieme al danno.
 6. **`.ripple` — atomo + blocco EXAMPLE / DOC** (decisione utente): il prefisso lo mette lo
    script di ripristino, il blocco che ne dichiara durata, easing e i quattro colori no.
 
-**E una convenzione di naming proposta dall’utente**, da confermare prima di applicarla:
-`accordion` base · `accordion_posteid-credentials` specializzazione · `accordion-item` building
-block · `.accordion-indicator` atomo. Misurato: **250 nomi su 257 sono gia’ kebab** (194 piani
-+ 56 col punto) e gli underscore sono **zero**, quindi il carattere e’ libero. L’underscore
-porta una distinzione che il kebab non ha — nel kit la specializzazione condivide la classe
-base (`class="panel-cards panel-cards-detailed"`) mentre il pezzo e’ un’altra classe — e non
-perde la proprieta’ «il nome e’ il selettore», perche’ per una specializzazione il nome non era
-gia’ un selettore singolo. ⚠ Vincolo da scrivere nella regola: **`_` come PRIMO carattere
-esclude dalla pubblicazione**, esattamente come `.`.
+✅ **La convenzione di naming e’ ESEGUITA il 04/09** (direttiva utente: «ok per la
+convenzione con underscore, applicala»). `accordion` base · `accordion_posteid-credentials`
+specializzazione · `accordion-item` building block · `.accordion-indicator` atomo:
+l’underscore separa la base dal CONTESTO, e dentro ognuno dei due resta il kebab.
+Quattordici set rinominati (cartigli e titoli compresi), 17 template Code Connect allineati,
+gate a **quattro impronte identiche al baseline**, `tsc` pulito e i due gate Code Connect a
+zero drift. Il metodo, il discriminante kit-side (specializzazione = classi concatenate col
+punto sullo stesso elemento; pezzo = discendente) e le tre correzioni a me stesso stanno in
+`CLAUDE.md`, sezione «L’underscore dice “stesso componente, altro contesto”». ⚠ Il vincolo
+da non perdere: **`_` come PRIMO carattere esclude dalla pubblicazione**, esattamente come
+`.` — ed e’ ora fra le eccezioni dichiarate della sezione Tassonomia di Foundations, al
+posto del `.layout/` che il 03/09 era stato sciolto.
 
 ## Archivi separati, che restano dove sono
 

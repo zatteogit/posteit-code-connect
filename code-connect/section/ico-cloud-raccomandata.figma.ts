@@ -26,7 +26,7 @@ import figma from 'figma'
 //    nasconde la lacuna invece di segnalarla.
 // 2) NON È NELLE DIPENDENZE DELLA CARD. `Card/reactive/icon` ha come
 //    `Image Type` lo swap su `Badge-80x80/Prodotti`, che nel kit questa card non
-//    usa mai (punto 1 di card-reactive-icon.figma.ts). Questi due componenti sono
+//    usa mai (punto 1 di card-reactive_icon.figma.ts). Questi due componenti sono
 //    l'immagine che il kit rende davvero: lo swap andrebbe puntato qui.
 export default {
   example: figma.code`<img loading="lazy" src="/assets-da/core/img/ico/ico-cloud-raccomandata.svg" class="img-responsive" alt="">`,

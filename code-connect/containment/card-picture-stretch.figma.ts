@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=417-4584
 // source=kit_posteit_current/includes-da/object/cards-picture-stretch-01.html
-// component=card-picture-stretch
+// component=card-picture_stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -90,7 +90,7 @@ const paragraphClasses = 'line-clamp line-clamp-2 line-clamp-xs-3'
 //    segnaposto dei template figli.
 export default {
   example: figma.code`<div class="${panelClasses}"><div class="cards-wrap picture-wrap picture-wrap-left">${pictureCode}</div><div class="cards-wrap panel-wrap panel-wrap-right"><div class="panel-heading"><h3 class="cards-text-heading">${heading}</h3></div><div class="panel-body"><div class="row"><div class="col-xs-12"><div class="cards-content"><p class="${paragraphClasses}">${paragraph}</p></div></div></div></div><div class="panel-footer"><div class="row"><div class="col-xs-12">${buttonGroupCode}</div></div></div></div></div>`,
-  id: 'card-picture-stretch',
+  id: 'card-picture_stretch',
   metadata: {
     nestable: true,
     props: { breakpoint: breakpointClass },

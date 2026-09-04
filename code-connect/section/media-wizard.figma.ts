@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11760-2736
 // source=kit_posteit_current/includes-da/object/pills-light-wizard-04.html
-// component=media-wizard
+// component=media_wizard
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // Il contenuto "Risparmia tempo": testo a sinistra, illustrazione a destra e
-// CTA opzionale. Questo componente possiede soltanto `.media.media-wizard`;
+// CTA opzionale. Questo componente possiede soltanto `.media.media_wizard`;
 // superficie e padding sono del wrapper `main-pills` (11765:3880).
 //
 // ATTENZIONE a non confonderla con `.pattern/card/wizard` della page Display:
@@ -59,7 +59,7 @@ const buttonBlock = hasButton
 //    renderebbe esplicita la scelta dell'asset anche nel template.
 export default {
   example: figma.code`
-    <div class="media media-wizard">
+    <div class="media media_wizard">
       <div class="media-body">
         <div class="media-wrap">
           <div class="row">
@@ -76,7 +76,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'media-wizard',
+  id: 'media_wizard',
   metadata: {
     nestable: true,
     props: { breakpoint, hasButton, imageSize },
