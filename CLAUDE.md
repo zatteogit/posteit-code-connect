@@ -15308,3 +15308,80 @@ in CSS quel colore *è* letteralmente lo stesso valore — non due token che con
 **Chiusa nello stesso giro la «specifica focus» accesa** (terzo commento): 63 nodi
 `SPECIFICA FOCUS`, **18 ancora visibili**, tutti su Card. Spenti — il nodo resta, quindi la
 misura resta leggibile nell'albero, e la resa torna quella del kit su ogni istanza.
+
+## Il predicato che guarda il nodo esterno accusa chi dipinge bene (04/09)
+
+Giro sui commenti aperti da estate '26. Il censimento li ordina: **47 aperti dopo giugno,
+tutti con una risposta**, e quelli che chiedono ancora qualcosa sono i **23 in cui l'ultima
+parola e' dell'utente**. Cinque chiusi in questo giro, con le quattro parti del cancello
+**identiche riga per riga** al baseline (3722701944 · 3799039282 · 3548158092 · 3036692565).
+
+**Fatto del kit da non ri-derivare** — il fondo dei controlli: `.form-control` e'
+**`background-color: #fff`** (`core.css:4935`) e `.form-control[disabled], [readonly]` lo
+porta a **`transparent`** con bordo **2px tratteggiato `#C6C6C9`** (`:5263`). Misurato dal
+DOM su `ui-elements-form` (che rende tutti i controlli del kit): **61 attivi su 61 bianchi,
+10 disabilitati su 10 trasparenti**, senza eccezioni — input, select, textarea e le otto
+caselle OTP. ⚠ `select.form-control` (`:5088`, `:5103`) dichiara solo `background-image`,
+`-position`, `-repeat` e `-size`: sono longhand, quindi **non azzerano il colore** — con lo
+shorthand `background:` l'avrebbero fatto.
+
+> **Il predicato che cerca «il nodo chiamato input» prende il piu' ESTERNO, e allora tre set
+> sani su cinque risultano trasparenti.** La mia prima lettura dava `select`, `text-field`,
+> `text-field-OTP` e `.input-OTP` tutti senza fondo: cercando invece **tutti i fill SOLID
+> visibili su un nodo largo piu' di 20**, `text-field` dipinge su `input(351x40)`, `select`
+> su `content(304x28)` e `text-area` su `input(327x151)` — tutti `#ffffff` legati a
+> `color/display/surface/default`, con le sole varianti `disabled` trasparenti, cioe' il kit
+> alla lettera. I difetti veri erano **due**, non quattro. *Un censimento che indirizza per
+> nome sceglie un nodo; quello che indirizza per PROPRIETA' trova chi la porta.*
+
+> **E il modello era gia' nel file, eseguito bene da `text-area`**: quindici varianti col
+> fondo legato e le due `disabled` senza. Non c'era niente da progettare — la correzione dei
+> due OTP e' copiare il fratello che il kit lo rispetta gia'. Otto varianti di `.input-OTP`
+> dipinte, **40 caselle** propagate dalla main dentro `text-field-OTP`, zero istanze sulle
+> 200 bande.
+
+### Le anteprime per modo esistono gia', e non si chiamano cosi'
+
+Alla domanda «se teniamo queste anteprime come showcase, dobbiamo farlo anche per gli
+altri?» la risposta e' un censimento, non un'opinione. Su **163 component set**:
+
+| | n | perche' |
+|---|---:|---|
+| con asse `breakpoint` | **51** | l'anteprima ce l'hanno **dentro**: sono le varianti, ognuna col proprio pin (**357** pin su 7 page) |
+| che rispondono **per modo** | **32** | rendono al modo di default della collection (`xs`): gli altri tre **non si vedono** |
+| mute | 80 | non rispondono al breakpoint |
+
+Le quattro colonne `anteprima — xs/sm/md/lg` di Navigation sono le **uniche** frame che si
+chiamano cosi' in tutto il file, e `header` sta nei 32: sono la risposta al proprio caso.
+
+> **La coda lunga decide quali valgono la pena, e senza contarla la risposta e' 32.** Nove
+> famiglie legano **sei o piu'** variabili responsive (`header` 13, `card-service` 12,
+> `card-default` 10, …) e dodici ne legano **una sola** — `.grid-row` un margin-top,
+> `text-field-OTP` un gap: li' quattro anteprime documenterebbero **un numero**, la cui rampa
+> sta gia' in tavola su Foundations. *Un censimento che si ferma al conteggio propone
+> trentadue lavori; quello che guarda la distribuzione ne propone nove.*
+
+### Cambiare il default di una property: l'ordine e' la garanzia
+
+> **`overrides` non elenca le `componentProperties`** — su dieci istanze di `card-service` i
+> campi sono `height, itemSpacing, name, width`, e il valore di `has summary` non compare in
+> nessuna. Quindi **per lettura non si sa** se un `false` sia un override o l'eredita' del
+> default, e cambiare il default accenderebbe i secondi. Si aggiunge a `minWidth`/`maxWidth`
+> e ai legami di variabile: *l'elenco degli override e' incompleto per piu' di una classe di
+> proprieta', e non lo dichiara.*
+>
+> La forma che regge non richiede di saperlo: **si scrive il valore voluto sui consumatori
+> che lo vogliono diverso, poi si cambia il default** — la scrittura e' idempotente, quindi
+> e' un no-op se l'override c'era gia'. Qui l'esperimento e' stato reversibile e ha risposto
+> da se': portato il default a `true`, i cinque consumatori spenti sono rimasti a **114** e i
+> cinque accesi a **214**, col frame fermo a 5411,64.
+
+> ⚠ **Dodicesima volta che un tetto di profondita' risponde «niente» senza fallire.** Il
+> TEXT del riepilogo sta a profondita' **7** (`variante > top > panel-body > cards-content >
+> box-rack > SLOT > form-group > TEXT`) e la camminata si fermava a 6: il log diceva
+> «nessun 0,00 trovato», che si legge come «il segnaposto non c'e'».
+
+Chiuso nello stesso giro il segnaposto che l'utente aveva nominato: lo slot di `card-service`
+portava **«0,00€»** dove il kit dà **«15.430,20€»** (`myposte/index.shtml:481`; le altre
+quattro card 180,90€ · 1 · 1 · 1). Zero pixel — i cinque consumatori accesi hanno autorato il
+proprio contenuto, i cinque spenti lo ereditano e non lo mostrano.
