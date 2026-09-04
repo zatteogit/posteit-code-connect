@@ -14743,3 +14743,30 @@ si legge quella lista.
 `scheda-default`, `a06`, i pattern di Concept B): un `<img>` dentro `<!-- -->` si legge come
 markup vivo se si guarda il file con un `grep` invece che il DOM. Il controllo costa una riga —
 misurare il selettore sul reso — e la risposta `.wrap-logo non trovato` è la prova.
+
+## Il grezzo di un campo legato, visto dall'altro verso (04/09, il filetto dell'advantage)
+
+Chiusa la voce 12 di `RESIDUI.md` — *«tre portatori della stessa presenza»* — e dei tre ne
+restava **uno**, che era un nome.
+
+- La property orfana **`has border` non esiste più** (rimossa da un giro sulle orfane): il set
+  dichiara `has subinfo`, `has info`, `has regular price`, `type`, `color`.
+- Il **`maxWidth: 1` non era «un residuo del morsetto»**: `minWidth` e `maxWidth` del nodo
+  `border` sono **legati** a un token per modo (`0 · 24 · 32 · 32`, il rientro `ps-sm-4` +
+  `ps-md-5`), e `resolveForConsumer` sul nodo dà **0** a xs. L'1 è il **grezzo** del campo.
+- Restava il **gruppo nel nome**, e il censimento lo ha condannato: i due token stavano sotto
+  `component/card/detailed/` e i **nove** consumatori sono le varianti di
+  `.advantage-detail-spec-container` — zero in `card/detailed`. Rinominati sotto
+  `component/advantage-detail-spec/`, con l'ancora in descrizione. Gate identico alla cifra.
+
+> **Il grezzo di un campo legato inganna nei DUE versi, e vanno tenuti distinti.** Su un `fills`
+> è il **render** a leggere il grezzo, quindi un colore sbagliato si vede e l'API dice che è a
+> posto (la classe dei 381 legami del 27/08). Su `minWidth`/`maxWidth` è il contrario: il
+> **layout risolve** e il grezzo resta lì a mentire a chi legge il campo — è così che un `1` è
+> stato letto come un morsetto arbitrario e ha aperto una voce di backlog. In tutti e due i casi
+> il valore da citare è `variabile.resolveForConsumer(nodo)`, mai `n.campo`.
+
+> **Il gruppo nel nome di un token è un'affermazione verificabile, e il censimento dei
+> consumatori è la verifica** — terza volta dopo `fedbar/show-assistenza-label` e
+> `top/show-label-user`. Il costo di lasciarlo sbagliato non è di resa: è che chi cerca la
+> regola dell'advantage sotto la sua famiglia non la trova e ne crea una nuova.

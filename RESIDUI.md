@@ -222,12 +222,23 @@ campionate riga per riga contro il kit — **conteggi di pixel identici, scarto 
 `padding: 1px` del blocco, già accettato su `a01`). Diario in
 [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
 
-### 12. `advantage-detail-spec/contenitore`: tre portatori della stessa presenza
+### 12. ~~`advantage-detail-spec/contenitore`: tre portatori della stessa presenza~~ — CHIUSA il 04/09
 
-Il nodo `border` spento con un `maxWidth: 1` residuo del morsetto; il suo `visible` legato a
-`component/card/detailed/advantage-has-border-left` — un token di un'**altra famiglia**; e la
-property orfana `has border`, che ha default `true` e accenderebbe un bordo su ogni istanza (il
-kit ne ha 21 su 36 senza).
+**Dei tre portatori ne restava uno, e non era quello che la voce descriveva.**
+
+- La property orfana **`has border` non esiste più**: il set dichiara `has subinfo`, `has info`,
+  `has regular price`, `type`, `color`. Rimossa da un giro sulle orfane.
+- Il **`maxWidth: 1` non è un residuo del morsetto**: è il valore **GREZZO** del campo, che il
+  legame scavalca. `minWidth` e `maxWidth` sono legati a un token per modo (`0 · 24 · 32 · 32`)
+  e `resolveForConsumer` sul nodo dà **0** a xs, cioè il nodo sparisce dove il kit non ha il
+  filetto. È la stessa forma già nota per i `fills`, col verso opposto: lì il render legge il
+  grezzo, qui il layout risolve.
+- Restava il **nome**: `component/card/detailed/advantage-{has-border-left,border-distance}`
+  dichiarava un gruppo che **non ha nessun consumatore** di quei token — i nove sono le varianti
+  di `.advantage-detail-spec-container`, censite su tutte le page di libreria. Rinominati in
+  `component/advantage-detail-spec/{has-border-left,border-distance}`, con l'ancora nella
+  descrizione (`border-sm-left` a `core.css:2628`/`:2773`; `ps-sm-4` + `ps-md-5`). Gate identico
+  alla cifra: una rinomina non muove un pixel.
 
 ### 12-bis. La mappa delle famiglie dei bottoni: dove il kit ne ha uno e Figma no
 
