@@ -14033,3 +14033,63 @@ identiche alla cifra al baseline (**556 345,4052**). Dettaglio, tabella per page
 > e il confronto che tiene resta **riga per riga**, perché due errori di segno opposto dentro
 > la stessa parte danno la stessa somma (`login` −4 e `assistenza-recupero-credenziali` +6
 > stavano tutti e due in `p1`, che è uscita a +2 invece che a zero).
+
+## Su un design system maturo il valore condiviso è il sintomo che il semantico funziona (03/09)
+
+Terza voce della coda — *«assicuriamoci che non ci siano stili o variabili ridondanti»*.
+Censimento sui **quattro carrier** (alias fra variabili · legami da stile · `boundVariables`
+di nodo · alias su property d'istanza), 117 000 nodi: **843 variabili consumate su 931**.
+Rimozioni difendibili: **quattro**. Dettaglio, classificazione delle 88 orfane e voci aperte
+in [`scratchpad/censimento-token-stili.md`](scratchpad/censimento-token-stili.md).
+
+> **63 gruppi di variabili condividono un valore e nessuno è un doppione.** Primitiva +
+> semantica con lo stesso numero *è* la catena di tier; `color/feedback/{label,border,icon,
+> background}/success` sono quattro **ruoli** su un colore, ed è esattamente ciò per cui un
+> livello semantico esiste — il giorno in cui il bordo di successo cambia si tocca una riga
+> sola. Su 120 stili di testo i gruppi con metriche identiche sono **due**, e dentro ci sono
+> cinque ancore distinte del kit. *Il predicato «stesso valore» misura il valore, non il
+> ruolo: proporre di fondere quei 63 gruppi porterebbe 200 token a 60 e renderebbe
+> impossibile ogni correzione mirata.*
+
+**La ridondanza vera era una famiglia modellata due volte, con i consumatori spartiti.**
+`component/cerca/filter/*` e `component/search-filter/*` descrivono la **stessa** barra
+filtri, sugli stessi nodi e con gli stessi valori: `cerca-mappa` legava la prima,
+`cerca-mappa-risultati` la seconda. Consolidata su `search-filter` — *il posto in cui un
+componente viene usato non è il suo nome*, la regola di `support` → `wizard` — creando
+`component/search-filter/button-width` e cancellando le tre gemelle a censimento verde
+(0 · 0 · 0 su 112 310 nodi). E lo stile `.demo/hero/concept-b/bg-07`, che il kit non ha
+(`bg-color-custom-01..06`, `core.css:8036-8059`): regola dell'ancora, cancellato. ⚠ `bg-03`
+e `bg-06` restano orfani **e si tengono**: le classi esistono, e una famiglia dichiarata si
+tiene intera come si tiene una colonna inutilizzata di `tech/grid`.
+
+> ⚠ **`typography/size/N` significava due cose, e la differenza era il NUMERO.** In
+> `.Primitives` N è il **gradino** (`size/9` = 32, `size/16` = 60), in `.Documentation` sono
+> i **pixel** (`size/9` = 9): otto nomi identici con valori diversi. È la classe di
+> `button/default/height-md`. Rinominata la scala della documentazione in
+> **`typography/size-px/N`** — si rinomina la collection **privata**, non le primitive
+> pubblicate: il nome delle primitive è onesto *come indice*, e cambiare un vocabolario
+> pubblicato è una decisione di chi possiede il sistema.
+
+> **«Zero consumatori» non è la definizione di orfana: la definizione è «nessuno la legge»,
+> e un lettore può stare fuori da Figma.** `Is Link` è la prova — non visiva, referenziata da
+> nessun nodo, letta da **cinque template Code Connect**: ogni censimento sui carrier la
+> propone per la cancellazione. Delle 88 orfane, **47 si tengono per costruzione** (gradini
+> di scala, colonne della tabella `tech/grid`, arredo della documentazione, e tre che non
+> possono avere consumatori perché Figma non lega la distanza fra due SECTION); **25 sono
+> cablaggio non finito** (le rampe `utility/spacing/*`, che il kit usa 2799 volte); il resto
+> si decide una per una.
+
+> **L'incoerenza fra fratelli funziona anche sugli STILI.** 100 su 120 legavano
+> `typography/font-family` e 20 no — e fra i 20 c'erano tre dei cinque stili con metriche
+> identiche, cioè stessa faccia e stesso corpo, uno legato e l'altro no. Legati i 17 di
+> prodotto (**117 su 120**, zero pixel); i tre `.extra/cookie-banner/*` restano fuori perché
+> la loro tipografia è **dichiarata letterale** — è un widget di terze parti.
+
+> ⚠ **`collection.modes` porta `modeId`, non `id`** — `setValueForMode(modi[i].id, …)`
+> fallisce con *«Property "modeId" failed validation»*, e la chiamata transazionale annulla
+> anche la variabile appena creata. Si copia per chiave da `valuesByMode`, che è già indicizzato
+> per modo.
+
+> ⚠ **Sesta volta che un `use_figma` andato in timeout aveva applicato tutto**: la
+> cancellazione dello stile è passata e la risposta si è persa. *Dopo un errore si rilegge
+> lo stato, non si ri-esegue.*
