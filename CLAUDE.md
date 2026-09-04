@@ -14093,3 +14093,78 @@ tiene intera come si tiene una colonna inutilizzata di `tech/grid`.
 > ⚠ **Sesta volta che un `use_figma` andato in timeout aveva applicato tutto**: la
 > cancellazione dello stile è passata e la risposta si è persa. *Dopo un errore si rilegge
 > lo stato, non si ri-esegue.*
+
+## Ho risposto a un'altra domanda, e la sequenza dei commenti lo diceva (03/09)
+
+Tre commenti dell'utente, e il terzo era il piu' istruttivo. Cancello: **200 altezze, quattro
+parti identiche riga per riga al baseline** (167 650,6424 · 130 525,0096 · 129 174,3335 ·
+128 995,4197 = **556 345,4052**), zero stantie e zero sbordi, dopo ognuno dei tre interventi.
+
+> **La sequenza dei timestamp e' una misura, e va letta prima di rispondere una seconda
+> volta.** 07:37 «mancano sfondi "di pagina"» → 18:25 la mia risposta sui vassoi del campione
+> → 20:56 **«continuo a non vederli»** → 21:08 «sfondo pagine?» su un'altra page. Avevo letto
+> «di pagina» come «del CAMPIONE» e costruito 213 vassoi: lavoro giusto, domanda sbagliata.
+> *Quando un rilievo torna riformulato, il sospettato non e' il lavoro fatto: e' che risponda
+> a un'altra domanda.*
+
+**Il difetto, misurato**: delle **69 sezioni** delle 13 page di libreria, **42 non avevano
+nessun fondo** su un canvas `#F5F5F5` — cioe' nessun perimetro visibile. Campionato il raster
+della sezione su cui cadeva il pin: `(245,245,245)`, il canvas attraverso. Le 27 che il fondo
+ce l'avevano stanno su Foundations (10), Card (13), Action (3) e Asset (1), e lo portavano
+come **letterale**. Fatto: 42 aggiunti, 17 legati, 10 gia' legati = **69 su 69** su
+`section/color/surface/default`, che **esisteva gia'** in `.Documentation`.
+
+> **Qui la maggioranza numerica non decide, e sarebbe stata la risposta sbagliata.** «Senza
+> fondo» era 42 contro 27: il predicato «l'eccezione e' il difetto» avrebbe ordinato di
+> TOGLIERE il bianco alle 27. A decidere e' la funzione — una sezione senza fondo su canvas
+> grigio non ha un perimetro — e la generazione di riferimento, che e' **Foundations**: le sue
+> dieci sezioni erano le uniche col fondo gia' **legato**. *La regola «la generazione di
+> riferimento non e' la piu' recente, e' la piu' curata» si verifica guardando chi lega invece
+> di chi scrive un letterale.*
+
+Allineati anche i **canvas**: la convenzione e' `#F5F5F5` (9 page su 12) e le tre anomale —
+Foundations `#CCCCCC`, Action `#EFEFEF`, Layout `#FFFFFF` — ci sono andate. ⚠ Su `Layout` non
+era un dettaglio di coerenza: col canvas bianco le sezioni appena diventate bianche sarebbero
+**sparite**. Restano fuori e sono dichiarate: `Cover` (copertina), `Pagine di esempio`
+(`#171717`, le pagine sono chiare e il fondo scuro le stacca), `.backup` (`#CCCCCC`, che la
+segnala come materiale morto).
+
+> **Un fondo non impagina, ed e' la ragione per cui la classe e' invisibile a tutte e tre le
+> misure del ciclo** — le 200 altezze, le fasce (una sezione non tocca i bordi di una pagina
+> del kit) e il diff a blocchi. L'ha nominata qualcuno che guardava, tre volte.
+
+### Il riordino della tavola, e la catena che teneva l'altezza vecchia
+
+`hero-intro` era `layoutMode: NONE` con 18 varianti posate a coordinate: una riga a `y 4389`
+contro le compagne a 4405, una variante a `x 2811` invece di 2795, ritmo irregolare. Ora e'
+una griglia — righe = concept (`a · a-promo · b · b-promo`), colonne = breakpoint (x 180 · 715
+· 1643 · 2795, gutter 160) — e **dove `lg` porta due ricette di `columns`, quella che coincide
+con la ricetta di `md` resta in linea e l'altra sta sotto la cella `lg` a 80** invece dei 160
+di riga: cosi' si legge come una seconda ricetta della stessa cella e non come un quinto
+breakpoint. Set da **4175x7046 a 4175x4782**.
+
+> **Una tela che si accorcia lascia dietro gli antenati che ne dichiaravano l'altezza, e
+> l'incoerenza fra fratelli dice quali.** `sample tray`, `body`, `Frame 2` e `block` erano
+> `FIXED` in verticale; dei cinque blocchi fratelli della sezione, **quattro su cinque sono
+> `HUG/HUG`** e l'unico `FIXED` era il nostro. Portati a `HUG`: 8841 → **4918**, e
+> l'aritmetica torna alla cifra (4782 + 32 di tray + 48 di body + 56 di cartiglio).
+
+E il gate d'igiene ha trovato, di conseguenza, che la sezione `Abstract` aveva **−87 di
+margine destro** contro i `[70,40,40,40]` delle altre otto — la `row` `HUG` a 13363 dentro
+13236 di contenuto, sbordo **preesistente** (la larghezza del set non e' cambiata). Allargata
+dello sbordo esatto e ricollocata la fila: gutter **76 su tutti e otto**, zero sovrapposizioni,
+margini `[70,40,40,40]` su nove sezioni su nove.
+
+> ⚠ **Allargare una sezione sposta la fila, e il gate va rifatto DOPO.** I margini erano
+> tornati a posto e `Abstract` toccava la vicina a −51: il rimedio e' spostare di **127**, cioe'
+> l'allargamento esatto, tutto cio' che sta a destra. *Il gate d'igiene non e' una cosa di fine
+> giro: e' la riga dopo ogni scrittura che cambia una dimensione* — ed e' la seconda volta in
+> due settimane che lo pago sulla stessa page.
+
+⚠ **Il campo del file di risposta ai commenti si chiama `testo`, non `text`** — con la chiave
+sbagliata `commenti.py` supera le guardie (il commento esiste, e' una radice, non e' doppio) e
+muore sul `KeyError`, **senza aver pubblicato niente**. Il verso giusto in cui fallire.
+
+⚠ E la terza sezione della page `Extra` — il **cartiglio del bordo alto** su cui cadeva il pin
+— non ha bisogno di un fondo diverso: il pin era a `y 33` dalla cima, cioe' sul perimetro
+mancante, non su un contenuto.
