@@ -14219,3 +14219,40 @@ retroattiva; da qui in avanti la prosa nuova usa il nome del sistema.
 > rotto in silenzio: un `.md` non fallisce, mostra un collegamento morto. La guardia costa
 > dieci righe (per ogni `](percorso)` non http, verifica che il file esista) e ora dice **270
 > link controllati, 0 rotti**.
+
+## I residui stanno in un posto solo (04/09) — `RESIDUI.md`
+
+Richiesta dell'utente: *«facciamo una sola raccolta di TUTTI i residui»*. Fatta, e il costo di
+non averla si è misurato **facendola**: **25 voci si dichiaravano aperte in questo file, e sei
+erano già state chiuse dai giri successivi** — la PILA, l'illustrazione sopra il titolo, la
+`list-check` col «•», il clamp di `cards-picture-stretch-02`, le property orfane di
+`hero-homepage`, il `padding-y` di `boxed`. Nessuna di quelle sei aveva un segnale che dicesse
+«chiusa».
+
+> **Un residuo con un nome sbagliato è peggio di un residuo senza nome, perché nessuno lo
+> riapre — e uno con un nome GIUSTO ma già chiuso costa un giro a chi lo esegue.** Le due
+> patologie sono simmetriche, e la seconda è quella che una lista distribuita produce da sé:
+> ogni giro chiude qualcosa e scrive la chiusura *nella propria sezione*, mai in quella dove
+> la voce era stata aperta.
+
+**La raccolta è `RESIDUI.md`: 26 vivi**, ognuno con la misura, dove sta la prova e cosa serve
+per chiuderlo — 5 🔴 (resa, misura pronta), 9 🟡 (chiedono una misura kit-side o una
+decisione), 12 ⚪ (coerenza e debito dichiarato) — più le **otto** voci chiuse che i diari
+dichiaravano aperte, scritte apposta per non farle ri-aprire.
+
+> **Le verifiche fatte per scriverla valgono quanto la raccolta.** Due voci si sono chiuse
+> interrogando il file invece di ricordarlo: `hero-homepage` dichiara oggi 3 slot più l'asse
+> `breakpoint` (le sei property orfane non ci sono più) e `advantage-detail-spec/boxed` porta
+> `4/4` con `strokesIncludedInLayout: true`, non il `17/5` della voce. *Ri-censire prima di
+> eseguire* smette di essere un consiglio quando il conto è sei su venticinque.
+
+**La regola di governo che ne esce**: le voci aperte si scrivono in `RESIDUI.md`, non nella
+coda del giro che le trova. I diari restano la **prova** — la misura, il metodo, le trappole —
+e la lista sta in un posto solo. Gli archivi che avevano già questa forma restano dove sono, e
+lo smistamento è quello di sempre: difetto del **kit** in `CENSIMENTO.md`, buco della
+**library** in `SEGNALAZIONE-LIBRARY.md`.
+
+⚠ **Una voce di `RESIDUI.md` non è azionabile finché non è ri-censita.** Su venticinque, sei
+volte il numero era vecchio e due volte cambiava la causa — e il costo non è la precisione: è
+che una lista sbagliata manda a lavorare su un difetto che non c'è, che è il modo più caro di
+sbagliare che questo progetto conosca.

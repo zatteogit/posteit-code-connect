@@ -101,64 +101,34 @@ confrontando sempre col kit per la resa.
 | `building-block-title-link` | famiglia nuova per l'`a` dentro `h3.cards-text-heading` |
 | `Is Link` | ripristinata sui **cinque** set che i template leggono |
 
-## Aperte, con la misura
+## Aperte — la raccolta è UNA, e sta in [`RESIDUI.md`](RESIDUI.md)
 
-- 🟡 **Le spaziature senza precedente: 3622 letterali di prodotto.** La fetta automatica è
-  chiusa (540 legati col precedente univoco costante della famiglia); restano **102 rampe**
-  — precedenti validi ma per modo, da legare solo dove il consumatore la rampa la vuole
-  davvero — **86 ambigui** (più candidati nella stessa famiglia) e **3622 senza precedente**,
-  che chiedono la misura kit-side **per famiglia**. Le prime per frequenza:
-  `card-default-call` (`itemSpacing` 8 ×34, `paddingBottom` 8 ×18), `card-trendy-single` (i
-  quattro padding 24 ×7), `card-picture-stretch` (`paddingRight` 15, il padding del vendor
-  sulla `.slick-list`). Passata rieseguibile: `tools/gate/lega_spaziature.js`.
+Fino al 04/09 le voci aperte vivevano sparse fra le code dei giri in `CLAUDE.md`, questa
+sezione e i diari in `scratchpad/`. Il costo si è misurato raccogliendole: **25 voci si
+dichiaravano aperte in `CLAUDE.md` e sei erano già state chiuse dai giri successivi**, senza
+che niente lo dicesse — e una lista che contiene lavori già fatti costa un giro a chi la
+esegue.
 
-- 🟡 **25 rampe `utility/spacing/*` senza un solo legame.** Non è inventario morto: il kit usa
-  quelle utility **2799 volte**. È cablaggio non finito, e si fa per combinazione di classi
-  leggendo il markup — v. `scratchpad/censimento-token-stili.md`.
+Ora la lista è una sola: **26 residui vivi**, ognuno con la misura, dove sta la prova e cosa
+serve per chiuderlo, più le otto voci **chiuse** che i diari dichiaravano aperte.
 
-- 🟡 **22 stili di testo senza descrizione**, fra cui tutti e sei gli `heading/*` (voce aperta
-  dal 16/08). Senza l'ancora la loro rampa non è falsificabile contro il kit.
+| | n | |
+|---|---:|---|
+| 🔴 resa, misura pronta | 5 | `button-default` (tre padding, 133 istanze sbagliate), `outcome` xs, separatore breadcrumb (34 schermate), pista `slick-list` (due modi), marchio del footer a xs (50 pagine) |
+| 🟡 chiedono misura kit-side o una decisione | 9 | 3622 spaziature senza precedente, ~1300 `col-*` con la larghezza a mano, 25 rampe `utility/spacing/*` da cablare, lo SLOT al primo livello (744 consumatori) |
+| ⚪ coerenza e debito dichiarato | 12 | descrizioni degli stili, dump Code Connect, i sei italianismi della prosa, Motion |
 
-- 🟡 **`component/search-filter/button-height` è orfana e ha il valore giusto** (35, cioè 1px
-  meno dei 36 di `.btn-xs`): va **cablata** sul bottone «Filtri», non cancellata.
+Restano **archivi separati**, e lo smistamento è una regola: difetto del **kit** in
+[`CENSIMENTO.md`](CENSIMENTO.md) (29 voci), buco della **library** in
+[`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md), commenti su Figma (95 aperte, 44 senza
+risposta, **tutte del 2024-2025**: zero thread del 2026 è muto).
 
-- 🔴 **`button-default`: il kit ha TRE padding orizzontali e Figma ne applica uno.**
-  `.btn-xs.btn-default` da solo = **0**, dopo un `.btn` = **4**, `.btn-responsive` a xs·sm =
-  **8** (resi: 164 · 64 · 10, misurati su 50 pagine × 4 larghezze con
-  `tools/gate/sonda_btn_default.mjs`). L'asse c'è già — `Margin = default | none` dà 4 e 0 —
-  e a mancare è **chi lo usa**: delle **165** istanze rese a `Size=xs`, **133 sono
-  `Margin=default`** dove il kit ne vuole 64. Su `home` il kit dà 17 «da solo» e Figma zero:
-  ogni bottone è 8 troppo largo. È un **difetto di sola larghezza**, quindi invisibile alle 200
-  altezze — e infatti sopravvive su tredici schermate chiuse a Σ 0. Misura, perimetro e le tre
-  cose che servono per eseguirla in
-  [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md).
-
-- ⚠ **I tre dump Code Connect sono STALE** e il gate delle property non si può leggere finché
-  non si rigenerano — serve il token, che si passa in ambiente alla singola chiamata:
-  ```
-  FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
-  FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
-  node tools/check_template_props.mjs scratchpad/component-props.json
-  ```
-  Gli altri due gate sono verdi e leggibili: `npx tsc --noEmit` pulito, `check_template_enums`
-  senza drift.
-- **`component/header/main/show-{collapsed,extended}-menu`** sono a zero consumatori sui tre
-  carrier di Navigation da quando il menu è una istanza sola. La cancellazione chiede il
-  censimento su **tutte** le page: non eseguito.
-- **`node.description` si ri-scappa a ogni scrittura.** Sciolte tutte il 02/09 (222 → 2); la
-  classe si rigenera, quindi il censimento va rifatto dopo ogni giro che tocca le descrizioni,
-  e mentre si scrive si usano i caratteri tipografici (`«picture»`, `’`, `”`, `€`).
-- Il marchio del footer a xs rende **117** di inchiostro contro i **124** del kit, su tutte e 50
-  le pagine (aperta dal 21/08).
-- **12 sottolineature** di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
-  al loro tier di componente.
-- Firme condivise ancora da componentizzare: il `label-container` delle tre famiglie di input,
-  `Copyright`/`List` fra `footer` e `footer-milano-cortina`, il corpo di
-  `card-trendy-single`/`-stretch`, `title + subtitlexx` fra `abstract-default-12col` e `-6col`.
+⚠ **Prima di eseguire una voce, ri-censirla.** Su venticinque, sei volte il numero era vecchio
+e due volte cambiava la causa.
 
 ## Difetti del kit trovati e archiviati
 
-`CENSIMENTO.md` §«Difetti del kit da segnalare al team» è a **28 voci**. L'ultima: la stessa
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team» è a **29 voci**. L'ultima: la stessa
 classe `.navbar-object` rende **44** su `<button>` e **47** su `<a>`, perché sull'anchor vincono
 `.nav > li > a` di Bootstrap e `#content-navbar .navbar-nav > li > a:not(.btn-link)`
 (`core.css:8508`) — e lo spazio bianco fra i due `<span>` del markup diventa ~4px veri.
