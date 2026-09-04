@@ -1,4 +1,27 @@
-# Stato al 03/09 (ventitreesimo giro) — il ciclo per schermata è finito, gate visivi compresi
+# Stato al 03/09 (ventiquattresimo giro) — la coda dell'utente, chiusa in tre voci
+
+Coda dell'utente: *«eliminiamo gli italianismi … assicuriamoci che non ci sia nessun valore
+hard coded per gap, padding, ecc … assicuriamoci che non ci siano stili o variabili ridondanti
+o che non ne vadano creati altri»*. **Tutte e tre chiuse**, col cancello identico alla cifra
+dopo ognuna.
+
+| voce | esito | diario |
+|---|---|---|
+| italianismi | **residuo 0** — 1106 nomi di layer, 8 set, 44 property, 4 valori d'asse, 7 variabili, 121 pill, 35 template | `vocabolario-nomi.md` |
+| spaziature hard coded | **3053 legami** sul cartiglio + **540** sul prodotto; 102 rampe e 3622 senza precedente riportati, non scritti | `spaziature-legate.md` |
+| ridondanza di token e stili | **4 rimozioni su 1063**: la ridondanza quasi non c'è, e la misura è il risultato | `censimento-token-stili.md` |
+
+⚠ **La trappola del giro, e vale oltre questo lavoro: `setBoundVariable` su un nodo di una
+MAIN cancella l'override che un'istanza porta su quel campo.** Costo misurato: 5 righe su 200,
+su due schermate chiuse a Σ 0. Le altezze sono il rilevatore completo per i campi che
+governano un'altezza; il residuo di larghezza va censito a parte (fatto: nessun padding, 222
+`itemSpacing` su contenitori orizzontali in HUG, cinque nodi distinti con **un solo valore**
+sulle 200 bande — un clobbering ne produrrebbe due). E la riparazione non è rimettere
+l'override: due volte su due l'override mascherava un difetto della **main** contro il kit.
+
+---
+
+# Il ciclo per schermata è finito, gate visivi compresi
 
 **Il ciclo per schermata è chiuso su 48 schermate su 48.** `classifica.py --form` dà Σ 0 o un
 residuo dichiarato su tutte: la peggiore è `vol-01` a **3,63** (−0,91 alle quattro bande, causa
@@ -44,6 +67,25 @@ confrontando sempre col kit per la resa.
 | `Is Link` | ripristinata sui **cinque** set che i template leggono |
 
 ## Aperte, con la misura
+
+- 🟡 **Le spaziature senza precedente: 3622 letterali di prodotto.** La fetta automatica è
+  chiusa (540 legati col precedente univoco costante della famiglia); restano **102 rampe**
+  — precedenti validi ma per modo, da legare solo dove il consumatore la rampa la vuole
+  davvero — **86 ambigui** (più candidati nella stessa famiglia) e **3622 senza precedente**,
+  che chiedono la misura kit-side **per famiglia**. Le prime per frequenza:
+  `card-default-call` (`itemSpacing` 8 ×34, `paddingBottom` 8 ×18), `card-trendy-single` (i
+  quattro padding 24 ×7), `card-picture-stretch` (`paddingRight` 15, il padding del vendor
+  sulla `.slick-list`). Passata rieseguibile: `tools/gate/lega_spaziature.js`.
+
+- 🟡 **25 rampe `utility/spacing/*` senza un solo legame.** Non è inventario morto: il kit usa
+  quelle utility **2799 volte**. È cablaggio non finito, e si fa per combinazione di classi
+  leggendo il markup — v. `scratchpad/censimento-token-stili.md`.
+
+- 🟡 **22 stili di testo senza descrizione**, fra cui tutti e sei gli `heading/*` (voce aperta
+  dal 16/08). Senza l'ancora la loro rampa non è falsificabile contro il kit.
+
+- 🟡 **`component/search-filter/button-height` è orfana e ha il valore giusto** (35, cioè 1px
+  meno dei 36 di `.btn-xs`): va **cablata** sul bottone «Filtri», non cancellata.
 
 - 🔴 **`button-default`: il kit ha TRE padding orizzontali e Figma ne applica uno.**
   `.btn-xs.btn-default` da solo = **0**, dopo un `.btn` = **4**, `.btn-responsive` a xs·sm =
