@@ -104,3 +104,57 @@ il riepilogo di `tavola_stato.py`.
 > rigenerazione è stata un solo passo meccanico: il lavoro perso è stato zero. Se avessi tenuto
 > lo stato solo sul canvas, il giro si sarebbe interrotto a metà con i due portatori divergenti
 > e nessun modo di sapere quale avesse ragione.
+
+---
+
+## I 30px delle card: il `panel-body` non assorbiva lo slack dell'equalizzazione (04/09)
+
+Chiusa la voce 9 di `RESIDUI.md` — *«le voci centrali della griglia card stanno 30px più in
+alto che nel kit a sm, md e lg»*. Cancello: **parti 1, 2 e 3 identiche alla cifra**
+(`3799039282 · 3548158092 · 3036692565`), zero sbordi. Un difetto di distribuzione interna a
+una card di altezza fissa non muove nessuna altezza di pagina: è la ragione per cui era
+sopravvissuto.
+
+### Il kit (`scratchpad/btnd/sonda_profilo_dentro.mjs`)
+
+`.panel-cards.mode-ctaset .panel-body { display:flex; flex-direction:column; **flex: 1** }`
+(`core.css:9164`), e il `.panel-wrap` dello stesso modificatore ha `height: 100%` con
+`min-height: 160px !important` (`:9154`). Cioè **il corpo assorbe tutto lo slack** che
+`doEqualize` crea, e il footer resta a filo del fondo.
+
+| banda | card | `min-height` scritto da `doEqualize` | body | footer a |
+|---|---|---|---|---|
+| xs 414 | 390×250 | — (a xs è spenta) | 80 | **185** |
+| sm 768 | 348×288 | 288 | **110** (contenuto 80 + 30 di slack) | **223** |
+| md 1024 | 297,33×312 | 312 | **134** (104 + 30) | **247** |
+| lg 1334 | 364×288 | 288 | **110** | **223** |
+
+### Il difetto, e dove NON era
+
+La griglia era **già esatta**: x, y e misure delle cinque card coincidono col kit alla cifra a
+tutte e quattro le bande (sm `876/876/1188/1188/1500`, md `870×3 · 1206×2`, lg `909×3 ·
+1221×2`). Anche la seconda metà della voce — *«a md e lg le due card di una stessa riga non
+sono allineate fra loro»* — era **già chiusa** da un giro successivo: tutte e cinque le card
+misurano 312 a md e 288 a lg.
+
+A divergere era **un solo campo**: il `panel-body` era `FILL/**HUG**` dove il kit lo vuole
+`flex: 1`. Senza assorbimento lo slack finisce in fondo alla card e il gruppo bottoni sale di
+30. Portato a `layoutSizingVertical: 'FILL'` su 15 card (5 × sm·md·lg): gruppo a **223 · 247 ·
+223**, il kit alla cifra, e le altezze di pagina ferme (`2005 · 1735 · 1726`).
+
+⚠ **A xs il body resta `HUG`, ed è giusto**: lì `doEqualize` è spenta, il `min-height` è `0` e
+non c'è nessuno slack da assorbire — infatti il footer era già a 185 in entrambi.
+
+### Perché la correzione è sull'ISTANZA e non sulla main
+
+`mode-ctaset` è un **modificatore del consumatore**, non un asse di `card-default` (che ha
+`mode = default | center` × `content = standard | related-links`): la regola `flex: 1` vale
+solo su `.panel-cards.mode-ctaset`, che nel kit sta su quattro include e quattro pagine
+`myposte`. Censite le istanze del set sui 200 frame: **solo `profilo` ha le card in `FILL`
+verticale**, cioè è l'unica pagina che modella l'equalizzazione — le altre sono `HUG` e senza
+slack la correzione sarebbe stata un no-op.
+
+> ⚠ **E il censimento per nome ha fallito ancora**: il predicato cercava un discendente
+> chiamato `panel-body`, e su tutte le pagine tranne `profilo` ha risposto `body:—`. Non
+> perché il nodo manchi: perché lì si chiama con l'id della main, o con un altro nome. Il
+> nodo si trova per **id di main** (`250:3384`), non per etichetta.

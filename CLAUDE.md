@@ -14671,3 +14671,43 @@ da md**: sotto 992 il `.content-wrap` che porta l'`::after` misura `h=0` a `y=0`
 > `fakeimg.pl` misurato senza il generatore locale. Ripristinato con `git checkout`. *Uno
 > strumento che scrive una base derivata come effetto collaterale di uno scatto va eseguito
 > sapendo che cosa tocca.*
+
+## Chi assorbe lo slack decide dove sta il footer (04/09, i 30px di `profilo`)
+
+Chiusa la voce 9 di `RESIDUI.md`, e come la 11 **era due voci di cui una già chiusa**: la
+griglia card era esatta alla cifra su tutte e quattro le bande e le card di una stessa riga
+erano già allineate fra loro. Restava **un campo solo**. Diario in
+[`scratchpad/schermata-profilo-2.md`](scratchpad/schermata-profilo-2.md).
+
+**Fatto del kit da non ri-derivare**: `.panel-cards.mode-ctaset .panel-body` è
+`display:flex; flex-direction:column; **flex: 1**` (`core.css:9164`), e il `.panel-wrap` dello
+stesso modificatore ha `height: 100%` con `min-height: 160px !important` (`:9154`). Su
+`profilo` questo dà body **110 · 134 · 110** (contenuto 80/104/80 più **30 di slack**) e footer
+a **223 · 247 · 223** da sm; a xs, dove `doEqualize` è spenta, body 80 e footer a 185.
+
+> **In una card equalizzata la posizione del footer non è un numero: è la conseguenza di CHI
+> assorbe lo slack.** Il `panel-body` era `FILL/HUG`: lo slack finiva in fondo alla card e il
+> gruppo bottoni saliva di 30. Un `layoutSizingVertical: 'FILL'` su un nodo — nessun valore
+> scritto — rimette footer e corpo al pixel del kit. *Prima di correggere una posizione dentro
+> un contenitore a misura fissa, chiedi quale figlio dovrebbe crescere: se nessuno cresce, lo
+> spazio va in coda e tutto ciò che sta sopra sembra spostato.*
+
+> **Un difetto di distribuzione dentro una scatola di altezza fissa è invisibile a tutte e tre
+> le misure del ciclo.** Le altezze di pagina sono rimaste identiche alla cifra (`2005 · 1735 ·
+> 1726`, impronte `3799039282 · 3548158092 · 3036692565`), le fasce non lo toccano e il diff a
+> blocchi lo annega nell'antialiasing di una card di testo. Lo trova il confronto della **y di
+> un elemento interno** contro il kit — che è la misura che il join del 27/08 aveva prodotto e
+> nessuno aveva ancora eseguito.
+
+> **Il tier lo decide se la classe è del componente o del CONSUMATORE.** `mode-ctaset` è un
+> modificatore che nel kit sta su quattro include e quattro pagine `myposte`, e il set
+> `card-default` ha per assi `mode = default | center` × `content = standard | related-links`:
+> non lo modella. Censite le istanze del set sui 200 frame, **solo `profilo` ha le card in
+> `FILL` verticale** — cioè è l'unica che modella l'equalizzazione, e sulle altre la correzione
+> sarebbe stata un no-op. Override d'istanza, non main.
+
+> ⚠ **Il censimento per nome ha fallito di nuovo, e in modo silenzioso**: cercando un
+> discendente chiamato `panel-body`, su tutte le pagine tranne `profilo` la risposta è stata
+> `body:—`. Il nodo c'è: si chiama con l'id della main (`250:3384`) o con un'altra etichetta.
+> *Dentro un'istanza il nodo si indirizza per id di main, non per nome* — è la nona volta che un
+> predicato sui nomi risponde «niente» senza fallire.

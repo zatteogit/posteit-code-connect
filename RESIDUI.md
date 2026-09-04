@@ -171,12 +171,21 @@ testo non cambia riga, quindi sopravvive a tutti e tre i cancelli. Il carrier es
 (`tech/grid/width/*` e i gemelli con l'infisso): si fa **per combinazione di classi**, perché
 lì il nome del nodo *è* la lista delle classi e la rampa attesa si deriva.
 
-### 9. `profilo`: 30px che si compensano dentro una schermata a Σ 0
+### 9. ~~`profilo`: 30px che si compensano dentro una schermata a Σ 0~~ — CHIUSA il 04/09
 
-Le voci centrali della griglia card stanno **30px più in alto** che nel kit a sm, md e lg, e
-l'ultima riga torna allineata — due difetti che si annullano. A md e lg le due card di una
-stessa riga **non sono nemmeno allineate fra loro** (1439 e 1469 dove il kit dà 1469 a
-entrambe).
+**Erano due voci, e una era già chiusa.** L'allineamento fra le card di una stessa riga
+tornava da un giro precedente (tutte e cinque misurano 312 a md e 288 a lg, alle y del kit); e
+la griglia era esatta alla cifra su tutte e quattro le bande.
+
+I 30px erano **un campo solo**: il `panel-body` era `FILL/HUG` dove
+`.panel-cards.mode-ctaset .panel-body` è `flex: 1` (`core.css:9164`), cioè assorbe lo slack che
+`doEqualize` crea e tiene il footer a filo del fondo. Senza assorbimento lo slack finisce sotto
+e il gruppo bottoni sale. Portato a `FILL` verticale su 15 card (5 × sm·md·lg): gruppo a
+**223 · 247 · 223**, il kit alla cifra. ⚠ A xs resta `HUG`, ed è giusto — lì l'equalizzazione è
+spenta e non c'è slack. Correzione sull'**istanza** perché `mode-ctaset` è un modificatore del
+consumatore, non un asse di `card-default`, e `profilo` è l'unica pagina le cui card sono
+`FILL` verticale. Diario in
+[`scratchpad/schermata-profilo-2.md`](scratchpad/schermata-profilo-2.md).
 
 ### 10. `text-field-search`: il placeholder comincia 3px più in là
 
