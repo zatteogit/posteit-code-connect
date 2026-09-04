@@ -15652,3 +15652,61 @@ l'`«a»` dentro e' **inline**, quindi vale il proprio contenuto — **137,91** 
 `cards-default-icon-00a.html` **tre volte** — tre card identiche «Paga» — mentre `-00a1`
 («Spedisci») e `-00a2` («Vieni in Poste») esistono nella stessa cartella e **non le include
 nessuna pagina**. Riprodotto com'e', perche' il criterio e' la fedelta' alla resa.
+
+## Due difetti che si vedono solo guardando, e uno era 1 pixel (04/09)
+
+Due dei sei thread con l’ultima parola dell’utente, chiusi misurando. Cancello: **quattro
+impronte identiche al baseline** dopo tutti e due — né un fill né un nodo assoluto impaginano,
+ed è la ragione per cui questa classe sopravvive a ogni cancello numerico.
+
+### «io però non vedo l’icona» — 76 istanze con l’immagine coperta
+
+Il pin cadeva **sull’icona stessa** (`ico-generic-document@2x`, 64×64, su `landing — lg`), e il
+nodo era visibile, al posto giusto e con `absoluteRenderBounds` pieno. A mancare era la
+**vernice**: sull’istanza c’era un override di `fills` con dentro un **SOLID bianco invisibile**,
+che *sostituisce* il fill IMAGE del main invece di aggiungersi. È la firma già scritta il 16/08
+— *lo `swapComponent` si porta dietro gli override del nodo che sostituisce* — qui il
+`Badge-80x80` che stava lì prima.
+
+> **Il predicato che la trova non guarda il valore del fill, guarda la RELAZIONE con il main**:
+> «il main ha un paint IMAGE visibile e l’istanza no». Su 8.279 istanze non remote dà **76 casi**
+> — `landing` 36, `premium` 36, `cerca-risultati` 4 — e nessun falso positivo. Un censimento sui
+> colori non lo trova (il fill c’è, ed è bianco invisibile), uno sui legami nemmeno (non è
+> legato), uno sulle geometrie neanche.
+
+> **Si ripristina scrivendo i `fills` del MAIN sull’istanza, mai con `resetOverrides()`** — che
+> annullerebbe anche lo swap, cioè trasformerebbe l’icona in un badge. E l’asset è verificato dal
+> lato kit prima di scrivere: tutti e tre i consumatori caricano
+> `ico-generic-document@2x.png` (`landing`/`premium` via `cards-default-icon-00b`,
+> `cerca-risultati` inline a `cerca-risultati.shtml:250`).
+
+> **La mia risposta precedente era sbagliata nel METODO, non nei fatti.** Avevo verificato la
+> struttura — famiglia, variante, quale icona — e non la vernice. La struttura *era* quella
+> prevista; a mancare era il colore, cioè l’unica cosa che un censimento sui legami non guarda.
+
+### «si vede una righina che rivela l’immagine sottostante» — ed era esattamente 1 pixel
+
+Il pin cadeva su `a04 md` alla `y` del **primo pixel del wrap cyan**. Nel kit
+`.content-multiwrap-pattern` ha `padding: 1px 0`, il primo `.content-wrap` ha `margin-top: 28`
+e l’onda è il suo `::before` a `top: -28` **rispetto al wrap**: va quindi da 1 a 29, attaccata
+al fondo cyan. In Figma l’onda è un nodo `ABSOLUTE` ancorato a **y 0 del blocco**: finiva a 28
+mentre il wrap comincia a 29, e in mezzo restava un pixel che lasciava vedere il fondo pagina.
+
+> **Il difetto è la differenza fra due ancoraggi che descrivono lo stesso oggetto**: `top: -28`
+> dal wrap e `y = 0` dal blocco coincidono solo se il blocco non ha padding. Con
+> `padding: 1px 0` divergono di esattamente il padding — e la firma è che il vuoto misuri
+> **sempre `paddingTop`**, su 40 nodi su 44.
+
+> ⚠ **Non si scrive sulle istanze**: `y` è `relative-transform`, che non è sovrascrivibile
+> dentro un’istanza, e la passata è stata **rifiutata dall’API** — il verso giusto in cui
+> fallire. Si scrive sulla **main** (due varianti), e siccome l’istanza non può sovrascriverla,
+> arriva a tutte e 44.
+
+> **Le quattro onde che NON avevano il vuoto avevano l’altro mezzo difetto.** Su `home` il
+> `content-main` ha `paddingTop: 0` dove il kit dà 1 (misurato dal DOM a 414 e 1024: `padding
+> 1px 0` e primo wrap a `dy = 29`, come su tutte le altre). Corretto spostando 1px dal padding
+> inferiore — **a somma invariata**, quindi le quattro bande di `home` non si muovono di un
+> pixel e il seam si chiude anche lì. *Un nodo che sembra a posto perché due errori si
+> annullano è la ragione per cui un censimento va letto sulle anomalie E sui conformi.*
+
+Esito: **44 onde su 44 con giunzione a 0**, e le quattro impronte del gate ferme.
