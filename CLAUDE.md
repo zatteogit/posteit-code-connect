@@ -14357,3 +14357,45 @@ strumento che non si rialza da un clone pulito non è rieseguibile* — e oggi i
 `package.json`, mancavano i `node_modules`. ⚠ E il mio `comando > log; echo "EXIT=$?"` ha
 riportato **exit 0** su un fallimento, perché il codice era quello dell'`echo`: un lanciatore
 che maschera l'errore lo fa sembrare un successo con un log dentro.
+
+## La voce 2: due terzi non descrivevano più il file, e il difetto vero stava accanto (04/09)
+
+Seconda voce eseguita da `RESIDUI.md`, e la ri-misura ha dato lo stesso esito della prima: due
+affermazioni su tre erano superate, la terza vera e innocua, e il difetto che c'era davvero
+era **un altro, trovato misurando**. Dettaglio in
+[`scratchpad/outcome-bottone-xs.md`](scratchpad/outcome-bottone-xs.md). Cancello: parte 0 a
+**167 650,6424** prima e dopo, `form-esito-01 xs` **802** invariata.
+
+La voce diceva «`Description` è 390 × 144 a x = −27 dentro una variante da **336**»: la
+variante xs è **390**, il testo sta a **x = 0**, e le larghezze combaciano col kit **alle
+quattro bande** (390 · 356 · 478,22 · 589,33, frazionarie comprese). Il contenuto diverso
+c'è, ma **solo sulla main**: le quattro istanze vive portano già il testo del kit e le sue
+altezze.
+
+> **Un segnaposto sulla main è legittimo; la sua LUNGHEZZA no.** `Description` porta ~3× il
+> testo reale, quindi le varianti risultano alte 144/144/96/96 dove le istanze rendono
+> 48/72/48/48. Non è un difetto di resa — nessuna pagina lo mostra — ma chi legge la main
+> parte da un'altezza che nessun consumatore avrà mai.
+
+**Il difetto vero**: a xs il bottone è largo **390** dove il kit dà **172,36 centrato** a
+tutte e quattro le bande. Non era la property (`Full Width At Xs` era `false` ovunque, com'è
+giusto: il kit non ha `btn-xs-expand` lì) ma il **sizing** — `FILL` nella main `breakpoint=xs`
+contro `HUG` nelle tre sorelle.
+
+> **L'incoerenza fra varianti sorelle ha nominato il difetto senza il kit, e il kit ha detto
+> che ha ragione la maggioranza.** Tre `HUG` contro un `FILL`; il `Button Group` è già
+> `HORIZONTAL` + `CENTER`, quindi con `HUG` il bottone si centra da sé — **nessun numero da
+> scrivere**, e le quattro x escono a 120,5 · 297,5 · 425 · 580,5 contro le 120,81 · 297,81 ·
+> 425,81 · 580,81 del kit.
+
+> ⚠ **Corretta la main, l'istanza non ha seguito: portava un override.** Il campo diceva
+> `FILL` sull'istanza e `HUG` sulla main — ed è questo che distingue un override da una
+> geometria stantia, dove il campo è già giusto e solo la scatola è vecchia: nessun ricalcolo
+> lo scioglie. ⚠ E con **un solo consumatore** la firma «tutti sovrascrivono, quindi la main è
+> sbagliata» non poteva aiutare: a dirlo sono state le varianti sorelle.
+
+> **Due voci su due, la ri-misura ha cambiato il perimetro invece di confermarlo** — e in
+> tutti e due i casi il difetto vero era *accanto* a quello descritto, non dentro. La riga in
+> testa a `RESIDUI.md` («prima di eseguire una voce, ri-censirla») va letta più forte di come
+> è scritta: non è che il numero invecchia, è che **la causa cambia**, e con lei il tier e il
+> costo.

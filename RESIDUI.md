@@ -61,14 +61,6 @@ censimento di quante istanze stanno in un `.btn-container-flow` e quante no.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §2
 
-### 2. `outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata
-
-Verificato **oggi**: `T:Description` è **390 × 144 a x = −27** dentro una variante da **336**.
-L'inchiostro non esce (il ritaglio lo riporta a 336) ma il punto di andata a capo è quello di
-390. Il kit su `form-esito-01` a 414 dà `#content-outcome` largo **414** e il `<p>` a
-`x=12 w=390 h=48`: **390 è giusto**, a essere stretta è la variante — e l'altezza (48 contro
-144) dice che è anche **contenuto diverso**. Quattro istanze vive.
-
 ### 3. Il separatore del breadcrumb, 3–4px più largo su 34 schermate
 
 Kit: `/` **12,78** e `→` ~18,9, con **4,5** di whitespace fra i `li`. Figma: `wrap` 16 e 23 con
@@ -305,6 +297,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `advantage-detail-spec/boxed` `padding-y` a `17/5` | **verificato oggi**: è `4/4` con `strokesIncludedInLayout: true` |
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
+| **voce 2: `outcome breakpoint=xs`** | **la ri-misura del 04/09**: la variante xs è **390** (non 336) e le larghezze del `Description` combaciano **alle quattro bande**; il contenuto diverso è **solo sulla main**, mentre le 4 istanze vive hanno il testo e le altezze del kit. Il difetto vero era accanto e ora è chiuso: il bottone a xs largo 390 dove il kit lo tiene a **172,36 centrato** — main `FILL` contro le tre sorelle `HUG`, più un override sull'istanza |
 | **voce 1: il padding di `button-default`** | **il join del 04/09: 215 istanze rese su 215, ZERO divergenti.** Il «133 contro 64» contava i nodi che **non rendono** — i secondi bottoni dello slot, spenti per contratto (631 dichiarate, 217 rese). E il «terzo caso da decidere» era già costruito: il set ha 36 varianti e `Margin = default \| none \| responsive`, coi tre padding a 0 · 4 · 8 come il kit |
 
 ---
