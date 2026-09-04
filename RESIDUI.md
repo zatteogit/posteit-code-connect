@@ -229,6 +229,22 @@ deriva: non segue l'em ma dove cade la baseline del nodo.
 Il suo contenitore dei lever non aveva la compensazione, e **il valore del kit non è stato
 misurato**.
 
+### 27. 28 rami remoti mergiati, che il proxy non lascia cancellare
+
+Tutti e 28 i rami su `origin` (escluso `main`) hanno un **PR mergiato**: zero lavoro non
+mergiato. Non si cancellano da qui — `git push origin --delete` risponde **403** dal proxy su
+ogni ramo, anche completamente mergiato, e nessun tool MCP GitHub espone la cancellazione di un
+ref (c'è `create_branch`, non il delete). Si ripuliscono dall'interfaccia GitHub, dove la
+pagina *branches* ha il filtro «merged».
+
+> ⚠ **Il predicato per «è mergiato» NON è il diff dei contenuti contro `main`.** Confrontandoli
+> così, 27 rami su 28 risultano «divergenti» con centinaia di file — e la risposta si legge
+> come «c'è lavoro non mergiato», che è falso: quei rami sono fermi a un punto vecchio della
+> storia, quindi il diff è enorme **per costruzione**. E non è nemmeno `merge-base
+> --is-ancestor`, che su uno **squash merge** risponde «non mergiato» su un ramo mergiato,
+> perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
+> PR nel log di `main`.
+
 ---
 
 ## Archivi separati, che restano dove sono
