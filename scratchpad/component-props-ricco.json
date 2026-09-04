@@ -36,7 +36,7 @@
     }
    }
   },
-  "9187:14833": {
+  "18462:10174": {
    "name": ".button-group-chip-single",
    "type": "COMPONENT_SET",
    "props": {
@@ -1475,11 +1475,11 @@
     }
    }
   },
-  "8750:12966": {
+  "18462:11487": {
    "name": ".media-detailed-image-wide",
    "type": "COMPONENT",
    "props": {
-    "mostra-specifica#13053:12": {
+    "show-spec#13053:12": {
      "type": "BOOLEAN",
      "options": null
     }
@@ -1503,11 +1503,11 @@
     }
    }
   },
-  "8847:24784": {
+  "18462:11680": {
    "name": ".media-trendy-background",
    "type": "COMPONENT_SET",
    "props": {
-    "mostra-specifica#13053:9": {
+    "show-spec#13053:9": {
      "type": "BOOLEAN",
      "options": null
     },
@@ -1678,12 +1678,12 @@
     }
    }
   },
-  "15960:4452": {
+  "18462:11807": {
    "name": "posteid-logo-spid",
    "type": "COMPONENT",
    "props": {}
   },
-  "15959:4455": {
+  "18462:11862": {
    "name": "posteid-user-link",
    "type": "COMPONENT",
    "props": {
@@ -1890,7 +1890,7 @@
    "name": "list",
    "type": "COMPONENT_SET",
    "props": {
-    "Items · il gap e per FAMIGLIA, e il nome del layer e condiviso da tutte le varianti: 0 su check/arrow/arrow-large (voci contigue, li padding 4/0/4/24) · 8 su inline/applfunction · 17,6 su file/icon (margin-bottom 1.1rem, core.css:10757, che sull ultima e 0) · 18,4 su bordered#10725:46": {
+    "Items#10725:46": {
      "type": "SLOT",
      "options": null
     },
@@ -2537,6 +2537,11 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "17464:46": {
+   "name": "cart-promo",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "15600:46": {
    "name": "ico-cloud-assistenza-01",
    "type": "COMPONENT",
@@ -2589,6 +2594,11 @@
   },
   "14743:115601": {
    "name": "ico-cloud-ufficio-postale",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "17501:46": {
+   "name": "ico-consulente",
    "type": "COMPONENT",
    "props": {}
   },
@@ -2674,6 +2684,11 @@
   },
   "15112:116438": {
    "name": "logo-postepay-brand",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "17308:130094": {
+   "name": "logo-tg-poste",
    "type": "COMPONENT",
    "props": {}
   },
@@ -4314,8 +4329,8 @@
     }
    }
   },
-  "3159:56454": {
-   "name": "building-block-advantage-detail-spec-boxed",
+  "18462:11905": {
+   "name": "advantage-detail-spec-boxed",
    "type": "COMPONENT_SET",
    "props": {
     "type": {
@@ -4324,7 +4339,7 @@
       "stroke"
      ]
     },
-    "valore-in-evidenza": {
+    "value-emphasis": {
      "type": "VARIANT",
      "options": [
       "True",

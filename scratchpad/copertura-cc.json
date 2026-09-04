@@ -1,78 +1,12 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-03T10:41:45.008Z",
+ "quando": "2026-09-04T08:04:54.315Z",
  "pagine": 19,
  "vivi": 256,
  "citati": 257,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
-  {
-   "id": "18462:10174",
-   "name": ".button-group-chip-single",
-   "type": "COMPONENT_SET",
-   "page": "Action"
-  },
-  {
-   "id": "18462:11274",
-   "name": "card-bg-config-01",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10920",
-   "name": "card-bg-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10554",
-   "name": "card-bg-config-01-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11487",
-   "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11633",
-   "name": "card-trendy-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11680",
-   "name": ".media-trendy-background",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11732",
-   "name": "card-appointment-consultant",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11862",
-   "name": "posteid-user-link",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11807",
-   "name": "posteid-logo-spid",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11905",
-   "name": "advantage-detail-spec-boxed",
-   "type": "COMPONENT_SET",
-   "page": "Section"
-  },
   {
    "id": "17308:130094",
    "name": "logo-tg-poste",
@@ -94,72 +28,6 @@
  ],
  "scopertiProduttivi": [
   {
-   "id": "18462:10174",
-   "name": ".button-group-chip-single",
-   "type": "COMPONENT_SET",
-   "page": "Action"
-  },
-  {
-   "id": "18462:11274",
-   "name": "card-bg-config-01",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10920",
-   "name": "card-bg-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10554",
-   "name": "card-bg-config-01-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11487",
-   "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11633",
-   "name": "card-trendy-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11680",
-   "name": ".media-trendy-background",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11732",
-   "name": "card-appointment-consultant",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11862",
-   "name": "posteid-user-link",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11807",
-   "name": "posteid-logo-spid",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11905",
-   "name": "advantage-detail-spec-boxed",
-   "type": "COMPONENT_SET",
-   "page": "Section"
-  },
-  {
    "id": "17308:130094",
    "name": "logo-tg-poste",
    "type": "COMPONENT",
@@ -180,50 +48,6 @@
  ],
  "scopertiArchivio": [],
  "orfani": [
-  {
-   "id": "9187:14833",
-   "file": "code-connect/action/atom-button-group-chip-single.figma.ts"
-  },
-  {
-   "id": "8910:13469",
-   "file": "code-connect/containment/card-bg-config-01-stretch.figma.ts"
-  },
-  {
-   "id": "8775:192038",
-   "file": "code-connect/containment/card-bg-config-01.figma.ts"
-  },
-  {
-   "id": "9403:14532",
-   "file": "code-connect/containment/card-bg-stretch.figma.ts"
-  },
-  {
-   "id": "8752:19673",
-   "file": "code-connect/containment/card-trendy-stretch.figma.ts"
-  },
-  {
-   "id": "8750:12966",
-   "file": "code-connect/containment/media-detailed-image-wide.figma.ts"
-  },
-  {
-   "id": "8847:24784",
-   "file": "code-connect/containment/media-trendy-background.figma.ts"
-  },
-  {
-   "id": "9403:88381",
-   "file": "code-connect/containment/pattern-card-appointment-consultant.figma.ts"
-  },
-  {
-   "id": "15960:4452",
-   "file": "code-connect/containment/posteid-logo-spid.figma.ts"
-  },
-  {
-   "id": "15959:4455",
-   "file": "code-connect/containment/posteid-user-link.figma.ts"
-  },
-  {
-   "id": "3159:56454",
-   "file": "code-connect/section/advantage-detail-spec-boxed.figma.ts"
-  },
   {
    "id": "18205:132347",
    "file": "code-connect/section/carousel-h-scroll-box-message.figma.ts"

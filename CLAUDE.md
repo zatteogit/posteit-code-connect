@@ -14348,3 +14348,43 @@ ricucire il TSV a mano.
 > ⚠ **Va calcolata con `Math.imul`**: `h * 0x01000193` sfonda i 2^53 del double e il valore
 > non è confrontabile con la stessa funzione in Python. E le **quattro parti stanno in una
 > sola chiamata** — il taglio interlacciato serviva al tempo, non alla memoria.
+
+## Un problema dichiarato degrada il gate che lo conta (04/09)
+
+Rigenerati i dump col token, i due gate Code Connect hanno smesso di tacere: **6 problemi di
+accordo e 10 orfani** → **0 e 4**, e i 4 sono gli stessi quattro dichiarati. Dettaglio in
+[`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md).
+
+> **Sei «template senza componente vivo» erano template che puntavano a un GHOST.**
+> Interrogati per id, sei dei dieci risolvono — `parent === null`, `remote === false`,
+> `removed === false` — e ognuno ha un **gemello vivo con lo stesso nome**, con gli id in un
+> blocco contiguo (`18462:*`): un rifacimento unico dopo il quale i template sono rimasti sui
+> vecchi. Ripuntati tutti e sei, e le property combaciano.
+
+> ⚠ **E ho rinominato una property SU UN GHOST prima di accorgermene.** Il gate diceva
+> «`value-emphasis` letta, dichiarate `type, valore-in-evidenza`»: l'ho letto come un residuo
+> del giro italianismi e ho rinominato — sul nodo che il template citava, cioè il morto. Il
+> vivo aveva **già** il nome giusto, e il difetto era di **indirizzo**, non di nome. *Prima di
+> correggere il componente che un gate nomina, chiedi se quel componente è ancora vivo.*
+
+> **Un problema dichiarato che il gate non sa leggere degrada il gate.** I quattro
+> `carousel-h-scroll-*` puntano a un id morto per una ragione scritta in testa al file — il
+> `slick-h-scroll` non è un componente ma una **ricetta di composizione**, e nessuno dei 38
+> nodi che la portano è un `COMPONENT` — ma finché il gate li contava, «PROBLEMI: 4» era
+> rumore permanente in cui il prossimo drift vero sarebbe passato inosservato. Il marcatore
+> **`// cc-gate: nodo-assente-dichiarato`** rende la dichiarazione leggibile dallo strumento,
+> che li elenca a parte ed esce 0; mutation test eseguito. È la regola del grigio «Crescere
+> sostenibili» applicata a un gate invece che a un nodo.
+
+⚠ **Aperta, con la misura: 190 istanze di pagina rendono da un componente ghost** (94 su metà
+dei frame, 9 famiglie, 14 pagine quasi tutte chiuse) — `RESIDUI.md` §14-bis. *Un fix al
+componente vivo non raggiunge nessuna di quelle istanze*, ed è questo, non un pixel, a
+renderla urgente.
+
+⚠ **E il censimento che parte dal codice non vede un componente NUOVO**: tre asset aggiunti
+alla page `Asset` in giri recenti (`logo-tg-poste`, `cart-promo`, `ico-consulente`) erano
+senza template. Fatti scritti mentre li si mappava: `logo-tg-poste` ha `src` **e** `srcset`
+tutti e due sull'@2x (è il markup del kit); **`cart-promo` è il segnaposto DEL KIT** — PNG
+320×320 con un disco `#D8D8D8` e nessun artwork, reso 100 a xs·sm e 160 da md, unica
+occorrenza — quindi riprodurlo è fedeltà; `ico-consulente` è **51×51** perché un `<img>` senza
+`width` prende la naturale del file 1x, non dell'@2x.

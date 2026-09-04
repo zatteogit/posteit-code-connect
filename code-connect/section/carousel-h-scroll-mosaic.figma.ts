@@ -1,6 +1,7 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18205-133590
 // source=kit_posteit_current/pages/posteit/home.shtml
 // component=carousel/h-scroll/mosaic
+// cc-gate: nodo-assente-dichiarato
 // ⚠ IL NODO CITATO SOPRA NON ESISTE PIU', E NON VA RIPUNTATO A CASO.
 // Il gate lo riporta come «NODO ASSENTE DAL DUMP»: `18205:*` e' un id morto, e
 // nel file non c'e' nessun componente con questo nome — cercato per «carousel»,

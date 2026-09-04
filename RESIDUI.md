@@ -177,6 +177,35 @@ N>1 consumatori **e un override sul nodo da togliere** — il controllo che è m
 
 ---
 
+### 14-bis. 🔴 190 istanze di pagina rendono da un componente GHOST
+
+Trovata dal riallineamento Code Connect del 04/09. Censimento su **metà dei frame** (100 su
+200, 9204 istanze, 437 main distinte): **94 istanze puntano a 9 ghost** — main cancellate che
+sopravvivono perché hanno istanze (`parent === null && !remote && !removed`) — su 14 pagine,
+quasi tutte chiuse. Sul totale sono ~190.
+
+| ghost | istanze (metà dei frame) | pagine |
+|---|---:|---|
+| `building-block-advantage-detail-spec-boxed` | 42 | gamma · home · landing · premium · milano-cortina · a05 · b04 |
+| `.button-group-chip-single` | 30 | cerca-mappa · conti · carte |
+| `.media-detailed-image-wide` | 7 | cerca-risultati · gamma · brand |
+| `.media-trendy-background` | 6 | home |
+| `posteid-user-link` · `posteid-logo-spid` | 3 | posteid |
+| `pill-showcase/xs/right` + due `.pill-showcase-image/*` | 6 | brand · scheda-default |
+
+**Ognuno ha un gemello vivo con lo stesso nome** (i sei ripuntati dai template stanno in un
+blocco di id contiguo, `18462:*`): il rimedio è `swapComponent` verso il vivo. ⚠ Due famiglie
+hanno le property **rinominate** fra ghost e vivo (`mostra-specifica` → `show-spec`), quindi
+lo swap perde l'override di quella property e va riscritto dopo — e `swapComponent` rigenera
+gli id annidati, quindi la passata va scritta idempotente.
+
+⚠ **Un fix al componente vivo non raggiunge nessuna di quelle istanze**: è la ragione per cui
+questa voce è 🔴 anche se oggi non muove un pixel.
+
+📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
+
+---
+
 ## ⚪ Coerenza e debito dichiarato
 
 ### 15. 22 stili di testo senza descrizione
@@ -202,7 +231,7 @@ sui quattro carrier.
 È la famiglia che sta su tutte e 50 le pagine. La mappa include ⇄ variante è in
 [`scratchpad/famiglia-header.md`](scratchpad/famiglia-header.md).
 
-### 19. I tre dump Code Connect vanno rigenerati dopo ogni giro
+### 19. I tre dump Code Connect vanno rigenerati dopo ogni giro — eseguito il 04/09
 
 Il gate delle property non si legge finché sono stale — e **un gate che legge un dump stale non
 è silenzioso: è verde**. Servono il token in ambiente e tre comandi:
