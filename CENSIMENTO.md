@@ -821,3 +821,14 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     o le tre regole vanno tolte: finché convivono, chi legge il CSS modella una figura che non
     esiste. In Figma è modellato ciò che il kit **rende** (`.component/pricing/discount`,
     16/24 peso 400 con `line-through`).
+
+33. **`brand` include tre volte la stessa card, e le due varianti pronte non le usa nessuno.**
+    `brand.shtml:184-190` include `cards-default-icon-00a.html` **tre volte** dentro la riga
+    `hidden-xs` di «Servizi online utili»: tre card identiche col titolo **«Paga»** e l'icona
+    `ico-generic-document`. Accanto, nella stessa cartella, `cards-default-icon-00a1.html`
+    («Spedisci») e `-00a2.html` («Vieni in Poste») esistono, sono scritte, e **non le include
+    nessuna pagina** — verificato su tutto `pages/` e `includes-da/`: zero consumatori. La
+    firma e' quella di un copia-incolla: la riga `visible-xs` accanto rende invece i tre
+    `.keybtn`, che sono tre servizi **diversi**. In Figma e' riprodotto com'e' (tre «Paga»),
+    perche' il criterio e' la fedelta' alla resa; ma se i tre servizi dovevano essere diversi,
+    e' il markup a essere sbagliato, non il design.

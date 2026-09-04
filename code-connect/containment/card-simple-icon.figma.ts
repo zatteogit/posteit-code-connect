@@ -87,7 +87,17 @@ const hasIconSwap = !!iconSwap && iconSwap.type === 'INSTANCE'
 // che e' la famiglia giusta: un `<a>` dentro `h3.cards-text-heading` e' 20/30, non
 // il 16/24 di `.btn-link`. Ed e' proprio per la tipografia che era stato scollegato.
 const link = instance.findConnectedInstance('title-link')
-const ctaLabel = heading
+// ⚠ L'ETICHETTA DEL TITOLO-CTA E' `Label` DELL'ISTANZA ANNIDATA, NON `heading`.
+// Misurato il 04/09: sulle sei varianti `CTA-on-title=true` il TEXT del titolo e'
+// dentro l'istanza di `building-block-title-link` e referenzia la property `Label`
+// DI QUELL'ISTANZA — quindi `heading` del set, per quelle varianti, e' impostata,
+// coerente e INERTE: nessun nodo la legge. Su `CTA-on-title=false` invece il titolo
+// e' un TEXT cablato a `heading`, e li' e' `heading` a valere.
+// L'esposizione di una property annidata sul padre NON e' scriptabile
+// (`componentPropertyReferences` accetta solo `visible`, `characters`,
+// `mainComponent`), quindi i due carrier restano due: il template legge quello che
+// Figma RENDE, cioe' `Label` quando il titolo e' il CTA.
+const ctaLabel = link && link.type === 'INSTANCE' ? link.getString('Label') : heading
 let ctaIconCode
 if (link && link.type === 'INSTANCE') {
   // La freccia del CTA è l'INSTANCE_SWAP `Icon Type` del link: la eseguo così

@@ -15597,3 +15597,58 @@ singola, che anima anche il `border-width` da 20 a 0. Colore in quattro casi: bi
 scuri (:746), bianco sotto `.mode-dark` (:751). Il JS lo esclude da `.btn-cta`, `.btn-link`,
 `.back-side-panel` e da ogni bottone con `disabled` o `readonly`: **l'assenza dell'anello su
 `State=disabled`, su `link-default` e su `button-icon` e' fedele, non una dimenticanza.**
+
+## La freccia sul bordo era il testo, non il layout (04/09)
+
+Rilievo dell'utente sulla mia stessa correzione — «freccia appiccicata a bordo dx e
+disallineata», poi **«non mi sembra corretto, fai verifica visiva»**. Aveva ragione due volte:
+il difetto non era quello che avevo corretto, e la correzione che avevo fatto era sbagliata di
+modello. Cancello: **quattro impronte identiche al baseline** dopo 73 scritture di contenuto e
+sei di sizing.
+
+**Fatti del kit da non ri-derivare** (`.panel-cards-default-icon`, DOM su `serv-online-pagamenti`
+alle quattro larghezze). `.cards-wrap` ha `background-size: 64px` con l'icona **a sinistra**
+(`background-position: 24px 24px`, 16 a xs) e padding `24/24/24/**104**` (16/16/16/96 a xs) —
+i 104 sono `24 + icona 64 + gutter 16`, e in Figma li fanno l'icona in flusso piu' l'itemSpacing.
+`h3.cards-text-heading` e' **20/30 peso 600** con `margin-bottom: 8`, larga quanto la colonna;
+l'`«a»` dentro e' **inline**, quindi vale il proprio contenuto — **137,91** con l'icona
+(24x28, inline-block) — e resta **una riga sola** a tutte e quattro le bande.
+
+> **Un difetto di POSIZIONE puo' essere un difetto di CONTENUTO, e qui lo era.** L'etichetta era
+> «Card simple icon», cioe' il **default del componente**: 162 di larghezza, piu' 4 di gap e
+> 24 di icona fa **190 dentro una colonna da 167,33** — la freccia finiva a x 166, sul bordo, e
+> sbordava. Col testo del kit («Elementum», 109) la freccia finisce a **137** dove il kit da'
+> 137,91, con 30px di margine a destra. *Prima di correggere una geometria, guarda se il
+> contenuto e' quello del kit: una scatola giusta con dentro il testo sbagliato produce un
+> difetto che si legge come layout.*
+
+> **Ottava occorrenza della property che esiste, e' impostata giusta e non pilota niente — e
+> questa volta era impostata giusta su TUTTI i 19 consumatori.** Il set dichiara `heading` e i
+> consumatori la scrivevano col valore del kit; ma sulle sei varianti `CTA-on-title=true` il
+> titolo e' il TEXT **dentro l'istanza annidata** `title-link`, che referenzia la property
+> `Label` **di quell'istanza**. Un censimento sui VALORI conferma che va tutto bene — la mia
+> prima passata ha risposto `scritti: 0` perche' `heading` era gia' «Elementum» ovunque — e
+> solo il confronto fra property dichiarate e `componentPropertyReferences` **dei nodi** lo
+> trova. ⚠ Non e' riparabile via script: esporre una property annidata sul padre non si fa dal
+> Plugin API (`componentPropertyReferences` accetta solo `visible`, `characters`,
+> `mainComponent`). I due carrier restano due, e la regola e' che **si scrive quello che Figma
+> RENDE** — il `Label` dell'istanza — e il template Code Connect legge lo stesso.
+
+> **La larghezza fedele di un `«a»` inline e' HUG, e con FILL si vede solo nell'anello di
+> fuoco.** Avevo portato `title-link` a FILL per contenere l'icona che sbordava: cosi' la
+> scatola del link diventa quella della COLONNA (167,33) invece che del proprio contenuto
+> (137,91), cioe' modella l'`h3` invece dell'`«a»` — e l'`h3` in Figma e' gia' il frame
+> `heading`. A rendere diverso e' il **focus ring**, che avvolge la scatola del componente:
+> l'unica cosa che quella FILL cambiava davvero, e in peggio. *Quando una correzione di
+> contenimento non ha nessun effetto visibile nello stato di riposo, chiedi quale STATO la
+> renderebbe visibile.*
+
+> **Un censimento che si aspetta N e trova 0 non e' sempre un difetto.** Su `brand` a xs le tre
+> card non ci sono, e il kit e' d'accordo: la loro riga e' `hidden-xs` e al suo posto rende i
+> tre `.keybtn` (`brand.shtml:182-193`). Il modello era gia' giusto, e il «⚠ 0/3» del log era
+> il mio predicato, non il file.
+
+**Difetto del kit registrato** (`CENSIMENTO.md` §33): `brand` include
+`cards-default-icon-00a.html` **tre volte** — tre card identiche «Paga» — mentre `-00a1`
+(«Spedisci») e `-00a2` («Vieni in Poste») esistono nella stessa cartella e **non le include
+nessuna pagina**. Riprodotto com'e', perche' il criterio e' la fedelta' alla resa.
