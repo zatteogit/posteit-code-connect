@@ -361,33 +361,47 @@ identica alla cifra (v. `CLAUDE.md`).
 strada; la base kit con le coordinate è `scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4
 larghezze), e il lato Figma si estrae con lo stesso script del giro del 04/09.
 
-### 12-ter. I bottoni grezzi col SELETTORE nel nome — ~44, censiti il 04/09
+### 12-ter. I bottoni grezzi col SELETTORE nel nome — ~44; «Contatta» CHIUSA il 04/09
 
-Popolazione **diversa** dalle ~104 con il nome nello schema vecchio (voce 13): questi si
-chiamano col tag e il selettore (`button .btn.btn-default.btn-xs (Nascondi saldi)`,
-`a.btn.btn-cta.btn-md.btn-primary (036a-delete-m)`, `label.btn.btn-xs.btn-default.btn-link`),
-quindi **nessuno dei due predicati del 04/09 li vede** — quello per nome cerca il nome di un
-componente, quello per anatomia aveva per perimetro le page di libreria.
+**Chiuso «Contatta»** (`myposte-index`, 4 bande): il difetto era nelle **due varianti del main**
+`box-message-head-my-poste`, non nelle istanze. Ora `md-xs` rende **34x30 con l’icona a 5 da
+entrambi i lati** — il kit alla cifra — e `lg-sm` **94x36** contro i 93,52 del kit, dove lo 0,48
+e’ l’arrotondamento della scatola del TEXT (l’etichetta e’ 59,52 nel kit e 60 in Figma): il
+pavimento gia’ dichiarato per la paginazione e il breadcrumb. Gate identico su tutte e quattro
+le parti.
 
-Predicato che li trova: **nome = tag seguito da selettore**
-(`/^(a|button|label|span|p|div)[. ]\s*[.a-z]/` **e** il nome contiene `.btn`; il secondo
-termine esclude `button-group/…`, dove dopo «button» c'è un trattino). Su due bande sono
-**22** — `bacheca-messaggio` 3 `.btn-cta` 52×52, `conti` e `carte` 3 ciascuna, `login` 2
-`a.btn-link` — cioè ~44 in tutto. ⚠ Senza il secondo termine il predicato ne riporta **180**,
-quasi tutti contenitori (`btn-container`, `panel-footer`, `.box-footer`) che nominano `.btn`
-nella propria ragione.
+**Costruita la BOOLEAN `Has Label` su `button-default`** (36 varianti cablate, default `true`,
+zero consumatori mossi). Serviva perche’ il kit nasconde l’etichetta di un `.btn-default` con
+un’utility responsive, e senza la property il caso si modellava con `button-icon` — la cui
+ancora e’ **`.btn-cta`**, un’ancora falsa — oppure con un override `visible` muto sul TEXT.
+Censimento kit-side: **31 casi**, `sr-only` **24** (l’etichetta non si rende mai: e’ un bottone
+icon-only a tutte le bande) e `hidden-*` **7** (`hidden-xs` 6, `hidden-md hidden-xs` 1), che
+sono quelli che chiedono il carrier.
 
-Uno degli 8 è già stato corretto **nella geometria** (v. voce 1: «Nascondi saldi» al kit alla
-cifra), non nella **famiglia**: resta un frame grezzo. Ricomporlo chiede il modello per banda
-che i suoi fratelli già usano — `button-icon` a xs, dove l'etichetta è `display:none` e
-`button-default` non ha una property per spegnerla, e `button-default` da sm.
+⚠ **Il margine dell’icona (`ms-1` / `me-1`, 4px) non si esprime con un valore solo**: con
+l’etichetta accesa e’ il **gap** fra i due, spenta diventa **padding** del wrap. Va scritto
+sull’istanza, per banda, con la ragione nel nome del nodo — ed e’ il motivo per cui la BOOLEAN
+da sola non basta.
 
-**E tre difetti di resa misurati, che aspettano lo stesso giro**: «Contatta» su
-`myposte-index` (4 nodi, kit 34×30 a xs·md e 93,52×36 a sm·lg, Figma 30×30 e 90×36 — è di
-nuovo il `ms-1`); il `.btn-link` «Alfredo Cutolo» di `posteid` (140,28×24), assente; i due
-`.btn-link` 24×24 di `bacheca`, da verificare.
+**Restano** (misurati, non eseguiti): il `.btn-link` «Alfredo Cutolo» di `posteid`
+(140,28x24), assente; `menu` senza `.btn-responsive` «Scopri di piu’» (129,97x36) e `.btn-link`
+«Torna a tutti i prodotti e servizi» (206,27x24); i **~44 bottoni grezzi** col selettore nel
+nome, fra cui «Nascondi saldi», gia’ corretto nella **geometria** (voce 1) e non nella
+**famiglia** — ricomporlo ora e’ possibile, perche’ `Has Label` esiste.
 
 📄 [`scratchpad/famiglia-button-default-mappa.md`](scratchpad/famiglia-button-default-mappa.md)
+
+### 12-quater. ⚠ 132 artefatti `__*.html` erano rimasti dentro il kit
+
+Trovati il 04/09 **da un censimento che li ha contati**: le etichette nascoste dentro un `.btn`
+risultavano **132** e sono **31** — gli altri 101 erano copie assemblate dalle sonde
+(`__gate_pag_*` di `scatta_pagine.mjs`, `__rb_*`, `__lk_*`, `__s12_*`, `__ssl.html`, `__fl.html`),
+che duplicano le stesse pagine e quindi **moltiplicano ogni conteggio sul markup**.
+
+Rimossi (`find kit_posteit_current -name ‘__*’ -delete`; non sono tracciati da git, quindi la
+pulizia non tocca il repo). **Regola**: ogni censimento sul markup del kit deve escludere i file
+che cominciano per `__`, e ogni sonda che assembla una pagina deve ripulirla in un `finally` —
+un artefatto che sopravvive a una corsa fallita resta li’ per giorni.
 
 ### 13. Firme condivise ancora da componentizzare
 

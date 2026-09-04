@@ -15131,3 +15131,50 @@ Non corretto qui, di proposito: `tile/content` ha **64 istanze vive su 5 slug**,
 censimento aveva già mostrato che i quattro consumatori rifluiscono a **tre soglie diverse** —
 quindi è un giro di famiglia che comincia misurando gli altri quattro, non una scrittura.
 Aperto in `RESIDUI.md` §8-bis con tutta l'aritmetica, così chi lo apre non ri-misura.
+
+## La property che mancava, e il margine che cambia carrier con la presenza (04/09, «Contatta»)
+
+Chiuso «Contatta» su `myposte-index`: `md-xs` rende **34×30 con l'icona a 5 da entrambi i lati**
+— il kit alla cifra — e `lg-sm` **94×36** contro 93,52, dove lo 0,48 è l'arrotondamento della
+scatola del TEXT (etichetta 59,52 nel kit, 60 in Figma): il pavimento già dichiarato. Gate
+identico su tutte e quattro le parti.
+
+**Fatti del kit da non ri-derivare** (`a.btn.btn-xs.btn-default.m-0`, `index.shtml:75-77`, DOM a
+414·768·1024·1334): **34×30 a xs e md** (l'etichetta è `hidden-xs hidden-md`) e **93,52×36 a sm
+e lg** — partizione **non contigua**, ed è del markup. L'aritmetica: `1 (tratto) + 4 (ms-1) + 24
++ 4 + 1` a xs, `1 + 59,52 + 4 (ms-1) + 24 + 4 + 1` da sm. ⚠ **Il 4 finale è lo spazio bianco del
+markup**, il nodo di testo fra l'ultimo `«/span»` e la chiusura del tag: `padding` computato 0 su
+tutte e quattro le bande, quindi chi cerca un padding non lo trova e il numero resta inspiegato.
+
+> **Il carrier di una presenza è una BOOLEAN — e finché non esiste, il caso si modella con la
+> famiglia sbagliata.** A xs Figma usava `button-icon`, la cui ancora è **`.btn-cta`**: un'ancora
+> falsa, scelta perché `button-default` non aveva modo di spegnere l'etichetta. L'alternativa era
+> un override `visible` muto sul TEXT, cioè la macchina di segnaposto nascosti che questo file
+> critica altrove. Costruita `Has Label` (36 varianti cablate, default `true`): **zero consumatori
+> mossi**, e il ramo xs ora è `button-default` con l'ancora vera.
+
+> ⚠ **Ma la BOOLEAN da sola non basta, e la ragione è che il `ms-1` cambia CARRIER con la
+> presenza.** Il margine dell'icona è il **gap** fra etichetta e icona quando l'etichetta c'è, e
+> diventa **padding** del wrap quando non c'è: due campi diversi per un valore solo, che nessuna
+> property Figma sa commutare. Va scritto sull'istanza, per banda, con la ragione nel nome del
+> nodo. *Una presenza si modella con un booleano; ciò che la presenza SPOSTA no.*
+
+> **Il censimento kit-side che ha deciso il tier vale più della property.** Etichette nascoste
+> dentro un `.btn` su tutto il markup: **31**, e si dividono in due classi che chiedono cose
+> diverse — **24 `sr-only`** (l'etichetta non si rende mai: è un bottone icon-only a tutte le
+> bande, nessun carrier responsive) e **7 `hidden-*`**. Contarle insieme avrebbe fatto sembrare
+> il problema quattro volte più grande di quello che è.
+
+> ⚠ **E il primo censimento diceva 132, perché contava gli ARTEFATTI DELLE MIE SONDE.** Nel kit
+> erano rimasti **101 file `__*.html`** — copie assemblate da `scatta_pagine.mjs` e da sonde di
+> giri passati, che duplicano le stesse pagine e **moltiplicano ogni conteggio sul markup**. Un
+> censimento sul kit deve escludere `__*`, e ogni sonda che assembla una pagina deve ripulirla in
+> un `finally`: un artefatto che sopravvive a una corsa fallita resta lì per giorni, e non
+> fallisce niente — gonfia i numeri di chi verrà dopo.
+
+> ⚠ **Decima e undicesima volta che un predicato sui nomi risponde «niente» senza fallire, nello
+> stesso giro.** Cercare i frame di `bacheca` con `indexOf('bacheca —')` dà `[]` perché il frame
+> si chiama `bacheca · Bacheca — sm`; e cercare la CTA fra gli antenati `box-wrap|consulente`
+> dà 0 perché il contenitore è `box-message-head-my-poste`. In tutti e due i casi la risposta
+> vuota si legge come «quel nodo non c'è». Il predicato che regge non indovina il contesto:
+> **elenca tutte le istanze di una famiglia e stampa il percorso**, poi si filtra guardando.
