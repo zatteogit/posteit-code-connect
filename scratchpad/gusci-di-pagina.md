@@ -208,11 +208,11 @@ campione fedele di ciascuno deve portare il proprio, non un valore comune.
 L'utente aveva scelto tutte e tre le letture di «mancano sfondi "di pagina"».
 La misura dal DOM ne ha eseguite due e ne ha **chiusa una**.
 
-1. ✅ **Il vassoio porta il fondo di pagina.** `sample/surface` aliasa
+1. ✅ **Il sample tray porta il fondo di pagina.** `sample/surface` aliasa
    `color/display/surface/page` = `#FDFDFD`, cioe' il `<body>` del kit.
-2. ✅ **Scrim dietro i gusci a tutto schermo.** Dentro il vassoio, un rettangolo
+2. ✅ **Scrim dietro i gusci a tutto schermo.** Dentro il sample tray, un rettangolo
    `ABSOLUTE` con vincoli `STRETCH/STRETCH` sotto il campione, e padding 24 sul
-   vassoio perche' il velo si veda attorno. La pila risultante e' quella del kit:
+   sample tray perche' il velo si veda attorno. La pila risultante e' quella del kit:
    **pagina → velo → guscio**. Verificato sul raster: il velo rende
    `(139,140,141)`, che e' `#1A1C1E` al 50 % su `#FDFDFD` **al livello**.
 3. ⛔ **«Il guscio dipinge il suo fondo» — NON eseguita, e la misura dice perche'.**

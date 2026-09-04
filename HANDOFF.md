@@ -5,12 +5,12 @@ riga** al baseline dopo ognuno dei tre interventi (556 345,4052), zero stantie e
 
 | commento | esito |
 |---|---|
-| «sborda» (`carousel-services`) | il vassoio rendeva 13px di inchiostro sopra la scatola: le frecce sono `ABSOLUTE` a `y=−45` su ogni variante e la scatola di un set è l'unione delle **scatole** delle varianti, non dei loro render bounds. `paddingTop` 16 → **45**, con la ragione in descrizione |
+| «sborda» (`carousel-services`) | il sample tray rendeva 13px di inchiostro sopra la scatola: le frecce sono `ABSOLUTE` a `y=−45` su ogni variante e la scatola di un set è l'unione delle **scatole** delle varianti, non dei loro render bounds. `paddingTop` 16 → **45**, con la ragione in descrizione |
 | «riordinare» (`hero-intro`) | 18 varianti posate a coordinate su una griglia irregolare → griglia regolare (righe = concept, colonne = breakpoint); set 4175x7046 → **4175x4782**; catena di antenati `FIXED` portata a `HUG` (8841 → 4918); sezione `Abstract` da −87 di margine a `[70,40,40,40]` e fila ricollocata a gutter 76 |
 | «sfondo pagine?» | **42 sezioni su 69 senza fondo** su canvas `#F5F5F5`, cioè senza perimetro visibile. 69 su 69 legate a `section/color/surface/default`; tre canvas anomali allineati a `#F5F5F5` |
 
 ⚠ **La lezione del giro: avevo risposto a un'altra domanda.** Alle 07:37 «mancano sfondi di
-pagina», alle 18:25 la mia risposta sui vassoi del campione, alle 20:56 **«continuo a non
+pagina», alle 18:25 la mia risposta sui sample tray, alle 20:56 **«continuo a non
 vederli»**, alle 21:08 la domanda riformulata. La sequenza dei timestamp era la misura, e non
 l'avevo letta. *Quando un rilievo torna riformulato, il sospettato non è il lavoro fatto: è che
 risponda a un'altra domanda.*
@@ -19,6 +19,17 @@ risponda a un'altra domanda.*
 contro 27, quindi il predicato «l'eccezione è il difetto» avrebbe ordinato di togliere il
 bianco alle 27. A decidere è la funzione, e la generazione di riferimento è Foundations — le
 sue dieci sezioni erano le uniche col fondo già **legato**.
+
+**E un quarto rilievo, il giorno dopo**: *«a proposito di italianismi… "vassoi"…!»*. I 213 nodi
+si chiamano `sample tray` — il nome era giusto — ma nella **prosa** li chiamavo «vassoio», un
+calco di `tray` che in italiano non è nemmeno un termine di dominio: due vocabolari per la
+stessa cosa. La regola del 03/09 si affina: **quando la prosa nomina un oggetto che nel sistema
+ha un nome, usa quel nome.** Il censimento su quel predicato dà **sette** termini nella stessa
+condizione (campione→`sample`, cartiglio→`caption`, pista→`track`, corsia→`lane`,
+guscio→`shell`, binario→`rail`) e tre che invece **non hanno un nome** e restano italiani
+(scacchiera, timbro, fascia). Corretto il caso nominato — 13 nodi, 6 variabili, 70 occorrenze
+in 9 file — e riportati gli altri sei (~1200 occorrenze in diari datati) senza riscrittura
+retroattiva.
 
 ---
 

@@ -12831,18 +12831,18 @@ nulla**; per fondo del campione **347 trasparenti e 58 bianchi**.
 > *al componente*, è un **piano di appoggio** che dica dove comincia e finisce.
 
 Proposta e prova in
-[`scratchpad/gusci-vuoti/STUDIO-vassoio.md`](scratchpad/gusci-vuoti/STUDIO-vassoio.md):
-vassoio a **scacchiera** 16×16 in `TILE` + bordo 1px tratteggiato + padding 16 +
+[`scratchpad/gusci-vuoti/STUDIO-sample-tray.md`](scratchpad/gusci-vuoti/STUDIO-sample-tray.md):
+sample tray a **scacchiera** 16×16 in `TILE` + bordo 1px tratteggiato + padding 16 +
 `clipsContent: false`. La scacchiera risponde da sé a «è bianco o trasparente?»
 — la domanda scritta due volte nei commenti — e togliere il ritaglio chiude i
 «tagliato» senza toccare una misura.
 
-## Il vassoio del campione, e tre correzioni al predicato che l'ha applicato (03/09)
+## Il sample tray, e tre correzioni al predicato che l'ha applicato (03/09)
 
-**210 vassoi su 11 page di libreria** — bianco `sample/surface` + tratteggio 1px
+**210 sample tray su 11 page di libreria** — bianco `sample/surface` + tratteggio 1px
 `sample/border`, `clipsContent: false` — e il cancello delle 204 altezze
 **identico alla cifra su tutte e quattro le parti** (559 878,4052). Dettaglio in
-[`scratchpad/gusci-vuoti/STUDIO-vassoio.md`](scratchpad/gusci-vuoti/STUDIO-vassoio.md).
+[`scratchpad/gusci-vuoti/STUDIO-sample-tray.md`](scratchpad/gusci-vuoti/STUDIO-sample-tray.md).
 
 > **Il predicato onesto di «componente invisibile» e' la RESA, non la vernice
 > dichiarata.** Il primo guardava `dipinge(camp)` e i suoi figli **diretti**: su un
@@ -12850,12 +12850,12 @@ vassoio a **scacchiera** 16×16 in `TILE` + bordo 1px tratteggiato + padding 16 
 > due livelli dipinge, e la scacchiera finiva sotto card bianche visibilissime. Con
 > `absoluteRenderBounds === null` — nel raster non arriva un solo pixel — le 44
 > scacchiere diventano **zero**. La classe che la scacchiera serve davvero e' l'altra:
-> il campione **rende, e rende solo chiaro**, quindi su un vassoio bianco sparisce —
+> il campione **rende, e rende solo chiaro**, quindi su un sample tray bianco sparisce —
 > **10 casi**. ⚠ E un paint **IMAGE o GRADIENT e' inchiostro**: contando i soli SOLID,
 > quattro campioni che dipingono una fotografia risultavano bianco su bianco.
 
 > **Il padding di un contenitore `FILL` non e' additivo: lo paga il figlio.** Il
-> vassoio e' `FILL` in una riga la cui larghezza la decide un contenitore **FIXED**
+> sample tray e' `FILL` in una riga la cui larghezza la decide un contenitore **FIXED**
 > due livelli piu' su, quindi i 16+16 non allargano la riga — li perde il campione.
 > La firma e' aritmetica e non chiede il kit: **24 sbordi su 33 valevano esattamente
 > 32**. Padding orizzontale a 0, e il tratteggio traccia la scatola vera del
@@ -13391,14 +13391,14 @@ del popover — è per disegno, e uno è la dimostrazione dell'**area minima 24*
 cioè il punto della tavola.
 
 > **I due difetti che l'utente ha nominato erano i due nodi che rompono la convenzione della
-> propria page, e il conto lo dice senza aprire il kit**: su Action **10 vassoi su 11 sono
-> `HUG`** e l'unico `FIXED` è quello che sborda; c'è **una sola** `col` dentro un vassoio, ed
+> propria page, e il conto lo dice senza aprire il kit**: su Action **10 sample tray su 11 sono
+> `HUG`** e l'unico `FIXED` è quello che sborda; c'è **una sola** `col` dentro un sample tray, ed
 > è l'altra. *Quando una page ha una convenzione, l'eccezione è il difetto* — e la
 > maggioranza va contata, non ricordata.
 
-> **Il vassoio era rimasto indietro rispetto al set che contiene.** `button-default` è
+> **Il sample tray era rimasto indietro rispetto al set che contiene.** `button-default` è
 > cresciuto il 27/08 con l'asse `Full Width At Xs` (16 → 32 varianti) e il contenitore
-> `FIXED` no: 766 + 48 di padding in un vassoio da 759. È la firma di ogni contenitore fisso
+> `FIXED` no: 766 + 48 di padding in un sample tray da 759. È la firma di ogni contenitore fisso
 > attorno a materiale che cresce, e il rimedio non è un numero nuovo — è `HUG`.
 
 > **Una fascia dimostrativa `FIXED 1200` in una colonna da 1050 non dimostra niente di più di
@@ -13577,7 +13577,7 @@ casi.** SFONDO 42 · TAGLIATO 12 · SPAZIO 7 · TIER 6 · LAYOUT 1, e sei specif
 dicono la stessa parola sono una decisione presa una volta* — e infatti uno dei
 pin lo scrive («sfondo (vale ovunque)»).
 
-**Il censimento rifatto per poter rispondere onestamente**: **213 vassoi, 10
+**Il censimento rifatto per poter rispondere onestamente**: **213 sample tray, 10
 scacchiere, 0 sbordi, 2 ritagli deliberati** — questi ultimi ora dichiarati nel
 nome del nodo, perché un ritaglio voluto che non si dichiara viene tolto dal
 primo censimento che passa (la regola già pagata sul grigio «Crescere
@@ -13640,7 +13640,7 @@ generale la si censisce, invece di indovinare il bersaglio.
 > arredo casuale: qualcuno ha vestito un frame col token della superficie di un set.
 > Sciolti col predicato dei tre passi (non porta valori sulle istanze — non ne ha;
 > non nomina un elemento del kit — ripete il nome del figlio; non porta property —
-> sta in un vassoio): **campioni fermi al pixel**, vassoi che si stringono di 82.
+> sta in un sample tray): **campioni fermi al pixel**, sample tray che si stringono di 82.
 > Il difetto si vedeva come un fondo bianco su `.steps`, che nel kit è **trasparente**
 > a tutti e tre i livelli (`ol`, `li`, `span.step-desc`, misurato su `cerca-spedizioni`
 > a 414 e 1334 coi collapse aperti).
@@ -13932,7 +13932,7 @@ una rinomina non muove un pixel, ed è la sola verifica che serve:
 
 | | n |
 |---|---:|
-| nomi di layer | **1163** (`testata`→`header` 228, `corpo`→`body` 211, `vassoio del campione`→`sample tray` 213, `Riga`→`Row` 77, `nota`→`note`, `binario`→`rail`, `bolla`→`bubble`, `campione`→`sample`, `freccia`→`arrow`, `pallino`/`puntino`→`dot`, `anello`→`ring`, `pista`→`track`, …) |
+| nomi di layer | **1163** (`testata`→`header` 228, `corpo`→`body` 211, `sample tray`→`sample tray` 213, `Riga`→`Row` 77, `nota`→`note`, `binario`→`rail`, `bolla`→`bubble`, `campione`→`sample`, `freccia`→`arrow`, `pallino`/`puntino`→`dot`, `anello`→`ring`, `pista`→`track`, …) |
 | component set | **8** (`banner-campagna`→`banner-campaign`, `carousel-servizi`→`carousel-services`, `advantage-detail-spec-riga`→`-row`, `.advantage-detail-spec-contenitore`→`-container`, `progress-livello-profilo`→`progress-profile-level`, `box-summary-riepilogo`→`box-summary-account`, +2 figli) |
 | property | **44** (i `mostra-*` → **`show-*`**, che era già la convenzione della maggioranza; `Titolo`→`Title`, `Voci`→`Items`, `Righe`→`Rows`, `icona`→`icon`, `tipo`→`type`, `Corpo *`→`Body *`, `valore-in-evidenza`→`value-emphasis`, `chiusura-*`→`close-*`) |
 | valori di variante | 4 (`body=paragrafo\|elenco` → `paragraph\|list`) |
@@ -14101,9 +14101,9 @@ parti identiche riga per riga al baseline** (167 650,6424 · 130 525,0096 · 129
 128 995,4197 = **556 345,4052**), zero stantie e zero sbordi, dopo ognuno dei tre interventi.
 
 > **La sequenza dei timestamp e' una misura, e va letta prima di rispondere una seconda
-> volta.** 07:37 «mancano sfondi "di pagina"» → 18:25 la mia risposta sui vassoi del campione
+> volta.** 07:37 «mancano sfondi "di pagina"» → 18:25 la mia risposta sui sample tray
 > → 20:56 **«continuo a non vederli»** → 21:08 «sfondo pagine?» su un'altra page. Avevo letto
-> «di pagina» come «del CAMPIONE» e costruito 213 vassoi: lavoro giusto, domanda sbagliata.
+> «di pagina» come «del CAMPIONE» e costruito 213 sample tray: lavoro giusto, domanda sbagliata.
 > *Quando un rilievo torna riformulato, il sospettato non e' il lavoro fatto: e' che risponda
 > a un'altra domanda.*
 
@@ -14168,3 +14168,54 @@ muore sul `KeyError`, **senza aver pubblicato niente**. Il verso giusto in cui f
 ⚠ E la terza sezione della page `Extra` — il **cartiglio del bordo alto** su cui cadeva il pin
 — non ha bisogno di un fondo diverso: il pin era a `y 33` dalla cima, cioe' sul perimetro
 mancante, non su un contenuto.
+
+## La prosa che NOMINA un oggetto usa il nome dell'oggetto (04/09)
+
+Rilievo dell'utente il giorno dopo aver chiuso la voce «italianismi»: *«a proposito di
+italianismi… "vassoi"…!»*. Ed è un difetto vero, che la regola del 03/09 non copriva.
+
+**I 213 nodi si chiamano `sample tray`** — il nome è inglese e la regola formale era
+rispettata. A essere sbagliata era la **prosa**: nei diari, nelle descrizioni delle variabili
+e nella coda dei nomi di nodo chiamavo quell'oggetto «vassoio», cioè un **calco di `tray` che
+non è nemmeno un termine italiano di dominio** (nessuno chiama così il piano d'appoggio di un
+campione). Due vocabolari per la stessa cosa, che è precisamente il difetto che la regola
+voleva evitare: *un raggruppamento inventato costa una traduzione a ogni lettura, e quella
+traduzione nessuno la scrive.*
+
+> **La regola si affina, non si contraddice: quando la prosa NOMINA un oggetto che nel sistema
+> ha un nome, usa quel nome.** Il resto della prosa resta italiano. Il discriminante non è la
+> lingua della frase — è se l'oggetto abbia già un nome, e si misura in una riga: *esiste un
+> nodo, una variabile o uno stile che si chiama così?*
+
+**Il censimento su quel predicato**, e dice che «vassoio» non era un caso isolato:
+
+| prosa | nome nel sistema | portatori |
+|---|---|---:|
+| vassoio | **`sample tray`** | 213 nodi + 2 variabili |
+| campione | **`sample`** | 250 nodi + 2 variabili |
+| cartiglio | **`caption`** | 9 nodi + 11 variabili + 3 stili |
+| pista | **`track`** | 7 nodi + 3 variabili |
+| corsia | **`lane`** | 2 variabili |
+| guscio | **`shell`** | `layout/page-shell` |
+| binario | **`rail`** | 1 nodo |
+
+E l'altra metà del censimento vale quanto la prima: **scacchiera, timbro e fascia NON hanno un
+nome** (0 nodi, 0 stili) — sono prosa vera e restano italiane. *Un censimento serve tanto a
+dire dove lavorare quanto a dire dove non lavorare*, e senza il predicato «ha un nome?» la
+tentazione era tradurre tutto.
+
+**Fatto, sul solo caso nominato**: 13 nodi e 6 descrizioni di variabile in Figma, 70 occorrenze
+in 9 file del repo, più la rinomina di `STUDIO-vassoio.md`. Residuo **0**, i 213 `sample tray`
+intatti, gate identico alla cifra (556 345,4052) — una rinomina non muove un pixel. Nella
+stessa passata sono state sciolte le **entità accumulate** che stavano nelle descrizioni
+toccate (`&lt;body&gt;` → `«body»`).
+
+⚠ **Aperti e misurati, non eseguiti**: gli altri sei termini valgono ~1200 occorrenze nei
+diari, che sono un archivio datato. Il valore sta nella regola in testa, non nella riscrittura
+retroattiva; da qui in avanti la prosa nuova usa il nome del sistema.
+
+> ⚠ **Una sostituzione cieca tocca anche i NOMI DI FILE dentro i link.** `STUDIO-vassoio.md`
+> è diventato `STUDIO-sample tray.md` — col trattino trasformato in spazio — e il link si è
+> rotto in silenzio: un `.md` non fallisce, mostra un collegamento morto. La guardia costa
+> dieci righe (per ogni `](percorso)` non http, verifica che il file esista) e ora dice **270
+> link controllati, 0 rotti**.

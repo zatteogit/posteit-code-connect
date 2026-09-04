@@ -13,7 +13,7 @@ spunta la mette una persona nell'interfaccia. Per questo **la risposta è il ver
 
 ## 1. «sborda» — `carousel-services` (1912769712)
 
-Il vassoio del campione (18478:9730) rendeva **831×687 in una scatola 831×674**: 13px di
+Il sample tray (18478:9730) rendeva **831×687 in una scatola 831×674**: 13px di
 inchiostro sopra il bordo.
 
 **Causa**: le frecce del carosello sono `ABSOLUTE` a `y = −45` su ogni variante — nel kit
@@ -21,12 +21,12 @@ stanno sopra la pista (`core.css:14459`, `top: -43px`, `-53` da 1200) — e **la
 COMPONENT_SET è l'unione delle SCATOLE delle varianti, non dei loro render bounds**: ciò che
 una variante dipinge fuori dalla propria scatola non entra nel conto.
 
-**Il predicato che decide non è il kit, è la convenzione della page**: delle 8 vassoi di
+**Il predicato che decide non è il kit, è la convenzione della page**: delle 8 sample tray di
 `Caroselli` tutti hanno `pad 16/16/16/16` e **7 su 8** hanno sbordo zero. L'eccezione è il
 difetto.
 
-**Fatto**: `set.paddingTop` 16 → **45** (16 di vassoio + 29 di inchiostro), con la ragione
-nella descrizione del set. Dopo: set 799×671 == render bounds, vassoio 831×703 == render
+**Fatto**: `set.paddingTop` 16 → **45** (16 di sample tray + 29 di inchiostro), con la ragione
+nella descrizione del set. Dopo: set 799×671 == render bounds, sample tray 831×703 == render
 bounds.
 
 ---
@@ -63,7 +63,7 @@ Quattro antenati erano `FIXED` in verticale e dichiaravano ancora l'altezza di p
 | `Frame 2` 18462:117182 | 8004 | **4862** |
 | `block — COMPONENT · hero-intro` 12437:78 | 8841 | **4918** |
 
-L'aritmetica torna alla cifra: `4782 + 32` di vassoio `+ 48` di body `+ 56` di cartiglio.
+L'aritmetica torna alla cifra: `4782 + 32` di sample tray `+ 48` di body `+ 56` di cartiglio.
 
 > **L'incoerenza fra fratelli dice quali sciogliere, e non chiede il kit**: dei cinque blocchi
 > fratelli della sezione, **quattro su cinque sono `HUG/HUG`** e l'unico `FIXED` verticale era
@@ -91,7 +91,7 @@ tutto ciò che stava a destra. Dopo: margini `[70,40,40,40]` su **nove sezioni s
 | ora | |
 |---|---|
 | 07:37 | «mancano sfondi "di pagina"» |
-| 18:25 | la mia risposta: i 213 **vassoi del campione** |
+| 18:25 | la mia risposta: i 213 **sample tray** |
 | 20:56 | **«continuo a non vederli»** |
 | 21:08 | «sfondo pagine?», su un'altra page |
 

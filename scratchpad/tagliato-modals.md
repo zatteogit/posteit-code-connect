@@ -18,8 +18,8 @@ Done. Report below.
 | 4 | `body` FRAME 900×166 | difetto vivo | idem | 900 → rb **702** / **598** · dopo rb **900** |
 | 5 | `.atoms/modal-header` INSTANCE 900×56 | difetto vivo | idem | 900 → rb **702** / **598** · dopo rb **900** |
 | 6 | `h3` FRAME 552×30 | difetto vivo | idem | 552 → rb **528** (md) / **424** (lg) · dopo rb **552** |
-| 7-10 | Card/BG · `default` 1215×2636, `config-01` 1215×1192, `config-01-stretch` 1215×1200, `stretch` 1215×678 | **già chiuso dal vassoio** | niente | rb == bb, **40 px di gioco** dentro `bg` (1295), `clipsContent` del genitore inerte |
-| 11 | Card/Call · pin (1303,1667) | **già chiuso dal vassoio** | niente | proiettato → `default` 1220×1448, rb 1220×1448, 40 px di gioco dentro `call` (1300) |
+| 7-10 | Card/BG · `default` 1215×2636, `config-01` 1215×1192, `config-01-stretch` 1215×1200, `stretch` 1215×678 | **già chiuso dal sample tray** | niente | rb == bb, **40 px di gioco** dentro `bg` (1295), `clipsContent` del genitore inerte |
+| 11 | Card/Call · pin (1303,1667) | **già chiuso dal sample tray** | niente | proiettato → `default` 1220×1448, rb 1220×1448, 40 px di gioco dentro `call` (1300) |
 
 **Gli 11 pin di Modals hanno una causa sola.** Il COMPONENT_SET `modal` (`2610:35267`) era `counterAxisSizingMode: FIXED` a **764×9664** con `clipsContent: true` — la scatola della sola variante xs, mai ricresciuta — mentre le varianti arrivano a 1200. Tutto oltre **748** (764 − 16 di padding) veniva tagliato: **8 varianti su 10, fino a 452 px**. Nella catena degli antenati l'unico che ritaglia con sbordo positivo era il set stesso (`corpo` e `Frame 2` avevano −214…−500 di margine).
 
