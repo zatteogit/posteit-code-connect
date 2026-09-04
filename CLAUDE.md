@@ -14711,3 +14711,35 @@ a **223 · 247 · 223** da sm; a xs, dove `doEqualize` è spenta, body 80 e foot
 > `body:—`. Il nodo c'è: si chiama con l'id della main (`250:3384`) o con un'altra etichetta.
 > *Dentro un'istanza il nodo si indirizza per id di main, non per nome* — è la nona volta che un
 > predicato sui nomi risponde «niente» senza fallire.
+
+## Su cinque voci ri-censite, tre non descrivevano nessun difetto (04/09)
+
+Giro sulla fascia 🔴 di `RESIDUI.md`. Il conto è il risultato, e va scritto perché cambia come
+si legge quella lista.
+
+| voce | che cosa diceva | che cosa la misura ha detto |
+|---|---|---|
+| **11** `home` | «29 di bianco sopra e 33 sotto mancano» | i vuoti c'erano alla cifra; mancavano **le due onde** |
+| **9** `profilo` | «30px più in alto **e** card non allineate fra loro» | l'allineamento era già chiuso; i 30px erano **un campo** (`panel-body` non `FILL`) |
+| **10** `text-field-search` | «Figma 36 dove il kit dà 33, 97 istanze» | **33 su tutte** le varianti e su tutte e **36** le istanze: il difetto non esiste |
+| **5-bis** `milano-cortina` | «il marchio è un TEXT dove il kit ha l'`<img>`» | l'`<img>` è **dentro un commento HTML**, e il TEXT è il **copyright** |
+| **5** marchio del footer | (chiusa in un giro precedente) | il difetto era di **due varianti su sei** |
+
+> **Una voce di backlog è una traccia di dove guardare, mai una descrizione di che cosa è
+> vero** — è scritto qui da agosto, e questo giro dice quanto costa non applicarlo: tre voci su
+> cinque avrebbero mandato a costruire, sostituire o ricablare qualcosa che non serviva. Il
+> ri-censimento è costato dieci minuti a voce; una di quelle esecuzioni sarebbe costata un
+> giro.
+
+> **Due firme ricorrenti in una voce sbagliata.** La prima è il **numero gonfiato** — «97
+> istanze» che sono 36, «190 istanze» che erano 4, «~290» che erano 176: chi scrive la voce
+> conta la popolazione con un predicato più largo di quello che serve. La seconda è la **voce
+> doppia**, dove metà è già chiusa da un giro successivo e nessuno l'ha detto: succede perché
+> ogni giro scrive la chiusura *nella propria sezione*, mai in quella dove la voce era stata
+> aperta. È esattamente la ragione per cui `RESIDUI.md` esiste, e vale anche per le voci che ci
+> stanno dentro.
+
+⚠ E la **regola dell'ancora sui commenti HTML** ha colpito per la **quinta** volta (dopo `home`,
+`scheda-default`, `a06`, i pattern di Concept B): un `<img>` dentro `<!-- -->` si legge come
+markup vivo se si guarda il file con un `grep` invece che il DOM. Il controllo costa una riga —
+misurare il selettore sul reso — e la risposta `.wrap-logo non trovato` è la prova.

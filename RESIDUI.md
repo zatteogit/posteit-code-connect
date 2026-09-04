@@ -127,13 +127,19 @@ dà 124×16.
 
 📄 [`scratchpad/famiglia-footer-marchio.md`](scratchpad/famiglia-footer-marchio.md)
 
-### 5-bis. `milano-cortina`: il marchio del footer è un TEXT dove il kit ha l'immagine
+### 5-bis. ~~`milano-cortina`: il marchio del footer è un TEXT dove il kit ha l'immagine~~ — CHIUSA il 04/09, non c'era
 
-`footer-milano-cortina` rende «Poste Italiane» come **TEXT 111×20**; il kit
-(`footer-content-info-milano-cortina.html:174-176`) ha lo **stesso** `<img>` dentro lo stesso
-`.wrap-logo` di tutti gli altri footer, cioè 128×16 di scatola e **124×16** di inchiostro.
-Sostituirlo cambia 111→124 di larghezza e 20→16 di altezza su una schermata **chiusa**: chiede
-prima la misura kit-side di quel footer, banda per banda.
+**La voce sbagliava l'ancora e il bersaglio.** Le righe 174-176 di
+`footer-content-info-milano-cortina.html` — il `.wrap-logo` col marchio — sono **dentro un
+commento HTML**: il kit lì non rende nessun marchio, e la sonda lo conferma
+(`.wrap-logo non trovato` alle quattro bande). *La regola dell'ancora vale sui commenti HTML
+come sul CSS morto* — quinta volta.
+
+E il TEXT «Poste Italiane» 111×20 **non è un marchio**: sta dentro un frame `Copyright`, dice
+`© Poste Italiane` ed è la prima delle tre parti di
+`footer-content-extra.html:14` (`© Poste Italiane 2025 - Partita iva : 01114601006`). Il
+modello è corretto su tutti e due i punti: il marchio commentato via non c'è, e il copyright
+c'è.
 
 ---
 
@@ -187,11 +193,16 @@ consumatore, non un asse di `card-default`, e `profilo` è l'unica pagina le cui
 `FILL` verticale. Diario in
 [`scratchpad/schermata-profilo-2.md`](scratchpad/schermata-profilo-2.md).
 
-### 10. `text-field-search`: il placeholder comincia 3px più in là
+### 10. ~~`text-field-search`: il placeholder comincia 3px più in là~~ — CHIUSA il 04/09, non c'era
 
-Figma **36** dal bordo dove il kit dà **33** (bordo 1 + padding 32). Famiglia con **97
-istanze**, nessuna altezza lo vede. ⚠ Da riverificare: il padding letto oggi sulla prima
-variante è `1/4`, non il `4` che la voce dichiarava.
+Ri-misurata su tutti e due i lati. **Kit**: `.form-searchbar .form-control` ha
+`border-left: 1px` e `padding-left: 32`, quindi il testo comincia a **33** (misurato su
+`documentale` a 414 e 1334). **Figma**: il set porta `paddingLeft: 1` sulla radice e `32` sul
+`Text Container`, e il TEXT esce a **x = 33** su tutte e tre le varianti — e su **tutte le
+istanze di pagina**, censite: `x=33, padL=1` senza eccezioni. Il 36 non esiste.
+
+⚠ E le «97 istanze» erano **36** sui frame di pagina (18 per metà del taglio): ottava volta che
+un numero di backlog va ri-censito prima di essere usato per dimensionare un lavoro.
 
 ### 11. ~~`home`: la fascia del multiwrap occupa 592 dove il kit ne dà 530~~ — CHIUSA il 04/09
 
