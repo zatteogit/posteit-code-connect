@@ -22,21 +22,44 @@ di eseguirla* — sei volte su venticinque il numero era vecchio, e due volte ca
 
 ## 🔴 Resa — la misura c'è, si esegue
 
-### 1. `button-default`: il kit ha TRE padding orizzontali, Figma ne applica uno
+### 1. `menu` xs e sm: un bottone che il kit rende e Figma tiene spento
 
-`.btn-xs.btn-default` da solo = **0**; dopo un `.btn` = **4** (`core.css:9974`, regola sul
-**fratello adiacente**); `.btn-responsive` a xs·sm = **8** (`:13494`, `:13705`, bande chiuse).
-Resi sul kit: **164 · 64 · 10 · 22**, misurati su 50 pagine × 4 larghezze con
-`tools/gate/sonda_btn_default.mjs`.
+Ri-misurata **oggi**, questa voce non è più quella del padding (v. «Chiuse», in fondo): il
+padding di `button-default` combacia col kit su **215 istanze rese su 215**. Quello che resta
+sono **due nodi**.
 
-L'asse **esiste già** — `Margin = default | none` dà 4 e 0 — e a mancare è **chi lo usa**:
-delle **165** istanze rese a `Size=xs`, **133 sono `Margin=default`** dove il kit ne vuole 64.
-Su `home` il kit dà 17 «da solo» e Figma zero: ogni bottone è 8 troppo largo.
+Su `menu` xs e sm lo slot `Bottoni` contiene un `button-solid` acceso e un `button-default`
+**spento** col contenuto di default mai autorato (`Label Text = "Button"`, `Size=default`),
+dove il kit rende `.btn.btn-responsive.btn-default` **129,97 × 36** («Scopri di più», icona
+`001b-arrow-forward-m` in testa).
 
-**Difetto di sola larghezza**, quindi invisibile alle 200 altezze — e infatti sopravvive su
-tredici schermate chiuse a Σ 0. Manca il terzo caso (padX 8, responsive: 10 nodi su 5 pagine).
+⚠ **Non è la stessa correzione già fatta su `gamma` sm**, e il discriminante è l'aritmetica
+della riga: lì i due bottoni chiedono `144,69 + 4,5 + 129,97 = 279` in un container da 410 e
+restano **affiancati** (altezza invariata); su `menu` ne chiedono 281 in un container da
+**193**, quindi il kit li **impila** — `.btn-container` alto **104** a xs *e* sm, contro i 60
+e 52 di Figma. Accendere il secondo cambia la geometria: va fatto nel giro della schermata,
+con la scomposizione. `menu` non è fra le chiuse.
 
-📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md)
+📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §1
+
+### 1-bis. Il gap fra due bottoni affiancati: il kit ne ha DUE, Figma ne applica uno
+
+Misurato **oggi** con `tools/gate/sonda_btn_gap.mjs` (50 pagine × 4 larghezze): delle **74
+coppie di `.btn` davvero adiacenti** dentro un `.btn-container`, **59 rendono gap 4,5** (11
+pagine) e **14 rendono gap 8** (4 pagine). Il discriminante ha un'ancora:
+`.btn-container-flow .btn { float: left; margin-right: 8px }` (**`core.css:9921`**) — dove
+quella classe c'è i bottoni **flottano** e il margine è dichiarato; dove non c'è, a separarli
+è il **whitespace inline** fra due elementi inline-block, che a Inter 16 vale 4,5.
+
+L'`itemSpacing` dello slot `Bottoni` di `button-group` vale **8 su tutti**: è il valore di
+`-flow` applicato anche ai 59 che non lo sono. Effetto misurato su `gamma` sm: il secondo
+bottone parte a **177** dove il kit lo mette a **173,19**.
+
+**Difetto di sola larghezza** — invisibile alle 200 altezze, alle fasce e quasi al diff a
+blocchi. È un giro di **famiglia** (`button-group` ha ~685 istanze), non una coda: chiede il
+censimento di quante istanze stanno in un `.btn-container-flow` e quante no.
+
+📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §2
 
 ### 2. `outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata
 
@@ -282,6 +305,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `advantage-detail-spec/boxed` `padding-y` a `17/5` | **verificato oggi**: è `4/4` con `strokesIncludedInLayout: true` |
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
+| **voce 1: il padding di `button-default`** | **il join del 04/09: 215 istanze rese su 215, ZERO divergenti.** Il «133 contro 64» contava i nodi che **non rendono** — i secondi bottoni dello slot, spenti per contratto (631 dichiarate, 217 rese). E il «terzo caso da decidere» era già costruito: il set ha 36 varianti e `Margin = default \| none \| responsive`, coi tre padding a 0 · 4 · 8 come il kit |
 
 ---
 

@@ -14283,3 +14283,77 @@ dal proxy anche su un ramo completamente mergiato (verificato di nuovo il 04/09,
 `__agentproxy/status` che non riporta failure), e nessun tool MCP GitHub espone il delete di un
 ref — c'è `create_branch`, non il suo inverso. Si ripulisce dall'interfaccia; la lista
 verificata sta in `RESIDUI.md` §27.
+
+## Il numero di una voce contava i nodi spenti (04/09) — la voce 1 dei residui, chiusa
+
+Prima voce eseguita dalla raccolta di `RESIDUI.md`, e la regola scritta in testa a quel file
+si è applicata a sé stessa: **ri-censita, la voce 1 non descriveva più il file, e metà del suo
+numero non lo descriveva nemmeno il giorno in cui era stata scritta.** Dettaglio in
+[`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md).
+Cancello: quattro parti identiche riga per riga al baseline (**556 345,4052**), zero stantie e
+zero sbordi, dopo ognuna delle tre scritture.
+
+**Il kit regge alla cifra** (`tools/gate/sonda_btn_default.mjs`, 50 pagine × 4 larghezze, 502
+`.btn-default` resi): i tre padding sono `solo` **164** · `dopo` **64** · `responsive` xs·sm
+**10**, gli stessi del 03/09. A essere cambiato è il lato Figma — `button-default` ha oggi
+**36 varianti** e l'asse `Margin = default | none | responsive`, cioè il «terzo caso da
+decidere» che la voce chiedeva **era già costruito**, coi padding a 0 · 4 · 8 al centesimo.
+
+> **Il numero della voce contava i nodi che NON RENDONO.** «133 istanze `Margin=default` dove
+> il kit ne vuole 64» viene da un censimento senza il filtro su `absoluteRenderBounds`: sulle
+> 200 bande le istanze **dichiarate** sono 631 e quelle **rese** 217 — le altre 414 sono i
+> secondi bottoni dello slot `Bottoni`, spenti per contratto. La firma è quella che quello
+> stesso diario aveva scritto nel proprio §1 — *«un predicato che non filtra su ciò che RENDE
+> conta il materiale morto insieme a quello vivo, e qui il rapporto è 40 a 1»* — applicata a
+> un'altra voce e non alla propria. **Settima volta che una voce di backlog con un numero
+> dentro cambia di taglia o di causa alla ri-misura.**
+
+**Il join sono le coordinate, e va rotto prima di crederci.** `tools/gate/join_btn_default.py`
+accoppia i due lati per `10·|dy| + |dx|`: **215 istanze Figma su 215 abbinate, zero
+divergenti, zero orfani Figma.** Mutation test — spostato un `Margin` da `none` a `default` su
+una riga del TSV — il join accusa quella riga e nomina la transizione. *Senza quella prova
+«zero divergenti» è indistinguibile da un predicato che non discrimina.*
+
+> **E il primo predicato non discriminava: accusava 10 istanze corrette.** Mappava `caso del
+> kit → valore di Margin`, ma `.btn-responsive` a **md e lg** non prende gli 8 della sua banda
+> chiusa: cade sul `.btn-default` base, padX **24** e altezza 52, cioè `Size=default`. Il
+> confronto che tiene è sul **padX effettivo**, mai sul nome del caso — è la stessa forma
+> dell'«indicizza per valore, non per nome», applicata a un predicato invece che a una ricerca.
+
+**Gli orfani sono il resto del censimento.** Delle 45 righe kit senza gemello Figma, **38 sono
+slide di carosello ritagliate** (il kit le misura perché sono nel DOM con un rect, Figma non
+le rende perché la pista ritaglia — non è un difetto, è la coppia «il kit misura il DOM, Figma
+misura ciò che rende»); **4 sono la mappa delle famiglie** e sono corrette (dove il kit rende
+il **solo glifo**, larghezza 30-38, Figma usa `button-icon Type=tertiary`); **3 sono un
+difetto vero**, di un'altra classe — un bottone che il kit rende e Figma tiene spento.
+
+> **La stessa correzione è a costo zero su una banda e cambia la pagina su un'altra, e a
+> deciderlo è l'aritmetica della riga.** Su `gamma` sm i due bottoni chiedono
+> `144,69 + 4,5 + 129,97 = 279` in un container da 410: restano **affiancati**, quindi
+> accendere il secondo non può muovere l'altezza — eseguito, rende 130×36 contro i 129,97 del
+> kit e il cancello non si sposta di un centesimo. Su `menu` ne chiedono 281 in un container
+> da **193**: il kit li **impila** (`.btn-container` alto 104 a xs *e* sm contro i 60 e 52 di
+> Figma), quindi lì la correzione cambia la geometria e va nel giro della schermata. Il
+> discriminante non è la classe — `.block-xs` sta su tutti e due — né la banda: è se la somma
+> entra.
+
+**Fatti del kit da non ri-derivare.** Il gap fra due `.btn` affiancati dentro un
+`.btn-container` **è due**, e a sceglierli è una classe: `.btn-container-flow .btn { float:
+left; margin-right: 8px }` (`core.css:9921`) dà **8** e fa flottare i bottoni; dove quella
+classe non c'è a separarli è il **whitespace inline** fra due elementi inline-block, che a
+Inter 16 vale **4,5**. Misurato su 50 pagine × 4 larghezze (`tools/gate/sonda_btn_gap.mjs`):
+**59 coppie a 4,5 contro 14 a 8**. L'`itemSpacing` dello slot `Bottoni` di `button-group` vale
+8 su tutti — cioè il valore di `-flow` esteso ai 59 che non lo sono: voce aperta, ed è un giro
+di famiglia.
+
+> **L'incoerenza fra bande della stessa pagina, di nuovo, e ha nominato un difetto di
+> contenuto.** Il primario dell'hero di `gamma` diceva «Acquista online» a **sm** e «Spedisci
+> online» alle altre tre; il kit (`gamma.shtml:301`) dà «Spedisci online». Il rilevatore non
+> chiede il kit — il kit serve solo a dire quale delle due bande ha ragione.
+
+⚠ **In un container fresco `npm install` non è stato fatto, e la catena di misura muore prima
+di misurare** (`Cannot find package 'playwright-core'`). È la lezione del 06/08 — *uno
+strumento che non si rialza da un clone pulito non è rieseguibile* — e oggi il pacchetto è in
+`package.json`, mancavano i `node_modules`. ⚠ E il mio `comando > log; echo "EXIT=$?"` ha
+riportato **exit 0** su un fallimento, perché il codice era quello dell'`echo`: un lanciatore
+che maschera l'errore lo fa sembrare un successo con un log dentro.

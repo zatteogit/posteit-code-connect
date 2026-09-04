@@ -3,6 +3,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 0,
+   "x": 29,
+   "y": 1996,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -18,6 +21,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 1,
+   "x": 374,
+   "y": 1996,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -33,6 +39,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 2,
+   "x": 719,
+   "y": 1996,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -48,6 +57,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 3,
+   "x": 179,
+   "y": 2868.97,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -63,6 +75,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 4,
+   "x": 179,
+   "y": 3118.97,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -78,6 +93,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 5,
+   "x": 179,
+   "y": 3368.97,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -93,6 +111,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 6,
+   "x": 179,
+   "y": 3618.97,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -108,6 +129,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 7,
+   "x": 29,
+   "y": 3884.97,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -123,6 +147,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 8,
+   "x": 29,
+   "y": 4419.58,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -138,6 +165,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 9,
+   "x": 29,
+   "y": 4926.19,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -153,6 +183,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 10,
+   "x": 12,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -168,6 +201,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 11,
+   "x": 357,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -183,6 +219,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 12,
+   "x": 702,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -198,6 +237,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 13,
+   "x": 1047,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -213,6 +255,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 14,
+   "x": 1392,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -228,6 +273,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 15,
+   "x": 1737,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -243,6 +291,9 @@
   {
    "pagina": "home",
    "larghezza": 414,
+   "ord": 16,
+   "x": 2082,
+   "y": 5978.8,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -258,6 +309,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 0,
+   "x": 49,
+   "y": 1695,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -273,6 +327,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 1,
+   "x": 421,
+   "y": 1695,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -288,6 +345,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 2,
+   "x": 793,
+   "y": 1695,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -303,6 +363,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 3,
+   "x": 49,
+   "y": 2593,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -318,6 +381,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 4,
+   "x": 421,
+   "y": 2593,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -333,6 +399,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 5,
+   "x": 49,
+   "y": 3000,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -348,6 +417,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 6,
+   "x": 421,
+   "y": 3000,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -363,6 +435,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 7,
+   "x": 49,
+   "y": 3282,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -378,6 +453,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 8,
+   "x": 49,
+   "y": 3694,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -393,6 +471,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 9,
+   "x": 421,
+   "y": 3638,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -408,6 +489,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 10,
+   "x": 24,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -423,6 +507,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 11,
+   "x": 396,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -438,6 +525,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 12,
+   "x": 768,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -453,6 +543,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 13,
+   "x": 1140,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -468,6 +561,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 14,
+   "x": 1512,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -483,6 +579,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 15,
+   "x": 1884,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -498,6 +597,9 @@
   {
    "pagina": "home",
    "larghezza": 768,
+   "ord": 16,
+   "x": 2256,
+   "y": 4626.53,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -513,6 +615,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 67,
+   "y": 1719,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -528,6 +633,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 699,
+   "y": 1459,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -543,6 +651,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 699,
+   "y": 1695,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -558,6 +669,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 67,
+   "y": 2626,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -573,6 +687,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 549,
+   "y": 2626,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -588,6 +705,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 67,
+   "y": 3033,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -603,6 +723,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 549,
+   "y": 3033,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -618,6 +741,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 67,
+   "y": 3295,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -633,6 +759,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 8,
+   "x": 67,
+   "y": 3687,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -648,6 +777,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 9,
+   "x": 549,
+   "y": 3659,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -663,6 +795,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 10,
+   "x": 42,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -678,6 +813,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 11,
+   "x": 364,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -693,6 +831,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 12,
+   "x": 686,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -708,6 +849,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 13,
+   "x": 1008,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -723,6 +867,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 14,
+   "x": 1330,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -738,6 +885,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 15,
+   "x": 1652,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -753,6 +903,9 @@
   {
    "pagina": "home",
    "larghezza": 1024,
+   "ord": 16,
+   "x": 1974,
+   "y": 4797.69,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -768,6 +921,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 122,
+   "y": 1667,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -783,6 +939,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 854,
+   "y": 1451,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -798,6 +957,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 854,
+   "y": 1667,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Consulta l'offerta",
    "w": 147.2,
@@ -813,6 +975,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 272,
+   "y": 2383,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -828,6 +993,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 854,
+   "y": 2383,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -843,6 +1011,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 272,
+   "y": 2599,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -858,6 +1029,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 854,
+   "y": 2599,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -873,6 +1047,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 122,
+   "y": 2891,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -888,6 +1065,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 8,
+   "x": 122,
+   "y": 3283,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -903,6 +1083,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 9,
+   "x": 704,
+   "y": 3247,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Scopri l'offerta",
    "w": 130.16,
@@ -918,6 +1101,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 10,
+   "x": 97,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -933,6 +1119,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 11,
+   "x": 485,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -948,6 +1137,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 12,
+   "x": 873,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -963,6 +1155,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 13,
+   "x": 1261,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -978,6 +1173,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 14,
+   "x": 1649,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -993,6 +1191,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 15,
+   "x": 2037,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1008,6 +1209,9 @@
   {
    "pagina": "home",
    "larghezza": 1334,
+   "ord": 16,
+   "x": 2425,
+   "y": 4366,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1023,6 +1227,9 @@
   {
    "pagina": "menu",
    "larghezza": 414,
+   "ord": 0,
+   "x": 18,
+   "y": 121.64,
    "cls": "btn btn-default btn-link mb-0",
    "testo": "Torna a tutti i prodotti e servizi Tutti",
    "w": 206.27,
@@ -1038,6 +1245,9 @@
   {
    "pagina": "menu",
    "larghezza": 414,
+   "ord": 1,
+   "x": 245.52,
+   "y": 502,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -1053,6 +1263,9 @@
   {
    "pagina": "menu",
    "larghezza": 768,
+   "ord": 0,
+   "x": 38,
+   "y": 133.64,
    "cls": "btn btn-default btn-link mb-0",
    "testo": "Torna a tutti i prodotti e servizi Tutti",
    "w": 206.27,
@@ -1068,6 +1281,9 @@
   {
    "pagina": "menu",
    "larghezza": 768,
+   "ord": 1,
+   "x": 241,
+   "y": 506,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -1083,6 +1299,9 @@
   {
    "pagina": "menu",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 54,
+   "y": 260,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem cum ipsum Bacheca",
    "w": 94.67,
@@ -1098,6 +1317,9 @@
   {
    "pagina": "menu",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 54,
+   "y": 300,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem sed ipsum Le tue prenotazioni",
    "w": 184.81,
@@ -1113,6 +1335,9 @@
   {
    "pagina": "menu",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 216.05,
+   "y": 538.19,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -1128,6 +1353,9 @@
   {
    "pagina": "menu",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 109,
+   "y": 260,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem cum ipsum Bacheca",
    "w": 94.67,
@@ -1143,6 +1371,9 @@
   {
    "pagina": "menu",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 219.67,
+   "y": 260,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem sed ipsum Le tue prenotazioni",
    "w": 184.81,
@@ -1158,6 +1389,9 @@
   {
    "pagina": "menu",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 271.05,
+   "y": 565,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -1173,6 +1407,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 0,
+   "x": 142.02,
+   "y": 590,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -1188,6 +1425,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 1,
+   "x": 219,
+   "y": 1031,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1203,6 +1443,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 2,
+   "x": 219,
+   "y": 1395,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1218,6 +1461,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 3,
+   "x": 219,
+   "y": 1751,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1233,6 +1479,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 4,
+   "x": 178.19,
+   "y": 2424,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1248,6 +1497,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 5,
+   "x": 219,
+   "y": 3085,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1263,6 +1515,9 @@
   {
    "pagina": "gamma",
    "larghezza": 414,
+   "ord": 6,
+   "x": 12,
+   "y": 3165,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -1278,6 +1533,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 0,
+   "x": 173.19,
+   "y": 286,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -1293,6 +1551,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 1,
+   "x": 198.19,
+   "y": 677,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1308,6 +1569,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 2,
+   "x": 198.19,
+   "y": 955,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1323,6 +1587,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 3,
+   "x": 198.19,
+   "y": 1273,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1338,6 +1605,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 4,
+   "x": 487.34,
+   "y": 1665,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1353,6 +1623,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 5,
+   "x": 511.66,
+   "y": 2067,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1368,6 +1641,9 @@
   {
    "pagina": "gamma",
    "larghezza": 768,
+   "ord": 6,
+   "x": 24,
+   "y": 2163,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -1383,6 +1659,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 213.86,
+   "y": 353,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -1398,6 +1677,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 216.19,
+   "y": 776,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1413,6 +1695,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 216.19,
+   "y": 1060,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1428,6 +1713,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 216.19,
+   "y": 1342,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1443,6 +1731,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 520.17,
+   "y": 1690,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1458,6 +1749,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 520.17,
+   "y": 2108,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1473,6 +1767,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 42,
+   "y": 2194,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -1488,6 +1785,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 268.86,
+   "y": 381,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -1503,6 +1803,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 271.19,
+   "y": 816,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1518,6 +1821,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 271.19,
+   "y": 1106,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1533,6 +1839,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 271.19,
+   "y": 1396,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1548,6 +1857,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 567.69,
+   "y": 1732,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1563,6 +1875,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 567.69,
+   "y": 2108,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1578,6 +1893,9 @@
   {
    "pagina": "gamma",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 97,
+   "y": 2194,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -1593,6 +1911,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 0,
+   "x": 219,
+   "y": 2046.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1608,6 +1929,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 1,
+   "x": 219,
+   "y": 2651.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1623,6 +1947,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 2,
+   "x": 179,
+   "y": 2985.23,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1638,6 +1965,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 3,
+   "x": 179,
+   "y": 3235.23,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1653,6 +1983,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 4,
+   "x": 179,
+   "y": 3485.23,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1668,6 +2001,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 5,
+   "x": 179,
+   "y": 3735.23,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1683,6 +2019,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 6,
+   "x": 12,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1698,6 +2037,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 7,
+   "x": 357,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1713,6 +2055,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 8,
+   "x": 702,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1728,6 +2073,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 9,
+   "x": 1047,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1743,6 +2091,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 10,
+   "x": 1392,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1758,6 +2109,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 11,
+   "x": 1737,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1773,6 +2127,9 @@
   {
    "pagina": "brand",
    "larghezza": 414,
+   "ord": 12,
+   "x": 2082,
+   "y": 5765.23,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1788,6 +2145,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 0,
+   "x": 511.66,
+   "y": 1756.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1803,6 +2163,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 1,
+   "x": 511.66,
+   "y": 2078.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1818,6 +2181,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 2,
+   "x": 49,
+   "y": 2569.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1833,6 +2199,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 3,
+   "x": 421,
+   "y": 2569.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1848,6 +2217,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 4,
+   "x": 49,
+   "y": 2976.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1863,6 +2235,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 5,
+   "x": 421,
+   "y": 2976.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -1878,6 +2253,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 6,
+   "x": 24,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1893,6 +2271,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 7,
+   "x": 396,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1908,6 +2289,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 8,
+   "x": 768,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1923,6 +2307,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 9,
+   "x": 1140,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1938,6 +2325,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 10,
+   "x": 1512,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1953,6 +2343,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 11,
+   "x": 1884,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1968,6 +2361,9 @@
   {
    "pagina": "brand",
    "larghezza": 768,
+   "ord": 12,
+   "x": 2256,
+   "y": 4791.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -1983,6 +2379,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 520.17,
+   "y": 1768.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -1998,6 +2397,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 520.17,
+   "y": 2094.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -2013,6 +2415,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 67,
+   "y": 2601.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2028,6 +2433,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 549,
+   "y": 2601.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2043,6 +2451,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 67,
+   "y": 3008.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2058,6 +2469,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 549,
+   "y": 3008.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2073,6 +2487,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 42,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2088,6 +2505,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 364,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2103,6 +2523,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 8,
+   "x": 686,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2118,6 +2541,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 9,
+   "x": 1008,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2133,6 +2559,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 10,
+   "x": 1330,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2148,6 +2577,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 11,
+   "x": 1652,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2163,6 +2595,9 @@
   {
    "pagina": "brand",
    "larghezza": 1024,
+   "ord": 12,
+   "x": 1974,
+   "y": 4845.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2178,6 +2613,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 567.69,
+   "y": 1734.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -2193,6 +2631,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 567.69,
+   "y": 2024.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -2208,6 +2649,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 272,
+   "y": 2342.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2223,6 +2667,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 854,
+   "y": 2342.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2238,6 +2685,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 272,
+   "y": 2554.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2253,6 +2703,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 854,
+   "y": 2554.27,
    "cls": "btn btn-xs btn-default",
    "testo": "segui il link: Lorem ipsum eius",
    "w": 148.81,
@@ -2268,6 +2721,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 97,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2283,6 +2739,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 485,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2298,6 +2757,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 8,
+   "x": 873,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2313,6 +2775,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 9,
+   "x": 1261,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2328,6 +2793,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 10,
+   "x": 1649,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2343,6 +2811,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 11,
+   "x": 2037,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2358,6 +2829,9 @@
   {
    "pagina": "brand",
    "larghezza": 1334,
+   "ord": 12,
+   "x": 2425,
+   "y": 4315.27,
    "cls": "btn btn-xs btn-default",
    "testo": "Leggi la notizia Leggi la notizia",
    "w": 131.61,
@@ -2373,6 +2847,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 414,
+   "ord": 0,
+   "x": 145.02,
+   "y": 3929,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2388,6 +2865,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 414,
+   "ord": 1,
+   "x": 145.02,
+   "y": 14955.94,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2403,6 +2883,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 768,
+   "ord": 0,
+   "x": 222.5,
+   "y": 2779,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2418,6 +2901,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 768,
+   "ord": 1,
+   "x": 177,
+   "y": 10341.69,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2433,6 +2919,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 335.66,
+   "y": 2777.19,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2448,6 +2937,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 286.84,
+   "y": 9715.78,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2463,6 +2955,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 449,
+   "y": 2853.59,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2478,6 +2973,9 @@
   {
    "pagina": "scheda-default",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 390.94,
+   "y": 9661.59,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Scopri di più Scopri di più",
    "w": 123.97,
@@ -2493,6 +2991,9 @@
   {
    "pagina": "documentale",
    "larghezza": 414,
+   "ord": 0,
+   "x": 13,
+   "y": 1114.63,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Mostra altri risultati Mostra altri risu",
    "w": 179.11,
@@ -2508,6 +3009,9 @@
   {
    "pagina": "documentale",
    "larghezza": 768,
+   "ord": 0,
+   "x": 25,
+   "y": 933.03,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Mostra altri risultati Mostra altri risu",
    "w": 179.11,
@@ -2523,6 +3027,9 @@
   {
    "pagina": "documentale",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 43,
+   "y": 996.03,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Mostra altri risultati Mostra altri risu",
    "w": 179.11,
@@ -2538,6 +3045,9 @@
   {
    "pagina": "documentale",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 98,
+   "y": 984.03,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Mostra altri risultati Mostra altri risu",
    "w": 179.11,
@@ -2553,6 +3063,9 @@
   {
    "pagina": "glossario",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 1465.84,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -2568,6 +3081,9 @@
   {
    "pagina": "glossario",
    "larghezza": 768,
+   "ord": 0,
+   "x": 24,
+   "y": 1207.84,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -2583,6 +3099,9 @@
   {
    "pagina": "glossario",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 42,
+   "y": 1120.03,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -2598,6 +3117,9 @@
   {
    "pagina": "glossario",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 97,
+   "y": 1098.84,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Visualizza ulteriori dettagli Mostra alt",
    "w": 116.41,
@@ -2613,6 +3135,9 @@
   {
    "pagina": "a03",
    "larghezza": 414,
+   "ord": 0,
+   "x": 104.84,
+   "y": 817,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 204.31,
@@ -2628,6 +3153,9 @@
   {
    "pagina": "a03",
    "larghezza": 768,
+   "ord": 0,
+   "x": 175.09,
+   "y": 501,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 204.31,
@@ -2643,6 +3171,9 @@
   {
    "pagina": "a03",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 216.05,
+   "y": 561.19,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 258.94,
@@ -2658,6 +3189,9 @@
   {
    "pagina": "a03",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 271.05,
+   "y": 636,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 258.94,
@@ -2673,6 +3207,9 @@
   {
    "pagina": "b01",
    "larghezza": 414,
+   "ord": 0,
+   "x": 245.52,
+   "y": 502,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -2688,6 +3225,9 @@
   {
    "pagina": "b01",
    "larghezza": 768,
+   "ord": 0,
+   "x": 241,
+   "y": 506,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 129.97,
@@ -2703,6 +3243,9 @@
   {
    "pagina": "b01",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 216.05,
+   "y": 538.19,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -2718,6 +3261,9 @@
   {
    "pagina": "b01",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 271.05,
+   "y": 565,
    "cls": "btn btn-responsive btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 173.97,
@@ -2733,6 +3279,9 @@
   {
    "pagina": "b03",
    "larghezza": 414,
+   "ord": 0,
+   "x": 104.84,
+   "y": 493,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 204.31,
@@ -2748,6 +3297,9 @@
   {
    "pagina": "b03",
    "larghezza": 768,
+   "ord": 0,
+   "x": 175.09,
+   "y": 481,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 204.31,
@@ -2763,6 +3315,9 @@
   {
    "pagina": "b03",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 216.05,
+   "y": 541.19,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 258.94,
@@ -2778,6 +3333,9 @@
   {
    "pagina": "b03",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 271.05,
+   "y": 616,
    "cls": "btn btn-responsive btn-default",
    "testo": "Acquista con operatore Acquista con oper",
    "w": 258.94,
@@ -2793,6 +3351,9 @@
   {
    "pagina": "form-01",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 2221.19,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 390,
@@ -2808,6 +3369,9 @@
   {
    "pagina": "form-01",
    "larghezza": 768,
+   "ord": 0,
+   "x": 141.69,
+   "y": 1551.19,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2823,6 +3387,9 @@
   {
    "pagina": "form-01",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 159.69,
+   "y": 1586.19,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2838,6 +3405,9 @@
   {
    "pagina": "form-01",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 311.69,
+   "y": 1598.19,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2853,6 +3423,9 @@
   {
    "pagina": "form-privacy",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 2720,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 390,
@@ -2868,6 +3441,9 @@
   {
    "pagina": "form-privacy",
    "larghezza": 768,
+   "ord": 0,
+   "x": 141.69,
+   "y": 2022,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2883,6 +3459,9 @@
   {
    "pagina": "form-privacy",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 159.69,
+   "y": 1985,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2898,6 +3477,9 @@
   {
    "pagina": "form-privacy",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 311.69,
+   "y": 1997,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2913,6 +3495,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 240,
    "cls": "btn btn-xs btn-default btn-link hidden-md hidden-lg mt-1",
    "testo": "Mostra dettaglio",
    "w": 108.7,
@@ -2928,6 +3513,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 414,
+   "ord": 1,
+   "x": 12,
+   "y": 1922.91,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 390,
@@ -2943,6 +3531,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 768,
+   "ord": 0,
+   "x": 24,
+   "y": 208,
    "cls": "btn btn-xs btn-default btn-link hidden-md hidden-lg mt-1",
    "testo": "Mostra dettaglio",
    "w": 108.7,
@@ -2958,6 +3549,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 768,
+   "ord": 1,
+   "x": 24,
+   "y": 1394.91,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -2973,6 +3567,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 42,
+   "y": 253,
    "cls": "btn btn-xs btn-default btn-link visible-md visible-lg",
    "testo": "Mostra dettaglio",
    "w": 108.7,
@@ -2988,6 +3585,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 42,
+   "y": 1436.91,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -3003,6 +3603,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 97,
+   "y": 265,
    "cls": "btn btn-xs btn-default btn-link visible-md visible-lg",
    "testo": "Mostra dettaglio",
    "w": 108.7,
@@ -3018,6 +3621,9 @@
   {
    "pagina": "vol-01",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 194,
+   "y": 1436.91,
    "cls": "btn btn-default btn-xs-expand",
    "testo": "Lorem ipsum Salva e continua dopo",
    "w": 248.5,
@@ -3033,6 +3639,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 0,
+   "x": 351,
+   "y": 204,
    "cls": "btn btn-xs btn-default m-0",
    "testo": "Contatta",
    "w": 34,
@@ -3048,6 +3657,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 1,
+   "x": 79,
+   "y": 829,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Scopri i dati del bonifico",
    "w": 218.11,
@@ -3063,6 +3675,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 2,
+   "x": 424,
+   "y": 829,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Dettaglio",
    "w": 102.5,
@@ -3078,6 +3693,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 3,
+   "x": 769,
+   "y": 829,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Riprendi",
    "w": 96.06,
@@ -3093,6 +3711,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 4,
+   "x": 29,
+   "y": 1271,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Consulta le offerte",
    "w": 172.19,
@@ -3108,6 +3729,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 5,
+   "x": 443,
+   "y": 1082,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3123,6 +3747,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 6,
+   "x": 857,
+   "y": 1082,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3138,6 +3765,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 7,
+   "x": 69,
+   "y": 1500.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3153,6 +3783,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 8,
+   "x": 255.25,
+   "y": 1624.64,
    "cls": "btn btn-xs btn-default btn-link show-details mt-2",
    "testo": "Visualizza il saldo nelle card Mostra sa",
    "w": 146.75,
@@ -3168,6 +3801,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 9,
+   "x": 29,
+   "y": 1849.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3183,6 +3819,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 10,
+   "x": 29,
+   "y": 2079.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3198,6 +3837,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 11,
+   "x": 29,
+   "y": 2333.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3213,6 +3855,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 12,
+   "x": 29,
+   "y": 2563.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3228,6 +3873,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 13,
+   "x": 29,
+   "y": 2793.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3243,6 +3891,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 14,
+   "x": 29,
+   "y": 2923.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3258,6 +3909,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 15,
+   "x": 29,
+   "y": 3053.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3273,6 +3927,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 16,
+   "x": 29,
+   "y": 3183.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3288,6 +3945,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 17,
+   "x": 29,
+   "y": 3313.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3303,6 +3963,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 18,
+   "x": 29,
+   "y": 3443.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3318,6 +3981,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 19,
+   "x": 79,
+   "y": 3677.64,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Vai alle comunicazioni",
    "w": 203.22,
@@ -3333,6 +3999,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 414,
+   "ord": 20,
+   "x": 29,
+   "y": 4897.64,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Vai al profilo finanziario Lorem ipsum",
    "w": 208.63,
@@ -3348,6 +4017,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -3363,6 +4035,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 1,
+   "x": 625.48,
+   "y": 241,
    "cls": "btn btn-xs btn-default m-0",
    "testo": "Contatta",
    "w": 93.52,
@@ -3378,6 +4053,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 2,
+   "x": 115,
+   "y": 865,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Scopri i dati del bonifico",
    "w": 218.11,
@@ -3393,6 +4071,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 3,
+   "x": 487,
+   "y": 865,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Dettaglio",
    "w": 102.5,
@@ -3408,6 +4089,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 4,
+   "x": 859,
+   "y": 865,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Riprendi",
    "w": 96.06,
@@ -3423,6 +4107,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 5,
+   "x": 199,
+   "y": 1136,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Consulta le offerte",
    "w": 172.19,
@@ -3438,6 +4125,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 6,
+   "x": 793,
+   "y": 1136,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3453,6 +4143,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 7,
+   "x": 1537,
+   "y": 1136,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3468,6 +4161,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 8,
+   "x": 592.64,
+   "y": 1317.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3483,6 +4179,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 9,
+   "x": 597.25,
+   "y": 1405.64,
    "cls": "btn btn-xs btn-default btn-link show-details mt-2",
    "testo": "Visualizza il saldo nelle card Mostra sa",
    "w": 146.75,
@@ -3498,6 +4197,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 10,
+   "x": 41,
+   "y": 1714.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3513,6 +4215,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 11,
+   "x": 413,
+   "y": 1714.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3528,6 +4233,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 12,
+   "x": 41,
+   "y": 2032.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3543,6 +4251,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 13,
+   "x": 413,
+   "y": 2032.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3558,6 +4269,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 14,
+   "x": 41,
+   "y": 2350.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3573,6 +4287,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 15,
+   "x": 413,
+   "y": 2350.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3588,6 +4305,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 16,
+   "x": 41,
+   "y": 2668.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3603,6 +4323,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 17,
+   "x": 413,
+   "y": 2668.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3618,6 +4341,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 18,
+   "x": 41,
+   "y": 2986.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3633,6 +4359,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 19,
+   "x": 413,
+   "y": 2986.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3648,6 +4377,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 20,
+   "x": 515.78,
+   "y": 3170.64,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Vai alle comunicazioni",
    "w": 203.22,
@@ -3663,6 +4395,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 768,
+   "ord": 21,
+   "x": 49,
+   "y": 4308.64,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Vai al profilo finanziario Lorem ipsum",
    "w": 208.63,
@@ -3678,6 +4413,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -3693,6 +4431,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 922.98,
+   "y": 170,
    "cls": "btn btn-xs btn-default m-0",
    "testo": "Contatta",
    "w": 34,
@@ -3708,6 +4449,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 133,
+   "y": 791,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Scopri i dati del bonifico",
    "w": 218.11,
@@ -3723,6 +4467,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 615,
+   "y": 791,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Dettaglio",
    "w": 102.5,
@@ -3738,6 +4485,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 1097,
+   "y": 791,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Riprendi",
    "w": 96.06,
@@ -3753,6 +4503,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 217,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Consulta le offerte",
    "w": 172.19,
@@ -3768,6 +4521,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 549,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3783,6 +4539,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 1031,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -3798,6 +4557,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 8,
+   "x": 830.64,
+   "y": 1297.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3813,6 +4575,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 9,
+   "x": 835.23,
+   "y": 1393.64,
    "cls": "btn btn-xs btn-default btn-link show-details mt-2",
    "testo": "Visualizza il saldo nelle card Mostra sa",
    "w": 146.75,
@@ -3828,6 +4593,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 10,
+   "x": 59,
+   "y": 1710.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3843,6 +4611,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 11,
+   "x": 380.33,
+   "y": 1710.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3858,6 +4629,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 12,
+   "x": 701.66,
+   "y": 1710.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3873,6 +4647,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 13,
+   "x": 59,
+   "y": 2028.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3888,6 +4665,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 14,
+   "x": 380.33,
+   "y": 2028.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3903,6 +4683,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 15,
+   "x": 701.66,
+   "y": 2028.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -3918,6 +4701,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 16,
+   "x": 59,
+   "y": 2346.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3933,6 +4719,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 17,
+   "x": 380.33,
+   "y": 2346.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3948,6 +4737,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 18,
+   "x": 701.66,
+   "y": 2346.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3963,6 +4755,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 19,
+   "x": 59,
+   "y": 2664.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -3978,6 +4773,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 20,
+   "x": 753.78,
+   "y": 2850.64,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Vai alle comunicazioni",
    "w": 203.22,
@@ -3993,6 +4791,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1024,
+   "ord": 21,
+   "x": 67,
+   "y": 3982.64,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Vai al profilo finanziario Lorem ipsum",
    "w": 208.63,
@@ -4008,6 +4809,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4023,6 +4827,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 1118.48,
+   "y": 167,
    "cls": "btn btn-xs btn-default m-0",
    "testo": "Contatta",
    "w": 93.52,
@@ -4038,6 +4845,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 188,
+   "y": 807,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Scopri i dati del bonifico",
    "w": 218.11,
@@ -4053,6 +4863,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 770,
+   "y": 807,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Dettaglio",
    "w": 102.5,
@@ -4068,6 +4881,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 1352,
+   "y": 807,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Riprendi",
    "w": 96.06,
@@ -4083,6 +4899,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 272,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Consulta le offerte",
    "w": 172.19,
@@ -4098,6 +4917,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 704,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4113,6 +4935,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 1286,
+   "y": 1100,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4128,6 +4953,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 8,
+   "x": 1085.64,
+   "y": 1303.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4143,6 +4971,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 9,
+   "x": 1090.25,
+   "y": 1399.64,
    "cls": "btn btn-xs btn-default btn-link show-details mt-2",
    "testo": "Visualizza il saldo nelle card Mostra sa",
    "w": 146.75,
@@ -4158,6 +4989,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 10,
+   "x": 114,
+   "y": 1722.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4173,6 +5007,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 11,
+   "x": 502,
+   "y": 1722.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4188,6 +5025,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 12,
+   "x": 890,
+   "y": 1722.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4203,6 +5043,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 13,
+   "x": 114,
+   "y": 2040.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4218,6 +5061,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 14,
+   "x": 502,
+   "y": 2040.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4233,6 +5079,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 15,
+   "x": 890,
+   "y": 2040.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Vedi dettaglio Lorem ipsum",
    "w": 135.36,
@@ -4248,6 +5097,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 16,
+   "x": 114,
+   "y": 2358.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -4263,6 +5115,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 17,
+   "x": 502,
+   "y": 2358.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -4278,6 +5133,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 18,
+   "x": 890,
+   "y": 2358.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -4293,6 +5151,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 19,
+   "x": 114,
+   "y": 2676.64,
    "cls": "btn btn-xs btn-default btn-link stretched-link",
    "testo": "Scopri di più Lorem ipsum",
    "w": 123.97,
@@ -4308,6 +5169,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 20,
+   "x": 1008.78,
+   "y": 2868.64,
    "cls": "btn btn-xs btn-default btn-link m-0 mt-1 mt-sm-0",
    "testo": "Vai alle comunicazioni",
    "w": 203.22,
@@ -4323,6 +5187,9 @@
   {
    "pagina": "myposte-index",
    "larghezza": 1334,
+   "ord": 21,
+   "x": 122,
+   "y": 4006.64,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Vai al profilo finanziario Lorem ipsum",
    "w": 208.63,
@@ -4338,6 +5205,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 418,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Gestorum nominem Lorem ipsum",
    "w": 180.11,
@@ -4353,6 +5223,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 1,
+   "x": 29,
+   "y": 953,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Datus tuum gestorum Lorem ipsum",
    "w": 195.67,
@@ -4368,6 +5241,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 2,
+   "x": 29,
+   "y": 1235,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4383,6 +5259,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 3,
+   "x": 29,
+   "y": 1501,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4398,6 +5277,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 4,
+   "x": 29,
+   "y": 1767,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4413,6 +5295,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 5,
+   "x": 29,
+   "y": 2033,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4428,6 +5313,9 @@
   {
    "pagina": "profilo",
    "larghezza": 414,
+   "ord": 6,
+   "x": 29,
+   "y": 2299,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4443,6 +5331,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4458,6 +5349,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 1,
+   "x": 334,
+   "y": 452,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Gestorum nominem Lorem ipsum",
    "w": 180.11,
@@ -4473,6 +5367,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 2,
+   "x": 49,
+   "y": 795,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Datus tuum gestorum Lorem ipsum",
    "w": 195.67,
@@ -4488,6 +5385,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 3,
+   "x": 49,
+   "y": 1115,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4503,6 +5403,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 4,
+   "x": 421,
+   "y": 1115,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4518,6 +5421,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 5,
+   "x": 49,
+   "y": 1427,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4533,6 +5439,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 6,
+   "x": 421,
+   "y": 1427,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4548,6 +5457,9 @@
   {
    "pagina": "profilo",
    "larghezza": 768,
+   "ord": 7,
+   "x": 49,
+   "y": 1739,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4563,6 +5475,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4578,6 +5493,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 443.66,
+   "y": 462,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Gestorum nominem Lorem ipsum",
    "w": 180.11,
@@ -4593,6 +5511,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 67,
+   "y": 789,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Datus tuum gestorum Lorem ipsum",
    "w": 195.67,
@@ -4608,6 +5529,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 67,
+   "y": 1133,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4623,6 +5547,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 388.33,
+   "y": 1133,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4638,6 +5565,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 709.66,
+   "y": 1133,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4653,6 +5583,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 67,
+   "y": 1469,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4668,6 +5601,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 388.33,
+   "y": 1469,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4683,6 +5619,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4698,6 +5637,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 582,
+   "y": 501,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Gestorum nominem Lorem ipsum",
    "w": 180.11,
@@ -4713,6 +5655,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 122,
+   "y": 828,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Datus tuum gestorum Lorem ipsum",
    "w": 195.67,
@@ -4728,6 +5673,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 122,
+   "y": 1148,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4743,6 +5691,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 510,
+   "y": 1148,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4758,6 +5709,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 898,
+   "y": 1148,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4773,6 +5727,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 122,
+   "y": 1460,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4788,6 +5745,9 @@
   {
    "pagina": "profilo",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 510,
+   "y": 1460,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 127.64,
@@ -4803,6 +5763,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 414,
+   "ord": 0,
+   "x": 12,
+   "y": 392.91,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Elimina Elimina",
    "w": 95.55,
@@ -4818,6 +5781,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 414,
+   "ord": 1,
+   "x": 253.78,
+   "y": 392.91,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Dal più recente Dal più recente",
    "w": 148.22,
@@ -4833,6 +5799,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 414,
+   "ord": 2,
+   "x": 361,
+   "y": 459.55,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -4848,6 +5817,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 414,
+   "ord": 3,
+   "x": 361,
+   "y": 667.55,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -4863,6 +5835,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4878,6 +5853,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 768,
+   "ord": 1,
+   "x": 24,
+   "y": 381.64,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Elimina Elimina",
    "w": 95.55,
@@ -4893,6 +5871,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 768,
+   "ord": 2,
+   "x": 595.78,
+   "y": 381.64,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Dal più recente Dal più recente",
    "w": 148.22,
@@ -4908,6 +5889,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 768,
+   "ord": 3,
+   "x": 695,
+   "y": 456.28,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -4923,6 +5907,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 768,
+   "ord": 4,
+   "x": 695,
+   "y": 681.28,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -4938,6 +5925,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -4953,6 +5943,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 219.67,
+   "y": 432,
    "cls": "btn btn-xs btn-default hidden-xs hidden-sm btn-link mb-0 pb-0 me-3",
    "testo": "Segna come letto Segna come letto",
    "w": 167.03,
@@ -4968,6 +5961,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 407.2,
+   "y": 432,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Elimina Elimina",
    "w": 95.55,
@@ -4983,6 +5979,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 833.77,
+   "y": 431.64,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Dal più recente Dal più recente",
    "w": 148.22,
@@ -4998,6 +5997,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 933,
+   "y": 521.81,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -5013,6 +6015,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 933,
+   "y": 623.81,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -5028,6 +6033,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5043,6 +6051,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 274.67,
+   "y": 444,
    "cls": "btn btn-xs btn-default hidden-xs hidden-sm btn-link mb-0 pb-0 me-3",
    "testo": "Segna come letto Segna come letto",
    "w": 167.03,
@@ -5058,6 +6069,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 462.2,
+   "y": 444,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Elimina Elimina",
    "w": 95.55,
@@ -5073,6 +6087,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 1088.78,
+   "y": 443.64,
    "cls": "btn btn-xs btn-default btn-link mb-0 pb-0",
    "testo": "Dal più recente Dal più recente",
    "w": 148.22,
@@ -5088,6 +6105,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 1188,
+   "y": 533.81,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -5103,6 +6123,9 @@
   {
    "pagina": "bacheca",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 1188,
+   "y": 635.81,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Visualizza l'intero messaggio Visualizza",
    "w": 24,
@@ -5118,6 +6141,9 @@
   {
    "pagina": "bacheca-messaggio",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5133,6 +6159,9 @@
   {
    "pagina": "bacheca-messaggio",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5148,6 +6177,9 @@
   {
    "pagina": "bacheca-messaggio",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5163,6 +6195,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 0,
+   "x": 351.98,
+   "y": 532.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 34,
@@ -5178,6 +6213,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 1,
+   "x": 28,
+   "y": 688.27,
    "cls": "btn btn-default btn-xs me-sm-3",
    "testo": "Lorem ipsum Condividi",
    "w": 30,
@@ -5193,6 +6231,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 2,
+   "x": 62.5,
+   "y": 688.27,
    "cls": "btn btn-default btn-xs",
    "testo": "Lorem ipsum Copia",
    "w": 38,
@@ -5208,6 +6249,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 3,
+   "x": 358,
+   "y": 1023.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5223,6 +6267,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 4,
+   "x": 358,
+   "y": 1119.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5238,6 +6285,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 5,
+   "x": 72,
+   "y": 1707.55,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5253,6 +6303,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 6,
+   "x": 318.83,
+   "y": 1773.55,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 39.17,
@@ -5268,6 +6321,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 7,
+   "x": 12,
+   "y": 1844.55,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5283,6 +6339,9 @@
   {
    "pagina": "conti",
    "larghezza": 414,
+   "ord": 8,
+   "x": 132.14,
+   "y": 1844.55,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5298,6 +6357,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5313,6 +6375,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 1,
+   "x": 594.94,
+   "y": 448.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -5328,6 +6393,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 2,
+   "x": 40,
+   "y": 566.27,
    "cls": "btn btn-default btn-xs me-sm-3",
    "testo": "Lorem ipsum Condividi",
    "w": 94.13,
@@ -5343,6 +6411,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 3,
+   "x": 154.63,
+   "y": 566.27,
    "cls": "btn btn-default btn-xs",
    "testo": "Lorem ipsum Copia",
    "w": 77.38,
@@ -5358,6 +6429,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 4,
+   "x": 328,
+   "y": 759.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5373,6 +6447,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 5,
+   "x": 700,
+   "y": 759.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5388,6 +6465,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 6,
+   "x": 568.83,
+   "y": 1278.72,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5403,6 +6483,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 7,
+   "x": 589.83,
+   "y": 1367.91,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -5418,6 +6501,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 8,
+   "x": 230.48,
+   "y": 1414.91,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5433,6 +6519,9 @@
   {
    "pagina": "conti",
    "larghezza": 768,
+   "ord": 9,
+   "x": 366.63,
+   "y": 1414.91,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5448,6 +6537,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5463,6 +6555,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 511.59,
+   "y": 498.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -5478,6 +6573,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 58,
+   "y": 624.27,
    "cls": "btn btn-default btn-xs me-sm-3",
    "testo": "Lorem ipsum Condividi",
    "w": 94.13,
@@ -5493,6 +6591,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 172.63,
+   "y": 624.27,
    "cls": "btn btn-default btn-xs",
    "testo": "Lorem ipsum Copia",
    "w": 77.38,
@@ -5508,6 +6609,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 937.98,
+   "y": 519.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5523,6 +6627,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 937.98,
+   "y": 631.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5538,6 +6645,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 806.83,
+   "y": 1248.72,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5553,6 +6663,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 811.83,
+   "y": 1345.91,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -5568,6 +6681,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 8,
+   "x": 248.48,
+   "y": 1412.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5583,6 +6699,9 @@
   {
    "pagina": "conti",
    "larghezza": 1024,
+   "ord": 9,
+   "x": 384.63,
+   "y": 1412.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5598,6 +6717,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5613,6 +6735,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 699.95,
+   "y": 486.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -5628,6 +6753,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 113,
+   "y": 612.27,
    "cls": "btn btn-default btn-xs me-sm-3",
    "testo": "Lorem ipsum Condividi",
    "w": 94.13,
@@ -5643,6 +6771,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 227.63,
+   "y": 612.27,
    "cls": "btn btn-default btn-xs",
    "testo": "Lorem ipsum Copia",
    "w": 77.38,
@@ -5658,6 +6789,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 1193,
+   "y": 507.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5673,6 +6807,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 1193,
+   "y": 619.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5688,6 +6825,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 1061.83,
+   "y": 1242.72,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5703,6 +6843,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 1066.83,
+   "y": 1339.91,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -5718,6 +6861,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 8,
+   "x": 303.48,
+   "y": 1406.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5733,6 +6879,9 @@
   {
    "pagina": "conti",
    "larghezza": 1334,
+   "ord": 9,
+   "x": 439.63,
+   "y": 1406.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5748,6 +6897,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 0,
+   "x": 351.98,
+   "y": 575.02,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 34,
@@ -5763,6 +6915,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 1,
+   "x": 358,
+   "y": 895.83,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5778,6 +6933,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 2,
+   "x": 358,
+   "y": 991.83,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5793,6 +6951,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 3,
+   "x": 72,
+   "y": 1580.3,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5808,6 +6969,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 4,
+   "x": 318.83,
+   "y": 1646.3,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 39.17,
@@ -5823,6 +6987,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 5,
+   "x": 12,
+   "y": 1717.3,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5838,6 +7005,9 @@
   {
    "pagina": "carte",
    "larghezza": 414,
+   "ord": 6,
+   "x": 132.14,
+   "y": 1717.3,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5853,6 +7023,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 0,
+   "x": 18,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5868,6 +7041,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 1,
+   "x": 594.94,
+   "y": 629.09,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -5883,6 +7059,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 2,
+   "x": 700,
+   "y": 851.91,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5898,6 +7077,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 3,
+   "x": 700,
+   "y": 963.91,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -5913,6 +7095,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 4,
+   "x": 568.83,
+   "y": 1483.55,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -5928,6 +7113,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 5,
+   "x": 589.83,
+   "y": 1572.73,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -5943,6 +7131,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 6,
+   "x": 230.48,
+   "y": 1619.73,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -5958,6 +7149,9 @@
   {
    "pagina": "carte",
    "larghezza": 768,
+   "ord": 7,
+   "x": 366.63,
+   "y": 1619.73,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -5973,6 +7167,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 36,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -5988,6 +7185,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 832.92,
+   "y": 344.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -6003,6 +7203,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 938,
+   "y": 681.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -6018,6 +7221,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 938,
+   "y": 793.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -6033,6 +7239,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 806.83,
+   "y": 1336.72,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -6048,6 +7257,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 5,
+   "x": 811.83,
+   "y": 1433.91,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -6063,6 +7275,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 6,
+   "x": 248.48,
+   "y": 1500.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -6078,6 +7293,9 @@
   {
    "pagina": "carte",
    "larghezza": 1024,
+   "ord": 7,
+   "x": 384.63,
+   "y": 1500.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -6093,6 +7311,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 91,
+   "y": 20,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Vai a Poste.it Vai a Poste.it",
    "w": 128.22,
@@ -6108,6 +7329,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 1087.94,
+   "y": 356.27,
    "cls": "btn btn-default btn-xs m-0",
    "testo": "Lorem ipsum Nascondi saldi",
    "w": 133.05,
@@ -6123,6 +7347,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 1193,
+   "y": 587.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -6138,6 +7365,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 1193,
+   "y": 699.08,
    "cls": "btn btn-xs btn-default btn-link m-0 stretched-link",
    "testo": "Lorem ipsum",
    "w": 28,
@@ -6153,6 +7383,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 1061.83,
+   "y": 1248.72,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Cerca operazioni Lorem ipsum",
    "w": 159.17,
@@ -6168,6 +7401,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 5,
+   "x": 1066.83,
+   "y": 1345.91,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "FiltraFiltri di ricerca",
    "w": 110.17,
@@ -6183,6 +7419,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 6,
+   "x": 303.48,
+   "y": 1412.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Excel",
    "w": 120.14,
@@ -6198,6 +7437,9 @@
   {
    "pagina": "carte",
    "larghezza": 1334,
+   "ord": 7,
+   "x": 439.63,
+   "y": 1412.41,
    "cls": "btn btn-xs btn-default mb-2 mt-1 my-sm-1 mx-sm-2",
    "testo": "Lorem ipsum Scarica Pdf",
    "w": 115.03,
@@ -6213,6 +7455,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 414,
+   "ord": 0,
+   "x": 236.77,
+   "y": 949,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6228,6 +7473,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 414,
+   "ord": 1,
+   "x": 236.77,
+   "y": 1217,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6243,6 +7491,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 414,
+   "ord": 2,
+   "x": 236.77,
+   "y": 1485,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6258,6 +7509,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 414,
+   "ord": 3,
+   "x": 236.77,
+   "y": 1753,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6273,6 +7527,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 768,
+   "ord": 0,
+   "x": 129,
+   "y": 773,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6288,6 +7545,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 768,
+   "ord": 1,
+   "x": 501,
+   "y": 773,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6303,6 +7563,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 768,
+   "ord": 2,
+   "x": 129,
+   "y": 1101,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6318,6 +7581,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 768,
+   "ord": 3,
+   "x": 501,
+   "y": 1101,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6333,6 +7599,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 274.77,
+   "y": 720,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6348,6 +7617,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 756.77,
+   "y": 720,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6363,6 +7635,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 274.77,
+   "y": 980,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6378,6 +7653,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 756.77,
+   "y": 980,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6393,6 +7671,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 329.77,
+   "y": 698,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6408,6 +7689,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 911.77,
+   "y": 698,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6423,6 +7707,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 329.77,
+   "y": 934,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6438,6 +7725,9 @@
   {
    "pagina": "serv-online-spedizioni",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 911.77,
+   "y": 934,
    "cls": "btn btn-xs btn-default",
    "testo": "Lorem ipsum Lorem ipsum",
    "w": 125.19,
@@ -6453,6 +7743,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 414,
+   "ord": 0,
+   "x": 219,
+   "y": 966,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6468,6 +7761,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 414,
+   "ord": 1,
+   "x": 178.19,
+   "y": 1701,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6483,6 +7779,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 414,
+   "ord": 2,
+   "x": 29,
+   "y": 2226,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6498,6 +7797,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 414,
+   "ord": 3,
+   "x": 29,
+   "y": 2476,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6513,6 +7815,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 414,
+   "ord": 4,
+   "x": 29,
+   "y": 2760,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6528,6 +7833,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 768,
+   "ord": 0,
+   "x": 511.66,
+   "y": 747,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6543,6 +7851,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 768,
+   "ord": 1,
+   "x": 398.19,
+   "y": 1207,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6558,6 +7869,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 768,
+   "ord": 2,
+   "x": 249,
+   "y": 1449,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6573,6 +7887,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 768,
+   "ord": 3,
+   "x": 49,
+   "y": 1691,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6588,6 +7905,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 768,
+   "ord": 4,
+   "x": 49,
+   "y": 1919,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6603,6 +7923,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 520.17,
+   "y": 781,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6618,6 +7941,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 416.19,
+   "y": 1223,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6633,6 +7959,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 267,
+   "y": 1449,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6648,6 +7977,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 67,
+   "y": 1681,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6663,6 +7995,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 67,
+   "y": 1899,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6678,6 +8013,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 567.69,
+   "y": 765,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6693,6 +8031,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 471.19,
+   "y": 1213,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 121.97,
@@ -6708,6 +8049,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 322,
+   "y": 1439,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6723,6 +8067,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 122,
+   "y": 1671,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6738,6 +8085,9 @@
   {
    "pagina": "cerca-risultati",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 122,
+   "y": 1889,
    "cls": "btn btn-xs btn-default",
    "testo": "Scopri di più Scopri di più",
    "w": 113.97,
@@ -6753,6 +8103,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 414,
+   "ord": 0,
+   "x": 29,
+   "y": 744,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6768,6 +8121,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 414,
+   "ord": 1,
+   "x": 29,
+   "y": 1167,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6783,6 +8139,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 414,
+   "ord": 2,
+   "x": 29,
+   "y": 1589,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6798,6 +8157,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 414,
+   "ord": 3,
+   "x": 29,
+   "y": 2016,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6813,6 +8175,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 414,
+   "ord": 4,
+   "x": 29,
+   "y": 2468,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6828,6 +8193,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 768,
+   "ord": 0,
+   "x": 49,
+   "y": 627,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6843,6 +8211,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 768,
+   "ord": 1,
+   "x": 49,
+   "y": 921,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6858,6 +8229,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 768,
+   "ord": 2,
+   "x": 49,
+   "y": 1215,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6873,6 +8247,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 768,
+   "ord": 3,
+   "x": 49,
+   "y": 1509,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6888,6 +8265,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 768,
+   "ord": 4,
+   "x": 49,
+   "y": 1851,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6903,6 +8283,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 67,
+   "y": 645,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6918,6 +8301,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 67,
+   "y": 947,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6933,6 +8319,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 67,
+   "y": 1249,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6948,6 +8337,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1024,
+   "ord": 3,
+   "x": 67,
+   "y": 1551,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6963,6 +8355,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1024,
+   "ord": 4,
+   "x": 67,
+   "y": 1853,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6978,6 +8373,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 122,
+   "y": 665,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -6993,6 +8391,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 122,
+   "y": 967,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -7008,6 +8409,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 122,
+   "y": 1269,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -7023,6 +8427,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1334,
+   "ord": 3,
+   "x": 122,
+   "y": 1571,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -7038,6 +8445,9 @@
   {
    "pagina": "cerca-spedizioni",
    "larghezza": 1334,
+   "ord": 4,
+   "x": 122,
+   "y": 1873,
    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
    "testo": "Dettagli spedizione Dettagli spedizione ",
    "w": 177.39,
@@ -7053,6 +8463,9 @@
   {
    "pagina": "landing",
    "larghezza": 414,
+   "ord": 0,
+   "x": 151.36,
+   "y": 1707,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7068,6 +8481,9 @@
   {
    "pagina": "landing",
    "larghezza": 768,
+   "ord": 0,
+   "x": 328.36,
+   "y": 1278,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7083,6 +8499,9 @@
   {
    "pagina": "landing",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 456.36,
+   "y": 1323,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7098,6 +8517,9 @@
   {
    "pagina": "landing",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 611.36,
+   "y": 1305,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7113,6 +8535,9 @@
   {
    "pagina": "premium",
    "larghezza": 414,
+   "ord": 0,
+   "x": 151.36,
+   "y": 1707,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7128,6 +8553,9 @@
   {
    "pagina": "premium",
    "larghezza": 768,
+   "ord": 0,
+   "x": 328.36,
+   "y": 1278,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7143,6 +8571,9 @@
   {
    "pagina": "premium",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 456.36,
+   "y": 1323,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7158,6 +8589,9 @@
   {
    "pagina": "premium",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 611.36,
+   "y": 1299,
    "cls": "btn btn-xs btn-default",
    "testo": "Spedisci Button label",
    "w": 111.27,
@@ -7173,6 +8607,9 @@
   {
    "pagina": "posteid",
    "larghezza": 414,
+   "ord": 0,
+   "x": 261.72,
+   "y": 69.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Alfredo Cutolo Alfredo Cutolo",
    "w": 140.28,
@@ -7188,6 +8625,9 @@
   {
    "pagina": "posteid",
    "larghezza": 414,
+   "ord": 1,
+   "x": 29,
+   "y": 825.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Visualizza dati dell'dell’Organizzazione",
    "w": 292.41,
@@ -7203,6 +8643,9 @@
   {
    "pagina": "posteid",
    "larghezza": 414,
+   "ord": 2,
+   "x": 29,
+   "y": 1275.45,
    "cls": "btn btn-xs btn-default",
    "testo": "Gestisci Dati identità Operatore persona",
    "w": 308.94,
@@ -7218,6 +8661,9 @@
   {
    "pagina": "posteid",
    "larghezza": 768,
+   "ord": 0,
+   "x": 603.72,
+   "y": 81.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Alfredo Cutolo Alfredo Cutolo",
    "w": 140.28,
@@ -7233,6 +8679,9 @@
   {
    "pagina": "posteid",
    "larghezza": 768,
+   "ord": 1,
+   "x": 49,
+   "y": 625.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Visualizza dati dell'dell’Organizzazione",
    "w": 292.41,
@@ -7248,6 +8697,9 @@
   {
    "pagina": "posteid",
    "larghezza": 768,
+   "ord": 2,
+   "x": 49,
+   "y": 1024.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Gestisci Dati identità Operatore persona",
    "w": 308.94,
@@ -7263,6 +8715,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 841.72,
+   "y": 81.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Alfredo Cutolo Alfredo Cutolo",
    "w": 140.28,
@@ -7278,6 +8733,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 67,
+   "y": 659.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Visualizza dati dell'dell’Organizzazione",
    "w": 292.41,
@@ -7293,6 +8751,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 629.33,
+   "y": 665.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Gestisci Dati identità Operatore persona",
    "w": 308.94,
@@ -7308,6 +8769,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 1096.72,
+   "y": 81.64,
    "cls": "btn btn-xs btn-default btn-link m-0",
    "testo": "Alfredo Cutolo Alfredo Cutolo",
    "w": 140.28,
@@ -7323,6 +8787,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 122,
+   "y": 655.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Visualizza dati dell'dell’Organizzazione",
    "w": 292.41,
@@ -7338,6 +8805,9 @@
   {
    "pagina": "posteid",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 801,
+   "y": 661.86,
    "cls": "btn btn-xs btn-default",
    "testo": "Gestisci Dati identità Operatore persona",
    "w": 308.94,
@@ -7353,6 +8823,9 @@
   {
    "pagina": "login",
    "larghezza": 414,
+   "ord": 0,
+   "x": 87.78,
+   "y": 190,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Ipsum Business? Lorem qui",
    "w": 238.42,
@@ -7368,6 +8841,9 @@
   {
    "pagina": "login",
    "larghezza": 414,
+   "ord": 1,
+   "x": 155.78,
+   "y": 415,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Registrati Registrati",
    "w": 102.44,
@@ -7383,6 +8859,9 @@
   {
    "pagina": "login",
    "larghezza": 414,
+   "ord": 2,
+   "x": 60.11,
+   "y": 713,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Hai dimenticato le tue credenziali? Hai ",
    "w": 293.78,
@@ -7398,6 +8877,9 @@
   {
    "pagina": "login",
    "larghezza": 768,
+   "ord": 0,
+   "x": 264.78,
+   "y": 190,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Ipsum Business? Lorem qui",
    "w": 238.42,
@@ -7413,6 +8895,9 @@
   {
    "pagina": "login",
    "larghezza": 768,
+   "ord": 1,
+   "x": 146.78,
+   "y": 439,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Registrati Registrati",
    "w": 102.44,
@@ -7428,6 +8913,9 @@
   {
    "pagina": "login",
    "larghezza": 768,
+   "ord": 2,
+   "x": 51.11,
+   "y": 745,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Hai dimenticato le tue credenziali? Hai ",
    "w": 293.78,
@@ -7443,6 +8931,9 @@
   {
    "pagina": "login",
    "larghezza": 1024,
+   "ord": 0,
+   "x": 392.78,
+   "y": 216,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Ipsum Business? Lorem qui",
    "w": 238.42,
@@ -7458,6 +8949,9 @@
   {
    "pagina": "login",
    "larghezza": 1024,
+   "ord": 1,
+   "x": 219.77,
+   "y": 445,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Registrati Registrati",
    "w": 102.44,
@@ -7473,6 +8967,9 @@
   {
    "pagina": "login",
    "larghezza": 1024,
+   "ord": 2,
+   "x": 124.11,
+   "y": 759,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Hai dimenticato le tue credenziali? Hai ",
    "w": 293.78,
@@ -7488,6 +8985,9 @@
   {
    "pagina": "login",
    "larghezza": 1334,
+   "ord": 0,
+   "x": 547.78,
+   "y": 216,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Ipsum Business? Lorem qui",
    "w": 238.42,
@@ -7503,6 +9003,9 @@
   {
    "pagina": "login",
    "larghezza": 1334,
+   "ord": 1,
+   "x": 324.77,
+   "y": 445,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Registrati Registrati",
    "w": 102.44,
@@ -7518,6 +9021,9 @@
   {
    "pagina": "login",
    "larghezza": 1334,
+   "ord": 2,
+   "x": 229.11,
+   "y": 759,
    "cls": "btn btn-xs btn-default btn-link",
    "testo": "Hai dimenticato le tue credenziali? Hai ",
    "w": 293.78,
