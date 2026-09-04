@@ -14864,3 +14864,48 @@ e **il corsivo lo dà il contenitore**: lo stesso `span.note` fuori da un `.form
 > primitive `typography/size/N` del 03/09 — e ne toglie una riga alla tavola Typography. La
 > descrizione di ognuno porta il censimento e la parola `⛔`/`⚠`, così il prossimo non ri-misura.
 > Elenco e prove in `RESIDUI.md` §15-bis.
+
+## Il predicato per NOME non vede chi si chiama col proprio RUOLO (04/09)
+
+Quattordici istanze di bottone **scollegate** dentro le main di tre famiglie su `Card` —
+`card-posteid-data` ×8, `card-wizard` ×4, `card-service` ×2 — ricomposte a geometria
+**identica alla cifra** su tutte e quattordici, e con le quattro parti del cancello ferme al
+baseline (**556 345,4052**). Sono la stessa classe chiusa due volte a settembre: il 02/09
+sulle page di libreria (59 → 0) e il 03/09 sulle pagine di esempio.
+
+> **Ottava volta che un censimento per nome risponde «niente» senza fallire, e questa volta
+> il buco non erano i nomi STORICI: era che questi grezzi non portano un nome di componente
+> affatto.** Si chiamano `cta`, `link (paddingTop 8 = il margin-top del .btn, core.css:9118)`
+> e `a.btn.btn-xs.btn-default.btn-link.stretched-link` — cioè il **ruolo**, la **ragione** e
+> il **selettore**. Il predicato «FRAME grezzo col nome di un componente vivo» è per
+> costruzione cieco a chi è stato ribattezzato bene.
+
+> **Il predicato che li trova è l'ANATOMIA, che nessuna rinomina tocca: un FRAME con un
+> figlio diretto chiamato `focus-ring`.** Il 03/09 avevo scartato quella firma perché «dà 89
+> falsi positivi: è l'anatomia delle varianti dei bottoni stessi» — vero, e si toglie
+> risalendo al primo COMPONENT/COMPONENT_SET antenato e scartando le famiglie che quella
+> anatomia ce l'hanno per contratto. Con quel filtro: **35 010 nodi, 14 casi, zero falsi
+> positivi**; ⚠ e va preso il FRAME che ha `focus-ring` come figlio **diretto**, altrimenti
+> il predicato aggancia il blocco di cartiglio che contiene il set e riporta venti contenitori
+> di sezione.
+
+> **Le tre voci che la lista dava per «Figma 0» erano tutte e tre descritte male, e in tre
+> modi diversi.** `b01` i quattro bottoni li ha e combaciano al pixel (tranne 31,5px a sm);
+> `menu` li ha a md·lg e non a xs·sm; `posteid` li ha ed erano i grezzi. *Una voce di backlog
+> con un numero dentro va ri-censita prima di eseguirla* — ottava volta, e stavolta il numero
+> zero era il più fuorviante di tutti, perché «non c'è» manda a costruire dove invece si
+> ricompone.
+
+> **Il gate delle 200 altezze non poteva vederle per costruzione: stavano dentro le MAIN, con
+> la geometria giusta.** 293×36 e 309×36 contro i 292,4×36 e 308,9×36 del kit, raggio 10,
+> padding 2/0, icona in testa e gap 4 — cioè l'anatomia completa di
+> `button-default Size=xs, Margin=none`. Un'istanza scollegata *è* il difetto perfetto per
+> questo file: rende bene, misura bene, e smette di seguire la famiglia il giorno in cui la
+> famiglia cambia.
+
+⚠ **Ricomporre dentro una main è geometry-preserving solo se si riportano tre cose**: il
+`layoutSizing` dei due assi, la larghezza quando è `FIXED` (`resize` dopo aver messo `FIXED`),
+e il **padding della radice**, che su `card-wizard` portava l'8 del `margin-top` del `.btn` —
+ed è scrivibile sull'istanza (verificato: `paddingTop = 8` attecchisce e la scatola resta
+61×32). `insertChild` dentro un COMPONENT rigenera gli id dei vicini, quindi la passata
+ri-cerca il candidato a ogni giro invece di iterare una lista raccolta prima.

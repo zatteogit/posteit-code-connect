@@ -1,51 +1,13 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-04T08:04:54.315Z",
+ "quando": "2026-09-04T10:58:13.428Z",
  "pagine": 19,
  "vivi": 256,
- "citati": 257,
+ "citati": 260,
  "coperturaProduttivaCompleta": false,
- "scoperti": [
-  {
-   "id": "17308:130094",
-   "name": "logo-tg-poste",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17464:46",
-   "name": "cart-promo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17501:46",
-   "name": "ico-consulente",
-   "type": "COMPONENT",
-   "page": "Asset"
-  }
- ],
- "scopertiProduttivi": [
-  {
-   "id": "17308:130094",
-   "name": "logo-tg-poste",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17464:46",
-   "name": "cart-promo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17501:46",
-   "name": "ico-consulente",
-   "type": "COMPONENT",
-   "page": "Asset"
-  }
- ],
+ "scoperti": [],
+ "scopertiProduttivi": [],
  "scopertiArchivio": [],
  "orfani": [
   {

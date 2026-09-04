@@ -240,26 +240,26 @@ campionate riga per riga contro il kit — **conteggi di pixel identici, scarto 
   descrizione (`border-sm-left` a `core.css:2628`/`:2773`; `ps-sm-4` + `ps-md-5`). Gate identico
   alla cifra: una rinomina non muove un pixel.
 
-### 12-bis. La mappa delle famiglie dei bottoni: dove il kit ne ha uno e Figma no
+### 12-bis. La mappa delle famiglie dei bottoni — ridotta il 04/09: **il grosso era altrove**
 
-Aperta dal giro del 04/09 su `button-default`. I `.btn-xs.btn-default` del kit e le istanze
-Figma **non si contano uguali**, e la differenza non è un difetto di padding: è che una
-parte di quei bottoni in Figma è modellata da un'altra famiglia (`building-block-link`,
-`button-text-*`) o non è modellata affatto.
+Ri-censita prima di eseguirla, e i tre casi che la voce citava come «Figma **0**» erano tutti e
+tre descritti male:
 
-| pagina | kit | Figma |
-|---|---:|---:|
-| `home` | 17 | 10 (8 a xs·sm) |
-| `brand` | 13 | 8-9 |
-| `posteid` | 2 | **0** |
-| `menu` | 1 (`.btn-responsive`) | **0** |
-| `b01` md·lg | 1 (`.btn-responsive`) | **0** |
-| `gamma` sm | 6 | 5 |
+| | la voce diceva | la misura dice |
+|---|---|---|
+| `b01` | kit 1, Figma **0** | i quattro bottoni ci sono e combaciano al pixel — **tranne a sm**, dove Figma è a `x=272,5` contro i `241` del kit (**31,5 px**) |
+| `menu` | kit 1, Figma **0** | c'è a md e lg (`button-default-on-intro`, 174×52, al pixel); manca a **xs e sm** |
+| `posteid` | kit 2, Figma **0** | ci sono tutti e tre, **resi da FRAME grezzi** — istanze scollegate, non assenza |
 
-Si misura **per nodo** (join geometrico kit ⇄ Figma sulle x/y, che sui frame di pagina
-coincidono alla cifra), non per conteggio: un conteggio dice che manca qualcosa, non quale
-famiglia lo stia rendendo. La base kit con le coordinate c'è già:
-`scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4 larghezze).
+Da `posteid` è uscito il difetto vero, che è di **libreria** e non di pagina: **14 istanze di
+bottone scollegate dentro le main di tre famiglie su `Card`**, ricomposte il 04/09 a geometria
+identica alla cifra (v. `CLAUDE.md`).
+
+**Che cosa resta**, e ora è piccolo: lo scostamento di `b01 — sm`, i due `.btn-responsive` di
+`menu` a xs·sm, e i tre `.btn-link` di `menu` (`Torna a tutti i prodotti`, `Bacheca`,
+`Le tue prenotazioni`) che non compaiono fra le istanze rese. Il join geometrico per nodo è la
+strada; la base kit con le coordinate è `scratchpad/btnd/kit-xy.json` (383 righe, 15 pagine × 4
+larghezze), e il lato Figma si estrae con lo stesso script del giro del 04/09.
 
 ### 13. Firme condivise ancora da componentizzare
 
@@ -362,20 +362,28 @@ Eseguito il censimento che mancava: **146 135 nodi** con
 legami da stile. **Zero consumatori su tutti e quattro i carrier.** Cancellate: 930 → 928
 variabili locali. Gate identico alla cifra.
 
-### 18. `header` non ha un template Code Connect
+### 18. ~~`header` non ha un template Code Connect~~ — CHIUSA il 04/09: c'era già
 
-È la famiglia che sta su tutte e 50 le pagine. La mappa include ⇄ variante è in
-[`scratchpad/famiglia-header.md`](scratchpad/famiglia-header.md).
+Ri-censita prima di eseguirla, ed era stale: `code-connect/section/header.figma.ts` esiste dal
+**05/08**, 331 righe, e porta in testa proprio la mappa include ⇄ variante che la voce chiedeva
+di scrivere (con il numero di pagine per combinazione, misurato il 27/08). Il gate delle property
+lo conferma fra i 349 confrontati, senza drift.
 
-### 19. I tre dump Code Connect vanno rigenerati dopo ogni giro — eseguito il 04/09
+> *Settima volta che una voce ri-censita prima di eseguirla non descriveva nessun lavoro* — e
+> qui il lavoro era stato fatto quattro settimane prima della raccolta che lo dichiarava aperto.
 
-Il gate delle property non si legge finché sono stale — e **un gate che legge un dump stale non
-è silenzioso: è verde**. Servono il token in ambiente e tre comandi:
+### 19. ~~I tre dump Code Connect~~ — RIESEGUITI il 04/09, tutti e tre verdi
+
 ```
-FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
-FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
+FIGMA_TOKEN=… node tools/dump_component_props_rest.mjs   → 349 bersagli risolti, 4 non risolti
 node tools/check_template_props.mjs scratchpad/component-props.json
+                                                          → 0 property lette e non dichiarate
+FIGMA_TOKEN=… node tools/copertura_cc.mjs                 → 0 scoperti produttivi
 ```
+I 4 «non risolti» e i 4 «orfani» sono gli stessi quattro, e sono **dichiarati** col marcatore
+`cc-gate: nodo-assente-dichiarato`: i caroselli `slick-h-scroll` non sono componenti ma una
+ricetta di composizione. Restano da rieseguire dopo ogni giro — *un gate che legge un dump stale
+non è silenzioso: è verde.*
 
 ### 20. `node.description` si ri-scappa a ogni scrittura
 
