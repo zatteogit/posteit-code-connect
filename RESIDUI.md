@@ -41,13 +41,30 @@ entro 0,9 su tutti e 96.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §6
 
-### 2. `outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata
+### 2. ~~`outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata~~ — CHIUSA il 04/09
 
-Verificato **oggi**: `T:Description` è **390 × 144 a x = −27** dentro una variante da **336**.
-L'inchiostro non esce (il ritaglio lo riporta a 336) ma il punto di andata a capo è quello di
-390. Il kit su `form-esito-01` a 414 dà `#content-outcome` largo **414** e il `<p>` a
-`x=12 w=390 h=48`: **390 è giusto**, a essere stretta è la variante — e l'altezza (48 contro
-144) dice che è anche **contenuto diverso**. Quattro istanze vive.
+**Ri-censita, e diceva il difetto sbagliato.** Sulle quattro istanze vive `Description` rende
+`390 · 356 · 478,22 · 589,33`, cioè il kit al centesimo: il difetto di resa **non esisteva**.
+Restavano due cose vere, tutte e due chiuse a **gate identico riga per riga** (impronte
+3722701944 · 3799039282 · 3548158092 · 3036692565):
+
+- **la tela della variante xs**, `FIXED 336` con dentro un TEXT `FIXED 390` ritagliato →
+  portata a **390**, la larghezza che il kit dà alla `.main-pills` a 414. Le istanze sono
+  `FILL`, quindi non si muovono;
+- **l'illustrazione, resa l'11,5 % più piccola del kit** — il difetto vero, che la voce non
+  nominava. Il PNG del kit non ha bordi trasparenti (inchiostro 161×141 = la scatola);
+  l'illustrazione di library ha canvas 202,69×141 e inchiostro **142,1×125,25**. È la stessa
+  (diff medio **4,06** per pixel fra i due render alla stessa scala). Corretta con un frame
+  `img` che dichiara la scatola del kit, l'istanza riscalata di `141/125,25` e posata in
+  assoluto: `img-wrap` da 202,69×181 a **161×181**, altezza invariata. Sul render a 414 il
+  disco verde sta a `y 152..191` in entrambi.
+
+⚠ La descrizione del set **dichiarava già** la divergenza, con la diagnosi sbagliata: aveva
+confrontato il *canvas* dell'illustrazione remota (rapporto 1,4375) con l'*inchiostro* del PNG
+(1,1418) e ne aveva concluso «due ritagli diversi, non si corregge senza deformare». I rapporti
+d'inchiostro distano lo **0,64 %**.
+
+📄 [`scratchpad/schermata-form-esito-01.md`](scratchpad/schermata-form-esito-01.md)
 
 ### 3. Il separatore del breadcrumb, 3–4px più largo su 34 schermate
 

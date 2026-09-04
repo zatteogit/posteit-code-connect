@@ -14412,3 +14412,61 @@ tutti e due sull'@2x (è il markup del kit); **`cart-promo` è il segnaposto DEL
 320×320 con un disco `#D8D8D8` e nessun artwork, reso 100 a xs·sm e 160 da md, unica
 occorrenza — quindi riprodurlo è fedeltà; `ico-consulente` è **51×51** perché un `<img>` senza
 `width` prende la naturale del file 1x, non dell'@2x.
+
+## Il rapporto d'inchiostro e quello del canvas sono due numeri diversi (04/09, `outcome`)
+
+Chiusa la voce 2 di `RESIDUI.md`. Il difetto che la voce nominava — «il testo va a capo alla
+larghezza sbagliata» — **non esisteva** (sulle quattro istanze `Description` rende
+`390 · 356 · 478,22 · 589,33`, il kit al centesimo); quello vero era l'illustrazione, resa
+l'**11,5 % più piccola**, e la descrizione del set lo dichiarava con la diagnosi sbagliata.
+Cancello **identico riga per riga** su tutte e quattro le parti (impronte 3722701944 ·
+3799039282 · 3548158092 · 3036692565), le bande ferme a **802 · 824 · 989 · 1001**. Dettaglio
+in [`scratchpad/schermata-form-esito-01.md`](scratchpad/schermata-form-esito-01.md).
+
+**Fatti del kit da non ri-derivare** (`#content-outcome`, DOM alle quattro larghezze):
+`img.mt-2.mb-4` è **161×141 costante**, `display: inline`, `margin: 8px 0 24px`, centrata dal
+`text-align: center` del `.text-xs-center`; il PNG **non ha bordi trasparenti** — bbox alpha
+`0,0..322,282` su `@2x` a ogni soglia — quindi l'inchiostro *è* la scatola. Nel flusso:
+`h1` 36 + `mb` 8 + `mt` 8 → l'immagine a `y=52`, e fra il suo fondo e la `.row.my-3` ci sono
+**40** (24 di `mb-4` + 16 di `mt` del `my-3`), senza discesa di line box.
+
+> **La scatola di un asset e il suo inchiostro sono due cose diverse — e qui lo scambio stava
+> nella DIAGNOSI, non nel modello.** La descrizione del set confrontava il **canvas** della
+> illustrazione remota (rapporto 1,4375) con l'**inchiostro** del PNG (1,1418), ne ricavava
+> «stesso soggetto, ritaglio più largo» e da lì «non si deforma un'illustrazione remota per
+> farla combaciare: la lacuna sta nella descrizione». I due numeri da confrontare erano quelli
+> dell'inchiostro — `142,1/125,25 = 1,1345` contro `1,1418` — e distano lo **0,64 %**: la
+> correzione non deforma niente, scala uniformemente. *Una voce chiusa con un rapporto è
+> chiusa su quel rapporto: chiedi di quale rettangolo è.*
+
+> **La prova che sono lo stesso asset si compra a un ritaglio.** Isolato l'inchiostro Figma
+> (bbox contro il fondo di pagina, non contro l'alpha — il render di `get_screenshot` ha il
+> canvas opaco sotto) e riportato a 161×141, il diff medio col PNG del kit è **4,06** per
+> pixel; due asset diversi davano 37÷172 nei giri precedenti. Senza quel numero «è lo stesso
+> soggetto» resta un'impressione, e su un'impressione non si scala niente.
+
+> **Un fattore uniforme non può far combaciare due rapporti diversi: la scelta è di ASSE, e la
+> vince quello che impagina.** Sul fattore d'altezza (`141/125,25 = 1,12575`) l'inchiostro esce
+> `159,97 × 141` — altezza esatta, larghezza a −1,03; su quello di larghezza uscirebbe
+> `161 × 141,91`, cioè 0,91 fuori dalla scatola che il flusso usa. Residuo dichiarato nella
+> descrizione, non arrotondato via.
+
+⚠ **Il frame che porta la scatola del kit è la firma esatta dell'involucro da sciogliere.**
+`img` è 161×141 senza fill, senza stroke, senza padding e con un figlio solo: il predicato
+della semplificazione del 02/09 lo propone per la rimozione, e scioglierlo rimette l'inchiostro
+all'11,5 % in meno. La difesa è la stessa già pagata sul grigio «Crescere sostenibili» — la
+ragione **nel nome del nodo** e nella descrizione del set, perché è lì che il prossimo
+censimento la legge prima di cancellare.
+
+> **La tela di una variante è la cella d'autorazione, non un contratto — ma una cella più
+> stretta del proprio contenuto mente a chi apre il set.** `breakpoint=xs` era `FIXED 336` con
+> dentro un TEXT `FIXED 390` **ritagliato** (`absoluteRenderBounds` 336), mentre le istanze,
+> che sono `FILL`, rendevano già 390. Il 336 non ha nessuna ancora nel kit; 390 sì — è la
+> `.main-pills` a 414 meno i 12+12 della `.col`. Chiudere la voce con «tanto le istanze sono
+> giuste» avrebbe lasciato il set illeggibile per la ragione opposta a quella del backlog.
+
+> **Il censimento delle istanze prima di scrivere è ciò che rende la correzione una
+> correzione**: quattro istanze vive, tutte su `form-esito-01`, **nessun override sul ramo
+> `img-wrap`** — gli unici sono `itemSpacing`+`primaryAxisSizingMode`, il rumore della
+> perturbazione del 02/09. Da lì si sa *prima* di scrivere che una correzione sulla main arriva
+> a tutte e quattro e non tocca nient'altro.
