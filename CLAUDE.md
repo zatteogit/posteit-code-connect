@@ -16242,3 +16242,68 @@ MINORE della traccia**: `brand` taglia 24·16·24·24, `home` xs 8.
 > annullano — successo il 03/09). L'hash polinomiale `h = (h*31 + c) % 1e9+7` sulle righe
 > ordinate e' **esatto in double** sia in JS sia in Python, quindi confrontabile fra i due lati
 > senza ricucire il TSV — a differenza di FNV-1a scritto con `h * 0x01000193`, che sfonda i 2^53.
+
+## La stessa ancora scritta due volte non sono due token (05/09, `h6`)
+
+Chiusa la voce 5-quater: creato **`heading/title-h6`** — la settima rampa della scala, l'unica
+che mancava — e consolidato su di lui `.component/footer/column-heading`, che è stato
+cancellato. Cancello: **quattro parti identiche riga per riga** al baseline (3722701944 ·
+3799039282 · 3548158092 · 3036692565 = 556 345,4052), zero sbordi; `tsc` pulito e i tre gate
+Code Connect verdi (189 enum, 349 template, zero property non lette).
+
+**Fatti del kit da non ri-derivare.** `h6, .h6` è **14/20 letter-spacing 0,17 peso 600** con
+`margin: 16px 0 8px` (`core.css:284` per peso e margini, `:334` per le metriche), **costante
+alle quattro bande**. Il tag `<h6>` nel kit **non compare mai**; la classe `.h6` ha due
+consumatori: l'occhiello «Consiglio N» di `content-hero-double-01.html` (`p.h6.mt-0.hidden-md
+.hidden-lg`, quindi solo xs e sm, su `hub-scheda`) e le intestazioni di colonna del footer
+(`h3.h6.block`, ~12 pagine) **solo da md** — sotto 992 quelle colonne diventano accordion e
+portano `.component/footer/accordion-toggle`, e il modello Figma lo rispettava già.
+
+> **La domanda che la voce poneva — «se sono tutti coperti da stili di componente, il generico
+> è inventario morto» — ha risposta solo dopo aver censito TUTTI i consumatori, e il secondo
+> non aveva nessuno stile.** `hero-content-double` aveva **dieci TEXT su dieci senza
+> `textStyleId`**: un componente intero fuori dalla catena `TEXT → stile → variabili`. Un
+> censimento fermo al consumatore che si ha in mente conferma la conclusione che si ha in
+> mente.
+
+> **«Due ancore diverse che convergono sullo stesso numero restano due token» non si applica
+> quando l'ancora è la STESSA — e a dirlo era la descrizione dello stile da cancellare.**
+> `.component/footer/column-heading` dichiarava per ancora `h3.h6.block`, cioè la classe `.h6`:
+> non un ruolo di footer, il gradino generico con un nome di componente addosso. È la forma di
+> `component/cerca/filter/*` (03/09) e di `heading/small` che copriva già `link/large` (04/09).
+> *Prima di creare un token, leggi che cosa dichiarano di sé quelli che gli somigliano: se uno
+> nomina la tua stessa ancora, il lavoro non è creare, è consolidare.*
+
+> **E il difetto nascosto sotto era di TIER, non di valore**: quello stile legava
+> `typography/body/size|line-height/small` — la rampa **body** su un ruolo di **heading** —
+> e non legava affatto il letter-spacing, che restava letterale. I 16 consumatori ripuntati
+> non hanno mosso un pixel, perché le metriche rese coincidevano: *un cambio di carrier si
+> verifica dal fatto che NON muove niente*, ed è anche l'unica prova che il consolidamento era
+> legittimo.
+
+> **Applicare lo stile «giusto per il tag» a una `h2` che il pop non tocca la rompe a lg.**
+> `heading/title-medium-h2` risolve a **28/42** al modo `pop`, e i blocchi di `hub-scheda` sono
+> `display-pop`; ma il kit quel pop alla `.carousel-text-heading` non lo applica — le due
+> regole sono scopate a `.content-heading` e ai cinque contenitori di `/* Pop generic */` — e
+> infatti a 1334 rende 24/36. Il rimedio è quello già scritto il 16/08: **non uno stile piatto
+> nuovo, ma `Typography Variant = default` pinnato sul nodo**, con la ragione nel nome. Un
+> quarto stile a 24/36 avrebbe modellato l'eccezione invece di dichiararla.
+
+⚠ **Due difetti di Foundations, trovati aggiornando la tavola.** Il campione di
+`component/main-pills/heading` indossava **`.documentation/section-title`**, uno stile di
+**arredo** che capita di essere 24/36 Bold: la riga non documentava niente, e nessun censimento
+sui valori poteva vederlo perché il numero tornava. E `component/main-pills/lead/paragraph`
+portava il nome di uno stile rinominato in `.component/main/lead/paragraph`. *L'etichetta di un
+campione è una cache del nome*: si rigenera **dallo stile che il campione indossa**, mai dal
+nome del frame — che è proprio la cosa stale. Il predicato che li trova è di una riga: il nome
+della riga non corrisponde a nessuno stile esistente.
+
+⚠ E il conteggio della sezione «Stili per Componente» diceva **63** dove gli stili di
+componente sono **59** — stale già prima di questo giro. Gli stili di **prodotto** restano 81,
+prima e dopo: uno creato, uno cancellato.
+
+> **Il riferimento a uno stile cancellato va tolto anche dagli STRUMENTI, non solo dai
+> diari.** `tools/figma_description_plugin/code.js` riapplica le descrizioni dei set e citava
+> `component/footer/column-heading` dentro quella del `footer`: lasciarlo lì significa che la
+> prossima corsa dello strumento reintroduce il nome di uno stile che non esiste. I diari
+> datati invece non si riscrivono — sono l'archivio di quando quella frase era vera.

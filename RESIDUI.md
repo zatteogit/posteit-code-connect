@@ -212,23 +212,59 @@ componente (documentato per `form-01`/`form-privacy`/`vol-01`), o manca. Da cens
 
 ## 🟡 Chiedono una misura kit-side o una decisione
 
-### 5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra — aperta il 04/09
+### ~~5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra~~ — CHIUSA il 05/09
 
-Rinominata la famiglia col doppio vocabolario (`title-extralarge-h1` … `title-h4` …
-`title-extrasmall-h5`), il picker legge **h1, h2, h3, h4, h5 e si ferma**: `h6, .h6` del kit
-e' **14/20 letter-spacing 0,17 peso 600** (`core.css:317-340`) e non ha uno stile `heading/*`.
+Creato **`heading/title-h6`** (14/20, letter-spacing 0,17, Semi Bold) col quartetto
+`typography/heading/{size,line-height,letter-spacing,weight}/h6`, nella forma delle sei
+sorelle: alias ai primitivi, cinque legami sullo stile. La scala della page Foundations passa
+da sei righe a sette. Cancello: **quattro parti identiche riga per riga** al baseline
+(3722701944 · 3799039282 · 3548158092 · 3036692565 = 556 345,4052), zero sbordi.
 
-⚠ **Non e' automaticamente un buco.** Il suo unico consumatore noto — l'intestazione di
-colonna del footer — ha gia' `component/footer/column-heading`, creato il 27/08 proprio con
-quei valori. Prima di crearlo va censito chi altro nel kit rende `h6`/`.h6`, e se sono tutti
-coperti da stili di componente lo stile generico e' inventario morto.
+**Il censimento che la voce chiedeva, fatto.** `.h6` ha due consumatori nel kit e `<h6>` come
+tag **zero** (grep sul markup, esclusi gli artefatti `__*.html`):
 
-E resta il gemello della domanda: `title-large` e' l'unico della famiglia **senza tag**
-(`.title-large` 28/42 peso **700** costante) e `title-extralarge-h1` e' l'unico **responsive**
-(28/42 → 36/44 da 992, via `semantic/typography/heading/*/extralarge`). Nel picker i due
-rendono identici, perche' l'anteprima mostra il valore a xs: la distinzione vive solo nelle
-descrizioni, ed e' la coppia in cui sbagliare costa di piu'.
+| consumatore | dove | resa |
+|---|---|---|
+| occhiello «Consiglio N» | `content-hero-double-01.html` ×3 → `hub-scheda` | `p.h6.mt-0.hidden-md.hidden-lg` — solo xs e sm |
+| intestazioni di colonna | `footer-content-info.html` e la gemella milano-cortina, ~12 pagine | `h3.h6.block` — solo da md |
 
+Misurato dal DOM alle quattro larghezze: **14/20 ls 0,17 peso 600, costante**, nessuna rampa.
+Sotto 992 le colonne del footer diventano accordion e portano `component/footer/accordion-toggle`:
+**non è un buco, è il kit** — e il modello Figma lo rispettava già.
+
+Quindi la risposta alla domanda della voce è **no, non era inventario morto**: il primo
+consumatore non aveva nessuno stile.
+
+**E la consolidazione che il censimento ha reso obbligata.** `.component/footer/column-heading`
+dichiarava come propria ancora **`h3.h6.block`**, cioè la classe `.h6` stessa — non due ancore
+che convergono sullo stesso numero, **la stessa ancora scritta due volte**; e legava la rampa
+**body** (`typography/body/size|line-height/small`) su un ruolo di heading, senza legare affatto
+il letter-spacing. Ripuntati i **16 consumatori** su `heading/title-h6`: **zero pixel mossi** —
+le metriche rese erano identiche, quindi è un cambio di carrier e si verifica dal fatto che non
+muove niente. Censito poi sui carrier (143 742 nodi, `skipInvisibleInstanceChildren = false`):
+zero residui, e **cancellato** (direttiva del 28/08). Stili di prodotto: **81 prima e dopo**.
+
+**Chiusa strada facendo la coda di `hero-content-double`**: dieci TEXT su dieci senza nessuno
+stile. Occhiello → `heading/title-h6`, corpo → `body/medium/regular`, titolo →
+`heading/title-medium-h2` **con `Typography Variant = default` pinnato sul nodo**, perché il
+kit a quella `h2` il pop non lo applica (le due regole sono scopate a `.content-heading` e ai
+cinque contenitori di `/* Pop generic */`, e `.carousel-text-heading` non è in nessuno dei due:
+misurata 24/36 a 1334). Senza il pin lo stile renderebbe **28/42 a lg**. La ragione sta nel nome
+del nodo.
+
+**Residuo dichiarato, non un difetto**: `heading/title-large` (28/42 peso **700**, costante) e
+`heading/title-extralarge-h1` (28/42 peso 600, che da 992 va a 36/44) rendono **identici**
+nell'anteprima del picker, che mostra il valore a xs. Il nome li distingue, la resa a xs no: è
+un limite del picker, e la distinzione vive nelle descrizioni.
+
+⚠ **Due difetti di Foundations trovati mentre si aggiornava la tavola.** Il campione di
+`component/main-pills/heading` indossava **`.documentation/section-title`** — uno stile di
+arredo che capita di essere 24/36 Bold — quindi la riga non documentava niente; ripuntato su
+`.component/main/heading` (24/36 ls **0,19**), che è ciò che la sua stessa didascalia
+dichiarava. E `component/main-pills/lead/paragraph` portava il nome di uno stile rinominato in
+`.component/main/lead/paragraph`: *l'etichetta di un campione è una cache del nome*, e si
+rigenera dallo stile che il campione indossa, mai dal nome del frame. Corretto anche il
+conteggio della sezione, fermo a 63 dove gli stili di componente sono **59**.
 
 ### 6. Le spaziature senza precedente: 3622 letterali di prodotto
 
