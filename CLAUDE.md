@@ -16673,3 +16673,110 @@ pillole** di vetrina. Entrata nel cancello, il totale passa da 556.345 a ~681.39
 una pagina sola**). Non è disegno: quelle pillole sono l'esposizione della famiglia Input, che
 in Figma esiste già, quindi costruirla è **comporre istanze** — ed è il motivo per cui la voce
 dice che è il posto dove i buchi di quella famiglia si vedono tutti in una volta.
+
+## «Zero» non è una popolazione sola (05/09, il secondo criterio del tier)
+
+Decisione dell'utente fra tre poste: applicare il secondo criterio del tier («ha una resa
+propria?») **solo dove concorda col primo** («lo usa l'utente?»). Applicato alla lettera
+avrebbe spubblicato **26 famiglie**; misurato, sono **quattro**. Cancello: quattro impronte
+identiche al baseline (3722701944 · 3799039282 · 3548158092 · 3036692565), `tsc` pulito, i tre
+gate Code Connect verdi, copertura zero scoperti.
+
+Il predicato dell'uso — camminare i 200 frame senza attraversare un'INSTANCE se non passando
+per uno SLOT — dà **15 famiglie usate e 11 a zero**, e le quattro bande concordano.
+
+> **Ma «zero autorate» mette insieme due cose che chiedono l'opposto, e a separarle è il
+> conteggio delle istanze TOTALI.** Chi ne ha (`.footer-social-bar` 50, `.breadcrumbs` 37,
+> `.button-group` 36, `.footer-accordion` 33) **vive nella struttura interna di un'altra
+> main**: è la definizione di atom, e il punto è giusto. Chi ne ha **zero in assoluto** —
+> sette famiglie — rende «l'utente non la compone» vero **banalmente**: il tier non si decide
+> su un'assenza, e rinominarle le spubblicherebbe sulla base di un dato che non le riguarda.
+> *Un predicato che risponde «zero» va sempre chiesto una seconda volta con un denominatore
+> diverso.*
+
+> ⚠ **`footer-accordion` compare SOLO a xs, e il primo censimento — fatto su lg — lo metteva
+> nel gruppo da non toccare.** A lg il footer ha le colonne aperte e l'accordion non esiste.
+> Una banda sola ribaltava la classificazione, e a far sospettare è stato il kit: il footer a
+> xs *è* un accordion. *Quando un censimento per famiglia si fa su una banda sola, la domanda
+> non è se il numero è giusto: è quale banda rende quella famiglia.*
+
+> **Un predicato esaustivo batte l'indovinare la struttura, e si scrive più corto.** La prima
+> passata elencava i nodi da rilegare (radice, pill, testo della pill, filo) e si è rotta
+> perché la `pill` che avevo raccolto era il **TEXT**, non il FRAME. Quella che regge è una
+> riga sola — *ogni nodo del blocco legato a `tier/public/X` passa a `tier/atom/X`* — e ha
+> trovato cinque legami per blocco senza sapere come è fatto un cartiglio.
+
+> **Il grezzo va scritto col valore risolto PRIMA di legare**, perché è il grezzo a rendere
+> (la classe del 27/08): verificato in chiamata pulita, la radice dei quattro rende `#f5f5f7`,
+> identico al blocco ATOM di riferimento. Senza, avrebbero tenuto il colore del tier vecchio
+> con ogni lettura dell'API a dire che erano a posto.
+
+⚠ **Costo dichiarato**: `.button-group` e `.breadcrumbs` erano **pubblicate** e ora non lo
+sono. È il costo del criterio, non una rinomina cosmetica — chi le riceve le riceve già
+montate dentro card, hero e footer, e il censimento dice che nessuno le inserisce a mano.
+
+> **Due delle tre cache dei nomi erano stale da PRIMA di questo giro**: due `desc` citavano
+> `button-group/chip`, lo schema con lo slash abolito il 03/09. *Un nome scritto a mano è la
+> data dell'ultima volta che qualcuno ha guardato quel nodo* — e una rinomina è l'occasione in
+> cui le si trova, non la causa.
+
+## Il componente «più fedele» introduceva il difetto (05/09, gli offcanvas)
+
+Seconda decisione dell'utente: i quattro `offcanvas-*-content` **istanziano `.offcanvas-item`**,
+così il ritmo del drawer ha un portatore solo. Eseguito — e la ri-misura ha ribaltato la
+premessa su cui la voce era scritta, in tre punti.
+
+- **I content sono quattro, non tre.** Il quarto si chiama `offcanvas-sites-panel-0`: il
+  predicato `^offcanvas-.*-content$` lo perdeva.
+- **Tutti e sei i componenti offcanvas hanno zero istanze in tutto il file**, e i drawer non
+  sono montati su nessuna pagina d'esempio. Quindi il «doppio portatore» **non era in
+  produzione**: erano due modelli, tutti e due campioni.
+- ⚠ **E il componente che la voce dava per più fedele era quello sbagliato.**
+  `.offcanvas-item` legava `paddingBottom` a **`spacing/4` = 32 costante** — un primitivo —
+  mentre i content portavano `component/offcanvas/obj-gap` = **24 a xs, 32 da sm**, cioè la
+  rampa del kit (`core.css:12050`, e **24** sotto 767px a `:12841`). Istanziarlo così com'era
+  avrebbe **introdotto** il difetto su quattro drawer.
+
+> **Una voce che dice «il valore è giusto ovunque, a essere doppio è il portatore» va
+> verificata sul VALORE prima che sul portatore** — è la frase che rende la voce eseguibile
+> senza misurare, ed è esattamente per questo che va misurata.
+
+**Fatti del kit da non ri-derivare.** `.side-offcanvas-content .side-offcanvas-obj` ha
+`margin-bottom: 32px` e **24px sotto 767px**. `.title-large` ha `margin-bottom: 8px` di base
+(`core.css:249-257`), costante. E il titolo del drawer ha **quattro valori diversi, uno per
+include**: assistenza e sites `«h2 class="title-large"»` nudo → **8**; profilo `mb-2 mb-sm-3`
+→ 8/16; bacheca `mb-2 mb-sm-4` → 8/24. ⚠ La nota del 04/09 che dava «`mb-2 mb-sm-3`» come *il*
+margine del titolo era quella del **profilo**, e non vale per gli altri tre.
+
+> **Il gap del contenitore cadeva anche fra il titolo e il primo obj**, quindi i titoli
+> rendevano 24/32 dove il kit dà 8. È il difetto che lo scorporo rende visibile: finché il
+> ritmo sta sul contenitore, ogni figlio riceve il ritmo degli obj, compresi quelli che obj
+> non sono.
+
+> ⚠ **Un TEXT non ha `paddingBottom`**: `setBoundVariable` su un TEXT solleva *«invalid field
+> for text node»* e la chiamata transazionale non applica niente. Il margine di un titolo lo
+> porta per forza un contenitore — ed è la ragione per cui i due `heading-wrap` esistono, con
+> la riga di CSS nel nome perché il prossimo censimento degli involucri monofiglio non li
+> sciolga.
+
+> **I tre portatori esistevano già tutti** (`component/main/heading/margin-bottom` = 8·8·8·8,
+> `utility/spacing/2-sm-4` = 8·24·24·24): **nessun token creato.** *Prima di modellare un
+> ruolo, chiedi chi lo porta già* — e qui la ricerca è costata una chiamata su tre nomi
+> plausibili.
+
+Esito: 10 obj avvolti, contenitori a `gap 0`/`padB 0`, `profilo` **541,2 → 541,2** (N padding
+= N−1 gap più uno), `assistenza` 1228 → **1212** e `sites` 298 → **282** (−16, titolo da 24 a
+8), `bacheca` 609 → **617** (+8, la riga non aveva margine). Cancello: quattro impronte
+identiche al baseline — previsto **prima** di misurare, perché zero istanze significa zero
+propagazione.
+
+E la vetrina, che la voce condizionava a un modello vivo, ora lo documenta: `block — EXAMPLE /
+DOC · .offcanvas-item in uso` (`19788:14389`), con la didascalia che nomina il meccanismo
+invece del numero — *un gap si applica fra i figli, non dopo l'ultimo*.
+
+> **Costruendola sono usciti i «tre nuovi» che il §3 aveva contato e non nominato**:
+> `.tab-content`, `.offcanvas-item` e `.offcanvas-panel` avevano pill **COMPONENT** e titolo
+> **senza il punto**, cioè un cartiglio incoerente col nome del proprio set. Gli altri sette
+> dei dieci stanno su Layout e **non si toccano**: lì la pill dice l'USO e il punto la
+> pubblicazione, ed è la decisione del 03/09. *Un censimento che conta dieci anomalie non ha
+> trovato dieci difetti finché non ha separato le deliberate.*
