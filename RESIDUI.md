@@ -35,7 +35,7 @@ cambia il numero di righe del cancello.
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§3, §4, §5 e §6 eseguite** (§3 dove i due criteri concordano — 4 famiglie, non 26); resta **§2**, che l'utente ha deciso: i quattro `offcanvas-*-content` istanziano `.offcanvas-item` |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Resta la sola **vetrina di `.offcanvas-item`** (§2-bis) |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: **kit e strumenti fatti** (taglio dichiarato, misura, `DA_COSTRUIRE`, tavola a 55 righe). Restano i **quattro frame**: 40521/28875/28092/27561, 13 pillole di vetrina |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
@@ -1005,38 +1005,73 @@ ripristino porta via insieme al danno.
    rappresentabile — `expanded=false` non contiene il nodo slot `Details`, e aggiungercelo chiede
    `createSlot()`, che genera un id di property NUOVO (il set si ritroverebbe due `Details`). Il
    kit ce l’ha (`.panel-collapse.collapse` senza `.in`); oggi non lo usa nessun consumatore.
-2. **Vetrina dei contenitori di famiglia** — ⚠ **RIFORMULATA il 05/09 dalla misura, non
-   eseguita.** L’ask era un blocco EXAMPLE / DOC accanto al campione per `.tab-content`,
-   `.offcanvas-item`, `.offcanvas-panel`, perché lo slot vuoto e i metadata spenti non si
-   mostrano nudi. Misurando prima di costruire, i tre hanno **zero istanze in tutto il file**
-   (censite su tutte le page, senza tetto di profondità), e il ruolo di due su tre è già
-   coperto da altre quattro famiglie:
+2. ✅ **I quattro `offcanvas-*-content` istanziano `.offcanvas-item` — ESEGUITO il 05/09** (scelta
+   dell’utente fra le tre poste). ⚠ **E la ri-misura ha ribaltato la premessa su cui la voce era
+   scritta: il valore NON era «giusto ovunque».**
 
-   | famiglia | istanze | chi fa il suo lavoro |
-   |---|---:|---|
-   | `.tab-content` | 0 | — (`tab-panel` esiste ed è il suo contenuto naturale) |
-   | `.offcanvas-item` | 0 | i quattro `offcanvas-*-content`, che riautorano `side-offcanvas-obj` |
-   | `.offcanvas-panel` | 0 | idem |
+   **Primo fatto**: i content sono **quattro**, non tre — il quarto si chiama
+   `offcanvas-sites-panel-0`, non `offcanvas-*-content`, quindi il predicato sul nome lo
+   perdeva.
 
-   **`.offcanvas-item` possiede il ritmo del kit e nessuno glielo chiede.** `.side-offcanvas-obj`
-   ha `margin-bottom` **32 da sm e 24 a xs** (`core.css:12050` e `:12840`, dentro
-   `@media (max-width: 767px)`), e in Figma sta come `paddingBottom` **legato** sul componente.
-   I quattro `offcanvas-*-content` lo portano invece come `itemSpacing` sul contenitore — legato
-   anche loro in tre casi su quattro, quindi **il valore è giusto ovunque**: a essere doppio è
-   il PORTATORE, non il numero. E i due non sono equivalenti: il gap non si applica dopo
-   l’ultimo figlio, il `margin-bottom` del kit sì — i quattro compensano con `paddingBottom: 24`
-   sul contenitore.
+   **Secondo fatto, quello che conta**: `.offcanvas-item`, `.offcanvas-panel`, i tre `content`,
+   `offcanvas-sites-panel-0` e `offcanvas` hanno **tutti zero istanze in tutto il file** — e i
+   drawer **non sono montati su nessuna pagina d’esempio** (cercati per nome sui frame: zero
+   nodi `offcanvas` o `drilldown`). Quindi il «doppio portatore» non era in produzione: erano
+   due modelli, tutti e due solo campioni sulla page Navigation. Il lavoro è puro modello, a
+   costo zero di resa.
 
-   Dentro `offcanvas-assistenza-content` cinque figli si chiamano `side-offcanvas-obj` e sono
-   istanze di `main-pills` e `card-wizard`: il nome dichiara una classe del kit e il main ne
-   modella un’altra. È la classe «il nome del nodo dichiara l’ancora e il nodo non la segue».
+   > **Terzo fatto, e la voce diceva il contrario.** `.offcanvas-item` legava `paddingBottom` a
+   > **`spacing/4` = 32 costante** — un primitivo — mentre i quattro content portavano
+   > `component/offcanvas/obj-gap`, che è **24 a xs e 32 da sm**, cioè la rampa del kit
+   > (`.side-offcanvas-content .side-offcanvas-obj { margin-bottom: 32 }`, `core.css:12050`, e
+   > **24 sotto 767px**, `:12841` dentro `@media (max-width: 767px)`). Il componente che la voce
+   > dava per «più fedele» sbagliava a xs di 8px **ed** era l’errore di tier già censito tre
+   > volte in questo file. Istanziarlo così com’era avrebbe **introdotto** il difetto su quattro
+   > drawer.
 
-   **La domanda da porre prima di costruire la vetrina**: i quattro `offcanvas-*-content` devono
-   istanziare `.offcanvas-item` (e allora la vetrina documenta un modello vivo), oppure
-   `.offcanvas-item` e `.offcanvas-panel` si ritirano (e allora la vetrina non va costruita)?
-   Costruire tre blocchi EXAMPLE / DOC per contenitori che il file scavalca documenterebbe un
-   modello che nessuno usa. `.tab-content` è l’unico dei tre senza ambiguità: ospita
-   `tab-panel`, che esiste.
+   **Quarto fatto: i titoli.** Il gap del contenitore cadeva anche fra il titolo e il primo obj,
+   quindi i titoli rendevano **24 a xs e 32 da sm**. Il kit dà quattro valori diversi, uno per
+   include, e nessuno è quello:
+
+   | drawer | markup | margine del kit |
+   |---|---|---|
+   | assistenza | `«h2 class="title-large"»` (`right-side-offcanvas.html:19`) | **8** costante |
+   | sites | `«h2 class="title-large"»` (`left-side-offcanvas-sites.html:28`) | **8** costante |
+   | profilo | `mb-2 mb-sm-3` (`…-profilo.html:17`) | 8 / 16 |
+   | bacheca | `mb-2 mb-sm-4` (`…-bacheca.html:22`) | 8 / 24 |
+
+   `.title-large` ha `margin-bottom: 8px` di base (`core.css:249-257`), costante alle quattro
+   bande. ⚠ La nota del 04/09 che dava «`mb-2 mb-sm-3`» come *il* margine del titolo era quella
+   del **profilo**, e non vale per gli altri tre.
+
+   **Fatto**: 10 `side-offcanvas-obj` avvolti in istanze di `.offcanvas-item`, contenitori a
+   `gap 0` e `paddingBottom 0` (legami tolti), `.offcanvas-item` ri-legato alla rampa. I capi
+   portano ora il margine del **kit**, non il gap ereditato — col portatore che esisteva già in
+   tutti e tre i casi (`component/main/heading/margin-bottom` per l’8 costante,
+   `utility/spacing/2-sm-4` per bacheca): **nessun token creato**.
+
+   | content | prima | dopo | perché |
+   |---|---:|---:|---|
+   | `offcanvas-profilo-content` | 541,2 | **541,2** | nessun titolo: N gap + 1 padding = N padding |
+   | `offcanvas-assistenza-content` | 1228 | **1212** | −16: titolo da 24 a 8 |
+   | `offcanvas-sites-panel-0` | 298 | **282** | −16: idem |
+   | `offcanvas-bacheca-content` | 609 | **617** | +8: la riga non aveva margine, il kit dà `mb-2` |
+
+   **Cancello**: quattro impronte identiche al baseline (3722701944 · 3799039282 · 3548158092 ·
+   3036692565), zero stantie, zero sbordi — e non è una fortuna: zero istanze significa zero
+   propagazione, e la previsione era scritta prima di misurare.
+
+   > ⚠ **Un TEXT non ha `paddingBottom`**, quindi il margine di un titolo lo porta per forza un
+   > contenitore: `setBoundVariable('paddingBottom', …)` su un TEXT solleva *«invalid field for
+   > text node»* e la chiamata transazionale non applica niente. I due titoli TEXT sono ora
+   > dentro un `heading-wrap` con la ragione e la riga di CSS nel nome; dove il capo era già un
+   > FRAME (bacheca) il legame ci va sopra direttamente.
+
+   ⚠ **Restano fuori, e sono dichiarati**: `.tab-content` e `.offcanvas-panel` continuano ad
+   avere **zero istanze** — il file li scavalca, e per loro vale ancora l’argomento originale
+   della voce (una vetrina documenterebbe un modello che nessuno usa). `.tab-content` è
+   comunque il caso senza ambiguità: ospita `tab-panel`, che esiste. Resta da costruire la
+   **vetrina EXAMPLE / DOC di `.offcanvas-item`**, che ora documenta un modello vivo (§2-bis).
 
 3. ✅ **Il secondo criterio del tier — ESEGUITO il 05/09 dove i due criteri CONCORDANO** (scelta
    dell’utente fra le tre poste). L’ask era: «lo usa l’utente?» **E** «ha una resa propria?» — un
