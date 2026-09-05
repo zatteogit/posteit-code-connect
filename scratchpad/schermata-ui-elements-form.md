@@ -789,6 +789,95 @@ col-md-3`. Misurate:
 > *La regola «una verifica letta subito dopo una scrittura è stantia» vale anche quando la
 > lettura ACCUSA invece di assolvere — e il numero che non torna è il solo modo di accorgersene.*
 
+## Le due pillole Buttons: il kit misurato (05/09) — `scratchpad/uiform-btn.json`
+
+Base per i giri [10] e [11]. Sonda `scratchpad/sonda-uiform-btn.mjs`, quattro larghezze; **non
+ri-derivare**. ⚠ Non usa `scatta_pagine.mjs`, che riscriverebbe `kit-altezze.tsv`.
+
+Altezze: **Light 4476 · 2484 · 2612 · 2612**, **Dark 4756 · 2668 · 2724 · 2724**. Le due pillole
+sono lo **stesso file** a meno di tre righe — il titolo, due `«p»` di prosa che il dark aggiunge
+dopo l'h3, e un h4 rinominato («Buttons Href responsive **globali**»). 52 figli il light, 54 il
+dark; **17 sezioni, 34 righe, 102 bottoni** ciascuna.
+
+### La forma: CINQUE colonne, e due sono `col-sm-6`
+
+È questo a spiegare le altezze non monotone (4476 a xs → **2484** a sm → 2612 da md): le ultime
+due colonne si **affiancano da sm**.
+
+| col | classe | contenuto | h xs · sm · md · lg |
+|---:|---|---|---|
+| 0 | `col-sm-12` | l'`h3` del titolo | 30 · 38 · 38 · 38 |
+| 1 | `col-sm-12` | sezioni 1-4 (Buttons, responsive, Href, Href responsive) | 1208 · 760 · 824 · 824 |
+| 2 | `col-sm-12` | sezioni 5-9 (icon, icon Href, icon Href resp., xs, xs href) | 1756 · 932 · 964 · 964 |
+| 3 | `col-sm-6` | sezioni 10-13 (cta Href · resp. · xs · xxs) | 672 · 704 · 736 · 736 |
+| 4 | `col-sm-6` | sezioni 14-17 (cta · resp. · xs · xxs) | 672 · 704 · 736 · 736 |
+
+### `col-sm-*` galleggia solo da 768, e la stessa colonna ha DUE comportamenti
+
+Misurato sul reso, per ogni colonna, quanto spazio c'è fra il suo bordo e il primo/ultimo figlio:
+
+| | sopra | sotto | gap fra due colonne |
+|---|---:|---:|---:|
+| **xs** | **0** | **0** | **24** |
+| **sm · md · lg** | **24** (0 su col0) | **8** | **0** |
+
+A xs le colonne **non galleggiano**, quindi il `margin-top: 24` del primo `h4` e il
+`margin-bottom: 8` dell'ultimo `.btn-container` **escono** e collassano fra una colonna e
+l'altra a `max(8, 24) = 24`; da sm le colonne sono BFC e se li tengono dentro. È la stessa regola
+già scritta per l'hero e per `.col-sm-12` in generale, qui con **entrambi** i regimi visibili
+nella stessa pillola.
+
+**Il modello Figma che chiude a tutte e quattro le bande**, e non chiede nessun numero nuovo:
+
+```
+wrap        padding  16/24 sopra (component/card/default/panel-padding)  ·  24 sotto COSTANTE
+colonne     paddingTop 0 a xs / 24 da sm   (0 sempre su col0: l'h3 ha mt-0)
+            paddingBottom 0 a xs / 8 da sm
+row         counterAxisSpacing 24 a xs / 0 da sm      itemSpacing 0, gutter nel padding 12/12
+```
+
+Verifica: xs `16 + 4338 + 4×24 + 24 = 4474`; sm `24 + 2434 + 24 = 2482`; md e lg
+`24 + 2562 + 24 = 2610` — il wrap alla cifra, e la pillola è wrap + 2 di bordo.
+
+⚠ **Il 24 di `paddingBottom` del wrap è lo stesso numero per due ragioni diverse**: a xs è
+`16 di padding + 8 di margine che esce`, da sm è il padding e basta. Coincidono, e vanno
+dichiarati, altrimenti il primo che lo lega a `panel-padding` (16/24) rompe xs di 8.
+
+### Le 17 sezioni, e i tre assi che il kit esercita
+
+Ogni sezione è `h4.area-heading` (28 alto, `margin: 24 0 8`) più **due** `.btn-container
+btn-container-left my-2 clearfix`, che differiscono per il solo stato **disabilitato** — e ⚠ il
+kit lo scrive in due modi: attributo `disabled` sui `«button»`, **classe** `.disabled` sugli
+`«a»`. Sulla riga dei `«button»` le classi delle due righe sono quindi **identiche**, e la
+seconda è comunque quella disabilitata.
+
+| sezione | 414 | 768 | 1024 | 1334 |
+|---|---|---|---|---|
+| Buttons · Href | 52 | 52 | 52 | 52 |
+| **responsive** (4 sezioni) | **36** | **36** | **52** | **52** |
+| xs · xs href | 36 | 36 | 36 | 36 |
+| cta · cta Href | 52 | 52 | 52 | 52 |
+| **cta responsive** | **36** | **36** | **52** | **52** |
+| cta xs · **cta xxs** | 30 | 30 | 30 | 30 |
+
+`btn-responsive` è esattamente `component/button/group/responsive-size` (36 a xs·sm, 52 da md),
+che il file ha già: **una istanza sola serve tutte e quattro le bande.**
+
+⚠ **`btn-xs` e `btn-xxs` su un cta rendono IDENTICI** — 30×30 alle quattro bande — perché
+`core.css:10019-10021` li dichiara **nello stesso blocco** (`padding: 0.125rem`). Fuori dal cta
+sarebbero diversi (`btn-xs` è `2px 20px` / interlinea 30, `btn-xxs` `2px` / 20), ma nel kit
+`btn-xxs` **compare solo su un cta** e solo in queste due vetrine: la sua regola base non rende
+mai. In Figma **non chiedono due varianti**.
+
+Altre misure: l'icona aggiunge **28** alla larghezza (24 di glifo + 4 di gap); l'altezza della
+riga è la formula già misurata — `8 + btn + 8`, quindi **68 · 52 · 46** per bottoni da 52 · 36 ·
+30 — e a xs, dove tre bottoni non stanno in 356, la riga va a capo e diventa `8 + 52 + 16 + 52 +
+8 = 136` a due linee e **204** a tre, col 16 fra le linee che è la stessa coppia di margini.
+
+⚠ La pillola dark porta il fondo blu come **stile inline** (`style="background-color:#0047bb"`
+su `.main-pills.mode-dark`, `ui-elements-form.shtml:168`): è editoriale per istanza, non un
+token del componente.
+
 ## Che cosa resta
 
 **Cinque pillole su dieci — la meta'.** Σ **88447,74** contro il kit — `classifica.py --form`, cioè la
