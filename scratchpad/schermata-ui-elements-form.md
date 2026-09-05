@@ -405,11 +405,86 @@ di `radius/3`); i quattro `kind=extra` portati a 4/0/0/4 con gli stop del gradie
 > entrambe le direzioni — incrociato col fatto kit-side che `.progress` sta su quattro slug
 > soli.
 
+## Giro 5 (05/09) — la pillola [3] «Modals»
+
+Quarta delle dodici, e la più piccola: **308 · 256 · 256 · 256**, il kit alla cifra, con
+Σ **116652,06 → 115472,06**. Le altre 50 schermate ferme **riga per riga** (impronte
+`3423526916 · 3703643079 · 2425359428 · 954242199`).
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-modal.html`, DOM a
+414·768·1024·1334, `scratchpad/uiform-p3.json`):
+
+- riga 0 = **44** = `h2.area-heading.mt-0` (24/36 peso 700) + il suo `margin-bottom: 8`.
+  ⚠ A xs la cella misura **36** e la riga 44 — il margine **esce**, perché sotto 768 la
+  `col-sm-12` non galleggia; da sm la cella è 44 perché galleggia ed è un BFC.
+- riga 1 = **78** = 24 (il `margin-top` dell'`h3`, che esce dalla `.box-editable-area`:
+  nessun padding, nessun bordo) + 30 + 24 (il `mb-4` del box, che **collassa** col
+  `margin-bottom: 8` dell'`h3`).
+- riga 2 = **84 da sm** e **152 a xs**. Il `.btn-container.my-2.clearfix` è 68 = 8 (il
+  `margin-top` del `.btn`) + 52 + 8 (il suo `margin-bottom`); il `my-2` sta fuori e porta
+  la cella a 84. A xs i due bottoni non entrano in 356 e vanno a capo: due line box da 68,
+  perché **i margini verticali di due inline-block non collassano**.
+- bottoni: `.btn-primary` **176,69×52** (fondo `#0047bb`, testo e svg bianchi) e
+  `.btn-secondary` **182,86×52** (fondo bianco, testo e svg `#0047bb`); padding 2/24,
+  raggio 30, 16/46 peso 600, icona `052a-chat-m` 24×24 con `margin-right: 4`.
+
+> **I due `.modal` non vanno in Figma, ed è una MISURA e non un'assunzione.** Sono
+> **fratelli** del `.main-pills-wrap`, non figli, e al primo paint rendono `display: none`
+> con altezza **0 su tutte e quattro le bande** — la sonda li interroga apposta. È la regola
+> degli stati nascosti (28/08): la pagina d'esempio rende ciò che il kit rende al primo
+> paint, e il modale la sua famiglia ce l'ha già su Overlay.
+
+> **La ricetta del `.btn-container` non si è progettata: si è LETTA dai consumatori
+> chiusi.** `a01 lg` porta `pad 24/8`, `gamma lg` `32/8`, `a01 xs` `8/16` — cioè
+> `paddingTop = utility + 8 (il margin-top del .btn)` e
+> `paddingBottom = 8 (il suo margin-bottom) + l'utility`, scritti **come override
+> d'istanza**. Qui `my-2` dà 16/16 a ogni banda, e la cella resta nuda. *Prima di
+> decidere dove mettere un margine, guarda dove lo mettono le schermate che sono già a
+> Σ 0.*
+
+> **Il 152 di xs è uscito da sé, e per questo vale più del 256.** Non è stato scritto
+> nessun numero per quella banda: con `pad 16/16`, `WRAP` e `counterAxisSpacing 16` i due
+> bottoni vanno a capo perché non entrano — `16 + 52 + 16 + 52 + 16`. *Un totale si
+> azzecca col valore sbagliato; un punto di andata a capo no.*
+
+> ⚠ **Il `paddingBottom` del `.button-group` porta `component/button/group/margin`, che è
+> il margine del CONTAINER (8 a xs, 0 da sm) e non quello del `.btn`.** Sotto un frame
+> pinnato `lg` il gruppo esce quindi **60** dove il kit dà 68, e sono gli otto pixel che
+> ogni consumatore riscrive a mano. Non è stato corretto qui: è un giro di famiglia con
+> 685 istanze — `RESIDUI.md` §35.
+
+> ⚠ **Il `counterAxisSpacing` dello slot è 8 e il kit ne dà 16.** Censito sul kit (50
+> pagine × 4 larghezze, `scratchpad/sonda-btn-container-linee.mjs`): **67 `.btn-container`
+> con ≥2 bottoni su ≥2 linee**, ~16 nel **70 %** dei casi e ~8 nel **27 %**. Due
+> popolazioni, quindi il discriminante va isolato prima di toccare la main: correggerla
+> sistemerebbe il 70 % e romperebbe il 27 %. Override sull'istanza, con la ragione nel
+> nome del nodo.
+
+> ⚠ **Gli id delle celle si invalidano dopo una scrittura dentro lo slot — di nuovo, e
+> l'errore è arrivato due chiamate dopo** (`cannot read property 'appendChild' of null`).
+> La forma che regge è ri-camminare dalla pillola (`slot.children[2].children[0]`) invece
+> di riusare l'id raccolto prima.
+
+> **Un `createInstance()` seguito da `layoutSizingHorizontal = 'FILL'` lascia l'altezza
+> CONGELATA**, e `overrides` lo dice (`height,name,width` sulla radice). Si sblocca con
+> `layoutSizingVertical = 'HUG'` — e il gruppo è comunque uscito 60, che è la prova che
+> quel 60 non era geometria stantia ma il modello.
+
+> ⚠ **79 artefatti `__*.html` erano rimasti nel kit da sonde di GIRI PRECEDENTI**
+> (`__bol`, `__col`, `__tile`, `__mot`, `__crd`), nessuno tracciato. Non erano della sonda
+> di questo giro, che il `finally` l'ha ripulita: si accumulano da sessioni diverse e
+> nessuno se ne accorge finché un censimento sul markup non li conta — e allora **ogni
+> conteggio sul kit risulta gonfiato**, che è la trappola già pagata il 04/09 sulle
+> etichette nascoste (132 contro 31).
+
 ## Che cosa resta
 
-**Nove pillole su dodici.** Σ **116652,06** (era 118052,06; −1400, che e' la somma dei quattro
-contributi). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[3] Modals**
-(256, 5 istanze, 13 famiglie), poi le medie, e infine `GenericForm` (6668, 342, 38).
+**Otto pillole su dodici.** Σ **115472,06** (era 116652,06; −1180, la somma dei quattro
+contributi). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[4] Popover**
+è già fatta, quindi tocca alle medie — **[7] Liste** (1192, 50 istanze, 24 famiglie), **[6]
+Summary** (1403, 66, 19), **[8] Message** (2998, 70, 18) — e infine le tre grandi:
+**[10] Buttons - Light** (2612, 214, 13), **[9] OtherElements** (2932, 175, 40),
+**[2] GenericForm - Table** (4541, 62, 16) e **[0] GenericForm** (6668, 342, 38).
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il

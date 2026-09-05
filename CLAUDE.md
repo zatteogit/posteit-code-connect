@@ -16914,3 +16914,60 @@ form-privacy, vol-01), `pills-light-genericform-bar.html`, `cerca-spedizioni.sht
 > STATO **prima** che una sola colonna fosse toccata — `use_figma` è transazionale. La verifica
 > che la tavola non è andata a capo resta quella prescritta: **le quattro colonne alte uguale**
 > (1512 = 54 × 28), non il conteggio dei `\n`.
+
+## Il margine giusto sul nodo sbagliato, e la ricetta letta dai consumatori chiusi (05/09)
+
+Quarta pillola di `ui-elements-form` — **[3] Modals**, 308 · 256 · 256 · 256, il kit alla cifra —
+con Σ **116652,06 → 115472,06** e le altre 50 schermate ferme riga per riga (impronte
+`3423526916 · 3703643079 · 2425359428 · 954242199`).
+
+> **Prima di progettare dove mettere un margine, guarda dove lo mettono le schermate già a
+> Σ 0.** Il `.btn-container` di questa pillola l'ho modellato leggendo `a01` (`pad 24/8`),
+> `gamma` (`32/8`), `serv-online-pagamenti` (`32/8`) e `a01 xs` (`8/16`): la convenzione viva
+> del file è `paddingTop = utility + 8 (il margin-top del .btn)` e
+> `paddingBottom = 8 (il suo margin-bottom) + l'utility`, scritti **come override d'istanza**.
+> Non c'era niente da decidere: c'era da censire.
+
+> ⚠ **E quella convenzione esiste perché la main porta il margine SBAGLIATO.** Il
+> `paddingBottom` di `.button-group` è legato a `component/button/group/margin` (8 a xs, **0 da
+> sm**), che è il `margin-bottom` del **container**; il `.btn` ha il suo, **8 costante**, e sta
+> dentro. Sotto un frame `lg` il gruppo esce 60 dove il kit dà 68 — e i 685 consumatori
+> riscrivono quegli otto pixel a mano. *Quando ogni consumatore corretto sovrascrive la stessa
+> cosa, il difetto è della main* — `RESIDUI.md` §35.
+
+> **Due popolazioni nel kit si censiscono prima di correggere la main, perché una correzione
+> «giusta» ne romperebbe una.** Il `counterAxisSpacing` dello slot è 8; misurati i 67
+> `.btn-container` del kit con ≥2 bottoni su ≥2 linee, **il 70 % dà ~16 e il 27 % dà ~8**.
+> Portare la main a 16 sistemerebbe i primi e romperebbe i secondi: il discriminante — che non
+> è la classe del container, perché `mt-2 clearfix` compare in tutti e due i gruppi — va isolato
+> prima. Nel frattempo il valore giusto sta come override, con la ragione nel nome del nodo.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-modal.html`): l'`h2.area-heading`
+è 24/36 peso 700 e il suo `margin-bottom: 8` **esce dalla cella a xs e resta dentro da sm**,
+perché sotto 768 la `col-sm-12` non galleggia; il `margin-top: 24` dell'`h3` **esce** dalla
+`.box-editable-area` (nessun padding, nessun bordo) e il `mb-4` del box **collassa** col
+`margin-bottom: 8` dell'`h3` → riga 78; `.btn-primary` è 176,69×52 e `.btn-secondary` 182,86×52,
+padding 2/24, raggio 30, 16/46 peso 600, icona `052a-chat-m` con `margin-right: 4`.
+
+> **Il numero che vale non è il totale della banda su cui hai lavorato: è quello uscito da
+> solo.** A xs la riga dei bottoni è **152** senza che nessun valore per quella banda sia stato
+> scritto — i due bottoni non entrano in 356, vanno a capo, e `16 + 52 + 16 + 52 + 16` torna
+> perché *i margini verticali di due inline-block non collassano*. Un totale si azzecca col
+> valore sbagliato; un punto di andata a capo no.
+
+> **Uno stato che il kit non rende al primo paint non va in Figma, e va MISURATO.** I due
+> `.modal` dell'include sono **fratelli** del wrap, non figli, e rendono `display: none` con
+> altezza 0 alle quattro bande: la sonda li interroga apposta, così l'assenza è un dato e non
+> un'assunzione.
+
+> ⚠ **`createInstance()` + `layoutSizingHorizontal = 'FILL'` lascia l'altezza congelata** —
+> `overrides` lo dice (`height,name,width` sulla radice) e si scioglie con
+> `layoutSizingVertical = 'HUG'`. Qui il gruppo è comunque uscito 60: **è la prova che quel 60
+> non era geometria stantia ma il modello**, ed è il controllo che separa le due diagnosi.
+
+> ⚠ **79 artefatti `__*.html` erano rimasti nel kit da sonde di GIRI PRECEDENTI** — `__bol`,
+> `__col`, `__tile`, `__mot`, `__crd` — nessuno tracciato, e nessuno della sonda di questo giro,
+> che il `finally` l'ha ripulita. Si accumulano da sessioni diverse e **gonfiano ogni conteggio
+> sul markup** finché qualcuno non li conta: è la trappola già pagata il 04/09 sulle etichette
+> nascoste (132 contro 31). Un censimento sul kit esclude `__*`; e ogni tanto la cartella va
+> guardata.

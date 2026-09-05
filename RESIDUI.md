@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **3 pillole su 12** composte (Popover, Square controls, Progress Bar), Σ 116652,06. Restano le **nove** rimanenti |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **4 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals), Σ 115472,06. Restano le **otto** rimanenti |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -663,9 +663,17 @@ gradiente `transparent 50% → #fff`, il divisore a 1×16 legato a
 `component/progress/divider-color`. Colori delle barre come **override d'istanza**: nel kit
 `#eedc00` viene dal CSS e gli altri quattro da un attributo `style=`.
 
-**Che cosa resta**: comporre le altre **nove**, una per volta, dalle piccole alle grandi per
-costo di composizione — **[3] Modals** (256, 5 istanze, 13 famiglie), poi le medie, e infine
-`GenericForm` (6668, 342, 38). Il blocco che le ospita è
+**Composta il 05/09 anche la [3] Modals** — 308 · 256 · 256 · 256, il kit alla cifra, tre
+righe e nessun numero di altezza scritto a mano: la riga 2 a xs è uscita **152** da sé, perché
+i due bottoni non entrano in 356 e vanno a capo. I due `.modal` dell'include sono **fratelli**
+del wrap e al primo paint non rendono (`display: none`, h=0 alle quattro bande): misurato, non
+assunto, quindi non vanno in Figma.
+
+**Che cosa resta**: comporre le altre **otto**, una per volta, dalle piccole alle grandi per
+costo di composizione — le medie (**[7] Liste** 1192, **[6] Summary** 1403, **[8] Message**
+2998), poi **[10] Buttons - Light** (2612), **[9] OtherElements** (2932),
+**[2] GenericForm - Table** (4541) e infine **[0] GenericForm** (6668, 342 istanze, 38
+famiglie). Il blocco che le ospita è
 già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
 `padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
 
@@ -1399,18 +1407,59 @@ li porta con nomi che dicono il **ruolo** e non la tinta. `blue-light === blue-d
 un difetto in entrambi gli scenari: due valori d'asse che rendono identici non discriminano
 niente.
 
+### 35 · `.button-group`: il `paddingBottom` porta il margine sbagliato, e il gap fra due linee è metà — ⚪ aperta il 05/09
+
+Trovata componendo la pillola [3] Modals, e sono **due difetti nello stesso componente**
+(`.button-group`, `9187:14807`, ~685 istanze).
+
+**(a) Il `paddingBottom` porta il margine del CONTAINER invece di quello del `.btn`.** È legato
+a `component/button/group/margin` = **8 a xs, 0 da sm**, cioè il `margin-bottom: 8` che
+`core.css:12744` dà al `.btn-container` a xs. Ma dentro il container il kit ha anche il
+`margin-bottom: 8` del **`.btn`**, costante: `.btn-container` = `8 + 52 + 8` = **68** a ogni
+banda. Sotto un frame pinnato `lg` il gruppo esce **60**.
+
+La conferma che è un difetto di famiglia e non un caso: **ogni consumatore chiuso lo riscrive a
+mano** — `a01 lg` `pad 24/8`, `gamma lg` `32/8`, `serv-online-pagamenti lg` `32/8`, `a01 xs`
+`8/16`. È la firma già nominata più volte in questo file: *quando ogni consumatore corretto
+sovrascrive la stessa cosa, il difetto è della main.*
+
+**(b) Il `counterAxisSpacing` dello slot è 8, e il kit ne dà 16 fra due linee.** In CSS i
+margini verticali di due inline-block su due line box **non collassano**: `8 + 8`. Censito sul
+kit (`scratchpad/sonda-btn-container-linee.mjs`, 50 pagine × 4 larghezze): **67 `.btn-container`
+con ≥2 bottoni su ≥2 linee**, di cui
+
+| distanza | casi | % |
+|---:|---:|---:|
+| ~16 | 54 | **70 %** |
+| ~8 | 20 | 27 % |
+| negativa (bottoni sovrapposti) | 3 | 4 % |
+
+⚠ **Sono due popolazioni, quindi il discriminante va isolato PRIMA di toccare la main**:
+correggerla a 16 sistemerebbe il 70 % e romperebbe il 27 %. Gli 8 stanno su
+`.btn-container.mt-2.clearfix` di `gamma` e `brand`, i 16 su `text-xs-center`/`flex flex-wrap`
+e sulla nostra `my-2 clearfix` — quindi **il discriminante non è la classe del container**, ed è
+probabilmente nei bottoni (float contro inline-block). Da misurare.
+
+**Che cosa serve per chiuderla**: la sonda sopra, ristretta ai due gruppi, che legga `float`,
+`display` e i margini dei `.btn` nei casi a 8 e in quelli a 16. Poi (a) e (b) si correggono
+insieme sulla main, e i padding scritti a mano sui consumatori si tolgono — il che è anche la
+verifica, perché le loro altezze non devono muoversi.
+
+**Nel frattempo** la pillola Modals porta i due valori come override d'istanza, con la ragione
+nel nome del nodo.
+
 ---
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `564 741,7402`** — 170 520,1424 · 132 245,6346 · 131 033,6885 · 130 942,2747,
-impronte `4259267445 · 2838268455 · 4247149275 · 3516959112`, verificate **riga per riga**
+**204 altezze, `565 921,7402`** — 170 844,1424 · 132 525,6346 · 131 321,6885 · 131 230,2747,
+impronte `3423526916 · 3703643079 · 2425359428 · 954242199`, verificate **riga per riga**
 contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt` e ricalcolate in Python con
 `tools/gate/impronta_altezze.py`. Zero stantie, zero sbordi.
 
-⚠ Il totale è salito da 556 345,4052 a 564 741,7402 perché `ui-elements-form` è entrata nel
-ciclo (204 righe invece di 200) e le sue tre pillole composte pesano 8396,335: **le 200 righe
-preesistenti non si sono mai mosse**, ed è quello il cancello.
+⚠ Il totale è salito da 556 345,4052 a 565 921,7402 perché `ui-elements-form` è entrata nel
+ciclo (204 righe invece di 200) e le sue quattro pillole composte pesano 9576,335: **le 200
+righe preesistenti non si sono mai mosse**, ed è quello il cancello.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte. Il confronto
