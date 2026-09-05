@@ -17,47 +17,62 @@ differenza si attribuisce a Figma.
 
 ## Altezze del kit (`tools/gate/scatta_pagine.mjs`, quattro larghezze)
 
+⚠ **Rimisurate il 05/09 dopo i tagli kit-side** (`scratchpad/sonda-uiform-forma.mjs`, che a
+differenza di `scatta_pagine.mjs` **non riscrive `kit-altezze.tsv`**). I numeri di prima —
+40521,03 · 28874,72 · 28091,58 · 27561,06 — erano **precedenti al taglio di Modals e Popover** e
+sono rimasti in questa tabella per un giro: la base in repo era gia' quella giusta, la tabella
+del diario no. *Una tabella di fatti del kit e' una cache della misura, e diverge appena il kit
+cambia sotto.*
+
 | | xs 414 | sm 768 | md 1024 | lg 1334 |
 |---|---:|---:|---:|---:|
-| **documento** | **40521,03** | **28874,72** | **28091,58** | **27561,06** |
+| **documento** | **39821,03** | **28298,72** | **27499,58** | **26969,06** |
 | header | 52 | 64 | 64 | 64 |
-| main | 40204,03 | 28633,72 | 27850,58 | 27320,06 |
+| main | 39504,03 | 28057,72 | 27258,58 | 26728,06 |
 | footer | 265 | 177 | 177 | 177 |
 
-E' **2,5 volte `scheda-default`** (16254 a xs), che era la piu' grande fino al 04/09.
+E' **2,4 volte `scheda-default`** (16254 a xs), che era la piu' grande fino al 04/09.
 
 ## La forma: DUE blocchi `main > .content`, non tredici
 
 Il `main` ha **due** figli a tutte e quattro le bande — l'hero (`#content-abstract`) e **un solo**
-`.content` che contiene tutte e dodici le pillole. La guardia di forma (a) del cancello visivo
+`.content` che contiene tutte e dieci le pillole. La guardia di forma (a) del cancello visivo
 («stesso numero di blocchi alle quattro bande») vale quindi con **2**, non con 13.
 
 L'aritmetica del blocco chiude alla cifra alle quattro bande:
 
 ```
-.content = Σ pillole + 12 × margin-bottom(.main-pills) + 40
+.content = Σ pillole + 10 × margin-bottom(.main-pills) + 40
                                     16 · 24 · 32 · 32     └ padding-bottom del .content
 ```
 
 | | xs | sm | md | lg |
 |---|---:|---:|---:|---:|
-| Σ pillole | 39538,03 | 28065,72 | 27116,59 | 26586,07 |
-| 12 × mb | 192 | 288 | 384 | 384 |
+| hero (`#content-abstract`) | 434 | 240 | 310 | 310 |
+| Σ pillole (10) | 38870,03 | 27537,72 | 26588,58 | 26058,06 |
+| 10 × mb | 160 | 240 | 320 | 320 |
 | padding-bottom | 40 | 40 | 40 | 40 |
-| **`.content`** | **39770,03** | **28393,72** | **27540,58** | **27010,06** |
+| **`.content`** | **39070,03** | **27817,72** | **26948,58** | **26418,06** |
 
 Il margine e' il gia' noto `component/main-pills/margin-bottom`; il `padding-bottom: 40` e' del
 blocco. Il guscio da comporre e' quindi la ricetta gia' in uso sull'hero:
 `.content` (pb 40) → `container` (padding legato a `tech/grid/margin`, i due morsetti) → `row` →
-`col-sm-12` → `#main` → le dodici pillole.
+`col-sm-12` → `#main` → le dieci pillole.
 
-## Le dodici pillole
+## Le dieci pillole
 
-⚠ **Sono DODICI, non tredici.** L'include dell'autocomplete
+⚠ **Sono DIECI**, dopo il taglio di **Modals** e **Popover** (decisione dell'utente, 05/09:
+*«sono solo box per triggerarli»*) — eseguito su tutti e due i lati, in `tools/ssi_inline.py` e
+sulla page. Le due restano in tabella barrate, perche' i giri 2 e 5 le hanno composte e la loro
+misura resta valida: **cancellare le righe cancellerebbe la storia**, e il conto di 10 e' quello
+che l'aritmetica del blocco verifica.
+
+⚠ **Ed erano DODICI, non tredici.** L'include dell'autocomplete
 (`pills-light-autocomplete-example`) e' dentro un commento HTML **insieme al suo `.main-pills`**:
 `ui-elements-form.shtml:116-119` apre `<!-- div class="main-pills">` e chiude su `</div>  -->`,
 con l'include interno scritto `< !-- #include … -- >` apposta perche' non chiuda il commento
-esterno. Il DOM rende **12 figli di `#main`** (14 blocchi − 1 commentato − l'Iconset tagliato).
+esterno. Il DOM rendeva allora **12 figli di `#main`** (14 blocchi − 1 commentato − l'Iconset
+tagliato); dopo il taglio di Modals e Popover ne rende **10**.
 E' la **sesta volta** che *la regola dell'ancora vale sui commenti HTML*, e la prima in cui il
 numero sbagliato stava in una voce di backlog.
 
@@ -66,8 +81,8 @@ numero sbagliato stava in una voce di backlog.
 | 0 | GenericForm | 9912,03 | 6896,13 | 6776,13 | **6668,13** | 718 | 72 | 342 | 38 |
 | 1 | Square controls | 1358,50 | 527,63 | 572,36 | **659,86** | 100 | 19 | 14 | 1 |
 | 2 | GenericForm - Table | 4948,27 | 4976,92 | 4632,77 | **4540,77** | 412 | 27 | 62 | 16 |
-| 3 | GenericForm - Modals | 308 | 256 | 256 | **256** | 92 | 10 | 5 | 13 |
-| 4 | Popover | 360 | 272 | 272 | **272** | 16 | 7 | 6 | 8 |
+| ~~3~~ | ~~GenericForm - Modals~~ ✂ | ~~308~~ | ~~256~~ | ~~256~~ | ~~256~~ | 92 | 10 | 5 | 13 |
+| ~~4~~ | ~~Popover~~ ✂ | ~~360~~ | ~~272~~ | ~~272~~ | ~~272~~ | 16 | 7 | 6 | 8 |
 | 5 | Progress Bar | 312 | 328 | 328 | **328** | 37 | 10 | 27 | 4 |
 | 6 | GenericForm - Summary | 2221,28 | 1521,28 | 1421,28 | **1403,28** | 134 | 34 | 66 | 19 |
 | 7 | Liste | 1758,75 | 1335,56 | 1263,56 | **1191,56** | 89 | 30 | 50 | 24 |
@@ -682,13 +697,108 @@ distribuzione — e da sm coincidono con quelle del kit.
 > 137,64 a sm (due linee) e 61,64 da md (una linea) — i tre valori del kit, senza scriverne
 > nessuno.
 
+## Giro 8 (05/09) — la pillola [8] «Message», e il limite dell'auto-layout sulle proporzioni
+
+**Tre bande su quattro sono il kit alla cifra.** Resta **sm, a +48,02**, e la scomposizione lo
+mette in **un blocco solo** — il secondo, «Box messages - Medium» — e dentro quello in **due box
+su quattro**, gli unici che hanno una CTA accanto al testo. Il residuo ha una causa sola,
+misurata e dichiarata nella descrizione del set.
+
+| banda | kit | Figma | Δ | blocchi (kit ⇄ Figma) |
+|---|---:|---:|---:|---|
+| xs | 4904 | **4904** | **0** | 44 · 1766 · 1006 · 1042 · 506 · 506, tutti a delta 0 |
+| sm | 3436,78 | 3484,8 | **+48,02** | solo il blocco 2: 718 ⇄ **766** |
+| md | 3226,38 | **3226,4** | **+0,02** | tutti a delta 0 (il float del `fieldset`) |
+| lg | 2998,38 | **2998,4** | **+0,02** | tutti a delta 0 |
+
+I blocchi composti in questo giro sono il **3** («Small», tre box senza CTA) e i **4-5**, che
+sono la stessa `.box-messages-standing` due volte. I primi due — Large e Medium — venivano dal
+giro precedente.
+
+### Il box standing, costruito senza scrivere un'altezza
+
+Quattro e cinque sono nati da frame grezzi e sono usciti **498** con testa 30, corpo 460, `ul`
+320, voci `[80, 40, 60, 40, 40, 60]` e `p` 140: i numeri del kit voce per voce, **senza che ne
+sia stato scritto uno**. È la verifica più forte disponibile — un totale si azzecca col valore
+sbagliato, sei altezze di voce diverse no.
+
+**Fatti del kit da non ri-derivare.** `.box-messages-standing :is(h1,h2,h3,h4,h5,h6)` è
+`font-size: 0.875rem` (`core.css:11456`), quindi la testa del box standing è **14/24** e non la
+rampa `h3`; `.box-advice a` è `text-decoration: underline` (`core.css:160`), quindi i link
+inline del corpo sono sottolineati **per la classe del box**, non per una utility. E i bottoni
+di tutti e quattro i box medium sono `<button class="btn btn-xs btn-primary" type="button">`
+**senza icona**: 142,84×36.
+
+> ⚠ **`clone()` copia `explicitVariableModes`, e un clone verso un'altra banda si porta dietro
+> il modo della banda di partenza.** I tre cloni della pillola avevano il pin `Responsive=xs`:
+> il padding del wrap restava **16 invece di 24** e ogni larghezza di contenuto usciva 16 troppo
+> larga. Il difetto non è del clone in sé — è che il pin *sopravvive* a uno spostamento che
+> cambia il contesto. Tolti **tutti e 20** i pin ridondanti delle pillole della page: **solo i
+> tre cloni si sono mossi**, che è insieme la correzione e la prova che gli altri diciassette
+> ripetevano il modo che il frame di banda già dichiara (la classe già chiusa il 14/08, qui in
+> forma di *effetto collaterale del clone*).
+
+> **Il default di una property è indistinguibile da una scelta — ottava volta.** I bottoni dei
+> box medium portavano `Has Icon: true` (171 di larghezza) dove il kit non ha nessuna icona
+> (142,84). Corretto sulle 12 varianti CTA delle main, insieme a `Is Link=false`, perché il kit
+> scrive `<button type="button">`.
+
+> **Un `button-group` `FIXED` alla larghezza della variante va a capo dove il kit non lo fa.** Il
+> gruppo era 241 in una colonna più stretta: a sm+ i due bottoni si impilavano e il gruppo usciva
+> **84 invece di 52**. Portato a `FILL`, e il `paddingBottom` dello slot `Corpo` — che era un
+> letterale 8 — legato a `component/button/group/margin` (8 a xs, 0 da sm). Poi rimesso l'8 come
+> **override d'istanza sul gruppo**, perché lì il `.btn` porta comunque il proprio
+> `margin-bottom` costante: la ragione sta nel nome del nodo, altrimenti si legge come un
+> letterale di ritorno.
+
+### Il residuo: Figma divide lo spazio LIBERO, Bootstrap divide la RIGA
+
+Le due colonne del box medium sono `col-xs-12 col-sm-8 col-md-9` e `col-xs-12 col-sm-4
+col-md-3`. Misurate:
+
+| banda | riga | kit txt ⇄ col | Figma txt ⇄ col | Δ | costo in altezza |
+|---|---:|---|---|---:|---:|
+| sm | 580 | 386,67 ⇄ 193,33 | **378,67 ⇄ 201,33** | −8 / +8 | **+48** |
+| md | 800 | 600 ⇄ 200 | **588 ⇄ 212** | −12 / +12 | 0 |
+| lg | 1000 | 750 ⇄ 250 | **738 ⇄ 262** | −12 / +12 | 0 |
+
+> **`layoutGrow` non ripartisce la riga: ripartisce lo spazio LIBERO sopra la base huggata di
+> ogni figlio.** La base del testo è la sua larghezza minima, quella della colonna è il bottone
+> (143) più il gutter (24) = **167**. La ripartizione sarebbe esatta se e solo se le due basi
+> stessero già nel rapporto delle colonne (501:167 a md, 334:167 a sm): il termine costante che
+> ne resta non lo cancella nessuna scelta di pesi. `minWidth` **non sposta la base** — provato,
+> con la rilettura in **chiamata pulita**, perché nella stessa chiamata della scrittura la
+> risposta era un falso «nessun effetto»; `width` e `minWidth` non si scrivono dentro un'istanza;
+> e i sei consumatori hanno **quattro larghezze di riga diverse** (800, 850, 856, 1000), quindi
+> nemmeno una variabile per modo può portarlo. È lo stesso limite di sistema già documentato per
+> `.building-blocks/table/row`.
+
+> **A pagare non è l'ampiezza del difetto, è il punto di rottura — e le due cose vanno in
+> direzioni opposte.** Lo scarto è **più piccolo a sm** (−8) e **più grande a md e lg** (−12),
+> ma costa 48 pixel a sm e **zero** alle altre due: là il paragrafo, pur avendo 12px in meno,
+> va a capo esattamente dove va a capo nel kit. *Un difetto di larghezza produce un'altezza solo
+> quando attraversa un punto di rottura, e quale banda lo attraversi non si deduce dal numero.*
+
+> ⚠ **E la prima diagnosi accusava lg, perché era costruita su una lettura STANTIA.** Letti in
+> chiamata pulita ma **senza aver ricalcolato i discendenti**, il blocco 2 a lg dava 654 e i suoi
+> box 106/154/98/74 — cioè i numeri di prima che le larghezze fossero corrette. `absoluteBoundingBox`
+> forza il ricalcolo **del nodo che interroghi, non dei suoi figli**: ci avevo scritto sopra un
+> «+44,02 a lg» completo di causa, e la causa era plausibile. L'ha smentito il cancello, che
+> ricalcola fino alle foglie per costruzione: la riga di `ui-elements-form` è cresciuta di
+> **3030,4 e non di 3074,4**, cioè esattamente 44 in meno di quanto la mia misura prevedeva.
+> *La regola «una verifica letta subito dopo una scrittura è stantia» vale anche quando la
+> lettura ACCUSA invece di assolvere — e il numero che non torna è il solo modo di accorgersene.*
+
 ## Che cosa resta
 
-**Sei pillole su dodici.** Σ **103297,34** (era 109818,44; −6521,10, la somma dei quattro
-contributi della pillola Summary). L'ordine resta dalle piccole alle grandi, per costo di
-composizione: **[8] Message** (2998, 70 istanze, 18 famiglie), **[10] Buttons - Light** (2612,
-214, 13), **[11] Buttons - Dark** (2724, 214, 13), **[9] OtherElements** (2932, 175, 40),
-**[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668, 342, 38).
+**Cinque pillole su dieci — la meta'.** Σ **88447,74** contro il kit — `classifica.py --form`, cioè la
+**distanza** dal kit e non la somma delle pillole mancanti: comprende anche i loro
+`margin-bottom`, che oggi non ci sono. ⚠ È la quantità che lo strumento produce, ed è quella da
+citare: la somma delle altezze delle cinque pillole fa **87957,97**, e le due sono state
+scambiate più volte in questo diario. L'ordine resta dalle piccole alle grandi, per costo di
+composizione: **[10] Buttons - Light** (2612, 214 istanze, 13 famiglie), **[11] Buttons - Dark**
+(2724, 214, 13), **[9] OtherElements** (2932, 175, 40), **[2] GenericForm - Table** (4541, 62,
+16) e infine **[0] GenericForm** (6668, 342, 38).
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
@@ -709,3 +819,9 @@ sono il debito noto di `createSlot()`; e il segnaposto dell'icona di sfondo del 
 (`ico-pin@2x.png` 70x86, resa **52,09x64 a right 24 top 24** da sm e **56x68,8 a right 16
 bottom 16** a xs), il cui ANCORAGGIO cambia banda — quindi non e' un nodo assoluto con un
 vincolo solo.
+
+⚠ **Aperte dal giro 8**: la ripartizione delle due colonne del box medium (v. `RESIDUI.md` §43 — è
+un limite di sistema dell'auto-layout, non un valore da ritarare), e `.box-messages-standing` (§44),
+che **non ha una famiglia Figma** ed e' stata composta con frame grezzi: i due box sono l'unico
+consumatore in tutto il kit, quindi costruire una famiglia per uno solo e' la decisione che
+`cerca-risultati-luoghi` aveva gia' misurato — si fa se e solo se il guscio non esiste gia'.

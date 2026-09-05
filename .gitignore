@@ -121,3 +121,10 @@ kit_posteit_current/__extra/
 # ⚠ In piu' questo dump contiene i testi di TUTTI i commentatori del file: e' dato
 # di terzi, e non ha ragione di stare in un repo di codice.
 scratchpad/commenti-*.json
+
+# Gli scatti d'elemento delle sonde (`scratchpad/bullet-*.png`, 470 kB per due
+# ritagli a deviceScaleFactor 4): sono il materiale su cui si e' campionato la
+# posizione del `::marker`, non il verdetto. E' la SESTA volta che un artefatto di
+# misura entra nel repo, e vale la regola gia' scritta qui sopra: restano i
+# RAPPORTI .md. Le misure che ne escono stanno nel diario della schermata.
+scratchpad/bullet-*.png

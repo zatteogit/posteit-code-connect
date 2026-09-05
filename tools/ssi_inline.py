@@ -47,6 +47,21 @@ TAGLI = [
                 r'<div class="main-pills">\s*'
                 r'<!--#include\s+virtual="/assets-da/core/img/iconset/sprite-viewer\.html"\s*-->\s*'
                 r'</div>\s*\n', re.I)),
+    # Le pillole «Modal» e «popover» (decisione dell'utente, 05/09): nella
+    # vetrina non mostrano il modale ne' il popover — mostrano i BOTTONI che li
+    # aprono, e il pannello vero vive fuori dal flusso (`position: fixed`),
+    # quindi la pillola documenta un innesco, non un componente. Le due famiglie
+    # Figma esistono gia' e hanno la loro sezione su Overlay.
+    ("/pages/ui-elements-form.shtml",
+     re.compile(r'[ \t]*<!--\s*Modal\s*-->\s*'
+                r'<div class="main-pills">\s*'
+                r'<!--#include\s+virtual="/includes-da/object/pills-light-genericform-modal\.html"\s*-->\s*'
+                r'</div>\s*\n', re.I)),
+    ("/pages/ui-elements-form.shtml",
+     re.compile(r'[ \t]*<!--\s*popover\s*-->\s*'
+                r'<div class="main-pills">\s*'
+                r'<!--#include\s+virtual="/includes-da/object/pills-light-popover\.html"\s*-->\s*'
+                r'</div>\s*\n', re.I)),
 ]
 
 def inline(path, depth=0):

@@ -630,8 +630,8 @@ famiglie Figma, per pillola:
 | 0 | GenericForm | 6668 | 342 | 38 |
 | 1 | Square controls | 660 | 14 | 1 |
 | 2 | GenericForm - Table | 4541 | 62 | 16 |
-| 3 | Modals | 256 | 5 | 13 |
-| 4 | Popover | 272 | 6 | 8 |
+| ~~3~~ | ~~Modals~~ ✂ | ~~256~~ | 5 | 13 |
+| ~~4~~ | ~~Popover~~ ✂ | ~~272~~ | 6 | 8 |
 | 5 | Progress Bar | 328 | 27 | 4 |
 | 6 | Summary | 1403 | 66 | 19 |
 | 7 | Liste | 1192 | 50 | 24 |
@@ -650,10 +650,31 @@ sullo *stesso elemento* (`box-danger`, `box-warning`, `box-info`, `box-success`,
 senza quelle tre `box-editable-area`, `main-pills`, `popover` e mezza famiglia Card risultano
 scoperte.
 
-**Due pillole su dodici, al 05/09.** [4] **Popover** (giro 2) e [1] **Square controls**
-(giro 3), tutte e due a delta 0 contro il kit alle quattro bande, con le quattro parti del
-cancello confrontate riga per riga: le 200 righe preesistenti **non si sono mai mosse**. Σ
-**122154,39 → 121274,39 → 118052,06 → 116652,06**.
+**Cinque pillole su DIECI, al 05/09 — la metà.** Sette giri: [4] **Popover**, [1] **Square
+controls**, [5] **Progress Bar**, [3] **Modals**, [7] **Liste**, [6] **Summary**, [8]
+**Message** — e a ognuno le quattro parti del cancello sono state confrontate **riga per riga**:
+le 200 righe preesistenti **non si sono mai mosse, in nessuno dei sette giri**.
+
+⚠ Le pillole composte sono sette e quelle in pagina cinque, perché **Modals e Popover sono state
+tagliate su tutti e due i lati** dopo essere state composte (decisione dell'utente, 05/09: *«sono
+solo box per triggerarli»* — la vetrina mostra l'innesco, il pannello vero vive `position: fixed`
+fuori dal flusso, e le due famiglie hanno già la loro sezione su Overlay). Il taglio kit-side sta
+in `tools/ssi_inline.py` e si **rifiuta** se il pattern non aggancia. Il conto della schermata è
+quindi su **dieci**, ed è quello che l'aritmetica del blocco verifica alla cifra.
+
+Σ contro il kit **122154,39 → 88447,74** (`classifica.py --form`: è la distanza dal kit,
+non la somma delle pillole mancanti — comprende i loro margini).
+
+Tutte a delta 0 contro il kit alle quattro bande tranne **Message**, che chiude tre bande su
+quattro e resta a **+48,02 a sm** — un limite di sistema dell'auto-layout, non un valore
+(§43). Restano **[10] Buttons - Light** (2612 a lg, 214 istanze), **[11] Buttons - Dark**
+(2724, 214), **[9] OtherElements** (2932, 175), **[2] Table** (4541, 62) e **[0] GenericForm**
+(6668, 342).
+
+⚠ **Le due pillole Buttons sono 428 istanze di `.button-group`, ed è la voce §35** — la regola
+del `.btn-container` è stata misurata il 05/09 proprio perché sono le prossime: l'altezza del
+contenitore e il gap fra due sue linee sono lo **stesso** margine del `.btn`, 8 di default e 0
+dentro una `.panel-cards`.
 
 **Composta il 05/09 anche la [5] Progress Bar** — 312 · 328 · 328 · 328, il kit alla cifra —
 con quattro correzioni di famiglia a geometria invariata sui quattro consumatori di
@@ -663,8 +684,9 @@ gradiente `transparent 50% → #fff`, il divisore a 1×16 legato a
 `component/progress/divider-color`. Colori delle barre come **override d'istanza**: nel kit
 `#eedc00` viene dal CSS e gli altri quattro da un attributo `style=`.
 
-**Composta il 05/09 anche la [3] Modals** — 308 · 256 · 256 · 256, il kit alla cifra, tre
-righe e nessun numero di altezza scritto a mano: la riga 2 a xs è uscita **152** da sé, perché
+**Composta il 05/09 anche la [3] Modals** — poi **tagliata** insieme a [4] Popover, v. sopra;
+la misura resta valida e la ricetta è servita alle pillole dopo. 308 · 256 · 256 · 256, il kit
+alla cifra, tre righe e nessun numero di altezza scritto a mano: la riga 2 a xs è uscita **152** da sé, perché
 i due bottoni non entrano in 356 e vanno a capo. I due `.modal` dell'include sono **fratelli**
 del wrap e al primo paint non rendono (`display: none`, h=0 alle quattro bande): misurato, non
 assunto, quindi non vanno in Figma.
@@ -1424,46 +1446,67 @@ li porta con nomi che dicono il **ruolo** e non la tinta. `blue-light === blue-d
 un difetto in entrambi gli scenari: due valori d'asse che rendono identici non discriminano
 niente.
 
-### 35 · `.button-group`: il `paddingBottom` porta il margine sbagliato, e il gap fra due linee è metà — ⚪ aperta il 05/09
+### 35 · `.button-group`: l'altezza e il gap sono lo STESSO numero, e il carrier non c'è — ⚪ aperta il 05/09, **misurata il 05/09**
 
-Trovata componendo la pillola [3] Modals, e sono **due difetti nello stesso componente**
-(`.button-group`, `9187:14807`, ~685 istanze).
+Aperta componendo la pillola [3] Modals come **due difetti**; la sonda
+(`scratchpad/sonda-btn-container-regola.mjs`, 50 pagine × 4 larghezze, **1864 `.btn-container`
+resi e 2542 `.btn`**) dice che è **uno solo**, e nomina il discriminante. Dati in
+`scratchpad/btn-container-regola.json`.
 
-**(a) Il `paddingBottom` porta il margine del CONTAINER invece di quello del `.btn`.** È legato
-a `component/button/group/margin` = **8 a xs, 0 da sm**, cioè il `margin-bottom: 8` che
-`core.css:12744` dà al `.btn-container` a xs. Ma dentro il container il kit ha anche il
-`margin-bottom: 8` del **`.btn`**, costante: `.btn-container` = `8 + 52 + 8` = **68** a ogni
-banda. Sotto un frame pinnato `lg` il gruppo esce **60**.
+**La regola del kit, in quattro righe di CSS.** L'altezza del `.btn-container` non ha un valore
+proprio: è la scatola del margine del suo bottone.
 
-La conferma che è un difetto di famiglia e non un caso: **ogni consumatore chiuso lo riscrive a
-mano** — `a01 lg` `pad 24/8`, `gamma lg` `32/8`, `serv-online-pagamenti lg` `32/8`, `a01 xs`
-`8/16`. È la firma già nominata più volte in questo file: *quando ogni consumatore corretto
-sovrascrive la stessa cosa, il difetto è della main.*
+```
+.btn-container            = btn.marginTop + btn.height + btn.marginBottom
+.btn-container .btn       margin-top: 8            core.css:9118
+.btn                      margin-bottom: 8         core.css:9929
+.panel-cards .btn         margin-bottom: 0    ⇐    core.css:9111   ← il discriminante
+.btn-container            margin-bottom: 8 a xs    core.css:12743  ← il suo, FUORI dal box
+```
 
-**(b) Il `counterAxisSpacing` dello slot è 8, e il kit ne dà 16 fra due linee.** In CSS i
-margini verticali di due inline-block su due line box **non collassano**: `8 + 8`. Censito sul
-kit (`scratchpad/sonda-btn-container-linee.mjs`, 50 pagine × 4 larghezze): **67 `.btn-container`
-con ≥2 bottoni su ≥2 linee**, di cui
+| `btn` m | contenitore | gap fra due linee | casi |
+|---|---|---|---:|
+| **8 / 8** (default) | `btn + 16` | **16** | 1370 btn · 45 gap |
+| **8 / 0** (dentro `.panel-cards`) | `btn + 8` | **8** | 1134 btn · 15 gap |
+| 0 / 0 (`m-0` esplicito sul bottone) | `btn` | — | 36 btn |
 
-| distanza | casi | % |
-|---:|---:|---:|
-| ~16 | 54 | **70 %** |
-| ~8 | 20 | 27 % |
-| negativa (bottoni sovrapposti) | 3 | 4 % |
+Verificato in tutte e due le direzioni: `btn 24 → cont 32`, `36 → 44`, `52 → 60` con `mb: 0`;
+`24 → 40`, `30 → 46`, `36 → 52`, `52 → 68` con `mb: 8`. **Nessun caso fuori dalla formula.**
 
-⚠ **Sono due popolazioni, quindi il discriminante va isolato PRIMA di toccare la main**:
-correggerla a 16 sistemerebbe il 70 % e romperebbe il 27 %. Gli 8 stanno su
-`.btn-container.mt-2.clearfix` di `gamma` e `brand`, i 16 su `text-xs-center`/`flex flex-wrap`
-e sulla nostra `my-2 clearfix` — quindi **il discriminante non è la classe del container**, ed è
-probabilmente nei bottoni (float contro inline-block). Da misurare.
+> **Due difetti che si scoprono a distanza di giri sono un difetto solo quando condividono il
+> carrier.** L'altezza del contenitore e la distanza fra due sue linee sembravano indipendenti —
+> uno è un padding, l'altro un `counterAxisSpacing` — e sono lo **stesso** `margin-bottom` del
+> `.btn`, letto una volta in verticale e una volta fra due line box. Il modello che ne esce ha
+> **un** portatore invece di due, e nessuno dei due numeri va scritto: si derivano.
 
-**Che cosa serve per chiuderla**: la sonda sopra, ristretta ai due gruppi, che legga `float`,
-`display` e i margini dei `.btn` nei casi a 8 e in quelli a 16. Poi (a) e (b) si correggono
-insieme sulla main, e i padding scritti a mano sui consumatori si tolgono — il che è anche la
-verifica, perché le loro altezze non devono muoversi.
+**Che cosa c'era scritto qui e non regge.** «`.btn-container` = `8 + 52 + 8` = 68 a ogni banda»
+è vero per **193 casi su 2542** — un bottone `Size=default` fuori da una card. Il caso più
+frequente (676) è `btn 24 → 32`. *Un numero misurato su un consumatore diventa una regola solo
+dopo che qualcuno ha contato gli altri.*
 
-**Nel frattempo** la pillola Modals porta i due valori come override d'istanza, con la ragione
-nel nome del nodo.
+**Le tre eccezioni, tutte nominate.** `.btn-xs-expand` a xs rende i bottoni `display: block`, e
+allora i margini verticali di due fratelli **collassano**: `max(8,8) = 8`, non 16 — tre casi
+(`form-01`, `form-privacy`, `vol-01`), ed è la regola del box model, non un'anomalia. I tre
+`gap = −30` di `ui-elements-form` sono un **artefatto della sonda**: raggruppa le linee per `y`
+esatta, e due bottoni `inline-flex` allineati alla baseline con altezze diverse hanno due `y` pur
+stando sulla stessa riga. Il contatore vero è quindi **63 contenitori a più linee, non 66**.
+
+**Che cosa serve per chiuderla — ora è un lavoro specificato.** In Figma il carrier deve essere
+il **margine del bottone**, non un padding del gruppo: `paddingTop` costante 8, `paddingBottom` e
+`counterAxisSpacing` legati allo **stesso** token, con due valori — 8 fuori da una card, 0 dentro
+— cioè una BOOLEAN sul gruppo (`dentro una card`, default `false`) e non una variabile per modo,
+perché il discriminante è l'**antenato**, non la banda. ⚠ Oggi il `paddingBottom` è legato a
+`component/button/group/margin` (8 xs / 0 sm+), che è il `margin-bottom` del **contenitore**,
+cioè un terzo valore che in Figma sta fuori dal gruppo: quel legame va **spostato**, non ritarato.
+
+⚠ **È un giro di famiglia, non di schermata** (~685 istanze su 50 pagine), e va fatto con la sua
+verifica: ogni consumatore che oggi riscrive il padding a mano deve poter tornare al main **senza
+muovere la propria altezza**. La lista dei consumatori che lo riscrivono è già la prova che il
+difetto è della main — `a01 lg` `24/8`, `gamma lg` `32/8`, `serv-online-pagamenti lg` `32/8`,
+`a01 xs` `8/16`.
+
+**Nel frattempo** la pillola Modals e la pillola Message portano i valori come override
+d'istanza, con la ragione nel nome del nodo.
 
 
 ### 36 · `list family=file` e `list-file` modellano lo stesso `ul` — ⚪ aperta il 05/09
@@ -1568,18 +1611,99 @@ per modo — e prima la cascata degli asset, perché `ico-pin` è già nella pag
 legenda di `cerca-mappa`) ma **a un'altra misura**: lì è il pin della mappa 35×43, qui è
 un'illustrazione di sfondo 70×86, e i due file potrebbero non essere lo stesso asset.
 
+### 43 · Il box medium: Figma divide lo SPAZIO LIBERO, Bootstrap divide la RIGA — ⚪ aperta il 05/09
+
+Trovata chiudendo la pillola [8] Message, ed e' **un limite di sistema, non un valore da
+ritarare**: e' lo stesso gia' documentato per `.building-blocks/table/row`, visto su due colonne
+invece che su sei. Dichiarata nella descrizione di `box-message-default-medium` (`2228:20499`).
+
+Le due colonne del box sono `col-xs-12 col-sm-8 col-md-9` e `col-xs-12 col-sm-4 col-md-3`:
+
+| banda | riga | kit txt ⇄ col | Figma txt ⇄ col | Δ | costo in altezza |
+|---|---:|---|---|---:|---:|
+| sm | 580 | 386,67 ⇄ 193,33 | **378,67 ⇄ 201,33** | −8 / +8 | **+48** |
+| md | 800 | 600 ⇄ 200 | **588 ⇄ 212** | −12 / +12 | 0 |
+| lg | 1000 | 750 ⇄ 250 | **738 ⇄ 262** | −12 / +12 | 0 |
+
+**Perche' non si corregge con dei pesi.** `layoutGrow` ripartisce lo spazio **libero sopra la
+base huggata** di ogni figlio, non la riga: la base del testo e' la sua larghezza minima, quella
+della colonna e' il bottone (143) piu' il gutter (24) = **167**. La ripartizione sarebbe esatta
+se e solo se le due basi stessero gia' nel rapporto delle colonne — 501:167 a md, 334:167 a sm —
+e il termine costante che ne resta non lo cancella nessuna scelta di pesi.
+
+**E le tre uscite sono chiuse tutte e tre, misurate:**
+
+- **`minWidth` non sposta la base** — provato e revocato, con la rilettura in **chiamata pulita**
+  perche' nella stessa chiamata della scrittura la risposta era un falso «nessun effetto»;
+- **`width` e `minWidth` non si scrivono dentro un'istanza** (`min-size`, la nota di `a01`);
+- **una variabile per modo non puo' portarlo**: i sei consumatori hanno **quattro larghezze di
+  riga diverse** (800, 850, 856, 1000), quindi il numero non e' una funzione della banda.
+
+**Quanto costa oggi: 48 pixel, a sm sola.** Il difetto e' di sola **larghezza** e produce
+un'altezza solo dove sposta un punto di andata a capo — e a pagare non e' l'ampiezza dello scarto
+ma dove cade la rottura, che vanno in direzioni opposte: lo scarto e' **piu' piccolo a sm** (−8) e
+costa 48, **piu' grande a md e lg** (−12) e costa **zero**, perche' li' il paragrafo va a capo
+esattamente dove va a capo nel kit. A sm i due box con CTA prendono una riga in piu' (+24
+ciascuno); i due senza CTA sono esatti a tutte e tre le bande.
+
+⚠ **La prima stesura di questa voce accusava anche lg (+44), e il numero veniva da una lettura
+STANTIA**: `absoluteBoundingBox` forza il ricalcolo del nodo interrogato, **non dei suoi
+discendenti**, quindi il blocco 2 a lg rendeva ancora 654 coi box di prima che le larghezze
+fossero corrette. L'ha smentito il cancello — che ricalcola fino alle foglie per costruzione —
+perche' la riga di `ui-elements-form` e' cresciuta di 3030,4 invece dei 3074,4 che quella misura
+prevedeva. *Una verifica letta subito dopo una scrittura e' stantia anche quando ACCUSA.*
+
+**Che cosa servirebbe per chiuderla**: un carrier che esprima una proporzione. Oggi non c'e' —
+la si riapre se Figma introduce un `layoutGrow` proporzionale alla riga invece che allo spazio
+libero, oppure se i consumatori si riducono a una larghezza di riga sola (e allora il carrier
+diventa una variabile per modo sulla main).
+
+
+### 44 · `.box-messages-standing` non ha una famiglia Figma — ⚪ aperta il 05/09
+
+I due blocchi 4 e 5 della pillola Message sono la stessa `.box-messages-standing`, composta con
+**frame grezzi**: nel file non esiste nessun set che la modelli. Costruita bene — esce **498**
+con testa 30, corpo 460, `ul` 320, voci `[80, 40, 60, 40, 40, 60]` e `p` 140, i numeri del kit
+voce per voce e senza che ne sia stato scritto uno — ma resta materiale di pagina.
+
+**Fatti del kit misurati, che una famiglia futura non deve ri-derivare:**
+
+- `.box-messages-standing :is(h1,h2,h3,h4,h5,h6)` e' **`font-size: 0.875rem`**
+  (`core.css:11456`): la testa e' **14/24**, non la rampa `h3`. E' l'unica regola del kit che
+  ridefinisce il corpo di un heading per contenitore, quindi un modello che vestisse
+  `heading/title-small-h3` sarebbe sbagliato di 6px senza che nessuna scatola lo dica.
+- `.box-advice a` e' **`text-decoration: underline`** (`core.css:160`): i link inline del corpo
+  sono sottolineati **per la classe del box**, non per un'utility ne' per lo stato.
+- Il box e' reso **506** a xs, **306** a sm, **286** a md e **206** a lg (con l'8 di
+  `margin-bottom` della riga che lo contiene).
+
+**La decisione, non ancora presa**: i due box sono **l'unico consumatore in tutto il kit**, e il
+criterio gia' misurato su `cerca-risultati-luoghi` dice che una famiglia per un consumatore solo
+si costruisce **se e solo se il guscio non esiste gia'**. Qui il guscio *somiglia* a
+`box-message-default-*` — stessa `.box-advice.box-messages`, stessa icona tonda, stesso bordo —
+ma il corpo e' un `ul` con voci a piu' righe e la testa ha un corpo suo. Prima di costruire va
+fatto il confronto **struttura contro struttura** fra lo standing e le tre forme esistenti: se
+la differenza e' solo la testa e il contenuto, e' un valore dell'asse esistente; se e' il corpo,
+e' una famiglia.
+
+
 ---
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `578 096,4605`** — 174 706,2225 · 135 430,5145 · 134 070,5689 · 133 889,1546,
-impronte `1754249560 · 1883142970 · 663581702 · 3912516503`, verificate **riga per riga**
+**204 altezze, `590 486,0601`** — 179 058,2225 · 138 363,3148 · 136 736,9683 · 136 327,5545,
+impronte `300844740 · 2732338824 · 1580836130 · 2136477023`, verificate **riga per riga**
 contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero stantie, zero sbordi.
 
 ⚠ Il totale sale a ogni pillola composta di `ui-elements-form`, che è entrata nel ciclo il 05/09
-(204 righe invece di 200). L'ultimo giro — la pillola [6] Summary — ha portato **+2087,28 /
-+1545,28 / +1453,28 / +1435,28**, e da sm in giù è la pillola più il `margin-bottom` di
-`.main-pills` alla cifra. **Le 200 righe preesistenti sono identiche**, ed è quello il cancello.
+(204 righe invece di 200). L'ultimo giro — la pillola [8] Message — ha portato **+4920 /
++3508,80 / +3258,40 / +3030,40**, cioè la pillola più il `margin-bottom` di `.main-pills`
+(16/24/32/32) alla cifra. **Le 200 righe preesistenti sono identiche**, ed è quello il cancello.
+
+⚠ E in quel giro il cancello ha fatto **più** che confermare: il delta di lg era 44 più piccolo
+di quanto la misura diretta della pillola prevedesse, e quei 44 erano una **lettura stantia** su
+cui avevo già scritto una diagnosi completa di causa. *Il cancello ricalcola fino alle foglie per
+costruzione, quindi è anche il rilevatore delle misure che non lo hanno fatto.*
 
 ⚠ **La verifica più economica è l'IMPRONTA, non il diff.** Si sostituisce nel TSV in repo la
 sola riga che ci si aspetta mossa e si ricalcola con `tools/gate/impronta_altezze.py`: se il
