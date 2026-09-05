@@ -35,7 +35,7 @@ cambia il numero di righe del cancello.
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§5 e §6 eseguite**, **§3 misurata e non applicata** (il costo va deciso), **§2 riformulata dalla misura** (i tre contenitori hanno zero istanze), **§4 da fare** |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§4, §5 e §6 eseguite**; **§3 misurata e non applicata** (spubblicherebbe 9 famiglie molto usate: il costo va deciso), **§2 riformulata dalla misura** (i tre contenitori hanno zero istanze: usarli o ritirarli è una scelta) |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
@@ -1048,12 +1048,36 @@ ripristino porta via insieme al danno.
    `progress-bar-item` e `main-pills`, che dipingono sul proprio nodo — lo stesso errore già
    pagato sulle firme strutturali. Con la radice: 52 ⇒ 40.
 
-4. **Anteprime per modo come blocchi EXAMPLE / DOC**, ma solo dove l’aspetto cambia davvero fra
-   le bande («tipo header», direttiva utente): non un numero ma un predicato. Le candidate sono
-   le 32 famiglie che rispondono al breakpoint **per modo** senza asse variante; fra queste
-   vanno tenute quelle che legano BOOLEAN o STRING per modo (cioe’ cambiano la composizione),
-   non quelle che legano solo FLOAT o COLOR (cioe’ cambiano un numero). Le 51 con asse
-   `breakpoint` l’anteprima ce l’hanno gia’ dentro; le 80 mute non ne hanno bisogno.
+4. ✅ **Anteprime per modo — ESEGUITA il 05/09, e la misura ha dimezzato il lavoro.**
+   Due blocchi `EXAMPLE / DOC` costruiti: `button-group per breakpoint` (Action, `19751:38`) e
+   `card-default per breakpoint` (Card, `19751:112188`). Le quattro parti del cancello identiche
+   alla cifra (`3722701944 · 3799039282 · 3548158092 · 3036692565`), zero sbordi, gutter 76
+   uniforme su tutte e due le page.
+
+   **Il predicato che l’utente chiedeva («non un numero») è: il cambio di composizione altera
+   l’INGOMBRO.** Le candidate non erano 6 ma **5** — `card-comparison` non esiste con quel nome —
+   e delle cinque `header` l’anteprima ce l’aveva già. Misurato il nodo che ogni variabile
+   governa:
+
+   | famiglia | che cosa cambia fra le bande | ingombro | anteprima |
+   |---|---|---:|---|
+   | `header` | **8** punti (nav collassata/estesa, cinque etichette, gruppo di sinistra) | l’header intero | c’era già |
+   | `card-default` | `ul.list-arrow` compare da sm | **574×184** | ✅ costruita |
+   | `button-group` | `Size` xs → default sui bottoni | **+16 per bottone** | ✅ costruita |
+   | `table-caption` | `line` (bordo alto) compare a xs | **1028×1** | no |
+   | `.advantage-detail-spec-container` | `border` (filetto sinistro) da sm | **1×110** | no |
+
+   Un filetto da 1px che compare non altera l’ingombro: quattro riquadri indistinguibili non
+   insegnano niente, e la riga di prosa che già lo dice costa meno. `header` resta il metro —
+   otto punti di composizione contro uno.
+
+   ⚠ **`card-default` NON ha due portatori della stessa presenza**, e il kit lo dice:
+   `<ul class="list-arrow list-bordered hidden-xs">` (`cards-default-01.html:9`). L’asse
+   `content = standard | related-links` è la presenza logica (per istanza), la BOOLEAN per modo
+   `component/card/simple/show-related-links` è `hidden-xs` — due domande ortogonali, cioè
+   esattamente la fattorizzazione raccomandata. Quello che l’anteprima rende visibile e che
+   nessuna variante da sola mostra: **a xs `content=related-links` rende identica a
+   `content=standard`**, e la card passa da 366 a 188.
 5. ✅ **`.media-detailed-image-vertical` — ESEGUITA il 05/09, con una correzione alla voce.**
    I quattro segnaposto grigi `#cdd1d8` portano ora `bancoposta/cards-detailed-bg-01a@2x`
    (620×1000, reso 310×500), preso dalla scheda già presente nella page `Asset`: **la cascata

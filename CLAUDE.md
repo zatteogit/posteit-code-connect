@@ -16558,3 +16558,69 @@ impronte identiche al baseline (**556 345,4052**), 200 frame, zero stantie, zero
 **298×264** che ritaglia un riquadro **310×500** spostato in `y` (0 / −118 / −236) — è lì che
 vive l'asse `focus`, non nella trasformazione dell'immagine. Il riquadro ha il rapporto esatto
 dell'asset (0,62), quindi il fill va in **`FILL`** e non ritaglia niente.
+
+## Il predicato di un'anteprima non è «cambia», è «altera l'ingombro» (05/09)
+
+Chiusa la voce 31 §4. Due blocchi `EXAMPLE / DOC` costruiti — `button-group per breakpoint`
+(Action, `19751:38`) e `card-default per breakpoint` (Card, `19751:112188`) — e le **quattro
+parti del cancello identiche alla cifra** (`3722701944 · 3799039282 · 3548158092 ·
+3036692565`), zero stantie, zero sbordi, gutter 76 su tutte e due le page.
+
+> **La direttiva chiedeva un predicato e la misura l'ha prodotto: il cambio di composizione
+> deve alterare l'INGOMBRO.** «Lega una BOOLEAN o una STRING per modo» seleziona cinque
+> famiglie; leggere la scatola del nodo che ciascuna governa ne scarta due — `table-caption`
+> accende un `line` **1028×1**, `.advantage-detail-spec-container` un `border` **1×110**.
+> Quattro riquadri che differiscono per un pixel non insegnano niente, e la riga di prosa che
+> già lo dice costa meno. Restano `card-default` (`ul.list-arrow` **574×184**) e
+> `button-group` (`Size` xs → default, **+16 per bottone**). `header`, il metro citato
+> dall'utente, ne cambia **otto** e l'anteprima ce l'aveva già.
+
+> ⚠ **Le candidate erano 5, non 6: `card-comparison` non esiste con quel nome.** Un censimento
+> che riporta nomi di famiglia va riletto **risolvendoli**, non citandoli — la voce di backlog
+> ne portava uno che nel file non c'è, e sesta volta che un numero in un backlog cambia
+> ri-misurandolo prima di eseguirlo.
+
+> **Il costo di una traversata è il prodotto, non la somma.** Il primo censimento camminava
+> tutte le page **una volta per famiglia** (6 × 13) ed è andato in timeout a 60 s in sola
+> lettura. Una passata sola con join in memoria risponde subito. *Quando una lettura va in
+> timeout, il sospettato non è la dimensione del file: è quante volte lo stai attraversando.*
+
+> **Il predicato «istanza sotto un pin di modo» non trova le anteprime: trova il CONSUMO.**
+> Accusava `button-group` (28 pinnate) e `.advantage-detail-spec-container` (14) di avere già
+> l'anteprima; i loro contenitori si chiamano `template=base, breakpoint=xs` — sono varianti
+> di *altri* set che pinnano il proprio modo. Un'anteprima si riconosce dal **contenitore
+> dedicato** (`anteprima — xs 375`, o il frame pinnato dentro un `sample tray`), non dal pin.
+
+**La convenzione corrente delle anteprime**, letta dal blocco EXAMPLE/DOC di Action e non
+inventata: `block — EXAMPLE / DOC · <titolo>` → `Frame 1` (header con pill + titolo + filo) →
+`Frame 2` → `body` → `sample tray` (**HUG**, quindi la larghezza la porta la `col`) → `col`
+**FIXED 1050** → un frame **pinnato per modo** per banda, con l'etichetta su
+`.documentation/eyebrow` e l'istanza. Si costruisce **clonando** un blocco esistente: porta
+pill, colori del tier e stili senza sceglierli. ⚠ Card non ha nessun EXAMPLE/DOC, quindi si
+clona da Action e si riporta la larghezza a quella della sezione (1240, non 1284).
+
+> ⚠ **Un'anteprima costruita con l'istanza alla larghezza della VARIANTE mostra un riflusso che
+> nessun consumatore ha.** Le quattro colonne di `button-group` affiancate davano 241 ciascuna:
+> a md i due bottoni passano a 130 e **vanno a capo**, quindi il gruppo usciva 120 invece di 60.
+> Nel kit il `.btn-container` è largo quanto la sua colonna. Impilate a larghezza piena e uguale,
+> l'unica variabile che cambia è quella che l'anteprima documenta — una variabile alla volta.
+
+> ⚠ **`counterAxisSizingMode = 'FIXED'` congela il valore HUGGATO, non prende quello del
+> genitore.** Portando la `col` da HUG a FIXED è rimasta a 241, e il `sample tray` sopra —
+> che hugga per convenzione — l'ha seguita fino a 273. La catena si legge risalendo
+> (`layoutSizingHorizontal` di ogni antenato), non si ripara scrivendo numeri: qui la larghezza
+> la deve portare la `col`, perché il tray hugga per contratto.
+
+**E il caso più istruttivo dei due non era un difetto.** `card-default` ha l'asse
+`content = standard | related-links` **e** la BOOLEAN per modo
+`component/card/simple/show-related-links`: sembra la firma dei due portatori della stessa
+presenza, e non lo è. Il kit scrive `<ul class="list-arrow list-bordered hidden-xs">`
+(`cards-default-01.html:9`) — la **classe** dice che la lista c'è, l'**utility** che a xs non
+si mostra: due domande ortogonali, cioè la fattorizzazione raccomandata. Quello che l'anteprima
+rende visibile e che nessuna variante da sola mostra: **a xs `content=related-links` rende
+identica a `content=standard`**, e la card passa da **366 a 188**.
+
+> **Prima di chiamare doppio portatore due carrier della stessa proprietà, chiedi se il kit
+> pone due domande.** Presenza logica e visibilità responsive sono ortogonali quanto `area` e
+> `logged-user`: collassarle in un carrier solo perde l'informazione che a xs quella card
+> *esiste* e *non si vede*.
