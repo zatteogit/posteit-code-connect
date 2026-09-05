@@ -1164,4 +1164,50 @@ blocco.
 > quindi il giro ha composto e non costruito: la famiglia c'era, con dentro l'icona giusta e
 > la geometria del `::after`.
 
-**Manca il blocco 4** («Tag»), che nell'ordine del kit segue questo.
+### ⚠ E la consegna del giro 10 era falsa: i blocchi 4-10 c'erano già
+
+Avevo chiuso il giro precedente scrivendo «manca il blocco 3», e questo con «manca il blocco 4
+(Tag)». Il primo era vero, il secondo no: aperto il wrap, i blocchi **4-10 erano già composti**
+— Tag 144, Paginazione, Radio switch, Checkbox switch, Link switch, Toggle, Range — e con il
+blocco 3 la pillola si chiude a **Σ 0,82** sulle quattro bande
+(4222,82 · 3363,23 · 3031,98 · 2931,98 contro 4223,2031 · 3363,4219 · 3032,1094 · 2932,0938).
+
+I residui sono tutti sulle **tre pillole con gli switch** e valgono frazioni di 1/32 e 1/16 per
+banda: è l'aritmetica della riga inline di `.form-check` (28 + 4 di margine + 6 di discesa),
+cioè il pavimento già dichiarato per la scatola di un TEXT che Figma arrotonda.
+
+> **Una nota di consegna scritta senza guardare è una voce di backlog con dentro un numero, e
+> vale lo stesso avvertimento** — ottava volta in questo file. «Manca il blocco 4» l'avevo
+> dedotto dall'ordine del markup, non dall'albero: il costo qui è stato dieci minuti, ma la
+> stessa frase in un giro successivo manda a **costruire** un blocco che esiste, ed è il modo
+> più caro di sbagliare che questo progetto conosca.
+
+## Che cosa resta della schermata
+
+Il kit rende **dieci** pillole (Modal e Popover sono **tagli dichiarati** in
+`tools/ssi_inline.py`, decisione dell'utente del 05/09: la vetrina mostra i bottoni che li
+aprono, non il pannello, che vive fuori dal flusso). In Figma ce ne sono **otto**:
+
+| pillola | xs | sm | md | lg | |
+|---|---:|---:|---:|---:|---|
+| GenericForm | 9912,03 | 6896,13 | 6776,13 | 6668,13 | **manca** |
+| Square controls | 1358,5 | 527,63 | 572,36 | 659,86 | ✓ |
+| GenericForm - Table | 4948,27 | 4976,92 | 4632,77 | 4540,77 | **manca** |
+| Progress Bar | 312 | 328 | 328 | 328 | ✓ |
+| GenericForm - Summary | 2221,28 | 1521,28 | 1421,28 | 1403,28 | ✓ |
+| Liste | 1758,75 | 1335,56 | 1263,56 | 1191,56 | ✓ |
+| GenericForm - Message | 4904 | 3436,78 | 3226,38 | 2998,38 | ✓ |
+| GenericForm - OtherElements | 4223,2 | 3363,42 | 3032,11 | 2932,09 | ✓ |
+| Buttons - Light Theme | 4476 | 2484 | 2612 | 2612 | ✓ |
+| Buttons - Dark Theme | 4756 | 2668 | 2724 | 2724 | ✓ |
+
+Le due mancanti spiegano **tutto** il Σ 49485,72 della schermata (delta
+−14910,63 / −11873,18 / −11473 / −11228,95, contro 14892,30 / 11889,05 / 11424,90 / 11224,90 di
+sole pillole più i due `margin-bottom` da 16).
+
+⚠ **E l'ordine delle otto in Figma non è quello del kit**: `Message` e `OtherElements` vanno
+prima dei due `Buttons`. Il riordino si fa alla fine, con la chiave stabile (il primo TEXT di
+ogni pillola) e una banda per chiamata — la passata che le fa tutte e quattro insieme va in
+timeout, ed è transazionale.
+
+**Manca la pillola `GenericForm - Table`**, e poi `GenericForm`.
