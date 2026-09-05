@@ -1755,3 +1755,40 @@ a 1334), il focus di un cta abilitato rende la vernice dell'**hover** piu' l'ane
 href>`, che resta focalizzabile — misurato, l'anello compare sulla vernice grigia di riposo.
 *E' la regola gia' scritta — «il focus ring sta sulla variante la cui VERNICE coincide con quella
 del focus» — e un censimento strutturale che non la conosce accusa il modello corretto.*
+
+### 46 · Il logo di `box-message-rack-payment-card` non segue l'asset che ci scambi dentro — ⚪ aperta il 05/09, **misurata**
+
+**Che cosa.** Il nodo governato dalla property `Logo` (INSTANCE_SWAP) è **`FIXED` 48×32** nella
+main, cioè la misura naturale di `payments-bp`, e **uno swap conserva la scatola del nodo che
+sostituisce**. Il kit invece rende ogni logo alla propria misura, dentro uno `span.icon-48`
+48×48 con `align-items: center`:
+
+| asset | nativo | reso dal kit | reso da Figma |
+|---|---|---|---|
+| `payments-bp` | 48×32 | **48×32** | 48×32 ✓ |
+| `payments-mastercard` | 53×36 | **48×32,5938** (`max-width: 100%`) | **47,11×32** ✗ |
+| `payments-ppevo` | 42×28 | **42×28** | risolto, v. sotto |
+
+**Dove.** 7 istanze su 3 pagine (`conti` 4, `carte` 2, `ui-elements-form` 1) per il mastercard —
+e **`conti` e `carte` sono chiuse a Σ 0**. Censimento fatto camminando i 204 frame e
+confrontando `mainComponent.id`: 19 istanze in tutto della famiglia.
+
+**Perché non si corregge sull'istanza.** `resize()` sul logo è il **no-op silenzioso** noto
+(nessun errore, valore invariato): è struttura interna di un'altra istanza. E una scatola sola
+nella main non può essere giusta per tre asset di rapporto e misura diversi — portarla a
+48×32,59 rimetterebbe a posto il mastercard e sposterebbe gli altri due.
+
+**Come è stato risolto per `payments-ppevo`, e perché non basta per il mastercard.** Il
+COMPONENT nuovo è **48×32** (la scatola che lo swap impone) e porta **dentro** un rettangolo
+42×28 centrato con l'immagine e vincoli `CENTER`: l'inchiostro esce giusto senza toccare la
+main. La stessa mossa sul mastercard significherebbe **cambiare un componente con 7
+consumatori**, due dei quali su schermate chiuse — cioè un giro di famiglia, non una riga.
+
+⚠ **La firma che rende questa classe invisibile**: con `scaleMode: FIT` e lo stesso rapporto
+d'aspetto (42×28 e 48×32 sono tutti e due 1,5) l'immagine **riempie** la scatola, quindi non si
+vede come letterbox ma come *un logo più grande*, e ogni lettura dell'API dice che è a posto.
+
+**Costo di lasciarla**: 0,89 × 0,59 px di inchiostro su un logo da 48. **Costo di chiuderla**:
+misurare i 7 consumatori e decidere se il modello giusto sia il rettangolo interno (come
+`payments-ppevo`) su tutti e tre gli asset — che è la forma coerente, e la renderebbe una
+correzione di catalogo invece che di componente.

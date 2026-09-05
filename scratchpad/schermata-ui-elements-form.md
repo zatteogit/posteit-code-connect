@@ -1034,3 +1034,96 @@ un limite di sistema dell'auto-layout, non un valore da ritarare), e `.box-messa
 che **non ha una famiglia Figma** ed e' stata composta con frame grezzi: i due box sono l'unico
 consumatore in tutto il kit, quindi costruire una famiglia per uno solo e' la decisione che
 `cerca-risultati-luoghi` aveva gia' misurato — si fa se e solo se il guscio non esiste gia'.
+
+---
+
+## Giro 10 — il blocco 2 di `[9] OtherElements`: «Box rack (personalizzabili)»
+
+**511,64 · 423,64 · 295,64 · 295,64** contro i 511,6406 · 423,6406 · 295,6406 · 295,6406 del
+kit — il kit al centesimo alle quattro bande. Le altre **203 righe del gate identiche riga per
+riga** (quattro parti `ok: true`, zero stantie, zero sbordi); Σ della schermata **52 171 →
+50 644,72**. Sonda: `scratchpad/__sonda_oe2.mjs`, dati in `/tmp/claude-0/oe2.json`.
+
+### Che cosa contiene il blocco
+
+`h3.area-heading` + un `.box-rack` **informativo** (forma A) + tre `.box-rack` **carta di
+pagamento** (forma B), che nel kit sono `col-sm-6 col-md-4`, cioè **una per linea a xs, due a
+sm, tre da md**.
+
+**Fatti del kit da non ri-derivare** (DOM a 414 · 768 · 1024 · 1334):
+
+| | valore |
+|---|---|
+| `fieldset.separator` | `padding-bottom: 8` + `border-bottom: 8` → **+16** sotto la riga |
+| `h3.area-heading` | `margin: 24 0 8`; l'8 **collassa** col `mb-4` (24) del `.box-editable-area` → contributo **24 + 30 + 24** |
+| il margine dell'`h3` **non esce dalla `.row`** | la `.row` ha il clearfix `::before` di Bootstrap, che blocca il collasso — per questo la prima `col` parte 24 dopo la riga |
+| forma A (`mb-3 gap-3`) | padding **16** costante, gap 16, raggio 8, fondo `#F2F8FF`; **113,64 a xs**, 57,64 da sm |
+| forma B (`my-3 py-3 py-sm-4 gap-3`) | padding **16 a xs / 24 da sm** → **80 a xs, 96 da sm**; icona in uno `span.icon-48` 48×48 centrato |
+| i `my-3` di due carte adiacenti | **collassano a xs** (la `col-sm-6` non galleggia) e **non collassano da sm** |
+| celle | 356 · 323 · 280,67 · 347,33, gutter 24 |
+
+### Il modello, e perché le celle sono `FIXED`
+
+`row` verticale con dentro tre gruppi: le due `col-sm-12` piene e una `row-group` in
+**`HORIZONTAL` + `WRAP`** per le tre carte. Le celle sono **`FIXED` per banda**, non `FILL`:
+in un `WRAP` Figma distribuisce lo spazio della linea fra i suoi figli, quindi la terza carta —
+sola sulla seconda linea a sm — uscirebbe **670 invece di 323**. È il caso già censito in cui
+*«`FILL` è sbagliato per costruzione»*, e il numero che si scrive è quello del kit.
+
+Il margin collapsing si esprime col padding delle celle: **`0/16` a xs** (i `my-3` collassati
+col `mb-3` della forma A) e **`16/16` da sm** (dove le colonne galleggiano e i margini restano
+dentro). Con quello le due aritmetiche tornano da sole — xs `78 + 129,64 + 3×96`, sm
+`78 + 73,64 + 2×128`, md/lg `78 + 73,64 + 128`.
+
+> **Le due famiglie erano già al kit, e la responsività della forma B era già portata da una
+> variabile per modo.** `box-message-rack-payment-card` lega `utility/spacing/3-sm-4` sul
+> padding verticale: istanziata dentro un frame `sm`, esce **96** senza che nessuno scriva un
+> numero. Il giro non ha costruito nessuna famiglia — ha composto, e le due altezze del kit
+> sono uscite dal modello che c'era.
+
+### Il logo che lo swap non sa ridimensionare
+
+Il nodo `Logo` (INSTANCE_SWAP) nella main è **`FIXED` 48×32**, la misura naturale di
+`payments-bp`, e **uno swap conserva la scatola del nodo che sostituisce**: `resize()`
+sull'istanza è il no-op silenzioso noto (nessun errore, valore invariato), perché è struttura
+interna di un'altra istanza.
+
+> **Con `scaleMode: FIT` e lo stesso rapporto d'aspetto l'immagine riempie la scatola, quindi
+> una scatola sbagliata non si vede come letterbox: si vede come un logo più grande.**
+> `payments-ppevo` è 42×28 (rapporto 1,5, identico a 48×32): dentro la scatola della main
+> sarebbe uscito **48×32**, sei pixel più largo del kit, con ogni lettura dell'API a dire che
+> è a posto. Il rimedio non è la scatola del componente — che lo swap ignora — ma
+> **l'inchiostro dentro di essa**: il COMPONENT è 48×32 e porta un rettangolo 42×28 centrato,
+> con vincoli `CENTER`. Verificato in chiamata pulita: il figlio rende 42×28.
+> ⚠ `absoluteRenderBounds` dell'**istanza** dice ancora 48×32 — è la nota già scritta
+> (inaffidabile su un'istanza scalata): il dato che conta è il render bounds del figlio.
+
+⚠ **Residuo dichiarato, e non è di questo giro**: `payments-mastercard` è 53×36 nativo e il kit
+lo rende **48×32,5938** (`.img-responsive` con `max-width: 100%`); nella scatola 48×32 della
+main il `FIT` lo porta a **47,11×32** — 0,89 × 0,59 di scarto. Il censimento dice che tocca
+**7 istanze su 3 pagine**, e le altre due (`conti`, `carte`) sono **chiuse a Σ 0**: correggerlo
+vuol dire cambiare la scatola nella main, che serve tre asset di misura diversa e non può
+essere giusta per tutti e tre. `RESIDUI.md`.
+
+### Il censimento prima di toccare la main
+
+**19 istanze** di `box-message-rack-payment-card` sulle 204 bande — `conti` 8, `carte` 8, le
+tre nuove — contate **camminando i frame e confrontando `mainComponent.id`**, mai con
+`getInstancesAsync`. È la regola pagata nel giro «Liste», e qui ha detto in anticipo che
+l'unica correzione sicura era sull'asset nuovo.
+
+### Il riordino
+
+I dieci blocchi del wrap erano nell'ordine di costruzione, non in quello del kit. Riordinati
+con la chiave stabile — il **primo TEXT** di ogni blocco, cioè il titolo — una banda per
+chiamata: **altezze invariate alla cifra** su tutte e quattro (3775,82 · 3047,23 · 2715,98 ·
+2667,98). ⚠ La passata che le faceva tutte e quattro insieme è andata in **timeout**, e la
+rilettura ha detto che **non aveva applicato niente**: la chiamata è transazionale, e il
+verso giusto in cui fallire.
+
+⚠ **Cascata degli asset, terzo gradino**: `payments-ppevo` non era né in library né nella page
+`Asset` — creato lì dall'`@2x`, con in descrizione la ragione della scatola 48×32 e il divieto
+di portarla a 42×28.
+
+**Manca il blocco 3** («Box rack (small-version)», 413 · 266 · 266 · 214), che nell'ordine del
+kit va fra questo e «Tag».
