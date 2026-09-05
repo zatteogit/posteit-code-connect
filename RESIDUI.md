@@ -31,7 +31,7 @@ cambia il numero di righe del cancello.
 |---:|---|---|---|
 | 1 | **30 · `Icon Position`** | zero pixel, e finché i due vocabolari convivono ogni passata su famiglie miste porta la trappola `setProperties` che solleva | ✅ **fatta il 05/09** |
 | 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | ✅ **fatta il 05/09** (voce 4 chiusa, voce 28 da 14 a 8) |
-| 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ⬜ |
+| 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ✅ **fatta il 05/09** (8-bis chiusa, 31 §1 chiusa: 4+4 → 2+3 varianti) |
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ⬜ |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ⬜ |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ⬜ |
@@ -958,23 +958,32 @@ perimetro»: una prova con `remove()` aveva svuotato lo slot `Content` di 64 ist
 per −4430 su 16 frame di quattro schermate chiuse. Lo script resta come traccia di che cosa il
 ripristino porta via insieme al danno.
 
-**Le sei decisioni prese il 04/09 e non ancora eseguite** (l’utente ha risposto, il lavoro no):
+**Le sei decisioni prese il 04/09** (l’utente ha risposto; §1 è eseguita il 05/09, §2-§6 no):
 
-1. **Tiles — un asse in un posto solo.** `tile` e `tile-content` non coincidono (uno dipinge il
-   pannello con fondo bianco, stroke `#e2e2e6` e padding 8/16, l’altro e’ la riga e non dipinge
-   niente), ma portano **gli stessi due assi**, `layout` × `expanded`, e i consumatori li
-   impostano sempre uguali: e’ questo a farli sembrare lo stesso componente. Da fare: `tile`
-   tiene solo `expanded` (accende lo slot `Details`), `tile-content` solo `layout` (le tre forme
-   sono strutturalmente diverse). Da 4+4 varianti a 2+3.
-   ⚠ Misurato prima di scrivere: su 50 frame le istanze sono `tile` 16 (varianti usate: solo
-   `fluid/false` 14 e `selectable/false` 2), `tile-content` 12, `tile-field` 46. `fixed` e
-   `expanded=true` **non li usa nessuno**. Le due istanze `selectable` vanno migrate PRIMA di
-   cancellare la variante che le ospita. E `expanded` su `tile-content` e’ **inerte**: le due
-   varianti `fixed` differiscono per l’etichetta dell’azione (contenuto dello slot `Actions`) e
-   per un FRAME grezzo (`Field / Stato`), che e’ un’istanza scollegata da ricomporre.
-   ⚠ Resta da misurare: gli slot delle istanze sono autorati o ereditati? **Il predicato NON e’
-   distruttivo**: `instance.overrides` elenca i nodi sovrascritti, oppure si confronta
-   `slot.children` con quelli della main.
+1. ✅ **Tiles — un asse in un posto solo — ESEGUITA il 05/09.** `tile` 4 → **2** varianti (asse
+   `expanded`), `tile-content` 4 → **3** (asse `layout`); gate a **quattro impronte identiche al
+   baseline**, `tsc` pulito, i tre gate Code Connect verdi e `component-props*.json` rigenerati.
+   Diario in [`scratchpad/famiglia-tile.md`](scratchpad/famiglia-tile.md) §5.
+   **Il predicato che l’ha autorizzata è che lo slot `Content` di `tile` è AUTORATO da tutti e 66
+   i consumatori vivi**, quindi l’asse `layout` lì governava soltanto il contenuto di DEFAULT di
+   uno slot che nessuno eredita: inerte su 66 su 66. ⚠ Il predicato «autorato o ereditato» non si
+   scrive confrontando il PREFISSO dell’id del figlio col percorso dell’istanza — quello è vero
+   anche per il contenuto autorato: si confronta l’**ultimo segmento** dell’id con l’insieme degli
+   id che stanno dentro la main (`dentroMain: false` ⇒ autorato). Una prova positiva usa-e-getta —
+   due varianti che condividono una property SLOT, due istanze con contenuto autorato,
+   `setProperties` + `swapComponent`, rilettura in chiamata pulita — ha mostrato che il contenuto
+   sopravvive: costruita perché il 04/09 una prova distruttiva aveva svuotato 64 slot.
+   **E tutti e due i template Code Connect avevano già chiesto esattamente questa modifica, dai
+   due lati**: `tile-content` scriveva che le due varianti `expanded` producono lo STESSO markup
+   (l’espansione vive su elementi FUORI da `.tile-row`), `tile` che `layout` non decide niente lì.
+   ⚠ `setProperties({layout:'fluid'})` sull’istanza dentro `expanded=true` falliva («Unable to find
+   a variant with those property values») perché la combinazione non esisteva: si collassa PRIMA
+   l’asse del figlio. Il `FRAME "Field / Stato"` — un’istanza scollegata — è stato ricomposto
+   spostando dentro il `tile-field` della gemella **prima** di cancellarla.
+   ⚠ **Aperta, e dichiarata nel template**: lo stato «espandibile ma CHIUSO» non è più
+   rappresentabile — `expanded=false` non contiene il nodo slot `Details`, e aggiungercelo chiede
+   `createSlot()`, che genera un id di property NUOVO (il set si ritroverebbe due `Details`). Il
+   kit ce l’ha (`.panel-collapse.collapse` senza `.in`); oggi non lo usa nessun consumatore.
 2. **Vetrina dei contenitori di famiglia**: blocco EXAMPLE / DOC accanto al campione per
    `.tab-content`, `.offcanvas-item`, `.offcanvas-panel` (lo slot vuoto e i metadata spenti non
    si mostrano nudi). I tre hanno gia’ il prefisso «.» dallo script di ripristino.

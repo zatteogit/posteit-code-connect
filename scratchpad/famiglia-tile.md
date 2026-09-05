@@ -138,3 +138,88 @@ catturato la sua **lunghezza** e non il suo contenuto.
 > e un'emoji fuori dal BMP (`🔓`) vale 2 contro 1.
 
 Copia di sicurezza del testo recuperato: `scratchpad/tile-content-descrizione-recuperata.txt`.
+
+## 5. Gli assi in un posto solo (voce 31 §1)
+
+**`tile` 4 → 2 varianti** (asse `expanded`), **`tile-content` 4 → 3** (asse `layout`).
+Cancello: quattro impronte identiche alla cifra, 200 frame, zero stantie.
+
+### Il predicato che l'ha autorizzata, e quello che avevo scritto sbagliato
+
+La voce chiedeva di misurare se gli slot dei consumatori fossero autorati o ereditati, e
+avvertiva che **il predicato non è distruttivo**. Il primo che ho scritto era però **inutile**:
+confrontavo se l'id del figlio di slot cominciasse col percorso dell'istanza — ma *anche* il
+contenuto autorato ha quel percorso (`I…;…`), come questo repo aveva già scritto il 03/09.
+
+> **Il predicato che discrimina è l'ULTIMO SEGMENTO dell'id.** Un figlio **ereditato** ha id
+> `<percorso istanza>;<id del nodo dentro la main>`; uno **autorato** ha id
+> `<percorso istanza>;<id fresco>`, che dentro la main non esiste. Con quello:
+> `dentroMain: false` su **tutti e quattro** i consumatori — cioè lo slot `Content` è autorato
+> da **66 istanze su 66**, e l'asse `layout` su `tile` governava soltanto il contenuto di
+> *default* di uno slot che nessuno eredita. **Inerte su 66 su 66.**
+
+Consumatori delle varianti da cancellare, censiti su tutte le page di libreria più i 200 frame:
+`layout=fixed` **0**, `layout=selectable` 8 (migrate prima), `expanded=true` **0**.
+
+### Il controllo positivo, e che cosa doveva contenere
+
+Il 04/09 una prova distruttiva dentro una passata mista aveva svuotato lo slot `Content` di 64
+istanze di `tile` (−4430 su 16 frame di quattro schermate chiuse). Qui il rischio era lo stesso,
+quindi il controllo è stato costruito **prima** e con dentro il meccanismo che si può rompere:
+un set usa-e-getta con **due varianti che condividono la property SLOT**, **due istanze con
+contenuto AUTORATO**, un cambio di variante con `setProperties` sull'una e `swapComponent`
+sull'altra, e la rilettura **in chiamata pulita**. Tutti e due hanno conservato il contenuto.
+Materiale cancellato.
+
+> **Un effetto collaterale che il controllo ha mostrato e che non cercavo**: una volta
+> materializzato, lo slot conserva anche il figlio di **default** ereditato, che diventa un
+> figlio vero e **non segue più la variante**. Nel controllo, dopo lo swap a `asse=due`, il
+> figlio di default leggeva ancora `default asse=uno`.
+
+### La ricomposizione che il collasso ha reso obbligatoria
+
+Le due varianti `fixed` di `tile-content` avevano **contenuto identico** (stesse tre coppie di
+testi) e differivano per una cosa sola: in `expanded=false` il campo Stato era un **FRAME
+staccato** (`Field / Stato`), in `expanded=true` un `tile-field` vero. Cancellare la seconda
+avrebbe tenuto la peggiore: il `tile-field` è stato **spostato** nella superstite prima della
+cancellazione, e il frame grezzo rimosso. Contenuto identico, un'istanza scollegata in meno.
+
+### I template avevano già chiesto questa correzione, dai due lati
+
+- `tile-default.figma.ts` divergenza 5: *«`layout` è duplicata … Andrebbe lasciata solo sul
+  contenuto, con qui una BOOLEAN `expandable`.»*
+- `tile-content.figma.ts` divergenza 2: *«Le due varianti `expanded=false` / `expanded=true`
+  producono lo STESSO markup. La property andrebbe spostata su un componente `tile` /
+  `panel-tile` che possieda entrambi i lati del collapse.»*
+- e la sua divergenza 5: *«Anche `layout` è duplicata fra i due: va lasciata solo qui.»*
+
+> **Il backlog dei template non è una nota di colore: qui conteneva la diagnosi completa, scritta
+> due volte e da due lati, mesi prima che la voce di `RESIDUI.md` la riscoprisse.** Chi apre una
+> voce di architettura dovrebbe leggere i template della famiglia **prima** di misurare.
+
+⚠ **Residuo dichiarato dal collasso**: lo stato «espandibile ma CHIUSO» non è più
+rappresentabile — `expanded=false` non contiene il nodo slot `Details`, quindi «niente pannello»
+e «pannello chiuso» collassano in un valore solo, e il template emette il pannello solo per
+`expanded=true`. Il kit ce l'ha (`.panel-collapse.collapse` senza `.in`). Servirebbe una BOOLEAN
+`expandable`, ma aggiungere lo slot a `expanded=false` chiede `createSlot()`, che genera un id di
+property nuovo: il set si ritroverebbe **due** `Details`. Zero consumatori oggi.
+
+## 6. Il dump REST: le descrizioni sono PUBBLICATE, le property sono VIVE
+
+Trovato qui, e vale per ogni giro che tocca Figma e poi riesegue i gate Code Connect.
+
+| endpoint | che cosa restituisce |
+|---|---|
+| `description` di un component set | l'ultima versione **PUBBLICATA** |
+| `componentPropertyDefinitions` | lo stato **VIVO** del file |
+
+La prima metà è ciò che ha reso possibile recuperare la descrizione sovrascritta (§4). La seconda
+è ciò che rende `tools/dump_component_props_rest.mjs` utilizzabile **subito dopo** una modifica
+di assi, senza pubblicare: rigenerato, dava già `tile → [Content, Details, expanded]` e
+`tile-content → [Leading, Fields, Actions, layout]`. I tre gate: **349 template confrontati,
+nessuna property letta e non dichiarata; 189 template, nessun drift di enum; nessun `tile` fra
+le 82 property dichiarate e mai lette.** `npx tsc --noEmit` pulito.
+
+> **In questo progetto non si pubblica mai da script, quindi la copia pubblicata precede sempre
+> la scrittura appena fatta.** È questo — non una proprietà dell'API — a rendere la REST un undo
+> valido per le descrizioni. Se un giorno si pubblicasse in mezzo a un giro, l'undo sparirebbe.

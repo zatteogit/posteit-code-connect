@@ -1733,13 +1733,6 @@
       "fixed",
       "selectable"
      ]
-    },
-    "expanded": {
-     "type": "VARIANT",
-     "options": [
-      "false",
-      "true"
-     ]
     }
    }
   },
@@ -1754,14 +1747,6 @@
     "Details#10718:7": {
      "type": "SLOT",
      "options": null
-    },
-    "layout": {
-     "type": "VARIANT",
-     "options": [
-      "fluid",
-      "fixed",
-      "selectable"
-     ]
     },
     "expanded": {
      "type": "VARIANT",
