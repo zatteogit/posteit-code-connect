@@ -16971,3 +16971,102 @@ padding 2/24, raggio 30, 16/46 peso 600, icona `052a-chat-m` con `margin-right: 
 > sul markup** finché qualcuno non li conta: è la trappola già pagata il 04/09 sulle etichette
 > nascoste (132 contro 31). Un censimento sul kit esclude `__*`; e ogni tanto la cartella va
 > guardata.
+
+## La pillola «Liste», e uno SLOT aggiunto a una main con SESSANTA consumatori (05/09)
+
+Quinta delle dodici pillole di `ui-elements-form`: **1758,8 · 1335,6 · 1263,6 · 1191,6** contro
+i 1758,75 · 1335,56 · 1263,56 · 1191,56 del kit, ogni cella al centesimo, 29 stringhe per banda.
+Σ **115472,06 → 109818,46**. Diario in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 6.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-list.html`, DOM a quattro
+larghezze). `.list-file li a` è **16/24** con `padding: 3px 0 3px 35px` — i 35 sono il posto
+dell'icona (`background-position: left 2px`, `background-size: 24px`) — blu `#0047bb` oppure
+**`#1a1c1e` sotto `.list-black`**, che cambia **anche l'icona** (`076a-description-m` invece di
+`-primary33`); i tre tipi di file (`pdf`, `doc`, `excel`) condividono lo stesso glifo, e a
+distinguerli è solo il colore. `.note` è **12/18 ls 0,6** e sta DENTRO l'`a`, quindi eredita il
+colore del link. `.list-file li` ha `margin-bottom: 17,6` tranne l'ultimo; `h3.area-heading.mt-0`
+è 20/30 margine 0/8 e `h4.area-heading` 20/28 margine 24/8.
+
+> **Il kit ha DUE forme di `.box-rack` con `list-file`, e la differenza è dove sta la `<ul>`.**
+> **A** = `ul.list-file › li › .box-rack › .box-body › a` (`documentale`, cella 8 della pillola);
+> **B** = `.box-rack › .box-body › ul.list-file › li › a` (`form-privacy`, `bacheca`, celle 3-4).
+> Rendono identiche — in A l'icona e il rientro di 35 li dà il `li` **esterno**, in B quello
+> interno — quindi il modello che le serve entrambe è **uno SLOT sul rack**: chi è in forma B ci
+> mette un `list`, chi è in forma A un `list-item`. *Due strutture che rendono uguale non sono la
+> stessa cosa: la differenza si vede solo nel markup, e decide che cosa va nello slot.*
+
+### ⚠ L'incidente, e le due ragioni indipendenti che rendevano credibile il censimento
+
+`box-message-rack-file` ha ricevuto il `Content` SLOT dopo un censimento che diceva **«0
+consumatori»**. Ne ha **60**, su quattro schermate — `bacheca` 8, `documentale` 16,
+`form-privacy` 12, `ui-elements-form` 24 — e **28 hanno perso il testo autorato**, prendendo il
+default del nuovo slot. Il gate lo ha detto in dieci minuti: `documentale` xs **−84**,
+`form-privacy` xs **−72** e sm **−24**, su due schermate **chiuse**.
+
+> **Il censimento era falso per due ragioni che si sommano, ed è la coppia a renderlo
+> credibile.** `getInstancesAsync` non vede le istanze dentro uno SLOT — nota già scritta due
+> volte in questo file — **e** il predicato per NOME non le trova comunque, perché sulla pagina
+> il layer si chiama `li list-file-pdf` o `box-rack box-cyan`, mai come il componente. Con una
+> ragione sola qualcosa sarebbe emerso; con due, ogni verifica indipendente conferma lo zero. Il
+> censimento che regge cammina i 204 frame e confronta **`mainComponent.id`**, e costa una
+> chiamata.
+
+> **È il disastro di `hero-intro` (02/09) ripetuto, e la regola che l'avrebbe evitato era già
+> scritta un gradino più in là.** Avevo il predicato giusto per *rimuovere* un nodo — «porta
+> qualcosa su una qualunque delle sue ISTANZE?» — e non quello per *aggiungerne uno*, che viene
+> prima: **quante istanze ha, con un metodo che le veda tutte.** Un undo non esiste: gli
+> override d'istanza vivevano su un nodo che non c'è più.
+
+> **Il contenuto si ricostruisce dal KIT, che è la sorgente migliore di quella persa.** Le
+> quattro stringhe di `documentale` e le tre di `form-privacy` stanno nel markup; più
+> `tone = neutral` (le due `ul` portano `.list-black`) e, **su `documentale` sola, lo stile a
+> 14/20** — perché lì la `ul` porta anche `fs-small` e `form-privacy` no. *La stessa famiglia
+> rende due corpi diversi, e a deciderlo è un'utility del consumatore.*
+
+> **Il difetto era invisibile a tre bande su quattro, e la ragione è l'equalizzazione.** Su
+> `documentale` i rack stanno in `.equalize-wrap-1`: da sm `doEqualize` scrive un `min-height`
+> pari al massimo del gruppo, quindi un contenuto più corto non muove la scatola; a xs
+> l'equalizzazione è **spenta** e i −84 saltano fuori interi. *Un clamp che assorbe il difetto a
+> tre bande su quattro è la firma già pagata su `b04`: il difetto c'è ovunque, e si vede dove il
+> clamp non morde.*
+
+> **La verifica che chiude non è l'altezza: è il numero di RIGHE.** Dopo il ripristino le
+> etichette misurano 40/60/40/40 a xs dove il kit dà `a` di 46/66/46/46 — i 6 pixel sono il
+> `padding: 3px 0 3px` dell'`a`, che in Figma sta sull'item — e ogni punto di andata a capo
+> coincide, su otto bande e ventotto rack. *Un totale si azzecca col contenuto sbagliato; un
+> punto di andata a capo no.*
+
+> ⚠ **`Ricevuta 2` — il default che ha sovrascritto tutto — è il testo VERO del kit su
+> `bacheca`.** Per questo quelle otto istanze non si sono mosse né in altezza né in contenuto, e
+> il gate non le ha segnalate: *un default preso da un consumatore reale nasconde il danno che fa
+> agli altri.*
+
+**Correzioni di famiglia dello stesso giro, tutte misurate contro il kit**: `list-item
+family=file` da 54 a **48** (`Content` gap 4 → 0 perché `li p { margin-bottom: 0 }`, `Meta` da
+`body/small/regular` a `body/extrasmall/regular`, colore ri-legato alla stessa variabile della
+Label); `list-file` padding e gap del componente da 40 a **0** (`ul.list-file` ha `padding: 0`);
+`list-file-item` gap del `box-body` 8 → **11** (i 35 del kit sono icona 24 + 11) e l'asse
+**`breakpoint = xs | sm-md-lg`** che mancava (`.box-rack.flex.flex-column.flex-sm-row`).
+
+**Tre trappole nuove.**
+
+> **`setTextStyleIdAsync` va atteso.** Senza `await` i cinque titoli restano al corpo di default
+> e le celle escono 23/47 invece di 38/60 — nessun errore, e la rilettura conferma il valore
+> vecchio.
+
+> **I token di griglia risolvono al livello di PAGINA, non a quello della riga annidata.**
+> `tech/grid/wrap/xs-1-sm-2` e `tech/grid/width/content/recipe/xs-12-sm-6` valgono tutti e due
+> **558** (la `col-6` di pagina) e forzavano un rack per linea. In una riga annidata il numero
+> **si calcola** — `(ul − 24)/2` = 533 · 433 · 323 — con la formula nel nome del nodo, che è
+> anche il modo di dire perché non è un token.
+
+> **Clonando una variante orizzontale in una verticale, `primaryAxisAlignItems: SPACE_BETWEEN`
+> resta e rende l'`itemSpacing` INERTE** (le xs uscivano 98/102 invece di 106/110); e il
+> `layoutSizingVertical: 'FILL'` dei figli, ereditato dalla riga orizzontale, va riportato a
+> `HUG`. *Cambiare `layoutMode` reinterpreta il sizing dei figli* — quinta volta.
+
+**Cancello**: 204 righe, **571 575,3403** (172 618,9422 · 133 885,2347 · 132 617,2886 ·
+132 453,8748), zero stantie e zero sbordi, con le **200 righe preesistenti identiche riga per
+riga** dopo la riparazione. ⚠ E in questo giro non lo erano: senza il confronto riga per riga la
+somma di p0 sarebbe stata comunque diversa, ma non avrebbe detto *chi*.

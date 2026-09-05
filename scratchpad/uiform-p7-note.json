@@ -1,0 +1,568 @@
+{
+ "414": {
+  "aBlu": {
+   "w": 356,
+   "h": 48,
+   "fs": "16px",
+   "lh": "24px",
+   "ls": "normal",
+   "col": "rgb(0, 71, 187)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    3,
+    0,
+    3,
+    35
+   ],
+   "t": "Giacenza gratuita Condizioni generali di servizio (.pdf)"
+  },
+  "noteBlu": {
+   "w": 321,
+   "h": 18,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(0, 71, 187)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Condizioni generali di servizio (.pdf)"
+  },
+  "aNero": {
+   "w": 356,
+   "h": 48,
+   "fs": "16px",
+   "lh": "24px",
+   "ls": "normal",
+   "col": "rgb(26, 28, 30)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    3,
+    0,
+    3,
+    35
+   ],
+   "t": "Giacenza gratuita Condizioni generali di servizio (.pdf)"
+  },
+  "noteNero": {
+   "w": 321,
+   "h": 18,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Condizioni generali di servizio (.pdf)"
+  },
+  "h3": {
+   "w": 356,
+   "h": 30,
+   "fs": "20px",
+   "lh": "30px",
+   "ls": "normal",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    8,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Liste"
+  },
+  "h4": [
+   {
+    "w": 356,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Lista documentazione"
+   },
+   {
+    "w": 356,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (singoli)"
+   },
+   {
+    "w": 356,
+    "h": 56,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (singoli) con vincolo"
+   },
+   {
+    "w": 356,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (multipli)"
+   }
+  ],
+  "tag": {
+   "w": 133.69,
+   "h": 24,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "flex",
+   "mar": [
+    8,
+    16,
+    8,
+    8
+   ],
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "t": "File scaricato"
+  },
+  "tagIcona": {
+   "w": 24,
+   "h": 24,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "block",
+   "mar": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": ""
+  },
+  "tagImg": {
+   "w": 18,
+   "h": 13,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "inline",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": ""
+  },
+  "tagTesto": {
+   "testo": "File scaricato"
+  }
+ },
+ "1334": {
+  "aBlu": {
+   "w": 533,
+   "h": 48,
+   "fs": "16px",
+   "lh": "24px",
+   "ls": "normal",
+   "col": "rgb(0, 71, 187)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    3,
+    0,
+    3,
+    35
+   ],
+   "t": "Giacenza gratuita Condizioni generali di servizio (.pdf)"
+  },
+  "noteBlu": {
+   "w": 498,
+   "h": 18,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(0, 71, 187)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Condizioni generali di servizio (.pdf)"
+  },
+  "aNero": {
+   "w": 533,
+   "h": 48,
+   "fs": "16px",
+   "lh": "24px",
+   "ls": "normal",
+   "col": "rgb(26, 28, 30)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    3,
+    0,
+    3,
+    35
+   ],
+   "t": "Giacenza gratuita Condizioni generali di servizio (.pdf)"
+  },
+  "noteNero": {
+   "w": 498,
+   "h": 18,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "400",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Condizioni generali di servizio (.pdf)"
+  },
+  "h3": {
+   "w": 1090,
+   "h": 30,
+   "fs": "20px",
+   "lh": "30px",
+   "ls": "normal",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "block",
+   "mar": [
+    0,
+    0,
+    8,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": "Liste"
+  },
+  "h4": [
+   {
+    "w": 1090,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Lista documentazione"
+   },
+   {
+    "w": 1090,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (singoli)"
+   },
+   {
+    "w": 1090,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (singoli) con vincolo"
+   },
+   {
+    "w": 1090,
+    "h": 28,
+    "fs": "20px",
+    "lh": "28px",
+    "ls": "normal",
+    "col": "rgb(26, 28, 30)",
+    "weight": "600",
+    "disp": "block",
+    "mar": [
+     24,
+     0,
+     8,
+     0
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "t": "Liste documentazione box (multipli)"
+   }
+  ],
+  "tag": {
+   "w": 133.69,
+   "h": 24,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "flex",
+   "mar": [
+    8,
+    16,
+    8,
+    8
+   ],
+   "pad": [
+    3,
+    10,
+    3,
+    10
+   ],
+   "t": "File scaricato"
+  },
+  "tagIcona": {
+   "w": 24,
+   "h": 24,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "block",
+   "mar": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": ""
+  },
+  "tagImg": {
+   "w": 18,
+   "h": 13,
+   "fs": "12px",
+   "lh": "18px",
+   "ls": "0.6px",
+   "col": "rgb(26, 28, 30)",
+   "weight": "600",
+   "disp": "inline",
+   "mar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": ""
+  },
+  "tagTesto": {
+   "testo": "File scaricato"
+  }
+ }
+}

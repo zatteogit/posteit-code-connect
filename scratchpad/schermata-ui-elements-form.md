@@ -477,16 +477,134 @@ Quarta delle dodici, e la più piccola: **308 · 256 · 256 · 256**, il kit all
 > conteggio sul kit risulta gonfiato**, che è la trappola già pagata il 04/09 sulle
 > etichette nascoste (132 contro 31).
 
+## Giro 6 (05/09) — la pillola [7] «Liste», e il censimento che diceva «0 consumatori»
+
+Quinta delle dodici, e la piu' articolata finora: **1758,8 · 1335,6 · 1263,6 · 1191,6**
+contro i 1758,75 · 1335,56 · 1263,56 · 1191,56 del kit, con **ogni cella al centesimo** e 29
+stringhe identiche per banda. Σ **115472,06 → 109818,46**; le altre 50 schermate ferme riga
+per riga (impronte `2580126894 · 3956710278 · 2696687554 · 2063287097`).
+
+Un `fieldset` con UNA `.row` di nove celle `col-sm-12` che alternano intestazioni e blocchi
+diversi — liste file, box-rack singoli, box-rack con bottone, e una griglia equalizzata di
+quattro box. La sonda (`scratchpad/sonda-uiform-liste.mjs`) misura **ogni cella
+separatamente**: le celle di una `.row` non hanno la stessa struttura, e un totale non dice
+quale sia sbagliata.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-list.html`, DOM a
+414·768·1024·1334, `scratchpad/uiform-p7.json` e `uiform-p7-note.json`):
+
+- celle a lg **38/60/137,59/60/313,19/60/181,59/60/231,19**, a md `…161,59…279,19`, a sm
+  `…161,59/60/337,19/60/181,59/60/327,19`, a xs `30/28/315,19/28/385,19/56/233,59/28/492,78`;
+- `.list-file li a` **16/24** con `padding: 3px 0 3px 35px` — i 35 sono il posto dell'icona
+  (`background-position: left 2px`, `background-size: 24px`), blu `#0047bb` oppure
+  **`#1a1c1e` sotto `.list-black`**, che cambia anche l'icona (`076a-description-m` invece di
+  `-primary33`);
+- `.note` e' **12/18 ls 0,6** e sta DENTRO l'`a`, quindi **eredita il colore del link**;
+- `h3.area-heading.mt-0` 20/30 peso 600 margine 0/8; `h4.area-heading` 20/28 margine 24/8;
+- `.list-file li` ha `margin-bottom: 17,6` tranne l'ultimo; i tre tipi di file (`pdf`, `doc`,
+  `excel`) condividono lo **stesso glifo**: a distinguerli e' solo il colore, cioe' il tono;
+- `.tag.tag-success` 133,69×24, padding 3/10, margine 8/16/8/8, fondo `#eff9ec`, raggio 16,
+  icona 24×24 con `margin-right: 4`.
+
+**Il kit ha DUE forme di `.box-rack` con `list-file`, e valgono per tutto il file:**
+
+| | struttura | dove |
+|---|---|---|
+| **A** | `ul.list-file` › `li` › `.box-rack` › `.box-body` › `a` | pillola cella 8, `documentale` |
+| **B** | `.box-rack` › `.box-body` › `ul.list-file` › `li` › `a` | pillola celle 3-4, `form-privacy`, `bacheca` |
+
+Rendono identiche — in A l'icona e il rientro di 35 li da' il `li` esterno, in B quello
+interno — ma la `<ul>` sta da due parti diverse. Il modello che le serve entrambe e' **uno
+SLOT sul rack**: chi e' in forma B ci mette un `list`, chi e' in forma A un `list-item`.
+
+**Correzioni di famiglia, tutte misurate contro il kit.** `list-item family=file`: `Content`
+gap 4 → **0** (`li p { margin-bottom: 0 }`), `Meta` da `body/small/regular` a
+**`body/extrasmall/regular`** e colore ri-legato alla stessa variabile della Label — le quattro
+varianti da 54 a **48**, il valore del kit. `list-file`: padding e gap del componente da 40 a
+**0** (`ul.list-file` ha `padding: 0`). `list-file-item`: `box-body` gap 8 → **11** (i 35 del
+kit sono icona 24 + 11), il `tag-wrap` per i margini `m-2 me-3`, e l'asse **`breakpoint =
+xs | sm-md-lg`** che mancava (`.box-rack.flex.flex-column.flex-sm-row`).
+
+### ⚠ L'incidente: uno SLOT aggiunto a una main con SESSANTA consumatori
+
+`box-message-rack-file` ha ricevuto il `Content` SLOT dopo un censimento che diceva **«0
+consumatori»**. Ne ha **60**, su quattro schermate — `bacheca` 8, `documentale` 16,
+`form-privacy` 12, `ui-elements-form` 24 — e **28 hanno perso il testo autorato**, prendendo
+il default del nuovo slot. Il gate lo ha detto in dieci minuti: `documentale` xs **−84**,
+`form-privacy` xs **−72** e sm **−24**, su due schermate **chiuse**.
+
+> **Il censimento era falso per due ragioni indipendenti, ed e' la coppia a renderlo
+> credibile.** `getInstancesAsync` non vede le istanze dentro uno SLOT (nota gia' scritta due
+> volte in questo repo), e il predicato per NOME non le trova comunque: sulla pagina il layer
+> si chiama `li list-file-pdf` e `box-rack box-cyan`, mai come il componente. Il censimento che
+> regge cammina i 204 frame e confronta **`mainComponent.id`** — e costa una chiamata.
+
+> **E' il disastro di `hero-intro` (02/09) ripetuto: aggiungere uno SLOT a una main con
+> consumatori distrugge il loro contenuto autorato, e non c'e' undo.** La regola che avevo
+> gia' scritto — *«il predicato non e' "questo nodo porta qualcosa?" ma "porta qualcosa su una
+> qualunque delle sue ISTANZE?"»* — vale prima ancora: **quante istanze ha?**, con un metodo
+> che le veda tutte.
+
+> **Il contenuto si e' ricostruito dal KIT, che e' la sorgente migliore di quella persa.** Le
+> quattro stringhe di `documentale` (`documentale.shtml:233-268`) e le tre di `form-privacy`
+> (`form-privacy.shtml:105-205`), piu' `tone = neutral` (le due `ul` portano `.list-black`) e,
+> **su `documentale` sola, lo stile a 14/20** — perche' li' la `ul` porta anche `fs-small`,
+> mentre `form-privacy` no. *La stessa famiglia rende due corpi diversi, e a deciderlo e'
+> un'utility del consumatore.*
+
+> **Il difetto era invisibile a tre bande su quattro, e la ragione e' l'equalizzazione.** Su
+> `documentale` i rack stanno in `.equalize-wrap-1`: da sm `doEqualize` scrive un `min-height`
+> pari al massimo del gruppo, quindi un contenuto piu' corto non muove la scatola. A xs
+> l'equalizzazione e' **spenta** e i −84 saltano fuori interi. *Un clamp che assorbe il difetto
+> a tre bande su quattro e' la firma gia' pagata su `b04`: il difetto c'e' ovunque, e si vede
+> dove il clamp non morde.*
+
+> **La verifica che chiude non e' l'altezza: e' il numero di RIGHE.** Dopo il ripristino le
+> etichette misurano 40/60/40/40 a xs e il kit da' `a` di 46/66/46/46 — i 6 pixel sono il
+> `padding: 3px 0 3px` dell'`a`, che in Figma sta sull'item. Otto bande, ventotto rack, e ogni
+> punto di andata a capo coincide col kit. *Un totale si azzecca col contenuto sbagliato; un
+> punto di andata a capo no.*
+
+> ⚠ **`Ricevuta 2` — il default che ha sovrascritto tutto — e' il testo VERO del kit su
+> `bacheca`** (`bacheca.shtml`, due chip del tile). Per questo quelle otto istanze non si sono
+> mosse ne' in altezza ne' in contenuto, e il gate non le ha segnalate: un default preso da un
+> consumatore reale nasconde il danno che fa agli altri.
+
+**Trappole del giro, tutte pagate.**
+
+> **`setTextStyleIdAsync` va atteso.** Senza `await`, i cinque titoli sono rimasti al corpo di
+> default e le celle uscivano 23/47 invece di 38/60.
+
+> **I token di griglia risolvono al livello di PAGINA, non a quello della riga annidata.**
+> `tech/grid/wrap/xs-1-sm-2` e `tech/grid/width/content/recipe/xs-12-sm-6` valgono tutti e due
+> **558** (la `col-6` di pagina) e forzavano un rack per linea. Nella riga annidata il numero
+> **si calcola**: `(ul − 24)/2` = 533 · 433 · 323, con la formula nel nome del nodo.
+
+> **Clonando una variante orizzontale in una verticale, `primaryAxisAlignItems: SPACE_BETWEEN`
+> resta e rende l'`itemSpacing` INERTE** — le xs uscivano 98/102 invece di 106/110. E il
+> `layoutSizingVertical: 'FILL'` dei figli, ereditato dalla riga orizzontale, va riportato a
+> `HUG`: *cambiare `layoutMode` reinterpreta il sizing dei figli*, quinta volta.
+
+> **A xs i margini fra le celle collassati vivono nella RIGA**, non nelle celle: si scrivono
+> come `paddingTop` della cella successiva (0/24/8/24/8/24/8/24/8), e la cella 8 ne chiede
+> **16**, che sono 8 di gap piu' l'`mt-2` della sua `ul`, contenuto dalla `.row` interna.
+
 ## Che cosa resta
 
-**Otto pillole su dodici.** Σ **115472,06** (era 116652,06; −1180, la somma dei quattro
-contributi). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[4] Popover**
-è già fatta, quindi tocca alle medie — **[7] Liste** (1192, 50 istanze, 24 famiglie), **[6]
-Summary** (1403, 66, 19), **[8] Message** (2998, 70, 18) — e infine le tre grandi:
-**[10] Buttons - Light** (2612, 214, 13), **[9] OtherElements** (2932, 175, 40),
-**[2] GenericForm - Table** (4541, 62, 16) e **[0] GenericForm** (6668, 342, 38).
+**Sette pillole su dodici.** Σ **109818,46** (era 115472,06; −5653,6, la somma dei quattro
+contributi della pillola Liste). L'ordine resta dalle piccole alle grandi, per costo di
+composizione: **[6] Summary** (1403, 66 istanze, 19 famiglie), **[8] Message** (2998, 70, 18),
+poi le grandi — **[10] Buttons - Light** (2612, 214, 13), **[9] OtherElements** (2932, 175,
+40), **[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668, 342, 38).
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
 popover aveva verificato l'eccezione a due wrap. Il modello fuso regge: padding del wrap sul nodo
 che dipinge, e la pillola esce alla misura del kit alle quattro bande.
+
+⚠ **Aperte dal giro 6**, con la misura (v. `RESIDUI.md`): la duplicazione fra `list family=file`
+e `list-file` — modellano tutte e due `ul.list-file`, tutte e due con `Items:SLOT` e gap 17,6;
+la famiglia `.box-rack`, dove tre famiglie Figma modellano specializzazioni e manca il
+contenitore generico; `list-file-item action=delete, breakpoint=xs`, costruita nella struttura
+ma **col contenuto non misurato** (da verificare nel giro `[0] GenericForm`); e la larghezza
+128 del tag `status=downloaded` contro i 133,69 del kit.

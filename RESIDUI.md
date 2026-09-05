@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **4 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals), Σ 115472,06. Restano le **otto** rimanenti |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **5 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals, Liste), Σ 109818,46. Restano le **sette** rimanenti |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -669,11 +669,28 @@ i due bottoni non entrano in 356 e vanno a capo. I due `.modal` dell'include son
 del wrap e al primo paint non rendono (`display: none`, h=0 alle quattro bande): misurato, non
 assunto, quindi non vanno in Figma.
 
-**Che cosa resta**: comporre le altre **otto**, una per volta, dalle piccole alle grandi per
-costo di composizione — le medie (**[7] Liste** 1192, **[6] Summary** 1403, **[8] Message**
-2998), poi **[10] Buttons - Light** (2612), **[9] OtherElements** (2932),
-**[2] GenericForm - Table** (4541) e infine **[0] GenericForm** (6668, 342 istanze, 38
-famiglie). Il blocco che le ospita è
+**Composta il 05/09 anche la [7] Liste** — 1758,8 · 1335,6 · 1263,6 · 1191,6, il kit al
+centesimo su nove celle e 29 stringhe per banda, Σ **115472,06 → 109818,46**. Con lei quattro
+correzioni di famiglia misurate contro il kit (`list-item family=file` da 54 a **48**;
+`list-file` padding e gap del componente a 0; `list-file-item` gap del `box-body` a 11 e
+l'asse `breakpoint` che mancava; lo SLOT `Content` su `box-message-rack-file`) — e **un
+incidente**, sotto.
+
+⚠ **L'incidente: uno SLOT aggiunto a una main con SESSANTA consumatori.** Il censimento
+diceva «0 consumatori» ed era falso per due ragioni indipendenti — `getInstancesAsync` non
+vede le istanze dentro uno SLOT, e sulla pagina il layer non porta mai il nome del componente
+(`li list-file-pdf`, `box-rack box-cyan`). Ne ha **60**, su quattro schermate, e **28 hanno
+perso il testo autorato**: `documentale` xs −84, `form-privacy` xs −72 e sm −24, tutte e due
+**chiuse**. Ricostruito dal kit — che è la sorgente migliore di quella persa — con
+`tone = neutral` (le due `ul` portano `.list-black`) e, **su `documentale` sola**, lo stile a
+**14/20**, perché lì la `ul` porta anche `fs-small`. Dopo: tutte e otto le bande al kit, con i
+punti di andata a capo che coincidono. *Prima di toccare una main, quante istanze ha — con un
+metodo che le veda tutte.*
+
+**Che cosa resta**: comporre le altre **sette**, una per volta, dalle piccole alle grandi per
+costo di composizione — le medie (**[6] Summary** 1403, **[8] Message** 2998), poi
+**[10] Buttons - Light** (2612), **[9] OtherElements** (2932), **[2] GenericForm - Table**
+(4541) e infine **[0] GenericForm** (6668, 342 istanze, 38 famiglie). Il blocco che le ospita è
 già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
 `padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
 
@@ -1448,18 +1465,74 @@ verifica, perché le loro altezze non devono muoversi.
 **Nel frattempo** la pillola Modals porta i due valori come override d'istanza, con la ragione
 nel nome del nodo.
 
+
+### 36 · `list family=file` e `list-file` modellano lo stesso `ul` — ⚪ aperta il 05/09
+
+Due famiglie Figma con la **stessa ancora** (`ul.list-file`, `core.css:11062-11145`), tutte e
+due con `Items` come SLOT e gap 17,6, tutte e due usate. `list family=file` e' un valore
+dell'asse della famiglia generica `list`; `list-file` e' un set a se'.
+
+**Che cosa serve per chiuderla**: il censimento dei consumatori di ciascuna sui 204 frame e
+sulle page di libreria, poi il consolidamento su quella con piu' consumatori — con
+`swapComponent`, che conserva gli override per nome. ⚠ Prima del consolidamento va confrontata
+la **firma strutturale** delle due: se e' identica lo swap non puo' muovere un pixel, e se non
+lo e' il conto va fatto nodo per nodo (regola del 04/09 sui nove ghost).
+
+### 37 · `.box-rack`: tre famiglie modellano specializzazioni e manca il contenitore — ⚪ aperta il 05/09
+
+Nel kit `.box-rack` e' un contenitore generico (`core.css:11145+`) che porta fondo, raggio e
+padding, e che i modificatori (`box-cyan`, `bg-cyan`, `box-danger`, `box-warning`,
+`box-success`, `box-grey`, `box-green`, `box-recommended`) specializzano. In Figma esistono
+`box-message-rack-file`, `box-message-rack-custom` e i rack dentro `Box-Rack` — cioe' tre
+specializzazioni e **nessuna base**.
+
+**Che cosa serve per chiuderla**: il censimento delle combinazioni di classe che il kit RENDE
+(non di quelle che il CSS dichiara — la regola dell'ancora vale sulle combinazioni), e da li' la
+decisione fra un asse `tone` su una famiglia sola e le famiglie separate che ci sono adesso.
+⚠ Il nome porta gia' l'underscore del contesto (`box-message_rack-file`?) come domanda aperta:
+la convenzione del 04/09 dice che l'underscore separa la base dal contesto, e qui la base
+sarebbe `box-rack`.
+
+### 38 · `list-file-item action=delete, breakpoint=xs`: struttura sì, contenuto non misurato — ⚪ aperta il 05/09
+
+L'asse `breakpoint = xs | sm-md-lg` e' stato aggiunto il 05/09 (`.box-rack.flex.flex-column
+.flex-sm-row`, `pills-light-genericform-list.html:86-122`) e le tre varianti `xs` sono state
+costruite per **clone**, con `layoutMode: VERTICAL`, gap 8, `actions` in `FILL`+`MAX` e i
+`componentPropertyReferences` ripristinati. Il **contenuto** della variante `action=delete` a
+xs non e' stato misurato contro il kit: nella pillola Liste quella combinazione non compare.
+
+**Che cosa serve per chiuderla**: misurarla nel giro **[0] GenericForm**, che e' l'unica altra
+pillola in cui `.box-rack.flex` compare.
+
+### 39 · Il tag `status=downloaded` e' 128 dove il kit ne da' 133,69 — ⚪ aperta il 05/09
+
+`.tag.tag-success` rende **133,69×24** (padding 3/10, margine 8/16/8/8, fondo `#eff9ec`, raggio
+16, icona 24×24 con `margin-right: 4`); l'istanza in `list-file-item action=downloaded` e'
+**128**. Lo scarto e' della **larghezza**, quindi non muove nessuna altezza — invisibile a tutti
+e tre i cancelli.
+
+**Che cosa serve per chiuderla**: leggere quale nodo governa la larghezza (`HUG` sul wrap contro
+un morsetto), e confrontare l'inchiostro dell'etichetta con quello del kit prima di scrivere un
+numero.
+
 ---
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `565 921,7402`** — 170 844,1424 · 132 525,6346 · 131 321,6885 · 131 230,2747,
-impronte `3423526916 · 3703643079 · 2425359428 · 954242199`, verificate **riga per riga**
-contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt` e ricalcolate in Python con
-`tools/gate/impronta_altezze.py`. Zero stantie, zero sbordi.
+**204 altezze, `571 575,3403`** — 172 618,9422 · 133 885,2347 · 132 617,2886 · 132 453,8748,
+impronte `2580126894 · 3956710278 · 2696687554 · 2063287097`, verificate **riga per riga**
+contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero stantie, zero sbordi.
 
-⚠ Il totale è salito da 556 345,4052 a 565 921,7402 perché `ui-elements-form` è entrata nel
-ciclo (204 righe invece di 200) e le sue quattro pillole composte pesano 9576,335: **le 200
-righe preesistenti non si sono mai mosse**, ed è quello il cancello.
+⚠ Il totale è salito da 556 345,4052 perché `ui-elements-form` è entrata nel ciclo (204 righe
+invece di 200) e le sue **cinque** pillole composte pesano 15 229,935: **le 200 righe
+preesistenti sono tornate identiche** dopo la riparazione di `documentale` e `form-privacy`,
+ed è quello il cancello.
+
+⚠ **E in questo giro non lo erano.** L'aggiunta di uno SLOT a `box-message-rack-file` ha mosso
+`documentale` xs (−84) e `form-privacy` xs/sm (−72/−24) — due schermate **chiuse**. Il gate le
+ha nominate in dieci minuti; senza il confronto riga per riga la somma di p0 sarebbe stata
+comunque diversa, ma non avrebbe detto *chi*. È la ragione per cui le quattro parti si
+confrontano con `diff`, non con la loro somma.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte. Il confronto
