@@ -28,7 +28,7 @@ const stateClass = instance.getEnum('State', {
 })
 
 const iconPosition = instance.getEnum('Icon Position', {
-  default: 'leading',
+  leading: 'leading',
   trailing: 'trailing',
 })
 

@@ -20,6 +20,32 @@ di eseguirla* — sei volte su venticinque il numero era vecchio, e due volte ca
 
 ---
 
+## Ordine di esecuzione (05/09) — deciso qui, non per voce
+
+L'utente ha risposto alle quattro domande del 05/09 e ha lasciato a me priorità e ordine.
+L'ordine non segue la gravità delle voci ma **il costo di sbagliare l'ordine**: prima ciò che
+non muove pixel e toglie una trappola a chi verrà dopo, poi la resa, e per ultimo ciò che
+cambia il numero di righe del cancello.
+
+| # | voce | perché lì | stato |
+|---:|---|---|---|
+| 1 | **30 · `Icon Position`** | zero pixel, e finché i due vocabolari convivono ogni passata su famiglie miste porta la trappola `setProperties` che solleva | ✅ **fatta il 05/09** |
+| 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | 🔄 |
+| 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ⬜ |
+| 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ⬜ |
+| 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ⬜ |
+| 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ⬜ |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ⬜ |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
+
+> **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
+> entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
+> a Σ 0, le altezze si muovono finché non tornano al valore del **kit** — un Σ 0 ottenuto con
+> un compenso non è un Σ 0. E `ui-elements-form` **entra nel ciclo**, col taglio dell'Iconset
+> fatto lato kit in `ssi_inline.py` e non nascondendo un nodo in Figma.
+
+---
+
 ## 🔴 Resa — la misura c'è, si esegue
 
 ### 1. ~~`button-default`: il kit ha TRE padding orizzontali~~ — CHIUSA il 04/09
@@ -897,34 +923,41 @@ sovrascrivibile su un'istanza. Prove in
 [`scratchpad/famiglia-lever-strip.md`](scratchpad/famiglia-lever-strip.md).
 
 
-### 30 · `Icon Position` ha due vocabolari, e uno dei due usa la parola riservata
+### 30 · ~~`Icon Position` ha due vocabolari~~ — CHIUSA il 05/09 (decisione dell'utente)
 
-`button-default` (e i suoi fratelli che emettono `.btn`) porta l'asse
-**`Icon Position = default | trailing`**; `link/default` e `title-link` portano
-**`leading | trailing`**. Stessa domanda — dove sta l'icona rispetto all'etichetta — e due
-enumerazioni.
+**`default` → `leading` sui due set che lo portavano**, e i quattro set dell'asse parlano ora
+la stessa lingua. Cancello: **quattro impronte identiche al baseline** (3722701944 ·
+3799039282 · 3548158092 · 3036692565), `tsc` pulito, i tre gate Code Connect verdi.
 
-⚠ Il costo è immediato e l'ho pagato il 04/09: `setProperties({'Icon Position': 'leading'})` su
-un `button-default` **solleva** *«Unable to find a variant with those property values»*, e chi
-scrive una passata su famiglie miste deve ricordare quale delle due sta toccando. Un template
-che leggesse il valore sbagliato non solleverebbe affatto: emetterebbe una classe vuota.
+**Il conto, fatto prima di scrivere.** L'asse vive **solo su Action**, su quattro set —
+censito su tutte e dodici le page di libreria, zero altrove:
 
-E `default` qui è la **parola riservata** di questo file: la regola del 02/09 dice che «default»
-lo porta solo chi nel kit ha davvero una classe che finisce in `-default`, mentre il caso base di
-un ramo si chiama **`base`**. Qui non nomina nessuna classe — nomina «icona in testa», che è
-esattamente ciò che `leading` dice.
+| set | prima | varianti col vecchio valore |
+|---|---|---:|
+| `button-default` (`9175:60198`) | `default \| trailing` | **28** su 36 |
+| `button-default_on-color` (`9225:20778`) | `default \| trailing` | **9** su 12 |
+| `link` (`9187:15713`) | già `leading \| trailing` | — |
+| `title-link` (`18625:592`) | già `leading \| trailing` | — |
 
-**Non eseguito**, perché è una decisione di vocabolario su un asse pubblicato con centinaia di
-consumatori, e tocca tre cose insieme: le varianti dei set che emettono `.btn`, il **gate degli
-enum** di Code Connect (che confronta i valori del codice con quelli di Figma, quindi diventa
-rosso finché i template non seguono) e i template stessi. Rinominare il valore di una variante
-**non cambia gli id**, quindi le istanze seguono da sole: il lavoro è tutto nel codice.
+Due template leggevano il vecchio valore (`button-text-default`, `button-text-on-intro`);
+`button-default.figma.ts` lo nomina solo in un commento. Rigenerato il dump delle property
+**nello stesso commit**, come chiede la sua nota in testa.
 
-Il conto prima di eseguire: quali set portano l'asse, quanti valori ciascuno, e quali template
-lo leggono — `check_template_enums` lo dice in una corsa.
+> **Rinominare il valore di una variante non cambia gli id**, quindi le istanze seguono da
+> sole e il lavoro è tutto nel codice — è la stessa proprietà già sfruttata il 21/08 per
+> `Card/picture/stretch`. La verifica che ne discende è la più forte disponibile: *un cambio
+> di vocabolario si verifica dal fatto che NON muove niente.*
 
+> **La ripartizione non è metà e metà, ed è il segno che la matrice è parziale per scelta.**
+> 28 contro 8 e 9 contro 3: `button-default` realizza 36 delle 96 combinazioni possibili —
+> solo quelle che il codice usa, che è la pratica dichiarata di questo file. Un censimento
+> che si aspettasse 18/18 leggerebbe la differenza come un difetto.
 
----
+⚠ **Trovato rigenerando il dump, e non era mio**: `abstract-default-6col` (`4289:38891`) non
+risolve più — l'utente lo ha ritirato dopo la risposta del 04/09 («zero istanze, la
+conclusione non è riclassificare, è ritirare»). Nessun template Code Connect lo cita; resta un
+id morto nella lista di `tools/figma_description_plugin/code.js`, che è una fotografia e
+invecchia con la fotografia.
 
 ---
 
