@@ -53,14 +53,15 @@ RITIRATE = {'banner'}
 # classifica senza un errore, che e' il modo in cui una base invecchia.
 # Per questo si STAMPANO a ogni corsa, e la riga sotto e' la lista dei lavori.
 #
-# `ui-elements-form` (decisione dell'utente, 04/09): la vetrina dei form entra
-# nel ciclo, senza l'Iconset — il taglio e' in `tools/ssi_inline.py`, lato kit,
-# perche' uno scatto che contiene lo sprite e un frame che non ce l'ha non sono
-# confrontabili. Misurata il 05/09: 40521 / 28875 / 28092 / 27561, cioe' la
-# pagina piu' grande del kit (2,5 volte `scheda-default`), tredici pillole di
-# vetrina. Quando i quattro frame esisteranno: togliere di qui, portare
-# `ATTESI` di `dump_altezze.js` da 200 a 204 e rigenerare i baseline delle parti.
-DA_COSTRUIRE = {'ui-elements-form'}
+# ⚠ L'insieme e' VUOTO dal 05/09, e va tenuto tale: `ui-elements-form` — l'ultima
+# entrata, per decisione dell'utente del 04/09 — ha i suoi quattro frame dal
+# 05/09, quindi `ATTESI` e' salito a 204 in `dump_altezze.js` e in
+# `unisci_altezze.py` e i baseline delle parti sono stati rigenerati. La riga
+# resta perche' il terzo caso esiste: una schermata misurata nel kit e non
+# ancora in Figma non e' ne' FUORI_PAGE (che ha i frame e li riavra') ne'
+# RITIRATA (che e' uscita per scelta), e senza questo insieme sparirebbe dalla
+# classifica senza un errore.
+DA_COSTRUIRE = set()
 
 
 def chiave(nome):

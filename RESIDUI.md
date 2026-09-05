@@ -585,40 +585,87 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 
 ---
 
-### 14-ter. `ui-elements-form` — ENTRATA nel ciclo il 05/09, i frame restano da costruire
+### 14-ter. `ui-elements-form` — nel ciclo dal 05/09, i quattro frame ci sono
 
 Richiesta dell’utente (04/09): **aggiungere a «Pagine di esempio» `pages/ui-elements-form.shtml`,
 escludendo la parte in fondo con lo sprite delle icone («Iconset»)**; e la decisione fra le due
-domande: **entra nel ciclo**, quindi il cancello passerà da 200 a 204 righe.
+domande: **entra nel ciclo**, quindi il cancello passa da 200 a 204 righe.
 
-**Fatto il 05/09 — tutto il lato kit e tutti gli strumenti.**
+**Fatto il 05/09 — kit, strumenti e guscio dei quattro frame.**
 
 | passo | esito |
 |---|---|
 | taglio dell’Iconset | `TAGLI` dichiarato in `tools/ssi_inline.py`, con guardia che **si rifiuta** se non aggancia (mutation test superato) |
-| `scratchpad/pagine.tsv` | +1 riga, 51 |
-| misura del kit | **40521,03 · 28874,72 · 28091,58 · 27561,06** — `kit-altezze.tsv` 214 → 218 righe |
-| `monta_altezze.py` | terzo caso `DA_COSTRUIRE`, **stampato a ogni corsa** |
-| `classifica.py` | rilevatore simmetrico di `mancanti`, **derivato** da `kit − figma − tagliate − ritirate` |
-| `tavola_stato.py` | banda «da costruire», guardia sul numero di bande derivata invece che allentata |
-| tavola STATO in Figma | rigenerata a **55 righe**, quattro colonne alte uguale (1540 = 55 × 28), margini `[80,80,80,80]` |
-| cancello | `frameTotali: 200`, p0 identica (`3722701944`), fila senza sovrapposizioni |
+| misura del kit | **40521,03 · 28874,72 · 28091,58 · 27561,06** |
+| sezione in Figma | **«Design language system»**, fra Login e Drawer — v. sotto: la partizione la decide `index.shtml` |
+| guscio dei frame | header 52/64, hero **a delta 0 alle quattro bande**, footer 265/177/177/177, blocco pillole vuoto |
+| `ATTESI` | 200 → **204** in `dump_altezze.js` e in `unisci_altezze.py`; `DA_COSTRUIRE` svuotato |
+| baseline | quattro parti rigenerate — **le 200 righe preesistenti IDENTICHE** riga per riga |
+| tavola STATO | rigenerata a **54 righe**, quattro colonne alte uguale (1512 = 54 × 28), margini `[80,80,80,80]` |
 
-⚠ **Lo scope reale non era noto quando la voce è stata decisa, e va detto: è la pagina più
-grande del kit.** 40.521 px a xs contro i 16.254 di `scheda-default`, cioè **2,5 volte**, e
-**tredici pillole di vetrina** (`pills-light-genericform*`, `-square-controls`, `-autocomplete`,
-`-table`, `-modal`, `-popover`, `-bar`, `-summary`, `-list`, `-message`, `-otherelements`,
-`-btn` chiaro e scuro). Entrata nel ciclo, il totale del cancello passerebbe da 556.345 a
-~681.393, **+22 % in una pagina sola**. Il lavoro però non è disegnare: quelle pillole sono
-l’esposizione della famiglia Input, che in Figma esiste già — costruirla è **comporre istanze**,
-ed è precisamente il motivo per cui la voce dice che è «il posto dove i buchi della famiglia
-Input si vedono tutti in una volta».
+**La sezione è nuova perché la partizione della page la decide il kit, e il kit la mette in un
+altro gruppo.** Le quattordici sezioni della fila ricalcano, nell’ordine, i tredici titoli di
+«Pagine esemplificative - Poste.it» di `index.shtml`; `ui-elements-form` non è lì — sta in
+**«Design language system»** (`index.shtml:110-116`), insieme a `ui-elements-cards`,
+`-components` e `-applicative-components`. Inserita fra Login e Drawer con gutter 200, spostando
+a destra Drawer e STATO del suo ingombro esatto: i due gutter anomali preesistenti (**182** e
+**804**) sono stati *conservati*, non corretti.
 
-**Che cosa resta**, nell’ordine: costruire i quattro frame; poi portare `ATTESI` di
-`tools/gate/dump_altezze.js` da **200 a 204**, rigenerare i quattro baseline
-`scratchpad/ciclo-schermate/grezzo/parti/p*.txt` e togliere `ui-elements-form` da
-`DA_COSTRUIRE` in `monta_altezze.py`. Finché i frame non ci sono il cancello **resta a 200**:
-alzarlo prima lo farebbe fallire per sempre.
+**⚠ La voce diceva «tredici pillole» e sono DODICI.** L’include dell’autocomplete
+(`pills-light-autocomplete-example`) è dentro un commento HTML, insieme al suo `.main-pills`:
+`ui-elements-form.shtml:116-119` apre `<!-- div class="main-pills">` e chiude su `</div>  -->`,
+con l’include interno scritto `< !-- #include … -- >` apposta perché non chiuda il commento
+esterno. Il DOM renderizzato dà **12 figli di `#main`** (14 blocchi − 1 commentato − l’Iconset
+tagliato). È la sesta volta che *la regola dell’ancora vale sui commenti HTML*, e la prima in
+cui il numero era in una voce di backlog.
+
+**Lo scope, misurato.** 40.521 px a xs contro i 16.254 di `scheda-default`, cioè **2,5 volte**;
+il totale del cancello passa da 556.345 a **559.239** col solo guscio, e arriverà a ~681.000 a
+schermata chiusa (**+22 % in una pagina sola**). Il conteggio che dice quanto lavoro è:
+**~1245 istanze per banda, ~5000 in tutto** — il join fra le classi rese e le ancore delle
+famiglie Figma, per pillola:
+
+| # | pillola | h a lg | istanze≈ | famiglie |
+|---:|---|---:|---:|---:|
+| 0 | GenericForm | 6668 | 342 | 38 |
+| 1 | Square controls | 660 | 14 | 1 |
+| 2 | GenericForm - Table | 4541 | 62 | 16 |
+| 3 | Modals | 256 | 5 | 13 |
+| 4 | Popover | 272 | 6 | 8 |
+| 5 | Progress Bar | 328 | 27 | 4 |
+| 6 | Summary | 1403 | 66 | 19 |
+| 7 | Liste | 1192 | 50 | 24 |
+| 8 | Message | 2998 | 70 | 18 |
+| 9 | OtherElements | 2932 | 175 | 40 |
+| 10 | Buttons - Light | 2612 | 214 | 13 |
+| 11 | Buttons - Dark | 2724 | 214 | 13 |
+
+**E la premessa della voce regge: è comporre istanze, non disegnare.** Sui token di classe che
+il kit rende in quelle dodici pillole, **74 sono dichiarati da una famiglia**, 44 sono
+modificatori di una base dichiarata, e i **19 senza nessuna base** sono quasi tutti modificatori
+sullo *stesso elemento* (`box-danger`, `box-warning`, `box-info`, `box-success`, `box-grey`,
+`box-green` su `box-rack`/`box-messages`) o pezzi di `main-pills` (`area-heading` ×84,
+`box-heading` ×12). ⚠ Il primo join ne dava 79 e descriveva il proprio predicato: i dump
+`scratchpad/gate/figma-*.json` coprono **11 page su 14** — mancano **Card, Layout, Extra** — e
+senza quelle tre `box-editable-area`, `main-pills`, `popover` e mezza famiglia Card risultano
+scoperte.
+
+**Che cosa resta**: comporre le dodici pillole, una per volta. Il primo blocco pronto è quello
+del kit — `.content > .container > .row > .col-sm-12 > #main`, con `.content` a `padding-bottom:
+40` e il `container` legato a `tech/grid/margin` e ai due morsetti, cioè la ricetta già in uso
+sull’hero. ⚠ Il `#main` vuoto tiene i **100 px** del `createFrame`: spariscono col primo
+contenuto.
+
+⚠ **Difetto di famiglia trovato costruendo l’header, e non è di questa schermata.** Il set
+`header` dichiara `show-menu`, `show-search`, `show-assistance`, `show-top-bar`, e **tre varianti
+su cinque non ne referenziano NESSUNA**: solo `area=public, logged-user=no` le ha tutte e quattro,
+`logged-user=yes, area=public` ne ha tre. Su `area=my`, `area=vol` e `sticky-cta=yes` i quattro
+interruttori sono **inerti** — impostarli non muove un pixel, e il pannello li mostra lo stesso.
+È la nona occorrenza della classe «una property che esiste, è impostata giusta e non pilota
+niente», e la più larga finora. Qui l’header col solo marchio è stato ottenuto per **override
+d’istanza** (spenti `assistenza`, `chiudi` e il gruppo `left`, a cui è stato tolto il legame a
+`component/header/main/show-left-group`); il cablaggio delle BOOLEAN è un giro di famiglia su 50
+pagine, da fare col suo censimento.
 
 ⚠ **Trovato di passaggio e non toccato**: sulla page «Pagine di esempio» il gutter fra le
 sezioni è 200 su tredici giunzioni su quindici, e due divergono — `Login → Drawer` **182** e
