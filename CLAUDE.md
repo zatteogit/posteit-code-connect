@@ -16379,3 +16379,58 @@ cascata invece che letti dalle shorthand:
 > `20s/delay 7s` non rende mai — ma 20s sopravvive sulla bolla 3 e 7s come delay della bolla 7 del
 > `-02`. Il censimento che decide se un token ha un'ancora si fa **sull'insieme dei valori resi**,
 > non regola per regola.
+
+## Il valore di una variabile COLOR può essere un'ESPRESSIONE (05/09) — `scratchpad/opacita-legata.md`
+
+Richiesta dell'utente: sfruttare la possibilità, nuova in Figma, di legare l'opacità di un
+colore a una variabile. Cancello: **quattro impronte identiche al baseline**; e la verifica che
+conta per un cambio di notazione di colore è che i **valori risolti** coincidano alla cifra —
+8 su 8, letti in chiamata pulita col modo pinnato su un frame usa-e-getta.
+
+> **Un errore di validazione di Figma non dice solo che hai sbagliato: enumera tutto quello che
+> avrebbe accettato.** Cinque tentativi erano falliti — `setBoundVariableForPaint(paint,
+> 'opacity')` (l'unico campo è `color`), `setBoundVariableForEffect` (`color · radius · spread ·
+> offsetX · offsetY`), `variabile.setBoundVariable` (non è una funzione), l'alias dentro `a`, una
+> chiave `opacity` — e stavo per riportare «non è raggiungibile». Il messaggio di
+> `setValueForMode`, **letto per intero invece che troncato**, contiene una quarta alternativa
+> che nessuna ipotesi aveva toccato: `type: 'VARIABLE_EXPRESSION'`,
+> `expressionFunction: 'COMPOSE_COLOR'`, `expressionArguments`. È lo stesso modo in cui sono
+> state trovate `applyManualKeyframeTrack` e `createSlot`: **l'API si scopre dai rifiuti, non
+> dall'indice.**
+
+```js
+v.setValueForMode(modo, { type: 'VARIABLE_EXPRESSION', expressionFunction: 'COMPOSE_COLOR',
+  expressionArguments: [ {type:'VARIABLE_ALIAS', id: base}, 5 ] })
+```
+
+**La base dev'essere un ALIAS** — un colore letterale come primo argomento è rifiutato — ed è
+questo a rendere l'espressione utile: un colore traslucido smette di *copiare* un primitivo e
+comincia a *seguirlo*.
+
+> ⚠ **L'alfa è una PERCENTUALE 0-100, non una frazione, e sbagliarla non fallisce.** Misurato:
+> `5 → 0,05`, `30 → 0,30`, `100 → 1`, e fuori scala si clampa (`120 → 1`, `−3 → 0`). Chi scrive
+> `0.5` intendendo metà ottiene **mezzo per cento** — un colore invisibile e nessuna protesta.
+
+> **Un token traslucido è il posto dove una copia si nasconde meglio**, perché nessun censimento
+> sui letterali di colore lo guarda: `color/transparent/dark/1` *era* nero puro scritto una
+> seconda volta, e sarebbe rimasto nero anche dopo un cambio di palette. Il predicato che separa
+> il lavoro dal rumore non è «ha alfa» ma **«la sua base duplica un primitivo che esiste?»**: 12
+> valori letterali traslucidi, **8 convertiti**. I quattro fuori hanno la ragione scritta — tre
+> hanno **alfa 0** (la base è irrilevante e legarla suggerirebbe una scelta che non c'è) e uno è
+> `#394146`, un esadecimale che fra i primitivi non esiste.
+
+> **Su una collection con più modi, un censimento che ne legge uno accusa metà del file.** La
+> prima lettura dava `component/hero/bubble/fill` ad alfa 0,2 contro il `rgba(57,65,70,.3)` del
+> kit e sembrava un difetto; leggendo tutti i modi il token è esatto — `#394146 a .3` a light,
+> `#FFFFFF a .2` a dark — e il DOM lo conferma (`b03`/`b04` sono `mode-light`, `b01`/`b02`/`menu`
+> `mode-dark`).
+
+**Le opacità di NODO non sono una popolazione da legare**: 363 letterali su 34.010 nodi di
+libreria, **zero** legate, ma il grosso è **interno agli asset** (`Path`, `Group`, `Line` dentro
+illustrazioni importate) e le 104 a zero sono un meccanismo, non un valore. *Un censimento serve
+tanto a dire dove lavorare quanto a dire dove non lavorare: qui il numero che decide non è 363,
+è zero.*
+
+⚠ **Terza forma da conoscere**: il valore di una variabile può ora essere `VARIABLE_ALIAS`, un
+RGBA **oppure** `VARIABLE_EXPRESSION`. Un censimento che si aspetta solo le prime due legge un
+oggetto senza `.r` e lo scarta — o peggio lo conta come letterale — senza fallire.

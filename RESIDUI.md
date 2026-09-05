@@ -33,7 +33,7 @@ cambia il numero di righe del cancello.
 | 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | ✅ **fatta il 05/09** (voce 4 chiusa, voce 28 da 14 a 8) |
 | 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ✅ **fatta il 05/09** (8-bis chiusa, 31 §1 chiusa: 4+4 → 2+3 varianti) |
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
-| 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ⬜ |
+| 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ⬜ |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ⬜ |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
@@ -1043,6 +1043,29 @@ Restano tre cose, tutte misurate e nessuna di resa.
 E una voce per la tavola, non per i token: **`2000ms` e’ dichiarato e non reso** (le due regole
 a 2s sono sovrascritte o mai attivate) e va nel blocco «Dichiarato e non reso» di Foundations,
 dove il token gia’ rimanda.
+
+---
+
+### 33 · L’opacità legata: le tre voci che restano — ⚪
+
+Chiuso il giro (`scratchpad/opacita-legata.md`): la capacità esiste come **espressione**
+`VARIABLE_EXPRESSION` / `COMPOSE_COLOR` sul valore di una variabile COLOR — base come ALIAS,
+alfa come numero **percentuale 0-100** o alias a una FLOAT — e otto valori traslucidi su dodici
+sono stati convertiti a resa identica alla cifra. ⚠ Non e’ legabile ne’ l’opacita’ di un paint
+(`setBoundVariableForPaint` accetta solo `color`) ne’ quella di un effetto; quella di un NODO
+si’.
+
+1. **L’alfa e’ ancora un letterale.** Le due ricorrenze vere sono **50%** (i due modi di
+   `display/border-translucent`, una decisione sola scritta due volte) e la coppia **5 / 12**
+   delle ombre, che e’ la scala di elevazione. Creare uno spazio `opacity/…` e’ un livello
+   nuovo: senza un’ancora nel kit sarebbe una scala inventata. Da decidere.
+2. **`#394146` non e’ nella palette.** E’ la base delle bolle in chiaro (`rgba(57,65,70,.3)`,
+   core.css:977) e non ha un primitivo, quindi il modo light di `component/hero/bubble/fill`
+   resta letterale. O entra nella scala, o resta dichiarato come one-off.
+3. ⚠ **Gli strumenti che leggono `valuesByMode` devono conoscere la terza forma.** Un valore
+   puo’ ora essere `VARIABLE_ALIAS`, un RGBA **oppure** `VARIABLE_EXPRESSION`: un censimento
+   che si aspetta solo le prime due non trova `.r` e lo scarta o lo conta come letterale. I
+   censimenti del 05/09 la gestiscono; gli altri vanno rivisti quando si toccano.
 
 ---
 
