@@ -853,3 +853,15 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     **28/42** da 1200 vengono da `/* Pop - cross */` (`core.css:14377`), che vince su `.h4` per
     ordine di sorgente a pari specificita' — quella e' una rampa vera e ha il suo stile
     (`.component/section/heading-h4`).
+
+35. **`.animation-03-objgroup` e' CSS morto.** `core.css` dichiara per intero il terzo gruppo
+    di bolle — dieci `span:nth-child(N)` con durate, delay, dimensioni e colori propri, righe
+    ~1230-1330 — e **nessun markup lo porta**: zero occorrenze di `animation-03-objgroup` in
+    tutto `pages/` e `includes-da/`. Misurato dal DOM su 50 pagine: i gruppi resi sono solo
+    `-01` (9 pagine) e `-02` (6). Non orfana nessun valore — le durate 11s, 35s e 45s che il
+    `-03` porta vivono anche sul `-02` — quindi e' peso di manutenzione, non un buco.
+    ⚠ Nello stesso blocco c'e' un secondo difetto, piu' insidioso perche' *rende*:
+    `.animation-objgroup.animation-01-objgroup span:nth-child(6)` e' dichiarato **due volte**
+    con lo stesso selettore (`core.css:1040` e `:1051`), quindi vince il secondo e la prima
+    dichiarazione — `animate-move-06`, `20s`, delay `7s`, cerchio 40x40 con bordo — non rende
+    mai. La bolla resa e' `animate-move-07`, `15s`, delay `3s`, 110x110.

@@ -32,7 +32,7 @@ cambia il numero di righe del cancello.
 | 1 | **30 · `Icon Position`** | zero pixel, e finché i due vocabolari convivono ogni passata su famiglie miste porta la trappola `setProperties` che solleva | ✅ **fatta il 05/09** |
 | 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | ✅ **fatta il 05/09** (voce 4 chiusa, voce 28 da 14 a 8) |
 | 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ✅ **fatta il 05/09** (8-bis chiusa, 31 §1 chiusa: 4+4 → 2+3 varianti) |
-| 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ⬜ |
+| 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ⬜ |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ⬜ |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ⬜ |
@@ -1016,6 +1016,35 @@ punto sullo stesso elemento; pezzo = discendente) e le tre correzioni a me stess
 da non perdere: **`_` come PRIMO carattere esclude dalla pubblicazione**, esattamente come
 `.` — ed e’ ora fra le eccezioni dichiarate della sezione Tassonomia di Foundations, al
 posto del `.layout/` che il 03/09 era stato sciolto.
+
+### 32 · Motion: le tre voci che la verifica del 05/09 ha aperto — ⚪
+
+Chiusa la verifica dei 61 token (`scratchpad/motion-verifica.md`): la scala e’ esatta nei due
+versi (24 durate del kit = 24 primitivi), `swing` e’ ritarato sul coseno, tutte e 61 le
+descrizioni portano l’ancora, e i 16 keyframe effettivi che erano letterali sono legati.
+Restano tre cose, tutte misurate e nessuna di resa.
+
+1. **I 7 easing semantici hanno zero consumatori, i 6 primitivi ne hanno 162.** Non e’ un
+   ricablaggio meccanico: ogni regime usa curve che il proprio livello semantico non ha
+   (`response` usa `swing` e `linear`, `ambient` usa `swing`), e **un terzo dei legami e’
+   ANNOTAZIONE** — 19 nodi `cursor · …` su 93, 385 keyframe. Il cursore che si muove e’ una
+   scelta della tavola, non un valore del kit: legarlo a un semantico di prodotto sarebbe
+   un’ancora falsa. Da decidere: token propri nella corsia `.Documentation`, oppure letterali
+   dichiarati.
+2. **I delay non hanno token.** Il kit ne rende nove — 100 · 200 · 300 · 400 · 2000 · 3000 ·
+   4000 · **7000** · **15000** — e tutti tranne 7000 coincidono con una durata gia’ presente.
+   Un delay e’ un ruolo diverso da una durata e oggi non ha un posto.
+3. ⚠ **18 keyframe inerti portano ancora il vecchio valore letterale di `swing`**
+   `(0.5,0,0.5,1)`: sono i primi keyframe delle tre tracce delle sei istanze `.ripple-ring`.
+   Non sono raggiungibili — `applyManualKeyframeTrack` **non si scrive sui sottolivelli di
+   un’istanza** — e sono inerti, quindi il costo e’ zero. Si chiudono solo spostando quelle
+   tracce sulla main.
+
+E una voce per la tavola, non per i token: **`2000ms` e’ dichiarato e non reso** (le due regole
+a 2s sono sovrascritte o mai attivate) e va nel blocco «Dichiarato e non reso» di Foundations,
+dove il token gia’ rimanda.
+
+---
 
 ## Archivi separati, che restano dove sono
 

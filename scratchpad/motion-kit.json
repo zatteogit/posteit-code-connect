@@ -1,0 +1,807 @@
+{
+ "n": 83,
+ "regole": [
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".img-thumbnail",
+   "transitionDuration": "0.2s",
+   "transitionTimingFunction": "ease-in-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".form-control",
+   "transitionDuration": "0.15s, 0.15s",
+   "transitionTimingFunction": "ease-in-out, ease-in-out",
+   "transitionDelay": "0s, 0s",
+   "transitionProperty": "border-color, box-shadow"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".fade",
+   "transitionDuration": "0.15s",
+   "transitionTimingFunction": "linear",
+   "transitionDelay": "0s",
+   "transitionProperty": "opacity"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".collapsing",
+   "transitionDuration": "0.35s",
+   "transitionTimingFunction": "ease",
+   "transitionProperty": "height, visibility"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".thumbnail",
+   "transitionDuration": "0.2s",
+   "transitionTimingFunction": "ease-in-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "border"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".progress-bar",
+   "transitionDuration": "0.6s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "width"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".progress.active .progress-bar, .progress-bar.active",
+   "animationDuration": "2s",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "progress-bar-stripes",
+   "animationIterationCount": "infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".modal.fade .modal-dialog",
+   "transitionDuration": "0.3s",
+   "transitionTimingFunction": "ease-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "transform"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "",
+   "sel": ".carousel-inner > .item",
+   "transitionDuration": "0.6s",
+   "transitionTimingFunction": "ease-in-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "left"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "bootstrap.min.css",
+   "media": "(transform-3d), (-webkit-transform-3d)",
+   "sel": ".carousel-inner > .item",
+   "transitionDuration": "0.6s",
+   "transitionTimingFunction": "ease-in-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "transform"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-delay-100",
+   "animationDelay": "100ms"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-delay-200",
+   "animationDelay": "200ms"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-delay-300",
+   "animationDelay": "300ms"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-delay-400",
+   "animationDelay": "400ms"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-fadeFromRight",
+   "animationDuration": "700ms",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "fadeOutLeft",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-fadeFromLeft",
+   "animationDuration": "700ms",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "fadeOutRight",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-fadeToRight",
+   "animationDuration": "700ms",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "fadeInLeft",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-fadeToLeft",
+   "animationDuration": "700ms",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "fadeInRight",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-fadeInUp",
+   "animationDuration": "1s",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "fadeInUp",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-zooming",
+   "animationDuration": "500ms",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "zooming",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-ScrollDown",
+   "animationDuration": "1500ms",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "scrollDown",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-ScrollUp",
+   "animationDuration": "1500ms",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "ScrollUp",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".ripple",
+   "animationDuration": "1100ms",
+   "animationTimingFunction": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+   "animationName": "pulse",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span",
+   "animationDuration": "25s, 25s, 25s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "0s, 0s, 0s",
+   "animationName": "animate-move-01, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(1)",
+   "animationDuration": "25s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "3s",
+   "animationName": "animate-move-01, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(2)",
+   "animationDuration": "12s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "2s",
+   "animationName": "animate-move-02, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(3)",
+   "animationDuration": "20s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "4s",
+   "animationName": "animate-move-03, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(4)",
+   "animationDuration": "18s",
+   "animationTimingFunction": "linear, linear",
+   "animationDelay": "2s",
+   "animationName": "animate-move-04, animate-opacity",
+   "animationIterationCount": "infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(5)",
+   "animationDuration": "12s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "4s",
+   "animationName": "animate-move-05, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(6)",
+   "animationDuration": "20s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "7s",
+   "animationName": "animate-move-06, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-01-objgroup span:nth-child(6)",
+   "animationDuration": "15s",
+   "animationTimingFunction": "linear, linear, linear",
+   "animationDelay": "3s",
+   "animationName": "animate-move-07, animate-opacity, animate-radius",
+   "animationIterationCount": "infinite, infinite, infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span",
+   "animationDuration": "25s",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "animate-DownUp",
+   "animationIterationCount": "infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(1)",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(2)",
+   "animationDuration": "12s",
+   "animationDelay": "2s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(3)",
+   "animationDelay": "4s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(4)",
+   "animationDuration": "18s",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(5)",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(6)",
+   "animationDelay": "3s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(7)",
+   "animationDelay": "7s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(8)",
+   "animationDuration": "45s",
+   "animationDelay": "15s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(9)",
+   "animationDuration": "35s",
+   "animationDelay": "2s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-02-objgroup span:nth-child(10)",
+   "animationDuration": "11s",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span",
+   "animationDuration": "25s",
+   "animationTimingFunction": "linear",
+   "animationDelay": "0s",
+   "animationName": "animate-DownUp",
+   "animationIterationCount": "infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(1)",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(2)",
+   "animationDuration": "12s",
+   "animationDelay": "2s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(3)",
+   "animationDelay": "4s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(4)",
+   "animationDuration": "18s",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(5)",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(6)",
+   "animationDelay": "3s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(7)",
+   "animationDelay": "7s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(8)",
+   "animationDuration": "45s",
+   "animationDelay": "15s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(9)",
+   "animationDuration": "35s",
+   "animationDelay": "2s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".animation-objgroup.animation-03-objgroup span:nth-child(10)",
+   "animationDuration": "11s",
+   "animationDelay": "0s"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".form-group.form-group-abs label, .form-group.form-group-abs .label-like",
+   "transitionDuration": "0.2s",
+   "transitionTimingFunction": "ease-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".toggles label input[type=\"checkbox\"] + .lever",
+   "transitionDuration": "0.3s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "background-color"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".toggles label input[type=\"checkbox\"] + .lever::before, .toggles label input[type=\"checkbox\"] + .lever::after",
+   "transitionDuration": "0.3s, 0.1s, 0.1s",
+   "transitionTimingFunction": "ease, ease, ease",
+   "transitionDelay": "0s, 0s, 0s",
+   "transitionProperty": "left, background-color, transform"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".ctrl-form-group label",
+   "transitionDuration": "0.2s",
+   "transitionTimingFunction": "ease-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".form-range input[type=\"range\"]::-webkit-slider-thumb",
+   "transitionDuration": "0.15s, 0.15s, 0.15s",
+   "transitionTimingFunction": "ease-in-out, ease-in-out, ease-in-out",
+   "transitionDelay": "0s, 0s, 0s",
+   "transitionProperty": "background-color, border-color, box-shadow"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "(prefers-reduced-motion: reduce)",
+   "sel": ".form-range input[type=\"range\"]::-webkit-slider-thumb",
+   "transitionDuration": "0s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "none"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".progress-bar",
+   "transitionDuration": "0.1s",
+   "transitionTimingFunction": "linear",
+   "transitionDelay": "0s",
+   "transitionProperty": "width"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern.pattern-01",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern.pattern-02",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .mode-dark .picture-wrap .picture-pattern.pattern-02",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern.pattern-03",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern.pattern-04",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract-hero .hero-arrows .slick-next .slick-next-icon, #content-abstract-hero .hero-arrows .slick-prev .slick-prev-icon",
+   "transitionDuration": "0.5s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "(max-width: 767px)",
+   "sel": "#content-abstract-hero .slick-list",
+   "transitionDuration": "0.3s",
+   "transitionTimingFunction": "linear",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "(max-width: 767px)",
+   "sel": "#content-abstract-hero .hero-h-scroll .slick-slide .picture-wrap .picture-pattern",
+   "animationDuration": "auto",
+   "animationTimingFunction": "ease",
+   "animationDelay": "0s",
+   "animationName": "none",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "header.sticky .sticky-wrap",
+   "transitionDuration": "0.25s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b .picture-pattern",
+   "animationDuration": "2s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b .picture-pattern.pattern-01",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b .picture-pattern.pattern-02",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b.mode-dark .picture-pattern.pattern-02",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b .picture-pattern.pattern-03",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "#content-abstract.concept-b .picture-pattern.pattern-04",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "fadeIn",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".panel-cards",
+   "transitionDuration": "0.25s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".panel-cards .picture-wrap",
+   "transitionDuration": "0.25s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".tracking-wrap .progress-bar",
+   "animationDuration": "4s",
+   "animationTimingFunction": "ease-out",
+   "animationDelay": "0s",
+   "animationName": "enlargeWidth",
+   "animationIterationCount": "1"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".steps > li.active:not(:first-child) .step-content span.step-number",
+   "animationDuration": "3s",
+   "animationTimingFunction": "ease-in-out",
+   "animationDelay": "0s",
+   "animationName": "blink",
+   "animationIterationCount": "infinite"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": "body:not(.no-js) .side-offcanvas",
+   "transitionDuration": "0.4s",
+   "transitionTimingFunction": "ease-out",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "",
+   "sel": ".offcanvas-panel",
+   "transitionDuration": "0.5s",
+   "transitionTimingFunction": "ease",
+   "transitionDelay": "0s",
+   "transitionProperty": "all"
+  },
+  {
+   "pagina": "cerca-spedizioni",
+   "sh": "core.min.css",
+   "media": "(max-width: 767px)",
+   "sel": "#content-abstract.concept-b .picture-pattern",
+   "animationDuration": "auto",
+   "animationTimingFunction": "ease",
+   "animationDelay": "0s",
+   "animationName": "none",
+   "animationIterationCount": "1"
+  }
+ ]
+}

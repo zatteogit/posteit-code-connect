@@ -16307,3 +16307,75 @@ prima e dopo: uno creato, uno cancellato.
 > `component/footer/column-heading` dentro quella del `footer`: lasciarlo lì significa che la
 > prossima corsa dello strumento reintroduce il nome di uno stile che non esiste. I diari
 > datati invece non si riscrivono — sono l'archivio di quando quella frase era vera.
+
+## I 61 token motion, verificati (05/09) — `scratchpad/motion-verifica.md`
+
+Richiesta dell'utente. I token c'erano (30 primitivi + 31 semantici) e **nessuno dei 61 aveva
+una descrizione**, quindi nessuna rampa era falsificabile: la verifica comincia da lì. Cancello:
+**200 frame, quattro impronte identiche al baseline**, zero stantie — un easing di keyframe e una
+descrizione non muovono un pixel, ed è per questo che l'intera classe è invisibile alle tre
+misure del ciclo.
+
+**La scala è esatta nei due versi: 24 su 24.** L'unione delle durate che il kit *rende*
+(transizioni CSS ∪ animazioni CSS ∪ jQuery/slick) è esattamente l'insieme dei 24 primitivi —
+nessuno in più, nessuno in meno; e le sei curve sono le cinque del CSS più `swing`. Restano fuori
+**per decisione dichiarata** le due attese di slick (`autoplaySpeed` 8000 e 300000), che non sono
+durate di movimento: ora è scritto in descrizione, così nessuno «completa» la scala.
+
+> **Un'approssimazione si sceglie calcolando lo scarto, non guardando i numeri.** `swing` è il
+> default di jQuery ed è un **coseno** (`0,5 − cos(πt)/2`); una variabile EASING di Figma può
+> portare solo una bezier, quindi il token è per forza un'approssimazione — ma quella scelta era
+> la peggiore disponibile: `(0.5,0,0.5,1)` sbaglia **0,04662**, cioè due volte e mezzo il
+> `ease-in-out` di serie (0,01872), che ha l'aria del ripiego. Il miglior fit simmetrico è
+> **`(0.364, 0, 0.636, 1)`**, scarto **0,00025** — 186 volte meglio. Ritarato, con lo scarto e il
+> divieto di tornare indietro in descrizione. *Il valore che sembra ovvio — «la simmetrica pura» —
+> è quello che nessuno mette in discussione.*
+
+> **In una traccia di keyframe l'easing governa il segmento ENTRANTE**, quindi è effettivo solo se
+> il keyframe ha un predecessore **e** un valore diverso dal suo. Il primo keyframe di ogni
+> traccia e ogni keyframe di **tenuta** portano un easing che non governa niente. Su 1193
+> keyframe della sezione Motion, **592 effettivi e 601 inerti** — e `swing` sta **248 volte fra
+> gli inerti contro 12 fra gli effettivi**: era il riempitivo, non la curva. La prima lettura lo
+> dava come il token più usato del file (58 nodi). *Un censimento che conta i keyframe invece dei
+> segmenti misura il riempitivo.* ⚠ Limite dichiarato: **su una timeline che cicla il primo
+> keyframe governa il riavvolgimento**, quindi «primo = inerte» vale solo a iterazione singola.
+
+> **I sedici keyframe che contavano portavano una curva che il kit non ha.** Fra i 592 effettivi,
+> 16 erano letterali e tutti allo stesso valore — `cubic-bezier(0.4, 0, 0.2, 1)`, la curva
+> «standard» di Material Design, che in tutto il kit **non compare mai** — e stavano esattamente
+> sui momenti che le schede esistono per mostrare: la pista slick, i due drawer, il `.modal-dialog`,
+> il `.collapsing`. Legati alla curva che il kit dichiara (`swing` per jQuery, `ease-out` per
+> drawer e modale, `ease` per il collapse): letterali effettivi **16 → 0**, conteggio dei keyframe
+> e posizioni sulla timeline identici prima e dopo. *Il tier scavalcato non era «primitivo invece
+> di semantico»: era «letterale invece di qualunque token», e solo sui keyframe che rendono.*
+
+> ⚠ **`applyManualKeyframeTrack` non si scrive sui sottolivelli di un'istanza** — *«Cannot write
+> animations to instance sublayers via the plugin API»*, e la chiamata è transazionale, quindi non
+> lascia niente a metà. È il motivo per cui restano 18 keyframe col vecchio valore letterale di
+> swing: sono i primi keyframe delle tre tracce delle sei istanze `.ripple-ring`, sono inerti, e
+> non sono raggiungibili via script.
+
+**Le durate non hanno un consumatore possibile, e va detto.** Le 48 (24 primitivi + 24 semantici)
+hanno **zero** consumatori sui quattro carrier, e non possono averne: in Figma la durata di una
+timeline è un numero (`setTimelineDuration`), non un campo legabile. Sono la scala **documentata**
+del kit, come le colonne inutilizzate di `tech/grid` — si tengono e si dichiarano. Gli easing
+invece hanno 162 nodi consumatori, tutti sulla sezione Motion.
+
+### Tre correzioni ai fatti delle bolle scritti qui
+
+Misurate dal DOM su 50 pagine (`scratchpad/sonda-bolle-tempi.mjs`), coi tempi risolti dalla
+cascata invece che letti dalle shorthand:
+
+- **Il gruppo `-02` NON è omogeneo a 25s.** Questo file lo dichiarava; il reso è
+  `25 · 12 · 25 · 18 · 25 · 25 · 25 · **45** · **35** · **11**`. È da lì che vengono 45000, 35000 e
+  11000 — cioè tre primitivi che, con la nota vecchia, sarebbero sembrati senza ancora. I delay
+  (`0·2·4·0·0·3·7·15·2·0`) invece combaciano.
+- **Le bolle stanno su 9 pagine, non 5** (`-01` su 9, `-02` su 6).
+- ⚠ **`.animation-03-objgroup` è CSS morto** — zero occorrenze nel markup (`CENSIMENTO.md` 35).
+  Non orfana nessun valore: 11s, 35s e 45s vivono anche sul `-02`.
+
+> **Una regola morta non orfana un valore finché lo stesso valore vive altrove.** `nth-child(6)`
+> del gruppo `-01` è dichiarato **due volte** e vince il secondo (15s/delay 3s), quindi la regola
+> `20s/delay 7s` non rende mai — ma 20s sopravvive sulla bolla 3 e 7s come delay della bolla 7 del
+> `-02`. Il censimento che decide se un token ha un'ancora si fa **sull'insieme dei valori resi**,
+> non regola per regola.
