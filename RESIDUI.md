@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **5 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals, Liste), Σ 109818,46. Restano le **sette** rimanenti |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **6 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals, Liste, Summary), Σ **103297,34**. Restano le **sei** rimanenti — [8] Message, [10] e [11] Buttons, [9] OtherElements, [2] Table, [0] GenericForm |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -1515,25 +1515,77 @@ e tre i cancelli.
 un morsetto), e confrontare l'inchiostro dell'etichetta con quello del kit prima di scrivere un
 numero.
 
+### 40 · `.summary-field` non sa portare l'icona inline del campo Password — ⚪ aperta il 05/09
+
+**Dove**: `.summary-field` (`11305:10474`), usata 12 volte nella pillola [6] Summary di
+`ui-elements-form`.
+
+**La misura**: nel kit il campo Password di `.box-rack` ha dentro `.form-control-static` un
+`<a>` con un'icona a occhio **inline**, e la sua `.form-group` misura **77,64** invece di 76 —
+l'1,64 è la discesa della line box che l'inline-block da 24 aggiunge a una riga da 16/24. Il
+building block modella label + valore come due TEXT: un'icona inline dentro il valore non è
+esprimibile, perché in Figma un TEXT non ospita un nodo.
+
+**Come sta ora**: il di più è un `paddingBottom: 1,64` sulla cella che contiene quel campo, con
+la ragione scritta nel nome del nodo. La scatola torna alla cifra alle quattro bande.
+
+**Che cosa serve per chiuderla**: decidere se `.summary-field` debba esporre uno SLOT per il
+valore (che permetterebbe l'icona vera) o se l'1,64 dichiarato basti — e il conto lo decide
+**quante altre occorrenze** hanno un'icona inline nel valore, che al di fuori di questa pillola
+non sono state censite.
+
+### 41 · Le quattro property `Content` di `box-summary` — ⚪ aperta il 05/09
+
+**Dove**: il set `box-summary` (`11305:81027`), quattro famiglie (`default`, `receipt`,
+`rack-grey`, `rack-cyan`).
+
+**La misura**: ogni variante porta una property SLOT propria, perché `createSlot()` genera un id
+nuovo a ogni chiamata e **dal Plugin API non c'è modo di far condividere una property SLOT fra
+varianti costruite a mano**. È lo stesso debito già dichiarato su `main-pills` (otto `Content`),
+`banner-campaign` (otto `Slide`) e `button-group` (quattro `Bottoni`).
+
+**Costo**: a runtime nessuno — un'istanza risolve una variante sola, quindi `getSlot` non è mai
+ambiguo. Di lettura sì: il pannello mostra `Content` quattro volte.
+
+**Che cosa serve per chiuderla**: un modo, oggi assente, di riusare la stessa property SLOT su
+varianti diverse. Va tenuta per non ri-scoprire che non è disattenzione.
+
+### 42 · L'icona di sfondo del rack-cyan cambia ANCORAGGIO col breakpoint — ⚪ aperta il 05/09
+
+**Dove**: la cella [10] della pillola [6] Summary, `box-summary family=rack-cyan`.
+
+**La misura**: `ico-pin@2x.png` è 70×86 e il kit lo rende come `background-image` del
+`.box-wrap` — **56 × 68,8 a `right 16px bottom 16px`** a xs, **auto × 64 (52,09 × 64) a
+`right 24px top 24px`** da sm. Non cambia solo la misura: cambia l'**angolo** a cui è ancorato,
+e con lui il `padding-right` del wrap (0 a xs, 118 da sm, portato da
+`component/summary/box/bg-padding-right`).
+
+**Come sta ora**: un nodo `SEGNAPOSTO` 52,09×64 ancorato in alto a destra, che a xs è al posto
+sbagliato.
+
+**Che cosa serve per chiuderla**: due varianti, oppure un nodo per angolo pilotato da un booleano
+per modo — e prima la cascata degli asset, perché `ico-pin` è già nella page `Asset` (usata dalla
+legenda di `cerca-mappa`) ma **a un'altra misura**: lì è il pin della mappa 35×43, qui è
+un'illustrazione di sfondo 70×86, e i due file potrebbero non essere lo stesso asset.
+
 ---
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `571 575,3403`** — 172 618,9422 · 133 885,2347 · 132 617,2886 · 132 453,8748,
-impronte `2580126894 · 3956710278 · 2696687554 · 2063287097`, verificate **riga per riga**
+**204 altezze, `578 096,4605`** — 174 706,2225 · 135 430,5145 · 134 070,5689 · 133 889,1546,
+impronte `1754249560 · 1883142970 · 663581702 · 3912516503`, verificate **riga per riga**
 contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero stantie, zero sbordi.
 
-⚠ Il totale è salito da 556 345,4052 perché `ui-elements-form` è entrata nel ciclo (204 righe
-invece di 200) e le sue **cinque** pillole composte pesano 15 229,935: **le 200 righe
-preesistenti sono tornate identiche** dopo la riparazione di `documentale` e `form-privacy`,
-ed è quello il cancello.
+⚠ Il totale sale a ogni pillola composta di `ui-elements-form`, che è entrata nel ciclo il 05/09
+(204 righe invece di 200). L'ultimo giro — la pillola [6] Summary — ha portato **+2087,28 /
++1545,28 / +1453,28 / +1435,28**, e da sm in giù è la pillola più il `margin-bottom` di
+`.main-pills` alla cifra. **Le 200 righe preesistenti sono identiche**, ed è quello il cancello.
 
-⚠ **E in questo giro non lo erano.** L'aggiunta di uno SLOT a `box-message-rack-file` ha mosso
-`documentale` xs (−84) e `form-privacy` xs/sm (−72/−24) — due schermate **chiuse**. Il gate le
-ha nominate in dieci minuti; senza il confronto riga per riga la somma di p0 sarebbe stata
-comunque diversa, ma non avrebbe detto *chi*. È la ragione per cui le quattro parti si
-confrontano con `diff`, non con la loro somma.
+⚠ **La verifica più economica è l'IMPRONTA, non il diff.** Si sostituisce nel TSV in repo la
+sola riga che ci si aspetta mossa e si ricalcola con `tools/gate/impronta_altezze.py`: se il
+numero coincide con quello che `dump_altezze.js` calcola dall'altro lato, **nessuna altra riga si
+è mossa** — perché una qualunque differenza altrove cambierebbe l'hash. È un `diff` riga per riga
+ridotto a un intero, e non chiede di ricucire il TSV a mano.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
-opposto dentro la stessa parte danno la stessa somma — è già successo due volte. Il confronto
-che tiene è `diff` su TSV ordinati.
+opposto dentro la stessa parte danno la stessa somma — è già successo due volte.

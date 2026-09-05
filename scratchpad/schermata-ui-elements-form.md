@@ -589,13 +589,106 @@ il default del nuovo slot. Il gate lo ha detto in dieci minuti: `documentale` xs
 > come `paddingTop` della cella successiva (0/24/8/24/8/24/8/24/8), e la cella 8 ne chiede
 > **16**, che sono 8 di gap piu' l'`mt-2` della sua `ul`, contenuto dalla `.row` interna.
 
+## Giro 7 (05/09) — la pillola [6] «Summary», e le quattro forme di `.box-summary`
+
+**2221,28 · 1521,28 · 1421,28 · 1403,28**, il kit alla cifra alle quattro bande, celle voce per
+voce. Cancello: 204 frame, `ok: true`, zero stantie e zero sbordi, e le **quattro impronte
+ricalcolate sul TSV in repo dopo aver sostituito la SOLA riga `ui-elements-form` coincidono con
+quelle che Figma calcola dall'altro lato** (p0 1754249560 · p1 1883142970 · p2 663581702 ·
+p3 3912516503) — cioe' nessun'altra riga si e' mossa. Delta di pagina **+2087,28 / +1545,28 /
++1453,28 / +1435,28**: da sm in giu' e' la pillola **piu' il `margin-bottom` di `.main-pills`**
+(24 · 32 · 32), alla cifra.
+
+E' l'unica delle dodici in cui `.box-summary` compare in **quattro forme** che non condividono
+ne' padding ne' fondo, e le undici celle della `.row` alternano intestazioni, separatori e box.
+
+### Fatti del kit da non ri-derivare
+
+`hr.separator` (`core.css:4797-4807`) e' `border-bottom: 8px solid #f0f0f3` + `padding-bottom: 8`
+→ **16**, `margin-bottom: 0`, e il `margin-top: 20` glielo da' il default `hr` di Bootstrap.
+⚠ **Ha `clear`: a xs, dove non c'e' nessun float da schiarire, i 20 si vedono; da sm la
+CLEARANCE se li mangia** e il gap prima del separatore e' **0**. E' il motivo per cui la stessa
+cella vale 36 a xs e 16 da sm.
+
+`.box-summary.box-receipt` (`:5722-5735`): bordo **1px dashed `#909194`**, `margin-bottom: 24`
+(**16 a xs**, `:6697`), `.box-body` padding **24** (**16 a xs**, `:6694`), `hr` interno
+tratteggiato con `margin: 16 0`. Contenuto: `h4.h5` 16/20 + `mb 8` + tre righe
+`.flex.justify-content-between` da 20 + hr (16+1+16) + TOTALE 24 + nota `my-2` 12/18 — che va su
+**3 righe a xs, 2 a sm·md, 1 a lg**, ed e' l'unica cosa che muove la scatola (215 · 197 · 197 ·
+179 di contenuto).
+
+`.box-summary` porta `margin-bottom: 16`: a xs **esce** dalla cella (che non galleggia) e
+collassa col `margin-top: 20` del separatore che segue → si vede 20 e finisce nella cella del
+separatore; **da sm resta dentro** la cella, che galleggia ed e' un BFC. Sull'ultima cella della
+riga non esce mai, perche' `.row` ha il clearfix di Bootstrap.
+
+`.box-summary.box-rack` ha padding **24** (**16 a xs**, `:6695`). Il `.box-wrap` di
+`.box-bg.bg-config-01` ha `padding-right` **0 a xs** — li' l'icona di sfondo sta in basso a
+destra (`background-position: right 16px bottom 16px`) e non ruba spazio orizzontale — e **118 da
+sm**, dove sta in alto a destra.
+
+La `.form-group` del summary e' **76**: `padding-bottom: 1.5rem` + `.label-like` 14/24 `block`
+con `margin-bottom: 4` + `.form-control-static` 16/24. In Figma il `.summary-field` e' **52** e i
+24 li porta il contenitore — gap della colonna, o `paddingBottom` della cella — perche' il kit
+stesso li azzera con `pb-0`/`p-0 m-0` su altri consumatori.
+
+La ripartizione delle colonne, per banda:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| box-summary riga 1 | tre `col-sm-4` impilate (356) | affiancate, **207,33** | 280,67 | 347,33 |
+| rack-grey | impilate (324) | 622 · 299 · 299 | 842 · 409 · 409 | 1042 · 509 · 509 |
+| rack-cyan | 332 · 332 · **243** (`col-xs-9`) | 528 · 252 · 252 | **233,33 x3** (`col-md-4`) | 300 x3 |
+| receipt (`col-sm-10`) | piena | 554,33 | 737,66 | 904,33 |
+
+### La stessa struttura, due distribuzioni — e la somma torna in tutte e due
+
+A xs le celle del kit sono **30 · 921 · 16 · 30 · 249 · 16 · 30 · 245,64 · 16 · 60 · 261,64** e
+la riga **2143,28**: la differenza sono i margini che **escono** dalle celle e collassano fra
+loro. Da sm le celle galleggiano, i margini restano dentro, e la somma delle celle **e'** la
+riga. Il modello Figma ripiega i margini nei padding, quindi a xs le celle valgono
+**78 · 921 · 36 · 78 · 249 · 36 · 78 · 245,64 · 36 · 108 · 277,64** — stessa somma, altra
+distribuzione — e da sm coincidono con quelle del kit.
+
+> **Il clone verso sm non ha perso il contenuto dello slot, e la ragione si legge PRIMA di
+> scrivere.** La trappola nota — *`setProperties` che cambia una variante con una property SLOT
+> diversa svuota lo slot* — vale fra varianti che non la condividono. Qui `componentProperties`
+> di due istanze di bande diverse porta lo **stesso** id (`Content#11765:0`): il debito delle
+> property SLOT multiple di `main-pills` sta sull'asse `tone`, non su `breakpoint`. Un confronto
+> di due righe evita di progettare il recupero del frame orfano.
+
+> **Un difetto di sola larghezza dentro una scatola che torna: la riga del rack-cyan era 216 con
+> figli da 308.** L'altezza usciva 277,64 — il valore del kit — perche' i campi non vanno a capo
+> a nessuna delle due larghezze, quindi ne' le 204 altezze ne' le fasce ne' il diff a blocchi
+> potevano vederlo. L'ha nominato la lettura della struttura: *un contenitore piu' stretto dei
+> propri figli e' un difetto che non chiede il kit.*
+
+> **E sotto c'era una variabile sbagliata a una banda sola.**
+> `component/summary/box/bg-padding-right` valeva **24 a xs** dove il kit da' **0**: il numero
+> era plausibile (24 e' il padding degli altri tre lati) e coerente con se stesso. A xs
+> l'icona di sfondo cambia angolo, quindi la banda che la evita non serve — il valore giusto lo
+> decide *dove sta l'icona*, non la simmetria col resto del padding.
+
+> **In un `WRAP` la soglia e' `minWidth`, e la ripartizione del kit si esprime senza inventare
+> numeri.** Le due righe dei rack hanno una cella piena e due mezze: `minWidth` = larghezza dello
+> slot sulla prima (va da sola sulla linea) e meta' meno il gutter sulle altre due, che si
+> dividono cio' che resta. A md il rack-cyan passa a tre `col-md-4` e le tre soglie diventano
+> uguali: **nessuna variante nuova, tre numeri per banda**.
+
+> **`counterAxisSpacing` e `paddingBottom` sono i due portatori del `row-fix`.** Il kit da' alla
+> riga `margin-bottom: -16` e a ogni `.form-group` `padding-bottom: 24`: in Figma il 24 e' il
+> **gap** (che non compare dopo l'ultima linea, come il margine negativo che lo cancella) e
+> l'8 che resta e' il `paddingBottom`. Con quello la riga esce 213,64 a xs (tre campi impilati),
+> 137,64 a sm (due linee) e 61,64 da md (una linea) — i tre valori del kit, senza scriverne
+> nessuno.
+
 ## Che cosa resta
 
-**Sette pillole su dodici.** Σ **109818,46** (era 115472,06; −5653,6, la somma dei quattro
-contributi della pillola Liste). L'ordine resta dalle piccole alle grandi, per costo di
-composizione: **[6] Summary** (1403, 66 istanze, 19 famiglie), **[8] Message** (2998, 70, 18),
-poi le grandi — **[10] Buttons - Light** (2612, 214, 13), **[9] OtherElements** (2932, 175,
-40), **[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668, 342, 38).
+**Sei pillole su dodici.** Σ **103297,34** (era 109818,44; −6521,10, la somma dei quattro
+contributi della pillola Summary). L'ordine resta dalle piccole alle grandi, per costo di
+composizione: **[8] Message** (2998, 70 istanze, 18 famiglie), **[10] Buttons - Light** (2612,
+214, 13), **[11] Buttons - Dark** (2724, 214, 13), **[9] OtherElements** (2932, 175, 40),
+**[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668, 342, 38).
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
@@ -608,3 +701,11 @@ la famiglia `.box-rack`, dove tre famiglie Figma modellano specializzazioni e ma
 contenitore generico; `list-file-item action=delete, breakpoint=xs`, costruita nella struttura
 ma **col contenuto non misurato** (da verificare nel giro `[0] GenericForm`); e la larghezza
 128 del tag `status=downloaded` contro i 133,69 del kit.
+
+⚠ **Aperte dal giro 7**: `.summary-field` non sa portare l'icona a occhio che il kit mette
+**inline** dentro `.form-control-static` del campo Password — modellata come `paddingBottom`
+di 1,64 con la ragione nel nome del nodo; le quattro property `Content` di `box-summary`, che
+sono il debito noto di `createSlot()`; e il segnaposto dell'icona di sfondo del rack-cyan
+(`ico-pin@2x.png` 70x86, resa **52,09x64 a right 24 top 24** da sm e **56x68,8 a right 16
+bottom 16** a xs), il cui ANCORAGGIO cambia banda — quindi non e' un nodo assoluto con un
+vincolo solo.
