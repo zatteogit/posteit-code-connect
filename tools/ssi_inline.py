@@ -23,6 +23,31 @@ ROOT = os.environ.get(
     os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kit_posteit_current"),
 )
 mancanti = []
+tagli = []
+
+# TAGLI DICHIARATI — blocchi che una pagina del kit contiene e che la sua
+# controparte in Figma non deve modellare.
+#
+# ⚠ IL TAGLIO VA FATTO QUI, LATO KIT, NON NASCONDENDO UN NODO IN FIGMA. Uno
+# scatto del kit che contiene lo sprite e un frame Figma che non ce l'ha non
+# sono confrontabili: ogni misura di altezza e ogni diff a blocchi
+# risponderebbero un numero plausibile e falso.
+#
+# La guardia sotto si RIFIUTA se un taglio dichiarato per una pagina non
+# aggancia: un taglio che non combacia e' un no-op silenzioso, cioe' la classe
+# di difetti che questo repo paga piu' spesso — il file resta valido, la pagina
+# rende, e la differenza si attribuisce a Figma.
+TAGLI = [
+    # `ui-elements-form.shtml` chiude con la vetrina dello sprite di 146 icone
+    # (decisione dell'utente, 04/09: la pagina entra nel ciclo, l'Iconset no).
+    # Si taglia il `.main-pills` che lo AVVOLGE, non il solo include: un
+    # pannello vuoto renderebbe comunque bordo, fondo e padding.
+    ("/pages/ui-elements-form.shtml",
+     re.compile(r'[ \t]*<!--\s*Icon sprite\s*-->\s*'
+                r'<div class="main-pills">\s*'
+                r'<!--#include\s+virtual="/assets-da/core/img/iconset/sprite-viewer\.html"\s*-->\s*'
+                r'</div>\s*\n', re.I)),
+]
 
 def inline(path, depth=0):
     if depth > 10:
@@ -33,6 +58,13 @@ def inline(path, depth=0):
         mancanti.append(path)
         return f"<!-- MISSING {path} -->"
     txt = open(full, encoding="utf-8", errors="replace").read()
+    for pag, rx in TAGLI:
+        if path.rstrip("/") == pag:
+            txt, n = rx.subn("", txt)
+            if n == 0:
+                sys.exit(f"ssi_inline: il taglio dichiarato per {pag} non aggancia piu'. "
+                         f"Il kit e' cambiato: ri-misurare il blocco prima di proseguire.")
+            tagli.append(f"{pag} ({n})")
     txt = re.sub(r'<!--#include\s+virtual="([^"]+)"\s*-->', lambda m: inline(m.group(1), depth + 1), txt)
     return txt
 
@@ -127,4 +159,5 @@ for m in mancanti:
 for v in sorted(set(senzavalore)):
     print(f"ssi_inline: #echo su una var mai impostata: {v}", file=sys.stderr)
 print(f"ok {out} ({len(testo)} byte, {len(mancanti)} include mancanti, "
-      f"{len(set(senzavalore))} var non impostate)")
+      f"{len(set(senzavalore))} var non impostate"
+      + (f", tagli: {', '.join(tagli)}" if tagli else "") + ")")

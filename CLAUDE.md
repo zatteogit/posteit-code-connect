@@ -16624,3 +16624,52 @@ identica a `content=standard`**, e la card passa da **366 a 188**.
 > pone due domande.** Presenza logica e visibilità responsive sono ortogonali quanto `area` e
 > `logged-user`: collassarle in un carrier solo perde l'informazione che a xs quella card
 > *esiste* e *non si vede*.
+
+## Il terzo caso: misurata nel kit e non ancora in Figma (05/09)
+
+`ui-elements-form` entra nel ciclo (decisione dell'utente del 04/09). Fatto tutto il lato kit e
+tutti gli strumenti; **restano i quattro frame**, e finché non ci sono il cancello resta a
+**200** — alzarlo a 204 prima lo farebbe fallire per sempre. Dettaglio in `RESIDUI.md` §14-ter.
+
+> **Un ciclo aveva due modi di stare fuori e ne servivano tre, perché sono tre decisioni
+> diverse.** `FUORI_PAGE` sono schermate che i frame li hanno avuti e li riavranno — si
+> riportano i valori dell'ultima base e si **dichiarano**; `RITIRATE` sono uscite per scelta
+> editoriale — si escludono dal join; **`DA_COSTRUIRE`** sono *entrate* e aspettano — e vanno
+> **stampate a ogni corsa**, perché escluderle in silenzio le farebbe sparire dalla classifica
+> senza un errore, che è il modo in cui una base invecchia. Tre insiemi, tre trattamenti:
+> collassarne due perde l'informazione che decide che cosa fare.
+
+> **Il rilevatore si DERIVA dai due lati, non si dichiara.** `classifica.py` aveva già
+> `mancanti` (Figma senza kit) e non il suo simmetrico: una pagina entrata nel ciclo e mai
+> costruita non produceva **né una riga né un errore**, perché il ciclo di join itera sulle
+> pagine Figma. `kit − figma` lo trova senza una lista da tenere aggiornata. ⚠ E il predicato
+> ingenuo accusa la popolazione legittima — `banner`, che è **ritirata**: si stringe importando
+> `RITIRATE` dall'unico posto che lo sa, invece di ridichiararla (due liste della stessa cosa
+> divergono).
+
+> ⚠ **Un'intestazione di sezione che non rispetta la convenzione del formato non fallisce: fa
+> etichettare male le sue righe.** La mia sezione nuova cominciava con `⚠` invece che con `—`,
+> e `tavola_stato.py` — che legge l'output di `classifica.py` e riconosce le bande dal trattino
+> — l'ha assorbita nella banda precedente: `ui-elements-form` è uscita marcata **«✂ tagliata al
+> viewport»**, e il conteggio diceva «tagliate 4» invece di 2. Un'etichetta falsa su una riga
+> che c'è ed è plausibile: nessuna guardia poteva vederla.
+
+> **Una guardia che si rifiuta si ripara rendendola ESATTA, non permissiva.** La tavola pretende
+> tre bande; con la quarta si rifiutava. «3 o 4» smetterebbe di accorgersi di una banda persa —
+> il numero atteso si deriva invece da chi ha prodotto la banda in più (`3 + (1 se c'è qualcosa
+> da costruire)`).
+
+> **Un taglio lato kit va DICHIARATO e deve rifiutarsi se non aggancia.** L'Iconset si toglie in
+> `tools/ssi_inline.py` — non nascondendo un nodo in Figma, perché uno scatto che contiene lo
+> sprite e un frame che non ce l'ha non sono confrontabili — e si taglia il `.main-pills` che lo
+> **avvolge**, non il solo include: un pannello vuoto renderebbe comunque bordo, fondo e
+> padding. Il `subn` che riporta `n == 0` esce con un errore, e il mutation test (cambiare una
+> lettera del pattern) lo conferma: senza, un taglio che smette di agganciare è un no-op che
+> lascia la pagina valida e la differenza si attribuisce a Figma.
+
+**Fatti da non ri-derivare.** `ui-elements-form` è **la pagina più grande del kit** —
+40521,03 · 28874,72 · 28091,58 · 27561,06, cioè **2,5 volte `scheda-default`** — e ha **tredici
+pillole** di vetrina. Entrata nel cancello, il totale passa da 556.345 a ~681.393 (**+22 % in
+una pagina sola**). Non è disegno: quelle pillole sono l'esposizione della famiglia Input, che
+in Figma esiste già, quindi costruirla è **comporre istanze** — ed è il motivo per cui la voce
+dice che è il posto dove i buchi di quella famiglia si vedono tutti in una volta.

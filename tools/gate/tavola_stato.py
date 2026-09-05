@@ -659,16 +659,33 @@ def colonne():
     st, no, de, si = [], [], [], []
     fasce = 0
     tagliate = False
+    dacostruire = False
+    dacostruito = False
     for r in out.strip().split('\n')[1:]:
         if not r.strip():
             continue
         if r.lstrip().startswith('—'):                 # intestazione di banda
             fasce += 1
             tagliate = 'tagliate' in r
+            dacostruire = 'da costruire' in r
+            dacostruito = dacostruito or dacostruire
             st.append('')
             no.append(r.strip().upper())
             de.append('')
             si.append('')
+            continue
+        if dacostruire:
+            # MISURATE NEL KIT E NON ANCORA IN FIGMA. Non sono tagliate: sono entrate
+            # nel ciclo e aspettano i quattro frame. Senza questo ramo finivano nella
+            # banda precedente e uscivano marcate «✂ tagliata al viewport» — un'etichetta
+            # falsa che nessuna guardia poteva vedere, perche' la riga c'era ed era
+            # plausibile.
+            campi = r.split()
+            nome = campi[0]
+            st.append('⬜')
+            no.append(('▸ ' if nome in FORM else ('● ' if nome in POST_LOGIN else '')) + nome)
+            de.append('da costruire in Figma')
+            si.append('—')
             continue
         if tagliate:
             # Le schermate TAGLIATE DI PROPOSITO non hanno un delta: il confronto col kit
@@ -698,8 +715,15 @@ def colonne():
         no.append(pre + nome + suf)
         de.append(delta.replace('/', ' / ').replace('.', ','))
         si.append(sigma.replace('.', ','))
-    if fasce != 3:
-        raise SystemExit(f'attese 3 bande (da fare / chiuse / tagliate), trovate {fasce}: '
+    # Le bande sono TRE fisse (da fare / chiuse / tagliate) piu' una QUARTA che
+    # compare solo quando il kit misura una schermata che Figma non ha ancora:
+    # allora la guardia deve accettarla, ma non diventare permissiva — «3 o 4»
+    # smetterebbe di accorgersi di una banda persa. Il numero atteso si DERIVA
+    # da chi ha prodotto la banda in piu'.
+    attese_fasce = 3 + (1 if dacostruito else 0)
+    if fasce != attese_fasce:
+        raise SystemExit(f'attese {attese_fasce} bande (da fare / chiuse / tagliate'
+                         + (' / da costruire' if dacostruito else '') + f'), trovate {fasce}: '
                          '`--grappolo` non ha prodotto le intestazioni')
     if not (len(st) == len(no) == len(de) == len(si)):
         raise SystemExit('colonne di lunghezza diversa')

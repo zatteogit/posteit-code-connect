@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§4, §5 e §6 eseguite**; **§3 misurata e non applicata** (spubblicherebbe 9 famiglie molto usate: il costo va deciso), **§2 riformulata dalla misura** (i tre contenitori hanno zero istanze: usarli o ritirarli è una scelta) |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: **kit e strumenti fatti** (taglio dichiarato, misura, `DA_COSTRUIRE`, tavola a 55 righe). Restano i **quattro frame**: 40521/28875/28092/27561, 13 pillole di vetrina |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -585,25 +585,46 @@ vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermat
 
 ---
 
-### 14-ter. La page di esempio che manca: `ui-elements-form.shtml` — aperta il 04/09
+### 14-ter. `ui-elements-form` — ENTRATA nel ciclo il 05/09, i frame restano da costruire
 
-Richiesta dell'utente: **aggiungere a «Pagine di esempio» `pages/ui-elements-form.shtml`, da cui
-potremmo imparare qualcosa di interessante. Escludere pero' la parte in fondo con lo sprite delle
-icone («Iconset»).**
+Richiesta dell’utente (04/09): **aggiungere a «Pagine di esempio» `pages/ui-elements-form.shtml`,
+escludendo la parte in fondo con lo sprite delle icone («Iconset»)**; e la decisione fra le due
+domande: **entra nel ciclo**, quindi il cancello passerà da 200 a 204 righe.
 
-E' una pagina di **galleria**, non di produzione: le 50 schermate del ciclo vengono tutte da
-`pages/posteit*`, e questa e' la vetrina dei form. Il valore sta proprio li' — rende combinazioni
-di campo, fieldset e messaggi che nessuna pagina di produzione mette insieme, quindi e' il posto
-dove i buchi della famiglia Input si vedono tutti in una volta.
+**Fatto il 05/09 — tutto il lato kit e tutti gli strumenti.**
 
-Da decidere prima di costruire, e sono due domande, non una: **entra nel ciclo** (cioe' fra le
-righe del cancello, che oggi sono 200 e diventerebbero 204) **oppure resta una page a se'**? La
-prima la mette sotto il gate delle altezze e le da' una riga nella tavola STATO; la seconda la
-lascia come materiale di studio. E il taglio dell'Iconset va fatto **lato kit** — nella copia
-assemblata da `ssi_inline.py` — non nascondendo un nodo in Figma: uno scatto del kit che contiene
-lo sprite e un frame Figma che non ce l'ha non sono confrontabili.
+| passo | esito |
+|---|---|
+| taglio dell’Iconset | `TAGLI` dichiarato in `tools/ssi_inline.py`, con guardia che **si rifiuta** se non aggancia (mutation test superato) |
+| `scratchpad/pagine.tsv` | +1 riga, 51 |
+| misura del kit | **40521,03 · 28874,72 · 28091,58 · 27561,06** — `kit-altezze.tsv` 214 → 218 righe |
+| `monta_altezze.py` | terzo caso `DA_COSTRUIRE`, **stampato a ogni corsa** |
+| `classifica.py` | rilevatore simmetrico di `mancanti`, **derivato** da `kit − figma − tagliate − ritirate` |
+| `tavola_stato.py` | banda «da costruire», guardia sul numero di bande derivata invece che allentata |
+| tavola STATO in Figma | rigenerata a **55 righe**, quattro colonne alte uguale (1540 = 55 × 28), margini `[80,80,80,80]` |
+| cancello | `frameTotali: 200`, p0 identica (`3722701944`), fila senza sovrapposizioni |
 
----
+⚠ **Lo scope reale non era noto quando la voce è stata decisa, e va detto: è la pagina più
+grande del kit.** 40.521 px a xs contro i 16.254 di `scheda-default`, cioè **2,5 volte**, e
+**tredici pillole di vetrina** (`pills-light-genericform*`, `-square-controls`, `-autocomplete`,
+`-table`, `-modal`, `-popover`, `-bar`, `-summary`, `-list`, `-message`, `-otherelements`,
+`-btn` chiaro e scuro). Entrata nel ciclo, il totale del cancello passerebbe da 556.345 a
+~681.393, **+22 % in una pagina sola**. Il lavoro però non è disegnare: quelle pillole sono
+l’esposizione della famiglia Input, che in Figma esiste già — costruirla è **comporre istanze**,
+ed è precisamente il motivo per cui la voce dice che è «il posto dove i buchi della famiglia
+Input si vedono tutti in una volta».
+
+**Che cosa resta**, nell’ordine: costruire i quattro frame; poi portare `ATTESI` di
+`tools/gate/dump_altezze.js` da **200 a 204**, rigenerare i quattro baseline
+`scratchpad/ciclo-schermate/grezzo/parti/p*.txt` e togliere `ui-elements-form` da
+`DA_COSTRUIRE` in `monta_altezze.py`. Finché i frame non ci sono il cancello **resta a 200**:
+alzarlo prima lo farebbe fallire per sempre.
+
+⚠ **Trovato di passaggio e non toccato**: sulla page «Pagine di esempio» il gutter fra le
+sezioni è 200 su tredici giunzioni su quindici, e due divergono — `Login → Drawer` **182** e
+`Drawer → STATO` **804**. Sono preesistenti (questo giro ha cambiato solo l’*altezza* della
+sezione STATO). L’804 può essere deliberato — stacca la tavola di documentazione dalla fila
+delle schermate — quindi va chiesto prima di uniformare; il 182 è una deriva.
 
 ### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
 

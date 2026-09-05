@@ -45,6 +45,23 @@ FUORI_PAGE = set()   # `menu` e' rientrata il 20/08: nessuna schermata fuori dal
 # `milano-cortina`, che quell'hero lo condividono.
 RITIRATE = {'banner'}
 
+# DA COSTRUIRE — il kit le misura, Figma non le ha ANCORA. E' il terzo caso, e
+# non va confuso con gli altri due: `FUORI_PAGE` sono schermate che i frame li
+# hanno avuti e li riavranno (si riportano i valori), `RITIRATE` sono uscite dal
+# ciclo per scelta (si escludono e basta). Queste sono ENTRATE nel ciclo e
+# aspettano di essere costruite: escluderle in silenzio le farebbe sparire dalla
+# classifica senza un errore, che e' il modo in cui una base invecchia.
+# Per questo si STAMPANO a ogni corsa, e la riga sotto e' la lista dei lavori.
+#
+# `ui-elements-form` (decisione dell'utente, 04/09): la vetrina dei form entra
+# nel ciclo, senza l'Iconset — il taglio e' in `tools/ssi_inline.py`, lato kit,
+# perche' uno scatto che contiene lo sprite e un frame che non ce l'ha non sono
+# confrontabili. Misurata il 05/09: 40521 / 28875 / 28092 / 27561, cioe' la
+# pagina piu' grande del kit (2,5 volte `scheda-default`), tredici pillole di
+# vetrina. Quando i quattro frame esisteranno: togliere di qui, portare
+# `ATTESI` di `dump_altezze.js` da 200 a 204 e rigenerare i baseline delle parti.
+DA_COSTRUIRE = {'ui-elements-form'}
+
 
 def chiave(nome):
     k = nome.split(' · ')[0].strip()
@@ -86,7 +103,7 @@ def main():
     for riga in open(os.path.join(D, 'kit-altezze.tsv')):
         if riga.strip():
             attese.add(riga.split('\t')[0])
-    mancanti, in_piu = attese - set(alt) - RITIRATE, set(alt) - attese
+    mancanti, in_piu = attese - set(alt) - RITIRATE - DA_COSTRUIRE, set(alt) - attese
     if mancanti or in_piu:
         sys.exit('chiavi non allineate col kit — mancanti: %s · in piu: %s'
                  % (sorted(mancanti), sorted(in_piu)))
@@ -99,6 +116,10 @@ def main():
     if riportate:
         print('⚠ valori RIPORTATI dalla base precedente (fuori dalla page): %s'
               % ', '.join(riportate))
+    da_fare = sorted(DA_COSTRUIRE)
+    if da_fare:
+        print('⚠ misurate nel kit e NON ancora in Figma (da costruire): %s'
+              % ', '.join(da_fare))
 
 
 if __name__ == '__main__':
