@@ -380,26 +380,30 @@ sulla cella e `margin: 0 -8` sulla riga, misurato su `bacheca` alle quattro larg
 il contenuto di una cella `gx-3` e' `box - 16`; chi applica la convenzione `contenuto = box - 24`
 di `tech/grid/width/*` a una riga `gx-3` sbaglia di 8. Le righe `.row` normali restano 12/12.
 
-### 8-bis. `bacheca`: la riga annidata del tile e' +3,19, su una schermata chiusa a Sigma 0
+### 8-bis. ~~`bacheca`: la riga annidata del tile e' +3,19~~ — CHIUSA il 05/09: **erano due difetti, non uno**
 
-Trovato il 04/09 misurando i campioni della voce 8 **contro il kit** invece di classificarli.
-Difetto di **sola larghezza**: invisibile alle 200 altezze, alle fasce e al diff a blocchi.
+Diario in [`scratchpad/famiglia-tile.md`](scratchpad/famiglia-tile.md); misure in
+`scratchpad/tile-kit.json`, sonda `scratchpad/sonda-tile.mjs`.
 
-**Il kit** (`bacheca` a 768, DOM): `.tile-col.flex-grow-2` **586,81** con `margin: 0 16px`,
-piu' due `.tile-col-addon` da **27,19** e **24**. Lo spazio disponibile nel `.panel-heading` e'
-**670** e si ripartisce `586,81 + 16 + 16 + 27,19 + 24 = 670` alla cifra. Dentro la colonna, la
-`.row.gx-3` e' 602,81 di box (`margin: 0 -8`) e la cella `col-sm-12` ha contenuto **586,81**.
+⚠ **La voce diceva il difetto sbagliato in tre modi**, e il ri-censimento li ha corretti tutti:
+Figma gli addon li ha **due** e non uno (`Leading` e `Actions`) — a essere sbagliata era la
+**scatola** di `Leading`, 18 dove il kit da' 27,19; gli addon li ha **`bacheca` sola**, 8 istanze
+e non «64 su 5 slug»; e **`posteid` non e' un consumatore**, i suoi sei `.panel-tile` rendono
+**0x0** a tutte e quattro le bande.
 
-**Figma**: `.building-blocks/tile/content` e' 670 - **lo stesso numero** - ma lo ripartisce
-`pad 0/46 + gap 16 + addon 18 = 80` dove il kit ne spende **83,19**. Da cui `Fields` e la
-`row gx-3` a **590** invece di 586,81, e le celle `FIXED` che ne derivano: `col-sm-10` 491,67
-contro 486,34, `col-sm-8` 393,33 contro 385,88.
+**Il carrier esisteva e portava i valori sbagliati.** `component/tile/row/padding-right-actions`
+valeva `0 · 46 · 46 · 46` e vale ora **`16 · 40 · 40 · 40`**: il 46 riservava per un `Actions` da
+**30** (la scatola di `button-icon Size=xs`) invece che per i **24** del kit, e lo 0 a xs leggeva
+l'uscita dal flusso come assenza di riserva, dimenticando che il `margin-right: 16` resta
+(`.tile-col:has(+ .tile-col-addon)`, `core.css:5785`, ha specificita' maggiore del
+`.tile-col { margin:0 }` della media query, `core.css:6716`) — e il kit infatti **sborda a xs**.
 
-**Non e' un numero da ritarare: e' un addon di troppo.** Il kit ne ha **due** (27,19 e 24),
-Figma **uno** da 18. Rifarlo chiede di rimodellare gli addon di `tile/content`, che ha **64
-istanze vive su 5 slug**: e' un giro di famiglia, e va aperto misurando prima gli altri quattro
-consumatori (`cerca-risultati-luoghi`, `conti`, `carte`, `posteid`), perche' il 16/08 il
-censimento aveva gia' mostrato che i quattro rifluiscono a **tre soglie diverse**.
+Con `Leading` a 27,19 (padding 5 / 4,19 sullo slot: il kit disegna la casella 18x18 a x=5) e gap
+16, `Fields` esce **296,81 · 586,81 · 806,81 · 1006,81**, il kit alle quattro bande. Rimodellata
+anche la `.row.gx-3` annidata — larga `Fields + 16` e sporgente di 8 per lato, celle a larghezza
+di **scatola** `riga x N/12` — e le sue celle combaciano col kit al centesimo.
+
+**Cancello: quattro impronte identiche alla cifra**, zero altezze mosse. Era di sola larghezza.
 
 ⚠ **Fatto del kit gia' misurato**: `gx-3` e' un gutter di **16** (8+8), non 24 - v. voce 8.
 
