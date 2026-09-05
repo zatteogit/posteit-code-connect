@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: **kit e strumenti fatti** (taglio dichiarato, misura, `DA_COSTRUIRE`, tavola a 55 righe). Restano i **quattro frame**: 40521/28875/28092/27561, 13 pillole di vetrina |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **2 pillole su 12** composte (Popover, Square controls), Σ 118052,06. Restano le **dieci** rimanenti |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -650,11 +650,23 @@ sullo *stesso elemento* (`box-danger`, `box-warning`, `box-info`, `box-success`,
 senza quelle tre `box-editable-area`, `main-pills`, `popover` e mezza famiglia Card risultano
 scoperte.
 
-**Che cosa resta**: comporre le dodici pillole, una per volta. Il primo blocco pronto è quello
-del kit — `.content > .container > .row > .col-sm-12 > #main`, con `.content` a `padding-bottom:
-40` e il `container` legato a `tech/grid/margin` e ai due morsetti, cioè la ricetta già in uso
-sull’hero. ⚠ Il `#main` vuoto tiene i **100 px** del `createFrame`: spariscono col primo
-contenuto.
+**Due pillole su dodici, al 05/09.** [4] **Popover** (giro 2) e [1] **Square controls**
+(giro 3), tutte e due a delta 0 contro il kit alle quattro bande, con le quattro parti del
+cancello confrontate riga per riga: le 200 righe preesistenti **non si sono mai mosse**. Σ
+**122154,39 → 121274,39 → 118052,06**.
+
+**Che cosa resta**: comporre le altre **dieci**, una per volta, dalle piccole alle grandi per
+costo di composizione — **[5] Progress Bar** (328, 27 istanze, 4 famiglie), **[3] Modals**
+(256, 5, 13), poi le medie, e infine `GenericForm` (6668, 342, 38). Il blocco che le ospita è
+già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
+`padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
+
+⚠ **La ricetta di composizione, pagata nel giro 3 e valida per tutte e dieci**: si costruisce
+la pillola su una **istanza di `main-pills` alla radice della page sandbox**, e si sposta
+l'istanza finita dentro `#main`. Un `appendChild` nello slot di una `main-pills` già annidata
+in `#main` **non attecchisce e non fallisce** — la chiamata risponde con gli id e alla
+rilettura in chiamata pulita lo slot è vuoto. Isolato con un controllo positivo su due slot
+diversi; lo spostamento conserva il contenuto.
 
 ⚠ **Difetto di famiglia trovato costruendo l’header, e non è di questa schermata.** Il set
 `header` dichiara `show-menu`, `show-search`, `show-assistance`, `show-top-bar`, e **tre varianti

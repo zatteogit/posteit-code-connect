@@ -16780,3 +16780,77 @@ invece del numero — *un gap si applica fra i figli, non dopo l'ultimo*.
 > dei dieci stanno su Layout e **non si toccano**: lì la pill dice l'USO e il punto la
 > pubblicazione, ed è la decisione del 03/09. *Un censimento che conta dieci anomalie non ha
 > trovato dieci difetti finché non ha separato le deliberate.*
+
+## Un append che non attecchisce, e la prova sbagliata sotto una conclusione giusta (05/09)
+
+Terzo giro su `ui-elements-form`: la pillola **[1] Square controls**, la prima costruita col
+modello **fuso** di `main-pills` (un wrap solo — le altre dieci useranno quello). Delta di
+pagina **+1374,50 / +551,625 / +604,355 / +691,855**, che è la pillola del kit **più il
+`margin-bottom` di `.main-pills`** (16 · 24 · 32 · 32), alla cifra alle quattro bande. Cancello:
+204 frame, `ok: true`, zero stantie e zero sbordi, e le quattro parti confrontate **riga per
+riga** — **quattro righe mosse su 204, e sono le quattro di questa schermata**. Σ 121274,39 →
+**118052,06**. Dettaglio in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md).
+
+> ⚠ **CORREZIONE a questo file, ripetuta quattro volte: `#000` compare una volta sola in
+> `core.css` — riga 5607 — ed È testo di pagina**, il `color` di `.square-control-button`. La
+> frase «l'unica occorrenza non è testo di pagina: è il fondo di un segnaposto» ha autorizzato
+> tre passate sul «nero puro» (20/08, 26/08, 28/08) ed è **falsa**. Le conclusioni di quelle
+> passate reggono lo stesso — quell'elemento rende su una pagina sola e in Figma non aveva
+> istanze — ma reggevano per un'altra ragione. *Una prova sbagliata sotto una conclusione giusta
+> è la cosa che nessuno riapre*, perché il risultato torna: si smentisce solo il giorno in cui
+> qualcuno va a costruire proprio quell'elemento.
+
+> ⚠ **Gli `appendChild` dentro lo SLOT di una `main-pills` ANNIDATA in `#main` non attecchiscono
+> — e non falliscono.** La chiamata risponde con gli id, la geometria è plausibile, e alla
+> rilettura in chiamata pulita lo slot è **vuoto**. Isolato con un controllo positivo: sullo slot
+> del popover (stessa forma, stessa page) l'append fallisce allo stesso modo, mentre un'istanza
+> di `main-pills` **appesa alla radice della page sandbox** accetta l'append e cresce a
+> `94 = 60 + 32 + 2`. **La ricetta che regge: si costruisce la pillola in sandbox e si sposta
+> l'istanza finita dentro `#main`** — verificato che lo spostamento conserva il contenuto dello
+> slot. È la forma generale della regola già scritta per il primo append di uno slot: quando una
+> scrittura in uno slot non attecchisce, la variabile da cambiare non è *come* appendi, è *dove*
+> sta l'istanza mentre appendi.
+
+> ⚠ **Un nodo appeso e poi ri-risolto per id può rispondere l'ISTANZA che lo contiene.**
+> `getNodeByIdAsync` su undici id diversi ha restituito **tutti lo stesso nodo** — la pillola —
+> e uno riportava perfino `type: 'TEXT'` con la geometria della pillola: un albero ricorsivo, e
+> la camminata BFS del cancello che sbatte contro il tetto dei 3000 nodi. E `remove()` si rifiuta
+> («Removing this node is not allowed»): si sposta il nodo alla radice della page e **poi** lo si
+> rimuove. Si aggiunge al proxy aliasato già documentato: *dopo una scrittura che tocca uno slot,
+> gli id non si riusano.*
+
+> ⚠ **`layoutAlign = 'MIN'|'CENTER'|'MAX'` è un no-op silenzioso** — la scrittura passa e la
+> rilettura dà `INHERIT` — quindi **l'allineamento per figlio sull'asse counter non esiste**.
+> Un `align-self: flex-end` si modella col figlio `FILL/FILL` + `textAlignVertical: 'BOTTOM'`
+> dentro una riga `HORIZONTAL`, e una sovrapposizione voluta con `itemSpacing` negativo. Si
+> aggiunge a `min-size`, `stack-positioning`, `relative-transform` e `layoutMode` — ma è peggiore
+> di quelle: quelle sollevano.
+
+> **Il morsetto, e stavolta lo creava la mia stessa `resize`.** Tre controlli rendevano
+> 279,22×100 invece di 170×127,5: un `minWidth: 279,2157` che `overriddenFields` **non elenca**
+> rendeva `FILL` inerte, e la `resize` aveva congelato la larghezza perché il `FILL` era stato
+> applicato **prima**. L'ordine che regge è `minWidth = null` → `layoutSizingVertical = FIXED` →
+> `resize` → `layoutSizingHorizontal = FILL` → **`minWidth = null` di nuovo**, perché dopo la
+> resize ricompare un `minWidth` derivato.
+
+**Fatti del kit da non ri-derivare.** `.square-control-button` (`core.css:5596-5640`): `width:
+100%`, **`aspect-ratio: 4/3`** (`2/1` con `.ratio-2-1`), `min-height: 100px`, radius 8, fondo
+`#F2F8FF`, `color: #000`, bordo 1px `#D8D8D8` (**2px `#0047BB`** da spuntato), padding 8,
+`display: flex`; icona **22×22** in alto a sinistra, etichetta in basso a **+2** dal bordo
+sinistro del contenuto (`margin-left: -1.25rem` dopo un'icona da 22), **16/24 Bold** (il
+`label { font-weight: bold }` di Bootstrap sopra il corpo base) con `margin-bottom: 5px`.
+⚠ **`gx-3` mette `--bs-gutter-x` sulla riga E SU OGNI DISCENDENTE** (`.gx-3, .gx-3 *`,
+`core.css:7762`): anche una riga **annidata** dentro una cella `gx-3` ha il gutter 16.
+
+> **E `col-xs-*` galleggia sempre mentre `col-sm-*` solo da 768 — è questo a decidere dove
+> finiscono i 5px del `margin-bottom` dell'etichetta**: dentro la cella nelle righe `col-xs-*`,
+> fuori (e collassati col `mt-3` successivo) nella riga `col-sm-*`. Nessun numero di altezza è
+> stato scritto nella pillola: le righe escono da padding che nominano margini veri, e le
+> larghezze dei controlli dal `FILL` dentro righe col gutter del kit.
+
+**La famiglia `square-control` aveva zero istanze vive** — verificato con `getInstancesAsync`
+**variante per variante** prima di scrivere — quindi portarla al kit non poteva muovere niente,
+ed è la ragione per cui il giro è costato zero rischio. Due token nuovi al tier del componente:
+`component/square-control/border-default` (rinominata, con la dichiarazione che `#D8D8D8` non ha
+un primitivo) e `component/square-control/label-color`.

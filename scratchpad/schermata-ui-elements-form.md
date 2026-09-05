@@ -225,12 +225,113 @@ wrap in una chiamata; (4) append nello slot annidato (`box-editable-area`), **da
 variante, **ri-applicazione del padding**; (8) clone da sm verso md e lg. Otto chiamate, di cui
 due sono un append nudo.
 
+## Giro 3 (05/09) — la pillola [1] Square controls, e la famiglia che nessuno aveva mai usato
+
+Delta di pagina **+1374,50 / +551,625 / +604,355 / +691,855**, che e' la pillola del kit
+(1358,50 / 527,63 / 572,36 / 659,86) **piu' il `margin-bottom` di `.main-pills`** (16 · 24 · 32 ·
+32) alle quattro bande, alla cifra. Cancello: 204 frame, `ok: true`, zero stantie e zero sbordi,
+e le quattro parti confrontate riga per riga col baseline — **quattro righe mosse su 204, e sono
+le quattro di `ui-elements-form`**.
+
+### Fatti del kit da non ri-derivare
+
+`.square-control-button` (`core.css:5596-5640`): `width: 100%`, **`aspect-ratio: 4/3`** (`2/1`
+con `.ratio-2-1`), `min-height: 100px`, radius 8, fondo `#F2F8FF`, **`color: #000`**, bordo 1px
+`#D8D8D8` (**2px `#0047BB`** da spuntato), padding 8, `display: flex`. Icona **22x22** in alto a
+sinistra del contenuto; etichetta in basso, che comincia **2px a destra** del bordo sinistro del
+contenuto (`margin-left: -1.25rem` dopo un'icona da 22). Etichetta **16/24 Bold** — e' il
+`label { font-weight: bold }` di Bootstrap sopra il corpo base — con `margin-bottom: 5px`.
+
+Le cinque righe della pillola, in altezza: **38 · 76 · 132,5 · 297 · 781** a xs;
+38 · 76 · 121,63 · 121 · 121 a sm; 38 · 76 · 162,88 · 122,23 · 123,25 a md; 38 · 76 · 200,38 ·
+147,23 · 148,25 a lg. Riga 0 = `h3` 30 + `margin-bottom` 8; riga 1 = 24 (`margin-top` di
+`.area-heading`) + `h4` 28 + 24 (il `mb-4` che collassa con gli 8 dell'`h4`). Larghezze dei
+controlli: riga 2 **170 / 155,5 / 210,5 / 260,5**, riga 3 **170 / 98,33 / 134,98 / 168,33**,
+riga 4 **356 / 149,5 / 204,5 / 254,5**; le altezze sono `larghezza x 0,75` (o `x 0,5`) col
+pavimento a 100.
+
+> ⚠ **`gx-3` mette `--bs-gutter-x` sulla riga E SU OGNI DISCENDENTE** (`.gx-3, .gx-3 *`,
+> `core.css:7762`), quindi anche una riga **annidata** dentro una cella `gx-3` ha il gutter 16.
+> Un modello che applica il gutter alla sola riga esterna sbaglia le annidate senza fallire.
+
+> **`col-xs-*` galleggia sempre, `col-sm-*` solo da 768 — e qui decide dove finiscono i 5px del
+> `margin-bottom` dell'etichetta.** Nelle righe 2 e 3 (celle `col-xs-*`) restano dentro la cella;
+> nella riga 4 (`col-sm-*`, che a xs non galleggia) escono e collassano col `mt-3` successivo.
+> Nessun numero di altezza e' stato scritto: le righe escono dai padding che nominano margini
+> veri del kit, e le larghezze dei controlli dal `FILL` dentro righe col gutter del kit.
+
+### La famiglia era sbagliata, e correggerla e' costato zero
+
+`square-control` (`11753:16908`) aveva **zero istanze vive** su tutto il file — verificato con
+`getInstancesAsync` **variante per variante** prima di scrivere — quindi la correzione non poteva
+muovere niente. Portate tutte e quattro le varianti a: padding 8, `strokeAlign INSIDE` +
+`strokesIncludedInLayout: true` (la ricetta della superficie), `minHeight: 100`,
+`layoutMode: HORIZONTAL` con `itemSpacing: -20`, icona **22x22** (`resize(24,24)` +
+`rescale(22/24)`), etichetta su `body/medium/bold` con `textAlignVertical: BOTTOM`, property
+`Label` cablata su tutte e quattro. Le due varianti spuntate legano `strokeWeight` a
+`stroke/strong`.
+
+Due token, tutti e due al tier del componente: **`component/square-control/border-default`**
+(rinominata da `square-control/border-default`, con l'ancora e la dichiarazione che `#D8D8D8` non
+ha un primitivo) e **`component/square-control/label-color`** (alias di `color/black/0`, scopes
+`['TEXT_FILL']`).
+
+> ⚠ **CORREZIONE a `CLAUDE.md`: `#000` compare una volta sola in `core.css` — riga 5607 — ed E'
+> testo di pagina**, il `color` di `.square-control-button`. La giustificazione scritta tre volte
+> nelle passate sul «nero puro» («l'unica occorrenza non e' testo di pagina: e' il fondo di un
+> segnaposto») e' **falsa**. Le conclusioni di quelle passate reggono lo stesso — quell'elemento
+> rende su una pagina sola e in Figma non aveva istanze — ma reggevano per un'altra ragione, e
+> una prova sbagliata che sostiene una conclusione giusta e' esattamente cio' che nessuno
+> riapre. (`#000000` in `core.css`: zero occorrenze.)
+
+### Il difetto grosso non era in nessuno dei nodi che stavo scrivendo
+
+> ⚠ **Gli `appendChild` dentro lo SLOT di una `main-pills` ANNIDATA in `#main` non attecchiscono
+> — e non falliscono.** La chiamata risponde con gli id, la geometria e' plausibile, e alla
+> rilettura in chiamata pulita lo slot e' vuoto. Isolato con un controllo positivo: sullo slot
+> del **popover** (stessa forma, stessa page) l'append fallisce allo stesso modo, mentre
+> un'istanza di `main-pills` **appesa alla radice della page sandbox** accetta l'append e cresce
+> a `94 = 60 + 32 + 2`. **La ricetta che regge: si costruisce la pillola in sandbox, e si sposta
+> l'istanza finita dentro `#main`** — verificato che lo spostamento conserva il contenuto dello
+> slot.
+
+> ⚠ **Un nodo appeso e poi ri-risolto per id puo' rispondere l'ISTANZA che lo contiene.**
+> `getNodeByIdAsync` sugli id degli orfani restituiva `19882:38`, cioe' la pillola: un albero
+> ricorsivo, e la camminata BFS del cancello che sbatte contro il tetto dei 3000 nodi. E
+> `remove()` si rifiuta («Removing this node is not allowed»): si sposta il nodo alla radice
+> della page (`page.appendChild(n)`) e **poi** lo si rimuove.
+
+> ⚠ **`figma.currentPage` non e' dove credi dopo una prova in sandbox.** Era rimasta «Cover», e i
+> frame creati sono nati su un'altra page. Non era la causa dell'aliasing, ma e' un rischio vero:
+> `setCurrentPageAsync` prima di ogni chiamata che crea nodi.
+
+> ⚠ **`layoutAlign = 'MIN'|'CENTER'|'MAX'` e' un no-op silenzioso** — la scrittura passa e la
+> rilettura da' `INHERIT`. Quindi **l'allineamento per figlio sull'asse counter non esiste**:
+> l'`align-self: flex-end` dell'etichetta si modella con etichetta `FILL/FILL` +
+> `textAlignVertical: 'BOTTOM'` dentro una riga `HORIZONTAL`, e la sovrapposizione icona/etichetta
+> con `itemSpacing: -20`.
+
+> **Il morsetto, ancora — e stavolta era la mia stessa `resize` a crearlo.** Tre controlli
+> rendevano 279,22x100 invece di 170x127,5: `minWidth: 279,2157` (che `overriddenFields` **non
+> elenca**) rendeva `FILL` inerte, e `resize()` aveva congelato la larghezza perche' il `FILL` era
+> stato applicato **prima**. L'ordine che regge e' `minWidth = null` → `layoutSizingVertical =
+> FIXED` → `resize` → `layoutSizingHorizontal = FILL` → **`minWidth = null` di nuovo**, perche'
+> dopo la `resize` ricompare un `minWidth: 133,333` derivato. Confermato sul render: scatole
+> 17..187 e 203..373, gap 16.
+
+> ⚠ **`get_metadata` e `get_screenshot` rifiutano un nodo dentro uno slot dentro un'istanza**
+> («invalid node selection»): lo scatto va fatto mentre la pillola e' ancora in sandbox, a
+> livello di page. E un PNG 294x1024 di un frame da 390x1359 e' **ridotto**: si richiede con
+> `maxDimension` piu' grande del naturale.
+
 ## Che cosa resta
 
-Undici pillole su dodici. Σ **121274,39** (era 122154,39). L'ordine resta dalle piccole alle
-grandi: **[1] Square controls** (660, 14 istanze, **1 famiglia**), **[5] Progress Bar** (328, 27,
-4), **[3] Modals** (256, 5, 13), poi le medie e infine `GenericForm` (6668, 342, 38).
+**Dieci pillole su dodici.** Σ **118052,06** (era 121274,39; −3222,33, che e' la somma dei quattro
+delta). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[5] Progress Bar**
+(328, 27 istanze, 4 famiglie), **[3] Modals** (256, 5, 13), poi le medie, e infine `GenericForm`
+(6668, 342, 38).
 
-⚠ E la prossima e' anche la prova di una domanda aperta: **[1] Square controls** ha **un solo
-wrap**, quindi verifica il modello FUSO di `main-pills` — quello che le altre undici useranno —
-mentre il popover ha verificato l'eccezione.
+⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
+verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
+popover aveva verificato l'eccezione a due wrap. Il modello fuso regge: padding del wrap sul nodo
+che dipinge, e la pillola esce alla misura del kit alle quattro bande.
