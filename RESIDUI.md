@@ -34,8 +34,8 @@ cambia il numero di righe del cancello.
 | 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ✅ **fatta il 05/09** (8-bis chiusa, 31 §1 chiusa: 4+4 → 2+3 varianti) |
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
-| 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ⬜ |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ⬜ |
+| 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 (`.ripple` chiusa il 05/09 col commento 1914009593: `block — ATOM · .ripple` su Action) |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo

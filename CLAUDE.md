@@ -16434,3 +16434,76 @@ tanto a dire dove lavorare quanto a dire dove non lavorare: qui il numero che de
 ⚠ **Terza forma da conoscere**: il valore di una variabile può ora essere `VARIABLE_ALIAS`, un
 RGBA **oppure** `VARIABLE_EXPRESSION`. Un censimento che si aspetta solo le prime due legge un
 oggetto senza `.r` e lo scarta — o peggio lo conta come letterale — senza fallire.
+
+## Frecce e puntini di `home`: lo stesso padding è la correzione e il difetto (05/09)
+
+I quattro commenti aperti del 04/09, chiusi con la risposta scritta nel thread (la REST **sa
+rispondere ma non risolvere**: la spunta la mette una persona). Diario in
+[`scratchpad/commenti-05-09.md`](scratchpad/commenti-05-09.md); sonda
+`scratchpad/sonda-frecce-dots.mjs` (`--pagine=`, `--offset`). Cancello: quattro impronte
+identiche al baseline (`3722701944 · 3799039282 · 3548158092 · 3036692565`, somma
+**556 345,4052**), 200 frame, zero stantie, zero sbordi — **dopo ognuno dei quattro
+interventi**.
+
+**Fatto del kit da non ri-derivare.** La coppia `.slick-prev + .slick-next` è **80×36**
+(36 + 8 + 36) e il suo bordo destro sta a **24px dal bordo destro della `.row`** — che è la
+scatola del `.container`, perché `.row` porta `margin: 0 -12`. Misurato su **43 caroselli resi
+su 43** (`home`, `brand`, `conti`, `carte`, `myposte-index` × 4 larghezze). Verticale:
+`top: -43px` + `translateY(-18)`, e **−53 da 1200** (`core.css:14459`). `campaign-alfa` è
+un'altra famiglia (**17 a xs, 25 da sm**) ed era già giusta. Tradotto nei due genitori che
+Figma usa, l'offset è **24** sotto `slick-scroll` (la scatola del container) e **12** sotto
+`col-xs-12` (il contenuto).
+
+> ⚠ **Il contenuto autorato di uno SLOT si scrive per id NUDO, non per il percorso `I…;…`.**
+> Lo stesso nodo raggiunto camminando dalla page rifiuta `x` con *«cannot be overridden in an
+> instance: relative-transform»*; preso con `getNodeByIdAsync('<ultimo segmento>')` si scrive
+> senza storie. È la distinzione già pagata su `layoutMode`/`minWidth` — *non è il tipo di
+> nodo, è chi lo possiede* — vista dal lato di **come lo indirizzi**: il percorso d'istanza
+> presenta il nodo come sottolivello d'istanza, il suo id proprio come contenuto di pagina.
+
+> ⚠ **E le coordinate ASSOLUTE lette per id nudo sono quelle dell'albero STACCATO dello slot,
+> non quelle in pagina.** Il `container` radice ha `parent === null` e un'origine arbitraria:
+> `col-xs-12` risultava a `y = −80`. Un'aritmetica `nuovaY = y + (kit − assoluta)` costruita su
+> quella lettura sbaglia, e sbaglia due volte di fila perché il secondo giro legge il risultato
+> del primo. La **`y` relativa** invece coincide nelle due rappresentazioni, ed è quella che si
+> scrive: l'assoluto si prende camminando dal frame di banda, il relativo dal nodo.
+
+> **Lo stesso `paddingTop: 10` è la correzione in un posto e il difetto nell'altro.**
+> `carousel-services` ha **una sola** variante `md-lg` e il kit dà `top −43` a md e `−53` a lg:
+> siccome `relative-transform` non è sovrascrivibile su un'istanza, il padding è l'unica leva
+> rimasta, e infatti là il figlio esce a −37 a md e −47 a lg, cioè il kit. Sul `frecce` del
+> blocco Notizie, che ha un nodo autorato **per banda**, lo stesso padding non compensa niente
+> e sposta il figlio di 10. *Prima di togliere un valore che sembra spurio, chiedi che cosa
+> stia compensando* — e la risposta dipende da quante bande condividono il portatore.
+
+> **Un difetto di sola larghezza non muove nessuna altezza, ed è per questo che sopravvive.**
+> Dei dodici `slick-dots` delle quattro bande ne era sbagliato **uno**: quello del blocco
+> Notizie a lg, largo **743** (il valore di xs) in una riga da 1140 → centro a 468,5 dove il
+> kit dà 667. Le 200 altezze, le fasce e il diff a blocchi sono ciechi **per costruzione** a un
+> elemento assoluto centrato male; il gate identico alla cifra prima e dopo è insieme la prova
+> che la correzione è arrivata e che era quella giusta.
+
+> **L'incoerenza fra bande della stessa famiglia nomina il difetto senza il kit.** I puntini
+> dell'hero sono `ABSOLUTE` ancorati in basso dentro le varianti di `hero-homepage`: sm, md e
+> lg stavano a **21** dal fondo, xs a **19**. Il kit dice perché 21 è il valore giusto — i
+> puntini stanno 5px sopra il fondo del *contenuto* dell'hero, e la scatola Figma ne include
+> **16** di margine ripiegato (`Component:abstract/hero/margin-bottom`) — ma ad aprire il caso
+> è bastato che una banda su quattro divergesse. Corretto sulla variante, quindi vale anche per
+> `landing`, `premium` e `milano-cortina`.
+
+> **Ottava property dichiarata che nessun nodo referenzia**: `list-file-item` esponeva `Text` e
+> nessuna delle tre varianti la citava nei `componentPropertyReferences`. Si trova solo
+> confrontando le property dichiarate coi riferimenti vivi **variante per variante**, mai dal
+> valore.
+
+**Il tier del `.ripple` è ATOM, e lo decide il predicato, non la somiglianza.** In pagina non
+lo compone nessuno: vive dentro il bottone e ce lo inietta il JS al `mouseup`
+(`poste-it.js:559-583`). ⚠ La sezione `Buttons` di Action era `layoutSizingVertical: FIXED` e
+il blocco nuovo ci sbordava di 156: portata a `HUG` (4922 → 5118). *Il gate d'igiene è la riga
+dopo ogni scrittura che cambia un'altezza, non una cosa di fine giro.*
+
+**Misure del kit per il blocco `.input-upload`** (`pages/ui-elements-form.shtml`, quattro
+larghezze), da non ri-derivare: `.form-group` **64** (label 24 + input 40); input **40**,
+16/22,857, `border-bottom 1px #909194`, padding 0/8; addon **46×40** con svg 24×24; bottone
+`.btn-xs.btn-primary` **85,8×36**, 14/30 semibold, padding 2/20; da 1024 la riga è **92**, col
+campo a **dy 28** dalla sua cima e il bottone a **dy 16** (il `mt-sm-3` del `.btn`).
