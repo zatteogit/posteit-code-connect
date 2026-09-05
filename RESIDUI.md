@@ -35,7 +35,7 @@ cambia il numero di righe del cancello.
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Resta la sola **vetrina di `.offcanvas-item`** (§2-bis) |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: **kit e strumenti fatti** (taglio dichiarato, misura, `DA_COSTRUIRE`, tavola a 55 righe). Restano i **quattro frame**: 40521/28875/28092/27561, 13 pillole di vetrina |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
@@ -1067,11 +1067,24 @@ ripristino porta via insieme al danno.
    > dentro un `heading-wrap` con la ragione e la riga di CSS nel nome; dove il capo era già un
    > FRAME (bacheca) il legame ci va sopra direttamente.
 
+   ✅ **Vetrina costruita** (`19788:14389`, sezione Offcanvas di Navigation, subito dopo il
+   cartiglio del componente): `block — EXAMPLE / DOC · .offcanvas-item in uso`, che mostra
+   `offcanvas-profilo-content` — tre item impilati — con la didascalia che nomina il
+   meccanismo: *un gap si applica fra i figli, non dopo l’ultimo*, e il kit il margine dopo
+   l’ultimo obj ce l’ha. Gate d’igiene di Navigation dopo l’inserimento: margini
+   `[70,40,40,40]` su tutte e otto le sezioni, gutter **76 uniforme**, `y = 0`, zero sbordi.
+
+   ⚠ **Trovato costruendola**: `.tab-content`, `.offcanvas-item` e `.offcanvas-panel` avevano
+   il cartiglio con la pill **COMPONENT** e il titolo **senza il punto** — cioè incoerente col
+   nome del proprio set. Sono i «tre nuovi» che il censimento del §3 aveva già contato fra i
+   dieci: gli altri **sette sono su Layout e non si toccano**, perché lì la pill dice l’USO e
+   il punto la pubblicazione (decisione del 03/09). Corretti: pill `ATOM`, titolo col punto,
+   nome del blocco, e i cinque legami di tier per blocco.
+
    ⚠ **Restano fuori, e sono dichiarati**: `.tab-content` e `.offcanvas-panel` continuano ad
    avere **zero istanze** — il file li scavalca, e per loro vale ancora l’argomento originale
    della voce (una vetrina documenterebbe un modello che nessuno usa). `.tab-content` è
-   comunque il caso senza ambiguità: ospita `tab-panel`, che esiste. Resta da costruire la
-   **vetrina EXAMPLE / DOC di `.offcanvas-item`**, che ora documenta un modello vivo (§2-bis).
+   comunque il caso senza ambiguità: ospita `tab-panel`, che esiste.
 
 3. ✅ **Il secondo criterio del tier — ESEGUITO il 05/09 dove i due criteri CONCORDANO** (scelta
    dell’utente fra le tre poste). L’ask era: «lo usa l’utente?» **E** «ha una resa propria?» — un
