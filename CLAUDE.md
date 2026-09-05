@@ -16507,3 +16507,54 @@ larghezze), da non ri-derivare: `.form-group` **64** (label 24 + input 40); inpu
 16/22,857, `border-bottom 1px #909194`, padding 0/8; addon **46×40** con svg 24×24; bottone
 `.btn-xs.btn-primary` **85,8×36**, 14/30 semibold, padding 2/20; da 1024 la riga è **92**, col
 campo a **dy 28** dalla sua cima e il bottone a **dy 16** (il `mt-sm-3` del `.btn`).
+
+## Misurare la premessa di una decisione, non solo la decisione (05/09)
+
+Giro sulle cinque sotto-voci di `RESIDUI.md` §31 rimaste aperte: **§5 e §6 eseguite, §3
+misurata e non applicata, §2 riformulata dalla misura, §4 da fare**. Cancello: quattro
+impronte identiche al baseline (**556 345,4052**), 200 frame, zero stantie, zero sbordi.
+
+> **Una decisione dell'utente si esegue; la sua PREMESSA si misura.** §5 diceva «va la
+> fotografia `generic/`, che è la più neutra ⚠ lo stesso nome esiste in `postepay/`,
+> `bancoposta/` e `generic/`». Misurato nel kit: `cards-detailed-bg-01a` sta in `bancoposta/`
+> (con l'@2x, 620×1000) e in `postepay/` (solo 1x), e in `generic/` **non c'è nessun
+> `cards-detailed-bg`** — la regola delle tre cartelle vale per `cards-picture-*` e
+> `content-abstract-*`, e la nota che la estendeva a questo asset l'avevo scritta io il 04/09.
+> Eseguito con `bancoposta/`, che è la maggioranza (quattro include su cinque), dichiarando
+> perché. *Il costo di non misurare la premessa non è sbagliare il valore: è eseguire alla
+> lettera una frase che non descrive il file.*
+
+> **Il tier derivabile dal NOME è solo ATOM.** Dal 04/09 il prefisso `building-block-` non
+> esiste più — la convenzione è l'underscore per il contesto — quindi «building block contro
+> componente» **non si legge, si misura sull'uso**. Un censimento che lo deriva dal nome
+> accusa **49 cartigli su 216 famiglie, 42 dei quali sani**. Col predicato onesto
+> (`n.charAt(0) === '.' || '_'` ⇒ ATOM) restano **10**, e sette sono la decisione deliberata
+> del 03/09 su Layout, dove la pill dice l'USO e il punto dice la PUBBLICAZIONE. *Quando una
+> convenzione di naming cambia, ogni censimento che la leggeva va riscritto — e il primo
+> sintomo è che accusa un quarto della popolazione.*
+
+> **La radice di una variante va contata in un predicato «dipinge?».** Escludendola,
+> `scrim`, `carousel-dot`, `progress-bar-item` e `main-pills` risultavano «senza resa
+> propria»: la loro unica vernice sta sul proprio nodo. Con la radice il conto passa da 52 a
+> **40 su 216**. È lo stesso errore già pagato sulle firme strutturali, su un altro predicato.
+
+> **Un criterio si misura per il suo COSTO, ed è per questo che la misura viene prima.** §3
+> («un contenitore che esiste solo per contenere va in “.” anche se composto in pagina») è
+> applicabile a **26 famiglie**; ma il punto come primo carattere *esclude dalla
+> pubblicazione*, quindi applicarlo alla lettera toglierebbe dalla libreria `accordion`,
+> `list`, `table`, `tab`, `pagination`, `breadcrumbs`, `steps`, `slider` e `button-group` —
+> cioè proprio ciò che l'utente compone. Il numero non decide: rende decidibile.
+
+> **Prima di costruire una vetrina, chiedi se il modello che documenta è vivo.** §2 chiedeva
+> un blocco EXAMPLE / DOC per `.tab-content`, `.offcanvas-item`, `.offcanvas-panel`: i tre
+> hanno **zero istanze in tutto il file**, e il lavoro di due su tre lo fanno i quattro
+> `offcanvas-*-content`, che riautorano `side-offcanvas-obj` a mano. `.offcanvas-item`
+> possiede il ritmo del kit (`margin-bottom` **24 a xs / 32 da sm**, `core.css:12050` e
+> `:12840`) come `paddingBottom` legato, e i quattro lo riportano come `itemSpacing`, legato
+> anche loro: **il valore è giusto ovunque, a essere doppio è il portatore**. Documentare un
+> contenitore che il file scavalca è peggio che non documentarlo.
+
+**Fatto del kit da non ri-derivare**: `.media-detailed-image-vertical` è una finestra
+**298×264** che ritaglia un riquadro **310×500** spostato in `y` (0 / −118 / −236) — è lì che
+vive l'asse `focus`, non nella trasformazione dell'immagine. Il riquadro ha il rapporto esatto
+dell'asset (0,62), quindi il fill va in **`FILL`** e non ritaglia niente.

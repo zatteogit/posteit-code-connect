@@ -35,7 +35,7 @@ cambia il numero di righe del cancello.
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 (`.ripple` chiusa il 05/09 col commento 1914009593: `block — ATOM · .ripple` su Action) |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§5 e §6 eseguite**, **§3 misurata e non applicata** (il costo va deciso), **§2 riformulata dalla misura** (i tre contenitori hanno zero istanze), **§4 da fare** |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | ⬜ |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
@@ -984,25 +984,106 @@ ripristino porta via insieme al danno.
    rappresentabile — `expanded=false` non contiene il nodo slot `Details`, e aggiungercelo chiede
    `createSlot()`, che genera un id di property NUOVO (il set si ritroverebbe due `Details`). Il
    kit ce l’ha (`.panel-collapse.collapse` senza `.in`); oggi non lo usa nessun consumatore.
-2. **Vetrina dei contenitori di famiglia**: blocco EXAMPLE / DOC accanto al campione per
-   `.tab-content`, `.offcanvas-item`, `.offcanvas-panel` (lo slot vuoto e i metadata spenti non
-   si mostrano nudi). I tre hanno gia’ il prefisso «.» dallo script di ripristino.
+2. **Vetrina dei contenitori di famiglia** — ⚠ **RIFORMULATA il 05/09 dalla misura, non
+   eseguita.** L’ask era un blocco EXAMPLE / DOC accanto al campione per `.tab-content`,
+   `.offcanvas-item`, `.offcanvas-panel`, perché lo slot vuoto e i metadata spenti non si
+   mostrano nudi. Misurando prima di costruire, i tre hanno **zero istanze in tutto il file**
+   (censite su tutte le page, senza tetto di profondità), e il ruolo di due su tre è già
+   coperto da altre quattro famiglie:
+
+   | famiglia | istanze | chi fa il suo lavoro |
+   |---|---:|---|
+   | `.tab-content` | 0 | — (`tab-panel` esiste ed è il suo contenuto naturale) |
+   | `.offcanvas-item` | 0 | i quattro `offcanvas-*-content`, che riautorano `side-offcanvas-obj` |
+   | `.offcanvas-panel` | 0 | idem |
+
+   **`.offcanvas-item` possiede il ritmo del kit e nessuno glielo chiede.** `.side-offcanvas-obj`
+   ha `margin-bottom` **32 da sm e 24 a xs** (`core.css:12050` e `:12840`, dentro
+   `@media (max-width: 767px)`), e in Figma sta come `paddingBottom` **legato** sul componente.
+   I quattro `offcanvas-*-content` lo portano invece come `itemSpacing` sul contenitore — legato
+   anche loro in tre casi su quattro, quindi **il valore è giusto ovunque**: a essere doppio è
+   il PORTATORE, non il numero. E i due non sono equivalenti: il gap non si applica dopo
+   l’ultimo figlio, il `margin-bottom` del kit sì — i quattro compensano con `paddingBottom: 24`
+   sul contenitore.
+
+   Dentro `offcanvas-assistenza-content` cinque figli si chiamano `side-offcanvas-obj` e sono
+   istanze di `main-pills` e `card-wizard`: il nome dichiara una classe del kit e il main ne
+   modella un’altra. È la classe «il nome del nodo dichiara l’ancora e il nodo non la segue».
+
+   **La domanda da porre prima di costruire la vetrina**: i quattro `offcanvas-*-content` devono
+   istanziare `.offcanvas-item` (e allora la vetrina documenta un modello vivo), oppure
+   `.offcanvas-item` e `.offcanvas-panel` si ritirano (e allora la vetrina non va costruita)?
+   Costruire tre blocchi EXAMPLE / DOC per contenitori che il file scavalca documenterebbe un
+   modello che nessuno usa. `.tab-content` è l’unico dei tre senza ambiguità: ospita
+   `tab-panel`, che esiste.
+
 3. **Il predicato del tier guadagna un secondo criterio**: «lo usa l’utente?» **E** «ha una resa
    propria?» — un contenitore che esiste solo per contenere va in «.» anche se composto in
-   pagina. ⚠ Da misurare quante famiglie cadono nel criterio nuovo **prima** di applicarlo, e da
-   scrivere nella sezione Tassonomia di Foundations.
+   pagina. ⚠ **MISURATO il 05/09, non applicato** (era la condizione posta dall’ask).
+
+   Predicato: camminando la prima variante — radice compresa — non c’è nessun nodo che dipinge
+   (fill, stroke o effetto visibili) né nessun TEXT proprio, senza entrare negli SLOT né nelle
+   ISTANZE, perché la loro vernice è di un’altra famiglia. Su **216 famiglie: 40 esistono solo
+   per contenere**, di cui **14 già puntate** e **26 candidate**:
+
+   > `link-icon` · `button-group` · `button-group-chip` · `accordion` · `tile-content` ·
+   > `tile-field` · `box-summary` · `list` · `table` · `figure-table` · `steps` · `slider` ·
+   > `breadcrumbs` · `list-content` · `pagination` · `tab` · `tab-vertical` · `drilldown-menu` ·
+   > `navigation-lever-strip` · `navigation-lever-item` · `carousel-services` · `carousel-track` ·
+   > `footer-social-link` · `footer-social-bar` · `footer-accordion` · `content-editable-area`
+
+   **Il costo è la ragione per cui la misura veniva prima dell’applicazione**: il punto come
+   primo carattere **esclude dalla pubblicazione**, quindi applicare il criterio alla lettera
+   toglierebbe dalla libreria pubblicata `accordion`, `list`, `table`, `tab`, `pagination`,
+   `breadcrumbs`, `steps`, `slider` e `button-group` — cioè proprio le famiglie che l’utente
+   compone in pagina. La decisione è di chi possiede il sistema.
+
+   ⚠ **Due correzioni al predicato, pagate scrivendolo.** Contando il tier come derivabile dal
+   nome, il censimento delle pill accusava **49 cartigli**: **42 erano falsi positivi**, perché
+   dal 04/09 il prefisso `building-block-` non esiste più e BB contro COMPONENT non si legge
+   nel nome — si misura sull’uso. Col predicato onesto (solo `.`/`_` ⇒ ATOM) restano **10**, e
+   sette sono la decisione deliberata del 03/09 su Layout (pill per USO, punto tenuto); i tre
+   nuovi sono proprio i contenitori del §2. E **la radice della variante va contata**:
+   escluderla faceva risultare «senza resa propria» `scrim`, `carousel-dot`,
+   `progress-bar-item` e `main-pills`, che dipingono sul proprio nodo — lo stesso errore già
+   pagato sulle firme strutturali. Con la radice: 52 ⇒ 40.
+
 4. **Anteprime per modo come blocchi EXAMPLE / DOC**, ma solo dove l’aspetto cambia davvero fra
    le bande («tipo header», direttiva utente): non un numero ma un predicato. Le candidate sono
    le 32 famiglie che rispondono al breakpoint **per modo** senza asse variante; fra queste
    vanno tenute quelle che legano BOOLEAN o STRING per modo (cioe’ cambiano la composizione),
    non quelle che legano solo FLOAT o COLOR (cioe’ cambiano un numero). Le 51 con asse
    `breakpoint` l’anteprima ce l’hanno gia’ dentro; le 80 mute non ne hanno bisogno.
-5. **`.media-detailed-image-vertical`**: il fill e’ un segnaposto grigio `#cdd1d8` 310×500.
-   Va la fotografia **`generic/`** (decisione utente), che e’ la piu’ neutra; la scelta per
-   consumatore resta sull’istanza. ⚠ Lo stesso nome di file esiste in `postepay/`,
-   `bancoposta/` e `generic/` con fotografie diverse: la cartella fa parte dell’identita’.
-6. **`.ripple` — atomo + blocco EXAMPLE / DOC** (decisione utente): il prefisso lo mette lo
-   script di ripristino, il blocco che ne dichiara durata, easing e i quattro colori no.
+5. ✅ **`.media-detailed-image-vertical` — ESEGUITA il 05/09, con una correzione alla voce.**
+   I quattro segnaposto grigi `#cdd1d8` portano ora `bancoposta/cards-detailed-bg-01a@2x`
+   (620×1000, reso 310×500), preso dalla scheda già presente nella page `Asset`: **la cascata
+   si chiude al SECONDO gradino**, niente da caricare. Campionato il render: zero pixel
+   `#cdd1d8`, e i tre `focus` restituiscono colori diversi alla stessa riga — cioè l’asse
+   discrimina davvero.
+
+   ⚠ **La premessa della decisione non regge: «generic/» per QUESTO asset non esiste.** Misurato
+   nel kit: `cards-detailed-bg-01a` sta in `bancoposta/` (con l’@2x, 620×1000) e in `postepay/`
+   (solo 1x, 310×500), e in `generic/` non c’è nessun `cards-detailed-bg`. La regola «lo stesso
+   nome esiste in tre cartelle» vale per `cards-picture-*` e `content-abstract-*`, non per
+   questo — la nota che l’affermava, scritta il 04/09, era sbagliata. Scelto `bancoposta/`
+   perché è la maggioranza: **quattro include su cinque** (`cards-detailed-bg-01`, `-03`,
+   `-stretched-00`, `-stretched-01`) contro uno (`-02`, postepay). La scelta per consumatore
+   resta sull’istanza, e **21 istanze su 21** delle pagine di esempio sovrascrivono già il fill.
+
+   **Il fill è `FILL` e non `CROP` per una ragione geometrica**: il riquadro è 310×500, cioè
+   il rapporto esatto dell’asset (0,62), quindi `FILL` non ritaglia niente. A ritagliare è la
+   VARIANTE — una finestra 298×264 con `clipsContent` sul riquadro spostato in `y` (0 / −118 /
+   −236): è lì che vive l’asse `focus`, non nella trasformazione dell’immagine.
+
+6. ✅ **`.ripple` — atomo + blocco DOC — ESEGUITA il 05/09** (commento 1914009593).
+   `block — ATOM · .ripple` sulla sezione `Buttons` di Action, clonato da
+   `block — ATOM · .slider-item-label-container` di Input. La didascalia dichiara durata
+   (1100 ms), curva (`out-quart`), il bordo 20 che si chiude a 0 e **i quattro colori** (bianco
+   di default; `#4270E4` sul solo `.btn-default`; `#5D5E61` dentro `.concept-b` o
+   `.panel-cards-trendy` non scuri; di nuovo bianco sotto `.mode-dark`); la descrizione del
+   componente porta l’ancora e le esclusioni del JS. ⚠ La sezione `Buttons` era
+   `layoutSizingVertical: FIXED` e il blocco nuovo ci sbordava di 156: portata a `HUG`
+   (4922 → 5213,8), gutter 76/76 e zero sbordi su tutta la page.
 
 ✅ **La convenzione di naming e’ ESEGUITA il 04/09** (direttiva utente: «ok per la
 convenzione con underscore, applicala»). `accordion` base · `accordion_posteid-credentials`
