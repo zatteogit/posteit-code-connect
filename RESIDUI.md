@@ -35,7 +35,7 @@ cambia il numero di righe del cancello.
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ✅ **fatta il 05/09** (scala esatta 24/24, `swing` ritarato, 61 descrizioni, 16 keyframe letterali legati) |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
-| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§4, §5 e §6 eseguite**; **§3 misurata e non applicata** (spubblicherebbe 9 famiglie molto usate: il costo va deciso), **§2 riformulata dalla misura** (i tre contenitori hanno zero istanze: usarli o ritirarli è una scelta) |
+| 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | 🔄 il 05/09: **§3, §4, §5 e §6 eseguite** (§3 dove i due criteri concordano — 4 famiglie, non 26); resta **§2**, che l'utente ha deciso: i quattro `offcanvas-*-content` istanziano `.offcanvas-item` |
 | 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: **kit e strumenti fatti** (taglio dichiarato, misura, `DA_COSTRUIRE`, tavola a 55 righe). Restano i **quattro frame**: 40521/28875/28092/27561, 13 pillole di vetrina |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
@@ -1038,36 +1038,64 @@ ripristino porta via insieme al danno.
    modello che nessuno usa. `.tab-content` è l’unico dei tre senza ambiguità: ospita
    `tab-panel`, che esiste.
 
-3. **Il predicato del tier guadagna un secondo criterio**: «lo usa l’utente?» **E** «ha una resa
-   propria?» — un contenitore che esiste solo per contenere va in «.» anche se composto in
-   pagina. ⚠ **MISURATO il 05/09, non applicato** (era la condizione posta dall’ask).
+3. ✅ **Il secondo criterio del tier — ESEGUITO il 05/09 dove i due criteri CONCORDANO** (scelta
+   dell’utente fra le tre poste). L’ask era: «lo usa l’utente?» **E** «ha una resa propria?» — un
+   contenitore che esiste solo per contenere va in «.» anche se composto in pagina. Applicarlo
+   alla lettera avrebbe spubblicato **26 famiglie**, fra cui `accordion`, `list`, `table`, `tab`,
+   `pagination`, `breadcrumbs`, `steps`, `slider` e `button-group`. Misurando il secondo criterio
+   invece di assumerlo, le famiglie sono **quattro**.
 
-   Predicato: camminando la prima variante — radice compresa — non c’è nessun nodo che dipinge
-   (fill, stroke o effetto visibili) né nessun TEXT proprio, senza entrare negli SLOT né nelle
-   ISTANZE, perché la loro vernice è di un’altra famiglia. Su **216 famiglie: 40 esistono solo
-   per contenere**, di cui **14 già puntate** e **26 candidate**:
+   **La misura**: per ognuna delle 26, quante istanze l’utente compone *davvero* — camminando i
+   200 frame senza attraversare un’INSTANCE se non passando per uno SLOT (il predicato del tier
+   già scritto in `CLAUDE.md`, con le sue due trappole: lo slot **genitore diretto**, non quello
+   attraversato; l’istanza **autorata**, non quella ereditata). Le quattro bande concordano:
+   **15 famiglie usate, 11 a zero su tutte e quattro.**
 
-   > `link-icon` · `button-group` · `button-group-chip` · `accordion` · `tile-content` ·
-   > `tile-field` · `box-summary` · `list` · `table` · `figure-table` · `steps` · `slider` ·
-   > `breadcrumbs` · `list-content` · `pagination` · `tab` · `tab-vertical` · `drilldown-menu` ·
-   > `navigation-lever-strip` · `navigation-lever-item` · `carousel-services` · `carousel-track` ·
-   > `footer-social-link` · `footer-social-bar` · `footer-accordion` · `content-editable-area`
+   ⚠ **E le 11 non sono una popolazione sola.** Contando le istanze *totali* — non solo le
+   autorate — si separano in due gruppi che chiedono trattamenti opposti:
 
-   **Il costo è la ragione per cui la misura veniva prima dell’applicazione**: il punto come
-   primo carattere **esclude dalla pubblicazione**, quindi applicare il criterio alla lettera
-   toglierebbe dalla libreria pubblicata `accordion`, `list`, `table`, `tab`, `pagination`,
-   `breadcrumbs`, `steps`, `slider` e `button-group` — cioè proprio le famiglie che l’utente
-   compone in pagina. La decisione è di chi possiede il sistema.
+   | gruppo A — vive nella struttura interna di un’altra main | istanze | madri |
+   |---|---:|---|
+   | `.footer-social-bar` | 50 | `footer` 49 · `footer_milano-cortina` 1 |
+   | `.breadcrumbs` | 37 | `hero-intro` 19 · `abstract-*` 18 |
+   | `.button-group` | 36 | `abstract-advantage` 22 · `banner-campaign-slide` 14 |
+   | `.footer-accordion` | 33 (**solo xs**) | `footer` 33 |
 
-   ⚠ **Due correzioni al predicato, pagate scrivendolo.** Contando il tier come derivabile dal
-   nome, il censimento delle pill accusava **49 cartigli**: **42 erano falsi positivi**, perché
-   dal 04/09 il prefisso `building-block-` non esiste più e BB contro COMPONENT non si legge
-   nel nome — si misura sull’uso. Col predicato onesto (solo `.`/`_` ⇒ ATOM) restano **10**, e
-   sette sono la decisione deliberata del 03/09 su Layout (pill per USO, punto tenuto); i tre
-   nuovi sono proprio i contenitori del §2. E **la radice della variante va contata**:
-   escluderla faceva risultare «senza resa propria» `scrim`, `carousel-dot`,
-   `progress-bar-item` e `main-pills`, che dipingono sul proprio nodo — lo stesso errore già
-   pagato sulle firme strutturali. Con la radice: 52 ⇒ 40.
+   Gruppo B — `link-icon`, `button-group-chip`, `box-summary`, `steps`, `slider`, `list-content`,
+   `content-editable-area` — ha **zero istanze in assoluto**. Lì «l’utente non le compone» è vero
+   **banalmente** e non dice nulla sul ruolo: il tier non si decide su un’assenza, e rinominarle
+   le spubblicherebbe sulla base di un dato che non le riguarda. Non toccate. (Che `steps` e
+   `content-editable-area` siano a zero mentre il kit le rende è un **buco di copertura**, non un
+   fatto di tier: le pagine le modellano con frame grezzi. Voce a sé, §3-bis.)
+
+   > ⚠ **`footer-accordion` compare SOLO a xs, e misurare la sola banda lg dava la risposta
+   > sbagliata.** A lg il footer ha le colonne aperte e l’accordion non esiste: il primo
+   > censimento delle istanze totali, fatto su lg, lo dava a **zero istanze** — cioè nel gruppo
+   > B, quindi da non toccare. È il caso in cui una banda sola ribalta la classificazione, e la
+   > firma che l’ha fatto sospettare era il kit: il footer a xs *è* un accordion.
+
+   **Fatto**: quattro set rinominati col punto, quattro cartigli portati a `ATOM` (pill, titolo,
+   nome del blocco) e **cinque legami di tier per blocco** ri-puntati da `tier/public/*` a
+   `tier/atom/*` — con un solo predicato esaustivo («ogni nodo del blocco legato a `tier/public/X`
+   passa a `tier/atom/X`»), non indovinando la struttura. Il grezzo è stato scritto col valore
+   **risolto** prima di legare, perché è il grezzo a rendere: verificato in chiamata pulita, la
+   radice dei quattro rende `#f5f5f7`, identico al blocco ATOM di riferimento. Allineati i quattro
+   `// component=` dei template.
+
+   **Cancello**: quattro impronte identiche al baseline (3722701944 · 3799039282 · 3548158092 ·
+   3036692565), 200 frame, zero stantie, zero sbordi; `tsc` pulito, i tre gate Code Connect verdi
+   (349 template, 189 enum, zero property non lette), copertura **zero scoperti**.
+
+   ⚠ **Conseguenza da sapere**: `.button-group` e `.breadcrumbs` erano **pubblicate** e ora non lo
+   sono. È il costo dichiarato del criterio — chi le riceve le riceve già montate dentro le card,
+   gli hero e il footer, e il censimento dice che nessuno le inserisce a mano — ma è un cambio di
+   stato reale della libreria, non una rinomina cosmetica.
+
+   > **Una cache dei nomi diverge a ogni rinomina, e due delle tre trovate erano stale da
+   > prima.** Cercando i quattro nomi nei TEXT delle page: il titolo del blocco EXAMPLE / DOC
+   > costruito lo stesso giorno, e **due `desc` che citavano `button-group/chip`** — lo schema
+   > vecchio con lo slash, abolito il 03/09. Corrette tutte e tre. *Un nome scritto a mano è la
+   > data dell’ultima volta che qualcuno ha guardato quel nodo.*
 
 4. ✅ **Anteprime per modo — ESEGUITA il 05/09, e la misura ha dimezzato il lavoro.**
    Due blocchi `EXAMPLE / DOC` costruiti: `button-group per breakpoint` (Action, `19751:38`) e

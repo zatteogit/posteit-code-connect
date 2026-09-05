@@ -147,7 +147,7 @@
    }
   },
   "9187:14807": {
-   "name": "button-group",
+   "name": ".button-group",
    "type": "COMPONENT_SET",
    "props": {
     "Buttons Inline#14575:0": {
@@ -3551,7 +3551,7 @@
    }
   },
   "6255:190657": {
-   "name": "breadcrumbs",
+   "name": ".breadcrumbs",
    "type": "COMPONENT",
    "props": {
     "Items#10889:0": {
@@ -4806,7 +4806,7 @@
    }
   },
   "18174:432": {
-   "name": "footer-accordion",
+   "name": ".footer-accordion",
    "type": "COMPONENT",
    "props": {
     "Items#18174:0": {
@@ -4847,7 +4847,7 @@
    }
   },
   "18087:4936": {
-   "name": "footer-social-bar",
+   "name": ".footer-social-bar",
    "type": "COMPONENT_SET",
    "props": {
     "Items#18087:0": {
