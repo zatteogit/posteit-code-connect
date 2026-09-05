@@ -1125,5 +1125,43 @@ verso giusto in cui fallire.
 `Asset` — creato lì dall'`@2x`, con in descrizione la ragione della scatola 48×32 e il divieto
 di portarla a 42×28.
 
-**Manca il blocco 3** («Box rack (small-version)», 413 · 266 · 266 · 214), che nell'ordine del
-kit va fra questo e «Tag».
+## Giro 11 — il blocco «Box rack (small-version)» di OtherElements
+
+**413 · 266 · 266 · 214**, il kit alla cifra alle quattro bande, inserito all'indice 3 del wrap —
+la posizione del kit, fra «Box rack (personalizzabili)» e «Tag». Σ della schermata
+**50644,72 → 49485,72**, e il gate a quattro parti dice **204 frame, `ok: true`, zero stantie e
+zero sbordi**, con le quattro impronte uguali a `baseline + il solo delta atteso`
+(3818061065 · 1656318201 · 716382346 · 1549386370): **nessuna delle altre 200 righe si è mossa**.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-otherelements.html:185-265`, DOM
+alle quattro larghezze):
+
+| | valore |
+|---|---|
+| `.box-rack.box-small` | `padding: 10px 14px` (`core.css:11190`) |
+| `.object-state` | `padding: 0 0 0 1.5rem`, **`line-height: normal`** |
+| il suo `::after` | **assoluto** 16×16 a `top: .35rem, left: 0` — `input-state-success.svg`, 18×13 nativo reso **16×11,56** |
+| `.box-grey` · `.box-green` | `#f0f0f3` (`:11250`) · `#EFF9EC` (`:11254`) |
+| il `margin-top: -8` della riga interna | si fonde col `mb-4` sopra → **16** |
+| celle | 356 · 331 · 441 · 358 |
+
+`box-small` e `object-state` hanno **esattamente un consumatore in tutto il kit**, ed è questo
+blocco.
+
+> **Due `paddingBottom` diversi su due box gemelli non sono un'incoerenza: sono due line box.**
+> Il box verde misura 41 e il grigio 44 con lo stesso padding dichiarato, perché
+> `.object-state` porta `line-height: normal` e lo span del grigio è un inline 14/20 dentro un
+> blocco che gli dà una line box da 24. Il verde prende `paddingBottom: 1`, il grigio `4`, e in
+> tutti e due la ragione sta nel **nome del nodo** — un numero frazionario senza causa scritta
+> è quello che il prossimo censimento "pulisce".
+
+> **`doEqualize` si riproduce con `minHeight`, e a xs si lascia stare.** Da sm il gruppo è
+> pareggiato a **44** (il massimo dei due naturali); a xs l'equalizzazione è spenta e le celle
+> restano **49/52** alternate, che è la resa del kit. Nessuna altezza scritta: il `minHeight`
+> è letteralmente ciò che il JS scrive, e il resto lo fa il contenuto.
+
+> **`.input-state` (899:4973) portava già l'ancora esatta** — `.object-state.state-success` —
+> quindi il giro ha composto e non costruito: la famiglia c'era, con dentro l'icona giusta e
+> la geometria del `::after`.
+
+**Manca il blocco 4** («Tag»), che nell'ordine del kit segue questo.
