@@ -878,16 +878,69 @@ riga è la formula già misurata — `8 + btn + 8`, quindi **68 · 52 · 46** pe
 su `.main-pills.mode-dark`, `ui-elements-form.shtml:168`): è editoriale per istanza, non un
 token del componente.
 
+## Giro 9 (05/09) — la pillola [10] «Buttons - Light», 204 istanze in 34 righe
+
+**4476 · 2484 · 2612 · 2612**, il kit alla cifra alle quattro bande, colonna per colonna:
+lg `38/824/964/736/736`, md uguale, sm `38/760/932/704/704`, xs `30/1208/1756/672/672`.
+Cancello: **204 righe, 4 mosse**, e sono le quattro di questa schermata — delta
+`4492 · 2508 · 2644 · 2644`, cioè la pillola più il suo `margin-bottom` per banda
+(16 · 24 · 32 · 32). Impronte `4246073387 · 3346462414 · 1573993517 · 3458711067`, zero
+stantie, zero sbordi, `frameTotali: 204`.
+
+> **Il modello per banda non chiede nessun numero nuovo, e la verifica è che i due regimi di
+> `col-sm-*` escano da soli.** A xs le colonne non galleggiano: `paddingTop 0`,
+> `paddingBottom 0`, e i margini che escono diventano il `counterAxisSpacing 24` della riga.
+> Da sm sono BFC: `24/8` dentro ogni colonna e `counterAxisSpacing 0`. Un unico insieme di
+> valori, due comportamenti, e le altezze si chiudono senza scrivere un'altezza.
+
+> **La trappola documentata NON ha morso, e va detto quanto la nota che la dichiara.** Questo
+> file scrive che «un alias su una property VARIANTE fa tornare le altre property al default
+> del set agli altri modi»: clonando le istanze dalla variante risolta a lg e leggendo
+> `componentProperties` alle quattro bande, **etichette, `Has Icon`, `Is Link` e `Icon Type`
+> sopravvivono**. Con quella nota per buona avrei realizzato una variante letterale per banda,
+> e a xs le sezioni 2 (`btn-responsive`) e 7 (`btn-xs`) sarebbero diventate
+> **indistinguibili** — cioè il modello avrebbe perso l'informazione che sono due cose diverse.
+> *Una trappola scritta in un diario è una misura datata: si riprova nel proprio caso.*
+
+**Il buco di famiglia trovato componendo.** `.btn-cta` ha **tre** taglie nel kit — 52, 36
+(`btn-responsive`) e 30 (`btn-xs`/`btn-xxs`, che su un cta rendono identici) — e `button-icon`
+ne aveva **due**. Costruito `Size=responsive` (12 varianti, 36×36, padding interno 3) più
+`component/button/icon/responsive-size`, con le ancore nella descrizione del set. Senza,
+le sezioni 11 e 15 non erano esprimibili con una istanza sola.
+
+> ⚠ **`button-icon` non ha una property `Icon Type`**: il glifo si cambia con `swapComponent`
+> sull'istanza annidata (`wrap/wrap/<icona>`), 48 swap a lg. E il default di `Icon Type` sulle
+> famiglie che ce l'hanno è `dettaglio/019a-plus-m`, non la freccia: va scritto esplicitamente
+> (`16797:606`, `base/001b-arrow-forward-m`).
+
+> ⚠ **Il `paddingBottom` di `.button-group` è legato a `component/button/group/margin`** (8 a
+> xs, 0 da sm), che è il margine del **contenitore**, non del `.btn`: il gruppo usciva 60 dove
+> il kit dà 68. Il portatore giusto è `component/button/margin-bottom` = 8, legato
+> sull'istanza — è la voce §35 di `RESIDUI.md`, e qui è la prima volta che il difetto si
+> manifesta come un numero invece che come una nota.
+
+> **Creare un button-group dentro un'istanza annidata rigenera gli id dei fratelli**, quindi
+> gli id dei 17 `gruppo` raccolti nella chiamata dello scheletro erano **stantii** alla
+> chiamata successiva (`cannot read property 'children' of null`). Il costruttore risolve
+> tutto **camminando** — `#main` → pillola per nome → slot → `row` → `columns[c].children[i]`
+> — invece di indicizzare per id. E dopo aver tolto i figli ereditati dallo slot, i
+> riferimenti si riprendono **freschi** (`slot.children.slice()`), mai quelli di prima.
+
+⚠ **Difetto del kit trovato componendo** (`CENSIMENTO.md`): la prima riga della sezione
+«Buttons icon» scrive **`defaultbutton`** senza spazio (`pills-light-genericform-btn.html`).
+Riprodotto per fedeltà.
+
 ## Che cosa resta
 
-**Cinque pillole su dieci — la meta'.** Σ **88447,74** contro il kit — `classifica.py --form`, cioè la
+**Sei pillole su dieci.** Σ **76159,74** contro il kit — `classifica.py --form`, cioè la
 **distanza** dal kit e non la somma delle pillole mancanti: comprende anche i loro
 `margin-bottom`, che oggi non ci sono. ⚠ È la quantità che lo strumento produce, ed è quella da
-citare: la somma delle altezze delle cinque pillole fa **87957,97**, e le due sono state
-scambiate più volte in questo diario. L'ordine resta dalle piccole alle grandi, per costo di
-composizione: **[10] Buttons - Light** (2612, 214 istanze, 13 famiglie), **[11] Buttons - Dark**
-(2724, 214, 13), **[9] OtherElements** (2932, 175, 40), **[2] GenericForm - Table** (4541, 62,
-16) e infine **[0] GenericForm** (6668, 342, 38).
+citare: la somma delle altezze delle quattro pillole che restano fa **75345,97**, e le due sono
+state scambiate più volte in questo diario. L'ordine resta dalle piccole alle grandi, per costo
+di composizione: **[11] Buttons - Dark** (2724, 214 istanze, 13 famiglie), **[9] OtherElements**
+(2932, 175, 40), **[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668,
+342, 38). Poi il riordino di `#main` nell'ordine del kit — Buttons-Light è la [10] di 12 — e la
+tavola `STATO` con `tools/gate/tavola_stato.py`.
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il

@@ -48,7 +48,7 @@ form-privacy · Form Funnel (privacy)	xs	414	3093
 form-02 · Form Base	xs	414	1161
 form-esito-01 · Form Esito	xs	414	802
 vol-01 · Vol Accordion	xs	414	2295
-ui-elements-form · UI Forms Elements	xs	414	11407.5801
+ui-elements-form · UI Forms Elements	xs	414	15899.5801
 assistenza-home	sm	768	4569.6499
 assistenza-chiamaci	sm	768	2935
 assistenza-recupero-credenziali	sm	768	979
@@ -99,7 +99,7 @@ form-privacy · Form Funnel (privacy)	sm	768	2299
 form-02 · Form Base	sm	768	923
 form-esito-01 · Form Esito	sm	768	824
 vol-01 · Vol Accordion	sm	768	1671
-ui-elements-form · UI Forms Elements	sm	768	7838.3052
+ui-elements-form · UI Forms Elements	sm	768	10346.3047
 assistenza-home	md	1024	4100.1001
 assistenza-chiamaci	md	1024	3183
 assistenza-recupero-credenziali	md	1024	1022
@@ -150,7 +150,7 @@ form-privacy · Form Funnel (privacy)	md	1024	2262
 form-02 · Form Base	md	1024	939.1875
 form-esito-01 · Form Esito	md	1024	989
 vol-01 · Vol Accordion	md	1024	1713
-ui-elements-form · UI Forms Elements	md	1024	7562.6348
+ui-elements-form · UI Forms Elements	md	1024	10206.6348
 assistenza-home	lg	1200	3924.1001
 assistenza-chiamaci	lg	1200	3199
 assistenza-recupero-credenziali	lg	1200	1050
@@ -201,4 +201,4 @@ form-privacy · Form Funnel (privacy)	lg	1334	2274
 form-02 · Form Base	lg	1334	966
 form-esito-01 · Form Esito	lg	1334	1001
 vol-01 · Vol Accordion	lg	1334	1713
-ui-elements-form · UI Forms Elements	lg	1334	7332.1348
+ui-elements-form · UI Forms Elements	lg	1334	9976.1348

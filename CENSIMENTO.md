@@ -865,3 +865,10 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     con lo stesso selettore (`core.css:1040` e `:1051`), quindi vince il secondo e la prima
     dichiarazione — `animate-move-06`, `20s`, delay `7s`, cerchio 40x40 con bordo — non rende
     mai. La bolla resa e' `animate-move-07`, `15s`, delay `3s`, 110x110.
+
+36. **`defaultbutton`: uno spazio mancante nell'etichetta di un bottone della vetrina.**
+    `includes-da/object/pills-light-genericform-btn.html`, sezione «Buttons icon», prima riga:
+    il terzo bottone porta `defaultbutton` dove i suoi undici gemelli — nelle altre sedici
+    sezioni della stessa pillola e nella riga disabilitata subito sotto — scrivono
+    `default button`. Rende su `ui-elements-form` alle quattro larghezze, ed e' l'unica
+    occorrenza in tutto il kit. Riprodotto in Figma per fedelta' alla resa.

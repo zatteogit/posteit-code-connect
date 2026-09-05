@@ -1,0 +1,2496 @@
+[
+ {
+  "titolo": "Buttons - Light Theme",
+  "colonne": [
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H3",
+      "cls": "area-heading  mt-0",
+      "txt": "Buttons - Light Theme"
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons Href responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "defaultbutton",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon Href responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons xs href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-6",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href xxs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-6",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta xxs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "titolo": "Buttons - Dark Theme",
+  "colonne": [
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H3",
+      "cls": "area-heading mt-0",
+      "txt": "Buttons - Dark Theme"
+     },
+     {
+      "t": "CONT",
+      "cls": "",
+      "btn": []
+     },
+     {
+      "t": "CONT",
+      "cls": "",
+      "btn": []
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": false,
+        "href": null,
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons Href responsive globali"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": false,
+        "href": "#",
+        "sprite": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-12",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "defaultbutton",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons icon Href responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive disabled btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-primary",
+        "dis": false,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-default",
+        "dis": false,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-primary",
+        "dis": true,
+        "lbl": "primary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": true,
+        "lbl": "secondary button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-default",
+        "dis": true,
+        "lbl": "default button",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons xs href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-primary",
+        "dis": false,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-xs btn-default",
+        "dis": false,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-primary",
+        "dis": true,
+        "lbl": "primary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-secondary",
+        "dis": true,
+        "lbl": "secondary href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn disabled btn-xs btn-default",
+        "dis": true,
+        "lbl": "default href",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-6",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-responsive btn-cta btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xs btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta Href xxs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-primary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-secondary disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "A",
+        "cls": "btn btn-cta btn-xxs btn-default disabled",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": "/",
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "col-sm-6",
+    "figli": [
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta responsive"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-responsive btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta xs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xs btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "H4",
+      "cls": "area-heading",
+      "txt": "Buttons cta xxs"
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-primary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-secondary",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-default",
+        "dis": false,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     },
+     {
+      "t": "CONT",
+      "cls": "btn-container btn-container-left my-2 clearfix",
+      "btn": [
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-primary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-secondary",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       },
+       {
+        "tag": "BUTTON",
+        "cls": "btn btn-xxs btn-cta btn-default",
+        "dis": true,
+        "lbl": "",
+        "icona": true,
+        "href": null,
+        "sprite": "/assets-da/core/img/iconset/sprite.svg#019a-plus-m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

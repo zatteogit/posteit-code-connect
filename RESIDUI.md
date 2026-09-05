@@ -1505,8 +1505,16 @@ muovere la propria altezza**. La lista dei consumatori che lo riscrivono è già
 difetto è della main — `a01 lg` `24/8`, `gamma lg` `32/8`, `serv-online-pagamenti lg` `32/8`,
 `a01 xs` `8/16`.
 
-**Nel frattempo** la pillola Modals e la pillola Message portano i valori come override
-d'istanza, con la ragione nel nome del nodo.
+**Nel frattempo** le pillole Modals, Message e **[10] Buttons - Light** portano i valori come
+override d'istanza, con la ragione nel nome del nodo.
+
+⚠ **Il 05/09 il difetto si e' manifestato per la prima volta come un NUMERO invece che come una
+nota**, ed e' la pillola Buttons a produrlo su scala: **34 righe** — cioe' 34 `.button-group` in
+una schermata sola, 68 contando la gemella dark — ognuna delle quali usciva **60 dove il kit da'
+68**, perche' il `paddingBottom` legato a `component/button/group/margin` risolve 0 da sm mentre
+il `margin-bottom` del `.btn` vale 8. Legato `component/button/margin-bottom` sull'istanza, la
+riga chiude alla cifra. *Un difetto di carrier che nessun consumatore aveva ancora esercitato in
+quantita' resta una nota finche' non arriva la schermata che lo usa 34 volte.*
 
 
 ### 36 · `list family=file` e `list-file` modellano lo stesso `ul` — ⚪ aperta il 05/09
@@ -1713,3 +1721,37 @@ ridotto a un intero, e non chiede di ricucire il TSV a mano.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte.
+
+
+### 45 · `button-icon` non espone `Icon Type`, e il glifo si cambia solo con `swapComponent` — ⚪ aperta il 05/09
+
+Trovata componendo la pillola [10] Buttons di `ui-elements-form`, dove il kit mette la freccia
+`001b-arrow-forward-m` su tutti e 48 i cta di lg. Il set (`9175:59885`, 36 varianti) dichiara
+`Focus Ring`, `Is Link`, `Type`, `Size`, `State` — e **nessuna property per il glifo**, mentre le
+famiglie sorelle che emettono un'icona (`button-solid`, `button-default`, `link-default`) hanno
+tutte un `Icon Type` di tipo INSTANCE_SWAP.
+
+**Il costo si paga sul consumatore**: il glifo va cambiato con `swapComponent` sull'istanza
+annidata (percorso `wrap/wrap/<icona>`), quindi 48 swap per banda invece di 48 `setProperties`, e
+soprattutto **il pannello di Figma non lo espone**: chi compone in interfaccia non ha modo di
+scegliere l'icona senza entrare nell'albero. E' la stessa forma del difetto gia' chiuso sulla X
+dell'header — *due portatori dello stesso glifo, e vince quello sul nodo* — vista dal caso in cui
+il secondo portatore **non esiste affatto**.
+
+⚠ **Prima di aggiungerla, va deciso se `Icon Type` appartenga a questa famiglia.** `button-icon`
+modella `.btn-cta`, che nel kit porta **sempre** un glifo e mai un'etichetta: la property sarebbe
+obbligatoria e non facoltativa, il che e' un contratto diverso da quello delle sorelle (dove
+`Icon Type` e' governata da `Has Icon`). Il censimento che decide e' *quanti glifi distinti il kit
+mette su un `.btn-cta`*, e non e' stato fatto.
+
+**Chiusa nello stesso giro, e non era un difetto.** Il censimento variante per variante dice che
+le **nove `State=enabled`** (tre `Type` x tre `Size`) non referenziano `Focus Ring`, mentre le
+altre 27 si': sembra la firma della property mezza cablata gia' pagata su `link-default` e su
+`chip/single`. **Non lo e'.** Misurato dal DOM (`tools/gate/sonda_stati.mjs`, `.btn-cta.btn-primary`
+a 1334), il focus di un cta abilitato rende la vernice dell'**hover** piu' l'anello
+(`#0047BB` -> `#4270E4`, `outline 3px #E47701`), quindi in Figma si compone come *variante `hover`
++ `Focus Ring` acceso* e sulla `enabled` il riferimento sarebbe una bugia. E il ring sulle
+`disabled` e' fedele anche lui: il kit disabilita i cta con la **classe** `.disabled` su un `<a
+href>`, che resta focalizzabile — misurato, l'anello compare sulla vernice grigia di riposo.
+*E' la regola gia' scritta — «il focus ring sta sulla variante la cui VERNICE coincide con quella
+del focus» — e un censimento strutturale che non la conosce accusa il modello corretto.*
