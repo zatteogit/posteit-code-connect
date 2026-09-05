@@ -136,9 +136,101 @@ vincolato nei due versi: finche' i frame non c'erano il cancello doveva restare 
 prima lo avrebbe fatto fallire per sempre), e ora che ci sono deve essere 204 (lasciarlo a 200
 lo fa fallire allo stesso modo).
 
+## Giro 2 (05/09) — la pillola [4] Popover, a delta 0 alle quattro bande
+
+Prima delle dodici. Scelta perche' e' la piu' piccola con contenuto vero (272 a lg, 6 istanze,
+8 famiglie): serve a validare il ciclo di composizione prima di attaccare `GenericForm`, che ne
+ha 342.
+
+**Esito**: `.main-pills` **360 · 272 · 272 · 272**, il kit alla cifra; wrap **206/162**,
+**152/108**; righe 54 · 120/60 · 120/60. Frame **1167 · 817 · 895 · 895**, cioe' i valori
+predetti dall'aritmetica prima di scrivere. Cancello: 204 frame, quattro parti `ok: true`, zero
+stantie, zero sbordi, e **una sola riga mossa per parte** — verificato patchando i baseline e
+confrontando l'impronta con quella che il dump ha riportato.
+
+**Fatti del kit da non ri-derivare** (`pills-light-popover.html`, DOM alle quattro larghezze):
+la pillola ha **DUE `.main-pills-wrap`** — l'unica delle dodici (le altre undici ne hanno uno) —
+il primo con l'intestazione e quattro `button.btn.btn-secondary`, il secondo con due
+`a.btn.btn-secondary`. `.box-editable-area.mb-4` misura **30** (l'altezza dell'`h3`) e il
+`margin-bottom: 8` dell'`h3` **collassa** col `mb-4` della box, che non ha ne' padding ne' bordo:
+netto **24**, quindi riga 54. I sei bottoni sono `padding: 2px 24px`, `16/46` peso 600, raggio
+30, fondo bianco, bordo 1px `#0047BB`, `margin-bottom: 8`, larghi
+**143,81 · 143,75 · 174,02 · 154,45 · 258,48 · 392,92**. Il gap fra due bottoni adiacenti e'
+**4,5** — il whitespace inline, non un margine. `h3.area-heading` e' la regola base dell'`h3`
+(20/30 peso 600): `.area-heading` aggiunge **solo** `margin-top: 24 !important`
+(`core.css:346`), che qui `mt-0` uccide, e il bianco sotto `.mode-dark` (`:213`).
+
+**Il modello, e l'unico override dichiarato.** `main-pills` fonde il contenitore e il **wrap** in
+un nodo solo, ed e' corretto per le undici pillole a un wrap. Con due wrap non lo e': il padding
+del kit sta sul wrap, quindi due wrap fanno `2 × (24+24)` dove il nodo fuso ne fa uno. La
+correzione **non e' un letterale**: si azzera il padding sull'istanza e si lega **lo stesso
+token** (`component/card/default/panel-padding`, 16 xs / 24 sm+) sui due `main-pills-wrap`. E'
+una rilocazione del carrier, non una sua perdita — e per giunta e' **piu' vicina al kit** del
+modello fuso, perche' nel kit `.main-pills` un padding proprio non ce l'ha.
+
+**Il margine fra due pillole ha due portatori, e nel kit cambia nodo con la banda.** In auto-layout
+il margine fra due `.main-pills` e' l'`itemSpacing` di `#main`; quello dell'ULTIMA esce da `#main`
+e nel kit si ferma sulla `col-sm-12` da sm (che galleggia, quindi e' un BFC) e sul `container` a xs
+(dove la `col-sm-12` non galleggia). Ne' l'una ne' l'altro dipingono e il totale e' identico,
+quindi il portatore e' la **col a tutte e quattro le bande**, legato a
+`component/main-pills/margin-bottom` — un letterale per banda non avrebbe nessun cancello.
+Verifica: `.content` = Σ pillole + 12 × mb + 40, che chiude alla cifra (v. sopra).
+
+**Token nuovo**: `component/button/margin-bottom` = **8 costante**, alias di `spacing/1`, ancora
+`core.css:9940` (`.btn`, regola base senza media query). ⚠ **Non** e' il gemello
+`component/button/margin-top`, che vale 8 anche lui ma e' ancorato a
+`.btn-container .btn:first-child:nth-last-child(1)` (`:9118`): *due ancore diverse che convergono
+sullo stesso numero restano due token*. In auto-layout lo portano il `counterAxisSpacing` della
+riga `WRAP` (fra le linee) e il suo `paddingBottom` (dopo l'ultima), che e' la stessa aritmetica
+della `.row-fix` — un gap non si applica dopo l'ultimo figlio.
+
+> **La verifica che vale non e' l'altezza: e' il punto in cui i bottoni vanno a capo.** A xs il
+> contenuto e' 356 e il kit impila `[left, top]` e `[bottom, right]`; a sm ce ne stanno quattro in
+> 670. Non ho scritto nessun numero di altezza — le righe sono uscite 120 e 60 da se', e con loro
+> i wrap e la pillola. *Un totale si azzecca col valore sbagliato, un punto di andata a capo no.*
+
+### Quattro trappole dell'API, e la prima e' nuova
+
+> ⚠ **Impostare `characters` su un TEXT NON ANCORA APPESO e poi appenderlo in uno SLOT fa
+> scartare l'intero append, senza errore.** Il primo tentativo ha risposto con l'id del TEXT e lo
+> stile applicato; alla rilettura in chiamata pulita lo slot era **vuoto**. Appendendo PRIMA e
+> scrivendo `characters` DOPO, tiene. Costo: un'ora e una diagnosi sbagliata («l'autorazione di
+> uno slot annidato non e' supportata»), smentita interrogando il file — su `posteid` uno slot
+> dentro uno slot e' autorato da mesi.
+
+> ⚠ **Il primo `appendChild` che materializza uno slot VUOTO deve stare da solo nella sua
+> chiamata.** La regola era scritta per gli slot con contenuto di default; vale anche senza. Nel
+> primo tentativo la stessa chiamata creava l'istanza, i due wrap, le righe, i sei bottoni e il
+> testo: **e' sopravvissuta solo l'istanza**, e tutto il contenuto dello slot e' stato annullato
+> al commit — di nuovo senza errore. Con l'append nudo e da solo, lo slot si materializza e da
+> li' in poi si riempie in blocco.
+
+> ⚠ **`getNodeByIdAsync` su un id rigenerato NON risponde `null`: risponde un PROXY ALIASATO.**
+> Dopo la materializzazione dello slot, undici id diversi raccolti dalla chiamata precedente
+> hanno risposto **tutti lo stesso nodo** — nome, scatola e genitore della pillola — e uno di
+> essi riportava perfino `type: 'TEXT'` con la geometria della pillola. Una lettura che si fida
+> di quegli id produce numeri plausibili e falsi. *Dopo una scrittura che tocca uno slot, gli id
+> non si riusano: si ri-cammina.*
+
+> ⚠ **`setProperties` che cambia una VARIANTE scarta l'override di PADDING dell'istanza** — si
+> aggiunge a quello di larghezza gia' documentato. Passando il clone a `breakpoint=sm` il padding
+> e' tornato a 24/24/24/24 (col binding del componente) e i wrap sono usciti 670 invece di 718.
+> Va ri-applicato dopo ogni switch, e va **verificato**: sul secondo e terzo clone era
+> sopravvissuto, quindi non e' deterministico.
+
+**La forma che regge, e che vale per le altre undici pillole**: (1) istanza della variante xs in
+`#main`, padding azzerato; (2) `appendChild` del primo wrap, **da solo**; (3) tutto il resto del
+wrap in una chiamata; (4) append nello slot annidato (`box-editable-area`), **da solo**, poi
+`characters` e stile; (5) property dei bottoni; (6) secondo wrap; (7) clone verso sm, switch di
+variante, **ri-applicazione del padding**; (8) clone da sm verso md e lg. Otto chiamate, di cui
+due sono un append nudo.
+
 ## Che cosa resta
 
-Comporre le dodici pillole, **una per volta**, verificando il cancello dopo ognuna. L'ordine piu'
-economico parte dalle piccole, che validano il ciclo di composizione prima di attaccare
-`GenericForm` (342 istanze, 38 famiglie): **[4] Popover** (272, 6 istanze, 8 famiglie) e
-**[1] Square controls** (660, 14 istanze, **1 famiglia**).
+Undici pillole su dodici. Σ **121274,39** (era 122154,39). L'ordine resta dalle piccole alle
+grandi: **[1] Square controls** (660, 14 istanze, **1 famiglia**), **[5] Progress Bar** (328, 27,
+4), **[3] Modals** (256, 5, 13), poi le medie e infine `GenericForm` (6668, 342, 38).
+
+⚠ E la prossima e' anche la prova di una domanda aperta: **[1] Square controls** ha **un solo
+wrap**, quindi verifica il modello FUSO di `main-pills` — quello che le altre undici useranno —
+mentre il popover ha verificato l'eccezione.
