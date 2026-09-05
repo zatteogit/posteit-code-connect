@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **2 pillole su 12** composte (Popover, Square controls), Σ 118052,06. Restano le **dieci** rimanenti |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **3 pillole su 12** composte (Popover, Square controls, Progress Bar), Σ 116652,06. Restano le **nove** rimanenti |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -653,11 +653,19 @@ scoperte.
 **Due pillole su dodici, al 05/09.** [4] **Popover** (giro 2) e [1] **Square controls**
 (giro 3), tutte e due a delta 0 contro il kit alle quattro bande, con le quattro parti del
 cancello confrontate riga per riga: le 200 righe preesistenti **non si sono mai mosse**. Σ
-**122154,39 → 121274,39 → 118052,06**.
+**122154,39 → 121274,39 → 118052,06 → 116652,06**.
 
-**Che cosa resta**: comporre le altre **dieci**, una per volta, dalle piccole alle grandi per
-costo di composizione — **[5] Progress Bar** (328, 27 istanze, 4 famiglie), **[3] Modals**
-(256, 5, 13), poi le medie, e infine `GenericForm` (6668, 342, 38). Il blocco che le ospita è
+**Composta il 05/09 anche la [5] Progress Bar** — 312 · 328 · 328 · 328, il kit alla cifra —
+con quattro correzioni di famiglia a geometria invariata sui quattro consumatori di
+`layout=single`: raggio delle piste legato a `component/progress/radius` (8 → **24**, perché
+tutte e 14 le occorrenze del kit portano `progress-rounded`), i `kind=extra` a 4/0/0/4 col
+gradiente `transparent 50% → #fff`, il divisore a 1×16 legato a
+`component/progress/divider-color`. Colori delle barre come **override d'istanza**: nel kit
+`#eedc00` viene dal CSS e gli altri quattro da un attributo `style=`.
+
+**Che cosa resta**: comporre le altre **nove**, una per volta, dalle piccole alle grandi per
+costo di composizione — **[3] Modals** (256, 5 istanze, 13 famiglie), poi le medie, e infine
+`GenericForm` (6668, 342, 38). Il blocco che le ospita è
 già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
 `padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
 
@@ -1366,13 +1374,43 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
 
+### 34 · L'asse `tone` di `progress-bar-item` non ha un'ancora nel kit — ⚪ aperta il 05/09
+
+Trovata componendo la pillola [5] Progress Bar. Il set `progress-bar-item` (`11820:284`) ha
+`tone = yellow | orange | blue-light | blue-dark`, e **nessuno dei quattro viene dal kit**:
+
+| | valore Figma | nel kit |
+|---|---|---|
+| `yellow` | `#eedc00` | ✅ è il default del CSS (`core.css:6534`) |
+| `orange` | `#df7400` | ✗ il kit scrive **`#f0873c`** |
+| `blue-light` | `#0047bb` | ⚠ **identico** a `blue-dark` |
+| `blue-dark` | `#0047bb` | ✅ ma il kit ha anche `#458cfb` e `#fbcd45`, che l'asse non ha |
+
+**Perché non è stato «corretto» nel giro che l'ha trovato.** Nel kit i quattro colori diversi
+dal default stanno in un attributo `style=` sul singolo `.progress-bar`, cioè sono
+**editoriali**; e **tre dei cinque non hanno un primitivo** nel file. Allineare l'asse a quei
+valori significherebbe inventare una palette, che è la classe di difetto opposta a quella che
+l'asse sembra avere. Nel frattempo i colori delle barre della pillola vanno come **override di
+`fills` sull'istanza**, con la ragione nel nome del nodo.
+
+**Che cosa serve per chiuderla**: una decisione di vocabolario — o l'asse si ritira (i colori
+sono per istanza, come il kit li scrive), oppure i tre colori entrano fra i primitivi e l'asse
+li porta con nomi che dicono il **ruolo** e non la tinta. `blue-light === blue-dark` è comunque
+un difetto in entrambi gli scenari: due valori d'asse che rendono identici non discriminano
+niente.
+
 ---
 
 ## Il cancello, che è il contesto di tutto
 
-**200 altezze, `556 345,4052`** — 167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197,
-verificato **riga per riga** contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero
-stantie, zero sbordi.
+**204 altezze, `564 741,7402`** — 170 520,1424 · 132 245,6346 · 131 033,6885 · 130 942,2747,
+impronte `4259267445 · 2838268455 · 4247149275 · 3516959112`, verificate **riga per riga**
+contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt` e ricalcolate in Python con
+`tools/gate/impronta_altezze.py`. Zero stantie, zero sbordi.
+
+⚠ Il totale è salito da 556 345,4052 a 564 741,7402 perché `ui-elements-form` è entrata nel
+ciclo (204 righe invece di 200) e le sue tre pillole composte pesano 8396,335: **le 200 righe
+preesistenti non si sono mai mosse**, ed è quello il cancello.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte. Il confronto

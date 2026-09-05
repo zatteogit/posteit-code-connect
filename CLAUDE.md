@@ -16854,3 +16854,63 @@ sinistro del contenuto (`margin-left: -1.25rem` dopo un'icona da 22), **16/24 Bo
 ed è la ragione per cui il giro è costato zero rischio. Due token nuovi al tier del componente:
 `component/square-control/border-default` (rinominata, con la dichiarazione che `#D8D8D8` non ha
 un primitivo) e `component/square-control/label-color`.
+
+## Un valore che il render legge e l'API no, e il vincolo che conserva invece di ricalcolare (05/09)
+
+Terza pillola di `ui-elements-form` composta — **[5] Progress Bar**, 312 · 328 · 328 · 328, il
+kit alla cifra — con Σ **118052,06 → 116652,06** e le altre 50 schermate ferme **riga per riga**
+(impronte `4259267445 · 2838268455 · 4247149275 · 3516959112`, ricalcolate in Python).
+
+> ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento che gli
+> passi.** È la firma peggiore possibile: la scrittura non fallisce, `n.fills` finisce col paint
+> vecchio, e la rilettura conferma il legame **della main** — quindi due letture su tre dicono
+> che è tutto a posto mentre il render mostra il colore di prima. La forma che regge è
+> `const legato = figma.variables.setBoundVariableForPaint(base, 'color', TOK); n.fills = [legato];`,
+> e la verifica va fatta in una **chiamata pulita**. È il gemello, sui paint, della trappola già
+> scritta per `style.effects`: *l'API di scrittura e quella di lettura non guardano la stessa
+> copia dell'oggetto.*
+
+> **Un vincolo `MAX` CONSERVA un offset, non lo ricalcola — e su un figlio di slot questo
+> significa che la `x` va scritta.** Cambiando la larghezza dell'istanza il segmento `extra`
+> restava dov'era; le altre tre bande erano giuste solo perché le avevo scritte a mano. Vale
+> insieme alla nota gemella sulle altezze (*«un vincolo `MAX` conserva l'offset dal fondo mentre
+> il genitore si ridimensiona, non mentre cresce l'altezza del nodo»*): il vincolo è una
+> relazione fra due stati, non una regola di layout.
+
+> **`SCALE` è il vincolo sbagliato per un margine FISSO, e il numero lo dice.** Il kit dà
+> `.progress.progress-extra-content { margin-right: 60 }` — costante — quindi la pista deve
+> valere `larghezza − 60`; col `SCALE` usciva `965/1025 × 356 = 335,16`, cioè una proporzione
+> dove il CSS ha una sottrazione. Il portatore è `constraints = {horizontal:'STRETCH'}` sulla
+> **main**, perché i `constraints` non sono sovrascrivibili su un'istanza.
+
+**Fatti del kit da non ri-derivare** (`.progress`, DOM su `pills-light-genericform-bar` a
+414·768·1024·1334): pista alta **12**, fondo `#eef0ff`, `margin-bottom: 16`; raggio dichiarato
+`0.25rem` ma **tutte e 14 le occorrenze del kit portano `progress-rounded`**, quindi il valore
+reso è **24** e non è un asse. `.progress-bar` ha `min-width: 1.25rem` = **20** e
+**`color: transparent`** — il testo che il markup scrive dentro non rende mai. Il `::before` del
+segmento `extra` è **1×16 `#222427` a `(-3,-4)`**, e il gradiente è
+`to right, transparent 50%, #fff`. Consumatori di `.progress`: `funnel-stepper.html` (form-01,
+form-privacy, vol-01), `pills-light-genericform-bar.html`, `cerca-spedizioni.shtml`.
+
+> **Il colore di una barra è editoriale, e a dirlo è DOVE il kit lo scrive.** `#eedc00` viene
+> dal CSS; gli altri quattro stanno in un attributo `style=` sul singolo `.progress-bar`. Quindi
+> vanno come override di `fills` sull'istanza con la ragione nel nome del nodo — non come valori
+> di un asse, che li presenterebbe come scelte del design system.
+
+> ⚠ **E l'asse `tone` di `progress-bar-item` non ha nessuna ancora nel kit: non è stato né
+> esteso né «corretto».** `blue-light` e `blue-dark` rendono identici, `orange` diverge dal kit,
+> e **tre dei cinque colori del kit non hanno un primitivo**. Allineare l'asse a quei valori
+> vorrebbe dire inventare una palette; riportato in `RESIDUI.md` invece che eseguito. *Un asse
+> senza ancora non si completa: si dichiara.*
+
+> ⚠ **Gli id delle celle si invalidano dopo una scrittura dentro lo slot**, e l'errore arriva
+> due chiamate dopo (`cannot read property 'appendChild' of null`): si ri-cammina
+> dall'istanza, non si riusa l'id. E **`getMainComponentAsync` per istanza su 102 frame va in
+> timeout a 60 s**: il censimento dei consumatori si fa con `getInstancesAsync` per variante,
+> incrociato con un fatto kit-side che lo limiti.
+
+> **Una guardia scritta male che solleva è il verso giusto in cui fallire.** Un `ReferenceError`
+> da assegnazione a variabile non dichiarata (strict mode) ha fermato la scrittura della tavola
+> STATO **prima** che una sola colonna fosse toccata — `use_figma` è transazionale. La verifica
+> che la tavola non è andata a capo resta quella prescritta: **le quattro colonne alte uguale**
+> (1512 = 54 × 28), non il conteggio dei `\n`.

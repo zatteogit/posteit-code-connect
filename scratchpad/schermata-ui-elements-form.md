@@ -324,12 +324,92 @@ ha un primitivo) e **`component/square-control/label-color`** (alias di `color/b
 > livello di page. E un PNG 294x1024 di un frame da 390x1359 e' **ridotto**: si richiede con
 > `maxDimension` piu' grande del naturale.
 
+## Giro 4 (05/09) — la pillola [5] «Progress Bar»
+
+Composta la terza delle dodici: **312 · 328 · 328 · 328**, il kit alla cifra, con
+`ui-elements-form` da Σ 118052,06 a **116652,06** (−1400, cioè la somma dei quattro
+contributi: 328 + 352 + 360 + 360, dove i 24/32 in più sono il `margin-bottom` di
+`.main-pills`). Le altre 50 schermate **ferme riga per riga**: impronte
+`4259267445 · 2838268455 · 4247149275 · 3516959112`, ricalcolate in Python e coincidenti
+con quelle del gate.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-bar.html`, DOM a
+414·768·1024·1334, `scratchpad/uiform-p5.json`):
+
+- pillola **312 · 328 · 328 · 328**; wrap padding 16 a xs e 24 da sm; il `fieldset` è
+  **278 a tutte e quattro le bande** (padding 0, margin 0, e nessun `«form»` che lo
+  avvolga), la `legend.sr-only` rende 1×1 assoluta.
+- riga 0 = **54** = `h3` 30 + i 24 del `mb-4` della `.box-editable-area`, che **collassa**
+  col `margin-bottom: 8` dell'`h3` — quindi 24, non 32.
+- riga 1 = **224** = cella A (12 + 16 di `pb`) + cella B (7×12 + 6×16 + 16).
+- `.progress` (`core.css:6521`): alta **12**, fondo `#eef0ff`, `margin-bottom: 16`; il
+  raggio dichiarato è `0.25rem` ma **tutte e 14 le occorrenze del kit portano
+  `progress-rounded`**, quindi il valore reso è sempre **24**.
+- `.progress-bar` (`:6534`): fondo `#eedc00`, **`color: transparent`** (il testo non rende
+  mai), `min-width: 1.25rem` = **20**; dentro `.progress-multiple` è
+  `position: absolute; top:0; left:0; padding:0`.
+- `.progress.progress-extra-content { margin-right: 60 }`; `.progress-bar-extra` sta a
+  `left: calc(100% + 5px)` con `linear-gradient(to right, transparent 50%, #fff)`, raggio
+  **4/0/0/4**, e il suo `::before` è **1×16 `#222427` a `left:-3px; top:-4px`**.
+
+**Le correzioni di famiglia**, tutte a geometria invariata sulle quattro schermate che
+consumano `layout=single` (`form-01`, `form-privacy`, `vol-01`, `cerca-spedizioni`):
+raggio delle tre piste e degli item legato a **`component/progress/radius`** (8 → 24, alias
+di `radius/3`); i quattro `kind=extra` portati a 4/0/0/4 con gli stop del gradiente a
+`[{0.5, bianco α0}, {1, bianco α1}]`; il divisore riportato a 1×16 con il fill legato a
+**`component/progress/divider-color`**. `overlap`, `overlap-extra` e `kind=extra` hanno
+**zero consumatori di pagina**, quindi il costo era misurato prima di scrivere.
+
+> **Il colore delle barre è EDITORIALE, e a dirlo è dove il kit lo scrive.** `#eedc00` è il
+> default del CSS; gli altri quattro — `#458cfb`, `#0047bb`, `#fbcd45`, `#f0873c` — stanno
+> in un attributo `style=` sul singolo `.progress-bar`. Quindi vanno come override di
+> `fills` sull'istanza, con la ragione nel nome del nodo, non come valori di un asse.
+
+> ⚠ **L'asse `tone` di `progress-bar-item` non ha nessuna ancora nel kit, e non è stato né
+> esteso né «corretto».** `blue-light` e `blue-dark` rendono **identici** (`#0047bb`),
+> `orange` vale `#df7400` contro il `#f0873c` del kit, e **tre dei cinque colori del kit
+> non hanno un primitivo**. Correggerlo verso valori che il design system non ha sarebbe
+> inventare una palette: riportato in `RESIDUI.md`.
+
+> ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento.** Per
+> due giri i segmenti blu hanno reso `#eedc00`: prima il legame della main sopravviveva e
+> contava solo il colore grezzo, poi scrivendo il grezzo il legame continuava a leggere
+> `feedback/background/accent`. La forma che regge è
+> `const legato = figma.variables.setBoundVariableForPaint(base, 'color', TOK); n.fills = [legato];`
+> — e la verifica va letta in una **chiamata pulita**, dove i sei sono usciti tutti su
+> `color/interaction/default/background/enabled`.
+
+> **Un vincolo `MAX` non ri-posiziona un figlio di slot quando l'istanza cambia larghezza.**
+> Il segmento `extra` restava a `x = 301` a sm: la `x` va scritta esplicitamente (615), e le
+> altre tre bande erano giuste solo perché le avevo scritte io. Si aggiunge alla nota gemella
+> già scritta per `MAX` sulle altezze: il vincolo conserva un offset, non lo ricalcola.
+
+> **Il `Track` usciva 335,16 invece di 296, e la causa era `SCALE`.** Su `overlap-extra` il
+> kit tiene un `margin-right: 60` **fisso**, quindi la pista deve restare `larghezza − 60`;
+> col vincolo `SCALE` la pista si scalava con l'istanza (965/1025 × 356). Corretto sulla main
+> con `constraints = {horizontal:'STRETCH', vertical:'MIN'}` — i `constraints` non sono
+> sovrascrivibili su un'istanza — e i segmenti a `MIN`/`MIN`/`MAX`.
+
+> ⚠ **Gli id delle celle si invalidano dopo una scrittura dentro lo slot.**
+> `TypeError: cannot read property 'appendChild' of null` su un id raccolto due chiamate
+> prima: si ri-cammina dall'istanza
+> (`inst.children.find(c => c.type === 'SLOT').children[1].children[0]`), non si riusa l'id.
+
+> ⚠ **`ReferenceError` su una guardia scritta male è il verso GIUSTO in cui fallire.**
+> `const n = righe = testo.split('\n').length` assegna a una variabile non dichiarata sotto
+> strict mode: la chiamata è transazionale, quindi si è fermata **prima** di scrivere una
+> sola colonna della tavola STATO.
+
+> ⚠ **`getMainComponentAsync` per istanza su 102 frame va in timeout a 60 s.** Il censimento
+> dei consumatori si fa con `getInstancesAsync` per variante — sapendo che sbaglia in
+> entrambe le direzioni — incrociato col fatto kit-side che `.progress` sta su quattro slug
+> soli.
+
 ## Che cosa resta
 
-**Dieci pillole su dodici.** Σ **118052,06** (era 121274,39; −3222,33, che e' la somma dei quattro
-delta). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[5] Progress Bar**
-(328, 27 istanze, 4 famiglie), **[3] Modals** (256, 5, 13), poi le medie, e infine `GenericForm`
-(6668, 342, 38).
+**Nove pillole su dodici.** Σ **116652,06** (era 118052,06; −1400, che e' la somma dei quattro
+contributi). L'ordine resta dalle piccole alle grandi, per costo di composizione: **[3] Modals**
+(256, 5 istanze, 13 famiglie), poi le medie, e infine `GenericForm` (6668, 342, 38).
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
