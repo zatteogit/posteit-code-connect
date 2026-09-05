@@ -90,29 +90,47 @@ vale fra 0 e 1 a seconda del testo, il separatore era fisso.
 
 📄 [`scratchpad/famiglia-breadcrumb-separatore.md`](scratchpad/famiglia-breadcrumb-separatore.md)
 
-### 4. La pista `slick-list` è modellata in DUE modi
+### 4. Cinque piste `slick-list` sono congelate PIU' CORTE del proprio contenuto
 
-**Ri-censita il 04/09**: la descrizione era precedente al giro del 02/09, che ha chiuso
-l'orizzontale su 38 nodi. Oggi sono **69 `slick-list` in 11 firme**, e **32 non sono un
-difetto** — sono caroselli **fade** (hero, `banner-campaign`), dove la pista non scorre e
-quindi non sborda né ritaglia. I casi veri sono **21**: 6 con l'orizzontale giusto e il
-verticale a 0, 3 su `home` con `padH 8/8`, 8 su `a02`, 3 su `scheda-default`, 1 su `carte`.
-La ricetta completa (`padV 8/15 · padH 18/18 · clip`) ce l'hanno **16**.
+**Ri-censita e ri-misurata il 04/09, e la causa non era quella che questa voce dichiarava.**
+Le `slick-list` con una traccia vera sono **39** su 200 bande — non 69: gli altri sono i nodi
+da **4 px** dentro il pannello della campagna, cioe' il `margin-bottom` del vendor modellato
+il 28/08, che si chiamano `slick-list` e non sono piste.
 
-✅ **L'«8 senza causa» è chiuso** (seconda sessione del 04/09): non si riproduce in
-**larghezza** — lì la card è sempre `slide − 24` — perché è un'**altezza**. Su `home` e `brand`
-a 414 la `col-xs-12` misura **422** e la `.panel-cards-basic` **414**: è il `margin-bottom: 8`
-che `core.css:12744` dà al `.btn-container` **solo a xs**, che attraversa `panel-footer` →
-`cards-wrap` → `.panel-cards-basic` — `padding-bottom: 0` e `border-bottom: 0` su tutti e tre —
-ed esce fino alla `col`. Succede **solo su `basic`**, l'unica card che il kit lascia senza bordo:
-un bordo blocca il collasso. E si vede a xs perché lì `doEqualize` è spenta *e* il margine è 8:
-le due condizioni si spengono insieme da sm.
+Delle 21 con l'orizzontale a `18/18`, **16 hanno gia' la ricetta piena e sono giuste**
+(`index` ×12, `home` sm·md·lg ×4): pista **`HUG`**, `padV 8/15`, e `box = traccia + 23`
+**esatto su tutte e sedici**. Le altre **cinque sono `counterAxisSizingMode: FIXED`**, e la
+scatola congelata e' piu' corta della traccia:
 
-⚠ **Quel che blocca è un'altra cosa, ed è di modello**: il border box della `.slick-list` è
-`traccia + 23` — è quello a ritagliare — mentre lo spazio che occupa nel flusso è `traccia + 7`.
-In Figma un nodo solo non può essere tutti e due, e ogni consumatore ha compensato nel proprio
-genitore: i totali tornano e sono tutte schermate a Σ 0. **Si fa per schermata**, con la
-scomposizione, non in blocco.
+| | box | traccia | taglia |
+|---|---:|---:|---:|
+| `brand` sm · md · lg | 390 · 468 · 390 | 414 · 492 · 414 | **24** |
+| `brand` xs | 422 | 438 | **16** |
+| `home` xs (mosaic) | 422 | 430 | **8** |
+| `home` xs (news) | 389 | 389 | 0 |
+
+⚠ **Il `FIXED` non e' un modello alternativo: e' il compenso.** Congelare la pista a
+un'altezza minore del contenuto e' come quelle pagine arrivano a Σ 0 — la scatola dichiara il
+numero che fa tornare il totale e il resto viene tagliato in silenzio. E' l'alibi gia' pagato
+tre volte (blocco 2 di `landing`, la riga di `card-picture`, il footer di `milano-cortina`),
+qui in forma di ritaglio invece che di sbordo.
+
+**Provato e revocato il 04/09.** Portare le sei a `padV 8/15` togliendo 23 al genitore ha dato
+**−69 a xs e −23 a sm**, non delta zero: su una pista `FIXED` il padding **non allunga la
+scatola, schiaccia la traccia dentro** (la trappola gia' scritta per le righe `FIXED`).
+Ripristinato l'esatto inverso; cancello: quattro parti identiche al baseline, somma **e**
+impronta.
+
+**La correzione giusta e' `counterAxisSizingMode = 'AUTO'` + `padV 8/15`, e il genitore ha di
+che restituire su tutti e cinque** — su `brand` sm·md·lg il suo `paddingBottom` va esattamente
+a **0**, che e' la conferma che quei 39 erano il compenso. Ma **non e' delta zero**: la pista
+cresce di `traccia + 23 − box`, cioe' fino a **47**, di cui 24 sono contenuto oggi tagliato che
+torna visibile. La resa cambia, e `brand` e `home` sono schermate chiuse: **si fa per
+schermata, con la scomposizione contro il kit**, non in blocco.
+
+I due modelli che restano fuori sono giustificati e documentati sul genitore: `a02` e
+`scheda-default` portano `padV 0/7` (flow-corretto) con il compenso scritto nel nome del
+genitore — `row slick-h-scroll-items (paddingBottom 7: la .slick-list ha padding 8…)`.
 
 📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md)
 

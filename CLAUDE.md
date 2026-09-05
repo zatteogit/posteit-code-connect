@@ -16204,3 +16204,41 @@ interamente costante.
 > esiste. ⚠ La passata che le ha aggiornate ne ha pero' riscritte **652**, perche' la
 > condizione «e' cambiato qualcosa» comprendeva anche lo scioglimento delle entita' accumulate:
 > il risultato e' giusto e il raggio d'azione era piu' largo di quello che intendevo.
+
+## Il congelamento è il compenso, e su una pista `FIXED` il padding schiaccia (04/09)
+
+Voce 4 ri-misurata, e la causa non era quella scritta. Le `slick-list` con una traccia vera
+sono **39** su 200 bande, non 69: gli altri sono i nodi da **4 px** dentro il pannello della
+campagna — il `margin-bottom` del vendor modellato il 28/08 — che si chiamano `slick-list` e
+non sono piste. *Un predicato sul nome conta anche gli omonimi: il discriminante e' se la
+traccia ha delle slide.*
+
+Delle 21 con l'orizzontale a 18/18, **16 sono gia' giuste** — pista `HUG`, `padV 8/15`, e
+`box = traccia + 23` **esatto su tutte e sedici** — e **cinque sono `FIXED` a un'altezza
+MINORE della traccia**: `brand` taglia 24·16·24·24, `home` xs 8.
+
+> **Il `FIXED` non e' un modello alternativo: e' il compenso.** Congelare la pista sotto il
+> proprio contenuto e' come quelle pagine arrivano a Σ 0 — la scatola dichiara il numero che fa
+> tornare il totale, e l'eccesso viene tagliato in silenzio. E' l'alibi gia' pagato tre volte,
+> qui in forma di **ritaglio** invece che di sbordo, cioe' nella forma che nemmeno la guardia
+> sullo sbordamento vede: il figlio non esce dal frame, sparisce dentro.
+
+> ⚠ **Provato e revocato: su una pista `FIXED` aggiungere padding non allunga la scatola,
+> schiaccia la traccia.** Portate le sei a `8/15` togliendo 23 al genitore, il cancello ha detto
+> **−69 a xs e −23 a sm** invece di zero. Ripristinato l'inverso esatto; quattro parti identiche
+> al baseline, somma **e** impronta. *La trappola era gia' scritta per le righe `FIXED` e non
+> l'ho riconosciuta perche' stavo guardando il padding, non il sizing: prima di scrivere un
+> padding, leggi chi governa quell'asse.*
+
+> **La correzione giusta esiste e non e' delta zero, ed e' questo a renderla un lavoro per
+> schermata.** `counterAxisSizingMode = 'AUTO'` + `padV 8/15`: il genitore ha di che restituire
+> su tutti e cinque — su `brand` sm·md·lg il suo `paddingBottom` va esattamente a **0**, che e'
+> la conferma indipendente che quei 39 erano il compenso — ma la pista cresce fino a **47**, di
+> cui 24 sono contenuto oggi tagliato che torna visibile. La resa cambia, e le due pagine sono
+> chiuse.
+
+> **Un'impronta rende il cancello leggibile in un numero.** Confrontare 200 righe a mano e'
+> costoso e la somma da sola mente (due errori di segno opposto dentro la stessa parte si
+> annullano — successo il 03/09). L'hash polinomiale `h = (h*31 + c) % 1e9+7` sulle righe
+> ordinate e' **esatto in double** sia in JS sia in Python, quindi confrontabile fra i due lati
+> senza ricucire il TSV — a differenza di FNV-1a scritto con `h * 0x01000193`, che sfonda i 2^53.
