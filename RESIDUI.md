@@ -30,7 +30,7 @@ cambia il numero di righe del cancello.
 | # | voce | perché lì | stato |
 |---:|---|---|---|
 | 1 | **30 · `Icon Position`** | zero pixel, e finché i due vocabolari convivono ogni passata su famiglie miste porta la trappola `setProperties` che solleva | ✅ **fatta il 05/09** |
-| 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | 🔄 |
+| 2 | **4 + 28 · piste dei caroselli** | l'unica 🔴, e la ri-misura dice che il congelamento è il compenso di un difetto di card: si apre `brand` e `home` | ✅ **fatta il 05/09** (voce 4 chiusa, voce 28 da 14 a 8) |
 | 3 | **31 §1 + 8-bis · la famiglia `tile`** | stessa famiglia, un giro solo: gli assi in un posto solo *e* gli addon che il kit ha in due e Figma in uno | ⬜ |
 | 4 | **variabili motion contro il kit** (nuova, utente 05/09) | indipendente dalla resa: si verifica leggendo, non scrivendo | ⬜ |
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ⬜ |
@@ -116,49 +116,31 @@ vale fra 0 e 1 a seconda del testo, il separatore era fisso.
 
 📄 [`scratchpad/famiglia-breadcrumb-separatore.md`](scratchpad/famiglia-breadcrumb-separatore.md)
 
-### 4. Cinque piste `slick-list` sono congelate PIU' CORTE del proprio contenuto
+### 4. ~~Cinque piste `slick-list` congelate~~ — CHIUSA il 05/09: **erano sei, e il difetto era la CARD**
 
-**Ri-censita e ri-misurata il 04/09, e la causa non era quella che questa voce dichiarava.**
-Le `slick-list` con una traccia vera sono **39** su 200 bande — non 69: gli altri sono i nodi
-da **4 px** dentro il pannello della campagna, cioe' il `margin-bottom` del vendor modellato
-il 28/08, che si chiamano `slick-list` e non sono piste.
+Cancello: **quattro impronte identiche al baseline** (3722701944 · 3799039282 · 3548158092 ·
+3036692565), zero stantie e zero sbordi — le otto bande di `brand` e `home` **non si sono mosse
+di un centesimo** mentre il modello passava a quello del kit.
 
-Delle 21 con l'orizzontale a `18/18`, **16 hanno gia' la ricetta piena e sono giuste**
-(`index` ×12, `home` sm·md·lg ×4): pista **`HUG`**, `padV 8/15`, e `box = traccia + 23`
-**esatto su tutte e sedici**. Le altre **cinque sono `counterAxisSizingMode: FIXED`**, e la
-scatola congelata e' piu' corta della traccia:
+**La voce diceva il difetto sbagliato in tre punti.** Le piste congelate sono **sei** (non
+cinque); i due caroselli di `home xs` erano **scambiati**; e soprattutto non era la pista a
+essere corta — era **la card a essere alta**: `home` +16 e `brand` +24 alle quattro bande. Il
+congelamento era il compenso, esattamente come la voce sospettava, ma di un difetto che non
+nominava.
 
-| | box | traccia | taglia |
-|---|---:|---:|---:|
-| `brand` sm · md · lg | 390 · 468 · 390 | 414 · 492 · 414 | **24** |
-| `brand` xs | 422 | 438 | **16** |
-| `home` xs (mosaic) | 422 | 430 | **8** |
-| `home` xs (news) | 389 | 389 | 0 |
+**Due cause, separate dal censimento**: 56 istanze vive di `card-default_news`, tutte e sole su
+`home` e `brand`. (1) `paddingBottom: 16` sulla main, che il kit non ha — ora **legato a
+`component/button/group/margin`** (8 a xs, 0 da sm), che è il `margin-bottom` del
+`.btn-container` che su una `.panel-cards-basic` esce dalla card. (2) un override
+`primaryAxisSizingMode: AUTO` sul `panel-heading-subinfo` delle sole 28 istanze di `brand`,
+dove la main dice `FIXED 24` — la line box del kit.
 
-⚠ **Il `FIXED` non e' un modello alternativo: e' il compenso.** Congelare la pista a
-un'altezza minore del contenuto e' come quelle pagine arrivano a Σ 0 — la scatola dichiara il
-numero che fa tornare il totale e il resto viene tagliato in silenzio. E' l'alibi gia' pagato
-tre volte (blocco 2 di `landing`, la riga di `card-picture`, il footer di `milano-cortina`),
-qui in forma di ritaglio invece che di sbordo.
+**La ricetta, una per tutte e dieci le righe**: `paddingTop` 24 (xs·sm) / 32 (md·lg), pista
+`traccia + 23` con `padV 8/15` e `AUTO`, `paddingBottom` **16**. Il 16 non è stato scelto: è
+uscito come `riga − padT − pista` su tutte e dieci, cioè il valore che il CSS prevede
+(32 del `.slick-dotted` meno i 16 che il margine negativo toglie al flusso).
 
-**Provato e revocato il 04/09.** Portare le sei a `padV 8/15` togliendo 23 al genitore ha dato
-**−69 a xs e −23 a sm**, non delta zero: su una pista `FIXED` il padding **non allunga la
-scatola, schiaccia la traccia dentro** (la trappola gia' scritta per le righe `FIXED`).
-Ripristinato l'esatto inverso; cancello: quattro parti identiche al baseline, somma **e**
-impronta.
-
-**La correzione giusta e' `counterAxisSizingMode = 'AUTO'` + `padV 8/15`, e il genitore ha di
-che restituire su tutti e cinque** — su `brand` sm·md·lg il suo `paddingBottom` va esattamente
-a **0**, che e' la conferma che quei 39 erano il compenso. Ma **non e' delta zero**: la pista
-cresce di `traccia + 23 − box`, cioe' fino a **47**, di cui 24 sono contenuto oggi tagliato che
-torna visibile. La resa cambia, e `brand` e `home` sono schermate chiuse: **si fa per
-schermata, con la scomposizione contro il kit**, non in blocco.
-
-I due modelli che restano fuori sono giustificati e documentati sul genitore: `a02` e
-`scheda-default` portano `padV 0/7` (flow-corretto) con il compenso scritto nel nome del
-genitore — `row slick-h-scroll-items (paddingBottom 7: la .slick-list ha padding 8…)`.
-
-📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md)
+📄 [`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md) §05/09
 
 ### 5. ~~Il marchio del footer a xs: 117 contro 124~~ — CHIUSA il 04/09
 
@@ -870,35 +852,34 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
-### 28. Le 14 piste di carosello nelle altre due ricette
+### 28. Le piste di carosello nelle altre ricette — **14 → 8** il 05/09
 
-Il 04/09 e' nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e sono stati
-migrati i **16 consumatori gia' nella ricetta canonica** — `8/18/15/18`, gap 24, clip — su
-`home` e `index · MyPoste`: **quattro impronte del gate identiche al baseline**, zero pixel.
+Il 04/09 era nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e ne erano stati
+migrati **16**; il 05/09, nel giro di `brand` e `home`, ne sono stati migrati altri **sei** —
+`home` xs ×2 e `brand` ×4, cioè tutta la ricetta `0/18/0/18`. **22 su 30**, gate a quattro
+impronte identiche al baseline.
 
-Restano **14 piste di pagina** in due ricette diverse, e sono le altre due risoluzioni dello
-stesso conflitto:
+Restano **8 piste** in una ricetta sola:
 
 | ricetta | n | dove |
 |---|---:|---|
-| `0/18/0/18` | 6 | `home` xs ×2, `brand` ×4 |
 | `0/18/7/18` | 8 | `a02` ×4, `scheda-default` ×4 |
 
-⚠ **Non si migrano in blocco, e la ragione e' di modello, non di prudenza.** Il border box di
-`.slick-list` vale `contenuto + 23` (e' quello a ritagliare: `padding 8px 6px 15px 6px`), mentre
-lo spazio che occupa **nel flusso** vale `contenuto + 7`, perche' il `margin: -8px -6px` del
-vendor ne toglie 16 — e Figma non ha margini negativi. La compensazione sta quindi nel
-**genitore**, ogni consumatore l'ha risolta a modo suo, e i totali tornano: `brand` porta la
-pista `FIXED` con la riga a `pad 24/39`, `scheda-default` la tiene a `y=0` con la riga a pad 0.
-Portarle alla ricetta canonica **muove il flusso**, quindi si fanno nel giro della loro
-schermata — tutte e quattro sono chiuse.
+⚠ **Non si migrano in blocco, e la ragione è di modello.** Il border box di `.slick-list` vale
+`contenuto + 23` (è quello a ritagliare: `padding 8px 6px 15px 6px`), mentre lo spazio che
+occupa **nel flusso** vale `contenuto + 7`, perché il `margin: -8px -6px` del vendor ne toglie
+16 — e Figma non ha margini negativi. La compensazione sta nel **genitore**: `a02` e
+`scheda-default` tengono la pista a `y=0` con la riga a pad 0. Si fanno nel giro della loro
+schermata.
 
-> Il conto per `brand` sm, gia' fatto: pista `0/18/0/18` h 390 dentro una riga `pad 24/0/39/0`
-> (453). Con la ricetta canonica la pista va a 413 e la riga a `pad 24/0/16/0`, che lascia 453.
+> **La ricetta canonica, verificata su dieci righe il 05/09**: riga `paddingTop` 24 (xs·sm) /
+> 32 (md·lg), pista `traccia + 23` con `padV 8/15` e `AUTO`, riga `paddingBottom` **16**. Il 16
+> è i 32 del `.slick-dotted` meno i 16 di sporgenza — e su tutte e dieci è uscito per
+> differenza prima di essere scritto.
 
-⚠ E lo stesso giro ha lasciato **6 piste con `pad 0/0/0/0` e un figlio solo**: sono i caroselli
-**fade** (`banner-campaign`), dove una slide sostituisce l'altra e la traccia non scorre. Non
-sono in questa lista — il loro `.slick-list` non ritaglia e non ha il gioco per lato.
+⚠ E il giro del 04/09 aveva lasciato **6 piste con `pad 0/0/0/0` e un figlio solo**: sono i
+caroselli **fade** (`banner-campaign`), dove una slide sostituisce l'altra e la traccia non
+scorre. Non sono in questa lista.
 
 
 ### 29 · `navigation-lever-strip` ha un consumatore su cinque
