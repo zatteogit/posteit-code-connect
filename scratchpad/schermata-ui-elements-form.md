@@ -930,17 +930,84 @@ le sezioni 11 e 15 non erano esprimibili con una istanza sola.
 «Buttons icon» scrive **`defaultbutton`** senza spazio (`pills-light-genericform-btn.html`).
 Riprodotto per fedeltà.
 
+## Giro 10 (05/09) — la pillola [11] «Buttons - Dark», e i 144 neri puri che avevo appena scritto io
+
+**4756 · 2668 · 2724 · 2724**, il kit alla cifra alle quattro bande **al primo colpo**, colonna
+0 compresa (310 · 222 · 150 · 150). Cancello: **204 righe, 4 mosse**, e le quattro impronte
+coincidono **esattamente** con quelle predette prima di eseguire il dump
+(`3910328423 · 648609477 · 1978689714 · 1887442409`). Σ **76159,74 → 63183,74**.
+
+> **La Dark è la Light meno tre righe di markup, quindi si CLONA — e il clone conserva tutto.**
+> Il diff whitespace-insensitive dei due include dà: il titolo, due `«p»` di prosa che il dark
+> aggiunge dopo l'h3, e un h4 rinominato. Verificato sul clone: **34 button-group e 17 h4 per
+> banda**, altezze identiche, contenuto autorato dello slot intatto. L'unica differenza
+> geometrica è la **colonna 0** — 310/222/150/150 invece di 30/38/38/38 — e le altre quattro
+> colonne sono identiche alla cifra. *Prima di ricomporre una vetrina gemella, misura di quanto
+> differisce: qui il lavoro vero erano due paragrafi.*
+
+> **Il modo `Theme = dark` porta i sei colori dei bottoni senza costruire niente**, e combaciano
+> col kit uno per uno: primary `#FFF` su testo `#0047BB`, secondary trasparente con testo e
+> bordo bianchi, default trasparente, e i tre disabilitati `#E2E2E6`/`#909194`/bianco. ⚠ Due dei
+> sei sembravano sbagliati finché la funzione di lettura non ha stampato l'**alpha**:
+> `interaction/background-secondary` e `border/transparent` risolvono `rgba(255,255,255,**0**)`,
+> cioè bianco trasparente, e un `hex()` che ignora il quarto canale li legge come `#FFFFFF`
+> pieno. *Su un tema scuro, una lettura di colore senza alpha accusa i due token che il tema
+> esiste per rendere invisibili.*
+
+**Il fondo blu è un semantico che già c'era.** Il kit lo scrive **inline**
+(`style="background-color:#0047bb"` su `.main-pills.mode-dark`, `ui-elements-form.shtml:168`),
+cioè editoriale per pagina; in Figma il ruolo esiste — **`color/display/surface/brand-secondary`**,
+alias del pantone 2728-C, `#0047BB` — e non è né un'interazione né un feedback. Legato lì invece
+che scritto letterale: è il precedente della `progress-bar` di `cerca-spedizioni`, colorata
+inline nel markup e ri-legata al semantico col ruolo giusto.
+
+### I 144 TEXT neri puri, e la classe che torna per la quinta volta
+
+Il censimento dei TEXT **autorati** delle due pillole (h3 + 17 h4 × 2 pillole × 4 bande = 36 per
+banda) dice **144 su 144 con un fill `#000000` non legato**. Non è un difetto ereditato: l'ho
+introdotto io componendo la Light nel giro precedente, e il clone l'ha propagato.
+
+> **La correzione giusta non era «metti `#1A1C1E`»: era legare `Theme/text`**, che risolve
+> `#1A1C1E` in light e `#FFFFFF` in dark. Una scrittura sola serve tutte e due le pillole, e la
+> Dark è diventata corretta **per costruzione** invece che per una seconda passata. Nel kit è
+> letteralmente lo stesso meccanismo: `.area-heading` non dichiara nessun colore
+> (`core.css:346` porta solo il `margin-top`), lo eredita dal `body`, e
+> `body .mode-dark .area-heading` (`:213`) lo porta a `#fff`.
+
+> ⚠ **E il grezzo va scritto col valore risolto NEL CONTESTO del nodo prima di legare**, perché
+> è il grezzo che rende: `tok.resolveForConsumer(n)` dà `#1A1C1E` sui nodi della Light e
+> `#FFFFFF` su quelli della Dark, e senza quel passaggio la Light sarebbe rimasta nera con ogni
+> lettura dell'API a dire che era a posto.
+
+> **Il cancello non si è mosso di un pixel su 144 legami di colore**, ed è la prova che serviva:
+> *un colore non impagina*, quindi la stessa passata che chiude una classe di difetti invisibile
+> alle tre misure del ciclo è anche quella che nessuna delle tre poteva trovare.
+
+> ⚠ **Il predicato «entra nelle istanze solo per raggiungere gli SLOT» va scritto, non
+> ricordato.** La prima corsa del censimento si fermava su `INSTANCE` e ha risposto **zero TEXT**
+> su quattro bande — che si legge come «non c'è niente da correggere», mentre il contenuto sta
+> dentro lo slot `Content` di `main-pills`, cioè *dentro* un'istanza. È la trappola di `findAll`
+> sugli SLOT, in versione scritta a mano.
+
+**I due paragrafi, e la verifica che vale più dell'altezza.** `«p»` 16/24 regular con tre e due
+`«strong»` a peso 700, e un `«br»` nel primo — portato con **U+2028**, che non è un paragrafo e
+quindi non attiva il `paragraphSpacing: 8` dello stile. Le altezze escono **144/120 · 96/72 ·
+48/48 · 48/48**, cioè 6+5 righe a xs, 4+3 a sm, 2+2 da md: *un'altezza si azzecca col valore
+sbagliato, un punto di andata a capo no.* ⚠ In `p1` la stringa `'.btn-xs'` compare **due volte**
+e solo la prima è in grassetto: la ricerca dei range parte dall'indice dopo la frase precedente,
+mai dall'inizio.
+
 ## Che cosa resta
 
-**Sei pillole su dieci.** Σ **76159,74** contro il kit — `classifica.py --form`, cioè la
+**Sette pillole su dieci.** Σ **63183,74** contro il kit — `classifica.py --form`, cioè la
 **distanza** dal kit e non la somma delle pillole mancanti: comprende anche i loro
 `margin-bottom`, che oggi non ci sono. ⚠ È la quantità che lo strumento produce, ed è quella da
-citare: la somma delle altezze delle quattro pillole che restano fa **75345,97**, e le due sono
-state scambiate più volte in questo diario. L'ordine resta dalle piccole alle grandi, per costo
-di composizione: **[11] Buttons - Dark** (2724, 214 istanze, 13 famiglie), **[9] OtherElements**
-(2932, 175, 40), **[2] GenericForm - Table** (4541, 62, 16) e infine **[0] GenericForm** (6668,
-342, 38). Poi il riordino di `#main` nell'ordine del kit — Buttons-Light è la [10] di 12 — e la
-tavola `STATO` con `tools/gate/tavola_stato.py`.
+citare: la somma delle altezze delle tre pillole che restano fa **62621,97**, e le due sono state
+scambiate più volte in questo diario. L'ordine resta dalle piccole alle grandi, per costo di
+composizione: **[9] OtherElements** (2932, 175 istanze, 40 famiglie), **[2] GenericForm - Table**
+(4541, 62, 16) e infine **[0] GenericForm** (6668, 342, 38). Poi il riordino di `#main`
+nell'ordine del kit — Buttons-Light e Dark sono la [10] e la [11] di 12 — e la tavola `STATO` con
+`tools/gate/tavola_stato.py`.
 
 ⚠ **La domanda aperta del giro 2 e' chiusa**: `[1] Square controls` ha un solo wrap, quindi ha
 verificato il modello **fuso** di `main-pills` — quello che le altre dieci useranno — mentre il
