@@ -418,9 +418,28 @@ allineamento, non un valore), il `padding-bottom: 10` della `.social-bar` (`core
 non un passo della scala) e il `-12` del margine negativo della `.row`, che questo file modella
 col padding della colonna.
 
-**Che cosa resta**: il cablaggio vero, 325+ nodi, che si fa per combinazione di classi leggendo
-il markup — non automatizzabile, perché lo stesso valore ha più candidati e la scelta dipende
-dal ruolo.
+**Che cosa resta — misurato il 06/09, ed era un decimo di quello che la voce diceva.** Il
+cablaggio non è «325+ nodi»: sui 204 frame di pagina le chiavi di spaziatura presenti a tutte
+e quattro le bande sono **10 365**, e quelle che **variano** fra le bande sono **110 (1 %)** —
+la spaziatura responsive delle pagine è già quasi tutta portata da variabili. Di quelle 110,
+**72 coincidono per valore** con una rampa, ma il valore non decide il nome (8·0·0·0 è anche
+`component/button/group/margin`, 16·24·24·24 è il valore di **dieci** token di componente, e i
+valori composti cadono sui gradini per aritmetica). Il predicato falsificabile è la **classe
+scritta nel nome del nodo**, con la cascata Bootstrap ricostruita per intero: **8 su 110**,
+cablate il 06/09 (32 legami, 0 saltati, gate identico riga per riga). I 102 rifiutati sono in
+tre classi — nominati da un token di componente ancorato, valori composti senza classe, e le
+**misure locali già dichiarate nel nome** di `ui-elements-form`: nessuno è un lavoro rimandato.
+
+⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** (0·32·32·32) per lo stesso
+fatto e ha scopes **`GAP` soltanto**, quindi su un `paddingTop` non è utilizzabile. Due token
+per una decisione, e quello col nome più specifico è quello che non si può usare dove serve —
+da sciogliere in un giro di famiglia.
+
+⚠ E un reperto del censimento, che è un difetto di **pin** e non di rampa: su `scheda-default`
+la quadrupla 0·24·24·24 combacia con `0-md-4`, che dichiara 0·**0**·24·24 — a far tornare i
+numeri è il nodo della banda `sm`, **pinnato a un modo che non è il suo**.
+
+📄 [`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §passo 6
 
 ### 8. Le `col-*` con la larghezza scritta a mano — ridotta il 04/09: **il numero era il predicato**
 

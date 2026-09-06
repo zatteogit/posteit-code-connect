@@ -313,3 +313,123 @@ che 21 varianti e 75 istanze continuano a portare. Base p3 aggiornata al valore 
 > di inventario che non muove niente è la verifica; una riga che si muove *per un ricalcolo
 > innescato* non la smentisce, a patto di poterla attribuire — e attribuirla ha richiesto una
 > prova strutturale (l'inchiostro), non l'aritmetica delle altezze.
+
+---
+
+## Passo 6 — Cablare le rampe `utility/spacing`: **110 candidati su 10 365, otto cablati**
+
+Il piano dava questo passo come «il lavoro grosso, e l'unico che muove pixel». La misura dice
+il contrario, ed è il risultato principale del giro.
+
+### La misura, che ha riformulato il passo
+
+Censimento sui **204 frame di pagina**, contando **solo il contenuto autorato di pagina** —
+entrando in un'ISTANZA il letterale è del main, si torna di pagina solo attraverso uno SLOT.
+Per ogni chiave `(slug, percorso, campo)` presente a tutte e quattro le bande si guarda la
+quadrupla dei letterali:
+
+| | n | |
+|---|---:|---|
+| chiavi con tutte e quattro le bande | **10 365** | |
+| di cui **variano** fra le bande | **110** | **1,06 %** |
+| di cui coincidono per VALORE con una rampa `utility/spacing` | 72 | non basta a decidere il nome |
+| di cui il **nome del nodo** dichiara l'utility che le produce | **8** | cablate |
+
+Strumento: [`scratchpad/rampe/censimento.js`](scratchpad/rampe/censimento.js), una PARTE per
+chiamata (le parti pesanti chiedono `PARTI = 8`, altrimenti la chiamata muore a 60 s).
+
+> **La spaziatura responsive delle pagine è già quasi tutta portata da variabili, e nessuno
+> l'aveva mai contata.** Il numero che riformula il passo non è 110: è **10 255**, cioè le
+> chiavi che *non* variano — su una pagina un letterale costante alle quattro bande non è un
+> difetto responsive, è una misura locale. Il piano si aspettava un giro di sistema; la misura
+> dice che il sistema c'è già.
+
+### Perché 72 coincidenze di valore non sono 72 lavori
+
+Una rampa si riconosce dal **nome**, e il nome non è deducibile dal valore: quasi ogni
+quadrupla è anche il valore di un token di componente **con l'ancora giusta**.
+
+| quadrupla | rampa `utility` | ma è anche |
+|---|---|---|
+| 8·0·0·0 | `2-sm-0` | `component/button/group/margin` (il `margin-bottom` del `.btn-container`) |
+| 16·16·24·24 | `3-md-4` | `component/main/row-space/margin-top` |
+| 0·32·32·32 | `0-sm-5` | `component/stepper/margin-top` |
+| 16·24·24·24 | `3-sm-4` | **dieci** token di componente diversi |
+
+E i valori **composti** cadono sui gradini della scala per aritmetica, non per utility: un
+`paddingTop` 16·8·8·8 su un `.btn-container` è il `margin-top: 8` del `.btn` **più** gli 8 che
+`core.css:12744` gli dà a xs — nessun `mt-*` lo scrive. Legarci `utility/spacing/1-sm-2`
+scriverebbe un'**ancora falsa**, che la regola §1b vieta.
+
+### Il predicato che decide: la classe scritta nel nome del nodo
+
+Questo file scrive le classi del kit nei nomi dei nodi (`row my-1 mt-sm-3 · toolbar`), quindi
+la domanda «quale utility produce questa rampa» è **falsificabile senza aprire il kit**: si
+estraggono i prefissi `m*`/`p*`/`gap-*` dal nome e si ricostruisce la cascata Bootstrap.
+
+```
+passo:        0→0  1→4  2→8  3→16  4→24  5→32  6→40      (scala del kit, non di Bootstrap)
+specificità:  m/p  <  my/mx/py/px  <  mt/mb/ms/me/pt/pb/ps/pe
+per banda:    vince la dichiarazione con la banda di partenza maggiore; a parità, la specificità
+```
+
+⚠ **Il difetto che ha nascosto metà dei casi veri: fermarsi al primo prefisso che
+corrisponde.** Con `row my-1 mt-sm-3` la versione che usciva al primo match leggeva solo `mt-`
+e dava 0·16·16·16, dove la cascata vera dà **4**·16·16·16 — cioè classificava come «non
+corrisponde» un caso perfetto. Le quattro righe di `bpol/carte` e `bpol/conti` sono rientrate
+solo dopo la correzione. *Un parser di cascata che ritorna presto non sbaglia il valore: sbaglia
+la banda in cui l'altra dichiarazione era ancora in vigore.*
+
+### Gli 8 cablati, e la guardia che li ha resi un cambio di carrier puro
+
+| slug | nodo | campo | rampa | quadrupla |
+|---|---|---|---|---|
+| `form-01` · `form-privacy` | `row mt-sm-5` | `paddingTop` | `0-sm-5` | 0·32·32·32 |
+| `bpol/carte` · `bpol/conti` | `row my-1 mt-sm-3 · toolbar` | `paddingTop` | `1-sm-3` | 4·16·16·16 |
+| `bpol/carte` · `bpol/conti` | `row my-1 my-md-2 · filtri` | `paddingTop` | `1-md-2` | 4·4·8·8 |
+| `bpol/carte` · `bpol/conti` | `row my-3 my-md-2 · Lista tile` | `paddingTop` | `3-md-2` | 16·16·8·8 |
+
+**32 legami, 0 saltati**, e le quattro impronte del cancello identiche al baseline
+(`1451243761 · 3239505324 · 1553767267 · 4015172877`, somma **679 023,6942**), zero stantie,
+zero sbordi.
+
+> **La guardia sta dentro lo script che scrive, e senza di lei il passo non è sicuro.** Prima
+> di legare si risolve la variabile **nel contesto di quella banda**
+> (`resolveForConsumer(nodo)`) e si confronta col letterale che sta per essere sostituito: se
+> coincidono, legare è un cambio di carrier **puro** e il cancello che non si muove è la
+> verifica; se anche uno solo diverge, il nodo porta un valore che la rampa non ha — è un
+> **difetto**, e va misurato contro il kit prima di scrivere. Le due popolazioni non si
+> mescolano, e mescolarle avrebbe reso il cancello illeggibile proprio nel passo che poteva
+> muoverlo.
+
+⚠ **Il precedente c'era già su due nodi e nessuno l'aveva esteso**: `n3-sm-n4` (−16·−24·−24·−24
+sull'`itemSpacing` della colonna IBAN di `conti`) e `5-md-2` su `carte` erano legati da prima.
+Cinque legami contro trentadue: *la forma giusta era nel file, applicata al primo caso che
+qualcuno aveva incontrato.*
+
+### I 102 rifiutati, in tre classi — e nessuno è un lavoro rimandato
+
+1. **Il nodo è nominato da un token di componente ancorato** — il `.btn-container`, la
+   `.row-space`, lo stepper. Lì la rampa `utility` sarebbe il nome sbagliato per lo stesso
+   numero.
+2. **Valore composto, nessuna classe di utility** — margini che si sommano (il `.btn` più il
+   suo container) o che escono da una colonna che galleggia solo da sm. Non c'è un `m*` da
+   citare, e inventarne uno è un'ancora falsa.
+3. **`ui-elements-form`, dove la ragione è già nel nome del nodo**
+   (`pt 20 = il margin-top dell'hr.separator…`): sono **misure locali dichiarate**, cioè
+   esattamente il ramo §1b della regola.
+
+### Due reperti del censimento
+
+> **Un falso positivo di valore che veniva da un PIN DI MODO discordante.** Su
+> `scheda-default` la quadrupla 0·24·24·24 combaciava con `utility/spacing/0-md-4` — che però
+> **dichiara** 0·0·24·24: a far coincidere i numeri era il nodo della banda `sm`, pinnato a un
+> modo che non è il suo. `resolveForConsumer` risolve nel modo **effettivo**, quindi un pin
+> sbagliato fa combaciare una rampa che non è quella. *Un join per valore su variabili per modo
+> va confrontato coi valori DICHIARATI, non con quelli risolti — altrimenti un difetto di pin
+> si presenta come una corrispondenza.*
+
+> ⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** (0·32·32·32) per lo
+> stesso fatto, e ha scopes **`GAP` soltanto**: non è utilizzabile su un `paddingTop`. Due
+> token per una decisione, e quello col nome più specifico è anche quello che non si può usare
+> dove serve. Da sciogliere in un giro di famiglia — è in `RESIDUI.md`.

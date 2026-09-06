@@ -17878,3 +17878,66 @@ sta, le due righe non sono un'opinione. La stessa forma vale per ogni difetto di
 > interruttore.** Il difetto di modello (12px) c'era a tutte e quattro le bande e produceva un
 > numero solo dove la soglia cadeva in mezzo — sm e lg si', xs e md no. *Un difetto che salta
 > due bande su quattro non e' meta' difetto: e' un difetto intero con due testimoni.*
+
+## Il valore non decide il nome: le rampe di spaziatura, cablate (06/09)
+
+Passo 6 della pulizia, e la misura ha riformulato il passo prima di eseguirlo. Sui **204 frame
+di pagina**, contando solo il contenuto **autorato di pagina** (entrando in un'istanza il
+letterale è del main; si torna di pagina solo attraverso uno SLOT), le chiavi
+`(slug, percorso, campo)` presenti a tutte e quattro le bande sono **10 365**, e quelle che
+**variano** fra le bande sono **110 — l'1 %**. Dettaglio in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §passo 6.
+
+> **Il numero che riformula il passo non è 110: è 10 255.** Il piano dava questo come «il
+> lavoro grosso, e l'unico che muove pixel»; la spaziatura responsive delle pagine è invece
+> già quasi tutta portata da variabili, e nessuno l'aveva mai contata. *Un censimento serve
+> tanto a dire dove lavorare quanto a dire dove non lavorare*, e qui la parte che non chiede
+> niente è il 99 %.
+
+> **Una coincidenza di VALORE non decide il NOME, e su una scala di spaziature non lo decide
+> quasi mai.** Delle 110, **72** coincidono con una rampa `utility/spacing`; ma 8·0·0·0 è anche
+> `component/button/group/margin`, 16·16·24·24 è `component/main/row-space/margin-top`,
+> 0·32·32·32 è `component/stepper/margin-top`, e 16·24·24·24 è il valore di **dieci** token di
+> componente. In più i valori **composti** cadono sui gradini per aritmetica: un `paddingTop`
+> 16·8·8·8 su un `.btn-container` è il `margin-top: 8` del `.btn` più gli 8 che
+> `core.css:12744` gli dà a xs — nessun `mt-*` lo scrive, e legarci una rampa scriverebbe
+> un'**ancora falsa**.
+
+**Il predicato falsificabile è la classe scritta nel NOME del nodo.** Questo file ci mette le
+classi del kit (`row my-1 mt-sm-3 · toolbar`), quindi «quale utility produce questa rampa» si
+risponde senza aprire il kit — ricostruendo la cascata Bootstrap sui prefissi estratti dal nome:
+
+```
+passo:        0→0  1→4  2→8  3→16  4→24  5→32  6→40      (scala del kit, non di Bootstrap)
+specificità:  m/p  <  my/mx/py/px  <  mt/mb/ms/me/pt/pb/ps/pe
+per banda:    vince la dichiarazione con la banda di partenza maggiore; a parità, la specificità
+```
+
+Con quello: **8 su 110**, cablate — 32 legami, 0 saltati, **quattro impronte identiche al
+baseline** (1451243761 · 3239505324 · 1553767267 · 4015172877, somma 679 023,6942).
+
+> ⚠ **Un parser di cascata che si ferma al primo prefisso non sbaglia il valore: sbaglia la
+> banda in cui l'altra dichiarazione era ancora in vigore.** Con `row my-1 mt-sm-3` leggeva
+> solo `mt-` e dava 0·16·16·16 dove il vero è **4**·16·16·16, cioè classificava come «non
+> corrisponde» quattro casi perfetti. Si raccolgono **tutti** i prefissi e si sceglie per banda.
+
+> **La guardia che rende sicuro il passo sta DENTRO lo script che scrive.** Prima di legare si
+> risolve la variabile nel contesto di quella banda (`resolveForConsumer`) e la si confronta col
+> letterale che sta per sostituire: se coincidono, legare è un cambio di carrier **puro** e il
+> cancello fermo è la verifica; se anche uno solo diverge, il nodo porta un valore che la rampa
+> non ha — è un **difetto**, e va misurato contro il kit prima di scrivere. Mescolare le due
+> popolazioni renderebbe illeggibile il cancello proprio nel passo che poteva muoverlo.
+
+> ⚠ **Un join per valore su variabili PER MODO va fatto sui valori DICHIARATI, non su quelli
+> risolti.** Su `scheda-default` la quadrupla 0·24·24·24 combaciava con `utility/spacing/0-md-4`,
+> che dichiara 0·**0**·24·24: a far tornare i numeri era il nodo della banda `sm`, **pinnato a un
+> modo che non è il suo**. `resolveForConsumer` risolve nel modo *effettivo*, quindi un pin
+> sbagliato si presenta come una corrispondenza.
+
+> **Il precedente c'era su due nodi e nessuno l'aveva esteso** — `n3-sm-n4` sulla colonna IBAN
+> di `conti` e `5-md-2` su `carte`, legati da prima: cinque legami contro i trentadue di oggi.
+> *La forma giusta era già nel file, applicata al primo caso che qualcuno aveva incontrato.*
+
+⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** per lo stesso fatto e ha
+scopes **`GAP` soltanto**, quindi su un `paddingTop` non è nemmeno utilizzabile: due token per
+una decisione, e quello dal nome più specifico è quello che non si può usare dove serve.
