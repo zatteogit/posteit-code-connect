@@ -2226,3 +2226,74 @@ Fieldset a lg: `[550, 1163, 394, 1114, 486.88, 310, 872, 508, 280, 896.25]`.
 **Dieci fieldset su dieci**, e nessun numero di altezza scritto: i padding nominano margini
 veri del kit, le celle derivano da `FILL`, e i 205,0625 degli stati a 2px escono dal modello di
 `text-area`.
+
+
+## Le dieci pillole in `#main`, e il riordino all'ordine del kit (06/09)
+
+Spostate dalla sandbox e riordinate: la schermata passa da **Σ 30270,53 a Σ 51,84**, e per la
+prima volta il suo delta e' dello stesso ordine di grandezza delle altre cinquanta.
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| frame Figma | 39818,20 | 28345,59 | 27498,50 | 26968,00 |
+| kit | 39821,03 | 28298,72 | 27499,58 | 26969,06 |
+| **Δ** | **+2,84** | **−46,87** | **+1,07** | **+1,06** |
+
+**Il riordino e' l'unica scrittura di questo giro che si verifica da se'.** Il kit mette
+`OtherElements` **fra `Message` e `Buttons - Light`**; in Figma era ultimo. Spostarlo lascia
+`#main` **identico alla cifra** — 39011,20 · 27800,59 · 26875,50 · 26345,00 prima e dopo su
+tutte e quattro le bande — perche' un riordino non cambia ne' i figli ne' i gap. *Una
+scrittura che non puo' muovere niente si verifica dal fatto che non muove niente*, ed e' la
+stessa forma dei cambi di vocabolario.
+
+E la guardia che l'ha autorizzato non e' l'ordine atteso ma i **tre invarianti prima di
+scrivere**: dieci figli, `OtherElements` a indice 9, `Message` a indice 6. Con l'ordine atteso
+soltanto, un giro parziale rimetterebbe a posto la meta' sbagliata senza fallire.
+
+### Il residuo, scomposto pillola per pillola
+
+| pillola | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| `Table` | **+2,51** | **+1,00** | **+1,01** | **+1,01** |
+| `Message` | 0 | **−48,02** | 0 | 0 |
+| `OtherElements` | +0,38 | +0,19 | +0,13 | +0,11 |
+| le altre sette | ≤0,05 | ≤0,04 | ≤0,04 | ≤0,04 |
+| **Σ di banda** | **2,95** | **49,26** | **1,21** | **1,19** |
+
+Cioe' il residuo e' **due voci nominate** — `Message` a sm, gia' dichiarata da giri, e `Table`
+fra +1 e +2,5 — piu' rumore di float. La somma delle cause torna col delta di frame alle
+quattro bande, che e' la prova che la scomposizione e' completa.
+
+> ⚠ **E il «+44,02 a lg di `Message`» dichiarato dal giro 20 NON ESISTE.** Misurato in chiamata
+> pulita dopo il ricalcolo completo, `Message` a lg rende **2998,40** contro i 2998,375 del kit:
+> +0,025. Il 3042,40 del giro 20 era **una scatola non ricalcolata**, e la riga di base
+> `ui-elements-form lg = 20311,875` la portava dentro — tant'e' che il frame e' cresciuto di
+> **6656,13** invece dei 6700,13 della pillola piu' il gap, cioe' **6700,13 − 44**.
+>
+> Il giro 20 aveva letto la stessa firma nel verso opposto («e' la misura che ricomincia a dire
+> la verita'»). Il verso giusto lo decide **il confronto col kit**, non l'aritmetica interna: un
+> valore stantio e uno fresco producono tutti e due un delta che «si spiega», e a distinguerli
+> e' solo il numero del lato codice. *Quando una riga di base si muove senza che tu abbia
+> scritto niente, la domanda non e' «da dove viene il delta» ma «quale dei due valori combacia
+> col kit».*
+
+### Il cancello
+
+204 righe, `ok: true`, zero stantie, zero sbordi, e **una riga mossa per parte** — le quattro
+di `ui-elements-form`, nient'altro nel file:
+
+```
+p0 3953303198 Σ 207468,8377   ui-elements-form xs  29890,1602 → 39818,1953  (+9928,04 = 9912,04 + gap 16)
+p1  235469389 Σ 158870,5955                    sm  21425,4551 → 28345,5859  (+6920,13 = 6896,13 + gap 24)
+p2 2670892638 Σ 156672,8374                    md  20690,3750 → 27498,5039  (+6808,13 = 6776,13 + gap 32)
+p3  497455233 Σ 155963,4236                    lg  20311,8750 → 26968,0039  (+6656,13 = 6668,13 + 32 − 44)
+```
+
+Unione Σ **678975,6942**. La tavola STATO e il marcatore di gruppo sono rigenerati dagli
+**stessi insiemi** (48 ✅ · 1 🔄 · 2 ✂ · 4 ⬜ drawer), colonne alte 1512 = 54 × 28 su tutte e
+quattro — che e' la verifica che nessuna e' andata a capo, e non il conteggio dei `\n`.
+
+⚠ `ui-elements-form` passa da ⬜ a **🔄**: non e' chiusa — restano il cancello **visivo** su
+tutta la pagina e i due residui nominati — ma «da fare» descriveva lo stato di prima che la
+composizione cominciasse. *Il marcatore e' l'unica cosa che il file tiene a mano, quindi e'
+l'unica che nessuno strumento rigenera al posto suo.*

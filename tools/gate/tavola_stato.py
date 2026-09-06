@@ -558,6 +558,15 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
+    # `ui-elements-form` passa da ⬜ a 🔄 il 06/09: le DIECI pillole sono composte e
+    # montate in `#main` nell'ordine del kit, e la schermata scende da Sigma 30270,53
+    # a **51,84**. Non e' chiusa — restano il cancello VISIVO su tutta la pagina e due
+    # residui nominati: `Message` a sm (-48,02, dichiarato da giri) e `Table` (+1,0 da
+    # sm, +2,51 a xs). Ma «da fare» descriveva lo stato di prima che la composizione
+    # cominciasse, ed e' proprio il genere di giudizio che marcisce da solo: il
+    # marcatore e' l'unica cosa che questo file tiene a mano, quindi e' l'unica che
+    # nessuno strumento rigenera al posto suo.
+    'ui-elements-form',
     # (vuoto: `a03` chiusa il 28/08, v. la nota sopra)
     # (`profilo` chiusa il 26/08)
     # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
