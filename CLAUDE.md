@@ -17197,3 +17197,77 @@ padding. Guscio **287** a riposo (contenuto 24+48+8+48+8+73+8 = 217) e **270** i
 > dentro un'istanza l'id del nodo è comunque cambiato. Il lato Figma di un cancello visivo su
 > materiale annidato si prende **clonando il nodo alla radice di una page sandbox** e
 > rimuovendo il clone dopo — non cercando l'id giusto.
+
+## Scrivere `characters` propaga lo stile del PRIMO carattere (06/09)
+
+Fieldset 4 di `ui-elements-form` al kit — **675,6 · 486,88 · 486,88 · 486,88** contro
+675,5938 · 486,875 ×3 (i millesimi sono il gap 17,6 in float32) — con le **quattro impronte
+del cancello identiche riga per riga** al baseline (`431589412 · 1247644613 · 4023977461 ·
+2724304731`), zero stantie e zero sbordi. Diario in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16.
+
+> ⚠ **`node.characters = …` applica a tutta la stringa nuova il font del primo carattere, e
+> un `setRangeFontName` che segue sul tratto già corretto è un no-op.** Il fieldset nasce
+> clonando il precedente, il cui `p` è «**Esempio di layout** upload con…»: cambiato il testo,
+> tutto è diventato grassetto, e la riga che rimetteva Bold su 0..17 scriveva Bold su ciò che
+> era già Bold. Si scrivono **tutte e due** le parti — `(0, 17, Bold)` e `(17, L, Regular)` —
+> e il controllo è che `getRangeFontName(0, L)` risponda `figma.mixed`.
+
+> **Il diff a blocchi lo ha dato come la regione più calda della banda (picco 168) e
+> `scostamento.py` lo ha classificato in un comando**: nessun `(dx,dy)` fra −8 e +8 abbassava
+> la differenza, cioè *contenuto* e non spostamento. È il discriminante che separa i due
+> lavori — riscrivere un testo contro spostare un nodo — e costa una riga.
+
+> **Una sottolineatura che non è sul nodo è dello STILE, e lo stile può avere un'ancora
+> diversa dalla tua.** I titoli dei file erano sottolineati dove `.list-file li a` dichiara
+> `text-decoration: none` (`core.css:11076`): a portarla era `.component/list/item-link`, la
+> cui descrizione dichiara per ancora `.list-check li a` — un altro elemento, dove la
+> sottolineatura è giusta. *Si cambia lo stile che il nodo indossa, mai lo stile* — e il
+> carrier onesto lo nominava la descrizione stessa dello stile da cui uscivo: «identica a
+> body/medium/regular tranne la sottolineatura». Sei varianti ripuntate, 6 istanze vive, e il
+> cancello fermo al centesimo: *una decorazione non impagina*, ed è la ragione per cui era
+> sopravvissuta al giro che quella pillola l'aveva chiusa.
+
+**Fatti del kit da non ri-derivare.** `.input-group` è `display: table`; l'addon è
+`background: transparent`, `border-bottom: 1px #909194`, `padding: 0 8` (`core.css:5152`), e
+**ha due larghezze**: **46** quando lo `span.icon` (largo 30, svg 24 centrato) è figlio
+diretto — upload, calendario, geolocalizzazione — e **48** quando sta dentro un `«a»` o un
+`«button class="btn-addon"»`, che `core.css:5204` rende `inline-block` con un `line-height`
+proprio (la password di `login`, il popover informativo). L'icona segue: +8 nel primo caso,
++9 nel secondo. `.list-file` è `padding: 0`, `margin-bottom: 16`, `li` con
+`margin-bottom: 1.1rem` (l'ultimo 0), `a` **16/24 `#0047bb` senza sottolineatura** con
+`padding: 3px 0 3px 35px` — i 35 sono il posto dell'icona (24 di `background-size` + 11).
+Il `.form-group.form-group-abs` col `.btn.btn-xs.btn-primary` e `mt-sm-3` vale **84 da sm**
+(16+36+8+24) e **68 a xs**.
+
+> **Il carrier di un difetto che non si può sovrascrivere non è un valore ma un secondo
+> componente, e il conto dei consumatori decide.** `text-field` modella il caso **48** — ed è
+> esatto alla cifra sul suo unico consumatore vivo (la password di `login`: input 282,66 +
+> addon 48, glifo a 294,66 su tutti e due i lati). Usato per il caso 46 il glifo esce a 497
+> dove il kit lo mette a 498. La larghezza di un FRAME dentro un'istanza non è
+> sovrascrivibile, quindi la scelta è fra **un pixel dichiarato** e un secondo carrier; e
+> `has-trailing-icon` ha **4 consumatori vivi in tutto il file**, che correggendo il main si
+> sposterebbero di 2px *lontano* dal kit.
+
+> ⚠ **Un censimento di property sulle 204 bande va filtrato sulle `componentProperties`
+> SINCRONE.** `getMainComponentAsync` su ogni istanza va in timeout a 60 s anche spezzato;
+> leggere prima `x.componentProperties` (sincrono) e cercare la chiave per
+> `k.split('#')[0]` costa niente ed è quasi sempre un discriminante sufficiente — la chiamata
+> asincrona resta solo per i pochi candidati.
+
+> ⚠ **Il clone che si scatta va riempito di BIANCO.** Un `fieldset` non ha fill e sulla page
+> sandbox lascia passare il grigio del canvas: il diff a blocchi esce al **66 %** e non dice
+> niente. E `get_screenshot` ha un **tetto a 1024**, che un `maxDimension` più grande non
+> alza: per un elemento più largo si riduce il PNG del kit allo stesso fattore, sapendo che
+> quel confronto misura forma e contenuto e non il sub-pixel — la geometria fine sta nel
+> confronto numerico contro il DOM.
+
+⚠ **Aperta e misurata, non eseguita** (`RESIDUI.md` §6): l'etichetta flottante di `text-field`
+sta **5px più in alto** del kit (`scostamento.py`: minimo a `dy=−5` con diff 7,19 contro un
+picco di 91,2). Il kit la mette a **3,16** dalla cima della banda di 28
+(`top: 3px` + `translateY(-116%)` su un blocco alto 24, `core.css:4869`); Figma la centra a
+**−2**, perché `label-container` è `FIXED 28` con `paddingBottom: 8` e `counterAxisAlignItems:
+CENTER`. La correzione è di due numeri e non muove nessuna scatola — ma la famiglia ha **96
+istanze vive su cinque schermate chiuse**, e la banda dei 28 non è la stessa in tutte le
+varianti (`content=none` è l'etichetta *dentro* il campo, con un'altra regola CSS): prima si
+misurano le tre forme, poi si scrive.

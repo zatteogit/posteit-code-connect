@@ -872,3 +872,21 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     sezioni della stessa pillola e nella riga disabilitata subito sotto — scrivono
     `default button`. Rende su `ui-elements-form` alle quattro larghezze, ed e' l'unica
     occorrenza in tutto il kit. Riprodotto in Figma per fedelta' alla resa.
+
+37. **Il secondo file dell'elenco upload perde `visible-xs`, e la parola «elimina» compare
+    anche da sm.** `includes-da/object/pills-light-genericform.html:735` scrive
+    `«span class="fs-small fw-semibold"»elimina«/span»` dove la riga gemella a `:754` — e ogni
+    altra occorrenza del pattern — scrive `«span class="visible-xs fs-small fw-semibold"»`.
+    L'intenzione e' chiara e la dice l'altro span della stessa `«a»`, che porta `hidden-xs`
+    sull'icona: **icona da sm, parola a xs**. Misurato dal DOM su `ui-elements-form` a 414 e
+    1334, il secondo `li` diverge dal primo in due modi:
+
+    | | primo `li` | secondo `li` |
+    |---|---|---|
+    | 1334 — larghezza del link | **24** (sola icona) | **79** (icona + 4,5 + 50,5 di testo) |
+    | 414 — altezza del link | **26** (span `block`, 20) | **30** (span `inline`, line box 24) |
+    | 414 — altezza del `li` | **88** | **92** |
+
+    I 4px di altezza a xs sono la conseguenza aritmetica: senza `visible-xs` lo span resta
+    `inline`, quindi la sua line box e' lo strut dell'`«a»` (16/24) invece dei 20 del blocco.
+    Riprodotto in Figma per fedelta' alla resa, con la ragione scritta nel nome del nodo.

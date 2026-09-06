@@ -1425,3 +1425,149 @@ un'istanza l'id del nodo è comunque cambiato.
 Restano i fieldset **4-9**: 675,59/486,88 · 426/310 · 1408/944/920/872 · 620/508 ·
 403/280 · 1232,25/896,25. ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun
 filetto).
+
+## Giro 16 — il fieldset 4 «Campo file upload», e la sottolineatura che veniva dallo stile
+
+**675,6 · 486,88 · 486,88 · 486,88** contro i **675,5938 · 486,875 ×3** del kit — i sei
+millesimi sono il `gap 17,6` della lista, che Figma tiene in float32. Cancello delle 204
+altezze **identico riga per riga al baseline** su tutte e quattro le parti (impronte
+`431589412 · 1247644613 · 4023977461 · 2724304731`, somme 197522,8026 · 151950,4647 ·
+149864,7085 · 149307,2947), zero stantie e zero sbordi.
+
+### La scomposizione del kit, da non ri-derivare
+
+`tools/gate/sonda_uiform_fs.mjs 4`, quattro larghezze. Il fieldset ha tre righe dentro la
+`col-sm-12` di `row2`:
+
+| | xs | sm · md · lg |
+|---|---:|---:|
+| row1 · box-editable-area | 110 | 110 |
+| rowA · campo + bottone | 160 | 92 |
+| rowB · campo + bottone | 160 | 92 |
+| rowC · elenco dei file | 229,5938 | 176,875 |
+| **fieldset** (+16 di `pb 8` e filetto 8) | **675,5938** | **486,875** |
+
+- **rowA/rowB.** `col-sm-6` col `.form-group.form-group-abs` (`margin-top: 28`,
+  `padding-bottom: 24`, contenuto 40) → **92**: è il «pattern 92» del `text-field` già
+  documentato. La seconda `col-sm-6` porta un `.form-group` col `.btn.btn-xs.btn-primary`
+  **85,7969×36** (14/30, padding 2/20) e `mt-sm-3` → `16 + 36 + 8 + 24 = 84` da sm, e
+  `0 + 36 + 8 + 24 = 68` a xs, dove `mt-sm-3` non si applica. Da sm la riga vale `max(92, 84)`;
+  a xs le due colonne si impilano e valgono `92 + 68 = 160`.
+- **rowC.** `ul.list-file` con `margin: 8 0 16 0` e `padding: 0`, due `li.list-file-excel` col
+  `margin-bottom: 1.1rem = 17,6` (l'ultimo 0). Il `.box-rack.my-3` dentro il `li` ha
+  `margin: 16 0`, che **esce** dal `li` e dalla `ul` (nessuno dei due ha padding o bordo) e
+  **collassa** col margine della `ul`: netto **16 sopra e 16 sotto**. In Figma è il padding
+  `16/0/16/0` della colonna.
+- **Il campo.** `.input-group` è `display: table`: input `.form-control` + `.input-group-addon`
+  **46×40**, `padding: 0 8`, con dentro uno `span.icon` largo **30** e l'svg 24 centrato (a
+  +11 dal bordo dell'addon). Fondo trasparente, e il `border-bottom: 1px #909194` corre sotto
+  input e addon insieme (`core.css:5152`).
+
+> **L'addon del kit ha DUE larghezze, e a distinguerle è chi avvolge l'icona.** Misurato su
+> tutte le `.input-group` di `login` e `ui-elements-form` (22 esemplari × 2 larghezze):
+> l'addon è **46** quando lo `span.icon` è figlio diretto (upload, calendario, geolocalizzazione)
+> e **48** quando sta dentro un `«a»` o un `«button class="btn-addon"»` (la password di `login`,
+> il popover informativo), perché `.input-group-addon a, .input-group-addon .btn-addon` sono
+> `inline-block` con un `line-height` proprio (`core.css:5204`). L'icona segue: +8 nel primo
+> caso, +9 nel secondo.
+
+### Il residuo dichiarato: 1px sull'icona dell'addon
+
+`text-field` modella il caso **48** — verificato sul consumatore vivo: la password di `login`
+a lg ha input 282,66 + addon 48 con l'svg a **294,66**, e Figma dà `Trailing Icon` 48@282,66
+col glifo a **294,66**, identico alla cifra. Usato per il caso **46** l'icona esce a 497 dove
+il kit la mette a 498.
+
+> **La larghezza di un FRAME dentro un'istanza non è sovrascrivibile, quindi la scelta non è
+> fra due valori ma fra un pixel e un secondo carrier.** `has-trailing-icon` ha **4 consumatori
+> vivi in tutto il file** (la password di `login`, una per banda) — censiti prima di decidere,
+> con un predicato che filtra sulle `componentProperties` *sincrone* e chiama
+> `getMainComponentAsync` solo dove serve, perché la camminata completa sulle 204 bande va in
+> timeout. Correggere il main a 46 sposterebbe quei quattro di 2px **lontano** dal kit: il pixel
+> si dichiara.
+
+### Il difetto che il cancello visivo ha trovato: la sottolineatura veniva dallo stile
+
+I titoli dei file erano **sottolineati** e il kit dichiara `text-decoration: none` su
+`.list-file li a` (`core.css:11076-11085`). La sottolineatura non era sul nodo: era dello
+**stile**, `.component/list/item-link`, la cui descrizione dichiara per ancora `.list-check li a`
+di `pills-light-description.html` — cioè un altro elemento, dove la sottolineatura è giusta.
+
+> **Uno stile sbagliato su un nodo si corregge cambiando lo stile che il nodo indossa, non lo
+> stile.** Il carrier onesto è **`body/medium/regular`** — 16/24 Regular, esattamente le
+> metriche di `.list-file li a`, col colore `#0047bb` che resta un legame del nodo
+> (`color/text/accent`) — e lo dice la descrizione dello stile da cui sono uscito: *«identica a
+> body/medium/regular tranne la sottolineatura»*. Sei varianti ripuntate, **6 istanze vive** su
+> `ui-elements-form`, e il cancello non si è mosso di un centesimo: *una decorazione non
+> impagina*, ed è la ragione per cui era sopravvissuta al giro 6, che quella pillola l'aveva
+> chiusa.
+
+### `list-file-item action=delete` portata al kit
+
+Zero consumatori vivi (censimento sui frame delle quattro schermate che nel kit hanno
+`.list-file`: le uniche istanze sono le sei della pillola Liste, tutte `download`/`downloaded`),
+quindi la correzione era a rischio nullo.
+
+- `breakpoint=sm-md-lg` era già esatta (**63,64**, kit 63,6406). Aggiunta l'etichetta
+  «elimina» **spenta**, col gap legato a `measure/inline-space` (4,5).
+- `breakpoint=xs` era **101,64** contro gli **88** del kit: il `box-rack` in `flex-column` non
+  ha gap (era 8) e la colonna azioni a xs rende la parola, non l'icona — `pad 3/0/3/0` +
+  etichetta `body/small/semibold` (14/20, `display: block`) = **26**, non i 31,64 dell'icona.
+
+### Il difetto del kit, riprodotto (CENSIMENTO §37)
+
+Il secondo `li` scrive `«span class="fs-small fw-semibold"»` **senza `visible-xs`**, dove il
+primo — e ogni altra occorrenza del pattern — ce l'ha. Conseguenze misurate: a lg il link
+azioni è **79** invece di 24 (icona + 4,5 + 50,5 di parola), a xs il `li` è **92** invece di
+88, perché senza `visible-xs` lo span resta `inline` e la sua line box è lo strut dell'`«a»`
+(24) invece dei 20 del blocco. In Figma: etichetta accesa come override sul secondo `li` da
+sm, e `pad 5/5` sulla colonna azioni a xs, con la ragione nel nome del nodo.
+
+### La trappola che ha prodotto la regione più calda del diff
+
+> **Scrivere `characters` propaga a tutta la stringa lo stile del PRIMO carattere.** Il
+> fieldset è nato clonando il 3, il cui `p` è «**Esempio di layout** upload con…» — grassetto
+> 0..17 e regolare dopo. Sostituito il testo, tutto è diventato grassetto, e il
+> `setRangeFontName(0, 17, Bold)` che seguiva era un **no-op**: scriveva Bold su ciò che era
+> già Bold. Il diff a blocchi lo ha dato come la regione più calda della banda (picco **168**),
+> e `scostamento.py` lo ha classificato subito — nessun `(dx,dy)` fra −8 e +8 abbassava la
+> differenza, cioè *contenuto*, non spostamento. Si ripara scrivendo **tutte e due** le parti:
+> `setRangeFontName(0, 17, Bold)` e `setRangeFontName(17, L, Regular)`.
+
+Controllati per la stessa firma tutti i `p` dei cinque fieldset costruiti: **misti tutti**,
+tranne il primo di `fs0`, che nel kit non ha il grassetto in testa.
+
+### Il cancello visivo
+
+| | xs | lg |
+|---|---:|---:|
+| blocchi 8×8 accesi | **9,12 %** | **5,04 %** |
+
+Regioni residue, classificate con `scostamento.py` (raggio 8): titoli dei file `dy=0` con diff
+**7,79** e **8,01** → allineati; riga del campo `dy=−1` diff 7,36 → rasterizzazione; «elimina»
+`dx=−1` diff 16,5 → l'etichetta Figma è 51 dove il kit ne fa 50,5. Una sola regione è un
+difetto vero, ed è di famiglia: l'**etichetta flottante 5px troppo in alto**
+(`dy=−5`, diff 7,19 contro un picco di 91,2) — `RESIDUI.md` §6.
+
+⚠ **Lo scatto Figma di un fieldset largo 1090 esce comunque a 1024**: `get_screenshot` ha un
+tetto, e un `maxDimension` più grande non lo alza. A lg il confronto si fa riducendo il PNG del
+kit allo stesso fattore — che misura forma e contenuto, non il sub-pixel; la geometria fine sta
+già nel confronto numerico contro il DOM.
+
+⚠ E **il clone di scatto va riempito di bianco**: un fieldset non ha fill, e sulla page sandbox
+lascia passare il grigio del canvas. Senza, il diff a blocchi esce al **66 %** e non dice niente.
+
+### Il conto della pillola GenericForm
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| fs0 · Campi base | 1038 | 598 | 550 | 550 |
+| fs1 · Campi con label | 2137,19 | 1187 | 1163 | 1163 |
+| fs2 · Campi inline | 756 | 478 | 454 | 394 |
+| fs3 · Campi file upload | 1138 | 1114 | 1114 | 1114 |
+| **fs4 · Campo file upload** | **675,6** | **486,88** | **486,88** | **486,88** |
+| form finora | 5744,79 | 3863,88 | 3767,88 | 3707,88 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+
+Restano i fieldset **5-9**: 426/310 · 1408/944/920/872 · 620/508 · 403/280 ·
+1232,25/896,25. ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).

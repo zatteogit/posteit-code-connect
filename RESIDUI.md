@@ -218,6 +218,42 @@ componente (documentato per `form-01`/`form-privacy`/`vol-01`), o manca. Da cens
 
 ---
 
+### 6. `text-field`: l'etichetta flottante sta 5px troppo in alto — APERTA il 06/09
+
+Trovata dal cancello visivo del fieldset 4 di `ui-elements-form`: sul `.form-group.form-group-abs`
+con `label.control-label.stable` (l'etichetta **sopra** il campo) l'inchiostro dell'etichetta
+in Figma sta **5px più in alto** del kit. Non è una lettura a occhio: `scostamento.py` sulla
+regione dell'etichetta a xs dà il minimo a `dy=−5` con diff **7,19**, contro **91,2** di picco
+a `dy=0` — cioè uno spostamento pulito, non contenuto diverso.
+
+**La misura kit-side, già fatta.** `.form-group.form-group-abs label.stable` (`core.css:4869-4877`)
+è `position: absolute`, `top: 3px`, `transform: translateY(-116%)`, `font-size: .875rem` con
+interlinea 24 → blocco alto 24, il cui **bordo superiore cade a 3,16 dalla cima della banda di
+28** che il `margin-top` del form-group riserva (`138 + 3 − 0,116×24 = 113,16`, con la banda che
+parte a 110). Restano **0,84** fra il fondo dell'etichetta e la cima dell'input.
+
+**Che cosa fa Figma oggi.** `label-container` è `FIXED 28`, `HORIZONTAL`,
+`counterAxisAlignItems: CENTER`, `paddingBottom: 8`: lo spazio disponibile è 20, il TEXT è 24,
+quindi il testo si centra a **y = −2**. Inchiostro a 4,5..15,18 invece di ~9,7..20,3.
+
+**La correzione è di due numeri e non muove nessuna scatola** — il contenitore resta `FIXED 28`:
+`counterAxisAlignItems: 'MIN'`, `paddingTop: 3,16`, `paddingBottom: 0,84`.
+
+⚠ **Non eseguita in quel giro, e la ragione è il perimetro.** `text-field` ha **96 istanze vive**
+sulle 204 bande, su cinque schermate **chiuse** (`login`, `form-01`, `form-02`, `form-privacy`,
+`vol-01`). E la banda dei 28 non è la stessa in tutte le varianti: `content=none` è l'etichetta
+**flottante dentro** il campo, che nel kit ha un'altra regola (`:has(+ .form-control:not(:placeholder-shown))`,
+`core.css:4896-4903`) e va misurata a parte. *Correggere una famiglia sulla misura di un solo
+consumatore* è l'errore che questo file ha già pagato: prima si misurano le tre forme
+(`none` a riposo, `none` con valore, `placeholder`/`value`), poi si scrive.
+
+Costo del rinvio: 5px di inchiostro su ogni etichetta di campo del file. Costo dell'errore:
+cinque schermate chiuse da ri-verificare a vista.
+
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16
+
+---
+
 ## 🟡 Chiedono una misura kit-side o una decisione
 
 ### ~~5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra~~ — CHIUSA il 05/09
