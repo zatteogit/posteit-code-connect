@@ -1,6 +1,14 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14833
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-10174
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
 // component=.button-group-chip-single
+// ⚠ IL NODO CITATO SOPRA E' STATO RIPUNTATO IL 06/09: `9187:14833` e' un
+// FANTASMA (`parent: null`, `removed: false`), cioe' il set che c'era prima del
+// rifacimento. Il gemello vivo e' `18462:10174`, e le property dichiarate sono
+// IDENTICHE property per property (Checked, Has icon, Label, Selected, State,
+// shape) su otto varianti come il fantasma — che e' la verifica che autorizza il
+// ripuntamento. Un `// url=` a un fantasma non da' errore: risolve, ha le
+// property giuste, e il template continua a compilare — semplicemente non e' il
+// componente che qualcuno usa.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

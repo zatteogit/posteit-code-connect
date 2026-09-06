@@ -7,16 +7,41 @@ const instance = figma.selectedInstance
 
 const label = instance.getString('Label Text')
 
-const sizeClass = instance.getEnum('Size', {
-  default: '',
-  xs: 'btn-xs',
+// [Margin] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE — e la mappatura
+// precedente (`none` -> `m-0`) era un'ancora falsa, misurata e smentita il 06/09.
+//
+// Il kit da' al `.btn-default` piccolo TRE padding orizzontali, e a sceglierli e'
+// anche la POSIZIONE:
+//     .btn-xs.btn-default:not(.btn-cta)             padding: 2px 0     (core.css:9967)
+//     .btn + .btn-xs.btn-default:not(.btn-cta)      padding: 2px 4px   (core.css:9974)
+//     .btn-responsive.btn-default  (bande xs e sm)  padding: 2px 8px   (:13494, :13705)
+// In Figma le tre varianti misurano 76 / 84 / 92 con la stessa etichetta: 0, 4 e 8
+// di padding per lato. L'asse E' quello.
+//
+// ⚠ `m-0` NON gli corrisponde, ed e' un conto: sui 260 `.btn-default` non-link resi
+// dal kit (50 pagine x 4 larghezze, `tools/gate/sonda_btn_default.mjs`), `m-0` sta
+// su 12 dei 164 con padding 0 e su 0 dei 64 con padding 4. Emetterlo su ogni
+// `Margin=none` significa scriverlo su 164 bottoni dove il kit ne ha 12: `m-0` e'
+// un'utility del CONSUMATORE, non una proprieta' del componente, e non ha carrier.
+//
+// ⚠ Lo stesso file lo diceva gia' in fondo — «la differenza segue la posizione, non
+// il tag, ed e' modellata dall'asse Margin» — cioe' portava due letture incompatibili
+// dello stesso asse a settanta righe di distanza. Fra due voci che si contraddicono
+// decide la misura.
+//
+// Delle tre, solo la terza ha una classe: `.btn-responsive`, che nel kit SOSTITUISCE
+// `.btn-xs` (13 occorrenze di `btn btn-responsive btn-default`, zero con `btn-xs`).
+// Le altre due non emettono niente: il 4px lo decide la cascata, non il markup.
+const responsive = instance.getEnum('Margin', {
+  default: false,
+  none: false,
+  responsive: true,
 })
 
-// Margin=none corrisponde all'utility `m-0` usata nel kit
-// (es. "btn btn-xs btn-default btn-link m-0").
-const marginClass = instance.getEnum('Margin', {
+// `.btn-responsive` sta al posto di `.btn-xs`, quindi la taglia si legge DOPO.
+const sizeClass = responsive ? 'btn-responsive' : instance.getEnum('Size', {
   default: '',
-  none: 'm-0',
+  xs: 'btn-xs',
 })
 
 const stateClass = instance.getEnum('State', {
@@ -26,8 +51,17 @@ const stateClass = instance.getEnum('State', {
   disabled: 'disabled',
 })
 
+// ⚠ L'ASSE SI CHIAMAVA `default | trailing` E ORA E' `leading | trailing`.
+// La chiave `default` era morta: `getEnum` su un valore che il set non ha
+// restituisce `undefined`, quindi `iconPosition === 'leading'` era SEMPRE falso
+// e l'icona in testa non veniva emessa mai — su un template che il resto del
+// file dedica proprio a decidere da che parte sta. E' la firma gia' pagata con
+// `Full Width At Xs` (27/08) e con `Is Link` (28/08): il markup resta valido,
+// quindi ne' `tsc` ne' `parse` se ne accorgono. Trovata il 06/09 confrontando i
+// `getEnum` con gli assi VIVI (`tools/check_template_variants.mjs`), perche' il
+// gate che leggeva il dump era rosso per la fotografia vecchia e illeggibile.
 const iconPosition = instance.getEnum('Icon Position', {
-  default: 'leading',
+  leading: 'leading',
   trailing: 'trailing',
 })
 
@@ -70,7 +104,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // terzo caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
 // (core.css:10081) e in Figma non è modellato. Il caso neutro è per giunta
 // definito proprio come `:not(.mode-dark)`. Il nome libero resta per il caso 3.
-const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
+const classes = ['btn', sizeClass, 'btn-default', stateClass]
   .filter(Boolean)
   .join(' ')
 
@@ -84,7 +118,8 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
 // Due elementi affiancati non isolano il tag, perché
 // `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
 // 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
-// modellata dall'asse Margin.
+// modellata dall'asse Margin — v. il blocco [Margin] in testa, che ne porta
+// la misura e la ragione per cui quel padding non emette nessuna classe.
 const isLink = instance.getBoolean('Is Link')
 
 export default {

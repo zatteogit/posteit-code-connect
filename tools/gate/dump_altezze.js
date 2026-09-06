@@ -33,11 +33,15 @@ const page = await figma.getNodeByIdAsync('11039:77203');
 await figma.setCurrentPageAsync(page);
 
 const BANDE = ['xs', 'sm', 'md', 'lg'];
+// ⚠ L'EM DASH scritto letterale in una regex non sopravvive sempre al trasporto
+// verso `use_figma`: si costruisce da `String.fromCharCode`, altrimenti la camminata
+// risponde `frames: 0` senza fallire.
+const RXFRAME = new RegExp('^(.*) ' + String.fromCharCode(8212) + ' (xs|sm|md|lg)$');
 const righe = [];
 const stantie = [];
 const frames = [];
 (function cammina(n) {
-  const m = /^(.*) — (xs|sm|md|lg)$/.exec(n.name || '');
+  const m = RXFRAME.exec(n.name || '');
   if (m && n.width && n.height) {
     // `n.height` puo' essere STANTIO: dopo una scrittura su una main condivisa
     // Figma non ricalcola le scatole degli antenati finche' qualcuno non chiede
@@ -93,7 +97,7 @@ for (const f of miei) {
 }
 righe.length = 0;
 for (const f of miei) {
-  const m = /^(.*) — (xs|sm|md|lg)$/.exec(f.name);
+  const m = RXFRAME.exec(f.name);
   const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
   righe.push(m[1] + '\t' + m[2] + '\t' + f.width + '\t' + (Math.round(h * 10000) / 10000));
 }
@@ -134,16 +138,22 @@ for (const f of miei) {
 // include, tutti gia' in `home` (che ne ha 33), zero esclusivi; in Figma 33 main
 // contro i 65 di `home`, con l'insieme «solo in banner» VUOTO. Il ciclo passa da
 // 50 schermate a 49, e il totale cala di 3533 = 1008+793+866+866.
-// 204 da quando `menu-detail` (il drilldown al LIVELLO 2) e' entrata nella page,
-// il 02/09. Prima erano 200; e prima ancora 196, mentre `menu` stava fuori. Il
-// numero cambia con la page, e questa riga e' l'unico posto che se ne accorge:
-// il 14/08 il dump ha perso `menu` (4 righe su 200) con `monche` vuoto, cioe'
+// 200 con `menu-detail` (il drilldown al LIVELLO 2), entrata nella page il 02/09:
+// 49 schermate del kit senza `banner`, piu' `menu` e `menu-detail`.
+// 204 dal 06/09, quando la page ha guadagnato `ui-elements-form · UI Forms
+// Elements` — una vetrina del kit che NON e' fra le 50 pagine di `pagine.tsv`,
+// quindi non entra nel ciclo per schermata e non ha una riga nel kit. Il numero
+// cambia con la page, e questa riga e' l'unico posto che se ne accorge: il
+// 14/08 il dump ha perso `menu` (4 righe su 200) con `monche` vuoto, cioe'
 // senza che niente lo dicesse.
+// ⚠ E il 06/09 la costante diceva ancora 200 mentre la page ne aveva 204: la
+// guardia sul totale si RIFIUTA, che e' il verso giusto in cui sbagliare — ma
+// va aggiornata quando la page cambia, altrimenti blocca ogni corsa.
 // ⚠ I quattro frame nuovi sono nati con lo STESSO NOME dei vecchi, e il nome e'
 // la chiave del ciclo: `unisci_altezze.py` si rifiutava sui duplicati e
 // `classifica.py` avrebbe visto due righe `menu` indistinguibili. Rinominati con
 // lo slug proprio (decisione dell'utente, 02/09).
-const ATTESI = 200;
+const ATTESI = 204;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
 // ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una

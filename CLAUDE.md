@@ -14283,3 +14283,93 @@ dal proxy anche su un ramo completamente mergiato (verificato di nuovo il 04/09,
 `__agentproxy/status` che non riporta failure), e nessun tool MCP GitHub espone il delete di un
 ref — c'è `create_branch`, non il suo inverso. Si ripulisce dall'interfaccia; la lista
 verificata sta in `RESIDUI.md` §27.
+
+## La voce era chiusa e il difetto stava nel template (06/09)
+
+Ri-censita la voce 1 di `RESIDUI.md` prima di eseguirla — *«il kit ha TRE padding orizzontali
+e Figma ne applica uno»* — e **era gia' chiusa**: il join per coordinate fra il kit e i 204
+frame di pagina da' **177 coppie, zero divergenze di `Size`/`Margin`** e larghezze rese entro
+1,5px. Sotto, pero', c'era un difetto vero e piu' silenzioso. Cancello: **200 righe identiche
+riga per riga al baseline** (556 345,4052). Dettaglio in
+[`scratchpad/btn-default/RAPPORTO.md`](scratchpad/btn-default/RAPPORTO.md).
+
+**Fatti del kit da non ri-derivare** (`tools/gate/sonda_btn_default.mjs`, 50 pagine x 4
+larghezze, 502 `.btn-default` resi di cui 260 non-link): `.btn-xs.btn-default:not(.btn-cta)`
+padX **0** su 164; `.btn + .btn-xs.btn-default:not(.btn-cta)` padX **4** su 64 (regola sul
+FRATELLO ADIACENTE); `.btn-responsive.btn-default` padX **8** a xs·sm (bande chiuse) e **24**
+da md, 10 e 10; `.btn-default` base 24 su 12. E `.btn-responsive` **sostituisce** `.btn-xs`
+(13 occorrenze, zero insieme).
+
+> **Un asse il cui NOME dice una cosa e la cui geometria ne fa un'altra e' una trappola
+> armata, e il primo che scrive il template legge il nome.** `Margin` porta il padding
+> orizzontale — le tre varianti misurano 76 / 84 / 92 con la stessa etichetta — e il template
+> ci aveva letto l'utility `m-0`. La misura scioglie: `m-0` sta su **12 dei 164** a padding 0
+> e su **0 dei 64** a padding 4. Emetterlo su ogni `Margin=none` vuol dire scriverlo su 164
+> bottoni invece di 12. *Le variant property non hanno una descrizione propria: l'unica
+> mitigazione e' scriverlo nella descrizione del SET.*
+
+> **E lo stesso file portava le due letture, a settanta righe di distanza.** In testa
+> «`Margin=none` corrisponde all'utility `m-0`», in coda «la differenza segue la posizione
+> … ed e' modellata dall'asse Margin». *Due voci dello stesso file che si contraddicono si
+> sciolgono misurando, e la perdente non e' quella scritta peggio.*
+
+> **Un valore che manca a una taglia sola non e' meta' modello: e' una classe che non esce
+> mai.** `Margin=responsive` esisteva a `Size=xs` e non a `Size=default`, cioe' proprio dove
+> il kit rende il bottone responsive da md: quel bottone era indistinguibile da un `default`
+> qualunque. Quattro varianti nuove a **geometria identica** (130x52 contro 130x52), sei
+> istanze scambiate, **zero pixel** — perche' il valore non cambia la resa, cambia il markup.
+
+⚠ **`clone()` in un set `layoutMode: 'GRID'` copia `gridRowAnchorIndex`/`gridColumnAnchorIndex`**:
+il clone finisce nella **stessa cella** della sorgente, sovrapposto al pixel e invisibile.
+`gridColumnCount` va alzato **insieme** a `gridColumnSizes` (stessa lunghezza), e i
+`componentPropertyReferences` dei discendenti si rimettono **per percorso di nomi**, con la
+guardia `rimessi === attesi` che si rifiuta.
+
+⚠ **La descrizione si ri-scappa a ogni scrittura anche sull'APOSTROFO ASCII.** La prima
+stesura lasciava 9 e 2 entita' (`&#39;`) perche' scrivevo `da'`, `cioe'`, `l'utility`: la
+forma stabile usa `’` (U+2019), `«»`, `”` — e il conto delle entita' e' la guardia.
+
+### Il gate degli assi che non dipende dal token
+
+I due gate Code Connect erano **rossi**, e non per un difetto: leggevano un dump del 04/09.
+`check_template_enums` accusava `Margin=responsive` come «chiave morta» (era viva),
+`check_template_props` sette property rinominate il 03/09.
+
+> **La voce 19 dice «un gate che legge un dump stale non e' silenzioso: e' verde». Il caso
+> opposto costa uguale: rosso PER LA FOTOGRAFIA, cioe' un rosso che nessuno puo' leggere.**
+> In tutte e due le direzioni la diagnosi e' la stessa — *il confronto non e' col file, e' con
+> una fotografia* — e il rimedio non e' un gate migliore ma una **sorgente che si rigeneri con
+> gli strumenti che si hanno**: `tools/dump_varianti.js` fotografa gli assi dal Plugin API e
+> `tools/check_template_variants.mjs` confronta. Copre la meta' degli ASSI; quella delle
+> property (BOOLEAN/TEXT/INSTANCE_SWAP) resta al token.
+
+Trovati **27 disaccordi**, ridotti a **14** dopo le correzioni; rapporto in
+[`scratchpad/cc/RAPPORTO-varianti.md`](scratchpad/cc/RAPPORTO-varianti.md).
+
+> **Il difetto piu' caro era una chiave morta su `Icon Position`.** L'asse si chiamava
+> `default | trailing` ed e' oggi `leading | trailing`: `getEnum` su un valore che il set non
+> ha restituisce `undefined`, quindi `iconPosition === 'leading'` era **sempre falso** e
+> l'icona in testa non veniva emessa mai — su due template che dedicano meta' del loro codice
+> a decidere da che parte sta. Terza occorrenza della stessa firma dopo `Full Width At Xs`
+> (27/08) e `Is Link` (28/08): *il markup resta valido, quindi ne' `tsc` ne' `parse` se ne
+> accorgono.*
+
+> **Un `// url=` puntato a un FANTASMA non da' errore: il nodo risolve, ha le property
+> giuste, il template compila.** Tre template puntavano a set con `parent: null` — quelli di
+> prima del rifacimento — e il ripuntamento e' autorizzato dal confronto **property per
+> property** col gemello vivo (identiche su due, e sul terzo l'unica differenza e' il nome di
+> una BOOLEAN che quel template non legge). *Un gate che parte dal codice non lo vede per
+> costruzione: guarda solo cio' che il codice cita.*
+
+⚠ **E la prima corsa del gate nuovo conteneva 13 falsi positivi**, tutti della stessa forma:
+l'estrattore cercava `chiave:` **a inizio riga**, e su un oggetto scritto su una riga sola
+(`{ lg: 'lg', md: 'md', sm: 'sm', xs: 'xs' }`) leggeva una chiave su quattro. *Un censimento
+che accusa meta' della popolazione sta descrivendo il proprio predicato* — ottava volta, e la
+calibrazione e' costata l'apertura a mano di due casi.
+
+⚠ **La page ha 204 frame dal 06/09**: `ui-elements-form · UI Forms Elements` e' una **vetrina**
+del kit, non una delle 50 pagine di `pagine.tsv`. Entra nel dump — dove il totale e' la
+guardia contro una schermata persa — e non nel ciclo: dichiarata in `FUORI_CICLO`
+(`monta_altezze.py`) e nei totali attesi di `dump_altezze.js` e `unisci_altezze.py`, che si
+**rifiutavano** a 200. *Il verso giusto in cui sbagliare, e va aggiornato quando la page
+cambia.*

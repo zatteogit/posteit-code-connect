@@ -1,6 +1,10 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3159-56454
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11905
 // source=kit_posteit_current/pages/posteit/scheda-concept-a05-boxed.shtml
 // component=advantage-detail-spec-boxed
+// ⚠ RIPUNTATO IL 06/09: `3159:56454` e' un FANTASMA (`parent: null`) e portava
+// ancora il nome col prefisso (`building-block-advantage-detail-spec-boxed`), che
+// si e' ritirato il 03/09. Il vivo e' `18462:11905`, con `type` e `value-emphasis`
+// identici e le stesse due varianti.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -22,21 +22,19 @@ di eseguirla* — sei volte su venticinque il numero era vecchio, e due volte ca
 
 ## 🔴 Resa — la misura c'è, si esegue
 
-### 1. `button-default`: il kit ha TRE padding orizzontali, Figma ne applica uno
+### 1. ~~`button-default`: il kit ha TRE padding orizzontali~~ → **CHIUSA il 06/09**
 
-`.btn-xs.btn-default` da solo = **0**; dopo un `.btn` = **4** (`core.css:9974`, regola sul
-**fratello adiacente**); `.btn-responsive` a xs·sm = **8** (`:13494`, `:13705`, bande chiuse).
-Resi sul kit: **164 · 64 · 10 · 22**, misurati su 50 pagine × 4 larghezze con
-`tools/gate/sonda_btn_default.mjs`.
+Ri-censita prima di eseguirla, era **gia' chiusa**: l'asse `Margin` ha oggi i tre valori
+(`default`=4, `none`=0, `responsive`=8) e il join per coordinate sui 204 frame da'
+**177 coppie e zero divergenze** di `Size`/`Margin`, con le larghezze rese entro 1,5px.
+Sotto c'era pero' un difetto vero, chiuso nello stesso giro: il template emetteva `m-0` su
+164 bottoni dove il kit ne ha 12, e a md·lg mancava `Size=default, Margin=responsive`,
+quindi `.btn-responsive` non veniva emessa mai. Dettaglio e cancello in
+[`scratchpad/btn-default/RAPPORTO.md`](scratchpad/btn-default/RAPPORTO.md).
 
-L'asse **esiste già** — `Margin = default | none` dà 4 e 0 — e a mancare è **chi lo usa**:
-delle **165** istanze rese a `Size=xs`, **133 sono `Margin=default`** dove il kit ne vuole 64.
-Su `home` il kit dà 17 «da solo» e Figma zero: ogni bottone è 8 troppo largo.
-
-**Difetto di sola larghezza**, quindi invisibile alle 200 altezze — e infatti sopravvive su
-tredici schermate chiuse a Σ 0. Manca il terzo caso (padX 8, responsive: 10 nodi su 5 pagine).
-
-📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md)
+⚠ Residuo dichiarato: «Contatta» su `index · MyPoste` rende **90 contro 93,52**. Non e'
+padding (`padX` 0 su tutti e due i lati) — e' il contenuto della coppia icona + gap +
+etichetta, e vale un bottone su una pagina.
 
 ### 2. `outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata
 
@@ -178,10 +176,20 @@ sui quattro carrier.
 È la famiglia che sta su tutte e 50 le pagine. La mappa include ⇄ variante è in
 [`scratchpad/famiglia-header.md`](scratchpad/famiglia-header.md).
 
-### 19. I tre dump Code Connect vanno rigenerati dopo ogni giro
+### 19. I dump Code Connect vanno rigenerati dopo ogni giro — **meta' coperta il 06/09**
 
-Il gate delle property non si legge finché sono stale — e **un gate che legge un dump stale non
-è silenzioso: è verde**. Servono il token in ambiente e tre comandi:
+Il gate delle property non si legge finche' sono stale. ⚠ E il 06/09 si e' visto che **non
+tace: e' ROSSO** — `check_template_enums` accusava `Margin=responsive` come chiave morta
+(era viva) e `check_template_props` sette property rinominate il 03/09. *In tutte e due le
+direzioni la diagnosi e' la stessa: il confronto non e' col file, e' con una fotografia.*
+
+**Coperta la meta' degli ASSI**, con una sorgente che si rigenera senza token:
+`tools/dump_varianti.js` (due corse di `use_figma`) → `scratchpad/cc/varianti-vive.txt` →
+`node tools/check_template_variants.mjs`. Ha trovato 5 difetti veri, chiusi, e ne lascia
+**14 misurati** (v. sotto, voce 28) piu' 5 `// url=` che non risolvono.
+
+**Resta scoperta la meta' delle PROPERTY** (BOOLEAN, TEXT, INSTANCE_SWAP), che chiede il
+token in ambiente:
 ```
 FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
 FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
@@ -245,6 +253,37 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
+### 28. Quattordici disaccordi fra `getEnum` e assi vivi, misurati
+
+Trovati dal gate nuovo e **non chiusi**: sono di altre famiglie e ognuno chiede la sua
+misura kit-side. Elenco e classificazione in
+[`scratchpad/cc/RAPPORTO-varianti.md`](scratchpad/cc/RAPPORTO-varianti.md). I due piu'
+interessanti: `tile-content [expanded]` e `tile-default [layout]` sembrano avere gli assi
+**scambiati** fra i due set; e `button-icon [Size] responsive` non ha un corrispettivo nel
+kit, dove `.btn-icon` compare **una volta sola** (`btn btn-icon btn-xs btn-primary`).
+
+### 29. `menu` e `b01`: la stessa CTA cambia famiglia fra le bande
+
+Misurato il 06/09: a **xs·sm** e' `button-default`, a **md·lg** e' `button-default_on-color`.
+Le due pagine sono `concept-b` **`mode-dark`**, cioe' il caso 3 del kit
+(`.mode-dark .btn-default` → bianco, `core.css:10081`), che il file modella col modo `dark`
+della collection `Theme` su `button-default`; `_on-color` modella il caso 2
+(`.concept-b:not(.mode-dark)`, etichetta neutra). *L'incoerenza fra bande della stessa pagina
+e' il rilevatore, e non chiede il kit: qui il kit dice solo quale delle due ha ragione.*
+
+⚠ E su `menu` la CTA **manca del tutto a xs·sm**: il kit ne rende due per banda (un
+`.btn-primary` e un `.btn-responsive.btn-default`), Figma solo il primo. `menu` non e' una
+schermata chiusa (Σ 12), quindi la voce entra nel suo giro.
+
+### 30. Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra
+
+Porta il **padding orizzontale** (0 / 4 / 8), e il nome ha gia' prodotto un difetto: il
+template ci ha letto l'utility `m-0`. Mitigato scrivendolo nella descrizione dei due set — le
+variant property non hanno una descrizione propria — ma il nome resta. Rinominarlo (`Padding`,
+coi valori che nominano i tre casi del kit) e' una decisione di **vocabolario su una library
+pubblicata**, come il ritiro di `/on-light`: si misura qui e si esegue quando chi possiede il
+sistema lo decide.
+
 ---
 
 ## Archivi separati, che restano dove sono
@@ -282,6 +321,7 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `advantage-detail-spec/boxed` `padding-y` a `17/5` | **verificato oggi**: è `4/4` con `strokesIncludedInLayout: true` |
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
+| **voce 1**: i tre padding di `button-default` | **ri-censita il 06/09: 177 coppie, zero divergenze** — l'asse aveva gia' i tre valori |
 
 ---
 
@@ -290,6 +330,13 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 **200 altezze, `556 345,4052`** — 167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197,
 verificato **riga per riga** contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero
 stantie, zero sbordi.
+
+⚠ **I frame sono 204, le righe del ciclo 200.** Dal 06/09 la page porta anche
+`ui-elements-form · UI Forms Elements`, una **vetrina** del kit che non e' fra le 50 pagine di
+`pagine.tsv`: entra nel dump — dove il totale e' la guardia contro una schermata persa — e non
+nel ciclo, che non ha una riga del kit contro cui giudicarla. Dichiarata in `FUORI_CICLO`
+(`monta_altezze.py`) e nei totali attesi di `dump_altezze.js` e `unisci_altezze.py`. Il
+checksum sopra e' e resta quello delle **200** righe del ciclo.
 
 ⚠ **Il cancello non è il totale, e non è nemmeno la somma di parte**: due errori di segno
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte. Il confronto

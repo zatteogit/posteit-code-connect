@@ -45,6 +45,16 @@ FUORI_PAGE = set()   # `menu` e' rientrata il 20/08: nessuna schermata fuori dal
 # `milano-cortina`, che quell'hero lo condividono.
 RITIRATE = {'banner'}
 
+# FUORI CICLO — frame che stanno nella page «Pagine di esempio» e NON sono fra le
+# 50 schermate di `pagine.tsv`: il dump li misura (e deve, perche' il totale e' la
+# guardia contro una schermata persa) ma il ciclo per schermata non li giudica,
+# perche' non hanno una riga nel kit contro cui confrontarsi.
+# ⚠ La distinzione conta: `in_piu` senza questa riga fa fallire il montaggio per
+# sempre, e chi lo rilegge non sa se sia una vetrina aggiunta o una chiave sbagliata.
+#   • `ui-elements-form · UI Forms Elements` (06/09): una vetrina del kit
+#     (`ui-elements-*.shtml`), non una pagina di produzione.
+FUORI_CICLO = {'ui-elements-form'}
+
 
 def chiave(nome):
     k = nome.split(' · ')[0].strip()
@@ -86,7 +96,7 @@ def main():
     for riga in open(os.path.join(D, 'kit-altezze.tsv')):
         if riga.strip():
             attese.add(riga.split('\t')[0])
-    mancanti, in_piu = attese - set(alt) - RITIRATE, set(alt) - attese
+    mancanti, in_piu = attese - set(alt) - RITIRATE, set(alt) - attese - FUORI_CICLO
     if mancanti or in_piu:
         sys.exit('chiavi non allineate col kit — mancanti: %s · in piu: %s'
                  % (sorted(mancanti), sorted(in_piu)))
