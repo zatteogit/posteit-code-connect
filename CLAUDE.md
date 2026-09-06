@@ -17473,3 +17473,231 @@ percentuale **pura** dove il kit dà una percentuale di **corsa** — le due for
 proporzionale `SCALE`*, ed è la ragione strutturale per cui non si chiude con un letterale. E
 il disco di `.input-state` è 20 × 14 dove il kit dà 20 × 14,4375 di inchiostro, su **135
 istanze**, dodici delle quali a 18 × 11,56.
+
+## La voce era chiusa e il difetto stava nel template (06/09)
+
+Ri-censita la voce 1 di `RESIDUI.md` prima di eseguirla — *«il kit ha TRE padding orizzontali
+e Figma ne applica uno»* — e **era gia' chiusa**: il join per coordinate fra il kit e i 204
+frame di pagina da' **177 coppie, zero divergenze di `Size`/`Margin`** e larghezze rese entro
+1,5px. Sotto, pero', c'era un difetto vero e piu' silenzioso. Cancello: **200 righe identiche
+riga per riga al baseline** (556 345,4052). Dettaglio in
+[`scratchpad/btn-default/RAPPORTO.md`](scratchpad/btn-default/RAPPORTO.md).
+
+**Fatti del kit da non ri-derivare** (`tools/gate/sonda_btn_default.mjs`, 50 pagine x 4
+larghezze, 502 `.btn-default` resi di cui 260 non-link): `.btn-xs.btn-default:not(.btn-cta)`
+padX **0** su 164; `.btn + .btn-xs.btn-default:not(.btn-cta)` padX **4** su 64 (regola sul
+FRATELLO ADIACENTE); `.btn-responsive.btn-default` padX **8** a xs·sm (bande chiuse) e **24**
+da md, 10 e 10; `.btn-default` base 24 su 12. E `.btn-responsive` **sostituisce** `.btn-xs`
+(13 occorrenze, zero insieme).
+
+> **Un asse il cui NOME dice una cosa e la cui geometria ne fa un'altra e' una trappola
+> armata, e il primo che scrive il template legge il nome.** `Margin` porta il padding
+> orizzontale — le tre varianti misurano 76 / 84 / 92 con la stessa etichetta — e il template
+> ci aveva letto l'utility `m-0`. La misura scioglie: `m-0` sta su **12 dei 164** a padding 0
+> e su **0 dei 64** a padding 4. Emetterlo su ogni `Margin=none` vuol dire scriverlo su 164
+> bottoni invece di 12. *Le variant property non hanno una descrizione propria: l'unica
+> mitigazione e' scriverlo nella descrizione del SET.*
+
+> **E lo stesso file portava le due letture, a settanta righe di distanza.** In testa
+> «`Margin=none` corrisponde all'utility `m-0`», in coda «la differenza segue la posizione
+> … ed e' modellata dall'asse Margin». *Due voci dello stesso file che si contraddicono si
+> sciolgono misurando, e la perdente non e' quella scritta peggio.*
+
+> **Un valore che manca a una taglia sola non e' meta' modello: e' una classe che non esce
+> mai.** `Margin=responsive` esisteva a `Size=xs` e non a `Size=default`, cioe' proprio dove
+> il kit rende il bottone responsive da md: quel bottone era indistinguibile da un `default`
+> qualunque. Quattro varianti nuove a **geometria identica** (130x52 contro 130x52), sei
+> istanze scambiate, **zero pixel** — perche' il valore non cambia la resa, cambia il markup.
+
+⚠ **`clone()` in un set `layoutMode: 'GRID'` copia `gridRowAnchorIndex`/`gridColumnAnchorIndex`**:
+il clone finisce nella **stessa cella** della sorgente, sovrapposto al pixel e invisibile.
+`gridColumnCount` va alzato **insieme** a `gridColumnSizes` (stessa lunghezza), e i
+`componentPropertyReferences` dei discendenti si rimettono **per percorso di nomi**, con la
+guardia `rimessi === attesi` che si rifiuta.
+
+⚠ **La descrizione si ri-scappa a ogni scrittura anche sull'APOSTROFO ASCII.** La prima
+stesura lasciava 9 e 2 entita' (`&#39;`) perche' scrivevo `da'`, `cioe'`, `l'utility`: la
+forma stabile usa `’` (U+2019), `«»`, `”` — e il conto delle entita' e' la guardia.
+
+### Il gate degli assi che non dipende dal token
+
+I due gate Code Connect erano **rossi**, e non per un difetto: leggevano un dump del 04/09.
+`check_template_enums` accusava `Margin=responsive` come «chiave morta» (era viva),
+`check_template_props` sette property rinominate il 03/09.
+
+> **La voce 19 dice «un gate che legge un dump stale non e' silenzioso: e' verde». Il caso
+> opposto costa uguale: rosso PER LA FOTOGRAFIA, cioe' un rosso che nessuno puo' leggere.**
+> In tutte e due le direzioni la diagnosi e' la stessa — *il confronto non e' col file, e' con
+> una fotografia* — e il rimedio non e' un gate migliore ma una **sorgente che si rigeneri con
+> gli strumenti che si hanno**: `tools/dump_varianti.js` fotografa gli assi dal Plugin API e
+> `tools/check_template_variants.mjs` confronta. Copre la meta' degli ASSI; quella delle
+> property (BOOLEAN/TEXT/INSTANCE_SWAP) resta al token.
+
+Trovati **27 disaccordi**, ridotti a **14** dopo le correzioni; rapporto in
+[`scratchpad/cc/RAPPORTO-varianti.md`](scratchpad/cc/RAPPORTO-varianti.md).
+
+> **Il difetto piu' caro era una chiave morta su `Icon Position`.** L'asse si chiamava
+> `default | trailing` ed e' oggi `leading | trailing`: `getEnum` su un valore che il set non
+> ha restituisce `undefined`, quindi `iconPosition === 'leading'` era **sempre falso** e
+> l'icona in testa non veniva emessa mai — su due template che dedicano meta' del loro codice
+> a decidere da che parte sta. Terza occorrenza della stessa firma dopo `Full Width At Xs`
+> (27/08) e `Is Link` (28/08): *il markup resta valido, quindi ne' `tsc` ne' `parse` se ne
+> accorgono.*
+
+> **Un `// url=` puntato a un FANTASMA non da' errore: il nodo risolve, ha le property
+> giuste, il template compila.** Tre template puntavano a set con `parent: null` — quelli di
+> prima del rifacimento — e il ripuntamento e' autorizzato dal confronto **property per
+> property** col gemello vivo (identiche su due, e sul terzo l'unica differenza e' il nome di
+> una BOOLEAN che quel template non legge). *Un gate che parte dal codice non lo vede per
+> costruzione: guarda solo cio' che il codice cita.*
+
+⚠ **E la prima corsa del gate nuovo conteneva 13 falsi positivi**, tutti della stessa forma:
+l'estrattore cercava `chiave:` **a inizio riga**, e su un oggetto scritto su una riga sola
+(`{ lg: 'lg', md: 'md', sm: 'sm', xs: 'xs' }`) leggeva una chiave su quattro. *Un censimento
+che accusa meta' della popolazione sta descrivendo il proprio predicato* — ottava volta, e la
+calibrazione e' costata l'apertura a mano di due casi.
+
+⚠ **La page ha 204 frame dal 06/09**: `ui-elements-form · UI Forms Elements` e' una **vetrina**
+del kit, non una delle 50 pagine di `pagine.tsv`. Entra nel dump — dove il totale e' la
+guardia contro una schermata persa — e non nel ciclo: dichiarata in `FUORI_CICLO`
+(`monta_altezze.py`) e nei totali attesi di `dump_altezze.js` e `unisci_altezze.py`, che si
+**rifiutavano** a 200. *Il verso giusto in cui sbagliare, e va aggiornato quando la page
+cambia.*
+
+## Un'istanza può divergere dalla main con `overrides` VUOTO (06/09)
+
+Rilievo dell'utente su uno screenshot Figma — *«niente da fare, l'icona è ancora sbagliata.
+guarda figma vs kit»* — su un badge `.input-state` che il **set** aveva già corretto quella
+mattina. Dettaglio in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md).
+
+**Fatti del kit da non ri-derivare.** I tre indicatori di stato del campo **non sono simboli
+dello sprite**: sono SVG autonomi di **18×13** in `/assets-da/app/generic/img/`, e ognuno è
+una pillola più un **glifo NUDO** — `error` due `rect 1,5×9` ruotati ±45° (una X), `warning`
+`rect 1,5×5 @(8.25,2)` + `rect 1,5×2 @(8.25,9)` (un esclamativo), `success` una polyline
+stroke 1,5 (una spunta). `rx 6.5` è metà dell'altezza, quindi la pillola è uno **stadio** e il
+rapporto **18:13** è l'invariante da cui discende ogni misura resa. Il kit lo rende in **due
+ancore**: `label .icon img { width: 1.25rem }` (`core.css:4968`) + `padding-bottom: 2` dentro
+un `.form-group` (`:5712`) → inchiostro **20 × 14,4375**; e `.object-state::after`
+(`width: 1rem; background-size: 1rem; top: .35rem; left: 0`, `:7959-7979`) → **16 × 11,5556**,
+fuori flusso, col posto fatto dal `padding-left: 1.5rem` del genitore.
+
+> **Un'istanza può montare un'icona diversa da quella della propria main con `overrides` che
+> risponde `[]`, e nessuno dei due rimedi ovvi la ripara.** Provati in chiamata controllata su
+> un nodo solo: `resetOverrides()` non la scioglie, e nemmeno il giro di variante
+> (`setProperties({state})` avanti e indietro). L'unica leva è **rifare lo `swapComponent` sul
+> nodo figlio**. È la forma peggiore del difetto — ogni lettura dice che l'istanza è identica
+> al suo main — e il rilevatore che la trova è il confronto della **key** del figlio con quella
+> che la variante monta, mai `overrides` e mai i valori.
+
+> **Correggere la main è metà del lavoro, e l'altra metà si chiude da sé se si comincia dal
+> posto giusto.** Erano 37 istanze divergenti su 94, ma le scritture sono state **14**: quelle
+> sulla page `Input`, dove vivono le main di `text-field`, `text-area`, `select` e `OTP`. Le 23
+> di `ui-elements-form` sono uscite già allineate. *Source before instances* — e il censimento
+> per page lo diceva prima di scrivere.
+
+> **Il perimetro si stabilisce con due strumenti che sbagliano in direzioni opposte.** La
+> camminata dà 94 istanze vive su due page; `getInstancesAsync` ne dà **195**, di cui **105
+> «ghost»** — i percorsi `I…;…` doppi dentro gli slot. Le due page però coincidono, ed è quella
+> l'informazione che serviva: *la differenza fra i due conteggi è essa stessa un dato.*
+
+**E misurando è uscito il secondo difetto, la scatola.** Le tre varianti erano **20×14**
+(rapporto 1,4286 dove il kit dà 1,3846) e dodici istanze **18×11,56** — l'altezza giusta e la
+larghezza sbagliata di 2. ⚠ **Il nome del nodo dichiarava il valore giusto**
+(«`object-state::after (input-state-success.svg, 16x11,56 reso)`»): chi aveva fatto la misura
+non l'aveva riportata nel campo. Terza volta per questa classe.
+
+> ⚠ **Tre leve non arrivano al glifo dentro un'istanza, e ognuna fallisce in un modo diverso.**
+> `resize()` sul nodo icona è un **no-op silenzioso**; scrivere `x` solleva *«cannot be
+> overridden in an instance: relative-transform»* e **annulla l'intera chiamata**;
+> `resetOverrides()` non ripristina la scatola — e riporta `layoutPositioning` al valore della
+> main, quindi dodici badge assoluti sono finiti **nel flusso** della propria riga. L'unica
+> leva che scala anche il glifo è **`rescale()` sull'istanza**, e per essere uniforme deve
+> partire da un nodo il cui rapporto è già quello della main: la guardia è `w/h == 1,385`
+> **prima** di scrivere.
+
+**Esito**: 94 su 94 alla misura del kit, due famiglie coerenti (82 a `20 × 14,44`, 12 a
+`16 × 11,55`), rapporto 18:13 alla cifra. Cancello **204 righe, quattro parti identiche al
+baseline**, zero stantie e zero sbordi.
+
+> ⚠ **La parte 3 ha riportato +44 su una riga, e non era il file: era un fotogramma.** Quella
+> corsa girava subito dopo una raffica di scritture e nella stessa chiamata della parte 2; una
+> lettura **isolata** dello stesso frame, col ricalcolo completo dei suoi 4054 nodi,
+> restituisce il valore del baseline, e la parte rieseguita da sola torna alla cifra. *Un dump
+> preso subito dopo una raffica di scritture legge un layout che si sta ancora assestando* — e
+> il controllo che discrimina non è guardare meglio il numero: è **rileggere da solo il nodo
+> che si è mosso**.
+
+### E i due gate Code Connect convergono (06/09)
+
+Rigenerato il dump col token (**325 → 345 bersagli**), i tre gate dicono ora la stessa cosa
+sugli stessi template: **9 property + 3 enum**, e il gate senza token **7**, che sono
+l'intersezione. Ci sono voluti due difetti del mio estrattore.
+
+> **Il RICEVENTE fa parte del predicato.** `link.getEnum('Icon Position', …)` legge la property
+> di un'**istanza figlia**, non del set che il `// url=` indica: confrontarla con gli assi del
+> padre dà sei «ASSE ASSENTE» che non esistono. Il gate REST quelle letture le dichiara saltate
+> («letture su istanze figlie, non confrontate») e il mio no — *e la differenza fra due gate
+> che rispondono alla stessa domanda è il modo in cui si calibrano a vicenda.*
+
+> **E una chiave preceduta da un COMMENTO dentro la mappa non è né a inizio stringa né dopo una
+> virgola**: `instagram` e `mail`, mappate e commentate, risultavano «non mappate». È la
+> **terza** calibrazione dello stesso estrattore, dopo l'inizio riga e il ricevente.
+
+> **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che i
+> due template CHIEDONO.** `tile-content` ha oggi il solo asse `layout`, `tile` il solo
+> `expanded` — cioè la separazione che il punto 5 dell'uno e il punto 2 dell'altro prescrivono
+> da quando sono stati scritti. A essere stali sono i **template**, che leggono ancora l'asse
+> dell'altro; e la conseguenza è silenziosa — in `tile-default` `isExpandable` è **sempre
+> falso**, quindi il `.panel-collapse` e lo slot `Details` non vengono emessi mai. *Quando un
+> gate accusa due componenti di avere gli assi scambiati, guarda se qualcuno ha eseguito la
+> raccomandazione che i template stessi portavano scritta.*
+
+Ripuntati i due `posteid-*` al gemello vivo (stesso nome, contratto identico property per
+property: `label:TEXT` di qua e di là sul primo, nessuna property su entrambi il secondo).
+`copertura_cc` dà ora **9 orfani** e 14 componenti vivi senza template.
+
+## Quattro rami paralleli, riuniti (06/09) — e sei conflitti su nove erano lo stesso fatto
+
+Quattro PR aperti sullo stesso file Figma, tutti da `df51635`. La prima cosa da misurare non è
+quanto divergono ma **chi contiene chi**: `git rev-list --count origin/A..origin/B` a coppie ha
+dato una catena — **#62 ⊃ #61 ⊃ #60** — e un ramo indipendente (#63, due commit). Quattro merge
+diventano due.
+
+> **Il metodo di merge non è una preferenza di stile: decide se gli altri PR si chiudono da
+> soli.** Con un **merge commit** su #62 le teste di #60 e #61 diventano antenate di `main` e
+> GitHub li marca merged senza toccarli; con uno **squash** le stesse teste non sono ancora
+> raggiungibili e i due restano aperti a mostrare conflitti. È l'altra faccia della regola già
+> scritta qui — *`merge-base --is-ancestor` risponde «non merged» su un PR merged via squash* —
+> vista dal lato di chi il merge lo esegue.
+
+**Sei conflitti su nove erano lo STESSO fatto misurato due volte**, e la firma è che i due lati
+scrivono lo stesso valore con due prose diverse: `ATTESI 200 → 204` per `ui-elements-form`,
+l'asse `Margin` che porta il padding orizzontale, il ripuntamento dei `// url=` fantasma. Il
+lavoro del merge non è scegliere il codice — è quasi sempre identico — ma **arbitrare le due
+spiegazioni**.
+
+> **E una delle due spiegazioni era falsa.** La mia diceva «`ui-elements-form` non è fra le 50
+> pagine di `pagine.tsv`, quindi non entra nel ciclo» e ci aveva costruito sopra un insieme
+> `FUORI_CICLO`; l'altra sessione ce l'aveva **messa** (`pagine.tsv` 51 righe, `kit-altezze.tsv`
+> 4 righe). Il mio insieme diventa codice morto con un commento smentito. *Quando due prose
+> spiegano lo stesso numero, la verifica non è rileggerle: è interrogare il dato che ognuna
+> afferma* — qui bastava contare le righe di due file.
+
+> **Due implementazioni della stessa misura si arbitrano col kit, non con la freschezza.**
+> Sull'asse `Margin` una sessione concatenava `marginClass` alle classi, l'altra faceva
+> sostituire `btn-responsive` a `btn-xs`. A decidere è una riga del markup: `btn btn-responsive
+> btn-default` compare **13 volte** e `btn btn-xs … btn-responsive` **mai**. La versione perdente
+> portava però il blocco `Has Label` che l'altra non aveva — *un merge fra due misure giuste non
+> è una scelta fra due file: è la ricomposizione dei pezzi che ognuno dei due ha in più.*
+
+**La verifica del merge è il cancello rieseguito sul file VIVO**, che è anche la regola già
+scritta per il caso a tre rami: le quattro parti tornano `ok: true` con **impronta identica**
+(1451243761 · 3239505324 · 1553767267 · 3976820568), 204 frame, zero stantie e zero sbordi. Le
+impronte, non le somme — *due errori di segno opposto dentro la stessa parte la lasciano
+identica.*
+
+> **E i gate rieseguiti DOPO il merge hanno tagliato una voce di backlog da sette a tre.** I
+> tre `tile`/`lever-strip`/`pill-showcase-image` che la mia lista dichiarava aperti li aveva già
+> chiusi l'altra sessione. *Due sessioni che misurano lo stesso file producono due liste di
+> lavori che si sovrappongono, e a dire quale sia ancora vera è solo la riesecuzione — non la
+> più recente delle due liste.*

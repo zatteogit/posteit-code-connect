@@ -1,6 +1,10 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11862
 // source=kit_posteit_current/pages/posteit-area/iniziative/posteid/posteid.shtml
 // component=posteid-user-link
+// ⚠ RIPUNTATO il 06/09. Il nodo 15959:4455 e' CANCELLATO (getNodeByIdAsync risponde
+// NULL) e il gemello vivo porta lo stesso nome, dentro il proprio sample tray su
+// Containment. Autorizzato dal confronto property per property: `label:TEXT` di qua e
+// `label:TEXT` di la', ed e' l'unica che questo template legge.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

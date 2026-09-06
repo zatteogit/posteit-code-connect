@@ -12,12 +12,21 @@ const sizeClass = instance.getEnum('Size', {
   xs: 'btn-xs',
 })
 
-// Margin=none corrisponde all'utility `m-0` usata nel kit
-// (es. "btn btn-xs btn-default btn-link m-0").
-const marginClass = instance.getEnum('Margin', {
-  default: '',
-  none: 'm-0',
-})
+// [Margin] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE. Misurato il 06/09
+// sul gemello `button-default`, e vale identico qui: le due varianti misurano 76 e
+// 84 con la stessa etichetta, cioe' 0 e 4 di padding per lato — i due casi del kit
+//     .btn-xs.btn-default:not(.btn-cta)         padding: 2px 0     (core.css:9967)
+//     .btn + .btn-xs.btn-default:not(.btn-cta)  padding: 2px 4px   (core.css:9974)
+// dove il secondo e' una regola sul FRATELLO ADIACENTE.
+//
+// ⚠ `m-0` non gli corrisponde: sui 260 `.btn-default` non-link resi dal kit sta su
+// 12 dei 164 a padding 0 e su 0 dei 64 a padding 4 — e' un'utility del consumatore.
+// Nessuno dei due casi emette una classe: il padding lo decide la cascata.
+//
+// ⚠ E QUESTO SET NON HA `responsive`, che il gemello ha dal 06/09: qui i consumatori
+// vivi (`home`, `menu`, `b01`) non portano `.btn-responsive` su questa famiglia —
+// e dove lo portano (menu e b01 a md·lg) usano questa famiglia al posto di
+// `button-default`, che e' un difetto di famiglia aperto, non un buco dell'asse.
 
 // Il set non ha il valore `disabled`: nel kit questa famiglia (il .btn-default
 // dentro .concept-b / .panel-cards-trendy) non ha uno stato disabilitato.
@@ -27,6 +36,15 @@ const stateClass = instance.getEnum('State', {
   pressed: '',
 })
 
+// ⚠ L'ASSE SI CHIAMAVA `default | trailing` E ORA E' `leading | trailing`.
+// La chiave `default` era morta: `getEnum` su un valore che il set non ha
+// restituisce `undefined`, quindi `iconPosition === 'leading'` era SEMPRE falso
+// e l'icona in testa non veniva emessa mai — su un template che il resto del
+// file dedica proprio a decidere da che parte sta. E' la firma gia' pagata con
+// `Full Width At Xs` (27/08) e con `Is Link` (28/08): il markup resta valido,
+// quindi ne' `tsc` ne' `parse` se ne accorgono. Trovata il 06/09 confrontando i
+// `getEnum` con gli assi VIVI (`tools/check_template_variants.mjs`), perche' il
+// gate che leggeva il dump era rosso per la fotografia vecchia e illeggibile.
 const iconPosition = instance.getEnum('Icon Position', {
   leading: 'leading',
   trailing: 'trailing',
@@ -84,7 +102,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // terzo caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
 // (core.css:10081) e in Figma non è modellato. Il caso neutro è per giunta
 // definito proprio come `:not(.mode-dark)`. Il nome libero resta per il caso 3.
-const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
+const classes = ['btn', sizeClass, 'btn-default', stateClass]
   .filter(Boolean)
   .join(' ')
 

@@ -206,7 +206,8 @@
      "type": "VARIANT",
      "options": [
       "default",
-      "xs"
+      "xs",
+      "responsive"
      ]
     },
     "State": {
@@ -716,7 +717,12 @@
   "12377:10458": {
    "name": "box-message-rack-file",
    "type": "COMPONENT",
-   "props": {}
+   "props": {
+    "Content#19973:0": {
+     "type": "SLOT",
+     "options": null
+    }
+   }
   },
   "14447:124455": {
    "name": "box-message-rack-payment-card",
@@ -762,6 +768,22 @@
    "name": "box-summary",
    "type": "COMPONENT_SET",
    "props": {
+    "Content#20047:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#20047:5": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#20049:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#20049:5": {
+     "type": "SLOT",
+     "options": null
+    },
     "family": {
      "type": "VARIANT",
      "options": [
@@ -1865,6 +1887,14 @@
      "type": "SLOT",
      "options": null
     },
+    "Figcaption#20375:2": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Table#20375:5": {
+     "type": "SLOT",
+     "options": null
+    },
     "placement": {
      "type": "VARIANT",
      "options": [
@@ -1977,6 +2007,18 @@
      "type": "SLOT",
      "options": null
     },
+    "Rows#20384:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Caption#20384:6": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Rows#20394:4": {
+     "type": "SLOT",
+     "options": null
+    },
     "style": {
      "type": "VARIANT",
      "options": [
@@ -1984,6 +2026,14 @@
       "bordered",
       "striped",
       "hover"
+     ]
+    },
+    "caption": {
+     "type": "VARIANT",
+     "options": [
+      "top",
+      "bottom",
+      "none"
      ]
     }
    }
@@ -2300,6 +2350,22 @@
    "name": "box-message-default-large",
    "type": "COMPONENT_SET",
    "props": {
+    "Corpo#20121:5": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Corpo#20127:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Corpo#20127:5": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Corpo#20127:10": {
+     "type": "SLOT",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
@@ -2307,12 +2373,6 @@
       "info",
       "success",
       "warning"
-     ]
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "sm"
      ]
     }
    }
@@ -2401,6 +2461,13 @@
       "download",
       "downloaded",
       "delete"
+     ]
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "sm-md-lg",
+      "xs"
      ]
     }
    }
@@ -2944,7 +3011,9 @@
      "options": [
       "0",
       "50",
-      "100"
+      "100",
+      "25",
+      "75"
      ]
     }
    }
@@ -2955,6 +3024,10 @@
    "props": {
     "Focus Ring#12064:22": {
      "type": "BOOLEAN",
+     "options": null
+    },
+    "Label#19882:0": {
+     "type": "TEXT",
      "options": null
     },
     "state": {
@@ -3263,6 +3336,10 @@
     },
     "label#11951:1": {
      "type": "TEXT",
+     "options": null
+    },
+    "show-label#20606:0": {
+     "type": "BOOLEAN",
      "options": null
     }
    }

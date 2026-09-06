@@ -1,6 +1,10 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11680
 // source=kit_posteit_current/includes-da/object/cards-trendy-01.html
 // component=.media-trendy-background
+// ⚠ RIPUNTATO IL 06/09: `8847:24784` e' un FANTASMA (`parent: null`), il vivo e'
+// `18462:11680`. L'unica differenza fra i due e' il nome di una BOOLEAN che questo
+// template non legge (`mostra-specifica` -> `show-spec`, la rinomina degli
+// italianismi del 03/09): l'asse `theme` e le due varianti sono identici.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -70,6 +70,20 @@ Corretti gli 8 al kit alla cifra (34 / 133,05); il resto sta nella voce 12-ter.
 
 📄 [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md) §6
 
+⚠ **Ri-censita il 06/09 dall'altra sessione, prima di eseguirla, e confermata chiusa**: il join
+per coordinate fra il kit e i 204 frame di pagina dà **177 coppie e zero divergenze** di
+`Size`/`Margin`, con le larghezze rese entro 1,5px. Sotto c'era però un difetto vero, chiuso
+nello stesso giro: il **template** emetteva `m-0` su 164 bottoni dove il kit ne ha 12, e a md·lg
+mancava la combinazione `Size=default, Margin=responsive`, quindi `.btn-responsive` non veniva
+emessa mai. Dettaglio in [`scratchpad/btn-default/RAPPORTO.md`](scratchpad/btn-default/RAPPORTO.md).
+*Due sessioni hanno misurato lo stesso fatto e scritto due implementazioni del template: a
+decidere è stato il kit — `.btn-responsive` **sostituisce** `.btn-xs` (13 occorrenze, zero
+insieme), quindi non si concatena.*
+
+⚠ Residuo dichiarato: «Contatta» su `index · MyPoste` rende **90 contro 93,52**. Non è padding
+(`padX` 0 su tutti e due i lati) — è il contenuto della coppia icona + gap + etichetta, e vale
+un bottone su una pagina.
+
 ### 2. ~~`outcome breakpoint=xs`: il testo va a capo alla larghezza sbagliata~~ — CHIUSA il 04/09
 
 **Ri-censita, e diceva il difetto sbagliato.** Sulle quattro istanze vive `Description` rende
@@ -1009,6 +1023,23 @@ I 4 «non risolti» e i 4 «orfani» sono gli stessi quattro, e sono **dichiarat
 ricetta di composizione. Restano da rieseguire dopo ogni giro — *un gate che legge un dump stale
 non è silenzioso: è verde.*
 
+⚠ **E il 06/09 si è visto che un dump stale non tace sempre: può essere ROSSO.**
+`check_template_enums` accusava `Margin=responsive` come chiave morta (era viva) e
+`check_template_props` sette property rinominate il 03/09 — un rosso *per la fotografia*, cioè
+illeggibile. *In tutte e due le direzioni la diagnosi è la stessa: il confronto non è col file,
+è con una fotografia.* Rigenerati (**325 → 345 bersagli**), i due gate tornano leggibili.
+
+**Coperta anche la metà degli ASSI, e senza token**: `tools/dump_varianti.js` (due corse di
+`use_figma`) → `scratchpad/cc/varianti-vive.txt` → `node tools/check_template_variants.mjs`.
+
+> **E i due gate CONVERGONO, che è la verifica più forte disponibile.** Quello senza token ne
+> dava 14 e quello REST 3 + 4: la differenza erano **sei falsi positivi miei**, letture
+> `getEnum` su un'ISTANZA FIGLIA (`link.getEnum`, `image.getEnum`) confrontate con gli assi del
+> PADRE — il gate REST le dichiara saltate e il mio no. ⚠ **Il RICEVENTE fa parte del
+> predicato.** Più due falsi positivi da una chiave preceduta da un COMMENTO dentro la mappa:
+> terza calibrazione dello stesso estrattore, dopo l'inizio riga e il ricevente. Ora tutti e due
+> dicono **7**, sugli stessi template — che sono la voce §49.
+
 ### 19-bis. `.pill-showcase-image`: l’asse `asset` ha un valore, il kit ne ha due
 
 Trovato il 04/09 dal gate degli enum (chiave morta `02`). **Non e’ un difetto di resa**, ed e’
@@ -1936,7 +1967,12 @@ istanze di una sola schermata** (il set non ha altri consumatori: `getInstancesA
 tutte dentro lo slot di `ui-elements-form`). Nessuna altezza in gioco — è la classe «difetto di
 sola larghezza», invisibile a tutti e tre i cancelli.
 
-### 48 · Il disco di `.input-state` è 20×14 dove l'inchiostro del kit è 20×14,4375 — ⚪ aperta il 06/09
+### 48 · ~~Il disco di `.input-state` è 20×14 dove l'inchiostro del kit è 20×14,4375~~ — **CHIUSA il 06/09**
+
+Chiusa nello stesso giorno in cui è stata aperta, e la misura che chiedeva ha trovato **due** difetti invece di uno: la scatola (94 istanze su 94 ora al rapporto 18:13 del kit — 20 × 14,4375 nella label, 16 × 11,5556 su `.object-state`, che è la seconda ancora, non una scala sbagliata) e **37 istanze che montavano un'icona diversa dalla propria main con `overrides` VUOTO**. Il cancello non si è mosso, come previsto. Diario in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md); quello che resta è il **gradino della cascata degli asset**, in §53.
+
+<details><summary>La misura di apertura, per il metodo</summary>
+
 
 **Misura.** I tre SVG (`assets-da/app/generic/img/input-state-{success,warning,error}.svg`) sono
 **18×13** con `rx 6.5`; `label .icon img` li rende a `width: 1.25rem` con `padding-bottom: 2`
@@ -1962,3 +1998,98 @@ assunta.
 
 **Costo di lasciarla**: 0,44 px su un'icona da 20, invisibile a scala 1. **Costo di chiuderla**:
 un giro che misuri prima i due gruppi di consumatori.
+
+</details>
+
+### 49 · ~~Sette~~ **tre** disaccordi fra `getEnum` e assi vivi — ⚪ ri-censita dopo il merge del 06/09
+
+Erano 14: sei falsi positivi del gate e uno una chiave commentata (v. §19). Dei sette veri, i
+**tre `tile`/`lever-strip`/`pill-showcase-image` li aveva già chiusi l'altra sessione**, e la
+cosa si è vista solo rieseguendo i gate **dopo** il merge — *due sessioni che misurano lo stesso
+file producono due liste di lavori che si sovrappongono, e a dire quale sia ancora vera è solo
+la riesecuzione.* Restano **tre**, e li dicono **tutti e tre** i gate sugli stessi template:
+
+| template | asse | che cosa non torna |
+|---|---|---|
+| `feedback/box-message-large` | `breakpoint` | l'asse non c'è più nel set (2228:19467 ha il solo `state`) |
+| `action/button-icon` | `Size` | la variante viva `responsive` non è mappata → rende `undefined` |
+| `input/slider` | `value` | le varianti vive `25` e `75` non sono mappate |
+
+Sotto, la misura di apertura del `tile`, che resta valida come metodo anche se la voce è chiusa.
+
+**~~Il template legge un asse che il set non ha più (4)~~** — ne resta uno, `box-message-large`.
+
+> ⚠ **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che
+> i due template CHIEDONO.** Misurato: `tile-content` (10717:154) ha oggi il solo asse
+> `layout = fluid|fixed|selectable`, `tile` (10718:165) il solo `expanded = false|true` — cioè
+> la separazione che il punto 5 di `tile-content` prescrive e che il punto 2 di `tile-default`
+> chiede. A essere stali sono i TEMPLATE, che leggono ancora l'asse dell'altro. Conseguenza
+> silenziosa: in `tile-default` `isExpandable = layout === 'fixed'` è **sempre falso**, quindi
+> il `.panel-collapse` e lo slot `Details` non vengono emessi MAI. La correzione non è rimettere
+> l'asse: è decidere da che cosa `tile-default` debba dedurre l'espandibilità — il candidato è
+> il contenuto dello slot `Details`, che nel set esiste **solo nella variante `expanded=true`**.
+
+**Il set ha un valore che il template non mappa (2).** `button-icon [Size] responsive` — che
+nel kit non ha un corrispettivo, perché `.btn-icon` compare **una volta sola**
+(`btn btn-icon btn-xs btn-primary`), quindi la domanda è se la variante debba esistere; e
+`slider [value]`, che non mappa `25` e `75` — collegata a §47, dove la formula del kit è già
+misurata. (`atom-pill-showcase-image [asset]` era il terzo ed è chiuso: v. §19-bis.)
+
+⚠ **E la copertura, riletta dal file vivo dopo il merge**: 264 componenti, **8 scoperti
+produttivi** — le cinque `table-row_*` di vetrina su Data display e tre asset (`payments-ppevo`,
+`ico-upload`, `payments-PagaPp`) — e **4 orfani**, che sono i `carousel-h-scroll-*` dichiarati
+(§52). Gli 8 sono nati con l'altra sessione e non hanno ancora un template.
+
+### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
+
+A **xs·sm** è `button-default`, a **md·lg** è `button-default_on-color`. Le due pagine sono
+`concept-b` **`mode-dark`**, cioè il caso 3 del kit (`.mode-dark .btn-default` → bianco,
+`core.css:10081`), che il file modella col modo `dark` della collection `Theme` su
+`button-default`; `_on-color` modella il caso 2 (`.concept-b:not(.mode-dark)`, etichetta
+neutra). *L'incoerenza fra bande della stessa pagina è il rilevatore, e non chiede il kit: qui
+il kit dice solo quale delle due ha ragione.*
+
+⚠ E su `menu` la CTA **manca del tutto a xs·sm**: il kit ne rende due per banda (un
+`.btn-primary` e un `.btn-responsive.btn-default`), Figma solo il primo. `menu` non è una
+schermata chiusa (Σ 12), quindi la voce entra nel suo giro.
+
+### 51 · Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra — ⚪
+
+Porta il **padding orizzontale** (0 / 4 / 8), e il nome ha già prodotto un difetto: il template
+ci ha letto l'utility `m-0`. Mitigato scrivendolo nella descrizione dei due set — le variant
+property non hanno una descrizione propria — ma il nome resta. Rinominarlo (`Padding`, coi
+valori che nominano i tre casi del kit) è una decisione di **vocabolario su una library
+pubblicata**, come il ritiro di `/on-light`: si misura qui e si esegue quando chi possiede il
+sistema lo decide.
+
+### 52 · ~~Sei `// url=` che non risolvono più~~ — **CHIUSA il 06/09**, dalle due sessioni insieme
+
+`getNodeByIdAsync` rispondeva **NULL** su tutti e sei, quindi i nodi erano cancellati e non solo
+scaricati. Chiusi in tre modi diversi, ed è la tassonomia che vale:
+
+| | esito |
+|---|---|
+| `posteid-user-link` (15959:4455) · `posteid-logo-spid` (15960:4452) | **ripuntati** al gemello vivo (18462:11862 · 18462:11807), dopo il confronto property per property |
+| `abstract-default-6col` (4289:38891) | **rimosso**: il componente era stato ritirato di proposito, e nel kit a distinguerlo non è un componente ma la colonna che lo ospita |
+| i quattro `carousel-h-scroll-*` (18205:132347 · 133590 · 135334 · 133210) | **dichiarati** col marcatore `cc-gate: nodo-assente-dichiarato`: non sono componenti ma una ricetta di composizione |
+
+> **Un `// url=` puntato a un fantasma non dà errore: il nodo risolve, ha le property giuste, il
+> template compila.** Un gate che parte dal codice non lo vede per costruzione — guarda solo ciò
+> che il codice cita. Lo trova solo il censimento dall'altro lato (`copertura_cc.mjs`).
+
+### 53 · `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit — ⚪ misurata il 06/09
+
+Il kit disegna tre SVG autonomi **18×13** in `/assets-da/app/generic/img/`, ognuno pillola-stadio
+più un **glifo nudo**; Figma monta tre **icone di libreria**, che nude lo sono ma con altre
+proporzioni. Resi a larghezza 20:
+
+| | kit | libreria |
+|---|---|---|
+| error | X 8,25×8,25 | 7,52×7,53 |
+| warning | esclamativo 1,67×10 | 2,19×10,16 |
+| success | spunta 9,84×7,33 | 8,83×6,39 |
+
+Le **scatole** sono esatte dal 06/09 (§48): resta da scegliere il **gradino della cascata degli
+asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
+istanziarli. È una decisione, non una misura: il template `atom-input-state.figma.ts` la dichiara
+nel proprio punto 1 dal giorno in cui è stato scritto.
