@@ -1186,13 +1186,14 @@ cioè il pavimento già dichiarato per la scatola di un TEXT che Figma arrotonda
 
 Il kit rende **dieci** pillole (Modal e Popover sono **tagli dichiarati** in
 `tools/ssi_inline.py`, decisione dell'utente del 05/09: la vetrina mostra i bottoni che li
-aprono, non il pannello, che vive fuori dal flusso). In Figma ce ne sono **otto**:
+aprono, non il pannello, che vive fuori dal flusso). In Figma ce ne sono **nove** (⚠ questa tabella e' stata scritta al giro 11: la riga
+`Table` e' stata chiusa dal giro 12, in coda):
 
 | pillola | xs | sm | md | lg | |
 |---|---:|---:|---:|---:|---|
 | GenericForm | 9912,03 | 6896,13 | 6776,13 | 6668,13 | **manca** |
 | Square controls | 1358,5 | 527,63 | 572,36 | 659,86 | ✓ |
-| GenericForm - Table | 4948,27 | 4976,92 | 4632,77 | 4540,77 | **manca** |
+| GenericForm - Table | 4948,27 | 4976,92 | 4632,77 | 4540,77 | ✓ (giro 12) |
 | Progress Bar | 312 | 328 | 328 | 328 | ✓ |
 | GenericForm - Summary | 2221,28 | 1521,28 | 1421,28 | 1403,28 | ✓ |
 | Liste | 1758,75 | 1335,56 | 1263,56 | 1191,56 | ✓ |
@@ -1201,13 +1202,115 @@ aprono, non il pannello, che vive fuori dal flusso). In Figma ce ne sono **otto*
 | Buttons - Light Theme | 4476 | 2484 | 2612 | 2612 | ✓ |
 | Buttons - Dark Theme | 4756 | 2668 | 2724 | 2724 | ✓ |
 
-Le due mancanti spiegano **tutto** il Σ 49485,72 della schermata (delta
+Al giro 11 le due mancanti spiegavano **tutto** il Σ 49485,72 della schermata (delta
 −14910,63 / −11873,18 / −11473 / −11228,95, contro 14892,30 / 11889,05 / 11424,90 / 11224,90 di
-sole pillole più i due `margin-bottom` da 16).
+sole pillole più i due `margin-bottom` da 16). Chiusa `Table`, resta la sola `GenericForm`:
+Σ **30288,53**, delta −9948,87 / −6873,26 / −6809,20 / −6657,19.
 
 ⚠ **E l'ordine delle otto in Figma non è quello del kit**: `Message` e `OtherElements` vanno
 prima dei due `Buttons`. Il riordino si fa alla fine, con la chiave stabile (il primo TEXT di
 ogni pillola) e una banda per chiamata — la passata che le fa tutte e quattro insieme va in
 timeout, ed è transazionale.
 
-**Manca la pillola `GenericForm - Table`**, e poi `GenericForm`.
+**Manca la pillola `GenericForm`.**
+
+---
+
+## Giro 12 — `GenericForm - Table`: cinque tabelle, cinque set di riga (05/09)
+
+**4945,76 · 4975,92 · 4631,76 · 4539,76** contro i 4948,27 · 4976,92 · 4632,77 · 4540,77 del
+kit: **−2,51 / −1 / −1,01 / −1,01**, e ogni residuo ha un nome. Σ della schermata
+**49485,72 → 30288,53**; le altre 50 schermate **ferme riga per riga** — quattro righe mosse su
+204, e sono le quattro di questa pagina, ognuna di `pillola + gutter di banda`
+(+4961,76 / +4999,92 / +4663,76 / +4571,76).
+
+### Le undici colonne, misurate
+
+`scratchpad/uiform-table-celle.json` (sonda `sonda-uiform-table-celle.mjs`, quattro larghezze).
+Le altezze del kit **incluso il `margin-bottom`**, che è ciò che il modello Figma deve
+riprodurre come `paddingBottom` della colonna:
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| col0 (h3) | **30** | 78 | 78 | 78 |
+| col1 anagrafica | 382 | 406 | 406 | 406 |
+| col2 | 510 | 509 | 485 | 461 |
+| col3 anagrafica-trasposta | 309 | 333 | 333 | 333 |
+| col4 | 386,92 | 479,64 | 410,92 | 410,92 |
+| col5 | 626,92 | 587,64 | 496,92 | 474,92 |
+| col6 | 601,92 | 574,64 | 481,92 | 457,92 |
+| col7 pacchetti | 512 | 470 | 448 | 426 |
+| col8 | 468 | 448 | 426 | 426 |
+| col9 pianeti | 454 | 478 | 454 | 454 |
+| col10 poster | 541,5 | 519 | 519 | 519 |
+
+> **Il modello di riga chiude a `73N + 1`, e il kit dà `73N + 2` sulla tabella a SEI righe.**
+> Ogni riga Figma è `24 + 24 + 24 + 1` di tratto inferiore, e lo slot `Rows` aggiunge il tratto
+> superiore: `73N + 1`. Il kit rende `73N + 1` sulle tabelle a 3 e 4 righe e **`73N + 2`** su
+> quella a 6 — un mezzo pixel per riga che si accumula. È il pavimento già dichiarato per la
+> scatola di un TEXT, e sta nella descrizione di `table-row_poster` invece che ritarato.
+
+> **`col-sm-12` galleggia solo da 768, quindi il conto di col0 cambia con la banda.** A xs i
+> margini dell'`h3` **escono** dalla colonna e cadono nella riga (col0 = 30); da sm la colonna
+> è un BFC e restano dentro (78). Il modello Figma li tiene dentro a tutte e quattro le bande
+> e la somma della riga torna lo stesso: la differenza è dove il margine è *contato*, non
+> quanto vale.
+
+> **La `figure` di col10 è `flex flex-column-reverse`**, quindi il `margin-bottom: 24` della
+> figcaption cade **dentro** la figura (541,5 = wrap 440,5 + figcaption 77 + 24). Sulle figure
+> a blocco di col5/col7/col8 i due margini −24 e +24 si annullano invece. *Stessa struttura di
+> markup, due aritmetiche: a decidere è il `display` del contenitore.*
+
+### Cinque tabelle, cinque set di riga — e non è un modello povero
+
+`table-layout: auto` dà colonne proporzionali al contenuto intrinseco; Figma divide lo spazio
+libero fra i figli `FILL` in parti **uguali**, e `width`/`minWidth`/`maxWidth` **non si scrivono
+dentro un'istanza**. L'unico carrier è una **variabile per modo legata alla `width` della cella
+su una main dedicata** — quindi una tabella con colonne diverse chiede il proprio set di riga.
+Sono `table-row_anagrafica` `20359:715`, `_anagrafica-trasposta` `20366:676`, `_pacchetti`
+`20368:676`, `_pianeti` `20371:679`, `_poster` `20371:744`.
+
+> **Le quattro descrizioni nuove erano copie verbatim di quella di `anagrafica`** — cioè
+> quattro **ancore false**, che mandano chi verifica sulla tabella sbagliata. Riscritte, e la
+> numerazione portata da indice di **colonna** a indice di **tabella**, che è la chiave con cui
+> il kit le nomina.
+
+### Il rowspan: un contenitore, non una cella alta
+
+La tabella poster ha `rowspan=3` e `rowspan=2`. Modellato con un frame orizzontale che tiene la
+cella-guida in `layoutSizingVertical: 'FILL'` accanto a una **pila verticale** delle righe di
+colore: la guida si stira sull'altezza della pila senza che nessuna altezza sia scritta.
+
+```js
+const lead = V['lead-cell'].createInstance();
+cont.appendChild(lead);
+lead.layoutSizingVertical = 'FILL';        // ← il rowspan
+```
+
+### ⚠ Il `FILL` sulle celle: giusto su una tabella su cinque
+
+> **Il kit manda a capo il testo di una cella in UN punto solo di tutta la pillola** —
+> `pacchetti` a sm, righe 0-2 = 97 = 24 + 48 + 24 + 1. Portate **tutte** le celle a `FILL`, sm
+> è tornata a posto (era −207,16) e **xs è andata a +496,57**: a xs le colonne sono dimensionate
+> esattamente sul contenuto intrinseco, e Figma misura le stringhe appena più larghe di
+> Chromium, quindi il `FILL` produce capi che il kit non ha. Le quattro tabelle che non vanno
+> mai a capo restano `HUG`; solo `pacchetti` è `FILL`, e le sue quattro larghezze di colonna a
+> xs sono state **arrotondate in su** (214,45→215, 206,98→207, 181,66→182, 175,95→177), con il
+> ⚠ nella descrizione di ogni token.
+>
+> *La tolleranza vale sulle misure, non sulle soglie di riflusso*: dove una scatola è
+> dimensionata sul proprio testo, si arrotonda in su e si dichiara.
+
+### Due trappole
+
+> ⚠ **`slot.visible = false` su un'istanza è un no-op silenzioso**, e leggere `.visible` subito
+> dopo solleva «node does not exist». Per la tabella senza didascalia serve la variante
+> `caption=none`, non lo spegnimento dello slot.
+
+> ⚠ **Il `p3` del gate accusava un `+44` che non esisteva**: il file di lavoro portava una
+> modifica non committata (15696,1152) mentre il valore in HEAD (15740,1152) combaciava col
+> file vivo. *Prima di aprire un'indagine su un delta, controlla che il baseline con cui lo
+> confronti sia quello committato* — un albero di lavoro sporco è un baseline che mente.
+
+**Restano**: la pillola `GenericForm` (9912,03 · 6896,13 · 6776,13 · 6668,13, la più grande
+della pagina) e il **riordino** delle pillole nell'ordine del kit.

@@ -17070,3 +17070,79 @@ Label); `list-file` padding e gap del componente da 40 a **0** (`ul.list-file` h
 132 453,8748), zero stantie e zero sbordi, con le **200 righe preesistenti identiche riga per
 riga** dopo la riparazione. ⚠ E in questo giro non lo erano: senza il confronto riga per riga la
 somma di p0 sarebbe stata comunque diversa, ma non avrebbe detto *chi*.
+
+## `table-layout: auto` chiede un set di riga per tabella, e il `FILL` è giusto su una su cinque (05/09)
+
+Sesta pillola di `ui-elements-form` composta — **`GenericForm - Table`**, 4945,76 · 4975,92 ·
+4631,76 · 4539,76 contro i 4948,27 · 4976,92 · 4632,77 · 4540,77 del kit, ogni residuo nominato
+— con Σ **49485,72 → 30288,53** e le altre 50 schermate **ferme riga per riga**: quattro righe
+mosse su 204, e sono le quattro di questa pagina, ognuna di `pillola + gutter di banda`.
+Dettaglio in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 12.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-table.html`, DOM a quattro
+larghezze, `scratchpad/uiform-table-celle.json`). Il modello di riga chiude a **`73N + 1`**
+(24 + 24 + 24 di cella più il tratto inferiore, e lo slot `Rows` aggiunge quello superiore); il
+kit dà `73N + 1` sulle tabelle a 3 e 4 righe e **`73N + 2`** su quella a **sei** — mezzo pixel
+per riga che si accumula, cioè il pavimento già dichiarato per la scatola di un TEXT. La
+`figure` di col10 è **`flex flex-column-reverse`**, quindi il `margin-bottom: 24` della
+figcaption cade **dentro** la figura (541,5 = 440,5 + 77 + 24), mentre sulle figure a blocco di
+col5/col7/col8 i due margini −24 e +24 si annullano: *stessa struttura di markup, due
+aritmetiche, e a decidere è il `display` del contenitore.*
+
+> **Ogni tabella con colonne non uguali chiede il proprio set di riga, e non è un modello
+> povero: è l'unico esprimibile.** `table-layout: auto` dà larghezze proporzionali al contenuto
+> intrinseco; Figma divide lo spazio libero fra i figli `FILL` in parti **uguali**, e
+> `width`/`minWidth`/`maxWidth` non si scrivono dentro un'istanza. L'unico carrier è una
+> variabile per modo legata alla `width` della cella **su una main dedicata**. Cinque tabelle,
+> cinque set — ed era già la conclusione del 13/08 su `.building-blocks/table/row`, qui pagata
+> per la quinta volta.
+
+> **Il rowspan è un CONTENITORE, non una cella alta.** Un frame orizzontale con la cella-guida
+> in `layoutSizingVertical: 'FILL'` accanto a una pila verticale delle righe che copre: la
+> guida si stira sull'altezza della pila **senza che nessuna altezza sia scritta**. Un valore
+> scritto sarebbe giusto oggi e falso al primo contenuto più alto.
+
+> ⚠ **Il `FILL` sulle celle è giusto su una tabella su cinque, e il censimento lo dice prima di
+> scrivere.** In tutta la pillola il kit manda a capo il testo di una cella in **un punto solo**
+> — `pacchetti` a sm. Portate tutte le celle a `FILL`, sm è tornata a posto (era −207,16) e
+> **xs è andata a +496,57**: a xs le colonne sono dimensionate esattamente sul contenuto
+> intrinseco e Figma misura le stringhe appena più larghe di Chromium, quindi il `FILL` produce
+> capi che il kit non ha. Le quattro che non vanno mai a capo restano `HUG`; solo `pacchetti` è
+> `FILL`, con le quattro larghezze xs **arrotondate in su** e il ⚠ nella descrizione di ogni
+> token. *La tolleranza vale sulle misure, non sulle soglie di riflusso.*
+
+> **`col-sm-12` galleggia solo da 768, quindi lo stesso margine si conta in due posti.** A xs i
+> margini dell'`h3` **escono** dalla colonna e cadono nella riga (col0 = 30); da sm la colonna è
+> un BFC e restano dentro (78). Il modello Figma li tiene dentro a tutte e quattro le bande e la
+> somma della riga torna lo stesso: a cambiare è **dove** il margine è contato, non quanto vale.
+
+> ⚠ **Le quattro descrizioni nuove erano copie verbatim di quella della prima tabella**, cioè
+> quattro **ancore false**: chi verifica finisce sulla tabella sbagliata e attribuisce a Figma
+> quello che trova. Riscritte, con la numerazione portata da indice di *colonna* a indice di
+> *tabella*, che è la chiave con cui il kit le nomina.
+
+> ⚠ **`slot.visible = false` su un'istanza è un no-op silenzioso**, e leggere `.visible` subito
+> dopo solleva «node does not exist». La tabella senza didascalia chiede la variante
+> `caption=none`, non lo spegnimento dello slot.
+
+> ⚠ **Un albero di lavoro sporco è un baseline che mente.** Il `p3` del gate accusava un `+44`
+> inesistente: il file di lavoro portava una modifica non committata (15696,1152) mentre il
+> valore in **HEAD** (15740,1152) combaciava col file vivo. *Prima di aprire un'indagine su un
+> delta, controlla che il baseline con cui lo confronti sia quello committato.*
+
+### La tavola STATO, e la colonna che si restringe
+
+> **La colonna Δ è `WIDTH_AND_HEIGHT` per non andare a capo, quindi la sua larghezza è
+> DERIVATA — e l'intestazione deve seguirla, non il contrario.** Chiudendo la pillola i delta si
+> sono accorciati e la colonna è passata da 292 a **261**: header e dati si sono disallineati di
+> 29px, e con loro il margine destro della sezione (80 → 111). Si ri-sincronizza l'intestazione
+> **dai dati** e si ridimensiona la sezione a `80 + tavola + 80`.
+>
+> ⚠ E la tavola misura `1 + 32 + contenuto + 32 + 1`: porta un tratto di 1px
+> **`strokesIncludedInLayout`**, quindi 954 non è geometria stantia — è la ricetta della
+> superficie. *Prima di perturbare un frame che «non hugga al valore atteso», conta il tratto.*
+>
+> La verifica resta quella prescritta — **le quattro colonne alte uguale** (1512 = 54 × 28), mai
+> il conteggio dei `\n` — e si legge anche dal raster: **54 bande di inchiostro a passo 28**
+> sull'intera altezza, che è la prova che nessuna colonna è andata a capo.
