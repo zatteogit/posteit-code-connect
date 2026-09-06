@@ -17783,7 +17783,9 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 smentito da questo file: su `card-bg-default` due varianti differivano solo per la
 larghezza, e la larghezza **era** il modello. Sul file di oggi quel predicato accusa **555
 varianti su 990** — cioe' descrive se' stesso. Quello onesto guarda l'asse `breakpoint` e
-chiede se la struttura cambia: **50 set, 307 varianti, 36 con struttura davvero diversa.**
+chiede se la struttura cambia: **50 set, 307 varianti, 36 con struttura davvero diversa** — e
+i **12 sospetti** che restano, misurati uno per uno, sono giustificati **tutti e dodici**
+(§«L'asse `breakpoint` sospetto», in coda a questo file).
 
 ### 5. La misura che smentisce l'intuizione, e va conosciuta prima di ripeterla
 
@@ -17941,3 +17943,55 @@ baseline** (1451243761 · 3239505324 · 1553767267 · 4015172877, somma 679 023,
 ⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** per lo stesso fatto e ha
 scopes **`GAP` soltanto**, quindi su un `paddingTop` non è nemmeno utilizzabile: due token per
 una decisione, e quello dal nome più specifico è quello che non si può usare dove serve.
+
+## L'asse `breakpoint` sospetto: 12 set, 12 giustificati (06/09)
+
+Chiusa la lista che il censimento degli assi lasciava aperta — «struttura invariante, asse
+forse di troppo». Misurati uno per uno (diff campo per campo fra le sorelle, **larghezze
+comprese**, piu' il censimento dei consumatori: 80 istanze sui frame di pagina, 24 sulle page
+di libreria): **zero collassi**, e il lavoro che il passo ha prodotto e' di un'altra classe.
+Misure per set in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §Passo 7.
+
+> **In questo file la larghezza di una variante E' il modello ogni volta che decide dove il
+> testo va a capo, e Figma non sa esprimere una proporzione Bootstrap.** Il mio diff
+> strutturale escludeva `__w`/`__h` — ragione giusta per una card, falsa per un pannello di
+> testo — e dava per collassabili `outcome`, `card-wizard` e `progress-profile-level`: il
+> verdetto si ribalta su tutti e tre **includendo** scatola e altezza (`outcome` ha
+> `Description` a 390 · 356 · 478,22 · 589,33 con altezze 144 · 144 · 96 · 96). E' il
+> precedente `card-bg-default` ripagato: *escludere una proprieta' dal confronto e' cieco solo
+> in un regime.*
+
+> **A fermarmi e' stata la descrizione del set che stavo per collassare.** `card-wizard`
+> dichiara che la colonna immagine e' `col-xs-5 col-sm-4`, cioe' una frazione della riga —
+> senza carrier in Figma, quindi larghezza fissa per variante e per modo con la formula
+> scritta accanto. *La difesa di un modello che un censimento strutturale accusa e' la ragione
+> nella descrizione, ed e' l'unica che regge a settimane di distanza.*
+
+> **Un diff che si ferma all'INSTANCE risponde «insieme vuoto», e quell'insieme si legge come
+> "collassabili".** `box-message-head-my-poste` dava `{}` fra le due varianti; scendendo dentro
+> la CTA porta `Has Label=false` su `md-xs` e `true` su `lg-sm`, che e' l'`hidden-xs hidden-md`
+> del kit.
+
+⚠ E `.modal-header` era nella lista dei dodici per una ricerca **per prefisso** sul nome del
+set: non ha nessun asse `breakpoint`.
+
+### Il difetto vero erano i pin di modo, e il predicato non e' «manca il pin»
+
+Tredici pin scritti, **zero varianti toccate**: due su `box-message-frame` **contraddicevano il
+proprio nome** (`breakpoint=sm` e `=md` pinnate tutt'e due a `Responsive:lg`), due mancanti a
+xs sulla stessa famiglia, **otto su `card-posteid-data`** — che non ne aveva nessuno mentre
+ogni variante porta **sette legami responsive che variano** (`semantic/elevation/responsive/*`
+per bordo e ombra, `tech/grid/width/content/col-12` su `maxWidth`), quindi tutte e otto
+rendevano sulla tela la superficie di **xs** — e uno su `progress-profile-level`.
+
+> **Il predicato che ordina il lavoro non e' «manca il pin» ma «quante variabili del
+> sottoalbero cambiano fra i modi».** `list-file-item`, `box-message-rack-custom xs` e
+> `.cookie-banner` ne hanno **zero**: li' il pin mancante e' **inerte**, e aggiungerlo sarebbe
+> rumore. Un pin su una variante che copre due bande e' invece sbagliato per costruzione,
+> qualunque modo scelga.
+
+**Cancello**: 204 frame, quattro impronte identiche al baseline, zero stantie e zero sbordi, e
+ogni scrittura con la scatola invariata (`720x368,6 → 720x368,6`). *Un colore e un'ombra non
+impaginano* — ed e' la ragione per cui otto varianti rendevano la banda sbagliata da sempre
+senza che nessuna delle tre misure del ciclo potesse vederlo.

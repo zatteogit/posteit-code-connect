@@ -2147,3 +2147,28 @@ e lg (verso il kit) e va verificata riga per riga sulle altre schermate che usan
 Misure e prove: `scratchpad/schermata-ui-elements-form.md` §«Il +44 di `Message` a lg»,
 `scratchpad/message-box2col-kit.json`, sonde `scratchpad/sonda-message-fs2.mjs` e
 `scratchpad/sonda-message-box2col.mjs`.
+
+### 55 · `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora — ⚪ aperta il 06/09
+
+**Che cosa si sa.** Il set ha l'asse `breakpoint` e le due varianti differiscono per l'altezza
+della `progress-bar`: **24 contro 48**. La differenza è strutturale, quindi l'asse è
+giustificato — è uno dei dodici verificati nel passo 7 della pulizia — e **non è collassabile**
+in una variabile per modo senza prima sapere che cosa rende il kit.
+
+**Che cosa manca.** La misura kit-side: `.progress` nel kit è alta **12** (`core.css`, pista
+`#eef0ff`, raggio 24 con `progress-rounded`, misurato il 05/09 su
+`pills-light-genericform-bar`), e **né 24 né 48 sono quel valore**. Quindi delle due l'una: o
+questa famiglia modella un elemento diverso (il ring di completamento del profilo, che nel kit
+è un SVG inline 50×50 su `profilo`), oppure i due numeri sono autorati e non ancorati.
+
+**Perché non è urgente e va comunque chiuso.** Il set ha **zero istanze vive** su tutte le
+page — quindi non produce nessun pixel oggi — ma finché i due numeri non hanno un'ancora, la
+famiglia dichiara una rampa che nessuno può verificare, e il primo consumatore la eredita.
+
+**Che cosa serve per chiuderla**: misurare dal DOM l'elemento del kit che questa famiglia dice
+di modellare (`profilo`, il ring di completamento; e `.progress` dove compare col profilo), poi
+o legare i due valori a un token con l'ancora in descrizione, o dichiarare che sono
+un'autorazione. ⚠ Il pin di modo su `breakpoint=xs` è stato aggiunto il 06/09 e non cambia
+nulla di questo.
+
+Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.

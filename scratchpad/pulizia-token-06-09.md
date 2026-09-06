@@ -433,3 +433,80 @@ qualcuno aveva incontrato.*
 > stesso fatto, e ha scopes **`GAP` soltanto**: non è utilizzabile su un `paddingTop`. Due
 > token per una decisione, e quello col nome più specifico è anche quello che non si può usare
 > dove serve. Da sciogliere in un giro di famiglia — è in `RESIDUI.md`.
+
+---
+
+## Passo 7 — I 12 set con asse `breakpoint` sospetto: **12 su 12 giustificati, zero collassi**
+
+Il passo era l'unico del piano a poter togliere varianti, e il censimento degli assi ne
+proponeva **12 set (~40 varianti)** con «struttura invariante». Misurati uno per uno — diff
+campo per campo fra le varianti sorelle, **larghezze comprese**, più il censimento dei
+consumatori (80 istanze sui frame di pagina, 24 sulle page di libreria) — il verdetto si
+ribalta su tutti e dodici: **l'asse è giustificato ovunque**, e il lavoro vero che il passo ha
+prodotto è di un'altra classe (i pin di modo, §sotto).
+
+### Perché il predicato «struttura invariante» accusa dodici set sani
+
+> **In questo file la larghezza di una variante È il modello ogni volta che decide dove il
+> testo va a capo — e Figma non sa esprimere una proporzione Bootstrap.** Il diff strutturale
+> escludeva `__w`/`__h` con una ragione che vale per una card e non per un pannello di testo:
+> tre set (`outcome`, `card-wizard`, `progress-profile-level`) risultavano «identici a meno
+> della tela» e il verdetto si è ribaltato **includendo** scatola e altezza. È il precedente
+> `card-bg-default` (28/08) ripagato: *escludere una proprietà dal confronto è cieco solo in un
+> regime*.
+
+> **E a fermarmi è stata la descrizione del componente che stavo per collassare.**
+> `card-wizard` dichiara che la colonna immagine è `col-xs-5 col-sm-4`, cioè una **frazione
+> della riga** — che in Figma non ha carrier: l'unica forma esprimibile è una larghezza fissa
+> per variante e per modo, con la formula scritta in descrizione. La difesa di un modello che
+> un censimento strutturale propone di collassare è la ragione **nella descrizione del set**,
+> ed è l'unica che regge a settimane di distanza.
+
+### I dodici, con il fatto che giustifica l'asse
+
+| set | che cosa cambia davvero |
+|---|---|
+| `card-bg-stretch` | sizing `FIXED`/`HUG` + illustrazione più piccola a xs |
+| `card-posteid-data` | `fields` passa a `layoutMode: VERTICAL` a xs; e `Value` **48/72/96/72** — larghezze che cambiano il punto di andata a capo |
+| `card-wizard` | colonna immagine **proporzionale** (formula in descrizione) |
+| `box-message-frame` | `layoutMode` cambia, e **a due soglie diverse** dentro il gruppo `type=H` |
+| `box-message-rack-custom` | `layoutMode` |
+| `list-file-item` | `layoutMode` + `visible` |
+| `outcome` | `Description` **390 / 356 / 478,22 / 589,33** con altezze 144/144/96/96: è la larghezza a decidere le righe |
+| `box-message-head-my-poste` | `Has Label` (il kit dà `hidden-xs hidden-md`) |
+| `.cookie-banner` | `layoutMode` |
+| `modal` | **anteprima per viewport**: `dialog` 712 a xs contro 600 — dichiarata, non collassata |
+| `abstract-logo-postepay-text` | logo 149,08×32 contro 205×44, sottotitolo che va a capo a xs |
+| `progress-profile-level` | `progress-bar` alta **24 contro 48**; zero consumatori, ⚠ chiede ancora una misura kit-side |
+
+> **Il diff superficiale dava `box-message-head-my-poste` come `{}`, cioè due varianti
+> identiche — e si fermava all'INSTANCE.** Scendendo dentro, la CTA porta `Has Label=false` su
+> `md-xs` e `true` su `lg-sm`, che è esattamente l'`hidden-xs hidden-md` del kit. *Un diff che
+> non entra nelle istanze non può vedere una differenza di property, e la sua risposta —
+> l'insieme vuoto — si legge come «collassabili».*
+
+⚠ `.modal-header` era finito nella lista dei 12 per una ricerca **per prefisso** sul nome del
+set («modal»): non ha nessun asse `breakpoint`. Escluso.
+
+### Il lavoro vero che il passo ha prodotto: **13 pin di modo**
+
+Nessuna variante tolta, e un difetto trovato — quello che il censimento degli assi non cercava:
+
+| set | difetto | fatto |
+|---|---|---|
+| `box-message-frame` | `type=V, breakpoint=sm` e `breakpoint=md` pinnavano tutte e due **`Responsive:lg`** — un pin che contraddice il proprio nome | corretti a `sm` e `md`; aggiunti i due pin `xs` mancanti (inerti) |
+| `card-posteid-data` | **nessun pin su nessuna delle 8 varianti**, mentre ognuna porta **7 legami responsive che variano** (`semantic/elevation/responsive/*` bordo e ombra, `tech/grid/width/content/col-12` su `maxWidth`) | 8 pin aggiunti |
+| `progress-profile-level` | `breakpoint=xs` senza pin | 1 pin aggiunto |
+
+> **Un pin su una variante che copre due bande è sbagliato per costruzione; uno che manca lo è
+> solo se qualcosa nel sottoalbero varia.** `list-file-item`, `box-message-rack-custom xs` e
+> `.cookie-banner` hanno **0 legami che variano fra i modi**: il pin mancante è **inerte**, e
+> aggiungerlo sarebbe rumore. Il predicato che ordina il lavoro non è «manca il pin» ma
+> **«quante variabili del sottoalbero cambiano fra i modi»** — su `card-posteid-data` sono
+> sette per variante, e senza pin tutte e otto rendevano sulla tela la superficie di **xs**.
+
+**Cancello**: 204 frame, quattro impronte **identiche al baseline** (`1451243761 · 3239505324 ·
+1553767267 · 4015172877`), zero stantie e zero sbordi — e ogni scrittura ha riportato la
+scatola invariata (`348x150 → 348x150`, `720x368,6 → 720x368,6`). *Un colore e un'ombra non
+impaginano*, ed è esattamente la ragione per cui otto varianti rendevano la banda sbagliata da
+sempre senza che nessun cancello numerico potesse vederlo.
