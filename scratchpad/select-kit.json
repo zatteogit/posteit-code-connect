@@ -1,0 +1,610 @@
+{
+ "414": [
+  {
+   "cls": "form-group form-group-abs",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 356,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 1px 0px",
+    "bc": "rgb(26, 28, 30) | rgb(26, 28, 30) | rgb(144, 145, 148) | rgb(26, 28, 30)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 356,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs disabled",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 356,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(144, 145, 148) | rgb(144, 145, 148) | rgb(198, 198, 201) | rgb(144, 145, 148)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m-neutral60.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 356,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs has-error",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 356,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(186, 27, 27)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 356,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  }
+ ],
+ "768": [
+  {
+   "cls": "form-group form-group-abs",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 323,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 1px 0px",
+    "bc": "rgb(26, 28, 30) | rgb(26, 28, 30) | rgb(144, 145, 148) | rgb(26, 28, 30)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 323,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs disabled",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 323,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(144, 145, 148) | rgb(144, 145, 148) | rgb(198, 198, 201) | rgb(144, 145, 148)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m-neutral60.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 323,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs has-error",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 323,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(186, 27, 27)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 323,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  }
+ ],
+ "1024": [
+  {
+   "cls": "form-group form-group-abs",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 433,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 1px 0px",
+    "bc": "rgb(26, 28, 30) | rgb(26, 28, 30) | rgb(144, 145, 148) | rgb(26, 28, 30)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 433,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs disabled",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 433,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(144, 145, 148) | rgb(144, 145, 148) | rgb(198, 198, 201) | rgb(144, 145, 148)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m-neutral60.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 433,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs has-error",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 433,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(186, 27, 27)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 433,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  }
+ ],
+ "1334": [
+  {
+   "cls": "form-group form-group-abs",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 533,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 1px 0px",
+    "bc": "rgb(26, 28, 30) | rgb(26, 28, 30) | rgb(144, 145, 148) | rgb(26, 28, 30)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 533,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs disabled",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 533,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(144, 145, 148) | rgb(144, 145, 148) | rgb(198, 198, 201) | rgb(144, 145, 148)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m-neutral60.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(144, 145, 148)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 533,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  },
+  {
+   "cls": "form-group form-group-abs has-error",
+   "fg": {
+    "h": 64,
+    "pad": "0px 0px 24px 0px",
+    "mar": "28px 0px 0px 0px"
+   },
+   "sel": {
+    "w": 533,
+    "h": 40,
+    "x": 0,
+    "y": 0,
+    "bw": "0px 0px 2px 0px",
+    "bc": "rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27) | rgb(186, 27, 27)",
+    "bg": "rgb(255, 255, 255)",
+    "img": "url(\"http://localhost:8291/assets-da/core/img/iconset/007a-expand-more-m.svg\")",
+    "bpos": "100% 50%",
+    "bsize": "20px",
+    "brep": "no-repeat",
+    "pad": "0px 20px 0px 8px",
+    "fs": "16px",
+    "lh": "22.8571px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "rad": "0px",
+    "opa": "1",
+    "txt": "Scegli un'opzione"
+   },
+   "lab": {
+    "w": 59.1094,
+    "h": 24,
+    "x": 0,
+    "y": -24.8398,
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(186, 27, 27)",
+    "pos": "absolute",
+    "top": "3px",
+    "tr": "matrix(1, 0, 0, 1, 0, -27.84)",
+    "mar": "0px 0px 4px 0px",
+    "txt": "Etichetta"
+   },
+   "wrap": {
+    "w": 533,
+    "h": 40,
+    "pos": "static",
+    "disp": "block"
+   }
+  }
+ ]
+}

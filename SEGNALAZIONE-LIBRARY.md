@@ -492,3 +492,33 @@ Terzo gradino della cascata eseguito: creato `logo-tg-poste` 226×82 nella page 
 (sezione «Illustrazioni, mappe e UI»), dal PNG del kit. ⚠ Come sempre, una copia nella
 page `Asset` rende la pagina leggibile e **non** fa entrare l'asset nel design system: la
 richiesta resta viva.
+
+## §16 — I loghi dei circuiti di pagamento: uno manca, due non scalano (06/09)
+
+Il fieldset «Campi radio boxed» di `ui-elements-form` rende una fila di **sei** loghi
+(`includes-da/object/pills-light-genericform.html`), tutti `53×36`:
+
+| kit | in library |
+|---|---|
+| `payments-PagaPp` | ✗ **non c'e'** |
+| `payments-visa` · `-visa-electron` · `-vpay` | `Carte/Circuiti` ✓ |
+| `payments-maestro` · `-mastercard` | `Carte/Circuiti` ⚠ **non scalano** |
+
+**Il primo manca.** Cercato sui componenti pubblicati: `Carta postepay` e' un set di
+**logotipi** (la scritta), non la carta; `Carte/Conto BancoPosta` e' un'altra carta. Il
+logo Postepay dei pagamenti — quadrato blu con la scritta bianca — in library non c'e'.
+Terzo gradino della cascata eseguito: creata la scheda `payments-PagaPp 106×72 (reso
+53×36)` nella page `Asset`, dall'@2x del kit.
+
+**I due che ci sono hanno un difetto di costruzione.** Portando le sei istanze da 48×32 a
+53×36, quattro circuiti su sei scalano il proprio artwork col frame; **Maestro e
+Mastercard tengono il logo alla dimensione naturale** e lo lasciano piccolo dentro un
+riquadro piu' grande. E' una proprieta' dei vincoli dentro quelle due varianti, quindi non
+si corregge dal file che le consuma.
+
+> **Richieste alla library**: (a) `payments-PagaPp` fra i loghi di pagamento; (b) i vincoli
+> di `Carte/Circuiti Type=Maestro` e `Type=Mastercard` allineati alle altre quattro
+> varianti, cosi' che il logo segua il frame.
+
+⚠ Come sempre, la copia nella page `Asset` rende la pagina leggibile e **non** fa entrare
+l'asset nel design system: la richiesta (a) resta viva.

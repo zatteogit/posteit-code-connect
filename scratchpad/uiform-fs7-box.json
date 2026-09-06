@@ -1,0 +1,1270 @@
+{
+ "414": [
+  {
+   "i": 0,
+   "cls": "box-rack box-recommended",
+   "box": {
+    "bor": "1px solid rgba(0, 0, 0, 0)",
+    "borCol": "rgba(0, 0, 0, 0)",
+    "borW": "1px",
+    "rad": "8px",
+    "bg": "rgb(242, 248, 255)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "356px",
+    "h": "162px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 356,
+    "rh": 162
+   },
+   "wrapBefore": {
+    "bor": "2px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "2px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "354px",
+    "h": "160px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "199.734px",
+    "h": "30px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 199.7344,
+    "rh": 30,
+    "txt": "Paga ora Più rapido"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgb(0, 71, 187)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0.3, 0, 0, 0.3, 0, 0)",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "checked": true,
+   "tag": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "16px",
+    "bg": "rgb(238, 220, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "600",
+    "pad": [
+     3,
+     10,
+     3,
+     10
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     8
+    ],
+    "pos": "static",
+    "top": "auto",
+    "left": "auto",
+    "w": "84.1406px",
+    "h": "24px",
+    "disp": "inline-flex",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 84.1406,
+    "rh": 24
+   },
+   "imgs": [
+    {
+     "src": "/assets-da/app/generic/img/payments-PagaPp.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-visa.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-visa-electron.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-maestro.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-mastercard.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-vpay.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "box-rack",
+   "box": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "356px",
+    "h": "118px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 356,
+    "rh": 118
+   },
+   "wrapBefore": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "356px",
+    "h": "118px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "235.016px",
+    "h": "28px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 235.0156,
+    "rh": 28,
+    "txt": "Paga con una ricarica SIM"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0, 0, 0, 0, 0, 0)",
+    "z": "-1",
+    "boxSizing": "border-box"
+   },
+   "checked": false,
+   "tag": null,
+   "imgs": []
+  },
+  {
+   "i": 2,
+   "cls": "box-rack",
+   "box": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "356px",
+    "h": "118px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 356,
+    "rh": 118
+   },
+   "wrapBefore": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "356px",
+    "h": "118px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "170.75px",
+    "h": "28px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 170.75,
+    "rh": 28,
+    "txt": "Magni dolor amet"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0, 0, 0, 0, 0, 0)",
+    "z": "-1",
+    "boxSizing": "border-box"
+   },
+   "checked": false,
+   "tag": null,
+   "imgs": []
+  }
+ ],
+ "1334": [
+  {
+   "i": 0,
+   "cls": "box-rack box-recommended",
+   "box": {
+    "bor": "1px solid rgba(0, 0, 0, 0)",
+    "borCol": "rgba(0, 0, 0, 0)",
+    "borW": "1px",
+    "rad": "8px",
+    "bg": "rgb(242, 248, 255)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "1090px",
+    "h": "122px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 1090,
+    "rh": 122
+   },
+   "wrapBefore": {
+    "bor": "2px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "2px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "1088px",
+    "h": "120px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "199.734px",
+    "h": "30px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 199.7344,
+    "rh": 30,
+    "txt": "Paga ora Più rapido"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgb(0, 71, 187)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0.3, 0, 0, 0.3, 0, 0)",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "checked": true,
+   "tag": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "16px",
+    "bg": "rgb(238, 220, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "600",
+    "pad": [
+     3,
+     10,
+     3,
+     10
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     8
+    ],
+    "pos": "static",
+    "top": "auto",
+    "left": "auto",
+    "w": "84.1406px",
+    "h": "24px",
+    "disp": "inline-flex",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 84.1406,
+    "rh": 24
+   },
+   "imgs": [
+    {
+     "src": "/assets-da/app/generic/img/payments-PagaPp.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-visa.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-visa-electron.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-maestro.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-mastercard.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    },
+    {
+     "src": "/assets-da/app/generic/img/payments-vpay.png",
+     "nat": [
+      53,
+      36
+     ],
+     "res": [
+      53,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "box-rack",
+   "box": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "1090px",
+    "h": "94px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 1090,
+    "rh": 94
+   },
+   "wrapBefore": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "1090px",
+    "h": "94px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "235.016px",
+    "h": "28px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 235.0156,
+    "rh": 28,
+    "txt": "Paga con una ricarica SIM"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0, 0, 0, 0, 0, 0)",
+    "z": "-1",
+    "boxSizing": "border-box"
+   },
+   "checked": false,
+   "tag": null,
+   "imgs": []
+  },
+  {
+   "i": 2,
+   "cls": "box-rack",
+   "box": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "1090px",
+    "h": "94px",
+    "disp": "block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 1090,
+    "rh": 94
+   },
+   "wrapBefore": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "8px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "pos": "absolute",
+    "top": "0px",
+    "left": "0px",
+    "w": "1090px",
+    "h": "94px",
+    "disp": "block",
+    "content": "\" \"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "label": {
+    "bor": "0px none rgb(26, 28, 30)",
+    "borCol": "rgb(26, 28, 30)",
+    "borW": "0px",
+    "rad": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     4,
+     0,
+     0,
+     36
+    ],
+    "mar": [
+     0,
+     0,
+     4,
+     0
+    ],
+    "pos": "relative",
+    "top": "0px",
+    "left": "0px",
+    "w": "170.75px",
+    "h": "28px",
+    "disp": "inline-block",
+    "content": "normal",
+    "transform": "none",
+    "z": "auto",
+    "boxSizing": "border-box",
+    "rw": 170.75,
+    "rh": 28,
+    "txt": "Magni dolor amet"
+   },
+   "labBefore": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "none",
+    "z": "0",
+    "boxSizing": "border-box"
+   },
+   "labAfter": {
+    "bor": "1px solid rgb(0, 71, 187)",
+    "borCol": "rgb(0, 71, 187)",
+    "borW": "1px",
+    "rad": "50%",
+    "bg": "rgba(0, 0, 0, 0)",
+    "col": "rgb(26, 28, 30)",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mar": [
+     5.008,
+     5.008,
+     5.008,
+     5.008
+    ],
+    "pos": "absolute",
+    "top": "2px",
+    "left": "0px",
+    "w": "18px",
+    "h": "18px",
+    "disp": "block",
+    "content": "\"\"",
+    "transform": "matrix(0, 0, 0, 0, 0, 0)",
+    "z": "-1",
+    "boxSizing": "border-box"
+   },
+   "checked": false,
+   "tag": null,
+   "imgs": []
+  }
+ ]
+}

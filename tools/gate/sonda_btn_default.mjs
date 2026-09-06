@@ -41,6 +41,7 @@ const pagine = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim
 const RACCOGLI = () => {
   const r2 = n => Math.round(n * 100) / 100
   const out = []
+  let ord = 0
   for (const e of document.querySelectorAll('.btn-default')) {
     const s = getComputedStyle(e)
     if (s.display === 'none' || s.visibility === 'hidden') continue
@@ -51,6 +52,11 @@ const RACCOGLI = () => {
     // il fratello ADIACENTE nel DOM, che e' cio' che il selettore `.btn + …` legge
     const prec = e.previousElementSibling
     out.push({
+      ord: ord++,
+      // il join kit <-> Figma sono le COORDINATE: i frame sono renderizzati alle
+      // larghezze del kit, quindi x/y relativi al frame coincidono alla cifra.
+      // Il protocollo vieta lo scroll, percio' il rect E' gia' in coordinate documento.
+      x: r2(b.x), y: r2(b.y),
       cls: cls.join(' '),
       testo: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
       w: r2(b.width), h: r2(b.height),

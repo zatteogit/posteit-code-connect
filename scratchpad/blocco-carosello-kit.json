@@ -1,0 +1,2014 @@
+{
+ "home": {
+  "414": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-4 e",
+    "slider": {
+     "y": 1668,
+     "h": 396,
+     "w": 414,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 1660,
+     "h": 412,
+     "w": 426,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 1668,
+     "h": 389,
+     "w": 1035
+    },
+    "titolo": {
+     "cls": "cards-text-heading",
+     "tag": "h3",
+     "y": 1870,
+     "h": 30,
+     "w": 287,
+     "mar": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "testo": "Poste Delivery Standard"
+    },
+    "catena": [
+     {
+      "cls": "content display-pop content-multiwrap content-",
+      "tag": "div",
+      "y": 1563,
+      "h": 566,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       16,
+       0
+      ],
+      "pad": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap content-bg bg-cyan hidden-md hidd",
+      "tag": "div",
+      "y": 1652,
+      "h": 476,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       32,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 1652,
+      "h": 444,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 1668,
+      "h": 428,
+      "w": 414,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 1668,
+      "h": 428,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 1668,
+      "h": 396,
+      "w": 414,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 5600.8,
+     "h": 429,
+     "w": 414,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 5592.8,
+     "h": 445,
+     "w": 426,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 5600.8,
+     "h": 422,
+     "w": 2415
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 5540.8,
+     "h": 36,
+     "w": 390,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 5516.8,
+      "h": 645,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 5516.8,
+      "h": 605,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 5516.8,
+      "h": 605,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 5600.8,
+      "h": 461,
+      "w": 414,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 5600.8,
+      "h": 461,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 5600.8,
+      "h": 429,
+      "w": 414,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "768": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-4 e",
+    "slider": {
+     "y": 1359,
+     "h": 404,
+     "w": 744,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 1351,
+     "h": 420,
+     "w": 756,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 1359,
+     "h": 397,
+     "w": 1116
+    },
+    "titolo": {
+     "cls": "cards-text-heading",
+     "tag": "h3",
+     "y": 1569,
+     "h": 30,
+     "w": 298,
+     "mar": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "testo": "Poste Delivery Standard"
+    },
+    "catena": [
+     {
+      "cls": "content display-pop content-multiwrap content-",
+      "tag": "div",
+      "y": 1254,
+      "h": 574,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       24,
+       0
+      ],
+      "pad": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap content-bg bg-cyan hidden-md hidd",
+      "tag": "div",
+      "y": 1343,
+      "h": 484,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       32,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 1343,
+      "h": 452,
+      "w": 744,
+      "mar": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 1359,
+      "h": 436,
+      "w": 744,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 1359,
+      "h": 436,
+      "w": 744,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 1359,
+      "h": 404,
+      "w": 744,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 4272.53,
+     "h": 397,
+     "w": 744,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 4264.53,
+     "h": 413,
+     "w": 756,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 4272.53,
+     "h": 390,
+     "w": 2604
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 4212.53,
+     "h": 36,
+     "w": 720,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 4188.53,
+      "h": 605,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 4188.53,
+      "h": 565,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 4188.53,
+      "h": 565,
+      "w": 744,
+      "mar": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 4272.53,
+      "h": 429,
+      "w": 744,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 4272.53,
+      "h": 429,
+      "w": 744,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 4272.53,
+      "h": 397,
+      "w": 744,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "1024": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-4 e",
+    "slider": {
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      0,
+      -12,
+      8,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 0,
+     "h": 0,
+     "w": 0
+    },
+    "titolo": {
+     "cls": "cards-text-heading",
+     "tag": "h3",
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "testo": "Poste Delivery Standard"
+    },
+    "catena": [
+     {
+      "cls": "content display-pop content-multiwrap content-",
+      "tag": "div",
+      "y": 1219,
+      "h": 626,
+      "w": 1024,
+      "mar": [
+       0,
+       0,
+       32,
+       0
+      ],
+      "pad": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap content-bg bg-cyan hidden-md hidd",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       32,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       null,
+       0,
+       null
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       -12,
+       8,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 4365.69,
+     "h": 475,
+     "w": 964,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 4357.69,
+     "h": 491,
+     "w": 976,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 4365.69,
+     "h": 468,
+     "w": 2254
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 4297.69,
+     "h": 36,
+     "w": 940,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 4273.69,
+      "h": 699,
+      "w": 1024,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 4273.69,
+      "h": 659,
+      "w": 1024,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 4273.69,
+      "h": 659,
+      "w": 964,
+      "mar": [
+       0,
+       30,
+       0,
+       30
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 4365.69,
+      "h": 507,
+      "w": 964,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 4365.69,
+      "h": 507,
+      "w": 964,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 4365.69,
+      "h": 475,
+      "w": 964,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "1334": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-4 e",
+    "slider": {
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      0,
+      -12,
+      8,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 0,
+     "h": 0,
+     "w": 0
+    },
+    "titolo": {
+     "cls": "cards-text-heading",
+     "tag": "h3",
+     "y": 0,
+     "h": 0,
+     "w": 0,
+     "mar": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "testo": "Poste Delivery Standard"
+    },
+    "catena": [
+     {
+      "cls": "content display-pop content-multiwrap content-",
+      "tag": "div",
+      "y": 1201,
+      "h": 592,
+      "w": 1334,
+      "mar": [
+       0,
+       0,
+       32,
+       0
+      ],
+      "pad": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap content-bg bg-cyan hidden-md hidd",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       32,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       null,
+       0,
+       null
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 0,
+      "h": 0,
+      "w": 0,
+      "mar": [
+       0,
+       -12,
+       8,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 4012,
+     "h": 397,
+     "w": 1164,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 4004,
+     "h": 413,
+     "w": 1176,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 4012,
+     "h": 390,
+     "w": 2716
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 3938,
+     "h": 42,
+     "w": 1140,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 3914,
+      "h": 627,
+      "w": 1334,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 3914,
+      "h": 587,
+      "w": 1334,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 3914,
+      "h": 587,
+      "w": 1164,
+      "mar": [
+       0,
+       85,
+       0,
+       85
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 4012,
+      "h": 429,
+      "w": 1164,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 4012,
+      "h": 429,
+      "w": 1164,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 4012,
+      "h": 397,
+      "w": 1164,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "brand": {
+  "414": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 5387.23,
+     "h": 429,
+     "w": 414,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 5379.23,
+     "h": 445,
+     "w": 426,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 5387.23,
+     "h": 422,
+     "w": 2415
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 5327.23,
+     "h": 36,
+     "w": 390,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 5303.23,
+      "h": 645,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 5303.23,
+      "h": 605,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 5303.23,
+      "h": 605,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 5387.23,
+      "h": 461,
+      "w": 414,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 5387.23,
+      "h": 461,
+      "w": 414,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 5387.23,
+      "h": 429,
+      "w": 414,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "768": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 4437.27,
+     "h": 397,
+     "w": 744,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 4429.27,
+     "h": 413,
+     "w": 756,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 4437.27,
+     "h": 390,
+     "w": 2604
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 4377.27,
+     "h": 36,
+     "w": 720,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 4353.27,
+      "h": 605,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 4353.27,
+      "h": 565,
+      "w": 768,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 4353.27,
+      "h": 565,
+      "w": 744,
+      "mar": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 4437.27,
+      "h": 429,
+      "w": 744,
+      "mar": [
+       16,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 4437.27,
+      "h": 429,
+      "w": 744,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 4437.27,
+      "h": 397,
+      "w": 744,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "1024": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 4413.27,
+     "h": 475,
+     "w": 964,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 4405.27,
+     "h": 491,
+     "w": 976,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 4413.27,
+     "h": 468,
+     "w": 2254
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 4345.27,
+     "h": 36,
+     "w": 940,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 4321.27,
+      "h": 699,
+      "w": 1024,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 4321.27,
+      "h": 659,
+      "w": 1024,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 4321.27,
+      "h": 659,
+      "w": 964,
+      "mar": [
+       0,
+       30,
+       0,
+       30
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 4413.27,
+      "h": 507,
+      "w": 964,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 4413.27,
+      "h": 507,
+      "w": 964,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 4413.27,
+      "h": 475,
+      "w": 964,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "1334": [
+   {
+    "cls": "row slick-h-scroll-items equalize-group equalize-group-3 s",
+    "slider": {
+     "y": 3961.27,
+     "h": 397,
+     "w": 1164,
+     "mar": [
+      0,
+      -12,
+      32,
+      -12
+     ]
+    },
+    "lista": {
+     "y": 3953.27,
+     "h": 413,
+     "w": 1176,
+     "mar": [
+      -8,
+      -6,
+      -8,
+      -6
+     ],
+     "pad": [
+      8,
+      6,
+      15,
+      6
+     ]
+    },
+    "track": {
+     "y": 3961.27,
+     "h": 390,
+     "w": 2716
+    },
+    "titolo": {
+     "cls": "content-heading text-left text-sm-center",
+     "tag": "h2",
+     "y": 3887.27,
+     "h": 42,
+     "w": 1140,
+     "mar": [
+      24,
+      0,
+      8,
+      0
+     ],
+     "testo": "Notizie"
+    },
+    "catena": [
+     {
+      "cls": "content slick-h-scroll",
+      "tag": "div",
+      "y": 3863.27,
+      "h": 627,
+      "w": 1334,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "cls": "content-wrap",
+      "tag": "div",
+      "y": 3863.27,
+      "h": 587,
+      "w": 1334,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "container",
+      "tag": "div",
+      "y": 3863.27,
+      "h": 587,
+      "w": 1164,
+      "mar": [
+       0,
+       85,
+       0,
+       85
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row row-space",
+      "tag": "div",
+      "y": 3961.27,
+      "h": 429,
+      "w": 1164,
+      "mar": [
+       24,
+       -12,
+       0,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "cls": "col-xs-12",
+      "tag": "div",
+      "y": 3961.27,
+      "h": 429,
+      "w": 1164,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ]
+     },
+     {
+      "cls": "row slick-h-scroll-items equalize-group equali",
+      "tag": "div",
+      "y": 3961.27,
+      "h": 397,
+      "w": 1164,
+      "mar": [
+       0,
+       -12,
+       32,
+       -12
+      ],
+      "pad": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

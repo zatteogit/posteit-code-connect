@@ -1,0 +1,67 @@
+BUILDING BLOCK · va in uno SLOT, non composto in pagina. Il tier non è nel nome: lo portano questa riga e la pill del cartiglio, che devono concordare.
+
+tile-row/.tile-col. layout=fluid lascia le colonne a contenuto, fixed le distribuisce in modo uniforme, double crea due gruppi di campi. Leading, Fields e Actions sono slot; il responsive è demandato all’auto-layout e ai mode, non a varianti breakpoint.
+
+@ancora sel=”.panel-tile .tile-row” pagina=”/pages/posteit-area/private/myposte/bacheca.shtml”
+
+ANCORA CORRETTA IL 06/08. Era sel=”.tile-col.tile-col-addon.align-content-start.align-content-md-center”, e sbagliava in due modi: puntava a una COLONNA FIGLIA (l addon) invece che alla riga che questo componente modella, e ci portava dentro due utility di allineamento, una delle quali responsive (align-content-md-center). Quinto caso della stessa specie oggi: i selettori vengono dai template Code Connect, e un template descrive l istanza in una pagina, non il componente.
+
+MISURATO sulla riga, alle quattro larghezze: nessuna proprieta si muove. La larghezza e fluida (317-670-890-1090) e l altezza segue il contenuto (214-190-68-68) — e larga quanto il contenitore e alta quanto i fratelli, quindi nessuno dei due numeri e suo. Il flag di scatti.mjs «solo la SCATOLA cambia, le proprieta CSS no» era corretto.
+
+QUELLO CHE CAMBIA DAVVERO, e non e un valore: a xs la colonna addon esce dal flusso. La regola e in core.css:6719, dentro @media (max-width 767px), e su .panel-tile .tile-row .tile-col + .tile-col-addon imposta position absolute, top 0, right 0, display block — cioe si ancora in alto a destra invece di stare in riga.
+
+RISOLTO IL 06/08, senza asse breakpoint. layoutPositioning NON e legabile a una variabile, ma paddingRight si: Actions e ora ABSOLUTE ancorato a destra (vincolo MAX; verticale MIN, o CENTER su layout=selectable, cioe lo stesso allineamento che aveva in flusso), e la riga porta component/tile/row/padding-right-actions — 0 a xs, 46 da sm (larghezza di Actions 30 + gap 16).
+
+Cosi lo spazio si riserva o no a seconda della banda, che e esattamente cio che il kit fa togliendo l addon dal flusso. Provato su un istanza larga 340: a xs Fields fa 276 e Actions resta ancorata al bordo destro (il testo le passa sotto); a lg Fields fa 230. E a sm+ l equivalenza con il flusso e esatta: Fields resta 670/702/670 come prima della modifica, quindi nessuna istanza esistente si muove.
+
+NOTA sull addon: nel kit ce ne sono DUE per riga. Il primo (nessun fratello precedente) e static a ogni banda — la regola e `.tile-col + .tile-col-addon`, che vuole un fratello prima — ed e lo slot Leading. Il secondo, lo slot Actions, e quello che a xs va absolute: misurato 24x42 a 375 contro 24x190 a 768. Una misura precedente che dava 27x214 costante era del PRIMO, cioe dell addon che la regola non tocca mai.
+
+SPECIFICA ASSET — fonte ASSET-GRAFICI.md (lug-26; applicata il 09/08/2026).
+Questa famiglia non è tra i componenti con specifica dimensionale/focus in ASSET-GRAFICI.md. Il main usa quindi un segnaposto di ruolo «contenuto documento» senza contorno focus; l’eventuale immagine reale è contenuto autorato.
+Regola: il main porta il segnaposto; le immagini vere restano nelle istanze di esempio/pagina. Dove esiste, mostra-specifica è true sul main e false sulle istanze editoriali.
+
+⚠ 19/08 — FRECCIA D’AZIONE, e la prima diagnosi era sbagliata. Avevo scritto che la variante `selectable` aveva `counterAxisAlignItems: CENTER` dove le altre hanno MIN: quella proprieta’ NON governa la freccia, perche’ lo slot `Actions` e’ ABSOLUTE in tutte e tre le varianti e un figlio assoluto ignora l’allineamento del genitore. Il carrier vero e’ il suo `constraints.vertical`, che su `selectable` era CENTER contro il MIN dei fratelli.
+
+Misurato il kit (bacheca, 4 larghezze): il `.tile-col-addon` porta `align-content-start align-content-md-center`, quindi la freccia sta in cima a xs e sm (svg a 9,64 dal bordo della .tile-row) e centrata da 992 (22,81). Non e’ un valore solo: e’ una rampa per modo. Portato il vincolo a MIN con y=0 e messo `component/tile/row/actions-padding-top` (6,64 / 6,64 / 19,81 / 19,81) sul paddingTop dello slot — il padding e’ l’unico carrier per-modo disponibile, perche’ ne’ `constraints` ne’ `layoutAlign` sono legabili a una variabile. Verificato: scostamento del glifo a delta 0 sulle 8 istanze di bacheca.
+
+Due trappole pagate qui. `constraints` NON e’ sovrascrivibile su un’istanza, quindi si corregge sul main o da nessuna parte. E il vincolo `STRETCH`, provato prima, ricalcola `y` e altezza in funzione dell’altezza del genitore: sulle istanze (righe da 190 e 68) dava scostamenti di 52 e −22. Con `MIN` la `y` resta quella del main e il padding fa tutto il lavoro.
+
+🔓 PUBBLICO dal 28/08 — il punto iniziale è stato tolto. In Figma il punto davanti al nome NON è una convenzione: è il meccanismo che NASCONDE il componente dal pannello Assets dei file che consumano la library. Decisione dell’utente del 28/08: **il punto vuol dire interno**. Questo componente non è interno — misurato sulle 50 schermate: ospite obbligato di tile-field. Un numero di riempimenti che CAMBIA da pagina a pagina non può venire da contenuto ereditato dello slot: lo autora chi compone, quindi gli serve trovarlo. La granularità (`atom` / `building-blocks`) resta nel percorso del nome, dove non si confonde col public/private.
+
+⚠ 05/09 — LA RISERVA ERA 0/46 E VALE 16/40, E LEADING PORTAVA LA SCATOLA DEL DISEGNO.
+Il paragrafo «RISOLTO IL 06/08» qui sopra ha il meccanismo giusto e due numeri sbagliati.
+
+Il 46 riservava per un Actions da 30 — la scatola di button-icon Size=xs — dove il kit dà
+24: il .btn.btn-xs.btn-default.btn-link.m-0 dentro il .tile-wrap misura 24x24. E lo 0 a xs
+leggeva l uscita dal flusso come assenza di riserva, dimenticando che il margin-right di 16
+resta: .tile-col:has(+ .tile-col-addon) { margin-right:16px } (core.css:5785) non è dentro la
+media query, e il .tile-col { margin:0 } che ci sta (core.css:6716) ha specificità minore.
+Il kit infatti SBORDA a xs — colonna di mezzo 43,19..340, addon 332..356.
+
+LEADING: il .tile-col-addon di testa è largo 27,19 a tutte e quattro le bande, mentre la
+casella che si DISEGNA è 18x18. Il resto è il padding del label
+(.form-check [type=checkbox] + label { padding: .85rem .85rem 1.125rem .85rem }, core.css:5789).
+Campionando i pixel a scala 4 l inchiostro sta a x 5..23 dentro una colonna di 28: da qui il
+padding 5 / 4,19 sullo slot. La scatola è quella del kit, non quella del disegno.
+
+FIELDS ospita la .row.gx-3 annidata, che è margin: 0 -8 sulla riga e padding: 0 8 sulle celle:
+la RIGA è quindi larga Fields + 16 e sporge di 8 per lato. Si modella con Fields a CENTER,
+clipsContent false, e la riga FIXED a Fields + 16; le celle portano la larghezza di SCATOLA
+(riga × N/12, con N letto dalla classe col-<banda>-N attiva) e restituiscono il gutter col
+proprio padding. Con le celle a larghezza di scatola in una riga larga solo Fields, a md e lg
+non ci stavano più su una linea e bacheca cresceva di 120.
+
+ARITMETICA, con Leading 27,19 e gap 16 — Fields è FILL, quindi Fields = larghezza − riserva − 27,19 − 16:
+  xs   356 − 16 − 27,19 − 16 = 296,81   (kit 296,81)
+  sm   670 − 40 − 27,19 − 16 = 586,81   (kit 586,81)
+  md   890 − 40 − 27,19 − 16 = 806,81   (kit 806,81)
+  lg  1090 − 40 − 27,19 − 16 = 1006,81  (kit 1006,81)
+
+MISURATO dal DOM di bacheca a 414 · 768 · 1024 · 1334 — scratchpad/tile-kit.json, sonda
+scratchpad/sonda-tile.mjs. Le otto istanze e le loro celle annidate combaciano ora col kit al
+centesimo, e le 200 altezze del cancello non si sono mosse di un pixel: era un difetto di sola
+larghezza, che è la ragione per cui era sopravvissuto a ogni misura del ciclo.
+
+CONSUMATORI, censiti sui 200 frame di pagina: layout=fluid su cerca-risultati-luoghi (16),
+conti (20) e carte (20); layout=selectable su bacheca (8). layout=fixed e expanded=true non li
+usa NESSUNO — v. la voce 31 §1 di RESIDUI.md.

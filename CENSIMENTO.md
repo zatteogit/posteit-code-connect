@@ -808,3 +808,137 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     il valore di Bootstrap e non quello del kit. Due sono già registrati insieme al §
     «stati nascosti»; il terzo è nuovo. In Figma sono modellati come sono, perché
     unificarli sarebbe una decisione del kit e non del design system.
+
+32. **`.previous-offer s` è CSS morto, e disegna un barrato che il kit non rende mai.**
+    `core.css:11599-11612` azzera la decorazione del tag `s` e mette al suo posto una riga
+    ruotata di −30° con un `::after`; `:11595` gli dà anche un corpo dedicato
+    (`.offer-box.previous-offer s span { font-size: 1.25rem }`). Ma nel markup del kit quel
+    tag **non compare mai**: le sei occorrenze del prezzo barrato sono tutte `<del>`
+    (`cards-detailed-recommended-01.html:37`, `cards-comparison-01.html:25`, `vol-01.shtml:89`,
+    `scheda-default.shtml:127`, `scheda-concept-b03.shtml:131`, `scheda-concept-a03.shtml:141`).
+    Misurato dal DOM su `gamma` e `scheda-default` a 414 e 1334: `.previous-offer s` = **0 nodi**,
+    e il barrato reso è il `line-through` di default del `<del>`. O il markup doveva usare `s`,
+    o le tre regole vanno tolte: finché convivono, chi legge il CSS modella una figura che non
+    esiste. In Figma è modellato ciò che il kit **rende** (`.component/pricing/discount`,
+    16/24 peso 400 con `line-through`).
+
+33. **`brand` include tre volte la stessa card, e le due varianti pronte non le usa nessuno.**
+    `brand.shtml:184-190` include `cards-default-icon-00a.html` **tre volte** dentro la riga
+    `hidden-xs` di «Servizi online utili»: tre card identiche col titolo **«Paga»** e l'icona
+    `ico-generic-document`. Accanto, nella stessa cartella, `cards-default-icon-00a1.html`
+    («Spedisci») e `-00a2.html` («Vieni in Poste») esistono, sono scritte, e **non le include
+    nessuna pagina** — verificato su tutto `pages/` e `includes-da/`: zero consumatori. La
+    firma e' quella di un copia-incolla: la riga `visible-xs` accanto rende invece i tre
+    `.keybtn`, che sono tre servizi **diversi**. In Figma e' riprodotto com'e' (tre «Paga»),
+    perche' il criterio e' la fedelta' alla resa; ma se i tre servizi dovevano essere diversi,
+    e' il markup a essere sbagliato, non il design.
+
+34. **`h4` e `h3` differiscono per la sola interlinea, e nel verso sbagliato.** Nella scala
+    tipografica (`core.css:309-322`, **nessuna media query**) `h3, .h3, .title-small` vale
+    `1.25rem / 1.875rem` = **20/30** e `h4, .h4` vale `1.25rem / 1.75rem` = **20/28**: stesso
+    corpo, stessa spaziatura (0), stesso peso (600). E' l'unico gradino della scala che **non
+    cambia corpo** — h2 24, h3 20, h4 **20**, h5 16, h6 14 — e cambia l'interlinea *stringendola*
+    su un livello piu' piccolo, mentre la convenzione tipografica e' l'opposto (piu' il corpo
+    scende, piu' l'interlinea si allarga in proporzione). Le due rampe sono anche l'unica coppia
+    della scala che un lettore non puo' distinguere guardando un titolo isolato.
+    Misurato dal DOM su 50 pagine x 4 larghezze: la rampa **h4 e' resa da 9 elementi per banda su
+    4 pagine** (`assistenza-chiamaci` ×6 e `myposte-index` ×2 via `cards-default-call-01/02` e
+    `cards-default-up`, `bacheca-messaggio` ×1), la rampa **h3 da ~229 per banda su 36 pagine**;
+    e **nessuno dei 139 elementi a corpo 20 cambia firma fra le quattro bande**. Se i due gradini
+    dovevano essere lo stesso, la correzione costa una riga di CSS e in Figma un token; se
+    dovevano essere diversi, e' il **corpo** a dover cambiare, non l'interlinea. In Figma sono
+    modellati tutti e due (`heading/small` 20/30 e `heading/h4` 20/28), perche' il criterio e' la
+    fedelta' alla resa — ma la voce resta aperta finche' il team non decide.
+    ⚠ Da non confondere con `.h4.content-heading` (solo `profilo`): li' il 20/28 sotto 1200 e il
+    **28/42** da 1200 vengono da `/* Pop - cross */` (`core.css:14377`), che vince su `.h4` per
+    ordine di sorgente a pari specificita' — quella e' una rampa vera e ha il suo stile
+    (`.component/section/heading-h4`).
+
+35. **`.animation-03-objgroup` e' CSS morto.** `core.css` dichiara per intero il terzo gruppo
+    di bolle — dieci `span:nth-child(N)` con durate, delay, dimensioni e colori propri, righe
+    ~1230-1330 — e **nessun markup lo porta**: zero occorrenze di `animation-03-objgroup` in
+    tutto `pages/` e `includes-da/`. Misurato dal DOM su 50 pagine: i gruppi resi sono solo
+    `-01` (9 pagine) e `-02` (6). Non orfana nessun valore — le durate 11s, 35s e 45s che il
+    `-03` porta vivono anche sul `-02` — quindi e' peso di manutenzione, non un buco.
+    ⚠ Nello stesso blocco c'e' un secondo difetto, piu' insidioso perche' *rende*:
+    `.animation-objgroup.animation-01-objgroup span:nth-child(6)` e' dichiarato **due volte**
+    con lo stesso selettore (`core.css:1040` e `:1051`), quindi vince il secondo e la prima
+    dichiarazione — `animate-move-06`, `20s`, delay `7s`, cerchio 40x40 con bordo — non rende
+    mai. La bolla resa e' `animate-move-07`, `15s`, delay `3s`, 110x110.
+
+36. **`defaultbutton`: uno spazio mancante nell'etichetta di un bottone della vetrina.**
+    `includes-da/object/pills-light-genericform-btn.html`, sezione «Buttons icon», prima riga:
+    il terzo bottone porta `defaultbutton` dove i suoi undici gemelli — nelle altre sedici
+    sezioni della stessa pillola e nella riga disabilitata subito sotto — scrivono
+    `default button`. Rende su `ui-elements-form` alle quattro larghezze, ed e' l'unica
+    occorrenza in tutto il kit. Riprodotto in Figma per fedelta' alla resa.
+
+37. **Il secondo file dell'elenco upload perde `visible-xs`, e la parola «elimina» compare
+    anche da sm.** `includes-da/object/pills-light-genericform.html:735` scrive
+    `«span class="fs-small fw-semibold"»elimina«/span»` dove la riga gemella a `:754` — e ogni
+    altra occorrenza del pattern — scrive `«span class="visible-xs fs-small fw-semibold"»`.
+    L'intenzione e' chiara e la dice l'altro span della stessa `«a»`, che porta `hidden-xs`
+    sull'icona: **icona da sm, parola a xs**. Misurato dal DOM su `ui-elements-form` a 414 e
+    1334, il secondo `li` diverge dal primo in due modi:
+
+    | | primo `li` | secondo `li` |
+    |---|---|---|
+    | 1334 — larghezza del link | **24** (sola icona) | **79** (icona + 4,5 + 50,5 di testo) |
+    | 414 — altezza del link | **26** (span `block`, 20) | **30** (span `inline`, line box 24) |
+    | 414 — altezza del `li` | **88** | **92** |
+
+    I 4px di altezza a xs sono la conseguenza aritmetica: senza `visible-xs` lo span resta
+    `inline`, quindi la sua line box e' lo strut dell'`«a»` (16/24) invece dei 20 del blocco.
+    Riprodotto in Figma per fedelta' alla resa, con la ragione scritta nel nome del nodo.
+
+38. **`qualitaà`: la parola e l'entita' scritte tutte e due.**
+    `includes-da/object/pills-light-genericform.html:963` chiude il paragrafo del blocco
+    `.form-inline` con `sondaggi di qualita&agrave; personalizzati`: l'autore ha scritto la
+    parola **senza** accento *e* l'entita', e il browser rende **«qualitaà»**. Unica occorrenza
+    nel kit (le altre nove `qualit&agrave;` sono corrette, compreso il paragrafo che sta sei
+    righe piu' su nello stesso fieldset).
+
+    Il refuso non e' cosmetico: quel carattere in piu' **cambia il punto di andata a capo a
+    xs**. Il paragrafo e' largo 356 e passa da **6 righe (144) a 7 (168)**, quindi la colonna
+    da 222 a 246 e il fieldset da 1384 a **1408** — misurato in Figma prima e dopo la
+    correzione della stringa, e con le altre tre bande ferme alla cifra. Riprodotto verbatim
+    per fedelta' alla resa.
+
+39. **`legend { color: #333333 }` di Bootstrap affiora sulle legend dei fieldset.**
+    `assets-da/vendor/bootstrap/css/bootstrap.css:2505-2513`, e `.label-like` (core.css:4821)
+    non lo sovrascrive. Conseguenza: **la stessa classe rende due colori, e il discriminante e'
+    il TAG** — su un «legend» #333333, su uno «span» #1A1C1E (ereditato dal corpo). Nel kit
+    `.label-like` sta su **96 «span» e 7 «legend»**. `#333333` non appartiene alla palette del
+    kit: la rampa dei grigi e' virata al blu (`#2f3337`, `#46474a`), questo e' un grigio neutro
+    puro e compare **solo** qui. Modellato in Figma come `color/gray/legend` +
+    `color/text/legend`, fuori dalla rampa e nominati per ruolo — la stessa forma di
+    `color/orange/focus` e `color/red/notification`.
+
+40. **`textarea` e' l'unico membro senza classe di una lista di selettori, quindi e' l'unico a
+    perdere contro Bootstrap.** `core.css:5075-5092` dichiara `border: none; border-bottom: 1px
+    solid #909194; padding: 0px 8px; height: 2.5rem` per una lista di quattordici selettori. Di
+    questi, **dodici sono `input[type=…]`** — che con l'attributo valgono (0,1,1) — e uno e'
+    `select.form-control`, (0,1,1): tutti e tredici battono `.form-control` di Bootstrap, che e'
+    (0,1,0). **`textarea` e' un selettore di elemento nudo, (0,0,1), e perde.**
+
+    Misurato dal DOM su `ui-elements-form` alle quattro larghezze: l'`«input»` rende `padding:
+    0 8px`, `height: 40`, `border-radius: 0` e il filetto inferiore del kit — cioe' cio' che
+    l'autore ha scritto; il `«textarea»` rende `padding: 6px 12px`, `height: auto` e **`border:
+    1px solid #CCCCCC` su tutti e quattro i lati**, cioe' `.form-control` di Bootstrap
+    (`bootstrap.css:2567-2584`). `#CCCCCC` non appartiene alla palette del kit — la rampa dei
+    grigi e' virata al blu (`#C6C6C9`, `#909194`) — ed e' la stessa classe gia' registrata per
+    il `buttonface` di `.btn-overlay` (§…) e per il nero dell'user agent sulle icone senza
+    modificatore di colore (§27): **un default del vendor che affiora dove la regola del kit
+    non arriva.**
+
+    ⚠ Due delle tre conseguenze sono benigne e una no. `height: auto` **serve**, perche' senza
+    di lui l'attributo `rows="6"` non avrebbe effetto e la textarea resterebbe alta 40; il
+    padding 6/12 e' una differenza di respiro. Il bordo no: una textarea incorniciata di grigio
+    chiaro su quattro lati e' un altro oggetto rispetto ai campi sottolineati che le stanno
+    accanto nella stessa pillola.
+
+    In Figma e' modellato **com'e' reso** (`text-area/border-default` = `#CCCCCC`, raggio 8,
+    quattro lati), che e' il criterio di questo progetto; la segnalazione riguarda il kit.
+    Rimedio suggerito: `textarea.form-control` invece di `textarea` nella lista — una parola,
+    e la riga `textarea.form-control { border-radius: 0.5rem }` a `core.css:5538` dimostra che
+    l'autore quella forma la conosce.

@@ -1,0 +1,152 @@
+[
+ {
+  "k": "span | sr-only | nascosto",
+  "n": 563,
+  "pagine": 50,
+  "esempi": [
+   "di navigazione",
+   "Cerca",
+   "Chiudi il lorem ipsum navigazione siti p"
+  ]
+ },
+ {
+  "k": "span | slick-sr-only | nascosto",
+  "n": 115,
+  "pagine": 14,
+  "esempi": [
+   "Precedente",
+   "Successiva",
+   "Metti in pausa il carosello"
+  ]
+ },
+ {
+  "k": "a | sr-only-focusable-abs | RESO",
+  "n": 100,
+  "pagine": 50,
+  "esempi": [
+   "Passa al contenuto principale",
+   "Passa al footer di pagina",
+   "Passa al contenuto\n        principale"
+  ]
+ },
+ {
+  "k": "span | sr-xs-only | RESO",
+  "n": 74,
+  "pagine": 39,
+  "esempi": [
+   "Area personale",
+   "Menu di navigazione",
+   "Chiudi"
+  ]
+ },
+ {
+  "k": "p | sr-only | nascosto",
+  "n": 65,
+  "pagine": 31,
+  "esempi": [
+   "Primo livello lorem ipsum del menù di na",
+   "Secondo livello lorem ipsum del menù di ",
+   "Primo livello del menù di navigazione ip"
+  ]
+ },
+ {
+  "k": "button | sr-only-focusable-abs | RESO",
+  "n": 51,
+  "pagine": 50,
+  "esempi": [
+   "Apri la barra di assistenza",
+   "Apri il menu"
+  ]
+ },
+ {
+  "k": "h2 | sr-only | nascosto",
+  "n": 49,
+  "pagine": 48,
+  "esempi": [
+   "Lorem ipsum footer titulum",
+   "Menu di navigazione lorem"
+  ]
+ },
+ {
+  "k": "span | sr-xs-only sr-sm-only sr-md-only | RESO",
+  "n": 41,
+  "pagine": 41,
+  "esempi": [
+   "Assistenza"
+  ]
+ },
+ {
+  "k": "legend | sr-only | nascosto",
+  "n": 31,
+  "pagine": 17,
+  "esempi": [
+   "Condizioni di servizio e fogli informati",
+   "Ricerca nel glossario",
+   "Dati anagrafici"
+  ]
+ },
+ {
+  "k": "h1 | sr-only | nascosto",
+  "n": 17,
+  "pagine": 17,
+  "esempi": [
+   "Poste.it Homepage",
+   "Modulo di richiesta - Lorem ipsum",
+   "Modulo di richiesta lorem ipsum - Condiz"
+  ]
+ },
+ {
+  "k": "label | sr-only | nascosto",
+  "n": 16,
+  "pagine": 15,
+  "esempi": [
+   "Cerca in Poste Italiane",
+   "Cerca lorem ipsum dixit",
+   "Lorem ipsum"
+  ]
+ },
+ {
+  "k": "span | sr-xs-only sr-sm-only | RESO",
+  "n": 16,
+  "pagine": 12,
+  "esempi": [
+   "Assistenza",
+   "Chiudi",
+   "Pierferdinando"
+  ]
+ },
+ {
+  "k": "div | sr-only | nascosto",
+  "n": 3,
+  "pagine": 3,
+  "esempi": [
+   "Altri servizi",
+   "Qualche suggerimento? Lorem impsum",
+   "Scegli dove prenotare il tuo appuntament"
+  ]
+ },
+ {
+  "k": "span | sr-xs-only sr-sm-only sr-md-only | nascosto",
+  "n": 2,
+  "pagine": 2,
+  "esempi": [
+   "Assistenza"
+  ]
+ },
+ {
+  "k": "span | sr-xs-only | nascosto",
+  "n": 2,
+  "pagine": 2,
+  "esempi": [
+   "Area personale"
+  ]
+ },
+ {
+  "k": "ol | sr-only | nascosto",
+  "n": 1,
+  "pagine": 1,
+  "esempi": [
+   "(vuoto)"
+  ]
+ }
+]

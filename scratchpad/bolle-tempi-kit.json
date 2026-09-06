@@ -1,0 +1,2431 @@
+{
+ "home": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-04",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "banner": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-04",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "menu": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "b01": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "b02": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "b03": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-03",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "b04": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "cerca-spedizioni": {
+  "gruppi": [],
+  "altri": [
+   {
+    "sel": "div.progress-bar",
+    "nome": "enlargeWidth",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "span.step-number",
+    "nome": "blink",
+    "dur": "3s",
+    "del": "0s",
+    "ease": "ease-in-out",
+    "it": "infinite"
+   },
+   {
+    "sel": "div.progress-bar",
+    "nome": "enlargeWidth",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "span.step-number",
+    "nome": "blink",
+    "dur": "3s",
+    "del": "0s",
+    "ease": "ease-in-out",
+    "it": "infinite"
+   },
+   {
+    "sel": "div.progress-bar",
+    "nome": "enlargeWidth",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "span.step-number",
+    "nome": "blink",
+    "dur": "3s",
+    "del": "0s",
+    "ease": "ease-in-out",
+    "it": "infinite"
+   },
+   {
+    "sel": "div.progress-bar",
+    "nome": "enlargeWidth",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.progress-bar",
+    "nome": "enlargeWidth",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "landing": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-04",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "premium": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-04",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ },
+ "milano-cortina": {
+  "gruppi": [
+   {
+    "cls": "animation-objgroup animation-02-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "25s",
+      "del": "4s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 5,
+      "dur": "25s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 6,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s",
+      "del": "7s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     },
+     {
+      "i": 8,
+      "dur": "45s",
+      "del": "15s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 25,
+      "h": 25
+     },
+     {
+      "i": 9,
+      "dur": "35s",
+      "del": "2s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 15,
+      "h": 15
+     },
+     {
+      "i": 10,
+      "dur": "11s",
+      "del": "0s",
+      "ease": "linear",
+      "it": "infinite",
+      "nome": "animate-DownUp",
+      "w": 150,
+      "h": 150
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   },
+   {
+    "cls": "animation-objgroup animation-01-objgroup",
+    "span": [
+     {
+      "i": 1,
+      "dur": "25s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 80,
+      "h": 80
+     },
+     {
+      "i": 2,
+      "dur": "12s",
+      "del": "2s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-02, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 3,
+      "dur": "20s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-03, animate-opacity, animate-radius",
+      "w": 60,
+      "h": 60
+     },
+     {
+      "i": 4,
+      "dur": "18s",
+      "del": "2s",
+      "ease": "linear, linear",
+      "it": "infinite, infinite",
+      "nome": "animate-move-04, animate-opacity",
+      "w": 100,
+      "h": 100
+     },
+     {
+      "i": 5,
+      "dur": "12s",
+      "del": "4s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-05, animate-opacity, animate-radius",
+      "w": 40,
+      "h": 40
+     },
+     {
+      "i": 6,
+      "dur": "15s",
+      "del": "3s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-07, animate-opacity, animate-radius",
+      "w": 110,
+      "h": 110
+     },
+     {
+      "i": 7,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 8,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 9,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "i": 10,
+      "dur": "25s, 25s, 25s",
+      "del": "0s, 0s, 0s",
+      "ease": "linear, linear, linear",
+      "it": "infinite, infinite, infinite",
+      "nome": "animate-move-01, animate-opacity, animate-radius",
+      "w": 20,
+      "h": 20
+     }
+    ]
+   }
+  ],
+  "altri": [
+   {
+    "sel": "div.picture-pattern pattern-04",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   },
+   {
+    "sel": "div.picture-pattern pattern-02",
+    "nome": "fadeIn",
+    "dur": "4s",
+    "del": "0s",
+    "ease": "ease-out",
+    "it": "1"
+   }
+  ]
+ }
+}

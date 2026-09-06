@@ -140,10 +140,12 @@ for (const f of miei) {
 // 50 schermate a 49, e il totale cala di 3533 = 1008+793+866+866.
 // 200 con `menu-detail` (il drilldown al LIVELLO 2), entrata nella page il 02/09:
 // 49 schermate del kit senza `banner`, piu' `menu` e `menu-detail`.
-// 204 dal 06/09, quando la page ha guadagnato `ui-elements-form · UI Forms
-// Elements` — una vetrina del kit che NON e' fra le 50 pagine di `pagine.tsv`,
-// quindi non entra nel ciclo per schermata e non ha una riga nel kit. Il numero
-// cambia con la page, e questa riga e' l'unico posto che se ne accorge: il
+// 204 da quando `ui-elements-form · UI Forms Elements` e' entrata nella page
+// (05/09, decisione dell'utente del 04/09): e' l'unica delle 50 schermate a non
+// venire dal gruppo «Pagine esemplificative» di `index.shtml` ma da «Design
+// language system», quindi sta in una sezione sua — la partizione della page la
+// decide il kit, e il kit la mette in un altro gruppo. Il numero cambia con la
+// page, e questa riga e' l'unico posto che se ne accorge: il
 // 14/08 il dump ha perso `menu` (4 righe su 200) con `monche` vuoto, cioe'
 // senza che niente lo dicesse.
 // ⚠ E il 06/09 la costante diceva ancora 200 mentre la page ne aveva 204: la
@@ -159,7 +161,19 @@ const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 // ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una
 // stessa schermata fra parti diverse. La copertura la verifica `unisci_altezze.py`
 // sul TSV ricucito, che e' anche il posto dove il totale ha senso.
-return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI,
+// IMPRONTA DELLA PARTE. La somma non basta: due errori di segno opposto dentro
+// la stessa parte la lasciano identica (successo il 03/09 con `landing` +24,
+// `premium` +24 e `bacheca-messaggio` -48 tutti in `p1`). L'impronta e' FNV-1a a
+// 32 bit calcolata con `Math.imul`, che e' esatta e quindi CONFRONTABILE con la
+// stessa funzione in Python — a differenza di `h * 0x01000193`, che sfonda i 2^53
+// del double e perde precisione. Con l'impronta il gate si legge in un numero
+// senza dover ricucire il TSV a mano.
+const impronta = (() => { let h = 0x811c9dc5;
+  const s = righe.slice().sort().join('\n');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h; })();
+
+return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI, impronta,
          attesiParte: ATTESI / PARTI,
          ok: righe.length === ATTESI / PARTI && sbordi.length === 0 && troppoGrandi.length === 0,
          frameTotali: frames.length, stantie: stantie.filter(x => miei.some(f => f.name === x)),

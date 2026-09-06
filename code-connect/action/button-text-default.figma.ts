@@ -29,6 +29,13 @@ const label = instance.getString('Label Text')
 // dello stesso asse a settanta righe di distanza. Fra due voci che si contraddicono
 // decide la misura.
 //
+// ⚠ E la classe non si CONCATENA a `btn-xs`: la sostituisce. Le due sessioni del
+// 06/09 hanno misurato lo stesso fatto e scritto due implementazioni — una che
+// aggiunge `marginClass` in coda alle classi, una che lo mette al posto della
+// taglia. A decidere e' il kit: `btn btn-responsive btn-default` compare 13 volte
+// e `btn btn-xs ... btn-responsive` mai. Concatenarle stampa una combinazione che
+// il kit non ha.
+//
 // Delle tre, solo la terza ha una classe: `.btn-responsive`, che nel kit SOSTITUISCE
 // `.btn-xs` (13 occorrenze di `btn btn-responsive btn-default`, zero con `btn-xs`).
 // Le altre due non emettono niente: il 4px lo decide la cascata, non il markup.
@@ -122,17 +129,42 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass]
 // la misura e la ragione per cui quel padding non emette nessuna classe.
 const isLink = instance.getBoolean('Is Link')
 
+// [Has Label] Property BOOLEAN (default true), costruita il 04/09. Decide se
+// l'etichetta e' VISIBILE, non se esiste: nel kit un `.btn-default` sola-icona
+// ha SEMPRE il testo nel markup, nascosto da un'utility. Censite tutte le
+// occorrenze sul markup, **31**, e si dividono in due classi:
+//   · `sr-only` (24) — l'etichetta non si rende MAI, a nessuna banda: e' un
+//     bottone icon-only e il testo resta per i lettori di schermo;
+//   · `hidden-*` (7) — si rende a certe bande e non ad altre: `hidden-xs` (6,
+//     conti e carte) e `hidden-md hidden-xs` (1, «Contatta» su myposte/index).
+// Il template non sa a quale banda appartiene l'istanza, quindi emette il caso
+// che vale sempre e non toglie mai il nome accessibile: `sr-only`. E' la stessa
+// scelta gia' fatta su `navbar-object` — un bottone sola-icona senza nome
+// accessibile non e' ammissibile, quindi `false` produce `sr-only` e non
+// l'assenza dell'etichetta. Il caso responsive resta a chi compone: nel markup
+// e' la coppia di utility, in Figma il valore per banda.
+//
+// ⚠ SENZA QUESTA PROPERTY il caso si modellava con `button-icon`, la cui ancora
+// e' `.btn-cta` — un'ancora falsa — oppure con un override `visible` muto sul
+// TEXT. E il margine dell'icona (`ms-1` / `me-1`, 4px) NON e' esprimibile qui:
+// con l'etichetta accesa e' il gap fra i due, spenta diventa il padding del
+// wrap. Il markup lo porta comunque, perche' la classe sta sull'icona.
+const hasLabel = instance.getBoolean('Has Label')
+const labelMarkup = hasLabel
+  ? figma.code`${label}`
+  : figma.code`<span class="sr-only">${label}</span>`
+
 export default {
   example: isLink
     ? figma.code`<a class="${classes}" href="#" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
-      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`
+      }${labelMarkup}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
-      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
+      }${labelMarkup}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
   id: 'button-text-default',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, state: stateClass, iconPosition, element: isLink ? 'a' : 'button' },
+    props: { size: sizeClass, state: stateClass, iconPosition, hasLabel, element: isLink ? 'a' : 'button' },
   },
 }

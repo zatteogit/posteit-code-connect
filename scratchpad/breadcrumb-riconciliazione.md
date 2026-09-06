@@ -150,3 +150,20 @@ problema: usano un altro abstract e il breadcrumb ce l'hanno a tutte le bande.
 > codificato `bande|voce | voce | voce` e `split('|')[1]` lo troncava alla prima voce: otto
 > frame sani accusati. Il controllo che l'ha smascherato non è stato rileggere il codice, è
 > stato che *tutti e otto* mancassero della stessa cosa — l'ultima voce.
+
+---
+
+# Il separatore, chiuso il 04/09 → [`famiglia-breadcrumb-separatore.md`](famiglia-breadcrumb-separatore.md)
+
+La voce 3 di `RESIDUI.md` è stata chiusa quel giorno **da due sessioni in parallelo, che sono
+arrivate alla stessa conclusione**: il `wrap` di `.atom/breadcrumbs-item` vale 17,28 e 23,88,
+cioè `12,78 + 4,5` e `19,37 + 4,5` del kit, e il verso della voce era sbagliato. Il diario che
+resta è quello della famiglia, che scompone anche i glifi; qui basta il rimando.
+
+Aggiunto dall'altra sessione, e non è nel diario di famiglia: il frame `wrap` portava
+`itemSpacing: 16` con **un figlio solo** — un valore impostato e inerte, che il pannello mostra
+come se governasse il layout. Portato a 0 sulle 5 varianti che il wrap ce l'hanno, larghezze
+invariate (17,28 · 17,28 · 23,88 · 23,88 · 17,28). E l'ancora del separatore, con la ragione dei
+due `paddingRight` frazionari (il `paddingLeft` 6,5 è `4,5 + 2`; il destro **compensa la
+differenza d'inchiostro fra i due rasterizzatori**: il kit scrive `” / ”` con gli spazi, il TEXT
+qui è `”/”` nudo), sta ora nella descrizione del set.

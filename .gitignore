@@ -121,3 +121,26 @@ kit_posteit_current/__extra/
 # ⚠ In piu' questo dump contiene i testi di TUTTI i commentatori del file: e' dato
 # di terzi, e non ha ragione di stare in un repo di codice.
 scratchpad/commenti-*.json
+
+# Gli scatti d'elemento delle sonde (`scratchpad/bullet-*.png`, 470 kB per due
+# ritagli a deviceScaleFactor 4): sono il materiale su cui si e' campionato la
+# posizione del `::marker`, non il verdetto. E' la SESTA volta che un artefatto di
+# misura entra nel repo, e vale la regola gia' scritta qui sopra: restano i
+# RAPPORTI .md. Le misure che ne escono stanno nel diario della schermata.
+scratchpad/bullet-*.png
+
+# Gli scatti dell'ELEMENTO prodotti da `tools/gate/sonda_uiform_fs.mjs --scatti=`:
+# sono il lato kit del cancello visivo di un fieldset, si rifanno in un comando e
+# pesano come tutti gli altri scatti. Nel repo resta il diario, che e' il verdetto.
+scratchpad/fs*/
+
+# `scratchpad/uiform-gate/` e `scratchpad/uiform-scatti/`: gli scatti a scala 1 dei
+# due lati del cancello visivo di `ui-elements-form` (24,5 MB in PNG). Si rifanno in
+# un comando — `tools/gate/scatta_pagine.mjs` per il kit, `get_screenshot` per Figma —
+# e vale la regola gia' scritta per `affiancate/`, `gate-visivo/` e `fs*/`: nel repo
+# restano i RAPPORTI .md, che sono il verdetto, non l'immagine su cui si e' dato.
+# ⚠ E un raster salvato e' una fotografia con una data: il 06/09 un `figma-lg.png`
+# precedente a una correzione di colore ha prodotto mezza diagnosi sbagliata. Tenerli
+# fuori dal repo e' anche il modo di non farli sembrare una fonte.
+scratchpad/uiform-gate/
+scratchpad/uiform-scatti/

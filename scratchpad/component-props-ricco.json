@@ -458,6 +458,11 @@
     }
    }
   },
+  "19417:23": {
+   "name": ".ripple",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "18625:592": {
    "name": "title-link",
    "type": "COMPONENT_SET",
@@ -623,16 +628,6 @@
      "options": null
     },
     "title#6234:1": {
-     "type": "TEXT",
-     "options": null
-    }
-   }
-  },
-  "2448:21959": {
-   "name": ".accordion-header-VOL-open-true",
-   "type": "COMPONENT",
-   "props": {
-    "title#6234:2": {
      "type": "TEXT",
      "options": null
     }
@@ -1505,11 +1500,11 @@
     }
    }
   },
-  "8750:12966": {
+  "18462:11487": {
    "name": ".media-detailed-image-wide",
    "type": "COMPONENT",
    "props": {
-    "mostra-specifica#13053:12": {
+    "show-spec#13053:12": {
      "type": "BOOLEAN",
      "options": null
     }
@@ -2597,6 +2592,11 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "17464:46": {
+   "name": "cart-promo",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "15600:46": {
    "name": "ico-cloud-assistenza-01",
    "type": "COMPONENT",
@@ -2649,6 +2649,11 @@
   },
   "14743:115601": {
    "name": "ico-cloud-ufficio-postale",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "17501:46": {
+   "name": "ico-consulente",
    "type": "COMPONENT",
    "props": {}
   },
@@ -2734,6 +2739,11 @@
   },
   "15112:116438": {
    "name": "logo-postepay-brand",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "17308:130094": {
+   "name": "logo-tg-poste",
    "type": "COMPONENT",
    "props": {}
   },
@@ -4799,6 +4809,16 @@
       "xs",
       "sm"
      ]
+    }
+   }
+  },
+  "19441:4986": {
+   "name": "carousel-track",
+   "type": "COMPONENT",
+   "props": {
+    "Slides#19441:0": {
+     "type": "SLOT",
+     "options": null
     }
    }
   },

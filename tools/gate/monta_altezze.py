@@ -45,15 +45,23 @@ FUORI_PAGE = set()   # `menu` e' rientrata il 20/08: nessuna schermata fuori dal
 # `milano-cortina`, che quell'hero lo condividono.
 RITIRATE = {'banner'}
 
-# FUORI CICLO — frame che stanno nella page «Pagine di esempio» e NON sono fra le
-# 50 schermate di `pagine.tsv`: il dump li misura (e deve, perche' il totale e' la
-# guardia contro una schermata persa) ma il ciclo per schermata non li giudica,
-# perche' non hanno una riga nel kit contro cui confrontarsi.
-# ⚠ La distinzione conta: `in_piu` senza questa riga fa fallire il montaggio per
-# sempre, e chi lo rilegge non sa se sia una vetrina aggiunta o una chiave sbagliata.
-#   • `ui-elements-form · UI Forms Elements` (06/09): una vetrina del kit
-#     (`ui-elements-*.shtml`), non una pagina di produzione.
-FUORI_CICLO = {'ui-elements-form'}
+# DA COSTRUIRE — il kit le misura, Figma non le ha ANCORA. E' il terzo caso, e
+# non va confuso con gli altri due: `FUORI_PAGE` sono schermate che i frame li
+# hanno avuti e li riavranno (si riportano i valori), `RITIRATE` sono uscite dal
+# ciclo per scelta (si escludono e basta). Queste sono ENTRATE nel ciclo e
+# aspettano di essere costruite: escluderle in silenzio le farebbe sparire dalla
+# classifica senza un errore, che e' il modo in cui una base invecchia.
+# Per questo si STAMPANO a ogni corsa, e la riga sotto e' la lista dei lavori.
+#
+# ⚠ L'insieme e' VUOTO dal 05/09, e va tenuto tale: `ui-elements-form` — l'ultima
+# entrata, per decisione dell'utente del 04/09 — ha i suoi quattro frame dal
+# 05/09, quindi `ATTESI` e' salito a 204 in `dump_altezze.js` e in
+# `unisci_altezze.py` e i baseline delle parti sono stati rigenerati. La riga
+# resta perche' il terzo caso esiste: una schermata misurata nel kit e non
+# ancora in Figma non e' ne' FUORI_PAGE (che ha i frame e li riavra') ne'
+# RITIRATA (che e' uscita per scelta), e senza questo insieme sparirebbe dalla
+# classifica senza un errore.
+DA_COSTRUIRE = set()
 
 
 def chiave(nome):
@@ -96,7 +104,7 @@ def main():
     for riga in open(os.path.join(D, 'kit-altezze.tsv')):
         if riga.strip():
             attese.add(riga.split('\t')[0])
-    mancanti, in_piu = attese - set(alt) - RITIRATE, set(alt) - attese - FUORI_CICLO
+    mancanti, in_piu = attese - set(alt) - RITIRATE - DA_COSTRUIRE, set(alt) - attese
     if mancanti or in_piu:
         sys.exit('chiavi non allineate col kit — mancanti: %s · in piu: %s'
                  % (sorted(mancanti), sorted(in_piu)))
@@ -109,6 +117,10 @@ def main():
     if riportate:
         print('⚠ valori RIPORTATI dalla base precedente (fuori dalla page): %s'
               % ', '.join(riportate))
+    da_fare = sorted(DA_COSTRUIRE)
+    if da_fare:
+        print('⚠ misurate nel kit e NON ancora in Figma (da costruire): %s'
+              % ', '.join(da_fare))
 
 
 if __name__ == '__main__':

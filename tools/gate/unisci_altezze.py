@@ -16,7 +16,10 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parents[2]
 PARTI = RADICE / 'scratchpad/ciclo-schermate/grezzo/parti'
 USCITA = RADICE / 'scratchpad/ciclo-schermate/grezzo/figma.tsv'
-ATTESI, BANDE = 204, {'xs', 'sm', 'md', 'lg'}   # 200 da quando `banner` e' uscita (03/09):
+ATTESI, BANDE = 204, {'xs', 'sm', 'md', 'lg'}   # 204 da quando `ui-elements-form` e' entrata
+# (05/09): e' l'unica delle schermate a venire dal gruppo «Design language system» di
+# `index.shtml` invece che da «Pagine esemplificative», quindi sta in una sezione sua.
+# Prima 200, da quando `banner` e' uscita (03/09):
 # era un SOTTOINSIEME PROPRIO di `home` — 8 include tutti gia' in home, e in Figma 33 main
 # contro 65, con l'insieme «solo in banner» vuoto — quindi come esempio non aggiungeva nulla.
 # Prima 200 (49 schermate del kit senza `banner`, piu' `menu` e `menu-detail`), 200 da `menu`
