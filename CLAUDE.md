@@ -17146,3 +17146,54 @@ aritmetiche, e a decidere è il `display` del contenitore.*
 > La verifica resta quella prescritta — **le quattro colonne alte uguale** (1512 = 54 × 28), mai
 > il conteggio dei `\n` — e si legge anche dal raster: **54 bande di inchiostro a passo 28**
 > sull'intera altezza, che è la prova che nessuna colonna è andata a capo.
+
+## La property che nessun nodo referenzia: nona volta, e il censimento la rende sicura (06/09)
+
+Il bottone «Annulla» del file upload rendeva **82 × 36** dove il kit dà **53,06 × 36**, con
+`Has Icon: false` **e l'icona accesa**. Il difetto non era dell'istanza: su `button-default`
+e `button-default_on-color` il nodo dell'icona **non referenziava la property** — dichiarata,
+impostata giusta, e nessun layer a leggerla.
+
+> **A nominarla è l'incoerenza fra fratelli, e il conto la dimensiona senza aprire il kit**:
+> `link` 6/6, `title-link` 6/6, `button-solid` 32/32, **`button-default` 8/36**,
+> **`button-default_on-color` 3/12**. Dentro `on-color` la partizione è pulita — le tre
+> `Size=default` cablate, le nove `Size=xs` no — cioè la firma di un cablaggio fatto a metà,
+> non di una dimenticanza sparsa.
+
+> **Il censimento che autorizza la scrittura conta chi CHIEDE cosa, non quante istanze ci
+> sono.** Sulle 204 bande le istanze delle 37 varianti scoperte sono **358**: **347 con
+> `Has Icon: true`**, per cui cablare è un **no-op** (l'icona c'era e resta), e **11 con
+> `false`**, tutte sulla schermata in lavorazione — le uniche che la correzione tocca. La
+> sicurezza era nota *prima* di scrivere, e il gate l'ha confermata: **quattro impronte
+> identiche al baseline** (431589412 · 1247644613 · 4023977461 · 2724304731).
+
+⚠ **E la stessa passata ha scoperto un difetto di altezza che nessun cancello poteva
+vedere**: a xs un `.btn-xs` indossava `body/medium/semibold` (16/24) invece di
+`.component/button/label/xs` (14/30) — 130 × **30** contro i 114 × **36** del kit, un
+`textStyleId` sovrascritto sull'istanza. Corretto, e le 204 altezze non si sono mosse: in
+quella riga il bottone non è l'elemento più alto. *Un difetto di altezza dentro una riga che
+un fratello domina è invisibile al cancello per costruzione, ed è la ragione per cui era
+sopravvissuto.*
+
+**Fatti del kit da non ri-derivare** (`.dragging-upload`, `core.css:6638-6669`, misurato dal
+DOM alle quattro bande — la struttura è **identica**, cambia solo la larghezza della cella):
+`margin-top: 24` + `padding-bottom: 24`, quindi la riga vale `24 + guscio + 24`;
+`.dragging-upload-percentage` è `#f6f6f6` con `border: 1px solid #f6f6f6`, raggio `.4rem` =
+6,4 e `p-3`; `.dragging-upload-bordered` è `2px dashed #0047bb`, stesso raggio e stesso
+padding. Guscio **287** a riposo (contenuto 24+48+8+48+8+73+8 = 217) e **270** in caricamento
+(24+36+8+48+8+68+8 = 200). L'avanzamento è un `style="background: linear-gradient(90deg,
+#eef0ff 54%, #f6f6f6 54%)"` **inline sul markup**, cioè editoriale.
+
+> **Il guscio era modellato con `padding 17 + strokesIncludedInLayout: false`** — stesso
+> numero, ricetta sbagliata. Portato a `padding 16 + incl: true`: **zero pixel**, e il modello
+> smette di emulare il border-box con un padding gonfiato. È la ricetta della superficie
+> applicata a un pannello che non è una card.
+
+> ⚠ **`upload_assets` posa l'immagine su un frame della page «Cover», non sul nodo chiesto** —
+> terza occorrenza. Si legge l'`imageHash` dalla risposta, si scrive a mano nei `fills` e si
+> **rimuove** il nodo posato: la risposta dice `success` in entrambi i casi.
+
+> ⚠ **`get_screenshot` non accetta un percorso d'istanza (`I…;…`)**, e dopo una scrittura
+> dentro un'istanza l'id del nodo è comunque cambiato. Il lato Figma di un cancello visivo su
+> materiale annidato si prende **clonando il nodo alla radice di una page sandbox** e
+> rimuovendo il clone dopo — non cercando l'id giusto.

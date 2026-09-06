@@ -128,3 +128,8 @@ scratchpad/commenti-*.json
 # misura entra nel repo, e vale la regola gia' scritta qui sopra: restano i
 # RAPPORTI .md. Le misure che ne escono stanno nel diario della schermata.
 scratchpad/bullet-*.png
+
+# Gli scatti dell'ELEMENTO prodotti da `tools/gate/sonda_uiform_fs.mjs --scatti=`:
+# sono il lato kit del cancello visivo di un fieldset, si rifanno in un comando e
+# pesano come tutti gli altri scatti. Nel repo resta il diario, che e' il verdetto.
+scratchpad/fs*/

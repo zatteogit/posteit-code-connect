@@ -1314,3 +1314,114 @@ lead.layoutSizingVertical = 'FILL';        // ← il rowspan
 
 **Restano**: la pillola `GenericForm` (9912,03 · 6896,13 · 6776,13 · 6668,13, la più grande
 della pagina) e il **riordino** delle pillole nell'ordine del kit.
+
+---
+
+## Giro 15 — il fieldset 3 «Campi file upload», e la property che nessun nodo referenziava
+
+Il fieldset chiude a **1138 · 1114 · 1114 · 1114**, il kit alla cifra, e il cancello
+visivo a lg dà **3,58 %** di blocchi accesi — tutta rasterizzazione (fase del
+tratteggio, antialiasing del testo).
+
+Il fieldset è composto con la famiglia che c'era già: **`file-upload`** (`3665:27860`,
+asse `state = default | hover | uploading`, **zero consumatori** fuori dalla vetrina di
+Input). Non c'era niente da progettare — c'era da portarla al kit.
+
+### La misura del kit
+
+`.dragging-upload` è `margin-top: 24` + `padding-bottom: 24` (`core.css:6640`), quindi
+la riga vale `24 + guscio + 24`. Il guscio `.dragging-upload-percentage` ha
+`background: #f6f6f6`, `border: 1px solid #f6f6f6`, `border-radius: .4rem = 6,4` e
+`p-3` (16); dentro, `.dragging-upload-bordered` ha `border: 2px dashed #0047bb`, stesso
+raggio, stesso padding. La struttura è **identica alle quattro bande** — cambia solo la
+larghezza della cella (`col-sm-6`: 356 a xs, dove sotto 768 vale l'intera riga, poi
+323 · 433 · 533).
+
+| | contenuto | bordato | guscio | riga |
+|---|---:|---:|---:|---:|
+| box 1 e 2 (`default`) | 24+48+8+48+8+73+8 = 217 | 253 | **287** | 335 |
+| box 3 (`uploading`) | 24+36+8+48+8+68+8 = 200 | 236 | **270** | 318 |
+
+E `row1` (il `.box-editable-area`) vale 134 a xs e 110 da sm: il `margin-top: 24`
+dell'`h3` **esce dal box** (che non ha né padding né bordo) e il `margin-bottom: 8` del
+`<p>` collassa col `mb-4` del box → `24 + box + 24`.
+
+### Il difetto che bloccava: una property dichiarata che nessun nodo referenzia
+
+Il bottone «Annulla» del box 3 rendeva **82 × 36** dove il kit dà **53,06 × 36**, e
+l'istanza aveva `Has Icon: false` **con l'icona accesa**. Il difetto non era suo: su
+`button-default` e `button-default_on-color` il nodo dell'icona **non referenziava
+`Has Icon`** — dichiarata, impostata giusta, e senza nessun layer a leggerla. È la nona
+occorrenza della classe.
+
+> **A nominarla è stata l'incoerenza fra fratelli, e il conto la dimensiona senza il
+> kit**: `link` 6/6, `title-link` 6/6, `button-solid` 32/32, **`button-default` 8/36**,
+> **`button-default_on-color` 3/12**. Dentro `on-color` la partizione è pulita — le tre
+> `Size=default` cablate, le nove `Size=xs` no — cioè la firma di un cablaggio fatto a
+> metà, non di una dimenticanza sparsa.
+
+> **Il censimento che ha autorizzato la scrittura conta chi chiede cosa, non quante
+> istanze ci sono.** Sulle 204 bande le istanze delle 37 varianti scoperte sono **358**:
+> **347 con `Has Icon: true`** — per loro cablare è un **no-op**, l'icona c'era e resta —
+> e **11 con `false`**, tutte su `ui-elements-form`, cioè le uniche che il cablaggio
+> corregge. La correzione era sicura *prima* di scriverla, e il gate lo conferma: **le
+> quattro impronte identiche al baseline** (431589412 · 1247644613 · 4023977461 ·
+> 2724304731).
+
+⚠ E ha scoperto un difetto mio: a xs il «Scarica di nuovo» della pillola Liste indossava
+**`body/medium/semibold`** (16/24) invece di `.component/button/label/xs` (14/30) — un
+`textStyleId` sovrascritto sull'istanza. 130 × 30 contro i **114 × 36** del kit.
+Riportato allo stile giusto; le altezze di pagina non si sono mosse, perché in quella
+riga il bottone non è l'elemento più alto — *un difetto di altezza dentro una riga che un
+fratello domina è invisibile al cancello, ed è la ragione per cui era sopravvissuto.*
+
+### `file-upload` portata al kit
+
+- **`uploading` era alta 287 come le sorelle, e il kit dà 270.** Il suo bordato aveva
+  `padding [0,0,0,0]` e `gap 32`: numeri che non vengono da nessun margine del kit.
+  Rimesso `[40,16,24,16] + gap 8` (cioè `16 + il margin-top 24 dell'h2` sopra e
+  `16 + il margin-bottom 8` sotto), più un frame `p (button)` con `pad [24,0,8,0]` che
+  porta i due margini del `.btn` — e il totale esce **236** da sé.
+- **Il testo diceva «Documento_nomefile.pdf» e il kit dice «Documento.pdf»**, con
+  `body/large/regular` (20/28) dove il kit dà 16/24 e un `\n` che faceva scattare il
+  `paragraphSpacing` dello stile (56 invece di 48). Il `<br>` del kit va come
+  **LINE SEPARATOR** (U+2028).
+- **La ricetta della superficie**: i tre gusci erano `padding 17 + strokesIncludedInLayout:
+  false`, che rende lo stesso numero e non è la ricetta di questo file. Portati a
+  `padding 16 + incl: true` (e i bordati da `[42,18,26,18]` a `[40,16,24,16]`): **zero
+  pixel**, e il modello smette di emulare il border-box con un padding gonfiato.
+
+### L'asset: terzo gradino della cascata
+
+`ico-upload.png` (62×48, `@2x` 124×96) non è in library **e non era nella page `Asset`**:
+creata la scheda `ico-upload 62x48` col percorso nel nome e la descrizione che dichiara il
+gradino. I due `SEGNAPOSTO — grafica upload 62×48` delle varianti `default` e `hover` sono
+ora istanze — altezze invariate, perché il segnaposto era già alla misura giusta.
+
+⚠ **`upload_assets` ha posato l'immagine su un frame della page «Cover»**, non sul nodo
+chiesto: si legge l'`imageHash` dalla risposta, si scrive a mano nei `fills` e si rimuove
+il nodo posato. La risposta dice `success` in entrambi i casi.
+
+### Lo strumento
+
+`tools/gate/sonda_uiform_fs.mjs` accetta ora `--scatti=<dir>` e salva lo **scatto
+dell'elemento** a scala 1, una banda per file: è il lato kit del cancello visivo di un
+fieldset. Uno scatto a pagina intera non serve — la pagina è alta 40k px e il fieldset ci
+si perde. Il lato Figma si prende **clonando il fieldset alla radice della page sandbox**:
+`get_screenshot` non accetta un percorso d'istanza (`I…;…`), e dopo una scrittura dentro
+un'istanza l'id del nodo è comunque cambiato.
+
+### Il conto della pillola GenericForm
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| fs0 · Campi base | 1038 | 598 | 550 | 550 |
+| fs1 · Campi con label | 2137,19 | 1187 | 1163 | 1163 |
+| fs2 · Campi inline | 756 | 478 | 454 | 394 |
+| **fs3 · Campi file upload** | **1138** | **1114** | **1114** | **1114** |
+| form finora | 5069,19 | 3377 | 3281 | 3221 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+
+Restano i fieldset **4-9**: 675,59/486,88 · 426/310 · 1408/944/920/872 · 620/508 ·
+403/280 · 1232,25/896,25. ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun
+filetto).
