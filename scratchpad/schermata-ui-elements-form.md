@@ -2095,3 +2095,134 @@ Cioe' **fs9 alla cifra** (1232,25 / 896,25 / 896,25 / 896,25): e' l'unico che re
 > firma era leggibile senza ricalcolare: un residuo che non cala su tre bande dopo aver
 > composto un fieldset alto 280 su tutte e quattro e' impossibile per costruzione. *Il
 > controllo costa una riga di aritmetica: `kit − form`, calcolato invece che copiato.*
+
+
+## Giro 21 — fieldset 9 «Textarea» (06/09): dieci su dieci
+
+Ultimo fieldset. Il form esce **9834,0371 · 6802,1299 · 6682,1299 · 6574,1299** contro i
+9834,03 · 6802,13 · 6682,13 · 6574,13 del kit — **|Δ| ≤ 0,008 alle quattro bande** — e il
+fieldset **1232,25 · 896,25 · 896,25 · 896,25**, cioe' esattamente il residuo che il giro 20
+aveva predetto. Σ della schermata **30270,53 → 22450,00**. Cancello: 204 righe, `ok: true`,
+zero stantie e zero sbordi, **quattro impronte identiche alla baseline in repo** — ed era una
+previsione, non una speranza, perche' il censimento diceva zero consumatori.
+
+### Il kit, misurato (`scratchpad/uiform-fs9.json`, quattro bande)
+
+Markup: `col-sm-12 > box-editable-area mb-4 > h3.area-heading`, poi **quattro righe**, ognuna
+`col-sm-6 col-sm-push-6` (un `div.mt-0.mb-6.my-sm-4` con dentro un `p` che apre con uno
+`strong`) + `col-sm-6 col-sm-pull-6` (`.form-group.form-group-abs` con `label.control-label` e
+`textarea.form-control rows="6"`). Aritmetica, da non ri-derivare:
+
+```
+riga1 = 24 (mt dell'h3) + 30 (h3) + 24 (mb-4; il mb 8 dell'h3 collassa) = 78
+campo = 28 (mt del .form-group-abs) + textarea + 24 (pb)
+        textarea = 151,0625 con bordo 1px · 153,0625 con bordo 2px
+testo (da sm) = 24 + 48|72 + 24 = 96|120        (my-sm-4)
+testo (xs)    = 72, margini [0,0,40,0]          (mt-0 mb-6)
+riga (da sm)  = max(campo, testo) = 203,0625 | 205,0625
+riga (xs)     = 72 + 40 + 175,0625|177,0625 = 287,0625 | 289,0625
+                       ↑ max(mb-6 40, mt del form-group 28)
+```
+
+Celle: xs 356 (impilate), sm 323, md 433, lg 533 = `(contenuto − 24)/2`. Vernice: base 1px
+`#CCCCCC` su fondo `#FFFFFF` raggio 8; errore 2px `#BA1B1B`; valid 2px `#006D36`; disabled 2px
+**tratteggiato** `#C6C6C9` a fondo trasparente, con la label `#909194`.
+
+⚠ **fs9 non ha `.separator`**: padding 0, nessun filetto, niente +16. Il giro 20 l'aveva gia'
+scritto e la misura lo conferma.
+
+### `textarea` e' l'unico membro senza classe di una lista di quattordici selettori
+
+`core.css:5075-5092` dichiara `border: none; border-bottom: 1px solid #909194; padding: 0 8px;
+height: 2.5rem` per quattordici selettori. Dodici sono `input[type=…]` (specificita' 0,1,1) e
+uno e' `select.form-control` (0,1,1): tutti battono `.form-control` di Bootstrap (0,1,0). Il
+quattordicesimo e' **`textarea` nudo** (0,0,1), e **perde**. Misurato dal DOM: l'`input` rende
+la regola del kit, la `textarea` rende `1px solid #CCCCCC` su quattro lati con `padding: 6px
+12px` e `height: auto`.
+
+> **`height: auto` serve** — senza, `rows="6"` non avrebbe effetto. Il difetto e' il **bordo**,
+> e il rimedio e' una riga: `textarea.form-control` invece di `textarea`. Registrato come
+> `CENSIMENTO.md` §40, e in Figma si modella la resa — cioe' il bordo di Bootstrap — perche' il
+> criterio e' la fedelta' al reso.
+
+### La famiglia `text-area`, riconciliata — e il censimento che l'ha resa gratis
+
+Quattro correzioni sulle 15 varianti (`8841:158115`, page Input), tutte a **zero consumatori
+vivi**: verificato con **due metodi che hanno punti ciechi diversi** — `getInstancesAsync` per
+variante (che non vede le istanze dentro uno SLOT) e una camminata su tutte e 18 le page con
+`skipInvisibleInstanceChildren = false` (~165k nodi). Zero da tutti e due, ed e' questo a
+rendere il giro a rischio nullo.
+
+1. **`strokesIncludedInLayout = true`** sul frame `input` di tutte e 15 — la ricetta della
+   superficie, cioe' il `border-box` del CSS.
+2. Il legame di **`minHeight` spostato da `input` a `input-text`**, e il token
+   `component/text-area/min-height` ri-valorizzato **151,06 → 137,0625** (= 151,0625 − 12 di
+   padding − 2 di bordo): cosi' la scatola **deriva** come `contenuto + 12 + 2 × spessore`
+   invece di essere dichiarata.
+3. I **quattro spessori per lato legati** a `stroke/default` (stati 1px) o `stroke/strong`
+   (stati 2px). Prima: 4 varianti su 15 legavano `stroke/default`, undici scrivevano un **2
+   letterale**.
+4. `label-container`: `paddingTop 2,32`, `paddingBottom 0`.
+
+Verifica in chiamata pulita: **15 su 15 al kit alla cifra** — 203,0625 con 1px e 205,0625 con
+2px, **e il secondo numero non e' mai stato scritto**.
+
+> **Con `counterAxisAlignItems: 'CENTER'` conta solo la DIFFERENZA dei due padding**, non i
+> loro valori: `padTop − padBottom = 2 × 3,16 − 4 = 2,32` mette il testo alto 24 a 3,16 e
+> l'icona di stato alta 14 a 8,16 (il kit da' 7,94). Le altezze non si muovono perche' la
+> banda e' `FIXED 28`.
+
+### L'etichetta flottante 5px troppo in alto — e perche' e' stata corretta solo qui
+
+Il cancello visivo l'ha nominata; nessun cancello numerico poteva vederla, perche' la banda
+della label e' `FIXED 28` e l'altezza non cambia. La causa e' in `core.css:4816-4920`:
+
+```css
+.form-group.form-group-abs { margin-top: 1.75rem }                            /* 4816 */
+.form-group.form-group-abs label { left:8px; top:.375rem; position:absolute }  /* 4851 */
+.form-group.form-group-abs label.active,
+.form-group.form-group-abs label.stable {
+  transform: translateY(-116%); font-size:.875rem; top:3px; left:0 !important } /* 4868 */
+```
+
+→ la label alzata sta a `28 − (1,16 × 24 − 3) = **3,16**` dalla cima della banda, e ne restano
+**0,84** al campo. Con una label alta 25,1875 (le righe con icona) sono 1,7825.
+
+> **La stessa ricetta e' aperta da giorni su `text-field` (`RESIDUI.md` §6) e li' resta
+> aperta, perche' `label-container` serve DUE pattern e su `text-field` il caso e' ambiguo.**
+> Qui non lo e': un grep sul markup dice che **tutte e quattro le textarea del kit sono
+> `form-group-abs`**, quindi per `text-area` il pattern e' unico e la correzione e' esatta per
+> costruzione. *Un difetto identico su due famiglie non e' la stessa correzione: a decidere e'
+> quanti pattern del kit quella famiglia deve servire.*
+
+### Il cancello visivo
+
+`8,49 / 7,12 / 5,30 / 4,32 %` (soglia 12), ogni regione minimizza a **`(0,0)`**, le estensioni
+d'inchiostro coincidono riga per riga, i colori dominanti combaciano e i secondari del kit sono
+frange di antialiasing sub-pixel.
+
+> ⚠ **Il primo diff diceva 76,61 %, e non era il fieldset.** La page `.backup` ha il canvas
+> `#CCCCCC` e traspariva attraverso il fieldset trasparente, mentre lo scatto d'elemento del
+> kit ha dietro il bianco della pillola. Avvolto ogni clone in un frame bianco: **9,06 %**.
+> Poi **tutte** le regioni minimizzavano a `dy = −1` — lo scatto del kit e' 898px dove Figma ne
+> rende 897, perche' l'origine dell'elemento e' frazionaria. Ritagliata una riga dal kit prima
+> di confrontare: **4,71 %**. *Due volte di fila il numero grosso era del protocollo, non del
+> file — e la firma di tutte e due e' che il diff sia UNIFORME.*
+
+> ⚠ **`get_screenshot` non accetta un nodo dentro lo slot di un'istanza**: prima «Node ID must
+> be in the format "123:456"» sul percorso `I…;…`, poi «invalid node selection» sull'id nudo.
+> Si clona il fieldset alla radice di una page e si scatta li' — e poi si rimuove il clone,
+> verificando che sia sparito.
+
+### Il conto
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| form Figma | 9834,0371 | 6802,1299 | 6682,1299 | 6574,1299 |
+| form kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+| **Δ** | **+0,0071** | **−0,0001** | **−0,0001** | **−0,0001** |
+
+Fieldset a lg: `[550, 1163, 394, 1114, 486.88, 310, 872, 508, 280, 896.25]`.
+**Dieci fieldset su dieci**, e nessun numero di altezza scritto: i padding nominano margini
+veri del kit, le celle derivano da `FILL`, e i 205,0625 degli stati a 2px escono dal modello di
+`text-area`.

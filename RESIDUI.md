@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **nove pillole su dieci** composte e a delta 0 contro il kit (la sola `Message` fuori, residuo dichiarato). Resta **[0] GenericForm**, in corso: fieldset **0-8 su 10** composti (Σ della schermata **30270,53**: le pillole stanno in sandbox, quindi il gate non si muove finche non entrano in `#main`). Il residuo del form e' **1232,24 / 896,25 / 896,25 / 896,25**, cioe' **fs9 alla cifra** — l'unico che resta. ⚠ Su `Message` il residuo dichiarato e' **+48,02 a sm** e **+44,02 a lg** (il secondo emerso il 06/09 sciogliendo una scatola stantia nella baseline di p3) |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **nove pillole su dieci** composte e a delta 0 contro il kit (la sola `Message` fuori, residuo dichiarato). Resta **[0] GenericForm**, con **tutti e dieci i fieldset composti** (06/09): il form esce **9834,04 / 6802,13 / 6682,13 / 6574,13** contro il kit, |Δ| ≤ 0,008 alle quattro bande, e Σ della schermata scende a **22450,00**. Le pillole stanno in **sandbox**, quindi il gate non si muove finche non entrano in `#main`: restano lo spostamento e il **riordino** all'ordine del kit. ⚠ Su `Message` il residuo dichiarato e' **+48,02 a sm** e **+44,02 a lg** (il secondo emerso il 06/09 sciogliendo una scatola stantia nella baseline di p3) |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -255,6 +255,25 @@ difficile**: `select` ha **zero istanze vive** sulle 204 bande — censite in qu
 interlacciate, e i cinque riscontri di `getInstancesAsync` stanno dentro COMPONENT di altre page.
 Quando si esegue, si fa **prima** su `select` (nessuna schermata chiusa da ri-verificare) e la si
 usa come controllo positivo della ricetta, poi su `text-field`.
+
+✅ **La ricetta e' PROVATA (06/09, giro 21): eseguita su `text-area`**, che e' la terza
+famiglia con lo stesso `label-container` e l'unica in cui il pattern del kit non e' ambiguo —
+un grep sul markup dice che **tutte e quattro le textarea del kit sono `form-group-abs`**.
+Quindici varianti, **zero consumatori vivi** (verificato con due metodi dai punti ciechi
+diversi: `getInstancesAsync` per variante, che non vede le istanze dentro uno SLOT, e una
+camminata su tutte e 18 le page con `skipInvisibleInstanceChildren = false`).
+
+⚠ **La forma da riusare non e' `padTop 3,16 / padBottom 0,84`: con `counterAxisAlignItems:
+'CENTER'` conta solo la DIFFERENZA dei due padding.** Su `text-area` bastano
+`paddingTop: 2,32`, `paddingBottom: 0` (`2 × 3,16 − 4 = 2,32`, dove il 4 e' l'avanzo della banda
+sul testo alto 24): il TEXT esce a 3,16 e l'icona di stato alta 14 a 8,16, contro i 7,94 del
+kit. Con `MIN` la ricetta scritta sopra e' equivalente — quello che va ricalcolato per ogni
+famiglia e' **l'avanzo**, cioe' `28 − altezza del figlio piu' alto`.
+
+*Un difetto identico su tre famiglie non e' la stessa correzione: a decidere e' quanti pattern
+del kit quella famiglia deve servire.* `text-area` uno (fatta), `select` uno (zero consumatori,
+la prossima), `text-field` due (96 istanze su cinque schermate chiuse, e le tre forme vanno
+misurate prima).
 
 Costo del rinvio: 5px di inchiostro su ogni etichetta di campo del file. Costo dell'errore:
 cinque schermate chiuse da ri-verificare a vista.
@@ -761,11 +780,12 @@ costo di composizione — le medie (**[6] Summary** 1403, **[8] Message** 2998),
 già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
 `padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
 
-**[0] GenericForm, in corso — NOVE fieldset su dieci al 06/09.** E' l'unica pillola composta
+**[0] GenericForm — DIECI fieldset su dieci, chiusa il 06/09.** E' l'unica pillola composta
 *a pezzi*, perche' vale da sola due terzi della schermata: 9834,03 / 6802,13 / 6682,13 / 6574,13
-di form contro i 40521 della pagina. Il form sta a **8601,79 / 5905,88 / 5785,88 / 5677,88** e il
-residuo e' **1232,24 / 896,25 / 896,25 / 896,25**, cioe' esattamente **fs9**. ⚠ **fs9 non ha la
-classe `.separator`**: padding 0, nessun filetto, quindi non porta il +16 degli altri.
+di form contro i 40521 della pagina. Il form esce **9834,04 / 6802,13 / 6682,13 / 6574,13**,
+|Δ| ≤ 0,008 alle quattro bande, residuo **zero**. ⚠ **fs9 non aveva la classe `.separator`**:
+padding 0, nessun filetto, quindi niente +16 — ed e' il motivo per cui il residuo predetto dal
+giro 20 (896,25 su tre bande) e' uscito alla cifra.
 
 ⚠ Questo paragrafo e' una cache di un numero che cambia a ogni giro: **si ricalcola
 (`kit − form`), non si aggiorna a mano.** Il 06/09 era stale di due giri e la tabella del

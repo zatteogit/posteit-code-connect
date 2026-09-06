@@ -913,3 +913,32 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     puro e compare **solo** qui. Modellato in Figma come `color/gray/legend` +
     `color/text/legend`, fuori dalla rampa e nominati per ruolo — la stessa forma di
     `color/orange/focus` e `color/red/notification`.
+
+40. **`textarea` e' l'unico membro senza classe di una lista di selettori, quindi e' l'unico a
+    perdere contro Bootstrap.** `core.css:5075-5092` dichiara `border: none; border-bottom: 1px
+    solid #909194; padding: 0px 8px; height: 2.5rem` per una lista di quattordici selettori. Di
+    questi, **dodici sono `input[type=…]`** — che con l'attributo valgono (0,1,1) — e uno e'
+    `select.form-control`, (0,1,1): tutti e tredici battono `.form-control` di Bootstrap, che e'
+    (0,1,0). **`textarea` e' un selettore di elemento nudo, (0,0,1), e perde.**
+
+    Misurato dal DOM su `ui-elements-form` alle quattro larghezze: l'`«input»` rende `padding:
+    0 8px`, `height: 40`, `border-radius: 0` e il filetto inferiore del kit — cioe' cio' che
+    l'autore ha scritto; il `«textarea»` rende `padding: 6px 12px`, `height: auto` e **`border:
+    1px solid #CCCCCC` su tutti e quattro i lati**, cioe' `.form-control` di Bootstrap
+    (`bootstrap.css:2567-2584`). `#CCCCCC` non appartiene alla palette del kit — la rampa dei
+    grigi e' virata al blu (`#C6C6C9`, `#909194`) — ed e' la stessa classe gia' registrata per
+    il `buttonface` di `.btn-overlay` (§…) e per il nero dell'user agent sulle icone senza
+    modificatore di colore (§27): **un default del vendor che affiora dove la regola del kit
+    non arriva.**
+
+    ⚠ Due delle tre conseguenze sono benigne e una no. `height: auto` **serve**, perche' senza
+    di lui l'attributo `rows="6"` non avrebbe effetto e la textarea resterebbe alta 40; il
+    padding 6/12 e' una differenza di respiro. Il bordo no: una textarea incorniciata di grigio
+    chiaro su quattro lati e' un altro oggetto rispetto ai campi sottolineati che le stanno
+    accanto nella stessa pillola.
+
+    In Figma e' modellato **com'e' reso** (`text-area/border-default` = `#CCCCCC`, raggio 8,
+    quattro lati), che e' il criterio di questo progetto; la segnalazione riguarda il kit.
+    Rimedio suggerito: `textarea.form-control` invece di `textarea` nella lista — una parola,
+    e la riga `textarea.form-control { border-radius: 0.5rem }` a `core.css:5538` dimostra che
+    l'autore quella forma la conosce.
