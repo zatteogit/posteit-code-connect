@@ -1,0 +1,610 @@
+{
+ "414": [
+  {
+   "cl": "has-error",
+   "testo": "Errore - Codice fiscale",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 37,
+    "y": 1051,
+    "w": 197.28,
+    "h": 25.64
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 29,
+    "y": 1045,
+    "w": 356,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 37,
+    "y": 1058.06,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Dati extra 2",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 29,
+    "y": 2404.78,
+    "w": 158.72,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 29,
+    "y": 2431,
+    "w": 308,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 29,
+    "y": 2410.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Etichetta",
+   "stable": true,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 29,
+    "y": 6612.94,
+    "w": 59.11,
+    "h": 24
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 29,
+    "y": 6637.78,
+    "w": 356,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": null
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Codice fiscale",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 29,
+    "y": 8947.78,
+    "w": 175.63,
+    "h": 24
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 29,
+    "y": 8975.78,
+    "w": 356,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 29,
+    "y": 8952.75,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Note aggiuntive",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 29,
+    "y": 9599.63,
+    "w": 186.97,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 29,
+    "y": 9625.84,
+    "w": 356,
+    "h": 153.06
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 29,
+    "y": 9605.78,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-warning",
+   "testo": "Avviso - N. Patente",
+   "stable": false,
+   "labCol": "rgb(223, 116, 0)",
+   "labBox": {
+    "x": 37,
+    "y": 1143,
+    "w": 173.7,
+    "h": 25.64
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 29,
+    "y": 1137,
+    "w": 356,
+    "h": 40
+   },
+   "bordo": "rgb(223, 116, 0)",
+   "icona": {
+    "src": "input-state-warning.svg",
+    "x": 37,
+    "y": 1150.06,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-warning",
+   "testo": "Avviso - Telefono ufficio",
+   "stable": false,
+   "labCol": "rgb(223, 116, 0)",
+   "labBox": {
+    "x": 29,
+    "y": 2220.78,
+    "w": 187.47,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 29,
+    "y": 2247,
+    "w": 91.59,
+    "h": 40
+   },
+   "bordo": "rgb(223, 116, 0)",
+   "icona": {
+    "src": "input-state-warning.svg",
+    "x": 29,
+    "y": 2226.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - N. Documento",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 29,
+    "y": 1202.78,
+    "w": 190.08,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 29,
+    "y": 1229,
+    "w": 356,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 29,
+    "y": 1208.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - Telefono fisso",
+   "stable": false,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 29,
+    "y": 1904.78,
+    "w": 187.92,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 75.53,
+    "y": 1931,
+    "w": 309.47,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 29,
+    "y": 1910.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "OTP validato",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 29,
+    "y": 3580,
+    "w": 356,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 29,
+    "y": 3609.19,
+    "w": 32,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 29,
+    "y": 3586.16,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - Note aggiuntive",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 29,
+    "y": 9888.69,
+    "w": 200.17,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 29,
+    "y": 9914.91,
+    "w": 356,
+    "h": 153.06
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 29,
+    "y": 9894.84,
+    "w": 20,
+    "h": 16.44
+   }
+  }
+ ],
+ "1334": [
+  {
+   "cl": "has-error",
+   "testo": "Errore - Codice fiscale",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 130,
+    "y": 735,
+    "w": 197.28,
+    "h": 25.64
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 122,
+    "y": 729,
+    "w": 533,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 130,
+    "y": 742.06,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Dati extra 2",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 679,
+    "y": 1444.78,
+    "w": 158.72,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 679,
+    "y": 1471,
+    "w": 485,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 679,
+    "y": 1450.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Etichetta",
+   "stable": true,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 122,
+    "y": 4356.04,
+    "w": 59.11,
+    "h": 24
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 122,
+    "y": 4380.88,
+    "w": 533,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": null
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Codice fiscale",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 679,
+    "y": 5919.88,
+    "w": 175.63,
+    "h": 24
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(186, 27, 27)",
+   "inpBox": {
+    "x": 679,
+    "y": 5947.88,
+    "w": 533,
+    "h": 40
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 679,
+    "y": 5924.84,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-error",
+   "testo": "Errore - Note aggiuntive",
+   "stable": false,
+   "labCol": "rgb(186, 27, 27)",
+   "labBox": {
+    "x": 122,
+    "y": 6403.72,
+    "w": 186.97,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 122,
+    "y": 6429.94,
+    "w": 533,
+    "h": 153.06
+   },
+   "bordo": "rgb(186, 27, 27)",
+   "icona": {
+    "src": "input-state-error.svg",
+    "x": 122,
+    "y": 6409.88,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-warning",
+   "testo": "Avviso - N. Patente",
+   "stable": false,
+   "labCol": "rgb(223, 116, 0)",
+   "labBox": {
+    "x": 687,
+    "y": 735,
+    "w": 173.7,
+    "h": 25.64
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 679,
+    "y": 729,
+    "w": 533,
+    "h": 40
+   },
+   "bordo": "rgb(223, 116, 0)",
+   "icona": {
+    "src": "input-state-warning.svg",
+    "x": 687,
+    "y": 742.06,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-warning",
+   "testo": "Avviso - Telefono ufficio",
+   "stable": false,
+   "labCol": "rgb(223, 116, 0)",
+   "labBox": {
+    "x": 679,
+    "y": 1352.78,
+    "w": 187.47,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 679,
+    "y": 1379,
+    "w": 91.59,
+    "h": 40
+   },
+   "bordo": "rgb(223, 116, 0)",
+   "icona": {
+    "src": "input-state-warning.svg",
+    "x": 679,
+    "y": 1358.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - N. Documento",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 122,
+    "y": 794.78,
+    "w": 190.08,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 122,
+    "y": 821,
+    "w": 533,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 122,
+    "y": 800.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - Telefono fisso",
+   "stable": false,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 679,
+    "y": 1128.78,
+    "w": 187.92,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 725.53,
+    "y": 1155,
+    "w": 486.47,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 679,
+    "y": 1134.94,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "OTP validato",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 679,
+    "y": 2015,
+    "w": 509,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(93, 94, 97)",
+   "inpBox": {
+    "x": 679,
+    "y": 2040.19,
+    "w": 32,
+    "h": 40
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 679,
+    "y": 2021.16,
+    "w": 20,
+    "h": 16.44
+   }
+  },
+  {
+   "cl": "has-success",
+   "testo": "Validato - Note aggiuntive",
+   "stable": true,
+   "labCol": "rgb(0, 109, 54)",
+   "labBox": {
+    "x": 122,
+    "y": 6608.78,
+    "w": 200.17,
+    "h": 25.19
+   },
+   "inpCol": "rgb(26, 28, 30)",
+   "phCol": "rgb(26, 28, 30)",
+   "inpBox": {
+    "x": 122,
+    "y": 6635,
+    "w": 533,
+    "h": 153.06
+   },
+   "bordo": "rgb(0, 109, 54)",
+   "icona": {
+    "src": "input-state-success.svg",
+    "x": 122,
+    "y": 6614.94,
+    "w": 20,
+    "h": 16.44
+   }
+  }
+ ]
+}

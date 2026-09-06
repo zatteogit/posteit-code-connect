@@ -819,11 +819,19 @@ d’istanza** (spenti `assistenza`, `chiudi` e il gruppo `left`, a cui è stato 
 `component/header/main/show-left-group`); il cablaggio delle BOOLEAN è un giro di famiglia su 50
 pagine, da fare col suo censimento.
 
-⚠ **Trovato di passaggio e non toccato**: sulla page «Pagine di esempio» il gutter fra le
-sezioni è 200 su tredici giunzioni su quindici, e due divergono — `Login → Drawer` **182** e
-`Drawer → STATO` **804**. Sono preesistenti (questo giro ha cambiato solo l’*altezza* della
-sezione STATO). L’804 può essere deliberato — stacca la tavola di documentazione dalla fila
-delle schermate — quindi va chiesto prima di uniformare; il 182 è una deriva.
+~~⚠ **Trovato di passaggio e non toccato**: due gutter divergono, `Login → Drawer` **182** e
+`Drawer → STATO` **804**. L’804 può essere deliberato — stacca la tavola di documentazione dalla
+fila delle schermate — quindi va chiesto prima di uniformare.~~ — **CHIUSA il 06/09, e l’ipotesi
+era sbagliata.** Le stesse due sezioni erano anche le uniche due della page a stare a **`y = 72`**
+mentre le altre quindici sono a `y = 0`: **le due anomalie condividono gli stessi due nodi**, ed è
+la firma di una deriva, non di una decisione — se l’804 fosse stato voluto, chi l’aveva scelto non
+avrebbe lasciato anche la `y` fuori riga. Riportate in fila (`y = 0`, gutter **200** su tutte e
+sedici le giunzioni, page da `(0,0)`, zero materiale sciolto); il cancello è identico riga per
+riga, perché spostare una SECTION muove i frame con sé e le altezze non cambiano.
+
+> **Quando due anomalie indipendenti cadono sugli stessi nodi, non sono due ipotesi da valutare
+> separatamente: sono un unico evento, e la spiegazione «è deliberato» deve renderne conto di
+> tutte e due.**
 
 ### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
 
@@ -1877,3 +1885,80 @@ vede come letterbox ma come *un logo più grande*, e ogni lettura dell'API dice 
 misurare i 7 consumatori e decidere se il modello giusto sia il rettangolo interno (come
 `payments-ppevo`) su tutti e tre gli asset — che è la forma coerente, e la renderebbe una
 correzione di catalogo invece che di componente.
+
+### 47 · Lo slider modella la percentuale PURA, il kit quella della corsa — ⚪ aperta il 06/09, **misurata a 12 punti**
+
+**Il kit, misurato** (`scratchpad/sonda-formrange.mjs`, 3 `.container-range-slider` × 4
+larghezze; le due formule tornano **esatte a tutti e dodici i punti**):
+
+| | formula | il 16 e il 25 |
+|---|---|---|
+| traccia riempita `.form-range-track` | **`(W − 16)·v/100`** | 16 è la larghezza del **pomello**: la traccia finisce sul suo bordo SINISTRO |
+| centro della bolla `output` | **`(W − 25)·v/100 + 8`** | 25 è la costante che il kit usa per la bolla — che quindi **non è centrata sul pomello**, deriva a sinistra di `9v/100` |
+
+**Figma, misurato sulle 12 istanze**: il `progress indicator` è `W·v/100` — la percentuale
+**pura** — quindi
+
+| v | Figma | kit | Δ traccia | Δ centro bolla |
+|---:|---|---|---:|---:|
+| 25 | `W·0,25` | `(W−16)·0,25` | **+4** | −5,94 |
+| 50 | `W·0,50` | `(W−16)·0,50` | **+8** | −0,39 |
+| 75 | `W·0,75` | `(W−16)·0,75` | **+12** | +7,17 |
+
+Δ traccia = `16·v/100`, **costante alle quattro bande** (verificato a 356, 670, 890, 1090);
+sulla bolla il residuo è quasi **zero a metà corsa**.
+
+**Perché è una forma e non un valore.** Il `progress indicator` è `ABSOLUTE` con vincolo
+**`SCALE`**: una tela sola (631,23) serve quattro larghezze perché tutto scala in proporzione.
+Il termine costante del kit (`−16`) **non sopravvive a un ridimensionamento proporzionale** —
+un modello esatto a una larghezza sarebbe sbagliato alle altre tre. È lo stesso limite già
+scritto per le colonne di tabella: *Figma divide lo spazio libero in parti uguali e non sa fare
+proporzioni*, e l'unico carrier esatto è una **variabile per modo**.
+
+**Che cosa servirebbe per chiuderla** (giro di famiglia, non una riga):
+
+1. tre variabili per modo sulla `width` del `progress indicator` — `fill-25` = 85 · 163,5 ·
+   218,5 · 268,5, `fill-50` = 170 · 327 · 437 · 537, `fill-75` = 255 · 490,5 · 655,5 · 805,5;
+2. ri-ancorare il pomello: oggi è **centrato** sul bordo destro del PI (`x = PI − 12`,
+   vincolo `MAX`), il kit lo vuole col bordo **sinistro** lì;
+3. ⚠ e prima del punto 2 va **misurato il pomello vero**, che è
+   `::-webkit-slider-thumb` e nel DOM non ha una scatola: si campionano i pixel di uno
+   screenshot d'elemento a `deviceScaleFactor: 4`. Finché la sua geometria è *inferita* dalla
+   larghezza standard di 16, costruirci sopra un'aritmetica è esattamente ciò che questo
+   progetto vieta;
+4. la deriva della bolla (`−9v/100`, cioè −2,25 / −4,5 / −6,75) **non è scrivibile dove sta**:
+   `Slider Label` è un sottolivello dell'INSTANCE `.slider-item` e `x` è `relative-transform`.
+   Servirebbe portarla fuori da `.slider-item`, che è un cambio di struttura su un componente
+   condiviso.
+
+**Costo di lasciarla**: da 4 a 12 px sulla traccia colorata e fino a 7 sulla bolla, su **12
+istanze di una sola schermata** (il set non ha altri consumatori: `getInstancesAsync` dà 12,
+tutte dentro lo slot di `ui-elements-form`). Nessuna altezza in gioco — è la classe «difetto di
+sola larghezza», invisibile a tutti e tre i cancelli.
+
+### 48 · Il disco di `.input-state` è 20×14 dove l'inchiostro del kit è 20×14,4375 — ⚪ aperta il 06/09
+
+**Misura.** I tre SVG (`assets-da/app/generic/img/input-state-{success,warning,error}.svg`) sono
+**18×13** con `rx 6.5`; `label .icon img` li rende a `width: 1.25rem` con `padding-bottom: 2`
+(`core.css:4968`), quindi contenuto **20 × 14,4375** in una scatola da 20 × 16,44 — misurato dal
+DOM su `ui-elements-form` e confermato campionando i pixel di uno screenshot d'elemento a
+`deviceScaleFactor: 4`. In Figma le tre varianti sono **20 × 14**, raggio 8 (che su 14 di altezza
+clampa a 7, quindi la forma a stadio è giusta in tutti e due).
+
+**Δ = 0,4375 px in altezza**; il rapporto passa da 1,3853 (kit) a 1,4286 (Figma), cioè il disco è
+il 3 % più schiacciato.
+
+**Perché non è una riga.** Il set ha **135 istanze** — 55 `error`, 41 `warning`, 39 `success` —
+quasi tutte dentro slot, su `ui-elements-form` e sulla page `Input`. E fra le `success` ce ne sono
+**12 a 18 × 11,56**, che non sono una scala uniforme delle altre (11,56/18 = 0,642 contro
+14/20 = 0,700): prima di toccare la main va misurato **che cosa rende il kit in quei dodici
+punti** — sono gli indicatori dentro `list-file` (`pills-light-genericform-list.html:96,114`),
+un'altra composizione e forse un'altra misura.
+
+**Che cosa serve**: portare le tre varianti a 20 × 14,4375, rileggere le 135 istanze e verificare
+il cancello — un'altezza di 0,44 dentro una label la cui line box è guidata dal testo *non
+dovrebbe* muovere niente, ma è esattamente il genere di previsione che va misurata invece che
+assunta.
+
+**Costo di lasciarla**: 0,44 px su un'icona da 20, invisibile a scala 1. **Costo di chiuderla**:
+un giro che misuri prima i due gruppi di consumatori.

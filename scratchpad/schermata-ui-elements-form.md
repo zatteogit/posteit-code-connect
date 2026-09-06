@@ -2355,3 +2355,195 @@ pixel mossi**, impronta di p3 identica (497455233).
 > venticinque token in un colpo. E il costo non e' di resa: e' che il picker della libreria
 > pubblicata offriva venticinque larghezze di colonna di una vetrina come se fossero scelte
 > di design.
+
+
+## Giro 22 (06/09) — i dieci commenti dell'utente, e i tre difetti che nessuna altezza vedeva
+
+Passo 0 del ciclo, con `FIGMA_TOKEN` in ambiente: dieci radici aperte del 06/09, tutte
+proiettate sui nodi e tutte con risposta pubblicata. ⚠ La REST **sa rispondere ma non
+risolvere** — nessun endpoint (`POST/PUT/PATCH .../resolve` rispondono 404, `resolved_at` e' in
+sola lettura): la spunta la mette una persona, quindi **la risposta e' il verbale** e porta la
+misura, la correzione e dove sta la prova.
+
+Cancello: **204 frame, `ok: true`, zero stantie e zero sbordi**, quattro parti confrontate riga
+per riga — **200 righe su 204 identiche**, e le quattro mosse sono `ui-elements-form`, **+1
+ciascuna**, cioe' la pagina che si avvicina al kit. Impronte
+`1451243761 · 3239505324 · 1553767267 · 3976820568`, totale **678 979,6942**.
+`classifica.py --form`: **Σ 49,84** — `-1,84 / +47,87 / -0,07 / -0,06`.
+
+### Le icone di `link-lever`: il nero della library, e il tier che avevo saltato
+
+I quattro glifi e le etichette erano gia' giusti; a divergere era **il colore del vettore**,
+legato a **`🎨 Illu_Cross/Nero`** — il colore che l'icona remota si porta dietro — invece che al
+token di ruolo. Il kit non lascia margine: `a svg { fill: #0047bb }` (`core.css:149`), cioe'
+**l'svg segue `currentColor`**, e misurato sugli otto `a.link-lever` a 414 e 1334 il fill e'
+`#0047BB` sui tre non attivi e `#FFFFFF` sull'attivo, icona 24x24 con `margin-right: 8`,
+identico alle due larghezze (`scratchpad/sonda-linklever.mjs`).
+
+Corretti i **16 nodi di pagina** (12 `enabled` + 4 `active`) con la ricetta del grezzo-prima-del-
+legame; zero residui al giro 17 della passata idempotente.
+
+> ⚠ **E il tier giusto l'ho toccato dopo, rileggendo il set: le TRE varianti della main erano
+> ancora sul nero della library.** «Source before instances» e' la prima delle tre regole, e
+> l'avevo applicata al contrario — sedici istanze corrette sopra un main sbagliato. Corretto
+> anche il main, con la ricetta che il kit detta senza inventare niente: **l'icona prende il
+> token GEMELLO di quello dell'etichetta accanto** — `label/enabled` → `icon/enabled` (#0047bb),
+> `label/inverted` → `icon/inverted` (#ffffff) — e la guardia si rifiuta se il gemello non
+> esiste o se l'etichetta non e' legata a un token noto.
+
+> **La correzione del main e' inerte per costruzione su ogni consumatore, e il censimento lo
+> dice PRIMA di scrivere.** `icon-wrap` e' `visible: false` su tutte e tre le varianti e cablato
+> alla BOOLEAN `Has icon`: le **215 istanze** del set (156 `enabled`, 59 `active`, di cui 104
+> sulle pagine di esempio) l'icona non la mostrano — nel kit `.link-lever` **in produzione non
+> ha nessuna icona**, esiste solo nella galleria. Quindi il main sbagliato non produceva un
+> pixel di differenza, e il difetto era invisibile a tutti e tre i cancelli: e' proprio il caso
+> in cui il tier conta piu' della resa, perche' il primo consumatore che accende l'icona la
+> riceve nera.
+
+### Lo slider: l'asse `value` enumerava tre valori e il kit ne rende tre ALTRI
+
+Quattro difetti in uno, con una radice sola — il set `slider` aveva `value = 0 | 50 | 100`,
+mentre le tre `.container-range-slider` del kit valgono **25, 75 e 50 (disabled)**. Costruite le
+tre varianti che il codice usa davvero (`enabled/25` **20792:43**, `enabled/75` **20792:52**,
+`disabled/50` **20792:66**; asse ora `0 · 50 · 100 · 25 · 75`) e ripuntate le **12 istanze**,
+guidando lo scambio dal **nome del frame** (`form-range · value 25`, `… value 50, disabled`) e
+riscrivendo la larghezza dopo `setProperties`, che la riporta a quella della variante d'arrivo.
+
+> ⚠ **La bolla stava 13px fuori posto e il carrier non era scrivibile dov'e' il difetto.**
+> `Slider Label` e' un sottolivello dell'INSTANCE `.slider-item`, quindi `x` risponde
+> *«cannot be overridden in an instance: relative-transform»* e la chiamata transazionale
+> annulla tutto. Si scrive sul **main** di `.slider-item` (`lab.x = (12 − 4,5) − 41,56/2 =
+> **−13,28**`), che e' condiviso dalle dodici.
+
+> ⚠ **E una variante rendeva «50» al posto di «25» per un override che avevo lasciato io** in
+> una prova controllata di due giri prima. Il round-trip della variante **non lo scioglie**:
+> viveva su `Slider Label.componentProperties` (`value#2276:0`, TEXT «50») ed e' caduto solo con
+> `resetOverrides()` su quel nodo. *Una prova controllata va ripristinata nella stessa chiamata
+> in cui la fai: un override lasciato dietro si presenta due giri dopo come un difetto del
+> modello.*
+
+**Fatti del kit da non ri-derivare** (`scratchpad/sonda-formrange.mjs`, 3 slider x 4 larghezze,
+12 punti per formula, **esatte tutte e due**):
+
+| | formula | verifica |
+|---|---|---|
+| traccia riempita `.form-range-track` | **`(W − 16)·v/100`** | 85 · 255 · 170 a W=356; 163,5 · 490,5 · 327 a 670; 218,5 · 655,5 · 437 a 890; 268,5 · 805,5 · 537 a 1090 |
+| centro della bolla `output` | **`(W − 25)·v/100 + 8`** | `left` meno `translateX(−box/2)`, esatto a tutti e dodici i punti |
+
+`output` e' 14/20 peso 600 `#0047BB`, `padding: 4px 12px`, raggio 4, `top: -32`; la `.form-range`
+e' alta 32 con `margin-bottom: 48`, la label 24 con `margin-bottom: 24` → **81** di contenitore.
+⚠ I due 16 e 25 non sono lo stesso numero: **16 e' la larghezza del pomello** (la traccia
+riempita finisce sul suo bordo SINISTRO, non sul centro), **25 e' la costante che il kit usa per
+la bolla** — quindi nel kit la bolla non e' centrata sul pomello, deriva a sinistra di `9v/100`.
+
+⚠ **Residuo dichiarato, misurato a dodici punti** — `RESIDUI.md` §47: il componente modella la
+percentuale **pura** (`W·v/100`), il kit la percentuale **della corsa** (`W−16`), e la
+differenza e' `16·v/100` → **+4 / +8 / +12** a v = 25/50/75, costante alle quattro bande. Sulla
+bolla il residuo e' **−5,94 / −0,39 / +7,17**, cioe' quasi zero a meta' corsa. Non e' un valore
+da correggere ma una **forma**: il termine costante del kit non sopravvive a un ridimensionamento
+proporzionale, e il vincolo `SCALE` e' l'unica cosa che tiene la variante coerente a quattro
+larghezze da una sola tela.
+
+### La tabella `pacchetti`: la cella che non detta l'altezza si fermava prima del bordo
+
+Le righe combaciavano col kit alla cifra, e **le celle che non dettano l'altezza erano `HUG`**,
+quindi piu' corte della propria riga: il filetto inferiore si fermava prima. **21 celle su 192**
+(12 righe x 4 celle x 4 bande), **tutte a sm** — esattamente la banda in cui il kit manda a capo
+il testo di una cella e la riga passa da 73 a 97.
+
+Riparate con la procedura sicura, che non scrive nessun numero: si leggono i **naturali**
+portando tutte le celle a `HUG`, si trova quella che detta il massimo, e si portano a `FILL`
+**tutte tranne lei** — perche' *un `FILL` ha bisogno di qualcuno che non sia `FILL`*. Dopo:
+righe 73 · 97 · 73 · 73 identiche a prima, **zero celle corte su 192**, 30 `FILL` a sm e 9 alle
+altre tre bande.
+
+### ⚠ Il falso +44 a lg, e il verso in cui la lettura stantia inganna
+
+Dopo lo scambio delle dodici istanze il frame lg risultava **+44**. Ho sceso le dieci pillole
+(tutte al kit al centesimo), header, `main` e footer, e il frame era in realta' fermo a
+**26969,0039**: era una **lettura nella stessa chiamata della scrittura**. La regola era gia'
+scritta qui — *una verifica che condivide la call con la scrittura non e' una prova* — ma sempre
+nella forma «una correzione che sembra non arrivare». **Vale identica nel verso opposto**, e in
+quello costa di piu': un difetto che *sembra comparire* manda a smontare pezzi sani, mentre uno
+che sembra non arrivare fa solo ripetere la scrittura.
+
+
+## Giro 23 (06/09) — «tranne le iconcine valid/warning»: il colore sta nell'ASSET, non nel CSS
+
+Rilievo dell'utente, e la misura lo conferma alla lettera: **`error` era corretto, `success` e
+`warning` no**. Quella partizione — due su tre — e' gia' mezza diagnosi, perche' un difetto di
+modello sbaglierebbe tutte e tre.
+
+**Fatto del kit da non ri-derivare.** L'indicatore di stato di un campo e' un `«img»` nel markup
+(`«span class="icon"»«img src=".../input-state-warning.svg"»`, `pills-light-genericform.html:53`),
+e **il disco porta il colore dell'SVG, non quello del CSS**. I due divergono su due stati su tre:
+
+| stato | disco (fill dell'SVG) | etichetta e bordo (CSS) | coincidono? |
+|---|---|---|---|
+| success | **`#047B42`** | `#006D36` (`color/green/40`) | **no** |
+| warning | **`#E47701`** | `#DF7400` (`color/orange/40`) | **no** |
+| error | `#BA1B1B` | `#BA1B1B` (`color/red/40`) | **si'** |
+
+`#047B42` compare **una volta sola in tutto il kit**, dentro `input-state-success.svg`; `#E47701`
+solo dentro `input-state-warning.svg` — e come `color/orange/focus`, che pero' e' l'anello di
+fuoco. I tre SVG sono 18x13 con `rx 6.5`, resi a `width: 1.25rem` con `padding-bottom: 2`
+(`core.css:4968`), quindi **inchiostro 20 x 14,4375** in una scatola da 20 x 16,44.
+
+**La causa era una mia correzione precedente.** Il giro del 03/09 aveva letto `#047B42` come *un
+valore sbagliato* — «il verde di successo del kit e' `#006d36`… ⚠ questa cambia il colore reso» —
+e lo aveva legato a `color/feedback/icon/success`. Il numero citato era vero (il CSS quel verde
+ce l'ha) e la conclusione falsa: **due carrier diversi dello stesso campo portano due valori
+diversi, e nessuno dei due e' sbagliato.**
+
+> **«Il kit ha questo valore» non e' una prova finche' non dici DOVE.** `#006d36` sta nel CSS,
+> `#047B42` nell'asset, e stanno nello stesso campo a un pixel di distanza. Il controllo che li
+> separa costa un `grep` per file: *un colore va cercato in tutte e due le sorgenti, e il
+> discriminante e' quale delle due dipinge il nodo che stai guardando.*
+
+Fatto: tre token al tier del componente, ognuno con l'SVG in descrizione —
+`component/input/state/background-{success,warning,error}`. I primi due **letterali dichiarati**
+(uno non ha primitivo, l'altro coinciderebbe con `color/orange/focus`, che e' un'altra ancora);
+il terzo **alias di `color/red/40`**, perche' li' e solo li' l'SVG usa davvero la rampa.
+L'asimmetria fra i tre fratelli e' vera e sta scritta in tutte e tre le descrizioni.
+
+Verificato **sul raster**, che e' l'unico giudice di un colore legato: campionando le tre fasce
+del set escono `#ba1b1b · #e47701 · #047b42`, cioe' i tre fill degli SVG alla cifra. Cancello:
+**204 frame, quattro impronte identiche al baseline** — un colore non impagina, ed e' la ragione
+per cui il difetto e' sopravvissuto a tutti e tre i cancelli e l'ha nominato un essere umano che
+guardava.
+
+⚠ **Trovato misurando, non corretto**: il disco Figma e' **20 x 14** dove l'inchiostro del kit e'
+**20 x 14,4375** — `RESIDUI.md` §48. E' 0,44 px su 135 istanze, quindi non e' una riga: chiede il
+suo giro, che deve anche spiegare le **12 istanze a 18 x 11,56**, che non sono nemmeno una scala
+uniforme delle altre (11,56/18 = 0,642 contro 14/20 = 0,7).
+
+### E il render sbagliato mascherava un difetto vero: l'etichetta warning
+
+Il secondo messaggio dell'utente — **«non e' un fatto di colori... e' proprio l'icona che non ha
+il cerchio sul kit!»** — descriveva un affiancamento in cui su «Validato» non compariva nessuna
+icona e su «Avviso» l'etichetta era nera. Interrogati i nodi vivi, i fill leggevano gia'
+`#047b42` e `#e47701` e `.input-state` era visibile su tutte e tre le varianti: quel PNG
+(`scratchpad/uiform-gate/figma-lg.png`) **precedeva la correzione dei colori**.
+
+> **Un raster salvato su disco e' una fotografia con una data.** Prima di costruirci sopra una
+> diagnosi, va confrontato con lo stato che l'API riporta adesso — e qui la diagnosi che stavo
+> per scrivere («manca il cerchio») era su un oggetto che nel file non esisteva piu'.
+
+Il censimento del set `text-field` (`8841:166211`) fatto per rispondere ha pero' isolato un
+difetto vero, **e non serviva il kit per aprirlo**: nel gruppo `feedback=warning`,
+`content=placeholder` e `content=value` portano `#df7400` legato a `color/feedback/label/warning`
+e **`content=none` portava `#1a1c1e` legato a `text`**. Una variante su tre fuori riga, con le
+altre due a dire qual e' il valore giusto — e il kit conferma
+(`.has-warning label` = `rgb(223,116,0)`).
+
+Legata (grezzo prima del legame, perche' il render legge il grezzo), riletta in **chiamata
+pulita**: nove varianti di feedback su nove coerenti, grezzo uguale al risolto,
+`error #ba1b1b · warning #df7400 · valid #006d36` ognuna col proprio token. Cancello: **204
+frame, quattro impronte identiche riga per riga** al baseline
+(`1451243761 · 3239505324 · 1553767267 · 3976820568`, somma 678 979,6942), `ok: true`, zero
+stantie e zero sbordi.
+
+> **La correzione ha reso visibile il difetto che il render sbagliato nascondeva.** Finche' la
+> pagina rendeva un'icona senza disco, l'etichetta nera si leggeva come parte dello stesso
+> guasto; corretto il disco, e' rimasta da sola ed e' diventata leggibile. *Chiudere un difetto
+> e' anche il modo di scoprire quello che ci stava dietro.*

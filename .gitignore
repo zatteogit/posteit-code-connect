@@ -133,3 +133,14 @@ scratchpad/bullet-*.png
 # sono il lato kit del cancello visivo di un fieldset, si rifanno in un comando e
 # pesano come tutti gli altri scatti. Nel repo resta il diario, che e' il verdetto.
 scratchpad/fs*/
+
+# `scratchpad/uiform-gate/` e `scratchpad/uiform-scatti/`: gli scatti a scala 1 dei
+# due lati del cancello visivo di `ui-elements-form` (24,5 MB in PNG). Si rifanno in
+# un comando — `tools/gate/scatta_pagine.mjs` per il kit, `get_screenshot` per Figma —
+# e vale la regola gia' scritta per `affiancate/`, `gate-visivo/` e `fs*/`: nel repo
+# restano i RAPPORTI .md, che sono il verdetto, non l'immagine su cui si e' dato.
+# ⚠ E un raster salvato e' una fotografia con una data: il 06/09 un `figma-lg.png`
+# precedente a una correzione di colore ha prodotto mezza diagnosi sbagliata. Tenerli
+# fuori dal repo e' anche il modo di non farli sembrare una fonte.
+scratchpad/uiform-gate/
+scratchpad/uiform-scatti/

@@ -9834,13 +9834,25 @@ suoi `ddd5fb`/`f7f5ff`/`7a5af8`/`8a38f5`, `d9d9d9` che è il fill di default di 
   `color/orange/focus` che sta lì per la stessa ragione — e il semantico che lo aliasa, con
   scritto che **il bordo del pallino non gli appartiene**: lo dà il contesto (`#eedc00` in
   navbar, `#f2f8ff` in fedbar).
-- **`047b42`** — non era un buco, era **un valore sbagliato**: il verde di successo del kit è
-  `#006d36` (dieci occorrenze, tre come `fill:` su SVG) e Figma ce l'aveva già. Legati a
-  `color/feedback/icon/success`. ⚠ Questa **cambia il colore reso**.
+- ⚠ **`047b42`** — **e qui ho sbagliato, con la firma peggiore: ho corretto verso il CSS un
+  valore che veniva dall'ASSET.** La nota diceva «non era un buco, era un valore sbagliato: il
+  verde di successo del kit è `#006d36` e Figma ce l'aveva già», e i cinque nodi sono stati
+  legati a `color/feedback/icon/success`. Il `#006d36` è il verde che il CSS dà al **testo** di
+  successo; il disco dell'icona di stato lo dipinge il **file SVG**, che porta `#047B42` — cioè
+  il valore che stavo cancellando. La stessa scrittura ha spostato il render **lontano** dal kit
+  su tutte le icone `.input-state`, ed è la causa registrata del difetto che l'utente ha
+  nominato il 06/09 («tranne le iconcine valid/warning»). Chiusa nel giro 23: tre token di
+  componente ancorati agli SVG.
 
 > **La stessa lista conteneva un buco e un difetto, e li distingue solo la ricerca kit-side.** Il
 > controllo che rende leggibile un «non c'è» è il **positivo**: `#1a1c1e` compare **61 volte** in
 > `core.css`, quindi la grep funziona e l'assenza è una prova, non un selettore rotto.
+
+> ⚠ **Ma «il kit ha questo valore» non è una prova finché non dici DOVE.** Una grep su
+> `core.css` risponde alla domanda «il CSS dichiara questo colore?», non a «chi dipinge questo
+> pixel?» — e in questo kit i due carrier di uno stesso campo sono spesso due: il CSS per il
+> testo, il file SVG per la grafica. Il predicato che regge non è trovare il valore nel CSS, è
+> **misurare il pixel reso** e poi risalire a chi lo scrive.
 
 ### `.Personas` rimossa (decisione dell'utente, 27/08)
 
@@ -17404,3 +17416,60 @@ E `layoutSizingHorizontal = 'HUG'` su un'istanza il cui figlio è `FILL` **non l
 riprodurre un `inline-block` vanno portati a `HUG` prima il TEXT (`textAutoResize =
 'WIDTH_AND_HEIGHT'`) e il suo contenitore, poi l'istanza — così le due voci inline escono 96 e
 129 contro i 95,09 e 128,75 del kit, cioè il pavimento di arrotondamento già dichiarato.
+
+## Il colore di un'icona sta nell'ASSET, non nel CSS (06/09)
+
+Rilievo dell'utente sui dieci commenti del 06/09: **«vedo quasi tutto risolto, tranne le
+iconcine valid/warning»**, e subito dopo la precisazione che ha chiuso la diagnosi — **«non è
+un fatto di colori... è proprio l'icona che non ha il cerchio sul kit!»**. Cancello: **204
+frame, quattro impronte identiche riga per riga** al baseline (`1451243761 · 3239505324 ·
+1553767267 · 3976820568`, somma 678 979,6942), zero stantie e zero sbordi — *un colore non
+impagina*, ed è la ragione per cui l'intera classe è invisibile alle tre misure del ciclo.
+
+**Fatti del kit da non ri-derivare** (`.input-state`, misurato dal DOM e campionando i tre SVG
+a `deviceScaleFactor: 4`): l'`<img>` è **20 × 16,44** di scatola (`padding: 0 0 2px`) con
+naturale 18 × 13 e **inchiostro 20 × 14,4375**; il disco lo dipinge il **file**, e i tre valori
+sono `error` **#BA1B1B** · `warning` **#E47701** · `success` **#047B42**. Il CSS invece dà al
+**testo** di feedback `#BA1B1B` · `#DF7400` · `#006D36`: l'errore coincide, gli altri due no.
+
+> **«Il kit ha questo valore» non è una prova finché non dici DOVE — e in questo kit i carrier
+> di uno stesso campo sono due.** Il CSS per il testo, il file SVG per la grafica. Una grep su
+> `core.css` risponde a «il CSS dichiara questo colore?», mai a «chi dipinge questo pixel?»: il
+> 27/08 avevo letto il `#047B42` dell'asset come un errore da correggere verso il `#006D36` del
+> CSS, e quella scrittura ha spostato il render **lontano** dal kit su ogni icona di stato — con
+> la nota che la giustificava scritta in questo stesso file, cioè non falsificabile da chi la
+> rilegge. Il predicato che regge è **misurare il pixel reso** e poi risalire a chi lo scrive.
+
+> **Il rilievo dell'utente nominava la vernice e a rispondergli è stata la geometria.** «Non ha
+> il cerchio» descriveva un render in cui su «Validato» non compariva **nessuna** icona: era il
+> mio PNG di confronto a essere **stale** (`scratchpad/uiform-gate/figma-lg.png` precedeva la
+> correzione dei colori). Interrogati i nodi vivi, i fill leggevano già `#047b42` e `#e47701`.
+> *Un raster salvato su disco è una fotografia con una data: prima di costruirci sopra una
+> diagnosi, confrontalo con lo stato che l'API riporta adesso.*
+
+> **La correzione ha lasciato scoperto un difetto che il render sbagliato mascherava**, e l'ha
+> nominato l'**incoerenza fra fratelli** senza bisogno del kit: nel gruppo `feedback=warning`,
+> `content=placeholder` e `content=value` portano `#df7400` legato a
+> `color/feedback/label/warning` e `content=none` portava `#1a1c1e` legato a `text`. Un difetto
+> su una variante su tre, dove le altre due dicono qual è il valore giusto.
+
+I tre valori stanno ora in `component/input-state/background-{error,warning,success}`, con
+**l'ancora al file SVG nella descrizione di ognuno** — `background-error` è un alias di
+`color/red/40` perché lì asset e CSS coincidono, gli altri due sono **letterali dichiarati**,
+perché il valore dell'asset nella palette non esiste e legarlo a un token di ruolo diverso
+nasconderebbe il buco. E la ricetta di scrittura resta quella del 27/08: **il render legge il
+grezzo**, quindi si scrive il valore risolto nel paint *prima* di `setBoundVariableForPaint`.
+
+> ⚠ **Una verifica letta nella stessa chiamata della scrittura è stantia — e mente in ENTRAMBI
+> i versi.** La regola era già scritta per il caso «una correzione che sembra non arrivare»; in
+> questo giro il gate ha accusato un **+44 su lg** che non esisteva, e la rilettura in chiamata
+> pulita ha dato il valore di prima. *Un difetto che compare subito dopo una scrittura va
+> riletto prima di essere diagnosticato, esattamente come uno che non compare.*
+
+⚠ **Aperte con la misura, non eseguite** (`RESIDUI.md` §47-48): lo slider modella una
+percentuale **pura** dove il kit dà una percentuale di **corsa** — le due formule esatte sono
+`track = (W−16)·v/100` e `centro della bolla = (W−25)·v/100 + 8`, e il residuo `16v/100` vale
+4 · 8 · 12 ai tre valori campionati; ⚠ *un termine costante non sopravvive a un resize
+proporzionale `SCALE`*, ed è la ragione strutturale per cui non si chiude con un letterale. E
+il disco di `.input-state` è 20 × 14 dove il kit dà 20 × 14,4375 di inchiostro, su **135
+istanze**, dodici delle quali a 18 × 11,56.
