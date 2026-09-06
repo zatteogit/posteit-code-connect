@@ -510,3 +510,34 @@ Nessuna variante tolta, e un difetto trovato — quello che il censimento degli 
 scatola invariata (`348x150 → 348x150`, `720x368,6 → 720x368,6`). *Un colore e un'ombra non
 impaginano*, ed è esattamente la ragione per cui otto varianti rendevano la banda sbagliata da
 sempre senza che nessun cancello numerico potesse vederlo.
+
+---
+
+## Pulizia finale: i namespace di scratch, e il cancello riletto
+
+I censimenti di questo giro hanno accumulato risultati parziali nello `sharedPluginData` del
+root, perché una `use_figma` non supera i 60 s e ogni parte doveva ricordare le precedenti.
+Erano **memoria fra due chiamate, non dati del file**, e vanno via. Rimossi enumerando le
+chiavi prima di cancellarle — così il report è anche l'inventario di che cosa c'era:
+
+| namespace | chiavi trovate |
+|---|---|
+| `audit` | `stile · nodiPag · alias · fatte · nodi` |
+| `pulizia` | `usate · fatte` |
+| `morsetti` | `radici · g1 · g2` |
+| `mono` | `pagTot · fatte · base · dataTitle0 · pag0` |
+
+Residuo **0** su tutti e quattro.
+
+> **Enumerare invece di elencare a memoria ha trovato una chiave in più** (`morsetti/radici`,
+> che il piano non citava). Una pulizia guidata da una lista scritta a mano lascia sempre
+> quello che la lista non sapeva.
+
+**Cancello finale**: parte 0 con lo script vero, impronta **1451243761** — identica al
+baseline — `ok: true`, zero stantie, zero sbordi, 204 frame.
+
+> ⚠ **E ci sono volute due riscritture sbagliate per ricordare che il cancello si esegue.**
+> La mia versione a mano dava `sommaParte` identica alla cifra (207 469,8377) e impronta
+> `917810065`: ometteva la **larghezza** dalla riga del TSV. *Una somma che combacia con
+> un'impronta che no non è un difetto del file — è la prova che stai confrontando due
+> formati*, e il formato lo definisce lo script che ha prodotto il baseline.

@@ -17995,3 +17995,12 @@ rendevano sulla tela la superficie di **xs** — e uno su `progress-profile-leve
 ogni scrittura con la scatola invariata (`720x368,6 → 720x368,6`). *Un colore e un'ombra non
 impaginano* — ed e' la ragione per cui otto varianti rendevano la banda sbagliata da sempre
 senza che nessuna delle tre misure del ciclo potesse vederlo.
+
+> ⚠ **Il cancello si ESEGUE, non si riscrive — e la firma di una riscrittura e' la somma
+> giusta con l'impronta sbagliata.** Due volte in questo giro ho ricostruito a mano
+> `dump_altezze.js` invece di incollarlo: la prima versione ordinava i frame prima di
+> interlacciarli (partizione diversa, impronta che non combacera' mai), la seconda ometteva
+> la **larghezza** dalla riga del TSV — somma identica alla cifra su 51 righe, impronta
+> `917810065` contro `1451243761`. *Una somma che combacia e un'impronta che no non e' un
+> difetto del file: e' la prova che stai confrontando due formati.* Il baseline in repo e' la
+> definizione del formato, quindi lo script che lo produce e' l'unico che puo' verificarlo.
