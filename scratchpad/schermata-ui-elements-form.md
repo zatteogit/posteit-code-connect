@@ -1842,3 +1842,123 @@ istanze: nessuna delle 204 bande poteva muoversi, ed e' una previsione, non una 
 Restano i fieldset **7-9**: 620/508/508/508 · 403/280/280/280 · 1232,25/896,25/896,25/896,25 —
 somma 2255,25 / 1684,25 / 1684,25 / 1684,25, cioe' il residuo alla cifra.
 ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).
+
+## Giro 19 — fieldset 7 «Campi radio boxed» (06/09)
+
+**620 · 508 · 508 · 508**, il kit alla cifra alle quattro bande, e il cancello **identico**:
+204 frame, `ok: true`, zero stantie, zero sbordi, impronte 4117266960 · 1247644613 ·
+4023977461 · 2215576801 (Σ 648619,2705). La pillola sta in sandbox e `toggle-boxed-group`
+aveva **zero istanze**: nessuna delle 204 bande poteva muoversi, ed era una previsione.
+
+### Il markup, e dove sta
+
+`includes-da/**object**/pills-light-genericform.html` — non `includes-da/form/`, che non
+esiste. Trovato con `grep -rl "Campi radio boxed"`, dopo un `FileNotFoundError` su un percorso
+dedotto dal nome della pillola.
+
+### Il bordo del box-rack: la specificita' decide, e il reso la conferma
+
+```css
+.box-recommended { border: 1px solid #eedc00 }                                       /* 11144 */
+.box-rack { margin-bottom:16; position:relative; padding:16; border-radius:.5rem }    /* 11148 */
+.box-rack:has(.form-check.form-boxed) .box-wrap::before {                            /* 5545  */
+  height:100%; width:100%; content:" "; border-radius:.5rem; position:absolute; z-index:0 }
+.box-rack:has(… input[type=radio]:checked) .box-wrap::before { border:2px solid #0047bb }  /* 5564 */
+.box-rack:has(… input[type=radio]:checked) { background-color:#f2f8ff }              /* 5568  */
+.box-recommended.box-rack:has(.form-check.form-boxed) { border-color: transparent }  /* 5572  */
+.box-recommended.box-rack:has(.form-check.form-boxed) .box-wrap::before { border:1px solid #eedc00 }  /* 5576 */
+```
+
+La regola `:checked` (0,6,2) **batte** la `recommended` (0,5,1): il primo box — che porta
+tutte e due le classi — rende **blu 2px** con fondo `#f2f8ff`, non giallo. Il bordo esterno
+resta `1px solid rgba(0,0,0,0)`, cioe' **trasparente e occupante**.
+
+> **Contare la specificita' a mano su una catena di `:has()` e' il tipo di conto che torna e
+> sbaglia.** Il controllo che chiude e' misurare il `::before` reso — `2px solid rgb(0,71,187)`
+> a 1088×120 — che dice anche *quale* dei due bordi si vede e su quale nodo sta.
+
+### L'aritmetica, verificata alle quattro bande
+
+```
+line box della label = altezza + 6 (discesa dell'inline-block); + 4 di margin-bottom  → 10
+box 1 (recommended, checked):  1 + 16 + [30 + 10 + 8 (ul mt) + 40 (li)] + 16 + 1 = 122   (xs 162)
+box 2/3 (semplici, unchecked):     16 + [28 + 10 + 24]              + 16     =  94   (xs 118)
+row2 = 122+16 + 94+16 + 94+16 + 24 (pb della .form-group) = 382                       (xs 470)
+row1 = 24 (h3 mt) + 30 (h3) + 8 (h3 mb) + 24 (p) + 24 (mb-4) = 110                    (xs 134)
+fieldset = 110 + 382 + 8 (separator pb) + 8 (filetto) = 508                           (xs 620)
+```
+
+⚠ **Il rientro dei loghi e' 31, non 36**: la `ul` porta `margin-left: -5`, quindi
+`36 − 5`. La descrizione del set diceva 36 ed era sbagliata. Passo dei `li` **57,5** =
+53 (immagine) + 4,5 (whitespace inline); `li` alto 40 = 36 + 4 di `pb-1`.
+
+### `toggle-boxed-group` riconciliato — sette correzioni
+
+| | prima | dopo |
+|---|---|---|
+| `acceptance-marks` | pad `[12,0,5,36]`, gap 8, HUG | pad `[10,0,4,31]`, gap **4,5** legato a `measure/inline-space`, `counterAxisSpacing` 4, `layoutWrap: WRAP`, FILL |
+| le sei `Payment Icon` | 48×32 | **53×36** |
+| prima icona | `Carte/Conto BancoPosta` (blu, remota) | **`payments-PagaPp`** (page `Asset`) |
+| allineamento del Radio | MIN/CENTER sulle due recommended | MIN/**MAX** (il tag e' a filo sotto la label) |
+| `toggle-single` text | TEXT `HEIGHT` dentro un frame `FILL` | TEXT `WIDTH_AND_HEIGHT`, frame `HUG` |
+| etichetta del `.tag` | «Tag label» sulle due **visibili** | «Piu' rapido» (84, kit 84,1406) |
+| wrap del tag | `paddingLeft: 0` | **4,5** legato a `measure/inline-space` |
+
+Altezze delle quattro varianti: 151/151/153/153 → **152/152/154/154**. Descrizione riscritta
+per intero in forma stabile (nessun `<`, `>`, `&`, `'`, `"`), 3794 caratteri, zero entita'.
+
+> **Il degenere `FILL` dentro `HUG` costa 24 pixel e si presenta come un difetto di
+> contenuto.** Scritte le tre etichette, il primo box e' passato da 122 a **146**: il frame
+> `text` di `toggle-single` era `FILL` dentro un genitore che hugga, quindi il TEXT restava
+> inchiodato a 44 e «Paga ora» andava a capo. Il rilevatore non e' l'altezza, e' la larghezza
+> del TEXT confrontata con la sua stringa.
+
+> **L'etichetta «Tag label» stava sulle due varianti in cui il tag e' VISIBILE, e «Piu'
+> rapido» sulle due in cui e' spento.** Incoerenza fra fratelli preesistente, che non chiede
+> il kit per essere aperta: chi aveva scritto il testo giusto l'aveva scritto dove non si
+> vede.
+
+> **Lo spazio inline fra l'etichetta e lo `«span.tag»` vale 4,5 e un TEXT che hugga lo
+> tronca.** La riga usciva 196 contro i 199,73 del kit; il portatore e' il `paddingLeft` del
+> wrap del tag, legato a `measure/inline-space` — lo stesso token del gap fra due `.btn`.
+> Residuo dichiarato ≈0,77.
+
+### L'asset: cascata al terzo gradino
+
+`payments-PagaPp` non e' in library (la ricerca del 06/09 trova solo logotipi) e non era nella
+page `Asset`: creata la scheda `payments-PagaPp 106×72 (reso 53×36)` clonando quella di
+`payments-bp`, con l'@2x del kit.
+
+> ⚠ **`upload_assets` ha posato l'immagine su un frame 400×300 della page «Cover»** invece che
+> sul nodo chiesto — la trappola gia' documentata. Si legge l'`imageHash` dalla risposta, lo si
+> scrive a mano nei `fills` del COMPONENT e **si rimuove il nodo posato**.
+
+> ⚠ **Clonare la scheda di `payments-bp` produce un figlio di tipo COMPONENT**, cioe' un
+> secondo `payments-bp`, non un'istanza. Si riconosce da `tipoVecchio: "COMPONENT"` e si
+> rimuove dopo aver inserito il componente nuovo.
+
+⚠ Per `SEGNALAZIONE-LIBRARY.md`: `Carte/Circuiti Type=Maestro` e `Type=Mastercard` **non
+scalano il logo interno** col frame (gli altri quattro circuiti si'), e `payments-PagaPp` manca
+in library.
+
+### Il clone nelle altre tre bande: zero numeri scritti
+
+Tutto dentro fs7 e' `FILL`, quindi il clone rifluisce da se': **620 / 508 / 508** al primo
+colpo, con `134+470` e box `162/118/118` a xs (dove le due description vanno a capo e i sei
+loghi si dispongono su due righe grazie al `WRAP`) e `110+382` con `122/94/94` alle altre tre.
+
+> ⚠ **`getNodeByIdAsync('20632:4121')` ha smesso di risolvere** dopo le scritture dentro le
+> main dei box: l'id indirizzabile e' diventato `I20447:3796;11763:3100;20632:4163`. Si
+> ricammina da `pill.children[0].children.find(c => c.name === 'form').children[7]`.
+
+### Il conto aggiornato
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| form dopo fs7 | 8198,79 | 5625,88 | 5505,88 | 5397,88 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+| **residuo** | **1635,24** | **1176,25** | **1176,25** | **1176,25** |
+
+Restano **fs8** (403/280/280/280) e **fs9** (1232,25/896,25/896,25/896,25) — somma
+1635,25 / 1176,25 / 1176,25 / 1176,25, cioe' il residuo alla cifra.
+⚠ **fs9 non ha la classe `.separator`**: padding 0, nessun filetto, quindi niente +16.
