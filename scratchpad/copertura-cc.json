@@ -1,57 +1,21 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-03T10:41:45.008Z",
+ "quando": "2026-09-06T11:06:52.119Z",
  "pagine": 19,
- "vivi": 256,
+ "vivi": 264,
  "citati": 257,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
-   "id": "18462:10174",
-   "name": ".button-group-chip-single",
-   "type": "COMPONENT_SET",
+   "id": "19417:23",
+   "name": ".ripple",
+   "type": "COMPONENT",
    "page": "Action"
-  },
-  {
-   "id": "18462:11274",
-   "name": "card-bg-config-01",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10920",
-   "name": "card-bg-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10554",
-   "name": "card-bg-config-01-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
   },
   {
    "id": "18462:11487",
    "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11633",
-   "name": "card-trendy-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11680",
-   "name": ".media-trendy-background",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11732",
-   "name": "card-appointment-consultant",
    "type": "COMPONENT",
    "page": "Card"
   },
@@ -68,10 +32,46 @@
    "page": "Containment"
   },
   {
-   "id": "18462:11905",
-   "name": "advantage-detail-spec-boxed",
+   "id": "20359:715",
+   "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20366:676",
+   "name": "table-row_anagrafica-trasposta",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20368:676",
+   "name": "table-row_pacchetti",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20371:679",
+   "name": "table-row_pianeti",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20371:744",
+   "name": "table-row_poster",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "19441:4986",
+   "name": "carousel-track",
+   "type": "COMPONENT",
    "page": "Section"
+  },
+  {
+   "id": "20332:123595",
+   "name": "payments-ppevo",
+   "type": "COMPONENT",
+   "page": "Asset"
   },
   {
    "id": "17308:130094",
@@ -88,56 +88,32 @@
   {
    "id": "17501:46",
    "name": "ico-consulente",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "20492:128661",
+   "name": "ico-upload",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "20626:129971",
+   "name": "payments-PagaPp",
    "type": "COMPONENT",
    "page": "Asset"
   }
  ],
  "scopertiProduttivi": [
   {
-   "id": "18462:10174",
-   "name": ".button-group-chip-single",
-   "type": "COMPONENT_SET",
+   "id": "19417:23",
+   "name": ".ripple",
+   "type": "COMPONENT",
    "page": "Action"
-  },
-  {
-   "id": "18462:11274",
-   "name": "card-bg-config-01",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10920",
-   "name": "card-bg-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:10554",
-   "name": "card-bg-config-01-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
   },
   {
    "id": "18462:11487",
    "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11633",
-   "name": "card-trendy-stretch",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11680",
-   "name": ".media-trendy-background",
-   "type": "COMPONENT_SET",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11732",
-   "name": "card-appointment-consultant",
    "type": "COMPONENT",
    "page": "Card"
   },
@@ -154,10 +130,46 @@
    "page": "Containment"
   },
   {
-   "id": "18462:11905",
-   "name": "advantage-detail-spec-boxed",
+   "id": "20359:715",
+   "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20366:676",
+   "name": "table-row_anagrafica-trasposta",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20368:676",
+   "name": "table-row_pacchetti",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20371:679",
+   "name": "table-row_pianeti",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "20371:744",
+   "name": "table-row_poster",
+   "type": "COMPONENT_SET",
+   "page": "Data display"
+  },
+  {
+   "id": "19441:4986",
+   "name": "carousel-track",
+   "type": "COMPONENT",
    "page": "Section"
+  },
+  {
+   "id": "20332:123595",
+   "name": "payments-ppevo",
+   "type": "COMPONENT",
+   "page": "Asset"
   },
   {
    "id": "17308:130094",
@@ -174,6 +186,18 @@
   {
    "id": "17501:46",
    "name": "ico-consulente",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "20492:128661",
+   "name": "ico-upload",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "20626:129971",
+   "name": "payments-PagaPp",
    "type": "COMPONENT",
    "page": "Asset"
   }
@@ -181,36 +205,12 @@
  "scopertiArchivio": [],
  "orfani": [
   {
-   "id": "9187:14833",
-   "file": "code-connect/action/atom-button-group-chip-single.figma.ts"
-  },
-  {
-   "id": "8910:13469",
-   "file": "code-connect/containment/card-bg-config-01-stretch.figma.ts"
-  },
-  {
-   "id": "8775:192038",
-   "file": "code-connect/containment/card-bg-config-01.figma.ts"
-  },
-  {
-   "id": "9403:14532",
-   "file": "code-connect/containment/card-bg-stretch.figma.ts"
-  },
-  {
-   "id": "8752:19673",
-   "file": "code-connect/containment/card-trendy-stretch.figma.ts"
+   "id": "2448:21959",
+   "file": "code-connect/containment/atom-accordion-header-vol-open.figma.ts"
   },
   {
    "id": "8750:12966",
    "file": "code-connect/containment/media-detailed-image-wide.figma.ts"
-  },
-  {
-   "id": "8847:24784",
-   "file": "code-connect/containment/media-trendy-background.figma.ts"
-  },
-  {
-   "id": "9403:88381",
-   "file": "code-connect/containment/pattern-card-appointment-consultant.figma.ts"
   },
   {
    "id": "15960:4452",
@@ -221,8 +221,8 @@
    "file": "code-connect/containment/posteid-user-link.figma.ts"
   },
   {
-   "id": "3159:56454",
-   "file": "code-connect/section/advantage-detail-spec-boxed.figma.ts"
+   "id": "4289:38891",
+   "file": "code-connect/section/abstract-default-6col.figma.ts"
   },
   {
    "id": "18205:132347",

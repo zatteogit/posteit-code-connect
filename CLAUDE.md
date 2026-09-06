@@ -14373,3 +14373,95 @@ guardia contro una schermata persa — e non nel ciclo: dichiarata in `FUORI_CIC
 (`monta_altezze.py`) e nei totali attesi di `dump_altezze.js` e `unisci_altezze.py`, che si
 **rifiutavano** a 200. *Il verso giusto in cui sbagliare, e va aggiornato quando la page
 cambia.*
+
+## Un'istanza può divergere dalla main con `overrides` VUOTO (06/09)
+
+Rilievo dell'utente su uno screenshot Figma — *«niente da fare, l'icona è ancora sbagliata.
+guarda figma vs kit»* — su un badge `.input-state` che il **set** aveva già corretto quella
+mattina. Dettaglio in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md).
+
+**Fatti del kit da non ri-derivare.** I tre indicatori di stato del campo **non sono simboli
+dello sprite**: sono SVG autonomi di **18×13** in `/assets-da/app/generic/img/`, e ognuno è
+una pillola più un **glifo NUDO** — `error` due `rect 1,5×9` ruotati ±45° (una X), `warning`
+`rect 1,5×5 @(8.25,2)` + `rect 1,5×2 @(8.25,9)` (un esclamativo), `success` una polyline
+stroke 1,5 (una spunta). `rx 6.5` è metà dell'altezza, quindi la pillola è uno **stadio** e il
+rapporto **18:13** è l'invariante da cui discende ogni misura resa. Il kit lo rende in **due
+ancore**: `label .icon img { width: 1.25rem }` (`core.css:4968`) + `padding-bottom: 2` dentro
+un `.form-group` (`:5712`) → inchiostro **20 × 14,4375**; e `.object-state::after`
+(`width: 1rem; background-size: 1rem; top: .35rem; left: 0`, `:7959-7979`) → **16 × 11,5556**,
+fuori flusso, col posto fatto dal `padding-left: 1.5rem` del genitore.
+
+> **Un'istanza può montare un'icona diversa da quella della propria main con `overrides` che
+> risponde `[]`, e nessuno dei due rimedi ovvi la ripara.** Provati in chiamata controllata su
+> un nodo solo: `resetOverrides()` non la scioglie, e nemmeno il giro di variante
+> (`setProperties({state})` avanti e indietro). L'unica leva è **rifare lo `swapComponent` sul
+> nodo figlio**. È la forma peggiore del difetto — ogni lettura dice che l'istanza è identica
+> al suo main — e il rilevatore che la trova è il confronto della **key** del figlio con quella
+> che la variante monta, mai `overrides` e mai i valori.
+
+> **Correggere la main è metà del lavoro, e l'altra metà si chiude da sé se si comincia dal
+> posto giusto.** Erano 37 istanze divergenti su 94, ma le scritture sono state **14**: quelle
+> sulla page `Input`, dove vivono le main di `text-field`, `text-area`, `select` e `OTP`. Le 23
+> di `ui-elements-form` sono uscite già allineate. *Source before instances* — e il censimento
+> per page lo diceva prima di scrivere.
+
+> **Il perimetro si stabilisce con due strumenti che sbagliano in direzioni opposte.** La
+> camminata dà 94 istanze vive su due page; `getInstancesAsync` ne dà **195**, di cui **105
+> «ghost»** — i percorsi `I…;…` doppi dentro gli slot. Le due page però coincidono, ed è quella
+> l'informazione che serviva: *la differenza fra i due conteggi è essa stessa un dato.*
+
+**E misurando è uscito il secondo difetto, la scatola.** Le tre varianti erano **20×14**
+(rapporto 1,4286 dove il kit dà 1,3846) e dodici istanze **18×11,56** — l'altezza giusta e la
+larghezza sbagliata di 2. ⚠ **Il nome del nodo dichiarava il valore giusto**
+(«`object-state::after (input-state-success.svg, 16x11,56 reso)`»): chi aveva fatto la misura
+non l'aveva riportata nel campo. Terza volta per questa classe.
+
+> ⚠ **Tre leve non arrivano al glifo dentro un'istanza, e ognuna fallisce in un modo diverso.**
+> `resize()` sul nodo icona è un **no-op silenzioso**; scrivere `x` solleva *«cannot be
+> overridden in an instance: relative-transform»* e **annulla l'intera chiamata**;
+> `resetOverrides()` non ripristina la scatola — e riporta `layoutPositioning` al valore della
+> main, quindi dodici badge assoluti sono finiti **nel flusso** della propria riga. L'unica
+> leva che scala anche il glifo è **`rescale()` sull'istanza**, e per essere uniforme deve
+> partire da un nodo il cui rapporto è già quello della main: la guardia è `w/h == 1,385`
+> **prima** di scrivere.
+
+**Esito**: 94 su 94 alla misura del kit, due famiglie coerenti (82 a `20 × 14,44`, 12 a
+`16 × 11,55`), rapporto 18:13 alla cifra. Cancello **204 righe, quattro parti identiche al
+baseline**, zero stantie e zero sbordi.
+
+> ⚠ **La parte 3 ha riportato +44 su una riga, e non era il file: era un fotogramma.** Quella
+> corsa girava subito dopo una raffica di scritture e nella stessa chiamata della parte 2; una
+> lettura **isolata** dello stesso frame, col ricalcolo completo dei suoi 4054 nodi,
+> restituisce il valore del baseline, e la parte rieseguita da sola torna alla cifra. *Un dump
+> preso subito dopo una raffica di scritture legge un layout che si sta ancora assestando* — e
+> il controllo che discrimina non è guardare meglio il numero: è **rileggere da solo il nodo
+> che si è mosso**.
+
+### E i due gate Code Connect convergono (06/09)
+
+Rigenerato il dump col token (**325 → 345 bersagli**), i tre gate dicono ora la stessa cosa
+sugli stessi template: **9 property + 3 enum**, e il gate senza token **7**, che sono
+l'intersezione. Ci sono voluti due difetti del mio estrattore.
+
+> **Il RICEVENTE fa parte del predicato.** `link.getEnum('Icon Position', …)` legge la property
+> di un'**istanza figlia**, non del set che il `// url=` indica: confrontarla con gli assi del
+> padre dà sei «ASSE ASSENTE» che non esistono. Il gate REST quelle letture le dichiara saltate
+> («letture su istanze figlie, non confrontate») e il mio no — *e la differenza fra due gate
+> che rispondono alla stessa domanda è il modo in cui si calibrano a vicenda.*
+
+> **E una chiave preceduta da un COMMENTO dentro la mappa non è né a inizio stringa né dopo una
+> virgola**: `instagram` e `mail`, mappate e commentate, risultavano «non mappate». È la
+> **terza** calibrazione dello stesso estrattore, dopo l'inizio riga e il ricevente.
+
+> **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che i
+> due template CHIEDONO.** `tile-content` ha oggi il solo asse `layout`, `tile` il solo
+> `expanded` — cioè la separazione che il punto 5 dell'uno e il punto 2 dell'altro prescrivono
+> da quando sono stati scritti. A essere stali sono i **template**, che leggono ancora l'asse
+> dell'altro; e la conseguenza è silenziosa — in `tile-default` `isExpandable` è **sempre
+> falso**, quindi il `.panel-collapse` e lo slot `Details` non vengono emessi mai. *Quando un
+> gate accusa due componenti di avere gli assi scambiati, guarda se qualcuno ha eseguito la
+> raccomandazione che i template stessi portavano scritta.*
+
+Ripuntati i due `posteid-*` al gemello vivo (stesso nome, contratto identico property per
+property: `label:TEXT` di qua e di là sul primo, nessuna property su entrambi il secondo).
+`copertura_cc` dà ora **9 orfani** e 14 componenti vivi senza template.

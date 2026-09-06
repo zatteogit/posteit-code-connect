@@ -45,21 +45,37 @@ const file = []
   if (statSync(p).isDirectory()) w(p); else if (p.endsWith('.figma.ts')) file.push(p) } })('code-connect')
 
 const problemi = [], senzaSnapshot = []
+let suFigli = 0
 for (const f of file.sort()) {
   const s = readFileSync(f, 'utf8')
   const m = s.match(/^\/\/ url=.*node-id=([0-9]+)-([0-9]+)/m)
   if (!m) continue
   const id = `${m[1]}:${m[2]}`
   const assi = vivi[id]
-  const re = /getEnum\(\s*'([^']+)'\s*,\s*\{([\s\S]*?)\}\s*\)/g
+  // ⚠ Il RICEVENTE fa parte del predicato. `link.getEnum('Icon Position', …)` legge
+  // la property di un'ISTANZA FIGLIA, non del set che il `// url=` indica:
+  // confrontarla con gli assi del padre da' un «ASSE ASSENTE» che non esiste — sei
+  // falsi positivi su quattordici alla prima corsa, e li ha smentiti il gate REST,
+  // che quelle letture le dichiara saltate («letture su istanze figlie, non
+  // confrontate»). Si confronta solo cio' che si legge su `instance`, e le altre si
+  // contano e si dichiarano invece di sparire in silenzio.
+  const re = /(\w+)\.getEnum\(\s*'([^']+)'\s*,\s*\{([\s\S]*?)\}\s*\)/g
   let g, letti = 0
   while ((g = re.exec(s))) {
+    if (g[1] !== 'instance') { suFigli++; continue }
     letti++
-    const prop = g[1]
+    const prop = g[2]
     // ⚠ le chiavi si leggono dopo `{` o `,`, NON a inizio riga: un oggetto scritto
     // su una riga sola (`{ lg: 'lg', md: 'md' }`) darebbe una chiave mappata su
     // quattro, e il gate riporterebbe tre «valori non mappati» che non esistono.
-    const chiavi = [...g[2].matchAll(/(?:^|[,{])\s*'?([A-Za-z0-9_ %+.-]+?)'?\s*:/g)].map(x => x[1].trim())
+    // ⚠ E i COMMENTI dentro la mappa vanno tolti prima: una chiave preceduta da
+    // una riga `// …` non e' ne' a inizio stringa ne' subito dopo `,`/`{`, quindi
+    // il predicato non la vede e la dichiara «non mappata» — due falsi positivi su
+    // `atoms-social-icons`, dove `instagram` e `mail` sono mappate e commentate.
+    // Terza calibrazione di questo stesso estrattore: le prime due erano l'inizio
+    // riga e il ricevente.
+    const corpo = g[3].replace(/^[ \t]*\/\/.*$/gm, '')
+    const chiavi = [...corpo.matchAll(/(?:^|[,{])\s*'?([A-Za-z0-9_ %+.-]+?)'?\s*:/g)].map(x => x[1].trim())
     if (!assi) continue
     const opts = assi[prop]
     if (!opts) { problemi.push(`${f}  [${prop}]  ASSE ASSENTE nel set ${id} — assi vivi: ${Object.keys(assi).join(', ')}`); continue }
@@ -71,7 +87,7 @@ for (const f of file.sort()) {
   if (letti && !assi) senzaSnapshot.push(`${f}  (nodo ${id}: nessun asse variante nello snapshot — o non e' un set, o non risolve piu')`)
 }
 
-console.log(`template con url: ${file.length}, set nello snapshot: ${Object.keys(vivi).length}`)
+console.log(`template con url: ${file.length}, set nello snapshot: ${Object.keys(vivi).length} — letture su istanze figlie, non confrontate: ${suFigli}`)
 if (senzaSnapshot.length) { console.log(`\nSENZA ASSI NELLO SNAPSHOT: ${senzaSnapshot.length}`); for (const x of senzaSnapshot) console.log('  ' + x) }
 console.log(`\nPROBLEMI: ${problemi.length}`)
 for (const p of problemi) console.log('  ' + p)

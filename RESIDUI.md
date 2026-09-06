@@ -188,13 +188,23 @@ direzioni la diagnosi e' la stessa: il confronto non e' col file, e' con una fot
 `node tools/check_template_variants.mjs`. Ha trovato 5 difetti veri, chiusi, e ne lascia
 **14 misurati** (v. sotto, voce 28) piu' 5 `// url=` che non risolvono.
 
-**Resta scoperta la meta' delle PROPERTY** (BOOLEAN, TEXT, INSTANCE_SWAP), che chiede il
-token in ambiente:
+**Chiusa il 06/09 anche la meta' delle PROPERTY**, col token passato in ambiente alla
+singola chiamata (mai su file tracciato):
 ```
-FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
-FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
+FIGMA_TOKEN=… node tools/dump_component_props_rest.mjs   # 344 bersagli, 6 non risolti
 node tools/check_template_props.mjs scratchpad/component-props.json
+node tools/check_template_enums.mjs
 ```
+Dump rigenerato (era del 04/09): **325 → 344 bersagli**. I due gate tornano leggibili e
+riportano **9 + 3** problemi, che sono le voci 28 e 31.
+
+> **E i due gate CONVERGONO, che e' la verifica piu' forte disponibile.** Quello senza token
+> ne dava 14 e quello REST 3 + 4: la differenza erano **sei falsi positivi miei**, letture
+> `getEnum` su un'ISTANZA FIGLIA (`link.getEnum`, `image.getEnum`) confrontate con gli assi
+> del PADRE — il gate REST le dichiara saltate («letture su istanze figlie, non confrontate»)
+> e il mio no. ⚠ Il RICEVENTE fa parte del predicato. Piu' due falsi positivi da una chiave
+> preceduta da un COMMENTO dentro la mappa: e' la terza calibrazione dello stesso estrattore,
+> dopo l'inizio riga e il ricevente. Ora tutti e due dicono **7**, sugli stessi template.
 
 ### 20. `node.description` si ri-scappa a ogni scrittura
 
@@ -253,14 +263,31 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
-### 28. Quattordici disaccordi fra `getEnum` e assi vivi, misurati
+### 28. Sette disaccordi fra `getEnum` e assi vivi — **ri-censita il 06/09: erano 14**
 
-Trovati dal gate nuovo e **non chiusi**: sono di altre famiglie e ognuno chiede la sua
-misura kit-side. Elenco e classificazione in
-[`scratchpad/cc/RAPPORTO-varianti.md`](scratchpad/cc/RAPPORTO-varianti.md). I due piu'
-interessanti: `tile-content [expanded]` e `tile-default [layout]` sembrano avere gli assi
-**scambiati** fra i due set; e `button-icon [Size] responsive` non ha un corrispettivo nel
-kit, dove `.btn-icon` compare **una volta sola** (`btn btn-icon btn-xs btn-primary`).
+Sei erano **falsi positivi del mio gate** (letture su istanze figlie attribuite al padre) e
+uno una chiave preceduta da un commento: v. voce 19. I sette veri li dicono **tutti e due** i
+gate, e si dividono in due classi.
+
+**Il template legge un asse che il set non ha piu' (4).** `tile-content [expanded]`,
+`tile-default [layout]`, `box-message-large [breakpoint]`, `lever-strip [alignment]`.
+
+> ⚠ **Il caso `tile` non e' un difetto da correggere alla cieca: il file ha gia' fatto quello
+> che i due template CHIEDONO.** Misurato: `tile-content` (10717:154) ha oggi il solo asse
+> `layout = fluid|fixed|selectable`, `tile` (10718:165) il solo `expanded = false|true` — cioe'
+> la separazione che il punto 5 di `tile-content` prescrive («`layout` va lasciata solo qui,
+> dove decide davvero la struttura delle colonne») e che il punto 2 di `tile-default` chiede
+> per `expanded`. A essere stali sono i TEMPLATE, che leggono ancora l'asse dell'altro.
+> Conseguenza silenziosa: in `tile-default` `isExpandable = layout === 'fixed'` e' **sempre
+> falso**, quindi il `.panel-collapse` e lo slot `Details` non vengono emessi MAI. La
+> correzione non e' rimettere l'asse: e' decidere da che cosa `tile-default` debba dedurre
+> l'espandibilita' — il candidato e' il contenuto dello slot `Details`, che nel set esiste
+> **solo nella variante `expanded=true`**.
+
+**Il set ha un valore che il template non mappa, o viceversa (3).** `button-icon [Size]
+responsive` (non ha un corrispettivo nel kit, dove `.btn-icon` compare **una volta sola**:
+`btn btn-icon btn-xs btn-primary`); `slider [value]` non mappa `25` e `75`;
+`atom-pill-showcase-image [asset]` mappa `02`, che il set non ha piu'.
 
 ### 29. `menu` e `b01`: la stessa CTA cambia famiglia fra le bande
 
@@ -283,6 +310,35 @@ variant property non hanno una descrizione propria — ma il nome resta. Rinomin
 coi valori che nominano i tre casi del kit) e' una decisione di **vocabolario su una library
 pubblicata**, come il ritiro di `/on-light`: si misura qui e si esegue quando chi possiede il
 sistema lo decide.
+
+### 31. Sei `// url=` che non risolvono piu'
+
+`posteid-user-link` (15959:4455), `abstract-default-6col` (4289:38891) e i quattro
+`carousel-h-scroll-*` (18205:132347 · 133590 · 135334 · 133210): `getNodeByIdAsync` risponde
+**NULL** su tutti e sei, quindi i nodi sono cancellati, non solo scaricati. `abstract-default-6col`
+e' quello **ritirato di proposito** (zero istanze, e nel kit a distinguerlo non e' un
+componente ma la colonna che lo ospita): li' il template va rimosso, non ripuntato. Gli altri
+cinque chiedono di trovare il gemello vivo e confrontarlo property per property, come si e'
+fatto il 06/09 per i tre fantasma.
+
+### 32. `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit
+
+Misurato il 06/09 (diario in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md)).
+Il kit disegna tre SVG autonomi 18×13 in `/assets-da/app/generic/img/`, ognuno pillola-stadio
+piu' un **glifo nudo**; Figma monta tre **icone di libreria**, che nude lo sono ma con altre
+proporzioni. Resi a larghezza 20:
+
+| | kit | libreria |
+|---|---|---|
+| error | X 8,25×8,25 | 7,52×7,53 |
+| warning | esclamativo 1,67×10 | 2,19×10,16 |
+| success | spunta 9,84×7,33 | 8,83×6,39 |
+
+Le **scatole** sono ora esatte (20 × 14,4375 nella label, 16 × 11,5556 su `.object-state`,
+rapporto 18:13 su tutte e 94 le istanze): resta da scegliere il **gradino della cascata degli
+asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
+istanziarli. E' una decisione, non una misura: il template `atom-input-state.figma.ts` la
+dichiara nel proprio punto 1 dal giorno in cui e' stato scritto.
 
 ---
 
