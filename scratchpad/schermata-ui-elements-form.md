@@ -2297,3 +2297,61 @@ quattro — che e' la verifica che nessuna e' andata a capo, e non il conteggio 
 tutta la pagina e i due residui nominati — ma «da fare» descriveva lo stato di prima che la
 composizione cominciasse. *Il marcatore e' l'unica cosa che il file tiene a mano, quindi e'
 l'unica che nessuno strumento rigenera al posto suo.*
+
+
+## Venticinque variabili per cinque tabelle di vetrina (06/09) — rilievo dell'utente
+
+Domanda: **«ma hai creato delle variabili per gli esempi di tabelle?? perche'?»**. Si', e sono
+**25** — `component/table/{anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster}/col-N-width`
+piu' tre `colgroup-*` — con **672 legami**, tutti sul campo `width` di FRAME, tutti dentro la
+pillola `GenericForm - Table` di `ui-elements-form`: **zero alias entranti, zero legami da
+stile, zero consumatori altrove**. E stavano in `Responsive`, **pubblicate**.
+
+**Perche' esistono.** Nel kit `table-layout: auto` da' colonne proporzionali al contenuto;
+Figma divide lo spazio libero fra i figli `FILL` in parti **uguali**; e la `width` di un frame
+dentro un'istanza non si scrive. Ne discende — ed e' scritto qui dal 13/08 su
+`.building-blocks/table/row` — che *l'unico carrier possibile e' una variabile per modo*.
+
+**Verificato con una prova controllata, e il vincolo regge**: su una cella legata, `unbind`
+riesce, `resize(300)` risponde **ok e non fa niente** (la larghezza ricade su quella della
+main, 215 = il valore di xs) e il **ri-legamento e' anch'esso un no-op**. Cioe' le variabili
+non sono una scelta di eleganza: senza, quelle colonne non possono portare una larghezza per
+banda.
+
+> ⚠ **E la prova ha rotto il nodo su cui l'ho fatta.** `setBoundVariable('width', null)`
+> **attecchisce**, `setBoundVariable('width', v)` no: l'asimmetria lascia la cella slegata e
+> senza modo di rimetterla a posto scrivendoci sopra. Si ripara con **`resetOverrides()`
+> sull'istanza che la contiene** — che pero' cancella *tutti* gli override della riga, quindi
+> va catturato prima lo stato (qui il `characters: ''` della cella d'angolo dell'intestazione,
+> che e' contenuto vero) e riapplicato dopo. Verificato in chiamata pulita: **48 celle su 48
+> legate, pillola 4539,7598 a lg, quattro frame identici alla cifra**.
+>
+> *Una prova distruttiva va fatta su materiale usa-e-getta* — regola gia' scritta il 04/09 e
+> saltata di nuovo. Il corollario nuovo e' piu' stretto: **quando la scrittura inversa non e'
+> disponibile, la prova non e' reversibile per costruzione**, e va progettata sapendolo.
+
+**Ma l'obiezione e' fondata, ed e' una questione di TIER.** Quei numeri sono larghezze
+**derivate dal contenuto** di cinque tabelle d'esempio: nessuno le sceglie, nessuno le riusa,
+e il prefisso `component/` asseriva che fossero token di sistema. Il precedente che sembrava
+autorizzarle — `component/table/cap/col-{1,2,3}-width` — nasce per una pagina di
+**produzione** (`cerca-risultati-luoghi`), che e' un altro caso.
+
+Fatto: rinominate **`demo/table/...`** e `hiddenFromPublishing = true` su tutte e 25. Restano
+sotto `component/table/` solo le undici legittime — `cell/padding`, `caption-gap`,
+`border-width`, `responsive-viewport/indicator-width`, `caption/show-top-border`,
+`viewport/border-width`, `column/label-width`, le tre `cap/col-*` e `col-spacing`. **Zero
+pixel mossi**, impronta di p3 identica (497455233).
+
+> ⚠ **Il nome di una variabile NON puo' cominciare con un punto**: `.demo/…` risponde
+> *«in set_name: invalid variable name»*, e la chiamata transazionale non applica niente. Il
+> punto come primo carattere e' la classificazione del tier **per i componenti**; per le
+> variabili l'esclusione dalla pubblicazione la fa **solo** `hiddenFromPublishing`, e il
+> namespace e' una convenzione di lettura. (La collection `.Demo` esiste ed e' nascosta, ma ha
+> **un modo solo**: non puo' ospitare una rampa a quattro bande.)
+
+> **Il gruppo nel nome di un token e' un'affermazione verificabile — quarta volta.** Dopo
+> `fedbar/show-assistenza-label`, `top/show-label-user` e i due
+> `component/card/detailed/*` dell'advantage, qui a mentire era `component/` su
+> venticinque token in un colpo. E il costo non e' di resa: e' che il picker della libreria
+> pubblicata offriva venticinque larghezze di colonna di una vetrina come se fossero scelte
+> di design.

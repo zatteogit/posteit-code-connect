@@ -1,0 +1,4638 @@
+{
+ "414": {
+  "pill": 4948.2656,
+  "wrap": 4946.2656,
+  "riga": 4870.2656,
+  "celle": [
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 84,
+    "h": 30,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "box-editable-area mb-4",
+      "y": 84,
+      "h": 30,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "H3",
+        "cls": "area-heading",
+        "y": 84,
+        "h": 30,
+        "mar": [
+         24,
+         8
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 138,
+    "h": 350,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive table-overflow-end",
+      "y": 138,
+      "h": 350,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 139,
+        "h": 348,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 430,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 139,
+          "h": 72.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 139,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 211.5,
+          "h": 218.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 211.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 284.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 357.5,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 520,
+    "h": 478,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive table-overflow-end",
+      "y": 520,
+      "h": 478,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 521,
+        "h": 476,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light",
+          "y": 521,
+          "h": 185,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 532,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 556,
+            "h": 140,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 706,
+          "h": 72.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 706,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 778.5,
+          "h": 218.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 778.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 851.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 924.5,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1030,
+    "h": 277,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive table-overflow-end",
+      "y": 1030,
+      "h": 277,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 1031,
+        "h": 275,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom fw-regular",
+          "y": 1249,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1031,
+          "h": 218,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1031,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1103.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1176.5,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1339,
+    "h": 354.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive table-overflow-end",
+      "y": 1339,
+      "h": 354.9219,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 1340,
+        "h": 352.9219,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-bottom",
+          "y": 1635.9219,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 1340,
+          "h": 72.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1340,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1412.5,
+          "h": 223.4219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1412.5,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1487.1406,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1561.7813,
+            "h": 74.1406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1725.9219,
+    "h": 594.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 1725.9219,
+      "h": 594.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive table-overflow-end",
+        "y": 1725.9219,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 1726.9219,
+          "h": 295.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 1726.9219,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 1799.4219,
+            "h": 223.4219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption caption-bottom",
+        "y": 2023.8438,
+        "h": 297,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2040.8438,
+          "h": 42,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2062.8438,
+          "h": 240,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2352.8438,
+    "h": 569.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 2352.8438,
+      "h": 569.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption",
+        "y": 2352.8438,
+        "h": 272,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2354.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "BR",
+          "cls": "",
+          "y": 2354.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2378.8438,
+          "h": 236,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive table-overflow-end",
+        "y": 2624.8438,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2625.8438,
+          "h": 295.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 2625.8438,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2698.3438,
+            "h": 223.4219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2954.7656,
+    "h": 480,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 2954.7656,
+      "h": 480,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive table-overflow-end",
+        "y": 2954.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2955.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2955.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2955.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2955.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2955.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 3247.7656,
+        "h": 187,
+        "mar": [
+         -24,
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3466.7656,
+    "h": 436,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 3466.7656,
+      "h": 436,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive table-overflow-end",
+        "y": 3466.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3467.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3467.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3467.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3467.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 3467.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom note",
+        "y": 3759.7656,
+        "h": 143,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "SUP",
+          "cls": "",
+          "y": 3778.2656,
+          "h": 11,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3934.7656,
+    "h": 422,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive table-overflow-end",
+      "y": 3934.7656,
+      "h": 422,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 3935.7656,
+        "h": 420,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 4226.7656,
+          "h": 129,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "y": 4244.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 4244.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 4268.7656,
+            "h": 68,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3935.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COL",
+            "cls": "",
+            "y": 3935.7656,
+            "h": 291,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3935.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3935.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 3935.7656,
+          "h": 291,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3935.7656,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4008.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4081.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4154.2656,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 4388.7656,
+    "h": 541.5,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered flex flex-column-reverse",
+      "y": 4388.7656,
+      "h": 541.5,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 4829.2656,
+        "h": 77,
+        "mar": [
+         -24,
+         24
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive table-overflow-end",
+        "y": 4388.7656,
+        "h": 440.5,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 4389.7656,
+          "h": 438.5,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 4389.7656,
+            "h": 72.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4462.2656,
+            "h": 219.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4681.7656,
+            "h": 146,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "768": {
+  "pill": 4976.9219,
+  "wrap": 4974.9219,
+  "riga": 4882.9219,
+  "celle": [
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 68,
+    "h": 78,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "box-editable-area mb-4",
+      "y": 92,
+      "h": 30,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "H3",
+        "cls": "area-heading",
+        "y": 92,
+        "h": 30,
+        "mar": [
+         24,
+         8
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 146,
+    "h": 374,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 146,
+      "h": 350,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 146,
+        "h": 350,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 439,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 146.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 146.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 219.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 219.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 292.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 365.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 552,
+    "h": 477,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 552,
+      "h": 453,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 552,
+        "h": 453,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light",
+          "y": 552,
+          "h": 160,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 562,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 586,
+            "h": 116,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 712.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 712.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 785.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 785.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 858.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 931.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1061,
+    "h": 301,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1061,
+      "h": 277,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 1061,
+        "h": 277,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom fw-regular",
+          "y": 1281,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1061.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1061.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1134.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1207.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1394,
+    "h": 447.6406,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1394,
+      "h": 423.6406,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 1394,
+        "h": 423.6406,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-bottom",
+          "y": 1760.6406,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 1394.5,
+          "h": 97,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1394.5,
+            "h": 97,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1491.5,
+          "h": 268.6406,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1491.5,
+            "h": 97,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1588.5,
+            "h": 97,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1685.5,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1873.6406,
+    "h": 555.6406,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 1873.6406,
+      "h": 531.6406,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 1873.6406,
+        "h": 366.6406,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 1873.6406,
+          "h": 366.6406,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 1874.1406,
+            "h": 97,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 1971.1406,
+            "h": 268.6406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption caption-bottom",
+        "y": 2240.2813,
+        "h": 165,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2257.2813,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2257.2813,
+          "h": 130,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2461.2813,
+    "h": 542.6406,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 2461.2813,
+      "h": 518.6406,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption",
+        "y": 2461.2813,
+        "h": 152,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2463.2813,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "BR",
+          "cls": "",
+          "y": 2463.2813,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2487.2813,
+          "h": 116,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 2613.2813,
+        "h": 366.6406,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2613.2813,
+          "h": 366.6406,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 2613.7813,
+            "h": 97,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2710.7813,
+            "h": 268.6406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3035.9219,
+    "h": 438,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 3035.9219,
+      "h": 414,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 3035.9219,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3035.9219,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3036.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3036.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3036.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 3036.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 3328.9219,
+        "h": 121,
+        "mar": [
+         -24,
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3505.9219,
+    "h": 416,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 3505.9219,
+      "h": 392,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 3505.9219,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3505.9219,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3506.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3506.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3506.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 3506.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom note",
+        "y": 3798.9219,
+        "h": 99,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "SUP",
+          "cls": "",
+          "y": 3817.4219,
+          "h": 11,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3953.9219,
+    "h": 446,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 3953.9219,
+      "h": 422,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 3953.9219,
+        "h": 422,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 4246.9219,
+          "h": 129,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "y": 4264.9219,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 4264.9219,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 4288.9219,
+            "h": 68,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3954.4219,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COL",
+            "cls": "",
+            "y": 3954.4219,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3954.4219,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3954.4219,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 3954.4219,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3954.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4027.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4100.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 4173.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 4431.9219,
+    "h": 519,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered flex flex-column-reverse",
+      "y": 4431.9219,
+      "h": 519,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 4871.9219,
+        "h": 55,
+        "mar": [
+         -24,
+         24
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 4431.9219,
+        "h": 440,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 4431.9219,
+          "h": 440,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 4432.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4505.4219,
+            "h": 219.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4724.9219,
+            "h": 146.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1024": {
+  "pill": 4632.7656,
+  "wrap": 4630.7656,
+  "riga": 4538.7656,
+  "celle": [
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 68,
+    "h": 78,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "box-editable-area mb-4",
+      "y": 92,
+      "h": 30,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "H3",
+        "cls": "area-heading",
+        "y": 92,
+        "h": 30,
+        "mar": [
+         24,
+         8
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 146,
+    "h": 374,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 146,
+      "h": 350,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 146,
+        "h": 350,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 439,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 146.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 146.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 219.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 219.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 292.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 365.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 552,
+    "h": 453,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 552,
+      "h": 429,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 552,
+        "h": 429,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light",
+          "y": 552,
+          "h": 136,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 562,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 586,
+            "h": 92,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 688.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 688.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 761.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 761.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 834.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 907.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1037,
+    "h": 301,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1037,
+      "h": 277,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 1037,
+        "h": 277,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom fw-regular",
+          "y": 1257,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1037.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1037.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1110.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1183.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1370,
+    "h": 378.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1370,
+      "h": 354.9219,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 1370,
+        "h": 354.9219,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-bottom",
+          "y": 1667.9219,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 1370.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1370.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1443.5,
+          "h": 223.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1443.5,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1518.1406,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1592.7813,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1780.9219,
+    "h": 464.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 1780.9219,
+      "h": 440.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 1780.9219,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 1780.9219,
+          "h": 297.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 1781.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 1854.4219,
+            "h": 223.9219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption caption-bottom",
+        "y": 2078.8438,
+        "h": 143,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2095.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2095.8438,
+          "h": 108,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2277.8438,
+    "h": 449.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 2277.8438,
+      "h": 425.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption",
+        "y": 2277.8438,
+        "h": 128,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2279.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "BR",
+          "cls": "",
+          "y": 2279.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2303.8438,
+          "h": 92,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 2405.8438,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2405.8438,
+          "h": 297.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 2406.3438,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2479.3438,
+            "h": 223.9219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2759.7656,
+    "h": 416,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 2759.7656,
+      "h": 392,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 2759.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2759.7656,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2760.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2760.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2760.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2760.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 3052.7656,
+        "h": 99,
+        "mar": [
+         -24,
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3207.7656,
+    "h": 394,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 3207.7656,
+      "h": 370,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 3207.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3207.7656,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3208.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3208.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3208.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 3208.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom note",
+        "y": 3500.7656,
+        "h": 77,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "SUP",
+          "cls": "",
+          "y": 3519.2656,
+          "h": 11,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3633.7656,
+    "h": 422,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 3633.7656,
+      "h": 398,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 3633.7656,
+        "h": 398,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 3926.7656,
+          "h": 105,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "y": 3944.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 3944.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 3968.7656,
+            "h": 44,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3634.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COL",
+            "cls": "",
+            "y": 3634.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3634.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3634.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 3634.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3634.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3707.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3780.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3853.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 4087.7656,
+    "h": 519,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered flex flex-column-reverse",
+      "y": 4087.7656,
+      "h": 519,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 4527.7656,
+        "h": 55,
+        "mar": [
+         -24,
+         24
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 4087.7656,
+        "h": 440,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 4087.7656,
+          "h": 440,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 4088.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4161.2656,
+            "h": 219.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4380.7656,
+            "h": 146.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1334": {
+  "pill": 4540.7656,
+  "wrap": 4538.7656,
+  "riga": 4446.7656,
+  "celle": [
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 68,
+    "h": 78,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "box-editable-area mb-4",
+      "y": 92,
+      "h": 30,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "H3",
+        "cls": "area-heading",
+        "y": 92,
+        "h": 30,
+        "mar": [
+         24,
+         8
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 146,
+    "h": 374,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 146,
+      "h": 350,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 146,
+        "h": 350,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 439,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 146.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 146.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 219.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 219.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 292.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 365.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 552,
+    "h": 429,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 552,
+      "h": 405,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 552,
+        "h": 405,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light",
+          "y": 552,
+          "h": 112,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 562,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 586,
+            "h": 68,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 664.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 664.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 737.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 737.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 810.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 883.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1013,
+    "h": 301,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1013,
+      "h": 277,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-hover table-bordered",
+        "y": 1013,
+        "h": 277,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom fw-regular",
+          "y": 1233,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1013.5,
+          "h": 219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1013.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1086.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1159.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1346,
+    "h": 378.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 1346,
+      "h": 354.9219,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 1346,
+        "h": 354.9219,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-bottom",
+          "y": 1643.9219,
+          "h": 57,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "THEAD",
+          "cls": "",
+          "y": 1346.5,
+          "h": 73,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1346.5,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 1419.5,
+          "h": 223.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1419.5,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1494.1406,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 1568.7813,
+            "h": 74.6406,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 1756.9219,
+    "h": 442.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 1756.9219,
+      "h": 418.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 1756.9219,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 1756.9219,
+          "h": 297.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 1757.4219,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 1830.4219,
+            "h": 223.9219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption caption-bottom",
+        "y": 2054.8438,
+        "h": 121,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2071.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2071.8438,
+          "h": 86,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2231.8438,
+    "h": 425.9219,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered",
+      "y": 2231.8438,
+      "h": 401.9219,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption",
+        "y": 2231.8438,
+        "h": 104,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "STRONG",
+          "cls": "",
+          "y": 2233.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "BR",
+          "cls": "",
+          "y": 2233.8438,
+          "h": 20,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "SPAN",
+          "cls": "",
+          "y": 2257.8438,
+          "h": 68,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 2335.8438,
+        "h": 297.9219,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2335.8438,
+          "h": 297.9219,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 2336.3438,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2409.3438,
+            "h": 223.9219,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 2689.7656,
+    "h": 394,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 2689.7656,
+      "h": 370,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 2689.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 2689.7656,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2690.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2690.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 2690.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 2690.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 2982.7656,
+        "h": 77,
+        "mar": [
+         -24,
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3115.7656,
+    "h": 394,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table",
+      "y": 3115.7656,
+      "h": 370,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 3115.7656,
+        "h": 293,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3115.7656,
+          "h": 293,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3116.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3116.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "COLGROUP",
+            "cls": "",
+            "y": 3116.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 3116.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom note",
+        "y": 3408.7656,
+        "h": 77,
+        "mar": [
+         -24,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "SUP",
+          "cls": "",
+          "y": 3427.2656,
+          "h": 11,
+          "mar": [
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12 mb-5",
+    "y": 3541.7656,
+    "h": 422,
+    "mar": [
+     0,
+     32
+    ],
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "table-wrap table-responsive",
+      "y": 3541.7656,
+      "h": 398,
+      "mar": [
+       0,
+       24
+      ],
+      "figli": [
+       {
+        "tag": "TABLE",
+        "cls": "table table-bordered",
+        "y": 3541.7656,
+        "h": 398,
+        "mar": [
+         0,
+         0
+        ],
+        "figli": [
+         {
+          "tag": "CAPTION",
+          "cls": "caption caption-light caption-bottom",
+          "y": 3834.7656,
+          "h": 105,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "y": 3852.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "BR",
+            "cls": "",
+            "y": 3852.7656,
+            "h": 20,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "SPAN",
+            "cls": "fw-regular",
+            "y": 3876.7656,
+            "h": 44,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3542.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "COL",
+            "cls": "",
+            "y": 3542.2656,
+            "h": 292,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3542.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "COLGROUP",
+          "cls": "",
+          "y": 3542.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "TBODY",
+          "cls": "",
+          "y": 3542.2656,
+          "h": 292,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3542.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3615.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3688.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TR",
+            "cls": "",
+            "y": 3761.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "col-sm-12",
+    "y": 3995.7656,
+    "h": 519,
+    "mar": [
+     0,
+     0
+    ],
+    "figli": [
+     {
+      "tag": "FIGURE",
+      "cls": "figure-table figure-table-bordered flex flex-column-reverse",
+      "y": 3995.7656,
+      "h": 519,
+      "mar": [
+       0,
+       0
+      ],
+      "figli": [
+       {
+        "tag": "FIGCAPTION",
+        "cls": "figcaption figcaption-light caption-bottom",
+        "y": 4435.7656,
+        "h": 55,
+        "mar": [
+         -24,
+         24
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "table-wrap table-responsive",
+        "y": 3995.7656,
+        "h": 440,
+        "mar": [
+         0,
+         24
+        ],
+        "figli": [
+         {
+          "tag": "TABLE",
+          "cls": "table table-bordered",
+          "y": 3995.7656,
+          "h": 440,
+          "mar": [
+           0,
+           0
+          ],
+          "figli": [
+           {
+            "tag": "THEAD",
+            "cls": "",
+            "y": 3996.2656,
+            "h": 73,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4069.2656,
+            "h": 219.5,
+            "mar": [
+             0,
+             0
+            ]
+           },
+           {
+            "tag": "TBODY",
+            "cls": "",
+            "y": 4288.7656,
+            "h": 146.5,
+            "mar": [
+             0,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
