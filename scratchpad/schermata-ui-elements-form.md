@@ -1571,3 +1571,144 @@ lascia passare il grigio del canvas. Senza, il diff a blocchi esce al **66 %** e
 
 Restano i fieldset **5-9**: 426/310 · 1408/944/920/872 · 620/508 · 403/280 ·
 1232,25/896,25. ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).
+
+---
+
+## Giro 17 (06/09) — il fieldset 5 «Campi selezionabili», e i tre difetti che il residuo per banda ha nominato
+
+**426 · 310 · 310 · 310**, il kit alla cifra alle quattro bande. E il giro si e' allargato: il
+cancello ha mosso una riga, l'indagine ha stabilito che la riga **vecchia** era quella
+sbagliata, e la stessa aritmetica che l'ha stabilito ha nominato **due residui di guscio** che
+nessuno aveva isolato — uno vero, di 26 pixel, su una banda sola.
+
+### La misura del kit (`scratchpad/uiform-fs5.json`)
+
+`pills-light-genericform.html:767-828`. `h3.area-heading` «Campi selezionabili», un `p` con due
+`<strong>`, e **tre `<select>`** in altrettante `col-sm-6` — default, `disabled`, `has-error` —
+ognuna con `<label class="control-label stable">Etichetta</label>`.
+
+| | xs | sm · md · lg |
+|---|---:|---:|
+| riga 1 (h3 + p) | 134 | 110 |
+| riga 2 (i tre campi) | 276 | 184 |
+| padding + filetto | 8 + 8 | 8 + 8 |
+| **fieldset** | **426** | **310** |
+
+Le celle sono `(riga − 24)/2` — 356 (piena, a xs) · 323 · 433 · 533 — e ognuna misura **92**,
+che e' il «pattern dei 92» gia' scritto per `form-group-abs`: `margin-top 28 + controllo 40 +
+padding-bottom 24`.
+
+### La famiglia `select` portata al kit
+
+Il campo era **12 corto**: `content` misurava 28 dove `select.form-control` e'
+`height: 2.5rem` (`core.css:5085-5116`). Corrette tutte e **12 le varianti** — `content` FIXED
+40 con `counterAxisAlignItems: CENTER`, il testo `FILL` con `padding 0/0/0/8` e `gap 0`,
+l'icona a **20x20** (`background-size: 1.25rem`). Bordi verificati per lato:
+`#909194 w1` · `#c6c6c9 w2 tratteggiato` (disabled, `core.css:5263-5268`) · `#ba1b1b w2` ·
+`#df7400 w2` · `#006d36 w2` · `#0047bb w2`.
+
+> **In un `<select>` l'opzione vuota NON e' un `::placeholder`, e la pseudo-classe non combacia
+> mai.** Prende il `color` dell'elemento — `#1A1C1E` in ogni stato tranne `disabled`, e **anche
+> sotto `.has-error`**, che dichiara `color: inherit` (`core.css:4980-4982`). Cinque varianti
+> `content=placeholder` erano legate al grigio del segnaposto: ri-legate a `Theme/text`. Ora
+> `content=placeholder` e `content=value` rendono identiche, e **l'asse resta** perche' e'
+> semantico (decide quale `<option>` porta `selected`) ed e' letto da
+> `code-connect/input/select.figma.ts`: la ragione sta nella descrizione del set, cosi' il
+> prossimo censimento non le collassa.
+
+> **Il `<select>` in errore non ha l'icona di stato, e a dirlo e' il markup.** L'etichetta
+> misura 59,11 in tutti e tre gli stati; l'icona d'errore nel kit e' markup esplicito
+> (`<span class="icon"><img input-state-error.svg>`), presente alle righe 41-44 e 210-213 e
+> **assente alla 815**. `.input-state` spenta sulle tre istanze in errore.
+
+Zero consumatori vivi del set — censiti sui 204 frame in quattro parti interlacciate; i cinque
+riscontri di `getInstancesAsync` stanno **dentro COMPONENT** di altre page. La correzione era
+quindi a rischio zero, ed e' la ragione per cui si e' potuta fare prima di comporre il fieldset.
+
+### Il cancello ha mosso una riga, e la riga vecchia era quella sbagliata
+
+`ui-elements-form — lg` da **20311,875 a 20267,875**: −44, unica riga mossa su 204, con p0, p1
+e p2 identiche alla cifra. E nel frame **non c'e' nessuna istanza di `select`** (censito con
+`skipInvisibleInstanceChildren = false`, per `mainComponent`): la scrittura del giro non poteva
+averlo causato.
+
+> **Su una schermata a cui manca un componente intero, il totale non dice niente — ma il
+> RESIDUO PER BANDA trasforma le quattro bande in quattro controlli indipendenti.** Il modello
+> e' `kit doc − pillola mancante − il suo margine − Σ dei residui delle pillole gia' misurate`,
+> e si calcola senza aprire un nodo. Col valore vecchio lg era a **−42,94** e le altre tre a
+> +20,84 / −46,87 / +1,08; col valore nuovo lg va a **+1,06**, che e' il gemello di md. *La
+> banda che non torna con le sorelle e' il difetto, e qui a non tornare era il baseline.*
+
+Prove indipendenti, tutte concordi: le **nove pillole** del frame combaciano una per una col
+kit misurato oggi (`Square controls` 659,86 · `Table` 4540,77 · `Progress Bar` 328 · `Summary`
+1403,28 · `Liste` 1191,56 · `Message` 2998,38 · `Buttons Light` 2612 · `Buttons Dark` 2724 ·
+`OtherElements` 2932,09), i gap sono 32 e il `col-sm-12` porta il suo `paddingBottom: 32`; header
+64, `content-abstract` 310 e footer 177 sono i valori del kit. Baseline rigenerata.
+
+### E la stessa aritmetica ha nominato i due residui rimasti
+
+| banda | residuo del modello | dove |
+|---|---:|---|
+| xs | **−18** | `content-abstract` **408** contro 434 (−26) **e** footer **273** contro 265 (+8) |
+| sm | **+48,02** | il residuo di `Message` gia' dichiarato al **giro 8** (blocco «Box messages - Medium», Figma divide lo spazio libero, Bootstrap divide la riga) |
+| md | +0,015 | float |
+| lg | +0,005 | float |
+
+Il footer e' la prova piu' pulita: `profilo`, `form-01` e `form-02` — tutte chiuse — rendono
+**265** a xs con la **stessa variante** (`privata-dispositive-VOL-preventivatori, xs`), e il kit
+ne da' 265 su tutte e due le pagine misurate. Quindi il 273 di `ui-elements-form` era un
+override, e lo era davvero: quattro TEXT (`© Poste Italiane`, l'anno, la partita IVA, «Preferenze
+Cookie») vestivano **`body/medium/semibold`** dove il main da' `body/small/regular` — 16/24
+invece di 14/20, cioe' gli 8 pixel.
+
+### Venti TEXT con lo stesso stile sbagliato, su una banda sola
+
+Trovato il footer, la stessa firma stava sull'hero: `h1` e `abstract-subtitle` a
+`body/medium/semibold` dove il main da' `heading/title-extralarge-h1` (28/42 a xs) e
+`.component/abstract/subtitle` (20/28). Sono esattamente i 26 pixel: `24 → 42` e `48 → 56`.
+
+> **Il predicato «TEXT il cui stile diverge dal main» accusa 102 nodi su 943 istanze, e quasi
+> tutti hanno ragione.** La composizione di pagina sovrascrive gli stili di proposito — celle di
+> tabella in grassetto, `.component/abstract/advantage/list-item` sulle voci di lista,
+> `label/xs` sui bottoni, gli intervalli scritti a mano. Il predicato che isola *questo* difetto
+> e' piu' stretto di un grado: **porta QUESTO stile dove il main ne da' un altro** — e allora
+> sono **21 occorrenze (16 nodi distinti) a xs e ZERO a sm, md e lg**. La partizione per banda
+> non e' un dettaglio del rapporto: e' cio' che trasforma «venti difetti» in **un evento solo**,
+> una passata di stile applicata al frame xs quando e' stato creato.
+
+Riparati tutti e venti scrivendo **il valore del main** (per il solo `status-label`, che sul main
+non ha stile, si stacca lo stile e si copiano `fontName`/`fontSize`/`lineHeight`/`letterSpacing`).
+Il frame va a **29890,1602** contro i 29890,16 che il modello predice: residuo **0,0002**.
+
+> **Il difetto era invisibile a tre bande su quattro, e la causa e' un clamp.**
+> `#content-abstract.concept-a` ha un `min-height` che il kit rende **240 a sm e 310 da md**,
+> mentre il contenuto ne chiede 194 · 253 · 225: una colonna di testo piu' corta non muove la
+> scatola. A xs il clamp non c'e' (contenuto 434) e i 26 pixel saltano fuori interi. E i dieci
+> `Label` delle square control — `semibold` dove il kit da' **bold** (`label { font-weight: bold }`
+> di Bootstrap) — non muovono un pixel a nessuna banda: un peso sbagliato si vede guardando, non
+> misurando.
+
+### Il cancello
+
+204 frame, `ok: true`, zero stantie e zero sbordi. Impronte **4117266960 · 1247644613 ·
+4023977461 · 2215576801**, somme 197540,8026 · 151950,4647 · 149864,7085 · 149263,2947 —
+**due righe mosse su 204** (`ui-elements-form` xs +18 e lg −44), confermate riga per riga col
+`diff`, e la base rigenerata. Σ della schermata **30288,53 → 30314,53**, e il delta e' ora
+`−9930,87 / −6873,26 / −6809,20 / −6701,19`: **tre bande su quattro spiegate al centesimo**
+dalla sola pillola mancante, e la quarta dal residuo dichiarato di `Message`.
+
+### Il conto della pillola GenericForm
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| fs0 · Campi base | 1038 | 598 | 550 | 550 |
+| fs1 · Campi con label | 2137,19 | 1187 | 1163 | 1163 |
+| fs2 · Campi inline | 756 | 478 | 454 | 394 |
+| fs3 · Campi file upload | 1138 | 1114 | 1114 | 1114 |
+| fs4 · Campo file upload | 675,6 | 486,88 | 486,88 | 486,88 |
+| **fs5 · Campi selezionabili** | **426** | **310** | **310** | **310** |
+| form finora | 6170,79 | 4173,88 | 4077,88 | 4017,88 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+
+Restano i fieldset **6-9**: 1408/944/920/872 · 620/508 · 403/280 · 1232,25/896,25.
+⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).

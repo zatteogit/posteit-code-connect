@@ -17271,3 +17271,62 @@ CENTER`. La correzione è di due numeri e non muove nessuna scatola — ma la fa
 istanze vive su cinque schermate chiuse**, e la banda dei 28 non è la stessa in tutte le
 varianti (`content=none` è l'etichetta *dentro* il campo, con un'altra regola CSS): prima si
 misurano le tre forme, poi si scrive.
+
+## Il residuo PER BANDA, su una schermata a cui manca un componente (06/09)
+
+Fieldset 5 di `ui-elements-form` composto — **426 · 310 · 310 · 310**, il kit alla cifra — e la
+famiglia `select` portata al kit prima di comporlo (12 varianti, **zero istanze vive**: censite
+sui 204 frame in quattro parti, e i cinque riscontri di `getInstancesAsync` stanno dentro
+COMPONENT di altre page). Ma il fatto del giro è un altro: il cancello ha mosso **una riga**, e
+l'indagine ha stabilito che a essere sbagliata era la riga **vecchia**. Diario in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 17.
+
+> **Su una schermata a cui manca un componente intero il totale non dice niente — ma il RESIDUO
+> PER BANDA trasforma le quattro bande in quattro controlli indipendenti.** Il modello è
+> `kit doc − pillola mancante − il suo margine − Σ dei residui delle pillole già misurate`, e si
+> calcola senza aprire un nodo. Col valore vecchio lg stava a **−42,94** e le sorelle a
+> +20,84 / −46,87 / +1,08; col valore nuovo va a **+1,06**, gemello di md. *La banda che non
+> torna con le sorelle è il difetto*, e qui a non tornare era il baseline. Rigenerato — e la
+> stessa aritmetica, applicata alle altre tre, ha nominato **due residui che nessuno aveva
+> isolato**: sm è il +48,02 di `Message` già dichiarato, xs era un difetto vero di 26 pixel.
+
+> **Venti TEXT con lo stesso stile sbagliato, e a renderli UN evento è la partizione per
+> banda.** `body/medium/semibold` sopra il main su hero, footer e square control del frame xs.
+> Il predicato ovvio — «TEXT il cui stile diverge dal main» — accusa **102 nodi su 943
+> istanze**, e quasi tutti hanno ragione: la composizione di pagina sovrascrive gli stili di
+> proposito (celle in grassetto, `list-item`, `label/xs`, gli intervalli scritti a mano). Quello
+> che isola il difetto è più stretto di un grado — **porta QUESTO stile dove il main ne dà un
+> altro** — e dà **21 occorrenze (16 nodi) a xs e ZERO a sm, md, lg**. Senza quella colonna sono
+> venti difetti; con quella, è una passata di stile data al frame quando è stato creato.
+
+> **Il difetto era invisibile a tre bande su quattro, e la causa è un clamp.**
+> `#content-abstract.concept-a` ha un `min-height` che il kit rende **240 a sm e 310 da md**
+> mentre il contenuto ne chiede 194 · 253 · 225: una colonna di testo più corta non muove la
+> scatola. A xs il clamp non c'è e i 26 pixel escono interi. E i dieci `Label` delle square
+> control — `semibold` dove Bootstrap dà **bold** — non muovono un pixel a nessuna banda: *un
+> peso sbagliato si vede guardando, non misurando.*
+
+> **La prova che un override è un override sta sulle altre pagine.** Il footer di
+> `ui-elements-form — xs` rendeva 273 contro i 265 del kit; `profilo`, `form-01` e `form-02` —
+> chiuse — rendono **265 con la stessa identica variante**. Da lì si sa, prima di aprire un
+> nodo, che il difetto è dell'istanza e non della famiglia. Riparato scrivendo **il valore del
+> main** (per un TEXT che sul main non ha stile: si stacca lo stile e si copiano
+> `fontName`/`fontSize`/`lineHeight`/`letterSpacing`) — e dopo, il frame xs esce a
+> **29890,1602** contro i 29890,16 che il modello predice.
+
+**Fatti del kit da non ri-derivare** (`select`, `pills-light-genericform.html:767-828`):
+`select.form-control` è `height: 2.5rem` con `background-size: 1.25rem` (`core.css:5085-5116`);
+`disabled` → fondo trasparente e bordo **2px tratteggiato `#c6c6c9`** (`:5263-5268`).
+
+> **In un `<select>` l'opzione vuota NON è un `::placeholder`, e quella pseudo-classe non
+> combacia mai.** Prende il `color` dell'elemento — `#1A1C1E` in ogni stato tranne `disabled`, e
+> **anche sotto `.has-error`**, che dichiara `color: inherit` (`core.css:4980-4982`). Cinque
+> varianti `content=placeholder` erano legate al grigio del segnaposto. Ora `placeholder` e
+> `value` rendono identiche e **l'asse resta**, perché è semantico (decide quale `<option>` porta
+> `selected`) e lo legge il template Code Connect: la ragione sta nella descrizione del set,
+> così il prossimo censimento non le collassa.
+
+> **E il `<select>` in errore non ha l'icona di stato: lo dice il markup, non la misura.**
+> L'etichetta misura 59,11 in tutti e tre gli stati; l'icona d'errore nel kit è markup esplicito
+> (`<span class="icon"><img input-state-error.svg>`), presente alle righe 41-44 e 210-213 e
+> **assente alla 815**.

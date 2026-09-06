@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 il 05/09: kit, strumenti e guscio fatti; **6 pillole su 12** composte (Popover, Square controls, Progress Bar, Modals, Liste, Summary), Σ **103297,34**. Restano le **sei** rimanenti — [8] Message, [10] e [11] Buttons, [9] OtherElements, [2] Table, [0] GenericForm |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **nove pillole su dieci** composte e a delta 0 contro il kit (la sola `Message` a +48,02 a sm, residuo dichiarato). Resta **[0] GenericForm**, in corso: fieldset **0-5 su 10** composti, Σ della schermata **30314,53** — e tre bande su quattro sono ormai spiegate al centesimo dalla sola pillola mancante |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -247,10 +247,19 @@ sulle 204 bande, su cinque schermate **chiuse** (`login`, `form-01`, `form-02`, 
 consumatore* è l'errore che questo file ha già pagato: prima si misurano le tre forme
 (`none` a riposo, `none` con valore, `placeholder`/`value`), poi si scrive.
 
+⚠ **E la famiglia è due, non una** (06/09, giro 17). Lo stesso scarto sta su `select`, che
+porta la propria etichetta con lo stesso `label-container` `FIXED 28`: il cancello visivo del
+fieldset 5 la dà a **`dy=−6`** con la stessa firma pulita (nessun altro scostamento fra −8 e +8
+abbassa la differenza). Il perimetro però è opposto e rende la correzione **più facile, non più
+difficile**: `select` ha **zero istanze vive** sulle 204 bande — censite in quattro parti
+interlacciate, e i cinque riscontri di `getInstancesAsync` stanno dentro COMPONENT di altre page.
+Quando si esegue, si fa **prima** su `select` (nessuna schermata chiusa da ri-verificare) e la si
+usa come controllo positivo della ricetta, poi su `text-field`.
+
 Costo del rinvio: 5px di inchiostro su ogni etichetta di campo del file. Costo dell'errore:
 cinque schermate chiuse da ri-verificare a vista.
 
-📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16 e §giro 17
 
 ---
 

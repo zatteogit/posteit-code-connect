@@ -1,9 +1,15 @@
 // I blocchi di primo livello di `ui-elements-form`, alle quattro bande.
+//
+// Serve anche a ISOLARE un delta di pagina che il totale non sa nominare: su una
+// schermata a cui manca una pillola, il residuo per banda
+//   kit doc − pillola mancante − il suo margine − Σ residui delle pillole misurate
+// e' un controllo indipendente per ognuna delle quattro, e la banda che non torna
+// con le sorelle e' il difetto (06/09, giro 17).
 // Serve a costruire i quattro frame di pagina: dice quanti blocchi ha `main`,
 // quanto e' alto ognuno, e quale header/footer la pagina monta davvero.
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import { preparaPagina, attendiImmagini } from '../tools/gate/eager.mjs'
 import { trovaChromium } from '../tools/gate/chromium.mjs'
 const ROOT = new URL('..', import.meta.url).pathname
@@ -16,6 +22,7 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, s
 await new Promise(r => setTimeout(r, 800))
 const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 const esito = {}
+try {
 for (const L of [414, 768, 1024, 1334]) {
   const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
   await preparaPagina(pg)
@@ -39,13 +46,18 @@ for (const L of [414, 768, 1024, 1334]) {
       mainH: r2(document.querySelector('main').getBoundingClientRect().height),
       footer: [...document.querySelectorAll('footer > *')].map(box),
       footerH: r2(document.querySelector('footer').getBoundingClientRect().height),
-      pillole: [...document.querySelectorAll('#main > .main-pills')].map(box),
+      // ⚠ lo scoping e' `#main >`: `.main-pills` da solo prende anche quelle dentro i
+      // drawer, che stanno fuori dal flusso — dodici invece di dieci.
+      pillole: [...document.querySelectorAll('#main > .main-pills')].map(e => {
+        const h2 = e.querySelector('h2.area-heading')
+        return { ...box(e), t: h2 ? h2.textContent.trim() : null } }),
       immagini: document.images.length,
       blocchiContent: document.querySelectorAll('main > .content').length,
     }
   })
   await pg.close()
 }
+} finally { await b.close(); srv.kill(); try { rmSync(join(KIT, slug)) } catch {} }
 for (const L of Object.keys(esito)) {
   const e = esito[L]
   console.log(`\n=== ${L} === doc ${e.altezza} | header ${e.headerH} + main ${e.mainH} + footer ${e.footerH} = ${r(e.headerH+e.mainH+e.footerH)} | img ${e.immagini} | main>.content ${e.blocchiContent}`)
@@ -54,4 +66,3 @@ for (const L of Object.keys(esito)) {
 }
 function r(n){return Math.round(n*100)/100}
 writeFileSync(join(ROOT, 'scratchpad', 'uiform-blocchi.json'), JSON.stringify(esito, null, 1))
-await b.close(); srv.kill()

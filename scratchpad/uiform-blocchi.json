@@ -1,6 +1,6 @@
 {
  "414": {
-  "altezza": 40521.03,
+  "altezza": 39821.03,
   "header": [
    {
     "cls": "content",
@@ -25,17 +25,17 @@
     "cls": "content",
     "id": null,
     "y": 486,
-    "h": 39770.03,
+    "h": 39070.03,
     "w": 414,
     "m": "0/0"
    }
   ],
-  "mainH": 40204.03,
+  "mainH": 39504.03,
   "footer": [
    {
     "cls": "content content-footer content-footer-main",
     "id": null,
-    "y": 40256.03,
+    "y": 39556.03,
     "h": 104,
     "w": 414,
     "m": "0/0"
@@ -43,7 +43,7 @@
    {
     "cls": "content content-footer content-footer-extra",
     "id": null,
-    "y": 40360.03,
+    "y": 39660.03,
     "h": 161,
     "w": 414,
     "m": "0/0"
@@ -121,7 +121,8 @@
     "y": 486,
     "h": 9912.03,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": "GenericForm"
    },
    {
     "cls": "main-pills",
@@ -129,7 +130,8 @@
     "y": 10414.03,
     "h": 1358.5,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": null
    },
    {
     "cls": "main-pills",
@@ -137,86 +139,78 @@
     "y": 11788.53,
     "h": 4948.27,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": "GenericForm - Table"
    },
    {
     "cls": "main-pills",
     "id": null,
     "y": 16752.8,
-    "h": 308,
-    "w": 390,
-    "m": "0/16"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 17076.8,
-    "h": 360,
-    "w": 390,
-    "m": "0/16"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 17452.8,
     "h": 312,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 17780.8,
+    "y": 17080.8,
     "h": 2221.28,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": "GenericForm - Summary"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 20018.08,
+    "y": 19318.08,
     "h": 1758.75,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 21792.83,
+    "y": 21092.83,
     "h": 4904,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": "GenericForm - Message"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 26712.83,
+    "y": 26012.83,
     "h": 4223.2,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": "GenericForm - OtherElements"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 30952.03,
+    "y": 30252.03,
     "h": 4476,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": null
    },
    {
     "cls": "main-pills mode-dark",
     "id": null,
-    "y": 35444.03,
+    "y": 34744.03,
     "h": 4756,
     "w": 390,
-    "m": "0/16"
+    "m": "0/16",
+    "t": null
    }
   ],
-  "immagini": 41,
+  "immagini": 40,
   "blocchiContent": 2
  },
  "768": {
-  "altezza": 28874.72,
+  "altezza": 28298.72,
   "header": [
    {
     "cls": "content",
@@ -241,17 +235,17 @@
     "cls": "content",
     "id": null,
     "y": 304,
-    "h": 28393.72,
+    "h": 27817.72,
     "w": 768,
     "m": "0/0"
    }
   ],
-  "mainH": 28633.72,
+  "mainH": 28057.72,
   "footer": [
    {
     "cls": "content content-footer content-footer-main",
     "id": null,
-    "y": 28697.72,
+    "y": 28121.72,
     "h": 80,
     "w": 768,
     "m": "0/0"
@@ -259,7 +253,7 @@
    {
     "cls": "content content-footer content-footer-extra",
     "id": null,
-    "y": 28777.72,
+    "y": 28201.72,
     "h": 97,
     "w": 768,
     "m": "0/0"
@@ -337,7 +331,8 @@
     "y": 304,
     "h": 6896.13,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": "GenericForm"
    },
    {
     "cls": "main-pills",
@@ -345,7 +340,8 @@
     "y": 7224.13,
     "h": 527.63,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": null
    },
    {
     "cls": "main-pills",
@@ -353,86 +349,78 @@
     "y": 7775.75,
     "h": 4976.92,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": "GenericForm - Table"
    },
    {
     "cls": "main-pills",
     "id": null,
     "y": 12776.67,
-    "h": 256,
-    "w": 720,
-    "m": "0/24"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 13056.67,
-    "h": 272,
-    "w": 720,
-    "m": "0/24"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 13352.67,
     "h": 328,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 13704.67,
+    "y": 13128.67,
     "h": 1521.28,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": "GenericForm - Summary"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 15249.95,
+    "y": 14673.95,
     "h": 1335.56,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 16609.52,
+    "y": 16033.52,
     "h": 3436.78,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": "GenericForm - Message"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 20070.3,
+    "y": 19494.3,
     "h": 3363.42,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": "GenericForm - OtherElements"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 23457.72,
+    "y": 22881.72,
     "h": 2484,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": null
    },
    {
     "cls": "main-pills mode-dark",
     "id": null,
-    "y": 25965.72,
+    "y": 25389.72,
     "h": 2668,
     "w": 720,
-    "m": "0/24"
+    "m": "0/24",
+    "t": null
    }
   ],
-  "immagini": 41,
+  "immagini": 40,
   "blocchiContent": 2
  },
  "1024": {
-  "altezza": 28091.58,
+  "altezza": 27499.58,
   "header": [
    {
     "cls": "content",
@@ -457,17 +445,17 @@
     "cls": "content",
     "id": null,
     "y": 374,
-    "h": 27540.58,
+    "h": 26948.58,
     "w": 1024,
     "m": "0/0"
    }
   ],
-  "mainH": 27850.58,
+  "mainH": 27258.58,
   "footer": [
    {
     "cls": "content content-footer content-footer-main",
     "id": null,
-    "y": 27914.58,
+    "y": 27322.58,
     "h": 80,
     "w": 1024,
     "m": "0/0"
@@ -475,7 +463,7 @@
    {
     "cls": "content content-footer content-footer-extra",
     "id": null,
-    "y": 27994.58,
+    "y": 27402.58,
     "h": 97,
     "w": 1024,
     "m": "0/0"
@@ -553,7 +541,8 @@
     "y": 374,
     "h": 6776.13,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm"
    },
    {
     "cls": "main-pills",
@@ -561,7 +550,8 @@
     "y": 7182.13,
     "h": 572.36,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
@@ -569,86 +559,78 @@
     "y": 7786.48,
     "h": 4632.77,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Table"
    },
    {
     "cls": "main-pills",
     "id": null,
     "y": 12451.25,
-    "h": 256,
-    "w": 940,
-    "m": "0/32"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 12739.25,
-    "h": 272,
-    "w": 940,
-    "m": "0/32"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 13043.25,
     "h": 328,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 13403.25,
+    "y": 12811.25,
     "h": 1421.28,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Summary"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 14856.53,
+    "y": 14264.53,
     "h": 1263.56,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 16152.09,
+    "y": 15560.09,
     "h": 3226.38,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Message"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 19410.47,
+    "y": 18818.47,
     "h": 3032.11,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - OtherElements"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 22474.58,
+    "y": 21882.58,
     "h": 2612,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills mode-dark",
     "id": null,
-    "y": 25118.58,
+    "y": 24526.58,
     "h": 2724,
     "w": 940,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    }
   ],
-  "immagini": 41,
+  "immagini": 40,
   "blocchiContent": 2
  },
  "1334": {
-  "altezza": 27561.06,
+  "altezza": 26969.06,
   "header": [
    {
     "cls": "content",
@@ -673,17 +655,17 @@
     "cls": "content",
     "id": null,
     "y": 374,
-    "h": 27010.06,
+    "h": 26418.06,
     "w": 1334,
     "m": "0/0"
    }
   ],
-  "mainH": 27320.06,
+  "mainH": 26728.06,
   "footer": [
    {
     "cls": "content content-footer content-footer-main",
     "id": null,
-    "y": 27384.06,
+    "y": 26792.06,
     "h": 80,
     "w": 1334,
     "m": "0/0"
@@ -691,7 +673,7 @@
    {
     "cls": "content content-footer content-footer-extra",
     "id": null,
-    "y": 27464.06,
+    "y": 26872.06,
     "h": 97,
     "w": 1334,
     "m": "0/0"
@@ -769,7 +751,8 @@
     "y": 374,
     "h": 6668.13,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm"
    },
    {
     "cls": "main-pills",
@@ -777,7 +760,8 @@
     "y": 7074.13,
     "h": 659.86,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
@@ -785,82 +769,74 @@
     "y": 7765.98,
     "h": 4540.77,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Table"
    },
    {
     "cls": "main-pills",
     "id": null,
     "y": 12338.75,
-    "h": 256,
-    "w": 1140,
-    "m": "0/32"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 12626.75,
-    "h": 272,
-    "w": 1140,
-    "m": "0/32"
-   },
-   {
-    "cls": "main-pills",
-    "id": null,
-    "y": 12930.75,
     "h": 328,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 13290.75,
+    "y": 12698.75,
     "h": 1403.28,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Summary"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 14726.03,
+    "y": 14134.03,
     "h": 1191.56,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 15949.59,
+    "y": 15357.59,
     "h": 2998.38,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - Message"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 18979.97,
+    "y": 18387.97,
     "h": 2932.09,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": "GenericForm - OtherElements"
    },
    {
     "cls": "main-pills",
     "id": null,
-    "y": 21944.06,
+    "y": 21352.06,
     "h": 2612,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    },
    {
     "cls": "main-pills mode-dark",
     "id": null,
-    "y": 24588.06,
+    "y": 23996.06,
     "h": 2724,
     "w": 1140,
-    "m": "0/32"
+    "m": "0/32",
+    "t": null
    }
   ],
-  "immagini": 41,
+  "immagini": 40,
   "blocchiContent": 2
  }
 }
