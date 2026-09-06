@@ -80,6 +80,7 @@ const dump = JSON.parse(readFileSync(dumpPath, 'utf8'))
 const perFile = dump.props ? dump.props : dump
 
 const problemi = []
+const dichiarati = []   // nodo assente MA dichiarato in testa al template
 const senzaDump = []
 let controllati = 0
 let suFigli = 0
@@ -102,6 +103,19 @@ for (const file of walk(CC)) {
   }
   const dichiarate = tabella[nodeId]
   if (!dichiarate) {
+    // UN PROBLEMA DICHIARATO NASCONDE QUELLI VERI (04/09). Quattro template
+    // puntano a un id morto per una ragione scritta in testa al file — il
+    // carosello `slick-h-scroll` non e' un componente ma una ricetta di
+    // composizione — e finche' il gate li conta come problemi, «PROBLEMI: 4» e'
+    // rumore permanente in cui il prossimo drift vero passa inosservato. Il
+    // marcatore rende la dichiarazione LEGGIBILE DALLO STRUMENTO: e' la stessa
+    // regola gia' pagata sul grigio «Crescere sostenibili», dove un valore
+    // deliberato senza dichiarazione era stato ripristinato dal primo cancello
+    // che passava.
+    if (/\/\/\s*cc-gate:\s*nodo-assente-dichiarato/.test(raw)) {
+      dichiarati.push({ file: relative(ROOT, file), nodeId })
+      continue
+    }
     problemi.push({ file: relative(ROOT, file), nodeId, tipo: 'NODO ASSENTE DAL DUMP' })
     continue
   }
@@ -136,6 +150,10 @@ console.log(`template confrontati: ${controllati} — letture su istanze figlie,
 if (senzaDump.length) {
   const keys = [...new Set(senzaDump.map((s) => s.fileKey))]
   console.log(`saltati (fileKey non nel dump): ${senzaDump.length} — ${keys.join(', ')}`)
+}
+if (dichiarati.length) {
+  console.log(`nodi assenti DICHIARATI (marcatore «cc-gate: nodo-assente-dichiarato»): ${dichiarati.length}`)
+  for (const d of dichiarati) console.log(`    ${d.file}  (node ${d.nodeId})`)
 }
 if (!problemi.length) {
   console.log('nessuna property letta e non dichiarata.')

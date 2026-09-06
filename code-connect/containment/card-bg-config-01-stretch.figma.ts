@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-10554
 // source=kit_posteit_current/includes-da/object/cards-bg-03.html
-// component=card-bg-config-01-stretch
+// component=card-bg-config-01_stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -80,7 +80,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'card-bg-config-01-stretch',
+  id: 'card-bg-config-01_stretch',
   metadata: {
     nestable: true,
     props: {

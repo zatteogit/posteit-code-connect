@@ -163,5 +163,24 @@ if tagliate:
     for n, perche, f in tagliate:
         print('  %-32s %-52s %s' % (n, perche, '/'.join(str(x) for x in f)))
 if mancanti:
-    print('\n⚠ senza misura kit (rendere prima gli scatti):')
+    print('\n— senza misura kit (rendere prima gli scatti) —')
     for n, kv in mancanti: print('  %-34s %s' % (n, kv))
+
+# Il rilevatore SIMMETRICO di `mancanti`: quelle sono schermate che Figma ha e il
+# kit no, queste il contrario — misurate nel kit e non ancora costruite. Senza
+# questa riga sparirebbero, perche' il ciclo sopra itera sulle pagine FIGMA: una
+# pagina entrata nel ciclo e mai costruita non produrrebbe ne' una riga ne' un
+# errore. Si DERIVA dai due lati invece di dichiararla, cosi' non puo' invecchiare.
+# ⚠ Il predicato «kit meno Figma» accusa anche le RITIRATE, che il kit continua a
+# misurare (`kit-altezze.tsv` misura il KIT, non il ciclo) e che in Figma non ci
+# sono per SCELTA: `banner` usciva qui come lavoro da fare. Si legge dall'unico
+# posto che lo sa, invece di ridichiararle — due liste della stessa cosa divergono.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from monta_altezze import RITIRATE as _RITIRATE
+da_costruire = sorted(set(kit) - set(fig) - TAGLIATE.keys() - _RITIRATE)
+if da_costruire:
+    print('\n— misurate nel kit e NON ancora in Figma (da costruire) —')
+    for n in da_costruire:
+        k = kit[n]
+        lgw = 1200 if n in LG1200 else 1334
+        print('  %-34s kit %s' % (n, '/'.join(str(k.get(w, '?')) for w in (414, 768, 1024, lgw))))

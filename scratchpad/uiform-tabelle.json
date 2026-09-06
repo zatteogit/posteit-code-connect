@@ -1,0 +1,1410 @@
+{
+ "414": [
+  {
+   "i": 0,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 505,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x350",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "505.17x348",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 505,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x478",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "505.17x476",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 616,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x277",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "615.63x275",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 779,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x354.92",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "779.05x352.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 779,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "779.05x295.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 779,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "779.05x295.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 644,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x293",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "644.42x291",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 644,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x293",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "644.42x291",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 644,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x422",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "644.42x420",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "cls": "table-wrap table-responsive table-overflow-end",
+   "scroll": 514,
+   "client": 353,
+   "overflow": true,
+   "wrapB": "1:rgb(221,221,221) | 2:rgb(228,119,1) | 1:rgb(221,221,221) | 1:rgb(221,221,221)",
+   "wrapBox": "356x440.5",
+   "tblCls": "table table-bordered",
+   "tblB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "tblBox": "513.63x438.5",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 0:rgb(26,28,30)"
+    }
+   ]
+  }
+ ],
+ "768": [
+  {
+   "i": 0,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x350",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x350",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x453",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x453",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x277",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x277",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x423.64",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x423.64",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x366.64",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x366.64",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x366.64",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x366.64",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x422",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x422",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "cls": "table-wrap table-responsive",
+   "scroll": 670,
+   "client": 670,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "670x440",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "670x440",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  }
+ ],
+ "1024": [
+  {
+   "i": 0,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x350",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x350",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x429",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x429",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x277",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x277",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x354.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x354.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x297.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x297.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x398",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x398",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "cls": "table-wrap table-responsive",
+   "scroll": 890,
+   "client": 890,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "890x440",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "890x440",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  }
+ ],
+ "1334": [
+  {
+   "i": 0,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x350",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x350",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x405",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x405",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x277",
+   "tblCls": "table table-hover table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x277",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x354.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x354.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x297.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x297.92",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x297.92",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": "text-center w-25",
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x293",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x293",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x398",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x398",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "td",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "cls": "table-wrap table-responsive",
+   "scroll": 1090,
+   "client": 1090,
+   "overflow": false,
+   "wrapB": "0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30) | 0:rgb(26,28,30)",
+   "wrapBox": "1090x440",
+   "tblCls": "table table-bordered",
+   "tblB": "1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)",
+   "tblBox": "1090x440",
+   "collapse": "collapse",
+   "celle": [
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    },
+    {
+     "tag": "th",
+     "cls": null,
+     "b": "0:rgb(26,28,30) | 1:rgb(198,198,201) | 1:rgb(198,198,201) | 1:rgb(198,198,201)"
+    }
+   ]
+  }
+ ]
+}

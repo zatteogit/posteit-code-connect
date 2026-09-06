@@ -218,11 +218,13 @@ i lati.
 
 ## Aperte, con la misura
 
-- ⚠ **Il separatore del breadcrumb è ~3–4px più largo del kit, su 34 schermate.** Kit: `/`
-  **12,78** e `→` ~18,9, con **4,5** di whitespace fra due `li`; Figma: `wrap` **16** e
-  **23**, `itemSpacing` **0**. Il netto è che a lg la terza voce parte a **294** dove il kit
-  la mette a **297,95**. È una correzione di famiglia, solo orizzontale (le altezze non si
-  muovono), e chiede la misura del `→`.
+- ~~⚠ **Il separatore del breadcrumb è ~3–4px più largo del kit, su 34 schermate.**~~
+  **CHIUSA il 04/09, e il verso era sbagliato.** Il confronto giusto non è fra il `wrap` (16)
+  e il `::before` (12,78) ma fra il `wrap` e la **giunzione**, che comprende i 4,5 di
+  whitespace fra due `li` e vale **17,28** — quindi Figma era più **stretto** di 1,28, non più
+  largo. La voce si contraddiceva già da sé: «più largo» e «parte a 294 dove il kit la mette a
+  297,95» non possono stare insieme. Misura completa e correzione in
+  [`famiglia-breadcrumb-separatore.md`](famiglia-breadcrumb-separatore.md).
 - ⚠ **`brand` ha SEI voci di lista ritagliate**, xs ×2, sm ×2, md ×2, con la stessa firma di
   a02 (`Content FIXED 24` che ritaglia un TEXT da 48) — ma la causa a monte è **una
   larghezza**: il TEXT è largo 331 a sm dove il kit dà **356,83**, quindi va a capo dove il

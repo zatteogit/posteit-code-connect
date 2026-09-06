@@ -1,0 +1,380 @@
+{
+ "home": {
+  "414": [
+   {
+    "cls": "offcanvas-toggle pi-targetarea",
+    "txt": "Privati\n      \n     ",
+    "w": 101.19,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(0, 0, 0)",
+    "useFill": "rgb(0, 0, 0)",
+    "href": "007a-expand-more-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Help online\n        ",
+    "w": 44,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "fedbar-object",
+    "txt": "Area personale\n     ",
+    "w": 44,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "027a-account-circle-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle navbar-object-m",
+    "txt": "Menu di navigazione\n",
+    "w": 36,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "034a-menu-m"
+   },
+   {
+    "cls": "navbar-object",
+    "txt": "Cerca nel sito\n     ",
+    "w": 47.98,
+    "h": 47,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "025a-search-m"
+   }
+  ],
+  "1334": [
+   {
+    "cls": "pi-targetarea active",
+    "txt": "Privati",
+    "w": 73.22,
+    "h": 38,
+    "color": "rgb(0, 71, 187)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "offcanvas-toggle pi-targetarea",
+    "txt": "Businessespandi",
+    "w": 118.02,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(0, 0, 0)",
+    "useFill": "rgb(0, 0, 0)",
+    "href": "007a-expand-more-m"
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "Premium",
+    "w": 92.41,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "Chi siamo",
+    "w": 100.09,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "",
+    "w": 95.66,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Help online\n        ",
+    "w": 137.38,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "fedbar-object",
+    "txt": "Area personale\n     ",
+    "w": 169.16,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "027a-account-circle-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle navbar-object-m",
+    "txt": "Menu di navigazione\n",
+    "w": 95.48,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "034a-menu-m"
+   },
+   {
+    "cls": "navbar-object",
+    "txt": "Cerca nel sito\n     ",
+    "w": 47.98,
+    "h": 47,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "025a-search-m"
+   }
+  ]
+ },
+ "myposte-index": {
+  "414": [
+   {
+    "cls": "navbar-object offcanvas-toggle",
+    "txt": "Assistenza\n         ",
+    "w": 44,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle",
+    "txt": "Bacheca\n            ",
+    "w": 44,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "082a-notifications-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle ms-1",
+    "txt": "P\n                  ",
+    "w": 44,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   }
+  ],
+  "1334": [
+   {
+    "cls": "navbar-object offcanvas-toggle",
+    "txt": "Assistenza\n         ",
+    "w": 137.38,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle",
+    "txt": "Bacheca\n            ",
+    "w": 44,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "082a-notifications-m"
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle ms-1",
+    "txt": "P\n                  ",
+    "w": 166.72,
+    "h": 45.64,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   }
+  ]
+ },
+ "appuntamenti-home": {
+  "414": [
+   {
+    "cls": "offcanvas-toggle pi-targetarea",
+    "txt": "Privati\n      \n     ",
+    "w": 101.19,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(0, 0, 0)",
+    "useFill": "rgb(0, 0, 0)",
+    "href": "007a-expand-more-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Help online\n        ",
+    "w": 44,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Bacheca\n            ",
+    "w": 44,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "082a-notifications-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle ms-1",
+    "txt": "P\n            \n     ",
+    "w": 48,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle navbar-object-m",
+    "txt": "Menu di navigazione\n",
+    "w": 36,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "034a-menu-m"
+   },
+   {
+    "cls": "navbar-object",
+    "txt": "Cerca nel sito\n     ",
+    "w": 47.98,
+    "h": 47,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "025a-search-m"
+   }
+  ],
+  "1334": [
+   {
+    "cls": "pi-targetarea active",
+    "txt": "Privati",
+    "w": 73.22,
+    "h": 38,
+    "color": "rgb(0, 71, 187)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "offcanvas-toggle pi-targetarea",
+    "txt": "Business\n          \n",
+    "w": 121.98,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(0, 0, 0)",
+    "useFill": "rgb(0, 0, 0)",
+    "href": "007a-expand-more-m"
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "Premium",
+    "w": 92.41,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "Chi siamo",
+    "w": 100.09,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "pi-targetarea",
+    "txt": "",
+    "w": 95.66,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Help online\n        ",
+    "w": 137.38,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "028a-help-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle",
+    "txt": "Bacheca\n            ",
+    "w": 44,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "082a-notifications-m"
+   },
+   {
+    "cls": "fedbar-object offcanvas-toggle ms-1",
+    "txt": "P\n            \n     ",
+    "w": 170.72,
+    "h": 38,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": null,
+    "useFill": null,
+    "href": null
+   },
+   {
+    "cls": "navbar-object offcanvas-toggle navbar-object-m",
+    "txt": "Menu di navigazione\n",
+    "w": 95.48,
+    "h": 44,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "034a-menu-m"
+   },
+   {
+    "cls": "navbar-object",
+    "txt": "Cerca nel sito\n     ",
+    "w": 47.98,
+    "h": 47,
+    "color": "rgb(26, 28, 30)",
+    "svgFill": "rgb(26, 28, 30)",
+    "useFill": "rgb(26, 28, 30)",
+    "href": "025a-search-m"
+   }
+  ]
+ }
+}

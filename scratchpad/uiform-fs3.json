@@ -1,0 +1,6082 @@
+{
+ "414": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 356,
+  "h": 1138,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi file 1"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 380,
+    "h": 134,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 24,
+      "w": 380,
+      "h": 86,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 356,
+        "h": 86,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 356,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi file upload"
+         },
+         {
+          "tag": "P",
+          "cls": "",
+          "x": 0,
+          "y": 62,
+          "w": 356,
+          "h": 48,
+          "mar": [
+           0,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "x": 0,
+            "y": 64,
+            "w": 137.5625,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "700",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "txt": "Esempio di layout"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 134,
+    "w": 380,
+    "h": 988,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 134,
+      "w": 380,
+      "h": 988,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 134,
+        "w": 380,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 158,
+          "w": 380,
+          "h": 311,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 158,
+            "w": 356,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 158,
+              "w": 356,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 175,
+                "w": 322,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 217,
+                  "w": 286,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 147,
+                    "y": 217,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 273,
+                  "w": 286,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 274.6563,
+                    "y": 275,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 329,
+                  "w": 286,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 135.0938,
+                    "y": 329,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 134.0938,
+                      "y": 328,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 329,
+                      "w": 356,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 135.0938,
+                      "y": 353,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 469,
+        "w": 380,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 493,
+          "w": 380,
+          "h": 311,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 493,
+            "w": 356,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 493,
+              "w": 356,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 510,
+                "w": 322,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 552,
+                  "w": 286,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 147,
+                    "y": 552,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 608,
+                  "w": 286,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 271.2188,
+                    "y": 610,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 664,
+                  "w": 286,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 135.0938,
+                    "y": 664,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 134.0938,
+                      "y": 663,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 664,
+                      "w": 356,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 135.0938,
+                      "y": 688,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 804,
+        "w": 380,
+        "h": 318,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 828,
+          "w": 380,
+          "h": 294,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 828,
+            "w": 356,
+            "h": 294,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 828,
+              "w": 356,
+              "h": 270,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 845,
+                "w": 322,
+                "h": 236,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center h2",
+                  "x": 35,
+                  "y": 887,
+                  "w": 286,
+                  "h": 36,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "24px",
+                  "lh": "36px",
+                  "fw": "700",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "txt": "54%"
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 931,
+                  "w": 286,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 295.9688,
+                    "y": 933,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 987,
+                  "w": 286,
+                  "h": 68,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BUTTON",
+                    "cls": "btn btn-xs btn-default mt-4",
+                    "x": 151.4688,
+                    "y": 1011,
+                    "w": 53.0625,
+                    "h": 36,
+                    "mar": [
+                     24,
+                     0,
+                     8,
+                     0
+                    ],
+                    "pad": [
+                     2,
+                     0,
+                     2,
+                     0
+                    ],
+                    "disp": "inline-flex",
+                    "fs": "14px",
+                    "lh": "30px",
+                    "fw": "600",
+                    "col": "rgb(0, 71, 187)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "1px solid rgba(0, 0, 0, 0)",
+                    "rad": "10px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Annulla"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "768": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 670,
+  "h": 1114,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi file 1"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 694,
+    "h": 110,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 694,
+      "h": 110,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 670,
+        "h": 62,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 670,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi file upload"
+         },
+         {
+          "tag": "P",
+          "cls": "",
+          "x": 0,
+          "y": 62,
+          "w": 670,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "x": 0,
+            "y": 64,
+            "w": 137.5625,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "700",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "txt": "Esempio di layout"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 110,
+    "w": 694,
+    "h": 988,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 110,
+      "w": 694,
+      "h": 988,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 110,
+        "w": 694,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 110,
+          "w": 347,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 134,
+            "w": 323,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 134,
+              "w": 323,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 151,
+                "w": 289,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 193,
+                  "w": 253,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 130.5,
+                    "y": 193,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 249,
+                  "w": 253,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 258.1563,
+                    "y": 251,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 305,
+                  "w": 253,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 118.5938,
+                    "y": 305,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 117.5938,
+                      "y": 304,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 305,
+                      "w": 323,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 118.5938,
+                      "y": 329,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 445,
+        "w": 694,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 445,
+          "w": 347,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 469,
+            "w": 323,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 469,
+              "w": 323,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 486,
+                "w": 289,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 528,
+                  "w": 253,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 130.5,
+                    "y": 528,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 584,
+                  "w": 253,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 254.7188,
+                    "y": 586,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 640,
+                  "w": 253,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 118.5938,
+                    "y": 640,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 117.5938,
+                      "y": 639,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 640,
+                      "w": 323,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 118.5938,
+                      "y": 664,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 780,
+        "w": 694,
+        "h": 318,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 780,
+          "w": 347,
+          "h": 318,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 804,
+            "w": 323,
+            "h": 294,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 804,
+              "w": 323,
+              "h": 270,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 821,
+                "w": 289,
+                "h": 236,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center h2",
+                  "x": 35,
+                  "y": 863,
+                  "w": 253,
+                  "h": 36,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "24px",
+                  "lh": "36px",
+                  "fw": "700",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "txt": "54%"
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 907,
+                  "w": 253,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 279.4688,
+                    "y": 909,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 963,
+                  "w": 253,
+                  "h": 68,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BUTTON",
+                    "cls": "btn btn-xs btn-default mt-4",
+                    "x": 134.9688,
+                    "y": 987,
+                    "w": 53.0625,
+                    "h": 36,
+                    "mar": [
+                     24,
+                     0,
+                     8,
+                     0
+                    ],
+                    "pad": [
+                     2,
+                     0,
+                     2,
+                     0
+                    ],
+                    "disp": "inline-flex",
+                    "fs": "14px",
+                    "lh": "30px",
+                    "fw": "600",
+                    "col": "rgb(0, 71, 187)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "1px solid rgba(0, 0, 0, 0)",
+                    "rad": "10px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Annulla"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1024": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 890,
+  "h": 1114,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi file 1"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 914,
+    "h": 110,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 914,
+      "h": 110,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 890,
+        "h": 62,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 890,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi file upload"
+         },
+         {
+          "tag": "P",
+          "cls": "",
+          "x": 0,
+          "y": 62,
+          "w": 890,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "x": 0,
+            "y": 64,
+            "w": 137.5625,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "700",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "txt": "Esempio di layout"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 110,
+    "w": 914,
+    "h": 988,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 110,
+      "w": 914,
+      "h": 988,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 110,
+        "w": 914,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 110,
+          "w": 457,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 134,
+            "w": 433,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 134,
+              "w": 433,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 151,
+                "w": 399,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 193,
+                  "w": 363,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 185.5,
+                    "y": 193,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 249,
+                  "w": 363,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 313.1563,
+                    "y": 251,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 305,
+                  "w": 363,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 173.5938,
+                    "y": 305,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 172.5938,
+                      "y": 304,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 305,
+                      "w": 433,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 173.5938,
+                      "y": 329,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 445,
+        "w": 914,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 445,
+          "w": 457,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 469,
+            "w": 433,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 469,
+              "w": 433,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 486,
+                "w": 399,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 528,
+                  "w": 363,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 185.5,
+                    "y": 528,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 584,
+                  "w": 363,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 309.7188,
+                    "y": 586,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 640,
+                  "w": 363,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 173.5938,
+                    "y": 640,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 172.5938,
+                      "y": 639,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 640,
+                      "w": 433,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 173.5938,
+                      "y": 664,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 780,
+        "w": 914,
+        "h": 318,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 780,
+          "w": 457,
+          "h": 318,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 804,
+            "w": 433,
+            "h": 294,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 804,
+              "w": 433,
+              "h": 270,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 821,
+                "w": 399,
+                "h": 236,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center h2",
+                  "x": 35,
+                  "y": 863,
+                  "w": 363,
+                  "h": 36,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "24px",
+                  "lh": "36px",
+                  "fw": "700",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "txt": "54%"
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 907,
+                  "w": 363,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 334.4688,
+                    "y": 909,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 963,
+                  "w": 363,
+                  "h": 68,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BUTTON",
+                    "cls": "btn btn-xs btn-default mt-4",
+                    "x": 189.9688,
+                    "y": 987,
+                    "w": 53.0625,
+                    "h": 36,
+                    "mar": [
+                     24,
+                     0,
+                     8,
+                     0
+                    ],
+                    "pad": [
+                     2,
+                     0,
+                     2,
+                     0
+                    ],
+                    "disp": "inline-flex",
+                    "fs": "14px",
+                    "lh": "30px",
+                    "fw": "600",
+                    "col": "rgb(0, 71, 187)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "1px solid rgba(0, 0, 0, 0)",
+                    "rad": "10px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Annulla"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1334": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 1090,
+  "h": 1114,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi file 1"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 1114,
+    "h": 110,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 1114,
+      "h": 110,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 1090,
+        "h": 62,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 1090,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi file upload"
+         },
+         {
+          "tag": "P",
+          "cls": "",
+          "x": 0,
+          "y": 62,
+          "w": 1090,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "STRONG",
+            "cls": "",
+            "x": 0,
+            "y": 64,
+            "w": 137.5625,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "700",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "txt": "Esempio di layout"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 110,
+    "w": 1114,
+    "h": 988,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 110,
+      "w": 1114,
+      "h": 988,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 110,
+        "w": 1114,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 110,
+          "w": 557,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 134,
+            "w": 533,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 134,
+              "w": 533,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 151,
+                "w": 499,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 193,
+                  "w": 463,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 235.5,
+                    "y": 193,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 249,
+                  "w": 463,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 363.1563,
+                    "y": 251,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 305,
+                  "w": 463,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 223.5938,
+                    "y": 305,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 222.5938,
+                      "y": 304,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 305,
+                      "w": 533,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 223.5938,
+                      "y": 329,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 445,
+        "w": 1114,
+        "h": 335,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 445,
+          "w": 557,
+          "h": 335,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 469,
+            "w": 533,
+            "h": 311,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 469,
+              "w": 533,
+              "h": 287,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(246, 246, 246)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 486,
+                "w": 499,
+                "h": 253,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center mt-4",
+                  "x": 35,
+                  "y": 528,
+                  "w": 463,
+                  "h": 48,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "IMG",
+                    "cls": "",
+                    "x": 235.5,
+                    "y": 528,
+                    "w": 62,
+                    "h": 48,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 584,
+                  "w": 463,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 359.7188,
+                    "y": 586,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 640,
+                  "w": 463,
+                  "h": 73,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "LABEL",
+                    "cls": "",
+                    "x": 223.5938,
+                    "y": 640,
+                    "w": 85.7969,
+                    "h": 68,
+                    "mar": [
+                     0,
+                     0,
+                     5,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline-block",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "700",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "figli": [
+                     {
+                      "tag": "SPAN",
+                      "cls": "sr-only",
+                      "x": 222.5938,
+                      "y": 639,
+                      "w": 1,
+                      "h": 1,
+                      "mar": [
+                       -1,
+                       -1,
+                       -1,
+                       -1
+                      ],
+                      "pad": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "0px none rgb(26, 28, 30)",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "seleziona il file"
+                     },
+                     {
+                      "tag": "INPUT",
+                      "cls": "",
+                      "x": -9999,
+                      "y": 640,
+                      "w": 533,
+                      "h": 40,
+                      "mar": [
+                       0,
+                       0,
+                       0,
+                       0
+                      ],
+                      "pad": [
+                       0,
+                       8,
+                       0,
+                       8
+                      ],
+                      "disp": "block",
+                      "fs": "16px",
+                      "lh": "24px",
+                      "fw": "700",
+                      "col": "rgb(26, 28, 30)",
+                      "bg": "rgba(0, 0, 0, 0)",
+                      "bor": "",
+                      "rad": "0px",
+                      "flt": "none",
+                      "ta": "start",
+                      "txt": ""
+                     },
+                     {
+                      "tag": "BUTTON",
+                      "cls": "btn btn-xs btn-primary mt-4",
+                      "x": 223.5938,
+                      "y": 664,
+                      "w": 85.7969,
+                      "h": 36,
+                      "mar": [
+                       24,
+                       0,
+                       8,
+                       0
+                      ],
+                      "pad": [
+                       2,
+                       20,
+                       2,
+                       20
+                      ],
+                      "disp": "inline-flex",
+                      "fs": "14px",
+                      "lh": "30px",
+                      "fw": "600",
+                      "col": "rgb(255, 255, 255)",
+                      "bg": "rgb(0, 71, 187)",
+                      "bor": "1px solid rgb(0, 71, 187)",
+                      "rad": "30px",
+                      "flt": "none",
+                      "ta": "center",
+                      "txt": "Carica"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "DIV",
+        "cls": "row",
+        "x": -12,
+        "y": 780,
+        "w": 1114,
+        "h": 318,
+        "mar": [
+         0,
+         -12,
+         0,
+         -12
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "DIV",
+          "cls": "col-sm-6",
+          "x": -12,
+          "y": 780,
+          "w": 557,
+          "h": 318,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           12,
+           0,
+           12
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "left",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "dragging-upload",
+            "x": 0,
+            "y": 804,
+            "w": 533,
+            "h": 294,
+            "mar": [
+             24,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             24,
+             0
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(26, 28, 30)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "DIV",
+              "cls": "dragging-upload-percentage p-3",
+              "x": 0,
+              "y": 804,
+              "w": 533,
+              "h": 270,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               16,
+               16,
+               16,
+               16
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgb(246, 246, 246)",
+              "rad": "6.4px",
+              "flt": "none",
+              "ta": "start",
+              "figli": [
+               {
+                "tag": "DIV",
+                "cls": "dragging-upload-bordered p-3",
+                "x": 17,
+                "y": 821,
+                "w": 499,
+                "h": 236,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 16,
+                 16,
+                 16,
+                 16
+                ],
+                "disp": "block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "400",
+                "col": "rgb(26, 28, 30)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "2px dashed rgb(0, 71, 187)",
+                "rad": "6.4px",
+                "flt": "none",
+                "ta": "start",
+                "figli": [
+                 {
+                  "tag": "P",
+                  "cls": "text-center h2",
+                  "x": 35,
+                  "y": 863,
+                  "w": 463,
+                  "h": 36,
+                  "mar": [
+                   24,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "24px",
+                  "lh": "36px",
+                  "fw": "700",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "txt": "54%"
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 907,
+                  "w": 463,
+                  "h": 48,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BR",
+                    "cls": "",
+                    "x": 384.4688,
+                    "y": 909,
+                    "w": 0,
+                    "h": 20,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "400",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 },
+                 {
+                  "tag": "P",
+                  "cls": "text-center",
+                  "x": 35,
+                  "y": 963,
+                  "w": 463,
+                  "h": 68,
+                  "mar": [
+                   0,
+                   0,
+                   8,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "block",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "400",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "BUTTON",
+                    "cls": "btn btn-xs btn-default mt-4",
+                    "x": 239.9688,
+                    "y": 987,
+                    "w": 53.0625,
+                    "h": 36,
+                    "mar": [
+                     24,
+                     0,
+                     8,
+                     0
+                    ],
+                    "pad": [
+                     2,
+                     0,
+                     2,
+                     0
+                    ],
+                    "disp": "inline-flex",
+                    "fs": "14px",
+                    "lh": "30px",
+                    "fw": "600",
+                    "col": "rgb(0, 71, 187)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "1px solid rgba(0, 0, 0, 0)",
+                    "rad": "10px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Annulla"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2584 @@
+{
+ "documentale": {
+  "414": [
+   {
+    "cls": "box-rack box-cyan",
+    "x": 13,
+    "y": 713.84,
+    "w": 388,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 1,
+     "y": 713.84,
+     "w": 412,
+     "h": 78
+    },
+    "a": {
+     "t": "Maiores alias consequatur aut perferendis doloribus asperiores repellat (pdf)",
+     "x": 29,
+     "y": 729.84,
+     "w": 356,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 13,
+    "y": 809.44,
+    "w": 388,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 1,
+     "y": 809.44,
+     "w": 412,
+     "h": 98
+    },
+    "a": {
+     "t": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur (pdf)",
+     "x": 29,
+     "y": 825.44,
+     "w": 356,
+     "h": 66,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 13,
+    "y": 925.03,
+    "w": 388,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 1,
+     "y": 925.03,
+     "w": 412,
+     "h": 78
+    },
+    "a": {
+     "t": "At vero eos et accusamus et iusto odio dignissimos ducimus (pdf)",
+     "x": 29,
+     "y": 941.03,
+     "w": 356,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 13,
+    "y": 1020.63,
+    "w": 388,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 1,
+     "y": 1020.63,
+     "w": 412,
+     "h": 78
+    },
+    "a": {
+     "t": "Excepteur sint occaecat cupidatat non proident, sunt in culpa (pdf)",
+     "x": 29,
+     "y": 1036.63,
+     "w": 356,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "box-rack box-cyan",
+    "x": 25,
+    "y": 701.84,
+    "w": 347,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 13,
+     "y": 701.84,
+     "w": 371,
+     "h": 98
+    },
+    "a": {
+     "t": "Maiores alias consequatur aut perferendis doloribus asperiores repellat (pdf)",
+     "x": 41,
+     "y": 717.84,
+     "w": 315,
+     "h": 66,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 396,
+    "y": 701.84,
+    "w": 347,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 384,
+     "y": 701.84,
+     "w": 371,
+     "h": 98
+    },
+    "a": {
+     "t": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur (pdf)",
+     "x": 412,
+     "y": 717.84,
+     "w": 315,
+     "h": 66,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 25,
+    "y": 817.44,
+    "w": 347,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 13,
+     "y": 817.44,
+     "w": 371,
+     "h": 98
+    },
+    "a": {
+     "t": "At vero eos et accusamus et iusto odio dignissimos ducimus (pdf)",
+     "x": 41,
+     "y": 833.44,
+     "w": 315,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 396,
+    "y": 817.44,
+    "w": 347,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 384,
+     "y": 817.44,
+     "w": 371,
+     "h": 98
+    },
+    "a": {
+     "t": "Excepteur sint occaecat cupidatat non proident, sunt in culpa (pdf)",
+     "x": 412,
+     "y": 833.44,
+     "w": 315,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "box-rack box-cyan",
+    "x": 43,
+    "y": 764.84,
+    "w": 457,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 31,
+     "y": 764.84,
+     "w": 481,
+     "h": 98
+    },
+    "a": {
+     "t": "Maiores alias consequatur aut perferendis doloribus asperiores repellat (pdf)",
+     "x": 59,
+     "y": 780.84,
+     "w": 425,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 524,
+    "y": 764.84,
+    "w": 457,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 512,
+     "y": 764.84,
+     "w": 481,
+     "h": 98
+    },
+    "a": {
+     "t": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur (pdf)",
+     "x": 540,
+     "y": 780.84,
+     "w": 425,
+     "h": 66,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 43,
+    "y": 880.44,
+    "w": 457,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 31,
+     "y": 880.44,
+     "w": 481,
+     "h": 98
+    },
+    "a": {
+     "t": "At vero eos et accusamus et iusto odio dignissimos ducimus (pdf)",
+     "x": 59,
+     "y": 896.44,
+     "w": 425,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 524,
+    "y": 880.44,
+    "w": 457,
+    "h": 98,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 512,
+     "y": 880.44,
+     "w": 481,
+     "h": 98
+    },
+    "a": {
+     "t": "Excepteur sint occaecat cupidatat non proident, sunt in culpa (pdf)",
+     "x": 540,
+     "y": 896.44,
+     "w": 425,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "box-rack box-cyan",
+    "x": 98,
+    "y": 792.84,
+    "w": 557,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 86,
+     "y": 792.84,
+     "w": 581,
+     "h": 78
+    },
+    "a": {
+     "t": "Maiores alias consequatur aut perferendis doloribus asperiores repellat (pdf)",
+     "x": 114,
+     "y": 808.84,
+     "w": 525,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 679,
+    "y": 792.84,
+    "w": 557,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 667,
+     "y": 792.84,
+     "w": 581,
+     "h": 78
+    },
+    "a": {
+     "t": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur (pdf)",
+     "x": 695,
+     "y": 808.84,
+     "w": 525,
+     "h": 46,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 98,
+    "y": 888.44,
+    "w": 557,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 86,
+     "y": 888.44,
+     "w": 581,
+     "h": 78
+    },
+    "a": {
+     "t": "At vero eos et accusamus et iusto odio dignissimos ducimus (pdf)",
+     "x": 114,
+     "y": 904.44,
+     "w": 525,
+     "h": 26,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan",
+    "x": 679,
+    "y": 888.44,
+    "w": 557,
+    "h": 78,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": "list-file list-black list-tailback fs-small m-0",
+    "liEsterno": {
+     "cls": "list-file-pdf col-sm-6",
+     "x": 667,
+     "y": 888.44,
+     "w": 581,
+     "h": 78
+    },
+    "a": {
+     "t": "Excepteur sint occaecat cupidatat non proident, sunt in culpa (pdf)",
+     "x": 695,
+     "y": 904.44,
+     "w": 525,
+     "h": 26,
+     "fs": "14px",
+     "lh": "20px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ]
+ },
+ "form-privacy": {
+  "414": [
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 12,
+    "y": 428,
+    "w": 390,
+    "h": 110,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 28,
+     "y": 444,
+     "w": 358,
+     "h": 78
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane.",
+     "x": 28,
+     "y": 444,
+     "w": 358,
+     "h": 78,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 12,
+    "y": 926,
+    "w": 390,
+    "h": 86,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 28,
+     "y": 942,
+     "w": 358,
+     "h": 54
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Ritiro Digitale",
+     "x": 28,
+     "y": 942,
+     "w": 358,
+     "h": 54,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 12,
+    "y": 1496,
+    "w": 390,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 28,
+     "y": 1512,
+     "w": 358,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Informativa sulla privacy",
+     "x": 28,
+     "y": 1512,
+     "w": 358,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 438,
+    "y": 318,
+    "w": 342,
+    "h": 365.19,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 454,
+     "y": 643.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 49,
+    "y": 439,
+    "w": 670,
+    "h": 86,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 65,
+     "y": 455,
+     "w": 638,
+     "h": 54
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane.",
+     "x": 65,
+     "y": 455,
+     "w": 638,
+     "h": 54,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 49,
+    "y": 793,
+    "w": 670,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 65,
+     "y": 809,
+     "w": 638,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Ritiro Digitale",
+     "x": 65,
+     "y": 809,
+     "w": 638,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 49,
+    "y": 1147,
+    "w": 670,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 65,
+     "y": 1163,
+     "w": 638,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Informativa sulla privacy",
+     "x": 65,
+     "y": 1163,
+     "w": 638,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 816,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 840,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 67,
+    "y": 506,
+    "w": 890,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 83,
+     "y": 522,
+     "w": 858,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane.",
+     "x": 83,
+     "y": 522,
+     "w": 858,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 67,
+    "y": 788,
+    "w": 890,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 83,
+     "y": 804,
+     "w": 858,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Ritiro Digitale",
+     "x": 83,
+     "y": 804,
+     "w": 858,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 67,
+    "y": 1118,
+    "w": 890,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 83,
+     "y": 1134,
+     "w": 858,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Informativa sulla privacy",
+     "x": 83,
+     "y": 1134,
+     "w": 858,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 1072,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 1096,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 219,
+    "y": 518,
+    "w": 896,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 235,
+     "y": 534,
+     "w": 864,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane.",
+     "x": 235,
+     "y": 534,
+     "w": 864,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 219,
+    "y": 800,
+    "w": 896,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 235,
+     "y": 816,
+     "w": 864,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Condizioni Generali del Servizio Ritiro Digitale",
+     "x": 235,
+     "y": 816,
+     "w": 864,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack box-cyan mt-2",
+    "x": 219,
+    "y": 1130,
+    "w": 896,
+    "h": 62,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     8,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 235,
+     "y": 1146,
+     "w": 864,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Informativa sulla privacy",
+     "x": 235,
+     "y": 1146,
+     "w": 864,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 1382,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 1406,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   }
+  ]
+ },
+ "bacheca": {
+  "414": [
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 72.19,
+    "y": 585.91,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 88.19,
+     "y": 593.91,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 88.19,
+     "y": 593.91,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 72.19,
+    "y": 793.91,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 88.19,
+     "y": 801.91,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 88.19,
+     "y": 801.91,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 438,
+    "y": 318,
+    "w": 342,
+    "h": 365.19,
+    "pad": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 454,
+     "y": 643.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 455,
+    "y": 373,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 471,
+     "y": 381,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 471,
+     "y": 381,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 455,
+    "y": 581,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 471,
+     "y": 589,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 471,
+     "y": 589,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "768": [
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 92.19,
+    "y": 582.64,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 108.19,
+     "y": 590.64,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 108.19,
+     "y": 590.64,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 92.19,
+    "y": 807.64,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 108.19,
+     "y": 815.64,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 108.19,
+     "y": 815.64,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 816,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 840,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 841,
+    "y": 355,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 857,
+     "y": 363,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 857,
+     "y": 363,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 841,
+    "y": 579,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 857,
+     "y": 587,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 857,
+     "y": 587,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "1024": [
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 521.58,
+    "y": 511,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 537.58,
+     "y": 519,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 537.58,
+     "y": 519,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 521.58,
+    "y": 613,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 537.58,
+     "y": 621,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 537.58,
+     "y": 621,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 1072,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 1096,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 1097,
+    "y": 355,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 1113,
+     "y": 363,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 1113,
+     "y": 363,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 1097,
+    "y": 579,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 1113,
+     "y": 587,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 1113,
+     "y": 587,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ],
+  "1334": [
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 676.59,
+    "y": 523,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 692.59,
+     "y": 531,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 692.59,
+     "y": 531,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 676.59,
+    "y": 625,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 692.59,
+     "y": 633,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta 2",
+     "x": 692.59,
+     "y": 633,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-summary box-rack box-cyan",
+    "x": 1382,
+    "y": 366,
+    "w": 428,
+    "h": 373.19,
+    "pad": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "mar": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": null,
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Prenota un appuntamento\n                                                    \n                                                        \n                                                            Lorem ipsum",
+     "x": 1406,
+     "y": 699.19,
+     "w": 229.22,
+     "h": 24,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(0, 71, 187)",
+     "weight": "600",
+     "pad": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "bgImg": "none",
+     "bgPos": "0% 0%",
+     "bgSize": "auto"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 1407,
+    "y": 355,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 1423,
+     "y": 363,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 1423,
+     "y": 363,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   },
+   {
+    "cls": "box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5",
+    "x": 1407,
+    "y": 579,
+    "w": 162.23,
+    "h": 46,
+    "pad": [
+     8,
+     32,
+     8,
+     16
+    ],
+    "mar": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "bg": "rgb(242, 248, 255)",
+    "rad": "8px",
+    "ulInterna": {
+     "cls": "list-file list-black m-0",
+     "x": 1423,
+     "y": 587,
+     "w": 114.23,
+     "h": 30
+    },
+    "ulEsterna": null,
+    "liEsterno": null,
+    "a": {
+     "t": "Ricevuta\n                                                                                        2",
+     "x": 1423,
+     "y": 587,
+     "w": 114.23,
+     "h": 30,
+     "fs": "16px",
+     "lh": "24px",
+     "col": "rgb(26, 28, 30)",
+     "weight": "400",
+     "pad": [
+      3,
+      0,
+      3,
+      35
+     ],
+     "bgImg": "url(\"http://localhost:8215/assets-da/core/img/iconset/076a-description-m.svg\")",
+     "bgPos": "0% 2px",
+     "bgSize": "24px"
+    }
+   }
+  ]
+ }
+}

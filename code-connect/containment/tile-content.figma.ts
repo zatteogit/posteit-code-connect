@@ -33,14 +33,6 @@ const layout = instance.getEnum('layout', {
   selectable: 'selectable',
 })
 
-// `expanded` esiste solo per layout=fixed (nel set non c'è per fluid e
-// selectable, dove torna undefined). Entrambi i valori presenti sono mappati.
-// Vedi DIVERGENZE punto 2: non ha controparte dentro `.tile-row`.
-const expanded = instance.getEnum('expanded', {
-  false: false,
-  true: true,
-})
-
 // La colonna addon è identica per azioni e per checkbox, a parte il `.tile-wrap`
 // che nel kit c'è sulle azioni (riga 131) e non sulla checkbox (riga 366, dove
 // c'è direttamente un `.form-group`): il contenuto arriva dallo slot.
@@ -66,16 +58,16 @@ if (layout === 'fixed') {
 //    colonna, quindi NON la emetto: inventare un `col-*` fisso sarebbe peggio
 //    che ometterlo. Servirebbe una property per campo (es. `span`) sul
 //    componente `building-block-tile-field`, oppure un contratto documentato.
-// 2) `expanded` non ha controparte dentro `.tile-row`. Nel kit l'espansione è
-//    l'idioma Bootstrap collapse e vive su DUE elementi che stanno FUORI da
-//    questo componente:
-//      - la classe `.collapsed` sul bottone `.show-more`
-//        (pills-light-genericform-tile.html riga 122);
-//      - il pannello fratello `.panel-collapse.collapse[.in]` (riga 523), che è
-//        figlio di `.panel-tile`, non di `.tile-row`.
-//    Le due varianti `expanded=false` / `expanded=true` producono quindi lo
-//    STESSO markup. La property andrebbe spostata su un componente
-//    `tile` / `panel-tile` che possieda entrambi i lati del collapse.
+// 2) RISOLTA IN FIGMA IL 05/09 — `expanded` è stata TOLTA da qui. Questo template
+//    lo aveva già chiesto: le due varianti producevano lo STESSO markup, perché nel
+//    kit l'espansione vive su due elementi che stanno FUORI da `.tile-row`
+//    (la classe `.collapsed` sul bottone `.show-more`, riga 122, e il pannello
+//    fratello `.panel-collapse.collapse[.in]`, riga 523, figlio di `.panel-tile`).
+//    L'asse sta ora solo su `tile`, che possiede il pannello. Il set passa da 4
+//    varianti a 3. ⚠ La variante `fixed` che sopravvive è la ex `expanded=false`, e
+//    il suo campo Stato era un'ISTANZA SCOLLEGATA (`FRAME "Field / Stato"`): è stata
+//    ricomposta prendendo il `tile-field` della gemella prima di cancellarla.
+//    V. RESIDUI.md voce 31 §1 e scratchpad/famiglia-tile.md.
 // 3) Due figli annidati non hanno (ancora) un Code Connect, quindi gli slot li
 //    rendono in modo incompleto:
 //      - `Carte/BancoPosta Conto` nel Leading di layout=fixed: nel kit è una
@@ -95,13 +87,16 @@ if (layout === 'fixed') {
 // 5) La resa reale dipende dal contenitore `.panel.panel-tile`: quasi tutto il
 //    CSS è scritto come `.panel-tile .tile-row …` (_forms.scss 1009-1037).
 //    Questo template emette solo il `.tile-row`; il `panel-tile` che lo avvolge è
-//    `Tile/Default` (tile-default.figma.ts). Anche `layout` è duplicata fra i
-//    due: va lasciata solo qui, dove decide davvero la struttura delle colonne.
+//    `tile` (tile-default.figma.ts). ✅ RISOLTA IL 05/09: `layout` era duplicata fra
+//    i due set ed è rimasta solo qui, dove decide davvero la struttura delle colonne.
+//    Il predicato che l'ha autorizzata è che lo slot `Content` di `tile` è AUTORATO
+//    da tutti e 66 i consumatori vivi, quindi là l'asse governava soltanto il
+//    contenuto di DEFAULT di uno slot che nessuno eredita.
 export default {
   example,
   id: 'building-blocks-tile-content',
   metadata: {
     nestable: true,
-    props: { layout, expanded },
+    props: { layout },
   },
 }

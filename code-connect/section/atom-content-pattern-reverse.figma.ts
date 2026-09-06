@@ -35,7 +35,7 @@ import figma from 'figma'
 //    non c'è l'asse `pattern` che il gemello ha. Se ne comparisse un secondo,
 //    l'asse va aggiunto qui e non lì.
 // 3) `myposte/profilo` NON PUÒ USARLO OGGI. È modellata con
-//    `abstract-default-12col`, che non ha nessun nodo reverse: a xs non può
+//    `abstract-default`, che non ha nessun nodo reverse: a xs non può
 //    mostrare la sagoma e a sm+ mostrava quella sbagliata. Non è un valore da
 //    cambiare, è il componente sbagliato per quella pagina.
 // 4) IL FONDO DELLA FASCIA È `#F2F8FF` a tutte le bande, e non è di questo

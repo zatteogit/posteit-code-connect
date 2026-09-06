@@ -1,0 +1,500 @@
+{
+ "ui-elements-form": {
+  "414": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 505,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 505,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 2,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 616,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 3,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 779,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 4,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 779,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 5,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 779,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 6,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 644,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 7,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 644,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 8,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 644,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 9,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 514,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   }
+  ],
+  "768": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 2,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 3,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 4,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 5,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 6,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 7,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 8,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 9,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ],
+  "1024": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 2,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 3,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 4,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 5,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 6,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 7,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 8,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 9,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 890,
+    "cw": 890,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ],
+  "1334": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 2,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 3,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 4,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 5,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 6,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 7,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 8,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 9,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 1090,
+    "cw": 1090,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ]
+ },
+ "approfondimento": {
+  "414": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 605,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive table-overflow-end",
+    "ovf": true,
+    "sw": 605,
+    "cw": 353,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)"
+   }
+  ],
+  "768": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 670,
+    "cw": 670,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ],
+  "1024": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 729,
+    "cw": 729,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 729,
+    "cw": 729,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ],
+  "1334": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 896,
+    "cw": 896,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   },
+   {
+    "i": 1,
+    "cls": "table-wrap table-responsive",
+    "ovf": false,
+    "sw": 896,
+    "cw": 896,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201) 1:rgb(198,198,201)"
+   }
+  ]
+ },
+ "cerca-risultati-luoghi": {
+  "414": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-radius table-overflow-end",
+    "ovf": true,
+    "sw": 604,
+    "cw": 387,
+    "wrapB": "1:rgb(221,221,221) 2:rgb(228,119,1) 1:rgb(221,221,221) 1:rgb(221,221,221)",
+    "tblB": "0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128)"
+   }
+  ],
+  "768": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-radius",
+    "ovf": false,
+    "sw": 720,
+    "cw": 720,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128)"
+   }
+  ],
+  "1024": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-radius",
+    "ovf": false,
+    "sw": 940,
+    "cw": 940,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128)"
+   }
+  ],
+  "1334": [
+   {
+    "i": 0,
+    "cls": "table-wrap table-responsive table-radius",
+    "ovf": false,
+    "sw": 1140,
+    "cw": 1140,
+    "wrapB": "0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30) 0:rgb(26,28,30)",
+    "tblB": "0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128) 0:rgb(128,128,128)"
+   }
+  ]
+ }
+}

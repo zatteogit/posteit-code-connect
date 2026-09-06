@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14833
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-10174
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
 // component=.button-group-chip-single
 import figma from 'figma'

@@ -143,13 +143,30 @@ for (const f of miei) {
 // la chiave del ciclo: `unisci_altezze.py` si rifiutava sui duplicati e
 // `classifica.py` avrebbe visto due righe `menu` indistinguibili. Rinominati con
 // lo slug proprio (decisione dell'utente, 02/09).
-const ATTESI = 200;
+// 204 da quando `ui-elements-form` e' entrata nella page (05/09, decisione
+// dell'utente del 04/09). E' l'unica delle 50 schermate che NON viene dal
+// gruppo «Pagine esemplificative» di `index.shtml` ma da «Design language
+// system», quindi sta in una sezione sua: la partizione della page la decide
+// il kit, e il kit la mette in un altro gruppo.
+const ATTESI = 204;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
 // ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una
 // stessa schermata fra parti diverse. La copertura la verifica `unisci_altezze.py`
 // sul TSV ricucito, che e' anche il posto dove il totale ha senso.
-return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI,
+// IMPRONTA DELLA PARTE. La somma non basta: due errori di segno opposto dentro
+// la stessa parte la lasciano identica (successo il 03/09 con `landing` +24,
+// `premium` +24 e `bacheca-messaggio` -48 tutti in `p1`). L'impronta e' FNV-1a a
+// 32 bit calcolata con `Math.imul`, che e' esatta e quindi CONFRONTABILE con la
+// stessa funzione in Python — a differenza di `h * 0x01000193`, che sfonda i 2^53
+// del double e perde precisione. Con l'impronta il gate si legge in un numero
+// senza dover ricucire il TSV a mano.
+const impronta = (() => { let h = 0x811c9dc5;
+  const s = righe.slice().sort().join('\n');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h; })();
+
+return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI, impronta,
          attesiParte: ATTESI / PARTI,
          ok: righe.length === ATTESI / PARTI && sbordi.length === 0 && troppoGrandi.length === 0,
          frameTotali: frames.length, stantie: stantie.filter(x => miei.some(f => f.name === x)),

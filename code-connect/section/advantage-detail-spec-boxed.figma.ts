@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3159-56454
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11905
 // source=kit_posteit_current/pages/posteit/scheda-concept-a05-boxed.shtml
 // component=advantage-detail-spec-boxed
 import figma from 'figma'

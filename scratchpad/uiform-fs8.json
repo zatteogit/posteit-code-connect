@@ -1,0 +1,4050 @@
+{
+ "414": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 356,
+  "h": 403,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi con label relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 380,
+    "h": 108,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 24,
+      "w": 380,
+      "h": 60,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 356,
+        "h": 60,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 356,
+          "h": 60,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi con label relative (solo casi particolari)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 108,
+    "w": 380,
+    "h": 279,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 108,
+      "w": 380,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 108,
+        "w": 356,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 0,
+          "y": 109,
+          "w": 191.9063,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campo con label molto lunga"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 137,
+          "w": 356,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 0,
+            "y": 137,
+            "w": 308,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 308,
+            "y": 137,
+            "w": 48,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "BUTTON",
+              "cls": "btn btn-addon",
+              "x": 316,
+              "y": 143.5,
+              "w": 32,
+              "h": 26,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "disp": "inline-block",
+              "fs": "16px",
+              "lh": "normal",
+              "fw": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgba(0, 0, 0, 0)",
+              "rad": "4px",
+              "flt": "none",
+              "ta": "center",
+              "figli": [
+               {
+                "tag": "SPAN",
+                "cls": "icon",
+                "x": 317,
+                "y": 144.5,
+                "w": 30,
+                "h": 24,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "disp": "inline-block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "600",
+                "col": "rgb(255, 255, 255)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "0px none rgb(255, 255, 255)",
+                "rad": "0px",
+                "flt": "none",
+                "ta": "center",
+                "figli": [
+                 {
+                  "tag": "svg",
+                  "cls": {},
+                  "x": 320,
+                  "y": 144.5,
+                  "w": 24,
+                  "h": 24,
+                  "mar": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "inline",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "600",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "title",
+                    "cls": {},
+                    "x": -29,
+                    "y": -8745.7812,
+                    "w": 0,
+                    "h": 0,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Maggiori dettagli sui dati extra"
+                   },
+                   {
+                    "tag": "use",
+                    "cls": {},
+                    "x": 322,
+                    "y": 146.5,
+                    "w": 19.9,
+                    "h": 19.9004,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 201,
+      "w": 380,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group has-error",
+        "x": 0,
+        "y": 201,
+        "w": 356,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 0,
+          "y": 202,
+          "w": 175.625,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(186, 27, 27)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(186, 27, 27)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "SPAN",
+            "cls": "icon",
+            "x": 0,
+            "y": 202,
+            "w": 24,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline-block",
+            "fs": "14px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(186, 27, 27)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(186, 27, 27)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "IMG",
+              "cls": "",
+              "x": 0,
+              "y": 206.9688,
+              "w": 20,
+              "h": 16.4375,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               2,
+               0
+              ],
+              "disp": "inline",
+              "fs": "14px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(186, 27, 27)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "0px none rgb(186, 27, 27)",
+              "rad": "0px",
+              "flt": "none",
+              "ta": "start",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "INPUT",
+          "cls": "form-control",
+          "x": 0,
+          "y": 230,
+          "w": 356,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           8,
+           0,
+           8
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "22.8571px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgb(255, 255, 255)",
+          "bor": "",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 294,
+      "w": 380,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "none",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 294,
+        "w": 356,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label stable",
+          "x": 0,
+          "y": 295,
+          "w": 120.5,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Importo parziale 3"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 323,
+          "w": 356,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 0,
+            "y": 323,
+            "w": 26.6406,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "txt": "€"
+           },
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 26.6406,
+            "y": 323,
+            "w": 269.3594,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon input-group-addon-decimals",
+            "x": 296,
+            "y": 323,
+            "w": 60,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "INPUT",
+              "cls": "form-control",
+              "x": 320,
+              "y": 323,
+              "w": 36,
+              "h": 40,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               8,
+               0,
+               8
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "22.8571px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(255, 255, 255)",
+              "bor": "",
+              "rad": "0px",
+              "flt": "left",
+              "ta": "center",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "768": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 670,
+  "h": 280,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi con label relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 694,
+    "h": 78,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 694,
+      "h": 78,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 670,
+        "h": 30,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 670,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi con label relative (solo casi particolari)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 78,
+    "w": 694,
+    "h": 186,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 78,
+      "w": 347,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 78,
+        "w": 323,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 0,
+          "y": 79,
+          "w": 191.9063,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campo con label molto lunga"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 107,
+          "w": 323,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 0,
+            "y": 107,
+            "w": 275,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 275,
+            "y": 107,
+            "w": 48,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "BUTTON",
+              "cls": "btn btn-addon",
+              "x": 283,
+              "y": 113.5,
+              "w": 32,
+              "h": 26,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "disp": "inline-block",
+              "fs": "16px",
+              "lh": "normal",
+              "fw": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgba(0, 0, 0, 0)",
+              "rad": "4px",
+              "flt": "none",
+              "ta": "center",
+              "figli": [
+               {
+                "tag": "SPAN",
+                "cls": "icon",
+                "x": 284,
+                "y": 114.5,
+                "w": 30,
+                "h": 24,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "disp": "inline-block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "600",
+                "col": "rgb(255, 255, 255)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "0px none rgb(255, 255, 255)",
+                "rad": "0px",
+                "flt": "none",
+                "ta": "center",
+                "figli": [
+                 {
+                  "tag": "svg",
+                  "cls": {},
+                  "x": 287,
+                  "y": 114.5,
+                  "w": 24,
+                  "h": 24,
+                  "mar": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "inline",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "600",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "title",
+                    "cls": {},
+                    "x": -49,
+                    "y": -5998.875,
+                    "w": 0,
+                    "h": 0,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Maggiori dettagli sui dati extra"
+                   },
+                   {
+                    "tag": "use",
+                    "cls": {},
+                    "x": 289,
+                    "y": 116.5,
+                    "w": 19.9,
+                    "h": 19.8999,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": 335,
+      "y": 78,
+      "w": 347,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group has-error",
+        "x": 347,
+        "y": 78,
+        "w": 323,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 347,
+          "y": 79,
+          "w": 175.625,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(186, 27, 27)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(186, 27, 27)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "SPAN",
+            "cls": "icon",
+            "x": 347,
+            "y": 79,
+            "w": 24,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline-block",
+            "fs": "14px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(186, 27, 27)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(186, 27, 27)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "IMG",
+              "cls": "",
+              "x": 347,
+              "y": 83.9688,
+              "w": 20,
+              "h": 16.4375,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               2,
+               0
+              ],
+              "disp": "inline",
+              "fs": "14px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(186, 27, 27)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "0px none rgb(186, 27, 27)",
+              "rad": "0px",
+              "flt": "none",
+              "ta": "start",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "INPUT",
+          "cls": "form-control",
+          "x": 347,
+          "y": 107,
+          "w": 323,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           8,
+           0,
+           8
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "22.8571px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgb(255, 255, 255)",
+          "bor": "",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 171,
+      "w": 347,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 171,
+        "w": 323,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label stable",
+          "x": 0,
+          "y": 172,
+          "w": 120.5,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Importo parziale 3"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 200,
+          "w": 323,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 0,
+            "y": 200,
+            "w": 26.6406,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "txt": "€"
+           },
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 26.6406,
+            "y": 200,
+            "w": 236.3594,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon input-group-addon-decimals",
+            "x": 263,
+            "y": 200,
+            "w": 60,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "INPUT",
+              "cls": "form-control",
+              "x": 287,
+              "y": 200,
+              "w": 36,
+              "h": 40,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               8,
+               0,
+               8
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "22.8571px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(255, 255, 255)",
+              "bor": "",
+              "rad": "0px",
+              "flt": "left",
+              "ta": "center",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1024": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 890,
+  "h": 280,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi con label relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 914,
+    "h": 78,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 914,
+      "h": 78,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 890,
+        "h": 30,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 890,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi con label relative (solo casi particolari)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 78,
+    "w": 914,
+    "h": 186,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 78,
+      "w": 457,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 78,
+        "w": 433,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 0,
+          "y": 79,
+          "w": 191.9063,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campo con label molto lunga"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 107,
+          "w": 433,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 0,
+            "y": 107,
+            "w": 385,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 385,
+            "y": 107,
+            "w": 48,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "BUTTON",
+              "cls": "btn btn-addon",
+              "x": 393,
+              "y": 113.5,
+              "w": 32,
+              "h": 26,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "disp": "inline-block",
+              "fs": "16px",
+              "lh": "normal",
+              "fw": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgba(0, 0, 0, 0)",
+              "rad": "4px",
+              "flt": "none",
+              "ta": "center",
+              "figli": [
+               {
+                "tag": "SPAN",
+                "cls": "icon",
+                "x": 394,
+                "y": 114.5,
+                "w": 30,
+                "h": 24,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "disp": "inline-block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "600",
+                "col": "rgb(255, 255, 255)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "0px none rgb(255, 255, 255)",
+                "rad": "0px",
+                "flt": "none",
+                "ta": "center",
+                "figli": [
+                 {
+                  "tag": "svg",
+                  "cls": {},
+                  "x": 397,
+                  "y": 114.5,
+                  "w": 24,
+                  "h": 24,
+                  "mar": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "inline",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "600",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "title",
+                    "cls": {},
+                    "x": -67,
+                    "y": -5948.875,
+                    "w": 0,
+                    "h": 0,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Maggiori dettagli sui dati extra"
+                   },
+                   {
+                    "tag": "use",
+                    "cls": {},
+                    "x": 399,
+                    "y": 116.5,
+                    "w": 19.9,
+                    "h": 19.8999,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": 445,
+      "y": 78,
+      "w": 457,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group has-error",
+        "x": 457,
+        "y": 78,
+        "w": 433,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 457,
+          "y": 79,
+          "w": 175.625,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(186, 27, 27)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(186, 27, 27)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "SPAN",
+            "cls": "icon",
+            "x": 457,
+            "y": 79,
+            "w": 24,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline-block",
+            "fs": "14px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(186, 27, 27)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(186, 27, 27)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "IMG",
+              "cls": "",
+              "x": 457,
+              "y": 83.9688,
+              "w": 20,
+              "h": 16.4375,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               2,
+               0
+              ],
+              "disp": "inline",
+              "fs": "14px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(186, 27, 27)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "0px none rgb(186, 27, 27)",
+              "rad": "0px",
+              "flt": "none",
+              "ta": "start",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "INPUT",
+          "cls": "form-control",
+          "x": 457,
+          "y": 107,
+          "w": 433,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           8,
+           0,
+           8
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "22.8571px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgb(255, 255, 255)",
+          "bor": "",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 171,
+      "w": 457,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 171,
+        "w": 433,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label stable",
+          "x": 0,
+          "y": 172,
+          "w": 120.5,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Importo parziale 3"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 200,
+          "w": 433,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 0,
+            "y": 200,
+            "w": 26.6406,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "txt": "€"
+           },
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 26.6406,
+            "y": 200,
+            "w": 346.3594,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon input-group-addon-decimals",
+            "x": 373,
+            "y": 200,
+            "w": 60,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "INPUT",
+              "cls": "form-control",
+              "x": 397,
+              "y": 200,
+              "w": 36,
+              "h": 40,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               8,
+               0,
+               8
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "22.8571px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(255, 255, 255)",
+              "bor": "",
+              "rad": "0px",
+              "flt": "left",
+              "ta": "center",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1334": {
+  "tag": "FIELDSET",
+  "cls": "separator",
+  "x": 0,
+  "y": 0,
+  "w": 1090,
+  "h": 280,
+  "mar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "disp": "block",
+  "fs": "16px",
+  "lh": "24px",
+  "fw": "400",
+  "col": "rgb(26, 28, 30)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "bor": "",
+  "rad": "0px",
+  "flt": "none",
+  "ta": "start",
+  "figli": [
+   {
+    "tag": "LEGEND",
+    "cls": "sr-only",
+    "x": -1,
+    "y": -1,
+    "w": 1,
+    "h": 1,
+    "mar": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "21px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(51, 51, 51)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "txt": "Campi con label relative"
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 0,
+    "w": 1114,
+    "h": 78,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-12",
+      "x": -12,
+      "y": 0,
+      "w": 1114,
+      "h": 78,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "box-editable-area mb-4",
+        "x": 0,
+        "y": 24,
+        "w": 1090,
+        "h": 30,
+        "mar": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "H3",
+          "cls": "area-heading",
+          "x": 0,
+          "y": 24,
+          "w": 1090,
+          "h": 30,
+          "mar": [
+           24,
+           0,
+           8,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "block",
+          "fs": "20px",
+          "lh": "30px",
+          "fw": "600",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campi con label relative (solo casi particolari)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tag": "DIV",
+    "cls": "row",
+    "x": -12,
+    "y": 78,
+    "w": 1114,
+    "h": 186,
+    "mar": [
+     0,
+     -12,
+     0,
+     -12
+    ],
+    "pad": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "disp": "block",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bor": "0px none rgb(26, 28, 30)",
+    "rad": "0px",
+    "flt": "none",
+    "ta": "start",
+    "figli": [
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 78,
+      "w": 557,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 78,
+        "w": 533,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 0,
+          "y": 79,
+          "w": 191.9063,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Campo con label molto lunga"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 107,
+          "w": 533,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 0,
+            "y": 107,
+            "w": 485,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 485,
+            "y": 107,
+            "w": 48,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "BUTTON",
+              "cls": "btn btn-addon",
+              "x": 493,
+              "y": 113.5,
+              "w": 32,
+              "h": 26,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "disp": "inline-block",
+              "fs": "16px",
+              "lh": "normal",
+              "fw": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "1px solid rgba(0, 0, 0, 0)",
+              "rad": "4px",
+              "flt": "none",
+              "ta": "center",
+              "figli": [
+               {
+                "tag": "SPAN",
+                "cls": "icon",
+                "x": 494,
+                "y": 114.5,
+                "w": 30,
+                "h": 24,
+                "mar": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "pad": [
+                 0,
+                 0,
+                 0,
+                 0
+                ],
+                "disp": "inline-block",
+                "fs": "16px",
+                "lh": "24px",
+                "fw": "600",
+                "col": "rgb(255, 255, 255)",
+                "bg": "rgba(0, 0, 0, 0)",
+                "bor": "0px none rgb(255, 255, 255)",
+                "rad": "0px",
+                "flt": "none",
+                "ta": "center",
+                "figli": [
+                 {
+                  "tag": "svg",
+                  "cls": {},
+                  "x": 497,
+                  "y": 114.5,
+                  "w": 24,
+                  "h": 24,
+                  "mar": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "pad": [
+                   0,
+                   0,
+                   0,
+                   0
+                  ],
+                  "disp": "inline",
+                  "fs": "16px",
+                  "lh": "24px",
+                  "fw": "600",
+                  "col": "rgb(26, 28, 30)",
+                  "bg": "rgba(0, 0, 0, 0)",
+                  "bor": "0px none rgb(26, 28, 30)",
+                  "rad": "0px",
+                  "flt": "none",
+                  "ta": "center",
+                  "figli": [
+                   {
+                    "tag": "title",
+                    "cls": {},
+                    "x": -122,
+                    "y": -5840.875,
+                    "w": 0,
+                    "h": 0,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": "Maggiori dettagli sui dati extra"
+                   },
+                   {
+                    "tag": "use",
+                    "cls": {},
+                    "x": 499,
+                    "y": 116.5,
+                    "w": 19.9,
+                    "h": 19.8999,
+                    "mar": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "pad": [
+                     0,
+                     0,
+                     0,
+                     0
+                    ],
+                    "disp": "inline",
+                    "fs": "16px",
+                    "lh": "24px",
+                    "fw": "600",
+                    "col": "rgb(26, 28, 30)",
+                    "bg": "rgba(0, 0, 0, 0)",
+                    "bor": "0px none rgb(26, 28, 30)",
+                    "rad": "0px",
+                    "flt": "none",
+                    "ta": "center",
+                    "txt": ""
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": 545,
+      "y": 78,
+      "w": 557,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group has-error",
+        "x": 557,
+        "y": 78,
+        "w": 533,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label",
+          "x": 557,
+          "y": 79,
+          "w": 175.625,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(186, 27, 27)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(186, 27, 27)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "SPAN",
+            "cls": "icon",
+            "x": 557,
+            "y": 79,
+            "w": 24,
+            "h": 20,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "disp": "inline-block",
+            "fs": "14px",
+            "lh": "24px",
+            "fw": "400",
+            "col": "rgb(186, 27, 27)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "0px none rgb(186, 27, 27)",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "start",
+            "figli": [
+             {
+              "tag": "IMG",
+              "cls": "",
+              "x": 557,
+              "y": 83.9688,
+              "w": 20,
+              "h": 16.4375,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               0,
+               2,
+               0
+              ],
+              "disp": "inline",
+              "fs": "14px",
+              "lh": "24px",
+              "fw": "400",
+              "col": "rgb(186, 27, 27)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bor": "0px none rgb(186, 27, 27)",
+              "rad": "0px",
+              "flt": "none",
+              "ta": "start",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "tag": "INPUT",
+          "cls": "form-control",
+          "x": 557,
+          "y": 107,
+          "w": 533,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           8,
+           0,
+           8
+          ],
+          "disp": "block",
+          "fs": "16px",
+          "lh": "22.8571px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgb(255, 255, 255)",
+          "bor": "",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": ""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "DIV",
+      "cls": "col-sm-6",
+      "x": -12,
+      "y": 171,
+      "w": 557,
+      "h": 93,
+      "mar": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "pad": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "disp": "block",
+      "fs": "16px",
+      "lh": "24px",
+      "fw": "400",
+      "col": "rgb(26, 28, 30)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bor": "0px none rgb(26, 28, 30)",
+      "rad": "0px",
+      "flt": "left",
+      "ta": "start",
+      "figli": [
+       {
+        "tag": "DIV",
+        "cls": "form-group",
+        "x": 0,
+        "y": 171,
+        "w": 533,
+        "h": 93,
+        "mar": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "pad": [
+         0,
+         0,
+         24,
+         0
+        ],
+        "disp": "block",
+        "fs": "16px",
+        "lh": "24px",
+        "fw": "400",
+        "col": "rgb(26, 28, 30)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bor": "0px none rgb(26, 28, 30)",
+        "rad": "0px",
+        "flt": "none",
+        "ta": "start",
+        "figli": [
+         {
+          "tag": "LABEL",
+          "cls": "control-label stable",
+          "x": 0,
+          "y": 172,
+          "w": 120.5,
+          "h": 24,
+          "mar": [
+           0,
+           0,
+           4,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "inline-block",
+          "fs": "14px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "txt": "Importo parziale 3"
+         },
+         {
+          "tag": "DIV",
+          "cls": "input-group",
+          "x": 0,
+          "y": 200,
+          "w": 533,
+          "h": 40,
+          "mar": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "pad": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "disp": "table",
+          "fs": "16px",
+          "lh": "24px",
+          "fw": "400",
+          "col": "rgb(26, 28, 30)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bor": "0px none rgb(26, 28, 30)",
+          "rad": "0px",
+          "flt": "none",
+          "ta": "start",
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon",
+            "x": 0,
+            "y": 200,
+            "w": 26.6406,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "txt": "€"
+           },
+           {
+            "tag": "INPUT",
+            "cls": "form-control",
+            "x": 26.6406,
+            "y": 200,
+            "w": 446.3594,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             8,
+             0,
+             8
+            ],
+            "disp": "block",
+            "fs": "16px",
+            "lh": "22.8571px",
+            "fw": "400",
+            "col": "rgb(26, 28, 30)",
+            "bg": "rgb(255, 255, 255)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "left",
+            "ta": "start",
+            "txt": ""
+           },
+           {
+            "tag": "DIV",
+            "cls": "input-group-addon input-group-addon-decimals",
+            "x": 473,
+            "y": 200,
+            "w": 60,
+            "h": 40,
+            "mar": [
+             0,
+             0,
+             0,
+             0
+            ],
+            "pad": [
+             0,
+             0,
+             0,
+             8
+            ],
+            "disp": "table-cell",
+            "fs": "16px",
+            "lh": "16px",
+            "fw": "400",
+            "col": "rgb(85, 85, 85)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "bor": "",
+            "rad": "0px",
+            "flt": "none",
+            "ta": "center",
+            "figli": [
+             {
+              "tag": "INPUT",
+              "cls": "form-control",
+              "x": 497,
+              "y": 200,
+              "w": 36,
+              "h": 40,
+              "mar": [
+               0,
+               0,
+               0,
+               0
+              ],
+              "pad": [
+               0,
+               8,
+               0,
+               8
+              ],
+              "disp": "block",
+              "fs": "16px",
+              "lh": "22.8571px",
+              "fw": "400",
+              "col": "rgb(26, 28, 30)",
+              "bg": "rgb(255, 255, 255)",
+              "bor": "",
+              "rad": "0px",
+              "flt": "left",
+              "ta": "center",
+              "txt": ""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

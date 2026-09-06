@@ -1,0 +1,1738 @@
+{
+ "myposte-index": {
+  "414": [
+   {
+    "txt": "Contatta",
+    "w": 34,
+    "h": 30,
+    "pad": "0px/0px",
+    "bw": "1px",
+    "fs": "14px/30px 600",
+    "figli": [
+     {
+      "cls": "hidden-xs hidden-md",
+      "w": 0,
+      "disp": "none",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": -351
+     },
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 5
+     }
+    ]
+   }
+  ],
+  "768": [
+   {
+    "txt": "Contatta",
+    "w": 93.52,
+    "h": 36,
+    "pad": "0px/0px",
+    "bw": "1px",
+    "fs": "14px/30px 600",
+    "figli": [
+     {
+      "cls": "hidden-xs hidden-md",
+      "w": 59.52,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 1
+     },
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 64.52
+     }
+    ]
+   }
+  ],
+  "1024": [
+   {
+    "txt": "Contatta",
+    "w": 34,
+    "h": 30,
+    "pad": "0px/0px",
+    "bw": "1px",
+    "fs": "14px/30px 600",
+    "figli": [
+     {
+      "cls": "hidden-xs hidden-md",
+      "w": 0,
+      "disp": "none",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": -922.98
+     },
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 5
+     }
+    ]
+   }
+  ],
+  "1334": [
+   {
+    "txt": "Contatta",
+    "w": 93.52,
+    "h": 36,
+    "pad": "0px/0px",
+    "bw": "1px",
+    "fs": "14px/30px 600",
+    "figli": [
+     {
+      "cls": "hidden-xs hidden-md",
+      "w": 59.52,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 1
+     },
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 64.52
+     }
+    ]
+   }
+  ]
+ },
+ "posteid": {
+  "414": [
+   {
+    "txt": "Alfredo Cutolo\n             ",
+    "w": 140.28,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon me-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "768": [
+   {
+    "txt": "Alfredo Cutolo\n             ",
+    "w": 140.28,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon me-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "1024": [
+   {
+    "txt": "Alfredo Cutolo\n             ",
+    "w": 140.28,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon me-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "1334": [
+   {
+    "txt": "Alfredo Cutolo\n             ",
+    "w": 140.28,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon me-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ]
+ },
+ "bacheca": {
+  "414": [
+   {
+    "txt": "Elimina\n                    ",
+    "w": 95.55,
+    "h": 24,
+    "pad": "4px/4px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 63.55
+     }
+    ]
+   },
+   {
+    "txt": "Dal più recente\n            ",
+    "w": 148.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 120.22
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "768": [
+   {
+    "txt": "Vai a Poste.it\n             ",
+    "w": 128.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "inline-block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Elimina\n                    ",
+    "w": 95.55,
+    "h": 24,
+    "pad": "4px/4px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 63.55
+     }
+    ]
+   },
+   {
+    "txt": "Dal più recente\n            ",
+    "w": 148.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 120.22
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "1024": [
+   {
+    "txt": "Vai a Poste.it\n             ",
+    "w": 128.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "inline-block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Segna come letto\n           ",
+    "w": 167.03,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 139.03
+     }
+    ]
+   },
+   {
+    "txt": "Elimina\n                    ",
+    "w": 95.55,
+    "h": 24,
+    "pad": "4px/4px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 63.55
+     }
+    ]
+   },
+   {
+    "txt": "Dal più recente\n            ",
+    "w": 148.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 120.22
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ],
+  "1334": [
+   {
+    "txt": "Vai a Poste.it\n             ",
+    "w": 128.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "inline-block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Segna come letto\n           ",
+    "w": 167.03,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 139.03
+     }
+    ]
+   },
+   {
+    "txt": "Elimina\n                    ",
+    "w": 95.55,
+    "h": 24,
+    "pad": "4px/4px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 63.55
+     }
+    ]
+   },
+   {
+    "txt": "Dal più recente\n            ",
+    "w": 148.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon ms-1",
+      "w": 24,
+      "disp": "block",
+      "ml": "4px",
+      "mr": "4px",
+      "dx": 120.22
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chatta ora\n                 ",
+    "w": 109.33,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Richiedi contatto\n          ",
+    "w": 159.3,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Chiama\n                     ",
+    "w": 86.63,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Vedi il tuo profilo\n        ",
+    "w": 157.98,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 129.98
+     }
+    ]
+   },
+   {
+    "txt": "Prenota un appuntamento\n    ",
+    "w": 229.22,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 201.22
+     }
+    ]
+   },
+   {
+    "txt": "Lorem ipsum\n                ",
+    "w": 59.92,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "icon",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "4px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   },
+   {
+    "txt": "Visualizza l'intero messaggi",
+    "w": 24,
+    "h": 24,
+    "pad": "0px/0px",
+    "bw": "0px",
+    "fs": "16px/24px 600",
+    "figli": [
+     {
+      "cls": "",
+      "w": 24,
+      "disp": "block",
+      "ml": "0px",
+      "mr": "0px",
+      "dx": 0
+     }
+    ]
+   }
+  ]
+ }
+}

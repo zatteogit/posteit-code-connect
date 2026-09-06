@@ -1,0 +1,3554 @@
+{
+ "414": {
+  "pill": {
+   "x": 12,
+   "y": 11788.53,
+   "w": 390,
+   "h": 4948.27
+  },
+  "albero": {
+   "tag": "DIV",
+   "cls": "main-pills",
+   "x": 12,
+   "y": 11788.53,
+   "w": 390,
+   "h": 4948.27,
+   "mar": [
+    0,
+    0,
+    16,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bg": "rgb(255, 255, 255)",
+   "bord": "1px/1px/1px/1px rgb(226, 226, 230)",
+   "figli": [
+    {
+     "tag": "DIV",
+     "cls": "main-pills-wrap",
+     "x": 13,
+     "y": 11789.53,
+     "w": 388,
+     "h": 4946.27,
+     "mar": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pad": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "figli": [
+      {
+       "tag": "DIV",
+       "cls": "row",
+       "x": 17,
+       "y": 11805.53,
+       "w": 380,
+       "h": 44,
+       "mar": [
+        0,
+        -12,
+        0,
+        -12
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "DIV",
+         "cls": "col-sm-12",
+         "x": 17,
+         "y": 11805.53,
+         "w": 380,
+         "h": 36,
+         "mar": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "pad": [
+          0,
+          12,
+          0,
+          12
+         ],
+         "figli": [
+          {
+           "tag": "H2",
+           "cls": "area-heading mt-0",
+           "x": 29,
+           "y": 11805.53,
+           "w": 356,
+           "h": 36,
+           "mar": [
+            0,
+            0,
+            8,
+            0
+           ],
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "txt": "GenericForm - Table",
+           "fs": 24,
+           "lh": 36,
+           "fw": "700",
+           "col": "rgb(26, 28, 30)",
+           "ta": "left"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "FIELDSET",
+       "cls": "",
+       "x": 29,
+       "y": 11849.53,
+       "w": 356,
+       "h": 4870.27,
+       "mar": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "LEGEND",
+         "cls": "sr-only",
+         "x": 28,
+         "y": 11848.53,
+         "w": 1,
+         "h": 1,
+         "mar": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "txt": "Tabelle",
+         "fs": 21,
+         "lh": 24,
+         "fw": "400",
+         "col": "rgb(51, 51, 51)",
+         "ta": "start",
+         "figli": []
+        },
+        {
+         "tag": "DIV",
+         "cls": "row",
+         "x": 17,
+         "y": 11849.53,
+         "w": 380,
+         "h": 4870.27,
+         "mar": [
+          0,
+          -12,
+          0,
+          -12
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "figli": [
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 17,
+           "y": 11873.53,
+           "w": 380,
+           "h": 30,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 11927.53,
+           "w": 380,
+           "h": 350,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 12309.53,
+           "w": 380,
+           "h": 478,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 12819.53,
+           "w": 380,
+           "h": 277,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 13128.53,
+           "w": 380,
+           "h": 354.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 13515.45,
+           "w": 380,
+           "h": 594.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 14142.38,
+           "w": 380,
+           "h": 569.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 14744.3,
+           "w": 380,
+           "h": 480,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 15256.3,
+           "w": 380,
+           "h": 436,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 17,
+           "y": 15724.3,
+           "w": 380,
+           "h": 422,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 17,
+           "y": 16178.3,
+           "w": 380,
+           "h": 541.5,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tabelle": [
+   {
+    "i": 0,
+    "cls": "table table-hover table-bordered",
+    "x": 30,
+    "y": 11928.53,
+    "w": 505.17,
+    "h": 348,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 11927.53,
+     "w": 356,
+     "h": 350
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": {
+     "x": 30,
+     "y": 12219.53,
+     "w": 505.17,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 64.63,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 133.22,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 124.91,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 182.42,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 1,
+    "cls": "table table-hover table-bordered",
+    "x": 30,
+    "y": 12310.53,
+    "w": 505.17,
+    "h": 476,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 12309.53,
+     "w": 356,
+     "h": 478
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": {
+     "x": 30,
+     "y": 12310.53,
+     "w": 505.17,
+     "h": 185,
+     "cls": "caption caption-light"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 64.63,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 133.22,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 124.91,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 182.42,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 2,
+    "cls": "table table-hover table-bordered",
+    "x": 30,
+    "y": 12820.53,
+    "w": 615.63,
+    "h": 275,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 12819.53,
+     "w": 356,
+     "h": 277
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": {
+     "x": 30,
+     "y": 13038.53,
+     "w": 615.63,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom fw-regular"
+    },
+    "righe": 3,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 128.66,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TD",
+      "w": 182.92,
+      "txt": "Francesco"
+     },
+     {
+      "tag": "TD",
+      "w": 171.58,
+      "txt": "Alessandro"
+     },
+     {
+      "tag": "TD",
+      "w": 132.47,
+      "txt": "Mario"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 3,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 13129.53,
+    "w": 779.05,
+    "h": 352.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 13128.53,
+     "w": 356,
+     "h": 354.92
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": {
+     "x": 30,
+     "y": 13425.45,
+     "w": 779.05,
+     "h": 57,
+     "cls": "caption caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 214.45,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 206.98,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 181.66,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 175.95,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     74.64,
+     74.64,
+     74.14
+    ]
+   },
+   {
+    "i": 4,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 13516.45,
+    "w": 779.05,
+    "h": 295.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 13515.45,
+     "w": 356,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 214.45,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 206.98,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 181.66,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 175.95,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     74.64,
+     74.64,
+     74.14
+    ]
+   },
+   {
+    "i": 5,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 14415.38,
+    "w": 779.05,
+    "h": 295.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 14414.38,
+     "w": 356,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 214.45,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 206.98,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 181.66,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 175.95,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     74.64,
+     74.64,
+     74.14
+    ]
+   },
+   {
+    "i": 6,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 14745.3,
+    "w": 644.42,
+    "h": 291,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 14744.3,
+     "w": 356,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 174.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 233.02,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 237.16,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 7,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 15257.3,
+    "w": 644.42,
+    "h": 291,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 15256.3,
+     "w": 356,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 174.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 233.02,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 237.16,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 8,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 15725.3,
+    "w": 644.42,
+    "h": 420,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 15724.3,
+     "w": 356,
+     "h": 422
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": {
+     "x": 30,
+     "y": 16016.3,
+     "w": 644.42,
+     "h": 129,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 174.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 233.02,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 237.16,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     72.5
+    ]
+   },
+   {
+    "i": 9,
+    "cls": "table table-bordered",
+    "x": 30,
+    "y": 16179.3,
+    "w": 513.63,
+    "h": 438.5,
+    "layout": "auto",
+    "wrap": {
+     "x": 29,
+     "y": 16178.3,
+     "w": 356,
+     "h": 440.5
+    },
+    "wrapCls": "table-wrap table-responsive table-overflow-end",
+    "caption": null,
+    "righe": 6,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 149.11,
+      "txt": "Nome poster"
+     },
+     {
+      "tag": "TH",
+      "w": 154.83,
+      "txt": "Colore"
+     },
+     {
+      "tag": "TH",
+      "w": 209.69,
+      "txt": "Formati disponibil"
+     }
+    ],
+    "hRighe": [
+     72.5,
+     73,
+     73,
+     73.5,
+     73.5,
+     72.5
+    ]
+   }
+  ]
+ },
+ "768": {
+  "pill": {
+   "x": 24,
+   "y": 7775.75,
+   "w": 720,
+   "h": 4976.92
+  },
+  "albero": {
+   "tag": "DIV",
+   "cls": "main-pills",
+   "x": 24,
+   "y": 7775.75,
+   "w": 720,
+   "h": 4976.92,
+   "mar": [
+    0,
+    0,
+    24,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bg": "rgb(255, 255, 255)",
+   "bord": "1px/1px/1px/1px rgb(243, 243, 243)",
+   "figli": [
+    {
+     "tag": "DIV",
+     "cls": "main-pills-wrap",
+     "x": 25,
+     "y": 7776.75,
+     "w": 718,
+     "h": 4974.92,
+     "mar": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pad": [
+      24,
+      24,
+      24,
+      24
+     ],
+     "figli": [
+      {
+       "tag": "DIV",
+       "cls": "row",
+       "x": 37,
+       "y": 7800.75,
+       "w": 694,
+       "h": 44,
+       "mar": [
+        0,
+        -12,
+        0,
+        -12
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "DIV",
+         "cls": "col-sm-12",
+         "x": 37,
+         "y": 7800.75,
+         "w": 694,
+         "h": 44,
+         "mar": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "pad": [
+          0,
+          12,
+          0,
+          12
+         ],
+         "figli": [
+          {
+           "tag": "H2",
+           "cls": "area-heading mt-0",
+           "x": 49,
+           "y": 7800.75,
+           "w": 670,
+           "h": 36,
+           "mar": [
+            0,
+            0,
+            8,
+            0
+           ],
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "txt": "GenericForm - Table",
+           "fs": 24,
+           "lh": 36,
+           "fw": "700",
+           "col": "rgb(26, 28, 30)",
+           "ta": "start"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "FIELDSET",
+       "cls": "",
+       "x": 49,
+       "y": 7844.75,
+       "w": 670,
+       "h": 4882.92,
+       "mar": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "LEGEND",
+         "cls": "sr-only",
+         "x": 48,
+         "y": 7843.75,
+         "w": 1,
+         "h": 1,
+         "mar": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "txt": "Tabelle",
+         "fs": 21,
+         "lh": 24,
+         "fw": "400",
+         "col": "rgb(51, 51, 51)",
+         "ta": "start",
+         "figli": []
+        },
+        {
+         "tag": "DIV",
+         "cls": "row",
+         "x": 37,
+         "y": 7844.75,
+         "w": 694,
+         "h": 4882.92,
+         "mar": [
+          0,
+          -12,
+          0,
+          -12
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "figli": [
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 37,
+           "y": 7844.75,
+           "w": 694,
+           "h": 78,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 7922.75,
+           "w": 694,
+           "h": 374,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 8328.75,
+           "w": 694,
+           "h": 477,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 8837.75,
+           "w": 694,
+           "h": 301,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 9170.75,
+           "w": 694,
+           "h": 447.64,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 9650.39,
+           "w": 694,
+           "h": 555.64,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 10238.03,
+           "w": 694,
+           "h": 542.64,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 10812.67,
+           "w": 694,
+           "h": 438,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 11282.67,
+           "w": 694,
+           "h": 416,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 37,
+           "y": 11730.67,
+           "w": 694,
+           "h": 446,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 37,
+           "y": 12208.67,
+           "w": 694,
+           "h": 519,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tabelle": [
+   {
+    "i": 0,
+    "cls": "table table-hover table-bordered",
+    "x": 49,
+    "y": 7922.75,
+    "w": 670,
+    "h": 350,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 7922.75,
+     "w": 670,
+     "h": 350
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 49,
+     "y": 8215.75,
+     "w": 670,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 86.06,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 176.06,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 165.08,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 241.8,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 1,
+    "cls": "table table-hover table-bordered",
+    "x": 49,
+    "y": 8328.75,
+    "w": 670,
+    "h": 453,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 8328.75,
+     "w": 670,
+     "h": 453
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 49,
+     "y": 8328.75,
+     "w": 670,
+     "h": 160,
+     "cls": "caption caption-light"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 86.06,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 176.06,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 165.08,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 241.8,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 2,
+    "cls": "table table-hover table-bordered",
+    "x": 49,
+    "y": 8837.75,
+    "w": 670,
+    "h": 277,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 8837.75,
+     "w": 670,
+     "h": 277
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 49,
+     "y": 9057.75,
+     "w": 670,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom fw-regular"
+    },
+    "righe": 3,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 140.13,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TD",
+      "w": 198.45,
+      "txt": "Francesco"
+     },
+     {
+      "tag": "TD",
+      "w": 186.14,
+      "txt": "Alessandro"
+     },
+     {
+      "tag": "TD",
+      "w": 144.28,
+      "txt": "Mario"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 3,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 9170.75,
+    "w": 670,
+    "h": 423.64,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 9170.75,
+     "w": 670,
+     "h": 423.64
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 49,
+     "y": 9537.39,
+     "w": 670,
+     "h": 57,
+     "cls": "caption caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 167.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     97,
+     97,
+     97,
+     74.64
+    ]
+   },
+   {
+    "i": 4,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 9650.39,
+    "w": 670,
+    "h": 366.64,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 9650.39,
+     "w": 670,
+     "h": 366.64
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 167.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     97,
+     97,
+     97,
+     74.64
+    ]
+   },
+   {
+    "i": 5,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 10390.03,
+    "w": 670,
+    "h": 366.64,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 10390.03,
+     "w": 670,
+     "h": 366.64
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 167.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 167.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     97,
+     97,
+     97,
+     74.64
+    ]
+   },
+   {
+    "i": 6,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 10812.67,
+    "w": 670,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 10812.67,
+     "w": 670,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 181.13,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 241.52,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 246.36,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 7,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 11282.67,
+    "w": 670,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 11282.67,
+     "w": 670,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 181.13,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 241.52,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 246.36,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 8,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 11730.67,
+    "w": 670,
+    "h": 422,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 11730.67,
+     "w": 670,
+     "h": 422
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 49,
+     "y": 12023.67,
+     "w": 670,
+     "h": 129,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 181.13,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 241.52,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 246.36,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 9,
+    "cls": "table table-bordered",
+    "x": 49,
+    "y": 12208.67,
+    "w": 670,
+    "h": 440,
+    "layout": "auto",
+    "wrap": {
+     "x": 49,
+     "y": 12208.67,
+     "w": 670,
+     "h": 440
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 6,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 194.48,
+      "txt": "Nome poster"
+     },
+     {
+      "tag": "TH",
+      "w": 201.27,
+      "txt": "Colore"
+     },
+     {
+      "tag": "TH",
+      "w": 273.25,
+      "txt": "Formati disponibil"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73.5,
+     73.5,
+     73
+    ]
+   }
+  ]
+ },
+ "1024": {
+  "pill": {
+   "x": 42,
+   "y": 7786.48,
+   "w": 940,
+   "h": 4632.77
+  },
+  "albero": {
+   "tag": "DIV",
+   "cls": "main-pills",
+   "x": 42,
+   "y": 7786.48,
+   "w": 940,
+   "h": 4632.77,
+   "mar": [
+    0,
+    0,
+    32,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bg": "rgb(255, 255, 255)",
+   "bord": "1px/1px/1px/1px rgb(243, 243, 243)",
+   "figli": [
+    {
+     "tag": "DIV",
+     "cls": "main-pills-wrap",
+     "x": 43,
+     "y": 7787.48,
+     "w": 938,
+     "h": 4630.77,
+     "mar": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pad": [
+      24,
+      24,
+      24,
+      24
+     ],
+     "figli": [
+      {
+       "tag": "DIV",
+       "cls": "row",
+       "x": 55,
+       "y": 7811.48,
+       "w": 914,
+       "h": 44,
+       "mar": [
+        0,
+        -12,
+        0,
+        -12
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "DIV",
+         "cls": "col-sm-12",
+         "x": 55,
+         "y": 7811.48,
+         "w": 914,
+         "h": 44,
+         "mar": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "pad": [
+          0,
+          12,
+          0,
+          12
+         ],
+         "figli": [
+          {
+           "tag": "H2",
+           "cls": "area-heading mt-0",
+           "x": 67,
+           "y": 7811.48,
+           "w": 890,
+           "h": 36,
+           "mar": [
+            0,
+            0,
+            8,
+            0
+           ],
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "txt": "GenericForm - Table",
+           "fs": 24,
+           "lh": 36,
+           "fw": "700",
+           "col": "rgb(26, 28, 30)",
+           "ta": "start"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "FIELDSET",
+       "cls": "",
+       "x": 67,
+       "y": 7855.48,
+       "w": 890,
+       "h": 4538.77,
+       "mar": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "LEGEND",
+         "cls": "sr-only",
+         "x": 66,
+         "y": 7854.48,
+         "w": 1,
+         "h": 1,
+         "mar": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "txt": "Tabelle",
+         "fs": 21,
+         "lh": 24,
+         "fw": "400",
+         "col": "rgb(51, 51, 51)",
+         "ta": "start",
+         "figli": []
+        },
+        {
+         "tag": "DIV",
+         "cls": "row",
+         "x": 55,
+         "y": 7855.48,
+         "w": 914,
+         "h": 4538.77,
+         "mar": [
+          0,
+          -12,
+          0,
+          -12
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "figli": [
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 55,
+           "y": 7855.48,
+           "w": 914,
+           "h": 78,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 7933.48,
+           "w": 914,
+           "h": 374,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 8339.48,
+           "w": 914,
+           "h": 453,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 8824.48,
+           "w": 914,
+           "h": 301,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 9157.48,
+           "w": 914,
+           "h": 378.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 9568.41,
+           "w": 914,
+           "h": 464.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 10065.33,
+           "w": 914,
+           "h": 449.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 10547.25,
+           "w": 914,
+           "h": 416,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 10995.25,
+           "w": 914,
+           "h": 394,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 55,
+           "y": 11421.25,
+           "w": 914,
+           "h": 422,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 55,
+           "y": 11875.25,
+           "w": 914,
+           "h": 519,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tabelle": [
+   {
+    "i": 0,
+    "cls": "table table-hover table-bordered",
+    "x": 67,
+    "y": 7933.48,
+    "w": 890,
+    "h": 350,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 7933.48,
+     "w": 890,
+     "h": 350
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 67,
+     "y": 8226.48,
+     "w": 890,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 114.38,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 233.97,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 219.38,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 321.28,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 1,
+    "cls": "table table-hover table-bordered",
+    "x": 67,
+    "y": 8339.48,
+    "w": 890,
+    "h": 429,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 8339.48,
+     "w": 890,
+     "h": 429
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 67,
+     "y": 8339.48,
+     "w": 890,
+     "h": 136,
+     "cls": "caption caption-light"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 114.38,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 233.97,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 219.38,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 321.28,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 2,
+    "cls": "table table-hover table-bordered",
+    "x": 67,
+    "y": 8824.48,
+    "w": 890,
+    "h": 277,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 8824.48,
+     "w": 890,
+     "h": 277
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 67,
+     "y": 9044.48,
+     "w": 890,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom fw-regular"
+    },
+    "righe": 3,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 186.2,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TD",
+      "w": 263.72,
+      "txt": "Francesco"
+     },
+     {
+      "tag": "TD",
+      "w": 247.36,
+      "txt": "Alessandro"
+     },
+     {
+      "tag": "TD",
+      "w": 191.72,
+      "txt": "Mario"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 3,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 9157.48,
+    "w": 890,
+    "h": 354.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 9157.48,
+     "w": 890,
+     "h": 354.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 67,
+     "y": 9455.41,
+     "w": 890,
+     "h": 57,
+     "cls": "caption caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 222.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 4,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 9568.41,
+    "w": 890,
+    "h": 297.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 9568.41,
+     "w": 890,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 222.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 5,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 10193.33,
+    "w": 890,
+    "h": 297.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 10193.33,
+     "w": 890,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 222.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 222.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 6,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 10547.25,
+    "w": 890,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 10547.25,
+     "w": 890,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 240.69,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 320.94,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 327.38,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 7,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 10995.25,
+    "w": 890,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 10995.25,
+     "w": 890,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 240.69,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 320.94,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 327.38,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 8,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 11421.25,
+    "w": 890,
+    "h": 398,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 11421.25,
+     "w": 890,
+     "h": 398
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 67,
+     "y": 11714.25,
+     "w": 890,
+     "h": 105,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 240.69,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 320.94,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 327.38,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 9,
+    "cls": "table table-bordered",
+    "x": 67,
+    "y": 11875.25,
+    "w": 890,
+    "h": 440,
+    "layout": "auto",
+    "wrap": {
+     "x": 67,
+     "y": 11875.25,
+     "w": 890,
+     "h": 440
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 6,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 258.44,
+      "txt": "Nome poster"
+     },
+     {
+      "tag": "TH",
+      "w": 267.45,
+      "txt": "Colore"
+     },
+     {
+      "tag": "TH",
+      "w": 363.11,
+      "txt": "Formati disponibil"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73.5,
+     73.5,
+     73
+    ]
+   }
+  ]
+ },
+ "1334": {
+  "pill": {
+   "x": 97,
+   "y": 7765.98,
+   "w": 1140,
+   "h": 4540.77
+  },
+  "albero": {
+   "tag": "DIV",
+   "cls": "main-pills",
+   "x": 97,
+   "y": 7765.98,
+   "w": 1140,
+   "h": 4540.77,
+   "mar": [
+    0,
+    0,
+    32,
+    0
+   ],
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bg": "rgb(255, 255, 255)",
+   "bord": "1px/1px/1px/1px rgb(243, 243, 243)",
+   "figli": [
+    {
+     "tag": "DIV",
+     "cls": "main-pills-wrap",
+     "x": 98,
+     "y": 7766.98,
+     "w": 1138,
+     "h": 4538.77,
+     "mar": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pad": [
+      24,
+      24,
+      24,
+      24
+     ],
+     "figli": [
+      {
+       "tag": "DIV",
+       "cls": "row",
+       "x": 110,
+       "y": 7790.98,
+       "w": 1114,
+       "h": 44,
+       "mar": [
+        0,
+        -12,
+        0,
+        -12
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "DIV",
+         "cls": "col-sm-12",
+         "x": 110,
+         "y": 7790.98,
+         "w": 1114,
+         "h": 44,
+         "mar": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "pad": [
+          0,
+          12,
+          0,
+          12
+         ],
+         "figli": [
+          {
+           "tag": "H2",
+           "cls": "area-heading mt-0",
+           "x": 122,
+           "y": 7790.98,
+           "w": 1090,
+           "h": 36,
+           "mar": [
+            0,
+            0,
+            8,
+            0
+           ],
+           "pad": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "txt": "GenericForm - Table",
+           "fs": 24,
+           "lh": 36,
+           "fw": "700",
+           "col": "rgb(26, 28, 30)",
+           "ta": "start"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "FIELDSET",
+       "cls": "",
+       "x": 122,
+       "y": 7834.98,
+       "w": 1090,
+       "h": 4446.77,
+       "mar": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "pad": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "figli": [
+        {
+         "tag": "LEGEND",
+         "cls": "sr-only",
+         "x": 121,
+         "y": 7833.98,
+         "w": 1,
+         "h": 1,
+         "mar": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "txt": "Tabelle",
+         "fs": 21,
+         "lh": 24,
+         "fw": "400",
+         "col": "rgb(51, 51, 51)",
+         "ta": "start",
+         "figli": []
+        },
+        {
+         "tag": "DIV",
+         "cls": "row",
+         "x": 110,
+         "y": 7834.98,
+         "w": 1114,
+         "h": 4446.77,
+         "mar": [
+          0,
+          -12,
+          0,
+          -12
+         ],
+         "pad": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "figli": [
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 110,
+           "y": 7834.98,
+           "w": 1114,
+           "h": 78,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 7912.98,
+           "w": 1114,
+           "h": 374,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 8318.98,
+           "w": 1114,
+           "h": 429,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 8779.98,
+           "w": 1114,
+           "h": 301,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 9112.98,
+           "w": 1114,
+           "h": 378.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 9523.91,
+           "w": 1114,
+           "h": 442.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 9998.83,
+           "w": 1114,
+           "h": 425.92,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 10456.75,
+           "w": 1114,
+           "h": 394,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 10882.75,
+           "w": 1114,
+           "h": 394,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12 mb-5",
+           "x": 110,
+           "y": 11308.75,
+           "w": 1114,
+           "h": 422,
+           "mar": [
+            0,
+            0,
+            32,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          },
+          {
+           "tag": "DIV",
+           "cls": "col-sm-12",
+           "x": 110,
+           "y": 11762.75,
+           "w": 1114,
+           "h": 519,
+           "mar": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "pad": [
+            0,
+            12,
+            0,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tabelle": [
+   {
+    "i": 0,
+    "cls": "table table-hover table-bordered",
+    "x": 122,
+    "y": 7912.98,
+    "w": 1090,
+    "h": 350,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 7912.98,
+     "w": 1090,
+     "h": 350
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 122,
+     "y": 8205.98,
+     "w": 1090,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 140.11,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 286.61,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 268.72,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 393.56,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 1,
+    "cls": "table table-hover table-bordered",
+    "x": 122,
+    "y": 8318.98,
+    "w": 1090,
+    "h": 405,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 8318.98,
+     "w": 1090,
+     "h": 405
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 122,
+     "y": 8318.98,
+     "w": 1090,
+     "h": 112,
+     "cls": "caption caption-light"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 140.11,
+      "txt": "ID"
+     },
+     {
+      "tag": "TH",
+      "w": 286.61,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TH",
+      "w": 268.72,
+      "txt": "Cognome"
+     },
+     {
+      "tag": "TH",
+      "w": 393.56,
+      "txt": "Username"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 2,
+    "cls": "table table-hover table-bordered",
+    "x": 122,
+    "y": 8779.98,
+    "w": 1090,
+    "h": 277,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 8779.98,
+     "w": 1090,
+     "h": 277
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 122,
+     "y": 8999.98,
+     "w": 1090,
+     "h": 57,
+     "cls": "caption caption-light caption-bottom fw-regular"
+    },
+    "righe": 3,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 228.09,
+      "txt": "Nome"
+     },
+     {
+      "tag": "TD",
+      "w": 323.05,
+      "txt": "Francesco"
+     },
+     {
+      "tag": "TD",
+      "w": 303.02,
+      "txt": "Alessandro"
+     },
+     {
+      "tag": "TD",
+      "w": 234.84,
+      "txt": "Mario"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 3,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 9112.98,
+    "w": 1090,
+    "h": 354.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 9112.98,
+     "w": 1090,
+     "h": 354.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 122,
+     "y": 9410.91,
+     "w": 1090,
+     "h": 57,
+     "cls": "caption caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 272.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 4,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 9523.91,
+    "w": 1090,
+    "h": 297.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 9523.91,
+     "w": 1090,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 272.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 5,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 10102.83,
+    "w": 1090,
+    "h": 297.92,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 10102.83,
+     "w": 1090,
+     "h": 297.92
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 272.25,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano sanitario ba"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Piano integrativo"
+     },
+     {
+      "tag": "TH",
+      "w": 272.25,
+      "txt": "Polizza infortuni"
+     }
+    ],
+    "hRighe": [
+     73,
+     74.64,
+     74.64,
+     74.64
+    ]
+   },
+   {
+    "i": 6,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 10456.75,
+    "w": 1090,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 10456.75,
+     "w": 1090,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 294.84,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 393.14,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 401.02,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 7,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 10882.75,
+    "w": 1090,
+    "h": 293,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 10882.75,
+     "w": 1090,
+     "h": 293
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 294.84,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 393.14,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 401.02,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 8,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 11308.75,
+    "w": 1090,
+    "h": 398,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 11308.75,
+     "w": 1090,
+     "h": 398
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": {
+     "x": 122,
+     "y": 11601.75,
+     "w": 1090,
+     "h": 105,
+     "cls": "caption caption-light caption-bottom"
+    },
+    "righe": 4,
+    "colonne": [
+     {
+      "tag": "TD",
+      "w": 294.84,
+      "txt": ""
+     },
+     {
+      "tag": "TH",
+      "w": 393.14,
+      "txt": "Marte"
+     },
+     {
+      "tag": "TH",
+      "w": 401.02,
+      "txt": "Venere"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73
+    ]
+   },
+   {
+    "i": 9,
+    "cls": "table table-bordered",
+    "x": 122,
+    "y": 11762.75,
+    "w": 1090,
+    "h": 440,
+    "layout": "auto",
+    "wrap": {
+     "x": 122,
+     "y": 11762.75,
+     "w": 1090,
+     "h": 440
+    },
+    "wrapCls": "table-wrap table-responsive",
+    "caption": null,
+    "righe": 6,
+    "colonne": [
+     {
+      "tag": "TH",
+      "w": 316.58,
+      "txt": "Nome poster"
+     },
+     {
+      "tag": "TH",
+      "w": 327.63,
+      "txt": "Colore"
+     },
+     {
+      "tag": "TH",
+      "w": 444.8,
+      "txt": "Formati disponibil"
+     }
+    ],
+    "hRighe": [
+     73,
+     73,
+     73,
+     73.5,
+     73.5,
+     73
+    ]
+   }
+  ]
+ }
+}
