@@ -1962,3 +1962,136 @@ loghi si dispongono su due righe grazie al `WRAP`) e `110+382` con `122/94/94` a
 Restano **fs8** (403/280/280/280) e **fs9** (1232,25/896,25/896,25/896,25) — somma
 1635,25 / 1176,25 / 1176,25 / 1176,25, cioe' il residuo alla cifra.
 ⚠ **fs9 non ha la classe `.separator`**: padding 0, nessun filetto, quindi niente +16.
+
+## Giro 20 — fieldset 8 «Campi con label relative» (06/09)
+
+Fieldset **403 · 280 · 280 · 280**, il kit alla cifra alle quattro bande; form
+**8601,7871 / 5905,8799 / 5785,8799 / 5677,8799**. Cancello: 204 righe, `ok: true`, zero
+stantie e zero sbordi, quattro parti confrontate **riga per riga** — e la baseline di p3 e'
+cambiata, per una ragione che non e' di questo giro (§ in fondo).
+
+### Il kit, misurato (`node tools/gate/sonda_uiform_fs.mjs 8`)
+
+Aritmetica verificata a tutte e quattro le larghezze, da non ri-derivare:
+
+```
+cella = 25 (line box del .control-label inline-block) + 4 (mb della label)
+      + 40 (input) + 24 (pb della col) = 93
+riga1 = 24 (mt dell'h3) + 30 (h3) + 24 (mb-4; il mb 8 dell'h3 ci collassa dentro) = 78
+riga2 = 93 + 93 = 186   (due linee di float da sm)          — a xs 279, tre impilate
+fieldset = 78 + 186 + 8 (pb del separator) + 8 (filetto) = 280            — a xs 403
+```
+
+⚠ A xs l'`h3` va a capo e la riga1 vale **108**.
+
+Gli addon del kit, misurati: prefisso **«+39» 46,53** · **«€» 26,64** · bottone in coda
+**48** · addon di sola icona **46**.
+
+> **Il decimale non e' un secondo campo affiancato: e' un addon che porta il proprio
+> bordo bianco.** `.input-group-addon-decimals` (`core.css:5220`) ha
+> `border-left: 1rem solid #fff !important` e `padding: 0`, e il suo `input` ha
+> `min-width: 2.25rem`; l'addon che lo precede prende `padding-left: 8` da
+> `.input-group > .input-group-addon:last-child` (`:5188`). Quindi **16 + 8 + 36 = 60**, e
+> la virgola **esiste** — e' il `::before` dell'addon (`:5231`, `left: -1rem`), non un
+> carattere dentro il testo. Chi modella «due campi con una virgola in mezzo» inventa un
+> elemento e sbaglia la larghezza di 16.
+
+### Tre difetti di famiglia, ognuno censito prima di scrivere
+
+Nessuno dei tre e' di questo fieldset: li ha nominati il fatto di doverlo comporre.
+
+| difetto | censimento | esito |
+|---|---|---|
+| `.text-input-input-field-prefix` `type=monetary` con `padding [0,8,2,8]` dove i quattro fratelli hanno `[0,0,2,0]` | **zero consumatori vivi** | prefisso **27** contro i 26,64 del kit |
+| il TEXT dei centesimi referenziava `cent-placeholder` in tre `content=value` su sei | le altre tre erano **gia'** su `cents` | property allineata sulle sei |
+| `itemSpacing: 8` sul frame `input` di `text-field` | **20 istanze vive su cinque schermate chiuse** | 8 → **0** sulle 16 varianti |
+
+> **L'incoerenza fra fratelli ha aperto tutti e tre i casi, e in due su tre la maggioranza
+> era dalla parte del torto.** Sul prefisso `monetary` erano quattro contro uno; sui
+> centesimi tre contro tre — cioe' un set spaccato a meta', che e' la firma piu' pulita di
+> tutte: *nessuna misura del kit serve per sapere che una delle due meta' e' sbagliata.*
+
+> **Il gap del frame `input` era un valore che il kit non ha.** Nel kit addon e input sono
+> **a filo**: la distanza la portano i loro padding. Sugli addon in coda il confine cade
+> identico (485 in tutti e due i modelli) — quindi il difetto era **inerte** su quel ramo —
+> e sui prefissi il testo si sposta di **8,36 verso il kit**. Un difetto che vale zero su
+> meta' della popolazione e' esattamente quello che sopravvive a un cancello.
+
+> ⚠ **E il gap non e' bastato scriverlo: la geometria restava stantia.** Letto `input-text`
+> a `x=35` e poi ancora a `x=55` **dopo** la scrittura, avevo concluso che non fosse
+> attecchita; `gapIstanza: 0` e `gapMain: 0` dicevano il contrario. La sciolgono i due
+> tocchi di perturbazione (`inp.itemSpacing = 0.01; inp.itemSpacing = 0`): **28 nodi da 55
+> a 47** in sandbox. *Una lettura che conferma il valore vecchio due volte non e' una
+> conferma: e' la stessa lettura stantia due volte.*
+
+**E otto celle di fs1 portavano il prefisso telefonico dove il kit da' «€»** — difetto
+preesistente che il giro su fs8 ha reso visibile, corretto con lo `state` che segue il campo
+(`disabled` su «Importo totale 2»).
+
+### La composizione: nessun numero d'altezza scritto
+
+Struttura, la stessa dei sette fieldset precedenti: `fieldset.separator` (pad `[0,0,8,0]` +
+filetto 8 legato, `INSIDE`, `strokesIncludedInLayout`) → `row` → `col-sm-12` (pad
+`[24,0,24,0]`, che sono il `margin-top` dell'`h3` e il `mb-4` del box) → `box-editable-area`
+gap 8 → `h3.area-heading`; poi la `row · WRAP` con gap 24 e le celle a `minWidth`/`maxWidth`
+per banda (356 · 323 · 433 · 533).
+
+Le tre celle: **[1]** `.form-group` con `input-group` e bottone `005a-info-m` in coda;
+**[2]** `has-error` con l'icona `input-state-error.svg` **dentro la label**; **[3]**
+`role=group` con prefisso «€», input e addon decimali.
+
+> **Il +1 della `.form-group` semplice sta come override d'istanza, mai sul set.** Il kit ha
+> **due** pattern di campo — `form-group-abs` con la label flottante misura **92**, la
+> `.form-group` con la `control-label` inline-block ne misura **93**, e il pixel e' la line
+> box di 25 contro i 24 del testo. E' la regola gia' pagata su `landing` il 19/08: mettere
+> il +1 sul set rompe tre schermate chiuse.
+
+Le altre tre bande sono cloni: tutto dentro il fieldset e' `FILL` sulla riga e vincolato dai
+morsetti per banda, quindi rifluisce da se'.
+
+### ⚠ La baseline di p3 era un fotogramma, e il +44 non e' di questo giro
+
+Il cancello riportava p3 a `2724304731 / 149307,2947` contro i `2215576801 / 149263,2947`
+in repo: **+44**, su una parte che questo giro non poteva toccare. Isolato prima di
+scrivere qualunque cosa nella base:
+
+- si e' mossa **una riga sola** — `ui-elements-form lg`, da 20267,875 a **20311,875**;
+- il delta e' la pillola **`Message`**, che rende 3042,40 contro i 2998,38 del kit:
+  **+44,02**, cioe' la stessa firma del residuo **+48,02** gia' dichiarato a sm;
+- il frame lg contiene **zero istanze di `text-field`**, quindi nessuna scrittura del giro
+  poteva raggiungerlo;
+- tre letture indipendenti (`height`, `absoluteBoundingBox`, primo figlio) concordano su
+  20311,875.
+
+> **La baseline del giro precedente era una scatola non ricalcolata, e il residuo lg di
+> `Message` ci stava dentro nascosto.** Non e' una regressione: e' la misura che ricomincia
+> a dire la verita' — la stessa forma gia' vista sui frame di pagina `FIXED` e sul campione
+> di ricalcolo. Il rilevatore che lo prova non e' l'impronta (che dice solo «qualcosa si e'
+> mosso») ma il **confronto riga per riga** piu' la domanda *questa riga condivide qualcosa
+> con cio' che ho scritto?*
+
+Base aggiornata (`p3.txt` → `unisci_altezze.py` → `monta_altezze.py`), e
+`impronta_altezze.py` conferma le quattro impronte contro Figma:
+
+```
+p0 4117266960 Σ 197540,8026 · p1 1247644613 Σ 151950,4647
+p2 4023977461 Σ 149864,7085 · p3 2724304731 Σ 149307,2947     unione Σ 648663,2705
+```
+
+### Il conto aggiornato
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| form dopo fs8 | 8601,79 | 5905,88 | 5785,88 | 5677,88 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+| **residuo** | **1232,24** | **896,25** | **896,25** | **896,25** |
+
+Cioe' **fs9 alla cifra** (1232,25 / 896,25 / 896,25 / 896,25): e' l'unico che resta.
+⚠ **fs9 non ha la classe `.separator`**: padding 0, nessun filetto, quindi niente +16.
+
+> ⚠ **E la prima stesura di questa tabella portava 1176,25 su tre bande su quattro: e' la
+> riga del giro PRECEDENTE, ricopiata a mano.** Sesta volta in questo repo che un dato
+> prodotto dalla macchina viene ri-digitato e ci si mette dentro un errore — e stavolta la
+> firma era leggibile senza ricalcolare: un residuo che non cala su tre bande dopo aver
+> composto un fieldset alto 280 su tutte e quattro e' impossibile per costruzione. *Il
+> controllo costa una riga di aritmetica: `kit − form`, calcolato invece che copiato.*
