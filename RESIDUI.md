@@ -2001,13 +2001,23 @@ un giro che misuri prima i due gruppi di consumatori.
 
 </details>
 
-### 49 · Sette disaccordi fra `getEnum` e assi vivi — ⚪ misurata il 06/09
+### 49 · ~~Sette~~ **tre** disaccordi fra `getEnum` e assi vivi — ⚪ ri-censita dopo il merge del 06/09
 
-Erano 14: sei falsi positivi del gate e uno una chiave commentata (v. §19). I sette veri li
-dicono **tutti e due** i gate, e si dividono in due classi.
+Erano 14: sei falsi positivi del gate e uno una chiave commentata (v. §19). Dei sette veri, i
+**tre `tile`/`lever-strip`/`pill-showcase-image` li aveva già chiusi l'altra sessione**, e la
+cosa si è vista solo rieseguendo i gate **dopo** il merge — *due sessioni che misurano lo stesso
+file producono due liste di lavori che si sovrappongono, e a dire quale sia ancora vera è solo
+la riesecuzione.* Restano **tre**, e li dicono **tutti e tre** i gate sugli stessi template:
 
-**Il template legge un asse che il set non ha più (4).** `tile-content [expanded]`,
-`tile-default [layout]`, `box-message-large [breakpoint]`, `lever-strip [alignment]`.
+| template | asse | che cosa non torna |
+|---|---|---|
+| `feedback/box-message-large` | `breakpoint` | l'asse non c'è più nel set (2228:19467 ha il solo `state`) |
+| `action/button-icon` | `Size` | la variante viva `responsive` non è mappata → rende `undefined` |
+| `input/slider` | `value` | le varianti vive `25` e `75` non sono mappate |
+
+Sotto, la misura di apertura del `tile`, che resta valida come metodo anche se la voce è chiusa.
+
+**~~Il template legge un asse che il set non ha più (4)~~** — ne resta uno, `box-message-large`.
 
 > ⚠ **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che
 > i due template CHIEDONO.** Misurato: `tile-content` (10717:154) ha oggi il solo asse
@@ -2019,11 +2029,16 @@ dicono **tutti e due** i gate, e si dividono in due classi.
 > l'asse: è decidere da che cosa `tile-default` debba dedurre l'espandibilità — il candidato è
 > il contenuto dello slot `Details`, che nel set esiste **solo nella variante `expanded=true`**.
 
-**Il set ha un valore che il template non mappa, o viceversa (3).** `button-icon [Size]
-responsive` (non ha un corrispettivo nel kit, dove `.btn-icon` compare **una volta sola**:
-`btn btn-icon btn-xs btn-primary`); `slider [value]` non mappa `25` e `75`;
-`atom-pill-showcase-image [asset]` mappa `02`, che il set non ha più — è §19-bis vista dal lato
-del gate.
+**Il set ha un valore che il template non mappa (2).** `button-icon [Size] responsive` — che
+nel kit non ha un corrispettivo, perché `.btn-icon` compare **una volta sola**
+(`btn btn-icon btn-xs btn-primary`), quindi la domanda è se la variante debba esistere; e
+`slider [value]`, che non mappa `25` e `75` — collegata a §47, dove la formula del kit è già
+misurata. (`atom-pill-showcase-image [asset]` era il terzo ed è chiuso: v. §19-bis.)
+
+⚠ **E la copertura, riletta dal file vivo dopo il merge**: 264 componenti, **8 scoperti
+produttivi** — le cinque `table-row_*` di vetrina su Data display e tre asset (`payments-ppevo`,
+`ico-upload`, `payments-PagaPp`) — e **4 orfani**, che sono i `carousel-h-scroll-*` dichiarati
+(§52). Gli 8 sono nati con l'altra sessione e non hanno ancora un template.
 
 ### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
 

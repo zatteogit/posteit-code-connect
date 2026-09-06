@@ -1,36 +1,12 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-06T11:06:52.119Z",
+ "quando": "2026-09-06T16:15:42.470Z",
  "pagine": 19,
  "vivi": 264,
- "citati": 257,
+ "citati": 260,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
-  {
-   "id": "19417:23",
-   "name": ".ripple",
-   "type": "COMPONENT",
-   "page": "Action"
-  },
-  {
-   "id": "18462:11487",
-   "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11862",
-   "name": "posteid-user-link",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11807",
-   "name": "posteid-logo-spid",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
   {
    "id": "20359:715",
    "name": "table-row_anagrafica",
@@ -62,32 +38,8 @@
    "page": "Data display"
   },
   {
-   "id": "19441:4986",
-   "name": "carousel-track",
-   "type": "COMPONENT",
-   "page": "Section"
-  },
-  {
    "id": "20332:123595",
    "name": "payments-ppevo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17308:130094",
-   "name": "logo-tg-poste",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17464:46",
-   "name": "cart-promo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17501:46",
-   "name": "ico-consulente",
    "type": "COMPONENT",
    "page": "Asset"
   },
@@ -106,30 +58,6 @@
  ],
  "scopertiProduttivi": [
   {
-   "id": "19417:23",
-   "name": ".ripple",
-   "type": "COMPONENT",
-   "page": "Action"
-  },
-  {
-   "id": "18462:11487",
-   "name": ".media-detailed-image-wide",
-   "type": "COMPONENT",
-   "page": "Card"
-  },
-  {
-   "id": "18462:11862",
-   "name": "posteid-user-link",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
-   "id": "18462:11807",
-   "name": "posteid-logo-spid",
-   "type": "COMPONENT",
-   "page": "Containment"
-  },
-  {
    "id": "20359:715",
    "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
@@ -160,32 +88,8 @@
    "page": "Data display"
   },
   {
-   "id": "19441:4986",
-   "name": "carousel-track",
-   "type": "COMPONENT",
-   "page": "Section"
-  },
-  {
    "id": "20332:123595",
    "name": "payments-ppevo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17308:130094",
-   "name": "logo-tg-poste",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17464:46",
-   "name": "cart-promo",
-   "type": "COMPONENT",
-   "page": "Asset"
-  },
-  {
-   "id": "17501:46",
-   "name": "ico-consulente",
    "type": "COMPONENT",
    "page": "Asset"
   },
@@ -204,26 +108,6 @@
  ],
  "scopertiArchivio": [],
  "orfani": [
-  {
-   "id": "2448:21959",
-   "file": "code-connect/containment/atom-accordion-header-vol-open.figma.ts"
-  },
-  {
-   "id": "8750:12966",
-   "file": "code-connect/containment/media-detailed-image-wide.figma.ts"
-  },
-  {
-   "id": "15960:4452",
-   "file": "code-connect/containment/posteid-logo-spid.figma.ts"
-  },
-  {
-   "id": "15959:4455",
-   "file": "code-connect/containment/posteid-user-link.figma.ts"
-  },
-  {
-   "id": "4289:38891",
-   "file": "code-connect/section/abstract-default-6col.figma.ts"
-  },
   {
    "id": "18205:132347",
    "file": "code-connect/section/carousel-h-scroll-box-message.figma.ts"

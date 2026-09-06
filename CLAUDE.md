@@ -17655,3 +17655,49 @@ l'intersezione. Ci sono voluti due difetti del mio estrattore.
 Ripuntati i due `posteid-*` al gemello vivo (stesso nome, contratto identico property per
 property: `label:TEXT` di qua e di là sul primo, nessuna property su entrambi il secondo).
 `copertura_cc` dà ora **9 orfani** e 14 componenti vivi senza template.
+
+## Quattro rami paralleli, riuniti (06/09) — e sei conflitti su nove erano lo stesso fatto
+
+Quattro PR aperti sullo stesso file Figma, tutti da `df51635`. La prima cosa da misurare non è
+quanto divergono ma **chi contiene chi**: `git rev-list --count origin/A..origin/B` a coppie ha
+dato una catena — **#62 ⊃ #61 ⊃ #60** — e un ramo indipendente (#63, due commit). Quattro merge
+diventano due.
+
+> **Il metodo di merge non è una preferenza di stile: decide se gli altri PR si chiudono da
+> soli.** Con un **merge commit** su #62 le teste di #60 e #61 diventano antenate di `main` e
+> GitHub li marca merged senza toccarli; con uno **squash** le stesse teste non sono ancora
+> raggiungibili e i due restano aperti a mostrare conflitti. È l'altra faccia della regola già
+> scritta qui — *`merge-base --is-ancestor` risponde «non merged» su un PR merged via squash* —
+> vista dal lato di chi il merge lo esegue.
+
+**Sei conflitti su nove erano lo STESSO fatto misurato due volte**, e la firma è che i due lati
+scrivono lo stesso valore con due prose diverse: `ATTESI 200 → 204` per `ui-elements-form`,
+l'asse `Margin` che porta il padding orizzontale, il ripuntamento dei `// url=` fantasma. Il
+lavoro del merge non è scegliere il codice — è quasi sempre identico — ma **arbitrare le due
+spiegazioni**.
+
+> **E una delle due spiegazioni era falsa.** La mia diceva «`ui-elements-form` non è fra le 50
+> pagine di `pagine.tsv`, quindi non entra nel ciclo» e ci aveva costruito sopra un insieme
+> `FUORI_CICLO`; l'altra sessione ce l'aveva **messa** (`pagine.tsv` 51 righe, `kit-altezze.tsv`
+> 4 righe). Il mio insieme diventa codice morto con un commento smentito. *Quando due prose
+> spiegano lo stesso numero, la verifica non è rileggerle: è interrogare il dato che ognuna
+> afferma* — qui bastava contare le righe di due file.
+
+> **Due implementazioni della stessa misura si arbitrano col kit, non con la freschezza.**
+> Sull'asse `Margin` una sessione concatenava `marginClass` alle classi, l'altra faceva
+> sostituire `btn-responsive` a `btn-xs`. A decidere è una riga del markup: `btn btn-responsive
+> btn-default` compare **13 volte** e `btn btn-xs … btn-responsive` **mai**. La versione perdente
+> portava però il blocco `Has Label` che l'altra non aveva — *un merge fra due misure giuste non
+> è una scelta fra due file: è la ricomposizione dei pezzi che ognuno dei due ha in più.*
+
+**La verifica del merge è il cancello rieseguito sul file VIVO**, che è anche la regola già
+scritta per il caso a tre rami: le quattro parti tornano `ok: true` con **impronta identica**
+(1451243761 · 3239505324 · 1553767267 · 3976820568), 204 frame, zero stantie e zero sbordi. Le
+impronte, non le somme — *due errori di segno opposto dentro la stessa parte la lasciano
+identica.*
+
+> **E i gate rieseguiti DOPO il merge hanno tagliato una voce di backlog da sette a tre.** I
+> tre `tile`/`lever-strip`/`pill-showcase-image` che la mia lista dichiarava aperti li aveva già
+> chiusi l'altra sessione. *Due sessioni che misurano lo stesso file producono due liste di
+> lavori che si sovrappongono, e a dire quale sia ancora vera è solo la riesecuzione — non la
+> più recente delle due liste.*
