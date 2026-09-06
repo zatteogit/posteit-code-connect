@@ -17330,3 +17330,77 @@ l'indagine ha stabilito che a essere sbagliata era la riga **vecchia**. Diario i
 > L'etichetta misura 59,11 in tutti e tre gli stati; l'icona d'errore nel kit è markup esplicito
 > (`<span class="icon"><img input-state-error.svg>`), presente alle righe 41-44 e 210-213 e
 > **assente alla 815**.
+
+## La stessa classe, due colori, e il discriminante è il TAG (06/09, fieldset 6)
+
+Fatti del kit da non ri-derivare (`.form-group` di un gruppo di controlli, DOM alle quattro
+bande, **identici**): `.form-group` ha `padding-bottom: 24` (`core.css:4809`); la
+`legend.label-like` è **14/24 peso 400** con `margin-bottom: 4`; ogni `.form-check` misura
+**38** = label 28 (`padding: 4px 0 0 36px`, `line-height: 24`) + 4 di `margin-bottom` + 6 di
+discesa della riga inline. Da cui **128 · 166 · 204** per 2 · 3 · 4 righe, e **100** quando la
+legend è `sr-only`. L'`«input»` è `position: absolute; opacity: 0` — il segno lo disegnano i
+due pseudo-elementi del label, 18×18 a (5,0 / 7,1), raggio 50 % sul radio e 4 sul checkbox. E
+`fieldset.separator` (`core.css:4796-4800`) è `border-bottom: **8px** solid #f0f0f3` +
+`padding-bottom: 8`: **ogni fieldset porta 16 oltre le sue righe**, e il filetto è un bordo da
+otto pixel, non una riga sottile.
+
+> **`.label-like` rende DUE colori, e a decidere è il TAG.** Su un `«legend»` **#333333** —
+> `legend { color: #333333 }` di Bootstrap (`bootstrap.css:2505-2513`), che `.label-like` non
+> sovrascrive — e su uno `«span»` **#1A1C1E**, ereditato dal corpo. Nel kit: **96 «span» contro
+> 7 «legend»**. Il valore non appartiene alla palette (la rampa dei grigi è virata al blu:
+> `gray/20` = `#2f3337`, `gray/30` = `#46474a`), quindi `color/gray/legend` e
+> `color/text/legend` stanno **fuori dalla rampa e sono nominati per ruolo**, come
+> `color/orange/focus` e `color/red/notification`. *Un valore misurato che prende un nome di
+> scala fa sembrare la scala più fitta di quanto sia.*
+
+> **Il difetto del corpo era su una SECONDA famiglia, con la firma identica.** `toggle-group`
+> vestiva `body/small/regular` (14/**20**) dove l'ancora dà 14/**24** — esattamente ciò che il
+> 19/08 era stato trovato su `.building-blocks/summary/field`, stessa classe, e in tutti e due i
+> casi lo stile giusto (`.component/form/label`) esisteva già con l'ancora in descrizione.
+> *Quando una descrizione promette una metrica che il valore non ha, la domanda successiva non è
+> «correggo?» ma «su quante altre famiglie quella stessa promessa è scritta».*
+
+> **La coda si scompone, e ogni pezzo va sul nodo che lo possiede.** I 10 dell'ultima riga sono
+> il suo `margin-bottom` più la discesa della riga inline, quindi appartengono alla **pila** delle
+> righe: `paddingBottom` dello SLOT. I 24 sono della `.form-group`, quindi del componente. Messi
+> insieme su un nodo solo il numero tornerebbe identico e la ragione sparirebbe — e il conto che
+> li verifica è che `24 + 4 + N·28 + (N−1)·10 + 10 + 24` dia 128, 166 e 204 **senza un valore
+> scritto a mano**.
+
+> **Una legend `sr-only` è una PRESENZA, quindi una BOOLEAN.** `show-label` spegne il
+> contenitore dell'etichetta dove il kit scrive `class="sr-only"`: presente nel markup,
+> invisibile nel render, e in Figma quindi **fuori dal flusso** — così non cade nemmeno il gap
+> di 4, che è l'unico modo di ottenere i 100 del kit. Un `visible: false` d'istanza darebbe lo
+> stesso numero e nessuna dichiarazione.
+
+### Un carattere che vale una riga
+
+Il paragrafo del blocco `.form-inline` è uscito **1384 invece di 1408 a xs**, con le altre tre
+bande esatte. Il kit scrive `sondaggi di qualita&agrave; personalizzati` — la parola **senza**
+accento *e* l'entità — e rende **«qualitaà»** (`CENSIMENTO.md` 38).
+
+> **Un difetto di contenuto da un carattere è invisibile finché non cade su una soglia di
+> riflusso.** A 356 di larghezza quel carattere porta il paragrafo da 6 righe (144) a **7**
+> (168); a sm, md e lg non muove un pixel. *E il fatto che tre bande su quattro fossero già
+> esatte è la prova che il difetto era il carattere e non la struttura* — un errore di modello
+> avrebbe sbagliato ovunque.
+
+> **Il controllo che lo trova non guarda il numero: confronta la STRINGA col markup
+> decodificato.** Estratte tutte e ventotto le stringhe del fieldset dal sorgente con
+> `html.unescape` e confrontate con quelle scritte: ventisette identiche e **una diversa di un
+> carattere, alla posizione 263**. Cercare la causa dei 24 pixel nel layout sarebbe costato un
+> giro.
+
+> **Il modello chiude prima di essere finito, ed è la verifica dei sei fieldset già fatti.** Col
+> fs6 il form sta a 7578,79 / 5117,88 / 4997,88 / 4889,88 e il residuo verso il kit è
+> **2255,24 / 1684,25 / 1684,25 / 1684,25**, cioè alla cifra la somma dei tre fieldset che
+> mancano. *Un residuo che coincide con ciò che non hai ancora costruito è il modo più economico
+> di verificare ciò che hai costruito.*
+
+⚠ **Due trappole di indirizzamento, pagate qui.** Il nodo restituito da `clone()` cambia id
+appena lo si appende dentro uno SLOT — l'id riportato dalla chiamata che lo crea **non risolve**
+nella successiva, né in forma nuda né col percorso: si ri-trova camminando (`form.children[6]`).
+E `layoutSizingHorizontal = 'HUG'` su un'istanza il cui figlio è `FILL` **non la stringe**: per
+riprodurre un `inline-block` vanno portati a `HUG` prima il TEXT (`textAutoResize =
+'WIDTH_AND_HEIGHT'`) e il suo contenitore, poi l'istanza — così le due voci inline escono 96 e
+129 contro i 95,09 e 128,75 del kit, cioè il pavimento di arrotondamento già dichiarato.

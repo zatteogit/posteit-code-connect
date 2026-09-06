@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **nove pillole su dieci** composte e a delta 0 contro il kit (la sola `Message` a +48,02 a sm, residuo dichiarato). Resta **[0] GenericForm**, in corso: fieldset **0-5 su 10** composti, Σ della schermata **30314,53** — e tre bande su quattro sono ormai spiegate al centesimo dalla sola pillola mancante |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **nove pillole su dieci** composte e a delta 0 contro il kit (la sola `Message` a +48,02 a sm, residuo dichiarato). Resta **[0] GenericForm**, in corso: fieldset **0-6 su 10** composti, Σ della schermata **30314,53** — e tre bande su quattro sono ormai spiegate al centesimo dalla sola pillola mancante |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -760,6 +760,23 @@ costo di composizione — le medie (**[6] Summary** 1403, **[8] Message** 2998),
 (4541) e infine **[0] GenericForm** (6668, 342 istanze, 38 famiglie). Il blocco che le ospita è
 già montato: `.content > .container > .row > .col-sm-12 > #main`, con `.content` a
 `padding-bottom: 40` e il `container` legato a `tech/grid/margin` e ai due morsetti.
+
+**[0] GenericForm, in corso — sette fieldset su dieci al 06/09.** E' l'unica pillola composta
+*a pezzi*, perche' vale da sola due terzi della schermata: 9834,03 / 6802,13 / 6682,13 / 6574,13
+di form contro i 40521 della pagina. Il form sta a **7578,79 / 5117,88 / 4997,88 / 4889,88** e il
+residuo e' **2255,24 / 1684,25 / 1684,25 / 1684,25**, cioe' esattamente fs7 + fs8 + fs9
+(620/508/508/508 · 403/280/280/280 · 1232,25/896,25/896,25/896,25). ⚠ **fs9 non ha la classe
+`.separator`**: padding 0, nessun filetto, quindi non porta il +16 degli altri.
+
+Il giro 18 (fs6, «Campi checkbox e radio con label relative», 1408/944/920/872) ha portato al kit
+anche **`toggle-group`** — zero istanze, quindi a rischio zero: label da `body/small/regular`
+(14/**20**) a `.component/form/label` (14/**24**), che e' **lo stesso difetto gia' trovato il
+19/08 su `.building-blocks/summary/field`**, sulla stessa classe e con la stessa firma; gap sotto
+la legend da 6 a **4**; la coda di 10 dell'ultima riga sul `paddingBottom` dello SLOT e i 24 della
+`.form-group` su quello del componente; e una BOOLEAN **`show-label`** per la legend `sr-only`.
+Creati `color/gray/legend` e `color/text/legend` (#333333): nel kit `.label-like` rende **due
+colori e il discriminante e' il TAG** — 96 «span» a #1A1C1E, 7 «legend» a #333333, che e'
+`legend { color: #333333 }` di Bootstrap (`CENSIMENTO.md` 39).
 
 ⚠ **La ricetta di composizione, pagata nel giro 3 e valida per tutte e dieci**: si costruisce
 la pillola su una **istanza di `main-pills` alla radice della page sandbox**, e si sposta

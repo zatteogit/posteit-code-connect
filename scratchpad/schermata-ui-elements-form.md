@@ -1712,3 +1712,133 @@ dalla sola pillola mancante, e la quarta dal residuo dichiarato di `Message`.
 
 Restano i fieldset **6-9**: 1408/944/920/872 · 620/508 · 403/280 · 1232,25/896,25.
 ⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).
+
+---
+
+## Giro 18 — fieldset 6 «Campi checkbox e radio con label relative»
+
+Altezze **1408 · 944 · 920 · 872**, il kit alla cifra alle quattro bande, e ogni riga e ogni
+cella al valore misurato dal DOM. Il form della pillola passa da 6170,79 / 4173,88 / 4077,88 /
+4017,88 a **7578,79 / 5117,88 / 4997,88 / 4889,88**; restano i fieldset 7-9, che valgono
+2255,25 / 1684,25 / 1684,25 / 1684,25 — cioe' esattamente il residuo verso il kit
+(9834,03 − 7578,79 = 2255,24, e le altre tre bande alla cifra). *Il modello chiude prima di
+essere finito, ed e' la verifica che i sei fieldset gia' costruiti sono giusti.*
+
+### La misura del kit
+
+`node tools/gate/sonda_uiform_fs.mjs 6 --scatti=scratchpad/fs6` → `scratchpad/uiform-fs6.json`.
+
+| banda | row1 | row2 | row3 | + 16 | totale |
+|---|---:|---:|---:|---:|---:|
+| xs | 164 | 446 | 782 | 16 | **1408** |
+| sm | 110 | 294 | 524 | 16 | **944** |
+| md | 110 | 294 | 500 | 16 | **920** |
+| lg | 110 | 294 | 452 | 16 | **872** |
+
+Il **+16 di ogni fieldset** e' `fieldset.separator { border-bottom: 8px solid #f0f0f3;
+padding-bottom: 8px }` (core.css:4796-4800) — il filetto e' un bordo da **otto** pixel, non
+una riga sottile.
+
+**La `.form-group` di un gruppo di controlli, dal DOM alle quattro bande** (identica a tutte):
+
+```
+.form-group              padding-bottom 24      (core.css:4809-4814, .form-group generico)
+  legend.label-like      14/24 peso 400 #333333, margin-bottom 4
+  .form-check   × N      38 = label 28 + 4 di margin-bottom + 6 di discesa della riga inline
+```
+
+da cui **128 (2 righe) · 166 (3) · 204 (4)**, e **100** quando la legend e' `sr-only`. Dentro,
+`.form-check` e' `position: relative` con l'`«input»` **assoluto e `opacity: 0`** (12,5,9): il
+segno lo disegnano i due pseudo-elementi del label — 18x18, radius 50% per il radio e 4 per il
+checkbox, a `left 5` e `top 2+5` — e il label ha `padding: 4px 0 0 36px`, `line-height 24`.
+
+### `toggle-group` portata al kit — e la stessa firma su una seconda famiglia
+
+Il componente esisteva, con l'ancora e il passo 38 gia' scritti in descrizione, e **zero
+istanze**: correggerlo e' costato zero rischio. Quattro cose divergevano:
+
+| | prima | kit | portatore |
+|---|---|---|---|
+| corpo del label | `body/small/regular` 14/**20** | `.label-like` 14/**24** | `.component/form/label` |
+| colore del label | `text` (#1A1C1E) | **#333333** | `color/text/legend` (nuovo) |
+| gap sotto la legend | 6 | **4** (`margin-bottom` di `.label-like`) | `itemSpacing` |
+| coda dell'ultima riga | — | **10** + **24** | `paddingBottom` dello SLOT + del componente |
+
+> **Il difetto del corpo e' lo stesso gia' trovato il 19/08 su `.building-blocks/summary/field`,
+> sulla stessa classe e con la stessa firma: la descrizione diceva gia' «label-like 14/24» e il
+> valore diceva 14/20.** Due famiglie diverse, un difetto solo, e in tutti e due i casi lo
+> stile giusto esisteva. *Quando una descrizione promette una metrica che il valore non ha, la
+> prima cosa da chiedere e' su quante ALTRE famiglie quella stessa promessa e' scritta.*
+
+> **La coda si scompone, e ogni pezzo va sul nodo che lo possiede.** I 10 dell'ultima riga sono
+> il suo `margin-bottom` + la discesa della riga inline, quindi appartengono alla PILA delle
+> righe: `paddingBottom` dello SLOT. I 24 sono il `padding-bottom` della `.form-group`, quindi
+> del componente. Messi insieme su un nodo solo il numero tornerebbe uguale e la ragione
+> sparirebbe — e il conto che li verifica e' che 24 + 4 + N·28 + (N−1)·10 + 10 + 24 dia **128,
+> 166 e 204** senza un valore scritto a mano.
+
+> **La legend `sr-only` e' una PRESENZA, quindi una BOOLEAN.** `show-label` (default `true`)
+> spegne il `label-container` dove il kit scrive `class="sr-only"`: presente nel markup,
+> invisibile nel render, e in Figma quindi fuori dal flusso — cosi' anche il gap di 4 non cade,
+> che e' l'unico modo di ottenere i **100** del kit. Un `visible: false` d'istanza avrebbe dato
+> lo stesso numero e nessuna dichiarazione.
+
+### Il colore della legend: la stessa classe, due colori, e il discriminante e' il TAG
+
+`legend { color: #333333 }` di Bootstrap (`bootstrap.css:2505-2513`) e `.label-like` non lo
+sovrascrive. Nel kit `.label-like` sta su **96 «span» e 7 «legend»**: i primi rendono
+`#1A1C1E`, i secondi `#333333` — verificato incrociando le misure dei sei fieldset gia' fatti
+(ogni `.control-label`/`.label-like` su `«label»` da' `rgb(26,28,30)`; le sette legend di fs6
+danno `rgb(51,51,51)`).
+
+`#333333` non appartiene alla palette: la rampa dei grigi e' virata al blu (`gray/20` =
+`#2f3337`, `gray/30` = `#46474a`), questo e' un grigio neutro puro e compare **solo** qui.
+Creati `color/gray/legend` e `color/text/legend`, **fuori dalla rampa e nominati per ruolo** —
+la stessa forma di `color/orange/focus` e `color/red/notification`, e per la stessa ragione:
+*un valore misurato che prende un nome di scala fa sembrare la scala piu' fitta di quanto sia.*
+
+### Un carattere che vale una riga
+
+Il paragrafo del blocco `.form-inline` e' uscito **1384 invece di 1408 a xs**, con le altre tre
+bande esatte. La causa: il kit scrive `sondaggi di qualita&agrave; personalizzati`, cioe' la
+parola **senza** accento *e* l'entita', e rende **«qualitaà»** — un carattere in piu' del mio
+testo (`CENSIMENTO.md` 38).
+
+> **Un difetto di contenuto da un carattere e' invisibile finche' non cade su una soglia di
+> riflusso.** A 356 di larghezza quel carattere porta il paragrafo da **6 righe (144) a 7
+> (168)**, quindi la colonna da 222 a 246 e il fieldset da 1384 a **1408**; a sm, md e lg il
+> paragrafo non si e' mosso di un pixel. *Il fatto che tre bande su quattro fossero gia' esatte
+> e' la prova che il difetto era il carattere e non la struttura* — un errore di modello
+> avrebbe sbagliato ovunque.
+
+> **E il controllo che l'ha trovato non guarda il numero: confronta la STRINGA col markup
+> decodificato.** Estratte tutte e ventotto le stringhe del fieldset dal sorgente con
+> `html.unescape` e confrontate con quelle scritte: **ventisette identiche e una diversa di un
+> carattere**, alla posizione 263. Cercare la causa dei 24 pixel nel layout sarebbe costato un
+> giro.
+
+### Il cancello
+
+204 frame, `ok: true`, zero stantie e zero sbordi, **quattro impronte identiche al baseline** —
+4117266960 · 1247644613 · 4023977461 · 2215576801, somme 197540,8026 · 151950,4647 ·
+149864,7085 · 149263,2947. La pillola sta in sandbox su `.backup` e `toggle-group` ha zero
+istanze: nessuna delle 204 bande poteva muoversi, ed e' una previsione, non una speranza.
+
+### Il conto della pillola GenericForm
+
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| fs0 · Campi base | 1038 | 598 | 550 | 550 |
+| fs1 · Campi con label | 2137,19 | 1187 | 1163 | 1163 |
+| fs2 · Campi inline | 756 | 478 | 454 | 394 |
+| fs3 · Campi file upload | 1138 | 1114 | 1114 | 1114 |
+| fs4 · Campo file upload | 675,6 | 486,88 | 486,88 | 486,88 |
+| fs5 · Campi selezionabili | 426 | 310 | 310 | 310 |
+| **fs6 · Campi checkbox e radio** | **1408** | **944** | **920** | **872** |
+| form finora | 7578,79 | 5117,88 | 4997,88 | 4889,88 |
+| form nel kit | 9834,03 | 6802,13 | 6682,13 | 6574,13 |
+| **residuo** | **2255,24** | **1684,25** | **1684,25** | **1684,25** |
+
+Restano i fieldset **7-9**: 620/508/508/508 · 403/280/280/280 · 1232,25/896,25/896,25/896,25 —
+somma 2255,25 / 1684,25 / 1684,25 / 1684,25, cioe' il residuo alla cifra.
+⚠ **fs9 non ha la classe `.separator`** (padding 0, nessun filetto).

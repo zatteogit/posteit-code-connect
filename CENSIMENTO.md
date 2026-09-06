@@ -890,3 +890,26 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     I 4px di altezza a xs sono la conseguenza aritmetica: senza `visible-xs` lo span resta
     `inline`, quindi la sua line box e' lo strut dell'`«a»` (16/24) invece dei 20 del blocco.
     Riprodotto in Figma per fedelta' alla resa, con la ragione scritta nel nome del nodo.
+
+38. **`qualitaà`: la parola e l'entita' scritte tutte e due.**
+    `includes-da/object/pills-light-genericform.html:963` chiude il paragrafo del blocco
+    `.form-inline` con `sondaggi di qualita&agrave; personalizzati`: l'autore ha scritto la
+    parola **senza** accento *e* l'entita', e il browser rende **«qualitaà»**. Unica occorrenza
+    nel kit (le altre nove `qualit&agrave;` sono corrette, compreso il paragrafo che sta sei
+    righe piu' su nello stesso fieldset).
+
+    Il refuso non e' cosmetico: quel carattere in piu' **cambia il punto di andata a capo a
+    xs**. Il paragrafo e' largo 356 e passa da **6 righe (144) a 7 (168)**, quindi la colonna
+    da 222 a 246 e il fieldset da 1384 a **1408** — misurato in Figma prima e dopo la
+    correzione della stringa, e con le altre tre bande ferme alla cifra. Riprodotto verbatim
+    per fedelta' alla resa.
+
+39. **`legend { color: #333333 }` di Bootstrap affiora sulle legend dei fieldset.**
+    `assets-da/vendor/bootstrap/css/bootstrap.css:2505-2513`, e `.label-like` (core.css:4821)
+    non lo sovrascrive. Conseguenza: **la stessa classe rende due colori, e il discriminante e'
+    il TAG** — su un «legend» #333333, su uno «span» #1A1C1E (ereditato dal corpo). Nel kit
+    `.label-like` sta su **96 «span» e 7 «legend»**. `#333333` non appartiene alla palette del
+    kit: la rampa dei grigi e' virata al blu (`#2f3337`, `#46474a`), questo e' un grigio neutro
+    puro e compare **solo** qui. Modellato in Figma come `color/gray/legend` +
+    `color/text/legend`, fuori dalla rampa e nominati per ruolo — la stessa forma di
+    `color/orange/focus` e `color/red/notification`.
