@@ -2547,3 +2547,81 @@ stantie e zero sbordi.
 > pagina rendeva un'icona senza disco, l'etichetta nera si leggeva come parte dello stesso
 > guasto; corretto il disco, e' rimasta da sola ed e' diventata leggibile. *Chiudere un difetto
 > e' anche il modo di scoprire quello che ci stava dietro.*
+
+
+## Il +44 di `Message` a lg: un pixel, e il difetto e' della famiglia (06/09)
+
+Il cancello ha riportato **una riga mossa su 204** — `ui-elements-form lg` da 26969,0039 a
+**27013,0039** — durante un giro di pulizia delle variabili che non poteva raggiungere quella
+pagina. Isolata fino alla causa; la riga di base e' stata aggiornata, il difetto NON e' stato
+corretto (e' della main, non della schermata) ed e' in `RESIDUI.md`.
+
+### La scomposizione
+
+Il delta sta tutto nella pillola `GenericForm - Message` (3042,40 contro i **2998,38** del kit),
+dentro il **secondo `fieldset.separator`** (654 contro 610) e dentro i **due soli box a due
+colonne** — `danger` e `warning`, gli unici con `col-xs-12 col-sm-8 col-md-9` + `col-xs-12
+col-sm-4 col-md-3`; `success` e `info`, che hanno solo `col-xs-12`, sono esatti a tutte e
+quattro le bande.
+
+| banda | kit `p` testo | Figma TEXT | Δ | righe kit | righe Figma |
+|---|---:|---:|---:|---|---|
+| xs | 242 | 242 | 0 | 3 / 8 | 3 / 8 ✓ |
+| sm | 362,66 | 354,67 | **−7,99** | 2 / 5 | 3 / 6 ✗ **+48** |
+| md | 576 | 564 | **−12** | 2 / 4 | 2 / 4 ✓ |
+| lg | 726 | 714 | **−12** | 1 / 3 | 2 / 4 ✗ **+44** |
+
+Cioe' **il +48 dichiarato a sm da giri e il +44 di lg sono lo stesso difetto sullo stesso
+nodo**, e md e' esatta solo perche' li' i 12 non attraversano nessuna soglia di riflusso.
+
+### La causa: `layoutGrow` non esprime una proporzione
+
+La riga `Txt + CTA` porta `layoutGrow` **3** sul testo e **1** sulla CTA — cioe' il 9/3 di
+Bootstrap scritto come se Figma lo onorasse. Non lo onora: **spartisce il LIBERO in parti
+uguali e conserva le basi**. Sulla main (`box-message-default-medium`, tela 940) le basi sono
+**681 e 235**, cioe' il testo porta il **contenuto** di `col-md-9` e la CTA la **scatola** di
+`col-md-3`: libero `940 − 681 − 235 = 24`, +12 ciascuno, e ne escono 693/247 dove Bootstrap da'
+705/235. E' la confusione fra le due famiglie `tech/grid/width/{content,container}` dentro una
+riga sola, e si propaga alle istanze come 738/262 (lg) e 378,67/201,33 (sm).
+
+### Un pixel
+
+L'inchiostro della stringa del box `danger` **su una riga sola** e' **715**; la scatola Figma
+gliene da' **714**, il kit **726**. Un pixel decide la seconda riga, la seconda riga decide i 20
+del box, i 20 decidono i 44 della pagina.
+
+> **Una scatola dimensionata al pixel sul proprio inchiostro non e' un residuo: e' un
+> interruttore.** Il difetto di modello (12px) c'e' a tutte e quattro le bande e produce un
+> numero solo dove la soglia cade in mezzo — ed e' anche la ragione per cui il valore ha
+> oscillato fra 2998,40 e 3042,40 nei giri precedenti senza che nessuno trovasse la causa.
+
+### Le tre misure che hanno chiuso la domanda
+
+1. **Ricalcolo completo foglie-per-prime del frame** (5100 nodi, radice per ultima) piu'
+   rilettura in **chiamata pulita**: 3042,40 tre volte. Non e' geometria stantia.
+2. **Il clone su una page**: i box uscivano 86 e 130 (i valori del kit) — e il clone era
+   **internamente incoerente**, `txt` alto 32 con dentro un TEXT alto 48. ⚠ *Un clone appena
+   creato e' lui la scatola non ricalcolata: la firma non e' il numero che ti aspetti, e'
+   l'incoerenza fra un genitore `HUG` e il figlio che contiene.*
+3. **L'inchiostro su una riga** (`textAutoResize = 'WIDTH_AND_HEIGHT'` su un clone
+   usa-e-getta): 715 > 714. A quella larghezza le due righe sono **forzate**, quindi 2998,40
+   non e' un valore che il modello attuale possa produrre.
+
+E la cancellazione del giro di pulizia e' **esclusa**: i sei legami del TEXT
+(`typography/body/*`, `Theme/text`) risolvono tutti, e nessuno e' lo stile o la variabile
+cancellati.
+
+> **Cancellare uno stile non cambia nessun valore, ma FORZA la ri-risoluzione della
+> tipografia su tutto il file — e un relayout puo' sciogliere una scatola che era ferma da
+> giri.** Il numero nuovo non e' una regressione della cancellazione: e' la stessa firma gia'
+> scritta qui («la misura che ricomincia a dire la verita'»), e a distinguerla da una
+> regressione non e' l'aritmetica interna ma la **prova strutturale** — qui l'inchiostro.
+
+### Che cosa NON e' stato fatto, e perche'
+
+Provato e **revocato**: portare la CTA a `FIXED` sull'istanza di lg. La resa tornava al kit
+(box 86 e 130, frame 26969), ma `resize` e' un **no-op silenzioso** — quei nodi sono struttura
+interna di un'istanza — quindi `FIXED` congela il valore della main (**247**, non i 250 del
+kit), e il risultato sarebbe stato un compensatore d'istanza sopra un difetto di famiglia: 21
+varianti e **75 istanze** che continuano a sbagliare, con la pagina che torna verde. E' il
+pattern che questo repo paga ogni volta. La correzione va sulla main; voce in `RESIDUI.md`.

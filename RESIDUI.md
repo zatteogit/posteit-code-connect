@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ Il **«+44,02 a lg» di `Message` NON esiste**: era una scatola non ricalcolata nella baseline di p3, e a lg la pillola rende 2998,40 contro i 2998,375 del kit |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ **CORREZIONE del 06/09: il «+44,02 a lg» di `Message` ESISTE**, ed è lo stesso difetto del −48 di sm — v. §54. Non era una scatola non ricalcolata: l'inchiostro della stringa su una riga è **715** e la scatola Figma gliene dà **714**, quindi le due righe sono forzate e 2998,40 non è un valore che il modello attuale possa produrre. Base p3 aggiornata a 27013,0039 |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -2093,3 +2093,38 @@ Le **scatole** sono esatte dal 06/09 (§48): resta da scegliere il **gradino del
 asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
 istanziarli. È una decisione, non una misura: il template `atom-input-state.figma.ts` la dichiara
 nel proprio punto 1 dal giorno in cui è stato scritto.
+
+### 54 · `box-message-default-medium`: il 9/3 di Bootstrap scritto con `layoutGrow` — 🔴 misurata il 06/09
+
+**Il difetto.** Nei box `.box-messages-medium` **con CTA** la riga `Txt + CTA` porta
+`layoutGrow` **3** sul testo e **1** sulla colonna del bottone, come se Figma onorasse una
+proporzione. Non la onora: **spartisce il libero in parti uguali e conserva le basi**. Sulla
+main (tela 940) le basi sono **681 e 235** — il testo porta il **contenuto** di `col-md-9`, la
+CTA la **scatola** di `col-md-3` — quindi libero `940 − 681 − 235 = 24`, +12 ciascuno, e ne
+escono **693/247** dove Bootstrap dà **705/235**. È la confusione fra le due famiglie
+`tech/grid/width/{content,container}` dentro una riga sola.
+
+**Il raggio d'azione.** Set `box-message-default-medium` (`2228:20499`), **21 varianti, 75
+istanze**. Sulle pagine si propaga come 738/262 a lg, 588/212 a md, 378,67/201,33 a sm — cioè
+la colonna di testo sempre **12px stretta** (8 a sm).
+
+**Che cosa costa oggi.** Su `ui-elements-form` la pillola `GenericForm - Message` ha due box
+così, e il testo va a capo una riga in più: **+48 a sm** (il residuo dichiarato da giri) e
+**+44 a lg**. A md e xs il modello è ugualmente sbagliato e non produce nessun numero, perché
+i 12px non attraversano una soglia di riflusso — su `danger` a lg l'inchiostro su una riga è
+**715** contro una scatola di **714**.
+
+**La correzione, e dove va.** Sulla **main**: la CTA a larghezza fissa della scatola del kit e
+il testo `FILL` che assorbe il resto — un numero solo per variante, e la ripartizione diventa
+una derivazione invece di due letterali che devono restare d'accordo. ⚠ **Non si fa
+sull'istanza**: `resize` è un no-op silenzioso sulla struttura interna di un'istanza, quindi
+`FIXED` congela il valore della main (247, non i 250 del kit) e il risultato è un compensatore
+d'istanza sopra un difetto di famiglia — provato e revocato il 06/09.
+
+⚠ **Prima di eseguire**: censire quali delle 21 varianti hanno `has-CTA=true` e quali dei 75
+consumatori dipendono dalla ripartizione attuale. La correzione muove `ui-elements-form` a sm
+e lg (verso il kit) e va verificata riga per riga sulle altre schermate che usano la famiglia.
+
+Misure e prove: `scratchpad/schermata-ui-elements-form.md` §«Il +44 di `Message` a lg»,
+`scratchpad/message-box2col-kit.json`, sonde `scratchpad/sonda-message-fs2.mjs` e
+`scratchpad/sonda-message-box2col.mjs`.

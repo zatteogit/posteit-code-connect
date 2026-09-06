@@ -17701,3 +17701,180 @@ identica.*
 > chiusi l'altra sessione. *Due sessioni che misurano lo stesso file producono due liste di
 > lavori che si sovrappongono, e a dire quale sia ancora vera è solo la riesecuzione — non la
 > più recente delle due liste.*
+
+## Quando serve davvero una variabile, una variante, un nome (06/09) — la regola
+
+Direttiva dell'utente: *«abbiamo messo davvero tante, troppe variabili, anche con valori
+letterali fin troppo puntuali. Definiamo quando serve davvero una variabile.»* La regola
+esisteva gia' — in **otto formulazioni sparse** fra questo file e cinque diari — e due si
+contraddicevano. Questa sezione le sostituisce tutte; misure del giro in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md).
+
+### 1. Un valore merita una variabile se **almeno una** e' vera
+
+| | criterio | perche' e' insostituibile |
+|---|---|---|
+| 1 | **cambia col contesto** (breakpoint o tema) | e' l'unico carrier Figma per «cambia col contesto»: nessuna relazione di layout lo esprime |
+| 2 | **ha ≥2 consumatori che devono restare d'accordo** | e' una *decisione condivisa*, non una misura locale |
+| 3 | **e' un gradino di una scala dichiarata** | una scala si tiene intera: e' documentazione, e vale **anche a zero consumatori** |
+| 4 | **e' l'unico modo di esprimere quel fatto** (colore, opacita', presenza) | non esiste un `FILL` del colore |
+
+### 2. E **non** lo merita quando
+
+- **una relazione di layout lo produce da se'** — `FILL`/`HUG`, `itemSpacing`,
+  allineamento. ⚠ Ma il predicato va misurato sul **genitore**, non sul nodo: v. §5;
+- ha **un consumatore solo, e' costante e non appartiene a una scala** → e' una misura
+  locale, e sta sul nodo — **il nome porta l'elemento, la ragione sta nella descrizione del
+  set** (direttiva del 04/09). ⚠ Ma «un consumatore solo» ha DUE eccezioni che il predicato
+  ingenuo non vede, e insieme valgono 71 casi su 74: v. §2-bis;
+- **non ha un'ancora** e prenderebbe il nome di una scala a cui non appartiene: chiamarlo
+  `spacing/…` rende **falsa** la sua ancora (precedenti: il `10` dell'accordion, il `+16`
+  di `card-picture`, la tipografia del cookie banner, i `#EEDC00` di TG Poste);
+- e' **arredo di Figma o materiale incollato** (il fill di default di un rettangolo, una
+  palette di terze parti): quello non deve avere un token, mai.
+
+### 2-bis. «Un consumatore solo» conta anche il CAMPIONE e la CATENA
+
+Il predicato «mono-consumatore + costante» sembra la fetta automatica del giro e non lo e':
+sul file di oggi ne accusa **74**, e i candidati veri sono **due**. A ridurli sono due
+popolazioni legittime che quel predicato non distingue.
+
+- **Un gradino di scala documentato ha per costruzione un consumatore: il suo campione in
+  tavola.** Su 74, ventuno sono `motion/duration/*`, cinque `motion/easing/*`, otto
+  `effect/drop-shadow/*`, cinque `spacing/*`, undici `typography/*`, e il loro unico
+  consumatore e' il nodo che li mostra su Foundations. Il criterio §1.3 vince: *una scala si
+  tiene intera*, e documentarla non la rende una misura locale.
+- **Un token che ALIASA un semantico non e' una misura locale: e' un consumo della catena.**
+  `component/accordion/pills-gap` ha un consumatore, e' costante ai quattro modi e sembra il
+  caso da sciogliere — ma il suo valore e' `→ spacing/padding/lg → spacing/3`. Sostituirlo con
+  un letterale **romperebbe la catena di tier**, cioe' farebbe l'opposto di una pulizia. Il
+  candidato e' un mono-consumatore che porta un **letterale**, mai un alias.
+
+> **Il predicato onesto e' «mono-consumatore, costante, LETTERALE, e non un gradino di
+> scala».** Con gli altri tre termini restano due token su 1039, ed erano tutti e due gia'
+> dichiarati o difettosi — nessuna sostituzione da fare. *Un censimento serve tanto a dire
+> dove lavorare quanto a dire dove non lavorare, e qui il numero che decide non e' 74: e' 2.*
+
+### 3. Il predicato dei morsetti ha TRE termini, non uno
+
+Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth`,
+`min`/`maxHeight`) si toglie solo se **tutti e tre**:
+
+1. **inerte sulla main** — il nodo e' `FIXED`, quindi il morsetto non decide niente;
+2. **inerte su ogni istanza viva** — *un morsetto inerte dentro il main puo' mordere su
+   un'istanza dove il contenuto e' diverso*;
+3. **senza ancora nel kit** — *non si toglie perche' e' inerte: si toglie perche' non ha
+   un'ancora*. Un `maxWidth` che oggi non morde puo' essere il cap che il kit dichiara.
+
+> **«Morde» ordina il lavoro, non lo autorizza.** Il primo termine dice **da dove
+> cominciare**; sono il secondo e il terzo a dire se si tocca. Le due frasi che
+> sembravano in conflitto rispondevano a due domande diverse, ed erano vere tutt'e due.
+
+### 4. La variante e' l'ULTIMO carrier
+
+| la differenza e' | carrier | |
+|---|---|---|
+| un valore deciso dal **contesto** (breakpoint, tema) | **variabile per modo** | si scrive una volta e vale ovunque |
+| un valore deciso **per istanza** (`Size`, `State`, `Type`) | **la variante, e non c'e' alternativa** | Figma non sceglie una variabile per istanza |
+| il **contenuto** | slot | rimuove la property che governava quel contenuto |
+| la **struttura** | variante | |
+
+⚠ **Il predicato «firma strutturale identica» NON autorizza un collasso**, ed e' gia' stato
+smentito da questo file: su `card-bg-default` due varianti differivano solo per la
+larghezza, e la larghezza **era** il modello. Sul file di oggi quel predicato accusa **555
+varianti su 990** — cioe' descrive se' stesso. Quello onesto guarda l'asse `breakpoint` e
+chiede se la struttura cambia: **50 set, 307 varianti, 36 con struttura davvero diversa.**
+
+### 5. La misura che smentisce l'intuizione, e va conosciuta prima di ripeterla
+
+Sembra che mezzo file possa passare a `FILL`: **547 `width` sono legate a una variabile**, e
+169 valgono esattamente lo spazio del genitore. **Ne sparisce UNA.**
+
+| genitore | n | |
+|---|---:|---|
+| `HUG` | 207 | e' la figlia a dettare: il legame e' **necessario** |
+| `FIXED` **nudo** | **168** | il genitore quella larghezza non la determina da se': togliere la variabile la **sposterebbe su un letterale** |
+| `FILL` o legato | **1** | l'unica che si scioglie davvero |
+
+> **Una variabile si toglie solo se qualcun altro porta gia' quel valore per una ragione
+> propria.** Se il genitore e' `FIXED` nudo, `FILL` sul figlio non elimina la decisione: la
+> trasloca su un nodo che la dichiara peggio. *Prima di sostituire un carrier, chiedi chi
+> porterebbe il valore dopo — se la risposta e' «nessuno», non e' una semplificazione.*
+
+### 6. Il vocabolario: tre nomi che devono coincidere
+
+**Il nome del token = il nome del componente Figma = la classe del kit.**
+
+- il **tier** si scrive nel nome solo dove la collection non lo dice gia': in `Component`
+  **senza** prefisso `component/` — la collection lo dichiara — e in `Responsive` **con**,
+  perche' li' la collection dichiara un *asse* e non un tier;
+- una famiglia `component/<X>` deve corrispondere a un **component set esistente**;
+- **una forma sola per famiglia**: `main-pills` oppure `main/pills`, mai tutte e due.
+
+⚠ **E la seconda meta' della regola: quando il set NON c'e', il nome deve corrispondere a
+una CLASSE del kit o a un ruolo dichiarato.** Applicata alle 336 variabili di componente,
+198 hanno un set omonimo e 138 no, in 24 famiglie — di cui **17 sono classi base del kit**
+(`.box-frame`, `.panel-cards`, `.progress`, `.login-content`…), **3 sono ruoli trasversali a
+piu' set** (`button`, `section`, `search-filter`) e **3 erano il difetto**: `message` dove il
+set e' `box-message-*` e la classe `.box-messages`, `summary` dove sono `box-summary` e
+`.box-summary`, `chip` dove il set e' `button-group-chip`. ⚠ Il predicato «primo segmento =
+nome di un set» e' **troppo stretto** e accusa 16 famiglie sane: `button/group/margin` sta
+sotto `button-default`, quindi si prende il **prefisso piu' lungo** che corrisponde a un set.
+
+> **Un nome inventato non si riconosce dal suono, si riconosce grep-pando il kit.**
+> `component/pricing/price-unit` e `price-cent` erano il nome piu' plausibile del file — e
+> nel kit `price-unit` e `price-cent` **compaiono zero volte**: le classi sono `.price-value`
+> e `.price-supvalue`. La stessa ricerca ha promosso `login`, che sembrava un nome di pagina
+> come `cerca`, e invece e' `.login-content`.
+
+### 7. ⚠ Tre letture concordi non provano che una geometria sia FRESCA — e nemmeno il kit la arbitra
+
+`height`, `absoluteBoundingBox` e `absoluteRenderBounds` sono tutti e tre derivati dalla
+**stessa** scatola: su un nodo non ricalcolato concordano fra loro sul valore vecchio, e la
+loro concordanza si legge come una prova. Il 06/09 il cancello ha accusato **+44 su una riga**
+(`ui-elements-form lg`) durante un giro di pulizia delle variabili che quella pagina non
+poteva raggiungere.
+
+⚠ **La prima stesura di questo paragrafo, scritta la mattina dello stesso giorno, era
+sbagliata in tutte e due le sue conclusioni.** Diceva che il rilevatore e' ricalcolare il
+sottoalbero del nodo sospetto invece del frame, e che a decidere il verso e' *quale dei due
+valori combacia col kit*. La misura ha smentito l'una e l'altra:
+
+- **il ricalcolo non scioglie niente, per quanto lo si faccia bene.** Camminata completa del
+  frame **foglie per prime** (5100 nodi, radice per ultima) piu' rilettura in chiamata pulita:
+  il valore resta. Non era una scatola stantia;
+- **il kit combaciava col valore SBAGLIATO.** L'inchiostro della stringa su una riga sola e'
+  **715** e la scatola Figma gliene da' **714**: a quella larghezza le due righe sono
+  *forzate*, quindi il valore che combaciava col kit non e' un valore che il modello attuale
+  possa produrre. Il difetto era del modello — v. `RESIDUI.md` §54.
+
+> **Il criterio «quale dei due combacia col kit» vale finche' il modello e' giusto, ed e'
+> proprio quando NON lo e' che serve.** Se un difetto di modello sposta una scatola sopra una
+> soglia di riflusso, il valore *vecchio* e' quello che combacia col kit — per coincidenza
+> della soglia, non per correttezza. Da qui il ping-pong: nella storia del baseline quel ±44
+> va e viene da tre commit, e tre giri ne hanno scritto **tre diagnosi**, ognuna con la
+> propria aritmetica che tornava.
+
+**Il rilevatore che chiude e' una prova STRUTTURALE, indipendente dalla cache di layout.**
+Qui: misurare l'inchiostro della stringa su una riga (`textAutoResize = 'WIDTH_AND_HEIGHT'`
+su un clone usa-e-getta) e confrontarlo con la larghezza della scatola. Se l'inchiostro non ci
+sta, le due righe non sono un'opinione. La stessa forma vale per ogni difetto di soglia:
+*non chiedere quale numero e' fresco, chiedi quale numero il modello puo' produrre.*
+
+> ⚠ **E un clone appena creato e' LUI la scatola non ricalcolata.** I due box clonati su una
+> page rendevano i valori del kit e sembravano la prova che il posto era stantio: il clone era
+> **internamente incoerente** — un `txt` alto 32 con dentro un TEXT alto 48. *La firma di una
+> scatola non ricalcolata non e' il numero che ti aspetti: e' un genitore `HUG` piu' corto del
+> figlio che contiene*, e va cercata prima di credere a un clone.
+
+> **Cancellare uno stile non cambia nessun valore, ma forza la ri-risoluzione della tipografia
+> su tutto il file — e un relayout puo' sciogliere una scatola ferma da giri.** Una riga che si
+> muove dopo una cancellazione a zero consumatori non e' per forza causata da quella
+> cancellazione: si escludono i legami del nodo (qui sei, tutti vivi) e poi si cerca la causa
+> nel modello. *Il sospettato ovvio e' l'ultima scrittura; il colpevole e' spesso il primo
+> ricalcolo che quella scrittura ha innescato.*
+
+> **Una scatola dimensionata al pixel sul proprio inchiostro non e' un residuo: e' un
+> interruttore.** Il difetto di modello (12px) c'era a tutte e quattro le bande e produceva un
+> numero solo dove la soglia cadeva in mezzo — sm e lg si', xs e md no. *Un difetto che salta
+> due bande su quattro non e' meta' difetto: e' un difetto intero con due testimoni.*
