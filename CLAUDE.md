@@ -18106,3 +18106,49 @@ si chiamava **`label-text`**, come il suo unico figlio TEXT, e quello di `text-a
 suffisso di ragione — `lc: null` su tutt'e due, che si legge come «quella famiglia non ce l'ha».
 Il predicato che regge è la **struttura** (il frame `FIXED 28` figlio della radice della
 variante), non il nome.
+
+## Un censimento che normalizza la chiave non può contarne i duplicati (07/09)
+
+Ri-censite le 46 voci aperte di `RESIDUI.md` per la parte verificabile con una lettura — in
+**cinque chiamate in sola lettura**. Quattordici verificate, **una chiusa nello stesso giro**
+(§41), tre numeri corretti, e tre findings che nessuna voce aveva. Tabella in `RESIDUI.md`,
+sezione «Ri-censimento del 07/09».
+
+> ⚠ **Il primo censimento le aveva nascoste tutte, e il difetto era di UNA riga.** Leggevo
+> `Object.keys(componentPropertyDefinitions)` collassando il suffisso con `k.split('#')[0]` —
+> che è la forma giusta per **cercare** una property e quella sbagliata per **contarla**: le
+> quattro `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5` di `box-summary` collassavano
+> in una, e il set risultava a posto. *Un censimento che normalizza la chiave che sta contando
+> non può contare i duplicati*, e la firma è che risponda «uno» proprio dove la voce dice
+> «quattro»: quando una lettura assolve una voce, il primo sospettato è il predicato.
+
+> **Una voce può essere vera nei fatti e sbagliata nella conclusione, e a smentirla non è una
+> misura nuova: è guardare che cosa hanno fatto nel frattempo i suoi stessi esempi.** La §41
+> diceva «serve un modo, oggi assente, di riusare la stessa property SLOT fra varianti» —
+> vero, e chiudeva la domanda. Ma le quattro famiglie che citava come compagne di sventura
+> avevano già chiuso senza aspettare l'API: `main-pills` è sceso a **un** `Content`, e
+> `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase` hanno **rinominato ogni
+> slot col ruolo che serve** (`Slide Left MD`, `Buttons Inline Responsive`, `Body SM Left`). Il
+> costo non era a runtime — `getSlot` non è mai ambiguo, un'istanza risolve una variante sola —
+> era **di lettura**, e si paga con un nome. Chiusa così anche `box-summary`:
+> `editComponentProperty` conserva l'id, quindi le 16 istanze vive non hanno perso il contenuto
+> e le quattro impronte del cancello sono rimaste identiche alla cifra.
+
+> **Due voci possono essere lo stesso difetto visto dai due lati, e nessuna delle due può
+> dirlo.** §19-bis conta gli **assi** (`.pill-showcase-image` ha `asset=01`, il kit ne ha due) e
+> §14-bis conta i **genitori nulli** (tre ghost residui): il `02` mancante *è* uno dei tre
+> ghost, con due istanze vive e il nome nello schema con gli slash abolito il 03/09. Chiudere
+> l'una chiude l'altra — e a mostrarlo è stato il censimento dei ghost, che stampa il **nome**
+> del main morto invece del solo conteggio.
+
+> **Un `// url=` ripuntato sistema il lato CODICE, non il lato file.** La §52 dichiara
+> `posteid-logo-spid` «ripuntato al gemello vivo» il 06/09, ed è vero del template: nel file le
+> sue due istanze puntano ancora al morto. Sono due popolazioni, e il gate Code Connect — che
+> parte dal codice — vede solo la prima. *Dopo un ripuntamento, il censimento che manca è
+> quello delle istanze.*
+
+**E i tre numeri corretti**, tutti nella stessa direzione: una voce che conta una popolazione
+la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergiati e sono
+**34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
+giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
+di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.

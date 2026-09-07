@@ -652,6 +652,11 @@ pulizia non tocca il repo). **Regola**: ogni censimento sul markup del kit deve 
 che cominciano per `__`, e ogni sonda che assembla una pagina deve ripulirla in un `finally` —
 un artefatto che sopravvive a una corsa fallita resta li’ per giorni.
 
+⚠ **Ri-censita il 07/09: erano tornati a 4**, e non erano miei — `__gate_pag_form_01`,
+`__gate_pag_landing`, `__sonda_home`, `__sonda_posteid`, cioè quattro sonde di giri diversi.
+Rimossi. *La pulizia non chiude questa voce: si accumulano da sessioni diverse, e la voce resta
+aperta finché ogni sonda non ha il proprio `finally`.*
+
 ### 13. Firme condivise ancora da componentizzare
 
 Il `label-container` delle tre famiglie di input; `Copyright`/`List` fra `footer` e
@@ -697,6 +702,17 @@ un **modello diverso**, non lo stesso nome — `pill-showcase` con assi `breakpo
 `picture-position` contro il ghost `pill-showcase/xs/right`, e `.pill-showcase-image` con
 `asset` × `preview` × `focus` contro `.pill-showcase-image/02/mobile/top`. Mappare i nomi
 vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermate.
+
+⚠ **Ri-censita il 07/09, e il perimetro è più piccolo di quello che dichiarava: 3 ghost e
+8 istanze, ZERO sui 204 frame di pagina.** Stanno tutte su blocchi di libreria —
+`.media-detailed-image-wide` ×4 su `card-detailed-bg`, `posteid-logo-spid` ×2 su
+`accordion_posteid-credentials`, `.pill-showcase-image/02/desktop/top` ×2 su `pill-showcase`.
+Cioè: **nessuna pagina rende più da un ghost**, e quello che resta è la vetrina.
+
+⚠ E il secondo dei tre è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
+vero del **template**, falso del file. *Un `// url=` corretto sistema il lato codice, non il
+lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
+popolazioni.
 
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
 
@@ -1154,6 +1170,10 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
+⚠ **Ri-censita il 07/09: sono 34**, non 28 — i sei in più sono i rami dei giri di settembre.
+Il predicato non cambia e nemmeno l'ostacolo: il proxy risponde ancora 403. *Una voce che conta
+una popolazione che cresce da sé va riletta col conteggio, non con la data.*
+
 ### 28. Le piste di carosello nelle altre ricette — **14 → 8** il 05/09
 
 Il 04/09 era nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e ne erano stati
@@ -1548,6 +1568,65 @@ si’.
 
 ---
 
+## Ri-censimento del 07/09 — quali voci descrivono ancora il file
+
+Le voci aperte sono **46**, e la regola di questo file dice che nessuna è azionabile finché non
+è ri-censita. Fatto per quelle il cui claim si verifica con una lettura — struttura di un set,
+conteggio di istanze, presenza di un file — in **cinque chiamate in sola lettura**.
+
+| voce | che cosa dichiarava | 07/09 |
+|---|---|---|
+| **12-quater** | 132 artefatti `__*.html` nel kit | **0** — ne restavano 4 di giri altrui, rimossi. La classe resta: il rimedio non è la pulizia, è il `finally` in ogni sonda |
+| **14-bis** | «3 ghost e 10 istanze» | **3 ghost, 8 istanze, e ZERO sui 204 frame di pagina** — stanno tutte su blocchi di libreria (`card-detailed-bg` ×4, `accordion_posteid-credentials` ×2, `pill-showcase` ×2) |
+| **19-bis** | `.pill-showcase-image` ha `asset=01`, il kit ne ha due | **live** — e il `02` **esiste, come ghost** (`11777:50`, nome nello schema con gli slash) con 2 istanze vive |
+| **21** | sei italianismi nella prosa | debito **dichiarato**: `vassoio` ha 0 usi vivi (le 6 occorrenze sono citazioni dentro il giro che l'ha chiuso), gli altri sei ~600 e non si riscrivono retroattivamente |
+| **23** | `.btn-xs-expand` non ha un carrier | metà chiusa (`Full Width At Xs` c'è su `button-default`, 40 varianti); resta la metà sui quattro consumatori, che non usano `.button-group` |
+| **27** | 28 rami remoti mergiati | **34**, cresciuti; il proxy risponde ancora 403 sul delete |
+| **34** | l'asse `tone` di `progress-bar-item` | **live**: `blue-light` e `blue-dark` valgono ancora lo stesso |
+| **36** | `list family=file` e `list-file` modellano lo stesso `ul` | **live**: `list-file` è un COMPONENT con lo slot `Items` |
+| **41** | quattro property `Content` su `box-summary` | **live, ed era l’ultimo — CHIUSA nello stesso giro**, v. sotto |
+| **45** | `button-icon` non espone `Icon Type` | **live**: le sue property sono `Focus Ring`, `Is Link`, `Type`, `Size`, `State` |
+| **46** | il logo di `box-message-rack-payment-card` | **live**: `Logo` è una `INSTANCE_SWAP` |
+| **51** | il nome dell'asse `Margin` | **non stale**: la mitigazione (la ragione nella descrizione) c'è dal 06/09, e la rinomina è la decisione che la voce dichiara di aspettare |
+| **53** | i glifi di `.input-state` sono equivalenti di libreria | **live**: `dettaglio/009a-close-m`, `053a-priority-high-m`, `010a-check-m`, tutti e tre `remote: true` |
+| **55** | `progress-profile-level` | **live**: asse `breakpoint = lg-md-sm | xs`, due varianti |
+
+### Quattro findings che il ri-censimento ha prodotto e che nessuna voce aveva
+
+> **§19-bis e §14-bis sono lo STESSO difetto visto dai due lati.** Il set
+> `.pill-showcase-image` è stato rifatto con gli assi e la variante `asset=02` non è mai stata
+> ricostruita: i due consumatori continuano a rendere dal **ghost**, che porta il nome nello
+> schema con gli slash (`/02/desktop/top`) abolito il 03/09. Chiudere l'una chiude l'altra —
+> e nessuna delle due lo diceva, perché una conta gli assi e l'altra i genitori nulli.
+
+> **§52 ha ripuntato i template e lasciato le istanze.** `posteid-logo-spid` (`15960:4452`) è
+> dichiarato «ripuntato al gemello vivo» il 06/09, ed è vero **del template**: nel file le sue
+> due istanze puntano ancora al morto. *Un `// url=` corretto sistema il lato codice, non il
+> lato file* — sono due popolazioni, e il gate Code Connect vede solo la prima.
+
+> **Il debito degli SLOT ripetuti è stato mitigato ovunque tranne che su `box-summary`, e non
+> risolvendolo: NOMINANDOLO.** `main-pills` è sceso a **un** `Content`; `banner-campaign`,
+> `.button-group`, `hero-homepage` e `pill-showcase` hanno rinominato ogni slot col ruolo che
+> serve (`Slide Left MD`, `Buttons Inline Responsive`, `Body SM Left`…), quindi il pannello non
+> mostra più N volte la stessa parola. `box-summary` ha ancora quattro `Content#…` identici. La
+> §41 va quindi riscritta: non è «un limite dell'API che non si può chiudere», è **una
+> convenzione che il file ha adottato e a cui manca un consumatore**.
+
+> **La §41 si è chiusa nello stesso giro, e non con una misura nuova.** Bastava guardare che
+> cosa avessero fatto nel frattempo le famiglie che la voce citava come compagne di sventura:
+> quattro su quattro avevano rinominato i propri slot col ruolo. `box-summary` era l'ultimo, e
+> la rinomina è costata una chiamata — `editComponentProperty` conserva l'id, quindi le 16
+> istanze vive hanno tenuto il contenuto e il cancello è rimasto identico alla cifra.
+
+> ⚠ **E il mio primo censimento le aveva nascoste tutte.** Leggevo
+> `Object.keys(componentPropertyDefinitions)` collassando il suffisso `#id` con `k.split('#')[0]`
+> — che è la forma giusta per *cercare* una property e quella sbagliata per *contarla*: le
+> quattro `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5` collassavano in una, e
+> `box-summary` risultava a posto. *Un censimento che normalizza la chiave che sta contando non
+> può contare i duplicati* — e la firma è che risponda «uno» proprio dove la voce dice «quattro».
+
+---
+
 ## Archivi separati, che restano dove sono
 
 | archivio | contenuto | stato |
@@ -1748,21 +1827,35 @@ valore (che permetterebbe l'icona vera) o se l'1,64 dichiarato basti — e il co
 **quante altre occorrenze** hanno un'icona inline nel valore, che al di fuori di questa pillola
 non sono state censite.
 
-### 41 · Le quattro property `Content` di `box-summary` — ⚪ aperta il 05/09
+### 41 · ~~Le quattro property `Content` di `box-summary`~~ — CHIUSA il 07/09
 
 **Dove**: il set `box-summary` (`11305:81027`), quattro famiglie (`default`, `receipt`,
 `rack-grey`, `rack-cyan`).
 
-**La misura**: ogni variante porta una property SLOT propria, perché `createSlot()` genera un id
-nuovo a ogni chiamata e **dal Plugin API non c'è modo di far condividere una property SLOT fra
-varianti costruite a mano**. È lo stesso debito già dichiarato su `main-pills` (otto `Content`),
-`banner-campaign` (otto `Slide`) e `button-group` (quattro `Bottoni`).
+**Il fatto resta**: `createSlot()` genera un id di property nuovo a ogni chiamata, e dal Plugin
+API non c'è modo di far condividere una property SLOT fra varianti costruite a mano — il set ne
+dichiara quattro, `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5`. A runtime non costa
+niente: un'istanza risolve una variante sola, quindi `getSlot` non è mai ambiguo.
 
-**Costo**: a runtime nessuno — un'istanza risolve una variante sola, quindi `getSlot` non è mai
-ambiguo. Di lettura sì: il pannello mostra `Content` quattro volte.
+**Quello che è cambiato è la diagnosi.** La voce diceva «serve un modo, oggi assente, di riusare
+la stessa property SLOT»: il ri-censimento del 07/09 dice che **le famiglie citate come compagne
+di sventura hanno già chiuso**, e non aspettando l'API. `main-pills` è sceso a **un** `Content`;
+`banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase` hanno **rinominato ogni
+slot col ruolo che serve** — `Slide Left MD`, `Slide Right XS`, `Buttons Inline Responsive`,
+`Body SM Left`. Il costo non era a runtime: era **di lettura**, e si paga con un nome.
 
-**Che cosa serve per chiuderla**: un modo, oggi assente, di riusare la stessa property SLOT su
-varianti diverse. Va tenuta per non ri-scoprire che non è disattenzione.
+**Fatto**: `Content Default` · `Content Rack Grey` · `Content Rack Cyan` · `Content Receipt`,
+sulla property **e** sul nodo SLOT (*su uno SLOT il nome del nodo È il nome della property*).
+`editComponentProperty` conserva l'id, quindi le **16 istanze vive** (4 varianti × 4 bande su
+`ui-elements-form`) non hanno perso il contenuto — verificato in chiamata pulita, zero slot
+vuoti. Cancello: 204 frame, **quattro impronte e quattro somme identiche alla cifra** al
+baseline, `ok: true`, zero stantie e zero sbordi. `tsc` pulito e il gate degli assi invariato
+(nessun template risolve `getSlot` su questo set: verificato prima di scrivere).
+
+> **Una voce può essere vera nei fatti e sbagliata nella conclusione, e a smentirla non è una
+> misura nuova: è guardare che cosa hanno fatto nel frattempo i suoi stessi esempi.** «È un
+> limite dell'API» era vero e chiudeva la domanda; «il file ha adottato una convenzione e a
+> questo set manca» era altrettanto vero e la riapriva.
 
 ### 42 · L'icona di sfondo del rack-cyan cambia ANCORAGGIO col breakpoint — ⚪ aperta il 05/09
 
