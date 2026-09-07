@@ -18395,3 +18395,42 @@ identiche al baseline.
 > «CONTENT».** È la lezione già scritta il 04/09 sulle 121 pill `COMPONENTE`, ripagata: *una
 > passata che corregge il contenuto non corregge il nome*, e il censimento successivo — che
 > legge `n.name` — li ritrova tutti facendo sembrare che il lavoro non sia mai stato fatto.
+
+### La rampa è invariante rispetto alla forma di scrittura (07/09)
+
+Misurato l'infisso di banda di ogni rampa di colonna prima di toccare le recipe di
+`.grid-column` — il passo che la voce §56 metteva davanti a tutto, perché *dedurre l'infisso dal
+nome del nodo Figma è l'errore già pagato su `col-md-10`*, che a sm rendeva 596 invece di 720 su
+19 pagine. Sonda: `tools/gate/infissi_colonna.py`, sulle **51 pagine assemblate** — 3299 celle,
+**79 rampe, dodici coprono l'89,4%**.
+
+> **Venticinque rampe risultano «prodotte da più di una combinazione di classi», e non è
+> un'ambiguità: sono sinonimi.** `col-sm-12` e `col-xs-12` danno tutte e due `12/12/12/12`,
+> perché a xs il default di Bootstrap è 12 comunque; `col-sm-6` e `col-xs-12 col-sm-6` sono la
+> stessa cosa scritta in due modi. **La rampa è invariante rispetto alla forma di scrittura**, ed
+> è per questo che il token si nomina sulla rampa e non sulla classe — la regola «il nome è il
+> selettore» qui vuol dire *il selettore risolto*, non la stringa che qualcuno ha battuto.
+
+> **E il caso in cui le classi discriminano davvero è l'altro, affiancato nella stessa tabella**:
+> `12/12/10/10` (infisso **md**, 49 celle) e `12/10/10/10` (infisso **sm**, 18 celle su 18 file)
+> sono **due rampe diverse** che un nome Figma `col-10 col-push-1` confonde. È esattamente il
+> caso che il passo esisteva per non sbagliare, e senza la misura sarebbe stato scritto sm su 53
+> celle che il kit dà a md.
+
+> **Il numero che decide il lavoro non è 79: è che la rampa maggioritaria non chiede nessun
+> token.** `12/12/12/12` è il **55 % delle celle** ed è la colonna piena — `FILL` senza
+> `maxWidth`, cioè il modello che questo file già prescrive. Delle undici sotto, due sono già
+> coperte da un `recipe/*` esistente e due sono dell'hero (già componente): **sette token da
+> creare**. *Un censimento serve tanto a dire dove lavorare quanto a dire dove non lavorare*, e
+> qui la parte che non chiede niente è più della metà.
+
+⚠ **E i sette `recipe/*` che esistono servono la coda, non la testa** — `xs-12-md-4`,
+`xs-12-md-6`, `xs-12-md-8`, `xs-12-sm-6-md-3`, `xs-12-sm-6-md-4-lg-3` non compaiono fra le
+dodici più frequenti: la famiglia è stata costruita per i casi che qualcuno ha incontrato, non
+per quelli che ricorrono. *Una famiglia di token cresciuta per incontri ha una copertura che
+nessuno ha mai misurato, e la misura si fa dal lato kit.*
+
+⚠ **Il perimetro cambia il conteggio di un terzo, e va dichiarato**: 3299 celle sulle 51 pagine
+**assemblate** contro 2120 sul kit sorgente, perché gli include si ripetono su più pagine. Per
+un join con i frame grezzi di Figma vale il primo — è lo stesso perimetro; per contare *quante
+volte l'autore ha scritto una classe* vale il secondo.

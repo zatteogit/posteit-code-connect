@@ -2370,14 +2370,52 @@ distinte, 654 righe con ≥2 colonne** — 183 stabili, 187 che chiedono una sog
 `1/1/2/2` 6), 284 miste che chiedono larghezze esplicite. I dodici token
 `tech/grid/width/container/col-N` esistono tutti, e sette `recipe/*` piu' dieci `wrap/*` pure.
 
+**L'INFISSO di ogni rampa, misurato il 07/09** — il passo 1 qui sotto, eseguito
+(`tools/gate/infissi_colonna.py`, sulle **51 pagine ASSEMBLATE**, che e' lo stesso perimetro dei
+grezzi Figma: **3299 celle, 79 rampe, dodici coprono l'89,4%**). Per ogni rampa, le classi
+letterali che la producono e se il token esiste gia':
+
+| rampa xs/sm/md/lg | celle | file | classi con l'infisso | recipe |
+|---|---:|---:|---|---|
+| `12/12/12/12` | 1812 | 51 | `col-sm-12` ×1157 · `col-xs-12` ×622 · `col-md-12` ×32 | **nessuna** — e' `FILL` puro |
+| `12/4/4/4` | 248 | 51 | `col-sm-4` ×217 · `col-xs-12 col-sm-4` ×31 | ❌ `xs-12-sm-4` |
+| `7/8/8/8` | 153 | 51 | `col-xs-7 col-sm-8` ×153 | ❌ — e' l'hero, gia' componente |
+| `5/4/4/4` | 153 | 51 | `col-xs-5 col-sm-4` ×153 | ❌ — hero |
+| `12/6/6/6` | 153 | 24 | `col-sm-6` ×102 · `col-xs-12 col-sm-6` ×43 | ✅ `xs-12-sm-6` |
+| `12/6/4/4` | 69 | 12 | `col-xs-12 col-sm-6 col-md-4` ×50 | ✅ `xs-12-sm-6-md-4` |
+| `12/7/7/7` | 65 | 36 | `col-sm-7` ×51 | ❌ `xs-12-sm-7` |
+| `12/8/8/8` | 64 | 51 | `col-sm-8` ×53 | ❌ `xs-12-sm-8` |
+| `12/12/10/10 push 0/0/1/1` | 57 | 34 | `col-md-10 col-md-push-1` ×53 | ❌ `xs-12-md-10-push-1` |
+| `12/12/10/10` | 49 | 35 | `col-md-10` ×32 · `col-sm-12 col-md-10` ×17 | ❌ `xs-12-md-10` |
+| `6/6/6/6` | 36 | 17 | `col-xs-6` ×34 | ❌ `xs-6` |
+| `12/12/2/2` | 32 | 32 | `col-md-2` ×32 | ❌ `xs-12-md-2` |
+
+**Due su dodici esistono.** E i cinque `recipe/*` che ci sono e non compaiono qui
+(`xs-12-md-4`, `xs-12-md-6`, `xs-12-md-8`, `xs-12-sm-6-md-3`, `xs-12-sm-6-md-4-lg-3`) servono
+la coda, non la testa: la famiglia e' stata costruita per i casi incontrati, non per i piu'
+frequenti.
+
+> **Il numero che decide non e' 79: e' che la rampa piu' frequente non chiede nessun token.**
+> `12/12/12/12` e' il **55% delle celle** ed e' la colonna piena — `FILL` senza `maxWidth`, che e'
+> anche il modello che questo file prescrive. Il lavoro vero sono le undici rampe sotto, di cui
+> due gia' coperte e due dell'hero: **sette token da creare**, non settantanove.
+
+> ⚠ **Le 25 rampe «prodotte da piu' di una combinazione di classi» NON sono ambigue: sono
+> sinonimi.** `col-sm-12` e `col-xs-12` danno tutte e due `12/12/12/12`, perche' a xs il default
+> di Bootstrap e' 12 comunque; `col-sm-6` e `col-xs-12 col-sm-6` sono la stessa cosa scritta in
+> due modi. **La rampa e' invariante rispetto alla forma di scrittura**, ed e' per questo che il
+> token si nomina sulla rampa e non sulla classe. Il caso in cui invece le classi discriminano
+> davvero e' l'altro, ed e' la ragione del passo: `12/12/10/10` (infisso **md**, 49 celle) e
+> `12/10/10/10` (infisso **sm**, 18) sono **due rampe diverse** che un nome Figma `col-10`
+> confonde.
+
 **Che cosa serve per chiuderla, nell'ordine.**
 1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
    `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
    dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
    astratti, che e' anche la regola «il nome e' il selettore».
-   ⚠ Prima va **misurato dal kit l'infisso di banda** di ognuna: il nome del grezzo Figma dice
-   `col-12 col-6` e non a quale breakpoint scatta il 6 — dedurlo e' l'errore gia' pagato su
-   `col-md-10`.
+   ✅ **La misura dell'infisso e' fatta** (tabella qui sopra): sette token da creare, due gia'
+   coperti, e la rampa maggioritaria non ne chiede nessuno.
 2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
    204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
    **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
