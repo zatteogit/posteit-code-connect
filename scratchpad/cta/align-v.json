@@ -1,0 +1,510 @@
+{
+ "cerca-mappa-risultati @414": [
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 570.02,
+     "cy": 588.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 570.02,
+     "cy": 585.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 796.02,
+     "cy": 814.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 796.02,
+     "cy": 811.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 1064.02,
+     "cy": 1082.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 1064.02,
+     "cy": 1079.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 1290.02,
+     "cy": 1308.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 1290.02,
+     "cy": 1305.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "cerca-mappa-risultati @768": [
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 618.02,
+     "cy": 636.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 618.02,
+     "cy": 633.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 618.02,
+     "cy": 636.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 618.02,
+     "cy": 633.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 902.02,
+     "cy": 920.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 902.02,
+     "cy": 917.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 902.02,
+     "cy": 920.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 902.02,
+     "cy": 917.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "cerca-mappa-risultati @1024": [
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 628.02,
+     "cy": 646.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 628.02,
+     "cy": 643.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 628.02,
+     "cy": 646.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 628.02,
+     "cy": 643.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 920.02,
+     "cy": 938.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 920.02,
+     "cy": 935.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 920.02,
+     "cy": 938.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 920.02,
+     "cy": 935.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "cerca-mappa-risultati @1334": [
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 648.02,
+     "cy": 666.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 648.02,
+     "cy": 663.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 648.02,
+     "cy": 666.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 648.02,
+     "cy": 663.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 940.02,
+     "cy": 958.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 940.02,
+     "cy": 955.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  },
+  {
+   "cls": "btn-container clearfix",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-secondary",
+     "h": 36,
+     "y": 940.02,
+     "cy": 958.02,
+     "w": 103.69
+    },
+    {
+     "cls": "btn btn-cta btn-xs btn-primary pull-right",
+     "h": 30,
+     "y": 940.02,
+     "cy": 955.02,
+     "w": 30
+    }
+   ],
+   "dCentri": 3,
+   "dCime": 0,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "ui-elements-form @768": [
+  {
+   "cls": "btn-container clearfix mt-3",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-primary",
+     "h": 36,
+     "y": 16495.52,
+     "cy": 16513.52,
+     "w": 142.84
+    },
+    {
+     "cls": "btn btn-xs btn-default btn-link",
+     "h": 24,
+     "y": 16501.52,
+     "cy": 16513.52,
+     "w": 133.16
+    }
+   ],
+   "dCentri": 0,
+   "dCime": 6,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "ui-elements-form @1024": [
+  {
+   "cls": "btn-container clearfix mt-3",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-primary",
+     "h": 36,
+     "y": 15974.09,
+     "cy": 15992.09,
+     "w": 142.84
+    },
+    {
+     "cls": "btn btn-xs btn-default btn-link",
+     "h": 24,
+     "y": 15980.09,
+     "cy": 15992.09,
+     "w": 133.16
+    }
+   ],
+   "dCentri": 0,
+   "dCime": 6,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ],
+ "ui-elements-form @1334": [
+  {
+   "cls": "btn-container clearfix mt-3",
+   "n": 2,
+   "btn": [
+    {
+     "cls": "btn btn-xs btn-primary",
+     "h": 36,
+     "y": 15771.59,
+     "cy": 15789.59,
+     "w": 142.84
+    },
+    {
+     "cls": "btn btn-xs btn-default btn-link",
+     "h": 24,
+     "y": 15777.59,
+     "cy": 15789.59,
+     "w": 133.16
+    }
+   ],
+   "dCentri": 0,
+   "dCime": 6,
+   "va": [
+    "middle",
+    "middle"
+   ]
+  }
+ ]
+}

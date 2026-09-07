@@ -18286,3 +18286,81 @@ Sonda: `scratchpad/sonda-label-like.mjs`.
 > ⚠ **Uno script di sonda fuori dal repo non risolve `playwright-core`.** Lo scratchpad di
 > sessione sta fuori dall'albero del progetto, quindi `node_modules` non e' raggiungibile: le
 > sonde vanno in `scratchpad/` del repo, che e' anche dove la convenzione le tiene.
+
+## Il float non e' un allineamento: e' l'assenza di uno (07/09, le due CTA del box Danger)
+
+Rilievo dell'utente su uno screenshot — «qui c'e' un problema con le cta» — sul
+`.box-messages-large.box-danger`, dove un `.btn-primary` alto 36 e un `.btn-link` alto 24
+stanno sulla stessa riga. Il difetto: nel kit il link e' **centrato verticalmente** sul
+bottone (`315 + (36−24)/2 = 321`, centri coincidenti a 333); in Figma i due slot
+`Buttons Inline` di `.button-group` portavano `counterAxisAlignItems: MIN`, quindi il link
+stava **6px troppo in alto**. Corretto sulle due varianti `layout=inline`; scatole delle
+varianti invariate (128 / 52 / 144 / 112), cancello **204 frame, quattro impronte identiche
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+Sonde: `scratchpad/sonda-cta-message.mjs`, `sonda-btn-align-v.mjs`, `sonda-link-testo.mjs`.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-message.html:17-48`, blocco che
+compare **una volta sola** in tutto il kit; DOM alle quattro bande, **costanti**):
+
+| | primary button | Quid nostrur |
+|---|---|---|
+| markup | `button.btn.btn-xs.btn-primary` | `a.btn.btn-xs.btn-default.btn-link` |
+| scatola | **142,84 x 36** | **133,16 x 24** |
+| corpo | 14/30 w600 | **16/24 w600** |
+| padding · raggio | 2px 20px · 30 | **2px 4px · 0** |
+| icona | nessuna | 24x24 `#0047BB`, `margin: 0 4px 0 0` |
+
+A 414 i due vanno a capo (contenitore 92, non 52). Il gap fra i due e' **4,5** — il
+whitespace inline, cioe' `measure/inline-space`, gia' legato il 04/09.
+
+> **Il censimento del kit ha diviso il caso in due popolazioni, e a separarle non e' una
+> classe del contenitore: e' il FLOAT.** Su 51 pagine x 4 larghezze i `.btn-container` con
+> due `.btn` di **altezza diversa** sulla stessa linea sono **19**: **3 centrati** (tutti
+> `ui-elements-form`, altezze 24 e 36, inline-block **in flusso**) e **16 allineati in
+> cima** (tutti `cerca-mappa-risultati`, altezze 30 e 36, dove il secondo bottone porta
+> `.pull-right`). Un elemento che flotta esce dal flusso inline, quindi non c'e' nessuna
+> baseline su cui centrarsi: *il float non e' un allineamento, e' l'assenza di uno.* Un
+> censimento fatto sulla classe del contenitore avrebbe messo insieme i due gruppi.
+
+> **Il filtro che rende leggibile il censimento e' «altezze diverse».** Dove i due bottoni
+> sono alti uguale, `MIN` e `CENTER` danno lo stesso numero e il caso non discrimina: sono
+> il 96% dei contenitori. Con quel filtro il kit dice 3 e il censimento Figma — 423 slot
+> `Buttons Inline` su 204 frame — dice che a **mordere** sono **4**, uno per banda della
+> stessa pagina (3 sulla stessa linea, 1 a xs gia' andato a capo). I due numeri combaciano
+> alla cifra, ed e' questo ad autorizzare la scrittura sulla main: **inerte sulle altre 419**.
+
+> **Un ritaglio ridotto sceglie dove misurare, mai il verdetto — e per un attimo mi aveva
+> fatto sbagliare NODO.** Stimando le misure dallo screenshot avevo concluso che le due CTA
+> fossero a `Size=default`. La banda si identifica dal **rapporto** della scatola
+> (1340/772 = 1,736, contro l'1,745 di sm), non dai pixel stimati; poi si misura.
+
+> **E il primo censimento non conteneva il difetto.** Le 27 righe dei `box-message` con CTA
+> danno i 12 `button-solid` di Feedback (corretti, e senza un `link` accanto) e
+> `box-message-default-large` (che di CTA non ne ha). A trovarlo e' stato il confronto delle
+> **coordinate relative alla scatola**, non l'elenco per famiglia.
+
+### La famiglia era giusta, e il residuo e' il padding
+
+Ipotesi dell'utente: «forse il problema e' che hai usato un link e non un button default».
+La cascata dice di no, ed e' la lezione del ghost `CTA` ripagata: `.btn.btn-link`
+(`core.css:10322`) **azzera** il `padding: 2px 0` e il `border-radius: .625rem` che
+`.btn-xs.btn-default` aveva appena messo, e fissa `height: 1.5rem`. Il reso lo conferma —
+altezza **24** (un `button-default Size=xs` ne rende 36), corpo **16/24** (non 14/30),
+raggio **0** (non 30).
+
+> **Ma il sospetto nominava un difetto vero, un livello piu' giu': il PADDING.** Il kit da'
+> al `.btn-link` `padding: 2px 4px`; la famiglia `link` in Figma non lo porta. La
+> decomposizione a 1334 lo isola, e prova che il residuo non e' tipografico:
+> `4 + 97,156 + 24 + 4 + 4 = 133,156` nel kit contro `98 + 4 + 24 = 126` in Figma, dentro
+> un `FIXED 142`. La parola misura 97,156 nel kit e il TEXT 98 in Figma — il pavimento di
+> arrotondamento gia' dichiarato. Quindi il gap ha **due letture che divergono**: quello di
+> *layout* e' 4,5 in entrambi, ma la distanza dal bordo del bottone alla **prima lettera**
+> e' **8,5 nel kit e 4,5 in Figma**. Aperta e non eseguita (`RESIDUI.md` §56): `link` ha
+> ~129 istanze vive, e *un giro di famiglia si apre con la misura dei consumatori, non con
+> una scrittura*.
+
+⚠ **E su `cerca-mappa-risultati` gli stessi due bottoni non hanno seguito la correzione**,
+perche' non sono un'istanza: sono un **FRAME grezzo chiamato `button-group/default`** — lo
+schema con lo slash abolito il 03/09, cioe' un'istanza scollegata. Li' porta `CENTER` dove
+il kit allinea in cima, ed e' la banda in cui il secondo bottone flotta: il valore giusto e'
+l'opposto. Schermata **chiusa**, quindi e' il suo giro (`RESIDUI.md` §57).

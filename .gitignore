@@ -146,3 +146,12 @@ scratchpad/fs*/
 # `uiform-gate2/` e la riga senza asterisco non lo copriva. Chiude la classe, non il caso.
 scratchpad/uiform-gate*/
 scratchpad/uiform-scatti/
+
+# `scratchpad/cta/`: gli scatti d'elemento e i ritagli del giro sulle due CTA del box
+# Danger. E' la SETTIMA volta che un artefatto di misura si presenta al commit — dopo
+# `__render_*`, `__k1_/__k2_`, `__probe_*`, `affiancate/`, `commenti-*.json` e
+# `bullet-*.png` — e ogni volta la regola ha chiuso una cartella. ⚠ La regola durevole
+# sarebbe un glob su tutti i PNG dello scratchpad, ma nel repo ne sono gia' tracciati
+# 422: un glob che dichiara di escludere cio' che il repo contiene e' esso stesso un
+# dato falso. Resta una decisione di chi possiede il repo (RESIDUI, classe artefatti).
+scratchpad/cta/*.png

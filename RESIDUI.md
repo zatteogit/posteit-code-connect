@@ -2392,3 +2392,57 @@ un'autorazione. ⚠ Il pin di modo su `breakpoint=xs` è stato aggiunto il 06/09
 nulla di questo.
 
 Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
+
+### 56 · La famiglia `link` non porta il `padding: 2px 4px` del kit — 🔴 misurata il 07/09
+
+**Che cosa si sa, e con che numeri.** Il kit da' a `a.btn.btn-xs.btn-default.btn-link` un
+`padding: 2px 4px` (`.btn-link` azzera quello di `.btn-xs.btn-default` e ne mette uno suo,
+`core.css:10322`); la famiglia Figma `link` non lo porta su nessuna variante. Decomposizione
+sulla CTA «Quid nostrur» del box Danger a 1334, con l'icona in coda:
+
+```
+kit    4 (padL) + 97,156 (parola) + 0 + 24 (icona) + 4 (icon mr) + 4 (padR) = 133,156
+Figma  98 (TEXT) + 4 (gap)            + 24 (icona)                          = 126
+```
+
+e i 126 stanno dentro un nodo `FIXED 142` (l'istanza e' `sizH: FIXED` dove la main e' `FILL`),
+quindi restano **16px vuoti a destra**. Il residuo **non e' tipografico**: 97,156 contro 98 e'
+il pavimento di arrotondamento della scatola di un TEXT, gia' dichiarato.
+
+**Perche' si vede.** La distanza dal bordo del bottone che precede alla **prima lettera** del
+link e' **8,5 nel kit** (4,5 di whitespace inline + 4 di `padding-left`) e **4,5 in Figma**. Il
+gap di *layout* invece e' 4,5 in tutti e due — cioe' due letture della stessa domanda che
+divergono, ed e' la ragione per cui «il gap e' giusto» e «il testo e' troppo vicino» sono vere
+insieme.
+
+**Perche' non e' stata eseguita.** `link` ha **~129 istanze vive**, e un giro di famiglia si
+apre con la misura dei consumatori. In piu' il `padding` orizzontale interagisce con
+l'`itemSpacing` dello slot che ospita il link (`measure/inline-space` = 4,5): correggere il
+padding senza misurare che cosa succede dove il link **non** ha un fratello che lo precede
+sposterebbe la resa nella direzione opposta.
+
+**Che cosa serve per chiuderla**: (a) il censimento kit-side dei `.btn-link` **con e senza un
+`.btn` adiacente** — la stessa distinzione gia' misurata per `Margin` sui `.btn-default`
+(`.btn + .btn-xs.btn-default` e' una regola sul fratello adiacente); (b) il censimento dei 129
+consumatori con la loro larghezza resa; (c) la correzione sulla main con il ripristino dei
+`sizH: FIXED` d'istanza che oggi la scavalcano. Sonda: `scratchpad/sonda-link-testo.mjs`.
+
+### 57 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ⚪ misurata il 07/09
+
+**Che cosa si sa.** Sui sedici `.btn-container` di quella pagina il kit allinea i due bottoni
+**in cima** (altezze 30 e 36), perche' il secondo porta `.pull-right` e quindi **flotta**: un
+elemento fuori dal flusso inline non ha una baseline su cui centrarsi. In Figma quei bottoni
+stanno in un **FRAME grezzo chiamato `button-group/default`** — lo schema con lo slash abolito
+il 03/09, cioe' un'istanza scollegata — con `counterAxisAlignItems: CENTER`, che e' il valore
+giusto per l'altro gruppo di consumatori e sbagliato per questo.
+
+**Perche' non e' stata eseguita.** Essendo un frame grezzo non ha seguito la correzione della
+main del 07/09, quindi il difetto e' **isolato** e non si propaga; e `cerca-mappa-risultati` e'
+una schermata **chiusa**, quindi la ricomposizione dell'istanza (che e' il lavoro vero: un
+frame grezzo va ricomposto, non allineato) va fatta nel suo giro, dove si misura anche che cosa
+il grezzo porta di suo.
+
+**Che cosa serve per chiuderla**: ricomporre l'istanza di `.button-group` con la firma
+geometrica letta **prima** dello swap, poi l'allineamento in cima come override d'istanza con
+la ragione (`.pull-right`, il float) nel nome del nodo — perche' e' l'eccezione, e senza la
+ragione scritta il prossimo censimento la uniforma. Censimento: `scratchpad/sonda-btn-align-v.mjs`.
