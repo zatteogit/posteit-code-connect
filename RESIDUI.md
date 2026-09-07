@@ -2336,7 +2336,34 @@ suffissi editoriali) i gusci distinti passano da **100 a 81**, e le combinazioni
 - **`col-structure` e' ortogonale**: si aggiunge a `col-12` e a `col-10 col-push-1` senza
   cambiarne la larghezza — quindi e' un BOOLEANO, non un valore di recipe.
 
-Lato kit il censimento c'e' dal 08/08 e va riletto prima di costruire
+**Le rampe di COLONNA, misurate dal kit il 07/09** (`scratchpad/rampe_colonna.py`, 2120 celle,
+artefatti `__*` esclusi): **95 rampe distinte, e dodici coprono l'86%**.
+
+| rampa xs/sm/md/lg | celle | cum | nome della recipe |
+|---|---:|---:|---|
+| `12/12/12/12` | 1172 | 55,3% | `xs-12` |
+| `12/6/6/6` | 176 | 63,6% | `xs-12-sm-6` |
+| `12/4/4/4` | 100 | 68,3% | `xs-12-sm-4` |
+| `12/6/4/4` | 91 | 72,6% | `xs-12-sm-6-md-4` |
+| `12/7/7/7` | 61 | 75,5% | `xs-12-sm-7` |
+| `12/12/10/10 push 0/0/1/1` + structure | 55 | 78,1% | `xs-12-md-10-push-1` |
+| `12/12/12/12` + structure | 38 | 79,9% | `xs-12` + booleano |
+| `6/4/2/2` | 36 | 81,6% | `xs-6-sm-4-md-2` |
+| `12/6/3/3` | 28 | 82,9% | `xs-12-sm-6-md-3` |
+| `12/12/6/6` | 21 | 83,9% | `xs-12-md-6` |
+| `12/3/3/3` | 19 | 84,8% | `xs-12-sm-3` |
+| `12/10/10/10 push 0/1/1/1` | 18 | 85,6% | `xs-12-sm-10-push-1` |
+
+⚠ **E la misura conferma la trappola dell'infisso, con i due casi affiancati**: la forma
+dominante del col-10 e' `12/12/10/10 push 0/0/1/1`, cioe' l'infisso e' **md** — ma esiste anche
+`12/10/10/10 push 0/1/1/1`, infisso **sm**, su 18 celle e 18 file. Sono **due rampe diverse**, e
+il nome del grezzo Figma (`col-10 col-push-1`) non le distingue: dedurlo dal nome avrebbe messo
+sm dove il kit dice md su 55 celle. E' l'errore gia' pagato su `col-md-10`.
+
+⚠ **`col-structure` e' confermato ORTOGONALE dal kit**: compare su `12/12/12/12` (38 celle) e su
+`12/12/10/10 push` (55) senza cambiarne la larghezza — quindi booleano, non valore di recipe.
+
+Lato kit il censimento delle RIGHE c'e' dal 08/08 e va riletto prima di costruire
 (`tools/gate/censimento_ricette.py`, rieseguito il 07/09 su 216 file): **95 ricette di riga
 distinte, 654 righe con ≥2 colonne** — 183 stabili, 187 che chiedono una soglia di wrap (e
 **cinque transizioni coprono il 92,5%**: `1/2/2/2` 98, `1/3/3/3` 45, `1/2/3/3` 19, `1/2/4/4` 11,
