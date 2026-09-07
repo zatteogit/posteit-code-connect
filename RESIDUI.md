@@ -356,6 +356,52 @@ il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
 
 ---
 
+### 58. ~~L'atom `.media-detailed-image-wide` dipinge un segnaposto grigio~~ — CHIUSA il 07/09
+
+**Trovata rispondendo al commento «usare immagini nell'atom» (`1914526724`), e il
+ri-censimento ha detto PERCHE' la foto non c'era.** Cancello identico riga per riga
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), 204
+frame, zero stantie e zero sbordi.
+
+Le quattro istanze dell'atom dentro le varianti di `card-detailed-bg` puntavano a un
+**ghost** (`8750:12966`, congiunzione completa verificata), non al gemello vivo omonimo
+(`18462:11487`). Le pagine avevano aggirato la cosa da sole: su `cerca-risultati — xs` i tre
+nodi portano la foto come **override** mentre la main restava grigia. E' la firma gia'
+scritta — *quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non e' una
+scelta editoriale ma una main sbagliata* — con il ghost sotto.
+
+**L'asset lo decide il kit, non il nome.** `cards-detailed-bg-01.html` da' `01b` a
+`max-width: 767` (la forma **estesa**, 1486×570 @2x → 743×285) e `01a` da 768 (la
+**verticale**, 620×1000 → 310×500). Era gia' nella page `Asset`: la cascata si e' chiusa al
+**secondo gradino**, senza caricare niente.
+
+> **Il gemello nella stessa famiglia era gia' corretto, ed e' quello che apre il caso senza
+> il kit.** `.media-detailed-image-vertical` dipinge `01a@2x` nella **propria main**; il
+> `wide` dipingeva un SOLID. Incoerenza fra fratelli; il kit ha detto solo quale dei due
+> avesse ragione.
+
+> ⚠ **La trappola dello `swapComponent` era armata su tutte e quattro.** Lo swap si porta
+> dietro il `fills` del nodo che sostituisce: le istanze sono arrivate con il SOLID ereditato
+> dal segnaposto del ghost, e `overrides` lo elencava su `18462:11488`. Si ripara scrivendo il
+> valore della **main** — mai `resetOverrides()`, che annullerebbe lo swap.
+
+> **La guardia che ha reso sicuro lo swap e' la firma geometrica, letta PRIMA di scrivere**:
+> `655×275 | 743×285 | 334×275` identica sui due, quindi non poteva muovere un pixel — e
+> infatti le quattro sono uscite `741×275` tutte e quattro. Ghost e vivo differivano **solo
+> nei nomi**, e il ghost portava la specifica focus che il vivo aveva perso: riportata prima
+> dello swap, altrimenti la migrazione avrebbe perso un dato.
+
+> **Un nodo che dipinge l'asset vero non si chiama piu' SEGNAPOSTO.** Rinominato con la
+> convenzione del gemello verticale — file, cartella, misura nativa, reso e focus — perche'
+> altrimenti il nome dichiara un'ancora falsa e il prossimo censimento lo legge come un buco.
+
+Verifica sul render: **82.440 colori distinti** dove prima era un grigio piatto, e diff medio
+per canale **2,53** contro `01b@2x` ridotto, a offset **x=44 = centrato esatto** (contro
+**113,33** del controllo negativo `01a`). *Il diff contro l'1x era 8,66: il residuo era il
+file, non la foto — Figma porta l'@2x, ed e' la versione giusta da portare.*
+
+---
+
 ## 🟡 Chiedono una misura kit-side o una decisione
 
 ### 57. Il gap fra etichetta e icona in coda di `link` (07/09)
@@ -777,13 +823,31 @@ un **modello diverso**, non lo stesso nome — `pill-showcase` con assi `breakpo
 `asset` × `preview` × `focus` contro `.pill-showcase-image/02/mobile/top`. Mappare i nomi
 vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermate.
 
-⚠ **Ri-censita il 07/09, e il perimetro è più piccolo di quello che dichiarava: 3 ghost e
-8 istanze, ZERO sui 204 frame di pagina.** Stanno tutte su blocchi di libreria —
-`.media-detailed-image-wide` ×4 su `card-detailed-bg`, `posteid-logo-spid` ×2 su
-`accordion_posteid-credentials`, `.pill-showcase-image/02/desktop/top` ×2 su `pill-showcase`.
-Cioè: **nessuna pagina rende più da un ghost**, e quello che resta è la vetrina.
+**`.media-detailed-image-wide` chiusa il 07/09** (v. §58): 4 istanze migrate al gemello vivo
+a firma geometrica identica, main dipinta con l'asset vero, ghost a zero istanze. Restano
+**4 ghost e 14 istanze**.
 
-⚠ E il secondo dei tre è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
+⚠ **E una ri-misura dello stesso giorno aveva dichiarato «3 ghost, 8 istanze, ZERO sui 204
+frame di pagina»: la seconda metà è FALSA, e la voce originale aveva ragione.** Camminate le
+Pagine di esempio registrando il frame di banda che contiene ogni istanza: **10 su 10 stanno
+dentro un frame di banda**, e sono due schermate **chiuse** — `scheda-default` (xs·sm·md·lg)
+e `brand` (xs·sm·md·lg). La causa più probabile del falso zero è quella già scritta due volte
+in questo repo: `getInstancesAsync` **non vede le istanze dentro uno SLOT**, e queste vivono
+nello slot di `layout/page-shell`. *Una ri-misura che restringe un perimetro va guardata con
+lo stesso sospetto di una che lo allarga: qui ha «corretto» un numero giusto con uno
+sbagliato, e nella direzione che fa chiudere la voce.*
+
+Censimento fresco (camminata su tutte le page, congiunzione completa
+`parent === null && !remote && !removed`):
+
+| ghost | istanze | dove |
+|---|---:|---|
+| `.pill-showcase-image/02/desktop/top` | 8 | `scheda-default` e `brand`, sm·md·lg |
+| `.pill-showcase-image/02/mobile/top` | 2 | `scheda-default` e `brand`, xs |
+| `pill-showcase/xs/right` | 2 | `scheda-default` e `brand`, xs |
+| `posteid-logo-spid` | 2 | Containment / Section (vetrina) |
+
+⚠ E `posteid-logo-spid` è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
 vero del **template**, falso del file. *Un `// url=` corretto sistema il lato codice, non il
 lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
 popolazioni.
@@ -1651,7 +1715,7 @@ conteggio di istanze, presenza di un file — in **cinque chiamate in sola lettu
 | voce | che cosa dichiarava | 07/09 |
 |---|---|---|
 | **12-quater** | 132 artefatti `__*.html` nel kit | **0** — ne restavano 4 di giri altrui, rimossi. La classe resta: il rimedio non è la pulizia, è il `finally` in ogni sonda |
-| **14-bis** | «3 ghost e 10 istanze» | **3 ghost, 8 istanze, e ZERO sui 204 frame di pagina** — stanno tutte su blocchi di libreria (`card-detailed-bg` ×4, `accordion_posteid-credentials` ×2, `pill-showcase` ×2) |
+| **14-bis** | «3 ghost e 10 istanze» | **4 ghost e 14 istanze**, di cui **10 dentro frame di banda** su `scheda-default` e `brand` (due schermate chiuse). ⚠ Una ri-misura del 07/09 le dava a ZERO sui 204 frame: falso — `getInstancesAsync` non vede le istanze dentro uno SLOT |
 | **19-bis** | `.pill-showcase-image` ha `asset=01`, il kit ne ha due | **live** — e il `02` **esiste, come ghost** (`11777:50`, nome nello schema con gli slash) con 2 istanze vive |
 | **21** | sei italianismi nella prosa | debito **dichiarato**: `vassoio` ha 0 usi vivi (le 6 occorrenze sono citazioni dentro il giro che l'ha chiuso), gli altri sei ~600 e non si riscrivono retroattivamente |
 | **23** | `.btn-xs-expand` non ha un carrier | metà chiusa (`Full Width At Xs` c'è su `button-default`, 40 varianti); resta la metà sui quattro consumatori, che non usano `.button-group` |

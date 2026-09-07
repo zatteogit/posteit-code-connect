@@ -18219,3 +18219,70 @@ tutti senza icona.
 testo di FIGMA**, non su quello del kit: le stringhe portano `U+200B` dopo i trattini
 (`col-​xs-​12`), quindi la sottostringa si cerca con una regex che li tolleri. E `characters`
 propaga il font del primo carattere: i range vanno riscritti **tutti**, Regular compreso.
+
+## Una ri-misura che RESTRINGE un perimetro va sospettata quanto una che lo allarga (07/09)
+
+Giro sui due commenti del 05/09 rimasti senza risposta. Cancello **identico riga per riga**
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), 204
+frame, zero stantie e zero sbordi; **zero commenti del 2026 senza risposta** (i 44 muti sono
+tutti 2024-2025, la popolazione storica gia' dichiarata).
+
+> **La stessa voce, ri-misurata due volte nello stesso giorno, ha prodotto un numero giusto e
+> uno sbagliato — e quello sbagliato era il piu' recente.** §14-bis dichiarava «3 ghost, 8
+> istanze, **ZERO sui 204 frame di pagina**», cioe' «nessuna pagina rende piu' da un ghost»:
+> camminando le Pagine di esempio e registrando il frame di banda che contiene ogni istanza,
+> **10 su 10 stanno dentro un frame di banda**, su `scheda-default` e `brand` — due schermate
+> **chiuse**. La voce originale («10 istanze, brand e scheda-default») aveva ragione. La causa
+> del falso zero e' quella gia' scritta due volte qui: **`getInstancesAsync` non vede le
+> istanze dentro uno SLOT**, e queste vivono nello slot di `layout/page-shell`.
+> *Il protocollo dice di ri-censire prima di eseguire, e questo giro aggiunge la meta' che
+> mancava: una ri-misura e' una misura, quindi ha un predicato, quindi puo' sbagliare — e
+> quando sbaglia nella direzione che CHIUDE la voce, nessuno la riapre.*
+
+**Il difetto vero, dietro il commento «usare immagini nell'atom»**: le quattro istanze di
+`.media-detailed-image-wide` dentro le varianti di `card-detailed-bg` puntavano a un ghost
+mentre le pagine avevano gia' aggirato la cosa da se' — foto come **override** su
+`cerca-risultati — xs`, main grigia. Firma nota (*ogni consumatore corretto sovrascrive la
+stessa cosa*) con il ghost sotto. Migrate le 4, dipinta la main con `01b@2x`, ghost a zero
+istanze. Dettaglio e prove in `RESIDUI.md` §58.
+
+> **Il gemello nella stessa famiglia apre il caso senza il kit.** `.media-detailed-image-vertical`
+> dipinge l'asset nella **propria main**; il `wide` dipingeva un SOLID. Il kit e' servito solo
+> a dire quale dei due avesse ragione — e quale asset: `cards-detailed-bg-01.html` da' `01b` a
+> `max-width: 767` (estesa, 743×285) e `01a` da 768 (verticale, 310×500).
+
+> ⚠ **La trappola dello `swapComponent` era armata su tutte e quattro, e la rilettura ovvia la
+> nasconde.** Il censimento post-swap riportava `img: null` sui quattro consumatori e si legge
+> come «non hanno override»: erano invece **override SOLID ereditati dal segnaposto del
+> ghost**, che `overrides` elencava su `18462:11488`. Si riparano scrivendo il valore della
+> **main**, mai con `resetOverrides()` — che annullerebbe lo swap, cioe' rimetterebbe il ghost.
+
+> **La guardia che rende sicuro uno swap di massa e' la firma geometrica letta PRIMA di
+> scrivere**, e qui ha detto anche cosa si sarebbe perso: ghost e vivo erano identici
+> (`655×275 | 743×285 | 334×275`) e differivano **solo nei nomi** — col ghost che portava la
+> specifica focus e il vivo che l'aveva persa. Riportata prima dello swap: *una migrazione a
+> geometria identica puo' comunque perdere un dato, e il dato sta nel nome.*
+
+> **Il residuo di un confronto d'immagine puo' essere il FILE, non la foto.** L'atom contro
+> `01b` a 1x dava **8,66** — alto abbastanza da sembrare un'altra immagine; contro l'**@2x**
+> ridotto da' **2,53**, a offset `x=44`, che e' il centraggio esatto. Il controllo negativo
+> (`01a`, la verticale) da' **113,33**. *Un diff assoluto non identifica un asset: lo
+> identificano il suo ORDINE fra i candidati e l'offset a cui minimizza* — e se il minimo cade
+> su un offset che l'aritmetica del contenitore prevede, la prova e' chiusa.
+
+**E il primo commento aveva una risposta e mezza.** «`.component/form/label` ???» su un
+`label-like stable` dentro un `panel-tile`: lo stile e' corretto — 14/24 peso 400 mb 4,
+misurato a 414 e 1334, che e' cio' che l'ancora dichiara (`core.css:4821-4826`) — e la
+domanda vera era se il **«form» nel nome** menta su un tile di risultato. Non mente, e lo
+chiude il censimento: **272 `.label-like` resi su sette pagine, ZERO fuori da un
+`.form-group`**. In questo kit quella classe non esce mai da un form-group, quindi il nome
+descrive l'**ancora**, non il contesto della pagina in cui la si guarda.
+Sonda: `scratchpad/sonda-label-like.mjs`.
+
+> ⚠ **L'unica eccezione della firma non e' un'eccezione**: un `legend.label-like.control-label`
+> ha `margin-bottom: 0` invece di 4 — il modificatore lo azzera, cioe' un'altra composizione di
+> classi. *Prima di chiamare eccezione un valore fuori firma, leggi le classi che porta.*
+
+> ⚠ **Uno script di sonda fuori dal repo non risolve `playwright-core`.** Lo scratchpad di
+> sessione sta fuori dall'albero del progetto, quindi `node_modules` non e' raggiungibile: le
+> sonde vanno in `scratchpad/` del repo, che e' anche dove la convenzione le tiene.
