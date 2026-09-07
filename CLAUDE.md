@@ -18520,3 +18520,37 @@ punto è che *la correzione di un disaccordo non è sempre «mappare il valore»
 la direttiva del 28/08 («deprecata = cancellata»), andrebbero ritirate — ma è una cancellazione
 su un **set pubblicato**, cioè la classe che questo progetto lascia a chi possiede il sistema.
 Il censimento che la autorizza è già fatto e sta in `RESIDUI.md` §49.
+
+## La radice di uno SLOT staccato si legge come un FRAME orfano (08/09)
+
+L'utente ha autorizzato il ritiro delle 12 varianti `Size=responsive` di `button-icon`, che il
+censimento del 07/09 dava per «senza ancora né consumatori vivi». **Il ri-censimento prima di
+eseguire ha smentito tutte e due le metà**: la cancellazione avrebbe distrutto **48 istanze
+vive** su `ui-elements-form`, senza undo. Dettaglio in `RESIDUI.md` §49-bis.
+
+> ⚠ **Risalendo il `parent` da un nodo raggiunto per ID NUDO, il contenuto autorato dentro uno
+> SLOT porta alla radice del suo albero STACCATO — `parent === null`, e col NOME DELLO SLOT.**
+> Si legge come un frame di lavoro dimenticato, e qui il nome (`Buttons Inline`) lo rendeva
+> perfino plausibile. Il test della «radice vera» era stato introdotto il 07/09 *proprio* per
+> smascherare i falsi ghost di `getInstancesAsync` su page non caricate: ne produce uno suo, e
+> nella direzione peggiore — dice «morto» di ciò che è vivo. Il censimento che regge cammina i
+> **frame di pagina**, entrando in un'INSTANCE **solo attraverso uno SLOT**.
+
+> **La classe da censire non si sceglie a memoria: si legge nel componente che si sta per
+> cancellare.** Avevo censito `.btn-icon` (1 occorrenza, mai con `.btn-responsive`) mentre
+> l'ancora della famiglia è **`.btn-cta`** — scritta nel commento di apertura del template, due
+> righe sopra la mappatura che stavo dichiarando priva di ancora. Con la classe giusta le
+> occorrenze sono **26**, e 12 stanno nell'include che la schermata consumatrice rende.
+
+> **Due ragioni indipendenti che dicono entrambe «morto» sono ciò che rende credibile un
+> censimento falso** — terza occorrenza dopo `box-message-rack-file` (05/09) e le istanze
+> scollegate del 02/09. Con una ragione sola qualcosa emerge; con due, ogni verifica
+> indipendente conferma lo zero. *Il corollario operativo non è misurare meglio: è che
+> l'autorizzazione a cancellare non si eredita da un censimento scritto, nemmeno proprio, e
+> nemmeno del giorno prima.*
+
+**Fatti del kit da non ri-derivare**: `.btn.btn-responsive.btn-cta` compare **26 volte** nel
+markup ed è dichiarata in **due bande chiuse** — `core.css:13501` (`max-width: 767`) e `:13712`
+(`768–991`) — con `padding: 2px 5px` sopra il `.btn-responsive` base (`padding: 2px 20px`,
+14/30, `height: 2.25rem` = **36**). Da md cade sulla regola base. ⚠ `.btn-responsive`
+**sostituisce** `.btn-xs`: nel kit non compaiono mai insieme.

@@ -2180,7 +2180,7 @@ I tre rimasti dopo il merge del 06/09 sono chiusi, e in tre modi diversi — che
 |---|---|---|
 | `input/slider` | `value` | **mappati tutti e cinque.** Il set aveva 5 valori (0·25·50·75·100), il template ne mappava 3, e i due mancanti — `25` e `75` — sono **quelli che il kit rende davvero**: i tre `input[type=range]` del kit valgono 25 · 75 · 50 (`pills-light-genericform-otherelements.html:723,739,755`). ⚠ E i loro `step` sono 25 · 0.1 · 5: una corrispondenza value→step su tre casi è una coincidenza del campione, non una regola, quindi `step` resta cablato e **dichiarato** |
 | `feedback/box-message-large` | `breakpoint` | **lettura rimossa.** L'asse aveva **un valore solo** (`sm`), cioè non discriminava niente, ed è stato tolto dal set; oggi gli assi vivi sono il solo `state`. Il fatto del kit che dichiarava — la forma `large` **a xs non esiste**, con la cascata Bootstrap una variante `sm` vale sm-md-lg — resta in prosa nel template |
-| `action/button-icon` | `Size` | **dichiarato, non mappato.** `responsive` non ha un’ancora: nel kit `.btn-icon` compare **una volta sola** (`sustainability.html:24`, `btn btn-icon btn-xs btn-primary`) e **mai** con `.btn-responsive`; in Figma le 12 varianti hanno 48 istanze e tutte e 48 risalgono a un FRAME orfano `Buttons Inline` con `parent === null`. Mapparlo vorrebbe dire **inventare un’ancora** |
+| `action/button-icon` | `Size` | ~~dichiarato, non mappato~~ → **MAPPATO l’8/09**: `responsive` → `btn-responsive`. La dichiarazione del 07/09 poggiava su un censimento sbagliato due volte — v. §49-bis |
 
 **E la dichiarazione è stata resa leggibile dai gate**, con la stessa regola già pagata sui
 quattro `carousel-h-scroll-*`: *un problema dichiarato che il gate non sa leggere degrada il
@@ -2201,11 +2201,9 @@ mapping: tre rossi su tre.
 **Stato dei gate al 07/09**: `check_template_variants` **PROBLEMI 0** (4 nodi assenti dichiarati
 + 1 valore dichiarato), `check_template_enums` **nessun drift**, `tsc` pulito.
 
-⚠ **Resta aperta la decisione di vocabolario**, che è un’altra cosa: le **12 varianti
-`Size=responsive` di `button-icon`** non hanno né ancora né consumatori vivi, quindi per la
-direttiva del 28/08 («deprecata = cancellata») andrebbero ritirate — ma è una cancellazione su
-un **set pubblicato**, cioè la classe di decisioni che questo progetto lascia a chi possiede il
-sistema. Il censimento che la autorizza è già fatto e sta qui sopra.
+⛔ ~~Resta aperta la decisione di vocabolario: le 12 varianti `Size=responsive` di
+`button-icon` non hanno né ancora né consumatori vivi, quindi andrebbero ritirate.~~
+**REVOCATA l’8/09 — v. §49-bis: quel censimento era falso, e le varianti sono vive.**
 
 <details><summary>La misura del `tile`, che resta valida come metodo</summary>
 
@@ -2223,6 +2221,45 @@ sistema. Il censimento che la autorizza è già fatto e sta qui sopra.
 produttivi** — le cinque `table-row_*` di vetrina su Data display e tre asset (`payments-ppevo`,
 `ico-upload`, `payments-PagaPp`) — e **4 orfani**, che sono i `carousel-h-scroll-*` dichiarati
 (§52). Gli 8 sono nati con l’altra sessione e non hanno ancora un template.
+
+### 49-bis · Il censimento che autorizzava il ritiro di `button-icon` era falso — **CHIUSA l'8/09**
+
+L'utente ha autorizzato il ritiro delle 12 varianti `Size=responsive` che la §49 dava per
+«senza ancora né consumatori vivi». **Il ri-censimento prima di eseguire ha smentito tutte e
+due le metà**, e la cancellazione avrebbe distrutto **48 istanze vive** senza undo.
+
+| la §49 diceva | la misura dell'8/09 |
+|---|---|
+| «nel kit `.btn-icon` compare una volta sola e mai con `.btn-responsive`» | vero e **irrilevante**: l'ancora di questa famiglia è **`.btn-cta`**, dichiarata nel commento di apertura del template due righe sopra la mappatura. `.btn.btn-responsive.btn-cta` compare **26 volte**, 12 delle quali in `pills-light-genericform-btn.html` |
+| «48 istanze, tutte su un FRAME orfano `Buttons Inline` con `parent === null`» | sono **48 istanze VIVE** su `ui-elements-form`, 12 per banda, dentro lo SLOT `Buttons Inline` di `button-group` |
+
+**Fatti del kit da non ri-derivare**: `.btn-responsive.btn-cta` è dichiarata in **due bande
+chiuse** — `core.css:13501` (`max-width: 767`) e `:13712` (`768–991`) — con `padding: 2px 5px`
+sopra il `.btn-responsive` base (`padding: 2px 20px`, 14/30, `height: 2.25rem` = **36**). Da md
+cade sulla regola base. ⚠ `.btn-responsive` **sostituisce** `.btn-xs`: nel kit non compaiono mai
+insieme. Figma rende 36×36 a xs, coerente.
+
+**Fatto**: `responsive → btn-responsive` mappato nel template, marcatore
+`cc-gate: valore-non-mappato-dichiarato` rimosso (nessun uso vivo resta, il meccanismo sì).
+`tsc` pulito, `check_template_variants` **PROBLEMI 0**, `check_template_enums` nessun drift.
+Nessuna scrittura in Figma, quindi nessun cancello da rieseguire.
+
+> **Due ragioni indipendenti che dicono entrambe «morto» sono ciò che rende credibile un
+> censimento falso** — è la struttura del caso `box-message-rack-file` (05/09), dove
+> `getInstancesAsync` cieco agli slot *e* il predicato per nome sbagliavano insieme. Con una
+> ragione sola qualcosa emerge; con due, ogni verifica indipendente conferma lo zero.
+
+> ⚠ **Risalendo il `parent` da un nodo raggiunto per id nudo, il contenuto autorato dentro uno
+> SLOT porta alla radice del suo albero STACCATO, che ha `parent === null` e porta IL NOME DELLO
+> SLOT.** Si legge come un frame di lavoro dimenticato — e qui il nome, `Buttons Inline`, lo
+> rendeva perfino plausibile. Il test della «radice vera», introdotto il 07/09 proprio per
+> smascherare i falsi ghost di `getInstancesAsync`, ne produce uno suo. Il censimento che regge
+> cammina i **frame di pagina**, entrando in un'INSTANCE **solo attraverso uno SLOT**.
+
+> **E la classe da censire non si sceglie a memoria: si legge nel componente che si sta per
+> cancellare.** L'ancora giusta era scritta nel commento di apertura del template — *«nel kit è
+> `.btn.btn-cta`»* — due righe sopra la mappatura che stavo dichiarando priva di ancora.
+
 
 ### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
 
