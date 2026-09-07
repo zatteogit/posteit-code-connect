@@ -18152,3 +18152,70 @@ la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergi
 **34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
 giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
 di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.
+
+## `getStyledTextSegments` è instabile alla PRIMA lettura (07/09) — e `ui-elements-form` chiude il ciclo
+
+Cinquantunesima schermata chiusa: **Σ 2,10** e cancello visivo eseguito sulle quattro bande.
+Il **ciclo per schermata è completo** — 49 chiuse verificate, 0 da rivalidare, 0 in corso, 0 da
+fare, 2 tagliate di proposito. Le **quattro impronte del gate identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942) dopo ognuno dei tre
+interventi. Diario in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 19.
+
+> ⚠ **La prima interrogazione di `getStyledTextSegments` su un TEXT dentro un'istanza annidata
+> restituisce una segmentazione NON ancora risolta** — il testo intero col font del primo
+> carattere — e le letture successive ne danno un'altra. Isolato cambiando una variabile alla
+> volta sullo stesso id-percorso, nella stessa chiamata: 1ª lettura `Regular:99 | Italic:124`,
+> 2ª `Bold:15 | Regular:27 | Bold:35 | Regular:22 | Italic:124`, 3ª uguale alla 2ª. **Non è
+> `skipInvisibleInstanceChildren`**, che era il sospettato ovvio: è l'ordine. Il giudice è il
+> **raster fresco** (clone su sandbox), che ha mostrato Regular — cioè il difetto era vero e
+> tutte le letture Bold erano false. *Chi legge i segmenti di un TEXT annidato scarta la prima
+> lettura, oppure guarda il raster.*
+
+> ⚠ **E il controllo anti-cache va letto per quello che prova.** Due `get_screenshot` sullo
+> stesso frame con `maxDimension` diverso hanno dato **md5 identico** e l'avevo letto come
+> «render in cache»: sbagliato — il nodo *non era cambiato* fra le due richieste, quindi lo
+> stesso byte è la risposta giusta. Dopo la correzione lo stesso frame dà **md5 diverso**: la
+> cache è chiavata sul **contenuto del nodo**, non sul `maxDimension`. *Un md5 identico prova la
+> cache solo se in mezzo hai scritto.*
+
+> ⚠ **Il renderer cappa a 32768 px per lato.** `ui-elements-form` a xs è 414×39819 e il render
+> esce **341×32768**, cioè a 0,823: il diff a blocchi di quella banda **non è confrontabile**
+> con quello delle altre, perché il ricampionamento aggiunge differenza su ogni glifo. Si
+> dichiara, non si legge come un difetto (xs 12,20 % contro sm 8,69 · md 6,90 · lg 5,20).
+
+> ⚠ **Il tetto di profondità per i frame di pagina è 4, non 3** — quattordicesima volta che un
+> tetto risponde «niente» senza fallire. Dal riordino del 20/08 ogni pagina è un **gruppo** delle
+> sue quattro bande dentro una **colonna** di sezione: page › SECTION › colonna › gruppo › frame.
+> E cercare il frame camminando dalla page senza tetto va in **timeout**, perché attraversa le
+> 203 pagine complete prima di arrivare all'ultima sezione.
+
+**Il conto del giro, che è il risultato che vale.** Il ritaglio affiancato aveva elencato quattro
+difetti: **tre veri e uno falso**, e uno dei tre l'avevo archiviato come falso per due letture di
+fila. *La regola del progetto è scritta al contrario — census moved but looks wrong ⇒ believe the
+eye — e l'ho applicata solo dopo che il diff ha ripresentato la stessa regione con picco 140,6 e
+nessuno scostamento capace di abbassarla.*
+
+**Fatti del kit da non ri-derivare.** Nei `.btn-primary` di `ui-elements-form` il discriminante
+fra «con icona» e «senza» è **nel testo**: `textContent` include il `<title>` dell'SVG, quindi
+«Lorem ipsum primary button» *è* «primary button» **con** l'icona e «primary button» nudo è
+**senza**. Larghezze: `btn-xs` **142,84 senza** e **170,84 con** (Δ 28 = icona 24 + gap 4);
+`btn` **165,25** e **193,25**. La pillola `GenericForm - Message` ha **sei** `btn-xs btn-primary`,
+tutti senza icona.
+
+> **Due predicati indipendenti hanno dato lo stesso insieme, ed è questo ad aver autorizzato la
+> scrittura**: il **contesto** (`wrap > Corpo > button-group · .btn-contai`, cioè la pillola
+> Message) e `Icon Type` uguale al **default della property** (il `+`), contro l'icona scelta dai
+> bottoni corretti. Sedici nodi in entrambi i casi — e nella stessa pillola **due fratelli erano
+> già giusti**, che è il rilevatore che non chiede il kit.
+
+> **La forma stabile delle descrizioni applicata per sbaglio a un TEXT di CONTENUTO.** Un `p`
+> diceva `Il «div» contenitore ’.form-inline’` dove il kit dà `Il <div> contenitore
+> '.form-inline'`: quella convenzione esiste perché `node.description` ri-scappa le entità a ogni
+> scrittura, e sui `characters` non serve. A nominarlo non è servito il kit — i **tre `p`
+> fratelli** della stessa pillola portano già `<div>` e l'apostrofo ASCII.
+
+⚠ Quando si riscrivono i `characters` per correggere dei caratteri, **gli indici si calcolano sul
+testo di FIGMA**, non su quello del kit: le stringhe portano `U+200B` dopo i trattini
+(`col-​xs-​12`), quindi la sottostringa si cerca con una regex che li tolleri. E `characters`
+propaga il font del primo carattere: i range vanno riscritti **tutti**, Regular compreso.

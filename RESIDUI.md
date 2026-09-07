@@ -290,9 +290,49 @@ di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`*
 
 📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
+</details>
+
 ---
 
-### 56 · `select`: le varianti di feedback rendono un'icona che il kit non ha — 🔴 aperta il 07/09
+### 56 · ~~`select`: le varianti di feedback rendono un'icona che il kit non ha~~ — CHIUSA il 07/09
+
+**Sei varianti spente, zero pixel**, cancello identico riga per riga sulle quattro parti
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), zero
+stantie e zero sbordi. Il nodo `.input-state` resta nell'albero — spegnerlo è la forma
+reversibile della decisione, e la ragione sta nella descrizione del set, che è dove il
+prossimo censimento guarda prima di riaccenderlo.
+
+**La misura** (`scratchpad/sonda-select-errore.mjs`, DOM di `ui-elements-form` a 414 e 1334,
+identici): dei **cinque `.form-group.has-error`** resi, **quattro portano l'icona** (tre
+`<input>` e una `<textarea>`) e **uno no, ed è il select**. E i tre `.form-group` il cui
+controllo è un select — `default`, `disabled`, `has-error` — rendono l'etichetta **59,11 tutti
+e tre**: non c'è niente che si sposti per far posto a un'icona. *Il positivo di controllo è
+sulla stessa pagina, quindi l'assenza è una prova e non un selettore rotto.*
+
+> ⚠ **Il predicato «il gruppo contiene un select» è troppo largo e assolve il caso
+> contrario.** Alla prima corsa un `.form-group.has-warning` è uscito «col select **e** con
+> l'icona», che avrebbe smentito la voce: lì il controllo è un `<input>` e il select è il
+> **prefisso internazionale** dentro un `.input-group-addon`, quindi l'icona appartiene
+> all'input. Il discriminante è che il select non stia in un addon — e senza quella riga la
+> voce si sarebbe chiusa con la conclusione opposta.
+
+> **E la voce diceva il difetto giusto sul tier sbagliato: la resa in pagina era già
+> corretta.** Le quattro istanze vive — tutte su `ui-elements-form`, variante `error`, una per
+> banda — avevano **già `visible: false`** come override, e rendono `labelW 60` (il kit dà
+> 59,11, il pavimento di arrotondamento del TEXT già dichiarato). *Quando ogni consumatore
+> corretto sovrascrive la stessa cosa, l'override non è una scelta editoriale: è la firma di
+> una main sbagliata* — 4 su 4, e per questo la correzione non poteva muovere un pixel.
+
+> **Nessuna BOOLEAN `show-state-icon`.** Era l'alternativa che la voce proponeva, ed è la forma
+> che il file usa per una presenza; ma nel kit **nessun select la accenderebbe**, e una property
+> che nessun consumatore usa è la macchina di segnaposto nascosti criticata altrove. La
+> presenza si riapre il giorno in cui il kit la rende.
+
+📄 [`scratchpad/sonda-select-errore.mjs`](scratchpad/sonda-select-errore.mjs) · descrizione del
+set `select` (`2019:4719`), sezione «L'ICONA DI STATO NON VA SUL SELECT»
+
+<details><summary>La voce come era scritta</summary>
+
 
 Trovata chiudendo la §6. Le varianti `feedback=error|warning|valid` di `select`
 (`2019:4719`) portano l'icona di stato dentro il campo, come le sorelle di `text-field`. Nel
@@ -317,6 +357,40 @@ il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
 ---
 
 ## 🟡 Chiedono una misura kit-side o una decisione
+
+### 57. Il gap fra etichetta e icona in coda di `link` (07/09)
+
+**Trovata dal cancello visivo di `ui-elements-form`, misurata, non eseguita: è un giro di
+famiglia (~129 istanze su schermate chiuse), non di schermata.**
+
+Il kit, misurato dal DOM su `a.btn.btn-xs.btn-default.btn-link` («Quid nostrur», box-messages di
+`ui-elements-form`, 1334):
+
+```
+133,16 = 4 (padL) + 97,16 (testo) + 0 (gap) + 24 (icona) + 4 (margin-right icona) + 4 (padR)
+```
+
+cioè **gap 0** fra testo e icona, e i 4 px stanno *dopo* l'icona (`margin-right` dello
+`span.icon`). Figma ha **gap 4** e nessun margine dopo: il totale coincide, la distribuzione no,
+e il testo esce 4 px più a sinistra perché il blocco è allineato a destra. Misurato
+sull'inchiostro dei due raster a scala 1:
+
+| | testo | freccia |
+|---|---|---|
+| kit | 331..427 | 432..446 |
+| Figma | 327..423 | 433..447 |
+
+⚠ **Il `padding: 2px 4px` di quel link non contraddice la nota «`.btn-link` azzera il padding»**:
+quel link **segue un `.btn`**, quindi vince `.btn + .btn-xs.btn-default:not(.btn-cta)`
+(`core.css:9974`) — la stessa regola sul fratello adiacente già modellata come `Margin=default`.
+
+**Che cosa serve prima di eseguire.** Un censimento kit-side di **quante icone in coda portano
+davvero quel `margin-right: 4`**: se è l'utility `ms-1`/`me-1` è per consumatore, se è una regola
+della classe è del componente. Finché non è misurato, spostare il gap sulla main muove ~129
+istanze su schermate chiuse per un difetto che **non muove nessuna altezza** — e quindi nessun
+cancello numerico direbbe se la correzione è arrivata.
+
+---
 
 ### ~~5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra~~ — CHIUSA il 05/09
 
@@ -1954,14 +2028,19 @@ e' una famiglia.
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `590 486,0601`** — 179 058,2225 · 138 363,3148 · 136 736,9683 · 136 327,5545,
-impronte `300844740 · 2732338824 · 1580836130 · 2136477023`, verificate **riga per riga**
+**204 altezze, `678 931,6942`** — 207 469,8377 · 158 823,5955 · 156 673,8374 · 155 964,4236,
+impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, verificate **riga per riga**
 contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero stantie, zero sbordi.
 
-⚠ Il totale sale a ogni pillola composta di `ui-elements-form`, che è entrata nel ciclo il 05/09
-(204 righe invece di 200). L'ultimo giro — la pillola [8] Message — ha portato **+4920 /
-+3508,80 / +3258,40 / +3030,40**, cioè la pillola più il `margin-bottom` di `.main-pills`
-(16/24/32/32) alla cifra. **Le 200 righe preesistenti sono identiche**, ed è quello il cancello.
+⚠ **Questa sezione era stale di quattro giri** (citava `590 486,0601` e le impronte del 05/09,
+di quando `ui-elements-form` era composta a metà) e nessuno se n'era accorto, perché il gate lo
+si rilancia sempre e si confronta col **repo**, mai con questo paragrafo. *Un numero scritto in
+prosa accanto a uno che si rigenera è una copia in cache: o si rigenera anche lui, o va detto
+che è una fotografia con una data.* Il valore vivo lo dà
+`python3 tools/gate/impronta_altezze.py`.
+
+`ui-elements-form` è entrata nel ciclo il 05/09 (204 righe invece di 200) ed è **chiusa il
+07/09**: le sue quattro righe sono 39 819,1953 · 28 298,5859 · 27 499,5039 · 26 969,0039.
 
 ⚠ E in quel giro il cancello ha fatto **più** che confermare: il delta di lg era 44 più piccolo
 di quanto la misura diretta della pillola prevedesse, e quei 44 erano una **lettura stantia** su

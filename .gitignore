@@ -142,5 +142,7 @@ scratchpad/fs*/
 # ⚠ E un raster salvato e' una fotografia con una data: il 06/09 un `figma-lg.png`
 # precedente a una correzione di colore ha prodotto mezza diagnosi sbagliata. Tenerli
 # fuori dal repo e' anche il modo di non farli sembrare una fonte.
-scratchpad/uiform-gate/
+# ⚠ Il glob porta l'asterisco di proposito: il 07/09 un secondo giro ha scritto in
+# `uiform-gate2/` e la riga senza asterisco non lo copriva. Chiude la classe, non il caso.
+scratchpad/uiform-gate*/
 scratchpad/uiform-scatti/
