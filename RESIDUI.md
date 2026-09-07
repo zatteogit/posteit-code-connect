@@ -232,67 +232,87 @@ componente (documentato per `form-01`/`form-privacy`/`vol-01`), o manca. Da cens
 
 ---
 
-### 6. `text-field`: l'etichetta flottante sta 5px troppo in alto — APERTA il 06/09
+### 6. ~~`text-field`: l'etichetta flottante sta 5px troppo in alto~~ — CHIUSA il 07/09
 
-Trovata dal cancello visivo del fieldset 4 di `ui-elements-form`: sul `.form-group.form-group-abs`
-con `label.control-label.stable` (l'etichetta **sopra** il campo) l'inchiostro dell'etichetta
-in Figma sta **5px più in alto** del kit. Non è una lettura a occhio: `scostamento.py` sulla
-regione dell'etichetta a xs dà il minimo a `dy=−5` con diff **7,19**, contro **91,2** di picco
-a `dy=0` — cioè uno spostamento pulito, non contenuto diverso.
+Eseguita nell'ordine che la voce prescriveva — **prima `select`** (controllo positivo della
+ricetta), poi `text-field` — e ri-censita prima di scrivere, come la voce stessa chiedeva.
+**Due dei suoi numeri erano vecchi e una delle sue premesse era falsa.**
 
-**La misura kit-side, già fatta.** `.form-group.form-group-abs label.stable` (`core.css:4869-4877`)
-è `position: absolute`, `top: 3px`, `transform: translateY(-116%)`, `font-size: .875rem` con
-interlinea 24 → blocco alto 24, il cui **bordo superiore cade a 3,16 dalla cima della banda di
-28** che il `margin-top` del form-group riserva (`138 + 3 − 0,116×24 = 113,16`, con la banda che
-parte a 110). Restano **0,84** fra il fondo dell'etichetta e la cima dell'input.
+| la voce diceva | la misura del 07/09 |
+|---|---|
+| «`text-field` ha 96 istanze vive su cinque schermate chiuse» | **224 su otto schermate**, sette chiuse |
+| «`select` ha zero istanze vive» | ne ha **3 per banda** su `ui-elements-form`, composte nel giro 17 |
+| «la banda dei 28 non è la stessa in tutte le varianti» | vero, e **non solo per `content=none`**: tre schermate non hanno affatto `.form-group-abs` |
 
-**Che cosa fa Figma oggi.** `label-container` è `FIXED 28`, `HORIZONTAL`,
-`counterAxisAlignItems: CENTER`, `paddingBottom: 8`: lo spazio disponibile è 20, il TEXT è 24,
-quindi il testo si centra a **y = −2**. Inchiostro a 4,5..15,18 invece di ~9,7..20,3.
+**Il kit ha sei forme, non tre** (`tools/gate/sonda_label_abs.mjs`, **212 etichette su 51
+pagine × 4 larghezze**, dati in `scratchpad/label-abs-kit.json`):
 
-**La correzione è di due numeri e non muove nessuna scatola** — il contenitore resta `FIXED 28`:
-`counterAxisAlignItems: 'MIN'`, `paddingTop: 3,16`, `paddingBottom: 0,84`.
+| forma | dove sta il box dell'etichetta | n |
+|---|---:|---:|
+| alzata, **senza** icona di stato | **3,16** dalla cima della banda | 112 |
+| alzata, **con** l'icona di stato | **1,782** (inchiostro 4,782; icona a **7,94**) | 32 |
+| a riposo **dentro** il campo | 34 | 64 |
+| `.label-like.stable` (`top: 0`) | 0,16 | 4 |
 
-⚠ **Non eseguita in quel giro, e la ragione è il perimetro.** `text-field` ha **96 istanze vive**
-sulle 204 bande, su cinque schermate **chiuse** (`login`, `form-01`, `form-02`, `form-privacy`,
-`vol-01`). E la banda dei 28 non è la stessa in tutte le varianti: `content=none` è l'etichetta
-**flottante dentro** il campo, che nel kit ha un'altra regola (`:has(+ .form-control:not(:placeholder-shown))`,
-`core.css:4896-4903`) e va misurata a parte. *Correggere una famiglia sulla misura di un solo
-consumatore* è l'errore che questo file ha già pagato: prima si misurano le tre forme
-(`none` a riposo, `none` con valore, `placeholder`/`value`), poi si scrive.
+**La ricetta, e perché un padding solo serve due figli.** `paddingTop: 2,32`,
+`paddingBottom: 0` sul `label-container` (che resta `FIXED 28` con
+`counterAxisAlignItems: CENTER`): il TEXT alto 24 esce a **3,16** e l'icona alta 14,44 a
+**7,94** — tutti e due i valori del kit — perché **con `CENTER` conta solo la differenza dei
+due padding, e ogni figlio si centra per conto proprio**. Il `2,32` è `2 × 3,16 − 4`, dove il
+4 è l'avanzo della banda sul testo.
 
-⚠ **E la famiglia è due, non una** (06/09, giro 17). Lo stesso scarto sta su `select`, che
-porta la propria etichetta con lo stesso `label-container` `FIXED 28`: il cancello visivo del
-fieldset 5 la dà a **`dy=−6`** con la stessa firma pulita (nessun altro scostamento fra −8 e +8
-abbassa la differenza). Il perimetro però è opposto e rende la correzione **più facile, non più
-difficile**: `select` ha **zero istanze vive** sulle 204 bande — censite in quattro parti
-interlacciate, e i cinque riscontri di `getInstancesAsync` stanno dentro COMPONENT di altre page.
-Quando si esegue, si fa **prima** su `select` (nessuna schermata chiusa da ri-verificare) e la si
-usa come controllo positivo della ricetta, poi su `text-field`.
+⚠ **Residuo dichiarato: 1,378 sulle varianti con icona.** `CENTER` fissa lo scarto fra i due
+figli a `(24 − 14,44)/2 = 4,78`, e il kit ne chiede 6,16: la ricetta non può rendere esatte
+tutte e due le forme. Scelto di rendere esatta l'icona **e** la forma senza icona (112 casi su
+144), e di **nominare** il residuo nelle descrizioni dei tre set invece di nasconderlo.
 
-✅ **La ricetta e' PROVATA (06/09, giro 21): eseguita su `text-area`**, che e' la terza
-famiglia con lo stesso `label-container` e l'unica in cui il pattern del kit non e' ambiguo —
-un grep sul markup dice che **tutte e quattro le textarea del kit sono `form-group-abs`**.
-Quindici varianti, **zero consumatori vivi** (verificato con due metodi dai punti ciechi
-diversi: `getInstancesAsync` per variante, che non vede le istanze dentro uno SLOT, e una
-camminata su tutte e 18 le page con `skipInvisibleInstanceChildren = false`).
+**E la banda non è la stessa in tre schermate.** `landing`, `premium` e `cerca-spedizioni`
+**non hanno nessun `.form-group-abs`**: le loro istanze modellano il `.form-group` **in
+flusso** — etichetta `inline-block` con `margin-bottom: 4`, box a **1** dalla cima, che è la
+discesa della riga inline (ed è anche il motivo per cui lì il gruppo misura 93 e non 92). Le
+**32 istanze** (8 per banda) portano `paddingTop: 0, paddingBottom: 2`, con la ragione scritta
+nel nome del nodo. ⚠ Quelle sei per banda avevano **già** un override di `paddingBottom`, cioè
+la main non le raggiungeva: la scrittura sul `paddingTop` invece sì, e le ha lasciate in uno
+stato ibrido finché non sono state portate alla ricetta in flusso. *Un override parziale su un
+campo solo è la firma di un pattern diverso, non di una dimenticanza.*
 
-⚠ **La forma da riusare non e' `padTop 3,16 / padBottom 0,84`: con `counterAxisAlignItems:
-'CENTER'` conta solo la DIFFERENZA dei due padding.** Su `text-area` bastano
-`paddingTop: 2,32`, `paddingBottom: 0` (`2 × 3,16 − 4 = 2,32`, dove il 4 e' l'avanzo della banda
-sul testo alto 24): il TEXT esce a 3,16 e l'icona di stato alta 14 a 8,16, contro i 7,94 del
-kit. Con `MIN` la ricetta scritta sopra e' equivalente — quello che va ricalcolato per ogni
-famiglia e' **l'avanzo**, cioe' `28 − altezza del figlio piu' alto`.
+**Fatto**: `text-field` (16 varianti), `select` (12 — ⚠ il frame della banda si chiamava
+`label-text`, come il suo unico figlio TEXT: rinominato `label-container` con la ragione),
+`text-area` (15, fatta nel giro 21). La misura, la ricetta e il residuo stanno ora nella
+**descrizione dei tre set**.
 
-*Un difetto identico su tre famiglie non e' la stessa correzione: a decidere e' quanti pattern
-del kit quella famiglia deve servire.* `text-area` uno (fatta), `select` uno (zero consumatori,
-la prossima), `text-field` due (96 istanze su cinque schermate chiuse, e le tre forme vanno
-misurate prima).
+**Cancello**: 204 frame, quattro impronte **identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e zero sbordi
+— previsto prima di misurare, perché il contenitore resta `FIXED 28`. Cancello visivo a scala
+1: «Telefono» (alzata, senza icona) da `dy=−5` a **`dx=0, dy=0`** con diff 7,74;
+«Errore - Cognome» (con icona) a `dy=+1` diff **7,27** contro 11,88 a `dy=0`, cioè il residuo
+di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`** diff 5,57.
 
-Costo del rinvio: 5px di inchiostro su ogni etichetta di campo del file. Costo dell'errore:
-cinque schermate chiuse da ri-verificare a vista.
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
-📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16 e §giro 17
+---
+
+### 56 · `select`: le varianti di feedback rendono un'icona che il kit non ha — 🔴 aperta il 07/09
+
+Trovata chiudendo la §6. Le varianti `feedback=error|warning|valid` di `select`
+(`2019:4719`) portano l'icona di stato dentro il campo, come le sorelle di `text-field`. Nel
+kit il `<select>` **non ce l'ha in nessuno stato**: l'icona è **markup esplicito**
+(`<span class="icon"><img input-state-*.svg>`), presente in `pills-light-genericform.html`
+alle righe **41-44** e **210-213** — cioè sugli `<input>` — e **assente alla 815**, che è il
+select in errore. Misurato nel giro 17: l'etichetta rende 59,11 **in tutti e tre gli stati**,
+quindi nel kit non c'è niente che si sposti per far posto a un'icona.
+
+*È la regola dell'ancora applicata a un elemento invece che a una famiglia: `.form-control` in
+errore è una cosa sola nel CSS, e a distinguere `<input>` da `<select>` è il markup — che
+l'icona la scrive su uno e non sull'altro.*
+
+**Che cosa serve per chiuderla**: censire i consumatori (al 07/09 `select` ha **3 istanze per
+banda**, tutte su `ui-elements-form`, composte nel giro 17) e poi decidere il carrier — spegnere
+il nodo sulle tre varianti, oppure una BOOLEAN `show-state-icon` di default `false`, che è la
+forma che il file usa per una presenza. ⚠ Non è un difetto di valore: l'icona è quella giusta e
+il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
+
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
 ---
 

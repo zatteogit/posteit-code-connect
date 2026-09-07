@@ -18054,3 +18054,55 @@ intatto — così niente di ciò che sta dentro si muove. Controllo positivo pri
 > **non ha sciolto niente**: la scatola vecchia era quella della colonna CTA, due livelli più
 > sotto. La firma si legge senza il kit — **un genitore `HUG` alto 32 con dentro un figlio da
 > 36** — ed è anche il rilevatore che dice su quale nodo perturbare.
+
+## Con `CENTER` conta solo la DIFFERENZA dei padding (07/09, l'etichetta flottante)
+
+Chiusa `RESIDUI.md` §6 — l'etichetta di `.form-group-abs` 5px troppo in alto — su tutte e tre
+le famiglie che portano lo stesso `label-container` (`text-field` 16 varianti, `select` 12,
+`text-area` 15) più **32 istanze** di pagina. Cancello: 204 frame, **quattro impronte identiche
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e
+zero sbordi — previsto **prima** di misurare, perché il contenitore resta `FIXED 28`.
+
+**Fatti del kit da non ri-derivare** (`tools/gate/sonda_label_abs.mjs`, **212 etichette su 51
+pagine × 4 larghezze**, dati in `scratchpad/label-abs-kit.json`): il box dell'etichetta rispetto
+alla banda di 28 che il `margin-top` riserva vale **3,16** quando è alzata senza icona di stato
+(112 casi), **1,782** quando l'icona c'è (32, con l'icona a **7,94**), **34** a riposo dentro il
+campo (64) e **0,16** su `.label-like.stable` (4). E `.form-group` **in flusso** — etichetta
+`inline-block` con `margin-bottom: 4` — mette il box a **1**, che è la discesa della riga inline
+e il motivo per cui lì il gruppo misura 93 e non 92.
+
+> **Con `counterAxisAlignItems: 'CENTER'` conta solo la DIFFERENZA dei due padding, e ogni
+> figlio si centra per conto proprio — quindi UN padding serve due figli di altezza diversa.**
+> `paddingTop: 2,32 / paddingBottom: 0` porta il TEXT alto 24 a 3,16 **e** l'icona alta 14,44 a
+> 7,94, tutti e due i valori del kit. Il 2,32 è `2 × 3,16 − 4`, dove il 4 è l'avanzo della banda
+> sul figlio più alto: *quello che va ricalcolato per ogni famiglia non sono i due numeri, è
+> l'avanzo.* ⚠ E il limite è la faccia dello stesso meccanismo: `CENTER` fissa lo scarto fra i
+> due figli a `(24 − 14,44)/2 = 4,78` mentre il kit ne chiede 6,16, quindi **1,378 di residuo
+> sulle varianti con icona** — reso esatto il caso maggioritario e **nominato** il residuo nelle
+> descrizioni dei tre set, invece di inseguirlo con un terzo numero.
+
+> **Un override che copre UN campo solo di una coppia è la firma di un pattern diverso, non di
+> una dimenticanza.** Le sei istanze per banda di `landing`, `premium` e `cerca-spedizioni`
+> avevano già un override di `paddingBottom` — quindi la main non le raggiungeva — mentre la
+> scrittura sul `paddingTop` sì: per una chiamata sono rimaste in uno **stato ibrido che nessuna
+> delle due ricette produce**. Quelle tre schermate non hanno affatto `.form-group-abs`: il
+> difetto non era il valore, era che modellano un pattern che la voce non sapeva esistesse.
+> *Prima di scrivere su una main, guarda QUALI campi i consumatori sovrascrivono, non quanti.*
+
+> **Una voce di backlog invecchia mentre la si esegue, e qui invecchiava per mano di questo
+> stesso diario.** Diceva «96 istanze su cinque schermate chiuse» (sono **224 su otto**) e
+> «`select` ha zero istanze vive» — ne ha tre per banda su `ui-elements-form`, composte dal giro
+> 17, cioè dal giro che ha aperto la voce. *Il ri-censimento non serve solo contro il tempo:
+> serve contro il lavoro che tu stesso hai fatto nel frattempo.*
+
+> **Un `top` e un `translateY` percentuale non hanno lo stesso riferimento, quindi la posizione
+> si misura e non si deriva.** `top: 3px` è relativo al `.form-group`, il `-116%` è dell'altezza
+> del blocco: il conto «`3 − 0,116 × 24`» dà 0,216 e il box cade a **3,16**. Due sistemi di
+> riferimento dentro lo stesso ricalcolo sono il caso in cui un'aritmetica plausibile sbaglia
+> di tre pixel senza che niente protesti.
+
+⚠ E il censimento per nome ha fallito su due famiglie su tre: il frame della banda di `select`
+si chiamava **`label-text`**, come il suo unico figlio TEXT, e quello di `text-area` porta un
+suffisso di ragione — `lc: null` su tutt'e due, che si legge come «quella famiglia non ce l'ha».
+Il predicato che regge è la **struttura** (il frame `FIXED 28` figlio della radice della
+variante), non il nome.

@@ -2707,3 +2707,101 @@ con dentro un figlio da 36**.
 
 Box `.box-messages-medium` con CTA: lg **86 ⇄ 130**, md **106 ⇄ 154**, sm **106 ⇄ 178** — il
 kit alla cifra su tutte e sei.
+
+---
+
+## L'etichetta flottante, chiusa (07/09) — sei forme, e la banda che non è la stessa
+
+`RESIDUI.md` §6, aperta il 06/09 dal cancello visivo del fieldset 4 e allargata dal fieldset 5.
+Eseguita nell'ordine che la voce prescriveva — **prima `select`**, che la voce dava a zero
+consumatori e serviva da controllo positivo, poi `text-field`.
+
+**Cancello**: 204 frame, quattro impronte **identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e zero sbordi
+— previsto **prima** di misurare, perché il `label-container` resta `FIXED 28` e la correzione
+è di due padding dentro una scatola che non cambia.
+
+### La misura: 212 etichette, 51 pagine × 4 larghezze
+
+`tools/gate/sonda_label_abs.mjs` legge, per ogni `.form-group`, la posizione del box
+dell'etichetta **rispetto alla banda** che il `margin-top` riserva — non rispetto al documento,
+che dipende da tutto ciò che sta sopra:
+
+```js
+const mt = parseFloat(sfg.marginTop) || 0
+const bandaY = bfg.y - mt
+… dallaBanda: r2(bl.y - bandaY), banda: r2(mt), allInput: r2(bi.y - (bl.y + bl.height))
+```
+
+Dati in `scratchpad/label-abs-kit.json`. Le forme sono **sei**, dove la voce ne dichiarava tre:
+
+| forma | box dell'etichetta | n |
+|---|---:|---:|
+| alzata, senza icona di stato | **3,16** | 112 |
+| alzata, **con** l'icona di stato | **1,782** (inchiostro 4,782; icona a **7,94**) | 32 |
+| a riposo dentro il campo | 34 | 64 |
+| `.label-like.stable` (`top: 0`) | 0,16 | 4 |
+
+> **Il `top: 3px` del kit non è la posizione: è il punto da cui si sottrae il `translateY`.**
+> `.form-group-abs label.stable` è `position: absolute; top: 3px; transform: translateY(-116%)`
+> con interlinea 24, quindi `3 − 0,116 × 24 = 0,216`… e il box cade a **3,16**, non a 0,216,
+> perché la percentuale del `translateY` è dell'**altezza del blocco** e il `top` è relativo al
+> `.form-group`, non alla banda. È la ragione per cui la misura si prende dal DOM e non si
+> deriva: due riferimenti diversi nello stesso ricalcolo.
+
+### La ricetta, e perché un padding solo serve due figli di altezza diversa
+
+`paddingTop: 2,32`, `paddingBottom: 0` (`counterAxisAlignItems` era già `CENTER`). Il TEXT
+alto 24 esce a **3,16**, l'icona di stato alta 14,44 a **7,94**: tutti e due i valori del kit,
+da **un** padding.
+
+> **Con `CENTER` conta solo la DIFFERENZA dei due padding, e ogni figlio si centra per conto
+> proprio.** `2,32 = 2 × 3,16 − 4`, dove il 4 è l'avanzo della banda sul testo
+> (`28 − 24`). Quello che va ricalcolato per ogni famiglia non sono i due numeri: è
+> **l'avanzo**, cioè `28 − altezza del figlio più alto`.
+
+⚠ **Residuo dichiarato: 1,378 sulle varianti con icona.** `CENTER` fissa lo scarto fra i due
+figli a `(24 − 14,44)/2 = 4,78` mentre il kit ne chiede 6,16: la ricetta non può rendere
+esatte tutte e due le forme. Scelto di rendere esatta l'**icona** e la forma senza icona (112
+casi su 144), e di **nominare** il residuo nelle descrizioni dei tre set — che è la stessa
+scelta già fatta per l'arrotondamento della scatola di un TEXT.
+
+### La premessa falsa della voce: tre schermate non hanno `.form-group-abs`
+
+`landing`, `premium` e `cerca-spedizioni` modellano il `.form-group` **in flusso**: etichetta
+`inline-block` con `margin-bottom: 4`, box a **1** dalla cima della banda — la discesa della
+riga inline, che è anche il motivo per cui lì il gruppo misura **93** e non 92. Le **32
+istanze** (8 per banda) portano `paddingTop: 0, paddingBottom: 2`, con la ragione nel nome del
+nodo.
+
+> ⚠ **Quelle sei per banda avevano già un override di `paddingBottom`, cioè la main non le
+> raggiungeva — ma la scrittura sul `paddingTop` sì.** Per una chiamata sono rimaste in uno
+> stato **ibrido**, che nessuna delle due ricette produce. *Un override che copre un campo solo
+> di una coppia è la firma di un pattern diverso, non di una dimenticanza: prima di scrivere
+> sulla main, guarda quali campi i consumatori sovrascrivono, non quanti.*
+
+### E i numeri della voce erano vecchi in due modi
+
+«96 istanze su cinque schermate chiuse» → **224 su otto**, sette chiuse. «`select` ha zero
+istanze vive» → ne ha **3 per banda** su `ui-elements-form`, composte nel giro 17, cioè da
+questo stesso diario. *Una voce di backlog invecchia mentre la si esegue*, e il costo qui
+sarebbe stato correggere `select` senza ri-verificare la schermata che la usa.
+
+⚠ Il frame della banda di `select` si chiamava **`label-text`**, come il suo unico figlio TEXT:
+il censimento per nome rispondeva `lc: null` su quella famiglia e su `text-area` (che porta un
+suffisso di ragione). Rinominato `label-container` con la ragione. *Un censimento per nome non
+trova gli stessi oggetti in famiglie gemelle* — ennesima volta, e qui il predicato che regge è
+la **struttura** (il frame `FIXED 28` figlio della radice), non il nome.
+
+### Il cancello visivo
+
+| regione | prima | dopo |
+|---|---|---|
+| «Telefono» (alzata, senza icona) | `dy=−5`, diff 7,19 contro 91,2 di picco | **`dx=0, dy=0`**, diff 7,74 |
+| «Errore - Cognome» (con icona) | — | `dy=+1` diff **7,27** contro 11,88 a `dy=0` — il residuo di 1,378 previsto |
+| «Codice fiscale» su `landing` (in flusso) | — | **`dx=0, dy=0`**, diff 5,57 |
+
+⚠ Trovato di passaggio e **non chiuso**: le varianti `feedback=error|warning|valid` di `select`
+in Figma rendono l'icona di stato, mentre nel kit il `<select>` in errore **non ce l'ha** — la
+nota del 05/09 dice che quell'icona è markup esplicito, presente alle righe 41-44 e 210-213 e
+**assente alla 815**. Da aprire come voce.
