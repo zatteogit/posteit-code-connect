@@ -18277,3 +18277,59 @@ legame; censite tutte e 204 le bande, zero altri casi.
 > sul sottoalbero della pillola, e mescolava due popolazioni (le spunte bianche dei controlli
 > spuntati, che il kit vuole bianche). *Un conteggio che non torna col kit va ristretto al
 > perimetro dell'ancora prima di essere letto come una differenza.*
+
+## Un criterio che si misura batte uno che si giudica (07/09, il tier STRUCTURE esteso)
+
+Il 05/09 avevo creato STRUCTURE coi sette pezzi del guscio di pagina e lasciato fuori sette
+contenitori «perche' non danno forma alla pagina» — un **giudizio**. L'utente ha riformulato il
+predicato in una forma misurabile: *«tutta la roba che non dipinge e contiene altra roba e'
+struttura»*. Applicato: **223 set censiti, 209 dipingono, 14 no**; dei 14 quelli che
+**contengono** (almeno uno SLOT) sono **12**, sette gia' STRUCTURE, **cinque promossi** —
+`.content-editable-area`, `.tab-panel`, `.tab-content`, `.offcanvas-item`, `.offcanvas-panel`.
+Layout: **12 STRUCTURE + 2 COMPONENT**. Cancello: 204 frame, **quattro impronte identiche al
+baseline** (1451243761 · 3716707128 · 1553767267 · 3976820568), zero stantie e zero sbordi.
+
+> **Il predicato ha DUE termini e il secondo scarta tre famiglie.** `.summary-field`,
+> `.slider-item-label-container` e `footer-link` non dipingono e hanno **zero slot**: sono
+> foglie, non contengono niente. E i due che restano COMPONENT su Layout dipingono davvero —
+> `main-pills` (fondo, bordo, raggio, ombra) e `form-fieldset` (`fieldset.separator` =
+> `border-bottom: 8px`, `core.css:4796`). *Un predicato a un termine solo avrebbe promosso tre
+> foglie e lasciato in piedi la domanda su chi dipinge.*
+
+> **Promuovere a STRUCTURE vuol dire SPUBBLICARE, e il costo si misura prima di scrivere.** Il
+> punto come primo carattere non e' una convenzione grafica: e' cio' che esclude dalla libreria
+> pubblicata, e tutti e sette gli STRUCTURE preesistenti ce l'hanno. Due dei cinque l'hanno
+> preso (`content-editable-area`, `tab-panel`). La guardia che rende sicura l'operazione e' il
+> censimento delle **istanze autorate in pagina** su tutte e 204 le bande — camminando i frame
+> ed entrando in un'INSTANCE **solo attraverso uno SLOT**, mai `getInstancesAsync`: per tutti e
+> cinque **zero**, quindi nessuno le inserisce e non si toglie niente a nessuno.
+
+> **Lo stesso censimento ha trovato i due casi in cui i due criteri NON concordano, ed e' il
+> dato che decide.** `tile-field` e `carousel-track` non dipingono e contengono, ma sono
+> composti in pagina — **184** istanze autorate il primo (bacheca 24, conti 80, carte 80) e
+> **22** il secondo (home 6, myposte-index 12, brand 4). Vale la decisione del 05/09: il secondo
+> criterio si applica **dove concorda col primo**. `tile-field` resta BUILDING BLOCK — le sue
+> istanze vivono nello SLOT `Fields` di `tile-content`, che e' la definizione stessa di building
+> block, e portarlo su Layout lo separerebbe da `tile` e `tile-content`.
+
+> **`carousel-track` e' l'eccezione, per decisione esplicita dell'utente ripetuta due volte** —
+> *«per me e' un contenitore quindi non puo' essere un componente usato dall'utente cosi'
+> com'e'»* dopo aver letto la misura che diceva COMPONENT. Eseguito: `.carousel-track`,
+> STRUCTURE. Il costo sta scritto nella risposta e qui: le 22 istanze vive **non si staccano**,
+> ma una pista nuova non si inserisce piu' dal pannello — si duplica una esistente, e le 8
+> ancora FRAME grezzi da migrare (`RESIDUI.md` §28) si faranno cosi'.
+
+> ⚠ **E resta in `Containment/Caroselli`, non su Layout: e' il primo STRUCTURE fuori da
+> Layout.** Il tier e' una proprieta' del **componente**, la page e' la tassonomia della
+> **famiglia**: portarlo via separerebbe `.carousel-track` da `.carousel-b`,
+> `.carousel-arrows` e `.carousel-dots`. E' la regola gia' pagata su `social-bar` il 03/09 —
+> *la famiglia si sposta intera o non si sposta* — e va scritta, altrimenti la prossima
+> passata legge quel blocco come un'incoerenza da uniformare.
+
+**La ricetta della promozione, esaustiva invece che enumerata**: per ogni nodo del blocco, ogni
+campo legato a `tier/<X>/{surface,border,pill,label}` passa a `tier/structure/<K>` — scrivendo
+il **grezzo risolto prima** di legare, perche' e' il grezzo che rende — piu' il testo e il nome
+della pill, il nome del blocco e il titolo. Cinque legami per blocco (fondo e bordo del blocco,
+fill della pill, fill dell'etichetta, fill del filo), trovati senza sapere com'e' fatto un
+cartiglio. Verifica in chiamata pulita: **zero divergenze fra grezzo e risolto** su Layout e
+Containment.

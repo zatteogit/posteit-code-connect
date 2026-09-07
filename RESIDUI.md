@@ -1226,7 +1226,14 @@ facevano già (`counterAxisAlignItems: CENTER` su una riga da 940 con la pista a
 Nessun valore inventato, posizione delle card invariata, quattro impronte identiche al baseline.
 
 Resta aperto il solo **cambio di carrier**: sono ancora FRAME di pagina invece di istanze di
-`carousel-track`, quindi la ricetta è scritta otto volte. Si fa nel giro della loro schermata.
+`.carousel-track`, quindi la ricetta è scritta otto volte. Si fa nel giro della loro schermata.
+
+⚠ **E dal 07/09 la famiglia si chiama `.carousel-track` ed è tier STRUCTURE** (decisione
+dell'utente, thread 1915507148: *«per me è un contenitore quindi non può essere un componente
+usato dall'utente così com'è»*, dopo aver letto la misura che ne contava 22 istanze composte in
+pagina). Il punto esclude dalla libreria pubblicata: le 22 istanze vive **non si staccano**, ma
+una pista nuova non si inserisce più dal pannello — queste otto si migrano **duplicando
+un'istanza esistente**, non inserendola.
 
 > **La ricetta canonica, verificata su dieci righe il 05/09**: riga `paddingTop` 24 (xs·sm) /
 > 32 (md·lg), pista `traccia + 23` con `padV 8/15` e `AUTO`, riga `paddingBottom` **16**. Il 16
