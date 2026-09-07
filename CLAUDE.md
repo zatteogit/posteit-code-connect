@@ -18152,3 +18152,62 @@ la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergi
 **34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
 giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
 di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.
+
+## La fascia `content_campaign`, e le quattro forme di catena del kit (07/09)
+
+Rilievo dell'utente su un thread Figma — *«no, mi hai frainteso. Rendiamolo una fascia content
+a tutti gli effetti!!!»* — dopo che avevo proposto di spostare `banner-campaign` su un'altra
+page. Costruito il componente **`content_campaign`** (`21369:3885`, page `Fasce Content`, asse
+`breakpoint` × 4) e **migrate 56 istanze** su otto pagine: landing 12, premium 12,
+scheda-default 12, home 4, brand 4, cerca 4, serv-online-pagamenti 4, serv-online-spedizioni 4.
+Cancello: 204 frame, **quattro impronte identiche riga per riga al baseline** (1451243761 ·
+3716707128 · 1553767267 · 3976820568), zero stantie, zero sbordi.
+
+**Fatti del kit da non ri-derivare** (`scratchpad/catene.py`, tutti i `pills-campaign-alfa`
+inclusi dal markup, catena di antenati ricostruita): il kit ha **quattro** forme di catena, non
+una — **A** `content › content-wrap › container › row › col-xs-12` (10 occorrenze), **A'** con
+la `col` che porta un `p-0` (1), **B** con una `row-space` in più che porta il proprio
+`margin-top` (3), **C** la vetrina (2). La fascia modella **A/A'**, cioè 11 delle 14 occorrenze
+di produzione; il livello in più di **B è del CONSUMATORE** — porta solo il `margin-top` della
+`.row-space`, e la migrazione lo trasporta come `paddingTop` dello slot `container`.
+
+> **Avevo pubblicato «una catena sola» su un thread, e a smentirmi è stato il mio stesso
+> script.** La misura non era stata fatta: avevo generalizzato dal primo consumatore aperto. Il
+> costo di una generalizzazione pubblicata su un commento è che diventa la base della domanda
+> successiva — e la correzione è arrivata come una seconda risposta sullo stesso thread, non
+> come una revisione silenziosa. *Quando si scrive un fatto del kit in un posto che altri
+> leggeranno, il campione è uno finché non lo si conta.*
+
+> **Il padding che il consumatore aggiunge si trasporta DATA-DRIVEN, non si riscrive.** La
+> passata somma i `paddingTop` di ogni frame intermedio della catena vecchia e li scrive sullo
+> slot della fascia nuova: `brand` e `cerca` sono usciti **16 · 16 · 24 · 24** da soli — cioè il
+> `component/main/row-space/margin-top` del kit — e le altre sei pagine 0. Nessun numero scritto
+> a mano, e il fatto che i due valori coincidano con un token che esiste è la verifica.
+
+> ⚠ **Scrivere `paddingTop` su uno SLOT ne rigenera l'id**, quindi una seconda scrittura sul
+> riferimento catturato prima fallisce con «node does not exist» e — `use_figma` essendo
+> transazionale — annulla l'intera chiamata. Si ri-trova lo slot prima di ogni scrittura, e si
+> usa `setBoundVariable('paddingTop', bv)` **da solo**: il legame porta con sé anche il valore,
+> quindi una chiamata sostituisce valore e binding insieme.
+
+> ⚠ **Una passata che ri-scandisce l'albero a ogni iterazione va in timeout su otto pagine.**
+> La forma che regge fa **una scansione per frame**, raccoglie gli indici dei blocchi da
+> migrare, e migra per indice — con la profondità della ricerca limitata e
+> `skipInvisibleInstanceChildren = true`. Dopo il timeout la regola vale come sempre: si
+> rilegge lo stato prima di ri-eseguire (era passata solo la prova controllata).
+
+> **La verifica che la migrazione è geometry-preserving non è il cancello di fine giro: è il
+> log per blocco.** Ogni riga stampa `hOld` e `hNew` del blocco e l'altezza del frame prima e
+> dopo — **zero differenze su tutte e 56**, e il cancello a fine giro è la conferma
+> indipendente, non la prova.
+
+> ⚠ **Il gate d'igiene sui margini di sezione risponde `[]` su una page costruita con FRAME di
+> primo livello** — `Fasce Content` è una di quelle, e la risposta vuota si legge come «tutto a
+> posto» senza aver guardato niente. Lì il predicato che funziona è lo **sbordo figlio contro
+> genitore**, che non chiede di sapere come è fatta la page.
+
+> ⚠ E `sed 'espressione' f.js > f.js` **tronca il file prima di leggerlo**: nel ciclo che
+> generava le quattro parti del cancello, la prima iterazione ha azzerato l'originale e le altre
+> tre hanno letto il vuoto. Lo script del cancello va preso **dal repo**
+> (`tools/gate/dump_altezze.js`), che è la sua definizione — la copia nello scratchpad è una
+> comodità, e una comodità senza undo.
