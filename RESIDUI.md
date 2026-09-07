@@ -2427,80 +2427,117 @@ la ragione (`.pull-right`, il float) nel nome del nodo — perche' e' l'eccezion
 ragione scritta il prossimo censimento la uniforma. Censimento: `scratchpad/sonda-btn-align-v.mjs`.
 
 
-### 61 · Il `ms-1` sull'icona in coda: 7 nodi `link` corti di 4 — ⚪ misurata l'08/09
+### 61 · ~~Il `ms-1` sull'icona in coda~~ — **CHIUSA l'08/09**
 
-**Residuo dichiarato della §57, e non è stato introdotto da lei.** Il censimento kit-side
-(`scratchpad/btn-icona-pos.json`, 988 `.btn` con icona) separa i 141 casi con l'icona in coda in
-due popolazioni: **108** con `class="icon"` nuda (gap 0 — è il modello del componente, corretto
-l'08/09) e **33** con `class="icon ms-1"`, cioè l'utility scritta dal consumatore, che aggiunge 4
-fra etichetta e icona.
+Non erano 7 nodi ma **26** — il censimento della voce contava i nodi *del kit* (7 elementi
+distinti) invece delle *istanze Figma* (`myposte-index` 4 per banda, `bacheca` 2+2+3+3, perché
+«Segna come letto» è `hidden-xs hidden-sm` e a xs e sm non rende).
 
-I 33 sono **17 nodi distinti**, di cui **7 con `.btn-link`** — quindi della famiglia `link`:
+Scritto `itemSpacing = 4` e rinominati **`link ms-1`**, così il nome dichiara l'utility che porta
+il valore. La preoccupazione della voce — «4 px su un bottone corto possono spostare un punto di
+andata a capo su due schermate chiuse» — non si è realizzata: eseguita insieme alla §62, le
+larghezze finali coincidono col kit entro **+0,94** su undici firme su undici, e il cancello è
+identico riga per riga.
 
-| schermata | nodi | larghezze rese nel kit |
-|---|---:|---|
-| `bacheca` | 3 | 95,55 · 148,22 · 167,03 |
-| `myposte-index` | 4 | 96,06 · 102,5 · 203,22 · 218,11 |
-
-Gli altri 10 sono `btn btn-xs btn-default mb-0 pb-0` senza `.btn-link` (famiglia
-`button-default`, che ha un altro modello: `wrap` a gap 0) e vanno guardati a parte.
-
-**Perché non è stata eseguita.** Nel kit un `.btn-link` con `ms-1` misura `L + 4 + 24 + 4 = L+32`
-e Figma dà `L+28`: quei sette erano corti di 4 **anche prima** della correzione dell'08/09, che
-non li ha peggiorati. Ma metterci l'`itemSpacing: 4` come override d'istanza **cambia la
-larghezza**, e `bacheca` e `myposte-index` sono due schermate **chiuse**: 4 px su un bottone
-corto possono spostare un punto di andata a capo.
-
-**Che cosa serve per chiuderla**: misurare, per ognuno dei sette, se il contenitore ha 4 px di
-margine — cioè se l'allargamento è assorbito — e poi l'override con la ragione (`ms-1`) nel nome
-del nodo, perché *è l'eccezione, e senza la ragione scritta il prossimo censimento la uniforma*.
+Misure e tabella in
+[`scratchpad/link-fixed-hug.md`](scratchpad/link-fixed-hug.md).
 
 ---
 
-### 62 · 80 istanze di `link` sono `sizH: FIXED` dove il kit dà un `«a»` largo quanto il testo — 🔴 misurata l'08/09
+### 62 · ~~80 istanze di `link` sono `sizH: FIXED`~~ — **CHIUSA l'08/09**
 
-**Il numero è su tutte e 204 le bande, non su una.** Censimento sincrono per firma strutturale
-(istanza con `Icon Position` e un figlio `TEXT` diretto — che è ciò che distingue `link` e
-`title-link` da `button-default`, il cui unico figlio è un `wrap`): **349 istanze**, di cui **80
-`FIXED`**, esattamente **20 per banda**, su **quattro schermate**:
+Il ri-censimento ha **ribaltato la diagnosi**: le 80 sono quattro popolazioni, e il difetto
+dominante non è il sizing ma il **contenuto**.
 
-| schermata | nodi per banda | stato del ciclo |
-|---|---:|---|
-| `myposte-index` | 17 | chiusa |
-| `documentale` | 1 | chiusa |
-| `glossario` | 1 | chiusa |
-| `login` | 1 | chiusa |
+| gruppo | n | Δ contro il kit | che cos'era |
+|---|---:|---|---|
+| **contenuto sbagliato** (`myposte-index`) | 40 | da −68 a +54 | «Scopri i dettagli» dove il kit dà tre etichette diverse; **«Link»** — il default della property — dove il kit dà «Lorem ipsum» e «Vai al profilo finanziario» |
+| contenuto giusto, larghezza sbagliata | 24 | +6,64 | «Vedi dettaglio» |
+| **`FIXED` inerti al valore giusto** | 8 | +0,89 / +0,59 | `documentale`, `glossario` — nessun difetto di resa |
+| larghezza sbagliata | 4 | **−21,42** | `login`: il `FIXED 217` **ritagliava** 22 px del naturale 239 |
 
-Le larghezze congelate sono **117 · 142 · 150 · 180 · 200 · 217**, **identiche alle quattro
-bande** — cioè un valore per nodo che non risponde al breakpoint.
+Eseguita in tre passi, e l'ordine è il punto — **contenuto → gap → `HUG`**: con `HUG` per primo
+la larghezza esce da un testo sbagliato, col gap dopo cambia una seconda volta. 40 `Label`
+(`setProperties`, non `characters`), 26 `itemSpacing`, 80 `HUG` coi morsetti azzerati prima;
+`dh = 0` su tutti e ottanta. Undici firme su undici entro **+0,94**, il pavimento di
+arrotondamento della scatola di un TEXT.
 
-**Perché è un difetto per costruzione.** Il main è `HUG`, e nel kit `.btn-link` è un `«a»`
-**inline**: largo quanto il proprio contenuto, mai quanto la cella. Una scatola `FIXED` sbaglia
-quindi **in due direzioni opposte con lo stesso valore** — lascia il vuoto dove il testo è più
-corto e lo ritaglia dove è più lungo — ed è la classe già pagata su `link/default` (16 istanze a
-`FIXED 142`, giro del 03/09) e sulle celle di griglia di `brand` e `serv-online-spedizioni`.
-
-**Che cosa serve per chiuderla**: il join kit ⇄ Figma delle larghezze rese, che è la parte
-costosa perché **gli slug divergono** (`index · MyPoste (area clienti)` ↔ `myposte-index`,
-`bpol/conti` ↔ `conti`); poi `HUG` sulle istanze e il confronto con la larghezza del kit. ⚠ Non
-si corregge alla cieca: quattro schermate su quattro sono **chiuse**, e togliere un congelamento
-è precisamente il momento in cui *un totale che sale non è una regressione ma la misura che
-ricomincia a dire la verità* — va letto contro il kit, non contro il baseline.
+Misure, join per coordinate e trappole in
+[`scratchpad/link-fixed-hug.md`](scratchpad/link-fixed-hug.md).
 
 ---
 
-### 63 · I due `.btn-link` del drilldown di `menu` non sono modellati — 🟡 misurata l'08/09
+### 63 · ~~I due `.btn-link` del drilldown~~ → **`menu` modella uno stato che il kit non rende** — 🟡 ri-censita l'08/09
 
-Il terzo dei tre consumatori kit del `padding: 2px 4px` (§57, e la descrizione del set `link` lo nomina) è **«Le tue prenotazioni»**, dentro `includes-da/navigation/drilldown-menu.html:63-78`:
-due `.btn-link` adiacenti in un `.btn-container.flex.flex-wrap.column-gap-3`. In Figma quel
-blocco **non esiste**: verificato con `figma.skipInvisibleInstanceChildren = false`, il drilldown
-c'è con 146 nodi e il `drilldown-section-obj` che contiene i due link **no**.
+La voce diceva «due link mancanti, si compongono nel giro di `menu`». Il ri-censimento ha
+allargato il perimetro due volte e poi ha cambiato la domanda.
 
-⚠ **Il testo che si legge nel markup non è quello che si rende**: «Lorem sed ipsum» è il
-`«title»` di un SVG, cioè testo accessibile — l'etichetta resa è «Le tue prenotazioni». Un
-censimento del contenuto fatto sul sorgente lo prende per la stringa visibile.
+**1. Il modello Figma del drilldown è una frazione del kit.** `drilldown-layer` (asse
+`content = custom | root | category | detail`) è **`Heading` + SLOT `Items` con N
+`drilldown-item`**. Il kit mette in ogni layer una **pila di sezioni**
+(`drilldown-section-wrap` › `drilldown-section` › `drilldown-section-obj`), e nessuna di
+esse è modellata: manca la `drilldown-section-dashboard` (a lg **200** = `h3` + CTA **114**
+e i due link **56**), la card `panel-cards-basic` (**218**), il separatore «Scopri
+l'offerta» (**40**), i tre raggruppamenti `h4` (134 · 218 · 176). Costruire i due link
+sarebbe costruire il **secondo** `drilldown-section-obj` senza il primo.
 
-**Che cosa serve per chiuderla**: comporlo nel giro di `menu`, che è una delle due schermate
-tagliate al viewport, quindi il cancello lì non è la misura d'altezza — è il confronto a scala 1.
+**2. `menu` rende il contenuto di DEFAULT dello slot, su tutte e quattro le bande.**
+
+| frame | layer | item | il kit ne rende |
+|---|---:|---:|---:|
+| `menu — xs` / `— sm` | 1 | **4** | 9 |
+| `menu — md` / `— lg` | 3 | **12** | 31 |
+| `menu-detail — xs` / `— sm` | 1 | 9 | 9 ✔ |
+| `menu-detail — md` / `— lg` | 3 | **31** | 31 ✔ |
+
+Le dodici etichette di `menu` sono «Mutui e prestiti / Assicurazioni / Risparmio e
+investimenti / Conti e invio denaro» ripetute tre volte, e nel markup del drilldown **non
+compaiono**: è autorato solo l'`Heading` dei tre layer. `menu-detail` è invece corretta
+voce per voce.
+
+**3. E la domanda non è di modello, è di ANCORA.** Nel kit c'è **una sola** pagina che
+include il drilldown, e `drilldown-menu.html` rende i tre livelli **già tutti aperti**. Le
+quattro funzioni che cambierebbero stato — `navSideMenu`, `menuPanelOpn`, `menuBack`,
+`menuReset` — sono **commentate** (`utilita.js:496-559`) e le loro chiamate pure
+(`start-script.js:105-106`): è il difetto del kit già registrato in `CENSIMENTO.md`. Lo
+stato «radice» che `menu` modella **il kit non lo rende e non sa produrlo**; lo stato reso
+è uno solo, ed è quello di `menu-detail`. Conferma indipendente: `kit-altezze.tsv` dà a
+**`b01`, `menu` e `menu-detail` le stesse quattro altezze** (2261 · 1809 · 1979,1875 ·
+2034) — tre righe per un markup solo.
+
+**Che cosa serve per chiuderla, e perché non è stata eseguita**: la scrittura dipende da una
+**decisione dell'utente** — *ritirare `menu` come stato senza ancora* (e con lei un frame ×4
+dalla page), oppure *riempirla copiando da `menu-detail` e poi costruire le sezioni*.
+Riempire una schermata che modella uno stato che il kit non rende significa modellare meglio
+una cosa che non c'è; ritirarne una dal ciclo è una scelta editoriale. La misura kit-side è
+completa e sta in [`scratchpad/link-fixed-hug.md`](scratchpad/link-fixed-hug.md) §63 — i due
+link compresi (link1 «Bacheca» **94,67×24** `padding: 2px 0`; link2 «Le tue prenotazioni»
+**184,81×24** `padding: 2px 4px`; `column-gap: 16`; container **40** con una riga, **80** con
+due).
 
 ---
+
+---
+
+### 64 · `myposte-index — xs`: uno sfasamento di +100 dentro la griglia card — ⚪ misurata l'08/09
+
+Trovato dal join per coordinate della §62. Su `myposte-index` a **xs** le sei card «Vedi
+dettaglio» stanno alle stesse `y` del kit fino alla quinta; fra la quinta e la sesta Figma
+avanza di **+230** dove il kit avanza di **+130**. Sulle altre tre bande lo sfasamento non
+c'è.
+
+`myposte-index` è **chiusa a Σ 0**, quindi i 100 px sono **compensati altrove dentro la
+stessa banda** — la firma dei due errori che si annullano, già pagata una decina di volte in
+questo file. Un totale giusto con la distribuzione sbagliata non lo vede nessuno dei tre
+cancelli: le altezze tornano, le fasce non lo toccano, il diff a blocchi lo legge come
+antialiasing.
+
+**Che cosa serve per chiuderla**: la scomposizione blocco per blocco di `myposte-index — xs`
+contro il kit, che è il primo passo del giro di quella schermata. Il join che l'ha trovato è
+in `scratchpad/btnlink-larghezze.json` (lato kit) e
+[`scratchpad/link-fixed-hug.md`](scratchpad/link-fixed-hug.md) (lato Figma).
+
+⚠ Corollario di metodo, pagato lì: **un join per `y` sbaglia esattamente gli abbinamenti che
+stanno dopo lo sfasamento**. Dentro un gruppo omogeneo si indirizza **per ordine**, non per
+coordinata — e il conto che ne esce (40 invece di 41) è la prova che il 41° era il falso
+positivo.

@@ -18458,3 +18458,83 @@ stessa il dato, perché dice che il congelamento **non risponde al breakpoint**.
 > stdout: invocarlo con un redirect fallisce con l'uso, e una sonda che lo chiama in un ciclo
 > muore alla prima pagina. E il `finally` che ripulisce gli artefatti `__*.html` va scritto
 > **prima** di lanciare, non dopo il primo errore.
+
+## Una ri-misura può allargare il perimetro, e a volte cambia la DOMANDA (08/09)
+
+Chiuse §61 e §62 di `RESIDUI.md`, ri-censita §63. Cancello: **204 frame, `ok: true`, zero
+stantie e zero sbordi**, impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`
+(somma 678 931,6942) — identiche riga per riga al baseline, dopo ognuno dei tre passi.
+Dettaglio in [`scratchpad/link-fixed-hug.md`](scratchpad/link-fixed-hug.md).
+
+> **Il difetto dominante delle 80 istanze `FIXED` non era il sizing: era il CONTENUTO, su
+> una schermata chiusa a Σ 0.** La voce le dava tutte per un difetto solo; misurate contro
+> il kit sono quattro popolazioni — **40 etichette sbagliate** su `myposte-index` (fra cui
+> **«Link»**, cioè il *default della property*, dove il kit dà «Lorem ipsum» e «Vai al
+> profilo finanziario»), 24 larghezze sbagliate col testo giusto, **8 `FIXED` inerti al
+> valore giusto** (nessun difetto di resa) e 4 che **ritagliavano** 22 px. Un `.btn-link` in
+> una riga che non guida l'altezza non muove nessuna altezza: è la ragione per cui quaranta
+> etichette sbagliate vivevano su una schermata a Σ 0.
+
+> **L'ordine di esecuzione è il punto, e si deriva dalle dipendenze fra le tre quantità:
+> contenuto → gap → `HUG`.** Con `HUG` per primo la larghezza esce da un testo sbagliato;
+> col gap dopo il `HUG` la larghezza cambia una seconda volta. Scritto in
+> quest'ordine, il passo del contenuto è a **zero pixel** (le scatole sono ancora congelate)
+> e quello finale porta undici firme su undici entro **+0,94** — il pavimento di
+> arrotondamento della scatola di un TEXT, non un residuo.
+
+> **Il join fra i due lati sono le COORDINATE, e la sua zona cieca è uno sfasamento
+> interno.** `x`/`y` relativi al frame di banda coincidono alla cifra, perché i frame sono
+> renderizzati alle larghezze del kit (costo `10·|dy| + |dx|`, soglia `|dy| ≤ 8`). Ma su
+> `myposte-index — xs` c'è un **+100** fra la quinta e la sesta card, e un join per `y`
+> sbaglia **tutti** gli abbinamenti che stanno dopo di lui. Dentro un gruppo omogeneo si
+> indirizza **per ordine**; e il conto che ne esce — 40 invece di 41 — è la prova che il 41°
+> era il falso positivo. Lo sfasamento è ora `RESIDUI.md` §64: su una schermata chiusa, cioè
+> **compensato altrove**.
+
+> ⚠ **Il risultato di `use_figma` si tronca a 20 kb, senza fallire.** Un censimento di 116
+> istanze con l'id-percorso da ~110 caratteri è uscito tagliato a metà e si legge come una
+> popolazione più piccola. Si aggrega **per firma** — qui `(slug, testo, larghezza, sizing,
+> gap, posizione dell'icona)`, 17 firme — che è anche la forma in cui il join si fa.
+
+> ⚠ **In SVG `tagName` è minuscolo.** Il filtro che escludeva il `«title»` di un'icona dal
+> testo reso confrontava `p.tagName === 'TITLE'` e non agganciava mai: usciva «Vedi
+> dettaglio Lorem ipsum», che nel join si legge come **contenuto sbagliato**. È la stessa
+> trappola già scritta per il markup — *il testo che si legge nel sorgente non è quello che
+> si rende* — in versione DOM.
+
+### §63: la voce nominava due link, e sotto c'era una schermata senza ancora
+
+> **Ri-censire una voce può ALLARGARE il perimetro, e il caso peggiore è quando lo allarga
+> due volte.** Primo giro: il blocco rende **solo da md** (la colonna è
+> `hidden-xs hidden-sm`) e a md i due link **vanno a capo**. Secondo giro: il modello Figma
+> del drilldown è `Heading` + SLOT `Items`, punto — nessuna `drilldown-section-dashboard`,
+> nessuna card, nessun separatore, nessun raggruppamento `h4` — quindi comporre i due link
+> sarebbe costruire il **secondo** `drilldown-section-obj` senza il primo.
+
+> **Quinta occorrenza del contenuto di default dello slot, e stavolta è una schermata
+> intera.** `menu` rende **4 item a xs·sm e 12 a md·lg** dove il kit ne dà 9 e 31: le sue
+> dodici etichette sono «Mutui e prestiti / Assicurazioni / Risparmio e investimenti / Conti
+> e invio denaro» ripetute tre volte, e nel markup del drilldown **non compaiono**. È
+> autorato solo l'`Heading`. La gemella `menu-detail` è invece corretta voce per voce — ed è
+> l'incoerenza fra le due, non il kit, ad aprire il caso.
+
+> **E la domanda finale non è di modello, è di ANCORA.** Nel kit c'è **una sola** pagina che
+> include il drilldown, e `drilldown-menu.html` rende i tre livelli **già tutti aperti**; le
+> quattro funzioni che cambierebbero stato (`navSideMenu`, `menuPanelOpn`, `menuBack`,
+> `menuReset`) sono **commentate** in `utilita.js:496-559`, e le loro chiamate in
+> `start-script.js:105-106` pure. Lo stato «radice» che `menu` modella il kit **non lo rende
+> e non sa produrlo**. Conferma indipendente dalla base del ciclo: `kit-altezze.tsv` dà a
+> **`b01`, `menu` e `menu-detail` le stesse quattro altezze** (2261 · 1809 · 1979,1875 ·
+> 2034) — tre righe per un markup solo. *Quando la ri-misura porta a «questa schermata
+> modella qualcosa che il kit non ha», la scrittura successiva non è mia: ritirare o
+> riempire è una decisione editoriale, e riempire modellerebbe meglio una cosa che non
+> c'è.*
+
+**Fatti del kit da non ri-derivare** (`menu`, DOM alle quattro bande). `#layer-01` e
+`#layer-02` sono **0×0 a xs e sm** e 321,33/388 × 892 da md; `#layer-03` rende sempre. A lg
+il layer-01 è `drilldown-section-dashboard` **200** (obj1 **114** = `h3` «Area personale» +
+`.btn-xs.btn-primary`; obj2 **56**, i due `.btn-link` — **96 a md**, dove vanno a capo) più
+un wrap **822** («Il mondo Poste» `h3` + `ul` di 12 voci = **564**, e una card
+`panel-cards-basic` = **218**). I due link: «Bacheca» **94,67×24** con `padding: 2px 0`, «Le
+tue prenotazioni» **184,81×24** con **`padding: 2px 4px`** (la regola sul fratello
+adiacente), `column-gap: 16`, container **40** con una riga e **80** con due.
