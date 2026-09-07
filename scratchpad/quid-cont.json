@@ -1,0 +1,110 @@
+{
+ "414": {
+  "cont": {
+   "cls": "btn-container clearfix mt-3",
+   "x": 86,
+   "w": 242,
+   "h": 92
+  },
+  "righe": 2,
+  "figli": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "x": 86,
+    "w": 142.84,
+    "y": 21762.83,
+    "h": 36
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "x": 86,
+    "w": 133.16,
+    "y": 21814.83,
+    "h": 24
+   }
+  ]
+ },
+ "768": {
+  "cont": {
+   "cls": "btn-container clearfix mt-3",
+   "x": 106,
+   "w": 556,
+   "h": 52
+  },
+  "righe": 2,
+  "figli": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "x": 106,
+    "w": 142.84,
+    "y": 16495.52,
+    "h": 36
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "x": 253.34,
+    "w": 133.16,
+    "y": 16501.52,
+    "h": 24
+   }
+  ]
+ },
+ "1024": {
+  "cont": {
+   "cls": "btn-container clearfix mt-3",
+   "x": 124,
+   "w": 776,
+   "h": 52
+  },
+  "righe": 2,
+  "figli": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "x": 124,
+    "w": 142.84,
+    "y": 15974.09,
+    "h": 36
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "x": 271.34,
+    "w": 133.16,
+    "y": 15980.09,
+    "h": 24
+   }
+  ]
+ },
+ "1334": {
+  "cont": {
+   "cls": "btn-container clearfix mt-3",
+   "x": 179,
+   "w": 976,
+   "h": 52
+  },
+  "righe": 2,
+  "figli": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "x": 179,
+    "w": 142.84,
+    "y": 15771.59,
+    "h": 36
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "x": 326.34,
+    "w": 133.16,
+    "y": 15777.59,
+    "h": 24
+   }
+  ]
+ }
+}

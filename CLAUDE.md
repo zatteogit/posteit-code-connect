@@ -18364,3 +18364,97 @@ perche' non sono un'istanza: sono un **FRAME grezzo chiamato `button-group/defau
 schema con lo slash abolito il 03/09, cioe' un'istanza scollegata. Li' porta `CENTER` dove
 il kit allinea in cima, ed e' la banda in cui il secondo bottone flotta: il valore giusto e'
 l'opposto. Schermata **chiusa**, quindi e' il suo giro (`RESIDUI.md` §57).
+
+## La stessa dichiarazione CSS rende due cose opposte, e a decidere è dove sta l'icona (08/09)
+
+Chiusa `RESIDUI.md` §57 su `link` e `title-link` — **sei varianti, zero pixel**: quattro
+impronte identiche riga per riga al baseline (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`, somma 678 931,6942), 204 frame, zero stantie e zero sbordi. Il totale non cambia,
+quindi il cancello non poteva muoversi: era previsto prima di scrivere, non sperato.
+
+**Fatto del kit da non ri-derivare** (`scratchpad/sonda-btn-icona-pos.mjs`, **988 `.btn` con
+icona**, 50 pagine × 414 e 1334, dati in `scratchpad/btn-icona-pos.json`). `.btn .icon` dichiara
+`margin-right: .25rem` (`core.css:9998`) ed è una **regola di classe**, non un'utility:
+
+| posizione | n | gap testo⇄icona | coda dopo l'icona |
+|---|---:|---:|---:|
+| **leading** | 581 | **4 su 581 su 581** | — |
+| **trailing**, `class="icon"` nuda | 108 | **0** | 4 |
+| **trailing**, `class="icon ms-1"` | 33 | 4 | 4 |
+
+> **La domanda che la voce poneva — «regola di classe o utility?» — ha per risposta TUTTE E DUE,
+> per due quantità diverse.** Il `margin-right` è del **componente** e il `ms-1` del
+> **consumatore**; e la stessa dichiarazione rende due cose opposte secondo la posizione: in
+> testa il margine **è** il gap (581 su 581, nessuna eccezione — `itemSpacing: 4` sulle varianti
+> `leading` era già corretto), in coda cade **dopo** l'icona. Un censimento che non separa le due
+> posizioni misura la media di due popolazioni e non descrive nessuna delle due.
+
+> **Il carrier è l'icona, non il bottone.** `itemSpacing: 0` sulla radice trailing e
+> `paddingRight: 4` sull'`icon-wrap` in coda: `label 0..33 · icona 33..57 · coda 4` su sei
+> varianti su sei, col totale identico (`33 + 28 = 33 + 4 + 24`). Metterlo come `paddingRight`
+> della **radice** darebbe lo stesso numero e collide con gli override di padding dei
+> consumatori che portano la regola del fratello adiacente — cioè con la voce accanto.
+
+> ⚠ **Un `paddingRight` su un `icon-wrap` `FIXED` non allarga il wrap: STRINGE l'icona.** La
+> prova controllata su una variante ha mandato il glifo a `x = -2`, e la rilettura in chiamata
+> pulita l'ha detto. Va portato a `HUG` prima (24 → 28). E le tre sorelle **divergevano già** nel
+> sizing (`hover` HUG, `enabled` e `pressed` FIXED): l'incoerenza fra sorelle nominava il difetto
+> prima che la scrittura lo producesse.
+
+> **Un difetto che non muove la scatola è invisibile a tutti e tre i cancelli, per costruzione.**
+> Le 204 altezze, le fasce e il diff a blocchi vedono lo stesso totale prima e dopo; a
+> discriminare è l'**inchiostro** dei due raster a scala 1, dove col blocco allineato a destra
+> l'etichetta usciva 4 px più a sinistra.
+
+### Il doppione che si contraddiceva, e il censimento che ha arbitrato
+
+`RESIDUI.md` portava **due voci per lo stesso difetto**, scritte da due sessioni parallele e con
+conclusioni opposte: la §57 diceva «quel link **segue un `.btn`**, quindi vince la regola sul
+fratello adiacente» e la §56 in coda generalizzava — «la famiglia `link` **non porta** il
+`padding: 2px 4px` del kit», prescrivendo la correzione sulla main.
+
+> **La generalizzazione avrebbe rotto 539 casi su 544.** Il censimento (`.btn.btn-link` resi, 51
+> pagine × 2 bande) dà `padL/padR = 0` su **539** e `= 4` su **5**, con correlazione perfetta nei
+> due versi col predicato «ha un `.btn` adiacente» — e altezza **24 su tutti e 544**, quindi il
+> `2px` verticale del kit non è nemmeno modellabile né va modellato. *Quando due voci dello stesso
+> file si contraddicono, la perdente non è quella scritta peggio: a decidere è la misura, e qui
+> ha dato ragione a quella che nominava il meccanismo invece del valore.*
+
+Il perimetro vero era **3 nodi** (`bacheca` «Elimina», già corretto; `ui-elements-form` «Quid
+nostrur», corretto in questa sessione a padX 4 + `HUG` → 134 contro i 133,16 del kit; `menu` «Le
+tue prenotazioni», **non modellato**). Nessun asse `Margin` è giustificato: su `button-default` i
+casi erano 64 su 260, qui sono **3 su 544**.
+
+⚠ E i numeri duplicati che il merge aveva lasciato (**6, 56, 57**) sono stati sciolti: due erano
+lo stesso difetto, il terzo è stato rinumerato con la nota di dove stava. *Un backlog con due
+voci che portano lo stesso numero non è un difetto di forma: è due letture della stessa cosa che
+nessuno può appaiare.*
+
+### ⚠ Undicesima volta che un predicato risponde «niente» senza fallire
+
+Il censimento delle istanze `link` per **firma strutturale** — `[icon-wrap, label, icon-wrap,
+focus-ring]`, cioè `children.length === 4` — ha risposto **zero su 51 frame**. La causa è che
+`figma.skipInvisibleInstanceChildren` vale **`true` per default in questo runtime**, e nella
+variante `trailing` il primo `icon-wrap` è **spento**: i figli sono 3, non 4. La firma che regge
+non conta i figli — *ha `Icon Position` e un figlio `TEXT` diretto* — e distingue anche
+`button-default`, il cui unico figlio è un `wrap`.
+
+> ⚠ **E metterlo a `false` fa andare in timeout la camminata sui 204 frame**, come pure
+> `getMainComponentAsync` per istanza (già noto) e `absoluteRenderBounds` sui candidati. Il
+> censimento economico legge `componentProperties` **sincrono** e discrimina sulla struttura;
+> spezzato in quattro parti come il gate, ognuna risponde in pochi secondi.
+
+Col predicato giusto: **349 istanze di `link`/`title-link` sulle 204 bande**, di cui **80
+`sizH: FIXED`** — 20 per banda, su quattro schermate **chiuse** (`myposte-index` 17,
+`documentale`, `glossario`, `login`), con larghezze `117 · 142 · 150 · 180 · 200 · 217`
+identiche alle quattro bande. Nel kit `.btn-link` è un `«a»` **inline**, largo quanto il testo:
+ogni `FIXED` è per costruzione sbagliato in una delle due direzioni. `RESIDUI.md` §62.
+
+⚠ **E il numero che la sessione precedente aveva scritto — «21 su 65» — veniva da una banda
+sola**: il conto su tutte e quattro è un altro, e la ripartizione (20 · 20 · 20 · 20) è essa
+stessa il dato, perché dice che il congelamento **non risponde al breakpoint**.
+
+> ⚠ **`ssi_inline.py` prende DUE argomenti** (percorso nel kit, file di uscita) e non scrive su
+> stdout: invocarlo con un redirect fallisce con l'uso, e una sonda che lo chiama in un ciclo
+> muore alla prima pagina. E il `finally` che ripulisce gli artefatti `__*.html` va scritto
+> **prima** di lanciare, non dopo il primo errore.

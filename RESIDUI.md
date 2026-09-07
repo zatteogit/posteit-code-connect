@@ -401,42 +401,53 @@ per canale **2,53** contro `01b@2x` ridotto, a offset **x=44 = centrato esatto**
 file, non la foto — Figma porta l'@2x, ed e' la versione giusta da portare.*
 
 ---
+### 57. ~~Il gap fra etichetta e icona in coda di `link`~~ — CHIUSA l'08/09: **erano due quantità, e a decidere è dove sta l'icona**
 
-## 🟡 Chiedono una misura kit-side o una decisione
+**Sei varianti (`link` e `title-link`), zero pixel** — cancello identico riga per riga sulle
+quattro parti (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), zero
+stantie e zero sbordi. Previsto prima di scrivere: il totale non cambia.
 
-### 57. Il gap fra etichetta e icona in coda di `link` (07/09)
+**La misura che l'ha chiusa.** La voce chiedeva «un censimento kit-side di quante icone in coda
+portano davvero quel `margin-right: 4`: se è l'utility `ms-1`/`me-1` è per consumatore, se è una
+regola della classe è del componente». Fatto su **988 `.btn` con icona**, 50 pagine × 414 e 1334
+(`scratchpad/sonda-btn-icona-pos.mjs` → `scratchpad/btn-icona-pos.json`), e la risposta è
+**tutte e due, per due quantità diverse**:
 
-**Trovata dal cancello visivo di `ui-elements-form`, misurata, non eseguita: è un giro di
-famiglia (~129 istanze su schermate chiuse), non di schermata.**
+| trailing (141) | classe dell'icona | `margin-left` | gap testo⇄icona | coda dopo l'icona |
+|---|---|---:|---:|---:|
+| **108** | `icon` nuda | 0 | **0** | 4 |
+| **33** | `icon ms-1` | 4 | **4** | 4 |
 
-Il kit, misurato dal DOM su `a.btn.btn-xs.btn-default.btn-link` («Quid nostrur», box-messages di
-`ui-elements-form`, 1334):
+Il `margin-right: .25rem` di `.btn .icon` (`core.css:9998`) è una **regola di classe**, quindi
+del componente; il `ms-1` è **utility**, quindi del consumatore. E la stessa dichiarazione rende
+due cose opposte secondo la posizione: **in testa il margine È il gap** (4 su **581 casi su
+581**, nessuna eccezione — `itemSpacing: 4` sulle varianti `leading` era già corretto e non è
+stato toccato), **in coda cade dopo l'icona**.
 
-```
-133,16 = 4 (padL) + 97,16 (testo) + 0 (gap) + 24 (icona) + 4 (margin-right icona) + 4 (padR)
-```
+**Il carrier.** `itemSpacing: 0` sulla radice delle tre varianti `trailing` e `paddingRight: 4`
+sull'`icon-wrap` in coda, portato a `HUG` (24 → 28) — *il margine appartiene all'icona, non al
+bottone*. Dopo, su sei varianti su sei: `label 0..33 · icona 33..57 · coda 4`, e il totale
+identico (`33 + 28 = 33 + 4 + 24`).
 
-cioè **gap 0** fra testo e icona, e i 4 px stanno *dopo* l'icona (`margin-right` dello
-`span.icon`). Figma ha **gap 4** e nessun margine dopo: il totale coincide, la distribuzione no,
-e il testo esce 4 px più a sinistra perché il blocco è allineato a destra. Misurato
-sull'inchiostro dei due raster a scala 1:
+> ⚠ **Il `paddingRight` su un `icon-wrap` `FIXED` non allarga il wrap: STRINGE l'icona.** La
+> prova controllata su una variante ha mandato il glifo a `x = -2` dentro il wrap. E le tre
+> sorelle divergevano già nel sizing (`hover` `HUG`, `enabled` e `pressed` `FIXED`) — l'incoerenza
+> fra sorelle nominava il difetto prima che la scrittura lo producesse.
 
-| | testo | freccia |
-|---|---|---|
-| kit | 331..427 | 432..446 |
-| Figma | 327..423 | 433..447 |
+> **Un difetto che non muove la scatola è invisibile a tutti e tre i cancelli, per costruzione.**
+> Totale identico prima e dopo, quindi né le 204 altezze né le fasce né il diff a blocchi
+> potevano dirlo: l'unica misura che discrimina è l'**inchiostro** dei due raster a scala 1, dove
+> con il blocco allineato a destra l'etichetta usciva 4 px più a sinistra.
 
-⚠ **Il `padding: 2px 4px` di quel link non contraddice la nota «`.btn-link` azzera il padding»**:
-quel link **segue un `.btn`**, quindi vince `.btn + .btn-xs.btn-default:not(.btn-cta)`
-(`core.css:9974`) — la stessa regola sul fratello adiacente già modellata come `Margin=default`.
-
-**Che cosa serve prima di eseguire.** Un censimento kit-side di **quante icone in coda portano
-davvero quel `margin-right: 4`**: se è l'utility `ms-1`/`me-1` è per consumatore, se è una regola
-della classe è del componente. Finché non è misurato, spostare il gap sulla main muove ~129
-istanze su schermate chiuse per un difetto che **non muove nessuna altezza** — e quindi nessun
-cancello numerico direbbe se la correzione è arrivata.
+⚠ **Residuo dichiarato, e non è di questa voce**: i 33 casi con `ms-1` sono **17 nodi distinti**,
+di cui **7 con `.btn-link`** (`bacheca` ×3, `myposte-index` ×4). Quei sette erano corti di 4
+**anche prima** della correzione (Figma `L+28`, kit `L+32`), quindi non sono stati peggiorati —
+ma restano un override d'istanza da mettere, e cambia la **larghezza**: v. §61.
 
 ---
+
+
+## 🟡 Chiedono una misura kit-side o una decisione
 
 ### ~~5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra~~ — CHIUSA il 05/09
 
@@ -492,7 +503,9 @@ dichiarava. E `component/main-pills/lead/paragraph` portava il nome di uno stile
 rigenera dallo stile che il campione indossa, mai dal nome del frame. Corretto anche il
 conteggio della sezione, fermo a 63 dove gli stili di componente sono **59**.
 
-### 6. Le spaziature senza precedente: 3622 letterali di prodotto
+### 60. Le spaziature senza precedente: 3622 letterali di prodotto
+
+*(era «§6», rinumerata l’08/09: la 6 e’ l’etichetta flottante di `text-field`, chiusa il 07/09.)*
 
 La fetta automatica è chiusa (**540** legati col precedente univoco e costante della famiglia).
 Restano **102 rampe** (precedenti validi ma per modo: si legano solo dove il consumatore la
@@ -2393,41 +2406,7 @@ nulla di questo.
 
 Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
 
-### 56 · La famiglia `link` non porta il `padding: 2px 4px` del kit — 🔴 misurata il 07/09
-
-**Che cosa si sa, e con che numeri.** Il kit da' a `a.btn.btn-xs.btn-default.btn-link` un
-`padding: 2px 4px` (`.btn-link` azzera quello di `.btn-xs.btn-default` e ne mette uno suo,
-`core.css:10322`); la famiglia Figma `link` non lo porta su nessuna variante. Decomposizione
-sulla CTA «Quid nostrur» del box Danger a 1334, con l'icona in coda:
-
-```
-kit    4 (padL) + 97,156 (parola) + 0 + 24 (icona) + 4 (icon mr) + 4 (padR) = 133,156
-Figma  98 (TEXT) + 4 (gap)            + 24 (icona)                          = 126
-```
-
-e i 126 stanno dentro un nodo `FIXED 142` (l'istanza e' `sizH: FIXED` dove la main e' `FILL`),
-quindi restano **16px vuoti a destra**. Il residuo **non e' tipografico**: 97,156 contro 98 e'
-il pavimento di arrotondamento della scatola di un TEXT, gia' dichiarato.
-
-**Perche' si vede.** La distanza dal bordo del bottone che precede alla **prima lettera** del
-link e' **8,5 nel kit** (4,5 di whitespace inline + 4 di `padding-left`) e **4,5 in Figma**. Il
-gap di *layout* invece e' 4,5 in tutti e due — cioe' due letture della stessa domanda che
-divergono, ed e' la ragione per cui «il gap e' giusto» e «il testo e' troppo vicino» sono vere
-insieme.
-
-**Perche' non e' stata eseguita.** `link` ha **~129 istanze vive**, e un giro di famiglia si
-apre con la misura dei consumatori. In piu' il `padding` orizzontale interagisce con
-l'`itemSpacing` dello slot che ospita il link (`measure/inline-space` = 4,5): correggere il
-padding senza misurare che cosa succede dove il link **non** ha un fratello che lo precede
-sposterebbe la resa nella direzione opposta.
-
-**Che cosa serve per chiuderla**: (a) il censimento kit-side dei `.btn-link` **con e senza un
-`.btn` adiacente** — la stessa distinzione gia' misurata per `Margin` sui `.btn-default`
-(`.btn + .btn-xs.btn-default` e' una regola sul fratello adiacente); (b) il censimento dei 129
-consumatori con la loro larghezza resa; (c) la correzione sulla main con il ripristino dei
-`sizH: FIXED` d'istanza che oggi la scavalcano. Sonda: `scratchpad/sonda-link-testo.mjs`.
-
-### 57 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ⚪ misurata il 07/09
+### 59 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ⚪ misurata il 07/09
 
 **Che cosa si sa.** Sui sedici `.btn-container` di quella pagina il kit allinea i due bottoni
 **in cima** (altezze 30 e 36), perche' il secondo porta `.pull-right` e quindi **flotta**: un
@@ -2446,3 +2425,82 @@ il grezzo porta di suo.
 geometrica letta **prima** dello swap, poi l'allineamento in cima come override d'istanza con
 la ragione (`.pull-right`, il float) nel nome del nodo — perche' e' l'eccezione, e senza la
 ragione scritta il prossimo censimento la uniforma. Censimento: `scratchpad/sonda-btn-align-v.mjs`.
+
+
+### 61 · Il `ms-1` sull'icona in coda: 7 nodi `link` corti di 4 — ⚪ misurata l'08/09
+
+**Residuo dichiarato della §57, e non è stato introdotto da lei.** Il censimento kit-side
+(`scratchpad/btn-icona-pos.json`, 988 `.btn` con icona) separa i 141 casi con l'icona in coda in
+due popolazioni: **108** con `class="icon"` nuda (gap 0 — è il modello del componente, corretto
+l'08/09) e **33** con `class="icon ms-1"`, cioè l'utility scritta dal consumatore, che aggiunge 4
+fra etichetta e icona.
+
+I 33 sono **17 nodi distinti**, di cui **7 con `.btn-link`** — quindi della famiglia `link`:
+
+| schermata | nodi | larghezze rese nel kit |
+|---|---:|---|
+| `bacheca` | 3 | 95,55 · 148,22 · 167,03 |
+| `myposte-index` | 4 | 96,06 · 102,5 · 203,22 · 218,11 |
+
+Gli altri 10 sono `btn btn-xs btn-default mb-0 pb-0` senza `.btn-link` (famiglia
+`button-default`, che ha un altro modello: `wrap` a gap 0) e vanno guardati a parte.
+
+**Perché non è stata eseguita.** Nel kit un `.btn-link` con `ms-1` misura `L + 4 + 24 + 4 = L+32`
+e Figma dà `L+28`: quei sette erano corti di 4 **anche prima** della correzione dell'08/09, che
+non li ha peggiorati. Ma metterci l'`itemSpacing: 4` come override d'istanza **cambia la
+larghezza**, e `bacheca` e `myposte-index` sono due schermate **chiuse**: 4 px su un bottone
+corto possono spostare un punto di andata a capo.
+
+**Che cosa serve per chiuderla**: misurare, per ognuno dei sette, se il contenitore ha 4 px di
+margine — cioè se l'allargamento è assorbito — e poi l'override con la ragione (`ms-1`) nel nome
+del nodo, perché *è l'eccezione, e senza la ragione scritta il prossimo censimento la uniforma*.
+
+---
+
+### 62 · 80 istanze di `link` sono `sizH: FIXED` dove il kit dà un `«a»` largo quanto il testo — 🔴 misurata l'08/09
+
+**Il numero è su tutte e 204 le bande, non su una.** Censimento sincrono per firma strutturale
+(istanza con `Icon Position` e un figlio `TEXT` diretto — che è ciò che distingue `link` e
+`title-link` da `button-default`, il cui unico figlio è un `wrap`): **349 istanze**, di cui **80
+`FIXED`**, esattamente **20 per banda**, su **quattro schermate**:
+
+| schermata | nodi per banda | stato del ciclo |
+|---|---:|---|
+| `myposte-index` | 17 | chiusa |
+| `documentale` | 1 | chiusa |
+| `glossario` | 1 | chiusa |
+| `login` | 1 | chiusa |
+
+Le larghezze congelate sono **117 · 142 · 150 · 180 · 200 · 217**, **identiche alle quattro
+bande** — cioè un valore per nodo che non risponde al breakpoint.
+
+**Perché è un difetto per costruzione.** Il main è `HUG`, e nel kit `.btn-link` è un `«a»`
+**inline**: largo quanto il proprio contenuto, mai quanto la cella. Una scatola `FIXED` sbaglia
+quindi **in due direzioni opposte con lo stesso valore** — lascia il vuoto dove il testo è più
+corto e lo ritaglia dove è più lungo — ed è la classe già pagata su `link/default` (16 istanze a
+`FIXED 142`, giro del 03/09) e sulle celle di griglia di `brand` e `serv-online-spedizioni`.
+
+**Che cosa serve per chiuderla**: il join kit ⇄ Figma delle larghezze rese, che è la parte
+costosa perché **gli slug divergono** (`index · MyPoste (area clienti)` ↔ `myposte-index`,
+`bpol/conti` ↔ `conti`); poi `HUG` sulle istanze e il confronto con la larghezza del kit. ⚠ Non
+si corregge alla cieca: quattro schermate su quattro sono **chiuse**, e togliere un congelamento
+è precisamente il momento in cui *un totale che sale non è una regressione ma la misura che
+ricomincia a dire la verità* — va letto contro il kit, non contro il baseline.
+
+---
+
+### 63 · I due `.btn-link` del drilldown di `menu` non sono modellati — 🟡 misurata l'08/09
+
+Il terzo dei tre consumatori kit del `padding: 2px 4px` (§57, e la descrizione del set `link` lo nomina) è **«Le tue prenotazioni»**, dentro `includes-da/navigation/drilldown-menu.html:63-78`:
+due `.btn-link` adiacenti in un `.btn-container.flex.flex-wrap.column-gap-3`. In Figma quel
+blocco **non esiste**: verificato con `figma.skipInvisibleInstanceChildren = false`, il drilldown
+c'è con 146 nodi e il `drilldown-section-obj` che contiene i due link **no**.
+
+⚠ **Il testo che si legge nel markup non è quello che si rende**: «Lorem sed ipsum» è il
+`«title»` di un SVG, cioè testo accessibile — l'etichetta resa è «Le tue prenotazioni». Un
+censimento del contenuto fatto sul sorgente lo prende per la stringa visibile.
+
+**Che cosa serve per chiuderla**: comporlo nel giro di `menu`, che è una delle due schermate
+tagliate al viewport, quindi il cancello lì non è la misura d'altezza — è il confronto a scala 1.
+
+---
