@@ -18211,3 +18211,69 @@ di produzione; il livello in più di **B è del CONSUMATORE** — porta solo il 
 > tre hanno letto il vuoto. Lo script del cancello va preso **dal repo**
 > (`tools/gate/dump_altezze.js`), che è la sua definizione — la copia nello scratchpad è una
 > comodità, e una comodità senza undo.
+
+## Un'aritmetica che torna sul bordo che hai scelto tu (07/09, «ombra croppata»)
+
+Due risposte di fila su questo thread avevano misurato il **bordo destro** della terza card
+comparison, con l'aritmetica giusta e la conclusione sbagliata; l'utente ha chiesto due volte
+la verifica visiva. Il taglio era **in cima**, ed è saltato fuori al primo campionamento di
+pixel. Cancello: quattro impronte identiche al baseline (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`) — la correzione non muove un pixel di flusso, ed è la ragione per
+cui era sopravvissuta a ogni giro numerico.
+
+**Fatti del kit da non ri-derivare** (`a02` e `scheda-default`, DOM a 1024): `.slick-list` è
+`padding: 8px 6px 15px 6px` + `margin: -8px -6px -8px -6px` (`core.css:12694`), quindi il suo
+**border box vale traccia + 23** e il suo **margin box traccia + 7** — ed è quest'ultimo che la
+`.row.slick-h-scroll-items` misura (916 = 909 + 7, confermato dal DOM). Sopra la card resta una
+fascia di **8 px di ombra**; a destra la coda dell'ombra è troncata di 2 px **anche nel kit**.
+
+> **«Troncata di 2 px» e «visibilmente troncata» sono due domande diverse, e a 5 % di alfa la
+> risposta è opposta.** Sul bordo destro il kit passa da 230,236,243 a 241,247,254 contro un
+> fondo 242,248,255: gli ultimi 2 px valgono **un livello su 255**. La stessa quantità in cima
+> vale 8 px a partire da 238 — cioè una fascia che si vede. *Un'aritmetica sull'estensione
+> matematica di un'ombra non dice niente su che cosa se ne veda: quello lo dice il campione di
+> pixel, e va preso su tutti e quattro i bordi.*
+
+> **Il margine negativo un carrier in Figma ce l'ha, e questo file lo usava già — in
+> orizzontale.** Genitore ad **altezza fissa** pari al margin box (traccia + 7) più
+> `primaryAxisAlignItems: 'CENTER'`: il figlio da traccia + 23 sborda `(916−932)/2 = −8` sopra
+> e sotto, che *è* `margin: -8px … -8px`. Le stesse otto righe lo facevano già sull'altro asse
+> (`counterAxisAlignItems: CENTER` su una riga da 940 con la pista a 976 dà `x = −18`, cioè
+> `margin-left: -6` più i 12 della colonna). Nessun numero inventato, e la posizione delle card
+> non si muove — che è anche la verifica.
+
+> ⚠ **La sola alternativa a portata era il difetto che si stava correggendo.** Dare alla pista
+> il padding 8/15 lasciandola nel flusso fa crescere la riga di 16 e scendere la card di 8:
+> totale del blocco recuperabile col padding del genitore, contenuto 8 px più in basso del kit.
+> È «totale giusto, distribuzione sbagliata», e il cancello delle altezze la approverebbe.
+
+> ⚠ **Un clone in sandbox rende al modo di DEFAULT della collection, e uno stile di elevazione
+> responsive a `xs` non disegna nessuna ombra.** Il primo scatto di controllo dava fondo piatto
+> a destra della card e sembrava la prova che in Figma l'ombra non ci fosse affatto: mancava
+> `setExplicitVariableModeForCollection` col modo del frame di partenza. *Prima di concludere
+> qualcosa da uno scatto di un clone, copiagli gli `explicitVariableModes` del nodo originale* —
+> e `get_screenshot` ha un tetto a 1024 sul lato lungo, quindi il clone va ritagliato a una
+> misura che ci sta, non chiesto più grande.
+
+## Il conto tornava e il legame no (07/09, le spunte della tabella)
+
+Commento «colore errato» sulla pillola Table di `ui-elements-form`. Il kit dà 15
+`span.icon.icon-success` (glifo `010a-check-m`, `#006d36`) e 12 `.icon-error`
+(`009a-close-m`, `#ba1b1b`) — `core.css:7826-7841` — e Figma rendeva **esattamente 15 spunte e
+12 croci per banda**. A sbagliare erano **sei spunte su quindici legate a
+`color/feedback/icon/error`**: le celle 3 e 4 della seconda e terza riga di ognuna delle tre
+tabelle, 2 × 3 = 6. Rilegate 24 icone (6 × 4 bande) scrivendo il grezzo risolto **prima** del
+legame; censite tutte e 204 le bande, zero altri casi.
+
+> **Un difetto di legame sopravvive a ogni censimento sui VALORI e a ogni censimento sui
+> LETTERALI insieme.** Il legame c'era ed era ben formato, quindi «nessun letterale» è vero e
+> «il valore risolve» pure; il predicato che lo trova è il **join col kit sul ruolo** — quale
+> glifo, in quale cella, con quale token. E la riconciliazione del conteggio è ciò che ha reso
+> la correzione sicura *prima* di scrivere: 15 + 12 su tutti e due i lati significa che il
+> glifo è al posto giusto e che l'unica cosa da toccare è la vernice.
+
+> ⚠ **Il primo censimento diceva 30 icone per banda con 3 spunte bianche in più.** Erano
+> **fuori dalla pillola Table** — il predicato girava sull'intero frame di pagina invece che
+> sul sottoalbero della pillola, e mescolava due popolazioni (le spunte bianche dei controlli
+> spuntati, che il kit vuole bianche). *Un conteggio che non torna col kit va ristretto al
+> perimetro dell'ancora prima di essere letto come una differenza.*

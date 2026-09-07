@@ -714,6 +714,25 @@ vero del **template**, falso del file. *Un `// url=` corretto sistema il lato co
 lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
 popolazioni.
 
+✅ **Chiusa la parte `pill-showcase` il 07/09.** Le **12 istanze di pagina** (`brand` ×4,
+`scheda-default` ×8) sono migrate su `content_showcase`, e ogni banda è tornata al baseline
+alla cifra — `brand` 6489,2446 · 5401,25 · 5617,25 · 5087,25, `scheda-default` 16253,9844 ·
+11083,6904 · 10611,7773 · 10557,5996 — con le **quattro impronte del cancello identiche**
+(1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, zero stantie e zero sbordi.
+La ricetta è quella già provata su `content_outcome`, **tre chiamate per lotto**: inserisci
+l’istanza della fascia all’indice della vecchia dentro lo SLOT `main`; sposta la card nel
+`Content` della nuova e rimuovi la vecchia catena; scrivi `FILL`/`HUG` sulla card **in una
+chiamata a parte**, perché dopo un `appendChild` dentro uno slot i figli letti da
+`parent.children` sono proxy stantii.
+
+⚠ **Il ghost `pill-showcase/xs/right` (`8775:197994`) NON è cancellabile dal Plugin API.**
+`remove()` è un **no-op silenzioso** sia con `parent: null` sia dopo averlo ri-ancorato a
+`.backup`, e la rilettura in chiamata pulita restituisce ancora il nodo con
+`removed: false`. Zero istanze (`getInstancesAsync`, più zero riscontri camminando i 204
+frame di pagina e le page di libreria) e nessun template Code Connect che lo citi: è
+materiale morto che resta finché qualcuno non lo cancella dall’interfaccia. *Riportare
+«cancellato» sarebbe falso; il fatto è «ritirato e non cancellabile via script».*
+
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
 
 ---
@@ -1113,6 +1132,12 @@ il gate torna verde senza nascondere il fatto. **Da decidere**: se l’asse debb
 — e allora la domanda non e’ il valore ma il **modello**, perche’ due set descrivono lo stesso
 oggetto in due modi (asse contro contenuto del nodo).
 
+⚠ **Ri-censita il 07/09: il ghost che la §14-bis nominava come gemello di questa voce è
+`.pill-showcase-image/02/desktop/top`, e le sue 2 istanze stanno sul blocco di libreria
+`pill-showcase`, non sulle pagine.** Le 12 istanze di pagina sono migrate su
+`content_showcase` e non toccano questo set. La domanda aperta resta quella di modello —
+asse contro contenuto del nodo — e non è più bloccata da nessuna istanza di pagina.
+
 ### 20. `node.description` si ri-scappa a ogni scrittura
 
 Sciolte tutte il 02/09 (222 → 2) e di nuovo il 04/09 sulle descrizioni toccate. **La classe si
@@ -1190,9 +1215,18 @@ Restano **8 piste** in una ricetta sola:
 ⚠ **Non si migrano in blocco, e la ragione è di modello.** Il border box di `.slick-list` vale
 `contenuto + 23` (è quello a ritagliare: `padding 8px 6px 15px 6px`), mentre lo spazio che
 occupa **nel flusso** vale `contenuto + 7`, perché il `margin: -8px -6px` del vendor ne toglie
-16 — e Figma non ha margini negativi. La compensazione sta nel **genitore**: `a02` e
-`scheda-default` tengono la pista a `y=0` con la riga a pad 0. Si fanno nel giro della loro
-schermata.
+16 — e Figma non ha margini negativi.
+
+✅ **La RESA di quelle otto è chiusa il 07/09** (commento «ombra croppata», thread 1908193445),
+e il modello che l'ha chiusa non è quello del genitore: **riga ad altezza FISSA pari al margin
+box della pista (`traccia + 7`) con `primaryAxisAlignItems: 'CENTER'`, e pista `padV 8/15`
+(`traccia + 23`)**. Con quel centraggio la pista sborda **8 sopra e 8 sotto**, che *è*
+letteralmente il `margin: -8px … -8px` del vendor — e in orizzontale quelle stesse righe lo
+facevano già (`counterAxisAlignItems: CENTER` su una riga da 940 con la pista a 976 dà `x = -18`).
+Nessun valore inventato, posizione delle card invariata, quattro impronte identiche al baseline.
+
+Resta aperto il solo **cambio di carrier**: sono ancora FRAME di pagina invece di istanze di
+`carousel-track`, quindi la ricetta è scritta otto volte. Si fa nel giro della loro schermata.
 
 > **La ricetta canonica, verificata su dieci righe il 05/09**: riga `paddingTop` 24 (xs·sm) /
 > 32 (md·lg), pista `traccia + 23` con `padV 8/15` e `AUTO`, riga `paddingBottom` **16**. Il 16
