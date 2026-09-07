@@ -18333,3 +18333,65 @@ della pill, il nome del blocco e il titolo. Cinque legami per blocco (fondo e bo
 fill della pill, fill dell'etichetta, fill del filo), trovati senza sapere com'e' fatto un
 cartiglio. Verifica in chiamata pulita: **zero divergenze fra grezzo e risolto** su Layout e
 Containment.
+
+## Un censimento raggruppato per NOME conta le utility, non la struttura (07/09)
+
+Direttiva dell'utente in tre passi — *«tutte le pagine di esempio dovrebbero essere composte da
+component content»*, poi *«il segreto sta nel sintetizzare in meno ricette possibili»*, poi
+**«non ti fare ingannare dai nomi, che anzi andrebbero semplificati: tenute solo le particelle
+che individuano le differenze dalla base»** — e il terzo passo ha smentito i primi due
+censimenti che avevo fatto per rispondere ai primi due.
+
+> **Il numero di «forme distinte» che un censimento riporta è una proprietà della chiave con
+> cui raggruppa.** Raggruppando i gusci delle fasce per **nome di nodo** ne uscivano **100**;
+> normalizzando alle sole particelle che differiscono dalla base — via le utility di spaziatura,
+> gli hook `equalize-*`, `row-group`, i suffissi editoriali — sono **81**; e guardando *di che
+> cosa* sono fatte, le combinazioni di classe vere sono **4 di riga e 33 di colonna, di cui
+> dieci coprono 176 su 198**. Tre numeri per lo stesso file, e solo l'ultimo è una lista di
+> lavori. *In questo file i nomi dei nodi portano le classi, quindi sono la sorgente giusta —
+> ma vanno normalizzati prima di contarli, o si contano le utility.*
+
+> **E il primo censimento aveva risposto alla domanda sbagliata.** Avevo contato le firme di
+> **contenuto** (69, di cui 58 su una pagina sola) e concluso che 58 non meritassero un
+> componente — che è vero e irrilevante: il contenuto sta nello slot **per disegno**. A
+> mancare non era una ricetta di contenuto, era che **il guscio non è componentizzato**. Il
+> discriminante fra le due domande è dove vive la differenza: se sta dentro lo slot è
+> contenuto, se sta nella catena che porta allo slot è struttura.
+
+**Il fatto che ne è uscito** (dettaglio e piano in `RESIDUI.md` §56): le 212 fasce sono **tutte
+istanze**, e `.content-wrap` è istanza 168 volte su 169 — ma `row` e `col` sono **0 istanze e
+372 frame grezzi**. `.grid-row` e `.grid-column` esistono su Layout con le loro recipe e hanno
+**zero istanze in tutto il file**, tutte e tredici le varianti.
+
+> **Un componente a zero istanze non è sempre inventario morto: a volte è inventario non
+> usabile, e la differenza si legge nei suoi campi.** Le recipe di `.grid-column` sono `FIXED`
+> calibrate su lg (1164 · 582 · 388 · 291 · 776 · 970) senza asse breakpoint e **senza un solo
+> legame ai token di griglia** — `boundVariables` porta solo `paddingLeft`/`paddingRight`. Chi
+> compone una pagina a quattro bande non può usarle, ed è per questo che ci sono 372 grezzi.
+> Sono per giunta modellate col metodo che questo file scarta (larghezza fissa invece di `FILL`
+> + `maxWidth` legato alla ricetta), e due recipe su otto sono **duplicati di valore**
+> (`narrow` = `third` = 388, `full-desktop` = `full` = 1164). *Prima di chiamare morto un
+> componente inutilizzato, guarda se è utilizzabile: la risposta cambia il lavoro da
+> «cancellare» a «rifare».*
+
+⚠ **E un predicato per nome di PAGE fallisce su una maiuscola.** Il censimento dei residui
+cercava `/Foundations|Fasce Content/` e la page si chiama **«Fasce content»**: ha risposto
+`pageViste: ['Foundations']` — cioè ha guardato metà del perimetro e ha riportato «zero
+residui» per l'altra metà. Il controllo costa una riga: **stampare l'elenco delle page viste**
+accanto al risultato, così un perimetro dimezzato si vede invece di leggersi come un'assoluzione.
+
+### Il tier `band` è diventato `content` (decisione dell'utente)
+
+*«Il tier band chiamiamolo content, così non introduciamo un altro termine»* — la page si
+chiama già «Fasce content». Perimetro: 4 variabili `tier/band/*` → `tier/content/*` coi loro 19
+legami, 4 TEXT delle pill, 4 nomi di nodo, 4 descrizioni, 5 nodi di prosa nella Tassonomia di
+Foundations; **niente nel repo**. Censito il residuo su **31.130 nodi** delle 14 page di
+libreria più tutte le variabili e tutti gli stili: **zero occorrenze**. L'unica superstite in
+tutto il file è `component/main/multiwrap/pattern-band-height`, che è un altro significato — la
+banda decorativa dell'onda, ancora `core.css:8157` — e resta. Gate: 204 frame, quattro impronte
+identiche al baseline.
+
+> ⚠ **I quattro TEXT avevano il NOME del layer ancora «BAND» dopo che i `characters` erano già
+> «CONTENT».** È la lezione già scritta il 04/09 sulle 121 pill `COMPONENTE`, ripagata: *una
+> passata che corregge il contenuto non corregge il nome*, e il censimento successivo — che
+> legge `n.name` — li ritrova tutti facendo sembrare che il lavoro non sia mai stato fatto.

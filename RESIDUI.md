@@ -2290,3 +2290,77 @@ un'autorazione. ⚠ Il pin di modo su `breakpoint=xs` è stato aggiunto il 06/09
 nulla di questo.
 
 Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
+
+---
+
+### 56. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+
+**Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
+composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
+possibili»* e *«non ti fare ingannare dai nomi, che anzi andrebbero semplificati — tenute solo
+le particelle che individuano le differenze dalla base»*.
+
+**Misurato** (banda lg, 212 fasce su 51 pagine):
+
+| livello | istanze | frame grezzi |
+|---|---:|---:|
+| `.content-wrap` | **168** | 1 |
+| `row` | **0** | **174** |
+| `col` | **0** | **198** |
+
+Le fasce sono gia' tutte istanze (212 su 212); a essere autorato a mano e' il loro **guscio
+interno**. `.grid-row` (17982:72, recipe `spaced · spaced-fixed · fixed · card-group ·
+default`) e `.grid-column` (17982:61, recipe `full · half · third · quarter · wide · narrow ·
+centered · full-desktop`) esistono su Layout da tempo e hanno **zero istanze in tutto il file**,
+tutte e tredici le varianti.
+
+⚠ **E non li usa nessuno perche' non sono usabili**: le recipe di colonna sono **`FIXED`
+calibrate su lg** — 1164 · 582 · 388 · 291 · 776 · 970 — **senza asse breakpoint e senza un
+solo legame ai token di griglia** (`boundVariables` porta solo `paddingLeft`/`paddingRight`).
+Chi compone una pagina a quattro bande non puo' usarle. Sono anche modellate col metodo che
+questo file scarta: la ricetta giusta e' **`FILL` + `maxWidth` legato a
+`tech/grid/width/content/recipe/*`** piu' `minWidth` legato a `tech/grid/wrap/*`, non una
+larghezza fissa. E due recipe su otto sono **duplicati di valore**: `narrow` = `third` = 388,
+`full-desktop` = `full` = 1164.
+
+**Quante ricette servono davvero.** Normalizzando i nomi alle sole particelle che differiscono
+dalla base (togliendo le utility `mt-*`/`mb-*`/`py-*`, gli hook `equalize-*`, `row-group` e i
+suffissi editoriali) i gusci distinti passano da **100 a 81**, e le combinazioni di classe sono:
+
+- **righe: 4** — `row` nudo 144, `row-space` 24, `row-space row-fix` 12, `row-fix` 8. Le cinque
+  recipe attuali le coprono gia' tutte.
+- **colonne: 33 osservate, e dieci coprono 176 su 198** — `col-12` ~76, `col-10 col-push-1` ~70,
+  `col-picture`/`col-text` 40 (sono dell'hero, gia' componente), `col-12 col-4` 21,
+  `col-12 col-6` 14, `col-12 col-6 col-3` 8, `col-12 col-6 col-4` 5, `col-12 col-7`/`col-5` 5,
+  `col-12 col-8` 3, `col-8 col-push-2` 1.
+- **`col-structure` e' ortogonale**: si aggiunge a `col-12` e a `col-10 col-push-1` senza
+  cambiarne la larghezza — quindi e' un BOOLEANO, non un valore di recipe.
+
+Lato kit il censimento c'e' dal 08/08 e va riletto prima di costruire
+(`tools/gate/censimento_ricette.py`, rieseguito il 07/09 su 216 file): **95 ricette di riga
+distinte, 654 righe con ≥2 colonne** — 183 stabili, 187 che chiedono una soglia di wrap (e
+**cinque transizioni coprono il 92,5%**: `1/2/2/2` 98, `1/3/3/3` 45, `1/2/3/3` 19, `1/2/4/4` 11,
+`1/1/2/2` 6), 284 miste che chiedono larghezze esplicite. I dodici token
+`tech/grid/width/container/col-N` esistono tutti, e sette `recipe/*` piu' dieci `wrap/*` pure.
+
+**Che cosa serve per chiuderla, nell'ordine.**
+1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
+   `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
+   dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
+   astratti, che e' anche la regola «il nome e' il selettore».
+   ⚠ Prima va **misurato dal kit l'infisso di banda** di ognuna: il nome del grezzo Figma dice
+   `col-12 col-6` e non a quale breakpoint scatta il 6 — dedurlo e' l'errore gia' pagato su
+   `col-md-10`.
+2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
+   204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
+   **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
+3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
+   sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
+   pagina sola e vivono nello slot, che e' il posto giusto.
+
+⚠ **Una correzione a una mia risposta precedente**, che sta nel thread 1915870265: avevo
+contato le firme di CONTENUTO (69, di cui 58 uniche) e concluso che 58 non meritassero un
+componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i nomi portano le
+utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
+l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
+componentizzato**.
