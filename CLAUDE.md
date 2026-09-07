@@ -18004,3 +18004,53 @@ senza che nessuna delle tre misure del ciclo potesse vederlo.
 > `917810065` contro `1451243761`. *Una somma che combacia e un'impronta che no non e' un
 > difetto del file: e' la prova che stai confrontando due formati.* Il baseline in repo e' la
 > definizione del formato, quindi lo script che lo produce e' l'unico che puo' verificarlo.
+
+## `layoutGrow` È un peso: a restare fuori è il PADDING del figlio (07/09)
+
+Chiuse insieme `RESIDUI.md` §43 e §54 — **due voci per lo stesso difetto con conclusioni
+opposte** (⚪ «limite di sistema, tre uscite chiuse» contro 🔴 «si corregge sulla main») e con
+lo **stesso meccanismo sbagliato scritto in tutte e due**. `ui-elements-form` da **Σ 51,84 a
+Σ 2,10**; il cancello muove **due righe su 204**, sm −48 e lg −44, tutte e due verso il kit, e
+le altre **202 identiche riga per riga**. Dettaglio in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md).
+
+> ⚠ **CORREZIONE a quanto scritto qui due volte: «Figma divide lo spazio libero fra i figli
+> `FILL` in parti UGUALI» è falso quando i pesi ci sono.** `layoutGrow` è onorato; a restare
+> fuori dalla ripartizione proporzionale è il **padding orizzontale PROPRIO** di ogni figlio
+> `FILL` — una base, non il suo minimo di contenuto. Bisezione su un clone della variante md,
+> una variabile alla volta: `12/12 · 12/12` → 693/247, `0 · 12/12` → 687/253, `12/12 · 0` →
+> 711/229, **`0 · 0` → 705/235**, cioè Bootstrap. Le due basi devono essere **entrambe** zero:
+> con basi diverse l'algebra non torna a nessuna scelta di pesi. *La nota vecchia resta vera
+> dove i pesi non ci sono (celle tutte `FILL` a peso 1), che è il caso di
+> `.building-blocks/table/row` da cui era stata generalizzata.*
+
+> **Uno scarto COSTANTE su sei larghezze di riga diverse smentisce la formula prima
+> dell'esperimento.** Le 28 istanze vive davano `−12/+12` a md·lg e `−8/+8` a sm su righe da
+> 580, 630, 800, 850, 856 e 1000: «spartisce il libero e conserva le basi» produce uno scarto
+> che **dipende dalle basi**, quindi non può essere costante. La misura che falsifica una
+> spiegazione non è sempre un esperimento: a volte è la forma del numero che hai già.
+
+> ⚠ **Il repro sintetico non riproduceva il fenomeno** — dava Bootstrap in ogni configurazione.
+> Inseguire la differenza fra il repro e il caso vero è il lavoro sbagliato: il meccanismo si
+> prova **su un clone del nodo reale**, che è l'unico posto in cui la domanda ha senso.
+
+**La forma della correzione è un nodo, non un valore**: un frame **genitore** per colonna che
+porta il `layoutGrow` a padding 0, con la colonna esistente spostata dentro e il proprio 12/12
+intatto — così niente di ciò che sta dentro si muove. Controllo positivo prima di scrivere, con
+**due consumatori e un override sul nodo da spostare**: `name`, `paddingTop`, `characters` e
+`styledTextSegments` sopravvivono tutti allo spostamento.
+
+> **E sotto ce n'era un secondo, che il primo nascondeva.** La colonna della CTA era `FILL` in
+> verticale, quindi non poteva **mai** dettare l'altezza della riga; nel kit `.row` è un blocco
+> con colonne flottanti e l'altezza è il **massimo** delle due — a lg con una riga sola di testo
+> vince la CTA (bottone 36) sulla colonna di testo (8+24 = 32). Il box usciva **82** contro gli
+> **86** del kit, col bottone **ritagliato** dentro una colonna più corta di lui
+> (`absoluteRenderBounds` 32 su un figlio da 36). Invisibile finché il testo andava a capo due
+> volte, cioè finché il 9/3 era sbagliato — e il sintomo compare **nello stesso giro** della
+> correzione, dove si legge come una sua regressione.
+
+> ⚠ **La perturbazione va sul nodo la cui altezza è cambiata, non su un antenato.** Corretta la
+> main, le 12 istanze vive sono rimaste stantie e `itemSpacing ± 0,01` sulla riga `Txt + CTA`
+> **non ha sciolto niente**: la scatola vecchia era quella della colonna CTA, due livelli più
+> sotto. La firma si legge senza il kit — **un genitore `HUG` alto 32 con dentro un figlio da
+> 36** — ed è anche il rilevatore che dice su quale nodo perturbare.

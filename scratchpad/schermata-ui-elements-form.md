@@ -2625,3 +2625,85 @@ interna di un'istanza — quindi `FIXED` congela il valore della main (**247**, 
 kit), e il risultato sarebbe stato un compensatore d'istanza sopra un difetto di famiglia: 21
 varianti e **75 istanze** che continuano a sbagliare, con la pagina che torna verde. E' il
 pattern che questo repo paga ogni volta. La correzione va sulla main; voce in `RESIDUI.md`.
+
+## Il 9/3 corretto sulla main (07/09) — e il meccanismo che due voci davano per certo
+
+Chiuse insieme `RESIDUI.md` §43 e §54, che descrivevano **lo stesso difetto con conclusioni
+opposte** (⚪ «limite di sistema, tre uscite chiuse» contro 🔴 «si corregge sulla main») e con
+lo **stesso meccanismo sbagliato**. La schermata passa da **Σ 51,84 a Σ 2,10**
+(−1,84 / −0,13 / −0,07 / −0,06); il cancello muove **due righe su 204** — sm −48 e lg −44,
+tutte e due verso il kit — e le altre **202 sono identiche riga per riga**.
+
+### La misura che ha smentito la premessa
+
+Il censimento delle **28 istanze vive su 4 slug** dice che lo scarto contro Bootstrap è
+**costante** — `−12/+12` a md·lg e `−8/+8` a sm — su **tutte e sei le larghezze di riga**
+(580, 630, 800, 850, 856, 1000). Uno scarto costante non è quello che produce «spartisce il
+libero in parti uguali»: quella formula dà uno scarto che dipende dalle basi.
+
+Bisezione su un clone della variante md, una variabile alla volta:
+
+| padding txt / col | reso | Bootstrap |
+|---|---|---|
+| 12/12 · 12/12 | 693 / 247 | 705 / 235 |
+| 0 · 12/12 | 687 / 253 | |
+| 12/12 · 0 | 711 / 229 | |
+| **0 · 0** | **705 / 235** | ✓ |
+
+Cioè: **`layoutGrow` È onorato come peso**, e a restare fuori dalla ripartizione proporzionale
+è il **padding orizzontale proprio** di ogni figlio `FILL` — una base, non il minimo di
+contenuto. Le due basi devono essere **entrambe** zero: con basi diverse l'algebra non torna a
+nessuna scelta di pesi.
+
+⚠ **Il repro sintetico non riproduceva il fenomeno** (dava Bootstrap in ogni configurazione).
+Inseguire la differenza fra il repro e il caso vero sarebbe stato il lavoro sbagliato: il
+meccanismo si è provato **direttamente su un clone della variante reale**, che è l'unico posto
+in cui la domanda ha senso.
+
+### La forma della correzione: un nodo genitore, non un valore
+
+Provate due strade; scelta quella in cui **niente di ciò che sta dentro `txt` e `col` si
+muove**: un frame **genitore** per colonna, che porta il `layoutGrow` a padding 0, con la
+colonna esistente spostata dentro e il proprio 12/12 intatto.
+
+Controllo positivo prima di scrivere, con **due consumatori e un override sul nodo da
+spostare**: `name`, `paddingTop`, `characters` e `styledTextSegments` sopravvivono tutti allo
+spostamento. Reso: sm `618,667/321,333 → 626,667/313,333` (contenuti 602,667/289,333), md
+`693/247 → 705/235` (contenuti 681/211) — Bootstrap alla cifra.
+
+### E sotto ce n'era un secondo, che il primo nascondeva
+
+Chiuso il 9/3, il cancello ha dato lg **−48** dove il kit ne voleva **−44**: residuo **−4**, e
+tutto dentro il box `danger` (82 contro gli 86 del kit).
+
+**La colonna della CTA era `FILL` in verticale**, quindi non poteva **mai** dettare l'altezza
+della riga. Nel kit `.row` è un blocco con colonne flottanti — l'altezza è il **massimo** delle
+due — e a lg con una riga sola di testo è la CTA a vincere: bottone **36** contro la colonna di
+testo **32** (`pt-2` 8 + interlinea 24). Con `FILL` la colonna CTA seguiva la riga a 32 e il
+bottone ci veniva **ritagliato dentro** (`absoluteRenderBounds` 32 su un figlio da 36).
+
+> **Il difetto era invisibile finché il testo andava a capo due volte, cioè finché il 9/3 era
+> sbagliato.** È la firma già pagata più volte qui: togliere un difetto rende visibile quello
+> che stava nascondendo, e il sintomo compare **nello stesso giro** della correzione — dove si
+> legge come una sua regressione.
+
+Portate a `HUG` le 8 varianti con CTA (colonna e wrapper). Sulla tela: sm invariate a 98, md da
+74 a **86** — che è esattamente il box `danger` del kit a lg.
+
+⚠ **La perturbazione va sul nodo la cui altezza è cambiata, non su un antenato.** Le 12 istanze
+vive sono rimaste stantie dopo la correzione della main; `itemSpacing ± 0,01` sulla riga
+`Txt + CTA` **non ha sciolto niente** — la scatola vecchia era quella della colonna CTA, due
+livelli più sotto. La firma era la solita, e si legge senza il kit: **un genitore `HUG` alto 32
+con dentro un figlio da 36**.
+
+### Il conto finale contro il kit
+
+| banda | kit | Figma | Δ |
+|---|---:|---:|---:|
+| xs | 39821,0313 | 39819,1953 | −1,84 |
+| sm | 28298,7188 | 28298,5859 | −0,13 |
+| md | 27499,5781 | 27499,5039 | −0,07 |
+| lg | 26969,0625 | 26969,0039 | −0,06 |
+
+Box `.box-messages-medium` con CTA: lg **86 ⇄ 130**, md **106 ⇄ 154**, sm **106 ⇄ 178** — il
+kit alla cifra su tutte e sei.
