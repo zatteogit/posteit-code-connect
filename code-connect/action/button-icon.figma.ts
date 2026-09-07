@@ -7,6 +7,19 @@ const instance = figma.selectedInstance
 
 // Bottone sola-icona: nel kit è `.btn.btn-cta` (riga 2636), che azzera il
 // margin-right dell'icona interna.
+//
+// ⚠ L'asse `Size` ha un TERZO valore, `responsive`, che qui NON è mappato di
+// proposito — misurato il 07/09 sui due lati:
+//   • kit: `.btn-icon` compare UNA VOLTA SOLA in tutto il markup
+//     (`includes-da/object/sustainability.html:24`,
+//     `btn btn-icon btn-xs btn-primary`), e MAI insieme a `.btn-responsive`;
+//   • Figma: le 12 varianti `Size=responsive` hanno 48 istanze e tutte e 48
+//     risalgono a un FRAME orfano `Buttons Inline` con `parent === null` —
+//     zero consumatori vivi.
+// Mapparlo vorrebbe dire scegliere una classe che il kit non scrive, cioè
+// inventare un'ancora; quindi si dichiara. La decisione vera — ritirare le 12
+// varianti — è di vocabolario su un set pubblicato e sta in `RESIDUI.md`.
+// cc-gate: valore-non-mappato-dichiarato: Size=responsive
 const sizeClass = instance.getEnum('Size', {
   default: '',
   xs: 'btn-xs',

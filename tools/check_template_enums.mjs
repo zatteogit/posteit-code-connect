@@ -109,11 +109,33 @@ const ATTESO = {
 }
 
 const problemi = []
+const dichiaratiValore = []
 let controllati = 0
+
+// ⚠ Legge la stessa dichiarazione di `check_template_variants.mjs`. I due gate
+// rispondono alla stessa domanda da due fotografie diverse (questo dal dump REST,
+// l'altro dal Plugin API): una dichiarazione letta da uno solo dei due lascia
+// l'altro rosso, e un rosso permanente e' rumore in cui il prossimo drift vero
+// passa inosservato — la stessa ragione per cui il marcatore esiste.
+//   // cc-gate: valore-non-mappato-dichiarato: <Asse>=<valore>[,<valore>]
+function valoriDichiarati(raw) {
+  const out = {}
+  for (const d of raw.matchAll(/\/\/\s*cc-gate:\s*valore-non-mappato-dichiarato:\s*([^\n]+)/g)) {
+    for (const coppia of d[1].split(/\s+/)) {
+      const j = coppia.indexOf('=')
+      if (j < 0) continue
+      const a = coppia.slice(0, j).trim()
+      ;(out[a] = out[a] || new Set())
+      for (const val of coppia.slice(j + 1).split(',')) out[a].add(val.trim())
+    }
+  }
+  return out
+}
 
 for (const file of walk(CC)) {
   const raw = readFileSync(file, 'utf8')
   const src = senzaCommenti(raw)
+  const senzaAncora = valoriDichiarati(raw)
   const url = raw.match(/^\/\/\s*url=(\S+)/m)?.[1]
   if (!url) continue
   const fileKey = url.match(/\/(?:design|file)\/([A-Za-z0-9]+)\//)?.[1]
@@ -140,7 +162,10 @@ for (const file of walk(CC)) {
     if (metodo === 'Enum' && d.type === 'VARIANT') {
       const chiavi = chiaviOggetto(src, m.index + m[0].length) ?? []
       const opzioni = d.options ?? []
-      const nonMappate = opzioni.filter((o) => !chiavi.includes(o))
+      const dich = senzaAncora[prop] ?? new Set()
+      const nonMappateTutte = opzioni.filter((o) => !chiavi.includes(o))
+      const nonMappate = nonMappateTutte.filter((o) => !dich.has(o))
+      for (const o of nonMappateTutte) if (dich.has(o)) dichiaratiValore.push(`${file}  [${prop}] ${o}`)
       const morte = chiavi.filter((k) => !opzioni.includes(k))
       if (nonMappate.length || morte.length)
         problemi.push({ file, prop, tipo: 'ENUM', nonMappate, morte, opzioni })
@@ -149,6 +174,10 @@ for (const file of walk(CC)) {
 }
 
 console.log(`template confrontati: ${controllati}`)
+if (dichiaratiValore.length) {
+  console.log(`valori d'asse senza ancora DICHIARATI (marcatore «cc-gate: valore-non-mappato-dichiarato»): ${dichiaratiValore.length}`)
+  for (const x of dichiaratiValore) console.log(`    ${relative(ROOT, x.split('  [')[0])}  [${x.split('  [')[1]}`)
+}
 if (!problemi.length) {
   console.log('nessun drift fra enum del codice e varianti di Figma.')
   process.exit(0)

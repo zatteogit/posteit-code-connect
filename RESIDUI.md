@@ -292,27 +292,33 @@ di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`*
 
 ---
 
-### 56 · `select`: le varianti di feedback rendono un'icona che il kit non ha — 🔴 aperta il 07/09
+### ~~56 · `select`: le varianti di feedback rendono un'icona che il kit non ha~~ — CHIUSA il 07/09
 
-Trovata chiudendo la §6. Le varianti `feedback=error|warning|valid` di `select`
-(`2019:4719`) portano l'icona di stato dentro il campo, come le sorelle di `text-field`. Nel
-kit il `<select>` **non ce l'ha in nessuno stato**: l'icona è **markup esplicito**
-(`<span class="icon"><img input-state-*.svg>`), presente in `pills-light-genericform.html`
-alle righe **41-44** e **210-213** — cioè sugli `<input>` — e **assente alla 815**, che è il
-select in errore. Misurato nel giro 17: l'etichetta rende 59,11 **in tutti e tre gli stati**,
-quindi nel kit non c'è niente che si sposti per far posto a un'icona.
+Ri-censita prima di eseguirla, e **il difetto di resa non c'era**: `.input-state` e'
+`visible: false` con `absoluteRenderBounds` nullo sulle sei varianti *e* sulle quattro istanze
+vive. Sotto pero' c'era un difetto latente piu' grosso, che la voce non nominava: **cinque
+varianti su sei cablavano quel nodo a `show-label`** - la property dell'**etichetta** - quindi
+accendere la label avrebbe fatto comparire un badge che il kit sul `<select>` non ha.
 
-*È la regola dell'ancora applicata a un elemento invece che a una famiglia: `.form-control` in
-errore è una cosa sola nel CSS, e a distinguere `<input>` da `<select>` è il markup — che
-l'icona la scrive su uno e non sull'altro.*
+**Inerte solo per un accidente di composizione**: i quattro consumatori vivi usano l'unica
+variante **non** cablata (`error, content=placeholder`), e nessuno usa le altre cinque. Tutte e
+dodici le istanze hanno **`show-label = true`**, cioe' esattamente il valore che lo avrebbe
+innescato. I tre gemelli - `text-field`, `text-field-otp`, `text-area`, dove il kit l'icona ce
+l'ha - tengono il nodo `visible: true` e **`componentPropertyReferences` vuoto**: e' la variante
+di feedback a dichiararlo, non una property. `select` era l'unico fuori riga.
 
-**Che cosa serve per chiuderla**: censire i consumatori (al 07/09 `select` ha **3 istanze per
-banda**, tutte su `ui-elements-form`, composte nel giro 17) e poi decidere il carrier — spegnere
-il nodo sulle tre varianti, oppure una BOOLEAN `show-state-icon` di default `false`, che è la
-forma che il file usa per una presenza. ⚠ Non è un difetto di valore: l'icona è quella giusta e
-il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
+**Fatto**: `visible` rimosso dai riferimenti sulle sei varianti, nodo lasciato spento e
+rinominato `.input-state - spento di proposito: nel kit il select non ha icona di stato`, con
+la misura e il divieto di ri-cablarlo nella descrizione del set. Cancello: **204 frame, quattro
+impronte identiche al baseline** (1451243761 - 3716707128 - 1553767267 - 3976820568), zero
+stantie, zero sbordi.
 
-📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
+**L'ancora, verificata dai due lati.** Il kit ha **tre** stati di `<select>` - default
+(`pills-light-genericform.html:785`), disabled (`:800`), has-error (`:816`) - e in nessuno c'e'
+un `<img input-state-*>`: l'icona e' markup esplicito e compare solo sugli `<input>` (`:43`,
+`:53`, `:63`, `:212`). Le varianti `warning` e `valid` restano invece legittime, perche'
+`.has-warning .form-control` e `.has-success .form-control` esistono (`core.css:4956-4995`) e
+valgono anche per un select.
 
 ---
 
@@ -2089,56 +2095,48 @@ misurare i 7 consumatori e decidere se il modello giusto sia il rettangolo inter
 `payments-ppevo`) su tutti e tre gli asset — che è la forma coerente, e la renderebbe una
 correzione di catalogo invece che di componente.
 
-### 47 · Lo slider modella la percentuale PURA, il kit quella della corsa — ⚪ aperta il 06/09, **misurata a 12 punti**
+### 47 · ~~Lo slider modella la percentuale PURA, il kit quella della corsa~~ — **CHIUSA il 07/09**
 
-**Il kit, misurato** (`scratchpad/sonda-formrange.mjs`, 3 `.container-range-slider` × 4
-larghezze; le due formule tornano **esatte a tutti e dodici i punti**):
+Il difetto **non esiste**: le 12 istanze vive rendono la traccia colorata e il pomello entro
+**0,5 px** dal kit, e la bolla entro 0,75. La voce misurava il `progress indicator`, che e un
+FRAME **senza fill, senza stroke, senza effect e senza ritaglio** — un contenitore che non
+dipinge un pixel — e lo confrontava con la traccia **colorata** del kit. Il Δ che dichiarava
+(`16·v/100` = 4 · 8 · 12) e' esattamente la differenza fra quel contenitore e l'inchiostro che
+contiene.
 
-| | formula | il 16 e il 25 |
-|---|---|---|
-| traccia riempita `.form-range-track` | **`(W − 16)·v/100`** | 16 è la larghezza del **pomello**: la traccia finisce sul suo bordo SINISTRO |
-| centro della bolla `output` | **`(W − 25)·v/100 + 8`** | 25 è la costante che il kit usa per la bolla — che quindi **non è centrata sul pomello**, deriva a sinistra di `9v/100` |
+**La misura che l’ha chiusa** (12 istanze × 3 grandezze, `progress indicator` letto a parte):
 
-**Figma, misurato sulle 12 istanze**: il `progress indicator` è `W·v/100` — la percentuale
-**pura** — quindi
+| v | traccia Δ | centro pomello Δ | centro bolla Δ |
+|---:|---:|---:|---:|
+| 25 | 0 · +0,5 · +0,5 · +0,5 | 0 · +0,5 · +0,5 · +0,5 | −0,25 · +0,25 ×3 |
+| 50 | **0 alle quattro bande** | **0 alle quattro bande** | **0 alle quattro bande** |
+| 75 | 0 · +0,5 · +0,5 · +0,5 | 0 · +0,5 · +0,5 · +0,5 | +0,25 · +0,75 ×3 |
 
-| v | Figma | kit | Δ traccia | Δ centro bolla |
-|---:|---|---|---:|---:|
-| 25 | `W·0,25` | `(W−16)·0,25` | **+4** | −5,94 |
-| 50 | `W·0,50` | `(W−16)·0,50` | **+8** | −0,39 |
-| 75 | `W·0,75` | `(W−16)·0,75` | **+12** | +7,17 |
+Lo 0,5 e' l’arrotondamento a mezzo pixel di `(W−16)·v/100` dove cade su un frazionario
+(163,5 → 164), non un difetto di modello.
 
-Δ traccia = `16·v/100`, **costante alle quattro bande** (verificato a 356, 670, 890, 1090);
-sulla bolla il residuo è quasi **zero a metà corsa**.
+**E il punto 3 — «va misurato il pomello vero» — ha riformulato gli altri tre.** Il pomello e'
+**24**, non 16: `core.css:6389` lo dichiara (`width: 1.5rem; height: 1.5rem`) e il pixel lo
+conferma (`scratchpad/sonda-pomello3.mjs`, 8 punti su 8; l’inchiostro costante di 20,5 e' la
+corda del disco alla quota in cui la sua altezza e' 12, che per D = 24 vale `2√(144−36)` =
+20,78). Il `16` del JS **non e' la larghezza del pomello** — il commento del sorgente lo dice,
+«calcoli basati empiricamente sulle dimensioni della thumb» — quindi cadono:
 
-**Perché è una forma e non un valore.** Il `progress indicator` è `ABSOLUTE` con vincolo
-**`SCALE`**: una tela sola (631,23) serve quattro larghezze perché tutto scala in proporzione.
-Il termine costante del kit (`−16`) **non sopravvive a un ridimensionamento proporzionale** —
-un modello esatto a una larghezza sarebbe sbagliato alle altre tre. È lo stesso limite già
-scritto per le colonne di tabella: *Figma divide lo spazio libero in parti uguali e non sa fare
-proporzioni*, e l'unico carrier esatto è una **variabile per modo**.
+- «la traccia finisce sul bordo SINISTRO del pomello»: falso. Il bordo sinistro sta a
+  `(W−24)·v/100`, la traccia finisce a `(W−16)·v/100`: **il pomello sovrappone la coda della
+  traccia di `8·v/100`** — 2 · 4 · 6 px, indipendente da `W`;
+- il punto 2 («ri-ancorare il pomello col bordo sinistro sulla fine della traccia»): sarebbe
+  stato un difetto introdotto. La relazione vera e' `centro − fine traccia = 12 − 0,08·v`, cioe'
+  10 · 8 · 6, e Figma la rende gia' esatta;
+- il punto 4: la deriva della bolla non e' `−9·v/100` ma **`−4 − v/100`** = −4,25 · −4,5 · −4,75,
+  cioe' praticamente costante. Anche quella e' gia' resa.
 
-**Che cosa servirebbe per chiuderla** (giro di famiglia, non una riga):
-
-1. tre variabili per modo sulla `width` del `progress indicator` — `fill-25` = 85 · 163,5 ·
-   218,5 · 268,5, `fill-50` = 170 · 327 · 437 · 537, `fill-75` = 255 · 490,5 · 655,5 · 805,5;
-2. ri-ancorare il pomello: oggi è **centrato** sul bordo destro del PI (`x = PI − 12`,
-   vincolo `MAX`), il kit lo vuole col bordo **sinistro** lì;
-3. ⚠ e prima del punto 2 va **misurato il pomello vero**, che è
-   `::-webkit-slider-thumb` e nel DOM non ha una scatola: si campionano i pixel di uno
-   screenshot d'elemento a `deviceScaleFactor: 4`. Finché la sua geometria è *inferita* dalla
-   larghezza standard di 16, costruirci sopra un'aritmetica è esattamente ciò che questo
-   progetto vieta;
-4. la deriva della bolla (`−9v/100`, cioè −2,25 / −4,5 / −6,75) **non è scrivibile dove sta**:
-   `Slider Label` è un sottolivello dell'INSTANCE `.slider-item` e `x` è `relative-transform`.
-   Servirebbe portarla fuori da `.slider-item`, che è un cambio di struttura su un componente
-   condiviso.
-
-**Costo di lasciarla**: da 4 a 12 px sulla traccia colorata e fino a 7 sulla bolla, su **12
-istanze di una sola schermata** (il set non ha altri consumatori: `getInstancesAsync` dà 12,
-tutte dentro lo slot di `ui-elements-form`). Nessuna altezza in gioco — è la classe «difetto di
-sola larghezza», invisibile a tutti e tre i cancelli.
-
+**Fatti del kit da non ri-derivare**, con la formula presa dal sorgente e non inferita
+(`utilita.js:973-1005`, `setRangeTrack`/`setRangeBubble`): traccia `(W−16)·v/100`, centro bolla
+`(W−25)·v/100 + 8`, pomello **24×24** con centro `(W−24)·v/100 + 12`. Il disco grigio del
+disabilitato e' un altro oggetto — `.form-range-disabled .form-range-track::after`, 24×24 a
+`right: -1.25rem`, quindi centrato a `fine traccia + 8` — e coincide col pomello abilitato
+**solo a v = 50**, che e' l’unico valore su cui il kit lo rende.
 ### 48 · ~~Il disco di `.input-state` è 20×14 dove l'inchiostro del kit è 20×14,4375~~ — **CHIUSA il 06/09**
 
 Chiusa nello stesso giorno in cui è stata aperta, e la misura che chiedeva ha trovato **due** difetti invece di uno: la scatola (94 istanze su 94 ora al rapporto 18:13 del kit — 20 × 14,4375 nella label, 16 × 11,5556 su `.object-state`, che è la seconda ancora, non una scala sbagliata) e **37 istanze che montavano un'icona diversa dalla propria main con `overrides` VUOTO**. Il cancello non si è mosso, come previsto. Diario in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md); quello che resta è il **gradino della cascata degli asset**, in §53.
@@ -2173,44 +2171,58 @@ un giro che misuri prima i due gruppi di consumatori.
 
 </details>
 
-### 49 · ~~Sette~~ **tre** disaccordi fra `getEnum` e assi vivi — ⚪ ri-censita dopo il merge del 06/09
+### 49 · ~~Sette~~ ~~tre~~ **zero** disaccordi fra `getEnum` e assi vivi — **CHIUSA il 07/09**
 
-Erano 14: sei falsi positivi del gate e uno una chiave commentata (v. §19). Dei sette veri, i
-**tre `tile`/`lever-strip`/`pill-showcase-image` li aveva già chiusi l'altra sessione**, e la
-cosa si è vista solo rieseguendo i gate **dopo** il merge — *due sessioni che misurano lo stesso
-file producono due liste di lavori che si sovrappongono, e a dire quale sia ancora vera è solo
-la riesecuzione.* Restano **tre**, e li dicono **tutti e tre** i gate sugli stessi template:
+I tre rimasti dopo il merge del 06/09 sono chiusi, e in tre modi diversi — che è il punto:
+*la correzione di un disaccordo non è sempre «mappare il valore».*
 
-| template | asse | che cosa non torna |
+| template | asse | esito |
 |---|---|---|
-| `feedback/box-message-large` | `breakpoint` | l'asse non c'è più nel set (2228:19467 ha il solo `state`) |
-| `action/button-icon` | `Size` | la variante viva `responsive` non è mappata → rende `undefined` |
-| `input/slider` | `value` | le varianti vive `25` e `75` non sono mappate |
+| `input/slider` | `value` | **mappati tutti e cinque.** Il set aveva 5 valori (0·25·50·75·100), il template ne mappava 3, e i due mancanti — `25` e `75` — sono **quelli che il kit rende davvero**: i tre `input[type=range]` del kit valgono 25 · 75 · 50 (`pills-light-genericform-otherelements.html:723,739,755`). ⚠ E i loro `step` sono 25 · 0.1 · 5: una corrispondenza value→step su tre casi è una coincidenza del campione, non una regola, quindi `step` resta cablato e **dichiarato** |
+| `feedback/box-message-large` | `breakpoint` | **lettura rimossa.** L'asse aveva **un valore solo** (`sm`), cioè non discriminava niente, ed è stato tolto dal set; oggi gli assi vivi sono il solo `state`. Il fatto del kit che dichiarava — la forma `large` **a xs non esiste**, con la cascata Bootstrap una variante `sm` vale sm-md-lg — resta in prosa nel template |
+| `action/button-icon` | `Size` | **dichiarato, non mappato.** `responsive` non ha un’ancora: nel kit `.btn-icon` compare **una volta sola** (`sustainability.html:24`, `btn btn-icon btn-xs btn-primary`) e **mai** con `.btn-responsive`; in Figma le 12 varianti hanno 48 istanze e tutte e 48 risalgono a un FRAME orfano `Buttons Inline` con `parent === null`. Mapparlo vorrebbe dire **inventare un’ancora** |
 
-Sotto, la misura di apertura del `tile`, che resta valida come metodo anche se la voce è chiusa.
+**E la dichiarazione è stata resa leggibile dai gate**, con la stessa regola già pagata sui
+quattro `carousel-h-scroll-*`: *un problema dichiarato che il gate non sa leggere degrada il
+gate*, perché il totale diventa rumore permanente in cui il prossimo drift vero passa
+inosservato. Marcatore nuovo, letto da **tutti e due** i gate che pongono questa domanda
+(`check_template_variants.mjs` dal Plugin API, `check_template_enums.mjs` dal dump REST — una
+dichiarazione letta da uno solo lascia l’altro rosso):
 
-**~~Il template legge un asse che il set non ha più (4)~~** — ne resta uno, `box-message-large`.
+```
+// cc-gate: valore-non-mappato-dichiarato: <Asse>=<valore>[,<valore>]
+```
 
-> ⚠ **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che
-> i due template CHIEDONO.** Misurato: `tile-content` (10717:154) ha oggi il solo asse
+⚠ È per **coppia asse/valore**, non un interruttore per file: un valore nuovo sullo stesso asse
+torna a essere un problema, che è esattamente il punto. Mutation test eseguito su tutti e due i
+gate — marcatore rimosso, dichiarazione spostata su un altro valore, chiave morta aggiunta al
+mapping: tre rossi su tre.
+
+**Stato dei gate al 07/09**: `check_template_variants` **PROBLEMI 0** (4 nodi assenti dichiarati
++ 1 valore dichiarato), `check_template_enums` **nessun drift**, `tsc` pulito.
+
+⚠ **Resta aperta la decisione di vocabolario**, che è un’altra cosa: le **12 varianti
+`Size=responsive` di `button-icon`** non hanno né ancora né consumatori vivi, quindi per la
+direttiva del 28/08 («deprecata = cancellata») andrebbero ritirate — ma è una cancellazione su
+un **set pubblicato**, cioè la classe di decisioni che questo progetto lascia a chi possiede il
+sistema. Il censimento che la autorizza è già fatto e sta qui sopra.
+
+<details><summary>La misura del `tile`, che resta valida come metodo</summary>
+
+> ⚠ **Il caso `tile` non era un difetto da correggere alla cieca: il file aveva già fatto quello
+> che i due template CHIEDONO.** `tile-content` (10717:154) ha il solo asse
 > `layout = fluid|fixed|selectable`, `tile` (10718:165) il solo `expanded = false|true` — cioè
-> la separazione che il punto 5 di `tile-content` prescrive e che il punto 2 di `tile-default`
-> chiede. A essere stali sono i TEMPLATE, che leggono ancora l'asse dell'altro. Conseguenza
-> silenziosa: in `tile-default` `isExpandable = layout === 'fixed'` è **sempre falso**, quindi
-> il `.panel-collapse` e lo slot `Details` non vengono emessi MAI. La correzione non è rimettere
-> l'asse: è decidere da che cosa `tile-default` debba dedurre l'espandibilità — il candidato è
-> il contenuto dello slot `Details`, che nel set esiste **solo nella variante `expanded=true`**.
+> la separazione che il punto 5 dell’uno prescrive e il punto 2 dell’altro chiede. A essere
+> stali erano i TEMPLATE, che leggevano ancora l’asse dell’altro. Conseguenza silenziosa: in
+> `tile-default` `isExpandable = layout === 'fixed'` era **sempre falso**, quindi il
+> `.panel-collapse` e lo slot `Details` non venivano emessi MAI.
 
-**Il set ha un valore che il template non mappa (2).** `button-icon [Size] responsive` — che
-nel kit non ha un corrispettivo, perché `.btn-icon` compare **una volta sola**
-(`btn btn-icon btn-xs btn-primary`), quindi la domanda è se la variante debba esistere; e
-`slider [value]`, che non mappa `25` e `75` — collegata a §47, dove la formula del kit è già
-misurata. (`atom-pill-showcase-image [asset]` era il terzo ed è chiuso: v. §19-bis.)
+</details>
 
 ⚠ **E la copertura, riletta dal file vivo dopo il merge**: 264 componenti, **8 scoperti
 produttivi** — le cinque `table-row_*` di vetrina su Data display e tre asset (`payments-ppevo`,
 `ico-upload`, `payments-PagaPp`) — e **4 orfani**, che sono i `carousel-h-scroll-*` dichiarati
-(§52). Gli 8 sono nati con l'altra sessione e non hanno ancora un template.
+(§52). Gli 8 sono nati con l’altra sessione e non hanno ancora un template.
 
 ### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
 
@@ -2249,22 +2261,28 @@ scaricati. Chiusi in tre modi diversi, ed è la tassonomia che vale:
 > template compila.** Un gate che parte dal codice non lo vede per costruzione — guarda solo ciò
 > che il codice cita. Lo trova solo il censimento dall'altro lato (`copertura_cc.mjs`).
 
-### 53 · `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit — ⚪ misurata il 06/09
+### ~~53 · `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit~~ — CHIUSA il 07/09
 
-Il kit disegna tre SVG autonomi **18×13** in `/assets-da/app/generic/img/`, ognuno pillola-stadio
-più un **glifo nudo**; Figma monta tre **icone di libreria**, che nude lo sono ma con altre
-proporzioni. Resi a larghezza 20:
+**La decisione la prendevano gia' due direttive del progetto, e la piu' specifica vince.** La
+voce la dava per aperta («tenere le equivalenti oppure portare i tre `.svg` nella page
+`Asset`»): la **cascata degli asset** (19/08) vale per immagini e illustrazioni e manderebbe i
+tre SVG nella page `Asset`, perche' in library non ci sono — verificato, `chiavi_icone.py
+input-state` risponde zero sui 2932 componenti. Ma la regola delle **icone** e' piu' stretta e
+copre esattamente questo oggetto: *ogni glifo si prende SEMPRE dalla library esterna come
+istanza remota, mai importato nel file*, con la guardia che rifiuta un componente non `remote`.
+Una X, un punto esclamativo e una spunta sono icone.
 
-| | kit | libreria |
-|---|---|---|
-| error | X 8,25×8,25 | 7,52×7,53 |
-| warning | esclamativo 1,67×10 | 2,19×10,16 |
-| success | spunta 9,84×7,33 | 8,83×6,39 |
+**E i due carrier sono gia' separati nel modello**: la **pillola** la disegna Figma (colore in
+`component/input-state/background-*`, ancorato ai tre file dopo il giro 23), il **glifo** e'
+un'istanza remota (`dettaglio/009a-close-m`, `053a-priority-high-m`, `010a-check-m`). Importare
+l'SVG intero le rifonderebbe in un vettore solo, perdendo il legame del colore.
 
-Le **scatole** sono esatte dal 06/09 (§48): resta da scegliere il **gradino della cascata degli
-asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
-istanziarli. È una decisione, non una misura: il template `atom-input-state.figma.ts` la dichiara
-nel proprio punto 1 dal giorno in cui è stato scritto.
+**Residuo dichiarato** (misurato il 06/09 a larghezza 20): X 7,52x7,53 contro 8,25x8,25,
+esclamativo 2,19x10,16 contro 1,67x10, spunta 8,83x6,39 contro 9,84x7,33 — sotto 1,3px su un
+glifo di 8, con le **scatole esatte** dal 06/09. Le due sole strade per recuperarlo — ridisegnare
+l'icona o importare l'SVG — le vieta la stessa regola. Scritto nella descrizione del set, cosi'
+il prossimo censimento non lo riapre.
+
 
 ### 55 · `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora — ⚪ aperta il 06/09
 
