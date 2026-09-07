@@ -1,0 +1,250 @@
+{
+ "414": {
+  "cls": "fieldset.separator",
+  "h": 1006,
+  "w": 356,
+  "mb": 0,
+  "f": [
+   {
+    "cls": "div.row",
+    "h": 990,
+    "w": 380,
+    "mb": 0,
+    "f": [
+     {
+      "cls": "div.col-sm-12",
+      "h": 30,
+      "w": 380,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-editable-area mb-4",
+        "h": 30,
+        "w": 356,
+        "mb": 24
+       }
+      ]
+     },
+     {
+      "cls": "div.col-sm-12",
+      "h": 896,
+      "w": 380,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-advice box-messages box-danger box-mes",
+        "h": 182,
+        "w": 356,
+        "mb": 16
+       },
+       {
+        "cls": "div.box-advice box-messages box-warning box-me",
+        "h": 302,
+        "w": 356,
+        "mb": 16
+       },
+       {
+        "cls": "div.box-advice box-messages box-success box-me",
+        "h": 242,
+        "w": 356,
+        "mb": 16
+       },
+       {
+        "cls": "div.box-advice box-messages box-info box-messa",
+        "h": 122,
+        "w": 356,
+        "mb": 16
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "768": {
+  "cls": "fieldset.separator",
+  "h": 718,
+  "w": 670,
+  "mb": 0,
+  "f": [
+   {
+    "cls": "div.row",
+    "h": 702,
+    "w": 694,
+    "mb": 0,
+    "f": [
+     {
+      "cls": "div.col-sm-12",
+      "h": 78,
+      "w": 694,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-editable-area mb-4",
+        "h": 30,
+        "w": 670,
+        "mb": 24
+       }
+      ]
+     },
+     {
+      "cls": "div.col-sm-12",
+      "h": 624,
+      "w": 694,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-advice box-messages box-danger box-mes",
+        "h": 106,
+        "w": 670,
+        "mb": 24
+       },
+       {
+        "cls": "div.box-advice box-messages box-warning box-me",
+        "h": 178,
+        "w": 670,
+        "mb": 24
+       },
+       {
+        "cls": "div.box-advice box-messages box-success box-me",
+        "h": 146,
+        "w": 670,
+        "mb": 24
+       },
+       {
+        "cls": "div.box-advice box-messages box-info box-messa",
+        "h": 98,
+        "w": 670,
+        "mb": 24
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1024": {
+  "cls": "fieldset.separator",
+  "h": 678,
+  "w": 890,
+  "mb": 0,
+  "f": [
+   {
+    "cls": "div.row",
+    "h": 662,
+    "w": 914,
+    "mb": 0,
+    "f": [
+     {
+      "cls": "div.col-sm-12",
+      "h": 78,
+      "w": 914,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-editable-area mb-4",
+        "h": 30,
+        "w": 890,
+        "mb": 24
+       }
+      ]
+     },
+     {
+      "cls": "div.col-sm-12",
+      "h": 584,
+      "w": 914,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-advice box-messages box-danger box-mes",
+        "h": 106,
+        "w": 890,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-warning box-me",
+        "h": 154,
+        "w": 890,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-success box-me",
+        "h": 122,
+        "w": 890,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-info box-messa",
+        "h": 74,
+        "w": 890,
+        "mb": 32
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1334": {
+  "cls": "fieldset.separator",
+  "h": 610,
+  "w": 1090,
+  "mb": 0,
+  "f": [
+   {
+    "cls": "div.row",
+    "h": 594,
+    "w": 1114,
+    "mb": 0,
+    "f": [
+     {
+      "cls": "div.col-sm-12",
+      "h": 78,
+      "w": 1114,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-editable-area mb-4",
+        "h": 30,
+        "w": 1090,
+        "mb": 24
+       }
+      ]
+     },
+     {
+      "cls": "div.col-sm-12",
+      "h": 516,
+      "w": 1114,
+      "mb": 0,
+      "f": [
+       {
+        "cls": "div.box-advice box-messages box-danger box-mes",
+        "h": 86,
+        "w": 1090,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-warning box-me",
+        "h": 130,
+        "w": 1090,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-success box-me",
+        "h": 98,
+        "w": 1090,
+        "mb": 32
+       },
+       {
+        "cls": "div.box-advice box-messages box-info box-messa",
+        "h": 74,
+        "w": 1090,
+        "mb": 32
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

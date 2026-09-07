@@ -2547,3 +2547,261 @@ stantie e zero sbordi.
 > pagina rendeva un'icona senza disco, l'etichetta nera si leggeva come parte dello stesso
 > guasto; corretto il disco, e' rimasta da sola ed e' diventata leggibile. *Chiudere un difetto
 > e' anche il modo di scoprire quello che ci stava dietro.*
+
+
+## Il +44 di `Message` a lg: un pixel, e il difetto e' della famiglia (06/09)
+
+Il cancello ha riportato **una riga mossa su 204** — `ui-elements-form lg` da 26969,0039 a
+**27013,0039** — durante un giro di pulizia delle variabili che non poteva raggiungere quella
+pagina. Isolata fino alla causa; la riga di base e' stata aggiornata, il difetto NON e' stato
+corretto (e' della main, non della schermata) ed e' in `RESIDUI.md`.
+
+### La scomposizione
+
+Il delta sta tutto nella pillola `GenericForm - Message` (3042,40 contro i **2998,38** del kit),
+dentro il **secondo `fieldset.separator`** (654 contro 610) e dentro i **due soli box a due
+colonne** — `danger` e `warning`, gli unici con `col-xs-12 col-sm-8 col-md-9` + `col-xs-12
+col-sm-4 col-md-3`; `success` e `info`, che hanno solo `col-xs-12`, sono esatti a tutte e
+quattro le bande.
+
+| banda | kit `p` testo | Figma TEXT | Δ | righe kit | righe Figma |
+|---|---:|---:|---:|---|---|
+| xs | 242 | 242 | 0 | 3 / 8 | 3 / 8 ✓ |
+| sm | 362,66 | 354,67 | **−7,99** | 2 / 5 | 3 / 6 ✗ **+48** |
+| md | 576 | 564 | **−12** | 2 / 4 | 2 / 4 ✓ |
+| lg | 726 | 714 | **−12** | 1 / 3 | 2 / 4 ✗ **+44** |
+
+Cioe' **il +48 dichiarato a sm da giri e il +44 di lg sono lo stesso difetto sullo stesso
+nodo**, e md e' esatta solo perche' li' i 12 non attraversano nessuna soglia di riflusso.
+
+### La causa: `layoutGrow` non esprime una proporzione
+
+La riga `Txt + CTA` porta `layoutGrow` **3** sul testo e **1** sulla CTA — cioe' il 9/3 di
+Bootstrap scritto come se Figma lo onorasse. Non lo onora: **spartisce il LIBERO in parti
+uguali e conserva le basi**. Sulla main (`box-message-default-medium`, tela 940) le basi sono
+**681 e 235**, cioe' il testo porta il **contenuto** di `col-md-9` e la CTA la **scatola** di
+`col-md-3`: libero `940 − 681 − 235 = 24`, +12 ciascuno, e ne escono 693/247 dove Bootstrap da'
+705/235. E' la confusione fra le due famiglie `tech/grid/width/{content,container}` dentro una
+riga sola, e si propaga alle istanze come 738/262 (lg) e 378,67/201,33 (sm).
+
+### Un pixel
+
+L'inchiostro della stringa del box `danger` **su una riga sola** e' **715**; la scatola Figma
+gliene da' **714**, il kit **726**. Un pixel decide la seconda riga, la seconda riga decide i 20
+del box, i 20 decidono i 44 della pagina.
+
+> **Una scatola dimensionata al pixel sul proprio inchiostro non e' un residuo: e' un
+> interruttore.** Il difetto di modello (12px) c'e' a tutte e quattro le bande e produce un
+> numero solo dove la soglia cade in mezzo — ed e' anche la ragione per cui il valore ha
+> oscillato fra 2998,40 e 3042,40 nei giri precedenti senza che nessuno trovasse la causa.
+
+### Le tre misure che hanno chiuso la domanda
+
+1. **Ricalcolo completo foglie-per-prime del frame** (5100 nodi, radice per ultima) piu'
+   rilettura in **chiamata pulita**: 3042,40 tre volte. Non e' geometria stantia.
+2. **Il clone su una page**: i box uscivano 86 e 130 (i valori del kit) — e il clone era
+   **internamente incoerente**, `txt` alto 32 con dentro un TEXT alto 48. ⚠ *Un clone appena
+   creato e' lui la scatola non ricalcolata: la firma non e' il numero che ti aspetti, e'
+   l'incoerenza fra un genitore `HUG` e il figlio che contiene.*
+3. **L'inchiostro su una riga** (`textAutoResize = 'WIDTH_AND_HEIGHT'` su un clone
+   usa-e-getta): 715 > 714. A quella larghezza le due righe sono **forzate**, quindi 2998,40
+   non e' un valore che il modello attuale possa produrre.
+
+E la cancellazione del giro di pulizia e' **esclusa**: i sei legami del TEXT
+(`typography/body/*`, `Theme/text`) risolvono tutti, e nessuno e' lo stile o la variabile
+cancellati.
+
+> **Cancellare uno stile non cambia nessun valore, ma FORZA la ri-risoluzione della
+> tipografia su tutto il file — e un relayout puo' sciogliere una scatola che era ferma da
+> giri.** Il numero nuovo non e' una regressione della cancellazione: e' la stessa firma gia'
+> scritta qui («la misura che ricomincia a dire la verita'»), e a distinguerla da una
+> regressione non e' l'aritmetica interna ma la **prova strutturale** — qui l'inchiostro.
+
+### Che cosa NON e' stato fatto, e perche'
+
+Provato e **revocato**: portare la CTA a `FIXED` sull'istanza di lg. La resa tornava al kit
+(box 86 e 130, frame 26969), ma `resize` e' un **no-op silenzioso** — quei nodi sono struttura
+interna di un'istanza — quindi `FIXED` congela il valore della main (**247**, non i 250 del
+kit), e il risultato sarebbe stato un compensatore d'istanza sopra un difetto di famiglia: 21
+varianti e **75 istanze** che continuano a sbagliare, con la pagina che torna verde. E' il
+pattern che questo repo paga ogni volta. La correzione va sulla main; voce in `RESIDUI.md`.
+
+## Il 9/3 corretto sulla main (07/09) — e il meccanismo che due voci davano per certo
+
+Chiuse insieme `RESIDUI.md` §43 e §54, che descrivevano **lo stesso difetto con conclusioni
+opposte** (⚪ «limite di sistema, tre uscite chiuse» contro 🔴 «si corregge sulla main») e con
+lo **stesso meccanismo sbagliato**. La schermata passa da **Σ 51,84 a Σ 2,10**
+(−1,84 / −0,13 / −0,07 / −0,06); il cancello muove **due righe su 204** — sm −48 e lg −44,
+tutte e due verso il kit — e le altre **202 sono identiche riga per riga**.
+
+### La misura che ha smentito la premessa
+
+Il censimento delle **28 istanze vive su 4 slug** dice che lo scarto contro Bootstrap è
+**costante** — `−12/+12` a md·lg e `−8/+8` a sm — su **tutte e sei le larghezze di riga**
+(580, 630, 800, 850, 856, 1000). Uno scarto costante non è quello che produce «spartisce il
+libero in parti uguali»: quella formula dà uno scarto che dipende dalle basi.
+
+Bisezione su un clone della variante md, una variabile alla volta:
+
+| padding txt / col | reso | Bootstrap |
+|---|---|---|
+| 12/12 · 12/12 | 693 / 247 | 705 / 235 |
+| 0 · 12/12 | 687 / 253 | |
+| 12/12 · 0 | 711 / 229 | |
+| **0 · 0** | **705 / 235** | ✓ |
+
+Cioè: **`layoutGrow` È onorato come peso**, e a restare fuori dalla ripartizione proporzionale
+è il **padding orizzontale proprio** di ogni figlio `FILL` — una base, non il minimo di
+contenuto. Le due basi devono essere **entrambe** zero: con basi diverse l'algebra non torna a
+nessuna scelta di pesi.
+
+⚠ **Il repro sintetico non riproduceva il fenomeno** (dava Bootstrap in ogni configurazione).
+Inseguire la differenza fra il repro e il caso vero sarebbe stato il lavoro sbagliato: il
+meccanismo si è provato **direttamente su un clone della variante reale**, che è l'unico posto
+in cui la domanda ha senso.
+
+### La forma della correzione: un nodo genitore, non un valore
+
+Provate due strade; scelta quella in cui **niente di ciò che sta dentro `txt` e `col` si
+muove**: un frame **genitore** per colonna, che porta il `layoutGrow` a padding 0, con la
+colonna esistente spostata dentro e il proprio 12/12 intatto.
+
+Controllo positivo prima di scrivere, con **due consumatori e un override sul nodo da
+spostare**: `name`, `paddingTop`, `characters` e `styledTextSegments` sopravvivono tutti allo
+spostamento. Reso: sm `618,667/321,333 → 626,667/313,333` (contenuti 602,667/289,333), md
+`693/247 → 705/235` (contenuti 681/211) — Bootstrap alla cifra.
+
+### E sotto ce n'era un secondo, che il primo nascondeva
+
+Chiuso il 9/3, il cancello ha dato lg **−48** dove il kit ne voleva **−44**: residuo **−4**, e
+tutto dentro il box `danger` (82 contro gli 86 del kit).
+
+**La colonna della CTA era `FILL` in verticale**, quindi non poteva **mai** dettare l'altezza
+della riga. Nel kit `.row` è un blocco con colonne flottanti — l'altezza è il **massimo** delle
+due — e a lg con una riga sola di testo è la CTA a vincere: bottone **36** contro la colonna di
+testo **32** (`pt-2` 8 + interlinea 24). Con `FILL` la colonna CTA seguiva la riga a 32 e il
+bottone ci veniva **ritagliato dentro** (`absoluteRenderBounds` 32 su un figlio da 36).
+
+> **Il difetto era invisibile finché il testo andava a capo due volte, cioè finché il 9/3 era
+> sbagliato.** È la firma già pagata più volte qui: togliere un difetto rende visibile quello
+> che stava nascondendo, e il sintomo compare **nello stesso giro** della correzione — dove si
+> legge come una sua regressione.
+
+Portate a `HUG` le 8 varianti con CTA (colonna e wrapper). Sulla tela: sm invariate a 98, md da
+74 a **86** — che è esattamente il box `danger` del kit a lg.
+
+⚠ **La perturbazione va sul nodo la cui altezza è cambiata, non su un antenato.** Le 12 istanze
+vive sono rimaste stantie dopo la correzione della main; `itemSpacing ± 0,01` sulla riga
+`Txt + CTA` **non ha sciolto niente** — la scatola vecchia era quella della colonna CTA, due
+livelli più sotto. La firma era la solita, e si legge senza il kit: **un genitore `HUG` alto 32
+con dentro un figlio da 36**.
+
+### Il conto finale contro il kit
+
+| banda | kit | Figma | Δ |
+|---|---:|---:|---:|
+| xs | 39821,0313 | 39819,1953 | −1,84 |
+| sm | 28298,7188 | 28298,5859 | −0,13 |
+| md | 27499,5781 | 27499,5039 | −0,07 |
+| lg | 26969,0625 | 26969,0039 | −0,06 |
+
+Box `.box-messages-medium` con CTA: lg **86 ⇄ 130**, md **106 ⇄ 154**, sm **106 ⇄ 178** — il
+kit alla cifra su tutte e sei.
+
+---
+
+## L'etichetta flottante, chiusa (07/09) — sei forme, e la banda che non è la stessa
+
+`RESIDUI.md` §6, aperta il 06/09 dal cancello visivo del fieldset 4 e allargata dal fieldset 5.
+Eseguita nell'ordine che la voce prescriveva — **prima `select`**, che la voce dava a zero
+consumatori e serviva da controllo positivo, poi `text-field`.
+
+**Cancello**: 204 frame, quattro impronte **identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e zero sbordi
+— previsto **prima** di misurare, perché il `label-container` resta `FIXED 28` e la correzione
+è di due padding dentro una scatola che non cambia.
+
+### La misura: 212 etichette, 51 pagine × 4 larghezze
+
+`tools/gate/sonda_label_abs.mjs` legge, per ogni `.form-group`, la posizione del box
+dell'etichetta **rispetto alla banda** che il `margin-top` riserva — non rispetto al documento,
+che dipende da tutto ciò che sta sopra:
+
+```js
+const mt = parseFloat(sfg.marginTop) || 0
+const bandaY = bfg.y - mt
+… dallaBanda: r2(bl.y - bandaY), banda: r2(mt), allInput: r2(bi.y - (bl.y + bl.height))
+```
+
+Dati in `scratchpad/label-abs-kit.json`. Le forme sono **sei**, dove la voce ne dichiarava tre:
+
+| forma | box dell'etichetta | n |
+|---|---:|---:|
+| alzata, senza icona di stato | **3,16** | 112 |
+| alzata, **con** l'icona di stato | **1,782** (inchiostro 4,782; icona a **7,94**) | 32 |
+| a riposo dentro il campo | 34 | 64 |
+| `.label-like.stable` (`top: 0`) | 0,16 | 4 |
+
+> **Il `top: 3px` del kit non è la posizione: è il punto da cui si sottrae il `translateY`.**
+> `.form-group-abs label.stable` è `position: absolute; top: 3px; transform: translateY(-116%)`
+> con interlinea 24, quindi `3 − 0,116 × 24 = 0,216`… e il box cade a **3,16**, non a 0,216,
+> perché la percentuale del `translateY` è dell'**altezza del blocco** e il `top` è relativo al
+> `.form-group`, non alla banda. È la ragione per cui la misura si prende dal DOM e non si
+> deriva: due riferimenti diversi nello stesso ricalcolo.
+
+### La ricetta, e perché un padding solo serve due figli di altezza diversa
+
+`paddingTop: 2,32`, `paddingBottom: 0` (`counterAxisAlignItems` era già `CENTER`). Il TEXT
+alto 24 esce a **3,16**, l'icona di stato alta 14,44 a **7,94**: tutti e due i valori del kit,
+da **un** padding.
+
+> **Con `CENTER` conta solo la DIFFERENZA dei due padding, e ogni figlio si centra per conto
+> proprio.** `2,32 = 2 × 3,16 − 4`, dove il 4 è l'avanzo della banda sul testo
+> (`28 − 24`). Quello che va ricalcolato per ogni famiglia non sono i due numeri: è
+> **l'avanzo**, cioè `28 − altezza del figlio più alto`.
+
+⚠ **Residuo dichiarato: 1,378 sulle varianti con icona.** `CENTER` fissa lo scarto fra i due
+figli a `(24 − 14,44)/2 = 4,78` mentre il kit ne chiede 6,16: la ricetta non può rendere
+esatte tutte e due le forme. Scelto di rendere esatta l'**icona** e la forma senza icona (112
+casi su 144), e di **nominare** il residuo nelle descrizioni dei tre set — che è la stessa
+scelta già fatta per l'arrotondamento della scatola di un TEXT.
+
+### La premessa falsa della voce: tre schermate non hanno `.form-group-abs`
+
+`landing`, `premium` e `cerca-spedizioni` modellano il `.form-group` **in flusso**: etichetta
+`inline-block` con `margin-bottom: 4`, box a **1** dalla cima della banda — la discesa della
+riga inline, che è anche il motivo per cui lì il gruppo misura **93** e non 92. Le **32
+istanze** (8 per banda) portano `paddingTop: 0, paddingBottom: 2`, con la ragione nel nome del
+nodo.
+
+> ⚠ **Quelle sei per banda avevano già un override di `paddingBottom`, cioè la main non le
+> raggiungeva — ma la scrittura sul `paddingTop` sì.** Per una chiamata sono rimaste in uno
+> stato **ibrido**, che nessuna delle due ricette produce. *Un override che copre un campo solo
+> di una coppia è la firma di un pattern diverso, non di una dimenticanza: prima di scrivere
+> sulla main, guarda quali campi i consumatori sovrascrivono, non quanti.*
+
+### E i numeri della voce erano vecchi in due modi
+
+«96 istanze su cinque schermate chiuse» → **224 su otto**, sette chiuse. «`select` ha zero
+istanze vive» → ne ha **3 per banda** su `ui-elements-form`, composte nel giro 17, cioè da
+questo stesso diario. *Una voce di backlog invecchia mentre la si esegue*, e il costo qui
+sarebbe stato correggere `select` senza ri-verificare la schermata che la usa.
+
+⚠ Il frame della banda di `select` si chiamava **`label-text`**, come il suo unico figlio TEXT:
+il censimento per nome rispondeva `lc: null` su quella famiglia e su `text-area` (che porta un
+suffisso di ragione). Rinominato `label-container` con la ragione. *Un censimento per nome non
+trova gli stessi oggetti in famiglie gemelle* — ennesima volta, e qui il predicato che regge è
+la **struttura** (il frame `FIXED 28` figlio della radice), non il nome.
+
+### Il cancello visivo
+
+| regione | prima | dopo |
+|---|---|---|
+| «Telefono» (alzata, senza icona) | `dy=−5`, diff 7,19 contro 91,2 di picco | **`dx=0, dy=0`**, diff 7,74 |
+| «Errore - Cognome» (con icona) | — | `dy=+1` diff **7,27** contro 11,88 a `dy=0` — il residuo di 1,378 previsto |
+| «Codice fiscale» su `landing` (in flusso) | — | **`dx=0, dy=0`**, diff 5,57 |
+
+⚠ Trovato di passaggio e **non chiuso**: le varianti `feedback=error|warning|valid` di `select`
+in Figma rendono l'icona di stato, mentre nel kit il `<select>` in errore **non ce l'ha** — la
+nota del 05/09 dice che quell'icona è markup esplicito, presente alle righe 41-44 e 210-213 e
+**assente alla 815**. Da aprire come voce.

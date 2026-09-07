@@ -17701,3 +17701,454 @@ identica.*
 > chiusi l'altra sessione. *Due sessioni che misurano lo stesso file producono due liste di
 > lavori che si sovrappongono, e a dire quale sia ancora vera è solo la riesecuzione — non la
 > più recente delle due liste.*
+
+## Quando serve davvero una variabile, una variante, un nome (06/09) — la regola
+
+Direttiva dell'utente: *«abbiamo messo davvero tante, troppe variabili, anche con valori
+letterali fin troppo puntuali. Definiamo quando serve davvero una variabile.»* La regola
+esisteva gia' — in **otto formulazioni sparse** fra questo file e cinque diari — e due si
+contraddicevano. Questa sezione le sostituisce tutte; misure del giro in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md).
+
+### 1. Un valore merita una variabile se **almeno una** e' vera
+
+| | criterio | perche' e' insostituibile |
+|---|---|---|
+| 1 | **cambia col contesto** (breakpoint o tema) | e' l'unico carrier Figma per «cambia col contesto»: nessuna relazione di layout lo esprime |
+| 2 | **ha ≥2 consumatori che devono restare d'accordo** | e' una *decisione condivisa*, non una misura locale |
+| 3 | **e' un gradino di una scala dichiarata** | una scala si tiene intera: e' documentazione, e vale **anche a zero consumatori** |
+| 4 | **e' l'unico modo di esprimere quel fatto** (colore, opacita', presenza) | non esiste un `FILL` del colore |
+
+### 2. E **non** lo merita quando
+
+- **una relazione di layout lo produce da se'** — `FILL`/`HUG`, `itemSpacing`,
+  allineamento. ⚠ Ma il predicato va misurato sul **genitore**, non sul nodo: v. §5;
+- ha **un consumatore solo, e' costante e non appartiene a una scala** → e' una misura
+  locale, e sta sul nodo — **il nome porta l'elemento, la ragione sta nella descrizione del
+  set** (direttiva del 04/09). ⚠ Ma «un consumatore solo» ha DUE eccezioni che il predicato
+  ingenuo non vede, e insieme valgono 71 casi su 74: v. §2-bis;
+- **non ha un'ancora** e prenderebbe il nome di una scala a cui non appartiene: chiamarlo
+  `spacing/…` rende **falsa** la sua ancora (precedenti: il `10` dell'accordion, il `+16`
+  di `card-picture`, la tipografia del cookie banner, i `#EEDC00` di TG Poste);
+- e' **arredo di Figma o materiale incollato** (il fill di default di un rettangolo, una
+  palette di terze parti): quello non deve avere un token, mai.
+
+### 2-bis. «Un consumatore solo» conta anche il CAMPIONE e la CATENA
+
+Il predicato «mono-consumatore + costante» sembra la fetta automatica del giro e non lo e':
+sul file di oggi ne accusa **74**, e i candidati veri sono **due**. A ridurli sono due
+popolazioni legittime che quel predicato non distingue.
+
+- **Un gradino di scala documentato ha per costruzione un consumatore: il suo campione in
+  tavola.** Su 74, ventuno sono `motion/duration/*`, cinque `motion/easing/*`, otto
+  `effect/drop-shadow/*`, cinque `spacing/*`, undici `typography/*`, e il loro unico
+  consumatore e' il nodo che li mostra su Foundations. Il criterio §1.3 vince: *una scala si
+  tiene intera*, e documentarla non la rende una misura locale.
+- **Un token che ALIASA un semantico non e' una misura locale: e' un consumo della catena.**
+  `component/accordion/pills-gap` ha un consumatore, e' costante ai quattro modi e sembra il
+  caso da sciogliere — ma il suo valore e' `→ spacing/padding/lg → spacing/3`. Sostituirlo con
+  un letterale **romperebbe la catena di tier**, cioe' farebbe l'opposto di una pulizia. Il
+  candidato e' un mono-consumatore che porta un **letterale**, mai un alias.
+
+> **Il predicato onesto e' «mono-consumatore, costante, LETTERALE, e non un gradino di
+> scala».** Con gli altri tre termini restano due token su 1039, ed erano tutti e due gia'
+> dichiarati o difettosi — nessuna sostituzione da fare. *Un censimento serve tanto a dire
+> dove lavorare quanto a dire dove non lavorare, e qui il numero che decide non e' 74: e' 2.*
+
+### 3. Il predicato dei morsetti ha TRE termini, non uno
+
+Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth`,
+`min`/`maxHeight`) si toglie solo se **tutti e tre**:
+
+1. **inerte sulla main** — il nodo e' `FIXED`, quindi il morsetto non decide niente;
+2. **inerte su ogni istanza viva** — *un morsetto inerte dentro il main puo' mordere su
+   un'istanza dove il contenuto e' diverso*;
+3. **senza ancora nel kit** — *non si toglie perche' e' inerte: si toglie perche' non ha
+   un'ancora*. Un `maxWidth` che oggi non morde puo' essere il cap che il kit dichiara.
+
+> **«Morde» ordina il lavoro, non lo autorizza.** Il primo termine dice **da dove
+> cominciare**; sono il secondo e il terzo a dire se si tocca. Le due frasi che
+> sembravano in conflitto rispondevano a due domande diverse, ed erano vere tutt'e due.
+
+### 4. La variante e' l'ULTIMO carrier
+
+| la differenza e' | carrier | |
+|---|---|---|
+| un valore deciso dal **contesto** (breakpoint, tema) | **variabile per modo** | si scrive una volta e vale ovunque |
+| un valore deciso **per istanza** (`Size`, `State`, `Type`) | **la variante, e non c'e' alternativa** | Figma non sceglie una variabile per istanza |
+| il **contenuto** | slot | rimuove la property che governava quel contenuto |
+| la **struttura** | variante | |
+
+⚠ **Il predicato «firma strutturale identica» NON autorizza un collasso**, ed e' gia' stato
+smentito da questo file: su `card-bg-default` due varianti differivano solo per la
+larghezza, e la larghezza **era** il modello. Sul file di oggi quel predicato accusa **555
+varianti su 990** — cioe' descrive se' stesso. Quello onesto guarda l'asse `breakpoint` e
+chiede se la struttura cambia: **50 set, 307 varianti, 36 con struttura davvero diversa** — e
+i **12 sospetti** che restano, misurati uno per uno, sono giustificati **tutti e dodici**
+(§«L'asse `breakpoint` sospetto», in coda a questo file).
+
+### 5. La misura che smentisce l'intuizione, e va conosciuta prima di ripeterla
+
+Sembra che mezzo file possa passare a `FILL`: **547 `width` sono legate a una variabile**, e
+169 valgono esattamente lo spazio del genitore. **Ne sparisce UNA.**
+
+| genitore | n | |
+|---|---:|---|
+| `HUG` | 207 | e' la figlia a dettare: il legame e' **necessario** |
+| `FIXED` **nudo** | **168** | il genitore quella larghezza non la determina da se': togliere la variabile la **sposterebbe su un letterale** |
+| `FILL` o legato | **1** | l'unica che si scioglie davvero |
+
+> **Una variabile si toglie solo se qualcun altro porta gia' quel valore per una ragione
+> propria.** Se il genitore e' `FIXED` nudo, `FILL` sul figlio non elimina la decisione: la
+> trasloca su un nodo che la dichiara peggio. *Prima di sostituire un carrier, chiedi chi
+> porterebbe il valore dopo — se la risposta e' «nessuno», non e' una semplificazione.*
+
+### 6. Il vocabolario: tre nomi che devono coincidere
+
+**Il nome del token = il nome del componente Figma = la classe del kit.**
+
+- il **tier** si scrive nel nome solo dove la collection non lo dice gia': in `Component`
+  **senza** prefisso `component/` — la collection lo dichiara — e in `Responsive` **con**,
+  perche' li' la collection dichiara un *asse* e non un tier;
+- una famiglia `component/<X>` deve corrispondere a un **component set esistente**;
+- **una forma sola per famiglia**: `main-pills` oppure `main/pills`, mai tutte e due.
+
+⚠ **E la seconda meta' della regola: quando il set NON c'e', il nome deve corrispondere a
+una CLASSE del kit o a un ruolo dichiarato.** Applicata alle 336 variabili di componente,
+198 hanno un set omonimo e 138 no, in 24 famiglie — di cui **17 sono classi base del kit**
+(`.box-frame`, `.panel-cards`, `.progress`, `.login-content`…), **3 sono ruoli trasversali a
+piu' set** (`button`, `section`, `search-filter`) e **3 erano il difetto**: `message` dove il
+set e' `box-message-*` e la classe `.box-messages`, `summary` dove sono `box-summary` e
+`.box-summary`, `chip` dove il set e' `button-group-chip`. ⚠ Il predicato «primo segmento =
+nome di un set» e' **troppo stretto** e accusa 16 famiglie sane: `button/group/margin` sta
+sotto `button-default`, quindi si prende il **prefisso piu' lungo** che corrisponde a un set.
+
+> **Un nome inventato non si riconosce dal suono, si riconosce grep-pando il kit.**
+> `component/pricing/price-unit` e `price-cent` erano il nome piu' plausibile del file — e
+> nel kit `price-unit` e `price-cent` **compaiono zero volte**: le classi sono `.price-value`
+> e `.price-supvalue`. La stessa ricerca ha promosso `login`, che sembrava un nome di pagina
+> come `cerca`, e invece e' `.login-content`.
+
+### 7. ⚠ Tre letture concordi non provano che una geometria sia FRESCA — e nemmeno il kit la arbitra
+
+`height`, `absoluteBoundingBox` e `absoluteRenderBounds` sono tutti e tre derivati dalla
+**stessa** scatola: su un nodo non ricalcolato concordano fra loro sul valore vecchio, e la
+loro concordanza si legge come una prova. Il 06/09 il cancello ha accusato **+44 su una riga**
+(`ui-elements-form lg`) durante un giro di pulizia delle variabili che quella pagina non
+poteva raggiungere.
+
+⚠ **La prima stesura di questo paragrafo, scritta la mattina dello stesso giorno, era
+sbagliata in tutte e due le sue conclusioni.** Diceva che il rilevatore e' ricalcolare il
+sottoalbero del nodo sospetto invece del frame, e che a decidere il verso e' *quale dei due
+valori combacia col kit*. La misura ha smentito l'una e l'altra:
+
+- **il ricalcolo non scioglie niente, per quanto lo si faccia bene.** Camminata completa del
+  frame **foglie per prime** (5100 nodi, radice per ultima) piu' rilettura in chiamata pulita:
+  il valore resta. Non era una scatola stantia;
+- **il kit combaciava col valore SBAGLIATO.** L'inchiostro della stringa su una riga sola e'
+  **715** e la scatola Figma gliene da' **714**: a quella larghezza le due righe sono
+  *forzate*, quindi il valore che combaciava col kit non e' un valore che il modello attuale
+  possa produrre. Il difetto era del modello — v. `RESIDUI.md` §54.
+
+> **Il criterio «quale dei due combacia col kit» vale finche' il modello e' giusto, ed e'
+> proprio quando NON lo e' che serve.** Se un difetto di modello sposta una scatola sopra una
+> soglia di riflusso, il valore *vecchio* e' quello che combacia col kit — per coincidenza
+> della soglia, non per correttezza. Da qui il ping-pong: nella storia del baseline quel ±44
+> va e viene da tre commit, e tre giri ne hanno scritto **tre diagnosi**, ognuna con la
+> propria aritmetica che tornava.
+
+**Il rilevatore che chiude e' una prova STRUTTURALE, indipendente dalla cache di layout.**
+Qui: misurare l'inchiostro della stringa su una riga (`textAutoResize = 'WIDTH_AND_HEIGHT'`
+su un clone usa-e-getta) e confrontarlo con la larghezza della scatola. Se l'inchiostro non ci
+sta, le due righe non sono un'opinione. La stessa forma vale per ogni difetto di soglia:
+*non chiedere quale numero e' fresco, chiedi quale numero il modello puo' produrre.*
+
+> ⚠ **E un clone appena creato e' LUI la scatola non ricalcolata.** I due box clonati su una
+> page rendevano i valori del kit e sembravano la prova che il posto era stantio: il clone era
+> **internamente incoerente** — un `txt` alto 32 con dentro un TEXT alto 48. *La firma di una
+> scatola non ricalcolata non e' il numero che ti aspetti: e' un genitore `HUG` piu' corto del
+> figlio che contiene*, e va cercata prima di credere a un clone.
+
+> **Cancellare uno stile non cambia nessun valore, ma forza la ri-risoluzione della tipografia
+> su tutto il file — e un relayout puo' sciogliere una scatola ferma da giri.** Una riga che si
+> muove dopo una cancellazione a zero consumatori non e' per forza causata da quella
+> cancellazione: si escludono i legami del nodo (qui sei, tutti vivi) e poi si cerca la causa
+> nel modello. *Il sospettato ovvio e' l'ultima scrittura; il colpevole e' spesso il primo
+> ricalcolo che quella scrittura ha innescato.*
+
+> **Una scatola dimensionata al pixel sul proprio inchiostro non e' un residuo: e' un
+> interruttore.** Il difetto di modello (12px) c'era a tutte e quattro le bande e produceva un
+> numero solo dove la soglia cadeva in mezzo — sm e lg si', xs e md no. *Un difetto che salta
+> due bande su quattro non e' meta' difetto: e' un difetto intero con due testimoni.*
+
+## Il valore non decide il nome: le rampe di spaziatura, cablate (06/09)
+
+Passo 6 della pulizia, e la misura ha riformulato il passo prima di eseguirlo. Sui **204 frame
+di pagina**, contando solo il contenuto **autorato di pagina** (entrando in un'istanza il
+letterale è del main; si torna di pagina solo attraverso uno SLOT), le chiavi
+`(slug, percorso, campo)` presenti a tutte e quattro le bande sono **10 365**, e quelle che
+**variano** fra le bande sono **110 — l'1 %**. Dettaglio in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §passo 6.
+
+> **Il numero che riformula il passo non è 110: è 10 255.** Il piano dava questo come «il
+> lavoro grosso, e l'unico che muove pixel»; la spaziatura responsive delle pagine è invece
+> già quasi tutta portata da variabili, e nessuno l'aveva mai contata. *Un censimento serve
+> tanto a dire dove lavorare quanto a dire dove non lavorare*, e qui la parte che non chiede
+> niente è il 99 %.
+
+> **Una coincidenza di VALORE non decide il NOME, e su una scala di spaziature non lo decide
+> quasi mai.** Delle 110, **72** coincidono con una rampa `utility/spacing`; ma 8·0·0·0 è anche
+> `component/button/group/margin`, 16·16·24·24 è `component/main/row-space/margin-top`,
+> 0·32·32·32 è `component/stepper/margin-top`, e 16·24·24·24 è il valore di **dieci** token di
+> componente. In più i valori **composti** cadono sui gradini per aritmetica: un `paddingTop`
+> 16·8·8·8 su un `.btn-container` è il `margin-top: 8` del `.btn` più gli 8 che
+> `core.css:12744` gli dà a xs — nessun `mt-*` lo scrive, e legarci una rampa scriverebbe
+> un'**ancora falsa**.
+
+**Il predicato falsificabile è la classe scritta nel NOME del nodo.** Questo file ci mette le
+classi del kit (`row my-1 mt-sm-3 · toolbar`), quindi «quale utility produce questa rampa» si
+risponde senza aprire il kit — ricostruendo la cascata Bootstrap sui prefissi estratti dal nome:
+
+```
+passo:        0→0  1→4  2→8  3→16  4→24  5→32  6→40      (scala del kit, non di Bootstrap)
+specificità:  m/p  <  my/mx/py/px  <  mt/mb/ms/me/pt/pb/ps/pe
+per banda:    vince la dichiarazione con la banda di partenza maggiore; a parità, la specificità
+```
+
+Con quello: **8 su 110**, cablate — 32 legami, 0 saltati, **quattro impronte identiche al
+baseline** (1451243761 · 3239505324 · 1553767267 · 4015172877, somma 679 023,6942).
+
+> ⚠ **Un parser di cascata che si ferma al primo prefisso non sbaglia il valore: sbaglia la
+> banda in cui l'altra dichiarazione era ancora in vigore.** Con `row my-1 mt-sm-3` leggeva
+> solo `mt-` e dava 0·16·16·16 dove il vero è **4**·16·16·16, cioè classificava come «non
+> corrisponde» quattro casi perfetti. Si raccolgono **tutti** i prefissi e si sceglie per banda.
+
+> **La guardia che rende sicuro il passo sta DENTRO lo script che scrive.** Prima di legare si
+> risolve la variabile nel contesto di quella banda (`resolveForConsumer`) e la si confronta col
+> letterale che sta per sostituire: se coincidono, legare è un cambio di carrier **puro** e il
+> cancello fermo è la verifica; se anche uno solo diverge, il nodo porta un valore che la rampa
+> non ha — è un **difetto**, e va misurato contro il kit prima di scrivere. Mescolare le due
+> popolazioni renderebbe illeggibile il cancello proprio nel passo che poteva muoverlo.
+
+> ⚠ **Un join per valore su variabili PER MODO va fatto sui valori DICHIARATI, non su quelli
+> risolti.** Su `scheda-default` la quadrupla 0·24·24·24 combaciava con `utility/spacing/0-md-4`,
+> che dichiara 0·**0**·24·24: a far tornare i numeri era il nodo della banda `sm`, **pinnato a un
+> modo che non è il suo**. `resolveForConsumer` risolve nel modo *effettivo*, quindi un pin
+> sbagliato si presenta come una corrispondenza.
+
+> **Il precedente c'era su due nodi e nessuno l'aveva esteso** — `n3-sm-n4` sulla colonna IBAN
+> di `conti` e `5-md-2` su `carte`, legati da prima: cinque legami contro i trentadue di oggi.
+> *La forma giusta era già nel file, applicata al primo caso che qualcuno aveva incontrato.*
+
+⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** per lo stesso fatto e ha
+scopes **`GAP` soltanto**, quindi su un `paddingTop` non è nemmeno utilizzabile: due token per
+una decisione, e quello dal nome più specifico è quello che non si può usare dove serve.
+
+## L'asse `breakpoint` sospetto: 12 set, 12 giustificati (06/09)
+
+Chiusa la lista che il censimento degli assi lasciava aperta — «struttura invariante, asse
+forse di troppo». Misurati uno per uno (diff campo per campo fra le sorelle, **larghezze
+comprese**, piu' il censimento dei consumatori: 80 istanze sui frame di pagina, 24 sulle page
+di libreria): **zero collassi**, e il lavoro che il passo ha prodotto e' di un'altra classe.
+Misure per set in
+[`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §Passo 7.
+
+> **In questo file la larghezza di una variante E' il modello ogni volta che decide dove il
+> testo va a capo, e Figma non sa esprimere una proporzione Bootstrap.** Il mio diff
+> strutturale escludeva `__w`/`__h` — ragione giusta per una card, falsa per un pannello di
+> testo — e dava per collassabili `outcome`, `card-wizard` e `progress-profile-level`: il
+> verdetto si ribalta su tutti e tre **includendo** scatola e altezza (`outcome` ha
+> `Description` a 390 · 356 · 478,22 · 589,33 con altezze 144 · 144 · 96 · 96). E' il
+> precedente `card-bg-default` ripagato: *escludere una proprieta' dal confronto e' cieco solo
+> in un regime.*
+
+> **A fermarmi e' stata la descrizione del set che stavo per collassare.** `card-wizard`
+> dichiara che la colonna immagine e' `col-xs-5 col-sm-4`, cioe' una frazione della riga —
+> senza carrier in Figma, quindi larghezza fissa per variante e per modo con la formula
+> scritta accanto. *La difesa di un modello che un censimento strutturale accusa e' la ragione
+> nella descrizione, ed e' l'unica che regge a settimane di distanza.*
+
+> **Un diff che si ferma all'INSTANCE risponde «insieme vuoto», e quell'insieme si legge come
+> "collassabili".** `box-message-head-my-poste` dava `{}` fra le due varianti; scendendo dentro
+> la CTA porta `Has Label=false` su `md-xs` e `true` su `lg-sm`, che e' l'`hidden-xs hidden-md`
+> del kit.
+
+⚠ E `.modal-header` era nella lista dei dodici per una ricerca **per prefisso** sul nome del
+set: non ha nessun asse `breakpoint`.
+
+### Il difetto vero erano i pin di modo, e il predicato non e' «manca il pin»
+
+Tredici pin scritti, **zero varianti toccate**: due su `box-message-frame` **contraddicevano il
+proprio nome** (`breakpoint=sm` e `=md` pinnate tutt'e due a `Responsive:lg`), due mancanti a
+xs sulla stessa famiglia, **otto su `card-posteid-data`** — che non ne aveva nessuno mentre
+ogni variante porta **sette legami responsive che variano** (`semantic/elevation/responsive/*`
+per bordo e ombra, `tech/grid/width/content/col-12` su `maxWidth`), quindi tutte e otto
+rendevano sulla tela la superficie di **xs** — e uno su `progress-profile-level`.
+
+> **Il predicato che ordina il lavoro non e' «manca il pin» ma «quante variabili del
+> sottoalbero cambiano fra i modi».** `list-file-item`, `box-message-rack-custom xs` e
+> `.cookie-banner` ne hanno **zero**: li' il pin mancante e' **inerte**, e aggiungerlo sarebbe
+> rumore. Un pin su una variante che copre due bande e' invece sbagliato per costruzione,
+> qualunque modo scelga.
+
+**Cancello**: 204 frame, quattro impronte identiche al baseline, zero stantie e zero sbordi, e
+ogni scrittura con la scatola invariata (`720x368,6 → 720x368,6`). *Un colore e un'ombra non
+impaginano* — ed e' la ragione per cui otto varianti rendevano la banda sbagliata da sempre
+senza che nessuna delle tre misure del ciclo potesse vederlo.
+
+> ⚠ **Il cancello si ESEGUE, non si riscrive — e la firma di una riscrittura e' la somma
+> giusta con l'impronta sbagliata.** Due volte in questo giro ho ricostruito a mano
+> `dump_altezze.js` invece di incollarlo: la prima versione ordinava i frame prima di
+> interlacciarli (partizione diversa, impronta che non combacera' mai), la seconda ometteva
+> la **larghezza** dalla riga del TSV — somma identica alla cifra su 51 righe, impronta
+> `917810065` contro `1451243761`. *Una somma che combacia e un'impronta che no non e' un
+> difetto del file: e' la prova che stai confrontando due formati.* Il baseline in repo e' la
+> definizione del formato, quindi lo script che lo produce e' l'unico che puo' verificarlo.
+
+## `layoutGrow` È un peso: a restare fuori è il PADDING del figlio (07/09)
+
+Chiuse insieme `RESIDUI.md` §43 e §54 — **due voci per lo stesso difetto con conclusioni
+opposte** (⚪ «limite di sistema, tre uscite chiuse» contro 🔴 «si corregge sulla main») e con
+lo **stesso meccanismo sbagliato scritto in tutte e due**. `ui-elements-form` da **Σ 51,84 a
+Σ 2,10**; il cancello muove **due righe su 204**, sm −48 e lg −44, tutte e due verso il kit, e
+le altre **202 identiche riga per riga**. Dettaglio in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md).
+
+> ⚠ **CORREZIONE a quanto scritto qui due volte: «Figma divide lo spazio libero fra i figli
+> `FILL` in parti UGUALI» è falso quando i pesi ci sono.** `layoutGrow` è onorato; a restare
+> fuori dalla ripartizione proporzionale è il **padding orizzontale PROPRIO** di ogni figlio
+> `FILL` — una base, non il suo minimo di contenuto. Bisezione su un clone della variante md,
+> una variabile alla volta: `12/12 · 12/12` → 693/247, `0 · 12/12` → 687/253, `12/12 · 0` →
+> 711/229, **`0 · 0` → 705/235**, cioè Bootstrap. Le due basi devono essere **entrambe** zero:
+> con basi diverse l'algebra non torna a nessuna scelta di pesi. *La nota vecchia resta vera
+> dove i pesi non ci sono (celle tutte `FILL` a peso 1), che è il caso di
+> `.building-blocks/table/row` da cui era stata generalizzata.*
+
+> **Uno scarto COSTANTE su sei larghezze di riga diverse smentisce la formula prima
+> dell'esperimento.** Le 28 istanze vive davano `−12/+12` a md·lg e `−8/+8` a sm su righe da
+> 580, 630, 800, 850, 856 e 1000: «spartisce il libero e conserva le basi» produce uno scarto
+> che **dipende dalle basi**, quindi non può essere costante. La misura che falsifica una
+> spiegazione non è sempre un esperimento: a volte è la forma del numero che hai già.
+
+> ⚠ **Il repro sintetico non riproduceva il fenomeno** — dava Bootstrap in ogni configurazione.
+> Inseguire la differenza fra il repro e il caso vero è il lavoro sbagliato: il meccanismo si
+> prova **su un clone del nodo reale**, che è l'unico posto in cui la domanda ha senso.
+
+**La forma della correzione è un nodo, non un valore**: un frame **genitore** per colonna che
+porta il `layoutGrow` a padding 0, con la colonna esistente spostata dentro e il proprio 12/12
+intatto — così niente di ciò che sta dentro si muove. Controllo positivo prima di scrivere, con
+**due consumatori e un override sul nodo da spostare**: `name`, `paddingTop`, `characters` e
+`styledTextSegments` sopravvivono tutti allo spostamento.
+
+> **E sotto ce n'era un secondo, che il primo nascondeva.** La colonna della CTA era `FILL` in
+> verticale, quindi non poteva **mai** dettare l'altezza della riga; nel kit `.row` è un blocco
+> con colonne flottanti e l'altezza è il **massimo** delle due — a lg con una riga sola di testo
+> vince la CTA (bottone 36) sulla colonna di testo (8+24 = 32). Il box usciva **82** contro gli
+> **86** del kit, col bottone **ritagliato** dentro una colonna più corta di lui
+> (`absoluteRenderBounds` 32 su un figlio da 36). Invisibile finché il testo andava a capo due
+> volte, cioè finché il 9/3 era sbagliato — e il sintomo compare **nello stesso giro** della
+> correzione, dove si legge come una sua regressione.
+
+> ⚠ **La perturbazione va sul nodo la cui altezza è cambiata, non su un antenato.** Corretta la
+> main, le 12 istanze vive sono rimaste stantie e `itemSpacing ± 0,01` sulla riga `Txt + CTA`
+> **non ha sciolto niente**: la scatola vecchia era quella della colonna CTA, due livelli più
+> sotto. La firma si legge senza il kit — **un genitore `HUG` alto 32 con dentro un figlio da
+> 36** — ed è anche il rilevatore che dice su quale nodo perturbare.
+
+## Con `CENTER` conta solo la DIFFERENZA dei padding (07/09, l'etichetta flottante)
+
+Chiusa `RESIDUI.md` §6 — l'etichetta di `.form-group-abs` 5px troppo in alto — su tutte e tre
+le famiglie che portano lo stesso `label-container` (`text-field` 16 varianti, `select` 12,
+`text-area` 15) più **32 istanze** di pagina. Cancello: 204 frame, **quattro impronte identiche
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e
+zero sbordi — previsto **prima** di misurare, perché il contenitore resta `FIXED 28`.
+
+**Fatti del kit da non ri-derivare** (`tools/gate/sonda_label_abs.mjs`, **212 etichette su 51
+pagine × 4 larghezze**, dati in `scratchpad/label-abs-kit.json`): il box dell'etichetta rispetto
+alla banda di 28 che il `margin-top` riserva vale **3,16** quando è alzata senza icona di stato
+(112 casi), **1,782** quando l'icona c'è (32, con l'icona a **7,94**), **34** a riposo dentro il
+campo (64) e **0,16** su `.label-like.stable` (4). E `.form-group` **in flusso** — etichetta
+`inline-block` con `margin-bottom: 4` — mette il box a **1**, che è la discesa della riga inline
+e il motivo per cui lì il gruppo misura 93 e non 92.
+
+> **Con `counterAxisAlignItems: 'CENTER'` conta solo la DIFFERENZA dei due padding, e ogni
+> figlio si centra per conto proprio — quindi UN padding serve due figli di altezza diversa.**
+> `paddingTop: 2,32 / paddingBottom: 0` porta il TEXT alto 24 a 3,16 **e** l'icona alta 14,44 a
+> 7,94, tutti e due i valori del kit. Il 2,32 è `2 × 3,16 − 4`, dove il 4 è l'avanzo della banda
+> sul figlio più alto: *quello che va ricalcolato per ogni famiglia non sono i due numeri, è
+> l'avanzo.* ⚠ E il limite è la faccia dello stesso meccanismo: `CENTER` fissa lo scarto fra i
+> due figli a `(24 − 14,44)/2 = 4,78` mentre il kit ne chiede 6,16, quindi **1,378 di residuo
+> sulle varianti con icona** — reso esatto il caso maggioritario e **nominato** il residuo nelle
+> descrizioni dei tre set, invece di inseguirlo con un terzo numero.
+
+> **Un override che copre UN campo solo di una coppia è la firma di un pattern diverso, non di
+> una dimenticanza.** Le sei istanze per banda di `landing`, `premium` e `cerca-spedizioni`
+> avevano già un override di `paddingBottom` — quindi la main non le raggiungeva — mentre la
+> scrittura sul `paddingTop` sì: per una chiamata sono rimaste in uno **stato ibrido che nessuna
+> delle due ricette produce**. Quelle tre schermate non hanno affatto `.form-group-abs`: il
+> difetto non era il valore, era che modellano un pattern che la voce non sapeva esistesse.
+> *Prima di scrivere su una main, guarda QUALI campi i consumatori sovrascrivono, non quanti.*
+
+> **Una voce di backlog invecchia mentre la si esegue, e qui invecchiava per mano di questo
+> stesso diario.** Diceva «96 istanze su cinque schermate chiuse» (sono **224 su otto**) e
+> «`select` ha zero istanze vive» — ne ha tre per banda su `ui-elements-form`, composte dal giro
+> 17, cioè dal giro che ha aperto la voce. *Il ri-censimento non serve solo contro il tempo:
+> serve contro il lavoro che tu stesso hai fatto nel frattempo.*
+
+> **Un `top` e un `translateY` percentuale non hanno lo stesso riferimento, quindi la posizione
+> si misura e non si deriva.** `top: 3px` è relativo al `.form-group`, il `-116%` è dell'altezza
+> del blocco: il conto «`3 − 0,116 × 24`» dà 0,216 e il box cade a **3,16**. Due sistemi di
+> riferimento dentro lo stesso ricalcolo sono il caso in cui un'aritmetica plausibile sbaglia
+> di tre pixel senza che niente protesti.
+
+⚠ E il censimento per nome ha fallito su due famiglie su tre: il frame della banda di `select`
+si chiamava **`label-text`**, come il suo unico figlio TEXT, e quello di `text-area` porta un
+suffisso di ragione — `lc: null` su tutt'e due, che si legge come «quella famiglia non ce l'ha».
+Il predicato che regge è la **struttura** (il frame `FIXED 28` figlio della radice della
+variante), non il nome.
+
+## Un censimento che normalizza la chiave non può contarne i duplicati (07/09)
+
+Ri-censite le 46 voci aperte di `RESIDUI.md` per la parte verificabile con una lettura — in
+**cinque chiamate in sola lettura**. Quattordici verificate, **una chiusa nello stesso giro**
+(§41), tre numeri corretti, e tre findings che nessuna voce aveva. Tabella in `RESIDUI.md`,
+sezione «Ri-censimento del 07/09».
+
+> ⚠ **Il primo censimento le aveva nascoste tutte, e il difetto era di UNA riga.** Leggevo
+> `Object.keys(componentPropertyDefinitions)` collassando il suffisso con `k.split('#')[0]` —
+> che è la forma giusta per **cercare** una property e quella sbagliata per **contarla**: le
+> quattro `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5` di `box-summary` collassavano
+> in una, e il set risultava a posto. *Un censimento che normalizza la chiave che sta contando
+> non può contare i duplicati*, e la firma è che risponda «uno» proprio dove la voce dice
+> «quattro»: quando una lettura assolve una voce, il primo sospettato è il predicato.
+
+> **Una voce può essere vera nei fatti e sbagliata nella conclusione, e a smentirla non è una
+> misura nuova: è guardare che cosa hanno fatto nel frattempo i suoi stessi esempi.** La §41
+> diceva «serve un modo, oggi assente, di riusare la stessa property SLOT fra varianti» —
+> vero, e chiudeva la domanda. Ma le quattro famiglie che citava come compagne di sventura
+> avevano già chiuso senza aspettare l'API: `main-pills` è sceso a **un** `Content`, e
+> `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase` hanno **rinominato ogni
+> slot col ruolo che serve** (`Slide Left MD`, `Buttons Inline Responsive`, `Body SM Left`). Il
+> costo non era a runtime — `getSlot` non è mai ambiguo, un'istanza risolve una variante sola —
+> era **di lettura**, e si paga con un nome. Chiusa così anche `box-summary`:
+> `editComponentProperty` conserva l'id, quindi le 16 istanze vive non hanno perso il contenuto
+> e le quattro impronte del cancello sono rimaste identiche alla cifra.
+
+> **Due voci possono essere lo stesso difetto visto dai due lati, e nessuna delle due può
+> dirlo.** §19-bis conta gli **assi** (`.pill-showcase-image` ha `asset=01`, il kit ne ha due) e
+> §14-bis conta i **genitori nulli** (tre ghost residui): il `02` mancante *è* uno dei tre
+> ghost, con due istanze vive e il nome nello schema con gli slash abolito il 03/09. Chiudere
+> l'una chiude l'altra — e a mostrarlo è stato il censimento dei ghost, che stampa il **nome**
+> del main morto invece del solo conteggio.
+
+> **Un `// url=` ripuntato sistema il lato CODICE, non il lato file.** La §52 dichiara
+> `posteid-logo-spid` «ripuntato al gemello vivo» il 06/09, ed è vero del template: nel file le
+> sue due istanze puntano ancora al morto. Sono due popolazioni, e il gate Code Connect — che
+> parte dal codice — vede solo la prima. *Dopo un ripuntamento, il censimento che manca è
+> quello delle istanze.*
+
+**E i tre numeri corretti**, tutti nella stessa direzione: una voce che conta una popolazione
+la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergiati e sono
+**34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
+giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
+di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.

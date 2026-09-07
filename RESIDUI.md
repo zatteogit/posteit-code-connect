@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ Il **«+44,02 a lg» di `Message` NON esiste**: era una scatola non ricalcolata nella baseline di p3, e a lg la pillola rende 2998,40 contro i 2998,375 del kit |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ **CORREZIONE del 06/09: il «+44,02 a lg» di `Message` ESISTE**, ed è lo stesso difetto del −48 di sm. Non era una scatola non ricalcolata: l'inchiostro della stringa su una riga è **715** e la scatola Figma gliene dà **714**, quindi le due righe sono forzate e 2998,40 non è un valore che il modello attuale possa produrre. ✅ **Chiuso il 07/09** (§43+54): la schermata è a **Σ 2,10** e restano il cancello **VISIVO** e il residuo `Table` |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -232,67 +232,87 @@ componente (documentato per `form-01`/`form-privacy`/`vol-01`), o manca. Da cens
 
 ---
 
-### 6. `text-field`: l'etichetta flottante sta 5px troppo in alto — APERTA il 06/09
+### 6. ~~`text-field`: l'etichetta flottante sta 5px troppo in alto~~ — CHIUSA il 07/09
 
-Trovata dal cancello visivo del fieldset 4 di `ui-elements-form`: sul `.form-group.form-group-abs`
-con `label.control-label.stable` (l'etichetta **sopra** il campo) l'inchiostro dell'etichetta
-in Figma sta **5px più in alto** del kit. Non è una lettura a occhio: `scostamento.py` sulla
-regione dell'etichetta a xs dà il minimo a `dy=−5` con diff **7,19**, contro **91,2** di picco
-a `dy=0` — cioè uno spostamento pulito, non contenuto diverso.
+Eseguita nell'ordine che la voce prescriveva — **prima `select`** (controllo positivo della
+ricetta), poi `text-field` — e ri-censita prima di scrivere, come la voce stessa chiedeva.
+**Due dei suoi numeri erano vecchi e una delle sue premesse era falsa.**
 
-**La misura kit-side, già fatta.** `.form-group.form-group-abs label.stable` (`core.css:4869-4877`)
-è `position: absolute`, `top: 3px`, `transform: translateY(-116%)`, `font-size: .875rem` con
-interlinea 24 → blocco alto 24, il cui **bordo superiore cade a 3,16 dalla cima della banda di
-28** che il `margin-top` del form-group riserva (`138 + 3 − 0,116×24 = 113,16`, con la banda che
-parte a 110). Restano **0,84** fra il fondo dell'etichetta e la cima dell'input.
+| la voce diceva | la misura del 07/09 |
+|---|---|
+| «`text-field` ha 96 istanze vive su cinque schermate chiuse» | **224 su otto schermate**, sette chiuse |
+| «`select` ha zero istanze vive» | ne ha **3 per banda** su `ui-elements-form`, composte nel giro 17 |
+| «la banda dei 28 non è la stessa in tutte le varianti» | vero, e **non solo per `content=none`**: tre schermate non hanno affatto `.form-group-abs` |
 
-**Che cosa fa Figma oggi.** `label-container` è `FIXED 28`, `HORIZONTAL`,
-`counterAxisAlignItems: CENTER`, `paddingBottom: 8`: lo spazio disponibile è 20, il TEXT è 24,
-quindi il testo si centra a **y = −2**. Inchiostro a 4,5..15,18 invece di ~9,7..20,3.
+**Il kit ha sei forme, non tre** (`tools/gate/sonda_label_abs.mjs`, **212 etichette su 51
+pagine × 4 larghezze**, dati in `scratchpad/label-abs-kit.json`):
 
-**La correzione è di due numeri e non muove nessuna scatola** — il contenitore resta `FIXED 28`:
-`counterAxisAlignItems: 'MIN'`, `paddingTop: 3,16`, `paddingBottom: 0,84`.
+| forma | dove sta il box dell'etichetta | n |
+|---|---:|---:|
+| alzata, **senza** icona di stato | **3,16** dalla cima della banda | 112 |
+| alzata, **con** l'icona di stato | **1,782** (inchiostro 4,782; icona a **7,94**) | 32 |
+| a riposo **dentro** il campo | 34 | 64 |
+| `.label-like.stable` (`top: 0`) | 0,16 | 4 |
 
-⚠ **Non eseguita in quel giro, e la ragione è il perimetro.** `text-field` ha **96 istanze vive**
-sulle 204 bande, su cinque schermate **chiuse** (`login`, `form-01`, `form-02`, `form-privacy`,
-`vol-01`). E la banda dei 28 non è la stessa in tutte le varianti: `content=none` è l'etichetta
-**flottante dentro** il campo, che nel kit ha un'altra regola (`:has(+ .form-control:not(:placeholder-shown))`,
-`core.css:4896-4903`) e va misurata a parte. *Correggere una famiglia sulla misura di un solo
-consumatore* è l'errore che questo file ha già pagato: prima si misurano le tre forme
-(`none` a riposo, `none` con valore, `placeholder`/`value`), poi si scrive.
+**La ricetta, e perché un padding solo serve due figli.** `paddingTop: 2,32`,
+`paddingBottom: 0` sul `label-container` (che resta `FIXED 28` con
+`counterAxisAlignItems: CENTER`): il TEXT alto 24 esce a **3,16** e l'icona alta 14,44 a
+**7,94** — tutti e due i valori del kit — perché **con `CENTER` conta solo la differenza dei
+due padding, e ogni figlio si centra per conto proprio**. Il `2,32` è `2 × 3,16 − 4`, dove il
+4 è l'avanzo della banda sul testo.
 
-⚠ **E la famiglia è due, non una** (06/09, giro 17). Lo stesso scarto sta su `select`, che
-porta la propria etichetta con lo stesso `label-container` `FIXED 28`: il cancello visivo del
-fieldset 5 la dà a **`dy=−6`** con la stessa firma pulita (nessun altro scostamento fra −8 e +8
-abbassa la differenza). Il perimetro però è opposto e rende la correzione **più facile, non più
-difficile**: `select` ha **zero istanze vive** sulle 204 bande — censite in quattro parti
-interlacciate, e i cinque riscontri di `getInstancesAsync` stanno dentro COMPONENT di altre page.
-Quando si esegue, si fa **prima** su `select` (nessuna schermata chiusa da ri-verificare) e la si
-usa come controllo positivo della ricetta, poi su `text-field`.
+⚠ **Residuo dichiarato: 1,378 sulle varianti con icona.** `CENTER` fissa lo scarto fra i due
+figli a `(24 − 14,44)/2 = 4,78`, e il kit ne chiede 6,16: la ricetta non può rendere esatte
+tutte e due le forme. Scelto di rendere esatta l'icona **e** la forma senza icona (112 casi su
+144), e di **nominare** il residuo nelle descrizioni dei tre set invece di nasconderlo.
 
-✅ **La ricetta e' PROVATA (06/09, giro 21): eseguita su `text-area`**, che e' la terza
-famiglia con lo stesso `label-container` e l'unica in cui il pattern del kit non e' ambiguo —
-un grep sul markup dice che **tutte e quattro le textarea del kit sono `form-group-abs`**.
-Quindici varianti, **zero consumatori vivi** (verificato con due metodi dai punti ciechi
-diversi: `getInstancesAsync` per variante, che non vede le istanze dentro uno SLOT, e una
-camminata su tutte e 18 le page con `skipInvisibleInstanceChildren = false`).
+**E la banda non è la stessa in tre schermate.** `landing`, `premium` e `cerca-spedizioni`
+**non hanno nessun `.form-group-abs`**: le loro istanze modellano il `.form-group` **in
+flusso** — etichetta `inline-block` con `margin-bottom: 4`, box a **1** dalla cima, che è la
+discesa della riga inline (ed è anche il motivo per cui lì il gruppo misura 93 e non 92). Le
+**32 istanze** (8 per banda) portano `paddingTop: 0, paddingBottom: 2`, con la ragione scritta
+nel nome del nodo. ⚠ Quelle sei per banda avevano **già** un override di `paddingBottom`, cioè
+la main non le raggiungeva: la scrittura sul `paddingTop` invece sì, e le ha lasciate in uno
+stato ibrido finché non sono state portate alla ricetta in flusso. *Un override parziale su un
+campo solo è la firma di un pattern diverso, non di una dimenticanza.*
 
-⚠ **La forma da riusare non e' `padTop 3,16 / padBottom 0,84`: con `counterAxisAlignItems:
-'CENTER'` conta solo la DIFFERENZA dei due padding.** Su `text-area` bastano
-`paddingTop: 2,32`, `paddingBottom: 0` (`2 × 3,16 − 4 = 2,32`, dove il 4 e' l'avanzo della banda
-sul testo alto 24): il TEXT esce a 3,16 e l'icona di stato alta 14 a 8,16, contro i 7,94 del
-kit. Con `MIN` la ricetta scritta sopra e' equivalente — quello che va ricalcolato per ogni
-famiglia e' **l'avanzo**, cioe' `28 − altezza del figlio piu' alto`.
+**Fatto**: `text-field` (16 varianti), `select` (12 — ⚠ il frame della banda si chiamava
+`label-text`, come il suo unico figlio TEXT: rinominato `label-container` con la ragione),
+`text-area` (15, fatta nel giro 21). La misura, la ricetta e il residuo stanno ora nella
+**descrizione dei tre set**.
 
-*Un difetto identico su tre famiglie non e' la stessa correzione: a decidere e' quanti pattern
-del kit quella famiglia deve servire.* `text-area` uno (fatta), `select` uno (zero consumatori,
-la prossima), `text-field` due (96 istanze su cinque schermate chiuse, e le tre forme vanno
-misurate prima).
+**Cancello**: 204 frame, quattro impronte **identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), `ok: true`, zero stantie e zero sbordi
+— previsto prima di misurare, perché il contenitore resta `FIXED 28`. Cancello visivo a scala
+1: «Telefono» (alzata, senza icona) da `dy=−5` a **`dx=0, dy=0`** con diff 7,74;
+«Errore - Cognome» (con icona) a `dy=+1` diff **7,27** contro 11,88 a `dy=0`, cioè il residuo
+di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`** diff 5,57.
 
-Costo del rinvio: 5px di inchiostro su ogni etichetta di campo del file. Costo dell'errore:
-cinque schermate chiuse da ri-verificare a vista.
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
-📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 16 e §giro 17
+---
+
+### 56 · `select`: le varianti di feedback rendono un'icona che il kit non ha — 🔴 aperta il 07/09
+
+Trovata chiudendo la §6. Le varianti `feedback=error|warning|valid` di `select`
+(`2019:4719`) portano l'icona di stato dentro il campo, come le sorelle di `text-field`. Nel
+kit il `<select>` **non ce l'ha in nessuno stato**: l'icona è **markup esplicito**
+(`<span class="icon"><img input-state-*.svg>`), presente in `pills-light-genericform.html`
+alle righe **41-44** e **210-213** — cioè sugli `<input>` — e **assente alla 815**, che è il
+select in errore. Misurato nel giro 17: l'etichetta rende 59,11 **in tutti e tre gli stati**,
+quindi nel kit non c'è niente che si sposti per far posto a un'icona.
+
+*È la regola dell'ancora applicata a un elemento invece che a una famiglia: `.form-control` in
+errore è una cosa sola nel CSS, e a distinguere `<input>` da `<select>` è il markup — che
+l'icona la scrive su uno e non sull'altro.*
+
+**Che cosa serve per chiuderla**: censire i consumatori (al 07/09 `select` ha **3 istanze per
+banda**, tutte su `ui-elements-form`, composte nel giro 17) e poi decidere il carrier — spegnere
+il nodo sulle tre varianti, oppure una BOOLEAN `show-state-icon` di default `false`, che è la
+forma che il file usa per una presenza. ⚠ Non è un difetto di valore: l'icona è quella giusta e
+il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
+
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
 ---
 
@@ -418,9 +438,28 @@ allineamento, non un valore), il `padding-bottom: 10` della `.social-bar` (`core
 non un passo della scala) e il `-12` del margine negativo della `.row`, che questo file modella
 col padding della colonna.
 
-**Che cosa resta**: il cablaggio vero, 325+ nodi, che si fa per combinazione di classi leggendo
-il markup — non automatizzabile, perché lo stesso valore ha più candidati e la scelta dipende
-dal ruolo.
+**Che cosa resta — misurato il 06/09, ed era un decimo di quello che la voce diceva.** Il
+cablaggio non è «325+ nodi»: sui 204 frame di pagina le chiavi di spaziatura presenti a tutte
+e quattro le bande sono **10 365**, e quelle che **variano** fra le bande sono **110 (1 %)** —
+la spaziatura responsive delle pagine è già quasi tutta portata da variabili. Di quelle 110,
+**72 coincidono per valore** con una rampa, ma il valore non decide il nome (8·0·0·0 è anche
+`component/button/group/margin`, 16·24·24·24 è il valore di **dieci** token di componente, e i
+valori composti cadono sui gradini per aritmetica). Il predicato falsificabile è la **classe
+scritta nel nome del nodo**, con la cascata Bootstrap ricostruita per intero: **8 su 110**,
+cablate il 06/09 (32 legami, 0 saltati, gate identico riga per riga). I 102 rifiutati sono in
+tre classi — nominati da un token di componente ancorato, valori composti senza classe, e le
+**misure locali già dichiarate nel nome** di `ui-elements-form`: nessuno è un lavoro rimandato.
+
+⚠ **`component/stepper/margin-top` duplica `utility/spacing/0-sm-5`** (0·32·32·32) per lo stesso
+fatto e ha scopes **`GAP` soltanto**, quindi su un `paddingTop` non è utilizzabile. Due token
+per una decisione, e quello col nome più specifico è quello che non si può usare dove serve —
+da sciogliere in un giro di famiglia.
+
+⚠ E un reperto del censimento, che è un difetto di **pin** e non di rampa: su `scheda-default`
+la quadrupla 0·24·24·24 combacia con `0-md-4`, che dichiara 0·**0**·24·24 — a far tornare i
+numeri è il nodo della banda `sm`, **pinnato a un modo che non è il suo**.
+
+📄 [`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §passo 6
 
 ### 8. Le `col-*` con la larghezza scritta a mano — ridotta il 04/09: **il numero era il predicato**
 
@@ -613,6 +652,11 @@ pulizia non tocca il repo). **Regola**: ogni censimento sul markup del kit deve 
 che cominciano per `__`, e ogni sonda che assembla una pagina deve ripulirla in un `finally` —
 un artefatto che sopravvive a una corsa fallita resta li’ per giorni.
 
+⚠ **Ri-censita il 07/09: erano tornati a 4**, e non erano miei — `__gate_pag_form_01`,
+`__gate_pag_landing`, `__sonda_home`, `__sonda_posteid`, cioè quattro sonde di giri diversi.
+Rimossi. *La pulizia non chiude questa voce: si accumulano da sessioni diverse, e la voce resta
+aperta finché ogni sonda non ha il proprio `finally`.*
+
 ### 13. Firme condivise ancora da componentizzare
 
 Il `label-container` delle tre famiglie di input; `Copyright`/`List` fra `footer` e
@@ -658,6 +702,17 @@ un **modello diverso**, non lo stesso nome — `pill-showcase` con assi `breakpo
 `picture-position` contro il ghost `pill-showcase/xs/right`, e `.pill-showcase-image` con
 `asset` × `preview` × `focus` contro `.pill-showcase-image/02/mobile/top`. Mappare i nomi
 vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermate.
+
+⚠ **Ri-censita il 07/09, e il perimetro è più piccolo di quello che dichiarava: 3 ghost e
+8 istanze, ZERO sui 204 frame di pagina.** Stanno tutte su blocchi di libreria —
+`.media-detailed-image-wide` ×4 su `card-detailed-bg`, `posteid-logo-spid` ×2 su
+`accordion_posteid-credentials`, `.pill-showcase-image/02/desktop/top` ×2 su `pill-showcase`.
+Cioè: **nessuna pagina rende più da un ghost**, e quello che resta è la vetrina.
+
+⚠ E il secondo dei tre è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
+vero del **template**, falso del file. *Un `// url=` corretto sistema il lato codice, non il
+lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
+popolazioni.
 
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
 
@@ -1115,6 +1170,10 @@ pagina *branches* ha il filtro «merged».
 > perché l'SHA cambia. Il segnale che regge è il **PR con `merged_at`** — oppure il numero del
 > PR nel log di `main`.
 
+⚠ **Ri-censita il 07/09: sono 34**, non 28 — i sei in più sono i rami dei giri di settembre.
+Il predicato non cambia e nemmeno l'ostacolo: il proxy risponde ancora 403. *Una voce che conta
+una popolazione che cresce da sé va riletta col conteggio, non con la data.*
+
 ### 28. Le piste di carosello nelle altre ricette — **14 → 8** il 05/09
 
 Il 04/09 era nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e ne erano stati
@@ -1509,6 +1568,65 @@ si’.
 
 ---
 
+## Ri-censimento del 07/09 — quali voci descrivono ancora il file
+
+Le voci aperte sono **46**, e la regola di questo file dice che nessuna è azionabile finché non
+è ri-censita. Fatto per quelle il cui claim si verifica con una lettura — struttura di un set,
+conteggio di istanze, presenza di un file — in **cinque chiamate in sola lettura**.
+
+| voce | che cosa dichiarava | 07/09 |
+|---|---|---|
+| **12-quater** | 132 artefatti `__*.html` nel kit | **0** — ne restavano 4 di giri altrui, rimossi. La classe resta: il rimedio non è la pulizia, è il `finally` in ogni sonda |
+| **14-bis** | «3 ghost e 10 istanze» | **3 ghost, 8 istanze, e ZERO sui 204 frame di pagina** — stanno tutte su blocchi di libreria (`card-detailed-bg` ×4, `accordion_posteid-credentials` ×2, `pill-showcase` ×2) |
+| **19-bis** | `.pill-showcase-image` ha `asset=01`, il kit ne ha due | **live** — e il `02` **esiste, come ghost** (`11777:50`, nome nello schema con gli slash) con 2 istanze vive |
+| **21** | sei italianismi nella prosa | debito **dichiarato**: `vassoio` ha 0 usi vivi (le 6 occorrenze sono citazioni dentro il giro che l'ha chiuso), gli altri sei ~600 e non si riscrivono retroattivamente |
+| **23** | `.btn-xs-expand` non ha un carrier | metà chiusa (`Full Width At Xs` c'è su `button-default`, 40 varianti); resta la metà sui quattro consumatori, che non usano `.button-group` |
+| **27** | 28 rami remoti mergiati | **34**, cresciuti; il proxy risponde ancora 403 sul delete |
+| **34** | l'asse `tone` di `progress-bar-item` | **live**: `blue-light` e `blue-dark` valgono ancora lo stesso |
+| **36** | `list family=file` e `list-file` modellano lo stesso `ul` | **live**: `list-file` è un COMPONENT con lo slot `Items` |
+| **41** | quattro property `Content` su `box-summary` | **live, ed era l’ultimo — CHIUSA nello stesso giro**, v. sotto |
+| **45** | `button-icon` non espone `Icon Type` | **live**: le sue property sono `Focus Ring`, `Is Link`, `Type`, `Size`, `State` |
+| **46** | il logo di `box-message-rack-payment-card` | **live**: `Logo` è una `INSTANCE_SWAP` |
+| **51** | il nome dell'asse `Margin` | **non stale**: la mitigazione (la ragione nella descrizione) c'è dal 06/09, e la rinomina è la decisione che la voce dichiara di aspettare |
+| **53** | i glifi di `.input-state` sono equivalenti di libreria | **live**: `dettaglio/009a-close-m`, `053a-priority-high-m`, `010a-check-m`, tutti e tre `remote: true` |
+| **55** | `progress-profile-level` | **live**: asse `breakpoint = lg-md-sm | xs`, due varianti |
+
+### Quattro findings che il ri-censimento ha prodotto e che nessuna voce aveva
+
+> **§19-bis e §14-bis sono lo STESSO difetto visto dai due lati.** Il set
+> `.pill-showcase-image` è stato rifatto con gli assi e la variante `asset=02` non è mai stata
+> ricostruita: i due consumatori continuano a rendere dal **ghost**, che porta il nome nello
+> schema con gli slash (`/02/desktop/top`) abolito il 03/09. Chiudere l'una chiude l'altra —
+> e nessuna delle due lo diceva, perché una conta gli assi e l'altra i genitori nulli.
+
+> **§52 ha ripuntato i template e lasciato le istanze.** `posteid-logo-spid` (`15960:4452`) è
+> dichiarato «ripuntato al gemello vivo» il 06/09, ed è vero **del template**: nel file le sue
+> due istanze puntano ancora al morto. *Un `// url=` corretto sistema il lato codice, non il
+> lato file* — sono due popolazioni, e il gate Code Connect vede solo la prima.
+
+> **Il debito degli SLOT ripetuti è stato mitigato ovunque tranne che su `box-summary`, e non
+> risolvendolo: NOMINANDOLO.** `main-pills` è sceso a **un** `Content`; `banner-campaign`,
+> `.button-group`, `hero-homepage` e `pill-showcase` hanno rinominato ogni slot col ruolo che
+> serve (`Slide Left MD`, `Buttons Inline Responsive`, `Body SM Left`…), quindi il pannello non
+> mostra più N volte la stessa parola. `box-summary` ha ancora quattro `Content#…` identici. La
+> §41 va quindi riscritta: non è «un limite dell'API che non si può chiudere», è **una
+> convenzione che il file ha adottato e a cui manca un consumatore**.
+
+> **La §41 si è chiusa nello stesso giro, e non con una misura nuova.** Bastava guardare che
+> cosa avessero fatto nel frattempo le famiglie che la voce citava come compagne di sventura:
+> quattro su quattro avevano rinominato i propri slot col ruolo. `box-summary` era l'ultimo, e
+> la rinomina è costata una chiamata — `editComponentProperty` conserva l'id, quindi le 16
+> istanze vive hanno tenuto il contenuto e il cancello è rimasto identico alla cifra.
+
+> ⚠ **E il mio primo censimento le aveva nascoste tutte.** Leggevo
+> `Object.keys(componentPropertyDefinitions)` collassando il suffisso `#id` con `k.split('#')[0]`
+> — che è la forma giusta per *cercare* una property e quella sbagliata per *contarla*: le
+> quattro `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5` collassavano in una, e
+> `box-summary` risultava a posto. *Un censimento che normalizza la chiave che sta contando non
+> può contare i duplicati* — e la firma è che risponda «uno» proprio dove la voce dice «quattro».
+
+---
+
 ## Archivi separati, che restano dove sono
 
 | archivio | contenuto | stato |
@@ -1709,21 +1827,35 @@ valore (che permetterebbe l'icona vera) o se l'1,64 dichiarato basti — e il co
 **quante altre occorrenze** hanno un'icona inline nel valore, che al di fuori di questa pillola
 non sono state censite.
 
-### 41 · Le quattro property `Content` di `box-summary` — ⚪ aperta il 05/09
+### 41 · ~~Le quattro property `Content` di `box-summary`~~ — CHIUSA il 07/09
 
 **Dove**: il set `box-summary` (`11305:81027`), quattro famiglie (`default`, `receipt`,
 `rack-grey`, `rack-cyan`).
 
-**La misura**: ogni variante porta una property SLOT propria, perché `createSlot()` genera un id
-nuovo a ogni chiamata e **dal Plugin API non c'è modo di far condividere una property SLOT fra
-varianti costruite a mano**. È lo stesso debito già dichiarato su `main-pills` (otto `Content`),
-`banner-campaign` (otto `Slide`) e `button-group` (quattro `Bottoni`).
+**Il fatto resta**: `createSlot()` genera un id di property nuovo a ogni chiamata, e dal Plugin
+API non c'è modo di far condividere una property SLOT fra varianti costruite a mano — il set ne
+dichiara quattro, `Content#20047:0`, `#20047:5`, `#20049:0`, `#20049:5`. A runtime non costa
+niente: un'istanza risolve una variante sola, quindi `getSlot` non è mai ambiguo.
 
-**Costo**: a runtime nessuno — un'istanza risolve una variante sola, quindi `getSlot` non è mai
-ambiguo. Di lettura sì: il pannello mostra `Content` quattro volte.
+**Quello che è cambiato è la diagnosi.** La voce diceva «serve un modo, oggi assente, di riusare
+la stessa property SLOT»: il ri-censimento del 07/09 dice che **le famiglie citate come compagne
+di sventura hanno già chiuso**, e non aspettando l'API. `main-pills` è sceso a **un** `Content`;
+`banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase` hanno **rinominato ogni
+slot col ruolo che serve** — `Slide Left MD`, `Slide Right XS`, `Buttons Inline Responsive`,
+`Body SM Left`. Il costo non era a runtime: era **di lettura**, e si paga con un nome.
 
-**Che cosa serve per chiuderla**: un modo, oggi assente, di riusare la stessa property SLOT su
-varianti diverse. Va tenuta per non ri-scoprire che non è disattenzione.
+**Fatto**: `Content Default` · `Content Rack Grey` · `Content Rack Cyan` · `Content Receipt`,
+sulla property **e** sul nodo SLOT (*su uno SLOT il nome del nodo È il nome della property*).
+`editComponentProperty` conserva l'id, quindi le **16 istanze vive** (4 varianti × 4 bande su
+`ui-elements-form`) non hanno perso il contenuto — verificato in chiamata pulita, zero slot
+vuoti. Cancello: 204 frame, **quattro impronte e quattro somme identiche alla cifra** al
+baseline, `ok: true`, zero stantie e zero sbordi. `tsc` pulito e il gate degli assi invariato
+(nessun template risolve `getSlot` su questo set: verificato prima di scrivere).
+
+> **Una voce può essere vera nei fatti e sbagliata nella conclusione, e a smentirla non è una
+> misura nuova: è guardare che cosa hanno fatto nel frattempo i suoi stessi esempi.** «È un
+> limite dell'API» era vero e chiudeva la domanda; «il file ha adottato una convenzione e a
+> questo set manca» era altrettanto vero e la riapriva.
 
 ### 42 · L'icona di sfondo del rack-cyan cambia ANCORAGGIO col breakpoint — ⚪ aperta il 05/09
 
@@ -1743,53 +1875,52 @@ per modo — e prima la cascata degli asset, perché `ico-pin` è già nella pag
 legenda di `cerca-mappa`) ma **a un'altra misura**: lì è il pin della mappa 35×43, qui è
 un'illustrazione di sfondo 70×86, e i due file potrebbero non essere lo stesso asset.
 
-### 43 · Il box medium: Figma divide lo SPAZIO LIBERO, Bootstrap divide la RIGA — ⚪ aperta il 05/09
+### 43 + 54 · ~~Il box medium: il 9/3 di Bootstrap scritto con `layoutGrow`~~ — **CHIUSA il 07/09**
 
-Trovata chiudendo la pillola [8] Message, ed e' **un limite di sistema, non un valore da
-ritarare**: e' lo stesso gia' documentato per `.building-blocks/table/row`, visto su due colonne
-invece che su sei. Dichiarata nella descrizione di `box-message-default-medium` (`2228:20499`).
+Erano **due voci per lo stesso difetto con conclusioni opposte** — §43 ⚪ «limite di sistema,
+tre uscite chiuse», §54 🔴 «si corregge sulla main» — e la ri-misura ha smentito il
+**meccanismo** che tutte e due dichiaravano.
 
-Le due colonne del box sono `col-xs-12 col-sm-8 col-md-9` e `col-xs-12 col-sm-4 col-md-3`:
+**Che cosa dicevano, ed era falso.** «Figma spartisce lo spazio libero in parti uguali e
+conserva le basi». `layoutGrow` **è** onorato come peso; a restare fuori dalla ripartizione
+proporzionale è il **padding orizzontale proprio** di ogni figlio `FILL` — una base, non il
+minimo di contenuto. Provato per bisezione su un clone della variante md:
 
-| banda | riga | kit txt ⇄ col | Figma txt ⇄ col | Δ | costo in altezza |
-|---|---:|---|---|---:|---:|
-| sm | 580 | 386,67 ⇄ 193,33 | **378,67 ⇄ 201,33** | −8 / +8 | **+48** |
-| md | 800 | 600 ⇄ 200 | **588 ⇄ 212** | −12 / +12 | 0 |
-| lg | 1000 | 750 ⇄ 250 | **738 ⇄ 262** | −12 / +12 | 0 |
+| padding txt / col | reso | Bootstrap |
+|---|---|---|
+| 12/12 · 12/12 | 693 / 247 | 705 / 235 |
+| 0 · 12/12 | 687 / 253 | |
+| 12/12 · 0 | 711 / 229 | |
+| **0 · 0** | **705 / 235** | ✓ |
 
-**Perche' non si corregge con dei pesi.** `layoutGrow` ripartisce lo spazio **libero sopra la
-base huggata** di ogni figlio, non la riga: la base del testo e' la sua larghezza minima, quella
-della colonna e' il bottone (143) piu' il gutter (24) = **167**. La ripartizione sarebbe esatta
-se e solo se le due basi stessero gia' nel rapporto delle colonne — 501:167 a md, 334:167 a sm —
-e il termine costante che ne resta non lo cancella nessuna scelta di pesi.
+Le due basi devono essere **entrambe** zero — con basi diverse l'algebra non torna a nessun
+peso — quindi il gutter deve uscire dal nodo che porta il peso. **Un frame genitore per
+colonna**, che porta `layoutGrow` a padding 0, con la colonna esistente spostata dentro e il
+proprio 12/12 intatto: nulla di ciò che sta in `txt` e `col` si muove. Prova controllata con
+due consumatori e override sul nodo spostato: `name`, `paddingTop`, `characters` e
+`styledTextSegments` sopravvivono tutti.
 
-**E le tre uscite sono chiuse tutte e tre, misurate:**
+**E sotto ce n'era un secondo, che il primo nascondeva.** La colonna della CTA era `FILL` in
+verticale, quindi non poteva **mai** dettare l'altezza della riga. Nel kit `.row` è un blocco
+con colonne flottanti — l'altezza è il **massimo** delle due — e a lg con una riga sola di
+testo a dettare è la CTA (bottone 36) contro la colonna di testo (8+24 = **32**): il box
+usciva **82** dove il kit dà **86**, col bottone ritagliato dentro una colonna più corta di
+lui (`absoluteRenderBounds` 32 su un figlio da 36). Invisibile finché il testo andava a capo
+due volte, cioè finché il 9/3 era sbagliato. Portata a `HUG` sulle 8 varianti con CTA.
 
-- **`minWidth` non sposta la base** — provato e revocato, con la rilettura in **chiamata pulita**
-  perche' nella stessa chiamata della scrittura la risposta era un falso «nessun effetto»;
-- **`width` e `minWidth` non si scrivono dentro un'istanza** (`min-size`, la nota di `a01`);
-- **una variabile per modo non puo' portarlo**: i sei consumatori hanno **quattro larghezze di
-  riga diverse** (800, 850, 856, 1000), quindi il numero non e' una funzione della banda.
+**Esito.** `ui-elements-form` da **Σ 51,84 a Σ 2,10** (−1,84 / −0,13 / −0,07 / −0,06), le due
+righe mosse sono le sue — sm −48 e lg −44, tutte e due **verso il kit** — e le altre **202
+righe del cancello identiche riga per riga**. Il meccanismo, la bisezione e il divieto di
+rimettere il padding sul nodo che porta il peso stanno nella descrizione del set
+(`2228:20499`).
 
-**Quanto costa oggi: 48 pixel, a sm sola.** Il difetto e' di sola **larghezza** e produce
-un'altezza solo dove sposta un punto di andata a capo — e a pagare non e' l'ampiezza dello scarto
-ma dove cade la rottura, che vanno in direzioni opposte: lo scarto e' **piu' piccolo a sm** (−8) e
-costa 48, **piu' grande a md e lg** (−12) e costa **zero**, perche' li' il paragrafo va a capo
-esattamente dove va a capo nel kit. A sm i due box con CTA prendono una riga in piu' (+24
-ciascuno); i due senza CTA sono esatti a tutte e tre le bande.
+⚠ **La perturbazione va sul nodo la cui altezza è cambiata, non su un antenato.** Corretta la
+main, le 12 istanze vive sono rimaste stantie; `itemSpacing ± 0,01` sulla riga `Txt + CTA`
+**non ha sciolto niente** — la scatola vecchia era quella della colonna CTA, due livelli più
+sotto, e la firma era la solita: un genitore `HUG` di 32 con dentro un figlio da 36.
 
-⚠ **La prima stesura di questa voce accusava anche lg (+44), e il numero veniva da una lettura
-STANTIA**: `absoluteBoundingBox` forza il ricalcolo del nodo interrogato, **non dei suoi
-discendenti**, quindi il blocco 2 a lg rendeva ancora 654 coi box di prima che le larghezze
-fossero corrette. L'ha smentito il cancello — che ricalcola fino alle foglie per costruzione —
-perche' la riga di `ui-elements-form` e' cresciuta di 3030,4 invece dei 3074,4 che quella misura
-prevedeva. *Una verifica letta subito dopo una scrittura e' stantia anche quando ACCUSA.*
-
-**Che cosa servirebbe per chiuderla**: un carrier che esprima una proporzione. Oggi non c'e' —
-la si riapre se Figma introduce un `layoutGrow` proporzionale alla riga invece che allo spazio
-libero, oppure se i consumatori si riducono a una larghezza di riga sola (e allora il carrier
-diventa una variabile per modo sulla main).
-
+Prove: `scratchpad/schermata-ui-elements-form.md` §«Il +44 di `Message` a lg»,
+`scratchpad/message-box2col-kit.json`.
 
 ### 44 · `.box-messages-standing` non ha una famiglia Figma — ⚪ aperta il 05/09
 
@@ -2093,3 +2224,28 @@ Le **scatole** sono esatte dal 06/09 (§48): resta da scegliere il **gradino del
 asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
 istanziarli. È una decisione, non una misura: il template `atom-input-state.figma.ts` la dichiara
 nel proprio punto 1 dal giorno in cui è stato scritto.
+
+### 55 · `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora — ⚪ aperta il 06/09
+
+**Che cosa si sa.** Il set ha l'asse `breakpoint` e le due varianti differiscono per l'altezza
+della `progress-bar`: **24 contro 48**. La differenza è strutturale, quindi l'asse è
+giustificato — è uno dei dodici verificati nel passo 7 della pulizia — e **non è collassabile**
+in una variabile per modo senza prima sapere che cosa rende il kit.
+
+**Che cosa manca.** La misura kit-side: `.progress` nel kit è alta **12** (`core.css`, pista
+`#eef0ff`, raggio 24 con `progress-rounded`, misurato il 05/09 su
+`pills-light-genericform-bar`), e **né 24 né 48 sono quel valore**. Quindi delle due l'una: o
+questa famiglia modella un elemento diverso (il ring di completamento del profilo, che nel kit
+è un SVG inline 50×50 su `profilo`), oppure i due numeri sono autorati e non ancorati.
+
+**Perché non è urgente e va comunque chiuso.** Il set ha **zero istanze vive** su tutte le
+page — quindi non produce nessun pixel oggi — ma finché i due numeri non hanno un'ancora, la
+famiglia dichiara una rampa che nessuno può verificare, e il primo consumatore la eredita.
+
+**Che cosa serve per chiuderla**: misurare dal DOM l'elemento del kit che questa famiglia dice
+di modellare (`profilo`, il ring di completamento; e `.progress` dove compare col profilo), poi
+o legare i due valori a un token con l'ancora in descrizione, o dichiarare che sono
+un'autorazione. ⚠ Il pin di modo su `breakpoint=xs` è stato aggiunto il 06/09 e non cambia
+nulla di questo.
+
+Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
