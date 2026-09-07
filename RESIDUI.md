@@ -290,9 +290,49 @@ di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`*
 
 📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
+</details>
+
 ---
 
-### 56 · `select`: le varianti di feedback rendono un'icona che il kit non ha — 🔴 aperta il 07/09
+### 56 · ~~`select`: le varianti di feedback rendono un'icona che il kit non ha~~ — CHIUSA il 07/09
+
+**Sei varianti spente, zero pixel**, cancello identico riga per riga sulle quattro parti
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), zero
+stantie e zero sbordi. Il nodo `.input-state` resta nell'albero — spegnerlo è la forma
+reversibile della decisione, e la ragione sta nella descrizione del set, che è dove il
+prossimo censimento guarda prima di riaccenderlo.
+
+**La misura** (`scratchpad/sonda-select-errore.mjs`, DOM di `ui-elements-form` a 414 e 1334,
+identici): dei **cinque `.form-group.has-error`** resi, **quattro portano l'icona** (tre
+`<input>` e una `<textarea>`) e **uno no, ed è il select**. E i tre `.form-group` il cui
+controllo è un select — `default`, `disabled`, `has-error` — rendono l'etichetta **59,11 tutti
+e tre**: non c'è niente che si sposti per far posto a un'icona. *Il positivo di controllo è
+sulla stessa pagina, quindi l'assenza è una prova e non un selettore rotto.*
+
+> ⚠ **Il predicato «il gruppo contiene un select» è troppo largo e assolve il caso
+> contrario.** Alla prima corsa un `.form-group.has-warning` è uscito «col select **e** con
+> l'icona», che avrebbe smentito la voce: lì il controllo è un `<input>` e il select è il
+> **prefisso internazionale** dentro un `.input-group-addon`, quindi l'icona appartiene
+> all'input. Il discriminante è che il select non stia in un addon — e senza quella riga la
+> voce si sarebbe chiusa con la conclusione opposta.
+
+> **E la voce diceva il difetto giusto sul tier sbagliato: la resa in pagina era già
+> corretta.** Le quattro istanze vive — tutte su `ui-elements-form`, variante `error`, una per
+> banda — avevano **già `visible: false`** come override, e rendono `labelW 60` (il kit dà
+> 59,11, il pavimento di arrotondamento del TEXT già dichiarato). *Quando ogni consumatore
+> corretto sovrascrive la stessa cosa, l'override non è una scelta editoriale: è la firma di
+> una main sbagliata* — 4 su 4, e per questo la correzione non poteva muovere un pixel.
+
+> **Nessuna BOOLEAN `show-state-icon`.** Era l'alternativa che la voce proponeva, ed è la forma
+> che il file usa per una presenza; ma nel kit **nessun select la accenderebbe**, e una property
+> che nessun consumatore usa è la macchina di segnaposto nascosti criticata altrove. La
+> presenza si riapre il giorno in cui il kit la rende.
+
+📄 [`scratchpad/sonda-select-errore.mjs`](scratchpad/sonda-select-errore.mjs) · descrizione del
+set `select` (`2019:4719`), sezione «L'ICONA DI STATO NON VA SUL SELECT»
+
+<details><summary>La voce come era scritta</summary>
+
 
 Trovata chiudendo la §6. Le varianti `feedback=error|warning|valid` di `select`
 (`2019:4719`) portano l'icona di stato dentro il campo, come le sorelle di `text-field`. Nel
@@ -316,7 +356,87 @@ il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
 
 ---
 
+### 58. ~~L'atom `.media-detailed-image-wide` dipinge un segnaposto grigio~~ — CHIUSA il 07/09
+
+**Trovata rispondendo al commento «usare immagini nell'atom» (`1914526724`), e il
+ri-censimento ha detto PERCHE' la foto non c'era.** Cancello identico riga per riga
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), 204
+frame, zero stantie e zero sbordi.
+
+Le quattro istanze dell'atom dentro le varianti di `card-detailed-bg` puntavano a un
+**ghost** (`8750:12966`, congiunzione completa verificata), non al gemello vivo omonimo
+(`18462:11487`). Le pagine avevano aggirato la cosa da sole: su `cerca-risultati — xs` i tre
+nodi portano la foto come **override** mentre la main restava grigia. E' la firma gia'
+scritta — *quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non e' una
+scelta editoriale ma una main sbagliata* — con il ghost sotto.
+
+**L'asset lo decide il kit, non il nome.** `cards-detailed-bg-01.html` da' `01b` a
+`max-width: 767` (la forma **estesa**, 1486×570 @2x → 743×285) e `01a` da 768 (la
+**verticale**, 620×1000 → 310×500). Era gia' nella page `Asset`: la cascata si e' chiusa al
+**secondo gradino**, senza caricare niente.
+
+> **Il gemello nella stessa famiglia era gia' corretto, ed e' quello che apre il caso senza
+> il kit.** `.media-detailed-image-vertical` dipinge `01a@2x` nella **propria main**; il
+> `wide` dipingeva un SOLID. Incoerenza fra fratelli; il kit ha detto solo quale dei due
+> avesse ragione.
+
+> ⚠ **La trappola dello `swapComponent` era armata su tutte e quattro.** Lo swap si porta
+> dietro il `fills` del nodo che sostituisce: le istanze sono arrivate con il SOLID ereditato
+> dal segnaposto del ghost, e `overrides` lo elencava su `18462:11488`. Si ripara scrivendo il
+> valore della **main** — mai `resetOverrides()`, che annullerebbe lo swap.
+
+> **La guardia che ha reso sicuro lo swap e' la firma geometrica, letta PRIMA di scrivere**:
+> `655×275 | 743×285 | 334×275` identica sui due, quindi non poteva muovere un pixel — e
+> infatti le quattro sono uscite `741×275` tutte e quattro. Ghost e vivo differivano **solo
+> nei nomi**, e il ghost portava la specifica focus che il vivo aveva perso: riportata prima
+> dello swap, altrimenti la migrazione avrebbe perso un dato.
+
+> **Un nodo che dipinge l'asset vero non si chiama piu' SEGNAPOSTO.** Rinominato con la
+> convenzione del gemello verticale — file, cartella, misura nativa, reso e focus — perche'
+> altrimenti il nome dichiara un'ancora falsa e il prossimo censimento lo legge come un buco.
+
+Verifica sul render: **82.440 colori distinti** dove prima era un grigio piatto, e diff medio
+per canale **2,53** contro `01b@2x` ridotto, a offset **x=44 = centrato esatto** (contro
+**113,33** del controllo negativo `01a`). *Il diff contro l'1x era 8,66: il residuo era il
+file, non la foto — Figma porta l'@2x, ed e' la versione giusta da portare.*
+
+---
+
 ## 🟡 Chiedono una misura kit-side o una decisione
+
+### 57. Il gap fra etichetta e icona in coda di `link` (07/09)
+
+**Trovata dal cancello visivo di `ui-elements-form`, misurata, non eseguita: è un giro di
+famiglia (~129 istanze su schermate chiuse), non di schermata.**
+
+Il kit, misurato dal DOM su `a.btn.btn-xs.btn-default.btn-link` («Quid nostrur», box-messages di
+`ui-elements-form`, 1334):
+
+```
+133,16 = 4 (padL) + 97,16 (testo) + 0 (gap) + 24 (icona) + 4 (margin-right icona) + 4 (padR)
+```
+
+cioè **gap 0** fra testo e icona, e i 4 px stanno *dopo* l'icona (`margin-right` dello
+`span.icon`). Figma ha **gap 4** e nessun margine dopo: il totale coincide, la distribuzione no,
+e il testo esce 4 px più a sinistra perché il blocco è allineato a destra. Misurato
+sull'inchiostro dei due raster a scala 1:
+
+| | testo | freccia |
+|---|---|---|
+| kit | 331..427 | 432..446 |
+| Figma | 327..423 | 433..447 |
+
+⚠ **Il `padding: 2px 4px` di quel link non contraddice la nota «`.btn-link` azzera il padding»**:
+quel link **segue un `.btn`**, quindi vince `.btn + .btn-xs.btn-default:not(.btn-cta)`
+(`core.css:9974`) — la stessa regola sul fratello adiacente già modellata come `Margin=default`.
+
+**Che cosa serve prima di eseguire.** Un censimento kit-side di **quante icone in coda portano
+davvero quel `margin-right: 4`**: se è l'utility `ms-1`/`me-1` è per consumatore, se è una regola
+della classe è del componente. Finché non è misurato, spostare il gap sulla main muove ~129
+istanze su schermate chiuse per un difetto che **non muove nessuna altezza** — e quindi nessun
+cancello numerico direbbe se la correzione è arrivata.
+
+---
 
 ### ~~5-quater. `h6` non ha uno stile, e la scala heading ora lo mostra~~ — CHIUSA il 05/09
 
@@ -703,13 +823,31 @@ un **modello diverso**, non lo stesso nome — `pill-showcase` con assi `breakpo
 `asset` × `preview` × `focus` contro `.pill-showcase-image/02/mobile/top`. Mappare i nomi
 vecchi sui valori nuovi chiede il kit davanti: è il giro di quelle due schermate.
 
-⚠ **Ri-censita il 07/09, e il perimetro è più piccolo di quello che dichiarava: 3 ghost e
-8 istanze, ZERO sui 204 frame di pagina.** Stanno tutte su blocchi di libreria —
-`.media-detailed-image-wide` ×4 su `card-detailed-bg`, `posteid-logo-spid` ×2 su
-`accordion_posteid-credentials`, `.pill-showcase-image/02/desktop/top` ×2 su `pill-showcase`.
-Cioè: **nessuna pagina rende più da un ghost**, e quello che resta è la vetrina.
+**`.media-detailed-image-wide` chiusa il 07/09** (v. §58): 4 istanze migrate al gemello vivo
+a firma geometrica identica, main dipinta con l'asset vero, ghost a zero istanze. Restano
+**4 ghost e 14 istanze**.
 
-⚠ E il secondo dei tre è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
+⚠ **E una ri-misura dello stesso giorno aveva dichiarato «3 ghost, 8 istanze, ZERO sui 204
+frame di pagina»: la seconda metà è FALSA, e la voce originale aveva ragione.** Camminate le
+Pagine di esempio registrando il frame di banda che contiene ogni istanza: **10 su 10 stanno
+dentro un frame di banda**, e sono due schermate **chiuse** — `scheda-default` (xs·sm·md·lg)
+e `brand` (xs·sm·md·lg). La causa più probabile del falso zero è quella già scritta due volte
+in questo repo: `getInstancesAsync` **non vede le istanze dentro uno SLOT**, e queste vivono
+nello slot di `layout/page-shell`. *Una ri-misura che restringe un perimetro va guardata con
+lo stesso sospetto di una che lo allarga: qui ha «corretto» un numero giusto con uno
+sbagliato, e nella direzione che fa chiudere la voce.*
+
+Censimento fresco (camminata su tutte le page, congiunzione completa
+`parent === null && !remote && !removed`):
+
+| ghost | istanze | dove |
+|---|---:|---|
+| `.pill-showcase-image/02/desktop/top` | 8 | `scheda-default` e `brand`, sm·md·lg |
+| `.pill-showcase-image/02/mobile/top` | 2 | `scheda-default` e `brand`, xs |
+| `pill-showcase/xs/right` | 2 | `scheda-default` e `brand`, xs |
+| `posteid-logo-spid` | 2 | Containment / Section (vetrina) |
+
+⚠ E `posteid-logo-spid` è quello che la **§52** dichiara «ripuntato al gemello vivo» il 06/09:
 vero del **template**, falso del file. *Un `// url=` corretto sistema il lato codice, non il
 lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
 popolazioni.
@@ -1577,7 +1715,7 @@ conteggio di istanze, presenza di un file — in **cinque chiamate in sola lettu
 | voce | che cosa dichiarava | 07/09 |
 |---|---|---|
 | **12-quater** | 132 artefatti `__*.html` nel kit | **0** — ne restavano 4 di giri altrui, rimossi. La classe resta: il rimedio non è la pulizia, è il `finally` in ogni sonda |
-| **14-bis** | «3 ghost e 10 istanze» | **3 ghost, 8 istanze, e ZERO sui 204 frame di pagina** — stanno tutte su blocchi di libreria (`card-detailed-bg` ×4, `accordion_posteid-credentials` ×2, `pill-showcase` ×2) |
+| **14-bis** | «3 ghost e 10 istanze» | **4 ghost e 14 istanze**, di cui **10 dentro frame di banda** su `scheda-default` e `brand` (due schermate chiuse). ⚠ Una ri-misura del 07/09 le dava a ZERO sui 204 frame: falso — `getInstancesAsync` non vede le istanze dentro uno SLOT |
 | **19-bis** | `.pill-showcase-image` ha `asset=01`, il kit ne ha due | **live** — e il `02` **esiste, come ghost** (`11777:50`, nome nello schema con gli slash) con 2 istanze vive |
 | **21** | sei italianismi nella prosa | debito **dichiarato**: `vassoio` ha 0 usi vivi (le 6 occorrenze sono citazioni dentro il giro che l'ha chiuso), gli altri sei ~600 e non si riscrivono retroattivamente |
 | **23** | `.btn-xs-expand` non ha un carrier | metà chiusa (`Full Width At Xs` c'è su `button-default`, 40 varianti); resta la metà sui quattro consumatori, che non usano `.button-group` |
@@ -1954,14 +2092,19 @@ e' una famiglia.
 
 ## Il cancello, che è il contesto di tutto
 
-**204 altezze, `590 486,0601`** — 179 058,2225 · 138 363,3148 · 136 736,9683 · 136 327,5545,
-impronte `300844740 · 2732338824 · 1580836130 · 2136477023`, verificate **riga per riga**
+**204 altezze, `678 931,6942`** — 207 469,8377 · 158 823,5955 · 156 673,8374 · 155 964,4236,
+impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, verificate **riga per riga**
 contro `scratchpad/ciclo-schermate/grezzo/parti/p*.txt`. Zero stantie, zero sbordi.
 
-⚠ Il totale sale a ogni pillola composta di `ui-elements-form`, che è entrata nel ciclo il 05/09
-(204 righe invece di 200). L'ultimo giro — la pillola [8] Message — ha portato **+4920 /
-+3508,80 / +3258,40 / +3030,40**, cioè la pillola più il `margin-bottom` di `.main-pills`
-(16/24/32/32) alla cifra. **Le 200 righe preesistenti sono identiche**, ed è quello il cancello.
+⚠ **Questa sezione era stale di quattro giri** (citava `590 486,0601` e le impronte del 05/09,
+di quando `ui-elements-form` era composta a metà) e nessuno se n'era accorto, perché il gate lo
+si rilancia sempre e si confronta col **repo**, mai con questo paragrafo. *Un numero scritto in
+prosa accanto a uno che si rigenera è una copia in cache: o si rigenera anche lui, o va detto
+che è una fotografia con una data.* Il valore vivo lo dà
+`python3 tools/gate/impronta_altezze.py`.
+
+`ui-elements-form` è entrata nel ciclo il 05/09 (204 righe invece di 200) ed è **chiusa il
+07/09**: le sue quattro righe sono 39 819,1953 · 28 298,5859 · 27 499,5039 · 26 969,0039.
 
 ⚠ E in quel giro il cancello ha fatto **più** che confermare: il delta di lg era 44 più piccolo
 di quanto la misura diretta della pillola prevedesse, e quei 44 erano una **lettura stantia** su
@@ -2249,3 +2392,57 @@ un'autorazione. ⚠ Il pin di modo su `breakpoint=xs` è stato aggiunto il 06/09
 nulla di questo.
 
 Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
+
+### 56 · La famiglia `link` non porta il `padding: 2px 4px` del kit — 🔴 misurata il 07/09
+
+**Che cosa si sa, e con che numeri.** Il kit da' a `a.btn.btn-xs.btn-default.btn-link` un
+`padding: 2px 4px` (`.btn-link` azzera quello di `.btn-xs.btn-default` e ne mette uno suo,
+`core.css:10322`); la famiglia Figma `link` non lo porta su nessuna variante. Decomposizione
+sulla CTA «Quid nostrur» del box Danger a 1334, con l'icona in coda:
+
+```
+kit    4 (padL) + 97,156 (parola) + 0 + 24 (icona) + 4 (icon mr) + 4 (padR) = 133,156
+Figma  98 (TEXT) + 4 (gap)            + 24 (icona)                          = 126
+```
+
+e i 126 stanno dentro un nodo `FIXED 142` (l'istanza e' `sizH: FIXED` dove la main e' `FILL`),
+quindi restano **16px vuoti a destra**. Il residuo **non e' tipografico**: 97,156 contro 98 e'
+il pavimento di arrotondamento della scatola di un TEXT, gia' dichiarato.
+
+**Perche' si vede.** La distanza dal bordo del bottone che precede alla **prima lettera** del
+link e' **8,5 nel kit** (4,5 di whitespace inline + 4 di `padding-left`) e **4,5 in Figma**. Il
+gap di *layout* invece e' 4,5 in tutti e due — cioe' due letture della stessa domanda che
+divergono, ed e' la ragione per cui «il gap e' giusto» e «il testo e' troppo vicino» sono vere
+insieme.
+
+**Perche' non e' stata eseguita.** `link` ha **~129 istanze vive**, e un giro di famiglia si
+apre con la misura dei consumatori. In piu' il `padding` orizzontale interagisce con
+l'`itemSpacing` dello slot che ospita il link (`measure/inline-space` = 4,5): correggere il
+padding senza misurare che cosa succede dove il link **non** ha un fratello che lo precede
+sposterebbe la resa nella direzione opposta.
+
+**Che cosa serve per chiuderla**: (a) il censimento kit-side dei `.btn-link` **con e senza un
+`.btn` adiacente** — la stessa distinzione gia' misurata per `Margin` sui `.btn-default`
+(`.btn + .btn-xs.btn-default` e' una regola sul fratello adiacente); (b) il censimento dei 129
+consumatori con la loro larghezza resa; (c) la correzione sulla main con il ripristino dei
+`sizH: FIXED` d'istanza che oggi la scavalcano. Sonda: `scratchpad/sonda-link-testo.mjs`.
+
+### 57 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ⚪ misurata il 07/09
+
+**Che cosa si sa.** Sui sedici `.btn-container` di quella pagina il kit allinea i due bottoni
+**in cima** (altezze 30 e 36), perche' il secondo porta `.pull-right` e quindi **flotta**: un
+elemento fuori dal flusso inline non ha una baseline su cui centrarsi. In Figma quei bottoni
+stanno in un **FRAME grezzo chiamato `button-group/default`** — lo schema con lo slash abolito
+il 03/09, cioe' un'istanza scollegata — con `counterAxisAlignItems: CENTER`, che e' il valore
+giusto per l'altro gruppo di consumatori e sbagliato per questo.
+
+**Perche' non e' stata eseguita.** Essendo un frame grezzo non ha seguito la correzione della
+main del 07/09, quindi il difetto e' **isolato** e non si propaga; e `cerca-mappa-risultati` e'
+una schermata **chiusa**, quindi la ricomposizione dell'istanza (che e' il lavoro vero: un
+frame grezzo va ricomposto, non allineato) va fatta nel suo giro, dove si misura anche che cosa
+il grezzo porta di suo.
+
+**Che cosa serve per chiuderla**: ricomporre l'istanza di `.button-group` con la firma
+geometrica letta **prima** dello swap, poi l'allineamento in cima come override d'istanza con
+la ragione (`.pull-right`, il float) nel nome del nodo — perche' e' l'eccezione, e senza la
+ragione scritta il prossimo censimento la uniforma. Censimento: `scratchpad/sonda-btn-align-v.mjs`.

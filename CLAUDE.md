@@ -18152,3 +18152,215 @@ la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergi
 **34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
 giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
 di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.
+
+## `getStyledTextSegments` è instabile alla PRIMA lettura (07/09) — e `ui-elements-form` chiude il ciclo
+
+Cinquantunesima schermata chiusa: **Σ 2,10** e cancello visivo eseguito sulle quattro bande.
+Il **ciclo per schermata è completo** — 49 chiuse verificate, 0 da rivalidare, 0 in corso, 0 da
+fare, 2 tagliate di proposito. Le **quattro impronte del gate identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942) dopo ognuno dei tre
+interventi. Diario in
+[`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 19.
+
+> ⚠ **La prima interrogazione di `getStyledTextSegments` su un TEXT dentro un'istanza annidata
+> restituisce una segmentazione NON ancora risolta** — il testo intero col font del primo
+> carattere — e le letture successive ne danno un'altra. Isolato cambiando una variabile alla
+> volta sullo stesso id-percorso, nella stessa chiamata: 1ª lettura `Regular:99 | Italic:124`,
+> 2ª `Bold:15 | Regular:27 | Bold:35 | Regular:22 | Italic:124`, 3ª uguale alla 2ª. **Non è
+> `skipInvisibleInstanceChildren`**, che era il sospettato ovvio: è l'ordine. Il giudice è il
+> **raster fresco** (clone su sandbox), che ha mostrato Regular — cioè il difetto era vero e
+> tutte le letture Bold erano false. *Chi legge i segmenti di un TEXT annidato scarta la prima
+> lettura, oppure guarda il raster.*
+
+> ⚠ **E il controllo anti-cache va letto per quello che prova.** Due `get_screenshot` sullo
+> stesso frame con `maxDimension` diverso hanno dato **md5 identico** e l'avevo letto come
+> «render in cache»: sbagliato — il nodo *non era cambiato* fra le due richieste, quindi lo
+> stesso byte è la risposta giusta. Dopo la correzione lo stesso frame dà **md5 diverso**: la
+> cache è chiavata sul **contenuto del nodo**, non sul `maxDimension`. *Un md5 identico prova la
+> cache solo se in mezzo hai scritto.*
+
+> ⚠ **Il renderer cappa a 32768 px per lato.** `ui-elements-form` a xs è 414×39819 e il render
+> esce **341×32768**, cioè a 0,823: il diff a blocchi di quella banda **non è confrontabile**
+> con quello delle altre, perché il ricampionamento aggiunge differenza su ogni glifo. Si
+> dichiara, non si legge come un difetto (xs 12,20 % contro sm 8,69 · md 6,90 · lg 5,20).
+
+> ⚠ **Il tetto di profondità per i frame di pagina è 4, non 3** — quattordicesima volta che un
+> tetto risponde «niente» senza fallire. Dal riordino del 20/08 ogni pagina è un **gruppo** delle
+> sue quattro bande dentro una **colonna** di sezione: page › SECTION › colonna › gruppo › frame.
+> E cercare il frame camminando dalla page senza tetto va in **timeout**, perché attraversa le
+> 203 pagine complete prima di arrivare all'ultima sezione.
+
+**Il conto del giro, che è il risultato che vale.** Il ritaglio affiancato aveva elencato quattro
+difetti: **tre veri e uno falso**, e uno dei tre l'avevo archiviato come falso per due letture di
+fila. *La regola del progetto è scritta al contrario — census moved but looks wrong ⇒ believe the
+eye — e l'ho applicata solo dopo che il diff ha ripresentato la stessa regione con picco 140,6 e
+nessuno scostamento capace di abbassarla.*
+
+**Fatti del kit da non ri-derivare.** Nei `.btn-primary` di `ui-elements-form` il discriminante
+fra «con icona» e «senza» è **nel testo**: `textContent` include il `<title>` dell'SVG, quindi
+«Lorem ipsum primary button» *è* «primary button» **con** l'icona e «primary button» nudo è
+**senza**. Larghezze: `btn-xs` **142,84 senza** e **170,84 con** (Δ 28 = icona 24 + gap 4);
+`btn` **165,25** e **193,25**. La pillola `GenericForm - Message` ha **sei** `btn-xs btn-primary`,
+tutti senza icona.
+
+> **Due predicati indipendenti hanno dato lo stesso insieme, ed è questo ad aver autorizzato la
+> scrittura**: il **contesto** (`wrap > Corpo > button-group · .btn-contai`, cioè la pillola
+> Message) e `Icon Type` uguale al **default della property** (il `+`), contro l'icona scelta dai
+> bottoni corretti. Sedici nodi in entrambi i casi — e nella stessa pillola **due fratelli erano
+> già giusti**, che è il rilevatore che non chiede il kit.
+
+> **La forma stabile delle descrizioni applicata per sbaglio a un TEXT di CONTENUTO.** Un `p`
+> diceva `Il «div» contenitore ’.form-inline’` dove il kit dà `Il <div> contenitore
+> '.form-inline'`: quella convenzione esiste perché `node.description` ri-scappa le entità a ogni
+> scrittura, e sui `characters` non serve. A nominarlo non è servito il kit — i **tre `p`
+> fratelli** della stessa pillola portano già `<div>` e l'apostrofo ASCII.
+
+⚠ Quando si riscrivono i `characters` per correggere dei caratteri, **gli indici si calcolano sul
+testo di FIGMA**, non su quello del kit: le stringhe portano `U+200B` dopo i trattini
+(`col-​xs-​12`), quindi la sottostringa si cerca con una regex che li tolleri. E `characters`
+propaga il font del primo carattere: i range vanno riscritti **tutti**, Regular compreso.
+
+## Una ri-misura che RESTRINGE un perimetro va sospettata quanto una che lo allarga (07/09)
+
+Giro sui due commenti del 05/09 rimasti senza risposta. Cancello **identico riga per riga**
+(impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), 204
+frame, zero stantie e zero sbordi; **zero commenti del 2026 senza risposta** (i 44 muti sono
+tutti 2024-2025, la popolazione storica gia' dichiarata).
+
+> **La stessa voce, ri-misurata due volte nello stesso giorno, ha prodotto un numero giusto e
+> uno sbagliato — e quello sbagliato era il piu' recente.** §14-bis dichiarava «3 ghost, 8
+> istanze, **ZERO sui 204 frame di pagina**», cioe' «nessuna pagina rende piu' da un ghost»:
+> camminando le Pagine di esempio e registrando il frame di banda che contiene ogni istanza,
+> **10 su 10 stanno dentro un frame di banda**, su `scheda-default` e `brand` — due schermate
+> **chiuse**. La voce originale («10 istanze, brand e scheda-default») aveva ragione. La causa
+> del falso zero e' quella gia' scritta due volte qui: **`getInstancesAsync` non vede le
+> istanze dentro uno SLOT**, e queste vivono nello slot di `layout/page-shell`.
+> *Il protocollo dice di ri-censire prima di eseguire, e questo giro aggiunge la meta' che
+> mancava: una ri-misura e' una misura, quindi ha un predicato, quindi puo' sbagliare — e
+> quando sbaglia nella direzione che CHIUDE la voce, nessuno la riapre.*
+
+**Il difetto vero, dietro il commento «usare immagini nell'atom»**: le quattro istanze di
+`.media-detailed-image-wide` dentro le varianti di `card-detailed-bg` puntavano a un ghost
+mentre le pagine avevano gia' aggirato la cosa da se' — foto come **override** su
+`cerca-risultati — xs`, main grigia. Firma nota (*ogni consumatore corretto sovrascrive la
+stessa cosa*) con il ghost sotto. Migrate le 4, dipinta la main con `01b@2x`, ghost a zero
+istanze. Dettaglio e prove in `RESIDUI.md` §58.
+
+> **Il gemello nella stessa famiglia apre il caso senza il kit.** `.media-detailed-image-vertical`
+> dipinge l'asset nella **propria main**; il `wide` dipingeva un SOLID. Il kit e' servito solo
+> a dire quale dei due avesse ragione — e quale asset: `cards-detailed-bg-01.html` da' `01b` a
+> `max-width: 767` (estesa, 743×285) e `01a` da 768 (verticale, 310×500).
+
+> ⚠ **La trappola dello `swapComponent` era armata su tutte e quattro, e la rilettura ovvia la
+> nasconde.** Il censimento post-swap riportava `img: null` sui quattro consumatori e si legge
+> come «non hanno override»: erano invece **override SOLID ereditati dal segnaposto del
+> ghost**, che `overrides` elencava su `18462:11488`. Si riparano scrivendo il valore della
+> **main**, mai con `resetOverrides()` — che annullerebbe lo swap, cioe' rimetterebbe il ghost.
+
+> **La guardia che rende sicuro uno swap di massa e' la firma geometrica letta PRIMA di
+> scrivere**, e qui ha detto anche cosa si sarebbe perso: ghost e vivo erano identici
+> (`655×275 | 743×285 | 334×275`) e differivano **solo nei nomi** — col ghost che portava la
+> specifica focus e il vivo che l'aveva persa. Riportata prima dello swap: *una migrazione a
+> geometria identica puo' comunque perdere un dato, e il dato sta nel nome.*
+
+> **Il residuo di un confronto d'immagine puo' essere il FILE, non la foto.** L'atom contro
+> `01b` a 1x dava **8,66** — alto abbastanza da sembrare un'altra immagine; contro l'**@2x**
+> ridotto da' **2,53**, a offset `x=44`, che e' il centraggio esatto. Il controllo negativo
+> (`01a`, la verticale) da' **113,33**. *Un diff assoluto non identifica un asset: lo
+> identificano il suo ORDINE fra i candidati e l'offset a cui minimizza* — e se il minimo cade
+> su un offset che l'aritmetica del contenitore prevede, la prova e' chiusa.
+
+**E il primo commento aveva una risposta e mezza.** «`.component/form/label` ???» su un
+`label-like stable` dentro un `panel-tile`: lo stile e' corretto — 14/24 peso 400 mb 4,
+misurato a 414 e 1334, che e' cio' che l'ancora dichiara (`core.css:4821-4826`) — e la
+domanda vera era se il **«form» nel nome** menta su un tile di risultato. Non mente, e lo
+chiude il censimento: **272 `.label-like` resi su sette pagine, ZERO fuori da un
+`.form-group`**. In questo kit quella classe non esce mai da un form-group, quindi il nome
+descrive l'**ancora**, non il contesto della pagina in cui la si guarda.
+Sonda: `scratchpad/sonda-label-like.mjs`.
+
+> ⚠ **L'unica eccezione della firma non e' un'eccezione**: un `legend.label-like.control-label`
+> ha `margin-bottom: 0` invece di 4 — il modificatore lo azzera, cioe' un'altra composizione di
+> classi. *Prima di chiamare eccezione un valore fuori firma, leggi le classi che porta.*
+
+> ⚠ **Uno script di sonda fuori dal repo non risolve `playwright-core`.** Lo scratchpad di
+> sessione sta fuori dall'albero del progetto, quindi `node_modules` non e' raggiungibile: le
+> sonde vanno in `scratchpad/` del repo, che e' anche dove la convenzione le tiene.
+
+## Il float non e' un allineamento: e' l'assenza di uno (07/09, le due CTA del box Danger)
+
+Rilievo dell'utente su uno screenshot — «qui c'e' un problema con le cta» — sul
+`.box-messages-large.box-danger`, dove un `.btn-primary` alto 36 e un `.btn-link` alto 24
+stanno sulla stessa riga. Il difetto: nel kit il link e' **centrato verticalmente** sul
+bottone (`315 + (36−24)/2 = 321`, centri coincidenti a 333); in Figma i due slot
+`Buttons Inline` di `.button-group` portavano `counterAxisAlignItems: MIN`, quindi il link
+stava **6px troppo in alto**. Corretto sulle due varianti `layout=inline`; scatole delle
+varianti invariate (128 / 52 / 144 / 112), cancello **204 frame, quattro impronte identiche
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+Sonde: `scratchpad/sonda-cta-message.mjs`, `sonda-btn-align-v.mjs`, `sonda-link-testo.mjs`.
+
+**Fatti del kit da non ri-derivare** (`pills-light-genericform-message.html:17-48`, blocco che
+compare **una volta sola** in tutto il kit; DOM alle quattro bande, **costanti**):
+
+| | primary button | Quid nostrur |
+|---|---|---|
+| markup | `button.btn.btn-xs.btn-primary` | `a.btn.btn-xs.btn-default.btn-link` |
+| scatola | **142,84 x 36** | **133,16 x 24** |
+| corpo | 14/30 w600 | **16/24 w600** |
+| padding · raggio | 2px 20px · 30 | **2px 4px · 0** |
+| icona | nessuna | 24x24 `#0047BB`, `margin: 0 4px 0 0` |
+
+A 414 i due vanno a capo (contenitore 92, non 52). Il gap fra i due e' **4,5** — il
+whitespace inline, cioe' `measure/inline-space`, gia' legato il 04/09.
+
+> **Il censimento del kit ha diviso il caso in due popolazioni, e a separarle non e' una
+> classe del contenitore: e' il FLOAT.** Su 51 pagine x 4 larghezze i `.btn-container` con
+> due `.btn` di **altezza diversa** sulla stessa linea sono **19**: **3 centrati** (tutti
+> `ui-elements-form`, altezze 24 e 36, inline-block **in flusso**) e **16 allineati in
+> cima** (tutti `cerca-mappa-risultati`, altezze 30 e 36, dove il secondo bottone porta
+> `.pull-right`). Un elemento che flotta esce dal flusso inline, quindi non c'e' nessuna
+> baseline su cui centrarsi: *il float non e' un allineamento, e' l'assenza di uno.* Un
+> censimento fatto sulla classe del contenitore avrebbe messo insieme i due gruppi.
+
+> **Il filtro che rende leggibile il censimento e' «altezze diverse».** Dove i due bottoni
+> sono alti uguale, `MIN` e `CENTER` danno lo stesso numero e il caso non discrimina: sono
+> il 96% dei contenitori. Con quel filtro il kit dice 3 e il censimento Figma — 423 slot
+> `Buttons Inline` su 204 frame — dice che a **mordere** sono **4**, uno per banda della
+> stessa pagina (3 sulla stessa linea, 1 a xs gia' andato a capo). I due numeri combaciano
+> alla cifra, ed e' questo ad autorizzare la scrittura sulla main: **inerte sulle altre 419**.
+
+> **Un ritaglio ridotto sceglie dove misurare, mai il verdetto — e per un attimo mi aveva
+> fatto sbagliare NODO.** Stimando le misure dallo screenshot avevo concluso che le due CTA
+> fossero a `Size=default`. La banda si identifica dal **rapporto** della scatola
+> (1340/772 = 1,736, contro l'1,745 di sm), non dai pixel stimati; poi si misura.
+
+> **E il primo censimento non conteneva il difetto.** Le 27 righe dei `box-message` con CTA
+> danno i 12 `button-solid` di Feedback (corretti, e senza un `link` accanto) e
+> `box-message-default-large` (che di CTA non ne ha). A trovarlo e' stato il confronto delle
+> **coordinate relative alla scatola**, non l'elenco per famiglia.
+
+### La famiglia era giusta, e il residuo e' il padding
+
+Ipotesi dell'utente: «forse il problema e' che hai usato un link e non un button default».
+La cascata dice di no, ed e' la lezione del ghost `CTA` ripagata: `.btn.btn-link`
+(`core.css:10322`) **azzera** il `padding: 2px 0` e il `border-radius: .625rem` che
+`.btn-xs.btn-default` aveva appena messo, e fissa `height: 1.5rem`. Il reso lo conferma —
+altezza **24** (un `button-default Size=xs` ne rende 36), corpo **16/24** (non 14/30),
+raggio **0** (non 30).
+
+> **Ma il sospetto nominava un difetto vero, un livello piu' giu': il PADDING.** Il kit da'
+> al `.btn-link` `padding: 2px 4px`; la famiglia `link` in Figma non lo porta. La
+> decomposizione a 1334 lo isola, e prova che il residuo non e' tipografico:
+> `4 + 97,156 + 24 + 4 + 4 = 133,156` nel kit contro `98 + 4 + 24 = 126` in Figma, dentro
+> un `FIXED 142`. La parola misura 97,156 nel kit e il TEXT 98 in Figma — il pavimento di
+> arrotondamento gia' dichiarato. Quindi il gap ha **due letture che divergono**: quello di
+> *layout* e' 4,5 in entrambi, ma la distanza dal bordo del bottone alla **prima lettera**
+> e' **8,5 nel kit e 4,5 in Figma**. Aperta e non eseguita (`RESIDUI.md` §56): `link` ha
+> ~129 istanze vive, e *un giro di famiglia si apre con la misura dei consumatori, non con
+> una scrittura*.
+
+⚠ **E su `cerca-mappa-risultati` gli stessi due bottoni non hanno seguito la correzione**,
+perche' non sono un'istanza: sono un **FRAME grezzo chiamato `button-group/default`** — lo
+schema con lo slash abolito il 03/09, cioe' un'istanza scollegata. Li' porta `CENTER` dove
+il kit allinea in cima, ed e' la banda in cui il secondo bottone flotta: il valore giusto e'
+l'opposto. Schermata **chiusa**, quindi e' il suo giro (`RESIDUI.md` §57).

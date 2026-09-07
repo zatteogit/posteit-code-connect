@@ -2805,3 +2805,111 @@ la **struttura** (il frame `FIXED 28` figlio della radice), non il nome.
 in Figma rendono l'icona di stato, mentre nel kit il `<select>` in errore **non ce l'ha** — la
 nota del 05/09 dice che quell'icona è markup esplicito, presente alle righe 41-44 e 210-213 e
 **assente alla 815**. Da aprire come voce.
+
+---
+
+## Giro 19 (07/09) — la schermata chiusa, e tre rilievi su quattro non esistevano
+
+Chiusa: Σ **2,10** (−1,84 / −0,13 / −0,07 / −0,06 contro il kit) e cancello visivo eseguito su
+tutte e quattro le bande. Le **quattro impronte del gate sono identiche al baseline** dopo
+ognuno dei tre interventi — `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma
+678 931,6942 — cioè nessuna delle correzioni muove un pixel di altezza, che è insieme la prova
+che sono arrivate e che erano quelle giuste.
+
+| banda | diff a blocchi 8×8 | nota |
+|---|---|---|
+| xs | 12,20 % | ⚠ **non confrontabile**: il renderer cappa a 32768 px, quindi 414×39819 esce a **0,823** e il ricampionamento aggiunge differenza su ogni glifo |
+| sm | 8,69 % | scala 1 |
+| md | 6,93 → **6,90 %** | scala 1 |
+| lg | 5,28 → **5,20 %** | scala 1 |
+
+### Il conto del giro: quattro rilievi, un difetto e mezzo
+
+Il ritaglio affiancato del giro precedente aveva elencato quattro difetti. Misurati:
+
+| rilievo | esito |
+|---|---|
+| il `+` sui `primary button` dei box-messages | **vero**, e più largo del rilievo: 4 per banda, **16 in tutto** |
+| i `«div»` al posto di `<div>` in «Campi inline» | **vero**, 4 nodi |
+| i `<strong>`/`<i>` mancanti nei box-messages medium | **vero ma su altri due nodi**, e per due letture di fila l'ho creduto falso |
+| il link «Quid nostrur» in bold | **falso**: Semi Bold su tutti e due i lati, come il kit (peso 600) |
+
+> **Il primo censimento diceva che i box-messages avevano già i `<strong>`, e ci ho creduto
+> contro il ritaglio.** La regola del progetto è scritta al contrario — *census moved but looks
+> wrong → believe the eye* — e l'ho applicata solo dopo che il diff a blocchi ha ripresentato
+> la stessa regione con picco 140,6 e nessuno scostamento capace di abbassarla.
+
+### ⚠ `getStyledTextSegments` è instabile alla PRIMA lettura di un TEXT annidato
+
+La trappola che ha prodotto la diagnosi falsa, isolata cambiando **una** variabile alla volta
+sullo stesso id-percorso, nella stessa chiamata:
+
+| lettura | `skipInvisibleInstanceChildren` | segmenti |
+|---|---|---|
+| 1ª | `true` | `Regular:99 \| Italic:124` |
+| 2ª | `false` | `Bold:15 \| Regular:27 \| Bold:35 \| Regular:22 \| Italic:124` |
+| 3ª | `true` | `Bold:15 \| Regular:27 \| Bold:35 \| Regular:22 \| Italic:124` |
+
+Non è il flag: è che **la prima interrogazione di un TEXT dentro un'istanza annidata restituisce
+una segmentazione non ancora risolta** — il testo intero col font del primo carattere — e le
+letture successive ne danno un'altra. Il giudice è il **raster fresco**: clonato il box sulla
+page sandbox e scattato, la resa mostrava «Messaggio lungo» in **Regular**, cioè il difetto era
+vero e tutte e tre le letture Bold erano false.
+
+> ⚠ **E il controllo anti-cache va letto per quello che prova.** Due `get_screenshot` sullo
+> stesso frame con `maxDimension` diverso hanno dato **md5 identico**, e l'ho letto come
+> «render in cache»: sbagliato — il nodo *non era cambiato* fra le due richieste, quindi lo
+> stesso byte è la risposta corretta. Dopo la correzione, lo stesso frame ha dato **md5
+> diverso**: la cache è chiavata sul **contenuto del nodo**, non sul `maxDimension`. Un md5
+> identico è una prova di cache solo se in mezzo hai scritto.
+
+### I tre difetti, e come il kit li discrimina
+
+**1. L'icona sui bottoni dei box-messages** (16 nodi, 4 per banda). Nel kit i `.btn-primary` con
+icona e quelli senza si distinguono nel **testo**: `b.textContent` include il `<title>` dell'SVG,
+quindi «Lorem ipsum primary button» *è* «primary button» con l'icona e «primary button» nudo è
+senza. Le larghezze lo confermano — `btn-xs` **142,84 senza** e **170,84 con** (Δ 28 = icona 24
++ gap 4) — e in Figma erano 143 e 171 alla cifra.
+
+> **Due predicati indipendenti hanno dato lo stesso insieme, ed è quello che ha autorizzato la
+> scrittura**: il **contesto** (`wrap > Corpo > button-group · .btn-contai`, cioè la pillola
+> Message) e il valore di `Icon Type` uguale al **default della property** (`10528:15802`, il
+> `+`), contro il `16797:606` scelto dai bottoni corretti. Sedici nodi in entrambi i casi. La
+> firma è quella già nota — *il default di una property è indistinguibile da una scelta finché
+> non lo confronti col markup* — e nella stessa pillola **due fratelli erano già giusti**.
+
+**2. I caporali di «Campi inline»** (4 nodi). Il `p` diceva `Il «div» contenitore ’.form-inline’`
+dove il kit dà `Il <div> contenitore '.form-inline'`. È la **forma stabile delle descrizioni**
+applicata per sbaglio a un TEXT di contenuto: quella convenzione esiste perché `node.description`
+ri-scappa le entità a ogni scrittura, e sui `characters` non serve. A nominarlo non è servito il
+kit: i **tre `p` fratelli** della stessa pillola (`.select-wrapper`, `.form-check`, `.box-rack`)
+portano già `<div>` e l'apostrofo ASCII.
+
+⚠ Le due sostituzioni hanno **la stessa lunghezza** (5 e 14 caratteri), quindi i confini dei
+segmenti Bold (3-8 e 21-35) restano validi — ma `characters` propaga comunque il font del primo
+carattere, quindi i range vanno **riscritti tutti e due**, Regular compreso.
+
+**3. I due `<strong>` nei box-messages «con bottone»** (8 nodi). Indici calcolati sul testo
+**Figma**, non su quello del kit: le stringhe portano `U+200B` dopo i trattini (`col-​xs-​12`),
+quindi la sottostringa si cerca con una regex che li tolleri — `/col[\s\S]*?md[-​]*9/` — e
+gli indici escono `[0,15]` e `[42,77]` su tutte e quattro le bande.
+
+### ⚠ Aperta, misurata, non eseguita: il gap del link con icona in coda
+
+Il quarto rilievo era falso sul **peso** e ha trovato un difetto sulla **distribuzione**. Il kit
+dà a `a.btn.btn-xs.btn-default.btn-link`:
+
+```
+133,16 = 4 (padL) + 97,16 (testo) + 0 (gap) + 24 (icona) + 4 (margin-right icona) + 4 (padR)
+```
+
+cioè **gap 0** fra testo e icona, e lo spazio *dopo* l'icona. Figma ha **gap 4** e nessun margine
+dopo: totale identico, distribuzione diversa, e il testo esce 4px più a sinistra (misurato
+sull'inchiostro: kit testo 331..427 e freccia 432..446; Figma 327..423 e 433..447). È un giro di
+**famiglia** — `link/default` ha ~129 istanze su schermate chiuse — quindi va aperto con il
+censimento kit-side di quante icone in coda portano davvero quel `margin-right`, non eseguito qui.
+
+⚠ E il `padding: 2px 4px` di quel link non contraddice la nota «`.btn-link` azzera il padding»:
+quel link **segue un `.btn`**, quindi vince `.btn + .btn-xs.btn-default:not(.btn-cta)`
+(`core.css:9974`), che è la stessa regola sul fratello adiacente già modellata come
+`Margin=default`.

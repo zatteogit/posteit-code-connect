@@ -40,7 +40,7 @@ CHIUSE = {
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
     'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
     'a02', 'a03', 'a04', 'a05', 'a06', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
-    'milano-cortina',
+    'milano-cortina', 'ui-elements-form',
 }
 # La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
 # queste 17 pagine: il delta corrente va da Sigma16 a Sigma1536, quindi non
@@ -558,15 +558,12 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    # `ui-elements-form` passa da ⬜ a 🔄 il 06/09: le DIECI pillole sono composte e
-    # montate in `#main` nell'ordine del kit, e la schermata scende da Sigma 30270,53
-    # a **51,84**. Non e' chiusa — restano il cancello VISIVO su tutta la pagina e due
-    # residui nominati: `Message` a sm (-48,02, dichiarato da giri) e `Table` (+1,0 da
-    # sm, +2,51 a xs). Ma «da fare» descriveva lo stato di prima che la composizione
-    # cominciasse, ed e' proprio il genere di giudizio che marcisce da solo: il
-    # marcatore e' l'unica cosa che questo file tiene a mano, quindi e' l'unica che
-    # nessuno strumento rigenera al posto suo.
-    'ui-elements-form',
+    # `ui-elements-form` CHIUSA il 07/09 (Sigma 2,10, cancello visivo eseguito sulle
+    # quattro bande: xs non confrontabile a scala 1 — il renderer cappa a 32768 px —
+    # sm 8,69%, md 6,90%, lg 5,20%). Tre correzioni, tutte a impronta invariata:
+    # l'icona `+` su 16 bottoni dei box-messages, i caporali di «Campi inline» (4 nodi)
+    # e i due `<strong>` mancanti nei box-messages con bottone (8 nodi).
+    # Diario: `scratchpad/schermata-ui-elements-form.md` §giro 19.
     # (vuoto: `a03` chiusa il 28/08, v. la nota sopra)
     # (`profilo` chiusa il 26/08)
     # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
