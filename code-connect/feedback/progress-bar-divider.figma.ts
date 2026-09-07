@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2141-4988
 // source=kit_posteit_current/assets-da/core/css/dls/_forms.scss
-// component=progress-bar-divider
+// component=.progress-bar-divider
 import figma from 'figma'
 
 // IL DIVISORE NON ESISTE NEL DOM. In Figma è un componente a sé — un trattino

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=16361-111170
 // source=kit_posteit_current/assets-da/core/js/utilita.js
-// component=scrim
+// component=.scrim
 import figma from 'figma'
 
 const instance = figma.selectedInstance

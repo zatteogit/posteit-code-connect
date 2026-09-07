@@ -18152,3 +18152,285 @@ la conta al giorno in cui è stata scritta. `27` dichiarava 28 rami remoti mergi
 **34**; `12-quater` dichiarava 132 artefatti `__*.html` e ne erano tornati **4**, di sonde di
 giri diversi; `14-bis` dichiarava «3 ghost e 10 istanze» e sono **8 istanze, ZERO sui 204 frame
 di pagina** — tutte su blocchi di libreria, cioè nessuna pagina rende più da un ghost.
+
+## La fascia `content_campaign`, e le quattro forme di catena del kit (07/09)
+
+Rilievo dell'utente su un thread Figma — *«no, mi hai frainteso. Rendiamolo una fascia content
+a tutti gli effetti!!!»* — dopo che avevo proposto di spostare `banner-campaign` su un'altra
+page. Costruito il componente **`content_campaign`** (`21369:3885`, page `Fasce Content`, asse
+`breakpoint` × 4) e **migrate 56 istanze** su otto pagine: landing 12, premium 12,
+scheda-default 12, home 4, brand 4, cerca 4, serv-online-pagamenti 4, serv-online-spedizioni 4.
+Cancello: 204 frame, **quattro impronte identiche riga per riga al baseline** (1451243761 ·
+3716707128 · 1553767267 · 3976820568), zero stantie, zero sbordi.
+
+**Fatti del kit da non ri-derivare** (`scratchpad/catene.py`, tutti i `pills-campaign-alfa`
+inclusi dal markup, catena di antenati ricostruita): il kit ha **quattro** forme di catena, non
+una — **A** `content › content-wrap › container › row › col-xs-12` (10 occorrenze), **A'** con
+la `col` che porta un `p-0` (1), **B** con una `row-space` in più che porta il proprio
+`margin-top` (3), **C** la vetrina (2). La fascia modella **A/A'**, cioè 11 delle 14 occorrenze
+di produzione; il livello in più di **B è del CONSUMATORE** — porta solo il `margin-top` della
+`.row-space`, e la migrazione lo trasporta come `paddingTop` dello slot `container`.
+
+> **Avevo pubblicato «una catena sola» su un thread, e a smentirmi è stato il mio stesso
+> script.** La misura non era stata fatta: avevo generalizzato dal primo consumatore aperto. Il
+> costo di una generalizzazione pubblicata su un commento è che diventa la base della domanda
+> successiva — e la correzione è arrivata come una seconda risposta sullo stesso thread, non
+> come una revisione silenziosa. *Quando si scrive un fatto del kit in un posto che altri
+> leggeranno, il campione è uno finché non lo si conta.*
+
+> **Il padding che il consumatore aggiunge si trasporta DATA-DRIVEN, non si riscrive.** La
+> passata somma i `paddingTop` di ogni frame intermedio della catena vecchia e li scrive sullo
+> slot della fascia nuova: `brand` e `cerca` sono usciti **16 · 16 · 24 · 24** da soli — cioè il
+> `component/main/row-space/margin-top` del kit — e le altre sei pagine 0. Nessun numero scritto
+> a mano, e il fatto che i due valori coincidano con un token che esiste è la verifica.
+
+> ⚠ **Scrivere `paddingTop` su uno SLOT ne rigenera l'id**, quindi una seconda scrittura sul
+> riferimento catturato prima fallisce con «node does not exist» e — `use_figma` essendo
+> transazionale — annulla l'intera chiamata. Si ri-trova lo slot prima di ogni scrittura, e si
+> usa `setBoundVariable('paddingTop', bv)` **da solo**: il legame porta con sé anche il valore,
+> quindi una chiamata sostituisce valore e binding insieme.
+
+> ⚠ **Una passata che ri-scandisce l'albero a ogni iterazione va in timeout su otto pagine.**
+> La forma che regge fa **una scansione per frame**, raccoglie gli indici dei blocchi da
+> migrare, e migra per indice — con la profondità della ricerca limitata e
+> `skipInvisibleInstanceChildren = true`. Dopo il timeout la regola vale come sempre: si
+> rilegge lo stato prima di ri-eseguire (era passata solo la prova controllata).
+
+> **La verifica che la migrazione è geometry-preserving non è il cancello di fine giro: è il
+> log per blocco.** Ogni riga stampa `hOld` e `hNew` del blocco e l'altezza del frame prima e
+> dopo — **zero differenze su tutte e 56**, e il cancello a fine giro è la conferma
+> indipendente, non la prova.
+
+> ⚠ **Il gate d'igiene sui margini di sezione risponde `[]` su una page costruita con FRAME di
+> primo livello** — `Fasce Content` è una di quelle, e la risposta vuota si legge come «tutto a
+> posto» senza aver guardato niente. Lì il predicato che funziona è lo **sbordo figlio contro
+> genitore**, che non chiede di sapere come è fatta la page.
+
+> ⚠ E `sed 'espressione' f.js > f.js` **tronca il file prima di leggerlo**: nel ciclo che
+> generava le quattro parti del cancello, la prima iterazione ha azzerato l'originale e le altre
+> tre hanno letto il vuoto. Lo script del cancello va preso **dal repo**
+> (`tools/gate/dump_altezze.js`), che è la sua definizione — la copia nello scratchpad è una
+> comodità, e una comodità senza undo.
+
+## Un'aritmetica che torna sul bordo che hai scelto tu (07/09, «ombra croppata»)
+
+Due risposte di fila su questo thread avevano misurato il **bordo destro** della terza card
+comparison, con l'aritmetica giusta e la conclusione sbagliata; l'utente ha chiesto due volte
+la verifica visiva. Il taglio era **in cima**, ed è saltato fuori al primo campionamento di
+pixel. Cancello: quattro impronte identiche al baseline (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`) — la correzione non muove un pixel di flusso, ed è la ragione per
+cui era sopravvissuta a ogni giro numerico.
+
+**Fatti del kit da non ri-derivare** (`a02` e `scheda-default`, DOM a 1024): `.slick-list` è
+`padding: 8px 6px 15px 6px` + `margin: -8px -6px -8px -6px` (`core.css:12694`), quindi il suo
+**border box vale traccia + 23** e il suo **margin box traccia + 7** — ed è quest'ultimo che la
+`.row.slick-h-scroll-items` misura (916 = 909 + 7, confermato dal DOM). Sopra la card resta una
+fascia di **8 px di ombra**; a destra la coda dell'ombra è troncata di 2 px **anche nel kit**.
+
+> **«Troncata di 2 px» e «visibilmente troncata» sono due domande diverse, e a 5 % di alfa la
+> risposta è opposta.** Sul bordo destro il kit passa da 230,236,243 a 241,247,254 contro un
+> fondo 242,248,255: gli ultimi 2 px valgono **un livello su 255**. La stessa quantità in cima
+> vale 8 px a partire da 238 — cioè una fascia che si vede. *Un'aritmetica sull'estensione
+> matematica di un'ombra non dice niente su che cosa se ne veda: quello lo dice il campione di
+> pixel, e va preso su tutti e quattro i bordi.*
+
+> **Il margine negativo un carrier in Figma ce l'ha, e questo file lo usava già — in
+> orizzontale.** Genitore ad **altezza fissa** pari al margin box (traccia + 7) più
+> `primaryAxisAlignItems: 'CENTER'`: il figlio da traccia + 23 sborda `(916−932)/2 = −8` sopra
+> e sotto, che *è* `margin: -8px … -8px`. Le stesse otto righe lo facevano già sull'altro asse
+> (`counterAxisAlignItems: CENTER` su una riga da 940 con la pista a 976 dà `x = −18`, cioè
+> `margin-left: -6` più i 12 della colonna). Nessun numero inventato, e la posizione delle card
+> non si muove — che è anche la verifica.
+
+> ⚠ **La sola alternativa a portata era il difetto che si stava correggendo.** Dare alla pista
+> il padding 8/15 lasciandola nel flusso fa crescere la riga di 16 e scendere la card di 8:
+> totale del blocco recuperabile col padding del genitore, contenuto 8 px più in basso del kit.
+> È «totale giusto, distribuzione sbagliata», e il cancello delle altezze la approverebbe.
+
+> ⚠ **Un clone in sandbox rende al modo di DEFAULT della collection, e uno stile di elevazione
+> responsive a `xs` non disegna nessuna ombra.** Il primo scatto di controllo dava fondo piatto
+> a destra della card e sembrava la prova che in Figma l'ombra non ci fosse affatto: mancava
+> `setExplicitVariableModeForCollection` col modo del frame di partenza. *Prima di concludere
+> qualcosa da uno scatto di un clone, copiagli gli `explicitVariableModes` del nodo originale* —
+> e `get_screenshot` ha un tetto a 1024 sul lato lungo, quindi il clone va ritagliato a una
+> misura che ci sta, non chiesto più grande.
+
+## Il conto tornava e il legame no (07/09, le spunte della tabella)
+
+Commento «colore errato» sulla pillola Table di `ui-elements-form`. Il kit dà 15
+`span.icon.icon-success` (glifo `010a-check-m`, `#006d36`) e 12 `.icon-error`
+(`009a-close-m`, `#ba1b1b`) — `core.css:7826-7841` — e Figma rendeva **esattamente 15 spunte e
+12 croci per banda**. A sbagliare erano **sei spunte su quindici legate a
+`color/feedback/icon/error`**: le celle 3 e 4 della seconda e terza riga di ognuna delle tre
+tabelle, 2 × 3 = 6. Rilegate 24 icone (6 × 4 bande) scrivendo il grezzo risolto **prima** del
+legame; censite tutte e 204 le bande, zero altri casi.
+
+> **Un difetto di legame sopravvive a ogni censimento sui VALORI e a ogni censimento sui
+> LETTERALI insieme.** Il legame c'era ed era ben formato, quindi «nessun letterale» è vero e
+> «il valore risolve» pure; il predicato che lo trova è il **join col kit sul ruolo** — quale
+> glifo, in quale cella, con quale token. E la riconciliazione del conteggio è ciò che ha reso
+> la correzione sicura *prima* di scrivere: 15 + 12 su tutti e due i lati significa che il
+> glifo è al posto giusto e che l'unica cosa da toccare è la vernice.
+
+> ⚠ **Il primo censimento diceva 30 icone per banda con 3 spunte bianche in più.** Erano
+> **fuori dalla pillola Table** — il predicato girava sull'intero frame di pagina invece che
+> sul sottoalbero della pillola, e mescolava due popolazioni (le spunte bianche dei controlli
+> spuntati, che il kit vuole bianche). *Un conteggio che non torna col kit va ristretto al
+> perimetro dell'ancora prima di essere letto come una differenza.*
+
+## Un criterio che si misura batte uno che si giudica (07/09, il tier STRUCTURE esteso)
+
+Il 05/09 avevo creato STRUCTURE coi sette pezzi del guscio di pagina e lasciato fuori sette
+contenitori «perche' non danno forma alla pagina» — un **giudizio**. L'utente ha riformulato il
+predicato in una forma misurabile: *«tutta la roba che non dipinge e contiene altra roba e'
+struttura»*. Applicato: **223 set censiti, 209 dipingono, 14 no**; dei 14 quelli che
+**contengono** (almeno uno SLOT) sono **12**, sette gia' STRUCTURE, **cinque promossi** —
+`.content-editable-area`, `.tab-panel`, `.tab-content`, `.offcanvas-item`, `.offcanvas-panel`.
+Layout: **12 STRUCTURE + 2 COMPONENT**. Cancello: 204 frame, **quattro impronte identiche al
+baseline** (1451243761 · 3716707128 · 1553767267 · 3976820568), zero stantie e zero sbordi.
+
+> **Il predicato ha DUE termini e il secondo scarta tre famiglie.** `.summary-field`,
+> `.slider-item-label-container` e `footer-link` non dipingono e hanno **zero slot**: sono
+> foglie, non contengono niente. E i due che restano COMPONENT su Layout dipingono davvero —
+> `main-pills` (fondo, bordo, raggio, ombra) e `form-fieldset` (`fieldset.separator` =
+> `border-bottom: 8px`, `core.css:4796`). *Un predicato a un termine solo avrebbe promosso tre
+> foglie e lasciato in piedi la domanda su chi dipinge.*
+
+> **Promuovere a STRUCTURE vuol dire SPUBBLICARE, e il costo si misura prima di scrivere.** Il
+> punto come primo carattere non e' una convenzione grafica: e' cio' che esclude dalla libreria
+> pubblicata, e tutti e sette gli STRUCTURE preesistenti ce l'hanno. Due dei cinque l'hanno
+> preso (`content-editable-area`, `tab-panel`). La guardia che rende sicura l'operazione e' il
+> censimento delle **istanze autorate in pagina** su tutte e 204 le bande — camminando i frame
+> ed entrando in un'INSTANCE **solo attraverso uno SLOT**, mai `getInstancesAsync`: per tutti e
+> cinque **zero**, quindi nessuno le inserisce e non si toglie niente a nessuno.
+
+> **Lo stesso censimento ha trovato i due casi in cui i due criteri NON concordano, ed e' il
+> dato che decide.** `tile-field` e `carousel-track` non dipingono e contengono, ma sono
+> composti in pagina — **184** istanze autorate il primo (bacheca 24, conti 80, carte 80) e
+> **22** il secondo (home 6, myposte-index 12, brand 4). Vale la decisione del 05/09: il secondo
+> criterio si applica **dove concorda col primo**. `tile-field` resta BUILDING BLOCK — le sue
+> istanze vivono nello SLOT `Fields` di `tile-content`, che e' la definizione stessa di building
+> block, e portarlo su Layout lo separerebbe da `tile` e `tile-content`.
+
+> **`carousel-track` e' l'eccezione, per decisione esplicita dell'utente ripetuta due volte** —
+> *«per me e' un contenitore quindi non puo' essere un componente usato dall'utente cosi'
+> com'e'»* dopo aver letto la misura che diceva COMPONENT. Eseguito: `.carousel-track`,
+> STRUCTURE. Il costo sta scritto nella risposta e qui: le 22 istanze vive **non si staccano**,
+> ma una pista nuova non si inserisce piu' dal pannello — si duplica una esistente, e le 8
+> ancora FRAME grezzi da migrare (`RESIDUI.md` §28) si faranno cosi'.
+
+> ⚠ **E resta in `Containment/Caroselli`, non su Layout: e' il primo STRUCTURE fuori da
+> Layout.** Il tier e' una proprieta' del **componente**, la page e' la tassonomia della
+> **famiglia**: portarlo via separerebbe `.carousel-track` da `.carousel-b`,
+> `.carousel-arrows` e `.carousel-dots`. E' la regola gia' pagata su `social-bar` il 03/09 —
+> *la famiglia si sposta intera o non si sposta* — e va scritta, altrimenti la prossima
+> passata legge quel blocco come un'incoerenza da uniformare.
+
+**La ricetta della promozione, esaustiva invece che enumerata**: per ogni nodo del blocco, ogni
+campo legato a `tier/<X>/{surface,border,pill,label}` passa a `tier/structure/<K>` — scrivendo
+il **grezzo risolto prima** di legare, perche' e' il grezzo che rende — piu' il testo e il nome
+della pill, il nome del blocco e il titolo. Cinque legami per blocco (fondo e bordo del blocco,
+fill della pill, fill dell'etichetta, fill del filo), trovati senza sapere com'e' fatto un
+cartiglio. Verifica in chiamata pulita: **zero divergenze fra grezzo e risolto** su Layout e
+Containment.
+
+## Un censimento raggruppato per NOME conta le utility, non la struttura (07/09)
+
+Direttiva dell'utente in tre passi — *«tutte le pagine di esempio dovrebbero essere composte da
+component content»*, poi *«il segreto sta nel sintetizzare in meno ricette possibili»*, poi
+**«non ti fare ingannare dai nomi, che anzi andrebbero semplificati: tenute solo le particelle
+che individuano le differenze dalla base»** — e il terzo passo ha smentito i primi due
+censimenti che avevo fatto per rispondere ai primi due.
+
+> **Il numero di «forme distinte» che un censimento riporta è una proprietà della chiave con
+> cui raggruppa.** Raggruppando i gusci delle fasce per **nome di nodo** ne uscivano **100**;
+> normalizzando alle sole particelle che differiscono dalla base — via le utility di spaziatura,
+> gli hook `equalize-*`, `row-group`, i suffissi editoriali — sono **81**; e guardando *di che
+> cosa* sono fatte, le combinazioni di classe vere sono **4 di riga e 33 di colonna, di cui
+> dieci coprono 176 su 198**. Tre numeri per lo stesso file, e solo l'ultimo è una lista di
+> lavori. *In questo file i nomi dei nodi portano le classi, quindi sono la sorgente giusta —
+> ma vanno normalizzati prima di contarli, o si contano le utility.*
+
+> **E il primo censimento aveva risposto alla domanda sbagliata.** Avevo contato le firme di
+> **contenuto** (69, di cui 58 su una pagina sola) e concluso che 58 non meritassero un
+> componente — che è vero e irrilevante: il contenuto sta nello slot **per disegno**. A
+> mancare non era una ricetta di contenuto, era che **il guscio non è componentizzato**. Il
+> discriminante fra le due domande è dove vive la differenza: se sta dentro lo slot è
+> contenuto, se sta nella catena che porta allo slot è struttura.
+
+**Il fatto che ne è uscito** (dettaglio e piano in `RESIDUI.md` §56): le 212 fasce sono **tutte
+istanze**, e `.content-wrap` è istanza 168 volte su 169 — ma `row` e `col` sono **0 istanze e
+372 frame grezzi**. `.grid-row` e `.grid-column` esistono su Layout con le loro recipe e hanno
+**zero istanze in tutto il file**, tutte e tredici le varianti.
+
+> **Un componente a zero istanze non è sempre inventario morto: a volte è inventario non
+> usabile, e la differenza si legge nei suoi campi.** Le recipe di `.grid-column` sono `FIXED`
+> calibrate su lg (1164 · 582 · 388 · 291 · 776 · 970) senza asse breakpoint e **senza un solo
+> legame ai token di griglia** — `boundVariables` porta solo `paddingLeft`/`paddingRight`. Chi
+> compone una pagina a quattro bande non può usarle, ed è per questo che ci sono 372 grezzi.
+> Sono per giunta modellate col metodo che questo file scarta (larghezza fissa invece di `FILL`
+> + `maxWidth` legato alla ricetta), e due recipe su otto sono **duplicati di valore**
+> (`narrow` = `third` = 388, `full-desktop` = `full` = 1164). *Prima di chiamare morto un
+> componente inutilizzato, guarda se è utilizzabile: la risposta cambia il lavoro da
+> «cancellare» a «rifare».*
+
+⚠ **E un predicato per nome di PAGE fallisce su una maiuscola.** Il censimento dei residui
+cercava `/Foundations|Fasce Content/` e la page si chiama **«Fasce content»**: ha risposto
+`pageViste: ['Foundations']` — cioè ha guardato metà del perimetro e ha riportato «zero
+residui» per l'altra metà. Il controllo costa una riga: **stampare l'elenco delle page viste**
+accanto al risultato, così un perimetro dimezzato si vede invece di leggersi come un'assoluzione.
+
+### Il tier `band` è diventato `content` (decisione dell'utente)
+
+*«Il tier band chiamiamolo content, così non introduciamo un altro termine»* — la page si
+chiama già «Fasce content». Perimetro: 4 variabili `tier/band/*` → `tier/content/*` coi loro 19
+legami, 4 TEXT delle pill, 4 nomi di nodo, 4 descrizioni, 5 nodi di prosa nella Tassonomia di
+Foundations; **niente nel repo**. Censito il residuo su **31.130 nodi** delle 14 page di
+libreria più tutte le variabili e tutti gli stili: **zero occorrenze**. L'unica superstite in
+tutto il file è `component/main/multiwrap/pattern-band-height`, che è un altro significato — la
+banda decorativa dell'onda, ancora `core.css:8157` — e resta. Gate: 204 frame, quattro impronte
+identiche al baseline.
+
+> ⚠ **I quattro TEXT avevano il NOME del layer ancora «BAND» dopo che i `characters` erano già
+> «CONTENT».** È la lezione già scritta il 04/09 sulle 121 pill `COMPONENTE`, ripagata: *una
+> passata che corregge il contenuto non corregge il nome*, e il censimento successivo — che
+> legge `n.name` — li ritrova tutti facendo sembrare che il lavoro non sia mai stato fatto.
+
+### La rampa è invariante rispetto alla forma di scrittura (07/09)
+
+Misurato l'infisso di banda di ogni rampa di colonna prima di toccare le recipe di
+`.grid-column` — il passo che la voce §56 metteva davanti a tutto, perché *dedurre l'infisso dal
+nome del nodo Figma è l'errore già pagato su `col-md-10`*, che a sm rendeva 596 invece di 720 su
+19 pagine. Sonda: `tools/gate/infissi_colonna.py`, sulle **51 pagine assemblate** — 3299 celle,
+**79 rampe, dodici coprono l'89,4%**.
+
+> **Venticinque rampe risultano «prodotte da più di una combinazione di classi», e non è
+> un'ambiguità: sono sinonimi.** `col-sm-12` e `col-xs-12` danno tutte e due `12/12/12/12`,
+> perché a xs il default di Bootstrap è 12 comunque; `col-sm-6` e `col-xs-12 col-sm-6` sono la
+> stessa cosa scritta in due modi. **La rampa è invariante rispetto alla forma di scrittura**, ed
+> è per questo che il token si nomina sulla rampa e non sulla classe — la regola «il nome è il
+> selettore» qui vuol dire *il selettore risolto*, non la stringa che qualcuno ha battuto.
+
+> **E il caso in cui le classi discriminano davvero è l'altro, affiancato nella stessa tabella**:
+> `12/12/10/10` (infisso **md**, 49 celle) e `12/10/10/10` (infisso **sm**, 18 celle su 18 file)
+> sono **due rampe diverse** che un nome Figma `col-10 col-push-1` confonde. È esattamente il
+> caso che il passo esisteva per non sbagliare, e senza la misura sarebbe stato scritto sm su 53
+> celle che il kit dà a md.
+
+> **Il numero che decide il lavoro non è 79: è che la rampa maggioritaria non chiede nessun
+> token.** `12/12/12/12` è il **55 % delle celle** ed è la colonna piena — `FILL` senza
+> `maxWidth`, cioè il modello che questo file già prescrive. Delle undici sotto, due sono già
+> coperte da un `recipe/*` esistente e due sono dell'hero (già componente): **sette token da
+> creare**. *Un censimento serve tanto a dire dove lavorare quanto a dire dove non lavorare*, e
+> qui la parte che non chiede niente è più della metà.
+
+⚠ **E i sette `recipe/*` che esistono servono la coda, non la testa** — `xs-12-md-4`,
+`xs-12-md-6`, `xs-12-md-8`, `xs-12-sm-6-md-3`, `xs-12-sm-6-md-4-lg-3` non compaiono fra le
+dodici più frequenti: la famiglia è stata costruita per i casi che qualcuno ha incontrato, non
+per quelli che ricorrono. *Una famiglia di token cresciuta per incontri ha una copertura che
+nessuno ha mai misurato, e la misura si fa dal lato kit.*
+
+⚠ **Il perimetro cambia il conteggio di un terzo, e va dichiarato**: 3299 celle sulle 51 pagine
+**assemblate** contro 2120 sul kit sorgente, perché gli include si ripetono su più pagine. Per
+un join con i frame grezzi di Figma vale il primo — è lo stesso perimetro; per contare *quante
+volte l'autore ha scritto una classe* vale il secondo.
