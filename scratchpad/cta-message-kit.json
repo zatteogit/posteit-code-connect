@@ -1,0 +1,414 @@
+{
+ "414": {
+  "boxCls": "box-advice box-messages box-messages-large box-danger mb-3",
+  "box": [
+   356,
+   648,
+   29,
+   21231.83
+  ],
+  "contenitore": {
+   "cls": "btn-container clearfix mt-3",
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "16px 0px 8px",
+   "dec": "none",
+   "box": [
+    242,
+    92,
+    86,
+    21754.83
+   ]
+  },
+  "corpoLista": {
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "0px",
+   "dec": "none",
+   "box": [
+    226,
+    168,
+    102,
+    21306.83
+   ]
+  },
+  "ctas": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "testo": "primary button",
+    "fs": "14px",
+    "lh": "30px",
+    "w": "600",
+    "col": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 71, 187)",
+    "bd": "1px solid rgb(0, 71, 187)",
+    "r": "30px",
+    "pad": "2px 20px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     142.84,
+     36,
+     86,
+     21762.83
+    ],
+    "icona": null,
+    "iconaSt": null
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "testo": "Quid nostrur",
+    "fs": "16px",
+    "lh": "24px",
+    "w": "600",
+    "col": "rgb(0, 71, 187)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px none rgb(0, 71, 187)",
+    "r": "0px",
+    "pad": "2px 4px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     133.16,
+     24,
+     86,
+     21814.83
+    ],
+    "icona": [
+     24,
+     24,
+     187.16,
+     21814.83
+    ],
+    "iconaSt": {
+     "fill": "rgb(0, 71, 187)",
+     "m": "0px 4px 0px 0px"
+    }
+   }
+  ],
+  "gap": -142.84
+ },
+ "768": {
+  "boxCls": "box-advice box-messages box-messages-large box-danger mb-3",
+  "box": [
+   670,
+   384,
+   49,
+   16180.52
+  ],
+  "contenitore": {
+   "cls": "btn-container clearfix mt-3",
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "16px 0px 0px",
+   "dec": "none",
+   "box": [
+    556,
+    52,
+    106,
+    16487.52
+   ]
+  },
+  "corpoLista": {
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "0px",
+   "dec": "none",
+   "box": [
+    540,
+    72,
+    122,
+    16255.52
+   ]
+  },
+  "ctas": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "testo": "primary button",
+    "fs": "14px",
+    "lh": "30px",
+    "w": "600",
+    "col": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 71, 187)",
+    "bd": "1px solid rgb(0, 71, 187)",
+    "r": "30px",
+    "pad": "2px 20px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     142.84,
+     36,
+     106,
+     16495.52
+    ],
+    "icona": null,
+    "iconaSt": null
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "testo": "Quid nostrur",
+    "fs": "16px",
+    "lh": "24px",
+    "w": "600",
+    "col": "rgb(0, 71, 187)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px none rgb(0, 71, 187)",
+    "r": "0px",
+    "pad": "2px 4px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     133.16,
+     24,
+     253.34,
+     16501.52
+    ],
+    "icona": [
+     24,
+     24,
+     354.5,
+     16501.52
+    ],
+    "iconaSt": {
+     "fill": "rgb(0, 71, 187)",
+     "m": "0px 4px 0px 0px"
+    }
+   }
+  ],
+  "gap": 4.5
+ },
+ "1024": {
+  "boxCls": "box-advice box-messages box-messages-large box-danger mb-3",
+  "box": [
+   890,
+   336,
+   67,
+   15707.09
+  ],
+  "contenitore": {
+   "cls": "btn-container clearfix mt-3",
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "16px 0px 0px",
+   "dec": "none",
+   "box": [
+    776,
+    52,
+    124,
+    15966.09
+   ]
+  },
+  "corpoLista": {
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "0px",
+   "dec": "none",
+   "box": [
+    760,
+    48,
+    140,
+    15782.09
+   ]
+  },
+  "ctas": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "testo": "primary button",
+    "fs": "14px",
+    "lh": "30px",
+    "w": "600",
+    "col": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 71, 187)",
+    "bd": "1px solid rgb(0, 71, 187)",
+    "r": "30px",
+    "pad": "2px 20px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     142.84,
+     36,
+     124,
+     15974.09
+    ],
+    "icona": null,
+    "iconaSt": null
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "testo": "Quid nostrur",
+    "fs": "16px",
+    "lh": "24px",
+    "w": "600",
+    "col": "rgb(0, 71, 187)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px none rgb(0, 71, 187)",
+    "r": "0px",
+    "pad": "2px 4px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     133.16,
+     24,
+     271.34,
+     15980.09
+    ],
+    "icona": [
+     24,
+     24,
+     372.5,
+     15980.09
+    ],
+    "iconaSt": {
+     "fill": "rgb(0, 71, 187)",
+     "m": "0px 4px 0px 0px"
+    }
+   }
+  ],
+  "gap": 4.5
+ },
+ "1334": {
+  "boxCls": "box-advice box-messages box-messages-large box-danger mb-3",
+  "box": [
+   1090,
+   336,
+   122,
+   15504.59
+  ],
+  "contenitore": {
+   "cls": "btn-container clearfix mt-3",
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "16px 0px 0px",
+   "dec": "none",
+   "box": [
+    976,
+    52,
+    179,
+    15763.59
+   ]
+  },
+  "corpoLista": {
+   "fs": "16px",
+   "lh": "24px",
+   "w": "400",
+   "col": "rgb(26, 28, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bd": "0px none rgb(26, 28, 30)",
+   "r": "0px",
+   "pad": "0px",
+   "m": "0px",
+   "dec": "none",
+   "box": [
+    960,
+    48,
+    195,
+    15579.59
+   ]
+  },
+  "ctas": [
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-primary",
+    "testo": "primary button",
+    "fs": "14px",
+    "lh": "30px",
+    "w": "600",
+    "col": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 71, 187)",
+    "bd": "1px solid rgb(0, 71, 187)",
+    "r": "30px",
+    "pad": "2px 20px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     142.84,
+     36,
+     179,
+     15771.59
+    ],
+    "icona": null,
+    "iconaSt": null
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default btn-link",
+    "testo": "Quid nostrur",
+    "fs": "16px",
+    "lh": "24px",
+    "w": "600",
+    "col": "rgb(0, 71, 187)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px none rgb(0, 71, 187)",
+    "r": "0px",
+    "pad": "2px 4px",
+    "m": "8px 0px",
+    "dec": "none",
+    "box": [
+     133.16,
+     24,
+     326.34,
+     15777.59
+    ],
+    "icona": [
+     24,
+     24,
+     427.5,
+     15777.59
+    ],
+    "iconaSt": {
+     "fill": "rgb(0, 71, 187)",
+     "m": "0px 4px 0px 0px"
+    }
+   }
+  ],
+  "gap": 4.5
+ }
+}
