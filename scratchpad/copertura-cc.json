@@ -1,12 +1,30 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-06T16:15:42.470Z",
+ "quando": "2026-09-07T18:25:58.876Z",
  "pagine": 19,
- "vivi": 264,
- "citati": 260,
+ "vivi": 266,
+ "citati": 259,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
+  {
+   "id": "21426:130895",
+   "name": "content_outcome",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
+  {
+   "id": "21426:131414",
+   "name": "content_showcase",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
+  {
+   "id": "21369:3885",
+   "name": "content_campaign",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
   {
    "id": "20359:715",
    "name": "table-row_anagrafica",
@@ -41,23 +59,41 @@
    "id": "20332:123595",
    "name": "payments-ppevo",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   },
   {
    "id": "20492:128661",
    "name": "ico-upload",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   },
   {
    "id": "20626:129971",
    "name": "payments-PagaPp",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   }
  ],
  "scopertiProduttivi": [
   {
+   "id": "21426:130895",
+   "name": "content_outcome",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
+  {
+   "id": "21426:131414",
+   "name": "content_showcase",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
+  {
+   "id": "21369:3885",
+   "name": "content_campaign",
+   "type": "COMPONENT_SET",
+   "page": "Fasce Content"
+  },
+  {
    "id": "20359:715",
    "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
@@ -91,19 +127,19 @@
    "id": "20332:123595",
    "name": "payments-ppevo",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   },
   {
    "id": "20492:128661",
    "name": "ico-upload",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   },
   {
    "id": "20626:129971",
    "name": "payments-PagaPp",
    "type": "COMPONENT",
-   "page": "Asset"
+   "page": "Image assets"
   }
  ],
  "scopertiArchivio": [],

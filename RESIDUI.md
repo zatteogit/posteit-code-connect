@@ -865,6 +865,25 @@ vero del **template**, falso del file. *Un `// url=` corretto sistema il lato co
 lato file* — e il gate Code Connect, che parte dal codice, vede solo la prima delle due
 popolazioni.
 
+✅ **Chiusa la parte `pill-showcase` il 07/09.** Le **12 istanze di pagina** (`brand` ×4,
+`scheda-default` ×8) sono migrate su `content_showcase`, e ogni banda è tornata al baseline
+alla cifra — `brand` 6489,2446 · 5401,25 · 5617,25 · 5087,25, `scheda-default` 16253,9844 ·
+11083,6904 · 10611,7773 · 10557,5996 — con le **quattro impronte del cancello identiche**
+(1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, zero stantie e zero sbordi.
+La ricetta è quella già provata su `content_outcome`, **tre chiamate per lotto**: inserisci
+l’istanza della fascia all’indice della vecchia dentro lo SLOT `main`; sposta la card nel
+`Content` della nuova e rimuovi la vecchia catena; scrivi `FILL`/`HUG` sulla card **in una
+chiamata a parte**, perché dopo un `appendChild` dentro uno slot i figli letti da
+`parent.children` sono proxy stantii.
+
+⚠ **Il ghost `pill-showcase/xs/right` (`8775:197994`) NON è cancellabile dal Plugin API.**
+`remove()` è un **no-op silenzioso** sia con `parent: null` sia dopo averlo ri-ancorato a
+`.backup`, e la rilettura in chiamata pulita restituisce ancora il nodo con
+`removed: false`. Zero istanze (`getInstancesAsync`, più zero riscontri camminando i 204
+frame di pagina e le page di libreria) e nessun template Code Connect che lo citi: è
+materiale morto che resta finché qualcuno non lo cancella dall’interfaccia. *Riportare
+«cancellato» sarebbe falso; il fatto è «ritirato e non cancellabile via script».*
+
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
 
 ---
@@ -1264,6 +1283,12 @@ il gate torna verde senza nascondere il fatto. **Da decidere**: se l’asse debb
 — e allora la domanda non e’ il valore ma il **modello**, perche’ due set descrivono lo stesso
 oggetto in due modi (asse contro contenuto del nodo).
 
+⚠ **Ri-censita il 07/09: il ghost che la §14-bis nominava come gemello di questa voce è
+`.pill-showcase-image/02/desktop/top`, e le sue 2 istanze stanno sul blocco di libreria
+`pill-showcase`, non sulle pagine.** Le 12 istanze di pagina sono migrate su
+`content_showcase` e non toccano questo set. La domanda aperta resta quella di modello —
+asse contro contenuto del nodo — e non è più bloccata da nessuna istanza di pagina.
+
 ### 20. `node.description` si ri-scappa a ogni scrittura
 
 Sciolte tutte il 02/09 (222 → 2) e di nuovo il 04/09 sulle descrizioni toccate. **La classe si
@@ -1341,9 +1366,25 @@ Restano **8 piste** in una ricetta sola:
 ⚠ **Non si migrano in blocco, e la ragione è di modello.** Il border box di `.slick-list` vale
 `contenuto + 23` (è quello a ritagliare: `padding 8px 6px 15px 6px`), mentre lo spazio che
 occupa **nel flusso** vale `contenuto + 7`, perché il `margin: -8px -6px` del vendor ne toglie
-16 — e Figma non ha margini negativi. La compensazione sta nel **genitore**: `a02` e
-`scheda-default` tengono la pista a `y=0` con la riga a pad 0. Si fanno nel giro della loro
-schermata.
+16 — e Figma non ha margini negativi.
+
+✅ **La RESA di quelle otto è chiusa il 07/09** (commento «ombra croppata», thread 1908193445),
+e il modello che l'ha chiusa non è quello del genitore: **riga ad altezza FISSA pari al margin
+box della pista (`traccia + 7`) con `primaryAxisAlignItems: 'CENTER'`, e pista `padV 8/15`
+(`traccia + 23`)**. Con quel centraggio la pista sborda **8 sopra e 8 sotto**, che *è*
+letteralmente il `margin: -8px … -8px` del vendor — e in orizzontale quelle stesse righe lo
+facevano già (`counterAxisAlignItems: CENTER` su una riga da 940 con la pista a 976 dà `x = -18`).
+Nessun valore inventato, posizione delle card invariata, quattro impronte identiche al baseline.
+
+Resta aperto il solo **cambio di carrier**: sono ancora FRAME di pagina invece di istanze di
+`.carousel-track`, quindi la ricetta è scritta otto volte. Si fa nel giro della loro schermata.
+
+⚠ **E dal 07/09 la famiglia si chiama `.carousel-track` ed è tier STRUCTURE** (decisione
+dell'utente, thread 1915507148: *«per me è un contenitore quindi non può essere un componente
+usato dall'utente così com'è»*, dopo aver letto la misura che ne contava 22 istanze composte in
+pagina). Il punto esclude dalla libreria pubblicata: le 22 istanze vive **non si staccano**, ma
+una pista nuova non si inserisce più dal pannello — queste otto si migrano **duplicando
+un'istanza esistente**, non inserendola.
 
 > **La ricetta canonica, verificata su dieci righe il 05/09**: riga `paddingTop` 24 (xs·sm) /
 > 32 (md·lg), pista `traccia + 23` con `padV 8/15` e `AUTO`, riga `paddingBottom` **16**. Il 16
@@ -2541,3 +2582,142 @@ in `scratchpad/btnlink-larghezze.json` (lato kit) e
 stanno dopo lo sfasamento**. Dentro un gruppo omogeneo si indirizza **per ordine**, non per
 coordinata — e il conto che ne esce (40 invece di 41) è la prova che il 41° era il falso
 positivo.
+
+---
+
+### 65. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+
+**Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
+composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
+possibili»* e *«non ti fare ingannare dai nomi, che anzi andrebbero semplificati — tenute solo
+le particelle che individuano le differenze dalla base»*.
+
+**Misurato** (banda lg, 212 fasce su 51 pagine):
+
+| livello | istanze | frame grezzi |
+|---|---:|---:|
+| `.content-wrap` | **168** | 1 |
+| `row` | **0** | **174** |
+| `col` | **0** | **198** |
+
+Le fasce sono gia' tutte istanze (212 su 212); a essere autorato a mano e' il loro **guscio
+interno**. `.grid-row` (17982:72, recipe `spaced · spaced-fixed · fixed · card-group ·
+default`) e `.grid-column` (17982:61, recipe `full · half · third · quarter · wide · narrow ·
+centered · full-desktop`) esistono su Layout da tempo e hanno **zero istanze in tutto il file**,
+tutte e tredici le varianti.
+
+⚠ **E non li usa nessuno perche' non sono usabili**: le recipe di colonna sono **`FIXED`
+calibrate su lg** — 1164 · 582 · 388 · 291 · 776 · 970 — **senza asse breakpoint e senza un
+solo legame ai token di griglia** (`boundVariables` porta solo `paddingLeft`/`paddingRight`).
+Chi compone una pagina a quattro bande non puo' usarle. Sono anche modellate col metodo che
+questo file scarta: la ricetta giusta e' **`FILL` + `maxWidth` legato a
+`tech/grid/width/content/recipe/*`** piu' `minWidth` legato a `tech/grid/wrap/*`, non una
+larghezza fissa. E due recipe su otto sono **duplicati di valore**: `narrow` = `third` = 388,
+`full-desktop` = `full` = 1164.
+
+**Quante ricette servono davvero.** Normalizzando i nomi alle sole particelle che differiscono
+dalla base (togliendo le utility `mt-*`/`mb-*`/`py-*`, gli hook `equalize-*`, `row-group` e i
+suffissi editoriali) i gusci distinti passano da **100 a 81**, e le combinazioni di classe sono:
+
+- **righe: 4** — `row` nudo 144, `row-space` 24, `row-space row-fix` 12, `row-fix` 8. Le cinque
+  recipe attuali le coprono gia' tutte.
+- **colonne: 33 osservate, e dieci coprono 176 su 198** — `col-12` ~76, `col-10 col-push-1` ~70,
+  `col-picture`/`col-text` 40 (sono dell'hero, gia' componente), `col-12 col-4` 21,
+  `col-12 col-6` 14, `col-12 col-6 col-3` 8, `col-12 col-6 col-4` 5, `col-12 col-7`/`col-5` 5,
+  `col-12 col-8` 3, `col-8 col-push-2` 1.
+- **`col-structure` e' ortogonale**: si aggiunge a `col-12` e a `col-10 col-push-1` senza
+  cambiarne la larghezza — quindi e' un BOOLEANO, non un valore di recipe.
+
+**Le rampe di COLONNA, misurate dal kit il 07/09** (`scratchpad/rampe_colonna.py`, 2120 celle,
+artefatti `__*` esclusi): **95 rampe distinte, e dodici coprono l'86%**.
+
+| rampa xs/sm/md/lg | celle | cum | nome della recipe |
+|---|---:|---:|---|
+| `12/12/12/12` | 1172 | 55,3% | `xs-12` |
+| `12/6/6/6` | 176 | 63,6% | `xs-12-sm-6` |
+| `12/4/4/4` | 100 | 68,3% | `xs-12-sm-4` |
+| `12/6/4/4` | 91 | 72,6% | `xs-12-sm-6-md-4` |
+| `12/7/7/7` | 61 | 75,5% | `xs-12-sm-7` |
+| `12/12/10/10 push 0/0/1/1` + structure | 55 | 78,1% | `xs-12-md-10-push-1` |
+| `12/12/12/12` + structure | 38 | 79,9% | `xs-12` + booleano |
+| `6/4/2/2` | 36 | 81,6% | `xs-6-sm-4-md-2` |
+| `12/6/3/3` | 28 | 82,9% | `xs-12-sm-6-md-3` |
+| `12/12/6/6` | 21 | 83,9% | `xs-12-md-6` |
+| `12/3/3/3` | 19 | 84,8% | `xs-12-sm-3` |
+| `12/10/10/10 push 0/1/1/1` | 18 | 85,6% | `xs-12-sm-10-push-1` |
+
+⚠ **E la misura conferma la trappola dell'infisso, con i due casi affiancati**: la forma
+dominante del col-10 e' `12/12/10/10 push 0/0/1/1`, cioe' l'infisso e' **md** — ma esiste anche
+`12/10/10/10 push 0/1/1/1`, infisso **sm**, su 18 celle e 18 file. Sono **due rampe diverse**, e
+il nome del grezzo Figma (`col-10 col-push-1`) non le distingue: dedurlo dal nome avrebbe messo
+sm dove il kit dice md su 55 celle. E' l'errore gia' pagato su `col-md-10`.
+
+⚠ **`col-structure` e' confermato ORTOGONALE dal kit**: compare su `12/12/12/12` (38 celle) e su
+`12/12/10/10 push` (55) senza cambiarne la larghezza — quindi booleano, non valore di recipe.
+
+Lato kit il censimento delle RIGHE c'e' dal 08/08 e va riletto prima di costruire
+(`tools/gate/censimento_ricette.py`, rieseguito il 07/09 su 216 file): **95 ricette di riga
+distinte, 654 righe con ≥2 colonne** — 183 stabili, 187 che chiedono una soglia di wrap (e
+**cinque transizioni coprono il 92,5%**: `1/2/2/2` 98, `1/3/3/3` 45, `1/2/3/3` 19, `1/2/4/4` 11,
+`1/1/2/2` 6), 284 miste che chiedono larghezze esplicite. I dodici token
+`tech/grid/width/container/col-N` esistono tutti, e sette `recipe/*` piu' dieci `wrap/*` pure.
+
+**L'INFISSO di ogni rampa, misurato il 07/09** — il passo 1 qui sotto, eseguito
+(`tools/gate/infissi_colonna.py`, sulle **51 pagine ASSEMBLATE**, che e' lo stesso perimetro dei
+grezzi Figma: **3299 celle, 79 rampe, dodici coprono l'89,4%**). Per ogni rampa, le classi
+letterali che la producono e se il token esiste gia':
+
+| rampa xs/sm/md/lg | celle | file | classi con l'infisso | recipe |
+|---|---:|---:|---|---|
+| `12/12/12/12` | 1812 | 51 | `col-sm-12` ×1157 · `col-xs-12` ×622 · `col-md-12` ×32 | **nessuna** — e' `FILL` puro |
+| `12/4/4/4` | 248 | 51 | `col-sm-4` ×217 · `col-xs-12 col-sm-4` ×31 | ❌ `xs-12-sm-4` |
+| `7/8/8/8` | 153 | 51 | `col-xs-7 col-sm-8` ×153 | ❌ — e' l'hero, gia' componente |
+| `5/4/4/4` | 153 | 51 | `col-xs-5 col-sm-4` ×153 | ❌ — hero |
+| `12/6/6/6` | 153 | 24 | `col-sm-6` ×102 · `col-xs-12 col-sm-6` ×43 | ✅ `xs-12-sm-6` |
+| `12/6/4/4` | 69 | 12 | `col-xs-12 col-sm-6 col-md-4` ×50 | ✅ `xs-12-sm-6-md-4` |
+| `12/7/7/7` | 65 | 36 | `col-sm-7` ×51 | ❌ `xs-12-sm-7` |
+| `12/8/8/8` | 64 | 51 | `col-sm-8` ×53 | ❌ `xs-12-sm-8` |
+| `12/12/10/10 push 0/0/1/1` | 57 | 34 | `col-md-10 col-md-push-1` ×53 | ❌ `xs-12-md-10-push-1` |
+| `12/12/10/10` | 49 | 35 | `col-md-10` ×32 · `col-sm-12 col-md-10` ×17 | ❌ `xs-12-md-10` |
+| `6/6/6/6` | 36 | 17 | `col-xs-6` ×34 | ❌ `xs-6` |
+| `12/12/2/2` | 32 | 32 | `col-md-2` ×32 | ❌ `xs-12-md-2` |
+
+**Due su dodici esistono.** E i cinque `recipe/*` che ci sono e non compaiono qui
+(`xs-12-md-4`, `xs-12-md-6`, `xs-12-md-8`, `xs-12-sm-6-md-3`, `xs-12-sm-6-md-4-lg-3`) servono
+la coda, non la testa: la famiglia e' stata costruita per i casi incontrati, non per i piu'
+frequenti.
+
+> **Il numero che decide non e' 79: e' che la rampa piu' frequente non chiede nessun token.**
+> `12/12/12/12` e' il **55% delle celle** ed e' la colonna piena — `FILL` senza `maxWidth`, che e'
+> anche il modello che questo file prescrive. Il lavoro vero sono le undici rampe sotto, di cui
+> due gia' coperte e due dell'hero: **sette token da creare**, non settantanove.
+
+> ⚠ **Le 25 rampe «prodotte da piu' di una combinazione di classi» NON sono ambigue: sono
+> sinonimi.** `col-sm-12` e `col-xs-12` danno tutte e due `12/12/12/12`, perche' a xs il default
+> di Bootstrap e' 12 comunque; `col-sm-6` e `col-xs-12 col-sm-6` sono la stessa cosa scritta in
+> due modi. **La rampa e' invariante rispetto alla forma di scrittura**, ed e' per questo che il
+> token si nomina sulla rampa e non sulla classe. Il caso in cui invece le classi discriminano
+> davvero e' l'altro, ed e' la ragione del passo: `12/12/10/10` (infisso **md**, 49 celle) e
+> `12/10/10/10` (infisso **sm**, 18) sono **due rampe diverse** che un nome Figma `col-10`
+> confonde.
+
+**Che cosa serve per chiuderla, nell'ordine.**
+1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
+   `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
+   dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
+   astratti, che e' anche la regola «il nome e' il selettore».
+   ✅ **La misura dell'infisso e' fatta** (tabella qui sopra): sette token da creare, due gia'
+   coperti, e la rampa maggioritaria non ne chiede nessuno.
+2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
+   204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
+   **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
+3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
+   sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
+   pagina sola e vivono nello slot, che e' il posto giusto.
+
+⚠ **Una correzione a una mia risposta precedente**, che sta nel thread 1915870265: avevo
+contato le firme di CONTENUTO (69, di cui 58 uniche) e concluso che 58 non meritassero un
+componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i nomi portano le
+utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
+l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
+componentizzato**.
