@@ -2585,7 +2585,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+### 65. Le pagine di esempio autorano 372 righe e colonne a mano — 🟡 passo 1 CHIUSO il 09/09, restano i passi 2 e 3
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2603,17 +2603,20 @@ le particelle che individuano le differenze dalla base»*.
 Le fasce sono gia' tutte istanze (212 su 212); a essere autorato a mano e' il loro **guscio
 interno**. `.grid-row` (17982:72, recipe `spaced · spaced-fixed · fixed · card-group ·
 default`) e `.grid-column` (17982:61, recipe `full · half · third · quarter · wide · narrow ·
-centered · full-desktop`) esistono su Layout da tempo e hanno **zero istanze in tutto il file**,
-tutte e tredici le varianti.
+centered · full-desktop`) esistono su Layout da tempo. ⚠ Le istanze non sono zero come questa
+voce dichiarava: sono **18**, tutte dentro le vetrine di verifica su Layout (6 di `.grid-row
+recipe=base`, 12 di `.grid-column recipe=xs-12`) e **nessuna sulle Pagine di esempio**.
 
-⚠ **E non li usa nessuno perche' non sono usabili**: le recipe di colonna sono **`FIXED`
+⚠ **E non li usava nessuno perche' non erano usabili** — corretto il 09/09, passo 1 qui sotto.
+Le recipe di colonna erano **`FIXED`
 calibrate su lg** — 1164 · 582 · 388 · 291 · 776 · 970 — **senza asse breakpoint e senza un
 solo legame ai token di griglia** (`boundVariables` porta solo `paddingLeft`/`paddingRight`).
 Chi compone una pagina a quattro bande non puo' usarle. Sono anche modellate col metodo che
 questo file scarta: la ricetta giusta e' **`FILL` + `maxWidth` legato a
 `tech/grid/width/content/recipe/*`** piu' `minWidth` legato a `tech/grid/wrap/*`, non una
-larghezza fissa. E due recipe su otto sono **duplicati di valore**: `narrow` = `third` = 388,
-`full-desktop` = `full` = 1164.
+larghezza fissa. E due recipe su otto erano **duplicati di valore**: `narrow` = `third` = 388,
+`full-desktop` = `full` = 1164 — sciolti dalla rinomina sulle rampe, che per costruzione sono
+distinte.
 
 **Quante ricette servono davvero.** Normalizzando i nomi alle sole particelle che differiscono
 dalla base (togliendo le utility `mt-*`/`mb-*`/`py-*`, gli hook `equalize-*`, `row-group` e i
@@ -2702,18 +2705,87 @@ frequenti.
 > confonde.
 
 **Che cosa serve per chiuderla, nell'ordine.**
-1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
-   `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
-   dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
-   astratti, che e' anche la regola «il nome e' il selettore».
-   ✅ **La misura dell'infisso e' fatta** (tabella qui sopra): sette token da creare, due gia'
-   coperti, e la rampa maggioritaria non ne chiede nessuno.
+
+1. ✅ **Rifare le recipe di `.grid-column`** — **ESEGUITO il 09/09.** Sette varianti legacy
+   rinominate sulle rampe misurate, `FILL` + `maxWidth` legato alla ricetta + `minWidth` legato
+   alla soglia, padding a 0 (il gutter lo porta l'`itemSpacing` della riga). Set da 2448 a 903
+   di larghezza; descrizione riscritta in forma stabile; gate delle 204 altezze **identico riga
+   per riga** (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+
+   | recipe legacy | rampa misurata | maxWidth | minWidth (soglia) |
+   |---|---|---|---|
+   | `full` (gia' rinominata) | **`xs-12`** | — | — (colonna piena, `FILL` puro) |
+   | `half` | **`xs-12-sm-4`** | `recipe/xs-12-sm-4` ⟵ creato | `wrap/min-width/sm-4` |
+   | `third` | **`xs-12-sm-6`** | `recipe/xs-12-sm-6` | `wrap/min-width/sm-6` |
+   | `quarter` | **`xs-12-sm-6-md-4`** | `recipe/xs-12-sm-6-md-4` | `wrap/min-width/sm-6-md-4` |
+   | `wide` | **`xs-12-sm-7`** | `recipe/xs-12-sm-7` ⟵ creato | nessuna (7/12 non lascia spazio a una seconda cella) |
+   | `narrow` | **`xs-12-sm-8`** | `content/col-sm-8` | nessuna |
+   | `centered` | **`xs-12-md-10`** | `content/col-md-10` | nessuna |
+   | `full-desktop` | **`xs-6`** | `content/col-6` | `content/col-6` (min = max: due per linea a ogni banda) |
+
 2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
    204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
    **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
 3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
    sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
    pagina sola e vivono nello slot, che e' il posto giusto.
+
+#### Cinque findings del passo 1, che correggono o restringono la voce
+
+1. **`full` era gia' `xs-12` e gia' rifatta**: il passo 1 era in parte fatto, e la voce lo dava
+   per intero da fare. *Ri-censire prima di eseguire vale anche sulle proprie liste.*
+2. ⚠ **Le istanze non erano zero: erano 18** — 6 di `.grid-row recipe=base` e 12 di
+   `.grid-column recipe=xs-12`, tutte dentro la vetrina di verifica «Griglia: colonna piena»
+   su Layout. Nessuna sulle Pagine di esempio, quindi il rischio del passo resta zero, ma
+   *«zero istanze» era un numero sbagliato*, e su un numero cosi' si decide se una scrittura
+   sia sicura.
+3. ⚠ **Due nomenclature per le soglie di wrap, con DUE duplicati esatti**:
+   `wrap/xs-1-sm-2-md-3` ≡ `wrap/min-width/sm-6-md-4`, e `wrap/xs-1-sm-2-md-4` ≡
+   `wrap/min-width/sm-6-md-3`. Una nomina la **transizione** (quante celle per linea a ogni
+   banda), l'altra la **colonna**. Da consolidare, non da ampliare: qui si e' usata quella che
+   esisteva, qualunque nome portasse.
+4. ⚠ **Cinque token di griglia portavano `ALL_SCOPES`**, che `PIANO.md` vieta
+   (*«scope stretti, mai ALL_SCOPES»*): `recipe/xs-12-md-4`, `recipe/xs-12-md-8`,
+   `wrap/min-width/md-8`, `wrap/min-width/md-4`, `wrap/min-width/sm-4`. Uno scope aperto li
+   offre in ogni campo del pannello, compresi quelli in cui una larghezza di colonna non
+   significa niente. **Chiusa il 09/09**: portati a `WIDTH_HEIGHT`, che e' cio' che hanno gia'
+   i loro quattordici fratelli diretti — famiglia `recipe/*` + `wrap/*` a **19 su 19**,
+   residuo `ALL_SCOPES` **zero**. Uno scope non rende, quindi non muove un pixel.
+5. ⚠ **`content/col-«infisso»-N` e `recipe/xs-12-…` sono la STESSA famiglia con due nomi**, e
+   il conto della voce ne risente: le rampe a un solo scatto (`col-sm-8`, `col-md-10`,
+   `col-sm-10`, `col-lg-10`) hanno gia' un token sotto `content/`, quindi i token davvero da
+   creare erano **due** (`recipe/xs-12-sm-4`, `recipe/xs-12-sm-7`) e non i sette che la voce
+   dichiarava.
+
+#### ⚠ La soglia di wrap a xs e' un intervallo VUOTO — limite misurato, dichiarato
+
+La vetrina nuova **«Griglia: ricetta responsiva verificata»** (`21771:66`, page Layout, frame
+`Composizione`) prova `xs-12-sm-4` a sei larghezze di contenuto: **4 OK e 2 DIVERGE**.
+
+| contenuto | reso | atteso | |
+|---:|---|---|---|
+| 336 | celle **360** ×3, una per linea | 336 | ✗ sborda |
+| 351 | celle **360** ×3, una per linea | 351 | ✗ sborda |
+| 390 | 390, una per linea | 390 | ✓ |
+| 720 / 940 / 1140 | 224 / 297 / 364 ×3, una linea | idem | ✓ |
+
+Non e' un valore sbagliato: **e' un intervallo vuoto**. A xs la riga e' fluida fra **336 e
+743**, mentre la soglia di wrap e' una **costante**. Per impilare al tetto della banda serve
+`minWidth > 371,5` (meta' di 743, gutter compreso); per non sbordare al pavimento serve
+`minWidth ≤ 336`. Nessuna costante soddisfa tutte e due, e censite tutte e dieci le soglie del
+file **risolvono a 360 a xs** (`content/col-6`), cioe' sono calibrate sul tetto — che e'
+esattamente cio' che la regola scritta in `CLAUDE.md` dice («il valore xs di ogni variabile di
+wrap e' `content/col-6`, sempre»).
+
+> **In produzione e' LATENTE, e va detto insieme al limite.** Le bande xs del ciclo hanno
+> viewport 414, cioe' **390 di contenuto**, e 360 < 390: la soglia morde solo **sotto 384 di
+> contenuto**, che nessuna schermata rende. La vetrina espone il caso perche' misura anche 336
+> e 351 apposta.
+
+**Non corretto di proposito**: `wrap/min-width/sm-4` ha consumatori vivi, e cambiare la
+convenzione delle soglie e' una decisione di sistema, non un numero. Il limite e' scritto nella
+didascalia della vetrina e nella descrizione del set `.grid-column`, che sono i due posti in cui
+chi la usa lo legge prima di sbatterci.
 
 ⚠ **Una correzione a una mia risposta precedente**, che sta nel thread 1915870265: avevo
 contato le firme di CONTENUTO (69, di cui 58 uniche) e concluso che 58 non meritassero un

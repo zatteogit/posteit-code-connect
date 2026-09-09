@@ -18820,3 +18820,74 @@ un wrap **822** («Il mondo Poste» `h3` + `ul` di 12 voci = **564**, e una card
 `panel-cards-basic` = **218**). I due link: «Bacheca» **94,67×24** con `padding: 2px 0`, «Le
 tue prenotazioni» **184,81×24** con **`padding: 2px 4px`** (la regola sul fratello
 adiacente), `column-gap: 16`, container **40** con una riga e **80** con due.
+
+## L'intervallo vuoto: una soglia costante non puo' servire una banda fluida (09/09)
+
+Eseguito il passo 1 di `RESIDUI.md` §65 — rendere usabili le recipe di `.grid-column`, la
+famiglia che il 07/09 era risultata «viva e non utilizzabile». Dettaglio, mappatura e vetrine in
+[`scratchpad/grid-column-ricette.md`](scratchpad/grid-column-ricette.md). Sette varianti legacy rinominate
+sulle rampe misurate dal kit, `FILL` + `maxWidth` legato alla ricetta + `minWidth` legato alla
+soglia, padding a 0 (il gutter lo porta l'`itemSpacing` della riga). Cancello: **204 frame,
+quattro impronte identiche riga per riga al baseline** (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`, somma 678 931,6942), zero stantie e zero sbordi — la famiglia non ha istanze sulle
+Pagine di esempio, quindi era previsto prima di misurare.
+
+> **A xs la riga e' FLUIDA e la soglia di wrap e' una COSTANTE: l'intervallo richiesto e'
+> vuoto, e nessun numero lo chiude.** Per impilare al tetto della banda (743 di contenuto)
+> servirebbe `minWidth > 371,5`; per non sbordare al pavimento (336) servirebbe `≤ 336`. La
+> convenzione del file — *«il valore xs di ogni variabile di wrap e' `content/col-6`, sempre»* —
+> vale **360**, cioe' e' calibrata sul **tetto**: tutte e dieci le soglie del file risolvono a
+> 360 a xs. Non e' un valore sbagliato da correggere, e' un limite strutturale da dichiarare;
+> correggerlo verso il pavimento romperebbe l'impilamento dove oggi funziona.
+
+> **E il limite e' LATENTE, che e' la meta' della misura senza cui la dichiarazione non serve.**
+> Le bande xs del ciclo hanno viewport 414, cioe' **390 di contenuto**, e 360 < 390: la soglia
+> morde solo **sotto 384 di contenuto**, che nessuna schermata rende. Per questo la vetrina di
+> verifica misura anche **336 e 351** — larghezze che il kit rende e il ciclo no: *una vetrina
+> che prova solo le larghezze del ciclo non puo' esporre un limite che il ciclo non incontra.*
+> Il limite sta ora nella didascalia della vetrina e nella descrizione del set, che sono i due
+> posti in cui chi la usa lo legge prima di sbatterci.
+
+> **«Zero istanze» era 18, ed e' il numero su cui si decide se una scrittura sia sicura.** La
+> voce dichiarava le due famiglie di griglia a zero consumatori; camminando il file sono 6 di
+> `.grid-row` e 12 di `.grid-column`, tutte dentro una vetrina di verifica su Layout. Il
+> rischio del passo restava zero — nessuna sulle Pagine di esempio — ma la conclusione era
+> giusta per la ragione sbagliata. *Ri-censire prima di eseguire vale anche quando la voce
+> l'hai scritta tu due giorni fa.*
+
+> **Due nomenclature per la stessa famiglia producono un buco di copertura che non esiste.** Le
+> soglie di wrap si chiamano in due modi — `wrap/xs-1-sm-2-md-3` nomina la **transizione**
+> (quante celle per linea a ogni banda), `wrap/min-width/sm-6-md-4` nomina la **colonna** — e
+> due coppie sono **duplicati esatti**. Lo stesso vale per le larghezze:
+> `content/col-«infisso»-N` e `recipe/xs-12-…` sono la stessa cosa con due nomi. Conseguenza
+> sul conto: la voce dichiarava **sette** token da creare e ne servivano **due**, perche' le
+> rampe a un solo scatto il token ce l'avevano gia' sotto l'altro nome. *Un censimento di
+> copertura fatto sui NOMI sovrastima il buco quanto sono le nomenclature; quello che regge
+> joina per VALORE.*
+
+> ⚠ **Cinque token di griglia portavano `ALL_SCOPES`**, che `PIANO.md` vieta —
+> `recipe/xs-12-md-4`, `recipe/xs-12-md-8`, `wrap/min-width/{md-8, md-4, sm-4}`: uno scope aperto
+> offre una larghezza di colonna in ogni campo del pannello, compresi quelli in cui non
+> significa niente. Portati a `WIDTH_HEIGHT`, che e' quello dei loro quattordici fratelli
+> diretti — **19 su 19**, residuo zero. *L'incoerenza fra fratelli dentro una famiglia di token
+> si legge in una tabella e non chiede il kit*, e uno scope non rende: zero pixel per
+> costruzione.
+
+> **La tela di una variante coi morsetti legati mostra il modo di DEFAULT della collection, e a
+> xs sette recipe su otto sono la colonna piena.** Quindi sulla tela si somigliano tutte, ed e'
+> corretto: la differenza vive nella vetrina per modo. Chi guarda il set e conclude «sono
+> duplicate» sta leggendo il modo `xs` di otto rampe che a xs coincidono davvero — ed e' anche
+> la ragione per cui una vetrina per modo non e' documentazione facoltativa su una famiglia
+> pilotata dai modi: e' l'unico posto in cui il componente e' visibile.
+
+⚠ **E il gate d'igiene ha trovato uno sbordo che non era mio.** Su `Layout` il blocco
+`.page-background` sbordava di **32** — `sample tray` 3872 + `col` 380 + gutter 24 = 4276 dentro
+un `body` da 4244, in una frame `FIXED 4388` che ne chiede 4420 — e non c'entra niente con
+`.grid-column`, che sta in un altro blocco. Allargata dello sbordo esatto: **zero sbordi, zero
+sovrapposizioni, gutter 76** fra i due frame di primo livello. *Il gate d'igiene e' la riga dopo
+ogni scrittura che cambia una dimensione, e quello che trova non e' per forza quello che hai
+appena scritto.*
+
+⚠ Su una page costruita con FRAME di primo livello (Layout e' una di quelle) il gate sui margini
+di SECTION risponde `[]` **senza aver guardato niente**: il predicato che funziona ovunque e' lo
+**sbordo figlio contro genitore**, che non chiede di sapere com'e' fatta la page.
