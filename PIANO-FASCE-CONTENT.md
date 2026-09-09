@@ -317,3 +317,71 @@ costruzione non poteva muoversi: l'overlay non tocca mai il componente che docum
 
 ⚠ Tre residui di igiene **preesistenti** sulla fila Foundations, non introdotti qui: `Color`
 ha 56px di margine inferiore, `Spacing` 42, `Motion` `[70,40,31,40]` invece di `[0,0,0,0]`.
+
+---
+
+## 8. L'overlay applicato su Layout — e il censimento che ha cambiato il lavoro
+
+Applicato ai blocchi STRUCTURE della page **Layout**, cioè quelli che rendono come cartigli
+apparentemente vuoti. **Cancello: 204 frame, `ok: true`, zero stantie e zero sbordi, quattro
+impronte identiche riga per riga al baseline** (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`) — previsto prima di scrivere, perché la struttura `campione`/`misure` non tocca
+nessun valore del componente: i cinque `sample tray` misurano lo stesso box prima e dopo.
+
+### Il predicato del censimento, e perché il primo era sbagliato
+
+⚠ La prima camminata si fermava al **primo COMPONENT di ogni figlio di primo livello** della
+page e ha risposto **due blocchi**, con un campione solo (`form-fieldset`). I quattordici
+blocchi stanno **dentro** `Layout - Elementi strutturali`, quindi «il primo componente per
+sottoalbero» li collassava tutti in uno — e la risposta era plausibile, non vuota. Il
+predicato che regge scende senza fermarsi al primo contenitore e si arresta **sul tipo**
+(`COMPONENT` / `COMPONENT_SET`), che è il confine vero fra il cartiglio e il campione.
+
+### Quello che il censimento profondo ha detto: sei su dodici non hanno niente da mostrare
+
+Misurate **tutte le varianti** di ogni set e i discendenti fino a profondità 3 — non la sola
+radice, perché una spaziatura può stare sullo SLOT (`.content-wrap` la porta lì):
+
+| componente | spaziatura | token |
+|---|---|---|
+| `.content-wrap` | slot `container` padding **12** per lato | `tech/grid/margin` |
+| `.content` | padding-bottom **16** (margine sotto la fascia) | `component/main/section/margin-bottom` |
+| `.content-multiwrap` (3 varianti) | padding-bottom **16** | `component/main/section/margin-bottom` |
+| `.grid-row` (`spaced`, `spaced-fixed`) | padding-top **16** | `component/main/row-space/margin-top` |
+| `.offcanvas-item` | padding-bottom **24** | `component/offcanvas/obj-gap` |
+| **`.body`** | — | — |
+| **`.grid-column`** (8 recipe su 8) | — | — |
+| **`.content-editable-area`** | — | — |
+| **`.tab-panel`** (2 varianti) | — | — |
+| **`.tab-content`** | — | — |
+| **`.offcanvas-panel`** (4 varianti) | — | — |
+| **`.page-background`** | — | — |
+
+**Sette blocchi su tredici non hanno nessuna spaziatura**, quindi l'overlay su di loro non
+disegna niente — e non è una lacuna da riempire: è la misura. Sono contenitori puri, che nel
+kit non portano né margini né padding propri. *Rendere visibile una struttura invisibile
+funziona dove la struttura ha una geometria; dove non ce l'ha, l'overlay non è lo strumento e
+inventare una banda modellerebbe una spaziatura che il kit non ha.*
+
+⚠ **`.grid-column` a zero su tutte e otto le recipe è coerente, non un difetto.** In Bootstrap
+ogni `.col-*` ha `padding: 0 12`, ma questo file modella il gutter come **`itemSpacing` della
+riga** — ed è infatti dove sta: `.grid-row recipe=base` porta `columns` con `itemSpacing 24 =
+tech/grid/gutter-width`. Quel gap però **non è disegnabile**: lo slot `columns` è vuoto, e un
+gap fra zero elementi non ha uno spazio da marcare.
+
+### Le nove bande posate
+
+`.content-wrap` 2 (padding, rosa) · `.content` 1 · `.content-multiwrap` 3 (una per variante) ·
+`.grid-row` 2 (sulle due recipe che hanno il margine) · `.offcanvas-item` 1 — tutte con il
+valore **letto dai `boundVariables`** del nodo e il token nel nome dell'istanza.
+
+⚠ Su un COMPONENT_SET le bande si posano **alle coordinate della variante** dentro `misure`,
+con vincoli `MIN/MIN`: il valore cambia per variante, quindi una banda sola sul set intero
+sarebbe falsa. È la stessa forma già usata su `content-pills`.
+
+⚠ **`layoutPositioning = 'ABSOLUTE'` non si SCRIVE su un figlio di un frame senza
+auto-layout** (*«Can only set layoutPositioning = ABSOLUTE if the parent node has layoutMode
+!== NONE»*), anche se in lettura quel campo riporta già `ABSOLUTE` — su un genitore senza
+auto-layout i figli sono assoluti per definizione. Il `misure` ha `layoutMode: NONE`, quindi
+sulle bande la riga va omessa: bastano `x`/`y`. La chiamata che l'ha sollevata era
+transazionale e non ha applicato niente, che è il verso giusto in cui fallire.
