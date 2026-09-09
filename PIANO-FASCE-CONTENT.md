@@ -385,3 +385,78 @@ auto-layout** (*«Can only set layoutPositioning = ABSOLUTE if the parent node h
 auto-layout i figli sono assoluti per definizione. Il `misure` ha `layoutMode: NONE`, quindi
 sulle bande la riga va omessa: bastano `x`/`y`. La chiamata che l'ha sollevata era
 transazionale e non ha applicato niente, che è il verso giusto in cui fallire.
+
+---
+
+## 9. L'overlay non è un componente: bordi, colonne, e la rimozione
+
+⚠ **§7 e §8 restano come archivio di ciò che è stato misurato, e descrivono un modello che non
+esiste più**: i tre COMPONENT (`measure-band`, `measure-box`, `measure-grid`) sono stati
+**cancellati** su decisione dell'utente — *«secondo me non servono i component per 'sta roba…
+al limite variabili in collection documentation»*. Le misure e le trappole di quelle sezioni
+valgono; la loro forma no.
+
+### Che cosa resta e che cosa se ne va
+
+| | |
+|---|---|
+| **resta** | le **4 variabili** in `.Documentation` — `overlay/box/{border,badge}` (#0E7C7B / #0B5F5E), `overlay/column/{fill,badge}` (#7C5CD6 / #5B3FA8) — e i **42 nodi già posati**, staccati, che restano dove sono |
+| **se ne va** | i tre main, e la sezione **«Overlay di misura»** di Foundations |
+
+**Un overlay è materiale POSATO, non un pezzo riusabile.** Nessuno lo inserisce dal pannello:
+lo si disegna sopra il campione che si sta documentando, con il valore letto dai
+`boundVariables` di quel campione. Tre componenti in una libreria pubblicata per una cosa che
+non si istanzia sono tre righe in più nel catalogo e zero valore; i colori — che sono l'unica
+parte davvero condivisa — li portano già le variabili.
+
+**`detachInstance()` è la forma giusta della rimozione**: i 42 nodi restano al loro posto come
+FRAME, e con l'istanza cade anche la property `label`, quindi i testi tornano TEXT ordinari
+che si editano a mano — che è esattamente ciò che l'utente aveva scelto quando ha risposto
+*«a mano, con il token nel nome del nodo»*. Cancellare le istanze avrebbe buttato via nove
+bande, ventotto box e due griglie già posate.
+
+⚠ **`measure-box` e `measure-grid` erano SCIOLTI al primo livello di Foundations** — cioè il
+punto 3 del gate d'igiene violato da chi li aveva creati (io), e visibile solo leggendo la
+catena dei genitori prima di cancellare. Il gate rieseguito dopo dà: 10 sezioni, gutter **80
+uniforme**, `y = 0`, origine `(0,0)`, **zero materiale sciolto**.
+
+### Le etichette non portano pixel, e la ragione è il contratto del componente
+
+⚠ Le prime 28 etichette dei box scrivevano la misura della **tela di autorazione**
+(`1200 × 100`), che è un numero stale e che **misdescrive un contenitore elastico**. La tela di
+una variante è `FIXED` per costruzione: il contratto elastico non sta in
+`layoutSizingHorizontal`, sta nei **clamp legati** (`minWidth`/`maxWidth` → `tech/grid/*`).
+Riscritte tutte come `<classe/variante> · fluido` oppure
+`<variante> · min <token> · max <token>` — per esempio
+`recipe=xs-12-sm-4 · min tech/grid/wrap/min-width/sm-4 · max tech/grid/width/content/recipe/xs-12-sm-4`.
+
+Le **bande** invece i pixel li tengono: 12, 16, 24 sono valori veri del kit, e il token sta nel
+nome del nodo accanto al numero.
+
+### La griglia, e la conferma di fedeltà che ha regalato
+
+`measure-grid` posava 12 colonne `FILL` con `paddingLeft/Right` legati a `tech/grid/margin` e
+`itemSpacing` a `tech/grid/gutter-width`. Su `.grid-row recipe=base` le colonne sono uscite di
+**73** esatti — `(1140 − 11×24)/12` — cioè l'aritmetica Bootstrap alla cifra, senza che nessun
+numero fosse scritto a mano. *Un overlay costruito sui token invece che sui numeri verifica il
+componente che documenta.*
+
+⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato e ne perde i campi non-colore**:
+l'`opacity: 0.12` delle colonne spariva, e il render legge il **grezzo**. Si assegna
+l'opacità sull'oggetto restituito, prima di scrivere `fills`. E le istanze restavano opache
+con `overrides` che elencava solo `["height","name","width"]` — la classe già nota
+*«un'istanza può divergere dalla main con `overrides` vuoto»*: si ripara copiando i `fills`
+della main sulle 24 colonne.
+
+### Cancello
+
+**204 frame, `ok: true`, zero stantie e zero sbordi, quattro impronte identiche riga per riga
+al baseline** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma **678 931,6942** —
+misurate dopo il detach, dopo la cancellazione dei main e dopo quella della sezione. Un overlay
+non tocca mai il componente che documenta, quindi il cancello **non poteva** muoversi: era una
+previsione, non una speranza.
+
+⚠ **Aperta, e nominata**: `RESIDUI.md` §65 dichiara che le recipe di `.grid-column` non hanno
+nessun legame ai token di griglia. Non è più vero — sono state rinominate (`xs-12`,
+`xs-12-sm-4`, …) e portano i **clamp legati**, che è esattamente ciò che le etichette
+dell'overlay leggono. La voce va ri-misurata prima di eseguirla.
