@@ -19057,3 +19057,104 @@ nodo `content-campaign-alfa` che e' un'istanza di `.content`. *Un id scritto in 
 fotografia con una data: prima di citarlo come prova, risolvilo* — e la prova che dice **cosa e'
 successo**, invece del solo «non c'e' piu'», e' il baseline committato del gate, che porta il
 nome della page e i tre id di allora.
+
+## Le 68 fasce migrate su `content-pills` (09/09) — e i due numeri che erano sbagliati
+
+Direttiva dell'utente: **«migriamo le 68 fasce su content-pills»**. Eseguito: **229 blocchi**
+— 57 per banda a xs · md · lg e **58 a sm**, su **30 slug** — con le **quattro impronte del
+gate identiche riga per riga** al baseline (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`, somma 678 931,6942), `stantie: []`, `sbordi: []`. Rapporto, artefatti e
+classificazione dei residui in
+[`scratchpad/migra-pills/RAPPORTO.md`](scratchpad/migra-pills/RAPPORTO.md).
+
+> **Su una migrazione strutturale il cancello delle altezze e' necessario e NON sufficiente,
+> ed e' la ragione per cui la verifica vera sono le POSE.** Sostituire un guscio conserva il
+> totale della pagina per costruzione e puo' spostare tutto quello che ci sta dentro: le 229
+> pose `(x, y, w, h)` catturate **prima** e rilette in chiamate pulite **dopo** tornano
+> **229 su 229 identiche**, e ricalcolate contro l'aritmetica Bootstrap del kit **229 su 229
+> conformi entro 0,5px**. Il primo cancello prova che la pagina non si e' mossa; il secondo
+> che non si e' mosso niente **dentro** la pagina; il terzo che il modello e' quello del kit e
+> non un numero che si conserva per caso.
+
+**Fatti da non ri-derivare** (l'aritmetica che le 229 pose verificano):
+
+```
+box(W, banda) = W  se xs (il .container e' FLUIDO)   ·   altrimenti 744 / 964 / 1164
+contenuto     = box − 24
+piena   : w = contenuto,          x = (W − box)/2 + 12
+stretta : w = box·10/12 − 24,     x = (W − box)/2 + 12 + box/12
+```
+
+⚠ **A sm `stretta` rende come `piena`** (24 / 720 su tutte e due), perche' l'infisso `md` di
+`col-md-10 col-md-push-1` non si applica sotto 992. E' il kit: chi legge le due varianti
+affiancate a sm le trova identiche e conclude che una sia di troppo.
+
+> ⚠ **CORREZIONE al messaggio del commit `fc80331` e al corpo del suo PR, che dicono «33 e 33
+> delle 68».** Il numero veniva dalla lettura della colonna **piu' esterna** della catena, ed
+> e' sbagliato: le rampe vere delle 68 sono **46 `stretta` · 19 `piena` · 3 singoletti**. Lato
+> Figma la migrazione e' **40 `stretta` · 17 `piena`** per banda. La ripartizione a meta' era
+> per giunta il risultato piu' plausibile possibile, ed e' questo ad averla resa invisibile.
+
+> **La rampa di una colonna e' il PRODOTTO di tutta la catena che la contiene, non uno dei due
+> estremi — e le due letture sbagliate coincidono proprio dove il difetto e' piu' grosso.** Su
+> `a01` la colonna che decide sta **in mezzo**:
+> `col-sm-12 › row › col-md-10 col-md-push-1 › #main › row › col-xs-12 › pill`. Registrando la
+> prima si legge `12/12/12/12`; registrando l'ultima anche. Corretto `componi()` in
+> `scratchpad/censimento_fasce_pill.py` — che moltiplica larghezze e accumula i push in
+> dodicesimi del `.container` — la ripartizione passa da «33 e 33» a **46/19/3**, e solo con
+> quella riconcilia col lato Figma: con nessuna delle due letture per estremo tornava.
+
+> **La riconciliazione fra i due lati non e' un totale, e' un JOIN per slug — e nomina ogni
+> scarto.** `68 − 12 esclusi + 1 Figma-only = 57`. Fra i dodici: `banner` **non ha un frame
+> Figma** (e' la schermata ritirata dal ciclo), `menu-detail` e' **Figma-only** (specchio di
+> `menu`, quindi la migrazione ne ha *una in piu'* del kit), tre sono i singoletti di rampa,
+> e gli altri sono catene di forma diversa. Confrontare 68 con 57 senza il join lascia un
+> «−11» che non dice niente.
+
+> ⚠ **Un'istanza di un component SET espone TUTTE le property del set, fuse.** Su ogni istanza
+> di `content-pills` sono presenti sia `pills piena#…` sia `pills stretta#…`, quindi il
+> predicato «ha la chiave `pills piena`» ha classificato **114 righe su 114 come `piena`**
+> mentre le larghezze (779 / 946) erano evidentemente `stretta`. La variante risolta si legge
+> in `componentProperties['colonna'].value`, e con quella il conto e' uscito **34/80 e 35/80**,
+> identico al registro. *Un censimento che legge la presenza di una chiave sta misurando il
+> set, non l'istanza.*
+
+> ⚠ **E il predicato gemello, sul NOME, sbaglia nell'altro verso: «e' gia' migrata?» non si
+> legge dal nome dell'istanza**, perche' la migrazione **copia sull'istanza il nome del frame
+> grezzo** — che porta le classi del kit, cioe' l'ancora (regola del 09/09 sulla griglia). Un
+> censimento che cerca un nodo chiamato `content-pills` scende *dentro* l'istanza e ritrova la
+> pill: 108 catene «non migrate» dove ce n'erano 51. Si riconosce dallo **slot**
+> (`pills piena` / `pills stretta`) o da `mainComponent`. Dodicesima volta che un predicato sul
+> nome risponde a un'altra domanda senza fallire.
+
+> **Un difetto della SONDA ha una firma uniforme su una banda intera.** Il controllo
+> dell'aritmetica ha accusato prima **157** pose e poi **55**, e le 55 erano tutte a xs, tutte
+> con lo stesso scarto (`x=12 w=390` osservati contro `x=24 w=366` attesi): a xs il
+> `.container` e' **fluido**, quindi la mia `container()` restituiva gia' `W − 24` e la formula
+> sottraeva il gutter una seconda volta. *Un difetto vero ha quasi sempre una forma; se lo
+> scarto e' identico su tutta una banda, il primo sospettato e' il metro.*
+
+### La guardia che mancava, e la ragione per cui non e' arrivata al file
+
+Il classificatore verificava la **forma della catena** — slot `wrap`, `.content-wrap`, slot
+`container` col padding 12/12 — e non che **la pill fosse l'unico contenuto** del contenitore.
+Su `profilo` il `container` tiene la pill **accanto a una griglia di card**: migrandolo, la
+griglia e' finita fuori e la pagina e' scesa di **624**.
+
+> **La guardia per NODO, dentro la passata, e' quella che protegge; il cancello di fine giro
+> arriva quando il danno e' gia' scritto.** Qui la guardia rilegge l'altezza del frame di banda
+> prima e dopo **ogni singola** sostituzione e **solleva** su qualunque variazione: siccome
+> `use_figma` e' transazionale, il lotto intero e' stato annullato e il file non ha mai visto i
+> −624. Il predicato definitivo aggiunge `children.length === 1` su ogni nodo della catena.
+
+> ⚠ **Dopo un `appendChild` in uno SLOT i riferimenti restano stantii anche ri-camminando dalla
+> nuova istanza** — non solo quelli raccolti prima. La posa si verifica in una **chiamata
+> pulita successiva**, e dentro la chiamata che scrive si leggono solo i campi del nodo appena
+> creato.
+
+⚠ **Che cosa resta, e non e' un difetto**: delle 51 catene residue per banda, **15 sono
+`.content-multiwrap`** (che hanno gia' il proprio componente su Layout) e **27 sono fasce
+multi-pill** — fuori dalle 68 per definizione, visto che il kit conta 118 pill su 91 fasce e
+solo 82 sono a pill sola. Le altre nove hanno una forma di catena diversa (senza `row`, senza
+`col`, dentro un accordion, con righe annidate) e chiedono un giro con la misura kit-side
+davanti. Classificazione completa in `RESIDUI.md` §65.

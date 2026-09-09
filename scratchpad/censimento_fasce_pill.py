@@ -44,13 +44,37 @@ def push(c):
     return out
 
 
-def firma(c):
-    """La rampa di larghezza della colonna che contiene la pill, col push."""
-    if c is None:
+def componi(catena):
+    """La rampa della pill in dodicesimi del `.container`, e il suo push.
+
+    ⚠ NON e' la larghezza di UNA colonna. In Bootstrap ogni colonna si ridivide
+    in 12 e una riga annidata vale il box della colonna madre, quindi la larghezza
+    della pill e' il PRODOTTO di tutta la catena di `col-*` che la contiene — e
+    su `a01` la colonna che decide sta IN MEZZO:
+        col-sm-12 > row > col-md-10 col-md-push-1 > #main > row > col-xs-12 > pill
+    Registrando la prima si legge `12/12/12/12`; registrando l'ultima anche. Le
+    due letture sbagliate sono indistinguibili proprio dove il difetto e' piu'
+    grosso, ed e' per questo che vanno composte.
+    """
+    larg = [12.0, 12.0, 12.0, 12.0]      # dodicesimi del container
+    pu = [0.0, 0.0, 0.0, 0.0]            # push, in dodicesimi del container
+    for c in catena:
+        l, p = larghezze(c), push(c)
+        for i in range(4):
+            pu[i] += larg[i] * p[i] / 12.0
+            larg[i] = larg[i] * l[i] / 12.0
+    return larg, pu
+
+
+def firma(catena):
+    """La rampa composta, come stringa confrontabile."""
+    if not catena:
         return "nessuna"
-    p = push(c)
-    r = "/".join(map(str, larghezze(c)))
-    return r + ("" if not any(p) else " push" + "/".join(map(str, p)))
+    larg, pu = componi(catena)
+    def n(x):
+        return str(int(round(x))) if abs(x - round(x)) < 0.01 else f"{x:.2f}"
+    r = "/".join(n(x) for x in larg)
+    return r + ("" if not any(pu) else " push" + "/".join(n(x) for x in pu))
 
 
 def assembla(dest):
@@ -97,39 +121,57 @@ def leggi(asm):
         m = trova_main(a.radice)
         if not m:
             continue
-        for blocco in m.figli:
+        i_content = -1
+        for i_figlio, blocco in enumerate(m.figli):
             c = classi(blocco)
             if "content" not in c:
                 continue
+            i_content += 1
             pills, heads = [], []
             wraps = [w for w in blocco.figli if "content-wrap" in classi(w)]
 
-            def cammina(n, prima_col):
+            def cammina(n, catena):
                 cc = classi(n)
                 if "main-pills" in cc:
                     tone = " ".join(sorted(
                         x for x in cc if x.startswith("main-pills") and x != "main-pills"
                     )) or "base"
                     # dentro la pill non si cerca l'heading DI FASCIA
-                    pills.append((prima_col, tone))
+                    pills.append((catena, tone))
                     return
                 if n.tag in HEAD and ("content-heading" in cc or "area-heading" in cc):
                     heads.append(n.tag + "." + " ".join(sorted(cc)))
-                pc = prima_col
-                if pc is None and any(x.startswith("col-") for x in cc):
-                    pc = n.classi
+                # si accumula TUTTA la catena di colonne: la larghezza della pill
+                # e' il loro prodotto (v. `componi`), non una delle due estremita'.
+                pc = catena
+                if any(x.startswith("col-") for x in cc):
+                    pc = catena + [n.classi]
                 for f in n.figli:
                     cammina(f, pc)
 
-            cammina(blocco, None)
+            cammina(blocco, [])
             if not pills:
                 continue
             fasce.append(dict(
-                pagina=nome[:-5], pills=pills, heads=heads,
+                pagina=nome[:-5], i_figlio=i_figlio, i_content=i_content,
+                classi=blocco.classi or "", pills=pills, heads=heads,
                 multiwrap="content-multiwrap" in c, nwrap=len(wraps),
                 bg=sorted({x for wp in wraps for x in classi(wp) if x.startswith("bg-")}),
             ))
     return fasce
+
+
+def dettaglio(sem):
+    """Una riga per fascia candidata: e' la lista di lavoro della migrazione.
+
+    slug · indice del blocco fra i .content di <main> · rampa della colonna · tone
+    """
+    print("slug\ti_content\ti_figlio\tcolonna\ttone\tclassi_blocco")
+    for f in sorted(sem, key=lambda f: (f["pagina"], f["i_content"])):
+        print("\t".join([
+            f["pagina"], str(f["i_content"]), str(f["i_figlio"]),
+            firma(f["pills"][0][0]), f["pills"][0][1], f["classi"],
+        ]))
 
 
 def main():
@@ -142,6 +184,9 @@ def main():
 
     uno = [f for f in fasce if len(f["pills"]) == 1]
     pill = sum(len(f["pills"]) for f in fasce)
+    if "--dettaglio" in sys.argv:
+        dettaglio([f for f in uno if not f["multiwrap"]])
+        return
     print(f"pagine assemblate : {n}")
     print(f"fasce con pill    : {len(fasce)}  su {len({f['pagina'] for f in fasce})} pagine")
     print(f"pill totali       : {pill}")

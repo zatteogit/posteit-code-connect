@@ -2585,7 +2585,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i tre passi CHIUSI il 09/09, resta la coda dei 2470 grezzi
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09, resta la coda dei 2470 grezzi
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2790,12 +2790,24 @@ frequenti.
    anche senza il kit — i wrap delle multiwrap con pill portano un fondo (8 `bg-cyan`, 6
    `bg-white`), quelli delle 68 semplici no.
 
-   Colonna della pill nelle 68 semplici: **33 `12/12/12/12`** (25 pagine) e **33 `12/12/10/10`
-   push `0/0/1/1`** (16 pagine), piu' due singoletti dichiarati
-   (`12/12/12/10 push 0/0/0/1` e `12/10/10/10 push 0/1/1/1`, una pagina ciascuno) che si fanno
-   con la variante `piena` piu' un override. I **toni** non sono un asse di questa ricetta: li
-   porta gia' `main-pills` (`base` 38 · `basic` 16 · `collection-link` 4 · `clear` 3 ·
-   `showcase` 3 · `clear lead` 2 · `xs-basic` 2).
+   ⚠ **CORREZIONE del 09/09 — la ripartizione NON e' «33 e 33».** Quel numero (che sta anche
+   nel messaggio del commit `fc80331` e nel corpo del suo PR) veniva dalla lettura della
+   colonna **piu' esterna** della catena. La rampa di una pill e' il **prodotto** di tutta la
+   catena di `col-*` che la contiene, e su `a01` la colonna che decide sta **in mezzo**
+   (`col-sm-12 › row › col-md-10 col-md-push-1 › #main › row › col-xs-12 › pill`): registrando
+   la prima si legge `12/12/12/12`, registrando l'ultima anche. Corretto `componi()` in
+   `scratchpad/censimento_fasce_pill.py`, la ripartizione vera delle 68 e':
+
+   | rampa | fasce | pagine | variante |
+   |---|---:|---:|---|
+   | `12/12/10/10 push 0/0/1/1` | **46** | 30 | `stretta` |
+   | `12/12/12/12` | **19** | 11 | `piena` |
+   | `12/12/12/10 push 0/0/0/1` | 1 | `form-02` | `piena` + override |
+   | `12/10/10/10 push 0/1/1/1` | 1 | `form-esito-01` | `piena` + override |
+   | `12/7/5,83/5,83 push 0/0/1/1` | 1 | `scheda-default` blocco 18 | `piena` + override |
+
+   I **toni** non sono un asse di questa ricetta: li porta gia' `main-pills` (`base` 38 ·
+   `basic` 16 · `collection-link` 4 · `clear` 3 · `showcase` 3 · `clear lead` 2 · `xs-basic` 2).
 
    **Costruito**: `content-pills` **21834:5589**, sezione `Ricette content`, asse
    **`colonna = piena | stretta`**, struttura identica al fratello `content-cards`. Reso a lg
@@ -2807,6 +2819,11 @@ frequenti.
    ⚠ **Debito**: due property SLOT invece di una (`pills piena`, `pills stretta`), il debito
    noto di `createSlot()`. Mitigato col nome-per-ruolo, come su `main-pills`,
    `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase`.
+
+4. ✅ **Migrare le 68 fasce su `content-pills`** — **ESEGUITO il 09/09** (direttiva
+   dell'utente: *«migriamo le 68 fasce su content-pills»*). **229 blocchi**, tre cancelli
+   verdi, riconciliazione per slug e classificazione delle 51 catene residue: v. il primo
+   punto di «Che cosa resta aperto» qui sotto.
 
 #### Cinque findings del passo 1, che correggono o restringono la voce
 
@@ -2872,12 +2889,61 @@ utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `m
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
 
-#### Che cosa resta aperto dopo il passo 3
+#### Che cosa resta aperto dopo i quattro passi
 
-- **Le 68 fasce non sono state migrate su `content-pills`**: e' un giro suo, con la misura per
-  pagina davanti (quale variante, quale tono, che cosa va nello slot) — non una passata. Il
-  componente e' pronto e non ha consumatori, quindi il rischio della migrazione e' interamente
-  nel giro che la fara'.
+- ✅ **Le 68 fasce migrate su `content-pills`** — **ESEGUITO il 09/09**, passo 4. Rapporto e
+  artefatti in [`scratchpad/migra-pills/RAPPORTO.md`](scratchpad/migra-pills/RAPPORTO.md);
+  metodo e trappole in `CLAUDE.md`, sezione «Le 68 fasce migrate su `content-pills`».
+  **229 blocchi** — 57 per banda a xs · md · lg e **58 a sm**, su **30 slug** — con tre
+  cancelli: le 204 altezze **identiche riga per riga** al baseline (impronte
+  `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942); le **229 pose
+  identiche** prima/dopo; e le **229 pose conformi all'aritmetica Bootstrap del kit** entro
+  0,5px. ⚠ Su una migrazione strutturale il cancello delle altezze e' necessario e **non
+  sufficiente** — sostituire un guscio conserva il totale della pagina per costruzione — quindi
+  la verifica che conta sono le pose.
+
+  **Riconciliazione col kit, per slug**: `68 − 12 esclusi + 1 Figma-only = 57`.
+
+  | slug | kit | Figma | perche' |
+  |---|---:|---:|---|
+  | `banner` | 1 | 0 | **non ha un frame Figma**: schermata ritirata dal ciclo |
+  | `menu-detail` | 0 | **1** | schermata **Figma-only**, specchio di `menu` |
+  | `scheda-default` | 13 | 10 | 3 esclusi, fra cui il singoletto `12/7/5,83/5,83` |
+  | `brand` | 4 | 3 | 1 escluso |
+  | `cerca` | 2 | 1 | 1 escluso: il `container` porta un `padX` proprio |
+  | `cerca-risultati` | 1 | 0 | migrata **solo a sm** — incoerenza fra bande, da chiudere |
+  | `cerca-risultati-luoghi` | 1 | 0 | catena senza `row` |
+  | `form-02` · `form-esito-01` | 1+1 | 0 | i due singoletti di rampa |
+  | `myposte-index` · `profilo` | 1+1 | 0 | la pill sta direttamente nello slot del blocco |
+
+  **Le 51 catene residue per banda, classificate** (censimento in sola lettura,
+  `scratchpad/migra-pills/residui-xs.tsv` — 108 catene a xs, 57 migrate e 51 no):
+
+  | n | catena | slug | ragione |
+  |---:|---|---|---|
+  | 15 | `content-wrap[I] > container[S] > row > col > pill` | a01 a03–a06 b01–b05 landing premium menu menu-detail form-02 | **`.content-multiwrap`** (13 delle 14) + specchio `menu-detail` + singoletto `form-02` |
+  | 10 | `content[I] > wrap[S] > container > row > col > #main > pill` | ui-elements-form | fasce **multi-pill** |
+  | 5 | `content[S] > col > pill` | cerca-spedizioni | multi-pill |
+  | 4 | `content-wrap[I] > container[S] > row > col-structure > pill` | form-01 ×2 · form-privacy ×2 | multi-pill |
+  | 3 | `… > row > col > col > pill` | cerca-spedizioni | multi-pill, colonna annidata |
+  | 3 | `… > row > pill.main-pills-collection-link` | cerca-spedizioni | multi-pill, pill figlia della riga |
+  | 3 | `content-wrap[I] > container[S] > col > pill` | cerca · cerca-risultati · cerca-risultati-luoghi | catena **senza `row`** |
+  | 2 | `content-wrap[I] > container[S] > col-structure > row > pill` | login | multi-pill |
+  | 2 | `content-wrap[I] > container[S] > pill` | bacheca-messaggio · profilo | **nessun `row` ne' `col`** |
+  | 2 | `content[S] > pill` | myposte-index · scheda-default | pill nello slot del blocco |
+  | 1 | `… > col > row-cards > row-cards > pill` | home | righe annidate |
+  | 1 | `content[S] > panel-group > accordion > … > pill` | documentale | pill **dentro un accordion** |
+
+  Le prime sedici **non sono un difetto**: le multiwrap hanno gia' il proprio componente su
+  Layout, e le multi-pill sono fuori dalle 68 per definizione (il kit conta 118 pill su 91
+  fasce, e a pill sola sono 82, di cui 14 multiwrap). Le altre nove chiedono un giro con la
+  misura kit-side davanti — non una passata.
+
+  ⚠ **`cerca-risultati` e' migrata a sm e non alle altre tre bande**: e' un'incoerenza fra
+  bande della stessa pagina, cioe' il rilevatore di questo progetto applicato a se' stesso. A
+  xs, md e lg la catena e' `content-wrap[I] > container[S] > col > pill` — senza `row` — quindi
+  il classificatore la scarta correttamente; a sm ha la forma canonica. Da uniformare nel giro
+  che chiude le catene «senza `row`».
 - **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
   grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
 - **Le quattro voci a pill del catalogo `Fasce pronte` vanno ripuntate su `content-pills`** —
