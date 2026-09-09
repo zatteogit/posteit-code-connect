@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11820-284
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-bar.html
-// component=progress-bar-item
+// component=.progress-bar-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
