@@ -18647,6 +18647,92 @@ schema con lo slash abolito il 03/09, cioe' un'istanza scollegata. Li' porta `CE
 il kit allinea in cima, ed e' la banda in cui il secondo bottone flotta: il valore giusto e'
 l'opposto. Schermata **chiusa**, quindi e' il suo giro (`RESIDUI.md` §57).
 
+## Il contenitore non è l'inchiostro: §47 chiusa smentendo la propria misura (07/09)
+
+La voce dichiarava che lo slider modella la percentuale **pura** dove il kit dà quella della
+**corsa**, con Δ di 4 · 8 · 12 px sulla traccia e fino a 7 sulla bolla. Misurate le 12 istanze
+vive: **Δ ≤ 0,5 sulla traccia e sul pomello, ≤ 0,75 sulla bolla**, e lo 0,5 è l'arrotondamento a
+mezzo pixel di `(W−16)·v/100` dove cade su un frazionario (163,5 → 164). Il difetto non esiste.
+
+> **La voce misurava il `progress indicator`, che è un FRAME senza fill, senza stroke, senza
+> effect e senza ritaglio — un contenitore che non dipinge un pixel — e lo confrontava con la
+> traccia COLORATA del kit.** Il Δ che riportava, `16·v/100`, è esattamente la differenza fra
+> quel contenitore e l'inchiostro che contiene. *Ask what every count is a count of*, applicato
+> a una geometria invece che a una popolazione: la domanda che mancava non era «quanto misura»
+> ma «questo nodo dipinge?», e costa una riga (`fills`, `strokes`, `effects`, `clipsContent`).
+
+> **E il punto della voce che imponeva di misurare prima di costruire ha riformulato gli altri
+> tre.** «Va misurato il pomello vero, che è `::-webkit-slider-thumb` e nel DOM non ha una
+> scatola» — il pomello è **24**, non 16: `core.css:6389` lo dichiara (`width: 1.5rem`) e il
+> pixel lo conferma su 8 punti su 8. Il `16` del JS **non è la larghezza del pomello**, e il
+> commento del sorgente lo dice — *«calcoli basati empiricamente sulle dimensioni della
+> thumb»*. Cadono con lui: «la traccia finisce sul bordo sinistro del pomello» (falso: il
+> pomello **sovrappone** la coda della traccia di `8·v/100`, cioè 2 · 4 · 6, indipendente da
+> `W`), il punto 2 che chiedeva di ri-ancorarlo lì (sarebbe stato un difetto **introdotto**) e
+> la deriva della bolla, che non è `−9·v/100` ma **`−4 − v/100`**, cioè praticamente costante.
+
+**Fatti del kit da non ri-derivare**, presi dal sorgente e non inferiti (`utilita.js:973-1005`,
+`setRangeTrack`/`setRangeBubble` — le due formule sono **scritte** nel JS): traccia
+`(W−16)·v/100`, centro bolla `(W−25)·v/100 + 8`, pomello **24×24** con centro
+`(W−24)·v/100 + 12`; pista `.form-range-track` alta 6,4 e `#0047bb` come il pomello. Il disco
+grigio del disabilitato è un altro oggetto — `.form-range-disabled .form-range-track::after`,
+24×24 a `right: -1.25rem`, quindi centrato a `fine traccia + 8` — e **coincide col pomello
+abilitato solo a v = 50**, che è l'unico valore su cui il kit lo rende.
+
+> **Il predicato che separa due oggetti dello stesso colore non è il colore, ed è per questo
+> che la prima sonda misurava la traccia su metà del campione.** Pomello e pista sono tutti e
+> due `#0047bb`: campionare «le righe sotto la pista» chiede di indovinare una `y`, e a 768 e
+> 1024 la riga cadeva ancora dentro la traccia (inchiostro 183 e 506 invece di ~23). Il
+> predicato che regge è l'**altezza della corsa di blu colonna per colonna** — 6,4 la pista, 24
+> il pomello: si tiene la corsa alta più di 12, a qualunque valore e senza sapere dove sia.
+> ⚠ E l'inchiostro che ne esce, **20,5 costante**, non è il diametro: è la corda del disco alla
+> quota in cui la sua altezza è 12, che per D = 24 vale `2√(144−36)` = 20,78.
+
+### I tre disaccordi Code Connect, chiusi in tre modi diversi
+
+`check_template_variants` **PROBLEMI 0**, `check_template_enums` nessun drift, `tsc` pulito. Il
+punto è che *la correzione di un disaccordo non è sempre «mappare il valore»*:
+
+- **`slider [value]`: mappati tutti e cinque.** Il set ne ha 5 e il template ne mappava 3, e i
+  due mancanti — `25` e `75` — sono **quelli che il kit rende davvero** (i tre `input[type=range]`
+  valgono 25 · 75 · 50). Terza occorrenza della firma di `Full Width At Xs` e `Is Link`:
+  `getEnum` su un valore non mappato dà `undefined`, l'attributo esce `value=""`, **il markup
+  resta valido** e né `tsc` né un parse se ne accorgono.
+- **`box-message-large [breakpoint]`: lettura rimossa.** L'asse aveva **un valore solo**, cioè
+  non discriminava niente, ed è stato tolto dal set. Il fatto del kit che dichiarava — la forma
+  `large` **a xs non esiste** — resta, in prosa: *quando un asse muore, ciò che va conservato è
+  la misura che lo giustificava, non il `getEnum`.*
+- **`button-icon [Size] responsive`: dichiarato, non mappato.** Non ha ancora — nel kit
+  `.btn-icon` compare **una volta sola** (`sustainability.html:24`) e **mai** con
+  `.btn-responsive`; in Figma le 12 varianti hanno 48 istanze e tutte e 48 risalgono a un FRAME
+  orfano `Buttons Inline` con `parent === null`. Mapparlo vorrebbe dire **inventare un'ancora**.
+
+> **Un problema dichiarato che il gate non sa leggere degrada il gate — e una dichiarazione
+> letta da UNO SOLO dei due gate lascia l'altro rosso.** I due rispondono alla stessa domanda da
+> due fotografie diverse (`check_template_variants` dal Plugin API, `check_template_enums` dal
+> dump REST): il marcatore nuovo lo leggono **tutti e due**.
+>
+> ```
+> // cc-gate: valore-non-mappato-dichiarato: <Asse>=<valore>[,<valore>]
+> ```
+>
+> ⚠ È per **coppia asse/valore**, non un interruttore per file: un valore nuovo sullo stesso
+> asse torna a essere un problema, che è il punto. Mutation test su tutti e due — marcatore
+> rimosso, dichiarazione spostata su un altro valore, chiave morta aggiunta al mapping: **tre
+> rossi su tre**.
+
+> ⚠ **`getInstancesAsync` marca «ghost» tutto ciò che sta su una page non caricata, e il falso
+> positivo è indistinguibile da quello vero.** Risalendo finché non si trova una PAGE, le
+> varianti `Size=default` di `button-icon` — che hanno consumatori su Input e Action — uscivano
+> anche loro «(ghost)». Il test che regge non è la risalita: è **la radice vera**
+> (`n.parent === null` su ciò che si raggiunge), che sulle 48 di `responsive` dice tutte lo
+> stesso frame orfano.
+
+⚠ **Resta la decisione di vocabolario**, che è un'altra cosa dal gate: quelle 12 varianti, per
+la direttiva del 28/08 («deprecata = cancellata»), andrebbero ritirate — ma è una cancellazione
+su un **set pubblicato**, cioè la classe che questo progetto lascia a chi possiede il sistema.
+Il censimento che la autorizza è già fatto e sta in `RESIDUI.md` §49.
+
 ## La stessa dichiarazione CSS rende due cose opposte, e a decidere è dove sta l'icona (08/09)
 
 Chiusa `RESIDUI.md` §57 su `link` e `title-link` — **sei varianti, zero pixel**: quattro
@@ -18820,3 +18906,38 @@ un wrap **822** («Il mondo Poste» `h3` + `ul` di 12 voci = **564**, e una card
 `panel-cards-basic` = **218**). I due link: «Bacheca» **94,67×24** con `padding: 2px 0`, «Le
 tue prenotazioni» **184,81×24** con **`padding: 2px 4px`** (la regola sul fratello
 adiacente), `column-gap: 16`, container **40** con una riga e **80** con due.
+
+## La radice di uno SLOT staccato si legge come un FRAME orfano (08/09)
+
+L'utente ha autorizzato il ritiro delle 12 varianti `Size=responsive` di `button-icon`, che il
+censimento del 07/09 dava per «senza ancora né consumatori vivi». **Il ri-censimento prima di
+eseguire ha smentito tutte e due le metà**: la cancellazione avrebbe distrutto **48 istanze
+vive** su `ui-elements-form`, senza undo. Dettaglio in `RESIDUI.md` §49-bis.
+
+> ⚠ **Risalendo il `parent` da un nodo raggiunto per ID NUDO, il contenuto autorato dentro uno
+> SLOT porta alla radice del suo albero STACCATO — `parent === null`, e col NOME DELLO SLOT.**
+> Si legge come un frame di lavoro dimenticato, e qui il nome (`Buttons Inline`) lo rendeva
+> perfino plausibile. Il test della «radice vera» era stato introdotto il 07/09 *proprio* per
+> smascherare i falsi ghost di `getInstancesAsync` su page non caricate: ne produce uno suo, e
+> nella direzione peggiore — dice «morto» di ciò che è vivo. Il censimento che regge cammina i
+> **frame di pagina**, entrando in un'INSTANCE **solo attraverso uno SLOT**.
+
+> **La classe da censire non si sceglie a memoria: si legge nel componente che si sta per
+> cancellare.** Avevo censito `.btn-icon` (1 occorrenza, mai con `.btn-responsive`) mentre
+> l'ancora della famiglia è **`.btn-cta`** — scritta nel commento di apertura del template, due
+> righe sopra la mappatura che stavo dichiarando priva di ancora. Con la classe giusta le
+> occorrenze sono **26**, e 12 stanno nell'include che la schermata consumatrice rende.
+
+> **Due ragioni indipendenti che dicono entrambe «morto» sono ciò che rende credibile un
+> censimento falso** — terza occorrenza dopo `box-message-rack-file` (05/09) e le istanze
+> scollegate del 02/09. Con una ragione sola qualcosa emerge; con due, ogni verifica
+> indipendente conferma lo zero. *Il corollario operativo non è misurare meglio: è che
+> l'autorizzazione a cancellare non si eredita da un censimento scritto, nemmeno proprio, e
+> nemmeno del giorno prima.*
+
+**Fatti del kit da non ri-derivare**: `.btn.btn-responsive.btn-cta` compare **26 volte** nel
+markup ed è dichiarata in **due bande chiuse** — `core.css:13501` (`max-width: 767`) e `:13712`
+(`768–991`) — con `padding: 2px 5px` sopra il `.btn-responsive` base (`padding: 2px 20px`,
+14/30, `height: 2.25rem` = **36**). Da md cade sulla regola base. ⚠ `.btn-responsive`
+**sostituisce** `.btn-xs`: nel kit non compaiono mai insieme.
+
