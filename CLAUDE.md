@@ -19158,3 +19158,52 @@ multi-pill** — fuori dalle 68 per definizione, visto che il kit conta 118 pill
 solo 82 sono a pill sola. Le altre nove hanno una forma di catena diversa (senza `row`, senza
 `col`, dentro un accordion, con righe annidate) e chiedono un giro con la misura kit-side
 davanti. Classificazione completa in `RESIDUI.md` §65.
+
+## Il catalogo e' il giunto che misura la migrazione (09/09)
+
+Direttiva dell'utente subito dopo le 68 fasce: *«ripuntiamo le quattro voci di Fasce pronte su
+content-pills»*. Fatto — `02-pill-lead` → `colonna=piena`, `03-pill-dettagli` · `04-pill-link` ·
+`09-vetrina` → `colonna=stretta` — con la **posa identica riga per riga** su tutte e dodici le
+misure (card, istanza, pill), le card invariate e le **quattro impronte del cancello identiche
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+Dettaglio in [`scratchpad/migra-pills/RAPPORTO.md`](scratchpad/migra-pills/RAPPORTO.md).
+
+> **Il cancello non poteva muoversi, ed e' questo a rendere il giro leggibile invece che
+> fortunato.** Il catalogo non sta su «Pagine di esempio» e nessuna main e' stata toccata: il
+> risultato era **previsto prima di misurarlo**, quindi la verifica vera e' un'altra — la posa
+> `(x, y, w, h)` della pill dentro ogni scheda, catturata prima e riletta in chiamata pulita
+> dopo. *Su una sostituzione di guscio il totale si conserva per costruzione; a dire se
+> qualcosa si e' mosso e' solo cio' che sta dentro.*
+
+> **La variante si sceglie dal kit e la geometria la CONFERMA: sono due passi, non uno.** La
+> didascalia di ogni scheda nomina la sua fonte (`Landing · Main pills Lead`, `Scheda prodotto ·
+> Link utili`, `Brand · Aenean fermentum nisi`), e incrociandola con `kit-68-fasce.tsv` la rampa
+> esce da sola — `12/12/12/12` → **piena**, `12/12/10/10 push 0/0/1/1` → **stretta**. Solo dopo
+> si guarda che a 1024 le quattro schede rendessero gia' `940 @ 42` e `779 @ 122`, cioe'
+> l'aritmetica Bootstrap del passo 3. *Se si comincia dalla geometria, il kit non e' piu' una
+> prova: e' una conferma di quello che hai gia' deciso.*
+
+> **Cio' che la ricetta non porta resta override d'istanza, e su una scheda su quattro erano
+> due.** `02-pill-lead` aveva `paddingTop` legato a `component/main/row-space/margin-top` sulla
+> radice e `paddingBottom` legato a `component/main-pills/margin-bottom` sul `container`: due
+> valori che la ricetta non ha perche' non appartengono a **tutte** le fasce a pill. E il pin
+> `Typography Variant = pop` si copia dalla vecchia istanza su tutte e quattro — la ricetta non
+> lo porta di proposito, perche' il pop e' una classe del blocco di **pagina**.
+
+> **`09-vetrina` non contiene una `main-pills` ma una `pill-showcase`, e lo slot la accetta.**
+> La ricetta modella la **fascia** — il guscio, la colonna, il margine — non che cosa ci sta
+> dentro: e' la ragione per cui e' uno slot e non una property, e il caso che lo dimostra e'
+> quello in cui il contenuto viene da un'altra famiglia.
+
+**Il conto, che e' il risultato**: **9 voci su 12** stanno ora su una ricetta dedicata
+(`content-pills` ×4, `content-cards` ×3, `content-outcome`, `content-search`) e **3** sono
+ancora composizioni di `.content` — `01-libera` (che e' la composizione libera per definizione),
+`08-campagna` e `12-avanzamento`. *Un catalogo che tiene una istanza per scheda non e' una
+vetrina: e' il contatore della migrazione, e si legge in una chiamata leggendo il
+`mainComponent` di ognuna.*
+
+⚠ E il gate d'igiene ha trovato, sulla stessa page, uno sbordo **preesistente** che non c'entra
+con questo giro: nella sezione `Abstract`, `row — COMPONENT` era `FIXED 4651` con dentro
+`hero-intro` che hugga a **4675**. Allargati riga e sezione dello sbordo esatto (4731 → 4755),
+margini `[70,40,40,40]` conservati. *Il gate d'igiene e' la riga dopo ogni scrittura che cambia
+una dimensione, e quello che trova non e' per forza quello che hai appena scritto.*

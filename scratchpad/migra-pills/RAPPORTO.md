@@ -118,3 +118,90 @@ Sono scritte per esteso nel diario di progetto (`CLAUDE.md`, sezione del 09/09).
    riconosce dallo **slot**, o da `mainComponent`.
 5. **Dopo un `appendChild` in uno SLOT i riferimenti restano stantii anche ri-camminando**
    dalla nuova istanza: la posa si verifica in una **chiamata pulita** successiva.
+
+---
+
+## Il catalogo `Fasce pronte` ripuntato (09/09)
+
+Direttiva dell'utente subito dopo il passo 4: *«ripuntiamo le quattro voci di Fasce pronte su
+content-pills»*. Il catalogo (`21726:132446`, page `Fasce content (WIP)`) e' **il giunto che
+misura la migrazione**: dodici schede, ognuna con **una** istanza dentro, e il `mainComponent`
+di quell'istanza dice a che punto e'.
+
+### Censimento prima
+
+| scheda | main | didascalia (fonte nel kit) |
+|---|---|---|
+| `02-pill-lead` | `.content` | Landing · Main pills Lead · 1024 px |
+| `03-pill-dettagli` | `.content` | Scheda prodotto · Descrizione · 1024 px |
+| `04-pill-link` | `.content` | Scheda prodotto · Link utili · 1024 px |
+| `09-vetrina` | `.content` | Brand · Aenean fermentum nisi · 1024 px |
+
+Le altre otto: `content-cards` ×3, `content-outcome`, `content-search`, e tre composizioni
+`.content` (`01-libera`, `08-campagna`, `12-avanzamento`).
+
+### La variante scelta dal kit
+
+Incrociando la didascalia con `kit-68-fasce.tsv`:
+
+| scheda | riga del kit | rampa | tone | variante |
+|---|---|---|---|---|
+| `02-pill-lead` | `landing` blocco 1 | `12/12/12/12` | `main-pills-clear main-pills-lead` | **piena** |
+| `03-pill-dettagli` | `scheda-default` blocchi `base` | `12/12/10/10 push0/0/1/1` | `base` | **stretta** |
+| `04-pill-link` | `scheda-default` blocco 11 | `12/12/10/10 push0/0/1/1` | `main-pills-collection-link` | **stretta** |
+| `09-vetrina` | `brand` blocco 7 | `12/12/10/10 push0/0/1/1` | `main-pills-showcase` | **stretta** |
+
+E la geometria conferma, senza essere stata usata per decidere. A **1024** (md, box 964):
+
+```
+piena   : w = 964 − 24 = 940              x = (1024 − 964)/2 + 12 = 42
+stretta : w = 964·10/12 − 24 = 779,33     x = 42 + 964/12 = 122,33
+```
+
+Le quattro schede rendevano gia' `940 @ 42` e `779 @ 122`.
+
+### Che cosa la ricetta non porta
+
+`content-pills` porta gia': `paddingBottom` = `component/main/section/margin-bottom` sulla
+radice, `tech/grid/margin` ×2 + `tech/container/{min,max}-width` sul `container`,
+`tech/grid/width/container/col-md-push-1` sul `row` e
+`tech/grid/width/content/col-md-10` sullo slot (variante `stretta`).
+
+Restano **override d'istanza**, e su `02-pill-lead` erano due:
+
+- radice `paddingTop` → `component/main/row-space/margin-top`
+- `container` `paddingBottom` → `component/main-pills/margin-bottom`
+
+Piu' il pin `Typography Variant = pop`, che si copia dalla vecchia istanza su tutte e quattro:
+la ricetta non lo porta di proposito (il pop e' una classe del blocco di pagina).
+
+### Sequenza, e la trappola dello slot
+
+Per ogni scheda, **due chiamate**:
+
+1. `createInstance()` della variante giusta, `insertChild` all'indice della vecchia, nome
+   `content`, `FIXED` a 1024, `HUG` in verticale, copia degli `explicitVariableModes`,
+   **`appendChild` della pill nello slot** (questo materializza lo slot);
+2. rimozione del figlio di default per **posizione** (`slot.children[0].remove()`), gli
+   override extra, rimozione della vecchia istanza.
+
+Il primo `appendChild` sta da solo perche' e' quello che materializza: rimuovere il default e
+appendere il contenuto nella stessa chiamata annulla tutto senza fallire.
+
+### Cancelli
+
+| | esito |
+|---|---|
+| posa (12 misure: card, content, pill) | **identica riga per riga** prima/dopo |
+| card | 1064×510 · 1064×1002 · 1064×506 · 1064×754, invariate |
+| 204 altezze | impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma **678 931,6942** — identiche al baseline committato |
+| igiene page `Fasce content` | **zero sbordi**, nessuna sovrapposizione |
+
+Dopo: **9 voci su 12 su una ricetta dedicata**, 3 ancora composizioni.
+
+### Di passaggio: uno sbordo preesistente
+
+Il gate d'igiene ha trovato, nella sezione `Abstract` della stessa page, `row — COMPONENT`
+`FIXED 4651` con dentro `block — COMPONENT · hero-intro` che hugga a **4675**: 24 px di
+sbordo, **preesistente** e non di questo giro. Allargati riga e sezione dello sbordo esatto
+(4731 → 4755), margini `[70,40,40,40]` conservati.

@@ -2585,7 +2585,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09, resta la coda dei 2470 grezzi
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2946,12 +2946,35 @@ componentizzato**.
   che chiude le catene «senza `row`».
 - **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
   grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
-- **Le quattro voci a pill del catalogo `Fasce pronte` vanno ripuntate su `content-pills`** —
-  `02-pill-lead`, `03-pill-dettagli`, `04-pill-link`, `09-vetrina`, verificate il 09/09: oggi
-  sono tutte e quattro istanze di `.content`. E' il seguito naturale del passo 3, non una voce
-  a se'. ⚠ E il catalogo **e' il giunto che misura la migrazione**: 12 voci, di cui **5 gia'
-  su una ricetta dedicata** (`content-cards` ×3, `content-outcome`, `content-search`) e **7
-  ancora composizioni di `.content`** — quindi «componente dedicato» e «composizione
+- ✅ **ESEGUITO il 09/09 — le quattro voci a pill del catalogo `Fasce pronte` sono ripuntate
+  su `content-pills`**: `02-pill-lead` → `colonna=piena`, `03-pill-dettagli` · `04-pill-link` ·
+  `09-vetrina` → `colonna=stretta`. La variante e' stata scelta **dal kit** (`kit-68-fasce.tsv`,
+  incrociando la didascalia di ogni scheda: `landing` blocco 1 rampa `12/12/12/12`;
+  `scheda-default` blocchi `base` e `main-pills-collection-link` e `brand` blocco
+  `main-pills-showcase`, rampa `12/12/10/10 push 0/0/1/1`), non dalla geometria Figma — che
+  pero' la conferma: a 1024 (md, box 964) le quattro schede rendevano gia' `w 940 @ dx 42` e
+  `w 779 @ dx 122`, cioe' l'aritmetica Bootstrap del passo 3 al pixel.
+
+  **Posa identica riga per riga prima e dopo** su tutte e 12 le misure
+  (`scratchpad/migra-pills/catalogo-pose-{prima,dopo}.tsv`), **card invariate**
+  (1064×510 · 1064×1002 · 1064×506 · 1064×754), cancello delle 204 altezze **identico riga per
+  riga** al baseline (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma
+  678 931,6942) — previsto prima di misurare, perche' il catalogo non sta su «Pagine di
+  esempio» e nessuna main e' stata toccata. Igiene della page: **zero sbordi**.
+
+  ⚠ Cio' che il componente **non** porta resta come override d'istanza, e su `02-pill-lead`
+  erano due: `paddingTop` legato a `component/main/row-space/margin-top` sulla radice e
+  `paddingBottom` legato a `component/main-pills/margin-bottom` sul `container`. E il pin
+  `Typography Variant = pop` si copia dalla vecchia istanza: `content-pills` non lo porta di
+  proposito (il pop e' una classe del blocco di pagina), quindi e' del consumatore.
+
+  ⚠ **`09-vetrina` non contiene una `main-pills` ma una `pill-showcase`**, e lo slot la accetta:
+  la ricetta modella la **fascia**, non che cosa ci sta dentro.
+
+  ⚠ Il catalogo **e' il giunto che misura la migrazione**: 12 voci, di cui **9 su una ricetta
+  dedicata** (`content-pills` ×4, `content-cards` ×3, `content-outcome`, `content-search`) e
+  **3 ancora composizioni di `.content`** — `01-libera` (che e' la composizione libera per
+  definizione), `08-campagna` e `12-avanzamento`. Quindi «componente dedicato» e «composizione
   documentata» non sono due convenzioni in concorrenza ma **il prima e il dopo dello stesso
   lavoro**. ⚠ Il node-id che `CLAUDE.md` cita il 07/09 per `content_campaign` non risolve
   perche' la page e' stata **rifatta**: il baseline committato di `copertura-cc.json` (07/09)
