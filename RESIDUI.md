@@ -2656,7 +2656,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2674,17 +2674,20 @@ le particelle che individuano le differenze dalla base»*.
 Le fasce sono gia' tutte istanze (212 su 212); a essere autorato a mano e' il loro **guscio
 interno**. `.grid-row` (17982:72, recipe `spaced · spaced-fixed · fixed · card-group ·
 default`) e `.grid-column` (17982:61, recipe `full · half · third · quarter · wide · narrow ·
-centered · full-desktop`) esistono su Layout da tempo e hanno **zero istanze in tutto il file**,
-tutte e tredici le varianti.
+centered · full-desktop`) esistono su Layout da tempo. ⚠ Le istanze non sono zero come questa
+voce dichiarava: sono **18**, tutte dentro le vetrine di verifica su Layout (6 di `.grid-row
+recipe=base`, 12 di `.grid-column recipe=xs-12`) e **nessuna sulle Pagine di esempio**.
 
-⚠ **E non li usa nessuno perche' non sono usabili**: le recipe di colonna sono **`FIXED`
+⚠ **E non li usava nessuno perche' non erano usabili** — corretto il 09/09, passo 1 qui sotto.
+Le recipe di colonna erano **`FIXED`
 calibrate su lg** — 1164 · 582 · 388 · 291 · 776 · 970 — **senza asse breakpoint e senza un
 solo legame ai token di griglia** (`boundVariables` porta solo `paddingLeft`/`paddingRight`).
 Chi compone una pagina a quattro bande non puo' usarle. Sono anche modellate col metodo che
 questo file scarta: la ricetta giusta e' **`FILL` + `maxWidth` legato a
 `tech/grid/width/content/recipe/*`** piu' `minWidth` legato a `tech/grid/wrap/*`, non una
-larghezza fissa. E due recipe su otto sono **duplicati di valore**: `narrow` = `third` = 388,
-`full-desktop` = `full` = 1164.
+larghezza fissa. E due recipe su otto erano **duplicati di valore**: `narrow` = `third` = 388,
+`full-desktop` = `full` = 1164 — sciolti dalla rinomina sulle rampe, che per costruzione sono
+distinte.
 
 **Quante ricette servono davvero.** Normalizzando i nomi alle sole particelle che differiscono
 dalla base (togliendo le utility `mt-*`/`mb-*`/`py-*`, gli hook `equalize-*`, `row-group` e i
@@ -2773,18 +2776,182 @@ frequenti.
 > confonde.
 
 **Che cosa serve per chiuderla, nell'ordine.**
-1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
-   `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
-   dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
-   astratti, che e' anche la regola «il nome e' il selettore».
-   ✅ **La misura dell'infisso e' fatta** (tabella qui sopra): sette token da creare, due gia'
-   coperti, e la rampa maggioritaria non ne chiede nessuno.
-2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
-   204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
-   **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
-3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
-   sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
-   pagina sola e vivono nello slot, che e' il posto giusto.
+
+1. ✅ **Rifare le recipe di `.grid-column`** — **ESEGUITO il 09/09.** Sette varianti legacy
+   rinominate sulle rampe misurate, `FILL` + `maxWidth` legato alla ricetta + `minWidth` legato
+   alla soglia, padding a 0 (il gutter lo porta l'`itemSpacing` della riga). Set da 2448 a 903
+   di larghezza; descrizione riscritta in forma stabile; gate delle 204 altezze **identico riga
+   per riga** (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+
+   | recipe legacy | rampa misurata | maxWidth | minWidth (soglia) |
+   |---|---|---|---|
+   | `full` (gia' rinominata) | **`xs-12`** | — | — (colonna piena, `FILL` puro) |
+   | `half` | **`xs-12-sm-4`** | `recipe/xs-12-sm-4` ⟵ creato | `wrap/min-width/sm-4` |
+   | `third` | **`xs-12-sm-6`** | `recipe/xs-12-sm-6` | `wrap/min-width/sm-6` |
+   | `quarter` | **`xs-12-sm-6-md-4`** | `recipe/xs-12-sm-6-md-4` | `wrap/min-width/sm-6-md-4` |
+   | `wide` | **`xs-12-sm-7`** | `recipe/xs-12-sm-7` ⟵ creato | nessuna (7/12 non lascia spazio a una seconda cella) |
+   | `narrow` | **`xs-12-sm-8`** | `content/col-sm-8` | nessuna |
+   | `centered` | **`xs-12-md-10`** | `content/col-md-10` | nessuna |
+   | `full-desktop` | **`xs-6`** | `content/col-6` | `content/col-6` (min = max: due per linea a ogni banda) |
+
+2. ✅ **Migrare i grezzi su istanze delle due famiglie** — **ESEGUITO il 09/09**, la classe
+   sicura. **471 frame sostituiti** (282 `.grid-column` + 189 `.grid-row`), a lotti col gate
+   delle 204 altezze fra un lotto e l'altro; **residui migrabili: 0**. Nessuna main toccata: si
+   sostituisce contenuto **autorato di pagina**, quindi la classe di disastro di `hero-intro`
+   (02/09) non si applica. Gate finale **identico riga per riga** al baseline (impronte
+   `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), `stantie: []`,
+   `sbordi: []`, e la guardia per frame — che solleva su qualunque variazione d'altezza del
+   frame di banda — non e' mai scattata in 471 migrazioni.
+
+   ⚠ **E il «372» del titolo era un numero di una banda sola** (lg), letto il 07/09. Contando
+   tutte e quattro le bande i grezzi di riga/colonna sono **2941**: 471 migrati e **2470 che
+   restano**, con la ragione di esclusione misurata per ognuno.
+
+   | perche' NON e' stato migrato | n |
+   |---|---:|
+   | porta un **padding** proprio | 1459 |
+   | `row` con **gap ≠ 24** (208 a 0, 42 a 16, 5 a 8, 4 a 12) | 259 |
+   | porta un **morsetto** (`minWidth`/`maxWidth`) | 207 |
+   | `layoutSizingHorizontal` **FIXED** (201) o **HUG** (1) | 202 |
+   | porta **legami a variabile** | 188 |
+   | **allineamento** diverso da `MIN`/`MIN` | 71 |
+   | `layoutSizingVertical` **FIXED** (26) o **FILL** (6) | 32 |
+   | `col` con **gap ≠ 0** | 26 |
+   | porta un **counterAxisSpacing** | 15 |
+   | ha un **figlio `FILL` in verticale** | 4 |
+   | ⚠ **ciclo di parentela** (limite del motore, qui sotto) | 4 |
+   | `col` non **verticale** | 3 |
+
+   I 2470 **non sono un difetto**: sono grezzi che portano un valore che la recipe non ha, e
+   migrarli chiede un **override per istanza** — cioe' un giro con la misura kit-side davanti,
+   famiglia per famiglia, non una passata. Il grosso e' il padding: nel kit lo porta la `.col`
+   e in Figma la recipe lo mette a 0, perche' il gutter e' l'`itemSpacing` della riga.
+
+   ⚠ **Il nome del frame grezzo si copia sull'istanza**, perche' in questo file il nome porta le
+   classi del kit (`col-structure`, `row-space row-fix`, `col-md-10 col-md-push-1`) — cioe' e'
+   l'**ancora**. Un'istanza che prende il nome del componente perde l'unico posto in cui e'
+   scritto quale colonna Bootstrap sta modellando.
+
+   ⚠ **Figma rifiuta di annidare l'istanza di un componente dentro l'istanza dello STESSO
+   componente**: colonna-in-colonna e riga-in-riga sono impossibili, colonna-in-riga e
+   riga-in-colonna no. Quattro casi (tutti su `ui-elements-form — xs`, tutti colonna dentro
+   colonna) restano grezzi **per limite del motore**, non per una scelta. La passata li
+   riconosce risalendo gli antenati e saltandoli invece di fallire.
+
+3. ✅ **La ricetta di contenuto: `content-pills`** — **ESEGUITO il 09/09.** Diario in
+   [`scratchpad/ricetta-content-pills.md`](scratchpad/ricetta-content-pills.md), sonda
+   rieseguibile in `scratchpad/censimento_fasce_pill.py`.
+
+   ⚠ **Nessuno dei tre numeri della voce si riproduce, e la meta' che descriveva l'heading era
+   falsa** — ed e' quella meta' ad aver reso il componente piu' semplice invece che piu'
+   complicato.
+
+   | | la voce diceva | misurato |
+   |---|---:|---:|
+   | fasce con una `main-pills` | 60 | **91** |
+   | pagine | 31 | **42** |
+   | pill totali | — | **118** |
+   | fasce a **pill sola** | — | **82** |
+   | «con l'heading opzionale» | 77 | v. sotto |
+
+   Le 82 a pill sola sono **due popolazioni**: **68 fasce `.content` semplici, con l'heading di
+   fascia in ZERO casi su 68**, e **14 `.content-multiwrap`, con l'heading in 13 su 14**.
+   Quindi l'heading non e' una property opzionale della ricetta: e' il **segno che sei in
+   un'altra fascia**, che ha gia' il proprio componente su Layout. Il confine e' leggibile
+   anche senza il kit — i wrap delle multiwrap con pill portano un fondo (8 `bg-cyan`, 6
+   `bg-white`), quelli delle 68 semplici no.
+
+   ⚠ **CORREZIONE del 09/09 — la ripartizione NON e' «33 e 33».** Quel numero (che sta anche
+   nel messaggio del commit `fc80331` e nel corpo del suo PR) veniva dalla lettura della
+   colonna **piu' esterna** della catena. La rampa di una pill e' il **prodotto** di tutta la
+   catena di `col-*` che la contiene, e su `a01` la colonna che decide sta **in mezzo**
+   (`col-sm-12 › row › col-md-10 col-md-push-1 › #main › row › col-xs-12 › pill`): registrando
+   la prima si legge `12/12/12/12`, registrando l'ultima anche. Corretto `componi()` in
+   `scratchpad/censimento_fasce_pill.py`, la ripartizione vera delle 68 e':
+
+   | rampa | fasce | pagine | variante |
+   |---|---:|---:|---|
+   | `12/12/10/10 push 0/0/1/1` | **46** | 30 | `stretta` |
+   | `12/12/12/12` | **19** | 11 | `piena` |
+   | `12/12/12/10 push 0/0/0/1` | 1 | `form-02` | `piena` + override |
+   | `12/10/10/10 push 0/1/1/1` | 1 | `form-esito-01` | `piena` + override |
+   | `12/7/5,83/5,83 push 0/0/1/1` | 1 | `scheda-default` blocco 18 | `piena` + override |
+
+   I **toni** non sono un asse di questa ricetta: li porta gia' `main-pills` (`base` 38 ·
+   `basic` 16 · `collection-link` 4 · `clear` 3 · `showcase` 3 · `clear lead` 2 · `xs-basic` 2).
+
+   **Costruito**: `content-pills` **21834:5589**, sezione `Ricette content`, asse
+   **`colonna = piena | stretta`**, struttura identica al fratello `content-cards`. Reso a lg
+   **1164 / 1140 / 1140** e **97 + 946**, cioe' le fasce vere di `a01` e `approfondimento`.
+   Cancello delle 204 altezze **identico riga per riga** (impronte `1451243761 · 3716707128 ·
+   1553767267 · 3976820568`, somma 678 931,6942) — e non poteva muoversi, perche' il
+   componente ha **zero istanze**.
+
+   ⚠ **Debito**: due property SLOT invece di una (`pills piena`, `pills stretta`), il debito
+   noto di `createSlot()`. Mitigato col nome-per-ruolo, come su `main-pills`,
+   `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase`.
+
+4. ✅ **Migrare le 68 fasce su `content-pills`** — **ESEGUITO il 09/09** (direttiva
+   dell'utente: *«migriamo le 68 fasce su content-pills»*). **229 blocchi**, tre cancelli
+   verdi, riconciliazione per slug e classificazione delle 51 catene residue: v. il primo
+   punto di «Che cosa resta aperto» qui sotto.
+
+#### Cinque findings del passo 1, che correggono o restringono la voce
+
+1. **`full` era gia' `xs-12` e gia' rifatta**: il passo 1 era in parte fatto, e la voce lo dava
+   per intero da fare. *Ri-censire prima di eseguire vale anche sulle proprie liste.*
+2. ⚠ **Le istanze non erano zero: erano 18** — 6 di `.grid-row recipe=base` e 12 di
+   `.grid-column recipe=xs-12`, tutte dentro la vetrina di verifica «Griglia: colonna piena»
+   su Layout. Nessuna sulle Pagine di esempio, quindi il rischio del passo resta zero, ma
+   *«zero istanze» era un numero sbagliato*, e su un numero cosi' si decide se una scrittura
+   sia sicura.
+3. ⚠ **Due nomenclature per le soglie di wrap, con DUE duplicati esatti**:
+   `wrap/xs-1-sm-2-md-3` ≡ `wrap/min-width/sm-6-md-4`, e `wrap/xs-1-sm-2-md-4` ≡
+   `wrap/min-width/sm-6-md-3`. Una nomina la **transizione** (quante celle per linea a ogni
+   banda), l'altra la **colonna**. Da consolidare, non da ampliare: qui si e' usata quella che
+   esisteva, qualunque nome portasse.
+4. ⚠ **Cinque token di griglia portavano `ALL_SCOPES`**, che `PIANO.md` vieta
+   (*«scope stretti, mai ALL_SCOPES»*): `recipe/xs-12-md-4`, `recipe/xs-12-md-8`,
+   `wrap/min-width/md-8`, `wrap/min-width/md-4`, `wrap/min-width/sm-4`. Uno scope aperto li
+   offre in ogni campo del pannello, compresi quelli in cui una larghezza di colonna non
+   significa niente. **Chiusa il 09/09**: portati a `WIDTH_HEIGHT`, che e' cio' che hanno gia'
+   i loro quattordici fratelli diretti — famiglia `recipe/*` + `wrap/*` a **19 su 19**,
+   residuo `ALL_SCOPES` **zero**. Uno scope non rende, quindi non muove un pixel.
+5. ⚠ **`content/col-«infisso»-N` e `recipe/xs-12-…` sono la STESSA famiglia con due nomi**, e
+   il conto della voce ne risente: le rampe a un solo scatto (`col-sm-8`, `col-md-10`,
+   `col-sm-10`, `col-lg-10`) hanno gia' un token sotto `content/`, quindi i token davvero da
+   creare erano **due** (`recipe/xs-12-sm-4`, `recipe/xs-12-sm-7`) e non i sette che la voce
+   dichiarava.
+
+#### ⚠ La soglia di wrap a xs e' un intervallo VUOTO — limite misurato, dichiarato
+
+La vetrina nuova **«Griglia: ricetta responsiva verificata»** (`21771:66`, page Layout, frame
+`Composizione`) prova `xs-12-sm-4` a sei larghezze di contenuto: **4 OK e 2 DIVERGE**.
+
+| contenuto | reso | atteso | |
+|---:|---|---|---|
+| 336 | celle **360** ×3, una per linea | 336 | ✗ sborda |
+| 351 | celle **360** ×3, una per linea | 351 | ✗ sborda |
+| 390 | 390, una per linea | 390 | ✓ |
+| 720 / 940 / 1140 | 224 / 297 / 364 ×3, una linea | idem | ✓ |
+
+Non e' un valore sbagliato: **e' un intervallo vuoto**. A xs la riga e' fluida fra **336 e
+743**, mentre la soglia di wrap e' una **costante**. Per impilare al tetto della banda serve
+`minWidth > 371,5` (meta' di 743, gutter compreso); per non sbordare al pavimento serve
+`minWidth ≤ 336`. Nessuna costante soddisfa tutte e due, e censite tutte e dieci le soglie del
+file **risolvono a 360 a xs** (`content/col-6`), cioe' sono calibrate sul tetto — che e'
+esattamente cio' che la regola scritta in `CLAUDE.md` dice («il valore xs di ogni variabile di
+wrap e' `content/col-6`, sempre»).
+
+> **In produzione e' LATENTE, e va detto insieme al limite.** Le bande xs del ciclo hanno
+> viewport 414, cioe' **390 di contenuto**, e 360 < 390: la soglia morde solo **sotto 384 di
+> contenuto**, che nessuna schermata rende. La vetrina espone il caso perche' misura anche 336
+> e 351 apposta.
+
+**Non corretto di proposito**: `wrap/min-width/sm-4` ha consumatori vivi, e cambiare la
+convenzione delle soglie e' una decisione di sistema, non un numero. Il limite e' scritto nella
+didascalia della vetrina e nella descrizione del set `.grid-column`, che sono i due posti in cui
+chi la usa lo legge prima di sbatterci.
 
 ⚠ **Una correzione a una mia risposta precedente**, che sta nel thread 1915870265: avevo
 contato le firme di CONTENUTO (69, di cui 58 uniche) e concluso che 58 non meritassero un
@@ -2792,3 +2959,137 @@ componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i
 utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
+
+#### Che cosa resta aperto dopo i quattro passi
+
+- ✅ **Le 68 fasce migrate su `content-pills`** — **ESEGUITO il 09/09**, passo 4. Rapporto e
+  artefatti in [`scratchpad/migra-pills/RAPPORTO.md`](scratchpad/migra-pills/RAPPORTO.md);
+  metodo e trappole in `CLAUDE.md`, sezione «Le 68 fasce migrate su `content-pills`».
+  **229 blocchi** — 57 per banda a xs · md · lg e **58 a sm**, su **30 slug** — con tre
+  cancelli: le 204 altezze **identiche riga per riga** al baseline (impronte
+  `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942); le **229 pose
+  identiche** prima/dopo; e le **229 pose conformi all'aritmetica Bootstrap del kit** entro
+  0,5px. ⚠ Su una migrazione strutturale il cancello delle altezze e' necessario e **non
+  sufficiente** — sostituire un guscio conserva il totale della pagina per costruzione — quindi
+  la verifica che conta sono le pose.
+
+  **Riconciliazione col kit, per slug**: `68 − 12 esclusi + 1 Figma-only = 57`.
+
+  | slug | kit | Figma | perche' |
+  |---|---:|---:|---|
+  | `banner` | 1 | 0 | **non ha un frame Figma**: schermata ritirata dal ciclo |
+  | `menu-detail` | 0 | **1** | schermata **Figma-only**, specchio di `menu` |
+  | `scheda-default` | 13 | 10 | 3 esclusi, fra cui il singoletto `12/7/5,83/5,83` |
+  | `brand` | 4 | 3 | 1 escluso |
+  | `cerca` | 2 | 1 | 1 escluso: il `container` porta un `padX` proprio |
+  | `cerca-risultati` | 1 | 0 | migrata **solo a sm** — incoerenza fra bande, da chiudere |
+  | `cerca-risultati-luoghi` | 1 | 0 | catena senza `row` |
+  | `form-02` · `form-esito-01` | 1+1 | 0 | i due singoletti di rampa |
+  | `myposte-index` · `profilo` | 1+1 | 0 | la pill sta direttamente nello slot del blocco |
+
+  **Le 51 catene residue per banda, classificate** (censimento in sola lettura,
+  `scratchpad/migra-pills/residui-xs.tsv` — 108 catene a xs, 57 migrate e 51 no):
+
+  | n | catena | slug | ragione |
+  |---:|---|---|---|
+  | 15 | `content-wrap[I] > container[S] > row > col > pill` | a01 a03–a06 b01–b05 landing premium menu menu-detail form-02 | **`.content-multiwrap`** (13 delle 14) + specchio `menu-detail` + singoletto `form-02` |
+  | 10 | `content[I] > wrap[S] > container > row > col > #main > pill` | ui-elements-form | fasce **multi-pill** |
+  | 5 | `content[S] > col > pill` | cerca-spedizioni | multi-pill |
+  | 4 | `content-wrap[I] > container[S] > row > col-structure > pill` | form-01 ×2 · form-privacy ×2 | multi-pill |
+  | 3 | `… > row > col > col > pill` | cerca-spedizioni | multi-pill, colonna annidata |
+  | 3 | `… > row > pill.main-pills-collection-link` | cerca-spedizioni | multi-pill, pill figlia della riga |
+  | 3 | `content-wrap[I] > container[S] > col > pill` | cerca · cerca-risultati · cerca-risultati-luoghi | catena **senza `row`** |
+  | 2 | `content-wrap[I] > container[S] > col-structure > row > pill` | login | multi-pill |
+  | 2 | `content-wrap[I] > container[S] > pill` | bacheca-messaggio · profilo | **nessun `row` ne' `col`** |
+  | 2 | `content[S] > pill` | myposte-index · scheda-default | pill nello slot del blocco |
+  | 1 | `… > col > row-cards > row-cards > pill` | home | righe annidate |
+  | 1 | `content[S] > panel-group > accordion > … > pill` | documentale | pill **dentro un accordion** |
+
+  Le prime sedici **non sono un difetto**: le multiwrap hanno gia' il proprio componente su
+  Layout, e le multi-pill sono fuori dalle 68 per definizione (il kit conta 118 pill su 91
+  fasce, e a pill sola sono 82, di cui 14 multiwrap). Le altre nove chiedono un giro con la
+  misura kit-side davanti — non una passata.
+
+  ⚠ **`cerca-risultati` e' migrata a sm e non alle altre tre bande**: e' un'incoerenza fra
+  bande della stessa pagina, cioe' il rilevatore di questo progetto applicato a se' stesso. A
+  xs, md e lg la catena e' `content-wrap[I] > container[S] > col > pill` — senza `row` — quindi
+  il classificatore la scarta correttamente; a sm ha la forma canonica. Da uniformare nel giro
+  che chiude le catene «senza `row`».
+- **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
+  grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
+- ✅ **ESEGUITO il 09/09 — le quattro voci a pill del catalogo `Fasce pronte` sono ripuntate
+  su `content-pills`**: `02-pill-lead` → `colonna=piena`, `03-pill-dettagli` · `04-pill-link` ·
+  `09-vetrina` → `colonna=stretta`. La variante e' stata scelta **dal kit** (`kit-68-fasce.tsv`,
+  incrociando la didascalia di ogni scheda: `landing` blocco 1 rampa `12/12/12/12`;
+  `scheda-default` blocchi `base` e `main-pills-collection-link` e `brand` blocco
+  `main-pills-showcase`, rampa `12/12/10/10 push 0/0/1/1`), non dalla geometria Figma — che
+  pero' la conferma: a 1024 (md, box 964) le quattro schede rendevano gia' `w 940 @ dx 42` e
+  `w 779 @ dx 122`, cioe' l'aritmetica Bootstrap del passo 3 al pixel.
+
+  **Posa identica riga per riga prima e dopo** su tutte e 12 le misure
+  (`scratchpad/migra-pills/catalogo-pose-{prima,dopo}.tsv`), **card invariate**
+  (1064×510 · 1064×1002 · 1064×506 · 1064×754), cancello delle 204 altezze **identico riga per
+  riga** al baseline (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma
+  678 931,6942) — previsto prima di misurare, perche' il catalogo non sta su «Pagine di
+  esempio» e nessuna main e' stata toccata. Igiene della page: **zero sbordi**.
+
+  ⚠ Cio' che il componente **non** porta resta come override d'istanza, e su `02-pill-lead`
+  erano due: `paddingTop` legato a `component/main/row-space/margin-top` sulla radice e
+  `paddingBottom` legato a `component/main-pills/margin-bottom` sul `container`. E il pin
+  `Typography Variant = pop` si copia dalla vecchia istanza: `content-pills` non lo porta di
+  proposito (il pop e' una classe del blocco di pagina), quindi e' del consumatore.
+
+  ⚠ **`09-vetrina` non contiene una `main-pills` ma una `pill-showcase`**, e lo slot la accetta:
+  la ricetta modella la **fascia**, non che cosa ci sta dentro.
+
+  ⚠ Il catalogo **e' il giunto che misura la migrazione**: 12 voci, di cui **9 su una ricetta
+  dedicata** (`content-pills` ×4, `content-cards` ×3, `content-outcome`, `content-search`) e
+  **3 ancora composizioni di `.content`** — `01-libera` (che e' la composizione libera per
+  definizione), `08-campagna` e `12-avanzamento`. Quindi «componente dedicato» e «composizione
+  documentata» non sono due convenzioni in concorrenza ma **il prima e il dopo dello stesso
+  lavoro**. ⚠ Il node-id che `CLAUDE.md` cita il 07/09 per `content_campaign` non risolve
+  perche' la page e' stata **rifatta**: il baseline committato di `copertura-cc.json` (07/09)
+  elenca la page `Fasce Content` con `content_outcome` 21426:130895, `content_showcase`
+  21426:131414 e `content_campaign` 21369:3885; oggi la page e' `Fasce content (WIP)` e al
+  loro posto ci sono i quattro `content-*` col trattino. La campagna e' **tornata una
+  composizione** (`08-campagna` porta un nodo `content-campaign-alfa`, istanza di `.content`).
+- ⚠ **Nessuna delle quattro ricette ha un template Code Connect**: `copertura_cc.mjs` (09/09,
+  col token — 19 pagine, 267 componenti vivi, 259 citati) elenca `content-outcome`,
+  `content-search`, `content-cards` e `content-pills` fra i **14 scoperti produttivi**.
+  Condizione **di pagina**, non regressione del passo 3, e con la stessa causa: una ricetta che
+  documenta una composizione non ha un markup proprio da emettere. Da decidere per la pagina.
+  ⚠ Nello stesso baseline sono comparsi fra gli scoperti `.carousel-b` e
+  `progress-profile-level`, che **non sono di questo giro**.
+- ⚠ **`Typography Variant`, incoerenza fra fratelli**: `content-search` pinna `pop`,
+  `content-cards` e `content-pills` no. La misura sta dalla parte di chi non pinna — 52 delle
+  68 fasce sono `display-pop` e 16 no, e in questo file il pop e' una classe del **blocco di
+  pagina** — quindi la correzione probabile e' togliere il pin a `content-search`, ma il suo
+  perimetro va misurato.
+- ⚠ **`content-cards`, due carrier per lo stesso ruolo dentro lo stesso set**: la variante
+  `title-layout=inline` lega il `fills` del titolo a `color/text/default`, `title-layout=separate`
+  a `text` (collection `Theme`) — e la seconda pinna per giunta `Theme = dark`.
+
+
+### 66 · Una sezione del diario di progetto vive in `scratchpad/CLAUDE.md` — ⚪ trovata il 09/09
+
+`scratchpad/CLAUDE.md` contiene **una sezione intera del diario di progetto** — «La sagoma
+`content-pattern` ai padri (13/08)» — che nel `CLAUDE.md` di radice **non c'e'**
+(`grep -c` da 1 e 0). E' il costo, mai pagato, della trappola che `CLAUDE.md` stesso registra:
+*la working directory di Bash persiste fra una chiamata e l'altra, quindi un `cat >> CLAUDE.md`
+scritto dopo un `cd` dimenticato finisce in `scratchpad/CLAUDE.md`*. La nota della trappola
+c'e'; **la sezione non e' mai stata rimessa a posto** (commit `6022ee6`).
+
+**Perche' e' piccola**: il contenuto non e' perso — il diario del giro
+(`scratchpad/content-pattern-ai-padri.md`) c'e', e il pattern e' citato **cinque volte** nel
+`CLAUDE.md` di radice come forma stabilita (*main per il meccanismo, istanza per la scelta*).
+A mancare e' il capitolo, non la conoscenza.
+
+**Perche' non e' zero**: un `CLAUDE.md` dentro `scratchpad/` e' una **memoria scopata a quella
+cartella**, quindi ogni sessione che lavora li' se la carica come se fosse una guida dello
+scratchpad — mentre e' un capitolo del diario di prodotto.
+
+**Che cosa serve per chiuderla**: spostare la sezione nel `CLAUDE.md` di radice **al suo posto
+cronologico** (13/08, cioe' in mezzo a un file di migliaia di righe) e cancellare
+`scratchpad/CLAUDE.md`. ⚠ Non e' un'append: e' un inserimento nel mezzo, cioe' esattamente la
+forma di scrittura che collide con le sessioni parallele. Da fare in un giro che non stia
+scrivendo altro su quel file.
