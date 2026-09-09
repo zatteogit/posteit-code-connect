@@ -18163,6 +18163,15 @@ scheda-default 12, home 4, brand 4, cerca 4, serv-online-pagamenti 4, serv-onlin
 Cancello: 204 frame, **quattro impronte identiche riga per riga al baseline** (1451243761 ·
 3716707128 · 1553767267 · 3976820568), zero stantie, zero sbordi.
 
+> ⚠ **CORREZIONE (09/09): quel componente non esiste, e l'id `21369:3885` non risolve.** Nel
+> file non c'è nessun `content_campaign`; il lavoro però è vivo — la funzione la fa
+> **`content-pills colonna=piena`**, e **56 = 14 blocchi × 4 bande** è esattamente il numero
+> che questa nota riporta. Cioè la nota è **stale sul componente e vera sul risultato**: o la
+> fascia è stata poi consolidata nella sorella, o non è mai stata separata. *Prima di
+> ricostruire ciò che una nota dichiara mancante, cerca chi sta già facendo quel lavoro: il
+> numero delle istanze è l'indizio più economico.* Trovata aprendo il passo 3 delle «Fasce
+> pronte» (`PIANO-FASCE-CONTENT.md` §12), dove la stessa domanda si poneva su un preset.
+
 **Fatti del kit da non ri-derivare** (`scratchpad/catene.py`, tutti i `pills-campaign-alfa`
 inclusi dal markup, catena di antenati ricostruita): il kit ha **quattro** forme di catena, non
 una — **A** `content › content-wrap › container › row › col-xs-12` (10 occorrenze), **A'** con

@@ -79,6 +79,11 @@ pagina); quello dei componenti annidati è un **limite dichiarato** e va rifatto
 Questo è il punto «semplice da usare»: sette casi su dodici oggi non si prendono da un
 pannello, si ricompongono.
 
+> ⚠ **Questa tabella è SBAGLIATA, e la correzione sta al §12: i preset composti a mano sono
+> TRE.** Il censimento aveva raggruppato per **nome del nodo** — e il nodo di ogni istanza di
+> `content-pills` si chiama `content`, non `content-pills`. La riga resta com'era perché è la
+> misura che ha aperto il passo 3, e il §12 dice perché era falsa.
+
 ### Le variabili: non è caos, sono tre cose precise
 
 | collection | n | prefissi |
@@ -137,7 +142,7 @@ parti, confrontate **riga per riga** col baseline in repo (impronte, non somme).
 |---|---|---|---|
 | 1 | ✅ **Nomi allineati**: 5 blocchi rinominati + 1 pill stale | basso | impronte identiche |
 | 2 | ✅ **`content_campaign` e `content_showcase` non esistono**: sono due preset composti a mano. `banner-campaign` rende su **8 pagine, ~56 istanze, zero ghost** | misura | — |
-| 3 | **I 7 preset composti a mano**: per ognuno, decidere fascia o esempio (§3) | medio | impronte identiche |
+| 3 | ✅ **I preset composti a mano erano 3, non 7** (§12): 08 montato sulla fascia vera, 01 e 12 dichiarati esempi | medio | ✅ impronte identiche |
 | 4 | ✅ **Censimento fatto, proposta al §6**. Restano da decidere i nomi delle due destinazioni | misura | — |
 | 5 | ✅ **Overlay costruito** (§7): set `.documentation/measure-band`, sezione su Foundations, primo uso su `content-pills` | alto, nuovo | ✅ impronte identiche |
 | 6 | **Variabili**: `demo` in un posto solo; i cinque spazi di `Responsive` dichiarati | basso | impronte identiche |
@@ -622,3 +627,87 @@ traslucide perché `overlay/column/fill` compone `overlay/column/base` con `opac
 cambiare la trasparenza di tutte è ora **una riga**, non una passata su 24 nodi con la trappola
 di `setBoundVariableForPaint` (che restituisce il paint legato e **perde `opacity`**) in
 agguato a ogni giro.
+
+## 12. Le fasce pronte: i preset composti a mano erano 3, non 7
+
+Passo 3 eseguito. Il catalogo chiude a **10 fasce + 2 esempi dichiarati**, e la parte utile del
+giro non è la correzione — è che il censimento che aveva aperto il passo **contava un'altra
+cosa**. Cancello dopo ogni scrittura: **204 frame, `ok: true`, zero stantie, zero sbordi,
+impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`** (somma 678 931,6942), identiche
+riga per riga al baseline.
+
+| preset | il §0 diceva | la misura dice |
+|---|---|---|
+| 02 · 03 · 04 · 09 | composti a mano | **già istanze** di `content-pills` |
+| 08-campagna | composto a mano | **vero, ed era l'unico stale** |
+| 01-libera · 12-avanzamento | composti a mano | vero, **e fedele al kit**: restano esempi |
+
+> **Un censimento chiavato sul NOME del nodo misura come qualcuno ha battezzato i layer, non
+> di che cosa sono fatti.** L'istanza di `content-pills` sulla pagina si chiama `content` —
+> perché quello è l'elemento del kit che modella — quindi quattro preset su sette risultavano
+> «composizioni libere su `.content`». Il predicato che regge è `mainComponent` (e
+> `mainComponent.parent` per il set), e costa la stessa chiamata. La riga sbagliata resta nel
+> piano con la sua ⚠: *è la misura che ha aperto il passo, e riscriverla nasconderebbe perché
+> il passo esiste.*
+
+**L'unico stale, e come si è chiuso.** `08-campagna` montava un `.content` composto a mano dove
+tutte e otto le pagine consumatrici usano **`content-pills colonna=piena`** — 14 blocchi a lg,
+**una firma sola**. Sostituito **clonando il blocco vero** da `landing — md` invece di comporre:
+1024 × 394 prima e dopo, cioè la scatola esatta del preset.
+
+> **Il catalogo pinna `Responsive = md`, quindi la banda da cui si clona non è una preferenza:
+> è ciò che rende lo scambio geometry-preserving per costruzione.** Stavo per prendere il
+> blocco da `landing — lg`, dove misura un'altra cosa; il controllo costa una lettura di
+> `explicitVariableModes` sul contenitore, e senza di quella la sostituzione sarebbe stata
+> «giusta nel modello e sbagliata di 140 px».
+
+⚠ **E `content_campaign` non esiste.** `CLAUDE.md` lo dichiara costruito a `21369:3885` con 56
+istanze migrate: **quell'id non risolve**, e nessun componente con quel nome è nel file. Il
+lavoro però è vivo — la funzione la fa `content-pills colonna=piena`, e **56 = 14 blocchi × 4
+bande** è esattamente il numero che la nota stessa riporta. *Una nota può essere stale sul
+COMPONENTE e vera sul risultato: prima di ricostruire ciò che una nota dichiara mancante, cerca
+chi sta già facendo quel lavoro.*
+
+**I due esempi sono fedeli, e adesso lo dichiarano.** `brand` compone quel blocco a mano nel
+kit; il blocco stepper di `form-01` è un `.content` alto 120, cioè l'altezza esatta del preset.
+Le loro didascalie portano ora « · composizione libera su `.content`: nel kit non esiste una
+fascia per questo caso», e la testata del catalogo dice dieci contro due invece di lasciarlo
+dedurre.
+
+> ⚠ **`12-avanzamento` è però un candidato fascia, e non è stato costruito di proposito.**
+> Ricorre **3 volte con firma identica** (`.content#content-stepper › .content-wrap ›
+> .container › .row.mt-*-5 › .col-lg-10.col-lg-push-1`), cioè supera il predicato del §3 — e
+> costruirlo tocca **tre schermate chiuse**. Il passo 3 chiedeva di decidere, non di eseguire:
+> la decisione è scritta, l'esecuzione è un giro suo.
+
+### Il prerequisito che mancava: `content-cards` non aveva descrizione
+
+Scritta, con la misura kit-side — e la misura ha trovato un difetto di modello che nessuna
+delle tre misure del ciclo poteva vedere.
+
+**Fatti del kit da non ri-derivare** (`.content` che contengono un `includes-da/object/cards-*`,
+tutte le pagine di produzione): **44 fasce**, di cui **23 con titolo in linea**, **12 con titolo
+separato** e 9 senza titolo. ⚠ Lo **showcase** (`ui-elements-cards.shtml`) vale **30 fasce da
+solo** ed è una popolazione a sé: il primo conteggio diceva 74 / 42, e la partizione non tornava.
+
+> **Con lo showcase fuori, la partizione contro `content-multiwrap` diventa perfetta nei due
+> versi: 12 su 12 dei `separate` lo portano, 0 su 23 degli `inline`.** Cioè
+> `title-layout=separate` **è** il caso multiwrap — proprio quello che il fratello
+> `content-pills` dichiara in descrizione di non modellare. Due famiglie sorelle, una decisione
+> di modello opposta, e nessuna delle due lo sa: **39 istanze**, portate in `RESIDUI.md`.
+
+> ⚠ E dentro `content-cards` l'asse porta **due spaziature** (heading container `paddingTop`
+> 24 contro 32, radice `paddingBottom` 32 contro 8): su `inline` sono **legate**, su `separate`
+> **letterali**. *L'incoerenza fra i due valori dello stesso asse non chiede il kit per essere
+> aperta.*
+
+Il titolo è invece una **presenza** — `has-title` BOOLEAN + property `title` — non un valore
+dell'asse: modellarlo come terzo valore avrebbe moltiplicato le varianti per una domanda
+ortogonale.
+
+> ⚠ **Il predicato di sbordamento va scritto su `absoluteBoundingBox`, non su
+> `absoluteRenderBounds`.** Il secondo **include le ombre**, e le card ne hanno 14-18 px: la
+> prima corsa dava **63 sbordi** e sono **34**, tutti preesistenti e tutti fuori da «Fasce
+> pronte». Un censimento che accusa il doppio della popolazione sta descrivendo il proprio
+> predicato — ennesima volta, e stavolta il colpevole è un campo che si chiama quasi come
+> quello giusto.

@@ -2721,3 +2721,36 @@ componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i
 utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
+
+---
+
+### 66 · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09
+
+**39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
+fatto del kit, e nessuna delle due lo sa.
+
+**La misura kit-side** (`.content` che contengono un `includes-da/object/cards-*`, tutte le
+pagine di **produzione** — lo showcase `ui-elements-cards.shtml` escluso, vale 30 fasce da
+solo): **44 fasce**, **23 con titolo in linea**, **12 con titolo separato**, 9 senza titolo. E
+la partizione contro `content-multiwrap` è **perfetta nei due versi**: **12 su 12** dei
+`separate` lo portano, **0 su 23** degli `inline`.
+
+Cioè `title-layout=separate` **è** il caso `.content-multiwrap` — che è esattamente ciò che
+`content-pills` dichiara in descrizione di **non** modellare, lasciandolo al consumatore.
+
+**Che cosa decidere** (è una decisione di modello, non una misura):
+- o `content-cards` smette di modellarlo e i 12 casi tornano composizione di pagina, come su
+  `content-pills` — e allora le 39 istanze vanno migrate;
+- o `content-pills` lo modella anche lui, e allora la sua descrizione va riscritta;
+- o si dichiara che le due famiglie divergono di proposito, con la ragione in **entrambe** le
+  descrizioni — che è l'unica uscita a costo zero, e va scritta perché altrimenti il prossimo
+  censimento la riapre.
+
+⚠ **E dentro `content-cards` l'asse porta due spaziature con carrier diversi fra i suoi due
+valori**: heading container `paddingTop` **24** (`inline`) contro **32** (`separate`), radice
+`paddingBottom` **32** contro **8** — su `inline` sono **legate a variabili**, su `separate`
+**letterali**. L'incoerenza fra i due valori dello stesso asse non chiede il kit per essere
+aperta; il valore giusto sì.
+
+**Dove sta la prova**: `PIANO-FASCE-CONTENT.md` §12, e la descrizione di `content-cards`
+(`21657:13590`), che porta l'ancora e i numeri.
