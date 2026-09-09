@@ -3334,3 +3334,60 @@ istanze, perché con `sr-only` la legend non si vede.
 Il 3 è quello che chiuderebbe anche i dieci fieldset senza legend, che oggi nessuna variante
 rappresenta.
 
+
+---
+
+### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09
+
+Non sono una regressione del merge: sono drift fra i template e il file vivo, che
+`origin/main` **non poteva vedere** perché il suo `scratchpad/cc/varianti-vive.txt` era la
+fotografia vecchia (173 righe, generata con nomi di page che non esistono più). Riunendo i
+rami, lo snapshot fresco di #73 (166 righe) si è trovato accanto ai template di #69/#70, e il
+gate ha smesso di tacere.
+
+| | conteggio |
+|---|---:|
+| `origin/main`, snapshot vecchio | 7 |
+| `#73` da solo, snapshot fresco | 17 |
+| **dopo il merge** | **8 + 2 «senza assi»** |
+
+> **La voce 19 dice «un gate che legge un dump stale non è silenzioso: è verde». Questo è lo
+> stesso fatto visto dal lato del merge: due rami possono essere ognuno verde sul PROPRIO
+> perimetro e rossi appena si guardano insieme, perché uno porta la misura e l'altro la
+> fotografia con cui la si confronta.** Il conto che decide non è il numero di problemi ma
+> **quale snapshot** lo produce: 7 su una fotografia cieca vale meno di 8 su una fresca.
+
+**I due grossi, e perché NON si correggono a mano.** `#69`/`#70` hanno rifatto le recipe di
+`.grid-column` e `.grid-row` in Figma e non hanno aggiornato i template: `getEnum` su un
+valore che il set non ha restituisce `undefined`, quindi oggi **ogni colonna e ogni riga
+emettono `class="undefined"`** — la firma già pagata tre volte (`Full Width At Xs`, `Is Link`,
+`Icon Position`), col markup che resta valido e nessun gate di tipo che se ne accorga.
+
+⚠ **E il rename non è una tabella di traduzione**: i nomi vecchi del template **non
+corrispondono alle classi che emette** — `half` emette `col-sm-6` mentre la rampa nuova si
+chiama `xs-12-sm-4`, `third` emette `col-sm-6 col-md-4` contro `xs-12-sm-6`. E `centered`
+emette `col-md-10 col-md-push-1`, mentre il nome nuovo `xs-12-md-10` **il push non lo porta**:
+è un secondo carrier (`container/col-md-push-1`), e decidere se il template debba emetterlo
+è una domanda kit-side, non una rinomina.
+
+**Che cosa serve per chiuderla**: misurare, per ognuna delle otto rampe vive, quali classi il
+kit scrive davvero — la base c'è già (`tools/gate/infissi_colonna.py`, 51 pagine assemblate,
+3299 celle, 79 rampe) — e poi riscrivere le due mappe dal nome della rampa, che *è* il
+selettore. ⚠ Il nome nuovo si legge come `col-<segmento>` per segmento, e quella lettura è
+corretta per sette rampe su otto: l'ottava è `centered`, ed è quella che va decisa.
+
+**Gli altri sei**, più piccoli e ognuno con la propria causa:
+
+| template | asse | disaccordo |
+|---|---|---|
+| `accordion-posteid-credentials` | `breakpoint` | il set ha `xs-sm`/`md-lg`, il template mappa `xs`/`sm`/`md`/`lg` |
+| `table-row` | `columns` | l'asse **non esiste più** nel set (`10663:13760`): vivi `type`, `state` |
+| `layout-content-multiwrap` | `pattern` | il set ha anche `none`, non mappato |
+| `layout-grid-row` | `recipe` | `default` → **`base`**, cioè la parola riservata all'ancora (`PIANO.md`) |
+
+E due «senza assi nello snapshot» — `progress-profile-level` (`3969:30230`) e
+`.carousel-b` (`2885:36225`) — che vanno interrogati sul file vivo prima di dire se il nodo
+non risolve più o se semplicemente non è un set.
+
+📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
+snapshot rigenerabile con `tools/dump_varianti.js`.
