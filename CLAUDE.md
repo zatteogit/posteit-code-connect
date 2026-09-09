@@ -18820,3 +18820,154 @@ un wrap **822** («Il mondo Poste» `h3` + `ul` di 12 voci = **564**, e una card
 `panel-cards-basic` = **218**). I due link: «Bacheca» **94,67×24** con `padding: 2px 0`, «Le
 tue prenotazioni» **184,81×24** con **`padding: 2px 4px`** (la regola sul fratello
 adiacente), `column-gap: 16`, container **40** con una riga e **80** con due.
+
+## Un legame di RANGE non si toglie scrivendo sul nodo (09/09, i pesi consolidati)
+
+Rilievo dell'utente su uno screenshot delle variabili: *«questi credo si possano unire»*, sui
+nove `typography/body/weight/TAGLIA/{regular,strong}`. Sono **due valori scritti nove volte**,
+e la misura lo dice dal lato kit: **nessuna** delle cinque `.fs-*` dichiara un `font-weight`
+(`core.css:399-430`, blocco `/* font size */`, che porta solo `font-size`, `letter-spacing`,
+`line-height`). La partizione per taglia del peso è **inerte per costruzione**, non per
+coincidenza. Cancellati; **1064 → 1055 variabili locali**, cancello a quattro impronte
+identiche al baseline (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma
+678 931,6942).
+
+> ⚠ **La descrizione dei tre semantici sciolti PRESCRIVEVA la struttura che la misura
+> smentisce** — *«se stai vestendo testo che sta nella scala, usa il peso della sua famiglia e
+> del suo passo, perché quello dice anche DOVE si applica»*. Una regola scritta in una
+> descrizione è la cosa che il prossimo legge prima di misurare: riscritta con l'ancora
+> (`core.css:399-430`) e con la storia, così la partizione non si ricostruisce.
+
+> **La convenzione era già incompleta, e il conto lo diceva prima del kit**: nessun
+> `body/*/semibold` fra i nove (i due stili semibold saltavano **direttamente al primitivo**,
+> cioè il salto di tier che quelle stesse descrizioni vietavano), e `extralarge` senza il suo
+> `strong`. *Una partizione che non riesce a coprire i propri casi è quasi sempre una
+> partizione che non descrive niente.*
+
+> ⚠ **`boundVariables.fontWeight` di un TEXT è un ARRAY — uno per range — e
+> `setBoundVariable('fontWeight', v)` sul nodo AGGIUNGE senza togliere.** Quattro TEXT di
+> `ui-elements-form` sono usciti con `[47, 77]`: la scrittura passa, non fallisce, e il
+> censimento successivo li ritrova identici — si legge come «la scrittura non attecchisce» e
+> manda a cercare un no-op che non c'è. La forma che regge è `setRangeBoundVariable(start,
+> end, …)` **per segmento**, scegliendo il verso dal token che si sostituisce, così il peso di
+> ogni range resta quello di prima (700 sul segmento in grassetto, 400 sul resto).
+> ⚠ E la lettura per segmento va fatta **due volte**: la prima `getStyledTextSegments` su un
+> TEXT dentro un'istanza annidata è la segmentazione non ancora risolta.
+
+> **Il rilevatore dei consumatori di una variabile ne ha QUATTRO, e il quarto è il legame di
+> nodo dentro un'istanza — che è un OVERRIDE e non compare sulla main.** Alias fra variabili:
+> 0. Stili: 18. Nodi di libreria: 10 (i `Message` di `box-message-default-medium`, **tutti
+> senza `textStyleId`**: un TEXT fuori dalla catena `TEXT → stile → variabili`, difetto
+> separato). Nodi delle 204 bande: **24**, di cui parte ereditati e parte override d'istanza —
+> e l'unico modo di distinguerli è correggere prima la main e ri-censire: gli ereditati
+> spariscono da soli, restano gli override.
+
+> ⚠ **Una passata idempotente non converge se la scrittura non tocca la cosa giusta.** Su
+> Templates il ciclo «raccogli → scrivi → ripeti» ha continuato a riportare gli stessi quattro
+> nodi: non era l'invalidazione dei fratelli (che si risolve ripetendo), era che la scrittura
+> **non poteva** togliere quel legame. *Quando una passata idempotente riporta lo stesso numero
+> due volte di fila, il sospettato non è il numero di giri: è che la scrittura non sia quella.*
+
+### E la cancellazione ha sciolto una scatola stantia, che si era rotta all'insù
+
+Il gate ha riportato **una riga mossa su 204**: `cerca-risultati-luoghi — lg` da 1889 a
+**1881**, cioè **−8 dal kit**, su una schermata chiusa a Σ 0. Nessuna scrittura del giro poteva
+muovere un pixel (400→400, 600→600, 700→700) — ma *cancellare una variabile forza la
+ri-risoluzione della tipografia su tutto il file, e un relayout può rompere una scatola ferma
+da giri*.
+
+> **La prova che dice quale dei due numeri è quello giusto è STRUTTURALE, non il baseline.** Il
+> TEXT rende `24/36` (il corpo `pop` a lg) e la sua scatola dichiarava **28** con
+> `textAutoResize: 'HEIGHT'`: un'altezza minore dell'interlinea è **impossibile**, quindi 28
+> non è un valore che il modello possa produrre — e 28 è per giunta l'altezza che quel nodo
+> aveva quando risolveva il modo `default`. Sciolta col round-trip dei `characters`
+> (`insertCharacters` + `deleteCharacters`), la scatola è tornata **36** e il frame **1889**, il
+> kit alla cifra.
+> ⚠ `height`, `absoluteBoundingBox` e la camminata completa del gate concordavano **tutti e
+> tre** sul 28: sono derivati dalla stessa scatola, e la loro concordanza non è una prova.
+> A discriminare è stata la scomposizione contro il kit — le tre `y` dei blocchi coincidono
+> alla cifra e il delta è tutto dentro il terzo — più l'aritmetica del titolo:
+> `36 (p) + 8 (mb) + 16 (mb-3) + 329 + 32 = 421`, dove il gap 24 di Figma **è** `8 + 16` ed era
+> già giusto.
+
+## Il riordino della page WIP, e le tre cose che erano cambiate sotto (09/09)
+
+Riordino di `Content sections (WIP)` (`8775:197490`): decidere per ogni blocco **non-fascia** la
+page di destinazione ed eseguire. Sette blocchi spostati, **quattro impronte del cancello
+identiche riga per riga al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`,
+somma 678 931,6942), zero stantie, zero sbordi — uno spostamento fra page non tocca nessun id,
+quindi le istanze non se ne accorgono, ed era previsto prima di scrivere.
+
+> ⚠ **Quindicesima volta che un tetto di profondità risponde «niente» senza fallire, e questa
+> volta ha nascosto il 91 % del perimetro.** La camminata con `if (d > 3) return` riportava
+> **3 component set** su dieci frame, otto dei quali con `set: []`; quella che si ferma sul
+> **TIPO** (`COMPONENT_SET`/`COMPONENT`/`INSTANCE`) ne trova **34**. Su questa page i set stanno
+> a profondità 5-6 (frame › blocco › Frame 2 › body › sample tray › set). *Il confine di un
+> censimento sull'albero non è mai la profondità: è il tipo di nodo al quale la domanda smette
+> di avere senso.*
+
+### Tre cose erano cambiate per mano di un altro autore, e nessuna aveva un segnale
+
+1. **Le page sono state riorganizzate.** Non esistono più `Card`, `Containment`, `Section`,
+   `Data display`: la tassonomia di oggi è Action · **Display** (che le ha assorbite, 12
+   sezioni) · Feedback · Input · Navigation · Overlay · Layout · Image assets · Extra. Ogni
+   censimento scritto sui nomi vecchi risponde «zero» senza fallire.
+2. **«Pagine di esempio» si chiama «Templates».** Il cancello **non si è rotto** perché
+   `dump_altezze.js` indirizza la page per **id** (`11039:77203`) e non per nome — ⚠ ma i suoi
+   commenti, e quelli di `monta_altezze.py` e `tavola_stato.py`, citano ancora il nome vecchio.
+   *Indirizzare per id è ciò che rende una rinomina invisibile a uno strumento; il commento che
+   la nomina è la cache che diverge.*
+3. **`content_campaign` (`21369:3885`) non risolve più.** La nota del 07/09 lo dà per costruito
+   con «56 istanze migrate su otto pagine»: il censimento dei consumatori dice che quelle 56
+   istanze, sulle stesse otto pagine e alla cifra, sono di **`banner-campaign`** — cioè la
+   migrazione non c'è (più). *Una nota di diario è una fotografia con una data: prima di
+   costruirci sopra una decisione, interroga il nodo che nomina.*
+
+> **Le fasce si dividono in FATTE e IN BOZZA, e il discriminante è strutturale.** Una fascia
+> fatta ha un `sample tray` col proprio COMPONENT più un «Esempio completo» che ne istanzia uno
+> (`content-search`, `content-pills`, `content-cards`, `content-outcome`); una in bozza ha
+> **solo** l'«Esempio completo», con dentro un'istanza di `.content` **generico** riempita a
+> mano — `content_campaign` e `content_showcase`. Anche il nome lo dice: le fatte usano il
+> trattino, le bozze il trattino basso dello schema vecchio.
+
+### Le destinazioni le decide l'ancora, e i dubbi li scioglie il conteggio degli OSPITI
+
+| set | ancora nel kit | destinazione | perché |
+|---|---|---|---|
+| `media_wizard` | `.media.media-wizard` | Display / Media | la famiglia `media` è lì |
+| `box-message-head-my-poste` | `.box-frame.box-yellow` | Display / Boxes | con `box-message-frame` e i `rack` |
+| `banner-campaign` + `-slide` | `.campaign-alfa` + `.campaign-scroll` (slick) | Display / Caroselli | la sua specificità è il carosello |
+| `pill-showcase` + `.pill-showcase-image` | `.main-pills.main-pills-showcase` | Layout | è la specializzazione di `main-pills`, che sta lì |
+| `.content-multiwrap-pattern` | pseudo-elementi di `.content-multiwrap` | Layout | **unico ospite: `.content-multiwrap`** |
+
+> **Il conteggio che decide non è quello delle istanze in pagina, è quello degli OSPITI — e per
+> tre set su cinque ha ribaltato il dubbio in un dato.** `.content-multiwrap-pattern` è
+> istanziato **solo** da `.content-multiwrap` (→ Layout, senza discussione);
+> `.content-pattern` e `-reverse` solo dalle fasce hero (→ restano); e
+> `.advantage-detail-spec-*` da **quattro** ospiti su due page diverse (`abstract-vol`,
+> `abstract-advantage`, `card-detailed-bg`, `card-detailed-content`), cioè una famiglia
+> trasversale che **non ha una casa** — lasciata dov'è, con la ragione scritta, invece di
+> assegnarla alla maggioranza.
+
+> ⚠ **Il primo conteggio dei consumatori era cieco e rispondeva ZERO su tutti e sei.** Faceva
+> `continue` sulle INSTANCE, e nelle pagine di esempio **tutto** il contenuto vive dentro lo
+> slot di `layout/page-shell`: la camminata non entrava mai. Il criterio che regge è quello già
+> scritto — *entrando in un'INSTANCE il contenuto è del main, si torna di pagina solo
+> attraverso uno SLOT* — e con quello i numeri escono: `banner-campaign` 56, `pill-showcase` 12,
+> `media_wizard` 8, `box-message-head-my-poste` 0 (le sue istanze sono ereditate).
+
+> **Un blocco spostato in una sezione più stretta non si rompe: sborda — e la sezione si allarga
+> dello sbordo ESATTO.** Il minimo richiesto è `sample tray + gap + col + padding`, e il `tray`
+> è `HUG`, quindi non si stringe: Media 1320 → **1776**, Caroselli 1397 → **1800**. Poi la fila
+> si ricolloca (gutter **76** su Display, uniforme prima e dopo) e l'igiene si rifà **subito**,
+> perché allargare una sezione sposta tutto ciò che sta a destra.
+
+> **Le quattro parti del cancello stanno in UNA chiamata**, se la camminata di ricalcolo si fa
+> una volta sola e il taglio interlacciato si applica dopo: quattro corse separate costano
+> quattro ricalcoli identici dello stesso albero.
+
+⚠ **Aperto e nominato**: i blocchi spostati portano la struttura di cartiglio **vecchia**
+(`Frame 1` + `Frame 2` › `body`) dentro sezioni che usano la nuova (`Frame 1` + `body`) — due
+generazioni affiancate nella stessa page, da normalizzare; e sulla WIP restano `outcome`
+(4 istanze), `cosa-ti-serve` (**zero consumatori ovunque**, e nel kit «nessuna classe dedicata»)
+e i tre `advantage-detail-spec-*`.

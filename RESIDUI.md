@@ -36,7 +36,7 @@ cambia il numero di righe del cancello.
 | 5 | **opacità legata a variabile** (nuova, utente 05/09) | capacità Figma nuova: prima si censisce chi oggi porta un colore con alpha letterale, poi si lega | ✅ **fatta il 05/09** (`COMPOSE_COLOR`, 8 valori su 12 convertiti, resa identica alla cifra) |
 | 6 | **giro sui commenti aperti** (nuova, utente 05/09) | il passo 0 di ogni giro, qui come voce a sé perché la coda è ferma dal 04/09 | ✅ **fatta il 05/09** (4 radici del 04/09 senza risposta → 0; frecce e puntini di `home` a delta 0 su 10 coppie e 12 righe di puntini) |
 | 7 | **31 §2-§6 · le decisioni minori già prese** | vetrina dei contenitori, secondo criterio del tier, anteprime per modo, `.media-detailed-image-vertical`, `.ripple` | ✅ **§2-§6 eseguite il 05/09.** §3 dove i due criteri concordano (4 famiglie, non 26); §2 ha ribaltato la propria premessa — `.offcanvas-item` legava un primitivo costante e i titoli rendevano il gap ereditato. Anche la vetrina di `.offcanvas-item` è costruita |
-| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ **CORREZIONE del 06/09: il «+44,02 a lg» di `Message` ESISTE**, ed è lo stesso difetto del −48 di sm. Non era una scatola non ricalcolata: l'inchiostro della stringa su una riga è **715** e la scatola Figma gliene dà **714**, quindi le due righe sono forzate e 2998,40 non è un valore che il modello attuale possa produrre. ✅ **Chiuso il 07/09** (§43+54): la schermata è a **Σ 2,10** e restano il cancello **VISIVO** e il residuo `Table` |
+| 8 | **14-ter · `ui-elements-form` nel ciclo** | **ultima**: porta il cancello da 200 a 204 righe, quindi va a un punto pulito — interlacciata al lavoro di resa renderebbe ambiguo ogni confronto di impronta | 🔄 al 06/09: **dieci pillole su dieci** composte, montate in `#main` **nell'ordine del kit** e misurate. La schermata scende da Σ 30270,53 a **Σ 51,84** (Δ +2,84 / −46,87 / +1,07 / +1,06) e passa da ⬜ a 🔄. Restano il cancello **VISIVO** su tutta la pagina e due residui nominati: **`Message` a sm −48,02** (dichiarato da giri) e **`Table` +1,00 da sm, +2,51 a xs**; tutto il resto e' rumore di float. ⚠ **CORREZIONE del 06/09: il «+44,02 a lg» di `Message` ESISTE**, ed è lo stesso difetto del −48 di sm. Non era una scatola non ricalcolata: l'inchiostro della stringa su una riga è **715** e la scatola Figma gliene dà **714**, quindi le due righe sono forzate e 2998,40 non è un valore che il modello attuale possa produrre. ✅ **CHIUSA il 07/09**: Σ **2,10** e **cancello visivo eseguito** su tutte e quattro le bande (giro 19). Il ciclo per schermata non ha più schermate aperte |
 
 > **Le due risposte dell'utente che vincolano l'ordine.** «Apro la schermata e correggo
 > entrambi»: quando la correzione di un modello fa emergere un difetto su una schermata chiusa
@@ -888,7 +888,20 @@ materiale morto che resta finché qualcuno non lo cancella dall’interfaccia. *
 
 ---
 
-### 14-ter. `ui-elements-form` — nel ciclo dal 05/09, i quattro frame ci sono
+### 14-ter. ~~`ui-elements-form` — nel ciclo dal 05/09~~ — CHIUSA il 07/09
+
+⚠ **Ri-censita il 09/09 prima di eseguirla, ed era già chiusa da due giorni.** La coda diceva
+«restano il cancello **VISIVO** e il residuo `Table`»: il cancello visivo è stato eseguito nel
+**giro 19 del 07/09** su tutte e quattro le bande (xs **non confrontabile** — il renderer cappa a
+32768 px e 414×39819 esce a 0,823 —, sm 8,69 %, md 6,90 %, lg 5,20 %), con tre correzioni a
+impronta invariata; e il residuo `Table` è dentro il Σ 2,10 dichiarato. `tools/gate/tavola_stato.py`
+la porta in `CHIUSE` e `IN_CORSO` è **vuoto**: il ciclo per schermata non ha più nessuna schermata
+aperta. *Ogni giro scrive la chiusura nella propria sezione, mai in quella dove la voce era stata
+aperta — è la ragione per cui questo file esiste, e vale anche per le voci che ci stanno dentro.*
+📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §giro 19
+
+<details><summary>Storia della voce</summary>
+
 
 Richiesta dell’utente (04/09): **aggiungere a «Pagine di esempio» `pages/ui-elements-form.shtml`,
 escludendo la parte in fondo con lo sprite delle icone («Iconset»)**; e la decisione fra le due
@@ -1071,6 +1084,8 @@ riga, perché spostare una SECTION muove i frame con sé e le altezze non cambia
 > **Quando due anomalie indipendenti cadono sugli stessi nodi, non sono due ipotesi da valutare
 > separatamente: sono un unico evento, e la spiegazione «è deliberato» deve renderne conto di
 > tutte e due.**
+
+</details>
 
 ### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
 
@@ -1757,6 +1772,57 @@ si’.
    puo’ ora essere `VARIABLE_ALIAS`, un RGBA **oppure** `VARIABLE_EXPRESSION`: un censimento
    che si aspetta solo le prime due non trova `.r` e lo scarta o lo conta come letterale. I
    censimenti del 05/09 la gestiscono; gli altri vanno rivisti quando si toccano.
+
+
+### 66. I blocchi spostati portano la struttura di cartiglio VECCHIA
+
+⚪ **Coerenza, zero resa.** I sette blocchi migrati dalla page WIP il 09/09 —
+`media_wizard`, `box-message-head-my-poste`, `banner-campaign`, `banner-campaign-slide`,
+`pill-showcase`, `.pill-showcase-image`, `.content-multiwrap-pattern` — hanno la struttura
+`block › Frame 1 + Frame 2 › body`, mentre le sezioni che li ospitano (Display/Media,
+Display/Boxes, Display/Caroselli, Layout) usano quella corrente `block › Frame 1 + body`. Due
+generazioni affiancate dentro la stessa page.
+
+**Che cosa serve**: travasare i figli di `body` da sotto `Frame 2` a un `body` figlio diretto
+del blocco, copiando prima layout e sizing, e verificare che gli sbordi restino a zero. Il
+cancello non puo' muoversi (e' arredo di documentazione), quindi la verifica e' **la geometria
+del blocco prima e dopo**, per blocco.
+
+### 67. Sulla WIP restano tre non-fasce senza casa
+
+⚪ Misurato il 09/09, non deciso.
+
+| set | consumatori | perche' e' fermo |
+|---|---|---|
+| `advantage-detail-spec-row` · `-boxed` · `.advantage-detail-spec-container` | 24 · 84 · 0 in pagina | ospiti su **due page**: `abstract-vol` e `abstract-advantage` (fasce hero, WIP) piu' `card-detailed-bg` e `card-detailed-content` (Display/Card). Famiglia trasversale: assegnarla alla maggioranza sarebbe una scelta, non una misura |
+| `outcome` | 4 | e' il contenuto della fascia `content-outcome`, e i due stanno gia' insieme nel frame «Outcome» |
+| `cosa-ti-serve` | **0 ovunque** | ancora dichiarata «nessuna classe/componente dedicato nel kit: composizione ad hoc di `.main-pills`» — prima della destinazione va decisa la sua esistenza |
+
+⚠ E `.content-pattern` / `.content-pattern-reverse` **restano**: i loro unici ospiti sono
+`abstract-registrazione-prelogin` e `abstract-default`, cioe' le fasce hero della WIP.
+
+### 68. Due fasce sono in bozza, e una nota le dava per fatte
+
+🟡 `content_campaign` e `content_showcase` hanno il blocco di cartiglio (`block — CONTENT · …`)
+ma **nessun componente**: dentro c'e' solo un «Esempio completo» con un'istanza di `.content`
+**generico** riempita a mano. Le fasce fatte hanno un `sample tray` col proprio COMPONENT
+(`content-search`, `content-pills`, `content-cards`, `content-outcome`), e usano il trattino
+invece del trattino basso.
+
+⚠ **La nota del 07/09 di `CLAUDE.md` dava `content_campaign` per costruito (`21369:3885`) con
+«56 istanze migrate su otto pagine».** Quel nodo **non risolve piu'**, e le 56 istanze — sulle
+stesse otto pagine, alla cifra — sono di **`banner-campaign`**: la migrazione non c'e'.
+Costruirle e' un giro di fascia, con la misura kit-side davanti.
+
+### 69. I commenti degli strumenti citano il nome di page vecchio
+
+⚪ «Pagine di esempio» si chiama **«Templates»**. `dump_altezze.js` indirizza la page per **id**
+(`11039:77203`) e quindi funziona; a essere stali sono i commenti in testa, piu' quelli di
+`monta_altezze.py` e `tavola_stato.py`. Nessun effetto sulla misura, un effetto su chi legge.
+
+⚠ E la tassonomia delle page e' cambiata: non esistono piu' `Card`, `Containment`, `Section`,
+`Data display` — `Display` le ha assorbite. Ogni censimento scritto sui nomi vecchi risponde
+«zero» senza fallire.
 
 ---
 
