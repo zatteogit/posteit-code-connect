@@ -460,3 +460,104 @@ previsione, non una speranza.
 nessun legame ai token di griglia. Non è più vero — sono state rinominate (`xs-12`,
 `xs-12-sm-4`, …) e portano i **clamp legati**, che è esattamente ciò che le etichette
 dell'overlay leggono. La voce va ri-misurata prima di eseguirla.
+
+---
+
+## 10. Il tier dei due che dipingono, e l'alfa che diventa una variabile
+
+### `form-fieldset` e `main-pills`: STRUCTURE nel cartiglio, senza il punto
+
+Decisione dell'utente, presa **dopo** la misura e dichiarata come provvisoria: *«porta entrambi
+a structure ma senza "."; poi decideremo bene cosa è da pubblicare e cosa no»*. Cioè il
+**cartiglio** passa al tier (pill, colori `tier/structure/*`, nome del blocco) e il **nome del
+set resta senza punto**, quindi tutti e due restano pubblicati. Sono i primi due STRUCTURE
+senza punto: gli altri undici ce l'hanno.
+
+**La misura diceva COMPONENT su tutti e due**, ed è la ragione per cui la decisione è stata
+messa davanti alla scrittura invece che dopo:
+
+| | istanze autorate in pagina | per banda | dipinge? |
+|---|---:|---|---|
+| **`main-pills`** | **443** | 110 · 111 · 111 · 111 | sì — 14 varianti su 22 con fondo + bordo + ombra + raggio 8 (`lead` raggio 128) |
+| **`form-fieldset`** | **28** | 7 · 7 · 7 · 7 | sì — nodo figlio `separator` con uno stroke = `border-bottom: 8px #f0f0f3` (`core.css:4796`) |
+
+`main-pills` è **il componente più composto del file**. Il criterio 1 («lo usa l'utente?») e il
+criterio 2 («ha una resa propria?») concordano su COMPONENT per tutti e due, quindi la
+promozione è una deroga — e il punto, che è ciò che *spubblica*, è stato tenuto fuori
+apposta. **Separare la pill dal punto è ciò che rende la deroga reversibile**: la
+classificazione si vede subito, la pubblicazione resta una decisione da prendere.
+
+⚠ **Le otto varianti di `main-pills` che non dipingono sono fedeli al kit**, non un'incoerenza:
+`tone=basic` a tutte le bande e `xs-basic@xs` non hanno fondo né bordo né ombra
+(`.main-pills-basic`, `core.css:9529`). Un censimento della vernice che si fermasse alla
+maggioranza le leggerebbe come un difetto.
+
+⚠ E il predicato della vernice va portato **fino ai figli**: sulla radice `form-fieldset` è
+nudo, e chi si ferma lì lo promuove. Il `separator` è un nodo figlio — la stessa forma con cui
+questo file modella ogni filetto.
+
+### `COMPOSE_COLOR` accetta un alias anche sull'ALFA
+
+Fatto nuovo, provato su materiale usa-e-getta e poi cancellato:
+
+```js
+v.setValueForMode(modo, { type: 'VARIABLE_EXPRESSION', expressionFunction: 'COMPOSE_COLOR',
+  expressionArguments: [ {type:'VARIABLE_ALIAS', id: base}, {type:'VARIABLE_ALIAS', id: alfaFloat} ] })
+```
+
+Risolve `{r,g,b,a}` col canale alfa preso dalla FLOAT. Il 05/09 era noto che la **base** deve
+essere un alias (un letterale è rifiutato); ora si sa che **anche il secondo argomento lo
+accetta**. ⚠ Resta una **percentuale 0-100**: chi scrive `0.5` intendendo metà ottiene mezzo
+per cento, e nessuna protesta.
+
+### Ma una scala di opacità non si crea, e a dirlo è il kit
+
+Censite tutte le opacità dichiarate nei CSS del kit: **decine di valori distinti** — `0.15`
+(124 occorrenze), `0`, `0.075`, `0.05`, `0.5`, `0.25`, `0.1`, `0.2`, `0.125`, `0.6`, `0.3`,
+`0.175`, `0.65`, perfino `0.3882352941`. Il grosso viene da Bootstrap. **Non c'è nessuna scala
+dichiarata**, quindi crearne una in Figma sarebbe inventare gradini — la regola già pagata
+sulle frazioni di `spacing/*`: *un valore misurato che prende un nome di scala fa sembrare la
+scala più fitta di quanto sia.*
+
+E il criterio 2 non morde: sulle otto espressioni del file i valori di alfa sono
+`0 · 5 · 12 · 20 · 30 · 50 · 80 · 90`, e l'unico che ricorre su **due** variabili (20) le ha su
+famiglie scorrelate — un accordo che non deve restare. Quindi **le alfe restano numeri
+nell'espressione**, tranne dove una manopola serve davvero.
+
+### Dove il binding paga: le colonne dell'overlay
+
+`overlay/column/fill` è ora `COMPOSE_COLOR(overlay/column/base, →overlay/column/opacity)`, con
+l'alfa a **12** in una FLOAT nominata. Due ragioni, e nessuna è di eleganza:
+
+- **l'alfa dentro la variabile non si perde.** Sul paint la portava `opacity`, che è
+  esattamente il campo che `setBoundVariableForPaint` butta via restituendo un paint nuovo — ed
+  è così che le 24 colonne erano tornate **opache** dopo il detach, con ogni lettura dell'API a
+  dire che erano legate al token giusto;
+- **è materiale di documentazione, e la manopola serve.** Ritoccare la trasparenza
+  dell'overlay è una cosa che si fa guardando; con la FLOAT si fa in un punto e le 24 colonne
+  seguono, senza aprire l'espressione.
+
+⚠ `overlay/column/base` esiste **solo** perché `COMPOSE_COLOR` rifiuta un letterale come primo
+argomento: è dichiarato nella sua descrizione, così nessuno la legge come un doppione.
+
+### I letterali traslucidi: 4 → 1, e il residuo ha la ragione scritta
+
+Il censimento delle variabili COLOR con alfa < 1 dà **10 espressioni e 1 letterale**:
+
+- **`color/transparent/full/0`** era `#FFFFFF @0%` letterale mentre le sorelle
+  `color/transparent/dark/1` e `/2` erano già espressioni su `color/black/0` — *incoerenza fra
+  sorelle della stessa famiglia*, che è il rilevatore che non chiede il kit. Ora è
+  `COMPOSE_COLOR(color/white/100, 0)`;
+- **`component/card/service/icon-bg-{accent,default}`** al modo `xs` erano **`#000000 @0%`** —
+  nero puro con alfa 0, cioè «trasparente» scritto come nero invisibile — mentre gli altri tre
+  modi sono alias puliti. Ora aliasano `color/transparent/full/0`. *È la classe del «nero puro»
+  che ricompare in forma traslucida, dove nessun censimento sui colori la guarda: l'alfa a zero
+  rende identico qualunque rgb, quindi il valore non può tradirla.*
+- **`component/hero/bubble/fill@light`** (`#394146 @30%`) **resta letterale, ed è dichiarato**:
+  quell'esadecimale non esiste fra i primitivi, e portarlo a espressione vorrebbe dire crearne
+  uno che nessun altro consuma.
+
+**Cancello**: 204 frame, `ok: true`, zero stantie e zero sbordi, **quattro impronte identiche
+riga per riga al baseline** — `1451243761 · 3716707128 · 1553767267 · 3976820568`. Previsto
+prima di scrivere: i cartigli non stanno nelle pagine di esempio, e le tre variabili toccate
+risolvono con **alfa 0** in entrambe le forme, quindi non un pixel.
