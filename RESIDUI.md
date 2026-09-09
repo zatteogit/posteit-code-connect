@@ -1855,30 +1855,52 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
 
-### 34 · L'asse `tone` di `progress-bar-item` non ha un'ancora nel kit — ⚪ aperta il 05/09
+### 34 · ~~L'asse `tone` di `progress-bar-item` non ha un'ancora nel kit~~ — **CHIUSA il 09/09** (decisione dell'utente: ritiro)
 
-Trovata componendo la pillola [5] Progress Bar. Il set `progress-bar-item` (`11820:284`) ha
-`tone = yellow | orange | blue-light | blue-dark`, e **nessuno dei quattro viene dal kit**:
+L'asse è stato **ritirato**: `.progress-bar-item` ha ora il solo `kind = standard | extra`, e il
+colore diverso dal default è un **override di `fills` sull'istanza** — che è dove il kit lo
+scrive.
 
-| | valore Figma | nel kit |
-|---|---|---|
-| `yellow` | `#eedc00` | ✅ è il default del CSS (`core.css:6534`) |
-| `orange` | `#df7400` | ✗ il kit scrive **`#f0873c`** |
-| `blue-light` | `#0047bb` | ⚠ **identico** a `blue-dark` |
-| `blue-dark` | `#0047bb` | ✅ ma il kit ha anche `#458cfb` e `#fbcd45`, che l'asse non ha |
+**Il difetto era più largo di come la voce lo descriveva: nel file convivevano TRE vocabolari
+per lo stesso colore**, e il template Code Connect era il posto in cui si vedeva.
 
-**Perché non è stato «corretto» nel giro che l'ha trovato.** Nel kit i quattro colori diversi
-dal default stanno in un attributo `style=` sul singolo `.progress-bar`, cioè sono
-**editoriali**; e **tre dei cinque non hanno un primitivo** nel file. Allineare l'asse a quei
-valori significherebbe inventare una palette, che è la classe di difetto opposta a quella che
-l'asse sembra avere. Nel frattempo i colori delle barre della pillola vanno come **override di
-`fills` sull'istanza**, con la ragione nel nome del nodo.
+| valore d'asse | Figma rendeva | il template emetteva | il kit scrive |
+|---|---|---|---|
+| `yellow` | `#eedc00` | **`#fbcd45`** | `#eedc00` (default CSS, `core.css:6534`) |
+| `orange` | `#df7400` | `#f0873c` | `#f0873c` |
+| `blue-light` | **`#0047bb`** | `#458cfb` | `#458cfb` |
+| `blue-dark` | `#0047bb` | `#0047bb` | `#0047bb` |
 
-**Che cosa serve per chiuderla**: una decisione di vocabolario — o l'asse si ritira (i colori
-sono per istanza, come il kit li scrive), oppure i tre colori entrano fra i primitivi e l'asse
-li porta con nomi che dicono il **ruolo** e non la tinta. `blue-light === blue-dark` è comunque
-un difetto in entrambi gli scenari: due valori d'asse che rendono identici non discriminano
-niente.
+> **Due valori d'asse che rendono identici non discriminano niente, e la causa erano i token
+> di RUOLO sbagliato.** `blue-light` e `blue-dark` erano legati a `color/feedback/icon/info` e
+> `color/interaction/default/background/enabled`, due semantici diversi con lo stesso valore;
+> `orange` a `color/feedback/icon/warning` — cioè **token di ICONA su un fondo di barra**. Il
+> valore non era sbagliato per caso: era sbagliato perché il ruolo lo era.
+
+> **La decisione la chiude una domanda sola: DOVE il kit scrive il valore.** I quattro colori
+> diversi dal default stanno in un attributo `style=` inline sul singolo `.progress-bar`
+> (`pills-light-genericform-bar.html`), cioè sono **editoriali** — una scelta di chi compone
+> quella barra, non una proprietà del componente. Completare l'asse coi valori veri non era
+> l'alternativa: **tre di quei quattro colori fra i primitivi del file non esistono**, quindi
+> allinearlo avrebbe voluto dire inventare una palette — la classe di difetto opposta a quella
+> che l'asse sembrava avere.
+
+**Il ritiro è a costo zero, e lo diceva il censimento prima di scrivere.** Sulle 204 bande le
+istanze sono **108, tutte `tone=yellow`** (46 `standard` + 8 `extra` per metà, ripartizione
+identica prima e dopo), su cinque pagine — `cerca-spedizioni` 10, `form-01` 2, `form-privacy` 2,
+`vol-01` 2, `ui-elements-form` 38. Le sole tre non-`yellow` di tutto il file erano **campioni
+di libreria** (`progress-bar` `layout=overlap` e `overlap-extra`): migrati a `yellow` con
+l'override di `fills` legato al token che avevano, larghezza conservata (256 · 528 · 55),
+grezzo uguale al risolto verificato in chiamata pulita. Solo dopo, la cancellazione.
+
+**Cancello: 204 frame, quattro impronte identiche al baseline** (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`), zero stantie e zero sbordi; igiene della sezione `Progress` rifatta
+dopo il rifilo della tela del set (1110×248 → 215×92): gutter **24 uniforme su undici
+giunzioni**, margini `[70,40,40,40]`, zero sbordi.
+
+> ⚠ **`setProperties` che cambia una variante resetta la larghezza dell'istanza**, anche su
+> un'istanza autorata dentro un COMPONENT: le tre larghezze vanno catturate prima e riscritte
+> dopo. E il paint si scrive col **grezzo risolto prima di legare** — è il grezzo che rende.
 
 ### 35 · `.button-group`: l'altezza e il gap sono lo STESSO numero, e il carrier non c'è — ⚪ aperta il 05/09, **misurata il 05/09**
 
@@ -2381,14 +2403,47 @@ il kit dice solo quale delle due ha ragione.*
 `.btn-primary` e un `.btn-responsive.btn-default`), Figma solo il primo. `menu` non è una
 schermata chiusa (Σ 12), quindi la voce entra nel suo giro.
 
-### 51 · Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra — ⚪
+### 51 · ~~Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra~~ — **CHIUSA il 09/09** (decisione dell'utente)
 
-Porta il **padding orizzontale** (0 / 4 / 8), e il nome ha già prodotto un difetto: il template
-ci ha letto l'utility `m-0`. Mitigato scrivendolo nella descrizione dei due set — le variant
-property non hanno una descrizione propria — ma il nome resta. Rinominarlo (`Padding`, coi
-valori che nominano i tre casi del kit) è una decisione di **vocabolario su una library
-pubblicata**, come il ritiro di `/on-light`: si misura qui e si esegue quando chi possiede il
-sistema lo decide.
+Portava il **padding orizzontale** (0 / 4 / 8) e il nome aveva già prodotto un difetto: il
+template ci aveva letto l'utility `m-0`. Rinominato in **`Padding`** su tutti e due i set che
+lo hanno — `button-default` (9175:60198, 36 varianti) e `button-default_on-intro` (9225:20778,
+16) — con i valori che nominano i casi del kit:
+
+| prima | dopo | ancora nel kit |
+|---|---|---|
+| `default` | **`adjacent`** | `.btn + .btn-xs.btn-default:not(.btn-cta)` → `padding: 2px 4px` (`core.css:9974`) |
+| `none` | `none` | `.btn-xs.btn-default:not(.btn-cta)` → `padding: 2px 0` (`:9967`) |
+| `responsive` | `responsive` | `.btn-responsive.btn-default` → `2px 8px` a xs·sm (`:13494`, `:13705`) |
+
+> **`default` non era il caso base: era il fratello adiacente.** In questo file `default` è la
+> parola **riservata** a chi nel kit ha davvero una classe che finisce in `-default`, e qui
+> nominava la regola che scatta *solo* quando un altro `.btn` precede — cioè il caso più
+> particolare dei tre. Un nome che promette il caso base su una variante condizionata è la
+> stessa classe di difetto del nome dell'asse: chi legge non ha modo di accorgersene, e la
+> misura che lo smentisce sta in una riga di CSS.
+
+**Cancello: 204 frame, quattro impronte identiche al baseline** (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`, somma 678 931,6942), zero stantie e zero sbordi. Una rinomina di
+variante **conserva l'id**, quindi nessuna delle istanze si è mossa — ed è la sola verifica che
+serve per un cambio di vocabolario.
+
+Allineati nello stesso giro i sei template che leggevano l'asse (`button-text-default`,
+`button-text-on-intro`, `button-default`, `button-icon`, `link-default`, `file-upload`):
+`tsc` pulito, e residuo di `Margin` in `code-connect/` **zero**.
+
+> ⚠ **E il gate che avrebbe dovuto verificarlo era ROSSO per la propria fotografia.**
+> `check_template_variants` accusava `button-text-default` di leggere un asse `Padding`
+> «assente», elencando come vivi `Size, Margin, …`: lo snapshot
+> `scratchpad/cc/varianti-vive.txt` era stato generato con nomi di page **che non esistono
+> più** (`Card`, `Containment`, `Data display`, `Section`, `Asset`), quindi metà libreria non
+> c'era. `find` su un nome inesistente risponde `undefined`, il ciclo scrive `# MANCA <nome>`
+> e tira dritto. Rigenerato sui nomi veri — **166 set** — il gate torna verde su questa voce.
+> *Un gate che legge una fotografia vecchia non è silenzioso: è rosso per la fotografia, cioè
+> un rosso che nessuno può leggere* — la voce 19 lo diceva del caso opposto, e vale identico
+> qui. La lista dei nomi di page è ora una **cache dichiarata** in testa a
+> `tools/dump_varianti.js`, con l'istruzione di rigenerarla da
+> `figma.root.children.map(p => p.name)` prima di eseguire.
 
 ### 52 · ~~Sei `// url=` che non risolvono più~~ — **CHIUSA il 06/09**, dalle due sessioni insieme
 

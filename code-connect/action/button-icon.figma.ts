@@ -61,7 +61,7 @@ const classes = ['btn', sizeClass, 'btn-cta', stateClass, typeClass].filter(Bool
 // Due elementi affiancati non isolano il tag, perché
 // `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
 // 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
-// modellata dall'asse Margin.
+// modellata dall'asse Padding.
 const isLink = instance.getBoolean('Is Link')
 
 export default {

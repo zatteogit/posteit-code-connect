@@ -54,7 +54,7 @@
     "Is Link#18621:7",
     "Has Label#19356:0",
     "Size",
-    "Margin",
+    "Padding",
     "State",
     "Icon Position",
     "Full Width At Xs"
@@ -65,7 +65,7 @@
     "Focus Ring#12060:42",
     "Is Link#18621:40",
     "Size",
-    "Margin",
+    "Padding",
     "State",
     "Icon Position"
    ],
@@ -168,10 +168,10 @@
     "Campi#14449:0"
    ],
    "11305:81027": [
-    "Content#20047:0",
-    "Content#20047:5",
-    "Content#20049:0",
-    "Content#20049:5",
+    "Content Default#20047:0",
+    "Content Rack Grey#20047:5",
+    "Content Rack Cyan#20049:0",
+    "Content Receipt#20049:5",
     "family"
    ],
    "18462:10554": [
@@ -422,10 +422,10 @@
     "surface"
    ],
    "10698:192": [
-    "Figcaption#10698:4",
-    "Table#10698:5",
-    "Figcaption#20375:2",
-    "Table#20375:5",
+    "Figcaption Bottom#10698:4",
+    "Table With Bottom Caption#10698:5",
+    "Figcaption Top#20375:2",
+    "Table With Top Caption#20375:5",
     "placement"
    ],
    "10725:209": [
@@ -445,11 +445,11 @@
    ],
    "11303:80965": [],
    "10697:238": [
-    "Caption#10697:8",
-    "Rows#10697:9",
-    "Rows#20384:0",
-    "Caption#20384:6",
-    "Rows#20394:4",
+    "Caption Top#10697:8",
+    "Rows With Top Caption#10697:9",
+    "Rows With Bottom Caption#20384:0",
+    "Caption Bottom#20384:6",
+    "Rows Without Caption#20394:4",
     "style",
     "caption"
    ],
@@ -486,7 +486,9 @@
     "Cell 4#10663:75",
     "Cell 5#10663:100",
     "Cell 6#10663:125",
-    "columns",
+    "show-cell-4#21701:0",
+    "show-cell-5#21701:29",
+    "show-cell-6#21701:58",
     "type",
     "state"
    ],
@@ -517,10 +519,10 @@
     "breakpoint"
    ],
    "2228:19467": [
-    "Corpo#20121:5",
-    "Corpo#20127:0",
-    "Corpo#20127:5",
-    "Corpo#20127:10",
+    "Corpo Danger#20121:5",
+    "Corpo Warning#20127:0",
+    "Corpo Success#20127:5",
+    "Corpo Info#20127:10",
     "state"
    ],
    "2228:20499": [
@@ -843,13 +845,7 @@
     "Items#17996:11",
     "level"
    ],
-   "17341:2698": [
-    "Intro#18090:0",
-    "Consultant name#18090:1",
-    "Email#18090:2",
-    "Phone#18090:3",
-    "Office#18090:4"
-   ],
+   "17341:2698": [],
    "17343:115630": [],
    "2250:10427": [
     "has-prima#4037:0",
@@ -966,10 +962,6 @@
     "state",
     "hover"
    ],
-   "16612:4602": [
-    "Focus Ring#16612:0",
-    "state"
-   ],
    "16317:4312": [
     "Focus Ring#16318:3",
     "Icon#18085:16",
@@ -1009,12 +1001,6 @@
     "state",
     "completion"
    ],
-   "2885:36225": [
-    "Dots XS#14378:1",
-    "Dots SM-LG#14378:5",
-    "Dots MD#14378:9",
-    "breakpoint"
-   ],
    "14378:122150": [
     "Dots#14378:0"
    ],
@@ -1044,11 +1030,11 @@
     "breakpoint"
    ],
    "3514:50248": [
-    "Services#18085:2",
+    "services#18085:2",
     "breakpoint"
    ],
    "19441:4986": [
-    "Slides#19441:0"
+    "slides#19441:0"
    ],
    "15136:5866": [
     "pattern",

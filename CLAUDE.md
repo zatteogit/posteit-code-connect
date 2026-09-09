@@ -18820,3 +18820,85 @@ un wrap **822** («Il mondo Poste» `h3` + `ul` di 12 voci = **564**, e una card
 `panel-cards-basic` = **218**). I due link: «Bacheca» **94,67×24** con `padding: 2px 0`, «Le
 tue prenotazioni» **184,81×24** con **`padding: 2px 4px`** (la regola sul fratello
 adiacente), `column-gap: 16`, container **40** con una riga e **80** con due.
+
+## Un gate ROSSO per la propria fotografia, e un asse i cui valori non hanno un'ancora (09/09)
+
+Due decisioni dell'utente eseguite — §51 (rinominare l'asse `Margin`) e §34 (ritirare l'asse
+`tone`) — con le **quattro impronte del cancello identiche al baseline** dopo ognuna
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie e zero sbordi):
+una rinomina di variante conserva l'id, e un ritiro le cui istanze puntano tutte al valore
+superstite non sposta niente. *Un cambio di vocabolario si verifica dal fatto che NON muove
+niente*, e in tutti e due i casi era una **previsione**, non una speranza.
+
+> **`default` non era il caso base: era il fratello adiacente.** L'asse `Margin` di
+> `button-default` porta il **padding orizzontale** (0 / 4 / 8) e i suoi valori si chiamavano
+> `default | none | responsive`: `default` nominava `.btn + .btn-xs.btn-default:not(.btn-cta)`
+> (`core.css:9974`), cioè la regola che scatta **solo** quando un altro `.btn` precede — il caso
+> più particolare dei tre. In questo file `default` è la parola **riservata** a chi nel kit ha
+> davvero una classe che finisce in `-default`. Ora è `Padding = adjacent | none | responsive`,
+> su tutti e due i set che lo hanno, coi sei template allineati. *Un nome che promette il caso
+> base su una variante condizionata è la stessa classe di difetto del nome dell'asse: chi legge
+> non ha modo di accorgersene, e la misura che lo smentisce sta in una riga di CSS.*
+
+> ⚠ **E il gate che avrebbe dovuto verificarlo era ROSSO per la propria fotografia.**
+> `check_template_variants` accusava `button-text-default` di leggere un asse `Padding`
+> «assente», elencando come vivi `Size, Margin, …`: lo snapshot
+> `scratchpad/cc/varianti-vive.txt` era stato generato con nomi di page **che non esistono
+> più** (`Card`, `Containment`, `Data display`, `Section`, `Asset` — rinominate o fuse nei
+> riordini di agosto), quindi metà libreria non c'era. `find` su un nome inesistente risponde
+> `undefined`, il ciclo scrive `# MANCA <nome>` e tira dritto. Rigenerato sui nomi veri —
+> **166 set** — la voce torna verde. *La voce 19 diceva «un gate che legge un dump stale non è
+> silenzioso: è verde»; il caso opposto costa uguale — **rosso per la fotografia**, cioè un
+> rosso che nessuno può leggere, e in cui il prossimo drift vero passa inosservato.* La lista
+> dei nomi di page è ora una **cache dichiarata** in testa a `tools/dump_varianti.js`, con
+> l'istruzione di rigenerarla da `figma.root.children.map(p => p.name)` prima di eseguire.
+
+> ⚠ E lo stesso snapshot fresco ha nominato un difetto della classe **«il gate lo trova in una
+> direzione sola»**: `.pill-showcase-image` ha oggi `asset = 01 | 02` e il template ne mappava
+> **uno**, perché il 04/09 era stato *allineato al set* quando il set ne aveva uno solo. Un
+> template allineato a un set più povero **resta verde mentre il set cresce**.
+
+### §34: la domanda non è quale colore, è DOVE il kit lo scrive
+
+`progress-bar-item` aveva `tone = yellow | orange | blue-light | blue-dark`, e nel file
+convivevano **tre vocabolari** per lo stesso colore — quello che Figma rendeva, quello che il
+template emetteva, quello del kit — con **`blue-light` e `blue-dark` identici** (due token
+semantici diversi con lo stesso valore) e `orange` legato a `color/feedback/icon/warning`,
+cioè un token di **icona** su un fondo di barra.
+
+> **Il carrier lo decide dove il kit scrive il valore.** I quattro colori diversi dal default
+> stanno in un attributo `style=` inline sul singolo `.progress-bar`: sono **editoriali**, cioè
+> una scelta di chi compone quella barra. E «completare l'asse coi valori veri» non era
+> l'alternativa: **tre di quei quattro colori fra i primitivi del file non esistono**, quindi
+> allinearlo avrebbe voluto dire inventare una palette — la classe di difetto opposta a quella
+> che l'asse sembrava avere. *Un asse i cui valori non hanno un'ancora non si completa: si
+> ritira, e il valore torna dove il kit lo mette.*
+
+> **Il censimento che autorizza il ritiro conta chi CHIEDE cosa.** Sulle 204 bande le istanze
+> sono **108 e tutte `tone=yellow`**; le sole tre non-`yellow` di tutto il file erano **campioni
+> di libreria**, migrati prima a `yellow` con l'override di `fills` legato al token che avevano
+> — larghezza conservata, grezzo uguale al risolto letto in chiamata pulita. Solo dopo la
+> cancellazione delle sei varianti. Da lì si sapeva *prima di scrivere* che il cancello non
+> poteva muoversi.
+
+> ⚠ **`setProperties` che cambia una variante resetta la larghezza dell'istanza**, anche su
+> un'istanza autorata **dentro** un COMPONENT: le larghezze si catturano prima e si riscrivono
+> dopo. E rifilare la tela di un set (1110×248 → 215×92) accorcia il `sample tray` che lo
+> contiene: **il gate d'igiene della sezione è la riga dopo, non una cosa di fine giro.**
+
+### Il parallelismo, misurato prima di lavorare invece che al merge
+
+Prima di attaccare §65 — il giro che l'utente aveva scelto — `git log origin/claude/* --not
+origin/main` dice che **è già eseguita**: `6f8794e` rifà le recipe di `.grid-column` sulle
+rampe misurate del kit, `8d8d5ea` migra **471** righe e colonne autorate a mano, e un terzo
+ramo ne ha chiuso il residuo («zero ricette da creare»). Lo stesso controllo dice che la
+domanda sul **fieldset** è stata misurata e riportata da un'altra sessione, e che nessuno stava
+toccando §34.
+
+> **Il controllo costa una riga e va fatto PRIMA del giro, non al merge.** La regola era già
+> scritta dal lato di chi riunisce — *«due sessioni sullo stesso file, e la lista che una delle
+> due stava leggendo era di ieri»* — e qui vale dal lato di chi comincia: `RESIDUI.md` su `main`
+> è una fotografia, e su un file vivo con più autori la fotografia invecchia **mentre l'utente
+> sceglie**. Il costo di non guardare non è il lavoro doppio: è che il lavoro doppio **sembra
+> una conferma**, perché ri-misurando si trova tutto a posto e si conclude «la voce era vecchia»
+> invece di «qualcun altro l'ha appena chiusa».

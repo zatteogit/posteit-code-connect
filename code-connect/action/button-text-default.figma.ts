@@ -7,7 +7,7 @@ const instance = figma.selectedInstance
 
 const label = instance.getString('Label Text')
 
-// [Margin] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE — e la mappatura
+// [Padding] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE — e la mappatura
 // precedente (`none` -> `m-0`) era un'ancora falsa, misurata e smentita il 06/09.
 //
 // Il kit da' al `.btn-default` piccolo TRE padding orizzontali, e a sceglierli e'
@@ -21,11 +21,11 @@ const label = instance.getString('Label Text')
 // ⚠ `m-0` NON gli corrisponde, ed e' un conto: sui 260 `.btn-default` non-link resi
 // dal kit (50 pagine x 4 larghezze, `tools/gate/sonda_btn_default.mjs`), `m-0` sta
 // su 12 dei 164 con padding 0 e su 0 dei 64 con padding 4. Emetterlo su ogni
-// `Margin=none` significa scriverlo su 164 bottoni dove il kit ne ha 12: `m-0` e'
+// `Padding=none` significa scriverlo su 164 bottoni dove il kit ne ha 12: `m-0` e'
 // un'utility del CONSUMATORE, non una proprieta' del componente, e non ha carrier.
 //
 // ⚠ Lo stesso file lo diceva gia' in fondo — «la differenza segue la posizione, non
-// il tag, ed e' modellata dall'asse Margin» — cioe' portava due letture incompatibili
+// il tag, ed e' modellata dall'asse Padding» — cioe' portava due letture incompatibili
 // dello stesso asse a settanta righe di distanza. Fra due voci che si contraddicono
 // decide la misura.
 //
@@ -36,11 +36,18 @@ const label = instance.getString('Label Text')
 // e `btn btn-xs ... btn-responsive` mai. Concatenarle stampa una combinazione che
 // il kit non ha.
 //
+// ⚠ RINOMINATO il 09/09 (decisione dell'utente): l'asse si chiamava `Margin` e i
+// suoi valori `default | none | responsive`. Ora e' `Padding`, e `default` e'
+// diventato `adjacent` — perche' quel valore non e' il caso base ma il fratello
+// adiacente (`.btn + .btn-xs.btn-default`), e in questo file `default` e' la parola
+// RISERVATA a chi nel kit ha davvero una classe che finisce in `-default`. Le
+// varianti conservano il proprio id, quindi nessuna istanza si e' mossa.
+//
 // Delle tre, solo la terza ha una classe: `.btn-responsive`, che nel kit SOSTITUISCE
 // `.btn-xs` (13 occorrenze di `btn btn-responsive btn-default`, zero con `btn-xs`).
 // Le altre due non emettono niente: il 4px lo decide la cascata, non il markup.
-const responsive = instance.getEnum('Margin', {
-  default: false,
+const responsive = instance.getEnum('Padding', {
+  adjacent: false,
   none: false,
   responsive: true,
 })
@@ -125,7 +132,7 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass]
 // Due elementi affiancati non isolano il tag, perché
 // `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
 // 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
-// modellata dall'asse Margin — v. il blocco [Margin] in testa, che ne porta
+// modellata dall'asse Padding — v. il blocco [Padding] in testa, che ne porta
 // la misura e la ragione per cui quel padding non emette nessuna classe.
 const isLink = instance.getBoolean('Is Link')
 
