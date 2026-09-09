@@ -1,29 +1,41 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-07T18:25:58.876Z",
+ "quando": "2026-09-09T12:25:26.318Z",
  "pagine": 19,
- "vivi": 266,
+ "vivi": 267,
  "citati": 259,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
-   "id": "21426:130895",
-   "name": "content_outcome",
-   "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "id": "21679:136207",
+   "name": "content-outcome",
+   "type": "COMPONENT",
+   "page": "Fasce content (WIP)"
   },
   {
-   "id": "21426:131414",
-   "name": "content_showcase",
-   "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "id": "21679:136252",
+   "name": "content-search",
+   "type": "COMPONENT",
+   "page": "Fasce content (WIP)"
   },
   {
-   "id": "21369:3885",
-   "name": "content_campaign",
+   "id": "21834:5589",
+   "name": "content-pills",
    "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "page": "Fasce content (WIP)"
+  },
+  {
+   "id": "21657:13590",
+   "name": "content-cards",
+   "type": "COMPONENT_SET",
+   "page": "Fasce content (WIP)"
+  },
+  {
+   "id": "6428:97579",
+   "name": ".carousel-b",
+   "type": "COMPONENT",
+   "page": "Containment"
   },
   {
    "id": "20359:715",
@@ -54,6 +66,12 @@
    "name": "table-row_poster",
    "type": "COMPONENT_SET",
    "page": "Data display"
+  },
+  {
+   "id": "3966:106084",
+   "name": "progress-profile-level",
+   "type": "COMPONENT",
+   "page": "Feedback"
   },
   {
    "id": "20332:123595",
@@ -76,22 +94,34 @@
  ],
  "scopertiProduttivi": [
   {
-   "id": "21426:130895",
-   "name": "content_outcome",
-   "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "id": "21679:136207",
+   "name": "content-outcome",
+   "type": "COMPONENT",
+   "page": "Fasce content (WIP)"
   },
   {
-   "id": "21426:131414",
-   "name": "content_showcase",
-   "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "id": "21679:136252",
+   "name": "content-search",
+   "type": "COMPONENT",
+   "page": "Fasce content (WIP)"
   },
   {
-   "id": "21369:3885",
-   "name": "content_campaign",
+   "id": "21834:5589",
+   "name": "content-pills",
    "type": "COMPONENT_SET",
-   "page": "Fasce Content"
+   "page": "Fasce content (WIP)"
+  },
+  {
+   "id": "21657:13590",
+   "name": "content-cards",
+   "type": "COMPONENT_SET",
+   "page": "Fasce content (WIP)"
+  },
+  {
+   "id": "6428:97579",
+   "name": ".carousel-b",
+   "type": "COMPONENT",
+   "page": "Containment"
   },
   {
    "id": "20359:715",
@@ -124,6 +154,12 @@
    "page": "Data display"
   },
   {
+   "id": "3966:106084",
+   "name": "progress-profile-level",
+   "type": "COMPONENT",
+   "page": "Feedback"
+  },
+  {
    "id": "20332:123595",
    "name": "payments-ppevo",
    "type": "COMPONENT",
@@ -144,6 +180,14 @@
  ],
  "scopertiArchivio": [],
  "orfani": [
+  {
+   "id": "3969:30230",
+   "file": "code-connect/feedback/progress-profile-level.figma.ts"
+  },
+  {
+   "id": "2885:36225",
+   "file": "code-connect/section/atoms-carousel-b.figma.ts"
+  },
   {
    "id": "18205:132347",
    "file": "code-connect/section/carousel-h-scroll-box-message.figma.ts"

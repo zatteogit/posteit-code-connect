@@ -2585,7 +2585,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 passi 1 e 2 CHIUSI il 09/09, resta il passo 3
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i tre passi CHIUSI il 09/09, resta la coda dei 2470 grezzi
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2767,9 +2767,46 @@ frequenti.
    colonna) restano grezzi **per limite del motore**, non per una scelta. La passata li
    riconosce risalendo gli antenati e saltandoli invece di fallire.
 
-3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
-   sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
-   pagina sola e vivono nello slot, che e' il posto giusto.
+3. ✅ **La ricetta di contenuto: `content-pills`** — **ESEGUITO il 09/09.** Diario in
+   [`scratchpad/ricetta-content-pills.md`](scratchpad/ricetta-content-pills.md), sonda
+   rieseguibile in `scratchpad/censimento_fasce_pill.py`.
+
+   ⚠ **Nessuno dei tre numeri della voce si riproduce, e la meta' che descriveva l'heading era
+   falsa** — ed e' quella meta' ad aver reso il componente piu' semplice invece che piu'
+   complicato.
+
+   | | la voce diceva | misurato |
+   |---|---:|---:|
+   | fasce con una `main-pills` | 60 | **91** |
+   | pagine | 31 | **42** |
+   | pill totali | — | **118** |
+   | fasce a **pill sola** | — | **82** |
+   | «con l'heading opzionale» | 77 | v. sotto |
+
+   Le 82 a pill sola sono **due popolazioni**: **68 fasce `.content` semplici, con l'heading di
+   fascia in ZERO casi su 68**, e **14 `.content-multiwrap`, con l'heading in 13 su 14**.
+   Quindi l'heading non e' una property opzionale della ricetta: e' il **segno che sei in
+   un'altra fascia**, che ha gia' il proprio componente su Layout. Il confine e' leggibile
+   anche senza il kit — i wrap delle multiwrap con pill portano un fondo (8 `bg-cyan`, 6
+   `bg-white`), quelli delle 68 semplici no.
+
+   Colonna della pill nelle 68 semplici: **33 `12/12/12/12`** (25 pagine) e **33 `12/12/10/10`
+   push `0/0/1/1`** (16 pagine), piu' due singoletti dichiarati
+   (`12/12/12/10 push 0/0/0/1` e `12/10/10/10 push 0/1/1/1`, una pagina ciascuno) che si fanno
+   con la variante `piena` piu' un override. I **toni** non sono un asse di questa ricetta: li
+   porta gia' `main-pills` (`base` 38 · `basic` 16 · `collection-link` 4 · `clear` 3 ·
+   `showcase` 3 · `clear lead` 2 · `xs-basic` 2).
+
+   **Costruito**: `content-pills` **21834:5589**, sezione `Ricette content`, asse
+   **`colonna = piena | stretta`**, struttura identica al fratello `content-cards`. Reso a lg
+   **1164 / 1140 / 1140** e **97 + 946**, cioe' le fasce vere di `a01` e `approfondimento`.
+   Cancello delle 204 altezze **identico riga per riga** (impronte `1451243761 · 3716707128 ·
+   1553767267 · 3976820568`, somma 678 931,6942) — e non poteva muoversi, perche' il
+   componente ha **zero istanze**.
+
+   ⚠ **Debito**: due property SLOT invece di una (`pills piena`, `pills stretta`), il debito
+   noto di `createSlot()`. Mitigato col nome-per-ruolo, come su `main-pills`,
+   `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase`.
 
 #### Cinque findings del passo 1, che correggono o restringono la voce
 
@@ -2834,3 +2871,65 @@ componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i
 utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
+
+#### Che cosa resta aperto dopo il passo 3
+
+- **Le 68 fasce non sono state migrate su `content-pills`**: e' un giro suo, con la misura per
+  pagina davanti (quale variante, quale tono, che cosa va nello slot) — non una passata. Il
+  componente e' pronto e non ha consumatori, quindi il rischio della migrazione e' interamente
+  nel giro che la fara'.
+- **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
+  grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
+- **Le quattro voci a pill del catalogo `Fasce pronte` vanno ripuntate su `content-pills`** —
+  `02-pill-lead`, `03-pill-dettagli`, `04-pill-link`, `09-vetrina`, verificate il 09/09: oggi
+  sono tutte e quattro istanze di `.content`. E' il seguito naturale del passo 3, non una voce
+  a se'. ⚠ E il catalogo **e' il giunto che misura la migrazione**: 12 voci, di cui **5 gia'
+  su una ricetta dedicata** (`content-cards` ×3, `content-outcome`, `content-search`) e **7
+  ancora composizioni di `.content`** — quindi «componente dedicato» e «composizione
+  documentata» non sono due convenzioni in concorrenza ma **il prima e il dopo dello stesso
+  lavoro**. ⚠ Il node-id che `CLAUDE.md` cita il 07/09 per `content_campaign` non risolve
+  perche' la page e' stata **rifatta**: il baseline committato di `copertura-cc.json` (07/09)
+  elenca la page `Fasce Content` con `content_outcome` 21426:130895, `content_showcase`
+  21426:131414 e `content_campaign` 21369:3885; oggi la page e' `Fasce content (WIP)` e al
+  loro posto ci sono i quattro `content-*` col trattino. La campagna e' **tornata una
+  composizione** (`08-campagna` porta un nodo `content-campaign-alfa`, istanza di `.content`).
+- ⚠ **Nessuna delle quattro ricette ha un template Code Connect**: `copertura_cc.mjs` (09/09,
+  col token — 19 pagine, 267 componenti vivi, 259 citati) elenca `content-outcome`,
+  `content-search`, `content-cards` e `content-pills` fra i **14 scoperti produttivi**.
+  Condizione **di pagina**, non regressione del passo 3, e con la stessa causa: una ricetta che
+  documenta una composizione non ha un markup proprio da emettere. Da decidere per la pagina.
+  ⚠ Nello stesso baseline sono comparsi fra gli scoperti `.carousel-b` e
+  `progress-profile-level`, che **non sono di questo giro**.
+- ⚠ **`Typography Variant`, incoerenza fra fratelli**: `content-search` pinna `pop`,
+  `content-cards` e `content-pills` no. La misura sta dalla parte di chi non pinna — 52 delle
+  68 fasce sono `display-pop` e 16 no, e in questo file il pop e' una classe del **blocco di
+  pagina** — quindi la correzione probabile e' togliere il pin a `content-search`, ma il suo
+  perimetro va misurato.
+- ⚠ **`content-cards`, due carrier per lo stesso ruolo dentro lo stesso set**: la variante
+  `title-layout=inline` lega il `fills` del titolo a `color/text/default`, `title-layout=separate`
+  a `text` (collection `Theme`) — e la seconda pinna per giunta `Theme = dark`.
+
+
+### 66 · Una sezione del diario di progetto vive in `scratchpad/CLAUDE.md` — ⚪ trovata il 09/09
+
+`scratchpad/CLAUDE.md` contiene **una sezione intera del diario di progetto** — «La sagoma
+`content-pattern` ai padri (13/08)» — che nel `CLAUDE.md` di radice **non c'e'**
+(`grep -c` da 1 e 0). E' il costo, mai pagato, della trappola che `CLAUDE.md` stesso registra:
+*la working directory di Bash persiste fra una chiamata e l'altra, quindi un `cat >> CLAUDE.md`
+scritto dopo un `cd` dimenticato finisce in `scratchpad/CLAUDE.md`*. La nota della trappola
+c'e'; **la sezione non e' mai stata rimessa a posto** (commit `6022ee6`).
+
+**Perche' e' piccola**: il contenuto non e' perso — il diario del giro
+(`scratchpad/content-pattern-ai-padri.md`) c'e', e il pattern e' citato **cinque volte** nel
+`CLAUDE.md` di radice come forma stabilita (*main per il meccanismo, istanza per la scelta*).
+A mancare e' il capitolo, non la conoscenza.
+
+**Perche' non e' zero**: un `CLAUDE.md` dentro `scratchpad/` e' una **memoria scopata a quella
+cartella**, quindi ogni sessione che lavora li' se la carica come se fosse una guida dello
+scratchpad — mentre e' un capitolo del diario di prodotto.
+
+**Che cosa serve per chiuderla**: spostare la sezione nel `CLAUDE.md` di radice **al suo posto
+cronologico** (13/08, cioe' in mezzo a un file di migliaia di righe) e cancellare
+`scratchpad/CLAUDE.md`. ⚠ Non e' un'append: e' un inserimento nel mezzo, cioe' esattamente la
+forma di scrittura che collide con le sessioni parallele. Da fare in un giro che non stia
+scrivendo altro su quel file.

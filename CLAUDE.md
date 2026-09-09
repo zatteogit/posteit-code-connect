@@ -18952,3 +18952,108 @@ per riga** al baseline (`1451243761 · 3716707128 · 1553767267 · 3976820568`, 
 ⚠ E il numero della voce di backlog — «372 grezzi» — era **di una banda sola**: contando tutte e
 quattro sono 2941. *Una popolazione contata su un campione va dichiarata come tale, o il giro
 successivo dimensiona il lavoro su un ottavo di quello che c'e'.*
+
+## Una property che il kit non esercita mai e' un secondo carrier (09/09, `content-pills`)
+
+Passo 3 della voce 65: la ricetta di contenuto per le fasce a pillola. La voce diceva **«60
+fasce su 31 pagine, 77 con l'heading opzionale»**; ri-censita prima di eseguirla, **nessuno dei
+tre numeri si riproduce e la meta' che descriveva l'heading e' falsa** — ed e' proprio quella
+meta' ad aver reso il componente piu' semplice invece che piu' complicato. Misura,
+giustificazione dell'asse e cancelli in
+[`scratchpad/ricetta-content-pills.md`](scratchpad/ricetta-content-pills.md); sonda
+rieseguibile in `scratchpad/censimento_fasce_pill.py`.
+
+**Fatti del kit da non ri-derivare** (51 pagine assemblate, markup coi commenti tolti): **91
+fasce `.content` con almeno una `main-pills`, su 42 pagine, 118 pill; 82 a pill sola.** E le 82
+si dividono in due popolazioni che chiedono cose opposte:
+
+| tipo di fascia | n | heading di fascia |
+|---|---:|---|
+| `.content` **semplice** | **68** | **0 su 68** |
+| `.content-multiwrap` | 14 | **13 su 14** |
+
+Colonna della pill, nelle 68 semplici: **33 `12/12/12/12`** (25 pagine) e **33 `12/12/10/10`
+push `0/0/1/1`** (16 pagine), piu' due singoletti dichiarati. Toni: `base` 38 · `basic` 16 ·
+`collection-link` 4 · `clear` 3 · `showcase` 3 · `clear lead` 2 · `xs-basic` 2 — e non sono un
+asse di questa ricetta, li porta gia' `main-pills`.
+
+> **L'heading non e' un ornamento della ricetta: e' il segno che sei in un'ALTRA fascia.** La
+> voce prometteva un BOOLEAN `has-title` piu' una property TEXT, come ce l'ha il fratello
+> `content-cards`; il kit dice che nelle 68 fasce semplici quell'heading **non compare mai**, e
+> che le fasce che ce l'hanno sono `.content-multiwrap`, che ha gia' il proprio componente su
+> Layout. *Una property opzionale che il kit non esercita mai non e' una comodita': e' un
+> secondo carrier per una scelta che il kit fa altrove* — qui avrebbe offerto, dentro la
+> ricetta della pill, la meta' di un'altra fascia. Il confine e' per giunta leggibile senza il
+> kit: i wrap delle multiwrap con pill portano un fondo (8 `bg-cyan`, 6 `bg-white`), quelli
+> delle 68 semplici no.
+
+> **La differenza fra le due colonne e' un VALORE, e la variante e' comunque l'unico carrier
+> possibile.** Le due varianti differiscono per due legami soli
+> (`tech/grid/width/container/col-md-push-1` sul `row`, `tech/grid/width/content/col-md-10`
+> sullo slot). Un valore si porterebbe con una variabile per modo — ma qui **non e' il modo a
+> decidere, e' l'istanza**, e Figma non sceglie una variabile per istanza; e la strada
+> alternativa (una variante sola con la larghezza sovrascritta dal consumatore) **non esiste**,
+> perche' `maxWidth` non e' sovrascrivibile dentro un'istanza. E' la tabella dei carrier
+> applicata alla lettera: *valore deciso per istanza → la variante, e non c'e' alternativa.*
+
+**Il componente**: `content-pills` **21834:5589**, sezione `Ricette content`, asse
+**`colonna = piena | stretta`**, struttura identica al fratello `content-cards`
+(`content-wrap › container › row › SLOT`) coi legami di griglia sul `container`
+(`tech/grid/margin`, `tech/container/min-width`, `max-width`) e
+`component/main/section/margin-bottom` sul `paddingBottom` della radice. Reso a lg — la sezione
+pinna `Responsive = lg` — **1164 / 1140 / 1140** e **97 + 946**, i numeri misurati sulle fasce
+vere di `a01` e `approfondimento`.
+
+> **Il livello `row row-fix` del kit non ha un nodo, ed e' un calcolo, non una dimenticanza.**
+> Il `margin-bottom: -24` della `.row-fix` annulla esattamente il `margin-bottom` della cella:
+> netto zero, quindi in auto-layout non c'e' niente da portare e un frame in piu' sarebbe un
+> livello che non dichiara nulla.
+
+> **Nessun pin di `Typography Variant`, e la ragione e' una misura**: **52 delle 68 fasce sono
+> `display-pop` e 16 no**, e in questo file il pop e' una classe del **blocco di pagina**.
+> Pinnarlo sulla ricetta sarebbe un secondo carrier per una scelta che vive un tier piu' su. ⚠
+> Il fratello `content-search` invece lo pinna: incoerenza fra fratelli, da sciogliere in un
+> verso o nell'altro.
+
+⚠ **Debito dichiarato**: due property SLOT (`pills piena`, `pills stretta`) invece di una — il
+debito noto di `createSlot()`, che genera un id nuovo a ogni chiamata. Mitigato come su
+`main-pills`, `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase`: **ogni
+slot porta nel nome il ruolo che serve**, cosi' il pannello resta leggibile. A runtime non
+costa niente, perche' un'istanza risolve una variante sola.
+
+**Cancello**: 204 frame, quattro impronte identiche riga per riga al baseline
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), zero stantie e zero
+sbordi; igiene della board rieseguita dopo la crescita della sezione (727 → 1315). *Non e' una
+speranza: il componente ha **zero istanze**, quindi il cancello non poteva muoversi, ed era
+previsto prima di misurarlo.*
+
+⚠ **Nessuna delle quattro ricette di `Fasce content` ha un template Code Connect** —
+`copertura_cc.mjs` (19 pagine, 267 componenti vivi) le elenca tutte e quattro fra i 14 scoperti
+produttivi. E' una condizione **di pagina**, non una regressione: *una ricetta che documenta una
+composizione non ha un markup proprio da emettere*, che e' la stessa domanda del punto qui sotto
+e va decisa insieme.
+
+**Il catalogo `Fasce pronte` e' il giunto, e misura a che punto e' la migrazione.** Ha **12
+voci**, ognuna una scheda con **una istanza dentro**, e il main di quell'istanza dice tutto:
+**5 su 12** puntano gia' a una ricetta dedicata (`content-cards` ×3, `content-outcome`,
+`content-search`) e **7** sono ancora composizioni di `.content` — di cui **quattro sono
+esattamente le fasce a pill** (`02-pill-lead`, `03-pill-dettagli`, `04-pill-link`,
+`09-vetrina`), cioe' quelle che `content-pills` copre da oggi.
+
+> **Il componente dedicato e la composizione documentata non sono due convenzioni in
+> concorrenza: sono il prima e il dopo della stessa migrazione.** La mia prima lettura — «due
+> modi che nessuno ha arbitrato» — era il modo giusto di descrivere due fotografie e quello
+> sbagliato di descrivere un lavoro in corso. A separarle non e' stato guardare meglio: e'
+> stato **aprire il catalogo e leggere il `mainComponent` di ogni istanza**, che e' il posto in
+> cui la migrazione tiene il proprio conto.
+
+⚠ **E il node-id che questo file cita il 07/09 per `content_campaign` non risolve perche' la
+page e' stata RIFATTA nel frattempo.** Il baseline committato di `copertura-cc.json` (07/09)
+elenca la page **`Fasce Content`** con tre COMPONENT_SET — `content_outcome` 21426:130895,
+`content_showcase` 21426:131414, `content_campaign` 21369:3885 — e oggi la page si chiama
+**`Fasce content (WIP)`**, nessuno dei tre id risolve, e al loro posto ci sono i quattro
+`content-*` col trattino. La campagna e' **tornata una composizione**: `08-campagna` porta un
+nodo `content-campaign-alfa` che e' un'istanza di `.content`. *Un id scritto in un diario e' una
+fotografia con una data: prima di citarlo come prova, risolvilo* — e la prova che dice **cosa e'
+successo**, invece del solo «non c'e' piu'», e' il baseline committato del gate, che porta il
+nome della page e i tre id di allora.
