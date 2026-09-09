@@ -18908,3 +18908,13 @@ c'è una **terza forma che il set non modella affatto**.
 > invece di sceglierne uno: la scelta è di design system, non una misura. ⚠ E il pin cade su
 > `main-pills`, che varianti `sr-only` non ne ha — *prima di eseguire un commento, proietta il
 > pin: il bersaglio che nomina e quello su cui cade possono essere due.*
+
+> **E il segnale del parallelismo si cerca PRIMA del giro, non dopo.** Il secondo pezzo del
+> piano era la voce 65 (la griglia autorata a mano); prima di attaccarla ho letto il **file
+> vivo** invece del backlog, e `.grid-column` aveva già le recipe rifatte sulle rampe misurate.
+> Il lavoro sta su `claude/compassionate-meitner-11h5v0`, e va **oltre** il passo che avevo in
+> mano: 471 righe e colonne migrate, poi `content-pills` su 229 blocchi. `git fetch && git log
+> --oneline origin/claude/* --not origin/main` costa una riga, era già scritto qui dal 04/09, e
+> questa è la prima volta che paga — *senza, la mia ri-misura avrebbe detto «la voce descrive
+> un modello che il file non ha più», che è vero e indistinguibile da «qualcun altro l'ha
+> appena chiusa», e le due diagnosi portano ad azioni opposte.*

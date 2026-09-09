@@ -2588,7 +2588,34 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+### 65. ~~Le pagine di esempio autorano 372 righe e colonne a mano~~ — **ESEGUITA da un'altra sessione**
+
+⚠ **Chiusa il 09/09, e non da questo ramo.** Prima di attaccare il passo 1 ho letto il file
+vivo invece del backlog: `.grid-column` aveva **gia'** le recipe coi nomi delle rampe
+(`xs-12`, `xs-12-sm-4`, `xs-12-sm-6`, `xs-12-sm-6-md-4`, `xs-12-sm-7`, `xs-12-sm-8`,
+`xs-12-md-10`, `xs-6`) e i morsetti **legati**, non le `full/half/third` FIXED che questa voce
+descrive. Il lavoro sta su `claude/compassionate-meitner-11h5v0`, e va oltre il passo 1:
+
+| commit | passo |
+|---|---|
+| `6f8794e` | 1 — le recipe rifatte sulle rampe misurate del kit |
+| `8d8d5ea` | 2 — **471 righe e colonne** autorate a mano migrate su istanze |
+| `fc80331` · `0140c7c` · `36ea074` | 3-4 — `content-pills`, **229 blocchi** su 30 slug, e il catalogo ripuntato |
+
+> **Il segnale si cerca PRIMA del giro, e costa una riga.** `git fetch && git log --oneline
+> origin/claude/* --not origin/main` — la regola era scritta dal 04/09 e questa e' la prima
+> volta che paga: senza, avrei rifatto il passo 1 su una famiglia gia' rifatta, e la mia
+> ri-misura avrebbe detto «la voce descrive un modello che il file non ha piu'», che e' vero e
+> **indistinguibile** da «qualcun altro l'ha appena chiusa». Le due diagnosi portano ad azioni
+> opposte: archiviare la voce, oppure andare a leggere che cos'altro quella sessione ha gia'
+> fatto — qui, tre passi su quattro.
+
+⚠ **Restano due varianti delle dodici rampe piu' frequenti**: `xs-12-md-10-push-1` (57 celle su
+34 file) e `xs-12-md-2` (32 su 32). Da verificare sul ramo che ha fatto il lavoro prima di
+aprirle come voce: potrebbero essere state costruite nel passo 2.
+
+**La misura originale resta valida come prova, ed e' qui sotto.**
+
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
