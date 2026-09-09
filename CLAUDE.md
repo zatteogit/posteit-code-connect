@@ -2535,6 +2535,49 @@ concept** — che sono scese tutte insieme.
 > voce non va a capo dove il kit la manda a capo a 18px. *Un corpo sbagliato si paga in righe,
 > non in pixel di interlinea.*
 
+## La sagoma `content-pattern` ai padri (13/08) — e il tier lo decide chi condivide la main
+
+Chiusa la voce 1 di HANDOFF: le 12 onde disegnate a mano nello slot di pagina sono diventate
+un componente + un booleano sui tre set che le ospitano. **Zero differenza di resa** — 200
+altezze ferme, bordo dell'azzurro a delta 0 su sette colonne. Dettaglio in
+`scratchpad/content-pattern-ai-padri.md`.
+
+Forma, secondo le regole di fattorizzazione già scritte qui (*presenza → booleano, scelta →
+variante*): **`.atom/content-pattern`** (`13803:5119`, asse `pattern = 01|02`, che sono le due
+classi del kit) + un **BOOLEAN `content-pattern` di default `false`** su
+`abstract/registrazione-prelogin`, `abstract/default-12col` e `abstract/my-poste`. Le varianti
+**xs non contengono il nodo** — il kit spegne l'onda sotto 768 — quindi il booleano lì è
+**inerte per costruzione**, ed è scritto nelle descrizioni perché non si legga come una
+dimenticanza.
+
+> **Il tier giusto non si sceglie sul conto delle copie, si sceglie su chi altro tocca lo
+> stesso main.** «12 copie a mano contro 9 inserimenti» è un risparmio di tre, e da solo non
+> pagherebbe un componente nuovo. Il fatto che decide è un altro: `profilo` e
+> `assistenza-recupero-credenziali` **condividono le stesse quattro main** di
+> `default-12col`, che ha decine di altre istanze — e con le copie a mano quel fatto era
+> invisibile. È il default `false` a rendere sicura la modifica su tutte le altre.
+
+> **Un delta costante su tutte le colonne è la firma della sonda, non dell'oggetto.**
+> Campionando il bordo dell'onda con tolleranza di colore ±6 usciva **+1 su tutte e sette** le
+> colonne, e sembrava uno spostamento sistematico. Con la corrispondenza **esatta** di
+> `#F2F8FF` il delta è **0 su sette**: il ±6 catturava la riga di antialiasing sotto il bordo.
+> Un difetto reale ha quasi sempre una forma; se il delta è identico ovunque, il primo
+> sospettato è il metro.
+
+**Due fatti API da non ri-pagare.** `constraints` **non è sovrascrivibile su un'istanza**
+(*«cannot be overridden in an instance: vertical-constraint»*): i vincoli si decidono quando si
+costruisce la main e non c'è uscita per istanza — si aggiunge alla lista con `min-size` e
+`stack-positioning`. E `componentPropertyDefinitions` è chiavato con il **suffisso `#id`**
+(`content-pattern#13803:0`), quindi una guardia `'nome' in def` è **sempre falsa**: va
+confrontato `k.split('#')[0]`. Qui la guardia sbagliata ha fermato la scrittura invece di
+lasciarla passare a metà — è il verso giusto in cui fallire.
+
+**Un vincolo `MAX` risolve la posizione a un INTERO.** L'unica banda su dodici il cui blocco ha
+altezza frazionaria (`form-02 md`, 254,1875 contro i 254 della main) è anche l'unica in cui
+l'onda non segue: resta a 254, cioè **0,1875px** sopra. Non è geometria stantia (il blocco è
+già `AUTO` sull'asse primario, il round-trip è un no-op) e lo stesso vincolo risolve
+correttamente differenze di +20 e −108. Residuo dichiarato, non difetto aperto.
+
 ## Concept B: quattro difetti della famiglia, non della pagina (14/08)
 
 Aperta `b03` (Σ218) e chiusa **tutta la fascia**: le cinque Concept B da **Σ1340 a Σ260**,
@@ -19468,4 +19511,124 @@ creare **zero**.
 > le genera deve spostarle fuori **e ripulire i `__*.html` in un `trap`**: un artefatto che
 > sopravvive a una corsa fallita resta lì per giorni e gonfia ogni conteggio sul markup di chi
 > viene dopo. (Verificato a fine corsa: zero residui.)
+
+## Un gate ROSSO per la propria fotografia, e un asse i cui valori non hanno un'ancora (09/09)
+
+Due decisioni dell'utente eseguite — §51 (rinominare l'asse `Margin`) e §34 (ritirare l'asse
+`tone`) — con le **quattro impronte del cancello identiche al baseline** dopo ognuna
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie e zero sbordi):
+una rinomina di variante conserva l'id, e un ritiro le cui istanze puntano tutte al valore
+superstite non sposta niente. *Un cambio di vocabolario si verifica dal fatto che NON muove
+niente*, e in tutti e due i casi era una **previsione**, non una speranza.
+
+> **`default` non era il caso base: era il fratello adiacente.** L'asse `Margin` di
+> `button-default` porta il **padding orizzontale** (0 / 4 / 8) e i suoi valori si chiamavano
+> `default | none | responsive`: `default` nominava `.btn + .btn-xs.btn-default:not(.btn-cta)`
+> (`core.css:9974`), cioè la regola che scatta **solo** quando un altro `.btn` precede — il caso
+> più particolare dei tre. In questo file `default` è la parola **riservata** a chi nel kit ha
+> davvero una classe che finisce in `-default`. Ora è `Padding = adjacent | none | responsive`,
+> su tutti e due i set che lo hanno, coi sei template allineati. *Un nome che promette il caso
+> base su una variante condizionata è la stessa classe di difetto del nome dell'asse: chi legge
+> non ha modo di accorgersene, e la misura che lo smentisce sta in una riga di CSS.*
+
+> ⚠ **E il gate che avrebbe dovuto verificarlo era ROSSO per la propria fotografia.**
+> `check_template_variants` accusava `button-text-default` di leggere un asse `Padding`
+> «assente», elencando come vivi `Size, Margin, …`: lo snapshot
+> `scratchpad/cc/varianti-vive.txt` era stato generato con nomi di page **che non esistono
+> più** (`Card`, `Containment`, `Data display`, `Section`, `Asset` — rinominate o fuse nei
+> riordini di agosto), quindi metà libreria non c'era. `find` su un nome inesistente risponde
+> `undefined`, il ciclo scrive `# MANCA <nome>` e tira dritto. Rigenerato sui nomi veri —
+> **166 set** — la voce torna verde. *La voce 19 diceva «un gate che legge un dump stale non è
+> silenzioso: è verde»; il caso opposto costa uguale — **rosso per la fotografia**, cioè un
+> rosso che nessuno può leggere, e in cui il prossimo drift vero passa inosservato.* La lista
+> dei nomi di page è ora una **cache dichiarata** in testa a `tools/dump_varianti.js`, con
+> l'istruzione di rigenerarla da `figma.root.children.map(p => p.name)` prima di eseguire.
+
+> ⚠ E lo stesso snapshot fresco ha nominato un difetto della classe **«il gate lo trova in una
+> direzione sola»**: `.pill-showcase-image` ha oggi `asset = 01 | 02` e il template ne mappava
+> **uno**, perché il 04/09 era stato *allineato al set* quando il set ne aveva uno solo. Un
+> template allineato a un set più povero **resta verde mentre il set cresce**.
+
+### §34: la domanda non è quale colore, è DOVE il kit lo scrive
+
+`progress-bar-item` aveva `tone = yellow | orange | blue-light | blue-dark`, e nel file
+convivevano **tre vocabolari** per lo stesso colore — quello che Figma rendeva, quello che il
+template emetteva, quello del kit — con **`blue-light` e `blue-dark` identici** (due token
+semantici diversi con lo stesso valore) e `orange` legato a `color/feedback/icon/warning`,
+cioè un token di **icona** su un fondo di barra.
+
+> **Il carrier lo decide dove il kit scrive il valore.** I quattro colori diversi dal default
+> stanno in un attributo `style=` inline sul singolo `.progress-bar`: sono **editoriali**, cioè
+> una scelta di chi compone quella barra. E «completare l'asse coi valori veri» non era
+> l'alternativa: **tre di quei quattro colori fra i primitivi del file non esistono**, quindi
+> allinearlo avrebbe voluto dire inventare una palette — la classe di difetto opposta a quella
+> che l'asse sembrava avere. *Un asse i cui valori non hanno un'ancora non si completa: si
+> ritira, e il valore torna dove il kit lo mette.*
+
+> **Il censimento che autorizza il ritiro conta chi CHIEDE cosa.** Sulle 204 bande le istanze
+> sono **108 e tutte `tone=yellow`**; le sole tre non-`yellow` di tutto il file erano **campioni
+> di libreria**, migrati prima a `yellow` con l'override di `fills` legato al token che avevano
+> — larghezza conservata, grezzo uguale al risolto letto in chiamata pulita. Solo dopo la
+> cancellazione delle sei varianti. Da lì si sapeva *prima di scrivere* che il cancello non
+> poteva muoversi.
+
+> ⚠ **`setProperties` che cambia una variante resetta la larghezza dell'istanza**, anche su
+> un'istanza autorata **dentro** un COMPONENT: le larghezze si catturano prima e si riscrivono
+> dopo. E rifilare la tela di un set (1110×248 → 215×92) accorcia il `sample tray` che lo
+> contiene: **il gate d'igiene della sezione è la riga dopo, non una cosa di fine giro.**
+
+### Il parallelismo, misurato prima di lavorare invece che al merge
+
+Prima di attaccare §65 — il giro che l'utente aveva scelto — `git log origin/claude/* --not
+origin/main` dice che **è già eseguita**: `6f8794e` rifà le recipe di `.grid-column` sulle
+rampe misurate del kit, `8d8d5ea` migra **471** righe e colonne autorate a mano, e un terzo
+ramo ne ha chiuso il residuo («zero ricette da creare»). Lo stesso controllo dice che la
+domanda sul **fieldset** è stata misurata e riportata da un'altra sessione, e che nessuno stava
+toccando §34.
+
+> **Il controllo costa una riga e va fatto PRIMA del giro, non al merge.** La regola era già
+> scritta dal lato di chi riunisce — *«due sessioni sullo stesso file, e la lista che una delle
+> due stava leggendo era di ieri»* — e qui vale dal lato di chi comincia: `RESIDUI.md` su `main`
+> è una fotografia, e su un file vivo con più autori la fotografia invecchia **mentre l'utente
+> sceglie**. Il costo di non guardare non è il lavoro doppio: è che il lavoro doppio **sembra
+> una conferma**, perché ri-misurando si trova tutto a posto e si conclude «la voce era vecchia»
+> invece di «qualcun altro l'ha appena chiusa».
+
+## Un riferimento a una prova assente si legge come la prova (09/09)
+
+Il controllo sui rami paralleli — *`git log origin/claude/* --not origin/main` va fatto PRIMA
+del giro* — eseguito per la prima volta nella forma giusta, e ha prodotto tre risultati che
+nessuna misura sul file avrebbe dato: **sei PR aperte** dalla stessa base, **#70 ⊃ #69** (la
+matrice di contenimento le riduce a cinque indipendenti), e la voce su cui stavo per lavorare
+era **gia' trovata da un'altra sessione e lasciata aperta**. Quest'ultimo e' il caso che il
+controllo esiste per distinguere: *«la voce e' vecchia»* e *«qualcun altro l'ha appena chiusa»*
+producono la stessa ri-misura, e qui il terzo caso — «l'ha trovata e non l'ha riparata» — e'
+l'unico in cui lavorare e' giusto.
+
+**Il difetto**: `scratchpad/CLAUDE.md` conteneva una sezione intera del diario, «La sagoma
+`content-pattern` ai padri (13/08)», che nel diario di radice non c'era da **ventisette
+giorni**. E' la trappola che questo file registra dal 04/09 — *la working directory di Bash
+persiste, quindi un `cat >> CLAUDE.md` dopo un `cd` dimenticato finisce nello scratchpad* —
+pagata prima che la nota esistesse. Rimessa al suo posto **cronologico** (in coda al 13/08, non
+appesa in fondo), file cancellato. Dettaglio in `RESIDUI.md` §66-c.
+
+> **Nessuno la cercava perche' il diario la citava come acquisita.** `content-pattern` compare
+> **cinque volte** nel testo di radice come forma stabilita — *main per il meccanismo, istanza
+> per la scelta* — cioe' il file rimandava a un precedente il cui verbale non esisteva, e ogni
+> citazione lo faceva sembrare presente. E' la firma delle assenze che durano di piu': non un
+> buco, un **rinvio a un buco**. Il predicato che le trova non e' leggere il diario, e' chiedere
+> di ogni precedente citato *dove sta scritto*.
+
+> **Un `CLAUDE.md` dentro una sottocartella non e' un file di appunti: e' una MEMORIA scopata a
+> quella directory**, che il motore carica lavorando li' dentro. Il difetto quindi non era solo
+> il capitolo mancante: era un pezzo di diario che valeva per `scratchpad/` e per nient'altro.
+> Si censisce in una riga — `find . -name 'CLAUDE.md' -not -path './.git/*'` — e la risposta
+> giusta e' **uno**.
+
+> ⚠ **Tre rami paralleli hanno aperto un `§66` ciascuno, con tre contenuti diversi, lo stesso
+> giorno.** Non e' disattenzione: e' che ognuno ha preso il primo numero libero **della propria
+> fotografia**, e su un backlog condiviso il primo numero libero non e' un'informazione locale.
+> Al merge nessuno le puo' appaiare. La ricetta gia' usata per i duplicati `6`, `56` e `57` —
+> rinumerare con la nota di dove stavano — qui e' stata anticipata: la voce chiusa si chiama
+> **`66-c`**, cioe' dichiara di essere una delle tre invece di fingere di essere l'unica.
 
