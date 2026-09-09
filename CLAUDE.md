@@ -19337,3 +19337,135 @@ con questo giro: nella sezione `Abstract`, `row — COMPONENT` era `FIXED 4651` 
 margini `[70,40,40,40]` conservati. *Il gate d'igiene e' la riga dopo ogni scrittura che cambia
 una dimensione, e quello che trova non e' per forza quello che hai appena scritto.*
 
+## Un predicato sul nome prende chi lo NOMINA, non chi lo È (09/09, i fieldset)
+
+Otto commenti aperti chiusi in un giro. **204 frame, quattro impronte identiche riga per riga
+al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), zero stantie e zero
+sbordi, misurate dopo ognuno dei sei interventi. Dettaglio e le due voci che restano in
+`RESIDUI.md` §66-67.
+
+Il lavoro grosso: **100 FRAME grezzi migrati a istanze di `form-fieldset`** su
+`ui-elements-form` — xs 24 · sm 25 · md 25 · lg 25, e dopo **26 istanze e zero grezzi su ognuna
+delle quattro bande**. Il conto identico banda per banda è la prova che la migrazione è
+simmetrica; un totale da solo non lo direbbe.
+
+> **La migrazione è geometry-preserving perché i due modelli portano il separatore con la
+> stessa aritmetica, non perché il numero torna.** Il grezzo lo scrive come
+> `paddingBottom 8 + strokeBottomWeight 8` con `strokesIncludedInLayout`, la variante come
+> figlio `separator` alto 16 = padTop 8 + stroke 8: migrando si mette `separator=true` e
+> `paddingBottom=0`. Delta **0 su tutti e cento**, letto per nodo **dentro** la passata che
+> scrive, prima e dopo — *su una passata strutturale la verifica non è il totale a fine giro,
+> è il delta per nodo*, e il cancello resta la conferma indipendente.
+
+> **Un predicato sul nome prende anche chi quel nome lo NOMINA.** `/^fieldset/` agganciava i
+> nodi chiamati `fieldset › .form-group · …`, che non sono fieldset: sono la `.form-group`
+> **dentro** il fieldset, col percorso scritto nel nome. Quello che regge è
+> `^fieldset(\.separator)?( ·|$)`, cioè la forma dell'**elemento** — e in questo file, dove i
+> nomi portano le classi, il carattere `›` è il separatore che dice «da qui in poi è un
+> discendente». Nel giro precedente i due erano falliti con «genitore non risolve» e si
+> leggeva come un problema di id.
+
+> **Una passata che inserisce nodi si scrive raggruppando per GENITORE, non per bersaglio.**
+> `insertChild` rigenera gli id dei fratelli, quindi una lista di target raccolta prima si
+> invalida a metà. Risolvendo invece il **genitore** per id a ogni giro e cercando il primo
+> grezzo fra i suoi figli, ogni iterazione parte da uno stato fresco — e il ciclo termina da
+> sé quando non ne trova più, che è anche il censimento dei residui.
+
+**Gli altri cinque, tutti a zero pixel.** `list-file` portava lo stroke **`#9747ff`** — il
+viola con cui Figma marca un COMPONENT_SET — su un COMPONENT che set non è: è la stessa firma
+già trovata il 03/09 su quattro frame di Feedback, ed è **arredo dello strumento, che non deve
+avere un token e non va legato: si toglie**. `EXAMPLE / DOC` → `EXAMPLE` su sette blocchi (14
+nodi: nome del blocco e testo della pill), perché il tier di un cartiglio è un vocabolario
+chiuso e due parole dove le altre ne hanno una si leggono come due tier.
+
+> **Quattro `slick-dots` erano larghi 743 — il valore di xs — dentro righe da 940 e 1140**, coi
+> puntini ~198px a sinistra del centro. Difetto di sola larghezza, invisibile a tutti e tre i
+> cancelli per costruzione: le altezze non lo vedono (i puntini sono `ABSOLUTE`), le fasce non
+> li toccano, il diff a blocchi annega 198px su un elemento alto 24. ⚠ E il predicato ovvio —
+> «nodo che si chiama *dots* e largo diverso dal genitore» — dà **35 casi**, quasi tutti lo
+> SLOT `Dots` interno, che hugga per contratto: quello che discrimina guarda il **contenitore**,
+> e sono 4.
+
+### Il criterio del tier, contraddetto in due casi su tre
+
+I tre «dovrebbe essere un atom» sono stati eseguiti. Ma il predicato scritto in questo file —
+*«è figlio diretto di uno SLOT, oppure è composto direttamente in pagina? Se sì, l'utente lo
+usa»* — direbbe **building block** per due di loro: `.carousel-dot` ha **140** istanze autorate
+e `.progress-bar-item` **88**, tutte figlie dirette di uno SLOT; solo `.progress-bar-circle` ne
+ha **zero**.
+
+> **Il costo non è di vocabolario: il punto ESCLUDE dalla libreria pubblicata**, quindi quei
+> due componenti non si inseriscono più dal pannello. È scritto nella descrizione di ognuno e
+> nella risposta al thread, perché *una decisione presa contro un criterio scritto va nominata
+> lì dove il criterio si legge*, altrimenti il prossimo censimento la legge come un difetto e
+> la disfa.
+
+> ⚠ **E su `.carousel-dot` il retier revoca DUE decisioni precedenti, tutte e due misurate e
+> tutte e due scritte nella sua stessa descrizione**: il 28/08 «PUBBLICO, il punto è stato
+> tolto» e il 02/09 «riclassificato da atom a BUILDING BLOCK». Revocate **esplicitamente**
+> invece che sovrascritte in silenzio — *una decisione che cambia per la terza volta senza che
+> le prime due siano nominate è indistinguibile da una svista*, e chi rilegge la descrizione
+> trova la storia invece di tre versioni che si contraddicono.
+
+> ⚠ **Il numero che avevo in appunto per `.progress-bar-item` era 108; ri-misurato prima di
+> pubblicarlo è 88.** Settima volta che un numero di backlog cambia ri-censendolo — e qui
+> stava per finire dentro una risposta su un thread, cioè in un posto che qualcun altro legge.
+> *Quando si scrive un numero dove altri lo useranno, si conta di nuovo.*
+
+### E il commento eseguito alla lettera avrebbe cancellato la variante con tutti i consumatori
+
+«Togliamo variante sr-only» su `form-fieldset`: **128 istanze vive, tutte e 128 su `sr-only`**,
+e `label-like` a zero. Nel kit — 59 fieldset e 49 legend — la ripartizione è **42 `sr-only`, 7
+`label-like`, 10 senza nessuna legend**: `sr-only` è la forma maggioritaria da sei volte, e
+c'è una **terza forma che il set non modella affatto**.
+
+> **Un commento che nomina una variante non nomina per forza il modello che serve, e il
+> censimento dei consumatori lo dice prima di scrivere.** Riportati i tre modelli possibili
+> invece di sceglierne uno: la scelta è di design system, non una misura. ⚠ E il pin cade su
+> `main-pills`, che varianti `sr-only` non ne ha — *prima di eseguire un commento, proietta il
+> pin: il bersaglio che nomina e quello su cui cade possono essere due.*
+
+> **E il segnale del parallelismo si cerca PRIMA del giro, non dopo.** Il secondo pezzo del
+> piano era la voce 65 (la griglia autorata a mano); prima di attaccarla ho letto il **file
+> vivo** invece del backlog, e `.grid-column` aveva già le recipe rifatte sulle rampe misurate.
+> Il lavoro sta su `claude/compassionate-meitner-11h5v0`, e va **oltre** il passo che avevo in
+> mano: 471 righe e colonne migrate, poi `content-pills` su 229 blocchi. `git fetch && git log
+> --oneline origin/claude/* --not origin/main` costa una riga, era già scritto qui dal 04/09, e
+> questa è la prima volta che paga — *senza, la mia ri-misura avrebbe detto «la voce descrive
+> un modello che il file non ha più», che è vero e indistinguibile da «qualcun altro l'ha
+> appena chiusa», e le due diagnosi portano ad azioni opposte.*
+
+## Un conteggio di CELLE non è un conteggio di POSTI (09/09, il residuo della griglia)
+
+Chiuso il residuo che la voce 65 lasciava aperto — *«restano due varianti delle dodici rampe
+più frequenti: `xs-12-md-10-push-1` 57 celle su 34 file e `xs-12-md-2` 32 su 32»*. I due
+numeri sono **esatti** (ri-misurati con `tools/gate/infissi_colonna.py` sulle 51 pagine
+assemblate: 3299 celle, 79 rampe) e **nessuno dei due è un token mancante**: ricette da
+creare **zero**.
+
+| rampa | celle · file | |
+|---|---|---|
+| `12/12/10/10 push 0/0/1/1` | 57 · 34 | **due carrier che esistono già** — `content/col-md-10` per la larghezza, `container/col-md-push-1` come `paddingLeft` della **riga** — e i due nodi sono la convenzione dichiarata il 03/09 |
+| `12/12/2/2` | 32 · 32 | **un include solo**: `footer-content-info.html:4`, incluso da 33 pagine |
+| `6/4/2/2` | 30 · 2 | i campi del tile di `conti`/`carte`, contenuto dello SLOT `Fields` di `tile-content` |
+
+> **Un conteggio di celle legge come un conteggio di posti, e su un include ripetuto sbaglia
+> di trentadue volte.** «32 celle su 32 file» ha la forma della coda lunga da colmare; è una
+> riga di markup che 33 pagine includono, cioè **il footer**, che in Figma è già una famiglia.
+> Il predicato che discrimina non è quante celle ma **quante combinazioni di classe distinte**
+> le producono — qui una, `col-md-2` nudo ×32. Lo stesso censimento lo stampa già, nella
+> colonna che avevo letto come dettaglio.
+
+> **E la domanda «manca un token?» non si chiude sul token: si chiude sul PERIMETRO.**
+> `content/col-md-2` davvero non esiste — c'è solo `content/col-2` costante — ma nessuna delle
+> tre rampe vive fra i gusci che la voce doveva migrare: due stanno **dentro un componente** e
+> la terza ha già i suoi due carrier. *Creare la ricetta sarebbe stato corretto nel valore e
+> inutile nell'uso*, che è il modo più caro di chiudere un residuo — un token nuovo a zero
+> consumatori che ogni censimento delle orfane ripropone per la cancellazione.
+
+> ⚠ **Il perimetro di `infissi_colonna.py` sono le 51 pagine ASSEMBLATE, e vanno prodotte
+> apposta.** `ssi_inline.py` scrive il file dentro `kit_posteit_current`, quindi la passata che
+> le genera deve spostarle fuori **e ripulire i `__*.html` in un `trap`**: un artefatto che
+> sopravvive a una corsa fallita resta lì per giorni e gonfia ogni conteggio sul markup di chi
+> viene dopo. (Verificato a fine corsa: zero residui.)
+

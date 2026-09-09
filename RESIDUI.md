@@ -1877,9 +1877,12 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
 
-### 34 · L'asse `tone` di `progress-bar-item` non ha un'ancora nel kit — ⚪ aperta il 05/09
+### 34 · L'asse `tone` di `.progress-bar-item` non ha un'ancora nel kit — ⚪ aperta il 05/09
 
-Trovata componendo la pillola [5] Progress Bar. Il set `progress-bar-item` (`11820:284`) ha
+⚠ Il set si chiama **`.progress-bar-item`** dal 09/09 (retier ad ATOM, v. la voce 66): chi lo
+cerca col nome vecchio non lo trova.
+
+Trovata componendo la pillola [5] Progress Bar. Il set (`11820:284`) ha
 `tone = yellow | orange | blue-light | blue-dark`, e **nessuno dei quattro viene dal kit**:
 
 | | valore Figma | nel kit |
@@ -2658,6 +2661,37 @@ positivo.
 
 ### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
 
+⚠ **Il ramo che ha eseguito i quattro passi e quello che ha ri-misurato il residuo sono
+due sessioni diverse dello stesso giorno**, riunite qui. La seconda ha letto il file vivo
+invece del backlog prima di attaccare il passo 1, e ha trovato la famiglia gia' rifatta —
+`git fetch && git log --oneline origin/claude/* --not origin/main`, la regola scritta dal
+04/09, alla sua prima volta che paga. *Senza, la ri-misura avrebbe detto «la voce descrive
+un modello che il file non ha piu'», che e' vero e **indistinguibile** da «qualcun altro
+l'ha appena chiusa» — e le due diagnosi portano ad azioni opposte.*
+
+**Il residuo — «restano due rampe delle dodici piu' frequenti» — e' chiuso il 09/09: ZERO
+ricette da creare.** Ri-misurato il lato kit (`tools/gate/infissi_colonna.py` sulle 51 pagine
+assemblate: 3299 celle, 79 rampe) e censiti i 57 token `tech/grid/*` in sola lettura, i due
+numeri della voce sono esatti e **nessuno dei due e' un token mancante**:
+
+| rampa | celle · file | perche' non chiede una ricetta |
+|---|---|---|
+| `12/12/10/10 push 0/0/1/1` | 57 · 34 | non e' una ricetta di colonna: sono **due carrier che esistono gia'** — `content/col-md-10` per la larghezza e `container/col-md-push-1` come `paddingLeft` della **riga**. E i due nodi sono la convenzione **dichiarata** (03/09): il `maxWidth` di Figma comprende il padding e il `left` del CSS no, quindi un nodo solo chiederebbe `maxWidth = push + contenuto` |
+| `12/12/2/2` | 32 · 32 | e' **un include solo** — `footer-content-info.html:4`, incluso da 33 pagine — quindi non 32 posti da migrare ma il **footer**, che in Figma e' gia' una famiglia: le sue colonne stanno dentro la main, fuori dal perimetro dei gusci autorati |
+| `6/4/2/2` | 30 · 2 | i campi del tile di `conti` e `carte`, cioe' contenuto dello SLOT `Fields` di `tile-content`, gia' modellato da `tile-field` (184 istanze autorate) |
+
+> **Un conteggio di CELLE legge come un conteggio di POSTI, e su un include ripetuto sbaglia di
+> trentadue volte.** «32 celle su 32 file» sembra la coda lunga da colmare; e' una riga di
+> markup che 33 pagine includono. Il predicato che discrimina non e' quante celle: e' **quante
+> combinazioni di classe distinte** le producono, e qui e' una (`col-md-2` nudo, ×32).
+
+> **E la domanda «manca un token?» non si chiude sul token: si chiude sul PERIMETRO.**
+> `content/col-md-2` davvero non esiste — c'e' solo `content/col-2` costante — ma nessuna delle
+> tre rampe vive fra i gusci che §65 doveva migrare: due stanno dentro un componente e la terza
+> ha gia' i suoi due carrier. *Creare la ricetta sarebbe stato corretto nel valore e inutile
+> nell'uso.*
+
+
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
 possibili»* e *«non ti fare ingannare dai nomi, che anzi andrebbero semplificati — tenute solo
@@ -3126,4 +3160,101 @@ aperta; il valore giusto sì.
 
 **Dove sta la prova**: `PIANO-FASCE-CONTENT.md` §12, e la descrizione di `content-cards`
 (`21657:13590`), che porta l'ancora e i numeri.
+
+---
+
+## Giro del 09/09 — gli otto commenti aperti, chiusi
+
+Passo 0 di un giro nuovo: **54 radici aperte, nove dal 01/09, otto senza risposta**. Tutti e
+otto lavorati e con la risposta pubblicata nel thread (⚠ la REST **sa rispondere ma non
+risolvere**: la spunta la mette una persona nell'interfaccia, quindi *la risposta è il
+verbale*). Cancello: **204 frame, quattro impronte identiche riga per riga al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), zero stantie e zero sbordi, misurato
+dopo ognuno dei sei interventi.
+
+| thread | esito |
+|---|---|
+| «per i fieldset c'è un componente di layout apposta» + «hai reso con un component questo fieldset ma non il successivo» | **100 FRAME grezzi migrati** a istanze di `form-fieldset`: xs 24 · sm 25 · md 25 · lg 25, e dopo **26 istanze e zero grezzi su ognuna delle quattro bande** |
+| «perché qui c'è questo bordo viola?» | `list-file` (`11867:10704`) portava lo stroke `#9747ff` dell'**arredo di Figma** su un COMPONENT che set non è. Tolto; 770×157,6 prima e dopo |
+| «forse solo example va bene» | `EXAMPLE / DOC` → **`EXAMPLE`** su sette blocchi (14 nodi: nome del blocco + testo della pill), residuo **zero** |
+| «dovrebbe essere un atom» ×3 | `.carousel-dot`, `.progress-bar-item`, `.progress-bar-circle` retierati ad ATOM (punto, pill, colori del tier). **Costo scritto nella voce 66** |
+| «fix posizione» | quattro `slick-dots` larghi **743** (il valore di xs) in righe da 940 e 1140 → i puntini ~198px a sinistra del centro. Corretti; dodici contenitori su dodici al kit |
+| «togliamo variante sr-only» | **non eseguito**: misurato e riportato, v. voce 67 |
+
+> **La migrazione dei fieldset è geometry-preserving perché i due modelli portano il separatore
+> con la stessa aritmetica, non perché il numero torna.** Il grezzo lo scrive come
+> `paddingBottom 8 + strokeBottomWeight 8` (con `strokesIncludedInLayout`), la variante come
+> figlio `separator` alto 16 = padTop 8 + stroke 8: migrando si mette `separator=true` e
+> `paddingBottom=0`. Delta **0 su tutti e cento**, letto per nodo *dentro* la passata che
+> scrive — e il cancello a fine giro è la conferma indipendente, non la prova.
+
+> ⚠ **Due nodi non migrati, di proposito, e il predicato è la lezione.** Si chiamano
+> `fieldset › .form-group · …`: non sono fieldset, sono la `.form-group` **dentro** il
+> fieldset, e il nome comincia per «fieldset». Un predicato `/^fieldset/` li prende;
+> `^fieldset(\.separator)?( ·|$)` no — perché descrive **l'elemento**, non chi lo nomina.
+
+> **La passata si scrive raggruppando per GENITORE, non per bersaglio.** `insertChild`
+> rigenera gli id dei fratelli, quindi una lista di target raccolta prima si invalida a metà;
+> risolvendo invece il **genitore** per id a ogni giro e cercando il primo grezzo fra i suoi
+> figli, ogni iterazione parte da uno stato fresco. Nel giro precedente due nodi erano falliti
+> con «genitore non risolve» proprio per questo.
+
+### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
+
+I tre set sono ATOM come chiesto. **Ma il criterio scritto in `CLAUDE.md` direbbe building
+block per due di loro**, e il costo non è teorico: il punto come primo carattere **esclude
+dalla libreria pubblicata**, quindi quei componenti non si inseriscono più dal pannello.
+
+Il predicato del progetto è: *«è figlio diretto di uno SLOT, oppure è composto direttamente in
+pagina? Se sì, l'utente lo usa»* ⇒ building block. Censito sulle 204 bande, entrando in
+un'INSTANCE **solo attraverso uno SLOT**:
+
+| set | istanze autorate | dove | il criterio direbbe |
+|---|---:|---|---|
+| `.carousel-dot` | **140** | tutte figlie dirette dello SLOT `Dots` | building block |
+| `.progress-bar-item` | **88** | tutte figlie dirette dello SLOT `Segments` | building block |
+| `.progress-bar-circle` | **0** | — | atom ✅ |
+
+⚠ **E su `.carousel-dot` il retier revoca DUE decisioni precedenti, tutte e due misurate**, che
+la sua stessa descrizione portava scritte: il 28/08 «PUBBLICO, il punto è stato tolto» e il
+02/09 «riclassificato da atom a BUILDING BLOCK». Sono state revocate **esplicitamente** nella
+descrizione nuova invece che sovrascritte in silenzio — *una decisione che cambia per la terza
+volta senza che le prime due siano nominate è indistinguibile da una svista.*
+
+⚠ E il numero che avevo in appunto per `.progress-bar-item` era **108**; ri-misurato prima di
+pubblicarlo è **88**. *Un numero in un backlog è la fotografia del giorno in cui è stato
+scritto* — settima volta.
+
+**Che cosa serve per chiuderla**: una regola, non tre decisioni. O il criterio resta quello
+scritto (e allora questi due tornano building block), oppure se ne aggiunge uno che li copra —
+per esempio *«un pezzo che vive solo dentro il proprio contenitore e non ha senso da solo è
+atom anche se sta in uno slot»* — e allora va applicato a **tutta** la popolazione con quella
+firma, non ai tre che sono stati notati.
+
+### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09
+
+Il commento dice «togliamo variante sr-only». Non eseguito, e i numeri dicono perché.
+
+⚠ **Il pin cade su `main-pills`** (`tone=default, breakpoint=sm`, page Layout), che varianti
+`sr-only` non ne ha: il bersaglio è quasi certamente `form-fieldset`, e va confermato.
+
+| | `sr-only` | `label-like` | senza legend |
+|---|---:|---:|---:|
+| **Figma** (istanze vive sulle 204 bande) | **128** | **0** | non modellata |
+| **kit** (sorgente, `__*` esclusi) | **42** | **7** | **10** |
+
+Il kit ha **59 fieldset e 49 legend**, quindi dieci fieldset senza nessuna legend — una terza
+forma che il set non rappresenta. E la property `Legend` porta il **default** su tutte e 128 le
+istanze, perché con `sr-only` la legend non si vede.
+
+**Tre modelli possibili**, e la scelta è di design system:
+1. **togliere `label-like`** (7 casi nel kit, 0 in Figma) e tenere `sr-only`: il set resta
+   senza assi e i sette casi diventano un override;
+2. **tenere l'asse com'è**: modella una differenza che il kit ha davvero, al costo di una
+   variante inutilizzata;
+3. **rifarlo a tre valori** — `sr-only | label-like | nessuna` — l'unico in cui il modello e il
+   kit hanno lo stesso numero di forme.
+
+Il 3 è quello che chiuderebbe anche i dieci fieldset senza legend, che oggi nessuna variante
+rappresenta.
 
