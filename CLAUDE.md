@@ -18918,3 +18918,37 @@ c'è una **terza forma che il set non modella affatto**.
 > questa è la prima volta che paga — *senza, la mia ri-misura avrebbe detto «la voce descrive
 > un modello che il file non ha più», che è vero e indistinguibile da «qualcun altro l'ha
 > appena chiusa», e le due diagnosi portano ad azioni opposte.*
+
+## Un conteggio di CELLE non è un conteggio di POSTI (09/09, il residuo della griglia)
+
+Chiuso il residuo che la voce 65 lasciava aperto — *«restano due varianti delle dodici rampe
+più frequenti: `xs-12-md-10-push-1` 57 celle su 34 file e `xs-12-md-2` 32 su 32»*. I due
+numeri sono **esatti** (ri-misurati con `tools/gate/infissi_colonna.py` sulle 51 pagine
+assemblate: 3299 celle, 79 rampe) e **nessuno dei due è un token mancante**: ricette da
+creare **zero**.
+
+| rampa | celle · file | |
+|---|---|---|
+| `12/12/10/10 push 0/0/1/1` | 57 · 34 | **due carrier che esistono già** — `content/col-md-10` per la larghezza, `container/col-md-push-1` come `paddingLeft` della **riga** — e i due nodi sono la convenzione dichiarata il 03/09 |
+| `12/12/2/2` | 32 · 32 | **un include solo**: `footer-content-info.html:4`, incluso da 33 pagine |
+| `6/4/2/2` | 30 · 2 | i campi del tile di `conti`/`carte`, contenuto dello SLOT `Fields` di `tile-content` |
+
+> **Un conteggio di celle legge come un conteggio di posti, e su un include ripetuto sbaglia
+> di trentadue volte.** «32 celle su 32 file» ha la forma della coda lunga da colmare; è una
+> riga di markup che 33 pagine includono, cioè **il footer**, che in Figma è già una famiglia.
+> Il predicato che discrimina non è quante celle ma **quante combinazioni di classe distinte**
+> le producono — qui una, `col-md-2` nudo ×32. Lo stesso censimento lo stampa già, nella
+> colonna che avevo letto come dettaglio.
+
+> **E la domanda «manca un token?» non si chiude sul token: si chiude sul PERIMETRO.**
+> `content/col-md-2` davvero non esiste — c'è solo `content/col-2` costante — ma nessuna delle
+> tre rampe vive fra i gusci che la voce doveva migrare: due stanno **dentro un componente** e
+> la terza ha già i suoi due carrier. *Creare la ricetta sarebbe stato corretto nel valore e
+> inutile nell'uso*, che è il modo più caro di chiudere un residuo — un token nuovo a zero
+> consumatori che ogni censimento delle orfane ripropone per la cancellazione.
+
+> ⚠ **Il perimetro di `infissi_colonna.py` sono le 51 pagine ASSEMBLATE, e vanno prodotte
+> apposta.** `ssi_inline.py` scrive il file dentro `kit_posteit_current`, quindi la passata che
+> le genera deve spostarle fuori **e ripulire i `__*.html` in un `trap`**: un artefatto che
+> sopravvive a una corsa fallita resta lì per giorni e gonfia ogni conteggio sul markup di chi
+> viene dopo. (Verificato a fine corsa: zero residui.)

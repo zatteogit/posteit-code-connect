@@ -2610,9 +2610,27 @@ descrive. Il lavoro sta su `claude/compassionate-meitner-11h5v0`, e va oltre il 
 > opposte: archiviare la voce, oppure andare a leggere che cos'altro quella sessione ha gia'
 > fatto — qui, tre passi su quattro.
 
-⚠ **Restano due varianti delle dodici rampe piu' frequenti**: `xs-12-md-10-push-1` (57 celle su
-34 file) e `xs-12-md-2` (32 su 32). Da verificare sul ramo che ha fatto il lavoro prima di
-aprirle come voce: potrebbero essere state costruite nel passo 2.
+**Il residuo — «restano due rampe delle dodici piu' frequenti» — e' chiuso il 09/09: ZERO
+ricette da creare.** Ri-misurato il lato kit (`tools/gate/infissi_colonna.py` sulle 51 pagine
+assemblate: 3299 celle, 79 rampe) e censiti i 57 token `tech/grid/*` in sola lettura, i due
+numeri della voce sono esatti e **nessuno dei due e' un token mancante**:
+
+| rampa | celle · file | perche' non chiede una ricetta |
+|---|---|---|
+| `12/12/10/10 push 0/0/1/1` | 57 · 34 | non e' una ricetta di colonna: sono **due carrier che esistono gia'** — `content/col-md-10` per la larghezza e `container/col-md-push-1` come `paddingLeft` della **riga**. E i due nodi sono la convenzione **dichiarata** (03/09): il `maxWidth` di Figma comprende il padding e il `left` del CSS no, quindi un nodo solo chiederebbe `maxWidth = push + contenuto` |
+| `12/12/2/2` | 32 · 32 | e' **un include solo** — `footer-content-info.html:4`, incluso da 33 pagine — quindi non 32 posti da migrare ma il **footer**, che in Figma e' gia' una famiglia: le sue colonne stanno dentro la main, fuori dal perimetro dei gusci autorati |
+| `6/4/2/2` | 30 · 2 | i campi del tile di `conti` e `carte`, cioe' contenuto dello SLOT `Fields` di `tile-content`, gia' modellato da `tile-field` (184 istanze autorate) |
+
+> **Un conteggio di CELLE legge come un conteggio di POSTI, e su un include ripetuto sbaglia di
+> trentadue volte.** «32 celle su 32 file» sembra la coda lunga da colmare; e' una riga di
+> markup che 33 pagine includono. Il predicato che discrimina non e' quante celle: e' **quante
+> combinazioni di classe distinte** le producono, e qui e' una (`col-md-2` nudo, ×32).
+
+> **E la domanda «manca un token?» non si chiude sul token: si chiude sul PERIMETRO.**
+> `content/col-md-2` davvero non esiste — c'e' solo `content/col-2` costante — ma nessuna delle
+> tre rampe vive fra i gusci che §65 doveva migrare: due stanno dentro un componente e la terza
+> ha gia' i suoi due carrier. *Creare la ricetta sarebbe stato corretto nel valore e inutile
+> nell'uso.*
 
 **La misura originale resta valida come prova, ed e' qui sotto.**
 
