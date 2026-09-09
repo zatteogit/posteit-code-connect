@@ -561,3 +561,64 @@ Il censimento delle variabili COLOR con alfa < 1 dà **10 espressioni e 1 letter
 riga per riga al baseline** — `1451243761 · 3716707128 · 1553767267 · 3976820568`. Previsto
 prima di scrivere: i cartigli non stanno nelle pagine di esempio, e le tre variabili toccate
 risolvono con **alfa 0** in entrambe le forme, quindi non un pixel.
+
+## §11 — L'alfa dentro la variabile: 11 espressioni, zero letterali traslucidi
+
+Chiusa la richiesta *«ok, puoi bindare 'ste trasparenze o no? :D»*. Il censimento in chiamata
+pulita dà ora **11 espressioni `COMPOSE_COLOR`, tutte con l'alfa legata a una variabile, e
+ZERO letterali traslucidi** in tutto il file. Cancello: 204 frame, `ok: true`, zero stantie e
+zero sbordi, **quattro impronte identiche riga per riga al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma **678 931,6942**) — previsto prima
+di scrivere, perché ogni alfa risolve al valore che aveva già.
+
+> **`COMPOSE_COLOR` accetta un ALIAS anche sul secondo argomento, e questo cambia che cos'è un
+> colore traslucido.** La forma documentata qui il 05/09 portava la base come alias e l'alfa
+> come numero; con l'alias su tutti e due, un traslucido smette di *contenere* una decisione e
+> comincia a **seguirne due** — il colore e la percentuale. ⚠ L'alfa resta una **percentuale
+> 0-100**: `0.5` intendendo metà dà mezzo per cento, e non fallisce.
+
+**La famiglia si chiama per VALORE** — `opacity/0 · 5 · 12 · 20 · 30 · 50 · 80 · 90`,
+in `.Primitives`, scope `OPACITY` — e non per indice, perché **il kit non ha una scala di
+opacità**: decine di valori distinti, quasi tutti di Bootstrap. È il precedente `stroke/*`
+(28/08): *dove i valori non hanno un passo, l'indice non porta informazione e un nome di scala
+fa sembrare la scala più fitta di quanto sia.* Le otto alfa del file sono esattamente quelle, e
+l'unica che ricorre due volte lo fa fra famiglie che non hanno niente in comune.
+
+> ⚠ **E una famiglia per INDICE esisteva già: `opacity/0..3` con valori `0 · 5 · 10 · 50`.** È
+> la collisione di vocabolario di `button/default/height-md`, in forma peggiore — i due sistemi
+> **coincidono su `opacity/0`** e divergono su tutto il resto, quindi convivevano senza che
+> niente protestasse. La cancellazione è stata autorizzata dal censimento sui **quattro
+> carrier** (alias fra variabili, stili, `boundVariables` di nodo, alias su property
+> d'istanza): **zero consumatori su 135 761 nodi**. Cancellate `opacity/1,2,3` e
+> `overlay/column/opacity`, che era diventata ridondante — `overlay/column/fill` punta ora
+> dritto a `opacity/12`.
+>
+> ⚠ E la mia passata di creazione **ha sovrascritto la descrizione di `opacity/0` senza
+> accorgersi che esisteva**: il valore coincideva nelle due convenzioni, quindi nessun danno di
+> valore e nessun segnale. *Una scrittura «crea se non c'è» che non stampa quali nomi ha
+> trovato già occupati non è una creazione: è un `set` mascherato.*
+
+**Il residuo dichiarato del giro precedente si è chiuso creando il primitivo che mancava.**
+`component/hero/bubble/fill@light` era `#394146 @30%` letterale «perché quell'esadecimale non
+esiste fra i primitivi»: creato **`color/gray/bubble`**, nominato **per ruolo** e non come
+gradino — cade fra `gray/20` (`#2f3337`) e `gray/30` (`#46474a`), quindi un indice sarebbe stato
+un'ancora falsa. È la regola già applicata a `color/orange/focus`, `color/red/notification` e
+`color/gray/legend`.
+
+> ⚠ **Un'espressione può tornare letterale da sola, e la firma è che l'argomento non esista
+> più.** `color/transparent/full/0` è stata riscritta due volte: la seconda chiamata è morta su
+> `expressionArguments[1] of undefined` — cioè la variabile era di nuovo un RGBA. La prova
+> controllata dice che **Figma NON normalizza `COMPOSE_COLOR` con alfa 0**: riscritta con
+> l'alias a `opacity/0`, tiene. Il rilevatore non è rileggere nella stessa chiamata (che è
+> stantia): è **rileggere in una chiamata pulita**.
+
+> ⚠ **`resolveForConsumer(page)` risolve al modo di DEFAULT**, quindi non serve a leggere il
+> «prima» di una variabile per modo: le due modalità di `display/border-translucent` e le due
+> del `bubble/fill` restituivano tutte lo stesso numero. I valori per modo si leggono da
+> `valuesByMode`, uno per uno.
+
+Dove il legame paga davvero è l'**overlay di misura**: le 24 colonne della griglia sono
+traslucide perché `overlay/column/fill` compone `overlay/column/base` con `opacity/12`, e
+cambiare la trasparenza di tutte è ora **una riga**, non una passata su 24 nodi con la trappola
+di `setBoundVariableForPaint` (che restituisce il paint legato e **perde `opacity`**) in
+agguato a ogni giro.
