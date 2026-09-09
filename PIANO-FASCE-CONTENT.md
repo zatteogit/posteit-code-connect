@@ -1,0 +1,319 @@
+# Piano — Fasce content, Layout, e le misure visibili
+
+Aperto il 09/09 su richiesta dell'utente: *«lo scopo è che sia fedele al kit, ma anche
+molto semplice da usare»*, più tre cose nominate — il confine fra **Fasce content**,
+**Layout** e **Pagine di esempio**, l'**overlay che rende visibili le strutture**, e la
+confusione **nelle collection di variabili**.
+
+**Passo 0 eseguito** (token fornito dall'utente in corsa, passato in ambiente alla singola
+chiamata e mai su file tracciato): **1004 commenti · 579 radici, 64 aperte**. Quelle che
+toccano questo piano sono **quattro «collocare»** sui componenti STRUCTURE di Layout
+(`17996:112733`, `17996:2650`, `17988:112551`, `17988:112550`) — cioè la stessa domanda di
+confine che il piano pone al §1 — più «da aggiornare» (`18474:9606`) e una sulla tassonomia
+building block/atom (`18474:4447`). Nessun thread sull'overlay: non era mai stato chiesto
+per iscritto sul file.
+
+---
+
+## 0. Quello che ho misurato prima di scrivere (09/09)
+
+Nessun numero qui sotto viene da memoria: sono tutti di oggi.
+
+### La page si chiama «Fasce content (WIP)» e ha 10 frame di primo livello
+
+| frame | x | y | contenuto |
+|---|---:|---:|---|
+| Fasce pronte | 0 | 0 | catalogo di 12 composizioni |
+| *Modelli e componenti interni* | 0 | 4825 | lane vuota (solo titolo + descrizione, h 82) |
+| Ricette content | 0 | 4947 | `content-search`, `content-pills` |
+| Content cards | 1962 | 4947 | `content-cards` |
+| Banner campagna | 3924 | 4947 | `content_campaign`(?), `banner-campaign`, `-slide` |
+| Pill showcase | 1962 | 7799 | `content_showcase`(?), `pill-showcase`, `.pill-showcase-image` |
+| Outcome | 0 | 8084 | `content-outcome`, `outcome` |
+| Hero content double | 0 | 12572 | `hero-content-double` |
+| Applicative | 1962 | 13334 | `cosa-ti-serve`, `media_wizard`, `box-message-head-my-poste` |
+| Abstract | 0 | 18731 | `hero-intro`, 9 `abstract-*`, 4 building block, 3 atom |
+
+Non è una fila: sono blocchi posati a coordinate sparse su tre colonne, di altezza fra
+82 e 19 905. Il gate d'igiene per SECTION non si applica (sono FRAME), ma sovrapposizioni
+e ordine sì.
+
+### Chi è usato davvero (204 bande delle Pagine di esempio, camminate)
+
+| fascia | istanze |
+|---|---:|
+| **`content-pills`** | **229** |
+| `content-cards` | 24 |
+| `content-search` | 12 |
+| `content-outcome` | 4 |
+| `hero-intro` | 80 · `abstract-default` 40 · `abstract-search` 24 · `pill-showcase` 12 |
+| `cosa-ti-serve`, `box-message-head-my-poste` | **0** |
+
+⚠ Nel conteggio **non compare `banner-campaign`**, che otto pagine dovrebbero rendere: il
+mio predicato entra in un'istanza solo per i suoi **SLOT figli diretti**, quindi perde i
+rami dove lo slot è più profondo. Il numero delle fasce nuove regge (sono autorate in
+pagina); quello dei componenti annidati è un **limite dichiarato** e va rifatto al passo 2.
+
+### Sei blocchi su venti dichiarano un nome che il componente non ha
+
+| il blocco dice | il componente si chiama |
+|---|---|
+| `advantage-detail-spec-riga` | `advantage-detail-spec-row` |
+| `.advantage-detail-spec-contenitore` | `.advantage-detail-spec-container` |
+| `banner-campagna` | `banner-campaign` |
+| `banner-campagna-slide` | `banner-campaign-slide` |
+| `content_outcome` | `content-outcome` |
+| **`content_campaign`**, **`content_showcase`** | **nessuno: il blocco contiene un'istanza di `.content`** |
+
+`21369:3885` — l'id che il diario del 07/09 dà per `content_campaign` — **risolve `null`**.
+
+### Il catalogo «Fasce pronte»: 7 preset su 12 non sono una fascia
+
+| preset | di che cosa è fatto |
+|---|---|
+| 06-cards-separate · 05-cards · 07-cards-heading | `content-cards` ✅ |
+| 11-ricerca | `content-search` ✅ |
+| 10-esito | `content-outcome` ✅ |
+| 01-libera · 02-pill-lead · 03-pill-dettagli · 04-pill-link · 08-campagna · 09-vetrina · 12-avanzamento | **`.content` composta a mano** |
+
+Questo è il punto «semplice da usare»: sette casi su dodici oggi non si prendono da un
+pannello, si ricompongono.
+
+### Le variabili: non è caos, sono tre cose precise
+
+| collection | n | prefissi |
+|---|---:|---|
+| `.Primitives` (privata) | 164 | color, typography, motion, spacing, … |
+| `Semantic` | 245 | color 114, typography 59, motion 31, … |
+| **`Responsive`** (xs·sm·md·lg) | **407** | **component 245 · tech 69 · utility 50 · demo 25 · semantic 18** |
+| `Component` (un modo, «valore») | 79 | nomi **nudi**: `card/…`, `tab/…`, `footer/…` |
+| `Typography Variant` · `Theme` | 10 · 14 | |
+| `.Documentation` (privata) | 116 | tier 47, typography 24, text 12, … |
+| **`.Demo`** (privata) | **14** | color |
+
+La regola dichiarata regge — *il tier si scrive nel nome solo dove la collection non lo
+dice già* — quindi `component/*` in `Responsive` e nomi nudi in `Component` sono corretti.
+Restano tre difetti veri:
+
+1. **il materiale di demo sta in due posti**: `.Demo` (14) e `demo/*` dentro `Responsive` (25);
+2. `Responsive` ospita **cinque spazi di nomi**, di cui uno (`demo`) non è di prodotto;
+3. `Component` si chiama così ma i suoi nomi non portano il tier, mentre i suoi gemelli
+   responsive sì: leggendo `card/default/panel-padding` non si sa in quale collection sta.
+
+---
+
+## 1. Il confine, che è una decisione prima che un lavoro
+
+Il criterio che propongo è **il livello nell'albero del kit**, perché è misurabile e non
+opinabile:
+
+```
+<body> › <main> › .content › .content-wrap › .container › .row › .col › contenuto
+         └─ Layout ──────────┴───────────────────────────────────────┘
+                  └─ Fasce content: una .content GIÀ CONFIGURATA ─────┘
+```
+
+- **Layout** = i contenitori nudi. Non si vedono, non decidono niente, si compongono.
+  Ci stanno già: `.body`, `.content`, `.content-wrap`, `.content-multiwrap`, `.grid-row`,
+  `.grid-column`, `.tab-*`, `.offcanvas-*`, `.page-background`, più `main-pills` e
+  `form-fieldset` (che dipingono, quindi COMPONENT e non STRUCTURE).
+- **Fasce content** = ciò che si trascina dentro `main` e **funziona da solo**: una fascia
+  completa con il suo contenuto, il suo sfondo, la sua spaziatura.
+- **Pagine di esempio** = pagine intere, cioè sequenze di fasce.
+
+Corollario che decide il lavoro: **su Fasce content non ci vanno i pezzi che stanno DENTRO
+una fascia** — gli `abstract-*`, i building block, gli atom. Quelli sono materiale di
+famiglia e vivono sulla page della loro famiglia (Section/Card/…). Oggi «Abstract» ne
+contiene 17 su 4731×19905 px, cioè metà page.
+
+---
+
+## 2. Il piano, in passi con un cancello ciascuno
+
+Il cancello di riferimento è sempre lo stesso: `tools/gate/dump_altezze.js` in quattro
+parti, confrontate **riga per riga** col baseline in repo (impronte, non somme).
+
+| # | passo | costo | cancello |
+|---|---|---|---|
+| 1 | ✅ **Nomi allineati**: 5 blocchi rinominati + 1 pill stale | basso | impronte identiche |
+| 2 | ✅ **`content_campaign` e `content_showcase` non esistono**: sono due preset composti a mano. `banner-campaign` rende su **8 pagine, ~56 istanze, zero ghost** | misura | — |
+| 3 | **I 7 preset composti a mano**: per ognuno, decidere fascia o esempio (§3) | medio | impronte identiche |
+| 4 | ✅ **Censimento fatto, proposta al §6**. Restano da decidere i nomi delle due destinazioni | misura | — |
+| 5 | ✅ **Overlay costruito** (§7): set `.documentation/measure-band`, sezione su Foundations, primo uso su `content-pills` | alto, nuovo | ✅ impronte identiche |
+| 6 | **Variabili**: `demo` in un posto solo; i cinque spazi di `Responsive` dichiarati | basso | impronte identiche |
+| 7 | **Igiene**: fila ordinata, sfondi, il `(WIP)` via | basso | impronte identiche |
+
+Ogni passo si chiude prima di aprire il successivo, e ognuno è render-preserving **per
+costruzione**: nessuno tocca la geometria delle 204 bande.
+
+---
+
+## 3. I sette preset: il predicato che li separa
+
+Non si decide a occhio. Per ognuno dei sette:
+
+1. **quante volte ricorre nel kit?** (misura sul markup assemblato delle 51 pagine)
+2. **le sue istanze in Figma condividono una firma di contenuto o ne hanno una ciascuna?**
+
+- ricorre spesso **e** ha una firma sola → **componente fascia** (come `content-pills`, 229);
+- ricorre spesso **e** ogni consumatore mette dentro cose diverse → **fascia con SLOT**;
+- ricorre una o due volte → **resta un esempio nel catalogo**, e va detto che è un esempio.
+
+È lo stesso criterio che ha prodotto `content-pills`: la sua descrizione porta già la
+misura (118 main-pills in 91 fasce su 42 pagine, 82 con una sola pillola).
+
+---
+
+## 4. L'overlay che rende visibili le strutture
+
+Quello che l'utente chiede da tempo, e che **non risulta registrato in nessun archivio del
+repo** (grep su tutti i `.md`: zero). Non è mai stato scritto: è un difetto mio di
+registrazione, prima che di esecuzione.
+
+**Che cosa deve mostrare** (dall'immagine di riferimento): una fascia tratteggiata in
+diagonale sopra lo spazio, con un badge centrale che porta il valore — azzurro per il
+margine, rosa per il padding, come le dev tools.
+
+**Come si costruisce, e che cosa va provato prima:**
+
+| pezzo | forma proposta | da verificare |
+|---|---|---|
+| le diagonali | fill `IMAGE` in `scaleMode: TILE` — la stessa tecnica della scacchiera del sample tray | ✅ già in uso nel file |
+| il badge | frame + TEXT, raggio pieno | — |
+| la posa | `layoutPositioning: 'ABSOLUTE'` con vincoli `STRETCH`, dentro il nodo che documenta | ✅ ricetta nota |
+| **il numero** | ⚠ Figma **non lega `characters` a una variabile numerica** | o si scrive a mano (e diverge), o si usa una variabile **STRING per modo** — da provare su materiale usa-e-getta |
+
+**Deciso (09/09)**: è un **layer del cartiglio**, non un booleano del componente. Sta in
+`ABSOLUTE` dentro il blocco di documentazione, sopra il campione, e il campione non lo sa.
+Questo è anche ciò che lo rende onesto: se stesse nel flusso cambierebbe la geometria di
+ciò che documenta, e il campione smetterebbe di essere il componente.
+
+---
+
+## 4-bis. Le tre decisioni prese (09/09, utente)
+
+1. **I pezzi interni escono da «Fasce content» e vanno su una page loro** — ma il nome
+   «Section» non torna: *«troviamo il posto giusto»*. Quindi il passo 4 non è
+   un'esecuzione, è **un censimento e una proposta**: per ognuno dei ~25 componenti, che
+   cos'è nel kit e a quale famiglia appartiene. Almeno due gruppi sono già visibili — le
+   **aperture di pagina** (`hero-*` + i nove `abstract-*` + i loro building block e atom) e
+   i **contenuti di fascia** (`pill-showcase`, `banner-campaign`, `media_wizard`,
+   `cosa-ti-serve`, `box-message-head-my-poste`, `outcome`), che potrebbero non andare
+   nello stesso posto.
+2. **L'overlay è un layer del CARTIGLIO, posato sopra** — non un booleano del componente.
+   Vive nell'arredo della documentazione (`block` › `body` › `sample tray`), in
+   `layoutPositioning: 'ABSOLUTE'` sopra il campione. Conseguenza importante: **non tocca
+   mai il componente che documenta**, quindi il rischio per le 204 bande è nullo per
+   costruzione, e non c'è nessun booleano da spegnere prima di uno scatto.
+3. **Il numero si scrive a mano e il token sta nel nome del nodo** — la convenzione già in
+   uso nel file: il badge dice `24`, il nome dice da dove viene. In **px**, come tutto il
+   resto della documentazione.
+
+---
+
+## 5. Che cosa NON è in questo piano, e perché
+
+- **Non si tocca la geometria delle 204 bande.** Se un passo la muove, è un difetto scoperto
+  in corsa, si isola e si tratta a parte.
+- **Non si rinominano le fasce** finché la convenzione non è decisa (§decisioni).
+- **Non si cancella niente su `Responsive`**: 407 variabili con 245 consumatori di componente
+  sono la spina dorsale del file, e «riordinare» lì è un giro suo.
+
+---
+
+## 6. Passo 4 — il censimento, e la proposta di collocazione
+
+**34 componenti su «Fasce content (WIP)»**, ognuno con la sua ancora letta dalla descrizione.
+Non si dividono in due gruppi ma in **tre**, e l'ancora li separa senza opinioni.
+
+### A — Le aperture di pagina: 22 su 34, e sono una famiglia sola
+
+Tutte ancorate a `#content-abstract` · `#content-abstract-hero` · `#carousel-hero-double`,
+cioè al blocco che apre una pagina del kit.
+
+| | componenti |
+|---|---|
+| hero | `hero-intro` (18 v) · `hero-homepage` (6) · `hero-homepage-slide` (6) · `hero-content-double` (4) |
+| abstract | `abstract-default` · `-login` · `-my-poste` · `-myposte-conti` · `-myposte-bacheca` · `-registrazione-prelogin` · `-logo-postepay-text` · `-vol` · `-search` |
+| advantage | `abstract-advantage` (20 v) · `advantage-detail-spec-row` · `-boxed` · `.advantage-detail-spec-container` |
+| decorazioni | `.content-pattern` · `.content-pattern-reverse` · `.content-multiwrap-pattern` · `.animation-objgroup-01` · `-02` |
+
+**Proposta: una page loro, che nel kit ha già un nome — `#content-abstract`.** Chiamarla
+**«Abstract»** è la regola che questo file applica ovunque (*il nome del componente è il
+selettore*): chi parte dal markup cerca `content-abstract` e la trova. È anche il motivo per
+cui non è «Section»: «section» era un raggruppamento inventato in Figma, «abstract» è la
+parola del kit.
+
+### B — I contenuti di fascia: 8, e non vanno tutti nello stesso posto
+
+Non aprono una pagina e non sono una fascia: stanno **dentro** una fascia, e ognuno appartiene
+a una famiglia che una page ce l'ha già.
+
+| componente | ancora | destinazione |
+|---|---|---|
+| `pill-showcase` · `.pill-showcase-image` | `.main-pills.main-pills-showcase` | **Containment** (dove sta già `box-message-frame`, `accordion`, `.carousel-track`) |
+| `banner-campaign` · `banner-campaign-slide` | `.campaign-alfa` | **Containment** |
+| `box-message-head-my-poste` | `.box-frame.box-yellow` | **Containment** |
+| `media_wizard` | `.media.media-wizard` | **Card** |
+| `outcome` | `#content-outcome` | **Feedback** |
+| `cosa-ti-serve` | ⚠ ancora debole (`.shtml`), **0 istanze vive** | da misurare prima di spostare |
+
+⚠ `outcome` e la fascia `content-outcome` **dichiarano la stessa ancora** (`#content-outcome`,
+`core.css:4782`): o una delle due la sbaglia, o una è il contenuto dell'altra. Da sciogliere
+prima di spostare — è la classe «due componenti per la stessa cosa» già pagata su
+`component/cerca/filter/*`.
+
+### C — Le fasce vere: 4, e restano
+
+`content-pills` (229 istanze) · `content-cards` (24) · `content-search` (12) ·
+`content-outcome` (4). Sono l'unica cosa che il §1 dice debba stare su questa page.
+
+### Che cosa cambia per chi la usa
+
+Oggi «Fasce content» ha 34 componenti e 12 preset, di cui **4 componenti e 5 preset** sono
+davvero fasce. Dopo: **4 fasce + il catalogo**, e i pezzi tornano ognuno nella sua famiglia.
+Il `(WIP)` nel nome della page cade quando questo è fatto.
+
+---
+
+## 7. Passo 5 — l'overlay, costruito
+
+**`.documentation/measure-band`** (`21881:132351`, su Foundations): un asse solo,
+`type = margin | padding` — azzurro lo spazio FUORI dal border box, rosa quello DENTRO, che è
+la convenzione delle dev tools — e una property di testo `value` per il numero.
+
+| pezzo | come è fatto |
+|---|---|
+| il tratteggio | fill `IMAGE` in `scaleMode: TILE`, tassello **8×8 RGBA** con le diagonali a 45° (`scratchpad/overlay/tile.py`, generato a mano con `zlib`), sopra un fill `SOLID` legato al token della banda, col nodo `band` a `opacity 0,5` |
+| i colori | 5 variabili nuove in `.Documentation`: `overlay/{margin,padding}/{band,badge}` + `overlay/badge/label`. Bianco su `#1A5FA8` rende 6,6:1, su `#A83060` 6,1:1 |
+| il numero | **a mano, in px** — Figma non lega i `characters` di un TEXT a una variabile numerica |
+| il token | **nel nome del nodo istanza**: `overlay 32 = component/main/section/margin-bottom` |
+
+**La struttura che la regge** (indicazione dell'utente, in corsa): le bande **non si posano
+sciolte nel cartiglio**. Il campione si avvolge in un frame `campione`, e le bande stanno
+dentro un frame `misure` in `ABSOLUTE` con vincoli `STRETCH` sopra di lui:
+
+```
+cartiglio › campione [frame, HUG]
+              ├─ il componente          (in flusso)
+              └─ misure [ABSOLUTE, STRETCH]
+                   ├─ overlay 32 = …    (STRETCH · MIN)
+                   ├─ overlay 12 = …    (MIN · MIN)
+                   └─ overlay 12 = …    (MAX · MIN)
+```
+
+Così le coordinate delle bande sono **relative al campione e non al cartiglio**: il gruppo
+resta solidale quando un blocco più su cresce, e `misure` è **un nodo solo da spegnere** prima
+di uno scatto. Posate sciolte funzionano finché nessuno tocca il cartiglio, cioè fino al primo
+giro.
+
+**Primo uso, su `content-pills`**: i due token non sono stati indovinati ma **letti dai
+`boundVariables` del campione** — `component/main/section/margin-bottom` (32, il margine sotto
+la fascia) e `tech/grid/margin` (12, il padding laterale del container).
+
+**Cancello**: 204 frame, `ok: true`, zero stantie e zero sbordi, **quattro impronte identiche
+riga per riga al baseline** — `1451243761 · 3716707128 · 1553767267 · 3976820568`. Per
+costruzione non poteva muoversi: l'overlay non tocca mai il componente che documenta.
+
+⚠ Tre residui di igiene **preesistenti** sulla fila Foundations, non introdotti qui: `Color`
+ha 56px di margine inferiore, `Spacing` 42, `Motion` `[70,40,31,40]` invece di `[0,0,0,0]`.
