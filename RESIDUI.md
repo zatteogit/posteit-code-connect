@@ -2776,3 +2776,50 @@ componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i
 utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
+
+### 66-c · ~~Una sezione del diario vive in `scratchpad/CLAUDE.md`~~ — **CHIUSA il 09/09**
+
+⚠ **Il numero porta una lettera perche' `66` e' occupato TRE volte**, su tre rami paralleli e
+con tre contenuti diversi: `focused-rubin` lo da' a `content-cards title-layout=separate`,
+`cosa-chiudere` al criterio del tier, `compassionate-meitner` a questa. Non e' un difetto di
+forma — e' che tre sessioni hanno preso lo stesso numero libero lo stesso giorno, e al merge
+nessuno le puo' appaiare. La `-c` dice **quale** delle tre e' questa; le altre due restano da
+rinumerare quando i rami si riuniscono, con la nota di dove stavano (e' la ricetta gia' usata
+per i duplicati `6`, `56` e `57`).
+
+**Il difetto.** `scratchpad/CLAUDE.md` conteneva una **sezione intera del diario di progetto**
+— «La sagoma `content-pattern` ai padri (13/08)», 42 righe — che nel `CLAUDE.md` di radice non
+c'era. E' il costo, mai pagato, della trappola che il diario stesso registra: *la working
+directory di Bash persiste fra una chiamata e l'altra, quindi un `cat >> CLAUDE.md` scritto
+dopo un `cd` dimenticato finisce in `scratchpad/CLAUDE.md`*. La nota della trappola c'e' dal
+04/09; la sezione non era mai stata rimessa a posto (commit `6022ee6`, 13/08 — **ventisette
+giorni**).
+
+**Trovata da `compassionate-meitner-11h5v0`, che l'ha documentata e lasciata aperta** (il file
+e' ancora li' su quel ramo). Chiusa qui dopo aver verificato che nessuno la stesse gia'
+riparando — che e' il controllo che questo stesso giro aveva appena imparato a fare **prima**
+del lavoro invece che al merge.
+
+**Fatto**: la sezione rimessa in `CLAUDE.md` **al suo posto cronologico** — in coda alla fila
+del 13/08, prima di «Concept B … (14/08)», non appesa in fondo dove sarebbe finita fuori
+sequenza di un mese; `scratchpad/CLAUDE.md` cancellato; giunzioni verificate a una riga vuota
+per lato, e il diario di giro che la sezione cita
+(`scratchpad/content-pattern-ai-padri.md`) c'e'.
+
+> **Il capitolo mancava, non la conoscenza — e per questo nessuno lo cercava.** Il pattern e'
+> citato **cinque volte** nel diario di radice come forma stabilita (*main per il meccanismo,
+> istanza per la scelta*): il file rimandava a un precedente il cui verbale non esisteva, e
+> ogni citazione lo faceva sembrare presente. E' la firma delle voci che sopravvivono piu' a
+> lungo — *un riferimento a una prova assente si legge come la prova*.
+
+> **Un `CLAUDE.md` dentro una sottocartella non e' un file di appunti: e' una MEMORIA scopata
+> a quella directory**, che Claude Code carica lavorando li' dentro. Quindi il difetto non era
+> solo che il capitolo mancasse dal diario: era che un pezzo di diario si applicasse a
+> `scratchpad/` e a nient'altro. Corollario per chi cerca la classe: si censisce con
+> `find . -name 'CLAUDE.md' -not -path './.git/*'` — la risposta giusta e' **uno**.
+
+> **Il perimetro di una sezione spostata e' il suo contenuto, non la sua posizione**: dentro
+> c'erano quattro lezioni (`>`), **due fatti API** (`constraints` non e' sovrascrivibile su
+> un'istanza; `componentPropertyDefinitions` e' chiavato col suffisso `#id`, quindi una guardia
+> `'nome' in def` e' sempre falsa) e un residuo dichiarato di 0,1875px. Un file di appunti non
+> ha bisogno di essere letto prima di cancellarlo; questo si'.
