@@ -2585,7 +2585,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano 372 righe e colonne a mano — 🟡 passo 1 CHIUSO il 09/09, restano i passi 2 e 3
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 passi 1 e 2 CHIUSI il 09/09, resta il passo 3
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2723,9 +2723,50 @@ frequenti.
    | `centered` | **`xs-12-md-10`** | `content/col-md-10` | nessuna |
    | `full-desktop` | **`xs-6`** | `content/col-6` | `content/col-6` (min = max: due per linea a ogni banda) |
 
-2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
-   204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
-   **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
+2. ✅ **Migrare i grezzi su istanze delle due famiglie** — **ESEGUITO il 09/09**, la classe
+   sicura. **471 frame sostituiti** (282 `.grid-column` + 189 `.grid-row`), a lotti col gate
+   delle 204 altezze fra un lotto e l'altro; **residui migrabili: 0**. Nessuna main toccata: si
+   sostituisce contenuto **autorato di pagina**, quindi la classe di disastro di `hero-intro`
+   (02/09) non si applica. Gate finale **identico riga per riga** al baseline (impronte
+   `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), `stantie: []`,
+   `sbordi: []`, e la guardia per frame — che solleva su qualunque variazione d'altezza del
+   frame di banda — non e' mai scattata in 471 migrazioni.
+
+   ⚠ **E il «372» del titolo era un numero di una banda sola** (lg), letto il 07/09. Contando
+   tutte e quattro le bande i grezzi di riga/colonna sono **2941**: 471 migrati e **2470 che
+   restano**, con la ragione di esclusione misurata per ognuno.
+
+   | perche' NON e' stato migrato | n |
+   |---|---:|
+   | porta un **padding** proprio | 1459 |
+   | `row` con **gap ≠ 24** (208 a 0, 42 a 16, 5 a 8, 4 a 12) | 259 |
+   | porta un **morsetto** (`minWidth`/`maxWidth`) | 207 |
+   | `layoutSizingHorizontal` **FIXED** (201) o **HUG** (1) | 202 |
+   | porta **legami a variabile** | 188 |
+   | **allineamento** diverso da `MIN`/`MIN` | 71 |
+   | `layoutSizingVertical` **FIXED** (26) o **FILL** (6) | 32 |
+   | `col` con **gap ≠ 0** | 26 |
+   | porta un **counterAxisSpacing** | 15 |
+   | ha un **figlio `FILL` in verticale** | 4 |
+   | ⚠ **ciclo di parentela** (limite del motore, qui sotto) | 4 |
+   | `col` non **verticale** | 3 |
+
+   I 2470 **non sono un difetto**: sono grezzi che portano un valore che la recipe non ha, e
+   migrarli chiede un **override per istanza** — cioe' un giro con la misura kit-side davanti,
+   famiglia per famiglia, non una passata. Il grosso e' il padding: nel kit lo porta la `.col`
+   e in Figma la recipe lo mette a 0, perche' il gutter e' l'`itemSpacing` della riga.
+
+   ⚠ **Il nome del frame grezzo si copia sull'istanza**, perche' in questo file il nome porta le
+   classi del kit (`col-structure`, `row-space row-fix`, `col-md-10 col-md-push-1`) — cioe' e'
+   l'**ancora**. Un'istanza che prende il nome del componente perde l'unico posto in cui e'
+   scritto quale colonna Bootstrap sta modellando.
+
+   ⚠ **Figma rifiuta di annidare l'istanza di un componente dentro l'istanza dello STESSO
+   componente**: colonna-in-colonna e riga-in-riga sono impossibili, colonna-in-riga e
+   riga-in-colonna no. Quattro casi (tutti su `ui-elements-form — xs`, tutti colonna dentro
+   colonna) restano grezzi **per limite del motore**, non per una scelta. La passata li
+   riconosce risalendo gli antenati e saltandoli invece di fallire.
+
 3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
    sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
    pagina sola e vivono nello slot, che e' il posto giusto.

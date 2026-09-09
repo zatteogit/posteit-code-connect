@@ -18891,3 +18891,64 @@ appena scritto.*
 ⚠ Su una page costruita con FRAME di primo livello (Layout e' una di quelle) il gate sui margini
 di SECTION risponde `[]` **senza aver guardato niente**: il predicato che funziona ovunque e' lo
 **sbordo figlio contro genitore**, che non chiede di sapere com'e' fatta la page.
+
+## Figma vieta l'istanza di un componente dentro l'istanza dello STESSO componente (09/09)
+
+Migrate **471 righe e colonne autorate a mano** delle 204 bande su istanze di `.grid-row` e
+`.grid-column` (282 colonne + 189 righe), con le **quattro impronte del cancello identiche riga
+per riga** al baseline (`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942),
+`stantie: []`, `sbordi: []`. Diario in
+[`scratchpad/grid-migrazione.md`](scratchpad/grid-migrazione.md); numeri e residuo in
+`RESIDUI.md`, voce sulle righe e colonne autorate a mano.
+
+> ⚠ **Il motore rifiuta `appendChild` se il nodo finirebbe dentro un'istanza del proprio stesso
+> componente**: colonna-in-colonna e riga-in-riga sono impossibili, colonna-in-riga e
+> riga-in-colonna no. Non e' una regola di stile: e' un ciclo di parentela, e la chiamata —
+> transazionale — **annulla tutto il lotto**. La passata deve riconoscerlo *prima* di scrivere,
+> risalendo gli antenati e cercando lo SLOT che identifica la famiglia (`content` per la
+> colonna, `columns` per la riga), e saltare invece di fallire. Quattro casi su 471, tutti
+> colonna dentro colonna: restano grezzi **per limite del motore**, non per scelta — e va scritto,
+> altrimenti il prossimo censimento li legge come lavoro non fatto.
+
+> ⚠ **Dopo una scrittura dentro un'istanza annidata, l'intero albero della chiamata e' stantio —
+> e ri-risolvere il frame di pagina con `getNodeByIdAsync` NON lo rinfresca.** La cache dei nodi
+> e' per **chiamata**, non per riferimento: il tentativo di fare fino a sei migrazioni per frame
+> ri-risolvendo la radice a ogni giro e' morto con *«The node with id "I…;…" does not exist»* su
+> un percorso raccolto nello stesso giro. La forma che regge e' **una migrazione per frame per
+> chiamata**, ripetuta finche' un giro non ne fa piu': lenta e idempotente, cioe' anche il
+> censimento dei residui.
+
+> **La guardia che rende sicura una passata strutturale sta DENTRO la passata, ed e' per nodo.**
+> Prima di ogni sostituzione si legge l'altezza del frame di banda e la scatola del grezzo, dopo
+> si rileggono: la variazione del frame **solleva** (quindi la chiamata transazionale annulla il
+> lotto), quella del nodo finisce in un elenco `divergenti` che si guarda. Il cancello di fine
+> giro conferma; non e' lui a proteggere, perche' arriva quando il danno e' gia' scritto.
+
+> ⚠ **E i `divergenti` non sono per forza regressioni: possono essere scatole mai ricalcolate che
+> si sciolgono.** La firma e' un numero **internamente impossibile** — 335 e 311 su due fratelli
+> `FILL` di peso uguale, oppure 743 (il tetto di xs) su una banda md o lg. Il discriminante non e'
+> il valore ma la coerenza: *quando la scatola «prima» non e' un numero che il modello possa
+> produrre, a essere sbagliata e' la lettura, non la scrittura.*
+
+> ⚠ **Decima occorrenza: un `use_figma` che risponde «An unexpected error occurred» PUO' aver
+> applicato tutto.** Il controllo non e' ri-eseguire: e' un **censimento in sola lettura** che
+> conta i residui — se sono scesi del numero atteso, la chiamata e' passata. *Dopo un errore si
+> rilegge lo stato.*
+
+> **Il nome del frame grezzo si copia sull'istanza, e non e' cosmesi.** In questo file il nome
+> porta le classi del kit (`col-structure`, `row-space row-fix`, `col-md-10 col-md-push-1`), cioe'
+> **e' l'ancora**: un'istanza che eredita il nome del componente perde l'unico posto in cui e'
+> scritto quale colonna Bootstrap sta modellando, e il join col kit diventa impossibile.
+
+> **Il predicato che ordina il lavoro e' «questo grezzo porta qualcosa che la recipe non ha?».**
+> Su 2941 grezzi di riga/colonna la classe sicura — neutra su padding, morsetti, legami,
+> allineamento, sizing e gap — e' **471**; i **2470** che restano non sono un difetto, sono nodi
+> che chiedono un **override per istanza**, cioe' un giro con la misura kit-side davanti. Il piu'
+> grosso e' il padding (1459): nel kit lo porta la `.col`, in Figma la recipe lo mette a 0 perche'
+> il gutter e' l'`itemSpacing` della riga. *Un censimento che conta i candidati senza dire perche'
+> gli altri sono esclusi produce una lista di lavori indistinti; quello che classifica le
+> esclusioni produce l'ordine in cui farli.*
+
+⚠ E il numero della voce di backlog — «372 grezzi» — era **di una banda sola**: contando tutte e
+quattro sono 2941. *Una popolazione contata su un campione va dichiarata come tale, o il giro
+successivo dimensiona il lavoro su un ottavo di quello che c'e'.*
