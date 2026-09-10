@@ -848,10 +848,12 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   quello adiacente. Lo stesso `margin-bottom: 8` vale 56 in un caso e 36 nell'altro.
 - **In CSS due margini adiacenti collassano al massimo; in auto-layout si sommano.** E un
   margine attraversa ogni wrapper senza padding né bordo, finché non incontra un BFC.
-  ⚠ Due margini di segno opposto possono dare una somma **negativa**: `.content-multiwrap`
-  ha `margin-top: -32` e i blocchi si **sovrappongono**. ⚠ **E lo stacco RISOLTO dipende dalla
-  banda, perche' il `margin-bottom` di chi precede non e' costante** — misurato il 10/09 su
-  `landing` e `premium`, dove una fascia card e' seguita da una `.content-multiwrap`:
+  ⚠ Due margini di segno opposto possono dare una somma **negativa**, e i blocchi si
+  **sovrappongono**. ⚠ **La regola e' di ADIACENZA, non di classe**:
+  `.content-multiwrap + .content-multiwrap { margin-top: -32px }` (`core.css:8196`) — il primo
+  `.content-multiwrap` di un `main` non la prende, ed e' per questo che una pagina con tre
+  blocchi multiwrap ha **un solo** confine negativo. ⚠ **E lo stacco RISOLTO dipende dalla banda,
+  perche' il `margin-bottom` di chi precede non e' costante**:
 
   | banda | `mB` di chi precede | `mT` del multiwrap | stacco reso |
   |---|---:|---:|---:|
@@ -859,12 +861,22 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   | sm | 24 | −32 | **−8** |
   | md · lg | 32 | −32 | **0** |
 
-  **Figma non sa fare un gap negativo fra fratelli di un auto-layout, e questo e' un limite
-  DICHIARATO** (decisione dell'utente, 10/09), non un valore da correggere: ogni fascia resta
-  alta quanto il kit e la pagina esce **+16 a xs e +8 a sm**. La strada alternativa — accorciare
-  la fascia che precede di quanto serve ad assorbire la sovrapposizione — e' esattamente la
-  **compensazione** che il file aveva senza saperlo, ed e' stata rotta di proposito: *due difetti
-  nominati valgono piu' di un Σ 0 ottenuto da due errori che si annullano.*
+  **In Figma si modella con un contenitore auto-layout a `itemSpacing` NEGATIVO** che avvolge la
+  coppia (`content-multiwrap + content-multiwrap`, cioe' il selettore stesso come nome del nodo),
+  con il gap legato a `component/main/multiwrap/adjacent-margin-top` = −32 e il `paddingBottom`
+  della prima fascia legato a `component/main/section/margin-bottom` come ogni altra fascia. I
+  due fatti del kit restano **due portatori distinti**, ognuno con la propria ancora, invece di
+  una differenza ripiegata. Costo: un nodo che il kit non ha — ed e' lo stesso compromesso gia'
+  accettato per le due famiglie `tech/grid/width/*`, che esistono perche' *Figma non sa fare
+  margini negativi*. **Raggio d'azione misurato prima di scegliere** (`tools/gate/stacco_fasce.mjs`,
+  50 pagine × 4 bande): **12 confini negativi su 704**, di cui **4 soli** sono questa classe —
+  gli altri otto sono elementi `hidden-*` a zero altezza e un `modal` fuori flusso. *Il numero
+  che ha autorizzato il contenitore non e' 4: e' 704.*
+
+  ⚠ **La strada alternativa e' quella che il file aveva senza saperlo**: accorciare la fascia che
+  precede di quanto serve ad assorbire la sovrapposizione. Rende lo stesso totale, **non** la
+  stessa resa, e nessun cancello puo' vederla — *una schermata a Σ 0 non e' una schermata giusta:
+  e' una schermata il cui errore fa somma zero.*
 - **Una classe con l'INFISSO di breakpoint è un alias per modo, non una serie di numeri**:
   `col-md-10` non si applica sotto 992. Il difetto tipico non è il valore, è **dove** si
   applica — 124 px a sm su 19 pagine, invisibili a ogni cancello di altezza.

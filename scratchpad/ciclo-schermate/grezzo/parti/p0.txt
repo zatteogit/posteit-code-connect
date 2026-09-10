@@ -12,8 +12,8 @@ appuntamenti-home	xs	414	1933.65
 home · Homepage	xs	414	6702.8408
 hub-indice	xs	414	2611.2813
 hub-scheda	xs	414	2984.5
-landing	xs	414	11536.9844
-premium	xs	414	11812.9844
+landing	xs	414	11528.9844
+premium	xs	414	11804.9844
 posteid	xs	414	1811.4807
 milano-cortina	xs	414	1765
 index · MyPoste (area clienti)	xs	414	5411.6401

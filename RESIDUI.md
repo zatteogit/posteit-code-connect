@@ -3694,77 +3694,86 @@ dopo ognuno dei sei interventi.
 > figli, ogni iterazione parte da uno stato fresco. Nel giro precedente due nodi erano falliti
 > con «genitore non risolve» proprio per questo.
 
-### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — 🔴 aperta il 10/09
+### 71 · ~~La migrazione delle 8 card multiwrap ha scoperto una compensazione~~ — **CHIUSA il 10/09**
 
 **Eseguita** (§66-a): le 8 istanze `content-cards wrap=multiwrap` di `landing` e `premium` sono
 diventate `.content-multiwrap` › SLOT `wraps` › due `content-wrap`, come il lato pillola. La
-struttura interna e' ora **quella del kit alla cifra**:
+migrazione ha **rotto una compensazione** che teneva le due pagine a Σ 0, e il giro si e' chiuso
+solo quando tutti e due i difetti che stavano sotto sono stati corretti.
 
-| banda | kit (fascia) | Figma dopo | prima |
-|---|---|---|---|
-| xs | 2124 = 76 + 2048 | **2116** = 76 + 2040 | 2108 |
-| sm | 1340 = 76 + 1264 | **1340** ✅ | 1332 |
-| md | 882 = 76 + 806 | **882** ✅ | 882 |
-| lg | 858 = 82 + 776 | **858** ✅ | 858 |
+**Il difetto 1 — la fascia era 8 corta a xs.** Il piede del secondo `.content-bg` valeva 8 a
+tutte e quattro le bande, mentre nel kit e' la somma di due misure che in Figma cadono sullo
+stesso lato:
 
-⚠ **Ma il totale di pagina, che prima combaciava, ora non combacia piu' — e il verso lo spiega
-tutto.** `landing` a xs: kit **11528,94**, Figma prima **11528,98** (Σ 0), Figma ora
-**11536,98** (**+8**). Cioe': la pagina era a Σ 0 **per compensazione**, con la fascia corta di 16
-e un **+16 da qualche altra parte**. Correggendo la fascia di +8 il conto si e' sbilanciato di
-altrettanto. Lo stesso su `premium`, identico alla cifra.
+| | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| `.content-bg { padding-bottom }` (`core.css`) | 32 | 32 | 32 | 32 |
+| `.row-group.row-fix { margin-bottom }` (`core.css:7786`, `:12705` a xs) | −16 | −24 | −24 | −24 |
+| **piede reso** | **16** | **8** | **8** | **8** |
 
-**Restano due difetti distinti, e prima erano un numero solo. ✅ IDENTIFICATI TUTT'E DUE il
-10/09**, e il conto torna alla cifra su tutte e quattro le bande:
+Nato `component/main/content-bg/padding-bottom-with-card-grid` (**`VariableID:22118:38`**),
+gemello di `component/main/card-grid/row-gap`, che porta lo stesso margine col segno opposto.
+⚠ **Il rilevatore non e' l'altezza del wrap: e' lo spazio sotto l'ULTIMA CARD**, che nel kit vale
+**32 a tutte e quattro le bande** — misurato, non dedotto. La prima diagnosi guardava la scatola
+della `.row`, che sborda di 16 o 24 sotto la sua ultima card, e dava due numeri diversi per una
+quantita' costante.
 
-1. **−8 dentro le righe di card a xs** — 🔴 **aperto e correggibile**. Il kit da' `wrap2 = 2048`
-   (contenuto 2016 + 32 di `.content-bg`, con la riga che sborda 24 per il `margin-bottom: -24`
-   del `row-group`), Figma ne rende 2040. Le righe sono 8 corte, e non e' un difetto di questa
-   migrazione.
-2. **Il «+16 non identificato» NON era altrove: era lo STACCO fra due fasce** — ⚪ **chiuso come
-   limite dichiarato**. La fascia card e' seguita da una `.content-multiwrap`, che nel kit porta
-   `margin-top: -32` **sempre**; sommato al `margin-bottom` di chi precede, lo stacco reso e'
-   **negativo**:
+**Il difetto 2 — la sovrapposizione fra due `.content-multiwrap` adiacenti non era modellata.**
+`.content-multiwrap + .content-multiwrap { margin-top: -32px }` (`core.css:8196`) e' una regola di
+**adiacenza**: sommata al `margin-bottom` di chi precede, lo stacco reso e' **−16 · −8 · 0 · 0**.
+Modellata con un contenitore auto-layout a `itemSpacing` negativo che avvolge la coppia, chiamato
+col selettore stesso — `content-multiwrap + content-multiwrap` — e legato alla variabile nuova
+`component/main/multiwrap/adjacent-margin-top` (**`VariableID:22118:39`**, −32 costante). Il
+`paddingBottom` della fascia card e' ora legato a `component/main/section/margin-bottom` come ogni
+altra fascia dello slot `main`, invece di essere 0.
 
-   | banda | `mB` fascia card | `mT` multiwrap | stacco kit | Figma | Δ |
-   |---|---:|---:|---:|---:|---:|
-   | xs | 16 | −32 | **−16** | 0 | **+16** |
-   | sm | 24 | −32 | **−8** | 0 | **+8** |
-   | md | 32 | −32 | 0 | 0 | 0 |
-   | lg | 32 | −32 | 0 | 0 | 0 |
+> **Il raggio d'azione si misura prima di scegliere il modello, non dopo.**
+> `tools/gate/stacco_fasce.mjs` (nuovo, 50 pagine × 4 bande) trova **12 confini negativi su 704**,
+> e solo **4** sono questa classe: gli altri otto sono elementi `hidden-*` a zero altezza e un
+> `modal` fuori flusso. La voce precedente temeva che il contenitore *«riaprisse la stessa domanda
+> per ogni `.content-multiwrap` del file»*: la misura dice che le occorrenze sono queste due
+> pagine e basta. *Il numero che autorizza il contenitore non e' 4, e' 704.*
 
-   Misurato su `landing` **e** `premium`, identico alla cifra. Sommato al punto 1:
+**Il conto, banda per banda** (`+` = quanto la pagina si e' mossa rispetto al giro precedente):
 
-   | banda | stacco | fascia | totale | delta di pagina misurato |
-   |---|---:|---:|---:|---:|
-   | xs | +16 | −8 | **+8** | +8 ✅ |
-   | sm | +8 | 0 | **+8** | +8 ✅ |
-   | md · lg | 0 | 0 | 0 | 0 ✅ |
+| banda | piede `.content-bg` | `paddingBottom` fascia | gap del contenitore | totale | delta prima |
+|---|---:|---:|---:|---:|---:|
+| xs | +8 | +16 | −32 | **−8** | +8 ✅ |
+| sm | 0 | +24 | −32 | **−8** | +8 ✅ |
+| md · lg | 0 | +32 | −32 | **0** | 0 ✅ |
 
-> **E la compensazione era proprio questa: la fascia card era costruita 16 CORTA a xs — 2108
-> invece di 2124 — cioe' esattamente quanto serviva ad assorbire la sovrapposizione.** Non era
-> un errore casuale: era il margine negativo del kit modellato **accorciando il vicino**. Il
-> valore era plausibile, il totale tornava, e nessun cancello poteva vederlo.
+📄 **Cancello**: `landing` e `premium` a **Σ 0, `+0/+0/+0/+0`** su tutte e quattro le bande
+(`classifica.py`), con `landing` 11528,9375 / 7520 / 6341 / 6245 e `premium` 11804,9375 / 7786 /
+6761 / 6659 **identici al kit**. Impronte **1451243761 · 3716707128 · 1553767267 · 3976820568**,
+somma **678 931,6942**, 204 frame, zero stantie, zero sbordi; le impronte ricalcolate in Python
+concordano alla cifra. ⚠ **Le parti md e lg hanno l'impronta IDENTICA al baseline precedente** —
++32 di padding meno 32 di gap fa zero — il che isola il cambiamento esattamente dove doveva stare.
 
-**Decisione dell'utente (10/09): si dichiara il limite.** Figma non sa fare un gap negativo fra
-fratelli di un auto-layout; ogni fascia resta alta quanto il kit e le due pagine restano a **+8**
-su xs e sm. Le tre uscite erano: dichiarare (scelta), rimettere la compensazione con la ragione
-scritta, o avvolgere le due fasce in un contenitore con `itemSpacing` negativo per banda — che
-sarebbe fedele ma aggiunge un nodo che il kit non ha, e riaprirebbe la stessa domanda per **ogni**
-`.content-multiwrap` del file. Il fatto e' salito in `CLAUDE.md` accanto alla regola dei margini
-di segno opposto, perche' non riguarda queste due pagine: riguarda la classe.
+📄 **Cancello visivo** (perche' il conto non e' la resa): scatto Figma di `landing — lg` a scala 1
+contro il kit a 1334, firma delle fasce riga per riga. La giunzione e' **identica al pixel** —
+`2596..3454 ink`, `3454..3496 #f2f8ff` su tutti e due i lati — quindi anche l'**ordine di disegno**
+della sovrapposizione e' quello del kit (in Figma `children[0]` sta sotto, come nel DOM).
 
-> **Una schermata a Σ 0 non e' una schermata giusta: e' una schermata il cui errore fa somma
-> zero.** Questa e' la prima volta in questo progetto che la compensazione viene **rotta di
-> proposito**, e il costo e' che due schermate dichiarate chiuse ora sono a +8. Il verso e'
-> quello giusto per la direttiva del 05/09 — *le altezze si muovono finche' non tornano al valore
-> del kit* — ma il giro non e' finito finche' i due difetti sopra non sono chiusi tutt'e due.
+> **Il difetto era invisibile perche' era una compensazione: la fascia card era costruita 16 corta
+> a xs, cioe' esattamente quanto serviva ad assorbire la sovrapposizione.** Non era un errore
+> casuale — era il margine negativo del kit modellato **accorciando il vicino**. Il valore era
+> plausibile, il totale tornava, e nessun cancello poteva vederlo. *Una schermata a Σ 0 non e' una
+> schermata giusta: e' una schermata il cui errore fa somma zero* — e per trovarne di simili il
+> predicato non e' il totale di pagina, e' il **confronto fascia per fascia** con il kit.
 
-📄 Cancello dopo la migrazione: impronte **859278647 · 3725103013 · 1553767267 · 3976820568**,
-somma **678 963,6942** (era 678 931,6942), 204 frame, zero stantie, zero sbordi. Le due parti
-ferme (md, lg) hanno l'impronta **identica** al baseline precedente, il che isola il cambiamento
-esattamente dove doveva stare. Base rigenerata con `unisci_altezze.py` + `monta_altezze.py`, e le
-impronte **ricalcolate dallo strumento python concordano alla cifra con quelle di Figma** — due
-implementazioni indipendenti della stessa FNV.
+**Restano aperte due code, nate da questo giro:**
+
+- ⚪ **`component/main/multiwrap/padding-bottom-prima-di-multiwrap` (`VariableID:14320:38`,
+  0/0/8/8) e' ora un modello SUPERATO.** Era il tentativo precedente di descrivere questa stessa
+  sovrapposizione col solo carrier non negativo disponibile, e la sua descrizione nomina proprio
+  `landing` e `premium`. Censita la sezione che nomina — 11 119 nodi, quattro carrier — ha **zero
+  consumatori**. Va nella procedura della direttiva del 28/08 (censimento sui quattro carrier
+  sull'INTERO file, poi cancellazione), non tolta al volo.
+- ⚪ **Su `landing — lg` restano sei confini di fascia sfalsati di 6-10 px** rispetto al kit
+  (`1375/1381`, `1753/1743`, `2147/2137`, `2163/2169`), tutti dentro i tre
+  `content-campaign-alfa`, che pero' hanno l'altezza giusta a ±0,01. E' la classe «distribuzione
+  interna esatta nel totale e sbagliata nei pezzi»: la trova solo la firma delle fasce, mai un
+  cancello di altezza. Misurata, non ancora diagnosticata.
 
 ### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
 

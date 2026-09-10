@@ -18903,3 +18903,88 @@ schema. Sezione riportata a `[0,0,0,0]` dopo la crescita (+248), gutter 80 su no
 **Le nove ricette hanno tutte un'ancora nel kit** — `col-sm-7` compare 83 volte in 44 file
 (è la colonna di testo degli hero), `col-sm-4` 170 in 38 — quindi nessuna delle due righe nuove
 documenta un token senza consumatori possibili.
+
+
+---
+
+## 10/09 · La sovrapposizione fra due `.content-multiwrap` diventa un modello, e le due pagine tornano alla resa del kit
+
+Direttiva dell'utente, che rovescia la decisione presa poche ore prima nello stesso giro:
+**«no io volevo che la resa fosse identica»**. Il limite dichiarato — *«Figma non sa fare un gap
+negativo fra fratelli, quindi `landing` e `premium` restano a +8»* — non era compatibile con il
+criterio non negoziabile di questo file, e il criterio vince.
+
+### Che cosa mancava, e perché erano due difetti
+
+La migrazione delle 8 fasce card a `.content-multiwrap` (§66-a) aveva rotto una **compensazione**:
+le due pagine erano a Σ 0 perché la fascia era costruita 16 corta a xs, cioè esattamente quanto
+serviva ad assorbire una sovrapposizione che nessuno aveva modellato.
+
+1. **Il piede del secondo `.content-bg`** valeva 8 a tutte e quattro le bande. Nel kit è la somma
+   di due misure che in Figma cadono sullo stesso lato: `.content-bg { padding-bottom: 32 }` più
+   il `margin-bottom` di `.row-group.row-fix`, che vale −24 (`core.css:7786`) e **−16 a xs**
+   (`core.css:12705`). Rende **16 · 8 · 8 · 8**.
+2. **`.content-multiwrap + .content-multiwrap { margin-top: -32px }`** (`core.css:8196`), che
+   sommato al `margin-bottom` di chi precede dà uno stacco reso di **−16 · −8 · 0 · 0**.
+
+> ⚠ **Il rilevatore del primo non è l'altezza del wrap: è lo spazio sotto l'ULTIMA CARD**, che nel
+> kit vale **32 a tutte e quattro le bande**. La prima diagnosi guardava la scatola della `.row`,
+> che sborda di 16 o 24 sotto la propria ultima card, e produceva due numeri diversi per una
+> quantità costante. *Quando una misura dà un valore che cambia dove il kit dichiara una costante,
+> il sospettato è il bordo che stai misurando, non il valore.*
+
+### Il raggio d'azione si misura PRIMA di scegliere il modello
+
+`tools/gate/stacco_fasce.mjs` (nuovo): per ogni pagina e per ogni banda, lo stacco **reso** fra
+figli consecutivi di `<main>`. Su **50 pagine × 4 bande, 704 confini**, i negativi sono **12** — e
+solo **quattro** sono questa classe: gli altri otto sono elementi `hidden-*` a zero altezza e un
+`modal` fuori flusso. La voce che temeva che un contenitore *«riaprisse la stessa domanda per ogni
+`.content-multiwrap` del file»* è stata smentita dalla misura.
+
+> **Il numero che ha autorizzato il contenitore non è 4: è 704.** Contare anche la popolazione
+> sana è ciò che distingue un compromesso locale da una deroga generale.
+
+### Il modello
+
+Un contenitore auto-layout a `itemSpacing` negativo che avvolge la coppia, chiamato **col
+selettore stesso** — `content-multiwrap + content-multiwrap` — perché il nodo non modella un
+elemento del kit ma una **regola di adiacenza**, e il nome più auditabile è la regola. Due
+variabili nuove, ognuna con la propria ancora, invece di una differenza ripiegata:
+
+| variabile | valore | ancora |
+|---|---|---|
+| `component/main/content-bg/padding-bottom-with-card-grid` | 16 · 8 · 8 · 8 | `.content-bg` padding-bottom + `.row-group.row-fix` margin-bottom |
+| `component/main/multiwrap/adjacent-margin-top` | −32 | `.content-multiwrap + .content-multiwrap` (`core.css:8196`) |
+
+e il `paddingBottom` della fascia card legato a `component/main/section/margin-bottom` come ogni
+altra fascia dello slot `main`. Il costo è **un nodo che il kit non ha** — lo stesso compromesso
+già accettato per le due famiglie `tech/grid/width/*`, che esistono perché *Figma non sa fare
+margini negativi*.
+
+### Il cancello, e perché ce ne vogliono due
+
+`landing` e `premium` a **Σ 0, `+0/+0/+0/+0`** su tutte e quattro le bande, identici al kit alla
+cifra (11528,9375 / 7520 / 6341 / 6245 e 11804,9375 / 7786 / 6761 / 6659). Impronte
+**1451243761 · 3716707128 · 1553767267 · 3976820568**, somma **678 931,6942**, 204 frame, zero
+stantie, zero sbordi; le impronte ricalcolate in Python concordano alla cifra.
+
+⚠ **Le parti md e lg hanno l'impronta IDENTICA al baseline precedente**: +32 di padding meno 32 di
+gap fa zero, e il cambiamento resta isolato esattamente dove doveva stare.
+
+Ma il conto non è la resa. Scatto Figma di `landing — lg` a scala 1 contro il kit a 1334, firma
+delle fasce riga per riga: la giunzione è **identica al pixel** — `2596..3454 ink`,
+`3454..3496 #f2f8ff` su tutti e due i lati. Che è anche la prova che l'**ordine di disegno** della
+sovrapposizione è quello del kit: in Figma `children[0]` sta sotto, come nel DOM.
+
+> **Una schermata a Σ 0 non è una schermata giusta: è una schermata il cui errore fa somma zero.**
+> Il predicato che trova questa classe non è il totale di pagina — è il confronto **fascia per
+> fascia** con il kit, che qui ha isolato i due difetti in un colpo mentre il totale, per due
+> giorni, aveva detto che non ce n'era nessuno.
+
+⚠ **Trappole pagate in questo giro**: un `use_figma` con otto camminate d'albero in una sola
+chiamata è andato in **timeout**, e la rilettura ha dato «non applicato» mentre il commit stava
+arrivando — la passata successiva ha risposto **«già legato»** su metà dei nodi. È la solita firma
+(*dopo un timeout si rilegge lo stato, non si ri-esegue*), con l'aggiunta che **anche la rilettura
+può essere prematura**: a chiudere è stata la passata idempotente, non la fotografia. E le page si
+sono rinominate ancora: «Templates» è ora **`Pages`** (`11039:77203`) — il cancello non se n'è
+accorto perché indirizza per id, ma un censimento scritto sui nomi vecchi risponde zero.

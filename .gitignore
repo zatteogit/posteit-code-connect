@@ -163,3 +163,11 @@ scratchpad/cta/*.png
 # caricato in Figma, e senza di lui il tratteggio non e' rigenerabile.
 scratchpad/overlay/*.png
 !scratchpad/overlay/hatch-8.png
+
+# `scratchpad/gate/scatti-giunzione/`: i due scatti a scala 1 (kit e Figma) su cui si
+# e' verificata la giunzione fra due `.content-multiwrap` adiacenti, piu' i ritagli.
+# E' l'OTTAVA volta che un artefatto di misura si presenta al commit, e vale la regola
+# gia' scritta sette volte qui sopra: nel repo restano il RAPPORTO (DIARIO/RESIDUI) e i
+# DATI (`stacco-fasce.json`, `misure-ultima-corsa.json`), non i 4 MB di PNG su cui si e'
+# giudicato — che `scatta_pagine.mjs` e `get_screenshot` rifanno in due comandi.
+scratchpad/gate/scatti-giunzione/*.png
