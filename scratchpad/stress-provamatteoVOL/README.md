@@ -335,3 +335,5 @@ un frame **«<prop> · carrier per Code Connect»** per variante — 0×0, `ABSO
 bloccato, `visible` legato alla property — e la riga «[10/09 · carrier]» nella descrizione dei
 nove set. Zero property senza nodo su 165, quattro impronte identiche al baseline. Da
 ripubblicare: i nove compaiono ora fra le modifiche.
+
+**Ripubblicato**: `grid-column` importa dal consumer (set, 8 varianti, `push-1`), e i nove set risultano in libreria col nome locale — le sei famiglie `Is Link` hanno finalmente raggiunto i consumer coi nomi del 03/09. Il guscio è importabile per intero: voce **a** chiusa anche nella prova.

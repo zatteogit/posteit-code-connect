@@ -19072,3 +19072,5 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > «carrier per Code Connect» (0×0, ABSOLUTE, senza fill, `visible` legato), quattro impronte
 > identiche. *Il dialogo di Publish e' l'unico posto in cui Figma lo dice, e lo dice solo a chi lo
 > apre: il censimento delle property senza nodo va fatto prima, dall'API.*
+
+> **Ripubblicato: nove su nove.** `grid-column` importa dal consumer, e `link`, `title-link` e i quattro `button-*` stanno in libreria coi nomi del 03/09 per la prima volta. La voce a dello stress test e' chiusa dalla prova, non dalla rinomina.
