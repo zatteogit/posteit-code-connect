@@ -292,3 +292,21 @@ gate delle varianti puliti. La seconda forma (icona dentro il valore) resta aper
 
 **Cancello finale: quattro impronte identiche al baseline** (1451243761 · 3716707128 ·
 1553767267 · 3976820568).
+
+### Dopo la pubblicazione: la prova dal consumer
+
+Stessa prova che il 10/09 pomeriggio falliva (3 `importComponentByKeyAsync` FAIL su 3), rifatta
+da `provamatteoVOL` con istanze usa-e-getta poi rimosse:
+
+| componente | import | `remote` | nota |
+|---|---|---|---|
+| `body` · `content` · `content-wrap` | ok | true | 1200 di larghezza, il guscio si compone |
+| `content-multiwrap` (set, 3 varianti) · `grid-row` (set, 5) | ok | true | |
+| `summary-field` | ok | true | `has-link` false / `link` «cosa significa?»; acceso rende **76** anche nel consumer |
+| `toggle-group layout=inline` | ok | true | |
+| `outcome lg` | ok | true | `has-body` false |
+| **`grid-column`** | **not found** | — | né il set né le 8 varianti per key, nemmeno dalla library stessa |
+
+`grid-column` nella library è sano: unico nel file, visibile e sbloccato lungo tutta la catena,
+otto varianti con nomi distinti, slot vuoti (nessun ciclo con `grid-row`), property leggibili.
+L'unica cosa che non vedo dall'API è il dialogo di pubblicazione: RESIDUI §72a-bis.

@@ -19058,3 +19058,9 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > `summary-field` ha ora `has-link`/`link` (76 con link, 52 senza, 229 istanze ferme) ed è
 > pubblicato come building block. *Una voce chiusa per «assenza di ancora» si riapre grep-pando
 > le bande, non il CSS.*
+
+> **Pubblicata, e la prova dal consumer dice otto su nove.** `body`, `content`, `content-wrap`,
+> `content-multiwrap`, `grid-row`, `summary-field` (76 col link), `toggle-group inline` e
+> `outcome` importano con `remote: true` da `provamatteoVOL`; `grid-column` no, né come set né
+> come varianti, e nella library è sano. *Una pubblicazione si verifica importando dal consumer,
+> non leggendo la library* — RESIDUI §72a-bis.
