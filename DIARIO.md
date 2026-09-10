@@ -18903,3 +18903,64 @@ schema. Sezione riportata a `[0,0,0,0]` dopo la crescita (+248), gutter 80 su no
 **Le nove ricette hanno tutte un'ancora nel kit** — `col-sm-7` compare 83 volte in 44 file
 (è la colonna di testo degli hero), `col-sm-4` 170 in 38 — quindi nessuna delle due righe nuove
 documenta un token senza consumatori possibili.
+
+
+## Il merge di tutto, e le tre prove concordi che condividevano il modo (10/09)
+
+Richiesta dell'utente: **«Ok fai merge di tutto»**. Alla fine: **zero PR aperte, zero rami
+con lavoro non mergiato**, `main` a `80ebfc6`, e i tre gate del repo verdi — `tsc` **0**,
+`check_template_enums` **nessun drift** su 187 template, `check_template_variants`
+**PROBLEMI: 0** (6 nodi assenti dichiarati). ⚠ `copertura_cc` resta fuori: chiede
+`FIGMA_TOKEN`, che si passa in ambiente alla singola chiamata e non c'e' in questa sessione.
+
+**Il perimetro vero era UNO, e stabilirlo e' stato il lavoro.** Fra l'inizio del giro e la
+fine, `main` si e' mossa **tre volte** (#75-#76, poi #77-#79) per mano di altre sessioni: il
+rilievo va rifatto dopo ogni fetch, non fidandosi della fotografia di dieci minuti prima.
+Restava aperta **#80** (`intelligent-volta`, 11 commit, `mergeable_state: clean`, head del PR
+uguale alla punta del ramo), mergiata con un **merge commit** — la strategia che fa chiudere
+da soli gli eventuali PR contenuti.
+
+> ⚠ **Il secondo ramo «avanti a main» era un falso positivo, e a sostenerlo c'erano TRE
+> segnali concordi.** `claude/riprendere-lavori-a4ems2` risultava **38 commit avanti**,
+> `git cherry` li dava tutti e 38 non applicati e `git diff` contro main sfornava 409 mila
+> righe di differenza. Il suo PR **#60 e' merged** — `merged_at` valorizzato, head del PR
+> uguale alla punta del ramo — via **squash**, che ricombinando i commit ne cambia i
+> patch-id. Tre prove che concordano non sono tre prove: *condividono il modo*, e nessuna
+> delle tre sa vedere uno squash. La regola sale in `CLAUDE.md`, accanto alle due
+> single-mode gia' registrate.
+
+**Il cancello sul file vivo, che e' la verifica di un merge.** 204 frame, `ok: true` su tutte
+e quattro le parti, zero stantie e zero sbordi; **p2 `1553767267` e p3 `3976820568` identiche
+alla cifra** al baseline in repo, **p0 e p1 no** — `+16` ciascuna.
+
+| parte | baseline | vivo | |
+|---|---:|---:|---|
+| p0 (xs) | 1451243761 · 207469,8377 | 859278647 · **207485,8377** | +16 |
+| p1 (sm) | 3716707128 · 158823,5955 | 3725103013 · **158839,5955** | +16 |
+| p2 (md) | 1553767267 · 156673,8374 | identica | 0 |
+| p3 (lg) | 3976820568 · 155964,4236 | identica | 0 |
+
+Il confronto **riga per riga** le riduce a quattro: `landing` e `premium`, a xs e a sm,
+**+8 ognuna**. Rilette **in isolamento** con il ricalcolo completo del sottoalbero (1148 e
+1181 nodi): campo, `absoluteBoundingBox` e figlio concordano — non un fotogramma. Localizzate
+al **blocco 6**, che e' la fascia multiwrap «Domande frequenti» di §66-a.
+
+> **E il verdetto lo da' il kit, non il baseline: le quattro righe si sono mosse VERSO il
+> kit.** La fascia era misurata il 09/09 a `2108 · 1332` contro i `2124 · 1340` del kit; oggi
+> rende **`2116 · 1340`** — sm esatta, xs da −16 a −8. Cioe' **meta' della migrazione e' gia'
+> nel file** mentre il commit che chiude il ramo la dichiara «esecuzione da fare». Il
+> baseline **non e' stato rigenerato**, ed e' la scelta giusta: congelare uno stato a meta'
+> renderebbe invisibili i +8 che restano. Misura, tabella e conseguenza in `RESIDUI.md`
+> §66-a.
+
+> ⚠ **Un baseline non marcisce quando lo si scrive: marcisce quando si scrive altrove.** Il
+> merge non ha mosso un pixel — l'unica scrittura Figma di #80 e' una BOOLEAN non visiva — e
+> le due parti divergono lo stesso, perche' fra l'ultimo commit che ha toccato
+> `grezzo/parti/` (06/09) e oggi sono stati mergiati **una dozzina di giri che hanno scritto
+> in Figma** (le 68 fasce a pillola, le 471 righe e colonne di griglia, i 100 fieldset, la
+> famiglia wrap) e nessuno lo ha rigenerato. *Su un file con piu' autori, «altrove» e' la
+> norma.*
+
+⚠ **Resta fuori dalla mia portata, come sempre:** la cancellazione dei rami remoti mergiati —
+`git push origin --delete` risponde **403** dal proxy anche su un ramo completamente mergiato,
+e nessun tool MCP GitHub espone il delete di un ref. Si ripuliscono dall'interfaccia.

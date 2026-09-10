@@ -3656,6 +3656,35 @@ aperta; il valore giusto sì.
 **Dove sta la prova**: `PIANO-FASCE-CONTENT.md` §12, e la descrizione di `content-cards`
 (`21657:13590`), che porta l'ancora e i numeri.
 
+⚠⚠ **RI-MISURATA IL 10/09, al cancello del merge: la fascia si e' MOSSA di +8 a xs e a sm
+dopo la stesura di questa voce, e il baseline non lo sa.** Il cancello, eseguito sul file vivo
+subito dopo aver mergiato #80, da' **p2 e p3 identici** al baseline e **p0 +16 · p1 +16** —
+quattro righe su 204, e sono `landing` e `premium` a **xs** e a **sm**, +8 ognuna. Localizzate
+al **blocco 6** di tutte e due le pagine, che e' questa fascia:
+
+| banda | kit | Figma il 09/09 (tabella qui sopra) | Figma il 10/09 | |
+|---|---:|---:|---:|---|
+| xs | 2124 | 2108 | **2116** | da −16 a **−8** |
+| sm | 1340 | 1332 | **1340** | da −8 a **0** |
+| md | 882 | 882 | 882 | 0 |
+| lg | 858 | 858 | 858 | 0 |
+
+Cioe' **meta' della correzione e' gia' nel file** — sm e' ora esatta, xs e' a meta' strada —
+mentre il commit che chiude il ramo dichiara «esecuzione da fare». Non e' una regressione del
+merge: va nella direzione del kit.
+
+⚠ **Il baseline NON e' stato rigenerato, ed e' una scelta.** Rigenerarlo adesso congelerebbe
+uno stato a meta' migrazione come riferimento, e i +8 che restano a xs diventerebbero
+invisibili. Si rigenera quando la migrazione e' finita, col delta atteso dichiarato prima di
+misurarlo — che questa voce ha gia' scritto (+16 a xs e +8 a sm), e che la meta' eseguita
+conferma.
+
+> **E il totale di pagina non e' il segno del difetto: la fascia e' −8 dal kit e la pagina e'
+> +8 SOPRA.** I due numeri convivono perche' altrove c'e' un **+16** che prima pareggiava il
+> −16 della fascia: e' la firma «due errori che si annullano», e il secondo non e' ancora
+> stato nominato. Chi finisce la migrazione lo trova cosi' — *chiudendo la sola fascia la
+> pagina non torna al kit*, ci arriva solo quando anche il compensatore ha un indirizzo.
+
 ---
 
 ## Giro del 09/09 — gli otto commenti aperti, chiusi

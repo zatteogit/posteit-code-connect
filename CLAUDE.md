@@ -1850,3 +1850,27 @@ lo stop hook impone l'albero pulito.
 > strategia di merge — e la correzione di una prova single-mode puo' essere un'altra prova
 > single-mode: il controllo che le separa e' contare la popolazione di ENTRAMBE le forme,
 > non verificare quella nuova sul caso che aveva rotto la vecchia.*
+
+> ⚠ **E il conteggio dei commit «avanti a main» e' la TERZA prova single-mode, quella che
+> sopravvive piu' a lungo perche' non la si legge come una prova.** Il 10/09
+> `claude/riprendere-lavori-a4ems2` risultava **38 commit avanti**, con `git cherry` che li
+> dava tutti e 38 non applicati (`+`) e un `git diff` contro main da 409 mila righe: tre
+> segnali concordi, e tutti e tre sbagliati — il suo PR **#60 e' merged**, con `merged_at`
+> valorizzato e la head del PR uguale alla punta del ramo. Uno **squash** ricombina i
+> commit, quindi ne cambia i patch-id: ne' l'ahead-count ne' `git cherry` ne' il diff dei
+> contenuti sanno vederlo, e concordare non li rende una prova — *condividono il modo*. Il
+> predicato che non dipende dalla strategia e' **`merged_at` sull'oggetto PR** (mai il campo
+> `merged` dell'endpoint di lista, che non e' popolato) o l'evento webhook
+> `pull_request.closed` con `outcome: merged`.
+
+> **Il cancello di un merge non verifica il merge: verifica che il baseline in repo descriva
+> ancora il FILE VIVO.** Il 10/09, mergiato l'ultimo PR aperto — la cui unica scrittura in
+> Figma era una BOOLEAN non visiva, quindi il cancello non poteva muoversi per causa sua —
+> due parti su quattro divergevano lo stesso: **p2 e p3 identici, p0 +16 e p1 +16**, quattro
+> righe su 204. La causa non e' nel merge: fra l'ultimo commit che ha toccato
+> `grezzo/parti/` e oggi sono stati mergiati **una dozzina di giri che hanno scritto in
+> Figma**, e nessuno ha rigenerato il baseline. *Un baseline non marcisce quando lo si
+> scrive: marcisce quando si scrive altrove — e su un file con piu' autori «altrove» e' la
+> norma.* Il verdetto lo da' il **kit**, non il baseline: qui le quattro righe si erano
+> mosse **verso** il kit (v. `RESIDUI.md` §66-a), quindi non si rigenera — congelare uno
+> stato a meta' migrazione rende invisibile il pezzo che resta.
