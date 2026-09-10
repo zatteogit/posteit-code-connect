@@ -267,3 +267,28 @@ default rimossi. Posa dei 32 item identica a prima (`Accetto` a 0,8 96×28, `Non
   93): la firma è il genitore più corto del figlio, e la leva è `layoutSizingHorizontal` sul
   frame interno, che forza il ricalcolo (129, come l'originale).
 - `get_screenshot` rifiuta gli id del contenuto di uno slot: si fotografa il frame di pagina.
+
+### Le tre voci residue, prima della pubblicazione («fai il tuo e poi pubblico»)
+
+| voce | esito |
+|---|---|
+| **h** `paddingLeft` delle righe autorate | **chiusa con la misura**: 40 gruppi in pagina (24 stacked + 16 inline), 92 righe, **tutte a 5**. Le righe autorate erano state create dalla prima riga del main, che era già giusta |
+| **g** guardia del tier | **riscritta** (`tools/gate/tier.js`): page lette dal file con esclusioni dichiarate, prefisso `block —`, sei tier (ATOM, BUILDING BLOCK, COMPONENT, EXAMPLE, STRUCTURE, CONTENT) con le loro `tier/*/pill`, punto in testa per atom **e** structure, cartiglio riconosciuto dal figlio `pill` e non dal nome (le istanze di `header` nei sample tray e lo SLOT del `body` non lo sono). Eseguita: **225 cartigli**, 4 difetti → 2 blocchi col nome pre-rinomina riallineati (`abstract-logo-postepay-text`, `.input-otp`), 2 **STRUCTURE pubblicate** (`main-pills`, `form-fieldset`) che sono la stessa domanda decisa per il guscio e restano **dichiarate nella guardia** in attesa della tua decisione |
+| **i → e** valore di sola lettura + link | **riaperta e chiusa con l'ancora vera**: il kit lo rende in due forme, tutte e due nelle 204 bande — «cosa significa?» sotto «Saldo disponibile» in `carte` (`a.fs-small.text-underline` nel `.form-group`, core.css:363 e :407) e l'icona «visualizza» dentro il valore della password in `ui-elements-form`. In Figma la prima era **a mano** dentro il default di `box-summary_account`, la voce base (`.summary-field`) non la sapeva fare |
+
+**`summary-field` ha ora `has-link` (default false) + `link`**: riga 14/20 sottolineata, colore
+`color/text/accent`, stile nuovo `.component/summary-field/link` (body/small/regular più
+sottolineatura: in Figma la decorazione sta nello stile). Con link **76 = 24 + 4 + 24 + 24**, come
+`carte`; senza, l'atomo resta 52 e le 229 istanze ereditate non si muovono (box-summary
+152/168/184/231 e `box-summary_account` 254 invariati). Dichiarato: la scatola torna al pixel,
+l'inchiostro del link sta 2 px sotto quello del kit (14/20 dentro un line box 16/24), perché il
+gap 4 dell'atomo è uniforme. Render: `rc3-summary-field-link.png`.
+
+**E `summary-field` è pubblicato** (punto tolto, blocco e pill BUILDING BLOCK, corsie del blocco
+ricablate su `tier/internal/*`): stessa decisione del guscio, per la stessa ragione — lo stress
+test aveva misurato che chi compone un riepilogo deve inserirlo a mano, e un atomo non si
+importa. Template Code Connect aggiornato (`has-link`/`link`, header senza punto), `tsc` e
+gate delle varianti puliti. La seconda forma (icona dentro il valore) resta aperta: §72e-bis.
+
+**Cancello finale: quattro impronte identiche al baseline** (1451243761 · 3716707128 ·
+1553767267 · 3976820568).

@@ -19048,3 +19048,13 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > rispondendo «5 figli»; `clone()` lì dentro finisce sulla page Cover; i default si tolgono in
 > una chiamata successiva, per posizione; e `skipInvisibleInstanceChildren` al suo default
 > svuota `children` dell'istanza. Quattro trappole in un'ora, tutte in `CLAUDE.md`.
+
+> **«Fai il tuo e poi pubblico.»** Le tre voci aperte, misurate prima della pubblicazione: h si
+> chiude da sola (92 righe autorate, tutte a 5 — le righe erano nate dalla prima riga del main,
+> che era giusta); g è la guardia del tier riscritta col vocabolario di oggi, che ora parla (225
+> cartigli, due blocchi riallineati, due STRUCTURE pubblicate dichiarate in attesa dell'utente); e
+> i, applicata, ha **riaperto e chiuso la voce e**: il valore di sola lettura col link il kit lo
+> rende in `carte` e in `ui-elements-form`, e in Figma stava a mano dentro `box-summary_account`.
+> `summary-field` ha ora `has-link`/`link` (76 con link, 52 senza, 229 istanze ferme) ed è
+> pubblicato come building block. *Una voce chiusa per «assenza di ancora» si riapre grep-pando
+> le bande, non il CSS.*

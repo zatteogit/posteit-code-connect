@@ -13,3 +13,5 @@ p3	51	3976820568	3976820568  (identica)
 # Nei sette frame non compare nessuna famiglia toccata dal giro (perimetro a camminata esplicita, dentro gli SLOT)
 # e i text-field di landing rendono 93/93/113 a tutte le bande: lavoro in corso nel file (i content-multiwrap)
 # o fotogrammi lunghi — in ogni caso non di queste scritture. p0..p3.txt qui dentro sono la corsa intermedia.
+# Corsa FINALE-bis (~21:30 UTC), dopo summary-field (has-link/link, pubblicato), tier.js riscritto e i due
+# blocchi riallineati: p0 1451243761 · p1 3716707128 · p2 1553767267 · p3 3976820568 — identiche al baseline.

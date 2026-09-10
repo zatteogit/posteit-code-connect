@@ -4008,3 +4008,16 @@ nascoste per kit). Verbale: README «Terzo giro».
 | g | **la guardia del tier è stale** (`tools/gate/tier.js`) | vocabolario pre-03/09: `blocco —`, `COMPONENTE`, page `Card`/`Containment`/`Section`/`Data display`; non conosce i tier CONTENT / EXAMPLE / STRUCTURE della page `Content sections`; il SLOT `header` dentro il campione di `body` lo scambia per un cartiglio. Rieseguita a mano col vocabolario di oggi: 249 cartigli, 60 voci di cui **57** sono vocabolario ignoto, 3 erano blocchi col nome pre-rinomina (riallineati) | riscrivere PAGES, il prefisso `block —`, `DA_PILL` coi tier nuovi e le loro variabili `tier/*/pill`; escludere i `header` che sono SLOT |
 | h | **`paddingLeft` 6 sulle righe AUTORATE dei 24 `toggle-group` in pagina** | le righe di default del main portavano 6 sulle righe 2-3 (kit 36 = 5+18+13) e sono corrette; le righe autorate nelle istanze (2·3·4 per gruppo) non si leggono con `findOne` — lo SLOT non si attraversa | camminata esplicita sui 24 gruppi, `paddingLeft` = 5 dove è 6; 1 px in x, nessuna altezza |
 | i | **le voci che contano sulle bande di Figma come ancora** | `form-privacy` rendeva già i radio in linea a mano, e il secondo giro l'ha dichiarato «senza ancora» cercando nel CSS: la ricerca dell'ancora deve passare anche dalle 204 bande. Da rivedere con questo predicato la voce **e** (valore + link: c'è una banda che lo rende a mano?) | grep dei nomi dei layer delle 204 bande prima di chiudere una voce per «assenza di ancora» |
+
+**Stato prima della pubblicazione (10/09, notte):** **h CHIUSA** (40 gruppi, 92 righe, tutte a 5);
+**g CHIUSA come guardia** — `tier.js` riscritta col vocabolario di oggi, 225 cartigli, verde salvo le
+due STRUCTURE pubblicate `main-pills` e `form-fieldset`, **dichiarate** nella guardia in attesa della
+tua decisione (retier a building block, come il guscio, o STRUCTURE che resta pubblicata); **i
+applicata ed e RIAPERTA E CHIUSA**: l'ancora del valore+link c'era (`carte`: `a.fs-small.text-underline`
+sotto il valore; `ui-elements-form`: icona «visualizza» dentro il valore) — `summary-field` ha ora
+`has-link`/`link`, ed è pubblicato come building block.
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| e-bis | **icona «visualizza» dentro il valore di sola lettura** (password mascherata) | `pills-light-genericform-summary.html:156-166`, resa in `ui-elements-form`: `<a>` con `span.icon` + svg `016b-visibility-on-m` dentro il `p.form-control-static`, dopo gli asterischi. In Figma la banda lo rende a mano | property `has-icon` su `summary-field` con l'icona remota, misurando nel DOM offset e dimensione dell'svg dentro il `<p>` |
+| g-bis | **`main-pills` e `form-fieldset`: STRUCTURE pubblicate** | pill STRUCTURE, nome senza punto; `main-pills` è composto in pagina (e istanziato da `content-pills`), quindi «lo usa l'utente» | decisione dell'utente: retier a BUILDING BLOCK (pill, colore, blocco) oppure dichiarare che STRUCTURE può essere pubblicata; poi togliere la riga `STRUCTURE_PUBBLICATE_DICHIARATE` da `tier.js` |

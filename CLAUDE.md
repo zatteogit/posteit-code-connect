@@ -117,9 +117,11 @@ lavora. Tutto il resto si apre su richiesta.
 
   I conteggi sono del censimento del 02/09, meno i due retier del 10/09 (`carousel-dot` e
   `progress-bar-item`, da atom a building block) e i sei del guscio, pubblicati il 10/09 sera:
-  non sono stati ri-censiti tutti. ⚠ La guardia `tools/gate/tier.js` parla ancora il
-  vocabolario di prima del 03/09 (`blocco —`, `COMPONENTE`, page `Card`/`Containment`) e non
-  conosce i tier CONTENT / EXAMPLE / STRUCTURE: risponde zero, e zero non e' verde (RESIDUI §72g).
+  non sono stati ri-censiti tutti; `summary-field` e' passato da atom a building block il 10/09
+  notte. La guardia `tools/gate/tier.js` e' stata riscritta il 10/09 col vocabolario di oggi (sei
+  tier, page lette dal file, cartiglio riconosciuto dal figlio `pill`): 225 cartigli. ⚠ Due
+  STRUCTURE sono pubblicate — `main-pills`, `form-fieldset` — e restano DICHIARATE nella guardia
+  finche' l'utente non decide il loro tier (RESIDUI §72g-bis).
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
@@ -366,7 +368,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **La page delle fasce contiene SOLO fasce**: ciò che le compone torna alla page consona, e la casa gliela dà l'ospite che la istanzia. |
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
-| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`. |
+| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 
