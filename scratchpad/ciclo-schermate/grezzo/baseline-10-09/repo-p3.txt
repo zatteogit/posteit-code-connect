@@ -1,0 +1,51 @@
+assistenza-home	lg	1200	3924.1001
+assistenza-chiamaci	lg	1200	3199
+assistenza-recupero-credenziali	lg	1200	1050
+cerca	lg	1200	1718
+cerca-mappa	lg	1200	1753
+cerca-mappa-risultati	lg	1200	1670
+cerca-risultati	lg	1200	2960
+cerca-risultati-luoghi	lg	1200	1889
+cerca-spedizioni	lg	1200	4425.5498
+gamma · Gamma prodotto	lg	1334	3815
+appuntamenti-home	lg	1334	1214.55
+home · Homepage	lg	1334	5138
+menu · Menu (drilldown aperto)	lg	1334	1334
+menu-detail · Menu (drilldown, livello 2)	lg	1334	1334
+hub-indice	lg	1334	1811.25
+hub-scheda	lg	1334	3508.5
+landing	lg	1334	6245
+premium	lg	1334	6659
+posteid	lg	1334	1121.8806
+milano-cortina	lg	1334	1366
+index · MyPoste (area clienti)	lg	1334	4304.6396
+profilo · Il tuo profilo	lg	1334	1726
+bacheca · Bacheca	lg	1334	997
+bacheca-messaggio · Messaggio	lg	1334	1987.2
+bpol/conti · Conti	lg	1334	2259.25
+bpol/carte · Carte	lg	1334	2265.25
+brand · Pagina Brand	lg	1334	5087.25
+a01 · Concept A (Elenco)	lg	1334	2080
+a02 · Concept A (Elenco, no prezzo)	lg	1334	2412
+a03 · Concept A (Tabella)	lg	1334	2151
+a04 · Concept A (Base)	lg	1334	1888
+a05 · Concept A (Boxed)	lg	1334	2006
+a06 · Concept A (Promo)	lg	1334	2080
+b01 · Concept B (Elenco)	lg	1334	2034
+b02 · Concept B (Elenco, no prezzo)	lg	1334	2034
+b03 · Concept B (Tabella)	lg	1334	2085
+b04 · Concept B (Boxed)	lg	1334	1960
+b05 · Concept B (Base)	lg	1334	1946
+scheda-default · Scheda prodotto	lg	1334	10557.5996
+approfondimento · Approfondimento	lg	1334	2338
+documentale · Documentale	lg	1334	1812.2
+glossario · Glossario	lg	1334	1760
+login	lg	1200	1285
+serv-online-pagamenti	lg	1334	2954
+serv-online-spedizioni	lg	1334	3021
+form-01 · Form Funnel	lg	1334	1875.2
+form-privacy · Form Funnel (privacy)	lg	1334	2274
+form-02 · Form Base	lg	1334	966
+form-esito-01 · Form Esito	lg	1334	1001
+vol-01 · Vol Accordion	lg	1334	1713
+ui-elements-form · UI Forms Elements	lg	1334	26969.0039

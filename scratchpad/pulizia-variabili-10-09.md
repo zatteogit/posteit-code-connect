@@ -272,3 +272,121 @@ vocabolario che sposta un pixel è un cambio che ha sbagliato carrier.
 I passi 1 e 2 sono i due che hanno il rapporto valore/rischio migliore: uno chiude il
 difetto più grande del file, l'altro chiude la domanda del vocabolario, e **nessuno dei due
 può muovere la resa**.
+
+---
+
+# L'esecuzione, e le tre modifiche «a valore identico» che hanno mosso la resa
+
+Piano approvato: passi 1, 2, 3, 4 e 6, più il cablaggio del motion. **Eseguiti e tenuti: il
+passo 1 e il passo 2. Ritirati dopo misura: il 3 e il 4.** Il passo 6 e il motion non sono
+stati aperti: il giro si è chiuso sulla diagnosi di ciò che è andato storto, che vale più
+del lavoro che avrebbero prodotto.
+
+## Il baseline, e il fatto che il repo era stale
+
+Rigenerato **prima** di ogni scrittura: **1451243761 · 3716707128 · 1553767267 ·
+3976820568**, 204 frame, zero stantie, zero sbordi.
+
+⚠ Le parti salvate in `scratchpad/ciclo-schermate/grezzo/parti/` divergevano di **−16 su xs
+e −16 su sm** (p2 e p3 identiche) *prima* che toccassi qualsiasi cosa. Un baseline in repo
+è una fotografia con una data: si rigenera, non si cita. Copia del baseline fresco in
+[`grezzo/baseline-10-09/`](ciclo-schermate/grezzo/baseline-10-09/).
+
+## Passo 1 — `radius/full`, fatto: 1136 campi su 285 nodi
+
+| page | campi |
+|---|---:|
+| Action | 660 |
+| Input | 176 |
+| Display | 148 |
+| Feedback · Navigation | 56 + 56 |
+| Content sections | 28 |
+| Pages (contenuto autorato) | 12 |
+
+**Verificato in chiamata pulita**: `0` legami residui al primitivo, `660` al semantico su
+Action, valore reso `999` su tutti. Guardia per nodo sul raggio effettivo prima e dopo ogni
+singola scrittura: zero raggi mossi, zero falliti.
+
+> ⚠ **Gli 8 legami di Foundations NON si toccano, e guardarli prima di scrivere è ciò che lo
+> ha evitato**: il percorso è `Radius > Scala Primitiva > Contenuto > radius/full > Spacer`,
+> cioè **il campione che documenta il primitivo**. Ricablarlo al semantico avrebbe reso falsa
+> la tavola che insegna la scala. *In una passata di ricablaggio, la page delle fondamenta è
+> l'eccezione da guardare a mano, sempre.*
+
+> **E il 1744 del censimento era gonfiato: i nodi veri sono 285.** Su `pages0` e `pages1` il
+> ricablaggio ha trovato **zero** nodi dove il censimento ne contava 136 e 432: quei legami
+> erano **riflessi** di main che avevo appena corretto — un'istanza senza override espone il
+> `boundVariables` della sua main. *Un conteggio di legami non è un conteggio di posti da
+> toccare, e la differenza si vede solo eseguendo.*
+
+## Passo 2 — Typography Variant, fatto
+
+Otto rinomine (`heading/size/medium` → `semantic/typography/heading/size/medium`, …): la
+collection dichiara un asse, quindi il nome porta il tier, come già fa `Responsive`. Cancello
+identico: **una rinomina non muove un pixel**.
+
+Creato `typography/line-height/3-5` = **26**, mezzo gradino fra 3 (24) e 4 (28), sulla
+convenzione che la scala già aveva (`2-5` = 22). L'ancora è misurata nel kit:
+`.display-pop .abstract-advantage .list-check { line-height: 1.625rem }` (`core.css:14414`).
+
+⚠ **Ma il suo cablaggio è stato ritirato — v. la sezione qui sotto.** Il gradino resta,
+dichiarato nella descrizione come *documentato e non cablato*.
+
+## ⚠ Le tre modifiche a valore risolto identico che hanno spostato la resa
+
+Questo è il risultato del giro, e vale più dei due passi riusciti.
+
+| modifica | effetto misurato | valore risolto |
+|---|---|---|
+| `advantage/line-height` **pop**: `26` letterale → alias a un primitivo che vale `26` | **−30 su dieci schermate a lg**, −140 su `scheda-default`, −80 su `brand` | identico (26) |
+| `Semantic typography/heading/*/large`: alias al gemello Responsive **costante** → alias diretto al primitivo | **−6 su `gamma` e `brand`** | identico (28 · 42 · 0,19) |
+| 24 token costanti spostati da `Responsive` a `Component` | **−42 a lg**, su sette punti da −6 | identico su ogni frame provato |
+
+Tutte e tre sono state **annullate**, e dopo l'annullamento le quattro impronte sono tornate
+identiche al baseline alla cifra.
+
+> **Il criterio che le ha smascherate non è il valore, è il KIT.** Su `a01 — lg` il baseline
+> dava 2080 e il kit dà **2080**; dopo la modifica, 2050. Senza `kit-altezze.tsv` la
+> deviazione si sarebbe letta come «una scatola stantia che si scioglie» — che è la diagnosi
+> che avevo formulato per prima, ed era sbagliata.
+
+> **E la firma che ha ristretto il campo in un colpo è stata `a02`**: l'unica scheda «Concept
+> A» **non** mossa, ed è quella *«no prezzo»*. Undici schermate mosse e una ferma dicono dove
+> guardare meglio di qualunque somma.
+
+> ⚠ **Il difetto del passo 4 si manifesta SOLO alla cancellazione delle vecchie.** Con le 24
+> nuove cablate e le 24 vecchie ancora presenti — ma a **zero consumatori su cinque carrier
+> interrogati** — il cancello era **verde**. Cancellandole, −42. Cioè: qualcosa continuava a
+> risolvere attraverso le vecchie, su un carrier che il censimento non interroga. E il
+> controllo che lo prova: cancellare le 24 *duplicate* alla fine del ripristino **non ha
+> mosso niente**, quindi non è la cancellazione in sé.
+>
+> *«Zero consumatori» resta un'affermazione sui carrier interrogati — e questo giro ne ha
+> trovato uno che non conosceva.* Il sospettato da misurare per primo è il **default
+> dichiarato di una component property** (`componentPropertyDefinitions[k].defaultValue`),
+> che è un carrier diverso da `instance.componentProperties[k].boundVariables.value`.
+
+> **La forma sicura di una migrazione fra collection, che questo giro non aveva:** cancellare
+> la vecchia **subito dopo** il ricablaggio e misurare il cancello *dopo la cancellazione*,
+> non prima. Finché le due convivono, il gate non può vedere il difetto — la vecchia fa da
+> rete, e la rete rende il verde privo di significato.
+
+## Il ripristino, e la prova che è completo
+
+24 ricreate in `Responsive` con nome, valore, scopes e descrizione originali; **1438 legami**
+ricablati indietro su nodi, stili e range; 24 duplicate cancellate da `Component`.
+
+**Cancello finale: 1451243761 · 3716707128 · 1553767267 · 3976820568** — le quattro impronte
+del baseline, 204 frame, zero stantie, zero sbordi. `Responsive` 407, `Component` 79, come
+prima. `Action` conferma il passo 1: **0 al primitivo, 660 al semantico**.
+
+Variabili locali **1055 → 1056**: la sola aggiunta è il gradino documentato.
+
+## Che cosa resta, e in che ordine
+
+1. **Il carrier mancante** (§75 in `RESIDUI.md`): trovarlo è il prerequisito di qualunque
+   migrazione fra collection, e probabilmente anche della spiegazione delle altre due.
+2. **I letterali di scala** (§73): non aperti, e non dipendono dal carrier mancante — è il
+   lavoro più grande e più sicuro che resta.
+3. **Il motion** (§72): il cablaggio chiesto dall'utente, da fare dopo aver capito §75.
+4. I passi 3 e 4 restano **misurati e ritirati**: si riaprono solo quando §75 è chiuso.

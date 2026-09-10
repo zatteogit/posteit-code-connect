@@ -1696,6 +1696,46 @@ Sembra che mezzo file possa passare a `FILL`: **547 `width` sono legate a una va
 > trasloca su un nodo che la dichiara peggio. *Prima di sostituire un carrier, chiedi chi
 > porterebbe il valore dopo — se la risposta e' «nessuno», non e' una semplificazione.*
 
+### 5-bis. ⚠ «Valore risolto identico» NON implica «resa identica» (10/09)
+
+Misurato **tre volte in un giro solo**, e ogni volta `resolveForConsumer` dava lo stesso
+numero su ogni frame provato mentre il cancello si muoveva:
+
+| modifica | resa |
+|---|---|
+| un **letterale** sostituito da un **alias a un primitivo di pari valore** (`26` → `→ line-height/3-5` = 26) | **−30 su dieci schermate a lg** |
+| un **hop inerte sciolto** (`Semantic → gemello Responsive costante → primitivo` in `Semantic → primitivo`) | −6 su due schermate |
+| 24 token **costanti spostati** da `Responsive` a `Component`, ricablati e verificati a zero | −42 a lg |
+
+Tutte e tre annullate, cancello tornato identico alla cifra. Ne discendono tre regole:
+
+- **il valore risolto non autorizza una sostituzione di carrier: la autorizza il CANCELLO**,
+  e il cancello va letto *contro il kit*, non contro il valore di prima — su `a01 — lg` il
+  baseline dava 2080, il kit dà 2080, e la modifica 2050: senza `kit-altezze.tsv` la
+  deviazione si legge come «una scatola stantia che si scioglie», che è la diagnosi sbagliata
+  che ho formulato per prima;
+- ⚠ **una migrazione fra collection si verifica DOPO aver cancellato la vecchia, non prima.**
+  Con la vecchia ancora viva — e a **zero consumatori su cinque carrier** — il cancello era
+  verde; cancellandola, −42. E non è la cancellazione in sé: cancellare le duplicate alla
+  fine del ripristino non ha mosso niente. Finché le due convivono la vecchia fa da rete, e un
+  verde ottenuto con la rete tesa non dice niente;
+- **esiste un SESTO carrier che questo progetto non ha mai censito.** Il sospettato da
+  misurare per primo è il **default dichiarato di una component property**
+  (`componentPropertyDefinitions[k].defaultValue` con un alias), che è un oggetto diverso da
+  `instance.componentProperties[k].boundVariables.value` — l'unico dei due che i censimenti
+  guardano. Finché non è misurato, **nessuna migrazione fra collection va aperta**
+  (`RESIDUI.md` §75).
+
+> **E in una passata di ricablaggio la page delle fondamenta è l'eccezione da guardare a
+> mano.** Gli 8 legami di `radius/full` su Foundations sono il **campione che documenta il
+> primitivo**: ricablarli al semantico avrebbe reso falsa la tavola che insegna la scala.
+> Costa una lettura, e la lettura è ciò che l'ha evitato.
+
+> **Un conteggio di legami non è un conteggio di posti da toccare.** Il censimento dava 1744
+> legami a `radius/full`; i nodi veri erano **285**, e su due partizioni di pagine il
+> ricablaggio ha trovato **zero** dove il censimento contava 568: erano **riflessi** di main
+> già corrette — un'istanza senza override espone il `boundVariables` della sua main.
+
 ### 6. Il vocabolario: tre nomi che devono coincidere
 
 **Il nome del token = il nome del componente Figma = la classe del kit.**

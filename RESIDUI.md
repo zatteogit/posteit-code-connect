@@ -3975,7 +3975,7 @@ Cinque carrier, 17 partizioni, ~172 250 nodi. Misure e ragionamento per esteso i
 📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md).
 **1055 variabili locali** (erano 1039 il 06/09), **115 orfane**, **139 mono-consumatore**.
 
-### 69 · `radius/full`: 1744 nodi legati al PRIMITIVO, e il semantico ne ha 4 — ⚪ aperta il 10/09
+### 69 · ~~`radius/full`: i nodi legati al PRIMITIVO~~ — ✅ CHIUSA il 10/09: **1136 campi su 285 nodi**
 
 Il salto di tier più grande del file, e si prova **senza il kit**, dentro la stessa famiglia:
 
@@ -3999,7 +3999,7 @@ a mano. Sono `spacing/1·2·3·4` (33), `color/gray/80` (6), `color/blue/50` (6)
 `measure/inline-space` (14), `radius/0-5` (40 — e un semantico non ce l'ha),
 `color/ice-blue/98` (32, tutti sul catalogo Asset).
 
-### 70 · `Typography Variant`: otto nomi su dieci non portano il tier — ⚪ aperta il 10/09
+### 70 · ~~`Typography Variant`: otto nomi su dieci non portano il tier~~ — ✅ CHIUSA il 10/09 (rinomine); il letterale `pop` resta, v. §75
 
 La collection dichiara un **asse** (default/pop), come `Responsive`, quindi per la regola già
 scritta (`CLAUDE.md` §6) i suoi nomi devono portare `semantic/`. Oggi la stessa quantità ha
@@ -4015,7 +4015,7 @@ scritta (`CLAUDE.md` §6) i suoi nomi devono portare `semantic/`. Oggi la stessa
 **Che cosa serve**: 8 rinomine + 1 alias. Una rinomina non muove un pixel — la verifica è che
 le quattro impronte, `tsc` e i due gate Code Connect restino identici.
 
-### 71 · 29 costanti stanno in `Responsive` senza una famiglia che le trattenga — ⚪ aperta il 10/09
+### 71 · 29 costanti stanno in `Responsive` senza una famiglia che le trattenga — 🟡 **TENTATA e RITIRATA** il 10/09, v. §75
 
 Delle **70** variabili di `Responsive` con lo stesso valore sui quattro modi, **41 sono dentro
 famiglie che variano** (`tile/*` ha 4 costanti e 2 no: spaccare la famiglia su due collection
@@ -4090,3 +4090,42 @@ le 31 del §72). Restano quelle che **dichiarano un'ancora e non sono mai state 
 **Che cosa serve**: aprire Navigation e verificare, per ognuna, se il nodo che descrive esiste
 e porta oggi un letterale. È la domanda del §28/08 posta al contrario — *«il nodo che questo
 token descrive, a che cosa è legato adesso?»* — che è quella che trova i difetti veri.
+
+### 75 · ⚠ Tre modifiche a valore risolto IDENTICO hanno spostato la resa — 🔴 aperta il 10/09
+
+La voce più importante del giro del 10/09, perché **invalida un criterio** che questo file usa
+per autorizzare le migrazioni di carrier: *«se il valore risolto non cambia, la resa non
+cambia»*. Misurato tre volte in un giro solo, e ogni volta il cancello lo ha visto e il
+ragionamento no.
+
+| modifica | effetto | valore risolto, verificato con `resolveForConsumer` |
+|---|---|---|
+| `advantage/line-height` **pop**: `26` letterale → alias a un primitivo che vale `26` | **−30 su dieci schermate a lg**, −140 su `scheda-default`, −80 su `brand` | identico |
+| `Semantic typography/heading/*/large`: alias al gemello Responsive **costante** → alias diretto al primitivo | −6 su `gamma` e `brand` | identico |
+| 24 token costanti da `Responsive` a `Component` (§71) | −42 a lg, sette punti da −6 | identico su ogni frame provato |
+
+Tutte e tre **annullate**; dopo l'annullamento le quattro impronte sono tornate identiche al
+baseline alla cifra (1451243761 · 3716707128 · 1553767267 · 3976820568, 204 frame).
+
+⚠ **Il difetto del terzo caso si manifesta SOLO alla cancellazione delle vecchie.** Con le 24
+nuove cablate e le vecchie ancora presenti — a **zero consumatori su cinque carrier** (nodo ·
+paint/effect/grid · `componentProperties[].boundVariables.value` · alias fra variabili ·
+127 stili) — il cancello era **verde**. Cancellandole: −42. E non è la cancellazione in sé:
+cancellare le 24 *duplicate* alla fine del ripristino non ha mosso niente.
+
+**Che cosa serve per chiuderla**: trovare il **sesto carrier**. Il sospettato da misurare per
+primo è il **default dichiarato di una component property**
+(`componentPropertyDefinitions[k].defaultValue` con un alias), che è un oggetto diverso da
+`instance.componentProperties[k].boundVariables.value` — l'unico dei due che questo progetto
+ha mai censito.
+
+> **La forma sicura di una migrazione fra collection**: cancellare la vecchia **subito dopo**
+> il ricablaggio, e misurare il cancello *dopo* la cancellazione. Finché le due convivono la
+> vecchia fa da rete, e un verde ottenuto con la rete tesa non dice niente.
+
+> **E il criterio che le ha smascherate non è il valore: è il KIT.** Su `a01 — lg` il baseline
+> dava 2080 e il kit dà 2080; dopo la modifica, 2050. Senza `kit-altezze.tsv` la deviazione si
+> sarebbe letta come «una scatola stantia che si scioglie» — la diagnosi che avevo formulato
+> per prima, ed era sbagliata.
+
+📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md), §«L'esecuzione».
