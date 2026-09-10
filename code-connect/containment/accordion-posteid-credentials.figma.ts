@@ -8,10 +8,8 @@ const instance = figma.selectedInstance
 // Il breakpoint cambia la disposizione e la presenza del marchio SPID, non il
 // markup semantico. Tutti i valori sono mappati per evitare `undefined`.
 const breakpoint = instance.getEnum('breakpoint', {
-  xs: '',
-  sm: '',
-  md: '',
-  lg: '',
+  'xs-sm': '',
+  'md-lg': '',
 })
 
 export default {

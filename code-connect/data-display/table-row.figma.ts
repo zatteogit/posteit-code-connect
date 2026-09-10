@@ -5,14 +5,14 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Numero di celle da emettere. Tutti e quattro i valori della variante Figma
-// sono mappati: un valore non mappato tornerebbe `undefined` a runtime.
-const columns = instance.getEnum('columns', {
-  '3': 3,
-  '4': 4,
-  '5': 5,
-  '6': 6,
-})
+// Quante celle emettere. L'asse `columns` NON esiste piu' nel set (10663:13760,
+// assi vivi: `type`, `state`): la presenza delle celle 4, 5 e 6 la governano tre
+// BOOLEAN. Finche' il template leggeva l'asse morto, `getEnum` tornava
+// `undefined` e `.slice(0, undefined)` non taglia niente — ogni riga emetteva
+// sei celle, comprese quelle che nel kit ne hanno tre.
+const showCell4 = instance.getBoolean('show-cell-4')
+const showCell5 = instance.getBoolean('show-cell-5')
+const showCell6 = instance.getBoolean('show-cell-6')
 
 // Nel kit la differenza fra i tipi di riga NON sta in una classe sul <tr> — non
 // esiste nessuna classe di riga nel DLS — ma nell'elemento usato per le celle:
@@ -43,16 +43,19 @@ const stateClass = instance.getEnum('state', {
   hover: '',
 })
 
-// I testi sono property TEXT semplici: `.slice` scarta quelli non usati dalla
-// variante `columns` corrente.
+// I testi sono property TEXT semplici. Le prime tre celle ci sono sempre; le
+// altre tre seguono il proprio booleano, una per una — non un conteggio, perche'
+// in Figma i tre interruttori sono indipendenti.
 const cells = [
-  instance.getString('Cell 1'),
-  instance.getString('Cell 2'),
-  instance.getString('Cell 3'),
-  instance.getString('Cell 4'),
-  instance.getString('Cell 5'),
-  instance.getString('Cell 6'),
-].slice(0, columns)
+  { text: instance.getString('Cell 1'), show: true },
+  { text: instance.getString('Cell 2'), show: true },
+  { text: instance.getString('Cell 3'), show: true },
+  { text: instance.getString('Cell 4'), show: showCell4 },
+  { text: instance.getString('Cell 5'), show: showCell5 },
+  { text: instance.getString('Cell 6'), show: showCell6 },
+]
+  .filter((c) => c.show)
+  .map((c) => c.text)
 
 const cellsMarkup = cells
   .map((text, index) => {
@@ -81,6 +84,12 @@ export default {
   id: 'building-blocks-table-row',
   metadata: {
     nestable: true,
-    props: { columns, type, state: stateClass },
+    props: {
+      type,
+      state: stateClass,
+      'show-cell-4': showCell4,
+      'show-cell-5': showCell5,
+      'show-cell-6': showCell6,
+    },
   },
 }
