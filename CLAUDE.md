@@ -19852,3 +19852,108 @@ senza un blocco di cartiglio (è il debito di struttura vecchia già registrato)
 `cosa-ti-serve` ha **zero consumatori in tutto il file** e un'ancora che dichiara «nessuna
 classe dedicata nel kit» — è un candidato al ritiro, e ritirarlo è una decisione dell'utente,
 non una misura.
+
+## Una coppia identica non autorizza il collasso di un ASSE (10/09)
+
+Riordino della page «Content sections», su quattro richieste dell'utente. Cancello: 204 frame,
+`ok: true`, zero stantie e zero sbordi, e le **quattro impronte identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`) rilette dopo ogni passo — previsto prima
+di scrivere, perché il tier è colore, la fila è posizione e i pin nuovi coincidono col modo che
+ogni consumatore già dichiara. Diario in
+[`scratchpad/fasce/RIORDINO-content-sections.md`](scratchpad/fasce/RIORDINO-content-sections.md).
+
+> **Una coppia di varianti identiche non autorizza un collasso: il collasso è dell'ASSE, non
+> della coppia.** Su `hero-intro` la firma strutturale, i legami *e* i letterali di layout dicono
+> `md == lg` — ma in **tre gruppi su sei** (`a|5+7`, `a-promo|5+7`, `b|5+7`). Collassare darebbe
+> `md-lg` per alcuni valori di `concept` e `md`/`lg` per gli altri: **cinque valori d'asse dove
+> il kit ha quattro bande**, cioè un modello peggiore di quello che stavo correggendo. Il
+> precedente che si è tentati di citare — `abstract-search`, 28/08 — è l'altro caso: lì erano
+> identiche **tutte e quattro**. *Prima di collassare, chiedi se le sorelle dello stesso asse
+> sono identiche allo stesso modo.*
+
+**Il censimento, su tutti i set della page**: 11 con asse `breakpoint`, **9 giustificati**; le
+due eccezioni (`hero-intro` md/lg, `abstract-login` xs/sm) misurate e **non eseguite** — la
+seconda chiede prima una misura kit-side, e `login` è a Σ 0. `content-cards` e `content-pills`
+non hanno l'asse ✅: usano variabili per modo più slot, che è la forma raccomandata.
+
+> ⚠ **E il primo censimento aveva un tetto di profondità**: i set di `Abstract` stanno a **d=8** e
+> `d < 8` li ha saltati tutti e dieci senza fallire — rispondeva «4 set» su una page che ne ha 13.
+> Quindicesima volta. Il confine giusto non è la profondità ma il **tipo**: ci si ferma su
+> `COMPONENT_SET`, e allora il tetto non serve.
+
+**Il difetto vero era speculare, e le due misure che l'hanno reso sicuro valgono più della
+scrittura.** `hero-content-double` ha quattro varianti che **dichiarano una banda nel nome e non
+portano nessun pin**: sulla tela rendono tutte al default della collection. Prima di scrivere:
+(1) *il pin è inerte?* — no, tre variabili del sottoalbero variano fra i modi; (2) *i consumatori
+usano la variante della propria banda?* — **4 su 4**, ed è questo a rendere il pin innocuo, perché
+il modo pinnato coincide con quello che il frame già dichiara. Scritti: varianti e consumatori
+identici al centesimo.
+
+> **Il default di uno SLOT è un'anteprima, e un guscio la cui anteprima è vuota si legge come un
+> componente rotto.** `content-pills` rendeva due riquadri bianchi — corretto per modello (il
+> contenuto lo mette il consumatore) e illeggibile per chi apre la page. La cura è un **esempio
+> pieno** clonato da un consumatore reale, sopra il tray.
+
+> ⚠ **Un esempio clonato da un'altra BANDA si ritaglia, e nessun numero lo dice.** La prima
+> clonazione veniva da `landing — lg` (contenitore autorato a 1140) dentro un `Esempio completo`
+> pinnato **md** (row 940): il contenuto sbordava e lo SLOT, che ritaglia, tagliava il testo a
+> metà parola — con le 204 altezze ferme. Riclonato dalla **stessa banda** (`landing — md`), lo
+> sbordo va a zero. *Prima di clonare del contenuto autorato, chiedi a quale banda è stato
+> autorato e a quale lo stai mettendo.*
+
+**Chi detta la larghezza è il `sample tray`**: la sezione è `FIXED`, blocco e body sono `FILL`, il
+tray hugga — quindi `sezione = tray + 144` (80 di padding di sezione + 64 di blocco). Con quella
+formula gli sbordi vanno a zero, e la fila si rifila a origine 0, gutter **76**, ordine alfabetico.
+Trovato di passaggio e **preesistente**: in `Hero content double` il `col` è `FIXED 380` in un
+`body` orizzontale da 1738 ed esce di 32 — allargata dello sbordo esatto.
+
+> ⚠ **La pill di un cartiglio ha DUE stringhe, e una passata ne tocca una.** Il testo era già
+> `CONTENT` su alcuni blocchi e il **nome del layer** ancora `COMPONENT`: un censimento che legge
+> `n.name` li ritrova tutti e fa sembrare che il lavoro non sia mai stato fatto. È la lezione del
+> 04/09 sulle 121 pill, ripagata.
+
+## «Pills» è gergo di chi scrive il codice, non un nome del sistema (direttiva utente, 10/09)
+
+> **«"pills" è un gergo dei ns sviluppatori frontend, anche se è in codice, non vuol dire
+> molto. Chiamiamole contenitori almeno nelle descrizioni.»**
+
+La regola affina quella del 03/09 sugli italianismi, che diceva *il nome porta il termine del
+kit dove esiste*. Il complemento è: **una classe del kit è un'ancora e resta; la PROSA che la
+descrive non deve ereditarne il gergo.** `main-pills` è il selettore e non si tocca; «la
+pillola» in una descrizione è una parola che il lettore non ha modo di risolvere.
+
+> **Il censimento serve a non fare una sostituzione cieca, e qui il conto lo dimostra: su 106
+> descrizioni che contengono la parola, i bersagli erano CINQUE.** Le altre sono tre
+> popolazioni legittime che un `replace` avrebbe distrutto — **percorsi del kit**
+> (`pills-light-*.html`, `pills-campaign-alfa-0N`, `pills-showcase-01a`), **classi e valori**
+> (`.panel-group-pills`, `.pills-wrap-accordion`, `presentation=pills`, `pill-inline`) e la
+> **forma** «a pillola» di un puntino, di un badge di stato o di un campo (`raggio pillola`,
+> `pillola-stadio`), che è terminologia di forma e non nomina nessun contenitore. Il
+> predicato che separa non è la parola: è **di che oggetto si sta parlando**, e si legge solo
+> aprendo la frase. Stessa cosa per la `pill` del cartiglio — 39 descrizioni — che è un
+> distintivo di tier, non un contenitore.
+
+> **Il modo economico di leggere 106 corrispondenze è raggrupparle per FRASE.** Estraendo ±28
+> caratteri attorno a ogni occorrenza e contando i gruppi, le 106 collassano in 105 frasi di
+> cui le prime quattro coprono metà della popolazione, e le tre classi legittime si
+> riconoscono a colpo d'occhio. Un elenco di 106 id non è leggibile; un elenco di frasi
+> ordinate per frequenza dice **quali censimenti servono davvero**.
+
+Fatto: **10 TEXT di prosa** (2 su Foundations, 4 su Content sections, 4 su Layout) e **5
+descrizioni** (`content-pills`, le due varianti `tone=*, breakpoint=xs` di `main-pills`,
+`.content-editable-area`, `pill-showcase`). Lasciati e dichiarati i due TEXT in cui «pillola»
+è la forma di un puntino di carosello e di un comando di paginazione. Cancello: 204 frame,
+`ok: true`, zero stantie e zero sbordi, **quattro impronte identiche al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`) — *una descrizione non è geometria*, ed
+è la sola verifica che serve.
+
+> ⚠ **Riscrivere una descrizione è un giro leggi → modifica → riscrivi, quindi ri-scappa le
+> entità.** Le due varianti `tone=*` portavano nove `&#39;` accumulati da una passata
+> precedente: la riscrittura le ha sciolte e messe in forma stabile (`’`), e la descrizione
+> è passata da 702 a 693 caratteri. La guardia è contare `&(amp|lt|gt|quot|#\d+|apos);` nel
+> testo **dopo** la scrittura — qui zero su cinque.
+
+> **E la guardia che rende sicura una passata di sostituzione è che si RIFIUTI quando non
+> aggancia.** Ogni sostituzione confronta il testo prima e dopo: se una sola non muove nulla,
+> il nodo non viene scritto e la riga esce come `RIFIUTO`. Senza, una passata che ha smesso di
+> agganciare (un nome cambiato, un accento diverso) riporta «fatto» e non ha fatto niente.
