@@ -3320,7 +3320,7 @@ componentizzato**.
 
   Le prime sedici **non sono un difetto**: le multiwrap hanno gia' il proprio componente su
   Layout, e le multi-pill sono fuori dalle 68 per definizione (il kit conta 118 pill su 91
-  fasce, e a pill sola sono 82, di cui 14 multiwrap). Le altre nove chiedono un giro con la
+  fasce, e a pill sola sono 82, di cui **13** multiwrap — ri-misurato il 10/09, il 14 era vecchio). Le altre nove chiedono un giro con la
   misura kit-side davanti — non una passata.
 
   ⚠ **`cerca-risultati` e' migrata a sm e non alle altre tre bande**: e' un'incoerenza fra
@@ -3432,9 +3432,41 @@ per lato, e il diario di giro che la sezione cita
 
 ### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09
 
-> ✅ **DECISA il 10/09 — lo modellano entrambe.** `content-pills` prende lo stesso asse e la sua
-> descrizione va riscritta: il kit ha **12 fasce card** con titolo separato e **14 fasce a
-> pillola** dentro un multiwrap, quindi il caso esiste da tutt'e due le parti.
+> 🔄 **AVANZATA il 10/09 — e la misura ha cambiato due volte il contenuto della decisione.**
+> Cancello a quattro impronte identiche riga per riga (1451243761 · 3716707128 · 1553767267 ·
+> 3976820568), 204 frame, zero stantie, zero sbordi.
+>
+> **1. Le fasce a pillola dentro un multiwrap sono 13, non 14.** Ri-misurato sul kit assemblato
+> (50 pagine di produzione): **81 fasce con UNA sola `main-pills`, 68 semplici, 13 multiwrap**.
+> ⚠ Il predicato va scritto sul **token esatto** `main-pills`: con un confine di parola prende
+> anche `main-pills-wrap`, che e' il wrapper, e ogni pillola risulta doppia — 102 fasce invece di
+> 81, e **nessuna** con una sola. Un predicato che risponde «zero» senza fallire, per la terza
+> volta in due giorni.
+>
+> **2. L'asse `title-layout` non fa quello che il nome dice**, e per questo su `content-pills` era
+> inutilizzabile: quel set non ha nessun titolo. Confrontate le due varianti di `content-cards`,
+> il titolo c'e' in tutt'e due; a cambiare sono il **fondo** (`separate` dipinge, `inline` no) e
+> il **ritmo** (radice `paddingBottom` 32 → 8, heading `paddingTop` 24 → 32). Rinominato su
+> decisione dell'utente: **`wrap: standalone | multiwrap`** — il nome del kit, in inglese, uguale
+> sulle due sorelle.
+>
+> **3. E le due famiglie non duplicano `.content-multiwrap`: ci si compongono dentro.** Quello e'
+> il CONTENITORE (slot `wraps`); `content-cards wrap=multiwrap` e' **uno dei wrap che ci vivono
+> dentro**. La premessa della voce — «due famiglie prendono una decisione opposta sullo stesso
+> fatto» — era quindi giusta a meta': la decisione opposta c'era, ma non era una duplicazione.
+>
+> **Fatto anche**: `content-pills` e' passato all'inglese (direttiva 03/09) — `colonna: piena |
+> stretta` → **`column: full | narrow`**, slot `Pills Full` / `Pills Narrow`; gli id delle
+> property non cambiano, quindi le istanze hanno tenuto il contenuto. E i due **letterali** di
+> `wrap=multiwrap` (heading `paddingTop` 32, `paddingBottom` 8) sono stati **dichiarati** invece
+> che legati: un valore con un consumatore solo, costante e fuori da ogni scala sta sul nodo
+> (regola del 06/09), e un token creato per simmetria sarebbe una variabile senza consumatori.
+>
+> ⚠ **RESTA da costruire**: le due varianti `wrap=multiwrap` su `content-pills`. Serve prima la
+> misura **resa** delle 13 fasce — quanto vale il ritmo, e chi dipinge — perche' nel kit il fondo
+> cambia per pagina (`bg-cyan` sui concept A, `bg-white` su B, `menu`, `landing`, `premium`): il
+> colore non si puo' cuocere nel componente, e senza quella misura il valore della variante
+> sarebbe inventato.
 
 **39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
 fatto del kit, e nessuna delle due lo sa.
