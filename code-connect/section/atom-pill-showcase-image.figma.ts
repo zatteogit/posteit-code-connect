@@ -12,17 +12,24 @@ const instance = figma.selectedInstance
 // `01a` e' 310x650 mentre `02a` e' 308x650. `pills-light-showcase-right.html`
 // e' incluso da `brand`, `scheda-default` e dalla galleria.
 //
-// ⚠ MA QUESTO SET NE MODELLA UNO SOLO: l'asse `asset` ha il solo valore `01`,
-// e mappare `02` significava emettere markup per una variante che non esiste —
-// la chiave era morta e il gate degli enum la segnalava. Non e' un difetto di
-// resa: il set vive in un `sample tray` (arredo della documentazione) e ha
-// ZERO istanze di pagina. Le pagine usano `pill-showcase`, dove l'asset non e'
-// un asse ma il CONTENUTO del nodo, e infatti le due posizioni portano due
-// `imageHash` diversi su tutte e quattro le bande (verificato il 04/09 su
-// `brand` e `scheda-default`). Se un domani l'asse va completato, la misura e'
-// qui: v. RESIDUI.md.
+// ⚠ L'ASSE E' STATO COMPLETATO NEL FILE, E IL TEMPLATE ERA RIMASTO INDIETRO.
+// Fino al 04/09 il set aveva il solo valore `01`, e mappare `02` significava
+// emettere markup per una variante inesistente: la chiave era morta e il gate
+// degli enum la segnalava, quindi il template era stato ALLINEATO AL SET. Ora il
+// set ha sei varianti e i due valori (verificato il 09/09 sugli `imageHash`:
+// `asset=01` porta `f7f093c0` / `b9a0d3ca`, `asset=02` porta `33fc9bc8` /
+// `98895757` — quattro immagini distinte, come i quattro file del kit). Il
+// template torna a mapparli tutti e due.
+//
+// ⚠ E il difetto e' della classe «il gate lo trova in una direzione sola»: un
+// template allineato a un set piu' povero resta verde mentre il set cresce, e a
+// nominarlo e' stato il gate degli enum quando lo snapshot e' tornato fresco.
+// La domanda di MODELLO resta aperta (RESIDUI.md §19-bis): qui l'asset e' un
+// ASSE, su `pill-showcase` e' il CONTENUTO del nodo — due set descrivono lo
+// stesso oggetto in due modi, e le 12 istanze di pagina usano il secondo.
 const asset = instance.getEnum('asset', {
   '01': '01',
+  '02': '02',
 })
 
 // `preview` sceglie soltanto quale ritaglio mostra Figma. Nel DOM è la media
