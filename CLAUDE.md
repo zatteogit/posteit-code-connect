@@ -681,6 +681,13 @@ scrittura non sia quella.*
   Metterlo a `false` fa andare in **timeout** la camminata sui 204 frame.
 - **`findAll` non attraversa gli SLOT**: su un frame di pagina risponde `0` dove la
   ricorsione esplicita su `.children` trova 155 nodi. Su alberi con SLOT si cammina a mano.
+  ⚠ **E il divario, misurato sull'intero file il 10/09, e' del 21%**: un censimento delle istanze
+  sui 204 frame con `findAllWithCriteria({types:['INSTANCE']})` e lo skip al suo default trova
+  **24 032** istanze; lo stesso censimento a ricorsione esplicita e `skipInvisibleInstanceChildren
+  = false` ne trova **29 106** (su una parte sola, +29%). *Non e' un caso limite su un frame: e'
+  un quinto del file, e i due censimenti possono dare lo stesso verdetto avendo guardato
+  popolazioni diverse — quando uno assolve, il numero da leggere non e' il risultato ma la
+  popolazione.*
 - **`getInstancesAsync` sbaglia in ENTRAMBE le direzioni**: non vede le istanze dentro uno
   SLOT (11 invece di 24; **0 invece di 60**), conta **due volte** lo stesso nodo (col suo id
   e col percorso `I…;…`), e **dipende da quali page sono caricate** (98 → 170 dopo una

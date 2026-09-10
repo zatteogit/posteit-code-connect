@@ -878,7 +878,37 @@ il posto dove il prossimo censimento la legge prima di cancellare.
 
 ---
 
-### 14-bis. ~~190 istanze di pagina rendono da un componente GHOST~~ — quasi chiusa il 04/09
+### 14-bis. ~~190 istanze di pagina rendono da un componente GHOST~~ — **CHIUSA il 10/09: zero**
+
+✅ **Nessuna istanza di prodotto rende piu’ da un ghost.** Misurato camminando i **204 frame** in
+quattro parti interlacciate, con **ricorsione esplicita su `children`** e
+`skipInvisibleInstanceChildren = false`: **130 548 nodi, 29 106 istanze, 0 ghost**. Le quattro
+righe che la voce nominava sono cadute una per una, e tre erano gia’ risolte da altri giri:
+
+| la voce diceva | il 10/09 |
+|---|---|
+| ghost `.pill-showcase-image/02/desktop/top`, 8 istanze | **variante VIVA** del set (11777:50), 3 istanze |
+| ghost `.pill-showcase-image/02/mobile/top`, 2 istanze | **variante VIVA** (11777:52), 1 istanza |
+| ghost `posteid-logo-spid`, 2 istanze | l’id morto (15960:4452) **non risolve piu’**; il vivo (18462:11807) ne ha 4 |
+| ghost `pill-showcase/xs/right`, 0 istanze | **confermato**: ghost, zero istanze, e `remove()` resta un no-op |
+
+⚠ **E il perimetro con cui si misura cambia il numero di un quinto.** Lo stesso censimento fatto
+con `findAllWithCriteria({types:['INSTANCE']})` e lo skip al suo default trova **24 032** istanze
+invece di 29 106: **−5074, il 21%**, perche’ `findAll` non attraversa gli SLOT e lo skip nasconde
+il nodo, non solo il suo contenuto. Su una parte sola il divario e’ +29% (7385 contro 5730). *Le
+due misure danno lo stesso verdetto — zero — ma una lo dava su tre quarti del file: quando un
+censimento assolve, il numero da guardare non e’ il risultato, e’ la popolazione.*
+
+⚠ **Resta materiale morto che nessuno script puo’ togliere: i vecchi `pill-showcase/*`.** Ne sono
+emersi **tre** — `pill-showcase/md/left`, `pill-showcase/md/right`, `pill-showcase/xs/right` —
+tutti col nome nello schema a slash abolito il 03/09, **zero istanze proprie**, e ognuno contiene
+al suo interno un’istanza di `.pill-showcase-image`: e’ cosi’ che si sono fatti vedere, perche’
+un ghost non e’ enumerabile. `remove()` e’ un **no-op silenzioso** su tutti e tre (gia’ verificato
+il 07/09 su `xs/right`, riletto in chiamata pulita). **Si cancellano dall’interfaccia, a mano.**
+
+<details><summary>Come era la voce, prima della chiusura</summary>
+
+
 
 **9 ghost e ~190 istanze → 3 ghost e 10 istanze**, con il gate identico riga per riga. Lo
 swap è stato reso sicuro dal confronto della **firma strutturale** ghost ⇄ vivo: cinque
@@ -941,6 +971,8 @@ materiale morto che resta finché qualcuno non lo cancella dall’interfaccia. *
 «cancellato» sarebbe falso; il fatto è «ritirato e non cancellabile via script».*
 
 📄 [`scratchpad/code-connect-04-09.md`](scratchpad/code-connect-04-09.md)
+
+</details>
 
 ---
 
@@ -1336,7 +1368,26 @@ illeggibile. *In tutte e due le direzioni la diagnosi è la stessa: il confronto
 > terza calibrazione dello stesso estrattore, dopo l'inizio riga e il ricevente. Ora tutti e due
 > dicono **7**, sugli stessi template — che sono la voce §49.
 
-### 19-bis. `.pill-showcase-image`: l’asse `asset` ha un valore, il kit ne ha due
+### 19-bis. ~~`.pill-showcase-image`: l’asse `asset` ha un valore, il kit ne ha due~~ — CHIUSA il 10/09: **il file l’ha gia’ risolta, e anche la domanda di modello e’ caduta**
+
+Ri-censita prima di eseguirla, e nessuna delle due meta’ regge piu’:
+
+- **l’asse ha tutti e due i valori.** `.pill-showcase-image` (11777:62) e’ vivo — non un ghost —
+  con **sei varianti** (`asset=01|02` × `preview=desktop|mobile` × `focus=top|center|bottom`), e
+  il template mappa gia’ `01` **e** `02`. Il gate degli enum e’ verde perche’ non c’e’ drift, non
+  perche’ qualcuno l’abbia zittito.
+- **la domanda di modello — asse contro contenuto del nodo — non esiste.** La voce diceva che
+  nelle pagine l’asset non e’ un asse ma il contenuto: misurato, **tutte e sei le varianti di
+  `pill-showcase` OSPITANO un’istanza dell’atom**, con la sua variante scelta
+  (xs → `01/mobile/top`; sm·lg sinistra → `01/desktop/bottom`; sm·lg destra → `02/desktop/top`).
+  Cioe’ l’asse c’e’, e’ usato, e le due fotografie del kit sono tutte e due in uso. Non ci sono
+  due set che descrivono lo stesso oggetto in due modi: c’e’ una fascia che istanzia il suo atom.
+
+> **Il numero che chiude una voce puo’ non essere una misura nuova ma una misura ALTRUI.** Qui
+> non ho corretto niente: ho scoperto che un giro precedente aveva ricostruito la variante `02`
+> dentro il set invece di lasciarla ghost. *Una voce di backlog e’ una traccia di dove guardare,
+> mai una descrizione di che cosa e’ vero adesso* — e la traccia era buona, il difetto no.
+
 
 Trovato il 04/09 dal gate degli enum (chiave morta `02`). **Non e’ un difetto di resa**, ed e’
 la ragione per cui e’ una voce ⚪ e non 🔴: il set vive in un `sample tray` — arredo della
