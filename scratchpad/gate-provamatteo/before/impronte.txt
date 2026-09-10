@@ -1,0 +1,7 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 10/09 ore 16:50 UTC, PRIMA delle modifiche del giro «semplificare la vita agli utenti»
+# parte	n	impronta
+p0	51	1451243761
+p1	51	3716707128
+p2	51	1553767267
+p3	51	3976820568
+# le parti committate (1e6c56f) davano 859278647 · 3725103013 · 1553767267 · 3976820568: p0 e p1 sono cambiate PRIMA di questo giro (lavoro dell'utente nella giornata)

@@ -18963,3 +18963,37 @@ si dividono in tre classi, e la prima è della library:
 
 Aperte in `RESIDUI.md` §72 (ricetta di pagina pubblicabile, default dei controlli, slot
 dell'esito, radio in linea) e `SEGNALAZIONE-LIBRARY.md` §17 (asset mancanti).
+
+## La library semplificata per chi compone, a impronte identiche (10/09, sera)
+
+Direttiva: *«fai tutto ciò che ritieni necessario che da una parte aiuti gli utenti e dall'altra
+garantisca la fedeltà di resa al kit»*. Eseguito il secondo giro sulla library, e il cancello
+delle quattro impronte (`dump_altezze.js`, base presa prima di scrivere) è tornato **identico**:
+1451243761 · 3716707128 · 1553767267 · 3976820568. Il verbale per voce sta in
+[`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+(«Secondo giro»); qui le tre cose che hanno insegnato qualcosa.
+
+> **Un default si ribalta con un censimento a tre tempi, non con una scrittura.** Le istanze che
+> dipendono dal default non si distinguono da quelle esplicite (`overrides` non elenca le
+> `componentProperties`): si censisce col default vecchio, si ribalta, si ri-censisce, e la
+> differenza è l'elenco di chi dipendeva — 4 Password su 60 icone, 16 campi su 36 testi di
+> supporto — da rendere esplicito prima di lasciare il nuovo default. *La misura sostituisce la
+> conoscenza che l'API non dà.*
+
+> **Una BOOLEAN legata a `visible` accende ciò che era nascosto PER VARIANTE.** `has breadcrumb`
+> messo su tutte e quattro le colonne ha reso visibile il breadcrumb a xs e sm, dove il kit lo
+> taglia (`breadcrumb-xs-trim-a breadcrumb-sm-trim-a`): +49 e +15 su tre schermate. La
+> property va solo sulle varianti che mostrano la cosa; le altre tengono il `visible` letterale,
+> e la descrizione dice che a xs il booleano non fa nulla.
+
+> **Otto bande su otto «mosse» erano fotogrammi.** Dopo le scritture il dump ha dato +49 su tre
+> xs, +15 su due sm, poi `landing`/`premium` sm a **64** e `conti` sm a 858: nessuna scrittura
+> le toccava. La camminata completa a `skipInvisibleInstanceChildren = false` sul frame le ha
+> riportate tutte al valore di base, senza scrivere. *Il dump forza il ricalcolo, ma non prima
+> che la page abbia finito di caricare.*
+
+Fatti nuovi per `CLAUDE.md`: `createAutoLayout()` dipinge un fill bianco; `resize()` su un
+figlio `FILL`/`HUG` lo congela `FIXED`; un clone di un'istanza di pagina porta con sé i modi
+espliciti del frame. Non fatti, con la ragione nel verbale: il retier del guscio (decisione
+dell'utente), la radio in linea e il valore con link (senza ancora), lo slot dell'esito (il kit
+non ha contenuto extra).

@@ -749,6 +749,11 @@ scrittura non sia quella.*
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
   distruttivo: si legge `instance.overrides` invece di provare.
 - **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIA**; `createAutoLayout()` pure.
+  ⚠ E **`createAutoLayout()` dipinge un fill BIANCO** (10/09: 85 frame di struttura nati bianchi
+  in un giro). **`resize()` su un figlio `FILL` o `HUG` lo congela `FIXED`** alla misura del
+  momento: si scrive prima la misura, poi il sizing. E **un clone di un'istanza di pagina porta
+  con sé i MODI ESPLICITI del frame** (quattro collection): un main nato da quel clone pinna ogni
+  istanza finché non si fa `clearExplicitVariableModeForCollection` su tutte.
   Nel kit `.row` e `.col-*` non ritagliano mai: ogni frame creato qui va dichiarato
   `clipsContent = false`. E **`createText()` riempie `#000000`** — uno stile di testo non
   porta il fill.

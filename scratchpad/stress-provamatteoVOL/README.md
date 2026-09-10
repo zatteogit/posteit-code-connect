@@ -124,3 +124,45 @@ avatar minore, QR, contenuto extra dell'esito).
 Screenshot `rc-*.png` (ricomposizioni) e `orig-*.png` (tavole dei colleghi), `kit-*.png` (kit
 a 1200). Misure del kit in `misure` del diario (`tools/ssi_inline.py` + Playwright, viewport
 1200/360, immagini lazy forzate con `tools/gate/eager.mjs`).
+
+## Secondo giro (10/09, sera): che cosa è stato cambiato nella library
+
+Direttiva: *«fai tutto ciò che ritieni necessario che da una parte aiuti gli utenti e dall'altra
+garantisca la fedeltà di resa al kit»*. Cancello: le quattro impronte del dump altezze
+**identiche alla base** presa prima di scrivere (`scratchpad/gate-provamatteo/{before,after}`).
+
+| # | modifica | dove | resa |
+|---|---|---|---|
+| 1 | **`text-field`**: `has-trailing-icon` e `has-supporting-text` nascono **false** | set `8841:166211` | 4 Password (icona visibility) e 16 campi con testo di supporto dipendevano dal vecchio default: resi espliciti, misurati con censimento prima/dopo (60→56 icone, 36→20 supporting) |
+| 2 | **`select`**: `show-label` nasce **true**, `has-supporting-text` **false** | set `2019:4719` | 12 istanze, tutte già esplicite |
+| 3 | **`outcome`**: `has-secondary-button` nasce **false**; `Title` e `Description` sono property di testo | set `2438:28389` | 4 istanze esplicite; i testi delle istanze (form-esito-01 «Account creato con successo») conservati |
+| 4 | **`text-field-otp`**: `label` e `supporting-text` property di testo | set `5105:87947` | testi «OTP» / «OTP validato» delle 8 istanze conservati |
+| 5 | **`modal`**: `.modal-header` esposto nel pannello dell'istanza (era già così su 9 varianti su 10) | set `2610:35267` | nessuna |
+| 6 | **`abstract-registrazione-prelogin`**: `has breadcrumb` (default true) sulle colonne md e lg; colonna FILL + breadcrumb HUG (prima FILL-in-HUG, che nel consumer rendeva 1×33) | set `2287:5937` | xs e sm restano nascoste come nel kit (`breadcrumb-xs-trim-a breadcrumb-sm-trim-a`): la property NON le accende, ed è scritto nella descrizione |
+| 7 | **`content-stepper`** (nuovo, component content) | Content sections `22168:122540`, blocco «Content stepper» | staccato dalla fascia stepper di `form-01 lg`: stesse variabili (container, push-1, col-lg-10, mt-sm-5, padding-bottom). Con `content-pills column=narrow` completa il guscio del funnel senza atomi |
+| 8 | Descrizioni con la riga «[10/09 · uso]» | header, text-field, select, outcome, modal, otp, abstract, main-pills, content-pills | — |
+
+**Non fatto, e perché.**
+- *Pubblicare `.grid-row`/`.grid-column`/`.content`*: contraddice la decisione del 03/09 e del
+  05/09 (STRUTTURA = tier `.`, e il secondo criterio si applica solo dove concorda col primo).
+  La ricetta di funnel senza atomi è invece completa: header › abstract › **content-stepper** ›
+  **content-pills column=narrow** › footer. Resta in RESIDUI §72a come decisione tua.
+- *Radio in linea*: `.radio-inline` esiste in `core.css` solo dentro `.has-error`/`.has-warning`
+  e **nessun markup** lo rende → niente ancora, niente variante.
+- *Valore di sola lettura + link*: `.box-editable-area` nel kit è il wrapper del titolo di
+  sezione (`area-heading` + `p`), non un valore con link → niente componente.
+- *Slot `Body` nell'outcome*: il kit non ha contenuto extra dentro il pannello di esito; le
+  tavole sì. Non aggiunto: sarebbe un pezzo senza ancora.
+- *`footer` md a lg 1199*: voce già dichiarata nel set, chiede la sua misura (59 istanze).
+
+**Trappole pagate in questo giro.**
+- Legare `visible` a una BOOLEAN su una colonna che era **nascosta per variante** la accende
+  ovunque: +49 a xs e +15 a sm su tre schermate. La property va messa solo sulle varianti che
+  la mostrano; le altre restano col loro `visible` letterale.
+- `resize()` su una colonna `HUG` verticale la congela `FIXED` all'altezza del momento.
+- Un clone di un'istanza di pagina **porta con sé i modi espliciti** del frame (4 collection):
+  un main pinnato pinna ogni istanza — `clearExplicitVariableModeForCollection` su tutte.
+- `createComponentFromNode` dentro un tray auto-layout è uscito `FILL` a 68 di larghezza:
+  `FIXED` + `resize(1334)` dopo.
+- Tre letture concordi del dump non bastano: **fotogrammi** su 8 bande in due riprese, tutti
+  sciolti con la camminata completa a `skipInvisibleInstanceChildren=false`, senza scrivere.

@@ -3985,3 +3985,12 @@ Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
 Non voci di library, ma da dire ai colleghi: misuratore di sicurezza password, onda sotto la
 fascia titolo, OTP a 7, «Formati supportati» nella dropzone, azioni della modale centrate —
 **nessuno è nel kit**.
+
+**Stato al 10/09 sera (secondo giro, cancello a impronte identiche):** **b CHIUSA** (default
+ribaltati su `text-field` e `select`, 20 istanze rese esplicite); **c per metà** (Title/Description
+property; lo slot NON si aggiunge: il kit non ha contenuto extra nell'esito); **f per metà**
+(`has breadcrumb` su md/lg, colonna FILL + breadcrumb HUG; xs e sm restano nascoste per kit);
+**a** resta una decisione dell'utente (contraddice il tier STRUTTURA del 03/09) — nel frattempo
+il guscio senza atomi è `content-stepper` (nuovo) + `content-pills column=narrow`; **d** e **e**
+chiuse per **assenza di ancora** (`.radio-inline` solo sotto `.has-error`, `.box-editable-area`
+è il wrapper del titolo).
