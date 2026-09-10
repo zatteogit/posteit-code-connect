@@ -1719,12 +1719,31 @@ Tutte e tre annullate, cancello tornato identico alla cifra. Ne discendono tre r
   verde; cancellandola, −42. E non è la cancellazione in sé: cancellare le duplicate alla
   fine del ripristino non ha mosso niente. Finché le due convivono la vecchia fa da rete, e un
   verde ottenuto con la rete tesa non dice niente;
-- **esiste un SESTO carrier che questo progetto non ha mai censito.** Il sospettato da
-  misurare per primo è il **default dichiarato di una component property**
-  (`componentPropertyDefinitions[k].defaultValue` con un alias), che è un oggetto diverso da
-  `instance.componentProperties[k].boundVariables.value` — l'unico dei due che i censimenti
-  guardano. Finché non è misurato, **nessuna migrazione fra collection va aperta**
-  (`RESIDUI.md` §75).
+- ⚠ **il SESTO carrier è l'OVERRIDE DI LEGAME DENTRO UN'ISTANZA**, trovato il 10/09 e
+  misurato: un nodo dentro un'istanza può portare un `boundVariables` **diverso da quello
+  della sua main**, e nessuna delle letture che questo file usa lo vede — `instance.overrides`
+  non elenca i legami di variabile, e i censimenti non scendono dentro le istanze per non
+  contare gli **ereditati**. Il predicato che separa i due è l'unica cosa che serve:
+
+  ```js
+  const idMain = n.id.split(';').pop();          // per un nodo I<istanza>;…;<idNellaMain>
+  const m = await figma.getNodeByIdAsync(idMain);
+  if (n.boundVariables[c] && n.boundVariables[c].id !== (m.boundVariables[c]||{}).id) { /* override */ }
+  ```
+
+  **Ne discende che «zero consumatori» è falso per costruzione su ogni token consumato dentro
+  un'istanza**, e che una migrazione fra collection va aperta solo con questo carrier nel
+  censimento. Il sospettato che avevo scritto prima — `componentPropertyDefinitions[k].defaultValue` —
+  è **scagionato**: zero riferimenti a variabili su 111 set.
+
+- **E il ricablaggio di una main propaga SOLO dove l'istanza non ha un override**: dopo aver
+  chiuso le main di `radius/full` (`fuoriIstanzaAlPrimitivo = 0` ovunque), **6740** legami
+  dentro le istanze puntavano ancora al primitivo contro **12 808** che ereditavano il
+  semantico. *La prova che gli override sono preesistenti e non creati dalla passata sono
+  proprio i 12 808: se li avesse materializzati lei, gli ereditati sarebbero zero.* E la
+  distribuzione — `Navigation` 0 su 392, `Display` 824 su 900 — dice che è una proprietà delle
+  **famiglie**, non delle page: si cerca la passata storica che li ha prodotti, non si
+  riscrivono 6740 nodi (`RESIDUI.md` §69).
 
 > **E in una passata di ricablaggio la page delle fondamenta è l'eccezione da guardare a
 > mano.** Gli 8 legami di `radius/full` su Foundations sono il **campione che documenta il

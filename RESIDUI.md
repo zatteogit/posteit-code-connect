@@ -3975,7 +3975,7 @@ Cinque carrier, 17 partizioni, ~172 250 nodi. Misure e ragionamento per esteso i
 📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md).
 **1055 variabili locali** (erano 1039 il 06/09), **115 orfane**, **139 mono-consumatore**.
 
-### 69 · ~~`radius/full`: i nodi legati al PRIMITIVO~~ — ✅ CHIUSA il 10/09: **1136 campi su 285 nodi**
+### 69 · `radius/full`: le MAIN sono chiuse, restano **6740 override dentro le istanze** — 🟡 parziale dal 10/09
 
 Il salto di tier più grande del file, e si prova **senza il kit**, dentro la stessa famiglia:
 
@@ -4091,7 +4091,7 @@ le 31 del §72). Restano quelle che **dichiarano un'ancora e non sono mai state 
 e porta oggi un letterale. È la domanda del §28/08 posta al contrario — *«il nodo che questo
 token descrive, a che cosa è legato adesso?»* — che è quella che trova i difetti veri.
 
-### 75 · ⚠ Tre modifiche a valore risolto IDENTICO hanno spostato la resa — 🔴 aperta il 10/09
+### 75 · ~~Tre modifiche a valore risolto IDENTICO hanno spostato la resa~~ — ✅ **carrier TROVATO** il 10/09
 
 La voce più importante del giro del 10/09, perché **invalida un criterio** che questo file usa
 per autorizzare le migrazioni di carrier: *«se il valore risolto non cambia, la resa non
@@ -4129,3 +4129,67 @@ ha mai censito.
 > per prima, ed era sbagliata.
 
 📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md), §«L'esecuzione».
+
+### 75-bis · Il sesto carrier, trovato: **l'override di legame dentro un'istanza** — ✅ misurato il 10/09
+
+Il censimento di questo progetto interroga cinque carrier e **ne mancava uno**: un nodo
+*dentro* un'istanza può portare un `boundVariables` **diverso da quello della sua main**, e
+nessuna delle due letture che il file usa lo vede — `instance.overrides` non elenca i legami
+di variabile (già scritto in `CLAUDE.md`), e i censimenti non scendono dentro le istanze per
+non gonfiare i conteggi con gli **ereditati**.
+
+**Il predicato che lo isola** (e distingue l'override dall'ereditato, che è il punto):
+
+```js
+// per un nodo con id-percorso  I<istanza>;…;<idNellaMain>
+const idMain = n.id.split(';').pop();
+const m = await figma.getNodeByIdAsync(idMain);
+const suo = (n.boundVariables[campo]||{}).id;
+const della = ((m.boundVariables||{})[campo]||{}).id;
+if (suo && suo !== della) { /* override di legame: consumatore invisibile ai 5 carrier */ }
+```
+
+⚠ **Il sospettato che avevo scritto — `componentPropertyDefinitions[k].defaultValue` — è
+SCAGIONATO**: zero riferimenti a variabili su **111 set** fra Display e Content sections.
+
+**Perché spiega il difetto di §75**: le 24 vecchie avevano consumatori di questa specie; il
+censimento a cinque carrier li dava a zero, il ricablaggio non li raggiungeva, e finché la
+vecchia variabile esisteva continuavano a risolvere su di lei. Cancellandola, decadevano — ed
+è lì che la resa si muoveva.
+
+**Il predicato per il censimento delle orfane va esteso**, o «zero consumatori» resta falso
+per costruzione su ogni token consumato dentro un'istanza.
+
+### 69 (aggiornata) · Il conto vero del salto di tier: 6740 override residui — 🟡 aperta il 10/09
+
+Le **main** sono chiuse: `fuoriIstanzaAlPrimitivo = 0` su tutte le page misurate. Ma il
+ricablaggio delle main **propaga solo dove l'istanza non ha un override**, e qui non lo fa in
+un caso su tre:
+
+| page | override al primitivo | ereditano il semantico |
+|---|---:|---:|
+| `pages 0-8` | 3468 | 3616 |
+| `pages 8-13` | 1624 | 1716 |
+| Display | 824 | 76 |
+| Content sections | 544 | 120 |
+| `pages 13-17` | 144 | 6432 |
+| Action | 76 | 340 |
+| Feedback | 56 | 48 |
+| Input | 4 | 68 |
+| Navigation | **0** | 392 |
+| **totale** | **6740** | **12 808** |
+
+> **La prova che gli override sono PREESISTENTI e non creati dal giro**: i 12 808 ereditati.
+> Se il ricablaggio delle main li avesse materializzati, gli ereditati sarebbero zero.
+
+⚠ **E la distribuzione dice dove guardare**: `Navigation` ha **0 override su 392**, `Display`
+**824 su 900**. Non è una proprietà delle page, è una proprietà delle **famiglie** — il nodo è
+quasi sempre `wrap` di `button-solid` / `button-default`. Prima di scrivere 6740 volte, il
+lavoro utile è capire **quale passata storica** li ha prodotti su quelle famiglie: si corregge
+la causa, non le 6740 occorrenze.
+
+**Che cosa serve per decidere**: l'API non offre «rimuovi *questo* override» — c'è solo
+`resetOverrides()`, che azzera tutto e non è accettabile. Quindi le uscite sono due, e la
+scelta è dell'utente: **riscrivere** il legame al semantico su ogni istanza (6740 scritture, a
+valore identico 999 → 999, ma l'override resta un override), oppure **dichiarare** che le main
+sono corrette e che gli override storici moriranno quando le istanze verranno rifatte.

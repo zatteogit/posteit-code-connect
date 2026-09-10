@@ -390,3 +390,62 @@ Variabili locali **1055 → 1056**: la sola aggiunta è il gradino documentato.
    lavoro più grande e più sicuro che resta.
 3. **Il motion** (§72): il cablaggio chiesto dall'utente, da fare dopo aver capito §75.
 4. I passi 3 e 4 restano **misurati e ritirati**: si riaprono solo quando §75 è chiuso.
+
+---
+
+# Il sesto carrier, trovato — e il conto vero del salto di tier
+
+Ripreso da §75. **Il sospettato dichiarato era sbagliato e la misura lo ha detto subito**:
+`componentPropertyDefinitions` non contiene **nessun** riferimento a variabile su **111 set**
+fra Display (96) e Content sections (15).
+
+## Che cos'è
+
+**L'override di legame dentro un'istanza.** Un nodo dentro un'istanza può portare un
+`boundVariables` diverso da quello della sua main, e le due letture che questo progetto usa
+non lo vedono: `instance.overrides` non elenca i legami di variabile (già noto), e i
+censimenti non scendono dentro le istanze — per una ragione giusta, non contare gli
+**ereditati**, che è esattamente ciò che nasconde gli override.
+
+Il predicato che separa le due popolazioni è una riga: per un nodo `I<istanza>;…;<idNellaMain>`
+si risolve l'ultimo segmento e si confronta il legame.
+
+## Come è stato trovato, e perché la strada era giusta anche quando l'ipotesi era sbagliata
+
+Il censimento «legami a variabili non locali» cercava **legami sospesi** lasciati dal giro —
+e ne ha trovati **zero** (33 id ignoti, tutti remoti della library illustrazioni, più
+`personal/name-full`, una locale **cancellata ma ancora legata**, che non è mia). Ma nello
+stesso conto è comparso il numero che contava: **970 legami dentro le istanze contro 17
+fuori**. È la popolazione che nessun censimento guardava, e da lì il predicato.
+
+## Il conto vero del passo 1
+
+Le main sono chiuse — `fuoriIstanzaAlPrimitivo = 0` su ogni page misurata. Ma:
+
+| | override al primitivo | ereditano il semantico |
+|---|---:|---:|
+| totale su 9 partizioni | **6740** | **12 808** |
+
+Il ricablaggio delle main ha propagato sul **65%**. Il resto ha un override che lo trattiene.
+
+> **I 12 808 sono la prova che gli override sono preesistenti**: se la passata sulle main li
+> avesse materializzati, gli ereditati sarebbero zero.
+
+> **E la distribuzione dice che è una proprietà delle FAMIGLIE, non delle page**: `Navigation`
+> ha 0 override su 392, `Display` 824 su 900, e il nodo è quasi sempre il `wrap` di
+> `button-solid` / `button-default`. Prima di scrivere 6740 volte, il lavoro utile è trovare
+> **la passata storica** che li ha prodotti su quelle famiglie: si corregge la causa.
+
+## La decisione che resta all'utente
+
+L'API non offre «rimuovi *questo* override»: c'è solo `resetOverrides()`, che azzera tutto e
+non è accettabile. Quindi due uscite, e la scelta non è mia:
+
+1. **riscrivere** il legame al semantico su ogni istanza — 6740 scritture a valore identico
+   (999 → 999), resa invariata, ma l'override resta un override;
+2. **dichiarare** che le main sono corrette e che gli override storici moriranno quando le
+   istanze verranno rifatte — costo zero oggi, e il tier resta sporco finché quel giorno arriva.
+
+In entrambi i casi il prerequisito è lo stesso: **estendere il predicato del censimento delle
+orfane**, o «zero consumatori» continuerà a essere falso per costruzione su ogni token
+consumato dentro un'istanza — che è il difetto che ha fatto ritirare due passi su quattro.
