@@ -3493,10 +3493,50 @@ per lato, e il diario di giro che la sezione cita
 > ⚠ **Un fuori-scala fra le semplici, non di questa voce**: una fascia dipinge `#EEDC00` (giallo)
 > mentre le altre 271 non dipingono niente.
 >
-> ⚠ **L'ostacolo tecnico del passo che resta, da conoscere prima di provarci**: aggiungere il
-> secondo asse porta il set da 2 a 4 varianti, e `clone()` **degrada uno SLOT a FRAME**.
-> `content-pills` ha due property SLOT (`Pills Full`, `Pills Narrow`), quindi le varianti nuove
-> non si fanno clonando quelle vecchie: va provato prima, in sandbox, con una prova controllata.
+> ✅ **CHIUSA il 10/09 PER `content-pills`, e nel verso opposto: non deve modellare il caso.**
+> Il booleano era gia' costruito a meta' quando una domanda dell'utente — *«non potrebbe essere
+> uno slot?»* — ha mandato a misurare il livello, e il livello era sbagliato. Disfatto: property
+> cancellata, nodo rimosso, cancello a **quattro impronte identiche** (1451243761 · 3716707128 ·
+> 1553767267 · 3976820568), 204 frame, zero stantie.
+>
+> **1. Il `.content` col wrap a slot esiste gia', e si chiama `.content`.** Il set 12580:43 e' un
+> COMPONENT con **un solo figlio: lo SLOT `wrap`**. Esporre il `content-wrap` di `content-pills`
+> come slot la renderebbe un doppione di quello — e le toglierebbe la ragione di esistere, perche'
+> tutto cio' che ne fa una ricetta (il `container` coi token di griglia, la `row` col push che
+> porta l'asse `column`, lo slot della pillola dentro la riga) vive **dentro** il wrap.
+>
+> **2. Sul file vivo il caso multiwrap e' gia' composto come il kit.** Verificato su `landing` e
+> `a01`, quattro bande ciascuna: `INSTANCE .content-multiwrap` › SLOT `wraps` › **due
+> `INSTANCE content-wrap`**, ognuna col proprio SLOT `container` (piu' le due istanze
+> `::before`/`::after` del pattern dove il kit lo rende).
+>
+> **3. Quindi il pezzo riusabile di quel caso e' il WRAP, non il `.content`** — e un'istanza di
+> `content-pills`, la cui radice **e'** un `.content`, in quello slot non ci puo' stare: darebbe
+> `.content-multiwrap › .content › .content-wrap`, un livello che il kit non ha. Il booleano
+> avrebbe messo il `padding-bottom` giusto sul nodo sbagliato.
+>
+> ⚠ **E la stessa domanda ora vale per la sorella, che ha 39 istanze.** `content-cards` ha per
+> radice un `.content` (lo dichiara la sua descrizione) e **non ha un nodo `content-wrap`**: se le
+> 12 fasce card multiwrap del kit sono anche loro `content-wrap` dentro `.content-multiwrap`,
+> allora `wrap=multiwrap` modella un `.content` dove il kit ha un `.content-wrap`. **Da misurare
+> col metodo di sopra** — le istanze vive di `.content-multiwrap` sulle pagine che hanno card —
+> prima di toccare qualunque cosa.
+>
+> ✅ **Resta buono, ed e' indipendente**: `component/main/content-bg/padding-y` → **`padding-bottom`**
+> (zero consumatori, e nel kit `.content-bg` ha un lato solo, `core.css:8014-8018`).
+>
+> **La prova in sandbox, che resta valida per chiunque riprovi la strada delle varianti:**
+> `clone()` su una variante di `content-pills` **perde uno SLOT su due** (`Pills Full` sparisce,
+> `Content` resta) **e tutte le property**; appendere invece un COMPONENT nuovo al set lo rende
+> una variante e `createSlot()` gli da' il suo slot, ma ogni variante si porta **una property
+> slot propria**; e un set con nomi non `chiave=valore` fa **sollevare**
+> `componentPropertyDefinitions` («Component set has existing errors»), quindi i nomi vanno
+> scritti per primi o ogni censimento che passa di li' muore.
+>
+> ⚠ **E `remove()` su un COMPONENT non cancella: lo rende un ghost.** I due nodi di prova sono
+> spariti dalla page (0 figli, zero residui) ma restano risolvibili per id con `removed: false`.
+> E' la forma precisa del «no-op silenzioso» annotato su `pill-showcase/xs/right` — non e' che la
+> chiamata non faccia niente: stacca il nodo dalla pagina e lo lascia vivere senza genitore.
 
 **39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
 fatto del kit, e nessuna delle due lo sa.

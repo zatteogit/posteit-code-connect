@@ -304,6 +304,12 @@ lavora. Tutto il resto si apre su richiesta.
   Procedura e ragioni per esteso: `references/board-hygiene.md` nella skill.
   Normalizzare **prima** le sezioni e **poi** rifilare la riga: normalizzare
   cambia le larghezze.
+- **`remove()` su un COMPONENT non cancella: lo rende un GHOST** (misurato il 10/09 con due nodi
+  usa-e-getta in sandbox, senza istanze). Il nodo sparisce dalla page — la page torna a zero figli
+  — ma resta risolvibile per id con `removed: false` e `parent: null`. È la forma precisa del
+  «no-op silenzioso» già annotato su `pill-showcase/xs/right`: non è che la chiamata non faccia
+  niente, è che stacca invece di cancellare. Da cui: **una pulizia via script si verifica sui
+  FIGLI della page, non ri-leggendo l'id**, e la cancellazione vera si fa dall'interfaccia.
 - **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
   ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
   correttamente** oppure **ripuntare le istanze a un componente vivo**
