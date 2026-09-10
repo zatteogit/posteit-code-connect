@@ -10,12 +10,10 @@ cerca-spedizioni	sm	768	4459.5498
 gamma · Gamma prodotto	sm	768	3604
 appuntamenti-home	sm	768	1710.1
 home · Homepage	sm	768	5236.5386
-menu · Menu (drilldown aperto)	sm	768	1194
-menu-detail · Menu (drilldown, livello 2)	sm	768	1194
 hub-indice	sm	768	1907.25
 hub-scheda	sm	768	3314.5
-landing	sm	768	7520
-premium	sm	768	7786
+landing	sm	768	7528
+premium	sm	768	7794
 posteid	sm	768	1484.8806
 milano-cortina	sm	768	1167
 index · MyPoste (area clienti)	sm	768	4598.6401
@@ -49,3 +47,5 @@ form-02 · Form Base	sm	768	923
 form-esito-01 · Form Esito	sm	768	824
 vol-01 · Vol Accordion	sm	768	1671
 ui-elements-form · UI Forms Elements	sm	768	28298.5859
+menu · Menu (drilldown aperto)	sm	768	1194
+menu-detail · Menu (drilldown, livello 2)	sm	768	1194

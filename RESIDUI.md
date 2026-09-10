@@ -3694,6 +3694,45 @@ dopo ognuno dei sei interventi.
 > figli, ogni iterazione parte da uno stato fresco. Nel giro precedente due nodi erano falliti
 > con «genitore non risolve» proprio per questo.
 
+### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — 🔴 aperta il 10/09
+
+**Eseguita** (§66-a): le 8 istanze `content-cards wrap=multiwrap` di `landing` e `premium` sono
+diventate `.content-multiwrap` › SLOT `wraps` › due `content-wrap`, come il lato pillola. La
+struttura interna e' ora **quella del kit alla cifra**:
+
+| banda | kit (fascia) | Figma dopo | prima |
+|---|---|---|---|
+| xs | 2124 = 76 + 2048 | **2116** = 76 + 2040 | 2108 |
+| sm | 1340 = 76 + 1264 | **1340** ✅ | 1332 |
+| md | 882 = 76 + 806 | **882** ✅ | 882 |
+| lg | 858 = 82 + 776 | **858** ✅ | 858 |
+
+⚠ **Ma il totale di pagina, che prima combaciava, ora non combacia piu' — e il verso lo spiega
+tutto.** `landing` a xs: kit **11528,94**, Figma prima **11528,98** (Σ 0), Figma ora
+**11536,98** (**+8**). Cioe': la pagina era a Σ 0 **per compensazione**, con la fascia corta di 16
+e un **+16 da qualche altra parte**. Correggendo la fascia di +8 il conto si e' sbilanciato di
+altrettanto. Lo stesso su `premium`, identico alla cifra.
+
+**Restano due difetti distinti, e prima erano un numero solo:**
+1. **−8 dentro le righe di card a xs**: il kit da' `wrap2 = 2048` (contenuto 2016 + 32 di
+   `.content-bg`, con la riga che sborda 24 per il `margin-bottom: -24` del `row-group`), Figma
+   ne rende 2040. Le righe sono 8 corte, e non e' un difetto di questa migrazione.
+2. **+16 non identificato altrove su `landing` e `premium`**, a xs e a sm. Prima teneva il totale
+   in pari e nessuna misura poteva vederlo; ora e' l'unica cosa che spiega il residuo.
+
+> **Una schermata a Σ 0 non e' una schermata giusta: e' una schermata il cui errore fa somma
+> zero.** Questa e' la prima volta in questo progetto che la compensazione viene **rotta di
+> proposito**, e il costo e' che due schermate dichiarate chiuse ora sono a +8. Il verso e'
+> quello giusto per la direttiva del 05/09 — *le altezze si muovono finche' non tornano al valore
+> del kit* — ma il giro non e' finito finche' i due difetti sopra non sono chiusi tutt'e due.
+
+📄 Cancello dopo la migrazione: impronte **859278647 · 3725103013 · 1553767267 · 3976820568**,
+somma **678 963,6942** (era 678 931,6942), 204 frame, zero stantie, zero sbordi. Le due parti
+ferme (md, lg) hanno l'impronta **identica** al baseline precedente, il che isola il cambiamento
+esattamente dove doveva stare. Base rigenerata con `unisci_altezze.py` + `monta_altezze.py`, e le
+impronte **ricalcolate dallo strumento python concordano alla cifra con quelle di Figma** — due
+implementazioni indipendenti della stessa FNV.
+
 ### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
 
 > ✅ **CHIUSA il 10/09 — eseguita, e il cancello non si e' mosso di un pixel.** `.carousel-dot`
