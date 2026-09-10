@@ -46,6 +46,37 @@ cambia il numero di righe del cancello.
 
 ---
 
+## Decisioni dell'utente del 10/09 — nove risposte, e che cosa autorizzano
+
+Prese rispondendo a tre giri di domande. **Ognuna è riportata anche in coda alla voce che
+governa**: una decisione che vive in un posto solo è a un censimento di distanza dall'essere
+cancellata (è la classe del grigio «Crescere sostenibili»).
+
+| voce | decisione | che cosa autorizza |
+|---|---|---|
+| **68 · Code Connect** | **due rampe distinte** | si crea `recipe/xs-12-md-10-push-1` accanto a `xs-12-md-10`, si migrano le istanze e si riscrivono le due mappe dai nomi vivi. Il kit rende quella larghezza **57 volte col push e 8 senza**: stessa larghezza, due modelli |
+| **66-b · tier** | **vince il criterio scritto** | `.carousel-dot` (140 istanze in slot) e `.progress-bar-item` (88) tornano **building block**, quindi pubblicati; `.progress-bar-circle` resta atom (0 autorate, il criterio concorda). Il retier del 09/09 si revoca **nominandolo**, come le due volte precedenti |
+| **66-a · multiwrap** | **lo modellano entrambe** | `content-pills` prende lo stesso asse di `content-cards` e la sua descrizione, che oggi dichiara il contrario, va riscritta. Il kit ha il caso da tutt'e due le parti: **12 fasce card** con titolo separato (12 su 12 multiwrap) e **14 fasce a pillola** dentro un multiwrap |
+| **67 · `form-fieldset`** | **asse visivo + property** | l'asse tiene solo ciò che si vede (`label-like` \| nessuna legend visibile); `sr-only` diventa una **property booleana non visiva letta solo da Code Connect**. Ragione: `.sr-only` è `position:absolute; width:1px; clip:rect(0,0,0,0)` (`bootstrap.css:1153`), quindi sul canvas è **indistinguibile** da «nessuna legend» — due varianti che rendono identiche non sono due varianti. Il template continua a emettere l'attributo, o si perde accessibilità nel markup generato |
+| **67-bis · `cosa-ti-serve`** | **diventa un ESEMPIO** (tier arancio) | né ritirato né tenuto come componente: 0 istanze e nessuna ancora nel kit lo rendono materiale di documentazione, non di libreria |
+| **68 · fasce in bozza** | **costruiscile** | `content-campaign` e `content-showcase` prendono il proprio COMPONENT come le altre quattro, con la misura kit-side davanti |
+| **63 · `menu`** | **congelata com'è** | resta nel ciclo con la divergenza **scritta nella descrizione**: modella lo stato «radice» del drilldown, che il kit non rende e non sa produrre (le quattro funzioni sono commentate). Niente ritiro, niente riempimento |
+| **29 · `link-lever`** | **migra tutte e quattro** | `bacheca`, `conti`, `carte` e `hub-indice` passano dalla `ul` composta a mano al componente. Le prime tre sono schermate chiuse: migrazione **a geometria verificata** prima/dopo, non a fiducia |
+| **60 · spaziature** | **opportunistico** | nessuna campagna dedicata sui 3622 letterali: si legano le spaziature di una famiglia **quando quella famiglia si apre per altro**, con la misura kit-side già in mano |
+
+> **Una risposta dell'utente ha cambiato la domanda, non solo scelto fra le opzioni.** Sulla
+> §67 avevo proposto tre valori d'asse (`sr-only \| label-like \| nessuna`) contando le forme del
+> kit; la domanda giusta era *«questa differenza si VEDE?»*, e la risposta è no. Il criterio che
+> separa un asse da una property non è quante forme ha il kit: è se il canvas le distingue — e
+> `Is Link` era già il precedente, scritto in `CLAUDE.md`, che non avevo applicato.
+
+> **Difetto del KIT da segnalare, uscito da qui**: il kit ha **59 fieldset e 49 legend**, quindi
+> **10 fieldset senza nessun nome accessibile**. 42 su 59 portano `sr-only`, quindi la
+> convenzione è chiara e quei dieci sono una dimenticanza, non una terza forma da modellare.
+> Va in `CENSIMENTO.md`, non in una variante Figma.
+
+---
+
 ## 🔴 Resa — la misura c'è, si esegue
 
 ### 1. ~~`button-default`: il kit ha TRE padding orizzontali~~ — CHIUSA il 04/09
@@ -526,6 +557,9 @@ rigenera dallo stile che il campione indossa, mai dal nome del frame. Corretto a
 conteggio della sezione, fermo a 63 dove gli stili di componente sono **59**.
 
 ### 60. Le spaziature senza precedente: 3622 letterali di prodotto
+
+> ✅ **DECISA il 10/09 — opportunistico.** Nessuna campagna dedicata: si legano le spaziature di
+> una famiglia **quando quella famiglia si apre per altro**, con la misura kit-side già in mano.
 
 *(era «§6», rinumerata l’08/09: la 6 e’ l’etichetta flottante di `text-field`, chiusa il 07/09.)*
 
@@ -1435,6 +1469,10 @@ scorre. Non sono in questa lista.
 
 ### 29 · `navigation-lever-strip` ha un consumatore su cinque
 
+> ✅ **DECISA il 10/09 — migra tutte e quattro.** `bacheca`, `conti`, `carte` e `hub-indice`
+> passano al componente. Le prime tre sono schermate chiuse: **a geometria verificata** prima e
+> dopo, non a fiducia.
+
 Nel kit la striscia `.scroll-content-x › ul.list-inline-basic › li › a.link-lever` sta su
 **cinque** pagine — `brand` (5 voci, `mode-center`), `hub-indice` (2, `mode-center`),
 `bacheca` (5), `conti` (2), `carte` (4) — e in Figma il componente ne serve **una sola**:
@@ -1842,6 +1880,9 @@ ora **solo fasce** — 8 frame, fila unica a `y = 0`, gutter 76.
 
 ### 67-bis. `cosa-ti-serve` ha zero consumatori e un'ancora che dichiara di non averne
 
+> ✅ **DECISA il 10/09 — diventa un ESEMPIO (tier arancio).** Né ritirato né tenuto come
+> componente: 0 istanze e nessuna ancora nel kit lo rendono materiale di documentazione.
+
 🟡 **Decisione dell'utente, non una misura.** Il set ha **0 istanze in tutto il file** e la
 descrizione dichiara «nessuna classe/componente dedicato nel kit: composizione ad hoc di
 `.main-pills`». Spostato su Layout / Elementi strutturali per togliere la WIP dall'ambiguita',
@@ -1864,6 +1905,9 @@ il censimento sui quattro carrier (§«deprecata = cancellata», 28/08).
 </details>
 
 ### 68. Due fasce sono in bozza, e una nota le dava per fatte
+
+> ✅ **DECISA il 10/09 — costruiscile.** `content-campaign` e `content-showcase` prendono il
+> proprio COMPONENT come le altre quattro, con la misura kit-side davanti.
 
 🟡 `content_campaign` e `content_showcase` hanno il blocco di cartiglio (`block — CONTENT · …`)
 ma **nessun componente**: dentro c'e' solo un «Esempio completo» con un'istanza di `.content`
@@ -2764,6 +2808,10 @@ Misure, join per coordinate e trappole in
 
 ### 63 · ~~I due `.btn-link` del drilldown~~ → **`menu` modella uno stato che il kit non rende** — 🟡 ri-censita l'08/09
 
+> ✅ **DECISA il 10/09 — congelata com'è.** Niente ritiro e niente riempimento: `menu` resta nel
+> ciclo e la divergenza va **scritta nella descrizione**, perché il kit quello stato non lo rende
+> e non sa produrlo.
+
 La voce diceva «due link mancanti, si compongono nel giro di `menu`». Il ri-censimento ha
 allargato il perimetro due volte e poi ha cambiato la domanda.
 
@@ -3333,6 +3381,10 @@ per lato, e il diario di giro che la sezione cita
 
 ### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09
 
+> ✅ **DECISA il 10/09 — lo modellano entrambe.** `content-pills` prende lo stesso asse e la sua
+> descrizione va riscritta: il kit ha **12 fasce card** con titolo separato e **14 fasce a
+> pillola** dentro un multiwrap, quindi il caso esiste da tutt'e due le parti.
+
 **39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
 fatto del kit, e nessuna delle due lo sa.
 
@@ -3402,6 +3454,10 @@ dopo ognuno dei sei interventi.
 
 ### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
 
+> ✅ **DECISA il 10/09 — vince il criterio scritto.** `.carousel-dot` e `.progress-bar-item`
+> tornano **building block** (pubblicati); `.progress-bar-circle` resta atom. La revoca del
+> retier del 09/09 va **nominata** nella descrizione, come le due volte precedenti.
+
 I tre set sono ATOM come chiesto. **Ma il criterio scritto in `CLAUDE.md` direbbe building
 block per due di loro**, e il costo non è teorico: il punto come primo carattere **esclude
 dalla libreria pubblicata**, quindi quei componenti non si inseriscono più dal pannello.
@@ -3434,6 +3490,12 @@ firma, non ai tre che sono stati notati.
 
 ### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09
 
+> ✅ **DECISA il 10/09 — asse visivo + property, e nessuno dei tre modelli proposti.** `.sr-only`
+> è `position:absolute; width:1px; clip:rect(0,0,0,0)` (`bootstrap.css:1153`): sul canvas è
+> **indistinguibile** da «nessuna legend». L'asse tiene solo il visibile (`label-like` \| nessuna),
+> `sr-only` diventa una property booleana letta **solo da Code Connect**, che continua a emettere
+> l'attributo. I 10 fieldset senza legend sono un **difetto del kit** → `CENSIMENTO.md`.
+
 Il commento dice «togliamo variante sr-only». Non eseguito, e i numeri dicono perché.
 
 ⚠ **Il pin cade su `main-pills`** (`tone=default, breakpoint=sm`, page Layout), che varianti
@@ -3463,6 +3525,10 @@ rappresenta.
 ---
 
 ### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09
+
+> ✅ **DECISA il 10/09 — due rampe distinte.** Si crea `recipe/xs-12-md-10-push-1` accanto a
+> `xs-12-md-10` (il kit dà quella larghezza **57 volte col push e 8 senza**), si migrano le
+> istanze e si riscrivono le due mappe dai nomi vivi. v. §«Decisioni dell'utente del 10/09».
 
 Non sono una regressione del merge: sono drift fra i template e il file vivo, che
 `origin/main` **non poteva vedere** perché il suo `scratchpad/cc/varianti-vive.txt` era la
