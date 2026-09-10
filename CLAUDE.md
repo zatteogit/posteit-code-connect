@@ -1785,12 +1785,22 @@ lo stop hook impone l'albero pulito.
 > ad azioni opposte — riaprire un PR contro ribasare il ramo sulla main — quindi
 > vale la pena avere una prova che tenga.
 
-> **E la prova che avevo scritto qui non teneva.** Avevo messo
-> `git merge-base --is-ancestor <head> origin/main`: vale solo se il merge e' un
-> **merge commit**. Su un **squash merge** l'SHA cambia — PR #29 e' su main come
-> `5ceafb6 … (#29)`, non come il mio `8d722e4` — e l'antenato risponde «non merged»
-> su un PR merged. Il segnale che regge e' il **numero del PR nel log di main**
-> (`git log origin/main --oneline | grep '(#29)'`) oppure l'evento webhook
-> `pull_request.closed` con `outcome: merged`. *Una prova scritta contro un solo
-> modo di mergiare e' una prova che vale finche' non cambia la strategia di merge —
-> e il giro dopo mi ha smentito.*
+> **E la prova che avevo scritto qui non teneva — due volte, e la seconda contro la
+> correzione della prima.** Avevo messo `git merge-base --is-ancestor <head> origin/main`:
+> vale solo se il merge e' un **merge commit**. Su un **squash merge** l'SHA cambia — PR #29
+> e' su main come `5ceafb6 … (#29)`, non come il mio `8d722e4` — e l'antenato risponde «non
+> merged» su un PR merged. Ho quindi scritto qui `grep '(#29)'`, cioe' il **numero del PR nel
+> log di main**: ed e' single-mode anche quello, nel verso opposto. Un merge commit ha per
+> oggetto `Merge pull request #77 from …`, **senza parentesi**, quindi su PR #77 quel grep
+> risponde **0**. Su questa main convivono i due modi — **14 merge commit e 28 squash** su 42
+> PR merged — cioe' una prova scritta contro uno dei due sbaglia su un terzo del repo.
+>
+> Il predicato che regge tutti e due, e che non prende `#770` per `#77`:
+> ```
+> git log origin/main --oneline | grep -E '\(#N\)|Merge pull request #N([^0-9]|$)'
+> ```
+> oppure l'evento webhook `pull_request.closed` con `outcome: merged`, che non dipende dalla
+> strategia. *Una prova scritta contro un solo modo di mergiare vale finche' non cambia la
+> strategia di merge — e la correzione di una prova single-mode puo' essere un'altra prova
+> single-mode: il controllo che le separa e' contare la popolazione di ENTRAMBE le forme,
+> non verificare quella nuova sul caso che aveva rotto la vecchia.*
