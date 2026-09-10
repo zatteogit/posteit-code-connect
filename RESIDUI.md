@@ -3713,12 +3713,45 @@ tutto.** `landing` a xs: kit **11528,94**, Figma prima **11528,98** (Σ 0), Figm
 e un **+16 da qualche altra parte**. Correggendo la fascia di +8 il conto si e' sbilanciato di
 altrettanto. Lo stesso su `premium`, identico alla cifra.
 
-**Restano due difetti distinti, e prima erano un numero solo:**
-1. **−8 dentro le righe di card a xs**: il kit da' `wrap2 = 2048` (contenuto 2016 + 32 di
-   `.content-bg`, con la riga che sborda 24 per il `margin-bottom: -24` del `row-group`), Figma
-   ne rende 2040. Le righe sono 8 corte, e non e' un difetto di questa migrazione.
-2. **+16 non identificato altrove su `landing` e `premium`**, a xs e a sm. Prima teneva il totale
-   in pari e nessuna misura poteva vederlo; ora e' l'unica cosa che spiega il residuo.
+**Restano due difetti distinti, e prima erano un numero solo. ✅ IDENTIFICATI TUTT'E DUE il
+10/09**, e il conto torna alla cifra su tutte e quattro le bande:
+
+1. **−8 dentro le righe di card a xs** — 🔴 **aperto e correggibile**. Il kit da' `wrap2 = 2048`
+   (contenuto 2016 + 32 di `.content-bg`, con la riga che sborda 24 per il `margin-bottom: -24`
+   del `row-group`), Figma ne rende 2040. Le righe sono 8 corte, e non e' un difetto di questa
+   migrazione.
+2. **Il «+16 non identificato» NON era altrove: era lo STACCO fra due fasce** — ⚪ **chiuso come
+   limite dichiarato**. La fascia card e' seguita da una `.content-multiwrap`, che nel kit porta
+   `margin-top: -32` **sempre**; sommato al `margin-bottom` di chi precede, lo stacco reso e'
+   **negativo**:
+
+   | banda | `mB` fascia card | `mT` multiwrap | stacco kit | Figma | Δ |
+   |---|---:|---:|---:|---:|---:|
+   | xs | 16 | −32 | **−16** | 0 | **+16** |
+   | sm | 24 | −32 | **−8** | 0 | **+8** |
+   | md | 32 | −32 | 0 | 0 | 0 |
+   | lg | 32 | −32 | 0 | 0 | 0 |
+
+   Misurato su `landing` **e** `premium`, identico alla cifra. Sommato al punto 1:
+
+   | banda | stacco | fascia | totale | delta di pagina misurato |
+   |---|---:|---:|---:|---:|
+   | xs | +16 | −8 | **+8** | +8 ✅ |
+   | sm | +8 | 0 | **+8** | +8 ✅ |
+   | md · lg | 0 | 0 | 0 | 0 ✅ |
+
+> **E la compensazione era proprio questa: la fascia card era costruita 16 CORTA a xs — 2108
+> invece di 2124 — cioe' esattamente quanto serviva ad assorbire la sovrapposizione.** Non era
+> un errore casuale: era il margine negativo del kit modellato **accorciando il vicino**. Il
+> valore era plausibile, il totale tornava, e nessun cancello poteva vederlo.
+
+**Decisione dell'utente (10/09): si dichiara il limite.** Figma non sa fare un gap negativo fra
+fratelli di un auto-layout; ogni fascia resta alta quanto il kit e le due pagine restano a **+8**
+su xs e sm. Le tre uscite erano: dichiarare (scelta), rimettere la compensazione con la ragione
+scritta, o avvolgere le due fasce in un contenitore con `itemSpacing` negativo per banda — che
+sarebbe fedele ma aggiunge un nodo che il kit non ha, e riaprirebbe la stessa domanda per **ogni**
+`.content-multiwrap` del file. Il fatto e' salito in `CLAUDE.md` accanto alla regola dei margini
+di segno opposto, perche' non riguarda queste due pagine: riguarda la classe.
 
 > **Una schermata a Σ 0 non e' una schermata giusta: e' una schermata il cui errore fa somma
 > zero.** Questa e' la prima volta in questo progetto che la compensazione viene **rotta di
