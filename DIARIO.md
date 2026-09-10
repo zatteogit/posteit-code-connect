@@ -19074,3 +19074,5 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > apre: il censimento delle property senza nodo va fatto prima, dall'API.*
 
 > **Ripubblicato: nove su nove.** `grid-column` importa dal consumer, e `link`, `title-link` e i quattro `button-*` stanno in libreria coi nomi del 03/09 per la prima volta. La voce a dello stress test e' chiusa dalla prova, non dalla rinomina.
+
+> **STRUCTURE puo' essere pubblicata** (decisione dell'utente, 10/09 notte). `main-pills` e `form-fieldset` restano STRUCTURE nella pill e senza punto nel nome; la guardia del tier verifica il punto solo su ATOM. Chiusa RESIDUI §72g-bis.

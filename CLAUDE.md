@@ -132,9 +132,10 @@ lavora. Tutto il resto si apre su richiesta.
   `progress-bar-item`, da atom a building block) e i sei del guscio, pubblicati il 10/09 sera:
   non sono stati ri-censiti tutti; `summary-field` e' passato da atom a building block il 10/09
   notte. La guardia `tools/gate/tier.js` e' stata riscritta il 10/09 col vocabolario di oggi (sei
-  tier, page lette dal file, cartiglio riconosciuto dal figlio `pill`): 225 cartigli. ⚠ Due
-  STRUCTURE sono pubblicate — `main-pills`, `form-fieldset` — e restano DICHIARATE nella guardia
-  finche' l'utente non decide il loro tier (RESIDUI §72g-bis).
+  tier, page lette dal file, cartiglio riconosciuto dal figlio `pill`): 225 cartigli. **STRUCTURE puo'
+  essere pubblicata** (decisione dell'utente, 10/09 notte): `main-pills` e `form-fieldset` restano
+  STRUCTURE nella pill e senza punto nel nome, perche' chi compone li importa; il punto e' il
+  tier solo per gli atom, e su STRUCTURE la guardia non lo verifica.
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
@@ -366,7 +367,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 27/08 | ⛔ **Niente check-in periodici sui PR di questo repo**: nessuna Routine, e se ne trovi una viva cancellala. |
 | 28/08 | **Se una cosa è deprecata, la tengo nel diario ma la ELIMINO da Figma** — previo censimento sui quattro carrier. |
 | 02/09 | **Niente annidamenti inutili** — spesso uno slot ha un padre che non serve; e **componentizzare le strutture ripetute** in modo flessibile. |
-| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA** (tier `.`), dove il criterio concorda con «lo usa l'utente?». Dal 10/09 con l'eccezione del guscio di pagina, che chi compone importa (v. riga 10/09). |
+| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA**, dove il criterio concorda con «lo usa l'utente?». Dal 10/09: STRUTTURA è la pill, e **il punto lo porta solo ciò che l'utente non compone** — il guscio di pagina è building block, `main-pills` e `form-fieldset` sono STRUCTURE pubblicate. |
 | 03/09 | **Il vocabolario è in inglese, la prosa in italiano** (sezione dedicata qui sotto). |
 | 04/09 | **Il nome del layer è il nome dell'elemento**: le note e l'aritmetica stanno nella DESCRIZIONE, non nel nome (sezione dedicata). |
 | 04/09 | **L'underscore dice «stesso componente, altro contesto»** (sezione dedicata). |

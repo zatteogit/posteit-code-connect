@@ -47,15 +47,11 @@ const DA_VAR  = { 'tier/atom/pill': 'atom', 'tier/internal/pill': 'bb',
                   'tier/public/pill': 'comp', 'tier/example/pill': 'doc',
                   'tier/structure/pill': 'structure', 'tier/content/pill': 'content' };
 // il punto in testa: si' per atom e structure, no per tutti gli altri
-const COL_PUNTO = { atom: true, structure: true, bb: false, comp: false, content: false, doc: false };
-// ⚠ DUE STRUCTURE PUBBLICATE, DICHIARATE (10/09): `main-pills` e `form-fieldset` portano la pill
-// STRUCTURE e un nome SENZA punto. Non e' un difetto da correggere in silenzio: e' la stessa
-// domanda decisa il 10/09 per il guscio di pagina (pubblicato come building block perche' chi
-// compone lo importa), e la risposta per questi due — retier a building block, o STRUCTURE
-// che resta pubblicata — spetta all'utente (RESIDUI §72g). Finche' non decide, la guardia le
-// nomina qui invece di restare rossa: una riga rossa che nessuno puo' leggere nasconde il
-// prossimo drift vero.
-const STRUCTURE_PUBBLICATE_DICHIARATE = new Set(['main-pills', 'form-fieldset']);
+const COL_PUNTO = { atom: true, structure: null, bb: false, comp: false, content: false, doc: false };   // null = non si verifica
+// STRUCTURE puo' essere PUBBLICATA (decisione dell'utente, 10/09 notte): il punto in testa vale
+// come tier solo per gli atom. Una struttura che chi compone importa (`main-pills`,
+// `form-fieldset`) resta STRUCTURE nella pill e pubblicata nel nome; una che vive solo dentro
+// altri set (`.carousel-track`) tiene il punto. Per STRUCTURE quindi il punto non si verifica.
 
 const varName = async id => { const v = await figma.variables.getVariableByIdAsync(id); return v ? v.name : '?'; };
 const difetti = [];
@@ -102,7 +98,7 @@ for (const p of figma.root.children) {
     else {
       let sano = true;
       for (const set of sets) {
-        if (daBlocco === 'structure' && STRUCTURE_PUBBLICATE_DICHIARATE.has(set.name)) { dichiarate.push(eti + ' — STRUCTURE pubblicata, dichiarata: ' + set.name); continue; }
+        if (COL_PUNTO[daBlocco] === null) { if (set.name.charAt(0) !== '.') dichiarate.push(eti + ' — STRUCTURE pubblicata: ' + set.name); continue; }
         if ((set.name.charAt(0) === '.') !== COL_PUNTO[daBlocco]) {
           difetti.push(eti + ' — tier=' + daBlocco + ' ma il nome ' + (set.name.charAt(0) === '.' ? 'COMINCIA' : 'NON comincia') + ' col punto: ' + set.name); sano = false;
         } else if (/^\.?building-blocks?[-\/]/.test(set.name)) {
