@@ -290,8 +290,6 @@ di 1,378 previsto; «Codice fiscale» su `landing` (in flusso) a **`dx=0, dy=0`*
 
 📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
 
-</details>
-
 ---
 
 ### 56 · ~~`select`: le varianti di feedback rendono un'icona che il kit non ha~~ — CHIUSA il 07/09
@@ -331,6 +329,28 @@ sulla stessa pagina, quindi l'assenza è una prova e non un selettore rotto.*
 📄 [`scratchpad/sonda-select-errore.mjs`](scratchpad/sonda-select-errore.mjs) · descrizione del
 set `select` (`2019:4719`), sezione «L'ICONA DI STATO NON VA SUL SELECT»
 
+**E la stessa voce l'ha chiusa una seconda sessione, che ha trovato un difetto in più: cinque
+varianti su sei cablavano quel nodo a `show-label`** — la property dell'**etichetta** — quindi
+accendere la label avrebbe fatto comparire un badge che il kit sul `<select>` non ha. Inerte per
+un accidente di composizione: i quattro consumatori vivi usano l'unica variante **non** cablata
+(`error, content=placeholder`) e nessuno usa le altre cinque, ma tutte e dodici le istanze hanno
+`show-label = true`, cioè esattamente il valore che lo avrebbe innescato. I tre gemelli —
+`text-field`, `text-field-otp`, `text-area`, dove il kit l'icona ce l'ha — tengono il nodo
+`visible: true` con `componentPropertyReferences` **vuoto**: è la variante di feedback a
+dichiararlo, non una property. `select` era l'unico fuori riga. Rimosso il riferimento sulle sei
+varianti; nodo lasciato spento e rinominato col divieto di ri-cablarlo.
+
+> **Due sessioni parallele hanno chiuso la stessa voce con due misure diverse, e nessuna delle
+> due è sbagliata: la prima ha spento il nodo, la seconda l'ha trovato già spento e ha nominato
+> il cablaggio che restava sotto.** *Un merge fra due misure giuste non è una scelta fra due
+> file: è la ricomposizione dei pezzi che ognuno dei due ha in più.*
+
+**L'ancora, verificata dai due lati.** Il kit ha **tre** stati di `<select>` — default
+(`pills-light-genericform.html:785`), disabled (`:800`), has-error (`:816`) — e in nessuno c'è
+un `<img input-state-*>`. Le varianti `warning` e `valid` restano invece legittime, perché
+`.has-warning .form-control` e `.has-success .form-control` esistono (`core.css:4956-4995`) e
+valgono anche per un select.
+
 <details><summary>La voce come era scritta</summary>
 
 
@@ -353,6 +373,8 @@ forma che il file usa per una presenza. ⚠ Non è un difetto di valore: l'icona
 il colore pure, dopo il giro 23. È un elemento che nel kit non esiste.
 
 📄 [`scratchpad/schermata-ui-elements-form.md`](scratchpad/schermata-ui-elements-form.md) §«L’etichetta flottante, chiusa (07/09)»
+
+</details>
 
 ---
 
@@ -1961,30 +1983,55 @@ riapre* — e uno con un nome **giusto** ma già chiuso costa un giro a chi lo e
 | `b05`: la scatola della foto a 580×470 | il giro di chiusura di `b05` (29/08) |
 | voce E: i ritagli sui MAIN di libreria | il giro «voce E» (03/09): 1614 censiti, 4 reperti |
 
-### 34 · L'asse `tone` di `progress-bar-item` non ha un'ancora nel kit — ⚪ aperta il 05/09
+### 34 · ~~L'asse `tone` di `.progress-bar-item` non ha un'ancora nel kit~~ — **CHIUSA il 09/09** (decisione dell'utente: ritiro)
 
-Trovata componendo la pillola [5] Progress Bar. Il set `progress-bar-item` (`11820:284`) ha
-`tone = yellow | orange | blue-light | blue-dark`, e **nessuno dei quattro viene dal kit**:
+⚠ Il set si chiama **`.progress-bar-item`** dal 09/09 (retier ad ATOM, v. la voce 66-b): chi
+lo cerca col nome vecchio non lo trova.
 
-| | valore Figma | nel kit |
-|---|---|---|
-| `yellow` | `#eedc00` | ✅ è il default del CSS (`core.css:6534`) |
-| `orange` | `#df7400` | ✗ il kit scrive **`#f0873c`** |
-| `blue-light` | `#0047bb` | ⚠ **identico** a `blue-dark` |
-| `blue-dark` | `#0047bb` | ✅ ma il kit ha anche `#458cfb` e `#fbcd45`, che l'asse non ha |
+L'asse è stato **ritirato**: `.progress-bar-item` ha ora il solo `kind = standard | extra`, e il
+colore diverso dal default è un **override di `fills` sull'istanza** — che è dove il kit lo
+scrive.
 
-**Perché non è stato «corretto» nel giro che l'ha trovato.** Nel kit i quattro colori diversi
-dal default stanno in un attributo `style=` sul singolo `.progress-bar`, cioè sono
-**editoriali**; e **tre dei cinque non hanno un primitivo** nel file. Allineare l'asse a quei
-valori significherebbe inventare una palette, che è la classe di difetto opposta a quella che
-l'asse sembra avere. Nel frattempo i colori delle barre della pillola vanno come **override di
-`fills` sull'istanza**, con la ragione nel nome del nodo.
+**Il difetto era più largo di come la voce lo descriveva: nel file convivevano TRE vocabolari
+per lo stesso colore**, e il template Code Connect era il posto in cui si vedeva.
 
-**Che cosa serve per chiuderla**: una decisione di vocabolario — o l'asse si ritira (i colori
-sono per istanza, come il kit li scrive), oppure i tre colori entrano fra i primitivi e l'asse
-li porta con nomi che dicono il **ruolo** e non la tinta. `blue-light === blue-dark` è comunque
-un difetto in entrambi gli scenari: due valori d'asse che rendono identici non discriminano
-niente.
+| valore d'asse | Figma rendeva | il template emetteva | il kit scrive |
+|---|---|---|---|
+| `yellow` | `#eedc00` | **`#fbcd45`** | `#eedc00` (default CSS, `core.css:6534`) |
+| `orange` | `#df7400` | `#f0873c` | `#f0873c` |
+| `blue-light` | **`#0047bb`** | `#458cfb` | `#458cfb` |
+| `blue-dark` | `#0047bb` | `#0047bb` | `#0047bb` |
+
+> **Due valori d'asse che rendono identici non discriminano niente, e la causa erano i token
+> di RUOLO sbagliato.** `blue-light` e `blue-dark` erano legati a `color/feedback/icon/info` e
+> `color/interaction/default/background/enabled`, due semantici diversi con lo stesso valore;
+> `orange` a `color/feedback/icon/warning` — cioè **token di ICONA su un fondo di barra**. Il
+> valore non era sbagliato per caso: era sbagliato perché il ruolo lo era.
+
+> **La decisione la chiude una domanda sola: DOVE il kit scrive il valore.** I quattro colori
+> diversi dal default stanno in un attributo `style=` inline sul singolo `.progress-bar`
+> (`pills-light-genericform-bar.html`), cioè sono **editoriali** — una scelta di chi compone
+> quella barra, non una proprietà del componente. Completare l'asse coi valori veri non era
+> l'alternativa: **tre di quei quattro colori fra i primitivi del file non esistono**, quindi
+> allinearlo avrebbe voluto dire inventare una palette — la classe di difetto opposta a quella
+> che l'asse sembrava avere.
+
+**Il ritiro è a costo zero, e lo diceva il censimento prima di scrivere.** Sulle 204 bande le
+istanze sono **108, tutte `tone=yellow`** (46 `standard` + 8 `extra` per metà, ripartizione
+identica prima e dopo), su cinque pagine — `cerca-spedizioni` 10, `form-01` 2, `form-privacy` 2,
+`vol-01` 2, `ui-elements-form` 38. Le sole tre non-`yellow` di tutto il file erano **campioni
+di libreria** (`progress-bar` `layout=overlap` e `overlap-extra`): migrati a `yellow` con
+l'override di `fills` legato al token che avevano, larghezza conservata (256 · 528 · 55),
+grezzo uguale al risolto verificato in chiamata pulita. Solo dopo, la cancellazione.
+
+**Cancello: 204 frame, quattro impronte identiche al baseline** (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`), zero stantie e zero sbordi; igiene della sezione `Progress` rifatta
+dopo il rifilo della tela del set (1110×248 → 215×92): gutter **24 uniforme su undici
+giunzioni**, margini `[70,40,40,40]`, zero sbordi.
+
+> ⚠ **`setProperties` che cambia una variante resetta la larghezza dell'istanza**, anche su
+> un'istanza autorata dentro un COMPONENT: le tre larghezze vanno catturate prima e riscritte
+> dopo. E il paint si scrive col **grezzo risolto prima di legare** — è il grezzo che rende.
 
 ### 35 · `.button-group`: l'altezza e il gap sono lo STESSO numero, e il carrier non c'è — ⚪ aperta il 05/09, **misurata il 05/09**
 
@@ -2351,56 +2398,48 @@ misurare i 7 consumatori e decidere se il modello giusto sia il rettangolo inter
 `payments-ppevo`) su tutti e tre gli asset — che è la forma coerente, e la renderebbe una
 correzione di catalogo invece che di componente.
 
-### 47 · Lo slider modella la percentuale PURA, il kit quella della corsa — ⚪ aperta il 06/09, **misurata a 12 punti**
+### 47 · ~~Lo slider modella la percentuale PURA, il kit quella della corsa~~ — **CHIUSA il 07/09**
 
-**Il kit, misurato** (`scratchpad/sonda-formrange.mjs`, 3 `.container-range-slider` × 4
-larghezze; le due formule tornano **esatte a tutti e dodici i punti**):
+Il difetto **non esiste**: le 12 istanze vive rendono la traccia colorata e il pomello entro
+**0,5 px** dal kit, e la bolla entro 0,75. La voce misurava il `progress indicator`, che e un
+FRAME **senza fill, senza stroke, senza effect e senza ritaglio** — un contenitore che non
+dipinge un pixel — e lo confrontava con la traccia **colorata** del kit. Il Δ che dichiarava
+(`16·v/100` = 4 · 8 · 12) e' esattamente la differenza fra quel contenitore e l'inchiostro che
+contiene.
 
-| | formula | il 16 e il 25 |
-|---|---|---|
-| traccia riempita `.form-range-track` | **`(W − 16)·v/100`** | 16 è la larghezza del **pomello**: la traccia finisce sul suo bordo SINISTRO |
-| centro della bolla `output` | **`(W − 25)·v/100 + 8`** | 25 è la costante che il kit usa per la bolla — che quindi **non è centrata sul pomello**, deriva a sinistra di `9v/100` |
+**La misura che l’ha chiusa** (12 istanze × 3 grandezze, `progress indicator` letto a parte):
 
-**Figma, misurato sulle 12 istanze**: il `progress indicator` è `W·v/100` — la percentuale
-**pura** — quindi
+| v | traccia Δ | centro pomello Δ | centro bolla Δ |
+|---:|---:|---:|---:|
+| 25 | 0 · +0,5 · +0,5 · +0,5 | 0 · +0,5 · +0,5 · +0,5 | −0,25 · +0,25 ×3 |
+| 50 | **0 alle quattro bande** | **0 alle quattro bande** | **0 alle quattro bande** |
+| 75 | 0 · +0,5 · +0,5 · +0,5 | 0 · +0,5 · +0,5 · +0,5 | +0,25 · +0,75 ×3 |
 
-| v | Figma | kit | Δ traccia | Δ centro bolla |
-|---:|---|---|---:|---:|
-| 25 | `W·0,25` | `(W−16)·0,25` | **+4** | −5,94 |
-| 50 | `W·0,50` | `(W−16)·0,50` | **+8** | −0,39 |
-| 75 | `W·0,75` | `(W−16)·0,75` | **+12** | +7,17 |
+Lo 0,5 e' l’arrotondamento a mezzo pixel di `(W−16)·v/100` dove cade su un frazionario
+(163,5 → 164), non un difetto di modello.
 
-Δ traccia = `16·v/100`, **costante alle quattro bande** (verificato a 356, 670, 890, 1090);
-sulla bolla il residuo è quasi **zero a metà corsa**.
+**E il punto 3 — «va misurato il pomello vero» — ha riformulato gli altri tre.** Il pomello e'
+**24**, non 16: `core.css:6389` lo dichiara (`width: 1.5rem; height: 1.5rem`) e il pixel lo
+conferma (`scratchpad/sonda-pomello3.mjs`, 8 punti su 8; l’inchiostro costante di 20,5 e' la
+corda del disco alla quota in cui la sua altezza e' 12, che per D = 24 vale `2√(144−36)` =
+20,78). Il `16` del JS **non e' la larghezza del pomello** — il commento del sorgente lo dice,
+«calcoli basati empiricamente sulle dimensioni della thumb» — quindi cadono:
 
-**Perché è una forma e non un valore.** Il `progress indicator` è `ABSOLUTE` con vincolo
-**`SCALE`**: una tela sola (631,23) serve quattro larghezze perché tutto scala in proporzione.
-Il termine costante del kit (`−16`) **non sopravvive a un ridimensionamento proporzionale** —
-un modello esatto a una larghezza sarebbe sbagliato alle altre tre. È lo stesso limite già
-scritto per le colonne di tabella: *Figma divide lo spazio libero in parti uguali e non sa fare
-proporzioni*, e l'unico carrier esatto è una **variabile per modo**.
+- «la traccia finisce sul bordo SINISTRO del pomello»: falso. Il bordo sinistro sta a
+  `(W−24)·v/100`, la traccia finisce a `(W−16)·v/100`: **il pomello sovrappone la coda della
+  traccia di `8·v/100`** — 2 · 4 · 6 px, indipendente da `W`;
+- il punto 2 («ri-ancorare il pomello col bordo sinistro sulla fine della traccia»): sarebbe
+  stato un difetto introdotto. La relazione vera e' `centro − fine traccia = 12 − 0,08·v`, cioe'
+  10 · 8 · 6, e Figma la rende gia' esatta;
+- il punto 4: la deriva della bolla non e' `−9·v/100` ma **`−4 − v/100`** = −4,25 · −4,5 · −4,75,
+  cioe' praticamente costante. Anche quella e' gia' resa.
 
-**Che cosa servirebbe per chiuderla** (giro di famiglia, non una riga):
-
-1. tre variabili per modo sulla `width` del `progress indicator` — `fill-25` = 85 · 163,5 ·
-   218,5 · 268,5, `fill-50` = 170 · 327 · 437 · 537, `fill-75` = 255 · 490,5 · 655,5 · 805,5;
-2. ri-ancorare il pomello: oggi è **centrato** sul bordo destro del PI (`x = PI − 12`,
-   vincolo `MAX`), il kit lo vuole col bordo **sinistro** lì;
-3. ⚠ e prima del punto 2 va **misurato il pomello vero**, che è
-   `::-webkit-slider-thumb` e nel DOM non ha una scatola: si campionano i pixel di uno
-   screenshot d'elemento a `deviceScaleFactor: 4`. Finché la sua geometria è *inferita* dalla
-   larghezza standard di 16, costruirci sopra un'aritmetica è esattamente ciò che questo
-   progetto vieta;
-4. la deriva della bolla (`−9v/100`, cioè −2,25 / −4,5 / −6,75) **non è scrivibile dove sta**:
-   `Slider Label` è un sottolivello dell'INSTANCE `.slider-item` e `x` è `relative-transform`.
-   Servirebbe portarla fuori da `.slider-item`, che è un cambio di struttura su un componente
-   condiviso.
-
-**Costo di lasciarla**: da 4 a 12 px sulla traccia colorata e fino a 7 sulla bolla, su **12
-istanze di una sola schermata** (il set non ha altri consumatori: `getInstancesAsync` dà 12,
-tutte dentro lo slot di `ui-elements-form`). Nessuna altezza in gioco — è la classe «difetto di
-sola larghezza», invisibile a tutti e tre i cancelli.
-
+**Fatti del kit da non ri-derivare**, con la formula presa dal sorgente e non inferita
+(`utilita.js:973-1005`, `setRangeTrack`/`setRangeBubble`): traccia `(W−16)·v/100`, centro bolla
+`(W−25)·v/100 + 8`, pomello **24×24** con centro `(W−24)·v/100 + 12`. Il disco grigio del
+disabilitato e' un altro oggetto — `.form-range-disabled .form-range-track::after`, 24×24 a
+`right: -1.25rem`, quindi centrato a `fine traccia + 8` — e coincide col pomello abilitato
+**solo a v = 50**, che e' l’unico valore su cui il kit lo rende.
 ### 48 · ~~Il disco di `.input-state` è 20×14 dove l'inchiostro del kit è 20×14,4375~~ — **CHIUSA il 06/09**
 
 Chiusa nello stesso giorno in cui è stata aperta, e la misura che chiedeva ha trovato **due** difetti invece di uno: la scatola (94 istanze su 94 ora al rapporto 18:13 del kit — 20 × 14,4375 nella label, 16 × 11,5556 su `.object-state`, che è la seconda ancora, non una scala sbagliata) e **37 istanze che montavano un'icona diversa dalla propria main con `overrides` VUOTO**. Il cancello non si è mosso, come previsto. Diario in [`scratchpad/input-state-badge.md`](scratchpad/input-state-badge.md); quello che resta è il **gradino della cascata degli asset**, in §53.
@@ -2435,44 +2474,95 @@ un giro che misuri prima i due gruppi di consumatori.
 
 </details>
 
-### 49 · ~~Sette~~ **tre** disaccordi fra `getEnum` e assi vivi — ⚪ ri-censita dopo il merge del 06/09
+### 49 · ~~Sette~~ ~~tre~~ **zero** disaccordi fra `getEnum` e assi vivi — **CHIUSA il 07/09**
 
-Erano 14: sei falsi positivi del gate e uno una chiave commentata (v. §19). Dei sette veri, i
-**tre `tile`/`lever-strip`/`pill-showcase-image` li aveva già chiusi l'altra sessione**, e la
-cosa si è vista solo rieseguendo i gate **dopo** il merge — *due sessioni che misurano lo stesso
-file producono due liste di lavori che si sovrappongono, e a dire quale sia ancora vera è solo
-la riesecuzione.* Restano **tre**, e li dicono **tutti e tre** i gate sugli stessi template:
+I tre rimasti dopo il merge del 06/09 sono chiusi, e in tre modi diversi — che è il punto:
+*la correzione di un disaccordo non è sempre «mappare il valore».*
 
-| template | asse | che cosa non torna |
+| template | asse | esito |
 |---|---|---|
-| `feedback/box-message-large` | `breakpoint` | l'asse non c'è più nel set (2228:19467 ha il solo `state`) |
-| `action/button-icon` | `Size` | la variante viva `responsive` non è mappata → rende `undefined` |
-| `input/slider` | `value` | le varianti vive `25` e `75` non sono mappate |
+| `input/slider` | `value` | **mappati tutti e cinque.** Il set aveva 5 valori (0·25·50·75·100), il template ne mappava 3, e i due mancanti — `25` e `75` — sono **quelli che il kit rende davvero**: i tre `input[type=range]` del kit valgono 25 · 75 · 50 (`pills-light-genericform-otherelements.html:723,739,755`). ⚠ E i loro `step` sono 25 · 0.1 · 5: una corrispondenza value→step su tre casi è una coincidenza del campione, non una regola, quindi `step` resta cablato e **dichiarato** |
+| `feedback/box-message-large` | `breakpoint` | **lettura rimossa.** L'asse aveva **un valore solo** (`sm`), cioè non discriminava niente, ed è stato tolto dal set; oggi gli assi vivi sono il solo `state`. Il fatto del kit che dichiarava — la forma `large` **a xs non esiste**, con la cascata Bootstrap una variante `sm` vale sm-md-lg — resta in prosa nel template |
+| `action/button-icon` | `Size` | ~~dichiarato, non mappato~~ → **MAPPATO l’8/09**: `responsive` → `btn-responsive`. La dichiarazione del 07/09 poggiava su un censimento sbagliato due volte — v. §49-bis |
 
-Sotto, la misura di apertura del `tile`, che resta valida come metodo anche se la voce è chiusa.
+**E la dichiarazione è stata resa leggibile dai gate**, con la stessa regola già pagata sui
+quattro `carousel-h-scroll-*`: *un problema dichiarato che il gate non sa leggere degrada il
+gate*, perché il totale diventa rumore permanente in cui il prossimo drift vero passa
+inosservato. Marcatore nuovo, letto da **tutti e due** i gate che pongono questa domanda
+(`check_template_variants.mjs` dal Plugin API, `check_template_enums.mjs` dal dump REST — una
+dichiarazione letta da uno solo lascia l’altro rosso):
 
-**~~Il template legge un asse che il set non ha più (4)~~** — ne resta uno, `box-message-large`.
+```
+// cc-gate: valore-non-mappato-dichiarato: <Asse>=<valore>[,<valore>]
+```
 
-> ⚠ **Il caso `tile` non è un difetto da correggere alla cieca: il file ha già fatto quello che
-> i due template CHIEDONO.** Misurato: `tile-content` (10717:154) ha oggi il solo asse
+⚠ È per **coppia asse/valore**, non un interruttore per file: un valore nuovo sullo stesso asse
+torna a essere un problema, che è esattamente il punto. Mutation test eseguito su tutti e due i
+gate — marcatore rimosso, dichiarazione spostata su un altro valore, chiave morta aggiunta al
+mapping: tre rossi su tre.
+
+**Stato dei gate al 07/09**: `check_template_variants` **PROBLEMI 0** (4 nodi assenti dichiarati
++ 1 valore dichiarato), `check_template_enums` **nessun drift**, `tsc` pulito.
+
+⛔ ~~Resta aperta la decisione di vocabolario: le 12 varianti `Size=responsive` di
+`button-icon` non hanno né ancora né consumatori vivi, quindi andrebbero ritirate.~~
+**REVOCATA l’8/09 — v. §49-bis: quel censimento era falso, e le varianti sono vive.**
+
+<details><summary>La misura del `tile`, che resta valida come metodo</summary>
+
+> ⚠ **Il caso `tile` non era un difetto da correggere alla cieca: il file aveva già fatto quello
+> che i due template CHIEDONO.** `tile-content` (10717:154) ha il solo asse
 > `layout = fluid|fixed|selectable`, `tile` (10718:165) il solo `expanded = false|true` — cioè
-> la separazione che il punto 5 di `tile-content` prescrive e che il punto 2 di `tile-default`
-> chiede. A essere stali sono i TEMPLATE, che leggono ancora l'asse dell'altro. Conseguenza
-> silenziosa: in `tile-default` `isExpandable = layout === 'fixed'` è **sempre falso**, quindi
-> il `.panel-collapse` e lo slot `Details` non vengono emessi MAI. La correzione non è rimettere
-> l'asse: è decidere da che cosa `tile-default` debba dedurre l'espandibilità — il candidato è
-> il contenuto dello slot `Details`, che nel set esiste **solo nella variante `expanded=true`**.
+> la separazione che il punto 5 dell’uno prescrive e il punto 2 dell’altro chiede. A essere
+> stali erano i TEMPLATE, che leggevano ancora l’asse dell’altro. Conseguenza silenziosa: in
+> `tile-default` `isExpandable = layout === 'fixed'` era **sempre falso**, quindi il
+> `.panel-collapse` e lo slot `Details` non venivano emessi MAI.
 
-**Il set ha un valore che il template non mappa (2).** `button-icon [Size] responsive` — che
-nel kit non ha un corrispettivo, perché `.btn-icon` compare **una volta sola**
-(`btn btn-icon btn-xs btn-primary`), quindi la domanda è se la variante debba esistere; e
-`slider [value]`, che non mappa `25` e `75` — collegata a §47, dove la formula del kit è già
-misurata. (`atom-pill-showcase-image [asset]` era il terzo ed è chiuso: v. §19-bis.)
+</details>
 
 ⚠ **E la copertura, riletta dal file vivo dopo il merge**: 264 componenti, **8 scoperti
 produttivi** — le cinque `table-row_*` di vetrina su Data display e tre asset (`payments-ppevo`,
 `ico-upload`, `payments-PagaPp`) — e **4 orfani**, che sono i `carousel-h-scroll-*` dichiarati
-(§52). Gli 8 sono nati con l'altra sessione e non hanno ancora un template.
+(§52). Gli 8 sono nati con l’altra sessione e non hanno ancora un template.
+
+### 49-bis · Il censimento che autorizzava il ritiro di `button-icon` era falso — **CHIUSA l'8/09**
+
+L'utente ha autorizzato il ritiro delle 12 varianti `Size=responsive` che la §49 dava per
+«senza ancora né consumatori vivi». **Il ri-censimento prima di eseguire ha smentito tutte e
+due le metà**, e la cancellazione avrebbe distrutto **48 istanze vive** senza undo.
+
+| la §49 diceva | la misura dell'8/09 |
+|---|---|
+| «nel kit `.btn-icon` compare una volta sola e mai con `.btn-responsive`» | vero e **irrilevante**: l'ancora di questa famiglia è **`.btn-cta`**, dichiarata nel commento di apertura del template due righe sopra la mappatura. `.btn.btn-responsive.btn-cta` compare **26 volte**, 12 delle quali in `pills-light-genericform-btn.html` |
+| «48 istanze, tutte su un FRAME orfano `Buttons Inline` con `parent === null`» | sono **48 istanze VIVE** su `ui-elements-form`, 12 per banda, dentro lo SLOT `Buttons Inline` di `button-group` |
+
+**Fatti del kit da non ri-derivare**: `.btn-responsive.btn-cta` è dichiarata in **due bande
+chiuse** — `core.css:13501` (`max-width: 767`) e `:13712` (`768–991`) — con `padding: 2px 5px`
+sopra il `.btn-responsive` base (`padding: 2px 20px`, 14/30, `height: 2.25rem` = **36**). Da md
+cade sulla regola base. ⚠ `.btn-responsive` **sostituisce** `.btn-xs`: nel kit non compaiono mai
+insieme. Figma rende 36×36 a xs, coerente.
+
+**Fatto**: `responsive → btn-responsive` mappato nel template, marcatore
+`cc-gate: valore-non-mappato-dichiarato` rimosso (nessun uso vivo resta, il meccanismo sì).
+`tsc` pulito, `check_template_variants` **PROBLEMI 0**, `check_template_enums` nessun drift.
+Nessuna scrittura in Figma, quindi nessun cancello da rieseguire.
+
+> **Due ragioni indipendenti che dicono entrambe «morto» sono ciò che rende credibile un
+> censimento falso** — è la struttura del caso `box-message-rack-file` (05/09), dove
+> `getInstancesAsync` cieco agli slot *e* il predicato per nome sbagliavano insieme. Con una
+> ragione sola qualcosa emerge; con due, ogni verifica indipendente conferma lo zero.
+
+> ⚠ **Risalendo il `parent` da un nodo raggiunto per id nudo, il contenuto autorato dentro uno
+> SLOT porta alla radice del suo albero STACCATO, che ha `parent === null` e porta IL NOME DELLO
+> SLOT.** Si legge come un frame di lavoro dimenticato — e qui il nome, `Buttons Inline`, lo
+> rendeva perfino plausibile. Il test della «radice vera», introdotto il 07/09 proprio per
+> smascherare i falsi ghost di `getInstancesAsync`, ne produce uno suo. Il censimento che regge
+> cammina i **frame di pagina**, entrando in un'INSTANCE **solo attraverso uno SLOT**.
+
+> **E la classe da censire non si sceglie a memoria: si legge nel componente che si sta per
+> cancellare.** L'ancora giusta era scritta nel commento di apertura del template — *«nel kit è
+> `.btn.btn-cta`»* — due righe sopra la mappatura che stavo dichiarando priva di ancora.
+
 
 ### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
 
@@ -2487,14 +2577,47 @@ il kit dice solo quale delle due ha ragione.*
 `.btn-primary` e un `.btn-responsive.btn-default`), Figma solo il primo. `menu` non è una
 schermata chiusa (Σ 12), quindi la voce entra nel suo giro.
 
-### 51 · Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra — ⚪
+### 51 · ~~Il nome dell'asse `Margin` dice una cosa e la geometria ne fa un'altra~~ — **CHIUSA il 09/09** (decisione dell'utente)
 
-Porta il **padding orizzontale** (0 / 4 / 8), e il nome ha già prodotto un difetto: il template
-ci ha letto l'utility `m-0`. Mitigato scrivendolo nella descrizione dei due set — le variant
-property non hanno una descrizione propria — ma il nome resta. Rinominarlo (`Padding`, coi
-valori che nominano i tre casi del kit) è una decisione di **vocabolario su una library
-pubblicata**, come il ritiro di `/on-light`: si misura qui e si esegue quando chi possiede il
-sistema lo decide.
+Portava il **padding orizzontale** (0 / 4 / 8) e il nome aveva già prodotto un difetto: il
+template ci aveva letto l'utility `m-0`. Rinominato in **`Padding`** su tutti e due i set che
+lo hanno — `button-default` (9175:60198, 36 varianti) e `button-default_on-intro` (9225:20778,
+16) — con i valori che nominano i casi del kit:
+
+| prima | dopo | ancora nel kit |
+|---|---|---|
+| `default` | **`adjacent`** | `.btn + .btn-xs.btn-default:not(.btn-cta)` → `padding: 2px 4px` (`core.css:9974`) |
+| `none` | `none` | `.btn-xs.btn-default:not(.btn-cta)` → `padding: 2px 0` (`:9967`) |
+| `responsive` | `responsive` | `.btn-responsive.btn-default` → `2px 8px` a xs·sm (`:13494`, `:13705`) |
+
+> **`default` non era il caso base: era il fratello adiacente.** In questo file `default` è la
+> parola **riservata** a chi nel kit ha davvero una classe che finisce in `-default`, e qui
+> nominava la regola che scatta *solo* quando un altro `.btn` precede — cioè il caso più
+> particolare dei tre. Un nome che promette il caso base su una variante condizionata è la
+> stessa classe di difetto del nome dell'asse: chi legge non ha modo di accorgersene, e la
+> misura che lo smentisce sta in una riga di CSS.
+
+**Cancello: 204 frame, quattro impronte identiche al baseline** (`1451243761 · 3716707128 ·
+1553767267 · 3976820568`, somma 678 931,6942), zero stantie e zero sbordi. Una rinomina di
+variante **conserva l'id**, quindi nessuna delle istanze si è mossa — ed è la sola verifica che
+serve per un cambio di vocabolario.
+
+Allineati nello stesso giro i sei template che leggevano l'asse (`button-text-default`,
+`button-text-on-intro`, `button-default`, `button-icon`, `link-default`, `file-upload`):
+`tsc` pulito, e residuo di `Margin` in `code-connect/` **zero**.
+
+> ⚠ **E il gate che avrebbe dovuto verificarlo era ROSSO per la propria fotografia.**
+> `check_template_variants` accusava `button-text-default` di leggere un asse `Padding`
+> «assente», elencando come vivi `Size, Margin, …`: lo snapshot
+> `scratchpad/cc/varianti-vive.txt` era stato generato con nomi di page **che non esistono
+> più** (`Card`, `Containment`, `Data display`, `Section`, `Asset`), quindi metà libreria non
+> c'era. `find` su un nome inesistente risponde `undefined`, il ciclo scrive `# MANCA <nome>`
+> e tira dritto. Rigenerato sui nomi veri — **166 set** — il gate torna verde su questa voce.
+> *Un gate che legge una fotografia vecchia non è silenzioso: è rosso per la fotografia, cioè
+> un rosso che nessuno può leggere* — la voce 19 lo diceva del caso opposto, e vale identico
+> qui. La lista dei nomi di page è ora una **cache dichiarata** in testa a
+> `tools/dump_varianti.js`, con l'istruzione di rigenerarla da
+> `figma.root.children.map(p => p.name)` prima di eseguire.
 
 ### 52 · ~~Sei `// url=` che non risolvono più~~ — **CHIUSA il 06/09**, dalle due sessioni insieme
 
@@ -2511,22 +2634,28 @@ scaricati. Chiusi in tre modi diversi, ed è la tassonomia che vale:
 > template compila.** Un gate che parte dal codice non lo vede per costruzione — guarda solo ciò
 > che il codice cita. Lo trova solo il censimento dall'altro lato (`copertura_cc.mjs`).
 
-### 53 · `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit — ⚪ misurata il 06/09
+### ~~53 · `.input-state`: i glifi sono equivalenti di libreria, non i tre `.svg` del kit~~ — CHIUSA il 07/09
 
-Il kit disegna tre SVG autonomi **18×13** in `/assets-da/app/generic/img/`, ognuno pillola-stadio
-più un **glifo nudo**; Figma monta tre **icone di libreria**, che nude lo sono ma con altre
-proporzioni. Resi a larghezza 20:
+**La decisione la prendevano gia' due direttive del progetto, e la piu' specifica vince.** La
+voce la dava per aperta («tenere le equivalenti oppure portare i tre `.svg` nella page
+`Asset`»): la **cascata degli asset** (19/08) vale per immagini e illustrazioni e manderebbe i
+tre SVG nella page `Asset`, perche' in library non ci sono — verificato, `chiavi_icone.py
+input-state` risponde zero sui 2932 componenti. Ma la regola delle **icone** e' piu' stretta e
+copre esattamente questo oggetto: *ogni glifo si prende SEMPRE dalla library esterna come
+istanza remota, mai importato nel file*, con la guardia che rifiuta un componente non `remote`.
+Una X, un punto esclamativo e una spunta sono icone.
 
-| | kit | libreria |
-|---|---|---|
-| error | X 8,25×8,25 | 7,52×7,53 |
-| warning | esclamativo 1,67×10 | 2,19×10,16 |
-| success | spunta 9,84×7,33 | 8,83×6,39 |
+**E i due carrier sono gia' separati nel modello**: la **pillola** la disegna Figma (colore in
+`component/input-state/background-*`, ancorato ai tre file dopo il giro 23), il **glifo** e'
+un'istanza remota (`dettaglio/009a-close-m`, `053a-priority-high-m`, `010a-check-m`). Importare
+l'SVG intero le rifonderebbe in un vettore solo, perdendo il legame del colore.
 
-Le **scatole** sono esatte dal 06/09 (§48): resta da scegliere il **gradino della cascata degli
-asset** — tenere le equivalenti di libreria, oppure portare i tre `.svg` nella page `Asset` e
-istanziarli. È una decisione, non una misura: il template `atom-input-state.figma.ts` la dichiara
-nel proprio punto 1 dal giorno in cui è stato scritto.
+**Residuo dichiarato** (misurato il 06/09 a larghezza 20): X 7,52x7,53 contro 8,25x8,25,
+esclamativo 2,19x10,16 contro 1,67x10, spunta 8,83x6,39 contro 9,84x7,33 — sotto 1,3px su un
+glifo di 8, con le **scatole esatte** dal 06/09. Le due sole strade per recuperarlo — ridisegnare
+l'icona o importare l'SVG — le vieta la stessa regola. Scritto nella descrizione del set, cosi'
+il prossimo censimento non lo riapre.
+
 
 ### 55 · `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora — ⚪ aperta il 06/09
 
@@ -2691,7 +2820,38 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano 372 righe e colonne a mano — e i componenti di griglia esistono, con zero istanze
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
+
+⚠ **Il ramo che ha eseguito i quattro passi e quello che ha ri-misurato il residuo sono
+due sessioni diverse dello stesso giorno**, riunite qui. La seconda ha letto il file vivo
+invece del backlog prima di attaccare il passo 1, e ha trovato la famiglia gia' rifatta —
+`git fetch && git log --oneline origin/claude/* --not origin/main`, la regola scritta dal
+04/09, alla sua prima volta che paga. *Senza, la ri-misura avrebbe detto «la voce descrive
+un modello che il file non ha piu'», che e' vero e **indistinguibile** da «qualcun altro
+l'ha appena chiusa» — e le due diagnosi portano ad azioni opposte.*
+
+**Il residuo — «restano due rampe delle dodici piu' frequenti» — e' chiuso il 09/09: ZERO
+ricette da creare.** Ri-misurato il lato kit (`tools/gate/infissi_colonna.py` sulle 51 pagine
+assemblate: 3299 celle, 79 rampe) e censiti i 57 token `tech/grid/*` in sola lettura, i due
+numeri della voce sono esatti e **nessuno dei due e' un token mancante**:
+
+| rampa | celle · file | perche' non chiede una ricetta |
+|---|---|---|
+| `12/12/10/10 push 0/0/1/1` | 57 · 34 | non e' una ricetta di colonna: sono **due carrier che esistono gia'** — `content/col-md-10` per la larghezza e `container/col-md-push-1` come `paddingLeft` della **riga**. E i due nodi sono la convenzione **dichiarata** (03/09): il `maxWidth` di Figma comprende il padding e il `left` del CSS no, quindi un nodo solo chiederebbe `maxWidth = push + contenuto` |
+| `12/12/2/2` | 32 · 32 | e' **un include solo** — `footer-content-info.html:4`, incluso da 33 pagine — quindi non 32 posti da migrare ma il **footer**, che in Figma e' gia' una famiglia: le sue colonne stanno dentro la main, fuori dal perimetro dei gusci autorati |
+| `6/4/2/2` | 30 · 2 | i campi del tile di `conti` e `carte`, cioe' contenuto dello SLOT `Fields` di `tile-content`, gia' modellato da `tile-field` (184 istanze autorate) |
+
+> **Un conteggio di CELLE legge come un conteggio di POSTI, e su un include ripetuto sbaglia di
+> trentadue volte.** «32 celle su 32 file» sembra la coda lunga da colmare; e' una riga di
+> markup che 33 pagine includono. Il predicato che discrimina non e' quante celle: e' **quante
+> combinazioni di classe distinte** le producono, e qui e' una (`col-md-2` nudo, ×32).
+
+> **E la domanda «manca un token?» non si chiude sul token: si chiude sul PERIMETRO.**
+> `content/col-md-2` davvero non esiste — c'e' solo `content/col-2` costante — ma nessuna delle
+> tre rampe vive fra i gusci che §65 doveva migrare: due stanno dentro un componente e la terza
+> ha gia' i suoi due carrier. *Creare la ricetta sarebbe stato corretto nel valore e inutile
+> nell'uso.*
+
 
 **Direttiva dell'utente (07/09)**: *«a regime, tutte le pagine di esempio dovrebbero essere
 composte da component content»*, e poi *«il segreto sta nel sintetizzare in meno ricette
@@ -2709,17 +2869,20 @@ le particelle che individuano le differenze dalla base»*.
 Le fasce sono gia' tutte istanze (212 su 212); a essere autorato a mano e' il loro **guscio
 interno**. `.grid-row` (17982:72, recipe `spaced · spaced-fixed · fixed · card-group ·
 default`) e `.grid-column` (17982:61, recipe `full · half · third · quarter · wide · narrow ·
-centered · full-desktop`) esistono su Layout da tempo e hanno **zero istanze in tutto il file**,
-tutte e tredici le varianti.
+centered · full-desktop`) esistono su Layout da tempo. ⚠ Le istanze non sono zero come questa
+voce dichiarava: sono **18**, tutte dentro le vetrine di verifica su Layout (6 di `.grid-row
+recipe=base`, 12 di `.grid-column recipe=xs-12`) e **nessuna sulle Pagine di esempio**.
 
-⚠ **E non li usa nessuno perche' non sono usabili**: le recipe di colonna sono **`FIXED`
+⚠ **E non li usava nessuno perche' non erano usabili** — corretto il 09/09, passo 1 qui sotto.
+Le recipe di colonna erano **`FIXED`
 calibrate su lg** — 1164 · 582 · 388 · 291 · 776 · 970 — **senza asse breakpoint e senza un
 solo legame ai token di griglia** (`boundVariables` porta solo `paddingLeft`/`paddingRight`).
 Chi compone una pagina a quattro bande non puo' usarle. Sono anche modellate col metodo che
 questo file scarta: la ricetta giusta e' **`FILL` + `maxWidth` legato a
 `tech/grid/width/content/recipe/*`** piu' `minWidth` legato a `tech/grid/wrap/*`, non una
-larghezza fissa. E due recipe su otto sono **duplicati di valore**: `narrow` = `third` = 388,
-`full-desktop` = `full` = 1164.
+larghezza fissa. E due recipe su otto erano **duplicati di valore**: `narrow` = `third` = 388,
+`full-desktop` = `full` = 1164 — sciolti dalla rinomina sulle rampe, che per costruzione sono
+distinte.
 
 **Quante ricette servono davvero.** Normalizzando i nomi alle sole particelle che differiscono
 dalla base (togliendo le utility `mt-*`/`mb-*`/`py-*`, gli hook `equalize-*`, `row-group` e i
@@ -2808,18 +2971,182 @@ frequenti.
 > confonde.
 
 **Che cosa serve per chiuderla, nell'ordine.**
-1. **Rifare le recipe di `.grid-column`** — a rischio zero, perche' ha zero istanze: `FILL` +
-   `maxWidth` legato alla ricetta + `minWidth` legato alla soglia, e i nomi delle recipe presi
-   dalle combinazioni di classe (`xs-12`, `xs-12-sm-6`, `xs-12-md-10-push-1`…) invece dei nomi
-   astratti, che e' anche la regola «il nome e' il selettore».
-   ✅ **La misura dell'infisso e' fatta** (tabella qui sopra): sette token da creare, due gia'
-   coperti, e la rampa maggioritaria non ne chiede nessuno.
-2. **Migrare i 372 grezzi** (×4 bande) su istanze delle due famiglie, a lotti, col gate delle
-   204 altezze fra un lotto e l'altro. Nessuna main viene toccata: si sostituisce contenuto
-   **autorato di pagina**, quindi la classe di disastro di `hero-intro` (02/09) non si applica.
-3. Solo dopo, il contenuto: l'unica ricetta di CONTENUTO che si ripaga e' **una `main-pills`
-   sola** — 60 fasce su 31 pagine, 77 con l'heading opzionale; le altre 62 firme stanno su una
-   pagina sola e vivono nello slot, che e' il posto giusto.
+
+1. ✅ **Rifare le recipe di `.grid-column`** — **ESEGUITO il 09/09.** Sette varianti legacy
+   rinominate sulle rampe misurate, `FILL` + `maxWidth` legato alla ricetta + `minWidth` legato
+   alla soglia, padding a 0 (il gutter lo porta l'`itemSpacing` della riga). Set da 2448 a 903
+   di larghezza; descrizione riscritta in forma stabile; gate delle 204 altezze **identico riga
+   per riga** (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942).
+
+   | recipe legacy | rampa misurata | maxWidth | minWidth (soglia) |
+   |---|---|---|---|
+   | `full` (gia' rinominata) | **`xs-12`** | — | — (colonna piena, `FILL` puro) |
+   | `half` | **`xs-12-sm-4`** | `recipe/xs-12-sm-4` ⟵ creato | `wrap/min-width/sm-4` |
+   | `third` | **`xs-12-sm-6`** | `recipe/xs-12-sm-6` | `wrap/min-width/sm-6` |
+   | `quarter` | **`xs-12-sm-6-md-4`** | `recipe/xs-12-sm-6-md-4` | `wrap/min-width/sm-6-md-4` |
+   | `wide` | **`xs-12-sm-7`** | `recipe/xs-12-sm-7` ⟵ creato | nessuna (7/12 non lascia spazio a una seconda cella) |
+   | `narrow` | **`xs-12-sm-8`** | `content/col-sm-8` | nessuna |
+   | `centered` | **`xs-12-md-10`** | `content/col-md-10` | nessuna |
+   | `full-desktop` | **`xs-6`** | `content/col-6` | `content/col-6` (min = max: due per linea a ogni banda) |
+
+2. ✅ **Migrare i grezzi su istanze delle due famiglie** — **ESEGUITO il 09/09**, la classe
+   sicura. **471 frame sostituiti** (282 `.grid-column` + 189 `.grid-row`), a lotti col gate
+   delle 204 altezze fra un lotto e l'altro; **residui migrabili: 0**. Nessuna main toccata: si
+   sostituisce contenuto **autorato di pagina**, quindi la classe di disastro di `hero-intro`
+   (02/09) non si applica. Gate finale **identico riga per riga** al baseline (impronte
+   `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942), `stantie: []`,
+   `sbordi: []`, e la guardia per frame — che solleva su qualunque variazione d'altezza del
+   frame di banda — non e' mai scattata in 471 migrazioni.
+
+   ⚠ **E il «372» del titolo era un numero di una banda sola** (lg), letto il 07/09. Contando
+   tutte e quattro le bande i grezzi di riga/colonna sono **2941**: 471 migrati e **2470 che
+   restano**, con la ragione di esclusione misurata per ognuno.
+
+   | perche' NON e' stato migrato | n |
+   |---|---:|
+   | porta un **padding** proprio | 1459 |
+   | `row` con **gap ≠ 24** (208 a 0, 42 a 16, 5 a 8, 4 a 12) | 259 |
+   | porta un **morsetto** (`minWidth`/`maxWidth`) | 207 |
+   | `layoutSizingHorizontal` **FIXED** (201) o **HUG** (1) | 202 |
+   | porta **legami a variabile** | 188 |
+   | **allineamento** diverso da `MIN`/`MIN` | 71 |
+   | `layoutSizingVertical` **FIXED** (26) o **FILL** (6) | 32 |
+   | `col` con **gap ≠ 0** | 26 |
+   | porta un **counterAxisSpacing** | 15 |
+   | ha un **figlio `FILL` in verticale** | 4 |
+   | ⚠ **ciclo di parentela** (limite del motore, qui sotto) | 4 |
+   | `col` non **verticale** | 3 |
+
+   I 2470 **non sono un difetto**: sono grezzi che portano un valore che la recipe non ha, e
+   migrarli chiede un **override per istanza** — cioe' un giro con la misura kit-side davanti,
+   famiglia per famiglia, non una passata. Il grosso e' il padding: nel kit lo porta la `.col`
+   e in Figma la recipe lo mette a 0, perche' il gutter e' l'`itemSpacing` della riga.
+
+   ⚠ **Il nome del frame grezzo si copia sull'istanza**, perche' in questo file il nome porta le
+   classi del kit (`col-structure`, `row-space row-fix`, `col-md-10 col-md-push-1`) — cioe' e'
+   l'**ancora**. Un'istanza che prende il nome del componente perde l'unico posto in cui e'
+   scritto quale colonna Bootstrap sta modellando.
+
+   ⚠ **Figma rifiuta di annidare l'istanza di un componente dentro l'istanza dello STESSO
+   componente**: colonna-in-colonna e riga-in-riga sono impossibili, colonna-in-riga e
+   riga-in-colonna no. Quattro casi (tutti su `ui-elements-form — xs`, tutti colonna dentro
+   colonna) restano grezzi **per limite del motore**, non per una scelta. La passata li
+   riconosce risalendo gli antenati e saltandoli invece di fallire.
+
+3. ✅ **La ricetta di contenuto: `content-pills`** — **ESEGUITO il 09/09.** Diario in
+   [`scratchpad/ricetta-content-pills.md`](scratchpad/ricetta-content-pills.md), sonda
+   rieseguibile in `scratchpad/censimento_fasce_pill.py`.
+
+   ⚠ **Nessuno dei tre numeri della voce si riproduce, e la meta' che descriveva l'heading era
+   falsa** — ed e' quella meta' ad aver reso il componente piu' semplice invece che piu'
+   complicato.
+
+   | | la voce diceva | misurato |
+   |---|---:|---:|
+   | fasce con una `main-pills` | 60 | **91** |
+   | pagine | 31 | **42** |
+   | pill totali | — | **118** |
+   | fasce a **pill sola** | — | **82** |
+   | «con l'heading opzionale» | 77 | v. sotto |
+
+   Le 82 a pill sola sono **due popolazioni**: **68 fasce `.content` semplici, con l'heading di
+   fascia in ZERO casi su 68**, e **14 `.content-multiwrap`, con l'heading in 13 su 14**.
+   Quindi l'heading non e' una property opzionale della ricetta: e' il **segno che sei in
+   un'altra fascia**, che ha gia' il proprio componente su Layout. Il confine e' leggibile
+   anche senza il kit — i wrap delle multiwrap con pill portano un fondo (8 `bg-cyan`, 6
+   `bg-white`), quelli delle 68 semplici no.
+
+   ⚠ **CORREZIONE del 09/09 — la ripartizione NON e' «33 e 33».** Quel numero (che sta anche
+   nel messaggio del commit `fc80331` e nel corpo del suo PR) veniva dalla lettura della
+   colonna **piu' esterna** della catena. La rampa di una pill e' il **prodotto** di tutta la
+   catena di `col-*` che la contiene, e su `a01` la colonna che decide sta **in mezzo**
+   (`col-sm-12 › row › col-md-10 col-md-push-1 › #main › row › col-xs-12 › pill`): registrando
+   la prima si legge `12/12/12/12`, registrando l'ultima anche. Corretto `componi()` in
+   `scratchpad/censimento_fasce_pill.py`, la ripartizione vera delle 68 e':
+
+   | rampa | fasce | pagine | variante |
+   |---|---:|---:|---|
+   | `12/12/10/10 push 0/0/1/1` | **46** | 30 | `stretta` |
+   | `12/12/12/12` | **19** | 11 | `piena` |
+   | `12/12/12/10 push 0/0/0/1` | 1 | `form-02` | `piena` + override |
+   | `12/10/10/10 push 0/1/1/1` | 1 | `form-esito-01` | `piena` + override |
+   | `12/7/5,83/5,83 push 0/0/1/1` | 1 | `scheda-default` blocco 18 | `piena` + override |
+
+   I **toni** non sono un asse di questa ricetta: li porta gia' `main-pills` (`base` 38 ·
+   `basic` 16 · `collection-link` 4 · `clear` 3 · `showcase` 3 · `clear lead` 2 · `xs-basic` 2).
+
+   **Costruito**: `content-pills` **21834:5589**, sezione `Ricette content`, asse
+   **`colonna = piena | stretta`**, struttura identica al fratello `content-cards`. Reso a lg
+   **1164 / 1140 / 1140** e **97 + 946**, cioe' le fasce vere di `a01` e `approfondimento`.
+   Cancello delle 204 altezze **identico riga per riga** (impronte `1451243761 · 3716707128 ·
+   1553767267 · 3976820568`, somma 678 931,6942) — e non poteva muoversi, perche' il
+   componente ha **zero istanze**.
+
+   ⚠ **Debito**: due property SLOT invece di una (`pills piena`, `pills stretta`), il debito
+   noto di `createSlot()`. Mitigato col nome-per-ruolo, come su `main-pills`,
+   `banner-campaign`, `.button-group`, `hero-homepage` e `pill-showcase`.
+
+4. ✅ **Migrare le 68 fasce su `content-pills`** — **ESEGUITO il 09/09** (direttiva
+   dell'utente: *«migriamo le 68 fasce su content-pills»*). **229 blocchi**, tre cancelli
+   verdi, riconciliazione per slug e classificazione delle 51 catene residue: v. il primo
+   punto di «Che cosa resta aperto» qui sotto.
+
+#### Cinque findings del passo 1, che correggono o restringono la voce
+
+1. **`full` era gia' `xs-12` e gia' rifatta**: il passo 1 era in parte fatto, e la voce lo dava
+   per intero da fare. *Ri-censire prima di eseguire vale anche sulle proprie liste.*
+2. ⚠ **Le istanze non erano zero: erano 18** — 6 di `.grid-row recipe=base` e 12 di
+   `.grid-column recipe=xs-12`, tutte dentro la vetrina di verifica «Griglia: colonna piena»
+   su Layout. Nessuna sulle Pagine di esempio, quindi il rischio del passo resta zero, ma
+   *«zero istanze» era un numero sbagliato*, e su un numero cosi' si decide se una scrittura
+   sia sicura.
+3. ⚠ **Due nomenclature per le soglie di wrap, con DUE duplicati esatti**:
+   `wrap/xs-1-sm-2-md-3` ≡ `wrap/min-width/sm-6-md-4`, e `wrap/xs-1-sm-2-md-4` ≡
+   `wrap/min-width/sm-6-md-3`. Una nomina la **transizione** (quante celle per linea a ogni
+   banda), l'altra la **colonna**. Da consolidare, non da ampliare: qui si e' usata quella che
+   esisteva, qualunque nome portasse.
+4. ⚠ **Cinque token di griglia portavano `ALL_SCOPES`**, che `PIANO.md` vieta
+   (*«scope stretti, mai ALL_SCOPES»*): `recipe/xs-12-md-4`, `recipe/xs-12-md-8`,
+   `wrap/min-width/md-8`, `wrap/min-width/md-4`, `wrap/min-width/sm-4`. Uno scope aperto li
+   offre in ogni campo del pannello, compresi quelli in cui una larghezza di colonna non
+   significa niente. **Chiusa il 09/09**: portati a `WIDTH_HEIGHT`, che e' cio' che hanno gia'
+   i loro quattordici fratelli diretti — famiglia `recipe/*` + `wrap/*` a **19 su 19**,
+   residuo `ALL_SCOPES` **zero**. Uno scope non rende, quindi non muove un pixel.
+5. ⚠ **`content/col-«infisso»-N` e `recipe/xs-12-…` sono la STESSA famiglia con due nomi**, e
+   il conto della voce ne risente: le rampe a un solo scatto (`col-sm-8`, `col-md-10`,
+   `col-sm-10`, `col-lg-10`) hanno gia' un token sotto `content/`, quindi i token davvero da
+   creare erano **due** (`recipe/xs-12-sm-4`, `recipe/xs-12-sm-7`) e non i sette che la voce
+   dichiarava.
+
+#### ⚠ La soglia di wrap a xs e' un intervallo VUOTO — limite misurato, dichiarato
+
+La vetrina nuova **«Griglia: ricetta responsiva verificata»** (`21771:66`, page Layout, frame
+`Composizione`) prova `xs-12-sm-4` a sei larghezze di contenuto: **4 OK e 2 DIVERGE**.
+
+| contenuto | reso | atteso | |
+|---:|---|---|---|
+| 336 | celle **360** ×3, una per linea | 336 | ✗ sborda |
+| 351 | celle **360** ×3, una per linea | 351 | ✗ sborda |
+| 390 | 390, una per linea | 390 | ✓ |
+| 720 / 940 / 1140 | 224 / 297 / 364 ×3, una linea | idem | ✓ |
+
+Non e' un valore sbagliato: **e' un intervallo vuoto**. A xs la riga e' fluida fra **336 e
+743**, mentre la soglia di wrap e' una **costante**. Per impilare al tetto della banda serve
+`minWidth > 371,5` (meta' di 743, gutter compreso); per non sbordare al pavimento serve
+`minWidth ≤ 336`. Nessuna costante soddisfa tutte e due, e censite tutte e dieci le soglie del
+file **risolvono a 360 a xs** (`content/col-6`), cioe' sono calibrate sul tetto — che e'
+esattamente cio' che la regola scritta in `CLAUDE.md` dice («il valore xs di ogni variabile di
+wrap e' `content/col-6`, sempre»).
+
+> **In produzione e' LATENTE, e va detto insieme al limite.** Le bande xs del ciclo hanno
+> viewport 414, cioe' **390 di contenuto**, e 360 < 390: la soglia morde solo **sotto 384 di
+> contenuto**, che nessuna schermata rende. La vetrina espone il caso perche' misura anche 336
+> e 351 apposta.
+
+**Non corretto di proposito**: `wrap/min-width/sm-4` ha consumatori vivi, e cambiare la
+convenzione delle soglie e' una decisione di sistema, non un numero. Il limite e' scritto nella
+didascalia della vetrina e nella descrizione del set `.grid-column`, che sono i due posti in cui
+chi la usa lo legge prima di sbatterci.
 
 ⚠ **Una correzione a una mia risposta precedente**, che sta nel thread 1915870265: avevo
 contato le firme di CONTENUTO (69, di cui 58 uniche) e concluso che 58 non meritassero un
@@ -2827,3 +3154,346 @@ componente. Il predicato era sbagliato — raggruppavo per **nome di nodo**, e i
 utility, quindi due gusci identici risultavano diversi perche' uno ha scritto `mt-4` nel nome e
 l'altro no. La domanda non era quali contenuti si ripetono: era che **il guscio non e'
 componentizzato**.
+
+#### Che cosa resta aperto dopo i quattro passi
+
+- ✅ **Le 68 fasce migrate su `content-pills`** — **ESEGUITO il 09/09**, passo 4. Rapporto e
+  artefatti in [`scratchpad/migra-pills/RAPPORTO.md`](scratchpad/migra-pills/RAPPORTO.md);
+  metodo e trappole in `CLAUDE.md`, sezione «Le 68 fasce migrate su `content-pills`».
+  **229 blocchi** — 57 per banda a xs · md · lg e **58 a sm**, su **30 slug** — con tre
+  cancelli: le 204 altezze **identiche riga per riga** al baseline (impronte
+  `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma 678 931,6942); le **229 pose
+  identiche** prima/dopo; e le **229 pose conformi all'aritmetica Bootstrap del kit** entro
+  0,5px. ⚠ Su una migrazione strutturale il cancello delle altezze e' necessario e **non
+  sufficiente** — sostituire un guscio conserva il totale della pagina per costruzione — quindi
+  la verifica che conta sono le pose.
+
+  **Riconciliazione col kit, per slug**: `68 − 12 esclusi + 1 Figma-only = 57`.
+
+  | slug | kit | Figma | perche' |
+  |---|---:|---:|---|
+  | `banner` | 1 | 0 | **non ha un frame Figma**: schermata ritirata dal ciclo |
+  | `menu-detail` | 0 | **1** | schermata **Figma-only**, specchio di `menu` |
+  | `scheda-default` | 13 | 10 | 3 esclusi, fra cui il singoletto `12/7/5,83/5,83` |
+  | `brand` | 4 | 3 | 1 escluso |
+  | `cerca` | 2 | 1 | 1 escluso: il `container` porta un `padX` proprio |
+  | `cerca-risultati` | 1 | 0 | migrata **solo a sm** — incoerenza fra bande, da chiudere |
+  | `cerca-risultati-luoghi` | 1 | 0 | catena senza `row` |
+  | `form-02` · `form-esito-01` | 1+1 | 0 | i due singoletti di rampa |
+  | `myposte-index` · `profilo` | 1+1 | 0 | la pill sta direttamente nello slot del blocco |
+
+  **Le 51 catene residue per banda, classificate** (censimento in sola lettura,
+  `scratchpad/migra-pills/residui-xs.tsv` — 108 catene a xs, 57 migrate e 51 no):
+
+  | n | catena | slug | ragione |
+  |---:|---|---|---|
+  | 15 | `content-wrap[I] > container[S] > row > col > pill` | a01 a03–a06 b01–b05 landing premium menu menu-detail form-02 | **`.content-multiwrap`** (13 delle 14) + specchio `menu-detail` + singoletto `form-02` |
+  | 10 | `content[I] > wrap[S] > container > row > col > #main > pill` | ui-elements-form | fasce **multi-pill** |
+  | 5 | `content[S] > col > pill` | cerca-spedizioni | multi-pill |
+  | 4 | `content-wrap[I] > container[S] > row > col-structure > pill` | form-01 ×2 · form-privacy ×2 | multi-pill |
+  | 3 | `… > row > col > col > pill` | cerca-spedizioni | multi-pill, colonna annidata |
+  | 3 | `… > row > pill.main-pills-collection-link` | cerca-spedizioni | multi-pill, pill figlia della riga |
+  | 3 | `content-wrap[I] > container[S] > col > pill` | cerca · cerca-risultati · cerca-risultati-luoghi | catena **senza `row`** |
+  | 2 | `content-wrap[I] > container[S] > col-structure > row > pill` | login | multi-pill |
+  | 2 | `content-wrap[I] > container[S] > pill` | bacheca-messaggio · profilo | **nessun `row` ne' `col`** |
+  | 2 | `content[S] > pill` | myposte-index · scheda-default | pill nello slot del blocco |
+  | 1 | `… > col > row-cards > row-cards > pill` | home | righe annidate |
+  | 1 | `content[S] > panel-group > accordion > … > pill` | documentale | pill **dentro un accordion** |
+
+  Le prime sedici **non sono un difetto**: le multiwrap hanno gia' il proprio componente su
+  Layout, e le multi-pill sono fuori dalle 68 per definizione (il kit conta 118 pill su 91
+  fasce, e a pill sola sono 82, di cui 14 multiwrap). Le altre nove chiedono un giro con la
+  misura kit-side davanti — non una passata.
+
+  ⚠ **`cerca-risultati` e' migrata a sm e non alle altre tre bande**: e' un'incoerenza fra
+  bande della stessa pagina, cioe' il rilevatore di questo progetto applicato a se' stesso. A
+  xs, md e lg la catena e' `content-wrap[I] > container[S] > col > pill` — senza `row` — quindi
+  il classificatore la scarta correttamente; a sm ha la forma canonica. Da uniformare nel giro
+  che chiude le catene «senza `row`».
+- **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
+  grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
+- ✅ **ESEGUITO il 09/09 — le quattro voci a pill del catalogo `Fasce pronte` sono ripuntate
+  su `content-pills`**: `02-pill-lead` → `colonna=piena`, `03-pill-dettagli` · `04-pill-link` ·
+  `09-vetrina` → `colonna=stretta`. La variante e' stata scelta **dal kit** (`kit-68-fasce.tsv`,
+  incrociando la didascalia di ogni scheda: `landing` blocco 1 rampa `12/12/12/12`;
+  `scheda-default` blocchi `base` e `main-pills-collection-link` e `brand` blocco
+  `main-pills-showcase`, rampa `12/12/10/10 push 0/0/1/1`), non dalla geometria Figma — che
+  pero' la conferma: a 1024 (md, box 964) le quattro schede rendevano gia' `w 940 @ dx 42` e
+  `w 779 @ dx 122`, cioe' l'aritmetica Bootstrap del passo 3 al pixel.
+
+  **Posa identica riga per riga prima e dopo** su tutte e 12 le misure
+  (`scratchpad/migra-pills/catalogo-pose-{prima,dopo}.tsv`), **card invariate**
+  (1064×510 · 1064×1002 · 1064×506 · 1064×754), cancello delle 204 altezze **identico riga per
+  riga** al baseline (impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somma
+  678 931,6942) — previsto prima di misurare, perche' il catalogo non sta su «Pagine di
+  esempio» e nessuna main e' stata toccata. Igiene della page: **zero sbordi**.
+
+  ⚠ Cio' che il componente **non** porta resta come override d'istanza, e su `02-pill-lead`
+  erano due: `paddingTop` legato a `component/main/row-space/margin-top` sulla radice e
+  `paddingBottom` legato a `component/main-pills/margin-bottom` sul `container`. E il pin
+  `Typography Variant = pop` si copia dalla vecchia istanza: `content-pills` non lo porta di
+  proposito (il pop e' una classe del blocco di pagina), quindi e' del consumatore.
+
+  ⚠ **`09-vetrina` non contiene una `main-pills` ma una `pill-showcase`**, e lo slot la accetta:
+  la ricetta modella la **fascia**, non che cosa ci sta dentro.
+
+  ⚠ Il catalogo **e' il giunto che misura la migrazione**: 12 voci, di cui **9 su una ricetta
+  dedicata** (`content-pills` ×4, `content-cards` ×3, `content-outcome`, `content-search`) e
+  **3 ancora composizioni di `.content`** — `01-libera` (che e' la composizione libera per
+  definizione), `08-campagna` e `12-avanzamento`. Quindi «componente dedicato» e «composizione
+  documentata» non sono due convenzioni in concorrenza ma **il prima e il dopo dello stesso
+  lavoro**. ⚠ Il node-id che `CLAUDE.md` cita il 07/09 per `content_campaign` non risolve
+  perche' la page e' stata **rifatta**: il baseline committato di `copertura-cc.json` (07/09)
+  elenca la page `Fasce Content` con `content_outcome` 21426:130895, `content_showcase`
+  21426:131414 e `content_campaign` 21369:3885; oggi la page e' `Fasce content (WIP)` e al
+  loro posto ci sono i quattro `content-*` col trattino. La campagna e' **tornata una
+  composizione** (`08-campagna` porta un nodo `content-campaign-alfa`, istanza di `.content`).
+- ⚠ **Nessuna delle quattro ricette ha un template Code Connect**: `copertura_cc.mjs` (09/09,
+  col token — 19 pagine, 267 componenti vivi, 259 citati) elenca `content-outcome`,
+  `content-search`, `content-cards` e `content-pills` fra i **14 scoperti produttivi**.
+  Condizione **di pagina**, non regressione del passo 3, e con la stessa causa: una ricetta che
+  documenta una composizione non ha un markup proprio da emettere. Da decidere per la pagina.
+  ⚠ Nello stesso baseline sono comparsi fra gli scoperti `.carousel-b` e
+  `progress-profile-level`, che **non sono di questo giro**.
+- ⚠ **`Typography Variant`, incoerenza fra fratelli**: `content-search` pinna `pop`,
+  `content-cards` e `content-pills` no. La misura sta dalla parte di chi non pinna — 52 delle
+  68 fasce sono `display-pop` e 16 no, e in questo file il pop e' una classe del **blocco di
+  pagina** — quindi la correzione probabile e' togliere il pin a `content-search`, ma il suo
+  perimetro va misurato.
+- ⚠ **`content-cards`, due carrier per lo stesso ruolo dentro lo stesso set**: la variante
+  `title-layout=inline` lega il `fills` del titolo a `color/text/default`, `title-layout=separate`
+  a `text` (collection `Theme`) — e la seconda pinna per giunta `Theme = dark`.
+
+### 66-c · ~~Una sezione del diario vive in `scratchpad/CLAUDE.md`~~ — **CHIUSA il 09/09**
+
+⚠ **Il numero porta una lettera perche' `66` e' occupato TRE volte**, su tre rami paralleli e
+con tre contenuti diversi: `focused-rubin` lo da' a `content-cards title-layout=separate`,
+`cosa-chiudere` al criterio del tier, `compassionate-meitner` a questa. Non e' un difetto di
+forma — e' che tre sessioni hanno preso lo stesso numero libero lo stesso giorno, e al merge
+nessuno le puo' appaiare. La `-c` dice **quale** delle tre e' questa; le altre due sono
+state rinumerate **`66-a`** (`content-cards`) e **`66-b`** (il criterio del tier) al merge
+del 09/09, con la nota di dove stavano — e' la ricetta gia' usata per i duplicati `6`,
+`56` e `57`.
+
+**Il difetto.** `scratchpad/CLAUDE.md` conteneva una **sezione intera del diario di progetto**
+— «La sagoma `content-pattern` ai padri (13/08)», 42 righe — che nel `CLAUDE.md` di radice non
+c'era. E' il costo, mai pagato, della trappola che il diario stesso registra: *la working
+directory di Bash persiste fra una chiamata e l'altra, quindi un `cat >> CLAUDE.md` scritto
+dopo un `cd` dimenticato finisce in `scratchpad/CLAUDE.md`*. La nota della trappola c'e' dal
+04/09; la sezione non era mai stata rimessa a posto (commit `6022ee6`, 13/08 — **ventisette
+giorni**).
+
+**Trovata da `compassionate-meitner-11h5v0`, che l'ha documentata e lasciata aperta** (il file
+e' ancora li' su quel ramo). Chiusa qui dopo aver verificato che nessuno la stesse gia'
+riparando — che e' il controllo che questo stesso giro aveva appena imparato a fare **prima**
+del lavoro invece che al merge.
+
+**Fatto**: la sezione rimessa in `CLAUDE.md` **al suo posto cronologico** — in coda alla fila
+del 13/08, prima di «Concept B … (14/08)», non appesa in fondo dove sarebbe finita fuori
+sequenza di un mese; `scratchpad/CLAUDE.md` cancellato; giunzioni verificate a una riga vuota
+per lato, e il diario di giro che la sezione cita
+(`scratchpad/content-pattern-ai-padri.md`) c'e'.
+
+> **Il capitolo mancava, non la conoscenza — e per questo nessuno lo cercava.** Il pattern e'
+> citato **cinque volte** nel diario di radice come forma stabilita (*main per il meccanismo,
+> istanza per la scelta*): il file rimandava a un precedente il cui verbale non esisteva, e
+> ogni citazione lo faceva sembrare presente. E' la firma delle voci che sopravvivono piu' a
+> lungo — *un riferimento a una prova assente si legge come la prova*.
+
+> **Un `CLAUDE.md` dentro una sottocartella non e' un file di appunti: e' una MEMORIA scopata
+> a quella directory**, che Claude Code carica lavorando li' dentro. Quindi il difetto non era
+> solo che il capitolo mancasse dal diario: era che un pezzo di diario si applicasse a
+> `scratchpad/` e a nient'altro. Corollario per chi cerca la classe: si censisce con
+> `find . -name 'CLAUDE.md' -not -path './.git/*'` — la risposta giusta e' **uno**.
+
+> **Il perimetro di una sezione spostata e' il suo contenuto, non la sua posizione**: dentro
+> c'erano quattro lezioni (`>`), **due fatti API** (`constraints` non e' sovrascrivibile su
+> un'istanza; `componentPropertyDefinitions` e' chiavato col suffisso `#id`, quindi una guardia
+> `'nome' in def` e' sempre falsa) e un residuo dichiarato di 0,1875px. Un file di appunti non
+> ha bisogno di essere letto prima di cancellarlo; questo si'.
+
+### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09
+
+**39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
+fatto del kit, e nessuna delle due lo sa.
+
+**La misura kit-side** (`.content` che contengono un `includes-da/object/cards-*`, tutte le
+pagine di **produzione** — lo showcase `ui-elements-cards.shtml` escluso, vale 30 fasce da
+solo): **44 fasce**, **23 con titolo in linea**, **12 con titolo separato**, 9 senza titolo. E
+la partizione contro `content-multiwrap` è **perfetta nei due versi**: **12 su 12** dei
+`separate` lo portano, **0 su 23** degli `inline`.
+
+Cioè `title-layout=separate` **è** il caso `.content-multiwrap` — che è esattamente ciò che
+`content-pills` dichiara in descrizione di **non** modellare, lasciandolo al consumatore.
+
+**Che cosa decidere** (è una decisione di modello, non una misura):
+- o `content-cards` smette di modellarlo e i 12 casi tornano composizione di pagina, come su
+  `content-pills` — e allora le 39 istanze vanno migrate;
+- o `content-pills` lo modella anche lui, e allora la sua descrizione va riscritta;
+- o si dichiara che le due famiglie divergono di proposito, con la ragione in **entrambe** le
+  descrizioni — che è l'unica uscita a costo zero, e va scritta perché altrimenti il prossimo
+  censimento la riapre.
+
+⚠ **E dentro `content-cards` l'asse porta due spaziature con carrier diversi fra i suoi due
+valori**: heading container `paddingTop` **24** (`inline`) contro **32** (`separate`), radice
+`paddingBottom` **32** contro **8** — su `inline` sono **legate a variabili**, su `separate`
+**letterali**. L'incoerenza fra i due valori dello stesso asse non chiede il kit per essere
+aperta; il valore giusto sì.
+
+**Dove sta la prova**: `PIANO-FASCE-CONTENT.md` §12, e la descrizione di `content-cards`
+(`21657:13590`), che porta l'ancora e i numeri.
+
+---
+
+## Giro del 09/09 — gli otto commenti aperti, chiusi
+
+Passo 0 di un giro nuovo: **54 radici aperte, nove dal 01/09, otto senza risposta**. Tutti e
+otto lavorati e con la risposta pubblicata nel thread (⚠ la REST **sa rispondere ma non
+risolvere**: la spunta la mette una persona nell'interfaccia, quindi *la risposta è il
+verbale*). Cancello: **204 frame, quattro impronte identiche riga per riga al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), zero stantie e zero sbordi, misurato
+dopo ognuno dei sei interventi.
+
+| thread | esito |
+|---|---|
+| «per i fieldset c'è un componente di layout apposta» + «hai reso con un component questo fieldset ma non il successivo» | **100 FRAME grezzi migrati** a istanze di `form-fieldset`: xs 24 · sm 25 · md 25 · lg 25, e dopo **26 istanze e zero grezzi su ognuna delle quattro bande** |
+| «perché qui c'è questo bordo viola?» | `list-file` (`11867:10704`) portava lo stroke `#9747ff` dell'**arredo di Figma** su un COMPONENT che set non è. Tolto; 770×157,6 prima e dopo |
+| «forse solo example va bene» | `EXAMPLE / DOC` → **`EXAMPLE`** su sette blocchi (14 nodi: nome del blocco + testo della pill), residuo **zero** |
+| «dovrebbe essere un atom» ×3 | `.carousel-dot`, `.progress-bar-item`, `.progress-bar-circle` retierati ad ATOM (punto, pill, colori del tier). **Costo scritto nella voce 66** |
+| «fix posizione» | quattro `slick-dots` larghi **743** (il valore di xs) in righe da 940 e 1140 → i puntini ~198px a sinistra del centro. Corretti; dodici contenitori su dodici al kit |
+| «togliamo variante sr-only» | **non eseguito**: misurato e riportato, v. voce 67 |
+
+> **La migrazione dei fieldset è geometry-preserving perché i due modelli portano il separatore
+> con la stessa aritmetica, non perché il numero torna.** Il grezzo lo scrive come
+> `paddingBottom 8 + strokeBottomWeight 8` (con `strokesIncludedInLayout`), la variante come
+> figlio `separator` alto 16 = padTop 8 + stroke 8: migrando si mette `separator=true` e
+> `paddingBottom=0`. Delta **0 su tutti e cento**, letto per nodo *dentro* la passata che
+> scrive — e il cancello a fine giro è la conferma indipendente, non la prova.
+
+> ⚠ **Due nodi non migrati, di proposito, e il predicato è la lezione.** Si chiamano
+> `fieldset › .form-group · …`: non sono fieldset, sono la `.form-group` **dentro** il
+> fieldset, e il nome comincia per «fieldset». Un predicato `/^fieldset/` li prende;
+> `^fieldset(\.separator)?( ·|$)` no — perché descrive **l'elemento**, non chi lo nomina.
+
+> **La passata si scrive raggruppando per GENITORE, non per bersaglio.** `insertChild`
+> rigenera gli id dei fratelli, quindi una lista di target raccolta prima si invalida a metà;
+> risolvendo invece il **genitore** per id a ogni giro e cercando il primo grezzo fra i suoi
+> figli, ogni iterazione parte da uno stato fresco. Nel giro precedente due nodi erano falliti
+> con «genitore non risolve» proprio per questo.
+
+### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
+
+I tre set sono ATOM come chiesto. **Ma il criterio scritto in `CLAUDE.md` direbbe building
+block per due di loro**, e il costo non è teorico: il punto come primo carattere **esclude
+dalla libreria pubblicata**, quindi quei componenti non si inseriscono più dal pannello.
+
+Il predicato del progetto è: *«è figlio diretto di uno SLOT, oppure è composto direttamente in
+pagina? Se sì, l'utente lo usa»* ⇒ building block. Censito sulle 204 bande, entrando in
+un'INSTANCE **solo attraverso uno SLOT**:
+
+| set | istanze autorate | dove | il criterio direbbe |
+|---|---:|---|---|
+| `.carousel-dot` | **140** | tutte figlie dirette dello SLOT `Dots` | building block |
+| `.progress-bar-item` | **88** | tutte figlie dirette dello SLOT `Segments` | building block |
+| `.progress-bar-circle` | **0** | — | atom ✅ |
+
+⚠ **E su `.carousel-dot` il retier revoca DUE decisioni precedenti, tutte e due misurate**, che
+la sua stessa descrizione portava scritte: il 28/08 «PUBBLICO, il punto è stato tolto» e il
+02/09 «riclassificato da atom a BUILDING BLOCK». Sono state revocate **esplicitamente** nella
+descrizione nuova invece che sovrascritte in silenzio — *una decisione che cambia per la terza
+volta senza che le prime due siano nominate è indistinguibile da una svista.*
+
+⚠ E il numero che avevo in appunto per `.progress-bar-item` era **108**; ri-misurato prima di
+pubblicarlo è **88**. *Un numero in un backlog è la fotografia del giorno in cui è stato
+scritto* — settima volta.
+
+**Che cosa serve per chiuderla**: una regola, non tre decisioni. O il criterio resta quello
+scritto (e allora questi due tornano building block), oppure se ne aggiunge uno che li copra —
+per esempio *«un pezzo che vive solo dentro il proprio contenitore e non ha senso da solo è
+atom anche se sta in uno slot»* — e allora va applicato a **tutta** la popolazione con quella
+firma, non ai tre che sono stati notati.
+
+### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09
+
+Il commento dice «togliamo variante sr-only». Non eseguito, e i numeri dicono perché.
+
+⚠ **Il pin cade su `main-pills`** (`tone=default, breakpoint=sm`, page Layout), che varianti
+`sr-only` non ne ha: il bersaglio è quasi certamente `form-fieldset`, e va confermato.
+
+| | `sr-only` | `label-like` | senza legend |
+|---|---:|---:|---:|
+| **Figma** (istanze vive sulle 204 bande) | **128** | **0** | non modellata |
+| **kit** (sorgente, `__*` esclusi) | **42** | **7** | **10** |
+
+Il kit ha **59 fieldset e 49 legend**, quindi dieci fieldset senza nessuna legend — una terza
+forma che il set non rappresenta. E la property `Legend` porta il **default** su tutte e 128 le
+istanze, perché con `sr-only` la legend non si vede.
+
+**Tre modelli possibili**, e la scelta è di design system:
+1. **togliere `label-like`** (7 casi nel kit, 0 in Figma) e tenere `sr-only`: il set resta
+   senza assi e i sette casi diventano un override;
+2. **tenere l'asse com'è**: modella una differenza che il kit ha davvero, al costo di una
+   variante inutilizzata;
+3. **rifarlo a tre valori** — `sr-only | label-like | nessuna` — l'unico in cui il modello e il
+   kit hanno lo stesso numero di forme.
+
+Il 3 è quello che chiuderebbe anche i dieci fieldset senza legend, che oggi nessuna variante
+rappresenta.
+
+
+---
+
+### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09
+
+Non sono una regressione del merge: sono drift fra i template e il file vivo, che
+`origin/main` **non poteva vedere** perché il suo `scratchpad/cc/varianti-vive.txt` era la
+fotografia vecchia (173 righe, generata con nomi di page che non esistono più). Riunendo i
+rami, lo snapshot fresco di #73 (166 righe) si è trovato accanto ai template di #69/#70, e il
+gate ha smesso di tacere.
+
+| | conteggio |
+|---|---:|
+| `origin/main`, snapshot vecchio | 7 |
+| `#73` da solo, snapshot fresco | 17 |
+| **dopo il merge** | **8 + 2 «senza assi»** |
+
+> **La voce 19 dice «un gate che legge un dump stale non è silenzioso: è verde». Questo è lo
+> stesso fatto visto dal lato del merge: due rami possono essere ognuno verde sul PROPRIO
+> perimetro e rossi appena si guardano insieme, perché uno porta la misura e l'altro la
+> fotografia con cui la si confronta.** Il conto che decide non è il numero di problemi ma
+> **quale snapshot** lo produce: 7 su una fotografia cieca vale meno di 8 su una fresca.
+
+**I due grossi, e perché NON si correggono a mano.** `#69`/`#70` hanno rifatto le recipe di
+`.grid-column` e `.grid-row` in Figma e non hanno aggiornato i template: `getEnum` su un
+valore che il set non ha restituisce `undefined`, quindi oggi **ogni colonna e ogni riga
+emettono `class="undefined"`** — la firma già pagata tre volte (`Full Width At Xs`, `Is Link`,
+`Icon Position`), col markup che resta valido e nessun gate di tipo che se ne accorga.
+
+⚠ **E il rename non è una tabella di traduzione**: i nomi vecchi del template **non
+corrispondono alle classi che emette** — `half` emette `col-sm-6` mentre la rampa nuova si
+chiama `xs-12-sm-4`, `third` emette `col-sm-6 col-md-4` contro `xs-12-sm-6`. E `centered`
+emette `col-md-10 col-md-push-1`, mentre il nome nuovo `xs-12-md-10` **il push non lo porta**:
+è un secondo carrier (`container/col-md-push-1`), e decidere se il template debba emetterlo
+è una domanda kit-side, non una rinomina.
+
+**Che cosa serve per chiuderla**: misurare, per ognuna delle otto rampe vive, quali classi il
+kit scrive davvero — la base c'è già (`tools/gate/infissi_colonna.py`, 51 pagine assemblate,
+3299 celle, 79 rampe) — e poi riscrivere le due mappe dal nome della rampa, che *è* il
+selettore. ⚠ Il nome nuovo si legge come `col-<segmento>` per segmento, e quella lettura è
+corretta per sette rampe su otto: l'ottava è `centered`, ed è quella che va decisa.
+
+**Gli altri sei**, più piccoli e ognuno con la propria causa:
+
+| template | asse | disaccordo |
+|---|---|---|
+| `accordion-posteid-credentials` | `breakpoint` | il set ha `xs-sm`/`md-lg`, il template mappa `xs`/`sm`/`md`/`lg` |
+| `table-row` | `columns` | l'asse **non esiste più** nel set (`10663:13760`): vivi `type`, `state` |
+| `layout-content-multiwrap` | `pattern` | il set ha anche `none`, non mappato |
+| `layout-grid-row` | `recipe` | `default` → **`base`**, cioè la parola riservata all'ancora (`PIANO.md`) |
+
+E due «senza assi nello snapshot» — `progress-profile-level` (`3969:30230`) e
+`.carousel-b` (`2885:36225`) — che vanno interrogati sul file vivo prima di dire se il nodo
+non risolve più o se semplicemente non è un set.
+
+📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
+snapshot rigenerabile con `tools/dump_varianti.js`.

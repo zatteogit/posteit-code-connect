@@ -155,3 +155,11 @@ scratchpad/uiform-scatti/
 # 422: un glob che dichiara di escludere cio' che il repo contiene e' esso stesso un
 # dato falso. Resta una decisione di chi possiede il repo (RESIDUI, classe artefatti).
 scratchpad/cta/*.png
+
+# Gli scatti di controllo dell'overlay (`scratchpad/overlay/*.png`, tranne il
+# tassello): sono materiale di verifica, non il verdetto — nel repo restano il
+# generatore del tassello (`tile.py`, che porta la formula) e il rapporto. Il
+# tassello `hatch-8.png` invece SI tiene: e' l'asset da cui viene l'imageHash
+# caricato in Figma, e senza di lui il tratteggio non e' rigenerabile.
+scratchpad/overlay/*.png
+!scratchpad/overlay/hatch-8.png

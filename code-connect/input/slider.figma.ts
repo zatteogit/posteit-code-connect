@@ -29,11 +29,16 @@ const isDisabled = instance.getEnum('state', {
   disabled: true,
 })
 
-// `value` in Figma è un ENUM a tre valori, non un numero — vedi DIVERGENZE
-// punto 1. Tutti e tre sono mappati.
+// `value` in Figma è un ENUM a cinque valori, non un numero — vedi DIVERGENZE
+// punto 1. Tutti e cinque sono mappati: `getEnum` su un valore non mappato
+// restituisce `undefined`, quindi l'attributo uscirebbe `value=""` senza che
+// nessun gate se ne accorga (il markup resta valido). ⚠ `25` e `75` sono nati
+// dopo questo template, e sono proprio i due che il kit rende davvero.
 const value = instance.getEnum('value', {
   0: '0',
+  25: '25',
   50: '50',
+  75: '75',
   100: '100',
 })
 
@@ -67,10 +72,10 @@ const item5 = itemAt(4)
 const rangeClasses = ['form-range', isDisabled ? 'form-range-disabled' : ''].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `value` È UN ENUM A TRE VALORI (0 / 50 / 100), ma nel DOM è un numero
-//    qualsiasi fra `min` e `max`: gli esempi del kit usano 25, 75 e 50 con step
-//    0.1, 5 e 25. Le tre varianti documentano tre posizioni del cursore, non le
-//    uniche possibili. Serve una property TEXT (o NUMBER) `value`, più `min`,
+// 1) `value` È UN ENUM A CINQUE VALORI (0 / 25 / 50 / 75 / 100), ma nel DOM è
+//    un numero qualsiasi fra `min` e `max`. Le cinque varianti documentano
+//    cinque posizioni del cursore, non le uniche possibili; il kit ne rende TRE
+//    (25, 75 e 50). Serve una property TEXT (o NUMBER) `value`, più `min`,
 //    `max` e `step`, che oggi non esistono affatto: senza `step` la barra a
 //    tacche non è configurabile.
 // 2) `state` HA TRE VALORI DI CUI DUE UGUALI: `default` ed `enabled` producono
@@ -92,7 +97,10 @@ const rangeClasses = ['form-range', isDisabled ? 'form-range-disabled' : ''].fil
 //    nel kit `step="0.1"` con cinque marcatori produce una barra continua con
 //    tacche solo decorative, mentre `step="25"` la rende davvero a scatti. Sono
 //    due controlli diversi che condividono il markup — da distinguere con una
-//    variante.
+//    variante. ⚠ E i tre slider del kit hanno `step` 25 / 0.1 / 5 sui valori
+//    25 / 75 / 50: una corrispondenza value→step su tre casi è una coincidenza
+//    del campione, non una regola, quindi qui `step` resta cablato a 25 e
+//    dichiarato invece che dedotto.
 export default {
   example: figma.code`
     <div class="container-range-slider">

@@ -1,0 +1,229 @@
+assistenza-home — xs	stretta	12	3608.3	390	430
+assistenza-home — md	stretta	122	3161.1	779	302
+assistenza-chiamaci — xs	stretta	12	1970	390	229
+assistenza-chiamaci — xs	stretta	12	2215	390	930
+assistenza-chiamaci — md	stretta	122	1638	779	146
+assistenza-chiamaci — md	stretta	122	1816	779	730
+assistenza-recupero-credenziali — xs	stretta	12	866	390	270
+assistenza-recupero-credenziali — md	stretta	122	677	779	128
+cerca — xs	piena	12	310	390	534.99
+cerca — md	piena	42	364	940	395
+gamma · Gamma prodotto — xs	stretta	12	3213	390	832
+gamma · Gamma prodotto — xs	stretta	12	4061	390	430
+gamma · Gamma prodotto — md	stretta	122	2258	779	584
+gamma · Gamma prodotto — md	stretta	122	2874	779	302
+home · Homepage — xs	piena	12	2145	390	534.99
+home · Homepage — xs	stretta	12	5271.84	390	229
+home · Homepage — md	piena	42	1877	940	395
+home · Homepage — md	stretta	122	4095.69	779	146
+hub-scheda — xs	stretta	12	736	390	494
+hub-scheda — xs	stretta	12	1246	390	515
+hub-scheda — xs	stretta	12	1777	390	278.25
+hub-scheda — xs	stretta	12	2071.25	390	332.25
+hub-scheda — md	stretta	122	788.5	779	342
+hub-scheda — md	stretta	122	1162.5	779	371
+hub-scheda — md	stretta	122	1565.5	779	504.23
+hub-scheda — md	stretta	122	2101.73	779	558.23
+landing — xs	piena	12	749	390	206
+landing — xs	piena	12	2161	390	497.99
+landing — xs	piena	12	2674.99	390	497.99
+landing — xs	piena	12	3188.99	390	534.99
+landing — xs	stretta	12	10293.98	390	930
+landing — md	piena	42	611	940	250
+landing — md	piena	42	1399	940	362
+landing — md	piena	42	1793	940	362
+landing — md	piena	42	2187	940	395
+landing — md	stretta	122	5394	779	730
+premium — xs	piena	12	749	390	206
+premium — xs	piena	12	2161	390	497.99
+premium — xs	piena	12	2674.99	390	497.99
+premium — xs	piena	12	3188.99	390	534.99
+premium — xs	stretta	12	10293.98	390	930
+premium — md	piena	42	611	940	250
+premium — md	piena	42	1399	940	362
+premium — md	piena	42	1793	940	362
+premium — md	piena	42	2187	940	395
+premium — md	stretta	122	5394	779	730
+milano-cortina — xs	stretta	12	793	390	58
+milano-cortina — md	stretta	122	655	779	74
+brand · Pagina Brand — xs	piena	12	256	390	534.99
+brand · Pagina Brand — xs	stretta	12	3812.24	390	456
+brand · Pagina Brand — xs	stretta	12	5229.24	390	58
+brand · Pagina Brand — md	piena	42	324	940	395
+brand · Pagina Brand — md	stretta	122	3101.25	779	500
+brand · Pagina Brand — md	stretta	122	4215.25	779	74
+a01 · Concept A (Elenco) — xs	stretta	12	1684	390	58
+a01 · Concept A (Elenco) — md	stretta	122	1314.19	779	74
+a02 · Concept A (Elenco, no prezzo) — xs	stretta	12	1836	390	58
+a02 · Concept A (Elenco, no prezzo) — md	stretta	122	1740.19	779	74
+a03 · Concept A (Tabella) — xs	stretta	12	1729	390	58
+a03 · Concept A (Tabella) — md	stretta	122	1337.19	779	74
+a04 · Concept A (Base) — xs	stretta	12	1478	390	58
+a04 · Concept A (Base) — md	stretta	122	1122.19	779	74
+a05 · Concept A (Boxed) — xs	stretta	12	1540	390	58
+a05 · Concept A (Boxed) — md	stretta	122	1248.19	779	74
+a06 · Concept A (Promo) — xs	stretta	12	1696	390	58
+a06 · Concept A (Promo) — md	stretta	122	1314.19	779	74
+b01 · Concept B (Elenco) — xs	stretta	12	1622	390	58
+b01 · Concept B (Elenco) — md	stretta	122	1268.19	779	74
+b02 · Concept B (Elenco, no prezzo) — xs	stretta	12	1570	390	58
+b02 · Concept B (Elenco, no prezzo) — md	stretta	122	1268.19	779	74
+b03 · Concept B (Tabella) — xs	stretta	12	1613	390	58
+b03 · Concept B (Tabella) — md	stretta	122	1271.19	779	74
+b04 · Concept B (Boxed) — xs	stretta	12	1496	390	58
+b04 · Concept B (Boxed) — md	stretta	122	1208.19	779	74
+b05 · Concept B (Base) — xs	stretta	12	1400	390	58
+b05 · Concept B (Base) — md	stretta	122	1208.19	779	74
+scheda-default · Scheda prodotto — xs	stretta	12	980	390	1148
+scheda-default · Scheda prodotto — xs	stretta	12	3118	390	456
+scheda-default · Scheda prodotto — xs	stretta	12	3590	390	956
+scheda-default · Scheda prodotto — xs	stretta	12	6140	390	930
+scheda-default · Scheda prodotto — xs	stretta	12	8140	390	832
+scheda-default · Scheda prodotto — xs	stretta	12	8988	390	430
+scheda-default · Scheda prodotto — xs	piena	12	9434	390	497.99
+scheda-default · Scheda prodotto — xs	piena	12	11511.99	390	497.99
+scheda-default · Scheda prodotto — xs	piena	12	13705.99	390	534.99
+scheda-default · Scheda prodotto — xs	stretta	12	14256.98	390	368
+scheda-default · Scheda prodotto — md	stretta	122	726.19	779	798
+scheda-default · Scheda prodotto — md	stretta	122	2050.19	779	500
+scheda-default · Scheda prodotto — md	stretta	122	2582.19	779	552.59
+scheda-default · Scheda prodotto — md	stretta	122	4106.78	779	730
+scheda-default · Scheda prodotto — md	stretta	122	6026.78	779	584
+scheda-default · Scheda prodotto — md	stretta	122	6642.78	779	302
+scheda-default · Scheda prodotto — md	piena	42	6976.78	940	362
+scheda-default · Scheda prodotto — md	piena	42	7880.78	940	362
+scheda-default · Scheda prodotto — md	piena	42	8813.78	940	395
+scheda-default · Scheda prodotto — md	stretta	122	9240.78	779	248
+approfondimento · Approfondimento — xs	stretta	12	250	390	1546
+approfondimento · Approfondimento — xs	stretta	12	1812	390	58
+approfondimento · Approfondimento — md	stretta	122	334.19	779	1220
+approfondimento · Approfondimento — md	stretta	122	1586.19	779	74
+documentale · Documentale — xs	piena	12	350	390	60
+documentale · Documentale — md	piena	42	385	940	60
+serv-online-pagamenti — xs	piena	12	1958.4	390	534.99
+serv-online-pagamenti — xs	stretta	12	2509.39	390	930
+serv-online-pagamenti — md	piena	42	1272	940	395
+serv-online-pagamenti — md	stretta	122	1699	779	730
+serv-online-spedizioni — xs	piena	12	2195.1	390	497.99
+serv-online-spedizioni — xs	stretta	12	2709.09	390	930
+serv-online-spedizioni — md	piena	42	1342	940	362
+serv-online-spedizioni — md	stretta	122	1736	779	730
+menu · Menu (drilldown aperto) — xs	stretta	12	1624	336	58
+menu · Menu (drilldown aperto) — md	stretta	122	1218.19	779	74
+menu-detail · Menu (drilldown, livello 2) — xs	stretta	12	1624	336	58
+menu-detail · Menu (drilldown, livello 2) — md	stretta	122	1218.19	779	74
+assistenza-home — sm	stretta	24	3792.65	720	294
+assistenza-home — lg	stretta	127	3011.1	946	276
+assistenza-chiamaci — sm	stretta	24	1552	720	146
+assistenza-chiamaci — sm	stretta	24	1722	720	730
+assistenza-chiamaci — lg	stretta	127	1696	946	146
+assistenza-chiamaci — lg	stretta	127	1874	946	688
+assistenza-recupero-credenziali — sm	stretta	24	634	720	128
+assistenza-recupero-credenziali — lg	stretta	127	705	946	128
+cerca — sm	piena	24	346	720	395
+cerca — lg	piena	30	384	1140	395
+cerca-risultati — sm	piena	24	2073	720	248
+gamma · Gamma prodotto — sm	stretta	24	2219	720	584
+gamma · Gamma prodotto — sm	stretta	24	2827	720	294
+gamma · Gamma prodotto — lg	stretta	194	2258	946	612
+gamma · Gamma prodotto — lg	stretta	194	2902	946	276
+home · Homepage — sm	piena	24	1852	720	395
+home · Homepage — sm	stretta	24	4018.54	720	146
+home · Homepage — lg	piena	97	1825	1140	395
+home · Homepage — lg	stretta	194	3736	946	146
+hub-scheda — sm	stretta	24	1050.75	720	342
+hub-scheda — sm	stretta	24	1416.75	720	371
+hub-scheda — sm	stretta	24	1811.75	720	470.88
+hub-scheda — sm	stretta	24	2306.63	720	524.88
+hub-scheda — lg	stretta	194	808.5	946	338
+hub-scheda — lg	stretta	194	1178.5	946	367
+hub-scheda — lg	stretta	194	1577.5	946	604
+hub-scheda — lg	stretta	194	2213.5	946	658
+landing — sm	piena	24	538	720	278
+landing — sm	piena	24	1354	720	362
+landing — sm	piena	24	1740	720	362
+landing — sm	piena	24	2126	720	395
+landing — sm	stretta	24	6573	720	730
+landing — lg	piena	97	611	1140	256
+landing — lg	piena	97	1381	1140	362
+landing — lg	piena	97	1775	1140	362
+landing — lg	piena	97	2169	1140	395
+landing — lg	stretta	194	5340	946	688
+premium — sm	piena	24	538	720	278
+premium — sm	piena	24	1354	720	362
+premium — sm	piena	24	1740	720	362
+premium — sm	piena	24	2126	720	395
+premium — sm	stretta	24	6573	720	730
+premium — lg	piena	97	611	1140	250
+premium — lg	piena	97	1375	1140	362
+premium — lg	piena	97	1769	1140	362
+premium — lg	piena	97	2163	1140	395
+premium — lg	stretta	194	5334	946	688
+milano-cortina — sm	stretta	24	582	720	74
+milano-cortina — lg	stretta	194	655	946	74
+brand · Pagina Brand — sm	piena	24	284	720	395
+brand · Pagina Brand — sm	stretta	24	3061.25	720	500
+brand · Pagina Brand — sm	stretta	24	4255.25	720	74
+brand · Pagina Brand — lg	piena	97	332	1140	395
+brand · Pagina Brand — lg	stretta	194	2647.25	946	506
+brand · Pagina Brand — lg	stretta	194	3757.25	946	74
+a01 · Concept A (Elenco) — sm	stretta	24	1296	720	74
+a01 · Concept A (Elenco) — lg	stretta	194	1369	946	74
+a02 · Concept A (Elenco, no prezzo) — sm	stretta	24	1568	720	74
+a02 · Concept A (Elenco, no prezzo) — lg	stretta	194	1701	946	74
+a03 · Concept A (Tabella) — sm	stretta	24	1293	720	74
+a03 · Concept A (Tabella) — lg	stretta	194	1440	946	74
+a04 · Concept A (Base) — sm	stretta	24	1106	720	74
+a04 · Concept A (Base) — lg	stretta	194	1177	946	74
+a05 · Concept A (Boxed) — sm	stretta	24	1204	720	74
+a05 · Concept A (Boxed) — lg	stretta	194	1295	946	74
+a06 · Concept A (Promo) — sm	stretta	24	1332	720	74
+a06 · Concept A (Promo) — lg	stretta	194	1369	946	74
+b01 · Concept B (Elenco) — sm	stretta	24	1252	720	74
+b01 · Concept B (Elenco) — lg	stretta	194	1323	946	74
+b02 · Concept B (Elenco, no prezzo) — sm	stretta	24	1200	720	74
+b02 · Concept B (Elenco, no prezzo) — lg	stretta	194	1323	946	74
+b03 · Concept B (Tabella) — sm	stretta	24	1227	720	74
+b03 · Concept B (Tabella) — lg	stretta	194	1374	946	74
+b04 · Concept B (Boxed) — sm	stretta	24	1186	720	74
+b04 · Concept B (Boxed) — lg	stretta	194	1249	946	74
+b05 · Concept B (Base) — sm	stretta	24	1140	720	74
+b05 · Concept B (Base) — lg	stretta	194	1235	946	74
+scheda-default · Scheda prodotto — sm	stretta	24	712	720	822
+scheda-default · Scheda prodotto — sm	stretta	24	2060	720	500
+scheda-default · Scheda prodotto — sm	stretta	24	2584	720	543.69
+scheda-default · Scheda prodotto — sm	stretta	24	4171.69	720	730
+scheda-default · Scheda prodotto — sm	stretta	24	5979.69	720	584
+scheda-default · Scheda prodotto — sm	stretta	24	6587.69	720	294
+scheda-default · Scheda prodotto — sm	piena	24	6905.69	720	362
+scheda-default · Scheda prodotto — sm	piena	24	8131.69	720	362
+scheda-default · Scheda prodotto — sm	piena	24	9431.69	720	395
+scheda-default · Scheda prodotto — sm	stretta	24	9850.69	720	248
+scheda-default · Scheda prodotto — lg	stretta	194	742.6	946	836
+scheda-default · Scheda prodotto — lg	stretta	194	2110.6	946	506
+scheda-default · Scheda prodotto — lg	stretta	194	2648.6	946	588
+scheda-default · Scheda prodotto — lg	stretta	194	4170.6	946	688
+scheda-default · Scheda prodotto — lg	stretta	194	5982.6	946	612
+scheda-default · Scheda prodotto — lg	stretta	194	6626.6	946	276
+scheda-default · Scheda prodotto — lg	piena	97	6934.6	1140	362
+scheda-default · Scheda prodotto — lg	piena	97	7820.6	1140	362
+scheda-default · Scheda prodotto — lg	piena	97	8759.6	1140	395
+scheda-default · Scheda prodotto — lg	stretta	194	9186.6	946	248
+approfondimento · Approfondimento — sm	stretta	24	266	720	1268
+approfondimento · Approfondimento — sm	stretta	24	1558	720	74
+approfondimento · Approfondimento — lg	stretta	194	353	946	1242
+approfondimento · Approfondimento — lg	stretta	194	1627	946	74
+documentale · Documentale — sm	piena	24	338	720	60
+documentale · Documentale — lg	piena	97	413	1140	60
+serv-online-pagamenti — sm	piena	24	1346	720	395
+serv-online-pagamenti — sm	stretta	24	1765	720	730
+serv-online-pagamenti — lg	piena	97	1202	1140	395
+serv-online-pagamenti — lg	stretta	194	1629	946	688
+serv-online-spedizioni — sm	piena	24	1463	720	362
+serv-online-spedizioni — sm	stretta	24	1849	720	730
+serv-online-spedizioni — lg	piena	97	1302	1140	362
+serv-online-spedizioni — lg	stretta	194	1696	946	688
+menu · Menu (drilldown aperto) — sm	stretta	24	1272	720	74
+menu · Menu (drilldown aperto) — lg	stretta	194	1315	946	74
+menu-detail · Menu (drilldown, livello 2) — sm	stretta	24	1272	720	74
+menu-detail · Menu (drilldown, livello 2) — lg	stretta	194	1315	946	74

@@ -12,7 +12,7 @@ const sizeClass = instance.getEnum('Size', {
   xs: 'btn-xs',
 })
 
-// [Margin] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE. Misurato il 06/09
+// [Padding] L'ASSE PORTA IL PADDING ORIZZONTALE, NON UN MARGINE. Misurato il 06/09
 // sul gemello `button-default`, e vale identico qui: le due varianti misurano 76 e
 // 84 con la stessa etichetta, cioe' 0 e 4 di padding per lato — i due casi del kit
 //     .btn-xs.btn-default:not(.btn-cta)         padding: 2px 0     (core.css:9967)
@@ -126,7 +126,7 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass]
 // Due elementi affiancati non isolano il tag, perché
 // `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
 // 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
-// modellata dall'asse Margin.
+// modellata dall'asse Padding.
 const isLink = instance.getBoolean('Is Link')
 
 export default {
