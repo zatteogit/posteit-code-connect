@@ -10,7 +10,7 @@ lavora. Tutto il resto si apre su richiesta.
 
 | dove | cosa c'è | quando si apre |
 |---|---|---|
-| **`DIARIO.md`** | la cronaca dei 336 giri (26/07 → 09/09), con Σ, impronte e prove | quando si riapre la schermata o la famiglia che descrive |
+| **`DIARIO.md`** | la cronaca dei 352 giri (26/07 → 10/09), con Σ, impronte e prove | quando si riapre la schermata o la famiglia che descrive |
 | `RESIDUI.md` | **le voci aperte, in un posto solo** | a inizio giro, per scegliere cosa fare |
 | `PIANO.md` · `PIANO-SCHERMATE.md` · `PIANO-ARCHITETTURA.md` | governo e ordine di esecuzione | quando si sceglie il prossimo lavoro |
 | `CENSIMENTO.md` | copertura kit ⇄ Figma **e i difetti del KIT da segnalare** | quando si trova un difetto del kit |
@@ -23,6 +23,15 @@ lavora. Tutto il resto si apre su richiesta.
 > `DIARIO.md`; in questo file sale **solo** ciò che cambia una regola, un fatto del kit o
 > una trappola — e allora si aggiorna la voce che esiste, non se ne aggiunge una accanto.
 > Le voci aperte vanno in `RESIDUI.md`, mai nella coda del giro che le trova.
+
+> ⚠ **Un rimando a un precedente il cui verbale non esiste si legge come la prova.** Una
+> sezione intera è vissuta ventisette giorni in `scratchpad/CLAUDE.md` — un `cd` dimenticato
+> in un `cat >>` — e nessuno la cercava perché il diario la citava **cinque volte** come
+> forma stabilita: non un buco, un **rinvio a un buco**, che è la classe di assenze che dura
+> di più. Il predicato non è rileggere il diario, è chiedere di ogni precedente citato **dove
+> sta scritto**. ⚠ E un `CLAUDE.md` in una sottocartella non è un file di appunti: è una
+> **memoria scopata a quella directory**, che il motore carica lavorando lì dentro —
+> `find . -name CLAUDE.md -not -path './.git/*'` deve rispondere **uno**.
 
 > ⚠ **Una voce di `DIARIO.md` o di `RESIDUI.md` è una traccia di dove guardare, mai una
 > descrizione di che cosa è vero adesso.** Si ri-censisce prima di eseguire: su venti voci
@@ -332,6 +341,8 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 06/09 | `ui-elements-form` **entra nel ciclo per schermata** (le bande diventano 204; è una vetrina, non una delle 50 pagine). |
 | 07/09 | **Le pagine di esempio vanno composte da component content**, sintetizzando in **meno ricette possibili** — e i nomi tengono **solo le particelle che differenziano dalla base**. |
 | 07/09 | Il tier `band` si chiama **`content`**, per non introdurre un altro termine. |
+| 10/09 | **La page delle fasce contiene SOLO fasce**: ciò che le compone torna alla page consona, e la casa gliela dà l'ospite che la istanzia. |
+| 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
@@ -424,6 +435,18 @@ ridurli a 1.*
 numero è grande), e cercare **il vincolo che produrrebbe la regolarità di proposito** prima
 di chiamarla deriva.
 
+> **Un conteggio di CELLE non è un conteggio di POSTI.** «32 celle su 32 file» ha la forma
+> della coda lunga da colmare ed è **una riga di markup** che 33 pagine includono. Su pagine
+> **assemblate** ogni include si ripete: il discriminante non è quante celle, è **quante
+> combinazioni di classe distinte** le producono. *E il perimetro va dichiarato: 3299 celle
+> sulle assemblate contro 2120 sul sorgente sono due domande diverse.*
+
+> **Il predicato che manca più spesso è «questo nodo DIPINGE?».** Una voce di backlog
+> confrontava un FRAME senza fill, senza stroke, senza effect e senza ritaglio con la traccia
+> **colorata** del kit: il Δ che riportava era la differenza fra il contenitore e l'inchiostro
+> che contiene. Costa una riga, ed è la stessa domanda che decide se un componente è
+> struttura.
+
 ### 2. Un predicato che risponde «niente» senza fallire
 
 Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assoluzione**.
@@ -437,7 +460,16 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   si chiama `label-text` su una famiglia e porta un suffisso di ragione su un'altra; un
   `panel-body` si chiama con l'id della main. **I nomi STORICI** sono il caso peggiore: 59
   frame grezzi portavano il nome che il set aveva prima di una rinomina, quindi un predicato
-  scritto sui nomi di oggi non poteva vederli.
+  scritto sui nomi di oggi non poteva vederli. ⚠ E un predicato sul nome prende anche **chi
+  quel nome lo NOMINA**: `^fieldset` aggancia `fieldset › .form-group · …`, che non è un
+  fieldset ma la `.form-group` **dentro** — in questo file il `›` dice «da qui in poi è un
+  discendente», e il predicato che regge è la forma dell'**elemento**, non il prefisso.
+- ⚠ **Le page si rinominano, e un censimento scritto sui nomi vecchi risponde «zero».**
+  `Card`, `Containment`, `Section` e `Data display` sono confluite in `Display`, e «Pagine di
+  esempio» si chiama `Templates`. Il cancello **non si è rotto** perché indirizza la page per
+  **id** — ed è proprio questo a rendere una rinomina invisibile a uno strumento, mentre il
+  commento che la nomina è la cache che diverge. *Un id scritto in un diario è una fotografia
+  con una data: prima di citarlo come prova, risolvilo.*
 - **Lo slug non è il nome del frame**: `bacheca` sta in `bacheca · Bacheca — sm`, `a02` in
   `pages/posteit/scheda-concept-a02-elenco-np.shtml`, e l'em dash `—` non sopravvive al
   trasporto verso `use_figma` (si costruisce con `String.fromCharCode(8212)`).
@@ -513,7 +545,16 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
 > deliberato, la dichiarazione deve nominare la DECISIONE, non lo stato* — e sta **nel nome
 > del nodo e nella descrizione del set**, perché è lì che il prossimo censimento guarda prima
 > di cancellare. Vale identico per i gate: un problema dichiarato che il gate non sa leggere
-> **degrada il gate** (`// cc-gate: nodo-assente-dichiarato`).
+> **degrada il gate** (`// cc-gate: nodo-assente-dichiarato`, `valore-non-mappato-dichiarato`
+> — per **coppia** asse/valore, così un valore nuovo torna a essere un problema).
+
+> ⚠ **E un gate che confronta col proprio SNAPSHOT sbaglia in tutti e due i versi.** Verde
+> per un dump stale (la fotografia conferma sé stessa), **rosso per una fotografia vecchia** —
+> e un rosso che nessuno può leggere nasconde il prossimo drift vero quanto un verde. Lo
+> snapshot si rigenera con gli strumenti che si hanno, e la lista di **nomi di page** che lo
+> produce è una **cache dichiarata**: dopo un riordino metà libreria non c'era, e `find` su un
+> nome inesistente risponde `undefined` senza fallire. ⚠ Un template allineato a un set più
+> povero **resta verde mentre il set cresce**: il gate lo vede in una direzione sola.
 
 ### E i rilevatori che funzionano
 
@@ -534,6 +575,14 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
 - **Il predicato «morde»** ordina il lavoro (un morsetto inerte, un gap con un figlio solo,
   un clamp che non tocca) — ma **non lo autorizza**: un morsetto si toglie solo se è inerte
   sulla main, inerte su **ogni istanza viva**, e **senza ancora nel kit**.
+- **La guardia PER NODO, dentro la passata che scrive, è quella che protegge**; il cancello
+  di fine giro arriva quando il danno è già scritto. Si rilegge l'altezza del frame prima e
+  dopo **ogni singola** sostituzione e si **solleva** su qualunque variazione: siccome
+  `use_figma` è transazionale, il lotto intero viene annullato e il file non vede mai il
+  difetto. ⚠ E su una migrazione strutturale il cancello delle altezze è **necessario e non
+  sufficiente** — sostituire un guscio conserva il totale per costruzione e può spostare
+  tutto ciò che sta dentro: la verifica è la **posa** `(x, y, w, h)` catturata prima e
+  riletta in chiamata pulita dopo.
 - **Il conto per banda** trasforma un totale in quattro controlli indipendenti; **la banda
   che non torna con le sorelle è il difetto**. E un residuo che coincide con ciò che non hai
   ancora costruito è il modo più economico di verificare ciò che hai costruito.
@@ -570,6 +619,20 @@ altrimenti due letture su tre dicono che è a posto e il render mostra il colore
 (`tok.resolveForConsumer(nodo).value`) **prima** di legare. Vale al contrario per
 `minWidth`/`maxWidth`, dove il layout risolve e il grezzo resta a mentire a chi legge il
 campo — un `maxWidth: 1` letto come morsetto arbitrario era il grezzo di un token per modo.
+
+⚠ **`appendChild` SOLLEVA se il nodo finirebbe dentro un'istanza del PROPRIO stesso
+componente** — colonna-in-colonna, riga-in-riga: è un ciclo di parentela, e siccome
+`use_figma` è transazionale **annulla tutto il lotto**. Si riconosce prima di scrivere,
+risalendo gli antenati in cerca dello SLOT che identifica la famiglia, e si **salta** invece
+di fallire. Colonna-in-riga e riga-in-colonna sono invece legittime.
+
+⚠ **`setBoundVariable('fontWeight', v)` su un TEXT AGGIUNGE senza togliere.**
+`boundVariables.fontWeight` è un **array, uno per range**: il nodo esce con due legami, la
+scrittura non fallisce, e il censimento successivo lo ritrova identico — si legge come «la
+scrittura non attecchisce» e manda a cercare un no-op che non c'è. Si scrive
+`setRangeBoundVariable(start, end, …)` **per segmento**. *Quando una passata idempotente
+riporta lo stesso numero due volte di fila, il sospettato non è il numero di giri: è che la
+scrittura non sia quella.*
 
 ### Letture che mentono
 
@@ -611,14 +674,34 @@ campo — un `maxWidth: 1` letto come morsetto arbitrario era il grezzo di un to
   di censimento passa da un `get(n,p)` con try/catch.
 - ⚠ **Il risultato di `use_figma` si tronca a 20 kb senza fallire**: si aggrega per **firma**,
   non si stampano gli id-percorso.
+- **Un'istanza di un component SET espone TUTTE le property del set, FUSE.** Il predicato «ha
+  la chiave `pills piena`» classifica come `piena` anche le `stretta`: la variante risolta si
+  legge in **`componentProperties['<asse>'].value`**. *Un censimento che legge la presenza di
+  una chiave sta misurando il set, non l'istanza.*
+- ⚠ **Dopo un `appendChild` in uno SLOT, `slot.children` restituisce proxy STANTII nella
+  stessa chiamata**: leggerne `.name` solleva «node does not exist» — e se la lettura sta nel
+  `return`, la chiamata transazionale **annulla anche le scritture riuscite**. Si verifica in
+  una chiamata pulita; in quella che scrive si leggono solo i campi del nodo appena creato.
 
 ### Identità dei nodi
 
 - **Scrivere dentro un'istanza annidata RIGENERA gli id dei fratelli.** Una lista raccolta
   prima fallisce a metà; e non basta ri-camminare — `getNodeByIdAsync` su una radice
   restituisce un albero **in cache**. La forma che regge è la **passata idempotente**:
-  raccogli, scrivi quel che riesci, ripeti finché un giro non ne fa più.
-  ⚠ `setRange*` **non** invalida i fratelli; `setProperties` e `characters` sì.
+  raccogli, scrivi quel che riesci, ripeti finché un giro non ne fa più. ⚠ Una passata che
+  **inserisce** nodi si scrive raggruppando per **GENITORE**, non per bersaglio: si risolve il
+  genitore per id a ogni giro e si cerca il primo candidato fra i suoi figli, così ogni
+  iterazione parte da uno stato fresco e il ciclo termina da sé.
+  ⚠ `setRange*` **non** invalida i fratelli; `setProperties` e `characters` sì. E la cache
+  dei nodi è **per chiamata**, non per riferimento: su una migrazione la forma che regge è
+  **un frame per chiamata**, ripetuta finché un giro non ne fa più — lenta e idempotente,
+  cioè anche il censimento dei residui.
+- ⚠ **La radice dell'albero STACCATO di uno SLOT ha `parent === null` e porta il NOME dello
+  slot.** Risalendo il `parent` da un id nudo, il contenuto autorato dentro uno slot si legge
+  come un **frame di lavoro dimenticato** — cioè un falso ghost, e nella direzione peggiore:
+  dice «morto» di ciò che è vivo (48 istanze a un passo dalla cancellazione). Il conto dei
+  consumatori si fa **camminando i frame di pagina**, entrando in un'INSTANCE solo attraverso
+  uno SLOT.
 - **Il contenuto autorato di uno SLOT si indirizza con l'id NUDO, non col percorso `I…;…`**:
   lo stesso nodo rifiuta `x` come sottolivello d'istanza e lo accetta come contenuto di pagina.
   ⚠ Ma le sue coordinate **assolute** sono quelle dell'albero staccato, non della pagina.
@@ -745,6 +828,23 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   `maxWidth` di Figma **comprende** il padding: sono due nodi, e fonderli è esatto solo
   quando la colonna è piena e il push è 0.
 - **Una riga Bootstrap non deve chiudersi**: `5+6` su 12 lascia 97 px vuoti, e va bene.
+- ⚠ **A xs la riga è FLUIDA e la soglia di wrap è una COSTANTE: l'intervallo richiesto è
+  VUOTO.** Per impilare al tetto della banda servirebbe `minWidth > 371,5`, per non sbordare
+  al pavimento `≤ 336`. La convenzione del file (`content/col-6` = 360) è calibrata sul
+  **tetto**, e correggerla verso il pavimento romperebbe l'impilamento dove oggi funziona: è
+  un limite strutturale da **dichiarare**, non un valore da correggere. ⚠ Ed è **latente** —
+  morde solo sotto 384 px di contenuto, che nessuna schermata del ciclo rende: una vetrina di
+  verifica che prova solo le larghezze del ciclo non può esporlo.
+- **La rampa di una colonna è il PRODOTTO di tutta la catena, non uno dei due estremi**:
+  registrare la colonna più esterna o la più interna dà lo stesso numero sbagliato, e le due
+  letture coincidono proprio dove il difetto è più grosso. ⚠ E rampe uguali prodotte da classi
+  diverse sono **sinonimi** (`col-sm-12` e `col-xs-12` danno tutte e due `12/12/12/12`): il
+  token si nomina sulla **rampa risolta**, non sulla stringa battuta.
+- **La fascia `.content` a pillola**, che è la stessa aritmetica vista dal lato del guscio:
+  `box = W` a xs (fluido) e 744/964/1164 altrove; **piena** `w = box − 24`,
+  `x = (W − box)/2 + 12`; **stretta** `w = box·10/12 − 24`, `x = … + box/12`.
+  ⚠ A **sm `stretta` rende come `piena`**, perché l'infisso `md` non si applica sotto 992:
+  chi le guarda affiancate a sm conclude che una delle due sia di troppo.
 - ⚠ **`layoutGrow` È onorato**: a restare fuori dalla ripartizione proporzionale è il
   **padding orizzontale proprio** di ogni figlio `FILL`, che dev'essere **zero su tutti** —
   altrimenti l'algebra non torna a nessuna scelta di pesi. (La nota vecchia «Figma divide in
@@ -1501,6 +1601,20 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 | il **contenuto** | slot | rimuove la property che governava quel contenuto |
 | la **struttura** | variante | |
 
+> ⚠ **E una coppia di varianti identiche non autorizza un collasso: il collasso è
+> dell'ASSE, non della coppia.** Se `md == lg` in **tre gruppi su sei**, collassare dà cinque
+> valori d'asse dove il kit ha quattro bande — un modello peggiore di quello che stavi
+> correggendo. *Prima di collassare, chiedi se le sorelle dello stesso asse sono identiche
+> allo stesso modo*: il precedente che si è tentati di citare (`abstract-search`, quattro
+> varianti identiche su quattro) è l'altro caso.
+
+> **Una property opzionale che il kit non esercita MAI è un secondo carrier per una scelta
+> che il kit fa altrove.** L'heading di fascia non compare in **nessuna** delle 68 fasce
+> semplici e sta invece sulle `.content-multiwrap`, che hanno il proprio componente:
+> offrirlo dentro la ricetta della pillola avrebbe messo lì metà di un'altra fascia. ⚠ E il
+> confine è leggibile senza il kit — le fasce che l'heading ce l'hanno portano un fondo,
+> le altre no.
+
 ⚠ **Il predicato «firma strutturale identica» NON autorizza un collasso**, ed e' gia' stato
 smentito da questo file: su `card-bg-default` due varianti differivano solo per la
 larghezza, e la larghezza **era** il modello. Sul file di oggi quel predicato accusa **555
@@ -1602,6 +1716,42 @@ sta, le due righe non sono un'opinione. La stessa forma vale per ogni difetto di
 > interruttore.** Il difetto di modello (12px) c'era a tutte e quattro le bande e produceva un
 > numero solo dove la soglia cadeva in mezzo — sm e lg si', xs e md no. *Un difetto che salta
 > due bande su quattro non e' meta' difetto: e' un difetto intero con due testimoni.*
+
+### 8. Dove vive una famiglia, e chi decide la sua page
+
+**Il conteggio che separa una fascia da un pezzo è quello degli OSPITI — chi la istanzia —
+non quello delle istanze in pagina.** Un set istanziato solo dalle pagine è una fascia; uno
+istanziato da un altro COMPONENT è un pezzo, e **la casa gliela dà l'ospite**.
+
+- ⚠ **L'ospite va risolto al COMPONENT_SET genitore**: dentro un set, `c.name` è il nome
+  della **variante** (`breakpoint=xs, recommended=no`), quindi un censimento che si ferma al
+  COMPONENT risponde con stringhe che non sono nomi di famiglia e nessuna riga si abbina.
+- ⚠ **Un set che risulta senza ospiti può averne uno che il censimento non sa vedere: lo
+  SWAP.** Un censimento degli ospiti legge le **main**, quindi un override di `mainComponent`
+  gli è invisibile per costruzione — e la conclusione ingenua («nessuno lo usa, è una fascia»)
+  è esattamente rovesciata.
+- **Una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti.** Con ospiti su
+  due page diverse, assegnarla al gruppo più numeroso è una **scelta travestita da misura**:
+  la terza uscita è una sezione sua. *Quando due candidati hanno lo stesso diritto, la
+  risposta non è scegliere il più forte — è che la cosa non appartiene a nessuno dei due.*
+- **La famiglia si sposta intera o non si sposta**, e si sposta il **blocco** col suo
+  cartiglio (l'id del COMPONENT non cambia, quindi nessuna istanza se ne accorge). ⚠ Il
+  **tier** è una proprietà del componente, la **page** è la tassonomia della famiglia: un
+  componente può stare fuori dalla page del proprio tier senza che sia un'incoerenza — e va
+  scritto, o la prossima passata lo «uniforma».
+- ⚠ **Un blocco spostato in una sezione più stretta non si rompe: sborda.** La sezione si
+  allarga dello sbordo **esatto** e la fila si ricolloca subito, perché allargare una sezione
+  sposta tutto ciò che le sta a destra. E `layoutAlign: 'STRETCH'` viene **reinterpretato**
+  quando cambia il `layoutMode` del genitore (da «stirati in altezza» a «FILL orizzontale»):
+  a dire che nessun pixel di prodotto si è mosso è la **firma dei set dentro**, non l'altezza
+  del blocco.
+
+> **Un catalogo che tiene un'istanza per scheda non è una vetrina: è il CONTATORE della
+> migrazione.** Il `mainComponent` di ognuna dice se quella voce è già su una ricetta
+> dedicata o è ancora una composizione — e si legge in una chiamata. *Il componente dedicato
+> e la composizione documentata non sono due convenzioni in concorrenza: sono il prima e il
+> dopo della stessa migrazione, e a distinguerli non è guardare meglio ma aprire il
+> catalogo.*
 
 ## PR e routine
 
