@@ -3551,6 +3551,40 @@ per lato, e il diario di giro che la sezione cita
 > ⚠ E **9 delle 11 fasce card multiwrap del kit non passano da `content-cards`**: la ricetta e'
 > usata su due schermate sole. Chiudere questa voce non copre le altre otto.
 >
+> 🔄 **DECISO il 10/09 (utente): «le porto alla composizione».** Le 8 istanze diventano
+> `.content-multiwrap` › SLOT `wraps` › due `content-wrap`, come gia' fa il lato pillola, e
+> l'asse `wrap` perde il valore `multiwrap`. **Preparazione fatta, esecuzione da fare.**
+>
+> **La ricetta bersaglio, letta dal file vivo:**
+> `.content-multiwrap` set **18027:63** (`pattern=01|02|none`, SLOT `wraps#18027:2`) ·
+> `.content-wrap` main **12580:40** (COMPONENT, VERTICAL, padding 0, nessun fill, SLOT
+> `container#12580:0`). Esempio vivo su `landing — lg`: `pattern=none` con due `content-wrap`
+> alti 82 e 421.
+>
+> **La forma del kit da riprodurre** (`landing.shtml`, `premium.shtml`):
+> `.content.content-multiwrap.mode-dark` › wrap 1 `content-bg` col **titolo** «Domande frequenti»
+> › wrap 2 `content-bg` con le **9 card**.
+>
+> **La posa di partenza, da conservare alla cifra** (`landing`, le quattro bande):
+> xs `414 × 2108` · sm `768 × 1332` · md `1024 × 882` · lg `1334 × 858`; l'istanza sta in
+> `SLOT main` **all'indice 6**, con `title="Domande frequenti"`, `has-title=true`.
+> Oggi rende `heading` 1334×82 + SLOT `cards` 1164×768 = 850, piu' **8** di `paddingBottom`
+> (`component/main/multiwrap/padding-bottom-prima-di-multiwrap`) = 858.
+>
+> **Le tre incognite che il PRIMO lotto deve chiudere, prima di toccare gli altri sette:**
+> 1. **chi dipinge**: oggi la radice piatta porta un `GRADIENT_LINEAR` (e' il `mode-dark`); nel
+>    kit il fondo sta sui **wrap** (`content-bg`) e il `mode-dark` sul `.content`. Va deciso su
+>    quale nodo della composizione finisce, e verificato che renda identico;
+> 2. **chi porta gli 8**: nella forma piatta e' il `paddingBottom` della radice; nella
+>    composizione o e' `.content-multiwrap` o e' il consumatore;
+> 3. **come entra il contenuto**: le card stanno in uno SLOT `cards` e vanno nel SLOT `container`
+>    del secondo wrap — e dopo un `appendChild` dentro uno slot i figli letti da
+>    `parent.children` sono **proxy stantii**, quindi il sizing si scrive in una chiamata a parte
+>    (ricetta gia' provata sulla migrazione `pill-showcase` del 07/09, tre chiamate per lotto).
+>
+> ⚠ E gli id di queste istanze hanno la forma `I…;…;…` perche' vivono nello SLOT `main` di
+> un'istanza di guscio: il contenuto autorato di uno slot **si indirizza con l'id NUDO**.
+>
 > ✅ **Resta buono, ed e' indipendente**: `component/main/content-bg/padding-y` → **`padding-bottom`**
 > (zero consumatori, e nel kit `.content-bg` ha un lato solo, `core.css:8014-8018`).
 >
