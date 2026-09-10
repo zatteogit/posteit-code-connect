@@ -1,0 +1,69 @@
+slug	i_content	i_figlio	colonna	tone	classi_blocco
+a01	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+a02	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+a03	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+a04	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+a05	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+a06	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+approfondimento	1	1	12/12/10/10 push0/0/1/1	base	content display-pop
+approfondimento	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+assistenza-chiamaci	2	2	12/12/10/10 push0/0/1/1	main-pills-clear	content
+assistenza-chiamaci	3	3	12/12/10/10 push0/0/1/1	base	content display-pop
+assistenza-home	5	5	12/12/10/10 push0/0/1/1	main-pills-collection-link	content display-pop
+assistenza-recupero-credenziali	2	2	12/12/10/10 push0/0/1/1	main-pills-clear	content
+b01	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+b02	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+b03	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+b04	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+b05	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+banner	1	2	12/12/10/10 push0/0/1/1	base	content
+brand	1	1	12/12/12/12	main-pills-basic	content display-pop
+brand	6	6	12/12/10/10 push0/0/1/1	base	content display-pop
+brand	7	7	12/12/10/10 push0/0/1/1	main-pills-showcase	content display-pop
+brand	8	8	12/12/10/10 push0/0/1/1	base	content display-pop
+cerca	2	3	12/12/12/12	main-pills-basic	content display-pop
+cerca	3	4	12/12/10/10 push0/0/1/1	main-pills-collection-link	content
+cerca-risultati	3	4	12/12/10/10 push0/0/1/1	base	content
+cerca-risultati-luoghi	2	3	12/12/12/12	main-pills-basic	content display-pop
+documentale	1	1	12/12/12/12	main-pills-basic	content
+form-02	1	2	12/12/12/10 push0/0/0/1	main-pills-xs-basic	content
+form-esito-01	1	2	12/10/10/10 push0/1/1/1	main-pills-xs-basic	content
+gamma	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+gamma	3	3	12/12/10/10 push0/0/1/1	main-pills-collection-link	content display-pop
+home	3	4	12/12/12/12	main-pills-basic	content display-pop
+home	7	8	12/12/10/10 push0/0/1/1	main-pills-clear	content
+hub-scheda	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+hub-scheda	3	3	12/12/10/10 push0/0/1/1	base	content display-pop
+hub-scheda	4	4	12/12/10/10 push0/0/1/1	base	content display-pop
+hub-scheda	5	5	12/12/10/10 push0/0/1/1	base	content display-pop
+landing	1	2	12/12/12/12	main-pills-clear main-pills-lead	content display-pop
+landing	3	4	12/12/12/12	main-pills-basic	content display-pop
+landing	4	5	12/12/12/12	main-pills-basic	content display-pop
+landing	5	6	12/12/12/12	main-pills-basic	content display-pop
+landing	9	10	12/12/10/10 push0/0/1/1	base	content display-pop
+menu	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+milano-cortina	1	2	12/12/10/10 push0/0/1/1	base	content
+myposte-index	8	8	12/12/10/10 push0/0/1/1	base	content
+premium	1	2	12/12/12/12	main-pills-clear main-pills-lead	content
+premium	3	4	12/12/12/12	main-pills-basic	content
+premium	4	5	12/12/12/12	main-pills-basic	content display-pop
+premium	5	6	12/12/12/12	main-pills-basic	content display-pop
+premium	9	10	12/12/10/10 push0/0/1/1	base	content display-pop
+profilo	3	3	12/12/12/12	base	content
+scheda-default	2	2	12/12/10/10 push0/0/1/1	base	content display-pop
+scheda-default	4	4	12/12/10/10 push0/0/1/1	base	content display-pop
+scheda-default	5	5	12/12/10/10 push0/0/1/1	base	content display-pop
+scheda-default	6	6	12/12/10/10 push0/0/1/1	main-pills-showcase	content display-pop
+scheda-default	7	7	12/12/10/10 push0/0/1/1	main-pills-showcase	content display-pop
+scheda-default	8	8	12/12/10/10 push0/0/1/1	base	content display-pop
+scheda-default	10	10	12/12/10/10 push0/0/1/1	base	content display-pop
+scheda-default	11	11	12/12/10/10 push0/0/1/1	main-pills-collection-link	content display-pop
+scheda-default	12	12	12/12/12/12	main-pills-basic	content display-pop
+scheda-default	14	14	12/12/12/12	main-pills-basic	content display-pop
+scheda-default	16	16	12/12/12/12	main-pills-basic	content display-pop
+scheda-default	17	17	12/12/10/10 push0/0/1/1	base	content
+scheda-default	18	18	12/7/5.83/5.83 push0/0/1/1	base	content
+serv-online-pagamenti	2	2	12/12/12/12	main-pills-basic	content display-pop
+serv-online-pagamenti	3	3	12/12/10/10 push0/0/1/1	base	content display-pop
+serv-online-spedizioni	3	3	12/12/12/12	main-pills-basic	content display-pop
+serv-online-spedizioni	4	4	12/12/10/10 push0/0/1/1	base	content display-pop

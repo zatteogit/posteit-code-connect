@@ -90,7 +90,7 @@ const isUploading = state === 'uploading'
 //    In Figma erano entrambi con l'icona `+`; spenta il 05/08 — «Carica» è passato
 //    da 114 a 86 contro gli 85,80 misurati.
 // 8) IL BOTTONE «ANNULLA» È 87×28 IN FIGMA E **53,06×36** NEL KIT. Non è un
-//    difetto di questo componente: `button/text/on-light` con `Margin=none` porta
+//    difetto di questo componente: `button/text/on-light` con `Padding=none` porta
 //    ~34px di padding orizzontale e un'altezza di 28, mentre `.btn-xs.btn-default`
 //    dice `padding: 2px 0` e altezza 36 (line-height 30 + 2+2 + bordo 1+1). Va
 //    corretto nel Ciclo Action, sulla famiglia, non qui.

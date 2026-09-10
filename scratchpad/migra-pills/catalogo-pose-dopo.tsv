@@ -1,0 +1,13 @@
+scheda	nodo	a	b	c	d
+02-pill-lead	card	1064	510
+02-pill-lead	content	1164	362	1024	338
+02-pill-lead	pill	main-pills	tone=lead, breakpoint=md	42	24	940	250
+03-pill-dettagli	card	1064	1002
+03-pill-dettagli	content	60	867	1024	830
+03-pill-dettagli	pill	main-pills	tone=default, breakpoint=md	122	0	779	798
+04-pill-link	card	1064	506
+04-pill-link	content	1164	912	1024	334
+04-pill-link	pill	main-pills	tone=default, breakpoint=md	122	0	779	302
+09-vetrina	card	1064	754
+09-vetrina	content	60	3609	1024	582
+09-vetrina	pill	pill-showcase	breakpoint=sm, picture-position=right	122	0	779	550

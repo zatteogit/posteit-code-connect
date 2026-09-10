@@ -26,8 +26,15 @@
 // ⚠ Si esclude `Pagine di esempio` (composizione, non libreria), `.backup`,
 // `Cover` e `sandbox`. E la camminata si ferma sul COMPONENT_SET: scendere
 // dentro non aggiunge set e costa il timeout.
-const PAGES = ['Action', 'Card', 'Containment', 'Data display', 'Extra', 'Feedback'];
-// secondo giro: ['Input', 'Layout', 'Navigation', 'Overlay', 'Section', 'Foundations', 'Asset']
+// ⚠ I NOMI DELLE PAGE SONO UNA CACHE, E QUESTA ERA STALE. Fino al 09/09 la lista
+// diceva `Card`, `Containment`, `Data display`, `Section`, `Asset`: page rinominate
+// o fuse nei riordini di agosto e settembre. `find` su un nome che non esiste
+// risponde `undefined`, il ciclo scrive `# MANCA <nome>` e va avanti — quindi meta'
+// libreria mancava dallo snapshot e il gate accusava di «asse assente» template
+// perfettamente allineati. Rigenerare i nomi da `figma.root.children.map(p => p.name)`
+// prima di eseguire, e leggere le righe `# MANCA` come un errore, non come una nota.
+const PAGES = ['Action', 'Display', 'Feedback'];
+// secondo giro: ['Input', 'Navigation', 'Overlay', 'Layout', 'Image assets', 'Extra', 'Foundations', 'Fasce content (WIP)']
 const out = [];
 for (const nome of PAGES) {
   const p = figma.root.children.find(x => x.name === nome);
