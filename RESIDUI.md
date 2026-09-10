@@ -3462,11 +3462,41 @@ per lato, e il diario di giro che la sezione cita
 > che legati: un valore con un consumatore solo, costante e fuori da ogni scala sta sul nodo
 > (regola del 06/09), e un token creato per simmetria sarebbe una variabile senza consumatori.
 >
-> ⚠ **RESTA da costruire**: le due varianti `wrap=multiwrap` su `content-pills`. Serve prima la
-> misura **resa** delle 13 fasce — quanto vale il ritmo, e chi dipinge — perche' nel kit il fondo
-> cambia per pagina (`bg-cyan` sui concept A, `bg-white` su B, `menu`, `landing`, `premium`): il
-> colore non si puo' cuocere nel componente, e senza quella misura il valore della variante
-> sarebbe inventato.
+> ✅ **MISURA RESA FATTA il 10/09, e la variante porta UN NUMERO SOLO.**
+> `tools/gate/multiwrap_pill.mjs` — 50 pagine di produzione assemblate, quattro larghezze
+> (414 · 768 · 1024 · 1334), **324 misure**: 272 su fasce semplici e 52 sulle tredici multiwrap.
+>
+> | | fascia semplice (68 × 4) | dentro un multiwrap (13 × 4) |
+> |---|---|---|
+> | `.content-wrap` per fascia | 1 | **2** |
+> | chi dipinge | nessuno | **il wrap** — il `.content` mai, 52 su 52 |
+> | padding del wrap | `[0, 0]` · 272 su 272 | **`[0, 32]` · 52 su 52, costante alle quattro bande** |
+> | colore del fondo | — | 28 cyan `#F2F8FF`, 24 **trasparente** |
+> | margini del `.content` | per banda (32 · 16 · 24) | **gli stessi**, stessa famiglia |
+>
+> **Quindi l'asse deve portare una cosa sola: il `paddingBottom` del `content-wrap`, 0 → 32.**
+> Tutto il resto non e' del componente — il fondo lo decide il consumatore (il kit stesso si
+> divide 7 contro 6), i due wrap sono il mestiere di `.content-multiwrap`, e i margini della
+> radice non cambiano fra i due casi.
+>
+> ⚠ **`bg-white` non dipinge.** Rende `rgba(0,0,0,0)`: la classe c'e' e non mette nessun colore.
+> Chi modellasse «bianco» ci metterebbe un bianco che il kit non ha — e su un fondo pagina
+> `#FDFDFD` la differenza si vede.
+>
+> ⚠ **Il carrier esiste gia', con zero consumatori e il nome sbagliato.**
+> `component/main/content-bg/padding-y` vale **32 costante** alle quattro bande e non e' legato a
+> niente su `Content sections` ne' su `Layout`. Ma nel kit `.content-bg` e' `padding-bottom: 32px`
+> **e basta** (`core.css:8014-8018`): il nome promette due lati dove ce n'e' uno. Va rinominato
+> `component/main/content-bg/padding-bottom` nel giro che lo lega — *il nome e' il selettore, e
+> qui il selettore ha un lato solo*.
+>
+> ⚠ **Un fuori-scala fra le semplici, non di questa voce**: una fascia dipinge `#EEDC00` (giallo)
+> mentre le altre 271 non dipingono niente.
+>
+> ⚠ **L'ostacolo tecnico del passo che resta, da conoscere prima di provarci**: aggiungere il
+> secondo asse porta il set da 2 a 4 varianti, e `clone()` **degrada uno SLOT a FRAME**.
+> `content-pills` ha due property SLOT (`Pills Full`, `Pills Narrow`), quindi le varianti nuove
+> non si fanno clonando quelle vecchie: va provato prima, in sandbox, con una prova controllata.
 
 **39 istanze.** Due famiglie sorelle prendono una decisione di modello opposta sullo stesso
 fatto del kit, e nessuna delle due lo sa.
