@@ -3966,3 +3966,60 @@ non risolve più o se semplicemente non è un set.
 
 📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
 snapshot rigenerabile con `tools/dump_varianti.js`.
+
+### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
+
+Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
+`scratchpad/stress-provamatteoVOL/README.md`, page «🧪 Stress test» del file
+`ACiK7RvHunsoWjugIcG0Gu`). Ognuna è una decisione di library, non un difetto di resa.
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| a | **il guscio di pagina non è importabile** | `.body/.content/.content-wrap/.grid-row/.grid-column`: 3 `importComponentByKeyAsync` FAIL su 3 dal consumer | pubblicare una ricetta di pagina (container › row › col con `recipe`) o documentare i numeri (1164/12, push-1 = 97, col 946) nella descrizione di `main-pills` |
+| b | **default dei controlli contro il caso frequente** | `text-field.has-trailing-icon` TRUE (icona my-location), `select.show-label` FALSE; 12 campi su 12 hanno chiesto di ribaltarli | invertire i default (verificare i consumatori: gli override espliciti sopravvivono, quelli impliciti cambiano) |
+| c | **`outcome` senza slot** | 2 esiti su 3 delle tavole hanno contenuto extra dentro il pannello (QR, paragrafo con link) | slot `Body` sotto Description, default vuoto |
+| d | **radio/checkbox in linea** | 6 coppie in 3 schermate; `toggle-group` Items VERTICALE, `toggle-single` testo FILL | asse `layout=inline` su `toggle-group`, o testo HUG su `toggle-single` |
+| e | **valore di sola lettura + link** | 2 blocchi su 05.02; il kit ha `box-editable-area` | misurare l'ancora e decidere se è un componente |
+| f | **`abstract-registrazione-prelogin` lg nel consumer** | breadcrumb 1×33, figli che sollevano «node does not exist»; nessuna property lo governa | property `has breadcrumb` (come `abstract-default`) e misura del perché rende 1px fuori dalla library |
+
+Non voci di library, ma da dire ai colleghi: misuratore di sicurezza password, onda sotto la
+fascia titolo, OTP a 7, «Formati supportati» nella dropzone, azioni della modale centrate —
+**nessuno è nel kit**.
+
+**Stato al 10/09 sera (secondo giro, cancello a impronte identiche):** **b CHIUSA** (default
+ribaltati su `text-field` e `select`, 20 istanze rese esplicite); **c per metà** (Title/Description
+property; lo slot NON si aggiunge: il kit non ha contenuto extra nell'esito); **f per metà**
+(`has breadcrumb` su md/lg, colonna FILL + breadcrumb HUG; xs e sm restano nascoste per kit);
+**a** resta una decisione dell'utente (contraddice il tier STRUTTURA del 03/09) — nel frattempo
+il guscio senza atomi è `content-stepper` (nuovo) + `content-pills column=narrow`; **d** e **e**
+chiuse per **assenza di ancora** (`.radio-inline` solo sotto `.has-error`, `.box-editable-area`
+è il wrapper del titolo).
+
+**Stato al 10/09 notte (terzo giro, direttiva «se rende come il kit ed è più facile, fallo»):**
+**a CHIUSA** — il guscio è pubblicato come building block (decisione dell'utente: la resa vince sul
+tier; id invariati, zero pixel); **c CHIUSA** — SLOT `Body` con `has-body` default false, dichiarato
+senza ancora; **d CHIUSA con l'ancora vera** — `.form-inline .form-check` (core.css:4913), resa in
+`form-privacy`; il verdetto «assenza di ancora» del secondo giro cercava la classe di Bootstrap
+invece della resa; **e** resta chiusa per assenza di ancora; **f** resta per metà (xs/sm
+nascoste per kit). Verbale: README «Terzo giro».
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| g | **la guardia del tier è stale** (`tools/gate/tier.js`) | vocabolario pre-03/09: `blocco —`, `COMPONENTE`, page `Card`/`Containment`/`Section`/`Data display`; non conosce i tier CONTENT / EXAMPLE / STRUCTURE della page `Content sections`; il SLOT `header` dentro il campione di `body` lo scambia per un cartiglio. Rieseguita a mano col vocabolario di oggi: 249 cartigli, 60 voci di cui **57** sono vocabolario ignoto, 3 erano blocchi col nome pre-rinomina (riallineati) | riscrivere PAGES, il prefisso `block —`, `DA_PILL` coi tier nuovi e le loro variabili `tier/*/pill`; escludere i `header` che sono SLOT |
+| h | **`paddingLeft` 6 sulle righe AUTORATE dei 24 `toggle-group` in pagina** | le righe di default del main portavano 6 sulle righe 2-3 (kit 36 = 5+18+13) e sono corrette; le righe autorate nelle istanze (2·3·4 per gruppo) non si leggono con `findOne` — lo SLOT non si attraversa | camminata esplicita sui 24 gruppi, `paddingLeft` = 5 dove è 6; 1 px in x, nessuna altezza |
+| i | **le voci che contano sulle bande di Figma come ancora** | `form-privacy` rendeva già i radio in linea a mano, e il secondo giro l'ha dichiarato «senza ancora» cercando nel CSS: la ricerca dell'ancora deve passare anche dalle 204 bande. Da rivedere con questo predicato la voce **e** (valore + link: c'è una banda che lo rende a mano?) | grep dei nomi dei layer delle 204 bande prima di chiudere una voce per «assenza di ancora» |
+
+**Stato prima della pubblicazione (10/09, notte):** **h CHIUSA** (40 gruppi, 92 righe, tutte a 5);
+**g CHIUSA come guardia** — `tier.js` riscritta col vocabolario di oggi, 225 cartigli, verde salvo le
+due STRUCTURE pubblicate `main-pills` e `form-fieldset`, **dichiarate** nella guardia in attesa della
+tua decisione (retier a building block, come il guscio, o STRUCTURE che resta pubblicata); **i
+applicata ed e RIAPERTA E CHIUSA**: l'ancora del valore+link c'era (`carte`: `a.fs-small.text-underline`
+sotto il valore; `ui-elements-form`: icona «visualizza» dentro il valore) — `summary-field` ha ora
+`has-link`/`link`, ed è pubblicato come building block.
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| e-bis | **icona «visualizza» dentro il valore di sola lettura** (password mascherata) | `pills-light-genericform-summary.html:156-166`, resa in `ui-elements-form`: `<a>` con `span.icon` + svg `016b-visibility-on-m` dentro il `p.form-control-static`, dopo gli asterischi. In Figma la banda lo rende a mano | property `has-icon` su `summary-field` con l'icona remota, misurando nel DOM offset e dimensione dell'svg dentro il `<p>` |
+| g-bis | **`main-pills` e `form-fieldset`: STRUCTURE pubblicate** — **CHIUSA** (decisione dell'utente, 10/09 notte: STRUCTURE può essere pubblicata; `tier.js` non verifica più il punto su STRUCTURE e le nomina fra le dichiarate) | pill STRUCTURE, nome senza punto; `main-pills` è composto in pagina (e istanziato da `content-pills`), quindi «lo usa l'utente» | decisione dell'utente: retier a BUILDING BLOCK (pill, colore, blocco) oppure dichiarare che STRUCTURE può essere pubblicata; poi togliere la riga `STRUCTURE_PUBBLICATE_DICHIARATE` da `tier.js` |
+
+| a-bis | **`grid-column` NON è in libreria dopo la pubblicazione** — CAUSA TROVATA: «Unused properties» (`push-1` letto solo da Code Connect); Figma esclude dal publish ogni componente con una property senza nodo. Nove set nello stesso stato, sei con `Is Link` stale in libreria coi nomi pre-03/09. Rimedio: 143 marcatori «carrier per Code Connect» (0×0, ABSOLUTE, senza fill, `visible` legato). **CHIUSA**: ripubblicato, `grid-column` importa dal consumer (8 varianti, `push-1` compreso) e i nove set stanno in libreria coi nomi di oggi. Censimento da rifare prima di ogni publish: `componentPropertyDefinitions` non-VARIANT senza `componentPropertyReferences` in nessuna variante | dal consumer `importComponentSetByKeyAsync` e l'import delle 8 varianti rispondono «not found» (anche dalla library stessa); gli altri 8 pezzi pubblicati oggi importano con `remote: true`. Il set è sano (unico, visibile, 8 varianti distinte, slot vuoti, property leggibili) | guardare il dialogo di pubblicazione: Figma elenca i componenti saltati con la ragione; ripubblicare selezionando `grid-column`. Poi rifare la prova dal consumer |

@@ -18903,3 +18903,176 @@ schema. Sezione riportata a `[0,0,0,0]` dopo la crescita (+248), gutter 80 su no
 **Le nove ricette hanno tutte un'ancora nel kit** — `col-sm-7` compare 83 volte in 44 file
 (è la colonna di testo degli hero), `col-sm-4` 170 in 38 — quindi nessuna delle due righe nuove
 documenta un token senza consumatori possibili.
+
+## Stress test: il funnel «Libretto Minori» ricomposto con la library (10/09)
+
+Direttiva dell'utente: *«ho duplicato in `provamatteoVOL` delle tavole dei colleghi per dei
+funnel complessi: vedere se possono essere ricostruite con la UI Library, individuare le
+schermate da stressare, ricomporle, annotare le difficoltà — della costruzione e dell'utente
+Figma che compone»*. Verbale, prove e screenshot in
+[`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md);
+le ricomposizioni stanno nel file `ACiK7RvHunsoWjugIcG0Gu`, page «🧪 Stress test — UI Library
+Poste.it», con una nota gialla per sezione.
+
+**Il perimetro**: 17 page, **116 frame** di schermata a 1366 e 360, **zero istanze** — le tavole
+sono frame grezzi (contro-prova con `findAllWithCriteria` su tre frame). Scelte **8 schermate**
+che coprono ogni pezzo che un funnel usa: form a due colonne con radio in linea e valori di
+sola lettura (05.02, a DP *e* SM), password + consensi (04.01.02), OTP con prefisso (09.03),
+documento con upload (10.02), due esiti (16.01.02, 08.01.01) e la modale (17).
+
+**Il criterio è restato il kit, non la tavola.** Il primo dubbio — «la library `header
+area=vol` non ha le label Assistenza/Chiudi né il marchio centrato» — è caduto misurando:
+`navbar-flow` a 1200 rende il marchio a x 503 w 194 (centrato) e le label visibili (93×32,
+58×32), e la library le porta **per modo**; è lo screenshot del set, che rende a xs, a
+nasconderle. *La tavola dei colleghi era fedele, e la library pure: a mentire era la
+miniatura.* Le divergenze vere della tavola dal kit sono l'onda sotto la fascia titolo, lo
+stepper senza label, il footer senza banda gialla, i titoli di pannello a 20, i requisiti
+password piatti, il misuratore di sicurezza (che nel kit **non esiste**), l'OTP a 7 caselle,
+la riga «Formati supportati» nella dropzone, le azioni della modale centrate.
+
+**Verdetto**: tutte e otto si ricostruiscono, **ma non trascinando componenti**. Le difficoltà
+si dividono in tre classi, e la prima è della library:
+
+- **il guscio di pagina non è pubblicato** — `.body`, `.content`, `.content-wrap`, `.grid-row`,
+  `.grid-column` iniziano col punto e `importComponentByKeyAsync` li rifiuta dal consumer (3
+  FAIL su 3, 4 OK su set pubblicati): container 1164, row, `col-lg-10 push-1` = paddingLeft
+  97 e colonna 946 vanno scritti a mano, con i numeri;
+- **`text-field` nasce con `has-trailing-icon` TRUE** (un mirino su ogni campo) e porta il
+  margin-bottom 24 del `.form-group` come padding, quindi con un contenitore a gap 24 il passo
+  raddoppia; **`select` nasce con `show-label` FALSE**;
+- **`outcome` non ha uno slot**: il box QR e i paragrafi con link che le tavole mettono *dentro*
+  il pannello restano fuori; Title/Description e il titolo della `modal` non sono property;
+- **«label + radio in linea» non ha ricetta**: `toggle-group` ha Items VERTICALE e
+  `toggle-single` ha il testo FILL, quindi HUG non stringe — larghezza FIXED a mano;
+- **mancano**: valore di sola lettura + link di modifica, link inline nel testo (e dentro una
+  property di testo è *impossibile*), misuratore password, avatar «minore», QR, tre
+  illustrazioni (→ `SEGNALAZIONE-LIBRARY.md` §17);
+- difetti visti dal consumer: `abstract-registrazione-prelogin` lg rende il breadcrumb **1×33**
+  e i suoi figli sollevano «node does not exist»; `footer` md a lg resta **1199** per
+  `minWidth/maxWidth` legati al modo (voce già dichiarata nel set, qui la paga chi compone).
+
+> **Un raster preso subito dopo le scritture NON basta, e tre raster concordi non sono una
+> geometria.** Su `10.02` due campi rendevano la sottolineatura corta e l'icona fuori: la
+> geometria API in call pulita diceva 436/436 su ogni livello. Sostituiti con cloni di fratelli
+> sani, stesse property: è la forma «re-instanzia invece di insistere» già scritta nella skill.
+
+> **`createAutoLayout` dipinge un fill BIANCO.** 85 frame di struttura sono nati bianchi in un
+> giro solo, invisibili su fondo bianco e sbagliati ovunque altrove: una passata li ha ripuliti.
+> E **`resize()` su un figlio `FILL` lo riporta a `FIXED`** — pagato due volte, con la colonna
+> vuota accanto a un campo a metà riga.
+
+Aperte in `RESIDUI.md` §72 (ricetta di pagina pubblicabile, default dei controlli, slot
+dell'esito, radio in linea) e `SEGNALAZIONE-LIBRARY.md` §17 (asset mancanti).
+
+## La library semplificata per chi compone, a impronte identiche (10/09, sera)
+
+Direttiva: *«fai tutto ciò che ritieni necessario che da una parte aiuti gli utenti e dall'altra
+garantisca la fedeltà di resa al kit»*. Eseguito il secondo giro sulla library, e il cancello
+delle quattro impronte (`dump_altezze.js`, base presa prima di scrivere) è tornato **identico**:
+1451243761 · 3716707128 · 1553767267 · 3976820568. Il verbale per voce sta in
+[`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+(«Secondo giro»); qui le tre cose che hanno insegnato qualcosa.
+
+> **Un default si ribalta con un censimento a tre tempi, non con una scrittura.** Le istanze che
+> dipendono dal default non si distinguono da quelle esplicite (`overrides` non elenca le
+> `componentProperties`): si censisce col default vecchio, si ribalta, si ri-censisce, e la
+> differenza è l'elenco di chi dipendeva — 4 Password su 60 icone, 16 campi su 36 testi di
+> supporto — da rendere esplicito prima di lasciare il nuovo default. *La misura sostituisce la
+> conoscenza che l'API non dà.*
+
+> **Una BOOLEAN legata a `visible` accende ciò che era nascosto PER VARIANTE.** `has breadcrumb`
+> messo su tutte e quattro le colonne ha reso visibile il breadcrumb a xs e sm, dove il kit lo
+> taglia (`breadcrumb-xs-trim-a breadcrumb-sm-trim-a`): +49 e +15 su tre schermate. La
+> property va solo sulle varianti che mostrano la cosa; le altre tengono il `visible` letterale,
+> e la descrizione dice che a xs il booleano non fa nulla.
+
+> **Otto bande su otto «mosse» erano fotogrammi.** Dopo le scritture il dump ha dato +49 su tre
+> xs, +15 su due sm, poi `landing`/`premium` sm a **64** e `conti` sm a 858: nessuna scrittura
+> le toccava. La camminata completa a `skipInvisibleInstanceChildren = false` sul frame le ha
+> riportate tutte al valore di base, senza scrivere. *Il dump forza il ricalcolo, ma non prima
+> che la page abbia finito di caricare.*
+
+Fatti nuovi per `CLAUDE.md`: `createAutoLayout()` dipinge un fill bianco; `resize()` su un
+figlio `FILL`/`HUG` lo congela `FIXED`; un clone di un'istanza di pagina porta con sé i modi
+espliciti del frame. Non fatti, con la ragione nel verbale: il retier del guscio (decisione
+dell'utente), la radio in linea e il valore con link (senza ancora), lo slot dell'esito (il kit
+non ha contenuto extra).
+
+## Il terzo giro: la resa vince sulla filosofia (10/09, notte)
+
+Direttiva: *«sticazzi della filosofia… se è come il kit come resa ed è più facile da fare,
+fallo»*. Le tre voci lasciate fuori dal secondo giro per ragioni di tier o di ancora, fatte:
+il guscio di pagina **pubblicato** come building block (rinomina, id invariati), lo SLOT
+`Body` su `outcome` (spento di default, altezze invariate), e l'asse `layout=stacked|inline`
+su `toggle-group` — con **l'ancora vera**, che il secondo giro aveva dichiarato inesistente.
+Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+(«Terzo giro»), impronte in `scratchpad/gate-provamatteo/after2/`.
+
+> **«Niente ancora» era la classe sbagliata cercata bene.** Avevo grep-pato `.radio-inline`,
+> il nome di Bootstrap, e trovato solo `.has-error .radio-inline`. La resa «due check sulla
+> stessa riga» nel kit la produce **`.form-inline .form-check`** (core.css:4913), sull'antenato,
+> e `form-privacy` la rende quattro volte: 28,5 di stacco (24 di margin + lo spazio bianco fra
+> inline-block), 8 sopra, riga 38 a xs e 28 da sm, form-group 70/60. *Prima di dire che il kit
+> non rende una cosa, si cerca la resa nel DOM, non la classe nel CSS.*
+
+> **`combineAsVariants` ri-chiava le property, e le istanze non se ne accorgono.** `label#11951:1`
+> è diventata `label#22183:1`: le 24 istanze hanno conservato etichette, `show-label` e il
+> contenuto degli slot — ma un template o un censimento scritto sull'id vecchio da quel momento
+> non trova niente. E `editComponentProperty` su un asse VARIANT manda il set in «existing errors»:
+> la transazione annulla anche le scritture buone fatte prima nella stessa chiamata.
+
+> **Sette righe mosse su 204, e nessuna è di questo giro — la prova è nel perimetro, non nel
+> numero.** `landing`/`premium` +24 a xs e −24 a md, `assistenza-home` −120 a lg: nei sette frame
+> non compare nessuna famiglia toccata, e i tre `text-field` del form di landing rendono
+> 93/93/113 identici alle quattro bande. Un valore che cambia di segno per banda sulla stessa
+> schermata è un **token per modo** su un blocco condiviso (`content-multiwrap`), cioè il lavoro
+> dell'utente in corso oggi. *Quando il cancello si muove, la prima domanda è «chi altro scrive
+> in questo file», e la risposta si misura camminando i frame.*
+
+> **Una guardia scritta col vocabolario di ieri risponde zero, e zero si legge come verde.** La
+> guardia del tier cerca `blocco —` e `COMPONENTE` su page che non esistono più: rieseguita col
+> vocabolario di oggi, i sei blocchi del guscio sono coerenti su tutti e quattro i carrier, tre
+> blocchi portavano il nome pre-rinomina del set e sono stati riallineati, e il resto è tier che
+> la guardia non conosce (RESIDUI §72g).
+
+> **«E comunque la radio inline c'è fra gli esempi nella page template.»** Vero: `form-privacy`
+> è fra le 204 bande e i suoi quattro gruppi erano già in Figma, a mano, con la stessa aritmetica
+> della variante nuova al pixel. Avevo cercato l'ancora nel CSS di Bootstrap e non nelle bande
+> già misurate. Migrati i 16 frame a mano su `toggle-group layout=inline`: posa dei 32 item
+> identica, `form-privacy` ferma, **quattro impronte identiche al baseline** — le sette righe
+> «mosse» della corsa intermedia sono rientrate da sole. *Prima di dire che il kit non rende una
+> cosa, si guarda se una banda la rende già.*
+
+> **Nel contenuto di uno slot, dopo la materializzazione, si scrive solo via percorso.** Un
+> `appendChild` sullo slot risolto per id nudo ha mandato trenta item su trentadue in un ghost
+> rispondendo «5 figli»; `clone()` lì dentro finisce sulla page Cover; i default si tolgono in
+> una chiamata successiva, per posizione; e `skipInvisibleInstanceChildren` al suo default
+> svuota `children` dell'istanza. Quattro trappole in un'ora, tutte in `CLAUDE.md`.
+
+> **«Fai il tuo e poi pubblico.»** Le tre voci aperte, misurate prima della pubblicazione: h si
+> chiude da sola (92 righe autorate, tutte a 5 — le righe erano nate dalla prima riga del main,
+> che era giusta); g è la guardia del tier riscritta col vocabolario di oggi, che ora parla (225
+> cartigli, due blocchi riallineati, due STRUCTURE pubblicate dichiarate in attesa dell'utente); e
+> i, applicata, ha **riaperto e chiuso la voce e**: il valore di sola lettura col link il kit lo
+> rende in `carte` e in `ui-elements-form`, e in Figma stava a mano dentro `box-summary_account`.
+> `summary-field` ha ora `has-link`/`link` (76 con link, 52 senza, 229 istanze ferme) ed è
+> pubblicato come building block. *Una voce chiusa per «assenza di ancora» si riapre grep-pando
+> le bande, non il CSS.*
+
+> **Pubblicata, e la prova dal consumer dice otto su nove.** `body`, `content`, `content-wrap`,
+> `content-multiwrap`, `grid-row`, `summary-field` (76 col link), `toggle-group inline` e
+> `outcome` importano con `remote: true` da `provamatteoVOL`; `grid-column` no, né come set né
+> come varianti, e nella library è sano. *Una pubblicazione si verifica importando dal consumer,
+> non leggendo la library* — RESIDUI §72a-bis.
+
+> **«Unused properties» non e' un avviso: e' un'esclusione dal publish.** `grid-column` non usciva
+> per `push-1`, letto solo da Code Connect; lo stesso teneva ferme da settimane le sei famiglie con
+> `Is Link`, che in libreria stavano coi nomi di prima del 03/09 — e una libreria stale si importa
+> benissimo, quindi nessuna prova dal consumer poteva accorgersene. Nove set, 143 marcatori
+> «carrier per Code Connect» (0×0, ABSOLUTE, senza fill, `visible` legato), quattro impronte
+> identiche. *Il dialogo di Publish e' l'unico posto in cui Figma lo dice, e lo dice solo a chi lo
+> apre: il censimento delle property senza nodo va fatto prima, dall'API.*
+
+> **Ripubblicato: nove su nove.** `grid-column` importa dal consumer, e `link`, `title-link` e i quattro `button-*` stanno in libreria coi nomi del 03/09 per la prima volta. La voce a dello stress test e' chiusa dalla prova, non dalla rinomina.
+
+> **STRUCTURE puo' essere pubblicata** (decisione dell'utente, 10/09 notte). `main-pills` e `form-fieldset` restano STRUCTURE nella pill e senza punto nel nome; la guardia del tier verifica il punto solo su ATOM. Chiusa RESIDUI §72g-bis.

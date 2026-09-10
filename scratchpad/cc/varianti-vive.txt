@@ -164,3 +164,4 @@
 14381:122266=position:left,right;breakpoint:xs,sm,lg,md
 21834:5589=colonna:piena,stretta
 21657:13590=title-layout:inline,separate
+22183:764=layout:stacked,inline

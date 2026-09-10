@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11305-10474
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-summary.html
-// component=.summary-field
+// component=summary-field
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -18,6 +18,14 @@ const instance = figma.selectedInstance
 // si sbaglia guardando il disegno.
 const label = instance.getString('label')
 const value = instance.getString('value')
+
+// `has-link` / `link` (10/09): la riga sotto il valore, come la rende
+// carte.shtml («cosa significa?» sotto «Saldo disponibile»):
+//   <a href="#" title="…" class="fs-small text-underline">cosa significa?</a>
+// dentro lo stesso `.form-group`, dopo il `<p>`. 14/20 sottolineato
+// (core.css:363 `.text-underline`, :407 `.fs-small`). Spento di default.
+const hasLink = instance.getBoolean('has-link')
+const link = instance.getString('link')
 
 // `stable` è ciò che distingue l'etichetta di un riepilogo da quella di un
 // campo compilabile: quest'ultima si muove al focus, questa no — non c'è nulla
@@ -41,6 +49,7 @@ export default {
     <div class="form-group">
       <span class="label-like stable" id="id-riepilogo-voce">${label}</span>
       <p class="form-control-static" aria-describedby="id-riepilogo-voce">${value}</p>
+      ${hasLink ? figma.code`<a href="#" title="${link}" class="fs-small text-underline">${link}</a>` : ''}
     </div>
   `,
   id: 'building-blocks-summary-field',

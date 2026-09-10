@@ -1,0 +1,10 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 10/09 ore 20:50 UTC, DOPO le modifiche del giro «semplificare la vita agli utenti»
+# parte	n	impronta	base
+p0	51	1451243761	1451243761
+p1	51	3716707128	3716707128
+p2	51	1553767267	1553767267
+p3	51	3976820568	3976820568
+# identiche alla base: la resa delle 204 bande non si e' mossa.
+# ⚠ tre letture intermedie erano FOTOGRAMMI: form-01/form-privacy/form-02 xs +49, form-01/form-privacy sm +15 (prima
+# di rimettere nascoste le colonne del breadcrumb a xs e sm) e poi landing sm 64, premium sm 64, conti sm 858:
+# sciolte tutte con la camminata completa a skipInvisibleInstanceChildren=false sul frame, senza scritture.

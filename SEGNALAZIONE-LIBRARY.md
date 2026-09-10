@@ -522,3 +522,20 @@ si corregge dal file che le consuma.
 
 ⚠ Come sempre, la copia nella page `Asset` rende la pagina leggibile e **non** fa entrare
 l'asset nel design system: la richiesta (a) resta viva.
+
+## §17 — Gli asset che il funnel «Libretto Minori» usa e la library non ha (10/09)
+
+Trovati ricomponendo le tavole dei colleghi (`provamatteoVOL`, page «🧪 Stress test»). Sono
+asset che un funnel di prodotto **usa davvero**, quindi la richiesta non è teorica.
+
+| asset nella tavola | dove | cercato in library | esito | segnaposto messo |
+|---|---|---|---|---|
+| avatar «minore» (volto di bambino in disco azzurro, 48) | ogni pannello 05–11 | «bambino minore avatar» → solo `libretti-minori` in *Zenit · Asset App* (library non collegata) | **assente** | ellisse 48 azzurra |
+| illustrazione «persona seduta con smartphone e matita» | 08.01 Registrazione | «registrazione persona smartphone» → `Aggiorna Documento`, `Persone` (98px) | **nessuna equivalente** | tenuta `Operazione - Completata - C` di `outcome` |
+| illustrazione «persona con monitor e freccia di upload» | 16.01.02 Manca poco | «monitor freccia caricamento» → zero nella library Poste | **assente** | idem |
+| illustrazione «clipboard con alert e matita» | 17 Abbandona pratica | «clipboard documento alert» → `Completa la tua richiesta` (vicina, non uguale) | **equivalente possibile** | rettangolo 120×100 |
+| QR code «P» | 16.01.02 | «QR code» → `qr-login` (page Asset) è un altro QR | **assente** | rettangolo 96 |
+
+Trovate invece **senza buchi**: `base/002a-edit-m`, `dettaglio/021a-add-circle-m`,
+`dettaglio/012a-calendar-month-m`, `base/016b-visibility-on-m`, `base/036a-delete-m`,
+`dettaglio/063a-map-m`, `base/005a-info-m`, `dettaglio/076a-description-m-primary33`.

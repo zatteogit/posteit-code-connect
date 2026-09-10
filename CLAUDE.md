@@ -95,6 +95,19 @@ lavora. Tutto il resto si apre su richiesta.
      scritta il buco diventa invisibile, che è esattamente ciò che la regola del segnaposto
      evitava.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
+  ⚠ **E Figma NON pubblica un componente che ha una property senza nodo** («Unused properties»
+  nel dialogo di Publish, misurato il 10/09 notte): non e' un avviso, e' un'esclusione silenziosa
+  dal lato dell'API — la key risponde «not found» e il resto della libreria esce normale. Le sei
+  famiglie con `Is Link` (`link`, `title-link`, `button-solid`, `button-default`,
+  `button-default_on-color`, `button-icon`) stavano in libreria **coi nomi di prima del 03/09**
+  (`building-block/button/default`…) perche' non si pubblicavano piu' da quando quella property
+  esiste, e `grid-column` (`push-1`) non e' mai uscito. Una property letta **solo da Code Connect**
+  (`Is Link`, `push-1`, `sr-only`, `mode-center`) non e' orfana — CLAUDE.md lo dice gia' — ma per
+  pubblicare le serve un nodo: un frame **«<prop> · carrier per Code Connect»**, 0×0, ABSOLUTE,
+  senza fill, bloccato, con `visible` legato alla property, dichiarato nella descrizione del set.
+  143 marcatori su 9 set, quattro impronte identiche. *Il censimento delle property senza nodo
+  (`tools/gate/tier.js` non lo fa: v. la chiamata in RESIDUI §72a-bis) va rifatto prima di ogni
+  pubblicazione, perche' il dialogo lo dice solo a chi lo apre.*
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
   02/09: *«l'atom in pratica non viene usato dall'utente, ma e' un elemento
   ripetibile/variabile»*). In Figma un nome che comincia con `.` o `_` **non entra nella
@@ -116,7 +129,13 @@ lavora. Tutto il resto si apre su richiesta.
   risponde su due classi invece che su tre.
 
   I conteggi sono del censimento del 02/09, meno i due retier del 10/09 (`carousel-dot` e
-  `progress-bar-item`, da atom a building block): non sono stati ri-censiti tutti.
+  `progress-bar-item`, da atom a building block) e i sei del guscio, pubblicati il 10/09 sera:
+  non sono stati ri-censiti tutti; `summary-field` e' passato da atom a building block il 10/09
+  notte. La guardia `tools/gate/tier.js` e' stata riscritta il 10/09 col vocabolario di oggi (sei
+  tier, page lette dal file, cartiglio riconosciuto dal figlio `pill`): 225 cartigli. **STRUCTURE puo'
+  essere pubblicata** (decisione dell'utente, 10/09 notte): `main-pills` e `form-fieldset` restano
+  STRUCTURE nella pill e senza punto nel nome, perche' chi compone li importa; il punto e' il
+  tier solo per gli atom, e su STRUCTURE la guardia non lo verifica.
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
@@ -125,9 +144,11 @@ lavora. Tutto il resto si apre su richiesta.
   condizione che il motore applica davvero; uno che riconosceva un prefisso col punto
   **opzionale** (`^\.?building-blocks/`) non poteva vedere quattro building block non
   pubblicati, ed e' esattamente il difetto che ha lasciato passare. ⚠ **L'eccezione
-  `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano ora come
-  la classe del kit che modellano — `.body`, `.content`, `.content-wrap`, `.content-multiwrap`,
-  `.grid-row`, `.grid-column` — quindi il punto e' di nuovo il tier e nient'altro. Il segmento
+  `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano come
+  la classe del kit che modellano — e **dal 10/09 SENZA il punto**: `body`, `content`,
+  `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column` sono building block
+  **pubblicati** (decisione dell'utente: chi compone deve poterli importare, e «struttura» non
+  basta a tenerli fuori). Il punto resta il tier e nient'altro. Il segmento
   `layout` era un raggruppamento **inventato in Figma**, e il costo lo pagava chi parte dal
   markup: cercando `.content-wrap` non lo trovava. Con la rinomina il nome del componente **e'**
   il selettore, e nessuna traduzione sta in mezzo.
@@ -346,7 +367,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 27/08 | ⛔ **Niente check-in periodici sui PR di questo repo**: nessuna Routine, e se ne trovi una viva cancellala. |
 | 28/08 | **Se una cosa è deprecata, la tengo nel diario ma la ELIMINO da Figma** — previo censimento sui quattro carrier. |
 | 02/09 | **Niente annidamenti inutili** — spesso uno slot ha un padre che non serve; e **componentizzare le strutture ripetute** in modo flessibile. |
-| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA** (tier `.`), dove il criterio concorda con «lo usa l'utente?». |
+| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA**, dove il criterio concorda con «lo usa l'utente?». Dal 10/09: STRUTTURA è la pill, e **il punto lo porta solo ciò che l'utente non compone** — il guscio di pagina è building block, `main-pills` e `form-fieldset` sono STRUCTURE pubblicate. |
 | 03/09 | **Il vocabolario è in inglese, la prosa in italiano** (sezione dedicata qui sotto). |
 | 04/09 | **Il nome del layer è il nome dell'elemento**: le note e l'aritmetica stanno nella DESCRIZIONE, non nel nome (sezione dedicata). |
 | 04/09 | **L'underscore dice «stesso componente, altro contesto»** (sezione dedicata). |
@@ -361,6 +382,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **La page delle fasce contiene SOLO fasce**: ciò che le compone torna alla page consona, e la casa gliela dà l'ospite che la istanzia. |
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
+| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 
@@ -734,6 +756,16 @@ scrittura non sia quella.*
 - **Il contenuto autorato di uno SLOT si indirizza con l'id NUDO, non col percorso `I…;…`**:
   lo stesso nodo rifiuta `x` come sottolivello d'istanza e lo accetta come contenuto di pagina.
   ⚠ Ma le sue coordinate **assolute** sono quelle dell'albero staccato, non della pagina.
+  ⚠ **Vale per scrivere SUL nodo, non per scrivere DENTRO uno slot di un'istanza che sta in
+  quel contenuto**: dopo il primo `appendChild` (la materializzazione) un secondo `appendChild`
+  sullo slot risolto per id nudo manda il nodo in un **ghost** (`removed: true`) e la chiamata
+  risponde contando il ghost — 30 item su 32 persi il 10/09. Da lì in poi si scrive **solo via
+  percorso dal frame di pagina**; la vista via id nudo e quella via percorso della stessa istanza
+  non concordano, e a rendere è quella via percorso. `clone()` di un nodo in quel contenuto
+  finisce sulla page **Cover**; i default dello slot si rimuovono in una chiamata **successiva**,
+  per posizione, via percorso; `get_screenshot` rifiuta quegli id (si fotografa il frame).
+  ⚠ E con `skipInvisibleInstanceChildren` al default `children` di quell'istanza è **vuoto**:
+  «no slot» dove lo slot c'è.
 - **`clone()`**: perde i `componentPropertyReferences` dei discendenti (si rimettono **per
   nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); degrada uno **SLOT
   a FRAME**; in un set `GRID` copia `gridRow/ColumnAnchorIndex` e il clone finisce **nella
@@ -749,10 +781,19 @@ scrittura non sia quella.*
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
   distruttivo: si legge `instance.overrides` invece di provare.
 - **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIA**; `createAutoLayout()` pure.
+  ⚠ E **`createAutoLayout()` dipinge un fill BIANCO** (10/09: 85 frame di struttura nati bianchi
+  in un giro). **`resize()` su un figlio `FILL` o `HUG` lo congela `FIXED`** alla misura del
+  momento: si scrive prima la misura, poi il sizing. E **un clone di un'istanza di pagina porta
+  con sé i MODI ESPLICITI del frame** (quattro collection): un main nato da quel clone pinna ogni
+  istanza finché non si fa `clearExplicitVariableModeForCollection` su tutte.
   Nel kit `.row` e `.col-*` non ritagliano mai: ogni frame creato qui va dichiarato
   `clipsContent = false`. E **`createText()` riempie `#000000`** — uno stile di testo non
   porta il fill.
-- **`combineAsVariants` vuole i nodi sulla stessa page del genitore.**
+- **`combineAsVariants` vuole i nodi sulla stessa page del genitore** (`setCurrentPageAsync`
+  prima, o solleva) **e RI-CHIAVA le property**: `label#11951:1` → `label#22183:1`. Le istanze
+  conservano valori, booleani e contenuto degli slot (misurato su 24), ma un template o un
+  censimento scritto sull'id vecchio non trova più niente. ⚠ `editComponentProperty` su un asse
+  VARIANT manda il set in «existing errors» e la transazione annulla anche le scritture buone.
   **`createComponentFromNode` non conserva il sizing**; **`createInstance()` nasce alla
   larghezza della variante** con l'altezza congelata.
 - ⚠ **Un COMPONENT_SET esige `chiave=valore` sul nome di OGNI variante**, anche quando ne
@@ -950,6 +991,10 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - **Leggere il CSS dice cosa è POSSIBILE, non cosa il kit RENDE.** Vale sulle combinazioni di
   classe, sui selettori discendenti, e sulle regole **commentate**. Il controllo è contare i
   nodi che il selettore trova nel DOM: spesso sono zero.
+  ⚠ **E l'ancora si cerca anche nelle 204 bande di Figma**: `form-privacy` rendeva già i radio
+  in linea a mano, e un giro li ha dichiarati «senza ancora» perché la classe di Bootstrap
+  (`.radio-inline`) non c'era nel markup — la resa la fa `.form-inline .form-check`. *Si cerca la
+  resa (due check sulla stessa riga), non il nome della classe.*
 - **`element.textContent` non è il testo reso**: include il `<title>` degli SVG e gli span
   `data-obj` nascosti. ⚠ E in SVG `tagName` è **minuscolo**.
 - **Il nome di un file non identifica un asset: la CARTELLA fa parte dell'identità.** Lo stesso
