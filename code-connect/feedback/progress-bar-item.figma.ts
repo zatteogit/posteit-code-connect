@@ -1,6 +1,10 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11820-284
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-bar.html
-// component=.progress-bar-item
+// component=progress-bar-item
+// Rinominato il 10/09: da `.progress-bar-item` a `progress-bar-item`. Il punto
+// come primo carattere escludeva dal pannello Assets un pezzo che 88 SLOT
+// «Segments» ospitano — RESIDUI.md §66-b, decisione dell'utente. L'`id` di Code
+// Connect NON cambia: il nome descrive, l'id referenzia.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

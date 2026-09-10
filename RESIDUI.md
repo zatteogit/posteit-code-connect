@@ -3454,9 +3454,27 @@ dopo ognuno dei sei interventi.
 
 ### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
 
-> ✅ **DECISA il 10/09 — vince il criterio scritto.** `.carousel-dot` e `.progress-bar-item`
-> tornano **building block** (pubblicati); `.progress-bar-circle` resta atom. La revoca del
-> retier del 09/09 va **nominata** nella descrizione, come le due volte precedenti.
+> ✅ **CHIUSA il 10/09 — eseguita, e il cancello non si e' mosso di un pixel.** `.carousel-dot`
+> → **`carousel-dot`** e `.progress-bar-item` → **`progress-bar-item`**: nome senza punto (quindi
+> pubblicati), blocco rinominato `block — BUILDING BLOCK · …`, pill portata a `BUILDING BLOCK`
+> **legandola alla variabile del tier** invece di battere il colore, e descrizione riscritta.
+> `.progress-bar-circle` resta atom, come il criterio dice (0 istanze autorate).
+>
+> **La revoca e' nominata, non sovrascritta.** Su `carousel-dot` il tier cambia per la **terza**
+> volta (28/08 «pubblico», 02/09 «building block», 09/09 «atom», 10/09 di nuovo building block):
+> le tre precedenti stanno scritte nella descrizione, perche' *una decisione che cambia senza che
+> le altre siano nominate e' indistinguibile da una svista*.
+>
+> ⚠ **E la descrizione di `progress-bar-item` portava 108 dove la ri-misura dice 88**: corretto
+> nello stesso giro. Un numero in una descrizione e' la fotografia del giorno in cui e' stato
+> scritto, esattamente come in un backlog.
+>
+> ⚠ **Trovato eseguendo: `CLAUDE.md` dichiarava un prefisso che non esiste.** La tabella dei tier
+> diceva building block = «`building-block-` in testa»; misurato il 10/09, **zero set su 254** lo
+> portano, e la sezione del 04/09 dello stesso file lo dichiarava gia' abolito. Ne discende che
+> **fra componente e building block il nome non discrimina**: a distinguerli sono la pill del
+> cartiglio e la descrizione. La tavola **Tassonomia** su Foundations, che questo file tratta
+> come una cache destinata a marcire, era invece **corretta** — a essere stale era la memoria.
 
 I tre set sono ATOM come chiesto. **Ma il criterio scritto in `CLAUDE.md` direbbe building
 block per due di loro**, e il costo non è teorico: il punto come primo carattere **esclude
@@ -3490,11 +3508,18 @@ firma, non ai tre che sono stati notati.
 
 ### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09
 
-> ✅ **DECISA il 10/09 — asse visivo + property, e nessuno dei tre modelli proposti.** `.sr-only`
-> è `position:absolute; width:1px; clip:rect(0,0,0,0)` (`bootstrap.css:1153`): sul canvas è
-> **indistinguibile** da «nessuna legend». L'asse tiene solo il visibile (`label-like` \| nessuna),
-> `sr-only` diventa una property booleana letta **solo da Code Connect**, che continua a emettere
-> l'attributo. I 10 fieldset senza legend sono un **difetto del kit** → `CENSIMENTO.md`.
+> ✅ **CHIUSA il 10/09 — eseguita, cancello identico riga per riga.** In Figma la variante
+> `legend=sr-only` e' stata **rinominata** `legend=hidden` (una rinomina non cambia l'id, quindi
+> le 128 istanze vive hanno seguito senza perdere niente) e accanto e' nata
+> **`sr-only#22075:0`**, BOOLEAN con default **true** — il caso accessibile e' quello normale,
+> spegnerlo e' una scelta esplicita. Il template emette la legenda in tre modi: `label-like`
+> visibile, `hidden` + `sr-only` ON → `«legend class=sr-only»`, `hidden` + OFF → **niente**.
+>
+> La ragione, che sta anche nella descrizione del set: `.sr-only` e' `position:absolute;
+> width:1px; clip:rect(0,0,0,0)` (`bootstrap.css:1153`), quindi sul canvas «legenda sr-only» e
+> «nessuna legenda» sono **indistinguibili**, e due varianti che rendono identiche non sono due
+> varianti. Il difetto del kit che ne e' uscito — **23 fieldset su 59 senza un caption valido** —
+> e' archiviato in `CENSIMENTO.md` §29, che e' il suo posto: non una terza variante Figma.
 
 Il commento dice «togliamo variante sr-only». Non eseguito, e i numeri dicono perché.
 

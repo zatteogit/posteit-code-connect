@@ -1,6 +1,10 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14378-122149
 // source=kit_posteit_current/assets-da/vendor/accessible-slick/js/slick.js
-// component=.carousel-dot
+// component=carousel-dot
+// Rinominato il 10/09: da `.carousel-dot` a `carousel-dot`. Il punto come primo
+// carattere escludeva dal pannello Assets un pezzo che 140 SLOT «Dots» ospitano
+// — RESIDUI.md §66-b, decisione dell'utente. L'`id` di Code Connect NON cambia:
+// il nome descrive, l'id referenzia.
 import figma from 'figma'
 
 const instance = figma.selectedInstance

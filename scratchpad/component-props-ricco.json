@@ -2531,7 +2531,7 @@
    "props": {}
   },
   "11820:284": {
-   "name": ".progress-bar-item",
+   "name": "progress-bar-item",
    "type": "COMPONENT_SET",
    "props": {
     "tone": {
@@ -2930,9 +2930,13 @@
     "legend": {
      "type": "VARIANT",
      "options": [
-      "sr-only",
+      "hidden",
       "label-like"
      ]
+    },
+    "sr-only#22075:0": {
+     "type": "BOOLEAN",
+     "options": null
     }
    }
   },
@@ -4392,7 +4396,7 @@
    "props": {}
   },
   "14378:122149": {
-   "name": ".carousel-dot",
+   "name": "carousel-dot",
    "type": "COMPONENT_SET",
    "props": {
     "Focus Ring#16319:78": {
@@ -5308,6 +5312,10 @@
       "xs-12-md-10",
       "xs-6"
      ]
+    },
+    "push-1#22070:0": {
+     "type": "BOOLEAN",
+     "options": null
     }
    }
   },

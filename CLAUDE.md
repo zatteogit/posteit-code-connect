@@ -103,9 +103,20 @@ lavora. Tutto il resto si apre su richiesta.
 
   | tier | l'utente lo usa? | pubblicato | come si riconosce | n |
   |---|---|---|---|---:|
-  | **componente** | si, lo compone in pagina | si | nessun marcatore | 117 |
-  | **building block** | si, lo inserisce negli SLOT | si | `building-block-` in testa | 40 |
-  | **atom** | no, vive nella struttura interna | **no** | **il PUNTO come primo carattere** | 52 |
+  | **componente** | si, lo compone in pagina | si | nessun marcatore nel nome | 117 |
+  | **building block** | si, lo inserisce negli SLOT | si | **nessun marcatore nel nome** — sta nella pill del cartiglio | 42 |
+  | **atom** | no, vive nella struttura interna | **no** | **il PUNTO come primo carattere** | 50 |
+
+  ⚠ **La colonna «come si riconosce» diceva `building-block-` in testa, e quel prefisso NON
+  ESISTE** (misurato il 10/09: zero su 254 set citati dai template). Era la stessa riga a
+  contraddire la sezione del 04/09 di questo file, che lo dichiarava gia' abolito. Ne discende
+  il fatto che conta: **fra componente e building block il NOME non discrimina** — il primo
+  carattere dice solo se il pezzo e' pubblicato, e a distinguere i due tier pubblicati sono la
+  **pill del cartiglio** e la descrizione del set. Un censimento del tier scritto sui nomi
+  risponde su due classi invece che su tre.
+
+  I conteggi sono del censimento del 02/09, meno i due retier del 10/09 (`carousel-dot` e
+  `progress-bar-item`, da atom a building block): non sono stati ri-censiti tutti.
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
