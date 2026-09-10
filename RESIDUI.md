@@ -4130,9 +4130,17 @@ ha mai censito.
 
 📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md), §«L'esecuzione».
 
-### 75-bis · Il sesto carrier, trovato: **l'override di legame dentro un'istanza** — ✅ misurato il 10/09
+### 75-bis · Il sesto carrier: **l'override di legame dentro un'istanza** — ✅ misurato il 10/09, ⚠ **ma era già noto dal 05/08**
 
-Il censimento di questo progetto interroga cinque carrier e **ne mancava uno**: un nodo
+⚠⚠ **CORREZIONE, e cambia la conclusione.** Non è una scoperta:
+[`scratchpad/censimento-salti-di-tier.md`](scratchpad/censimento-salti-di-tier.md) (05/08) ha
+una colonna **`ist.`** accanto a **`propri`**, conta separatamente i figli d'istanza, e
+**dà già la regola di trattamento**. Non era mai salito in `CLAUDE.md`, e i censimenti
+successivi — compreso quello del 10/09, che per non averlo ha ritirato due passi su quattro —
+l'hanno perso. *È il caso che questo progetto si è scritto in testa alla memoria operativa: una
+misura che vive in un diario e che nessuno rilegge.*
+
+Il censimento di oggi interroga cinque carrier e **ne mancava uno**: un nodo
 *dentro* un'istanza può portare un `boundVariables` **diverso da quello della sua main**, e
 nessuna delle due letture che il file usa lo vede — `instance.overrides` non elenca i legami
 di variabile (già scritto in `CLAUDE.md`), e i censimenti non scendono dentro le istanze per
@@ -4188,8 +4196,17 @@ quasi sempre `wrap` di `button-solid` / `button-default`. Prima di scrivere 6740
 lavoro utile è capire **quale passata storica** li ha prodotti su quelle famiglie: si corregge
 la causa, non le 6740 occorrenze.
 
-**Che cosa serve per decidere**: l'API non offre «rimuovi *questo* override» — c'è solo
-`resetOverrides()`, che azzera tutto e non è accettabile. Quindi le uscite sono due, e la
-scelta è dell'utente: **riscrivere** il legame al semantico su ogni istanza (6740 scritture, a
-valore identico 999 → 999, ma l'override resta un override), oppure **dichiarare** che le main
-sono corrette e che gli override storici moriranno quando le istanze verranno rifatte.
+**Che cosa fare: era già deciso il 05/08, e la decisione regge.** *Un override si ripunta,
+non si rimuove* — rimuoverlo cambia la resa ogni volta che non ripete la main (precedente
+misurato: `tab/tab`, main `24` letterale contro 200 override `16` legato). Qui gli override
+**ripetono il valore** (999 → 999) ma non il tier, quindi ripuntarli è a resa zero per
+costruzione.
+
+Resta una sola domanda di misura prima di eseguire: **quale passata storica li ha prodotti**
+su `button-solid` / `button-default`. Se il meccanismo è ancora vivo, 6740 scritture si
+riformano; se è storico, si chiude una volta. `Navigation` a **0 su 392** dice che il
+meccanismo *non* è universale, ed è la traccia da tirare.
+
+⚠ E il numero è cresciuto di due ordini: il 05/08 `radius/full` aveva **8 propri + 40 dentro
+istanze**, oggi 6740 — le 204 schermate di esempio sono state costruite in mezzo. *Un
+censimento di agosto non descrive un file di settembre.*

@@ -1719,11 +1719,17 @@ Tutte e tre annullate, cancello tornato identico alla cifra. Ne discendono tre r
   verde; cancellandola, −42. E non è la cancellazione in sé: cancellare le duplicate alla
   fine del ripristino non ha mosso niente. Finché le due convivono la vecchia fa da rete, e un
   verde ottenuto con la rete tesa non dice niente;
-- ⚠ **il SESTO carrier è l'OVERRIDE DI LEGAME DENTRO UN'ISTANZA**, trovato il 10/09 e
-  misurato: un nodo dentro un'istanza può portare un `boundVariables` **diverso da quello
-  della sua main**, e nessuna delle letture che questo file usa lo vede — `instance.overrides`
-  non elenca i legami di variabile, e i censimenti non scendono dentro le istanze per non
-  contare gli **ereditati**. Il predicato che separa i due è l'unica cosa che serve:
+- ⚠ **il SESTO carrier è l'OVERRIDE DI LEGAME DENTRO UN'ISTANZA** — e ⚠⚠ **NON è una
+  scoperta del 10/09: era già misurato il 05/08**, in
+  [`scratchpad/censimento-salti-di-tier.md`](scratchpad/censimento-salti-di-tier.md), che ha
+  una colonna `ist.` accanto a `propri` e ne dà persino la regola di trattamento (qui sotto).
+  Non era mai salito in questo file, e tre censimenti successivi — compreso quello del 10/09,
+  che ha ritirato due passi su quattro per non averlo — l'hanno perso. *È il caso descritto in
+  testa a questo file: una misura che vive in un diario e che nessuno rilegge.* Un nodo dentro
+  un'istanza può portare un `boundVariables` **diverso da quello della sua main**, e nessuna
+  delle letture abituali lo vede — `instance.overrides` non elenca i legami di variabile, e i
+  censimenti non scendono dentro le istanze per non contare gli **ereditati**. Il predicato che
+  separa i due è l'unica cosa che serve:
 
   ```js
   const idMain = n.id.split(';').pop();          // per un nodo I<istanza>;…;<idNellaMain>
@@ -1735,6 +1741,13 @@ Tutte e tre annullate, cancello tornato identico alla cifra. Ne discendono tre r
   un'istanza**, e che una migrazione fra collection va aperta solo con questo carrier nel
   censimento. Il sospettato che avevo scritto prima — `componentPropertyDefinitions[k].defaultValue` —
   è **scagionato**: zero riferimenti a variabili su 111 set.
+
+  **E la regola di trattamento è già decisa dal 05/08, non va ri-derivata**: un override si
+  **ripunta**, non si rimuove. Rimuoverlo cambia la resa ogni volta che non ripete la main —
+  il precedente misurato è `tab/tab`, dove il main dice `24` letterale e 200 override dicono
+  `16` legato. La guardia da applicare prima di decidere è **«istanza == main?»**: se il
+  legame ripete quello della main si può togliere, altrimenti l'unica correzione a resa zero
+  è ripuntarlo.
 
 - **E il ricablaggio di una main propaga SOLO dove l'istanza non ha un override**: dopo aver
   chiuso le main di `radius/full` (`fuoriIstanzaAlPrimitivo = 0` ovunque), **6740** legami
