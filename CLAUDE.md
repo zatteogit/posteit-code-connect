@@ -849,7 +849,22 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - **In CSS due margini adiacenti collassano al massimo; in auto-layout si sommano.** E un
   margine attraversa ogni wrapper senza padding né bordo, finché non incontra un BFC.
   ⚠ Due margini di segno opposto possono dare una somma **negativa**: `.content-multiwrap`
-  ha `margin-top: -32` e i blocchi si **sovrappongono**.
+  ha `margin-top: -32` e i blocchi si **sovrappongono**. ⚠ **E lo stacco RISOLTO dipende dalla
+  banda, perche' il `margin-bottom` di chi precede non e' costante** — misurato il 10/09 su
+  `landing` e `premium`, dove una fascia card e' seguita da una `.content-multiwrap`:
+
+  | banda | `mB` di chi precede | `mT` del multiwrap | stacco reso |
+  |---|---:|---:|---:|
+  | xs | 16 | −32 | **−16** |
+  | sm | 24 | −32 | **−8** |
+  | md · lg | 32 | −32 | **0** |
+
+  **Figma non sa fare un gap negativo fra fratelli di un auto-layout, e questo e' un limite
+  DICHIARATO** (decisione dell'utente, 10/09), non un valore da correggere: ogni fascia resta
+  alta quanto il kit e la pagina esce **+16 a xs e +8 a sm**. La strada alternativa — accorciare
+  la fascia che precede di quanto serve ad assorbire la sovrapposizione — e' esattamente la
+  **compensazione** che il file aveva senza saperlo, ed e' stata rotta di proposito: *due difetti
+  nominati valgono piu' di un Σ 0 ottenuto da due errori che si annullano.*
 - **Una classe con l'INFISSO di breakpoint è un alias per modo, non una serie di numeri**:
   `col-md-10` non si applica sotto 992. Il difetto tipico non è il valore, è **dove** si
   applica — 124 px a sm su 19 pagine, invisibili a ogni cancello di altezza.
