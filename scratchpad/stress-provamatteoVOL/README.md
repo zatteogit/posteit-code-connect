@@ -205,7 +205,8 @@ gap verticale di 8 fra due righe a capo è una scelta dichiarata: il kit non ren
 che va a capo. Template Code Connect: `layout` letto con `getEnum`, `inline` avvolge il fieldset
 in `<div class="form-inline">` — la classe sta sull'antenato, non sul fieldset.
 
-**Cancello.** `scratchpad/gate-provamatteo/after2/`: p1 **identica**; p0, p2, p3 diverse per
+**Cancello.** `scratchpad/gate-provamatteo/after2/`: alla corsa finale **quattro impronte identiche
+al baseline**. Una corsa intermedia aveva dato p1 identica e p0, p2, p3 diverse per
 **7 righe su 204** (landing xs +24 / md −24, premium xs +24 / md −24, carte xs −6, conti lg
 +24, assistenza-home lg −120), lette due volte in chiamata pulita a camminata completa. Nessuna
 è di questo giro, con due prove: (1) nei sette frame non compare nessuna famiglia toccata —
@@ -230,3 +231,39 @@ p0/p1 «cambiate prima di questo giro» per lo stesso motivo). Non corretto: non
   (`box-summary-riepilogo`, `progress-livello-profilo`, `text-field-OTP`) e sono stati
   riallineati. Il resto dei 60 «difetti» è vocabolario che la guardia non conosce (tier
   CONTENT / EXAMPLE / STRUCTURE, il SLOT `header` dentro il campione di `body`): RESIDUI §72g.
+
+### E l'esempio in Figma c'era già: `form-privacy` migrata sul componente
+
+Rilievo dell'utente: *«e comunque la radio inline c'è fra gli esempi nella page template»*.
+Vero: `form-privacy` è una delle 204 bande, e i suoi quattro gruppi «Accetto / Non accetto»
+erano già in Figma — **a mano**: un FRAME `form-group` HORIZONTAL con gap 28,5, `paddingTop` 8,
+`paddingBottom` 24 (34 a xs), due `toggle-single` in HUG larghi 96 e 129, 60/70 di altezza. Cioè
+la stessa aritmetica della variante nuova, al pixel. Il secondo giro aveva cercato l'ancora nel
+CSS di Bootstrap e non nelle bande già misurate: *prima di dichiarare che il kit non rende una
+cosa, si guarda se una delle 204 bande la rende già.*
+
+Fatto, per la direttiva del 07/09 (le pagine si compongono da componenti): i **16 frame a mano
+(4 gruppi × 4 bande) sostituiti da istanze di `toggle-group layout=inline`** con `show-label`
+false (la legend del kit è `sr-only`), i due item spostati/ricostruiti nello slot, i tre di
+default rimossi. Posa dei 32 item identica a prima (`Accetto` a 0,8 96×28, `Non accetto` a
+124,5,8 129×28), altezze delle istanze 70/60, `form-privacy` ferma a 3093/2299/2262/2274, e le
+**quattro impronte del cancello identiche al baseline** (1451243761 · 3716707128 · 1553767267 ·
+3976820568). Render: `rc3-form-privacy-lg.png`.
+
+**Trappole pagate qui, tutte sul contenuto di uno SLOT dentro un'istanza di pagina.**
+- **Dopo la materializzazione, un `appendChild` sullo slot risolto per id NUDO non sposta il
+  nodo: lo manda in un ghost** (`I22199:38;2054:1310`, `removed: true`), e la chiamata risponde
+  «5 figli» contando il ghost. Trenta item persi così su 32; ricostruiti clonando quello buono.
+  Dopo il primo `appendChild` si scrive **solo via percorso dal frame di pagina**
+  (`I<frame>;…;<istanza>`), e la vista via id nudo e quella via percorso della stessa istanza
+  **non concordano** — a rendere è quella via percorso.
+- **`clone()` di un nodo che sta nel contenuto di uno slot finisce sulla page «Cover»**, come
+  `upload_assets`: si riprende per id e si `appendChild` dove serve.
+- **I tre item di default si rimuovono in una chiamata SUCCESSIVA all'`appendChild`, per
+  posizione, via percorso**: nella stessa chiamata `remove()` risponde «not allowed».
+- **`figma.skipInvisibleInstanceChildren` (default `true`) svuota `children` di un'istanza nel
+  contenuto di uno slot**: si legge «no slot» dove lo slot c'è. Va messo a `false` prima.
+- **Un clone a cui si cambia il testo tiene la scatola del testo vecchio** (`text` 60 con dentro
+  93): la firma è il genitore più corto del figlio, e la leva è `layoutSizingHorizontal` sul
+  frame interno, che forza il ricalcolo (129, come l'originale).
+- `get_screenshot` rifiuta gli id del contenuto di uno slot: si fotografa il frame di pagina.

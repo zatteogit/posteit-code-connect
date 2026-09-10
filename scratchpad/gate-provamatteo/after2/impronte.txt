@@ -1,19 +1,15 @@
-# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 10/09 ore ~19:40 UTC, DOPO il terzo giro
-# (guscio pubblicato, slot Body su outcome, asse layout su toggle-group, paddingLeft 6→5 sulle righe 2-3 dello slot)
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 10/09 — terzo giro
+# (guscio pubblicato, slot Body su outcome, asse layout su toggle-group, paddingLeft 6→5, e i 16 gruppi
+#  inline di form-privacy migrati da frame a mano a istanze di toggle-group layout=inline)
 # parte	n	impronta	baseline (before/impronte.txt)
-p0	51	1428728458	1451243761
+p0	51	1451243761	1451243761  (identica)
 p1	51	3716707128	3716707128  (identica)
-p2	51	3039187365	1553767267
-p3	51	266326816	3976820568
-# Righe mosse rispetto al baseline (7 su 204), lette DUE volte in chiamata pulita con camminata completa:
-#   landing xs +24 · premium xs +24 · bpol/carte xs −6 · landing md −24 · premium md −24 · assistenza-home lg −120 · bpol/conti lg +24
-# Nessuna e' attribuibile alle scritture di questo giro, con due prove indipendenti:
-#   1) nei sette frame NON compare nessuna famiglia toccata (toggle-group, text-field, select, outcome, modal,
-#      text-field-otp, abstract-registrazione-prelogin, content-stepper), salvo i 3 text-field del form di
-#      landing/premium — che rendono 93/93/113 IDENTICI alle quattro bande (riga 299 a xs = 93+93+113), quindi
-#      non possono produrre un +24 a xs e un −24 a md;
-#   2) il segno cambia per banda sulla stessa schermata (landing +24 xs / −24 md, 0 a sm e lg): e' la firma di un
-#      valore PER MODO cambiato su un blocco condiviso (content-multiwrap: assistenza-home ne ha due, landing/premium
-#      due), cioe' il lavoro dell'utente sui multiwrap dichiarato in CLAUDE.md per il 10/09. Il baseline delle 16:50
-#      gia' registrava p0/p1 cambiate «prima di questo giro» per lo stesso motivo.
-# Il perimetro delle famiglie toccate e' stato verificato con camminata esplicita su .children (entra negli SLOT).
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+# Corsa FINALE (~20:30 UTC), dopo la migrazione di form-privacy: le quattro parti tornano identiche.
+# Una corsa intermedia (~19:40 UTC, senza scritture su quei frame) aveva dato 7 righe diverse
+# (landing xs +24 / md −24, premium xs +24 / md −24, carte xs −6, conti lg +24, assistenza-home lg −120),
+# lette DUE volte identiche fra loro in chiamate pulite a camminata completa, e poi rientrate da sole.
+# Nei sette frame non compare nessuna famiglia toccata dal giro (perimetro a camminata esplicita, dentro gli SLOT)
+# e i text-field di landing rendono 93/93/113 a tutte le bande: lavoro in corso nel file (i content-multiwrap)
+# o fotogrammi lunghi — in ogni caso non di queste scritture. p0..p3.txt qui dentro sono la corsa intermedia.

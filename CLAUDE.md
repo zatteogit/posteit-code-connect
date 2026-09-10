@@ -740,6 +740,16 @@ scrittura non sia quella.*
 - **Il contenuto autorato di uno SLOT si indirizza con l'id NUDO, non col percorso `I…;…`**:
   lo stesso nodo rifiuta `x` come sottolivello d'istanza e lo accetta come contenuto di pagina.
   ⚠ Ma le sue coordinate **assolute** sono quelle dell'albero staccato, non della pagina.
+  ⚠ **Vale per scrivere SUL nodo, non per scrivere DENTRO uno slot di un'istanza che sta in
+  quel contenuto**: dopo il primo `appendChild` (la materializzazione) un secondo `appendChild`
+  sullo slot risolto per id nudo manda il nodo in un **ghost** (`removed: true`) e la chiamata
+  risponde contando il ghost — 30 item su 32 persi il 10/09. Da lì in poi si scrive **solo via
+  percorso dal frame di pagina**; la vista via id nudo e quella via percorso della stessa istanza
+  non concordano, e a rendere è quella via percorso. `clone()` di un nodo in quel contenuto
+  finisce sulla page **Cover**; i default dello slot si rimuovono in una chiamata **successiva**,
+  per posizione, via percorso; `get_screenshot` rifiuta quegli id (si fotografa il frame).
+  ⚠ E con `skipInvisibleInstanceChildren` al default `children` di quell'istanza è **vuoto**:
+  «no slot» dove lo slot c'è.
 - **`clone()`**: perde i `componentPropertyReferences` dei discendenti (si rimettono **per
   nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); degrada uno **SLOT
   a FRAME**; in un set `GRID` copia `gridRow/ColumnAnchorIndex` e il clone finisce **nella
@@ -965,6 +975,10 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - **Leggere il CSS dice cosa è POSSIBILE, non cosa il kit RENDE.** Vale sulle combinazioni di
   classe, sui selettori discendenti, e sulle regole **commentate**. Il controllo è contare i
   nodi che il selettore trova nel DOM: spesso sono zero.
+  ⚠ **E l'ancora si cerca anche nelle 204 bande di Figma**: `form-privacy` rendeva già i radio
+  in linea a mano, e un giro li ha dichiarati «senza ancora» perché la classe di Bootstrap
+  (`.radio-inline`) non c'era nel markup — la resa la fa `.form-inline .form-check`. *Si cerca la
+  resa (due check sulla stessa riga), non il nome della classe.*
 - **`element.textContent` non è il testo reso**: include il `<title>` degli SVG e gli span
   `data-obj` nascosti. ⚠ E in SVG `tagName` è **minuscolo**.
 - **Il nome di un file non identifica un asset: la CARTELLA fa parte dell'identità.** Lo stesso

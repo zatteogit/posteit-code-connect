@@ -19035,3 +19035,16 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > blocchi portavano il nome pre-rinomina del set e sono stati riallineati, e il resto è tier che
 > la guardia non conosce (RESIDUI §72g).
 
+> **«E comunque la radio inline c'è fra gli esempi nella page template.»** Vero: `form-privacy`
+> è fra le 204 bande e i suoi quattro gruppi erano già in Figma, a mano, con la stessa aritmetica
+> della variante nuova al pixel. Avevo cercato l'ancora nel CSS di Bootstrap e non nelle bande
+> già misurate. Migrati i 16 frame a mano su `toggle-group layout=inline`: posa dei 32 item
+> identica, `form-privacy` ferma, **quattro impronte identiche al baseline** — le sette righe
+> «mosse» della corsa intermedia sono rientrate da sole. *Prima di dire che il kit non rende una
+> cosa, si guarda se una banda la rende già.*
+
+> **Nel contenuto di uno slot, dopo la materializzazione, si scrive solo via percorso.** Un
+> `appendChild` sullo slot risolto per id nudo ha mandato trenta item su trentadue in un ghost
+> rispondendo «5 figli»; `clone()` lì dentro finisce sulla page Cover; i default si tolgono in
+> una chiamata successiva, per posizione; e `skipInvisibleInstanceChildren` al suo default
+> svuota `children` dell'istanza. Quattro trappole in un'ora, tutte in `CLAUDE.md`.
