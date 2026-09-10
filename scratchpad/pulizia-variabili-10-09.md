@@ -449,3 +449,27 @@ non è accettabile. Quindi due uscite, e la scelta non è mia:
 In entrambi i casi il prerequisito è lo stesso: **estendere il predicato del censimento delle
 orfane**, o «zero consumatori» continuerà a essere falso per costruzione su ogni token
 consumato dentro un'istanza — che è il difetto che ha fatto ritirare due passi su quattro.
+
+## Chiusura: il salto di tier `radius/full`, in due giri
+
+Il secondo giro ha ripuntato gli **override dentro le istanze** che il primo non poteva
+vedere. `setBoundVariable` su un nodo dentro un'istanza **funziona** per i campi raggio: 2044
+campi su 449 nodi, zero falliti, e la guardia per nodo (raggio effettivo prima/dopo) non è mai
+scattata.
+
+| | campi | nodi |
+|---|---:|---:|
+| giro 1 — le main | 1136 | 285 |
+| giro 2 — gli override | 2044 | 449 |
+| **totale** | **3180** | **734** |
+
+Residuo finale: **4 campi su Foundations**, lo `Spacer` del campione di `radius/full` nella
+Scala Primitiva. Vanno lasciati.
+
+**Cancello identico al baseline su tutte e quattro le bande.**
+
+> ⚠ **Il 6740 era gonfiato 3,3× dai riflessi.** Ripuntati gli override dentro le main di
+> Content sections e Display, quattro partizioni di `Pages` che il censimento dava a 1768
+> hanno risposto **zero**. È la seconda volta nello stesso giro (la prima: 1744 legami → 285
+> nodi). *Si corregge dal tier più alto e si ri-misura; preventivare sul conto grezzo porta a
+> pianificare un lavoro tre volte più grande di quello che esiste.*

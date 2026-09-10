@@ -3975,7 +3975,7 @@ Cinque carrier, 17 partizioni, ~172 250 nodi. Misure e ragionamento per esteso i
 📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md).
 **1055 variabili locali** (erano 1039 il 06/09), **115 orfane**, **139 mono-consumatore**.
 
-### 69 · `radius/full`: le MAIN sono chiuse, restano **6740 override dentro le istanze** — 🟡 parziale dal 10/09
+### 69 · ~~`radius/full`: il salto di tier~~ — ✅ **CHIUSA il 10/09**: 3180 campi, residuo = il solo campione
 
 Il salto di tier più grande del file, e si prova **senza il kit**, dentro la stessa famiglia:
 
@@ -4168,7 +4168,7 @@ vecchia variabile esisteva continuavano a risolvere su di lei. Cancellandola, de
 **Il predicato per il censimento delle orfane va esteso**, o «zero consumatori» resta falso
 per costruzione su ogni token consumato dentro un'istanza.
 
-### 69 (aggiornata) · Il conto vero del salto di tier: 6740 override residui — 🟡 aperta il 10/09
+### 69 (aggiornata) · ~~Il conto vero del salto di tier~~ — ✅ CHIUSA: **3180 campi**, e il 6740 era gonfiato dai riflessi
 
 Le **main** sono chiuse: `fuoriIstanzaAlPrimitivo = 0` su tutte le page misurate. Ma il
 ricablaggio delle main **propaga solo dove l'istanza non ha un override**, e qui non lo fa in
@@ -4210,3 +4210,31 @@ meccanismo *non* è universale, ed è la traccia da tirare.
 ⚠ E il numero è cresciuto di due ordini: il 05/08 `radius/full` aveva **8 propri + 40 dentro
 istanze**, oggi 6740 — le 204 schermate di esempio sono state costruite in mezzo. *Un
 censimento di agosto non descrive un file di settembre.*
+
+### 69-ter · Chiusura del salto di tier `radius/full` — ✅ 10/09, cancello identico
+
+Due giri, perché il primo raggiungeva solo le main e il secondo gli **override dentro le
+istanze** (§75-bis):
+
+| giro | campi | nodi |
+|---|---:|---:|
+| main | 1136 | 285 |
+| override dentro istanze | **2044** | 449 |
+| **totale** | **3180** | **734** |
+
+**Stato finale, verificato in chiamata pulita**: `Display` 0 al primitivo / 1048 al semantico ·
+`pages 0-8` 0 / 7548 · `Foundations` **4 / 16** — e quei 4 sono i quattro campi dello `Spacer`
+sotto `Radius > Scala Primitiva > Contenuto > radius/full`, cioè **il campione che documenta
+il primitivo**: devono restare, e lasciarli è la correzione, non l'omissione.
+
+**Cancello**: 1451243761 · 3716707128 · 1553767267 · 3976820568, 204 frame, zero stantie,
+zero sbordi. Il ripuntamento di 2044 legami dentro le istanze è a resa zero per costruzione
+(999 → 999), e il cancello lo conferma.
+
+> ⚠ **Il 6740 del censimento era gonfiato dai RIFLESSI, di nuovo — e stavolta di 3,3×.** Dopo
+> aver ripuntato gli override dentro le **main** di Content sections e Display, le partizioni
+> `pages 8-11`, `11-13`, `13-15` e `15-17` — che il censimento dava a 1768 — hanno risposto
+> **zero**: erano istanze che ereditavano l'override da dentro una main. *È la seconda volta in
+> un giro che un conteggio di legami sopravvaluta i posti da toccare, ed è sempre lo stesso
+> meccanismo: si corregge dal tier più alto e si ri-misura, invece di preventivare sul conto
+> grezzo.*
