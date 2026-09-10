@@ -1886,6 +1886,25 @@ Costruirle e' un giro di fascia, con la misura kit-side davanti.
 `Data display` — `Display` le ha assorbite. Ogni censimento scritto sui nomi vecchi risponde
 «zero» senza fallire.
 
+### 70. `recipe/xs-12-sm-7` non ha un gemello di wrap, e le altre otto ce l'hanno
+
+⚪ Dopo il consolidamento del 10/09 la famiglia wrap ha **otto** token con un vocabolario solo
+(`min-width/{md-4, md-6, md-8, sm-4, sm-6, sm-6-md-3, sm-6-md-4, sm-6-md-4-lg-3}`) e ognuno
+combacia con una `recipe/*` per valore: xs sempre `col-6`, da sm gli stessi `col-N` della
+ricetta. L'unica scoperta e' **`recipe/xs-12-sm-7`**, che sulla board porta `wrap —`.
+
+**Non e' stato creato di proposito.** Il suo unico consumatore e' il campione `.grid-column` su
+`Layout`, `layoutMode: NONE`: non c'e' nessuna riga che vada a capo, quindi il `minWidth` non
+deciderebbe niente. Crearlo per simmetria sarebbe la variabile senza consumatore che la regola
+del 06/09 vieta — e la famiglia `recipe/*` questo file la dichiara gia' *«costruita per i casi
+che qualcuno ha incontrato, non per quelli che ricorrono»*.
+
+⚠ Ma l'argomento non e' pulito: **`min-width/md-8` esiste** e anche `col-8` sta una colonna per
+linea. Se qualcuno costruira' una riga `WRAP` di celle `col-sm-7`, il token va creato
+(`xs: col-6`, `sm..lg: col-7`) — e finche' non succede, la lacuna e' scritta sulla board.
+
+Chi lo chiude: **misurare i consumatori**, non guardare la simmetria della tabella.
+
 ---
 
 ## Ri-censimento del 07/09 — quali voci descrivono ancora il file

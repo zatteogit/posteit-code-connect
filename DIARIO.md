@@ -18802,3 +18802,104 @@ descrizioni** (`content-pills`, le due varianti `tone=*, breakpoint=xs` di `main
 > il nodo non viene scritto e la riga esce come `RIFIUTO`. Senza, una passata che ha smesso di
 > agganciare (un nome cambiato, un accento diverso) riporta «fatto» e non ha fatto niente.
 
+## Due vocabolari per la stessa cosa, e una board che ne documentava metà (10/09)
+
+Quattro rilievi dell'utente sulla page `Content sections` e sulla board `Content Recipes`.
+Cancello: **204 frame, quattro impronte identiche riga per riga al baseline**
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, somma **678 931,6942**), zero stantie e
+zero sbordi, dopo ognuno dei passi.
+
+- **«"Fasce pronte" non serve»** — già fatto: i due raggruppamenti (`21726:132442` e
+  `21735:6894`) non risolvono più, e una ricerca per nome su tutte le page dà zero. *Un rilievo
+  può essere già soddisfatto da un giro precedente, e il modo di saperlo è interrogare l'id, non
+  ricordarselo.*
+- **«Tutti gli elementi in content sections dovrebbero essere nel tier content»** — dei 15
+  blocchi, 13 erano CONTENT e **2 ATOM**: le due `.animation-objgroup-01/-02`. ⚠ Questo file le
+  dava per **già spostate su Layout il 10/09**, e ci stava solo `.content-pattern`: quel giro
+  aveva mosso **uno dei tre** blocchi destinati a Layout. Completato — e il residuo si è visto
+  solo interrogando i nodi, non rileggendo la nota.
+- **«Controlla sempre se è necessaria una variante per breakpoint»** — il predicato è la firma
+  strutturale per variante, con la **larghezza dentro**: in questo file la larghezza di una
+  variante *è* il modello ogni volta che decide dove il testo va a capo.
+
+  > ⚠ **Avevo scritto «11 su 11 giustificate» e il conto è 9 su 11: la sessione parallela aveva
+  > ragione, e il mio errore era di RAGGRUPPAMENTO.** Su `hero-intro` avevo letto le tre righe
+  > sospette come «gruppi di una variante, non c'è niente da confrontare»: quelli di **una**
+  > variante sono i gruppi dell'asse `columns` (`6+6|b`, `5+6|a`, `6+6|b-promo`, la matrice
+  > parziale lg), mentre i gruppi del `breakpoint` — tenendo fissi `concept` e `columns` — sono
+  > `5+7|a`, `5+7|a-promo` e `5+7|b` e hanno **quattro bande ciascuno**. Avevo contato i gruppi
+  > di un asse e concluso sull'altro. *Il gruppo che decide se un asse serve è quello ottenuto
+  > tenendo fissi TUTTI gli altri assi: raggruppare sull'asse sbagliato non produce un numero
+  > sbagliato, produce un insieme vuoto — e un insieme vuoto si legge come «niente da fare».*
+
+  Il conto giusto è quello della sezione qui sopra: **11 con l'asse, 9 giustificati**, due
+  eccezioni misurate e **non eseguite**. E la loro conclusione regge anche dove le sorelle
+  coincidono: il collasso è dell'**asse**, non della coppia.
+
+### La famiglia `wrap` aveva due vocabolari, e due token erano identici alla cifra
+
+Il censimento dei consumatori — `maxWidth` legato a una `recipe/*` e `minWidth` a un
+`wrap/*` **sullo stesso nodo** — dà **131 coppie**, quindi l'accoppiata non è una convenzione
+ma il meccanismo. E dentro c'era la ridondanza:
+
+| valori | nomi che li portavano | consumatori |
+|---|---|---|
+| xs6 · sm6 · md3 · lg3 | `min-width/sm-6-md-3` **e** `xs-1-sm-2-md-4` | 16 + 32 |
+| xs6 · sm6 · md4 · lg4 | `min-width/sm-6-md-4` **e** `xs-1-sm-2-md-3` | 33 + 24 |
+
+Due schemi per la stessa quantità: uno nomina le **colonne** (il vocabolario di `recipe/*` e
+delle classi del kit), l'altro le **card per linea**. Vince il primo — *il nome è il selettore*,
+e nel kit il selettore è `col-md-3`, non «4 card». **112 nodi ricablati, 2 token cancellati, 1
+rinominato** (`xs-1-sm-2` → `min-width/sm-6`): la famiglia passa da 10 a **8**, un vocabolario
+solo, con lo stesso identico valore su ogni nodo — verificato prima di scrivere confrontando i
+`valuesByMode` modo per modo, e dopo confrontando il `minWidth` reso di ogni nodo toccato.
+
+> ⚠ **`skipInvisibleInstanceChildren` vale `true` per default, e la prima passata ha ricablato
+> ESATTAMENTE METÀ dei nodi.** 56 con lo skip acceso, 56 nascosti sotto. Il conto tornava, il
+> log diceva `falliti: []`, e solo il censimento sui quattro carrier — fatto con lo skip
+> **spento** perché serve a decidere una cancellazione — ha mostrato i 56 residui. *Una passata
+> di scrittura e il censimento che la verifica devono avere lo stesso perimetro, o la seconda
+> assolve la prima per costruzione.*
+
+> ⚠ **Settima volta che un `use_figma` andato in timeout aveva applicato TUTTO.** La corsa a
+> skip spento è morta a 60 s; la ri-lettura in quattro parti (136 904 nodi visitati, zero
+> troncamenti) ha trovato **zero residui**. *Dopo un errore si rilegge lo stato, non si
+> ri-esegue* — ed è la ragione per cui una passata di ricablaggio va scritta idempotente.
+
+> **I binding SPAIATI non sono un difetto, e a dirlo è il layout del GENITORE.** Recipe senza
+> wrap: 10 nodi in un genitore `VERTICAL / NO_WRAP` — lì il `maxWidth` è un cap e non c'è niente
+> da mandare a capo. Wrap senza recipe: 25 nodi in una riga `HORIZONTAL / WRAP` — lì il
+> `minWidth` forza già il numero di celle per linea e il `FILL` le divide in parti uguali,
+> quindi il cap è ridondante. *Un censimento che conta le coppie mancanti produce un backlog;
+> lo stesso censimento che legge il genitore produce una spiegazione.*
+
+### La board `Content Recipes`: 7 righe per 9 token
+
+Quattro difetti, tutti della stessa specie — **una board di documentazione è una copia in cache
+di una famiglia di variabili, e diverge a ogni token creato**:
+
+1. **7 righe, 9 token**: mancavano `recipe/xs-12-sm-4` e `recipe/xs-12-sm-7`.
+2. **L'etichetta non era né il token né la classe** (`xs-12 sm-6 md-4 lg-3`): chi la legge non
+   sa che cosa legare né che cosa cercare nel markup.
+3. **Il gemello di wrap non era nominato da nessuna parte**, e senza di lui la ricetta documenta
+   metà del meccanismo: `maxWidth` dice *quanto larga*, `minWidth` dice *quando va a capo*.
+4. **Il cappello prometteva «layout reale delle card»** su uno schema in cui le quattro bande
+   sono disegnate nella stessa cella da 190 px.
+
+Rifatta: nove righe ordinate per quante card entrano (banda crescente), etichetta a quattro
+righe **rigenerata dalle variabili** — token, classi del kit derivate dalla foglia, gemello di
+wrap trovato **per valore**, card per linea calcolate da `12/N` — legenda con i breakpoint al
+posto dei conteggi (che erano veri per metà delle righe) e cappello che dice che cosa è uno
+schema. Sezione riportata a `[0,0,0,0]` dopo la crescita (+248), gutter 80 su nove sezioni.
+
+> **Le proporzioni di una cella a due blocchi si calcolano, non si stimano.** `xs-12 md-8`
+> portava `88 + 36`, cioè 8,5/12 e 3,5/12; la regola che le altre righe usano già è
+> `(128 − gap) · N/12` → **82,67 + 41,33**. Senza correggerlo la riga nuova (`sm-7`, 72,33 +
+> 51,67) e quella vecchia avrebbero mostrato due regole diverse nello stesso disegno.
+
+> ⚠ **E lo scarto visto non era una misura, di nuovo**: nel render il blocco blu di `sm-7`
+> sembrava più stretto a SM che a MD. Le tre celle misurano **72,33 + 51,67 identiche**.
+
+**Le nove ricette hanno tutte un'ancora nel kit** — `col-sm-7` compare 83 volte in 44 file
+(è la colonna di testo degli hero), `col-sm-4` 170 in 38 — quindi nessuna delle due righe nuove
+documenta un token senza consumatori possibili.

@@ -488,6 +488,11 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
 - ⚠ E **una verifica letta nella STESSA chiamata della scrittura è stantia — in entrambi i
   versi**: conferma un difetto che non c'è (un `+44` sparito alla rilettura) e assolve una
   correzione che non è arrivata.
+- ⚠ **Una passata di scrittura e il censimento che la verifica devono avere lo STESSO
+  perimetro.** Una passata a `skipInvisibleInstanceChildren` acceso ha ricablato **esattamente
+  metà** dei nodi (56 su 112) riportando `falliti: []` e un conto che tornava; i 56 residui li
+  ha mostrati solo il censimento fatto a skip **spento**. Con perimetri diversi la seconda
+  assolve la prima per costruzione.
 
 ### 4. Due misure concordi non si validano a vicenda se condividono la sonda
 
@@ -867,7 +872,13 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   due mezze colonne chiedono 744 contro un tetto di 743, quindi **118 righe su 119 impilano**.
 - ⚠ **La ricetta di larghezza (`maxWidth`) e la soglia di wrap (`minWidth`) sono due famiglie
   di token diverse**: coincidono da sm e divergono a xs, dove la ricetta vale il tetto della
-  banda e come `minWidth` sfonderebbe il container fluido.
+  banda e come `minWidth` sfonderebbe il container fluido. Si portano però **insieme sullo
+  stesso nodo** — 131 coppie, cioè il meccanismo e non una convenzione — e i binding
+  **spaiati** non sono un difetto: a dirlo è il layout del GENITORE (senza `WRAP` non c'è
+  niente da mandare a capo; in una riga `WRAP` dove il `minWidth` fissa già le celle per linea
+  il cap è ridondante). ⚠ E il vocabolario di tutte e due è quello delle **colonne**
+  (`col-md-3`), non quello delle card per linea: due schemi per la stessa quantità avevano
+  prodotto due token identici alla cifra.
 - **`line-clamp` si modella con `maxLines`, non con un'altezza fissa**: un'altezza congelata
   dà lo stesso numero e si rompe al primo testo diverso.
 
@@ -1608,6 +1619,13 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > allo stesso modo*: il precedente che si è tentati di citare (`abstract-search`, quattro
 > varianti identiche su quattro) è l'altro caso.
 
+> ⚠ **E il gruppo su cui si confronta è quello ottenuto tenendo fissi TUTTI gli altri assi.**
+> Su `hero-intro` avevo letto tre righe sospette come «gruppi di una variante, niente da
+> confrontare»: erano i gruppi dell'asse `columns`, mentre quelli del `breakpoint` — a
+> `concept` e `columns` fissi — hanno **quattro bande ciascuno**. Avevo contato i gruppi di un
+> asse e concluso sull'altro. *Raggruppare sull'asse sbagliato non produce un numero sbagliato:
+> produce un insieme vuoto, e un insieme vuoto si legge come «niente da fare».*
+
 > **Una property opzionale che il kit non esercita MAI è un secondo carrier per una scelta
 > che il kit fa altrove.** L'heading di fascia non compare in **nessuna** delle 68 fasce
 > semplici e sta invece sulle `.content-multiwrap`, che hanno il proprio componente:
@@ -1734,6 +1752,10 @@ istanziato da un altro COMPONENT è un pezzo, e **la casa gliela dà l'ospite**.
   due page diverse, assegnarla al gruppo più numeroso è una **scelta travestita da misura**:
   la terza uscita è una sezione sua. *Quando due candidati hanno lo stesso diritto, la
   risposta non è scegliere il più forte — è che la cosa non appartiene a nessuno dei due.*
+- ⚠ **Un giro di spostamento si verifica interrogando i NODI, non rileggendo la nota che lo
+  dichiara.** Di tre blocchi destinati a una page ne era stato mosso **uno**, e questo file li
+  dava per spostati tutti e tre: il residuo si è visto solo leggendo il tier dei quindici
+  blocchi della page.
 - **La famiglia si sposta intera o non si sposta**, e si sposta il **blocco** col suo
   cartiglio (l'id del COMPONENT non cambia, quindi nessuna istanza se ne accorge). ⚠ Il
   **tier** è una proprietà del componente, la **page** è la tassonomia della famiglia: un
