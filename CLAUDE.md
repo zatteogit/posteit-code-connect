@@ -95,6 +95,19 @@ lavora. Tutto il resto si apre su richiesta.
      scritta il buco diventa invisibile, che è esattamente ciò che la regola del segnaposto
      evitava.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
+  ⚠ **E Figma NON pubblica un componente che ha una property senza nodo** («Unused properties»
+  nel dialogo di Publish, misurato il 10/09 notte): non e' un avviso, e' un'esclusione silenziosa
+  dal lato dell'API — la key risponde «not found» e il resto della libreria esce normale. Le sei
+  famiglie con `Is Link` (`link`, `title-link`, `button-solid`, `button-default`,
+  `button-default_on-color`, `button-icon`) stavano in libreria **coi nomi di prima del 03/09**
+  (`building-block/button/default`…) perche' non si pubblicavano piu' da quando quella property
+  esiste, e `grid-column` (`push-1`) non e' mai uscito. Una property letta **solo da Code Connect**
+  (`Is Link`, `push-1`, `sr-only`, `mode-center`) non e' orfana — CLAUDE.md lo dice gia' — ma per
+  pubblicare le serve un nodo: un frame **«<prop> · carrier per Code Connect»**, 0×0, ABSOLUTE,
+  senza fill, bloccato, con `visible` legato alla property, dichiarato nella descrizione del set.
+  143 marcatori su 9 set, quattro impronte identiche. *Il censimento delle property senza nodo
+  (`tools/gate/tier.js` non lo fa: v. la chiamata in RESIDUI §72a-bis) va rifatto prima di ogni
+  pubblicazione, perche' il dialogo lo dice solo a chi lo apre.*
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
   02/09: *«l'atom in pratica non viene usato dall'utente, ma e' un elemento
   ripetibile/variabile»*). In Figma un nome che comincia con `.` o `_` **non entra nella

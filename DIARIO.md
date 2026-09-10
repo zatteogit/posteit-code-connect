@@ -19064,3 +19064,11 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > `outcome` importano con `remote: true` da `provamatteoVOL`; `grid-column` no, né come set né
 > come varianti, e nella library è sano. *Una pubblicazione si verifica importando dal consumer,
 > non leggendo la library* — RESIDUI §72a-bis.
+
+> **«Unused properties» non e' un avviso: e' un'esclusione dal publish.** `grid-column` non usciva
+> per `push-1`, letto solo da Code Connect; lo stesso teneva ferme da settimane le sei famiglie con
+> `Is Link`, che in libreria stavano coi nomi di prima del 03/09 — e una libreria stale si importa
+> benissimo, quindi nessuna prova dal consumer poteva accorgersene. Nove set, 143 marcatori
+> «carrier per Code Connect» (0×0, ABSOLUTE, senza fill, `visible` legato), quattro impronte
+> identiche. *Il dialogo di Publish e' l'unico posto in cui Figma lo dice, e lo dice solo a chi lo
+> apre: il censimento delle property senza nodo va fatto prima, dall'API.*

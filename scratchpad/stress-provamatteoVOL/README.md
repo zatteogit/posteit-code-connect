@@ -310,3 +310,28 @@ da `provamatteoVOL` con istanze usa-e-getta poi rimosse:
 `grid-column` nella library è sano: unico nel file, visibile e sbloccato lungo tutta la catena,
 otto varianti con nomi distinti, slot vuoti (nessun ciclo con `grid-row`), property leggibili.
 L'unica cosa che non vedo dall'API è il dialogo di pubblicazione: RESIDUI §72a-bis.
+
+### Il dialogo di Publish diceva «Unused properties»
+
+`grid-column` porta `push-1`, un booleano letto **solo dal template Code Connect**
+(`col-md-push-1`) e da nessun nodo. Figma lo mette fra le «Unused properties» e **non lo
+pubblica**: dall'API la key risponde «not found» e il resto della libreria esce normale, quindi
+nessuna misura poteva vederlo. Il censimento delle property senza nodo su tutti i 165 set
+pubblicabili ne ha trovati **nove**, e sei sono le famiglie con `Is Link` — che risultavano in
+libreria **coi nomi di prima del 03/09** (`building-block/button/default`, `building-block/link`…):
+non si pubblicavano più da quando quella property esiste, e nessuno se n'era accorto perché una
+libreria stale si importa benissimo.
+
+| set | property | stato in libreria prima |
+|---|---|---|
+| `link`, `button-solid`, `button-default`, `button-default_on-color`, `button-icon` | `Is Link` | **stale**, nome pre-03/09 |
+| `title-link` | `Is Link` | mai pubblicato |
+| `grid-column` | `push-1` | mai pubblicato |
+| `form-fieldset` | `sr-only` | pubblicato (copia precedente alla property) |
+| `navigation-lever-strip` | `mode-center` | pubblicato (copia precedente alla property) |
+
+Rimedio, 143 varianti in una passata idempotente con guardia sulle dimensioni di ogni variante:
+un frame **«<prop> · carrier per Code Connect»** per variante — 0×0, `ABSOLUTE`, senza fill,
+bloccato, `visible` legato alla property — e la riga «[10/09 · carrier]» nella descrizione dei
+nove set. Zero property senza nodo su 165, quattro impronte identiche al baseline. Da
+ripubblicare: i nove compaiono ora fra le modifiche.
