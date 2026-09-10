@@ -3966,3 +3966,127 @@ non risolve più o se semplicemente non è un set.
 
 📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
 snapshot rigenerabile con `tools/dump_varianti.js`.
+
+---
+
+## Giro del 10/09 — il censimento delle variabili (voci 69-74)
+
+Cinque carrier, 17 partizioni, ~172 250 nodi. Misure e ragionamento per esteso in
+📄 [`scratchpad/pulizia-variabili-10-09.md`](scratchpad/pulizia-variabili-10-09.md).
+**1055 variabili locali** (erano 1039 il 06/09), **115 orfane**, **139 mono-consumatore**.
+
+### 69 · `radius/full`: 1744 nodi legati al PRIMITIVO, e il semantico ne ha 4 — ⚪ aperta il 10/09
+
+Il salto di tier più grande del file, e si prova **senza il kit**, dentro la stessa famiglia:
+
+| primitivo | nodi diretti | semantico | suoi consumatori |
+|---|---:|---|---:|
+| `radius/1` | 4 (campioni) | `radius/default` | **6806** |
+| `radius/2` | 4 (campioni) | `radius/large` | 264 |
+| **`radius/full`** | **1744** | `radius/full` | **4** |
+
+Ripartizione: `action` 660 · `pages1` 432 · `input` 176 · `display` 148 · `pages0` 136 ·
+`navigation` 56 · `feedback` 56 · `pages2` 44 · `cs0` 28 · `foundations` 8.
+
+**Resa identica per costruzione**: il semantico non fa che aliasare quel primitivo (999).
+**Che cosa serve**: una passata idempotente con guardia per nodo sul raggio effettivo, e le
+quattro impronte del cancello identiche.
+
+⚠ **I ~150 residui minori NON si eseguono nella stessa passata**: `spacing/1` è aliasato da
+quattro semantici che valgono tutti 8 (`gap/sm`, `padding/sm`, `margin`,
+`paragraph-spacing/medium`). Scegliere per valore è scegliere a caso: si sceglie per **ruolo**,
+a mano. Sono `spacing/1·2·3·4` (33), `color/gray/80` (6), `color/blue/50` (6),
+`measure/inline-space` (14), `radius/0-5` (40 — e un semantico non ce l'ha),
+`color/ice-blue/98` (32, tutti sul catalogo Asset).
+
+### 70 · `Typography Variant`: otto nomi su dieci non portano il tier — ⚪ aperta il 10/09
+
+La collection dichiara un **asse** (default/pop), come `Responsive`, quindi per la regola già
+scritta (`CLAUDE.md` §6) i suoi nomi devono portare `semantic/`. Oggi la stessa quantità ha
+**tre nomi**: `typography/heading/size/medium` (Semantic) ·
+`semantic/typography/heading/size/medium` (Responsive) · `heading/size/medium` (qui).
+
+⚠ E la collection **si contraddice da sola**: 8 nomi senza tier (`heading/…`, `body/…`) e 2 con
+(`component/abstract/advantage/…`).
+
+⚠ Secondo difetto, stessa famiglia: `component/abstract/advantage/line-height` ha `pop = 26`
+**letterale**, dentro una collection che per il resto è fatta solo di alias.
+
+**Che cosa serve**: 8 rinomine + 1 alias. Una rinomina non muove un pixel — la verifica è che
+le quattro impronte, `tsc` e i due gate Code Connect restino identici.
+
+### 71 · 29 costanti stanno in `Responsive` senza una famiglia che le trattenga — ⚪ aperta il 10/09
+
+Delle **70** variabili di `Responsive` con lo stesso valore sui quattro modi, **41 sono dentro
+famiglie che variano** (`tile/*` ha 4 costanti e 2 no: spaccare la famiglia su due collection
+costa più di quanto renda — restano, e si dichiarano). Le altre **29 sono in famiglie
+interamente costanti** e la loro casa è `Component`: `accordion/item/*` (3 su 3),
+`divider/separator/*` (2), `main/heading/*` (2), `tile/details/*` (2), `main-pills/heading/*`
+(2), `tech/grid/{gutter-width,margin}`, e altre.
+
+**Il criterio non è il valore, è la famiglia** — ed è questo a rendere la voce eseguibile
+invece che opinabile.
+
+⚠ Figma **non sposta** una variabile fra collection: si crea, si ricablano i consumatori, si
+verifica che il vecchio token sia a zero, poi si cancella. Lo spostamento è a resa identica
+anche per le 16 che aliasano un bersaglio per modo: **l'alias risolve nel contesto del nodo
+consumatore**, non in quello della collection che lo ospita.
+
+⚠ Tre delle 41 non sono coerenza di famiglia ma **hop inerti**:
+`semantic/typography/heading/{size,line-height,letter-spacing}/large` sono costanti sui quattro
+modi **e** non toccano l'asse `pop`. `Semantic` può puntare direttamente al primitivo e le tre
+spariscono.
+
+### 72 · Il tier semantico del MOTION non lo attraversa nessuno — 🟡 aperta il 10/09
+
+**Le 31 `Semantic | motion/*`** (7 easing, 24 durate) hanno **zero consumatori su tutti e
+cinque i carrier**. I primitivi `motion/*` non sono orfani, ma i loro unici consumatori sono
+proprio quei semantici: la catena è `primitivo ← semantico ← nessuno`.
+
+Il tier è stato costruito il 05/09 (scala esatta 24/24, `swing` ritarato, 61 descrizioni) e mai
+collegato a un movimento.
+
+⚠ **Il perimetro di questa misura va letto**: il carrier delle tracce di keyframe
+(`manualKeyframeTracks`) è stato interrogato a parte e risponde **0 tracce** su Foundations
+(4706 nodi), Content sections (4335) e Display (13 792) — non sulle altre dieci page. E il
+campo esiste su 4704 nodi di Foundations: un censimento che lo legge come booleano lo conta
+come pieno.
+
+**Che cosa serve**: una decisione, non un lavoro. O si cablano ai movimenti che il file ha, o
+si dichiarano scala documentata (§1.3, che vale anche a zero consumatori), o si cancellano.
+Oggi non sono nessuna delle tre — che è la classe §7, «ciò che è deliberato va dichiarato».
+
+### 73 · I letterali di scala: ~478 nodi su Display soli — ⚪ aperta il 10/09
+
+I «valori hard written» sono **quattro popolazioni diverse**, e il numero grezzo è
+inutilizzabile finché non le separi. Su Display (4954 nodi fuori dalle istanze) i letterali
+dentro i componenti sono 683 spaziature · 183 raggi · 155 stroke · 175 colori, contro
+387 · 267 · 165 · 144 nell'**arredo delle page**, che non entra in nessun prodotto.
+
+Delle 683 spaziature dentro i componenti: `8` (203) · `24` (97) · `16` (88) · `4` (52) ·
+`12` (30) · `2` (18) · `32` (17) **sono gradini che hanno già un token** — è cablaggio non
+finito. `15` · `25` · `19,2` · `11` · `120` non sono sulla scala: sono misure locali e stanno
+bene sul nodo, con la ragione nella descrizione del set. `−1` (30) è un gap negativo
+dichiarato.
+
+Sui colori: `9747ff` (84 sul file) è il **viola dei segnaposto di Figma** e non deve avere un
+token, mai; `0047bb` (66) e `000000`/`ffffff` (445) hanno già un primitivo.
+⚠ E **`0047ba` (4) e `9647ff` (2) stanno a un livello dai due precedenti**: due valori a un
+passo non sono una palette, sono un errore di battitura — e non li trova nessun cancello di
+geometria.
+
+### 74 · Sei orfane che sono cablaggio non finito, non scala — 🟡 aperta il 10/09
+
+Delle 115 orfane, la maggioranza è legittima (33 rampe `utility/spacing/*` già rinviate il
+06/09; 9 gradini `tech/grid/width/*`; 9 primitivi di scala; 9 metadati `.Documentation`;
+le 31 del §72). Restano quelle che **dichiarano un'ancora e non sono mai state collegate**:
+
+| variabile | nota |
+|---|---|
+| `component/header/cta/label` | ⚠ `CLAUDE.md` la dà per **cablata** con `createVariableAlias` sulla property: non lo è |
+| `component/header/main/show-search` · `top/show-bar-from-sm` · `slim/show-action-back` · `main/show-label-user` | quattro booleane dell'header; `show-action-back` era già la «sostituta mai cablata» del 06/09 |
+| `component/list-icon/item-gap` | porta lo stesso **17,6** di `list-file/item/margin-bottom`, che invece ha un consumatore |
+
+**Che cosa serve**: aprire Navigation e verificare, per ognuna, se il nodo che descrive esiste
+e porta oggi un letterale. È la domanda del §28/08 posta al contrario — *«il nodo che questo
+token descrive, a che cosa è legato adesso?»* — che è quella che trova i difetti veri.
