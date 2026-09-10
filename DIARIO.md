@@ -18997,3 +18997,41 @@ figlio `FILL`/`HUG` lo congela `FIXED`; un clone di un'istanza di pagina porta c
 espliciti del frame. Non fatti, con la ragione nel verbale: il retier del guscio (decisione
 dell'utente), la radio in linea e il valore con link (senza ancora), lo slot dell'esito (il kit
 non ha contenuto extra).
+
+## Il terzo giro: la resa vince sulla filosofia (10/09, notte)
+
+Direttiva: *«sticazzi della filosofia… se è come il kit come resa ed è più facile da fare,
+fallo»*. Le tre voci lasciate fuori dal secondo giro per ragioni di tier o di ancora, fatte:
+il guscio di pagina **pubblicato** come building block (rinomina, id invariati), lo SLOT
+`Body` su `outcome` (spento di default, altezze invariate), e l'asse `layout=stacked|inline`
+su `toggle-group` — con **l'ancora vera**, che il secondo giro aveva dichiarato inesistente.
+Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+(«Terzo giro»), impronte in `scratchpad/gate-provamatteo/after2/`.
+
+> **«Niente ancora» era la classe sbagliata cercata bene.** Avevo grep-pato `.radio-inline`,
+> il nome di Bootstrap, e trovato solo `.has-error .radio-inline`. La resa «due check sulla
+> stessa riga» nel kit la produce **`.form-inline .form-check`** (core.css:4913), sull'antenato,
+> e `form-privacy` la rende quattro volte: 28,5 di stacco (24 di margin + lo spazio bianco fra
+> inline-block), 8 sopra, riga 38 a xs e 28 da sm, form-group 70/60. *Prima di dire che il kit
+> non rende una cosa, si cerca la resa nel DOM, non la classe nel CSS.*
+
+> **`combineAsVariants` ri-chiava le property, e le istanze non se ne accorgono.** `label#11951:1`
+> è diventata `label#22183:1`: le 24 istanze hanno conservato etichette, `show-label` e il
+> contenuto degli slot — ma un template o un censimento scritto sull'id vecchio da quel momento
+> non trova niente. E `editComponentProperty` su un asse VARIANT manda il set in «existing errors»:
+> la transazione annulla anche le scritture buone fatte prima nella stessa chiamata.
+
+> **Sette righe mosse su 204, e nessuna è di questo giro — la prova è nel perimetro, non nel
+> numero.** `landing`/`premium` +24 a xs e −24 a md, `assistenza-home` −120 a lg: nei sette frame
+> non compare nessuna famiglia toccata, e i tre `text-field` del form di landing rendono
+> 93/93/113 identici alle quattro bande. Un valore che cambia di segno per banda sulla stessa
+> schermata è un **token per modo** su un blocco condiviso (`content-multiwrap`), cioè il lavoro
+> dell'utente in corso oggi. *Quando il cancello si muove, la prima domanda è «chi altro scrive
+> in questo file», e la risposta si misura camminando i frame.*
+
+> **Una guardia scritta col vocabolario di ieri risponde zero, e zero si legge come verde.** La
+> guardia del tier cerca `blocco —` e `COMPONENTE` su page che non esistono più: rieseguita col
+> vocabolario di oggi, i sei blocchi del guscio sono coerenti su tutti e quattro i carrier, tre
+> blocchi portavano il nome pre-rinomina del set e sono stati riallineati, e il resto è tier che
+> la guardia non conosce (RESIDUI §72g).
+

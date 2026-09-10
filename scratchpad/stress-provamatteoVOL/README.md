@@ -166,3 +166,67 @@ garantisca la fedeltà di resa al kit»*. Cancello: le quattro impronte del dump
   `FIXED` + `resize(1334)` dopo.
 - Tre letture concordi del dump non bastano: **fotogrammi** su 8 bande in due riprese, tutti
   sciolti con la camminata completa a `skipInvisibleInstanceChildren=false`, senza scrivere.
+
+## Terzo giro (10/09, notte): «se rende come il kit ed è più facile da fare, fallo»
+
+Direttiva: *«sticazzi della filosofia… se è come il kit come resa ed è più facile da fare,
+fallo»*. Le tre voci che il secondo giro aveva lasciato fuori per ragioni di tier o di ancora,
+rifatte con la misura. Rese: `rc3-toggle-group-set.png`, `rc3-outcome-set.png`.
+
+| # | modifica | dove | ancora / resa |
+|---|---|---|---|
+| 1 | **Il guscio di pagina è pubblicato**: `body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column` perdono il punto e diventano building block (nome del blocco, pill, colore, descrizione «[10/09 · tier]») | page Layout, id invariati (`12580:47`, `12580:43`, `12580:40`, `18027:63`, `17982:72`, `17982:61`) | rinomina: zero pixel. I sei header `// component=` dei template Code Connect seguono |
+| 2 | **`outcome`**: SLOT `Body` sotto Description, governato da `has-body` (default **false**) | set `2438:28389`, 4 varianti | altezze 509/527/479/479 invariate; è un pezzo **senza ancora** (il kit non ha contenuto extra nell'esito) e la descrizione lo dichiara |
+| 3 | **`toggle-group`**: asse **`layout = stacked \| inline`** | set nuovo `22183:764`; `stacked` è il vecchio componente `11951:1027`, quindi le 24 istanze non si muovono | ancora **renderizzata**: `.form-inline .form-check` (core.css:4913-4917) sui 4 gruppi «Accetto / Non accetto» di `form-privacy` |
+| 4 | di passaggio: le righe 2 e 3 dello slot di default avevano `paddingLeft` **6** dove la prima ha 5 (kit 36 = 5 + 18 + 13) | entrambe le varianti | nessuna altezza; 1 px di x sulle istanze che usano il contenuto di default |
+
+**L'ancora dell'inline c'era, e il secondo giro l'aveva cercata col nome sbagliato.** Avevo
+grep-pato `.radio-inline` (Bootstrap) e trovato solo `.has-error .radio-inline`: «niente
+markup, niente ancora». La regola del kit sta sull'**antenato** — `.form-inline .form-check
+{ display: inline-block; margin-right: 1.5rem; margin-top: .5rem }` — e `form-privacy` la
+rende quattro volte. *Il nome della classe di un framework non è il nome della resa nel kit:
+si cerca la resa (due check sulla stessa riga), non la classe.*
+
+Misura nel DOM (`__sonda_inline.mjs`, 390/768/992/1200), tutta nella descrizione del set:
+
+| | xs | sm · md · lg |
+|---|---:|---:|
+| stacco fra due `.form-check` | 28,5 | 28,5 |
+| di cui `margin-right` | 24 | 24 |
+| di cui spazio bianco fra inline-block | ~4,5 | ~4,5 |
+| `margin-top` del check | 8 | 8 |
+| riga (label 28 + `margin-bottom` 4 + discesa 6 a xs) | 38 | 28 |
+| `.form-group` con legend `sr-only` | **70** | **60** |
+
+In Figma: SLOT `HORIZONTAL` + `WRAP`, gap 28,5, `paddingTop` 8, `paddingBottom` legato a
+**`component/toggle-group/inline/padding-bottom`** (10 xs · 0 sm+ — cambia col modo, quindi
+variabile per §1.1), item in `HUG` (36 + testo, come il `padding-left: 2.25rem` del label). Il
+gap verticale di 8 fra due righe a capo è una scelta dichiarata: il kit non rende mai un inline
+che va a capo. Template Code Connect: `layout` letto con `getEnum`, `inline` avvolge il fieldset
+in `<div class="form-inline">` — la classe sta sull'antenato, non sul fieldset.
+
+**Cancello.** `scratchpad/gate-provamatteo/after2/`: p1 **identica**; p0, p2, p3 diverse per
+**7 righe su 204** (landing xs +24 / md −24, premium xs +24 / md −24, carte xs −6, conti lg
++24, assistenza-home lg −120), lette due volte in chiamata pulita a camminata completa. Nessuna
+è di questo giro, con due prove: (1) nei sette frame non compare nessuna famiglia toccata —
+i soli `text-field` di landing/premium rendono 93/93/113 **identici alle quattro bande** (riga
+299 a xs = 93+93+113), quindi non possono dare +24 a xs e −24 a md; (2) il segno cambia per
+banda sulla stessa schermata, che è la firma di un **valore per modo** su un blocco condiviso
+(i `content-multiwrap`, su cui l'utente lavora oggi: il baseline delle 16:50 registrava già
+p0/p1 «cambiate prima di questo giro» per lo stesso motivo). Non corretto: non è mio.
+
+**Trappole pagate.**
+- `combineAsVariants` **ri-chiava le property**: `label#11951:1` → `label#22183:1`,
+  `Items#11951:0` → `Items#22183:0`. Le istanze conservano valori, `show-label` e contenuto
+  degli slot (misurato su 24), ma un template o un censimento scritto sull'id vecchio non trova
+  più niente. E vuole `setCurrentPageAsync` sulla page del genitore, altrimenti solleva.
+- `editComponentProperty('<asse VARIANT>', {})` manda il set in «existing errors»: la lettura
+  successiva di `componentPropertyDefinitions` solleva e la transazione annulla **tutto**, anche
+  le scritture buone fatte prima. Un asse variante non ha descrizione: si scrive nel set.
+- La guardia del tier (`tools/gate/tier.js`) è scritta col vocabolario di prima del 03/09
+  (`blocco —`, `COMPONENTE`, page `Card`/`Containment`/…): risponde 0 su tutto. Rieseguita con
+  il vocabolario di oggi: i sei blocchi del guscio sono coerenti (blocco, pill, colore, nome
+  senza punto); tre blocchi portavano ancora il nome pre-rinomina del set
+  (`box-summary-riepilogo`, `progress-livello-profilo`, `text-field-OTP`) e sono stati
+  riallineati. Il resto dei 60 «difetti» è vocabolario che la guardia non conosce (tier
+  CONTENT / EXAMPLE / STRUCTURE, il SLOT `header` dentro il campione di `body`): RESIDUI §72g.

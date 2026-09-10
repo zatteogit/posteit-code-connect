@@ -3994,3 +3994,16 @@ property; lo slot NON si aggiunge: il kit non ha contenuto extra nell'esito); **
 il guscio senza atomi è `content-stepper` (nuovo) + `content-pills column=narrow`; **d** e **e**
 chiuse per **assenza di ancora** (`.radio-inline` solo sotto `.has-error`, `.box-editable-area`
 è il wrapper del titolo).
+
+**Stato al 10/09 notte (terzo giro, direttiva «se rende come il kit ed è più facile, fallo»):**
+**a CHIUSA** — il guscio è pubblicato come building block (decisione dell'utente: la resa vince sul
+tier; id invariati, zero pixel); **c CHIUSA** — SLOT `Body` con `has-body` default false, dichiarato
+senza ancora; **d CHIUSA con l'ancora vera** — `.form-inline .form-check` (core.css:4913), resa in
+`form-privacy`; il verdetto «assenza di ancora» del secondo giro cercava la classe di Bootstrap
+invece della resa; **e** resta chiusa per assenza di ancora; **f** resta per metà (xs/sm
+nascoste per kit). Verbale: README «Terzo giro».
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| g | **la guardia del tier è stale** (`tools/gate/tier.js`) | vocabolario pre-03/09: `blocco —`, `COMPONENTE`, page `Card`/`Containment`/`Section`/`Data display`; non conosce i tier CONTENT / EXAMPLE / STRUCTURE della page `Content sections`; il SLOT `header` dentro il campione di `body` lo scambia per un cartiglio. Rieseguita a mano col vocabolario di oggi: 249 cartigli, 60 voci di cui **57** sono vocabolario ignoto, 3 erano blocchi col nome pre-rinomina (riallineati) | riscrivere PAGES, il prefisso `block —`, `DA_PILL` coi tier nuovi e le loro variabili `tier/*/pill`; escludere i `header` che sono SLOT |
+| h | **`paddingLeft` 6 sulle righe AUTORATE dei 24 `toggle-group` in pagina** | le righe di default del main portavano 6 sulle righe 2-3 (kit 36 = 5+18+13) e sono corrette; le righe autorate nelle istanze (2·3·4 per gruppo) non si leggono con `findOne` — lo SLOT non si attraversa | camminata esplicita sui 24 gruppi, `paddingLeft` = 5 dove è 6; 1 px in x, nessuna altezza |

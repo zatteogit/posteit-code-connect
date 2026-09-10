@@ -116,7 +116,10 @@ lavora. Tutto il resto si apre su richiesta.
   risponde su due classi invece che su tre.
 
   I conteggi sono del censimento del 02/09, meno i due retier del 10/09 (`carousel-dot` e
-  `progress-bar-item`, da atom a building block): non sono stati ri-censiti tutti.
+  `progress-bar-item`, da atom a building block) e i sei del guscio, pubblicati il 10/09 sera:
+  non sono stati ri-censiti tutti. ⚠ La guardia `tools/gate/tier.js` parla ancora il
+  vocabolario di prima del 03/09 (`blocco —`, `COMPONENTE`, page `Card`/`Containment`) e non
+  conosce i tier CONTENT / EXAMPLE / STRUCTURE: risponde zero, e zero non e' verde (RESIDUI §72g).
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
@@ -125,9 +128,11 @@ lavora. Tutto il resto si apre su richiesta.
   condizione che il motore applica davvero; uno che riconosceva un prefisso col punto
   **opzionale** (`^\.?building-blocks/`) non poteva vedere quattro building block non
   pubblicati, ed e' esattamente il difetto che ha lasciato passare. ⚠ **L'eccezione
-  `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano ora come
-  la classe del kit che modellano — `.body`, `.content`, `.content-wrap`, `.content-multiwrap`,
-  `.grid-row`, `.grid-column` — quindi il punto e' di nuovo il tier e nient'altro. Il segmento
+  `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano come
+  la classe del kit che modellano — e **dal 10/09 SENZA il punto**: `body`, `content`,
+  `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column` sono building block
+  **pubblicati** (decisione dell'utente: chi compone deve poterli importare, e «struttura» non
+  basta a tenerli fuori). Il punto resta il tier e nient'altro. Il segmento
   `layout` era un raggruppamento **inventato in Figma**, e il costo lo pagava chi parte dal
   markup: cercando `.content-wrap` non lo trovava. Con la rinomina il nome del componente **e'**
   il selettore, e nessuna traduzione sta in mezzo.
@@ -346,7 +351,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 27/08 | ⛔ **Niente check-in periodici sui PR di questo repo**: nessuna Routine, e se ne trovi una viva cancellala. |
 | 28/08 | **Se una cosa è deprecata, la tengo nel diario ma la ELIMINO da Figma** — previo censimento sui quattro carrier. |
 | 02/09 | **Niente annidamenti inutili** — spesso uno slot ha un padre che non serve; e **componentizzare le strutture ripetute** in modo flessibile. |
-| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA** (tier `.`), dove il criterio concorda con «lo usa l'utente?». |
+| 03/09 | **Tutta la roba che non dipinge e contiene altra roba è STRUTTURA** (tier `.`), dove il criterio concorda con «lo usa l'utente?». Dal 10/09 con l'eccezione del guscio di pagina, che chi compone importa (v. riga 10/09). |
 | 03/09 | **Il vocabolario è in inglese, la prosa in italiano** (sezione dedicata qui sotto). |
 | 04/09 | **Il nome del layer è il nome dell'elemento**: le note e l'aritmetica stanno nella DESCRIZIONE, non nel nome (sezione dedicata). |
 | 04/09 | **L'underscore dice «stesso componente, altro contesto»** (sezione dedicata). |
@@ -361,6 +366,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **La page delle fasce contiene SOLO fasce**: ciò che le compone torna alla page consona, e la casa gliela dà l'ospite che la istanzia. |
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
+| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 
@@ -757,7 +763,11 @@ scrittura non sia quella.*
   Nel kit `.row` e `.col-*` non ritagliano mai: ogni frame creato qui va dichiarato
   `clipsContent = false`. E **`createText()` riempie `#000000`** — uno stile di testo non
   porta il fill.
-- **`combineAsVariants` vuole i nodi sulla stessa page del genitore.**
+- **`combineAsVariants` vuole i nodi sulla stessa page del genitore** (`setCurrentPageAsync`
+  prima, o solleva) **e RI-CHIAVA le property**: `label#11951:1` → `label#22183:1`. Le istanze
+  conservano valori, booleani e contenuto degli slot (misurato su 24), ma un template o un
+  censimento scritto sull'id vecchio non trova più niente. ⚠ `editComponentProperty` su un asse
+  VARIANT manda il set in «existing errors» e la transazione annulla anche le scritture buone.
   **`createComponentFromNode` non conserva il sizing**; **`createInstance()` nasce alla
   larghezza della variante** con l'altezza congelata.
 - ⚠ **Un COMPONENT_SET esige `chiave=valore` sul nome di OGNI variante**, anche quando ne

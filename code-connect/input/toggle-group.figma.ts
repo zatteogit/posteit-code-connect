@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11951-1027
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=22183-764
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
 // component=toggle-group
 import figma from 'figma'
@@ -25,6 +25,18 @@ const label = instance.getString('label')
 // sono gestite tramite la property SLOT `Items`.
 const items = instance.getSlot('Items')
 
+// `layout` (asse aggiunto il 10/09): `stacked` e' il default del kit — un
+// `.form-check` per riga, `display: block`. `inline` li affianca, ed e' cio' che
+// fa `.form-inline` sull'ANTENATO (core.css:4913-4917: `.form-inline .form-check
+// { display: inline-block; margin-right: 1.5rem; margin-top: .5rem }`), reso in
+// form-privacy.shtml dai quattro gruppi «Accetto / Non accetto». La classe non
+// sta sul fieldset ne' sul form-group: sta su un `div` che li contiene, quindi
+// nel caso inline il fieldset viene avvolto.
+const inlineWrap = instance.getEnum('layout', {
+  stacked: false,
+  inline: true,
+})
+
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) L'asse `type` appartiene ai singoli atomi dei controlli.
 // 2) La composizione delle opzioni avviene tramite SLOT `Items`.
@@ -33,7 +45,9 @@ const items = instance.getSlot('Items')
 //    input, che però i figli non conoscono: quel legame va ricucito in
 //    integrazione.
 export default {
-  example: figma.code`<fieldset><div class="form-group"><legend id="toggle-group-01-legend" class="label-like">${label}</legend>${items}</div></fieldset>`,
+  example: inlineWrap
+    ? figma.code`<div class="form-inline"><fieldset><div class="form-group"><legend id="toggle-group-01-legend" class="label-like">${label}</legend>${items}</div></fieldset></div>`
+    : figma.code`<fieldset><div class="form-group"><legend id="toggle-group-01-legend" class="label-like">${label}</legend>${items}</div></fieldset>`,
   id: 'toggle-group',
   metadata: { nestable: true },
 }
