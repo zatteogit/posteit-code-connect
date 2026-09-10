@@ -1,0 +1,126 @@
+# Stress test — ricomporre il funnel «Libretto Minori» (provamatteoVOL) con la UI Library (10/09)
+
+File: `provamatteoVOL` (`ACiK7RvHunsoWjugIcG0Gu`), page **«🧪 Stress test — UI Library Poste.it»**
+(`11014:2`). Ogni sezione affianca la ricomposizione, la nota gialla con le difficoltà e — dove
+l'utente l'ha incollata — la copia della tavola originale.
+
+## Il perimetro, misurato
+
+- 17 page di funnel, **116 frame** di schermata (DP 1366 + SM 360), **zero istanze**: le tavole
+  dei colleghi sono frame grezzi (`findAllWithCriteria({types:['INSTANCE']})` = 0 su ognuno,
+  contro-prova su tre frame). Anche il `Modello` (funnel tipo) e i due «Carrello» locali.
+- Library collegate al file: UI Library - Poste.it, Illustrazioni/icone/brand, Template documenti.
+- Ground truth del kit, resa con Playwright (`tools/ssi_inline.py` + `http.server` + Chromium):
+  `vol-01`, `form-01`, `form-esito-01` a 1200 e 360 (`kit-*.png` qui accanto).
+
+| kit a 1200 | misura |
+|---|---|
+| `navbar-flow`: marchio | x 503, w 194 → **centrato** |
+| `navbar-flow`: label «Assistenza» / «Chiudi» | **visibili** (93×32, 58×32); a 360 nascoste |
+| `form-01` abstract (`abstract-registrazione-prelogin`) | banda azzurra piatta, breadcrumb + h1 |
+| stepper | label «Creazione account: 1 di 5» + barra 946×12 |
+| footer VOL | banda gialla 80 + extra 97 (con «Crescere sostenibili») |
+
+## Le schermate scelte (8 su 116) e perché
+
+| sezione | pattern che stressa | esito |
+|---|---|---|
+| 05.02 Dati del minore — DP **e** SM | il form più ricco: 2 colonne, radio in linea, select, data, valori di sola lettura + link, blocco PEP | ricomposta, 2 bande |
+| 04.01.02 Password + consensi | password con icona, requisiti, misuratore, documento, checkbox con link, 4 coppie radio | ricomposta |
+| 09.03 Codice SMS | prefisso +39, bottone adiacente disabilitato, OTP, link «Rinvia» | ricomposta |
+| 10.02 Documento | 6 campi misti con supporting text, dropzone + lista file con cestino | ricomposta |
+| 16.01.02 Manca poco · 08.01.01 Registrazione | `outcome` con contenuto extra (QR, paragrafo con link) | ricomposta, extra FUORI dal pannello |
+| 17 Abbandona pratica | `modal` con illustrazione e 2 azioni | ricomposta |
+
+Coprono: header, fascia titolo, stepper, pannello, tutti i controlli di form della library, i
+messaggi, l'upload, l'esito, la modale, il footer. Restano fuori (stessi pezzi, altra
+combinazione): 01 prefunnel (card di scelta Poste/SPID), 11 QAV, 12 dati prodotto, 13/14 FEA e
+firma, 15 scarica contratto, 16.03 KO.
+
+## Verdetto in una riga
+
+**Si possono ricostruire tutte — ma non «trascinando componenti»**: ogni schermata chiede
+il guscio di pagina fatto a mano, 3 property da toccare su ogni campo, e tra 2 e 5 pezzi che
+la library non ha (link inline, radio in linea, valore + link di modifica, misuratore password,
+avatar minore, QR, contenuto extra dell'esito).
+
+## Le difficoltà, in tre classi
+
+### A. Della library (da correggere lato library — candidate a `RESIDUI.md`)
+
+1. **Il guscio di pagina non è pubblicato.** `.body`, `.content`, `.content-wrap`,
+   `.grid-row`, `.grid-column` iniziano col punto: `importComponentByKeyAsync` li rifiuta dal
+   file consumer (provato: 3 FAIL su 3, contro 4 OK su set pubblicati). L'utente deve rifare
+   `container 1164 (pad 12) › row › col-lg-10 push-1 (paddingLeft 97) › col 946` con i numeri.
+   ⚠ È una conseguenza della regola del tier: gli atomi stanno nella struttura interna. Ma qui
+   il «guscio» è *la* struttura di ogni pagina che un utente compone: o si pubblica una ricetta
+   di pagina (`content-pills` esiste ma è 1334 fissa e ha uno slot solo), o si documenta il
+   numero.
+2. **`text-field`: `has-trailing-icon` TRUE di default** (icona `my-location`): ogni campo nasce
+   con un mirino. E porta il **margin-bottom 24 del `.form-group` come padding** (92 = 28+40+24):
+   con un contenitore a gap 24 il passo raddoppia. Fedele al kit, ma l'utente non lo sa.
+3. **`select`: `show-label` FALSE di default** → label assente finché non la si accende.
+4. **`abstract-registrazione-prelogin` lg**: il breadcrumb non ha property (si nasconde dentro
+   l'istanza), rende **1×33** nel consumer (un puntino), e camminarne i figli solleva
+   «node 11022:54 does not exist».
+5. **`footer` md a lg**: `minWidth 992 / maxWidth 1199` legati al modo md → a 1334 resta 1199 e
+   avanza una striscia (voce già aperta nella descrizione del set; qui la paga un consumer).
+6. **`outcome` non ha uno slot**: QR box + paragrafo (16.01.02) e paragrafo con link dopo i
+   bottoni (08.01.01) non entrano nel pannello. Title/Description non sono property.
+7. **`toggle-group` ha lo slot Items VERTICALE** e **`toggle-single` ha il testo FILL**: «label +
+   radio in linea» (Sì/No, Accetto/Non accetto) non ha ricetta, e HUG non stringe → larghezza
+   FIXED a mano.
+8. **`text-field-otp`**: 8 caselle fisse (kit: 8) non in slot; label e supporting non sono property.
+9. **`modal`**: il titolo non è property; Body/Actions hanno contenuto di default da rimuovere.
+10. **`box-message-rack-file`**: slot con una `list` di default da rimuovere; nessun pezzo
+    «icona + nome file» pronto.
+11. **`list-file`**: Items nasce con 2 item; ok, ma va saputo.
+12. **Manca l'equivalente di**: valore di sola lettura + link di modifica (`box-editable-area`
+    del kit?), link inline nel testo, misuratore di sicurezza password (non nel kit), avatar
+    «minore», QR, illustrazioni «persona con smartphone» / «persona con monitor» / «documento
+    con alert» (→ `SEGNALAZIONE-LIBRARY.md` §17).
+
+### B. Delle tavole (divergono dal kit: da dire ai colleghi, non da copiare)
+
+- Header: fedele al kit (l'unico dubbio — label e marchio centrato — è caduto misurando).
+- Fascia titolo con **onda bianca** in fondo: il kit non ce l'ha.
+- Stepper **senza label** «Creazione account: 1 di 5»: il kit ce l'ha.
+- Footer **senza banda gialla e senza Crescere sostenibili**: il kit VOL ha entrambe.
+- Titoli di pannello a 20px: il kit dà `h2.area-heading` 24/36.
+- Requisiti password come lista piatta: il kit li rende pillole verdi (`password-requirement`).
+- Misuratore di sicurezza arancione: **non esiste nel kit** (grep di `strength`/«sicurezza» = 0).
+- OTP a 7 caselle: il kit ne ha 8.
+- Dropzone con «Formati supportati…»: riga non prevista dal kit.
+- Modale con azioni centrate: il kit le allinea a destra.
+
+### C. Dell'utente Figma (cosa incontra chi compone da UI)
+
+- Pinnare il modo Responsive sul frame di pagina: senza, tutto rende a xs.
+- Per ogni campo: `has-trailing-icon` off, `has-supporting-text` on/off, `show-label` on; e il
+  passo verticale va deciso dal contenitore (gap 0 + padding sui blocchi non-campo).
+- Icona nel campo = `Icon Type` con un componente remoto: da UI è lo swap dell'istanza annidata.
+- Link inline dentro una property di testo: impossibile; fuori dalle property: range a mano.
+- Colonna vuota per un campo a metà riga: un frame FILL — e ridimensionarlo a mano lo riporta a
+  FIXED (pagato due volte via API, stesso comportamento da UI).
+- Lo screenshot del set `header` mostra il rendering a xs (senza label): chi sceglie dal
+  pannello Assets vede un componente «sbagliato» che a lg è giusto.
+- Il contenuto messo negli slot cambia id alla prima scrittura (solo via API).
+
+## Trappole API pagate in questo giro (per `CLAUDE.md`, se una regola cambia)
+
+- `createAutoLayout` dipinge un fill **bianco**: 85 frame di struttura ripuliti in una passata.
+- `resize()` su un figlio `FILL` lo riporta a `FIXED` (due volte).
+- Due campi di 10.02 rendevano la sottolineatura corta e l'icona fuori in **tre raster
+  concordi**, mentre la geometria API in call pulita diceva 436/436 su ogni livello e
+  `absoluteRenderBounds` = bbox. Sostituiti con cloni di fratelli sani (stesse property): il
+  render è tornato giusto. È il caso «re-instanzia invece di insistere» della skill, e la prova
+  che tre letture concordi non arbitrano un raster.
+- `componentPropertyDefinitions` su una variante solleva e annulla l'intera call (una volta).
+- Il contenuto autorato in uno slot prende id `I<istanza>;…;<id>` e l'id nudo letto alla
+  creazione non risolve più.
+
+## Prove
+
+Screenshot `rc-*.png` (ricomposizioni) e `orig-*.png` (tavole dei colleghi), `kit-*.png` (kit
+a 1200). Misure del kit in `misure` del diario (`tools/ssi_inline.py` + Playwright, viewport
+1200/360, immagini lazy forzate con `tools/gate/eager.mjs`).

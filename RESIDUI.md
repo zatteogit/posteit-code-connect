@@ -3966,3 +3966,22 @@ non risolve più o se semplicemente non è un set.
 
 📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
 snapshot rigenerabile con `tools/dump_varianti.js`.
+
+### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
+
+Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
+`scratchpad/stress-provamatteoVOL/README.md`, page «🧪 Stress test» del file
+`ACiK7RvHunsoWjugIcG0Gu`). Ognuna è una decisione di library, non un difetto di resa.
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| a | **il guscio di pagina non è importabile** | `.body/.content/.content-wrap/.grid-row/.grid-column`: 3 `importComponentByKeyAsync` FAIL su 3 dal consumer | pubblicare una ricetta di pagina (container › row › col con `recipe`) o documentare i numeri (1164/12, push-1 = 97, col 946) nella descrizione di `main-pills` |
+| b | **default dei controlli contro il caso frequente** | `text-field.has-trailing-icon` TRUE (icona my-location), `select.show-label` FALSE; 12 campi su 12 hanno chiesto di ribaltarli | invertire i default (verificare i consumatori: gli override espliciti sopravvivono, quelli impliciti cambiano) |
+| c | **`outcome` senza slot** | 2 esiti su 3 delle tavole hanno contenuto extra dentro il pannello (QR, paragrafo con link) | slot `Body` sotto Description, default vuoto |
+| d | **radio/checkbox in linea** | 6 coppie in 3 schermate; `toggle-group` Items VERTICALE, `toggle-single` testo FILL | asse `layout=inline` su `toggle-group`, o testo HUG su `toggle-single` |
+| e | **valore di sola lettura + link** | 2 blocchi su 05.02; il kit ha `box-editable-area` | misurare l'ancora e decidere se è un componente |
+| f | **`abstract-registrazione-prelogin` lg nel consumer** | breadcrumb 1×33, figli che sollevano «node does not exist»; nessuna property lo governa | property `has breadcrumb` (come `abstract-default`) e misura del perché rende 1px fuori dalla library |
+
+Non voci di library, ma da dire ai colleghi: misuratore di sicurezza password, onda sotto la
+fascia titolo, OTP a 7, «Formati supportati» nella dropzone, azioni della modale centrate —
+**nessuno è nel kit**.

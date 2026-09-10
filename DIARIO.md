@@ -18903,3 +18903,63 @@ schema. Sezione riportata a `[0,0,0,0]` dopo la crescita (+248), gutter 80 su no
 **Le nove ricette hanno tutte un'ancora nel kit** — `col-sm-7` compare 83 volte in 44 file
 (è la colonna di testo degli hero), `col-sm-4` 170 in 38 — quindi nessuna delle due righe nuove
 documenta un token senza consumatori possibili.
+
+## Stress test: il funnel «Libretto Minori» ricomposto con la library (10/09)
+
+Direttiva dell'utente: *«ho duplicato in `provamatteoVOL` delle tavole dei colleghi per dei
+funnel complessi: vedere se possono essere ricostruite con la UI Library, individuare le
+schermate da stressare, ricomporle, annotare le difficoltà — della costruzione e dell'utente
+Figma che compone»*. Verbale, prove e screenshot in
+[`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md);
+le ricomposizioni stanno nel file `ACiK7RvHunsoWjugIcG0Gu`, page «🧪 Stress test — UI Library
+Poste.it», con una nota gialla per sezione.
+
+**Il perimetro**: 17 page, **116 frame** di schermata a 1366 e 360, **zero istanze** — le tavole
+sono frame grezzi (contro-prova con `findAllWithCriteria` su tre frame). Scelte **8 schermate**
+che coprono ogni pezzo che un funnel usa: form a due colonne con radio in linea e valori di
+sola lettura (05.02, a DP *e* SM), password + consensi (04.01.02), OTP con prefisso (09.03),
+documento con upload (10.02), due esiti (16.01.02, 08.01.01) e la modale (17).
+
+**Il criterio è restato il kit, non la tavola.** Il primo dubbio — «la library `header
+area=vol` non ha le label Assistenza/Chiudi né il marchio centrato» — è caduto misurando:
+`navbar-flow` a 1200 rende il marchio a x 503 w 194 (centrato) e le label visibili (93×32,
+58×32), e la library le porta **per modo**; è lo screenshot del set, che rende a xs, a
+nasconderle. *La tavola dei colleghi era fedele, e la library pure: a mentire era la
+miniatura.* Le divergenze vere della tavola dal kit sono l'onda sotto la fascia titolo, lo
+stepper senza label, il footer senza banda gialla, i titoli di pannello a 20, i requisiti
+password piatti, il misuratore di sicurezza (che nel kit **non esiste**), l'OTP a 7 caselle,
+la riga «Formati supportati» nella dropzone, le azioni della modale centrate.
+
+**Verdetto**: tutte e otto si ricostruiscono, **ma non trascinando componenti**. Le difficoltà
+si dividono in tre classi, e la prima è della library:
+
+- **il guscio di pagina non è pubblicato** — `.body`, `.content`, `.content-wrap`, `.grid-row`,
+  `.grid-column` iniziano col punto e `importComponentByKeyAsync` li rifiuta dal consumer (3
+  FAIL su 3, 4 OK su set pubblicati): container 1164, row, `col-lg-10 push-1` = paddingLeft
+  97 e colonna 946 vanno scritti a mano, con i numeri;
+- **`text-field` nasce con `has-trailing-icon` TRUE** (un mirino su ogni campo) e porta il
+  margin-bottom 24 del `.form-group` come padding, quindi con un contenitore a gap 24 il passo
+  raddoppia; **`select` nasce con `show-label` FALSE**;
+- **`outcome` non ha uno slot**: il box QR e i paragrafi con link che le tavole mettono *dentro*
+  il pannello restano fuori; Title/Description e il titolo della `modal` non sono property;
+- **«label + radio in linea» non ha ricetta**: `toggle-group` ha Items VERTICALE e
+  `toggle-single` ha il testo FILL, quindi HUG non stringe — larghezza FIXED a mano;
+- **mancano**: valore di sola lettura + link di modifica, link inline nel testo (e dentro una
+  property di testo è *impossibile*), misuratore password, avatar «minore», QR, tre
+  illustrazioni (→ `SEGNALAZIONE-LIBRARY.md` §17);
+- difetti visti dal consumer: `abstract-registrazione-prelogin` lg rende il breadcrumb **1×33**
+  e i suoi figli sollevano «node does not exist»; `footer` md a lg resta **1199** per
+  `minWidth/maxWidth` legati al modo (voce già dichiarata nel set, qui la paga chi compone).
+
+> **Un raster preso subito dopo le scritture NON basta, e tre raster concordi non sono una
+> geometria.** Su `10.02` due campi rendevano la sottolineatura corta e l'icona fuori: la
+> geometria API in call pulita diceva 436/436 su ogni livello. Sostituiti con cloni di fratelli
+> sani, stesse property: è la forma «re-instanzia invece di insistere» già scritta nella skill.
+
+> **`createAutoLayout` dipinge un fill BIANCO.** 85 frame di struttura sono nati bianchi in un
+> giro solo, invisibili su fondo bianco e sbagliati ovunque altrove: una passata li ha ripuliti.
+> E **`resize()` su un figlio `FILL` lo riporta a `FIXED`** — pagato due volte, con la colonna
+> vuota accanto a un campo a metà riga.
+
+Aperte in `RESIDUI.md` §72 (ricetta di pagina pubblicabile, default dei controlli, slot
+dell'esito, radio in linea) e `SEGNALAZIONE-LIBRARY.md` §17 (asset mancanti).
