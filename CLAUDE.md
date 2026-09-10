@@ -18971,3 +18971,73 @@ quindi le istanze non se ne accorgono, ed era previsto prima di scrivere.
 generazioni affiancate nella stessa page, da normalizzare; e sulla WIP restano `outcome`
 (4 istanze), `cosa-ti-serve` (**zero consumatori ovunque**, e nel kit «nessuna classe dedicata»)
 e i tre `advantage-detail-spec-*`.
+
+## Una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti (10/09)
+
+Secondo giro sulla page **`Content sections (WIP)`**, e la direttiva era la stessa del primo,
+ripetuta: *«devono esserci solo fasce, ciò che le compone dovrebbe rimanere nella page
+consona»*. Il primo giro ne aveva spostati sette e ne aveva lasciati tre «senza casa»
+(`RESIDUI.md` §67); questo li chiude tutti. **Dodici blocchi spostati, quattro impronte del
+cancello identiche riga per riga al baseline** (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`, somma 678 931,6942), 204 frame, zero stantie e zero sbordi — *uno spostamento
+fra page non tocca nessun id, quindi le istanze non se ne accorgono, e il cancello fermo è la
+verifica*. WIP finale: **8 frame, tutti fasce**, fila unica a `y = 0`, gutter **76** uniforme.
+
+| blocco | ancora nel kit | destinazione |
+|---|---|---|
+| `abstract-advantage` · `advantage-detail-spec-row` · `-boxed` · `.advantage-detail-spec-container` | `.abstract-advantage` + `.advantage-detail-spec*` | **Display / Advantage** (sezione nuova) |
+| `hero-homepage-slide` | `#content-abstract-hero .slick-slide` | Display / Caroselli |
+| `.content-pattern` (+ `-reverse`) · `.animation-objgroup-01` · `-02` | `core.css:8669-8703` · `.animation-objgroup.animation-01` | Layout / Elementi strutturali |
+| `abstract-search` | `#content-main … .form-group.form-searchbar` | Input / Text inputs |
+| `outcome` | `#content-outcome`, `core.css:4782` | Feedback / Messages |
+| `cosa-ti-serve` | nessuna — «solo demo», **0 consumatori ovunque** | Layout / Elementi strutturali |
+
+> **Il conteggio che decide fascia contro pezzo è quello degli OSPITI, non delle istanze in
+> pagina.** Un set istanziato solo dalle pagine è una fascia; un set istanziato da un altro
+> COMPONENT è un pezzo, e la casa gliela dà l'ospite. ⚠ E l'ospite va risolto al
+> **COMPONENT_SET genitore**: il primo censimento leggeva `c.name` di un COMPONENT, che dentro
+> un set è il nome della **variante** (`breakpoint=xs, recommended=no`), quindi rispondeva con
+> stringhe che non sono nomi di famiglia e nessuna riga si abbinava.
+
+> **Una famiglia con ospiti su due page non appartiene alla maggioranza: appartiene a una
+> sezione sua.** `advantage-detail-spec-*` ha **cinque** ospiti — `abstract-vol` e
+> `abstract-advantage` (fasce, WIP) più `card-detailed-bg` e `card-detailed-content`
+> (Display/Card): assegnarla al gruppo più numeroso sarebbe una **scelta travestita da
+> misura**, e il primo giro l'aveva giustamente lasciata ferma. La terza uscita è
+> `Display / Advantage`, con la ragione scritta nel titolo della sezione — *quando due
+> candidati hanno lo stesso diritto, la risposta non è scegliere il più forte: è che la cosa
+> non appartiene a nessuno dei due.*
+
+> ⚠ **`layoutAlign: 'STRETCH'` viene reinterpretato quando cambia il `layoutMode` del
+> genitore.** I blocchi arrivavano da una riga `HORIZONTAL + WRAP` (dove STRETCH è «stirati in
+> **altezza**») e finivano in una sezione `VERTICAL` (dove è **FILL orizzontale**): tre su
+> quattro sono passati da 1286 · 687 · 1720 a **1240**. Non un pixel di prodotto si è mosso —
+> la firma dei set dentro (`806`, `207`, `1220`) è identica prima e dopo — ed è quella firma,
+> non l'altezza del blocco, la verifica che l'apparenza non nasconde un difetto.
+
+> **Un set che risulta senza ospiti può averne uno che il censimento non sa vedere: lo
+> SWAP.** `.animation-objgroup-02` ha 4 istanze ereditate e zero ospiti, perché la main
+> istanzia `-01` e alcune pagine la **scambiano**. Un censimento degli ospiti legge le main,
+> quindi un override di `mainComponent` gli è invisibile per costruzione — e la conclusione
+> ingenua («nessuno lo usa, è una fascia») è esattamente rovesciata.
+
+> **Allargare la sezione ricevente dello sbordo ESATTO, e rifare l'igiene subito.** Caroselli
+> 1800 → **2068**, Text inputs 1320 → **1814**; poi la fila si ricolloca a gutter 76, perché
+> allargare una sezione sposta tutto ciò che le sta a destra. ⚠ Su page costruite con FRAME di
+> primo livello il controllo dei margini di sezione risponde `[]` **senza aver guardato
+> niente**: il predicato che regge ovunque è lo **sbordo figlio-contro-genitore** più il gutter
+> uniforme — quattro page su quattro a `gutter: [76]`, `sbordi: []`.
+
+> ⚠ **La ripulitura dei contenitori svuotati va scritta sul nodo, non su un predicato di
+> nome.** Il mio filtro rimuoveva solo i nomi che cominciano per `row`/`column`, e il frame
+> `Applicative` — rimasto vuoto dopo il travaso — è sopravvissuto insieme all'etichetta di
+> separazione `Modelli e componenti interni`, che senza i suoi blocchi non separava più
+> niente. *Un contenitore vuoto e un'etichetta che non etichetta più sono lo stesso residuo, e
+> nessuno dei due si riconosce dal nome.*
+
+⚠ **Aperto e nominato**: `hero-content-double` porta la pill del tier **COMPONENT** dove le
+altre fasce portano **CONTENT**; `content-search` e `content-cards` stanno sciolte sulla WIP
+senza un blocco di cartiglio (è il debito di struttura vecchia già registrato); e
+`cosa-ti-serve` ha **zero consumatori in tutto il file** e un'ancora che dichiara «nessuna
+classe dedicata nel kit» — è un candidato al ritiro, e ritirarlo è una decisione dell'utente,
+non una misura.

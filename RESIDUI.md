@@ -1788,7 +1788,45 @@ del blocco, copiando prima layout e sizing, e verificare che gli sbordi restino 
 cancello non puo' muoversi (e' arredo di documentazione), quindi la verifica e' **la geometria
 del blocco prima e dopo**, per blocco.
 
-### 67. Sulla WIP restano tre non-fasce senza casa
+⚠ **Aggiornata il 10/09**: il secondo giro ne ha spostati altri cinque nella stessa condizione —
+`abstract-advantage` e i tre `advantage-detail-spec-*` (Display / Advantage), `abstract-search`
+(Input), `outcome` (Feedback), `hero-homepage-slide` (Display / Caroselli), `.content-pattern` e
+i due `.animation-objgroup-*` (Layout). E sulla WIP ci sono **due fasce sciolte senza cartiglio**
+(`content-search`, `content-cards`) piu' una col tier sbagliato: `hero-content-double` porta la
+pill **COMPONENT** dove tutte le altre fasce portano **CONTENT**.
+
+### 67. ~~Sulla WIP restano tre non-fasce senza casa~~ — **CHIUSA il 10/09**
+
+✅ **Eseguita**, insieme a `.content-pattern` e `.animation-objgroup-*`: dodici blocchi
+spostati, quattro impronte del cancello identiche riga per riga al baseline. La WIP contiene
+ora **solo fasce** — 8 frame, fila unica a `y = 0`, gutter 76.
+
+| set | destinazione | perche' |
+|---|---|---|
+| `abstract-advantage` · `advantage-detail-spec-row` · `-boxed` · `.advantage-detail-spec-container` | **Display / Advantage** (sezione nuova) | cinque ospiti su due page: nessuna delle due la possiede, quindi una sezione sua, con la ragione nel titolo |
+| `.content-pattern` (+ `-reverse`) · `.animation-objgroup-01` · `-02` | Layout / Elementi strutturali | accanto a `.content-multiwrap-pattern`, che e' la stessa classe di oggetto |
+| `abstract-search` | Input / Text inputs | ancora `#content-main … .form-group.form-searchbar` |
+| `outcome` | Feedback / Messages | ancora `#content-outcome`, `core.css:4782` |
+| `cosa-ti-serve` | Layout / Elementi strutturali | **zero consumatori ovunque** — spostato con la dichiarazione che resta candidato al ritiro (§67-bis) |
+| `hero-homepage-slide` | Display / Caroselli | accanto a `banner-campaign-slide` |
+
+> **Una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti.** Il primo giro
+> l'aveva lasciata ferma proprio per questo, e la terza uscita non e' scegliere il gruppo piu'
+> numeroso: e' una sezione sua. ⚠ E l'ospite va risolto al **COMPONENT_SET genitore** — leggere
+> `c.name` di un COMPONENT dentro un set restituisce il nome della **variante**, quindi nessuna
+> riga si abbina e il censimento sembra vuoto.
+
+📄 `CLAUDE.md`, §«Una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti»
+
+### 67-bis. `cosa-ti-serve` ha zero consumatori e un'ancora che dichiara di non averne
+
+🟡 **Decisione dell'utente, non una misura.** Il set ha **0 istanze in tutto il file** e la
+descrizione dichiara «nessuna classe/componente dedicato nel kit: composizione ad hoc di
+`.main-pills`». Spostato su Layout / Elementi strutturali per togliere la WIP dall'ambiguita',
+non perche' quella sia la sua casa: la domanda aperta e' se debba esistere. Prima di ritirarlo,
+il censimento sui quattro carrier (§«deprecata = cancellata», 28/08).
+
+<details><summary>Come era, prima dell'esecuzione</summary>
 
 ⚪ Misurato il 09/09, non deciso.
 
@@ -1800,6 +1838,8 @@ del blocco prima e dopo**, per blocco.
 
 ⚠ E `.content-pattern` / `.content-pattern-reverse` **restano**: i loro unici ospiti sono
 `abstract-registrazione-prelogin` e `abstract-default`, cioe' le fasce hero della WIP.
+
+</details>
 
 ### 68. Due fasce sono in bozza, e una nota le dava per fatte
 
