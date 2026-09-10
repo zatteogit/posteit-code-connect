@@ -3515,12 +3515,41 @@ per lato, e il diario di giro che la sezione cita
 > `.content-multiwrap › .content › .content-wrap`, un livello che il kit non ha. Il booleano
 > avrebbe messo il `padding-bottom` giusto sul nodo sbagliato.
 >
-> ⚠ **E la stessa domanda ora vale per la sorella, che ha 39 istanze.** `content-cards` ha per
-> radice un `.content` (lo dichiara la sua descrizione) e **non ha un nodo `content-wrap`**: se le
-> 12 fasce card multiwrap del kit sono anche loro `content-wrap` dentro `.content-multiwrap`,
-> allora `wrap=multiwrap` modella un `.content` dove il kit ha un `.content-wrap`. **Da misurare
-> col metodo di sopra** — le istanze vive di `.content-multiwrap` sulle pagine che hanno card —
-> prima di toccare qualunque cosa.
+> ✅ **MISURATA anche la sorella, il 10/09. Non e' «al livello sbagliato»: e' APPIATTITA**, il che
+> e' un difetto diverso e piu' preciso.
+>
+> **Lato kit** (50 pagine di produzione assemblate, predicato sulle classi `panel-cards`):
+> **59 fasce `.content` contengono card, 48 semplici e 11 multiwrap** — e ognuna delle 11 e' un
+> `.content.content-multiwrap` con **2 `.content-wrap` dentro** (3 su `home`). Identico al caso
+> pillola. ⚠ Perimetro dichiarato: il piano contava 12 con un predicato sugli include
+> `cards-*`, questo ne conta 11 sulle classi rese; la differenza e' il predicato, non il file.
+>
+> **Lato Figma** (le 10 schermate che nel kit hanno quelle fasce, 40 bande):
+>
+> | | |
+> |---|---:|
+> | istanze di `content-cards` | **24** |
+> | di cui `wrap=standalone` | 16 |
+> | di cui `wrap=multiwrap` | **8** |
+> | dentro un `.content-multiwrap` | **0** |
+> | schermate che usano la ricetta | **2 su 10** — solo `landing` e `premium` |
+>
+> **Tutte e 24 sono figlie dirette dello SLOT `main`.** Nessuna sta dentro un `.content-multiwrap`
+> — mentre i `.content-multiwrap` vivi di quelle stesse schermate contengono, come devono, **due
+> `INSTANCE content-wrap`**.
+>
+> Quindi `wrap=multiwrap` non modella *un wrap dentro un multiwrap*: modella **un `.content`
+> piatto che fa le veci dell'intera fascia**, e nel farlo perde i due wrap e il `mode-dark` che il
+> kit dichiara su `landing` e `premium` (`.content.content-multiwrap.mode-dark`, 2 wrap, 9 card).
+>
+> ⚠ **Il fatto che chiude la voce: la stessa struttura del kit e' modellata in DUE modi dentro lo
+> stesso file.** Lato pillola, correttamente — `.content-multiwrap` › SLOT `wraps` › due
+> `content-wrap`. Lato card, appiattita in un `.content` solo. Non e' una divergenza fra Figma e
+> kit: e' una divergenza **interna**, ed e' esattamente il rilevatore che questo progetto tiene
+> per il migliore (l'incoerenza fra fratelli), applicato a due famiglie sorelle.
+>
+> ⚠ E **9 delle 11 fasce card multiwrap del kit non passano da `content-cards`**: la ricetta e'
+> usata su due schermate sole. Chiudere questa voce non copre le altre otto.
 >
 > ✅ **Resta buono, ed e' indipendente**: `component/main/content-bg/padding-y` → **`padding-bottom`**
 > (zero consumatori, e nel kit `.content-bg` ha un lato solo, `core.css:8014-8018`).
