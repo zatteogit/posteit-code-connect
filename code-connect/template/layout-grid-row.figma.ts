@@ -6,7 +6,10 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const columns = instance.getSlot('columns')
 const classes = instance.getEnum('recipe', {
-  default: 'row',
+  // `base` e non `default`: in questo file «default» e' riservato a chi nel kit
+  // ha davvero una classe che finisce in `-default` (PIANO.md). Il caso base di
+  // un ramo si chiama `base`, ed e' il nome che il set porta.
+  base: 'row',
   spaced: 'row row-space',
   fixed: 'row row-fix',
   'spaced-fixed': 'row row-space row-fix',

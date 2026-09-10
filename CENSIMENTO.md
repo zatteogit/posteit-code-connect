@@ -345,6 +345,32 @@ altrove: *un fatto vero che non sta nel campo giusto è un fatto che il sistema 
     resa del `<button>`, che è quella voluta, e le due deviazioni stanno come override
     dichiarati sulle istanze (v. descrizione del set `navbar-object`).
 
+29. **23 `<fieldset>` su 59 non hanno un caption valido, e 13 `<legend>` stanno dentro un
+    `<div>`.** Misura sul sorgente (artefatti `__*` esclusi): **59 `<fieldset>`, 49 `<legend>`,
+    ma solo 36 sono primo figlio del `<fieldset>`** — cioè solo 36 fanno da caption del gruppo.
+    Le altre 13 stanno dentro un `<div class="form-group">`
+    (`includes-da/object/pills-light-genericform.html:424, 452, 546, 849, 869, 887, 906, 930,
+    951, 968, 1003`; `includes-da/navigation/right-side-offcanvas-bacheca.html:47`;
+    `pages/posteit-area/private/myposte/bacheca.shtml:198`), e lì il browser non le tratta come
+    nome del gruppo: `<legend>` è caption solo se è il **primo figlio** del `<fieldset>`. Sei
+    file hanno fieldset senza nessuna legend — `pills-light-genericform-message.html` (3 su 3),
+    `-square-controls.html`, `-list.html`, `-otherelements.html` (5 su 10),
+    `cerca-mappa.shtml`, `cerca-mappa-risultati.shtml`.
+
+    ⚠ **Severità graduata, e va detta**: **14 delle 15 legend con `id` sono referenziate da un
+    `aria-labelledby`** sui singoli `<input>`, quindi il nome accessibile arriva comunque —
+    il difetto è **strutturale**, non una perdita di accessibilità su tutta la linea. Le due
+    eccezioni sì: `mylegradinline1-offcanvas` (`right-side-offcanvas-bacheca.html:47`), il cui
+    id **nessuno referenzia**, e `bacheca.shtml:195-223`, che ha **due `<legend>` dentro lo
+    stesso `<fieldset>`** — l'HTML ne ammette uno.
+
+    La convenzione del kit è chiara e non è in discussione: delle 49 legend, **42 sono
+    `sr-only`** e 7 `label-like`. Quindi i fieldset scoperti sono una dimenticanza, non una
+    terza forma da modellare. In Figma infatti non lo sono: `sr-only` è
+    `position:absolute; width:1px; clip:rect(0,0,0,0)` (`bootstrap.css:1153`), quindi sul
+    canvas è indistinguibile da «nessuna legend», e la distinzione vive come property letta da
+    Code Connect (v. `RESIDUI.md` §67, decisione del 10/09).
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.

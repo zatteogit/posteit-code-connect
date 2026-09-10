@@ -1,6 +1,19 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36225
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
 // component=.carousel-b
+// cc-gate: nodo-assente-dichiarato
+// ⚠ IL NODO 2885:36225 NON RISOLVE PIU', E NON VA RIPUNTATO A `.carousel-dots`.
+// Misurato il 10/09: a sparire e' il CONTENITORE della barra di controlli; il suo
+// item `carousel-b-item` (2885:36222) e' vivo e ha il proprio template
+// (`atoms-carousel-b-item.figma.ts`). I puntini di questa famiglia sono quelli
+// PROGRESSIVI dell'hero (assi `state`, `completion`), che non sono i puntini di
+// `.carousel-dot` (assi `state=current|other`, `hover`): ripuntare qui
+// `.carousel-dots` attaccherebbe la barra dell'hero alla famiglia dei puntini
+// di campagna, cioe' un modello sbagliato con il gate verde.
+// L'ancora nel kit e' viva — `hero-h-scroll-controls`, `content-hero-00.html` —
+// quindi il buco non e' il markup: e' che nessun componente Figma modella piu'
+// questa barra. E' il punto 5 delle DIVERGENZE qui sotto, ora senza contenitore.
+// Residuo aperto in RESIDUI.md; il template resta come specifica del markup.
 import figma from 'figma'
 
 const instance = figma.selectedInstance
