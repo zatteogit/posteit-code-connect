@@ -807,6 +807,14 @@ scrittura non sia quella.*
   forma stabile non contiene nessuno dei cinque: `«picture»`, `’`, `”`, `€`. Il censimento è
   `/&(amp|lt|gt|quot|#\d+|apos);/`, e **il numero di livelli dice quante volte è stata
   riscritta da chi l'aveva letta**.
+- ⚠ **`manualKeyframeTracks` è un OGGETTO, non un array** — una chiave per campo animato
+  (`OPACITY`, `SCALE_XY`, `STROKE_WEIGHT`…), ognuna `{id, baseValue, keyframes:[…]}`. Un
+  predicato `if (t && t.length)` legge `undefined`, è falsy, e conta **zero senza fallire**:
+  il 10/09 ha fatto dichiarare «zero tracce» su 87 000 nodi dove ce ne sono **1193**. Si legge
+  `Object.keys(mkt).length`. **E il carrier dell'easing è
+  `mkt[campo].keyframes[i].easing`**, che vale `{type:'CUSTOM_CUBIC_BEZIER', …}` oppure
+  `{type:'VARIABLE_ALIAS', id}` — è il **settimo carrier**, e su questo file porta **1160
+  legami, tutti a un PRIMITIVO**. La durata sta invece in `animations[campo].timelineDuration`.
 - **`figma.setPluginData` non esiste** in questo runtime: serve `setSharedPluginData`.
   **`figma.createSlot`** non esiste sul global. **`node.__campo = true`** solleva: per marcare
   i nodi visitati si usa un `Set` di id.

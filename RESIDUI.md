@@ -4037,7 +4037,7 @@ consumatore**, non in quello della collection che lo ospita.
 modi **e** non toccano l'asse `pop`. `Semantic` può puntare direttamente al primitivo e le tre
 spariscono.
 
-### 72 · Il tier semantico del MOTION non lo attraversa nessuno — 🟡 aperta il 10/09
+### 72 · Il tier semantico del MOTION non lo attraversa nessuno — 🟡 aperta il 10/09, **ri-misurata** con il carrier giusto
 
 **Le 31 `Semantic | motion/*`** (7 easing, 24 durate) hanno **zero consumatori su tutti e
 cinque i carrier**. I primitivi `motion/*` non sono orfani, ma i loro unici consumatori sono
@@ -4238,3 +4238,79 @@ zero sbordi. Il ripuntamento di 2044 legami dentro le istanze è a resa zero per
 > un giro che un conteggio di legami sopravvaluta i posti da toccare, ed è sempre lo stesso
 > meccanismo: si corregge dal tier più alto e si ri-misura, invece di preventivare sul conto
 > grezzo.*
+
+### 72-bis · ⚠ Il carrier dei keyframe c'È, il mio predicato era rotto — e il cablaggio NON è meccanico
+
+**Correzione della §72.** Avevo scritto che le tracce di keyframe sono «vuote su tutti i nodi»
+di tre page. **Falso, e per la classe di errore n. 2 di questo file**: `manualKeyframeTracks`
+è un **oggetto** con una chiave per campo animato (`OPACITY`, `SCALE_XY`, `STROKE_WEIGHT`…),
+non un array — quindi `if (t && t.length)` legge `undefined`, è falsy, e il conteggio esce
+**zero senza fallire**. Il predicato che regge è `Object.keys(mkt).length`.
+
+Col predicato giusto, su Foundations: **95 nodi con tracce, 1193 keyframe** — esattamente il
+numero che `scratchpad/motion-verifica.md` aveva già scritto il 05/09.
+
+**Il carrier è `manualKeyframeTracks[campo].keyframes[i].easing`**, che vale
+`{type:'CUSTOM_CUBIC_BEZIER', …}` oppure **`{type:'VARIABLE_ALIAS', id}`**.
+
+| | n |
+|---|---:|
+| keyframe legati a variabile | **1160** |
+| letterali | 33 |
+| **legati a un PRIMITIVO** | **1160 su 1160** |
+| legati a un semantico | **0** |
+
+Quindi la §72 **regge nella conclusione** (il tier semantico è a zero consumatori) e cambia
+nella causa: non è un tier costruito e mai collegato a niente, è **un salto di tier da 1160
+legami**, la stessa forma di `radius/full` — con i keyframe che consumano il primitivo.
+
+#### ⚠ Ma il cablaggio non si può eseguire meccanicamente, e il numero lo dimostra
+
+Il mapping semantico → primitivo è quasi 1:1, quindi sembra automatico:
+
+| semantico | primitivo |
+|---|---|
+| `response/easing/default` · `subtle` | ease-out · ease |
+| `enter-exit/easing/default` · `ripple` · `jquery` | ease-in-out · out-quart · swing |
+| `ambient/easing/default` · `pulse` | linear · ease-in-out |
+
+Ma il semantico dichiara un **regime**, non una curva, e incrociando il regime con la curva
+usata (228 tracce, `animations[campo].timelineDuration`):
+
+| regime × curva | n | esiste il semantico? |
+|---|---:|---|
+| ambient × linear | 318 | ✅ `ambient/default` |
+| **ambient × ease-out** | **209** | ❌ |
+| **ambient × swing** | **182** | ❌ |
+| ambient × ease-in-out | 117 | ✅ `ambient/pulse` |
+| **enter-exit × ease-out** | **168** | ❌ |
+| enter-exit × swing | 78 | ✅ `enter-exit/jquery` |
+| **enter-exit × linear** | **35** | ❌ |
+| enter-exit × out-quart | 24 | ✅ `enter-exit/ripple` |
+| **ambient × ease** | 16 | ❌ |
+| enter-exit × ease-in-out | 8 | ✅ `enter-exit/default` |
+| **enter-exit × ease** | 5 | ❌ |
+
+**545 cablabili · 615 senza un semantico che li rappresenti.** Cablare solo i 545 lascerebbe
+il tier attraversato a metà — *peggio* di adesso, perché diventa incoerente invece che
+inutilizzato.
+
+⚠ **E il criterio del regime è a sua volta sospetto.** Zero tracce cadono nel regime
+`response`, e 206 su 228 in `ambient`: sospetto che la durata della timeline **Figma** non sia
+il regime del movimento **del kit** — una scheda che documenta un ripple lo mostra in un ciclo
+di 28s perché deve essere guardato, e `CLAUDE.md` dice già che *la timeline è del GRUPPO, non
+della scheda*. Se è così, il regime va letto **dal kit, scheda per scheda** (~20 schede), non
+dedotto da un numero.
+
+**La decisione è dell'utente, e sono tre:**
+1. **leggere il regime dal kit** scheda per scheda e cablare quello che torna — lavoro di
+   merito, ~20 schede, e i 615 diventano un numero diverso;
+2. **estendere il tier semantico** con le combinazioni mancanti — ma un `ambient/easing/ease-out`
+   nomina la **curva**, non un ruolo, e sarebbe un doppione del primitivo con un altro nome:
+   contro la §1 di `CLAUDE.md`;
+3. **dichiarare** che il repertorio dei regimi non copre i movimenti che il file mostra, e
+   lasciare i keyframe sui primitivi finché il modello non è ripensato.
+
+⚠ Limite tecnico da tenere in conto in ognuna delle tre: **`applyManualKeyframeTrack` non
+scrive sui sottolivelli di un'istanza** (già dichiarato il 05/09) — **18 tracce su 228** hanno
+un id-percorso e non sono raggiungibili via script.
