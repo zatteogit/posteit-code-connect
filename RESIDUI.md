@@ -3585,6 +3585,32 @@ per lato, e il diario di giro che la sezione cita
 > ⚠ E gli id di queste istanze hanno la forma `I…;…;…` perche' vivono nello SLOT `main` di
 > un'istanza di guscio: il contenuto autorato di uno slot **si indirizza con l'id NUDO**.
 >
+> ⚠⚠ **E la misura resa della fascia, fatta prima di scrivere, ha cambiato il criterio di
+> accettazione: la migrazione non e' geometry-preserving, perche' la forma piatta e' GIA'
+> SBAGLIATA su due bande.** Misurato il kit su `landing` e `premium`, quattro larghezze:
+>
+> | banda | kit | Figma | Δ |
+> |---|---:|---:|---:|
+> | xs | 2124 | 2108 | **−16** |
+> | sm | 1340 | 1332 | **−8** |
+> | md | 882 | 882 | 0 |
+> | lg | 858 | 858 | 0 |
+>
+> E dove il totale torna, la **distribuzione** no: a lg il kit fa `wrap1 82 + wrap2 776` con il
+> `.content` a `padding-bottom: 0`, mentre Figma fa `82 + 768` piu' **8** di `paddingBottom` sulla
+> radice. Stesso numero, otto pixel spostati di nodo — la firma «due errori che si annullano», e
+> qui il compenso e' proprio il token `padding-bottom-prima-di-multiwrap` che la forma piatta usa
+> per pareggiare il conto.
+>
+> **Quindi il bersaglio della migrazione sono i numeri del KIT**, non la posa attuale: due
+> `content-wrap` con `padding-top: 32` il primo e `padding-bottom: 32` il secondo (e' il
+> `.content-bg`, `core.css:8014`), e il `.content` senza padding. Le quattro impronte del cancello
+> **si muoveranno** — su due schermate dichiarate chiuse — e per la regola dell'utente del 05/09 e'
+> il verso giusto: *quando la correzione di un modello fa emergere un difetto su una schermata a
+> Σ 0, le altezze si muovono finche' non tornano al valore del kit.* Il baseline va rigenerato
+> nello stesso giro, con il delta atteso dichiarato prima di misurarlo: **+16 a xs e +8 a sm su
+> `landing` e su `premium`**, zero sulle altre due bande.
+>
 > ✅ **Resta buono, ed e' indipendente**: `component/main/content-bg/padding-y` → **`padding-bottom`**
 > (zero consumatori, e nel kit `.content-bg` ha un lato solo, `core.css:8014-8018`).
 >
