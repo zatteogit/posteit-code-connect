@@ -1,6 +1,13 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3969-30230
 // source=kit_posteit_current/includes-da/header/navbar-content-default-logged.html
 // component=progress-profile-level
+// cc-gate: nodo-assente-dichiarato
+// ⚠ IL NODO 3969:30230 RISOLVE MA E' UN GHOST (`parent: null`): non sta su
+// nessuna page, quindi la camminata che genera `varianti-vive.txt` non lo vede e
+// il gate lo legge come «nessun asse». Non e' un id sbagliato: e' una famiglia in
+// mezzo a un rifacimento — RESIDUI.md §55 e' aperta, e la variante `lg-md-sm`
+// e' sparita fra il 07/09 e oggi. Si ripunta quando la §55 decide la famiglia,
+// non prima: ripuntarlo adesso vuol dire inseguire un bersaglio che si muove.
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -15,8 +22,10 @@ const instance = figma.selectedInstance
 // nome (riga 64) a nasconderlo visivamente sotto md, lasciandolo agli screen
 // reader. Entrambi i valori mappano quindi a stringa vuota — mappati TUTTI, così
 // nessuno resta `undefined` — e la property resta esposta in metadata.props.
+// ⚠ Il set oggi ha UNA sola variante, `breakpoint=xs`: la `lg-md-sm` che
+// questo template mappava non c'e' piu' (il 07/09 c'erano tutt'e due). Tolta la
+// chiave morta, che altrimenti resta a dire che il modello ha due bande.
 const breakpoint = instance.getEnum('breakpoint', {
-  'lg-md-sm': '',
   xs: '',
 })
 

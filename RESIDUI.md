@@ -3526,9 +3526,54 @@ rappresenta.
 
 ### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09
 
-> ✅ **DECISA il 10/09 — due rampe distinte.** Si crea `recipe/xs-12-md-10-push-1` accanto a
-> `xs-12-md-10` (il kit dà quella larghezza **57 volte col push e 8 senza**), si migrano le
-> istanze e si riscrivono le due mappe dai nomi vivi. v. §«Decisioni dell'utente del 10/09».
+> ✅ **CHIUSA il 10/09 — e la decisione è cambiata mentre la si eseguiva.** I due gate sono
+> verdi: `check_template_variants` **PROBLEMI: 0** (6 nodi assenti dichiarati) e
+> `check_template_enums` «nessun drift», con `tsc` pulito.
+>
+> **Il push non è una seconda rampa: è una BOOLEAN.** La decisione presa era «due rampe
+> distinte», e la lettura del set live l'ha smentita nello stesso giro: `.grid-column
+> recipe=xs-12-md-10` porta il solo `maxWidth` legato e uno SLOT, **nessun padding** — il push
+> in Figma sta nel `paddingLeft` della RIGA (`container/col-md-push-1`, convenzione del 03/09,
+> perché il `maxWidth` di Figma comprende il padding e il `left` del CSS no). Le due rampe
+> avrebbero reso **identiche** sul canvas. È il caso `sr-only` una seconda volta, a poche ore
+> di distanza: creata `push-1#22070:0`, BOOLEAN non visiva letta solo da Code Connect.
+>
+> Gli altri cinque, e **due non erano «un valore non mappato» ma markup sbagliato su ogni
+> istanza**:
+>
+> | template | che cosa emetteva | ora |
+> |---|---|---|
+> | `layout-grid-column` | `class="undefined"` su OGNI colonna (8 chiavi morte) | le 8 rampe vive, lette `col-<segmento>` |
+> | `layout-grid-row` | `class="undefined"` su OGNI riga (`default` → `base`) | `base: 'row'` |
+> | `table-row` | **sei celle sempre**: l'asse `columns` non esiste più, `getEnum` tornava `undefined` e `.slice(0, undefined)` non taglia niente | i tre BOOLEAN `show-cell-4/5/6`, uno per uno |
+> | `layout-content-multiwrap` | `content-multiwrap-pattern` su **tutte** le fasce, dove il kit la scrive 12 volte su 68 | le due classi dentro il valore d'asse, più `none` |
+> | `accordion_posteid-credentials` | quattro bande | `xs-sm` / `md-lg` |
+>
+> **I due «senza assi» erano due cose diverse**, e una ha cambiato l'azione:
+> `progress-profile-level` (3969:30230) **risolve ma è un ghost** (`parent: null`) con **una
+> sola variante** — la `lg-md-sm` c'era il 07/09 e oggi non c'è: tolta la chiave morta e
+> dichiarato il nodo, la famiglia la decide §55. `.carousel-b` (2885:36225) **non risolve**, e
+> ripuntarlo a `.carousel-dots` — che era il piano — sarebbe stato **sbagliato**: a sparire è
+> il solo CONTENITORE, mentre il suo item `carousel-b-item` (2885:36222) è vivo col proprio
+> template, e i puntini di quella famiglia sono i **progressivi** dell'hero (assi `state`,
+> `completion`), non quelli di `.carousel-dot` (`state=current|other`, `hover`). Il gate
+> sarebbe tornato verde su un modello sbagliato.
+
+⚠ **Due residui nuovi, aperti da questo giro:**
+- **la barra di controlli dell'hero non ha più un componente Figma.** L'ancora nel kit è viva
+  (`hero-h-scroll-controls`, `content-hero-00.html`), l'item pure: manca il contenitore. Era
+  già il punto 5 delle DIVERGENZE di quel template, ora senza contenitore.
+- **`scratchpad/component-props.json` è vecchio.** Il gate delle property porta **11 findings
+  preesistenti** (nomi con la maiuscola diversa: `Office`, `Services`, `Slides`…) e quello
+  delle property mai lette ne conta **106 su 61 template**. Il dump si rigenera solo con
+  `FIGMA_TOKEN`; qui è stata aggiornata **la sola riga** di `.grid-column`, letta dall'API
+  nello stesso giro. La rigenerazione intera è un lavoro suo.
+
+> ⚠ **E un gate interrogato male risponde «0 su 0» invece di fallire.**
+> `check_template_props_unread.mjs` con il dump sbagliato (quello «magro» invece del «ricco»)
+> dà *«property dichiarate e mai lette: 0, su 0 template»* — che si legge come un'assoluzione.
+> Col dump giusto sono 106. *Un gate che accetta l'argomento sbagliato senza sollevare è la
+> stessa classe del tetto di profondità: risponde niente, e niente somiglia a tutto a posto.*
 
 Non sono una regressione del merge: sono drift fra i template e il file vivo, che
 `origin/main` **non poteva vedere** perché il suo `scratchpad/cc/varianti-vive.txt` era la
