@@ -442,3 +442,41 @@ ogni fascia senza perdere un caso del kit. Decisione aperta (RESIDUI §72p).
 Spostare nodi da un frame grezzo in uno slot dentro un ciclo invalida i proxy del frame sorgente;
 `createInstance()` congela l'altezza (grid-column e form-row nascono `FIXED`); `clone()` di una variante
 con slot degrada lo slot a FRAME; i morsetti di `grid-column` sono del primo livello.
+
+## Sesto giro (11/09, pomeriggio): le correzioni dopo la ripubblicazione, e una regressione trovata dal cancello
+
+Screenshot `rc5-*.png` (13 schermate). Correzioni sul **consumer**: la dropzone di 10.02 (`file-upload` era
+HUG con dentro un figlio FILL: 40 px, rimessa alla scatola del main, 287); la lista file di 04.01.02 (il frame
+grezzo `file (icona + testo)` è ora `list family=file` della library con un solo item visibile — ⚠
+`resetOverrides()` **non** riporta il contenuto di uno slot svuotato: lo slot torna vuoto, e i due item di
+default in più si spengono, non si tolgono).
+
+Correzioni sulla **library**, a cancello identico (`gate-provamatteo/after3`):
+
+| cosa | perché | misura |
+|---|---|---|
+| `panel` · property **`has-media`** (default off) sullo slot `Media` | uno slot vuoto rende 100×100 e alza l'intestazione di 72: 6 pannelli senza media erano alti 108 invece di 36 | 20 varianti |
+| **clip via** da `Panel Full/Narrow` (content-panel), `columns` (grid-row), `content` (grid-column), radice e `Content` di `panel` | uno SLOT che ritaglia taglia l'**ombra** del pannello (su 01.02 render bounds = bounding box); nel kit ritagliano solo `main` e `.slick-list` | 30 nodi |
+| label flottanti **nowrap + ellissi** (`select`, `text-field`, `text-area`): label-text FILL, 1 riga, `ENDING`, paddingRight 16 sul contenitore | kit `.form-group-abs label { white-space: nowrap; text-overflow: ellipsis; max-width: calc(100% − 16px) }` (core.css:4851) — su 11.01 la label lunga sbordava nella colonna accanto | 48 + 13 nascoste + 4 di `input-text` |
+| `summary-field`: `Label`, `Value` e `link` a **FILL** | il valore era HUG e a xs usciva dalla colonna («Via Gabriele D'Annunzio 10, 73100 Lecce (I»); nel kit va a capo | 1 main |
+| `button-group`: slot **da HUG a FILL** | ⚠ regressione di ieri sera: con lo slot HUG i bottoni non vanno a capo a xs (kit `.btn-container` impila: 136 contro 68) — `ui-elements-form` xs era −2712 | 4 varianti |
+
+> **Sette legami del `pop` erano sulla gemella costante, e il cancello lo ha detto in una riga per banda.**
+> Prima di ogni correzione: p2 e p3 diversi dal baseline, con **−2 a md e −14…−78 a lg su 40 pagine** — la
+> firma «una volta per pagina» che nessuna delle mie scritture poteva produrre. Il kit (`kit-altezze.tsv`
+> + Playwright su form-02) ha detto dove: la `h1` dell'abstract rendeva 28/42 a ogni banda dove il kit dà
+> 36/44 a md e 48/56 a lg. Lo stile `heading/title-extralarge-h1` era legato a `typography/heading/size/extralarge`
+> (Semantic, un modo) invece che a `semantic/typography/heading/size/extralarge` (Responsive, con `lg →
+> typography-variant`) — e con lui `body/large/regular|bold`, `.component/accordion/heading-checked`,
+> `.component/price/offer-value`, `.component/card/call/phone-number-link`, la spaziatura di `h1` e di
+> `.component/modal/title`, l'alias lg di `component/abstract/subtitle/*` e di `component/card/picture/*`.
+> Nessuna scrittura di questa sessione tocca stili o variabili: **la causa non è nota** (RESIDUI §72v).
+
+> ⚠ **Il cancello lanciato subito dopo una scrittura su stile o variabile è STANTIO — tre volte oggi.** La
+> stessa camminata completa, rifatta in una chiamata successiva, dava i numeri del kit. Su una scrittura
+> tipografica la lettura fresca è una **seconda** chiamata, non la camminata «fino alle foglie» nella stessa.
+
+Da fare **dopo la pubblicazione** (le istanze del consumer sono della versione pubblicata): `has-media=true`
+sui 6 pannelli con media; allineamento a destra dei 13 `button-group` sullo **slot** (`primaryAxisAlignItems`
+dello slot — l'API lo accetta come override; da verificare che l'interfaccia lo esponga), perché con lo slot
+FILL l'allineamento sulla radice è inerte; verifica della label troncata su 11.01.

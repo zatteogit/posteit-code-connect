@@ -1,0 +1,14 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 11/09 pomeriggio — sesto giro (correzioni dopo lo stress test)
+# Scritture del giro: has-media su panel (20 varianti), clipsContent=false su slot/radici (panel, content-panel,
+# grid-row, grid-column), label flottanti nowrap+ellissi (select, text-field, text-area: 48+13+4 nodi),
+# summary-field Label/Value/link a FILL, button-group slot da HUG a FILL (regressione di ieri sera),
+# e SETTE legami tipografici del pop rimessi sulla gemella Responsive (v. DIARIO «sesto giro»).
+# parte	n	impronta	baseline (before/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+# ⚠ Le corse INTERMEDIE di oggi hanno dato p2 1822724815 / p3 1088473149 (prima delle correzioni tipografiche,
+# ed erano differenze VERE: −2 a md e −14…−78 a lg su 40 pagine, ui-elements-form xs −2712), e poi tre volte
+# una p3 stantia subito dopo una scrittura su stile/variabile (2628383912, 2011064883): la stessa camminata
+# rifatta in una chiamata successiva dava i numeri del kit. p0..p3.txt qui dentro sono la corsa finale.

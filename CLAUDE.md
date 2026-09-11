@@ -681,6 +681,9 @@ scrittura non sia quella.*
 
 ### Letture che mentono
 
+- ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
+  `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
+  accusa ogni nodo spento.
 - **`overriddenFields` / `instance.overrides` è INCOMPLETO e non lo dichiara**: non elenca
   `minWidth`/`maxWidth`/`minHeight`/`maxHeight`, né i **legami di variabile sovrascritti**,
   né le `componentProperties`. Un'istanza può divergere dalla main con `overrides` **vuoto**
@@ -777,6 +780,13 @@ scrittura non sia quella.*
   duplicati `Content#…`. ⚠ Ripuntare `componentPropertyReferences` non rimuove l'orfana:
   serve `deleteComponentProperty`. **`editComponentProperty` conserva l'id**, quindi
   rinominare una property non svuota le istanze.
+- ⚠ **`resetOverrides()` NON riporta il contenuto di uno SLOT svuotato** (11/09): lo slot resta vuoto. Si
+  ricrea l'istanza del default (`importComponentByKeyAsync` + `createInstance`) e i default in più si
+  **spengono**; e i figli ereditati dello slot nascono alla larghezza della variante (`FIXED 360`): anche
+  loro a `FILL`. ⚠ **Uno SLOT con `clipsContent` taglia l'OMBRA di ciò che contiene** (l'elevazione del
+  pannello su 01.02: render bounds = bounding box) — `createSlot`/`createAutoLayout` nascono col clip, e nel
+  kit ritagliano solo `<main>` e `.slick-list`. ⚠ **Uno slot VUOTO rende 100×100**: uno slot opzionale va
+  legato a una property `has-*` (`panel › Media`), o alza il genitore di 100.
 - **Il primo `appendChild` che materializza uno slot deve stare DA SOLO nella sua chiamata**;
   poi i default si rimuovono **per posizione**, mai per id (la materializzazione li rigenera).
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
@@ -839,6 +849,11 @@ scrittura non sia quella.*
   confrontabile con le altre bande). La **cache è chiavata sul contenuto del nodo**: due md5
   identici provano la cache solo se in mezzo hai scritto. Un `maxDimension` più piccolo del
   naturale **scala**, non ritaglia.
+- ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE o una VARIABILE è
+  stantio, anche con la camminata fino alle foglie** (11/09: tre volte in un pomeriggio, una p3 diversa dal
+  baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
+  numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca un round-trip dei `characters`.
+  *Dopo una scrittura tipografica, il verdetto è la SECONDA corsa.*
 - ⚠ **Un raster preso subito dopo una raffica di scritture è un FOTOGRAMMA** — può mostrare
   un layout a metà assestamento, con la geometria che l'API dichiara già pulita.
 - **Un clone in sandbox rende al modo di DEFAULT della collection**: vanno copiati gli
@@ -949,6 +964,10 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   l'altezza della linea e la riga collassa: il `FILL` va solo sui corti.
 - **Il `min-height` di un blocco CSS lascia lo slack SOTTO; in auto-layout centrato Figma lo
   spartisce.** Il portatore fedele è il `paddingBottom`, non l'allineamento.
+- ⚠ **Uno SLOT (o frame) `HUG` in larghezza non va MAI a capo**, qualunque `layoutWrap` porti: il wrap
+  chiede una larghezza data dal genitore (`FILL`). `button-group` con lo slot HUG rendeva i tre bottoni in
+  riga a xs dove il kit li impila (11/09, −1336 per vetrina), e l'allineamento sulla radice, che quello slot
+  HUG rendeva vivo, con lo slot FILL è inerte: l'allineamento chiede un carrier suo (RESIDUI §72t).
 - **Il wrap**: `minWidth` è lo strumento, ma impila **solo** se il contenitore ha
   `layoutWrap: 'WRAP'`. ⚠ Impilare cambiando `layoutMode` a `VERTICAL` dà la stessa geometria
   e **si rompe al primo cambio di larghezza**. E a xs la soglia non dipende dalla ricetta:

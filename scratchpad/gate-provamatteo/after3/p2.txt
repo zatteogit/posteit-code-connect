@@ -1,0 +1,51 @@
+assistenza-home	md	1024	4100.1001
+assistenza-chiamaci	md	1024	3183
+assistenza-recupero-credenziali	md	1024	1022
+cerca	md	1024	1730
+cerca-mappa	md	1024	1775
+cerca-mappa-risultati	md	1024	1650
+cerca-risultati	md	1024	2970
+cerca-risultati-luoghi	md	1024	1855
+cerca-spedizioni	md	1024	4423.5498
+gamma · Gamma prodotto	md	1024	3813
+appuntamenti-home	md	1024	1188.55
+home · Homepage	md	1024	5569.6924
+hub-indice	md	1024	1769.25
+hub-scheda	md	1024	3296.9688
+landing	md	1024	6341
+premium	md	1024	6761
+posteid	md	1024	1125.8806
+milano-cortina	md	1024	1366
+index · MyPoste (area clienti)	md	1024	4280.6396
+profilo · Il tuo profilo	md	1024	1735
+bacheca · Bacheca	md	1024	985
+bacheca-messaggio · Messaggio	md	1024	2022.1499
+bpol/conti · Conti	md	1024	2289.25
+bpol/carte · Carte	md	1024	2377.25
+brand · Pagina Brand	md	1024	5617.25
+a01 · Concept A (Elenco)	md	1024	2025.1875
+a02 · Concept A (Elenco, no prezzo)	md	1024	2451.1875
+a03 · Concept A (Tabella)	md	1024	2048.1875
+a04 · Concept A (Base)	md	1024	1833.1875
+a05 · Concept A (Boxed)	md	1024	1959.1875
+a06 · Concept A (Promo)	md	1024	2025.1875
+b01 · Concept B (Elenco)	md	1024	1979.1875
+b02 · Concept B (Elenco, no prezzo)	md	1024	1979.1875
+b03 · Concept B (Tabella)	md	1024	1982.1875
+b04 · Concept B (Boxed)	md	1024	1919.1875
+b05 · Concept B (Base)	md	1024	1919.1875
+scheda-default · Scheda prodotto	md	1024	10611.7773
+approfondimento · Approfondimento	md	1024	2297.1875
+documentale · Documentale	md	1024	1824.2
+glossario · Glossario	md	1024	1781.1875
+login	md	1024	1309
+serv-online-pagamenti	md	1024	3066
+serv-online-spedizioni	md	1024	3103
+form-01 · Form Funnel	md	1024	1863.2
+form-privacy · Form Funnel (privacy)	md	1024	2262
+form-02 · Form Base	md	1024	939.1875
+form-esito-01 · Form Esito	md	1024	989
+vol-01 · Vol Accordion	md	1024	1713
+ui-elements-form · UI Forms Elements	md	1024	27499.5039
+menu · Menu (drilldown aperto)	md	1024	1024
+menu-detail · Menu (drilldown, livello 2)	md	1024	1024

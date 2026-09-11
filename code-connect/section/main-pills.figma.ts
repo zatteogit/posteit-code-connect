@@ -70,6 +70,7 @@ const hasTitle = instance.getBoolean('has-title')
 const title = instance.getString('Title')
 const hasDescription = instance.getBoolean('has-description')
 const description = instance.getString('Description')
+const hasMedia = instance.getBoolean('has-media')
 const media = instance.getSlot('Media')
 const heading = !hasTitle
   ? ''
@@ -78,7 +79,7 @@ const heading = !hasTitle
         <div class="col-sm-12">
           <h2 class="area-heading mt-0">${title}</h2>
           ${hasDescription ? figma.code`<p>${description}</p>` : ''}
-          ${media}
+          ${hasMedia ? media : ''}
         </div>
       </div>`
 

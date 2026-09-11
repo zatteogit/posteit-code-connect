@@ -19141,3 +19141,42 @@ composizione il più plug&play possibile senza perdere la resa rispetto al kit*.
 > **Il kit risponde alla domanda sulla struttura del guscio.** 184 `.content` su 186 hanno un solo
 > `.content-wrap`: fuori da `content-multiwrap` i due livelli sono 1:1, e la fusione è una decisione
 > (RESIDUI §72p), non una misura da fare.
+
+## Il sesto giro: le correzioni del quinto, e sette legami del pop rimessi a posto (11/09, pomeriggio)
+
+Cronaca in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+§«Sesto giro»; cancello in `scratchpad/gate-provamatteo/after3/impronte.txt`: **1451243761 · 3716707128 ·
+1553767267 · 3976820568**, identiche al baseline su 204 frame, zero sbordi.
+
+> **Un difetto che il cancello vede «una volta per pagina» è di uno stile, non di un componente.** −2 a md e
+> −14/−22/−30/−58/−78 a lg su quaranta pagine, `ui-elements-form` ferma: nessuna famiglia toccata dal giro
+> sta su tutte quelle pagine, e la pagina con più campi non si muove. La `h1` dell'abstract era 28/42 a ogni
+> banda (kit: 36/44 a md, 48/56 a lg): lo stile era legato alla variabile Semantic a un modo, non alla gemella
+> Responsive con `lg → typography-variant`. Sette legami nella stessa forma — tre campi (`fontSize`,
+> `lineHeight`, `letterSpacing`), due carrier (stile e alias lg di una variabile di componente).
+
+> **Il test di controllo va fatto sulla candidata sbagliata prima che su quella giusta.** Il clip degli slot
+> era l'unica scrittura del giro presente su tutte le pagine: rimesso, misurato in chiamata pulita, tolto —
+> zero. È il test negativo che ha chiuso la porta ai componenti e aperto quella della tipografia.
+
+> **L'inchiostro che entra per un pixel è un interruttore.** «Creami EXTRA WOW 50» a 48px con spaziatura 0,19
+> fa esattamente 558 = la colonna, una riga; con 0,32 (il `pop` del kit) fa 485+63 su due. a03 e b03 stavano
+> −56 per tredici centesimi di pixel a lettera.
+
+> ⚠ **Una scatola HEIGHT può restare ferma anche dopo la camminata completa.** Su `cerca-risultati-luoghi` un
+> `p.fs-large` con interlinea 36 rendeva 28 finché un round-trip dei `characters` non l'ha ricalcolato: la
+> camminata fino alle foglie non basta se la scatola non è stata invalidata — e il difetto valeva −8, cioè
+> una riga di interlinea, identico a un legame sbagliato.
+
+> **`resetOverrides()` non riporta il contenuto di uno slot che era stato svuotato.** Lo slot resta vuoto; la
+> ricetta è un'istanza nuova e i default in più si spengono. E la `list` importata nasce con l'item a
+> larghezza della variante (360 FIXED): anche i figli ereditati dello slot vanno messi a FILL.
+
+> **Uno SLOT che ritaglia taglia l'ombra di chi contiene, e un'istanza non se ne accorge.** Il render bounds
+> del pannello su 01.02 coincideva col bounding box: l'elevazione era sotto il clip di `content` (grid-column).
+> Nel kit ritagliano solo `<main>` e `.slick-list`; ogni altro clip è un default di costruzione.
+
+> **Uno slot HUG non va mai a capo.** Ieri sera il `button-group` aveva preso lo slot HUG per rendere vivo
+> l'allineamento sulla radice, e il cancello «identico» era una corsa stantia: a xs i tre bottoni del kit si
+> impilano (136), in Figma stavano in riga (68), −1336 per vetrina. Slot FILL + WRAP; l'allineamento torna sullo
+> slot (override accettato dall'API) e chiede un carrier proprio (RESIDUI §72t).
