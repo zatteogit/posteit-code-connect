@@ -22,9 +22,13 @@ const instance = figma.selectedInstance
 // `pages/posteit/`, cioè in nessuna pagina pubblica.
 // Tutti i valori del set sono mappati: un valore non mappato diventerebbe
 // `undefined` a runtime.
+// ⚠ IL VALORE SI CHIAMA `privata` DALL'11/09, non più
+// `privata-dispositive-VOL-preventivatori`. Qui era rimasto il nome vecchio, e
+// una chiave morta non fallisce: la variante viva `privata` non era mappata e
+// rendeva `undefined`. Trovato il 12/09 rigenerando lo snapshot del gate enum.
 const area = instance.getEnum('area', {
   pubblica: 'pubblica',
-  'privata-dispositive-VOL-preventivatori': 'privata',
+  privata: 'privata',
   // `funnel` (11/09): il footer dei funnel dispositivi — la SOLA coda, senza il
   // marchio «Crescere sostenibili». Spostato qui da footer_milano-cortina.
   // ⚠ Senza ancora nel kit: le 54 pagine includono footer-content-extra.html col
@@ -195,7 +199,7 @@ const extraFunnelBlock = figma.code`
 const body = area === 'funnel' ? extraFunnelBlock : figma.code`${fasciaSuperiore}${extraBlock}`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `area` sceglie l'area di sito (`pubblica` vs `privata-dispositive-VOL-preventivatori`),
+// 1) `area` sceglie l'area di sito (`pubblica` vs `privata`),
 //    e le porzioni ne discendono: `footer-content-main.html` compare nell'area privata
 //    mentre `footer-content-info.html` nell'area pubblica.
 // 2) SOTTO sm LE COLONNE DIVENTANO UN ACCORDION. Il kit nasconde la riga di

@@ -47,8 +47,12 @@ const instance = figma.selectedInstance
 // `content-multiwrap` — nel kit una `.content-multiwrap` contiene PIÙ
 // `.content-wrap` — e `content-outcome`. La fusione toglie un livello alle
 // fasce 1:1, non un componente alla libreria.
+// ⚠ LO SLOT SI CHIAMA `content-wrap`, NON `wrap` (12/09). Code Connect indirizza
+// le property per NOME, e l'asse variante si chiama gia' `wrap`: con due property
+// omonime `getSlot('wrap')` risolveva sull'ASSE e il ramo `nested` emetteva
+// spazzatura. Lo slot porta ora la classe del kit che contiene, come `container`.
 const container = instance.getSlot('container')
-const wrap = instance.getSlot('wrap')
+const wrap = instance.getSlot('content-wrap')
 
 const corpo = instance.getEnum('wrap', {
   flat: figma.code`<div class="content-wrap"><div class="container">${container}</div></div>`,

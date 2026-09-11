@@ -19426,3 +19426,36 @@ erano **tutti preesistenti**, e nessuno muove un'altezza: le quattro impronte re
 > della seconda). A xs erano stati sommati e messi tutti e due sopra. *Non ho avuto bisogno del
 > kit per aprire il caso — solo per sapere chi aveva ragione, e non era la maggioranza per
 > caso: era la forma.*
+
+## Lo snapshot Code Connect rigenerato, e il rosso che avevo liquidato (12/09, tarda sera)
+
+L'utente ha fornito un token REST. Lo snapshot è stato rigenerato — 348 bersagli su 353, 255
+sulla libreria e 93 sul file delle icone — e i quattro gate hanno potuto girare. Verbale in
+`RESIDUI.md` §72y-octies. Tre cose chiuse, `check_template_enums.mjs` verde su 188 template,
+`tsc` pulito.
+
+> ⚠ **La prima delle tre era mia, di ieri.** Battezzando l'asse `wrap = flat | nested` non
+> avevo guardato che dentro la variante `nested` lo SLOT si chiamasse già `wrap`. Figma
+> accetta due property omonime se sono di tipo diverso, e in Figma non si vede nulla: stanno
+> in due sezioni diverse del pannello. Ma **Code Connect le indirizza per nome**, quindi
+> `getSlot('wrap')` risolveva sull'asse. *Nessuna misura di resa poteva vederlo — è codice, non
+> geometria — e a trovarlo è stato un gate che non potevo eseguire finché lo snapshot era
+> vecchio.* A cedere è stato il nome dello **slot** (`content-wrap`, la classe del kit che
+> contiene), non l'asse, che è una decisione dell'utente.
+
+> ⚠ **E avevo liquidato come «falso positivo da snapshot stale» un rosso che era mezzo vero.**
+> Su `footer [area]` la fotografia vecchia davvero non conosceva `funnel` — quella metà era
+> giusta. L'altra metà no: la chiave `privata-dispositive-VOL-preventivatori` era **morta**
+> dall'11/09 e la variante viva `privata` non era mappata, cioè rendeva `undefined`. *Una
+> chiave morta non fallisce da sola: fa fallire la sua gemella viva, e le due cose si leggono
+> come un problema solo.* La regola che questo file si era già dato — «un gate che confronta
+> col proprio snapshot sbaglia in tutti e due i versi» — vale anche quando a interpretare il
+> rosso sono io: la risposta non è spiegarlo, è rigenerare la fotografia.
+
+> **Il gate di copertura ha risolto un ghost.** `progress-profile-level` compariva due volte,
+> come template orfano (`3969:30230`) e come set scoperto (`3966:106084`). Risolti i due id:
+> il primo è un `COMPONENT_SET` con `parent: null`, il secondo un `COMPONENT` **senza set e
+> senza property** dentro un `sample tray`. Ripuntare l'url non basta — il template legge
+> `getEnum('breakpoint')` e quell'asse non esiste più — quindi resta aperta come decisione,
+> non come correzione. *Due righe di un rapporto che portano lo stesso nome sono spesso un
+> caso solo visto dai due lati.*

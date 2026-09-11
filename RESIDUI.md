@@ -4396,3 +4396,64 @@ ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora 
 `SEGNALAZIONE-LIBRARY.md`, non qui. Il marchio grigio «Crescere sostenibili» compare come una
 regione da ~114 blocchi su **ogni** schermata: è la censura voluta del 26/08, e va saltata
 leggendo qualunque rapporto di questo cancello.
+
+### 72y-octies · Lo snapshot Code Connect rigenerato: due drift veri, una collisione mia, e 11 voci che nessuno poteva leggere — 🟡 12/09
+
+Con un token REST fornito dall'utente lo snapshot (`scratchpad/component-props.json` +
+`-ricco.json`) è stato rigenerato — **348 bersagli risolti su 353**, 255 sul file di libreria
+e 93 su quello delle icone. I quattro gate hanno potuto girare per la prima volta da giorni.
+
+**Chiusi in questo giro (tre).**
+
+1. ⚠ **Collisione di nomi introdotta ieri da me.** Sul set `content` convivevano **due**
+   property chiamate `wrap`: lo SLOT `wrap#22336:10` (dentro la variante `nested`) e l'asse
+   VARIANT `wrap = flat | nested`. Figma lo accetta perché sono di tipo diverso, ma **Code
+   Connect indirizza per NOME**: `getSlot('wrap')` risolveva sull'asse e il ramo `nested` del
+   template emetteva spazzatura. Rinominato lo **slot** in `content-wrap` — la classe del kit
+   che contiene, come `container` — e non l'asse, che è una decisione dell'utente.
+   `editComponentProperty` conserva l'id: **6 blocchi `nested` su 6** della parte 0 hanno
+   ancora il loro contenuto. Regola in `CLAUDE.md`, §Identità dei nodi.
+2. **`footer [area]`: la chiave morta nascondeva una variante viva NON mappata.** L'11/09 il
+   valore `privata-dispositive-VOL-preventivatori` è diventato `privata`; il template teneva il
+   nome vecchio, quindi `privata` rendeva **`undefined`**. *Una chiave morta non fallisce: fa
+   fallire la sua gemella viva, e le due cose si leggono come un problema solo.*
+3. **`footer-mico [area]` ha un valore solo.** Il set `footer_milano-cortina` espone
+   `area = pubblica` e basta: la variante privata è uscita l'11/09 col passaggio del footer dei
+   funnel a `footer area=funnel`. Tolta la chiave morta e il ramo `privata`, che era codice
+   irraggiungibile.
+
+**Verifica**: `check_template_enums.mjs` **verde** (188 template, zero drift), `npx tsc
+--noEmit` pulito.
+
+> ⚠ **Avevo dato per «falso positivo da snapshot stale» un rosso che era mezzo vero.** Il
+> 12/09 mattina avevo letto l'accusa su `footer [area]` e concluso che fosse solo la
+> fotografia vecchia a non conoscere `funnel`. Lo era per `funnel`; non lo era per la coppia
+> `privata-dispositive-VOL-preventivatori` morta e `privata` viva e non mappata. *Un gate che
+> confronta col proprio snapshot sbaglia in tutti e due i versi — e questa è la seconda
+> direzione, quella per cui un rosso che nessuno può leggere nasconde il drift vero: la
+> risposta non è interpretare il rosso, è rigenerare la fotografia.*
+
+**Restano aperte, misurate qui e non toccate.**
+
+- ⚠ **`progress-profile-level` punta a un GHOST.** Il template (`// url=…node-id=3969-30230`)
+  indirizza un `COMPONENT_SET` con `parent: null` — la forma esatta del ghost già documentata.
+  Il vivo omonimo è `3966:106084`, ma è un **COMPONENT** senza set e **senza property**, dentro
+  un `sample tray`: ripuntare l'url non basta, perché il template legge
+  `getEnum('breakpoint', …)` e quel valore non esiste più. Chiude due righe del gate insieme
+  (l'orfano e lo scoperto) e chiede una decisione in Figma: se quella famiglia debba avere un
+  asse `breakpoint` — il ghost ne aveva uno con **una sola variante**, `xs`.
+- **11 voci di `check_template_props.mjs`**, tutte della stessa classe: un template legge uno
+  slot col nome generico dove il set dichiara **slot per variante**. `figure-table` legge
+  `Figcaption`/`Table` e il set ha `Figcaption Bottom`/`Figcaption Top`; `table-default` legge
+  `Caption`/`Rows` contro `Caption Bottom`/`Caption Top`/`Rows With…`; `carousel-services` legge
+  `Services` e il set dichiara `services`; `carousel-track` legge `Slides` contro `slides`;
+  `offcanvas-profile-content` legge `Intro`, `Email`, `Phone`, `Office` su un nodo che **non
+  dichiara nessuna property**. La leva è quella misurata l'11/09 in sandbox — *due slot omonimi
+  su due varianti diventano UNA property sola* — quindi la correzione è unificare i nomi in
+  Figma, non rinominare nei template. Da fare per famiglia, col cancello delle altezze.
+- **12 set scoperti** dal gate di copertura (`content-search`, `content-stepper`,
+  `.carousel-b`, i cinque `table-row_*`, `progress-profile-level`, tre asset immagine) e i
+  **5 orfani dichiarati** (`cc-gate: nodo-assente-dichiarato`), che restano tali.
+- ⚠ **`check_template_props_unread.mjs` non è un cancello ma un censimento**: 112 property
+  dichiarate e mai lette su 63 template, con 6 saltati per lettura indiretta. Fra queste ci
+  sono i quattro `Title`/`Description`/`has-body`/`Body` di `outcome`, che sono §72j/k.

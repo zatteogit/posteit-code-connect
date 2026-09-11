@@ -853,6 +853,16 @@ scrittura non sia quella.*
   chi interroga le property.
 - **Rinominare una variante NON cambia il suo id**: le istanze seguono. È ciò che rende
   sicuro aggiungere un asse a una famiglia con centinaia di consumatori.
+- ⚠ **Figma ACCETTA due property con lo stesso nome se sono di tipo diverso, e Code Connect
+  le indirizza per NOME** (12/09). Su `content` convivevano lo SLOT `wrap#22336:10` e l'asse
+  VARIANT `wrap`: `getSlot('wrap')` risolveva sull'**asse**, e il ramo che lo usava emetteva
+  spazzatura. In Figma non si vede — i due campi stanno in due sezioni diverse del pannello —
+  e nessuna misura di resa lo tocca: lo trova `check_template_enums.mjs` («METODO SBAGLIATO:
+  getSlot su una property VARIANT»). *Prima di battezzare un asse, si guarda l'elenco COMPLETO
+  delle property del set, slot compresi*; e a cedere è il nome dello slot, che si chiama come
+  la classe del kit che contiene (`container`, `content-wrap`), non l'asse, che è una
+  decisione. `editComponentProperty` conserva l'id, quindi la rinomina non svuota le istanze —
+  verificato su 6 blocchi `nested` su 6.
 
 ### `setProperties`, `swapComponent`, `resetOverrides`
 
