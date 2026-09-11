@@ -4184,3 +4184,16 @@ valore di un asse variante è la **stringa** `'true'`, che ogni script leggerebb
 **Restano**: le parti 1, 2 e 3 (≈234 blocchi, intatte e al baseline); il censimento dei blocchi
 che **dipingono**, che sono quelli da tenere `nested`; e i 6 blocchi non standard per parte
 (`abstract-search`, `hero-content-double`, i grezzi di §65).
+
+**Censimento delle fasce che DIPINGONO (12/09, tutte e 204 le bande):** su **303 blocchi
+`content`, ne dipingono OTTO** — e sono tutti di `posteid`, due per banda. Tutti gli altri 295
+non hanno nessun fill. Quindi l'asse non serve a coprire una popolazione: serve a coprire **una
+schermata**, e il suo ramo `nested` vale meno del 3% dei blocchi.
+
+⚠ **E il modo in cui `posteid` porta il fondo è incoerente fra le bande** — che in questo file è
+il rilevatore migliore. A `xs` il fill sta sul **`content`**; a `sm`, `md` e `lg` sta sul
+`content` **e** sul `content-wrap` interno. Il kit non è ambiguo: a dipingere è
+`.content-wrap`, `#f2f8ff` con `padding 32/0/32/0` (misurato a 414 dalla sonda). Quindi il ramo
+`nested` non è solo il posto dove la fusione non arriva: è anche l'occasione per rimettere il
+fondo **sul livello che il kit dipinge**, togliendolo dal `content` — che oggi lo stende anche
+sotto il margine.
