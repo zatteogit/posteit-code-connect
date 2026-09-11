@@ -2460,8 +2460,32 @@ il secondo portatore **non esiste affatto**.
 ⚠ **Prima di aggiungerla, va deciso se `Icon Type` appartenga a questa famiglia.** `button-icon`
 modella `.btn-cta`, che nel kit porta **sempre** un glifo e mai un'etichetta: la property sarebbe
 obbligatoria e non facoltativa, il che e' un contratto diverso da quello delle sorelle (dove
-`Icon Type` e' governata da `Has Icon`). Il censimento che decide e' *quanti glifi distinti il kit
-mette su un `.btn-cta`*, e non e' stato fatto.
+`Icon Type` e' governata da `Has Icon`).
+
+**✅ IL CENSIMENTO CHE DECIDE E' FATTO (12/09), e la risposta e' si'.** Su tutto il markup del kit
+(esclusi gli artefatti `__*`): **120 elementi `.btn-cta`, 18 file, NOVE glifi distinti**, e
+**zero** elementi senza glifo.
+
+| n | glifo |
+|---:|---|
+| 100 | `019a-plus-m` |
+| 11 | `025a-search-m` |
+| 3 | `042a-panorama-m` |
+| 1 ciascuno | `001a-arrow-back-m` · `001b-arrow-forward-m` · `007b-expand-less-m` · `036a-delete-m` · `076a-description-m` · `017a-file-download-m` |
+
+Quindi: `Icon Type` **appartiene** alla famiglia, e il contratto e' quello che l'entry sospettava
+— **obbligatoria, senza `Has Icon`**, perche' 120 `.btn-cta` su 120 un glifo ce l'hanno. Il
+default e' `019a-plus-m`, che da solo copre l'83%. *Resta da fare la scrittura*: INSTANCE_SWAP
+sul SET (`9175:59885`, 36 varianti) piu' il `componentPropertyReferences` sul nodo icona di
+ognuna — e le sei code lunghe da un'occorrenza dicono che senza la property il pannello non
+permette di comporle affatto.
+
+⚠ **E il censimento e' stato sbagliato una volta prima di essere giusto**: un `cd` in un comando
+precedente aveva spostato la working directory, la radice relativa non esisteva piu' e la
+camminata ha risposto **«0 glifi distinti» senza fallire** — cioe' la classe «un predicato che
+risponde niente senza fallire», con la firma peggiore: uno zero che si legge come un'assoluzione
+(*«il kit non mette mai un'icona li'»*). A smentirlo e' stato il conto della popolazione sana
+accanto al risultato: 117 elementi `.btn-cta` trovati e 0 glifi e' un'incoerenza che si vede.
 
 **Chiusa nello stesso giro, e non era un difetto.** Il censimento variante per variante dice che
 le **nove `State=enabled`** (tre `Type` x tre `Size`) non referenziano `Focus Ring`, mentre le
@@ -4457,3 +4481,62 @@ e 93 su quello delle icone. I quattro gate hanno potuto girare per la prima volt
 - ⚠ **`check_template_props_unread.mjs` non è un cancello ma un censimento**: 112 property
   dichiarate e mai lette su 63 template, con 6 saltati per lettura indiretta. Fra queste ci
   sono i quattro `Title`/`Description`/`has-body`/`Body` di `outcome`, che sono §72j/k.
+
+### 72y-nonies · Le 11 voci del gate props erano TRE classi, e due si chiudono nel template — ✅ 12/09
+
+Riprese da §72y-octies e chiuse: `check_template_props.mjs` dice ora **«nessuna property letta
+e non dichiarata»**, `check_template_enums.mjs` zero drift su 187 template, `tsc` pulito.
+
+| classe | n | dove si chiude |
+|---|---:|---|
+| **maiuscola sbagliata** (`Services`→`services`, `Slides`→`slides`) | 2 | template |
+| **slot PER VARIANTE letti con un nome solo** (`figure-table`, `table-default`) | 4 | template, ramo sulla variante |
+| **property lette su un nodo che non ne dichiara nessuna** (`offcanvas-profile-content`) | 5 | template, stringhe del kit |
+
+> **Le prime due classi rendevano il template MUTO, non sbagliato.** `getSlot('Slides')` su uno
+> slot che si chiama `slides` non solleva: restituisce niente, e la pista usciva vuota. Su
+> `table-default` era peggio — il set ha `Rows With Top Caption` / `Rows With Bottom Caption` /
+> `Rows Without Caption` e il template leggeva `Rows`: **la tabella usciva senza righe**, e la
+> variante `caption` non era letta affatto. *Un template che non risolve niente non fallisce da
+> nessuna parte: lo vede solo il gate che confronta le letture con le dichiarazioni.*
+
+⚠ **E i nomi per variante NON si unificano in Figma.** Sembrava che la leva fosse quella già
+misurata l'11/09 — *due slot omonimi su due varianti diventano UNA property sola* — ma quella
+vale **al `combineAsVariants`**, non dopo. Provato il 12/09 su nodi usa-e-getta: rinominare
+`Cap Top` in `Cap Bottom` dentro un set esistente non fonde niente e lascia
+`["Cap Bottom#22355:2", "Cap Bottom#22355:3"]`, cioè **due property omonime** — esattamente la
+collisione appena tolta da `content`. *La correzione «giusta a livello di modello» avrebbe
+prodotto il difetto che stavo correggendo altrove: quattro chiamate su nodi usa-e-getta l'hanno
+detto prima di toccare una famiglia viva.*
+
+⚠ **Il quinto caso ha scoperto un limite di Figma, non un errore di indirizzamento.**
+`offcanvas-profile-content` leggeva cinque `getString` su un COMPONENT che dichiara **zero**
+property: tutte e cinque rendevano `undefined` e il pannello usciva vuoto. I testi stanno nel
+contenuto **autorato** dello SLOT `Content` di due istanze di `.offcanvas-item`, e legarli a una
+property del componente esterno **non si può**: via percorso «Cannot set component property
+references on instance sublayer», via id nudo «Can only set component property references on
+symbol sublayer». Le due viste sono le uniche che esistono e le rifiuta tutt'e due. Il template
+emette ora le stringhe del kit verbatim (`right-side-offcanvas-profilo.html` righe 31, 52, 60,
+66, 72), che **coincidono alla lettera** con quelle che Figma rende: non si perde niente.
+*Resta aperto in Figma*: se quei valori devono diventare property, a esporle dev'essere
+`.offcanvas-item`, oppure i testi devono uscire dal contenuto dello slot. Regola in `CLAUDE.md`.
+
+### 72y-decies · Il gate di copertura non sapeva leggere le proprie dichiarazioni — ✅ 12/09
+
+`copertura_cc.mjs` riportava **6 orfani** e `coperturaProduttivaCompleta: false`, e tutti e sei
+i template portavano già `// cc-gate: nodo-assente-dichiarato` — lo stesso marcatore che
+`check_template_props.mjs` legge dal 09/09. Un rosso permanente su cui nessuno può agire
+nasconde il prossimo orfano vero quanto un verde: è la regola già scritta in `CLAUDE.md` («un
+problema dichiarato che il gate non sa leggere DEGRADA il gate»), applicata al gate che non la
+conosceva. Il gate ora separa `orfaniDichiarati` da `orfani` e basa il verdetto sui secondi:
+**0 non dichiarati, 6 dichiarati e stampati** — esclusi dal verdetto, non dalla vista, come già
+fa `scopertiArchivio`.
+
+⚠ **`progress-profile-level` non era una voce da correggere, ed era scritto nel template.** La
+nota dice: *«si ripunta quando la §55 decide la famiglia, non prima: ripuntarlo adesso vuol dire
+inseguire un bersaglio che si muove»*. Risolti i due id: `3969:30230` è un `COMPONENT_SET` con
+`parent: null` (ghost), `3966:106084` un `COMPONENT` **senza set e senza property** dentro un
+`sample tray` sulla page Feedback — e il template legge `getEnum('breakpoint')`, che lì non
+esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
+
+Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.

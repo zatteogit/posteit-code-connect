@@ -9,7 +9,9 @@ const instance = figma.selectedInstance
 // sui consumatori vivi si va da 3 a 11, e le famiglie sono card-default_news,
 // card-comparison, card-picture, card-picture_mosaic,
 // card-bg-config-01_stretch, box-message-frame.
-const slides = instance.getSlot('Slides')
+// ⚠ Lo slot si chiama `slides` MINUSCOLO (12/09): con `Slides` non risolveva,
+// e la pista usciva vuota.
+const slides = instance.getSlot('slides')
 
 // ⚠ QUESTO COMPONENTE NON EMETTE MARKUP PROPRIO, ED E' CORRETTO COSI'.
 // `.slick-list` NON compare nemmeno una volta nel markup del kit (cercato su

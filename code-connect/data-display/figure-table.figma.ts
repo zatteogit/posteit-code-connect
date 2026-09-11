@@ -12,8 +12,27 @@ const instance = figma.selectedInstance
 //                 <figcaption class="figcaption"> completo: qui non va riavvolto.
 //   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
 //                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
-const figcaption = instance.getSlot('Figcaption')
-const table = instance.getSlot('Table')
+// ⚠ GLI SLOT SONO PER VARIANTE, non uno solo (misurato il 12/09 rigenerando lo
+// snapshot). Il set dichiara `Figcaption Top`/`Figcaption Bottom` e `Table With
+// Top Caption`/`Table With Bottom Caption`: `getSlot('Figcaption')` non
+// risolveva niente, e la figure usciva senza didascalia e senza tabella.
+// Si sceglie con la variante, letta PRIMA perché serve qui.
+//   Figcaption -> l'istanza di `.table/figcaption`, che emette già il suo
+//                 <figcaption class="figcaption"> completo: qui non va riavvolto.
+//   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
+//                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
+//
+// ⚠ E i due nomi NON si unificano in Figma: rinominare una property slot col nome
+// dell'altra non le fonde — lascia DUE property omonime (provato il 12/09 su nodi
+// usa-e-getta), cioè la collisione che Code Connect non sa risolvere. La fusione
+// avviene solo al `combineAsVariants`. Quindi il ramo sta qui, non là.
+const placementSlot = instance.getEnum('placement', { top: 'top', bottom: 'bottom' })
+const figcaption =
+  placementSlot === 'top' ? instance.getSlot('Figcaption Top') : instance.getSlot('Figcaption Bottom')
+const table =
+  placementSlot === 'top'
+    ? instance.getSlot('Table With Top Caption')
+    : instance.getSlot('Table With Bottom Caption')
 
 // Questo è il `<figure class="figure-table">` che mancava a
 // `building-block-table-responsive-viewport` (suo punto 3) e a `Table/Default`

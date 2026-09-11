@@ -1,7 +1,7 @@
 {
- "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
+ "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-11T20:13:15.804Z",
+ "quando": "2026-09-11T20:28:20.293Z",
  "pagine": 17,
  "vivi": 269,
  "citati": 260,
@@ -191,7 +191,8 @@
   }
  ],
  "scopertiArchivio": [],
- "orfani": [
+ "orfani": [],
+ "orfaniDichiarati": [
   {
    "id": "3969:30230",
    "file": "code-connect/feedback/progress-profile-level.figma.ts"

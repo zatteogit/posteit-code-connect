@@ -853,6 +853,19 @@ scrittura non sia quella.*
   chi interroga le property.
 - **Rinominare una variante NON cambia il suo id**: le istanze seguono. È ciò che rende
   sicuro aggiungere un asse a una famiglia con centinaia di consumatori.
+- ⚠ **Un TEXT che sta nel contenuto AUTORATO di uno SLOT non si può legare a una property del
+  componente esterno** (12/09, `offcanvas-profilo-content`): via percorso Figma risponde
+  «Cannot set component property references on instance sublayer», via id nudo «Can only set
+  component property references on symbol sublayer». Non è un problema di indirizzamento — le
+  due viste sono le uniche due che esistono, e le rifiuta tutt'e due. Da cui: *il contenuto di
+  uno slot non è parametrizzabile dall'ospite*; a esporre quel testo dev'essere il componente
+  **dentro** lo slot, o il testo deve uscire dallo slot. Un template che ci prova legge
+  `undefined` su ogni valore e il pannello esce vuoto, senza che niente fallisca.
+- ⚠ **Rinominare una property slot col nome di un'altra NON le fonde: lascia DUE property
+  omonime** (provato il 12/09 su nodi usa-e-getta). La fusione avviene **solo** al
+  `combineAsVariants`, come già scritto lì. Quindi un set con slot per variante
+  (`Caption Top`/`Caption Bottom`) non si «unifica» a posteriori: o si ricostruisce col
+  combine, o il ramo sta nel template, che legge la variante e sceglie lo slot.
 - ⚠ **Figma ACCETTA due property con lo stesso nome se sono di tipo diverso, e Code Connect
   le indirizza per NOME** (12/09). Su `content` convivevano lo SLOT `wrap#22336:10` e l'asse
   VARIANT `wrap`: `getSlot('wrap')` risolveva sull'**asse**, e il ramo che lo usava emetteva

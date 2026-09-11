@@ -33,7 +33,9 @@ const breakpoint = instance.getEnum('breakpoint', {
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
-const services = instance.getSlot('Services')
+// ⚠ Lo slot si chiama `services` MINUSCOLO (12/09): Code Connect indirizza per
+// nome esatto, e `Services` non risolveva — il carosello usciva senza slide.
+const services = instance.getSlot('services')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) MANCA IL TITOLO DELLA SEZIONE. Nel kit il carosello è sempre preceduto da

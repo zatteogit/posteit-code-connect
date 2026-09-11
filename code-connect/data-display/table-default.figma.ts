@@ -30,12 +30,43 @@ const styleClass = instance.getEnum('style', {
 //
 // Lo slot Caption rende l'istanza di `.table/caption`, che emette già il
 // suo <caption class="caption caption-light"> completo: qui non va riavvolto.
-const caption = instance.getSlot('Caption')
+// ⚠ GLI SLOT SONO PER VARIANTE, non uno solo (misurato il 12/09 rigenerando lo
+// snapshot). Il set dichiara `Caption Top`/`Caption Bottom` e `Rows With Top
+// Caption`/`Rows With Bottom Caption`/`Rows Without Caption`, e li sceglie la
+// variante `caption = top | bottom | none` — che fino a oggi questo template non
+// leggeva affatto: `getSlot('Caption')` e `getSlot('Rows')` non risolvevano
+// niente, e la tabella usciva SENZA righe.
+//
+// ⚠ I nomi non si unificano in Figma: rinominare una property slot col nome
+// dell'altra non le fonde — lascia DUE property omonime (provato il 12/09 su nodi
+// usa-e-getta), cioè una collisione che Code Connect non sa risolvere. La fusione
+// avviene solo al `combineAsVariants`. Quindi il ramo sta qui.
+//
+// Nel kit `caption-side` decide anche l'ORDINE nel DOM, ma il `<caption>` è
+// sempre il PRIMO figlio del `<table>`: a spostarlo visivamente è la classe
+// `caption-bottom` sul caption stesso, che l'istanza dello slot porta già.
+const captionPlacement = instance.getEnum('caption', {
+  top: 'top',
+  bottom: 'bottom',
+  none: 'none',
+})
+
+const caption =
+  captionPlacement === 'top'
+    ? instance.getSlot('Caption Top')
+    : captionPlacement === 'bottom'
+      ? instance.getSlot('Caption Bottom')
+      : ''
 
 // Lo slot Rows rende le istanze di `building-block-table-row` (varianti
 // default/striped/hover) o `building-block-table-row-bordered` (variante
 // bordered) usando i template già esistenti — non li riscrivo qui.
-const rows = instance.getSlot('Rows')
+const rows =
+  captionPlacement === 'top'
+    ? instance.getSlot('Rows With Top Caption')
+    : captionPlacement === 'bottom'
+      ? instance.getSlot('Rows With Bottom Caption')
+      : instance.getSlot('Rows Without Caption')
 
 const classes = ['table', styleClass].filter(Boolean).join(' ')
 
@@ -75,6 +106,6 @@ export default {
   id: 'table-default',
   metadata: {
     nestable: true,
-    props: { style: styleClass },
+    props: { style: styleClass, caption: captionPlacement },
   },
 }
