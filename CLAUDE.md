@@ -785,8 +785,11 @@ scrittura non sia quella.*
   **spengono**; e i figli ereditati dello slot nascono alla larghezza della variante (`FIXED 360`): anche
   loro a `FILL`. ⚠ **Uno SLOT con `clipsContent` taglia l'OMBRA di ciò che contiene** (l'elevazione del
   pannello su 01.02: render bounds = bounding box) — `createSlot`/`createAutoLayout` nascono col clip, e nel
-  kit ritagliano solo `<main>` e `.slick-list`. ⚠ **Uno slot VUOTO rende 100×100**: uno slot opzionale va
-  legato a una property `has-*` (`panel › Media`), o alza il genitore di 100.
+  kit ritagliano solo `<main>` e `.slick-list`. ⚠ **Uno slot VUOTO rende 100×100 SU OGNI ISTANZA, e `slotSettings.displayEmptyByDefault = false` NON lo
+  impedisce** (misurato il 12/09 aggiungendo lo slot `container` a `content`: **+7400 su una parte sola** del
+  cancello, cioè 74 blocchi × 100). Uno slot opzionale va legato a una property `has-*` **con default `false`**
+  (`panel › Media`, `content › has-container`), o alza il genitore di 100. *Il campo che sembra fatto apposta
+  non fa quel lavoro: il carrier della presenza è il booleano.*
 - **Il primo `appendChild` che materializza uno slot deve stare DA SOLO nella sua chiamata**;
   poi i default si rimuovono **per posizione**, mai per id (la materializzazione li rigenera).
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
@@ -849,8 +852,13 @@ scrittura non sia quella.*
   confrontabile con le altre bande). La **cache è chiavata sul contenuto del nodo**: due md5
   identici provano la cache solo se in mezzo hai scritto. Un `maxDimension` più piccolo del
   naturale **scala**, non ritaglia.
-- ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE o una VARIABILE è
-  stantio, anche con la camminata fino alle foglie** (11/09: tre volte in un pomeriggio, una p3 diversa dal
+- ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE, una VARIABILE o la
+  STRUTTURA DI UNA MAIN è stantio, anche con la camminata fino alle foglie** — e può essere stantio **due corse
+  di fila**: il 12/09, dopo aver aggiunto uno slot a `content`, la prima corsa ha detto «identica» e la seconda
+  «+100», mentre il vero effetto era **+7400**; a scoprirlo è stata una scrittura su un'istanza, che ha forzato
+  il ricalcolo di tutte. *Un cancello che assolve subito dopo una scrittura strutturale non è una prova: la
+  prova è una corsa dopo aver toccato un consumatore.*
+  (11/09: tre volte in un pomeriggio, una p3 diversa dal
   baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
   numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca una scrittura sui `characters` **a due
   passi** (`ch + ' '`, poi `ch`) — il round-trip a stringa identica a volte non ricalcola (32 TEXT a lg l'11/09 sera).

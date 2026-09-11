@@ -19254,3 +19254,38 @@ RESIDUI §72x, §72x-bis, §72z, più §72x-ter (nuova, di coerenza).
 > regolarità **di costruzione**: quei 97 sono componenti che rendono a ogni banda, quindi la loro
 > quota non dipende da quali frame capitino nella parte. *Prima di chiamare deriva una regolarità,
 > cerca il vincolo che la produrrebbe di proposito* — qui bastava stampare i nomi dei frame.
+
+### Lo scheletro della fusione, e lo slot vuoto che costa 100 a istanza (12/09, seconda parte)
+
+Il punto 3 dell'handoff — fondere `content` e `content-wrap` (RESIDUI §72y, decisa dall'utente l'11/09) —
+ri-censito prima di eseguirlo. Dettaglio e le tre uscite in `RESIDUI.md` §72y-bis; cancello identico su 4/4.
+
+> **Ri-censire una voce decisa non serve a rimetterla in discussione: serve a darle i numeri che non
+> aveva.** Il censimento degli ospiti dice che `content-wrap` ha **tre** ospiti, non uno — 71 istanze dentro
+> `content`, **52 dentro `content-multiwrap`**, 1 dentro `content-outcome` — e nel kit è giusto così, perché
+> una `.content-multiwrap` contiene più `.content-wrap`. Quindi la fusione toglie **un livello alle fasce
+> 1:1, non un componente alla libreria**: il conto del §72p diceva «184 su 186» *escludendo i 64 multiwrap*,
+> ed è quell'esclusione a non essere arrivata fino alla decisione.
+
+> ⚠ **Uno slot VUOTO rende 100 su OGNI istanza, e il campo che sembra fatto apposta non fa quel lavoro.**
+> `slotSettings.displayEmptyByDefault = false` non lo impedisce: aggiungere lo slot `container` a `content` è
+> costato **+7400 su una parte sola** del cancello, cioè 74 blocchi per 100. Il carrier della presenza resta
+> il booleano — `has-container`, default `false` — esattamente come su `panel › Media`, che questo file aveva
+> già scritto e che ho creduto di poter scavalcare.
+
+> ⚠ **E il cancello ha assolto DUE volte di fila.** Prima corsa dopo l'aggiunta dello slot: «identica».
+> Seconda: «+100», un frame solo. Vero effetto: **+7400**. A farlo uscire non è stata una terza corsa ma una
+> **scrittura su un'istanza**, che ha forzato il ricalcolo di tutte le altre. La nota che questo file aveva —
+> «il verdetto è la seconda corsa» — vale per le scritture tipografiche; per una scrittura **strutturale su
+> una main** non basta: *la prova è una corsa dopo aver toccato un consumatore.*
+
+> **Il pilota è servito a produrre un numero, non a finire il lavoro.** Un blocco migrato
+> (`assistenza-recupero-credenziali — xs`, 1441 prima e 1441 dopo, con un livello e uno slot in meno) costa
+> **quattro chiamate**, comprimibili forse a due: su ~303 blocchi fanno 600–1200 chiamate per **zero pixel**.
+> Il numero non decide da solo — la fedeltà non è in gioco, quindi decide chi paga il lavoro — ma senza il
+> pilota la stima sarebbe stata un'opinione.
+
+> **Lo stato misto è sicuro solo se è dichiarato dove guarda il prossimo censimento.** Le due forme convivono
+> nello stesso componente (`has-wrap` acceso = forma vecchia, `has-container` acceso = forma nuova), e la
+> descrizione del set lo dice per esteso, coi numeri e con la ragione del default `false`. *Un file a metà
+> migrazione senza quella riga è indistinguibile da un file rotto.*

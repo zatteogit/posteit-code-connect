@@ -4090,3 +4090,50 @@ delle **property senza nodo** (§72a-bis, la causa dell'esclusione silenziosa di
 **269 owner** — Action 13 · Display 96 · Input 21 · Navigation 39 · Layout 19 · Content sections 16 ·
 Overlay 4 · Feedback 15 · Extra 2 · Image assets 44 · Foundations 0 · Pages 0. *Il perimetro è stampato
 accanto al risultato apposta: uno zero su metà delle page si legge identico a uno zero su tutte.*
+
+### 72y-bis · La fusione `content` + `content-wrap`: lo SCHELETRO c'è, la migrazione è una decisione — 🟡 misurata il 12/09
+
+La voce §72y era decisa («Sì, fondi», 11/09) e non eseguita. Ri-censita prima di eseguirla, come vuole la
+regola, **due numeri cambiano il quadro** — e vanno letti prima di dire sì una seconda volta.
+
+**1. `content-wrap` non sparisce.** Il censimento degli OSPITI sulle 204 bande (parte 1, 51 frame) dà 124
+istanze di `content-wrap` così distribuite: **71 dentro `content`**, **52 dentro `content-multiwrap`** (slot
+`wraps`), **1 dentro `content-outcome`**. Nel kit è corretto così — una `.content-multiwrap` contiene più
+`.content-wrap` — quindi la fusione **toglie un livello alle fasce 1:1, non un componente alla libreria**. Il
+censimento del §72p diceva «184 su 186 hanno UN content-wrap» *escludendo i 64 multiwrap*, ed è quella
+esclusione che la decisione non aveva sotto gli occhi.
+
+**2. Il costo è ~300 blocchi, e si paga a chiamate.** `content` in pagina: **76 · 75 · ~76 · ~76** per parte,
+cioè **≈303 blocchi**. La forma dello slot non è uniforme: su 76, **70** hanno esattamente un'istanza di
+`content-wrap`, e **6 no** — `abstract-search`, `hero-content-double`, due `FRAME:row | content-wrap`, un
+`FRAME:content-wrap` e un `FRAME:container` (sono i grezzi già noti di §65). Il pilota misurato oggi costa
+**4 chiamate a blocco** (sposta le righe · togli il wrap svuotato · `has-wrap=false` · `has-container=true`),
+comprimibili forse a 2: **600–1200 chiamate `use_figma`**, per **zero pixel di differenza**.
+
+**Che cosa c'è già nel file (cancello identico su 4/4 — 1451243761 · 3716707128 · 1553767267 · 3976820568):**
+
+| | |
+|---|---|
+| `content` ha lo slot **`container`** | la ricetta del contenitore copiata da `content-wrap`: `paddingLeft/Right` → `tech/grid/margin`, `minWidth` → `tech/container/min-width`, `maxWidth` → `tech/container/max-width`, `layoutGrids` coi tre legami; radice a `counterAxisAlignItems: CENTER` |
+| property **`has-container`** (default **false**) | accende quello slot |
+| property **`has-wrap`** (default **true**) | spegne il vecchio slot su un blocco migrato |
+| **1 blocco migrato** | `assistenza-recupero-credenziali — xs`: 1441 prima, **1441** dopo, con un livello e uno slot in meno |
+| lo stato è **dichiarato nella descrizione del set**, non solo qui | |
+
+⚠ **E la trappola che è costata il giro: uno SLOT VUOTO rende 100 su OGNI istanza, e
+`slotSettings.displayEmptyByDefault = false` non lo impedisce.** Il solo aggiungere lo slot è costato **+7400
+su una parte** (74 blocchi × 100). Peggio: **il cancello ha assolto due volte di fila** — prima «identico»,
+poi «+100», mentre il vero effetto era 74 volte tanto. A far emergere il numero vero è stata una scrittura su
+**un'istanza**, che ha forzato il ricalcolo delle altre. *Dopo una scrittura strutturale su una main, una
+corsa del cancello non è una prova: la prova è una corsa dopo aver toccato un consumatore.*
+
+**Le tre uscite, e sono dell'utente:**
+
+| | cosa vuol dire | costo | cosa si guadagna |
+|---|---|---|---|
+| **A — si migra** | ~303 blocchi, 600–1200 chiamate, più sessioni; poi si cancellano `wrap`, `has-wrap`, `has-container` | alto | chi compone inserisce **un** componente invece di due; −1 livello e −1 slot per fascia su tutto il file |
+| **B — si tiene lo scheletro** | le fasce nuove si compongono nella forma corta, le 302 vecchie restano come sono; stato misto **dichiarato** | zero | il guadagno c'è da subito sul lavoro nuovo, senza toccare niente di esistente |
+| **C — si torna indietro** | si tolgono slot e property, e si dà invece allo slot `wrap` un **contenuto di default** `content-wrap` | quasi zero | chi compone fa comunque un inserimento solo, ma i due livelli restano |
+
+Finché non decidi, il file sta in **B**, che è l'unico stato sicuro da lasciare: cancello identico, nessun
+pixel mosso, e ogni pezzo dichiarato dove il prossimo censimento va a leggere.
