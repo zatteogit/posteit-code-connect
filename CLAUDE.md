@@ -854,7 +854,12 @@ scrittura non sia quella.*
   baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
   numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca una scrittura sui `characters` **a due
   passi** (`ch + ' '`, poi `ch`) — il round-trip a stringa identica a volte non ricalcola (32 TEXT a lg l'11/09 sera).
-  ⚠ E il predicato che sceglie i bersagli («altezza / interlinea non intera») accusa anche i TEXT con `paragraphSpacing`.
+  ⚠ E il predicato che sceglie i bersagli («altezza / interlinea non intera») ha **tre** termini, non uno
+  (misurato il 12/09, `tools/gate/nudge_text.js`): accusa i TEXT con `paragraphSpacing` — tre per parte, il caso
+  già noto — ma soprattutto **tutti quelli la cui altezza non è DERIVATA**, cioè `textAutoResize !== 'HEIGHT'`:
+  **35 `NONE` + 62 `WIDTH_AND_HEIGHT` per parte**, identici a xs e a md. *La relazione `height = k × interlinea`
+  vale solo dove l'altezza la calcola Figma*: una `label` alta 24 con interlinea 28 è la line box del kit, scritta
+  a mano, e non ha niente di stantio. Coi tre termini i sospetti sono **zero** su un file a cancello identico.
   *Dopo una scrittura tipografica, il verdetto è la SECONDA corsa.*
 - ⚠ **Un raster preso subito dopo una raffica di scritture è un FOTOGRAMMA** — può mostrare
   un layout a metà assestamento, con la geometria che l'API dichiara già pulita.

@@ -19204,3 +19204,53 @@ pop chiusi come tocco involontario (guardia `tools/gate/pop_gemelle.js`), la fus
 > a stringa identica a volte non ricalcola. E il predicato «altezza / interlinea non intera» che sceglie i
 > bersagli accusa anche chi ha `paragraphSpacing`: i 3 residui per parte erano liste a paragrafi, non
 > scatole ferme.
+
+## L'ottavo giro: le due guardie, il paragrafo lead e un predicato che aveva la causa sbagliata (12/09)
+
+Ripreso dal punto 1 dell'handoff del settimo giro
+([`scratchpad/stress-provamatteoVOL/HANDOFF.md`](scratchpad/stress-provamatteoVOL/HANDOFF.md)).
+Cancello misurato **prima e dopo** le scritture, identico alla cifra su tutte e quattro le parti —
+1451243761 · 3716707128 · 1553767267 · 3976820568, 204 frame, zero stantie, zero sbordi. Voci chiuse:
+RESIDUI §72x, §72x-bis, §72z, più §72x-ter (nuova, di coerenza).
+
+> **Un cancello lanciato a inizio giro non è burocrazia: è l'unica prova che il file non si è mosso
+> mentre nessuno guardava.** Le quattro impronte di stamattina combaciano con quelle di ieri sera, e
+> questo — non la memoria del giro precedente — è ciò che autorizza a leggere ogni delta di oggi come
+> proprio. Ieri l'utente ha ri-puntato due alias senza volerlo, a novanta minuti di distanza dal
+> censimento che li dava a posto.
+
+> **La library è pubblicabile: 269 owner, zero property senza nodo.** È il censimento che il 10/09
+> notte spiegava perché `grid-column` non usciva dal publish, e va rifatto prima di ogni pubblicazione
+> perché il dialogo lo dice solo a chi lo apre. Il perimetro sta stampato accanto al numero — undici
+> page, una per riga — perché uno zero su metà delle page si legge esattamente come uno zero su tutte.
+
+> **La voce nominava il nodo sbagliato, e il nodo giusto aveva già il suo carrier.** §72x-bis diceva
+> «la `p` di default dello slot `Content` delle 4 varianti `tone=lead`»: quello slot è **vuoto**. Il
+> TEXT che rende 16/24 dove il kit dà 20/28 da sm è la `p` dell'**intestazione**, cioè la property
+> `Description` — e nel kit `.main-pills.main-pills-lead p` (core.css:9663) prende qualunque `p` dentro
+> la pillola, intestazione compresa. Né serviva legare `fontSize`/`lineHeight` per segmento, come la
+> voce prescriveva: lo stile **esisteva già** (`component/panel/lead/*` sui due campi, tutto il resto
+> identico a `body/medium/regular`), e la correzione è stata una `setTextStyleIdAsync` per variante.
+> *Prima di costruire un carrier, cerca quello che c'è: la direttiva del 13/08 — i testi stanno su uno
+> STILE, e da lì alle variabili — dice anche dove guardare.*
+
+> **Due nomi per la stessa famiglia sopravvivono alla rinomina che li ha creati.** Lo stile si chiamava
+> `.component/main/lead/paragraph` mentre le sue variabili si chiamano `component/panel/lead/*`: `main`
+> era la metà stale di `main-pills`, rimasta indietro quando «pills» è uscito dai nomi l'11/09.
+> Rinominato, e **rigenerata l'etichetta del campione** su Foundations nello stesso giro — un'etichetta
+> è una cache del nome, e questo file l'ha già pagato una volta proprio su questo stile.
+
+> ⚠ **Il predicato dei TEXT stantii aveva la causa giusta e la popolazione sbagliata.** §72z diceva
+> «accusa anche i TEXT con `paragraphSpacing`: tre per parte». Rimisurato sui 204 frame: l'ingenuo ne
+> accusa 38 sulla parte 0 e 100 sulla parte 2; sottratti i paragrafi ne restano **97 per parte**, e a
+> spiegarli è un termine che la voce non nominava — **`textAutoResize !== 'HEIGHT'`**, cioè 35 `NONE` e
+> 62 `WIDTH_AND_HEIGHT`. La relazione `height = k × interlinea` vale solo dove l'altezza la **calcola
+> Figma**: una `label` alta 24 con interlinea 28 è la line box del kit, scritta a mano. Col predicato a
+> tre termini i sospetti sono **zero**, su un file il cui cancello è identico — cioè predicato e
+> cancello dicono finalmente la stessa cosa. Versionato in `tools/gate/nudge_text.js`.
+
+> **Due parti diverse, 4826 e 5776 TEXT, e lo stesso 35 + 62.** Sembrava un bug del taglio
+> interlacciato — i frame sono davvero diversi (xs contro md) e il conto dei TEXT pure. È una
+> regolarità **di costruzione**: quei 97 sono componenti che rendono a ogni banda, quindi la loro
+> quota non dipende da quali frame capitino nella parte. *Prima di chiamare deriva una regolarità,
+> cerca il vincolo che la produrrebbe di proposito* — qui bastava stampare i nomi dei frame.
