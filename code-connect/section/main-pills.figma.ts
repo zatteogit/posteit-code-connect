@@ -71,6 +71,9 @@ const title = instance.getString('Title')
 const hasDescription = instance.getBoolean('has-description')
 const description = instance.getString('Description')
 const hasMedia = instance.getBoolean('has-media')
+// [11/09] has-content: lo slot Content si spegne per il pannello di sola intestazione
+// (.main-pills.bg-cyan con la sola riga del titolo, 15.01): uno slot vuoto in Figma rende 100 px.
+const hasContent = instance.getBoolean('has-content')
 const media = instance.getSlot('Media')
 const heading = !hasTitle
   ? ''
@@ -102,7 +105,7 @@ const classes = ['main-pills', toneClass, hasSeparator ? 'separator' : ''].filte
 export default {
   example: figma.code`
     <div class="${classes}">
-      <div class="main-pills-wrap">${heading}${content}</div>
+      <div class="main-pills-wrap">${heading}${hasContent ? content : ''}</div>
     </div>
   `,
   id: 'main-pills',

@@ -480,3 +480,18 @@ Da fare **dopo la pubblicazione** (le istanze del consumer sono della versione p
 sui 6 pannelli con media; allineamento a destra dei 13 `button-group` sullo **slot** (`primaryAxisAlignItems`
 dello slot — l'API lo accetta come override; da verificare che l'interfaccia lo esponga), perché con lo slot
 FILL l'allineamento sulla radice è inerte; verifica della label troncata su 11.01.
+
+### Dopo la ripubblicazione (11/09, sera)
+
+Le istanze del consumer non seguono la library da sole: **152 swap** a chiave (`importComponentByKeyAsync` +
+`swapComponent`, una per camminata fresca, entrando nelle istanze solo dagli slot — un lotto unico
+invalida i proxy annidati e la transazione annulla tutto). Poi `has-media=true` sui 6 pannelli con media e
+l'allineamento della radice copiato sullo slot dei 9 `button-group` (8 `MAX`, 1 `CENTER`). Screenshot
+`rc6-*.png`: label troncate su 11.01, intestazioni senza il vuoto di 72, ombre dei pannelli visibili,
+valori dei `summary-field` a capo a xs, lista file di 04.01.02, «Continua» grigio su 11.01/15.01 è
+`State=disabled` autorato (come nel rc4).
+
+⚠ Un difetto nuovo, della stessa classe di `Media`: il pannello accent di 15.01 («Contratto firmato») ha lo
+slot `Content` **vuoto** e dopo l'aggiornamento rende **100 px** (318 invece di 170). In library `panel` ha
+ora **`has-content`** (default acceso) sullo slot; cancello identico; **da ripubblicare**, poi sul consumer
+`has-content=false` su quel pannello.
