@@ -19289,3 +19289,41 @@ ri-censito prima di eseguirlo. Dettaglio e le tre uscite in `RESIDUI.md` §72y-b
 > nello stesso componente (`has-wrap` acceso = forma vecchia, `has-container` acceso = forma nuova), e la
 > descrizione del set lo dice per esteso, coi numeri e con la ragione del default `false`. *Un file a metà
 > migrazione senza quella riga è indistinguibile da un file rotto.*
+
+### La parte 0 migrata, e i 244 pixel che la fusione buttava via (12/09, terza parte)
+
+Decisione dell'utente: *«A — migro tutto»*. Cronaca e numeri in `RESIDUI.md` §72y-ter; nuova sonda
+`tools/gate/sonda_content_wrap.mjs`. Parte 0: **69 blocchi su 31 frame, impronta identica al
+baseline** (1451243761, delta 0, confermata in due corse).
+
+> **Il costo previsto era quattro chiamate a blocco, quello vero è una a FRAME — e a separarli è
+> una riga.** Il ciclo dentro una sola `use_figma` moriva su «node does not exist» finché la
+> camminata **ridiscendeva** dentro un blocco già migrato, cioè dentro il sottoalbero appena
+> rimosso. Un blocco `content` non ne contiene mai un altro: fermarsi lì non perde niente e
+> rende il ciclo idempotente. 31 frame in cinque chiamate invece di 276.
+
+> ⚠ **E la migrazione ingenua è LOSSY.** Spostare le sole righe butta via ciò che stava sui due
+> livelli in mezzo: −244 su quattro schermate — `posteid` −100, `MyPoste` −88, `profilo` −24,
+> `scheda-default` −32. Il censimento diceva «184 su 186 hanno UN content-wrap», e da lì i due
+> livelli sembravano ridondanti: non lo sono, perché a usarli sono i **consumatori**, con
+> padding e gap sullo slot interno. *Un livello «ridondante» va misurato su chi lo riempie, non
+> su chi lo dichiara.*
+
+> **Un gemello di un'altra banda è un indizio, non una misura.** Gli override di `sm` ricostruiscono
+> esattamente `profilo` (24) e `scheda-default` (16+16), e sbagliano di 8 e 12 su `MyPoste` e
+> `posteid` — cioè abbastanza da sembrare giusti. A chiudere è stato il **totale del kit**
+> (`kit-altezze.tsv` a 414: 1811,4531 · 5411,6406 · 2653 · 16253,9375), che non dipende da come il
+> difetto è distribuito, più la sonda nuova per la distribuzione: 8+8+8+16+(24+8)+16 = **88** e
+> 32+32+36 = **100**, chiusi alla cifra.
+
+> **Nel kit ogni `.content` ha UNA sola `.row` dentro il container, a 414 come a 768.** La
+> struttura a due o tre figli che Figma ci mette (`content-heading` + `row`, `row` + `row-cards`)
+> è una scelta di modellazione, e i gap che porta riproducono margini interni alla riga del kit.
+> Saperlo cambia dove si cerca il numero: non nel `.content-wrap`, ma dentro la riga.
+
+> ⚠ **Il fatto che apre l'asse, e che nessun conteggio poteva dare.** Il `.content` porta il
+> proprio `margin-bottom` modellato come `padding-bottom` — lecito «perché questo box non
+> dipinge». Il livello che dipinge è il `.content-wrap`: su `posteid` è `#f2f8ff` con
+> `padding 32/0/32/0`. Fusi in un box solo, **il fondo si prende anche il margine**, e con un box
+> solo non c'è modo di evitarlo. *La fusione non è sbagliata: è sbagliata dove la fascia dipinge*
+> — che è esattamente la forma di un asse, non di un'impalcatura a slot spenti a turno.

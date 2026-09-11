@@ -4137,3 +4137,50 @@ corsa del cancello non è una prova: la prova è una corsa dopo aver toccato un 
 
 Finché non decidi, il file sta in **B**, che è l'unico stato sicuro da lasciare: cancello identico, nessun
 pixel mosso, e ogni pezzo dichiarato dove il prossimo censimento va a leggere.
+
+### 72y-ter · La parte 0 è migrata, e la migrazione ingenua PERDE gli override dei due livelli — 🔴 misurata e riparata il 12/09
+
+**Fatto**: 69 blocchi su 31 frame della parte 0 (banda xs), **impronta identica al baseline**
+(1451243761, delta 0, confermata in due corse). Decisione dell'utente: *«A — migro tutto»*.
+
+**Il costo vero è una chiamata per FRAME, non quattro per blocco.** Il ciclo dentro una sola
+`use_figma` funziona a una condizione: **non ridiscendere dentro un blocco `content` già
+trattato**. Senza quella riga la camminata risolve i proxy del sottoalbero rimosso e solleva
+«node does not exist», e siccome la chiamata è transazionale annulla anche i blocchi riusciti.
+Con quella riga: 31 frame in 5 chiamate.
+
+⚠ **E la migrazione ingenua è LOSSY: −244 su quattro schermate.** Spostare le sole righe butta
+via tutto ciò che stava sui due livelli in mezzo — il `paddingTop`/`paddingBottom` e
+l'`itemSpacing` dello slot `container` interno, e il padding dell'istanza `content-wrap`.
+
+| schermata | perso | dove stava |
+|---|---:|---|
+| `posteid — xs` | −100 | padT 32 · padB 32 · gap 36 |
+| `index · MyPoste — xs` | −88 | gap 8 ×3 · gap 16 · (padT 24 + gap 8) · padB 16 |
+| `profilo — xs` | −24 | gap 24 |
+| `scheda-default — xs` | −32 | gap 16 ×2 |
+
+**Riparata, e il kit è l'arbitro esatto.** `scratchpad/ciclo-schermate/kit-altezze.tsv` a 414 dà
+**1811,4531 · 5411,6406 · 2653 · 16253,9375**, cioè i valori del baseline: la migrazione aveva
+rotto, non corretto. La ricostruzione non è una stima — su `profilo` e `scheda-default` i gemelli
+`sm` danno 24 e 16+16, cioè **esattamente** il mancante; su `MyPoste` e `posteid` i gemelli
+sbagliavano di 8 e 12, e i numeri veri sono usciti dalla **nuova sonda**
+`tools/gate/sonda_content_wrap.mjs`, che misura riga per riga la geometria verticale dei blocchi
+`.content` nel DOM: 8+8+8+16+(24+8)+16 = **88** e 32+32+36 = **100**, chiusi alla cifra.
+
+> **Un gemello di un'altra banda è un indizio, non una misura.** Ha ragione due volte su quattro
+> e sbaglia di 8 e 12 le altre due — cioè abbastanza da sembrare giusto. A chiudere è il
+> **totale del kit**, che è l'unico numero che non dipende da come il difetto è distribuito.
+
+⚠ **Il fatto che la fusione non può assorbire, e che apre l'asse:** il `.content` porta il proprio
+`margin-bottom` modellato come `padding-bottom`, lecito «perché questo box non dipinge». Il
+livello che dipinge è il `.content-wrap` — su `posteid` è `#f2f8ff`, `wrapPad 32/0/32/0`. Fusi in
+un box solo, **il fondo si prende anche il margine**: con un box solo non c'è modo di evitarlo.
+Da qui la decisione dell'utente di modellarlo come **asse** invece che come due slot spenti a
+turno; i valori dell'asse restano da confermare (proposti `wrap = nested | flat`; `has-wrap =
+true|false` è da evitare, perché `has-*` in questo file è la convenzione dei **booleani** e il
+valore di un asse variante è la **stringa** `'true'`, che ogni script leggerebbe sbagliato).
+
+**Restano**: le parti 1, 2 e 3 (≈234 blocchi, intatte e al baseline); il censimento dei blocchi
+che **dipingono**, che sono quelli da tenere `nested`; e i 6 blocchi non standard per parte
+(`abstract-search`, `hero-content-double`, i grezzi di §65).
