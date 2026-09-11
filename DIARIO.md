@@ -19076,3 +19076,131 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > **Ripubblicato: nove su nove.** `grid-column` importa dal consumer, e `link`, `title-link` e i quattro `button-*` stanno in libreria coi nomi del 03/09 per la prima volta. La voce a dello stress test e' chiusa dalla prova, non dalla rinomina.
 
 > **STRUCTURE puo' essere pubblicata** (decisione dell'utente, 10/09 notte). `main-pills` e `form-fieldset` restano STRUCTURE nella pill e senza punto nel nome; la guardia del tier verifica il punto solo su ATOM. Chiusa RESIDUI §72g-bis.
+
+## Il quarto giro: cinque schermate dalla libreria pubblicata (11/09, notte)
+
+Direttiva: *«prova ora a disegnare altre schermate e vediamo se abbiamo migliorato la situazione e
+se si può ancora migliorare»*. Cinque schermate fra quelle lasciate fuori il 10/09 — 01.02
+prefunnel, 11.01 QAV, 13.02 FEA, 15.01 scarica contratto, 16.03.02 KO — composte da
+`provamatteoVOL` con **soli import dalla libreria pubblicata**, cioè nella condizione di chi compone
+davvero. Verbale in `scratchpad/stress-provamatteoVOL/README.md` «Quarto giro»; note gialle sulla
+page di stress (sezioni 11052:1248 · 11053:1472 · 11056:1537 · 11058:1669 · 11060:1853, in fila a
+gap 80 dopo la modale); screenshot `rc4-*.png` / `orig4-*.png`.
+
+> **Il guscio si compone intero, e il costo è la profondità.** `content-pills › slot › grid-row ›
+> grid-column › slot › main-pills › slot`: sette livelli, tre slot, zero frame di struttura a mano
+> contro i quattro per schermata del primo giro. I pezzi che la library non ha scendono da 2–5 a
+> 0–2 per schermata, e i due che restano sono **senza ancora** (link inline nel label di una
+> checkbox, bottone SPID) o **asset** (avatar minore) — non decisioni di library.
+
+> **Una variante non è un modo, e si vede solo annidando.** `outcome` dentro `content-outcome`
+> resta a `breakpoint=xs` con Responsive pinnato a lg sul frame: l'asse è una variante, e il modo
+> non la muove. Su un'istanza di primo livello si cambia dal pannello; annidata, si entra. È la
+> stessa distinzione della sezione «Come si costruisce un asset complesso» (misure → FLOAT per
+> modo; struttura → variante), e qui il breakpoint dell'esito è struttura solo per storia —
+> RESIDUI §72j.
+
+> **Lo slot di `content-pills` aveva gap 0, e nessuna pagina d'esempio poteva dirlo.** I pannelli
+> nello slot si toccavano; l'`itemSpacing` dei due slot è ora legato a
+> `component/main-pills/margin-bottom` (16/24/32/32, `core.css:9509`), e le quattro impronte sono
+> **identiche** (1451243761 · 3716707128 · 1553767267 · 3976820568): nessuna delle 204 bande ha
+> più di un figlio nello slot. *Un cancello che non si muove qui non assolve: dice che il difetto
+> vive solo nei consumer* — da ripubblicare, RESIDUI §72m.
+
+> **Tre ancore cercate, due assenti, una tile.** Il link dentro il label di `.form-check`: zero
+> `<a>` su tutti i markup del kit. Il bottone «Entra con SPID»: il kit ha solo `.panel-tile-spid`,
+> una tile di stato in `posteid`. L'avatar minore: già in `SEGNALAZIONE-LIBRARY.md`. Tutte e tre
+> dichiarate nel nome del layer o nella nota, nessuna costruita.
+
+Altre voci: `outcome` con illustrazione fissa (swap manuale, §72k); voci del breadcrumb
+dell'abstract annidate e non property (§72l); `footer` md a lg 1199 (del set).
+
+## Il quinto giro: plug&play senza perdere la resa (11/09)
+
+Direttive: niente frame grezzi nelle ricomposizioni, `body` come radice, footer delle tavole
+autorizzato fuori dal componente, «pills» fuori dai nomi, e il criterio dichiarato: *rendere la
+composizione il più plug&play possibile senza perdere la resa rispetto al kit*. Verbale in
+`scratchpad/stress-provamatteoVOL/README.md` «Quinto giro».
+
+> **Il modo giusto di leggere un frame grezzo è chiedersi quale componente manca, non rifarlo a
+> mano meglio.** La migrazione a script di 05.02-DP — `grid-row › columns › grid-column › content`
+> con i morsetti da sciogliere, il titolo del pannello come TEXT con stile scelto a mano, il
+> `.btn-container` senza carrier pubblicato — ha prodotto tre componenti: `form-row` (colonne FILL,
+> nel kit sono percentuali della riga), l'intestazione di `panel` come property con lo slot `Media`,
+> `button-group` pubblicato con l'allineamento sulla radice. Il cancello è rimasto identico su
+> tutte e quattro le parti: aggiungere carrier spenti di default non muove un pixel.
+
+> **«Pills» esce dai nomi, non dalle ancore.** `panel`, `content-panel`, `panel-showcase`: la
+> classe `.main-pills` resta nel kit, nei template Code Connect e nelle descrizioni; `presentation=pills`
+> dell'accordion resta perché è `.panel-group-pills` del kit — quando il termine è del kit, resta.
+
+> **Un footer che non esiste nel kit ha comunque un posto giusto nella famiglia.** Le tre varianti «sola
+> banda extra senza marchio» erano in `footer_milano-cortina` senza esserlo: ora sono `footer
+> area=funnel`, id invariati, zero consumatori sulle pagine di esempio, dichiarate senza ancora.
+
+> **Il kit risponde alla domanda sulla struttura del guscio.** 184 `.content` su 186 hanno un solo
+> `.content-wrap`: fuori da `content-multiwrap` i due livelli sono 1:1, e la fusione è una decisione
+> (RESIDUI §72p), non una misura da fare.
+
+## Il sesto giro: le correzioni del quinto, e sette legami del pop rimessi a posto (11/09, pomeriggio)
+
+Cronaca in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+§«Sesto giro»; cancello in `scratchpad/gate-provamatteo/after3/impronte.txt`: **1451243761 · 3716707128 ·
+1553767267 · 3976820568**, identiche al baseline su 204 frame, zero sbordi.
+
+> **Un difetto che il cancello vede «una volta per pagina» è di uno stile, non di un componente.** −2 a md e
+> −14/−22/−30/−58/−78 a lg su quaranta pagine, `ui-elements-form` ferma: nessuna famiglia toccata dal giro
+> sta su tutte quelle pagine, e la pagina con più campi non si muove. La `h1` dell'abstract era 28/42 a ogni
+> banda (kit: 36/44 a md, 48/56 a lg): lo stile era legato alla variabile Semantic a un modo, non alla gemella
+> Responsive con `lg → typography-variant`. Sette legami nella stessa forma — tre campi (`fontSize`,
+> `lineHeight`, `letterSpacing`), due carrier (stile e alias lg di una variabile di componente).
+
+> **Il test di controllo va fatto sulla candidata sbagliata prima che su quella giusta.** Il clip degli slot
+> era l'unica scrittura del giro presente su tutte le pagine: rimesso, misurato in chiamata pulita, tolto —
+> zero. È il test negativo che ha chiuso la porta ai componenti e aperto quella della tipografia.
+
+> **L'inchiostro che entra per un pixel è un interruttore.** «Creami EXTRA WOW 50» a 48px con spaziatura 0,19
+> fa esattamente 558 = la colonna, una riga; con 0,32 (il `pop` del kit) fa 485+63 su due. a03 e b03 stavano
+> −56 per tredici centesimi di pixel a lettera.
+
+> ⚠ **Una scatola HEIGHT può restare ferma anche dopo la camminata completa.** Su `cerca-risultati-luoghi` un
+> `p.fs-large` con interlinea 36 rendeva 28 finché un round-trip dei `characters` non l'ha ricalcolato: la
+> camminata fino alle foglie non basta se la scatola non è stata invalidata — e il difetto valeva −8, cioè
+> una riga di interlinea, identico a un legame sbagliato.
+
+> **`resetOverrides()` non riporta il contenuto di uno slot che era stato svuotato.** Lo slot resta vuoto; la
+> ricetta è un'istanza nuova e i default in più si spengono. E la `list` importata nasce con l'item a
+> larghezza della variante (360 FIXED): anche i figli ereditati dello slot vanno messi a FILL.
+
+> **Uno SLOT che ritaglia taglia l'ombra di chi contiene, e un'istanza non se ne accorge.** Il render bounds
+> del pannello su 01.02 coincideva col bounding box: l'elevazione era sotto il clip di `content` (grid-column).
+> Nel kit ritagliano solo `<main>` e `.slick-list`; ogni altro clip è un default di costruzione.
+
+> **Uno slot HUG non va mai a capo.** Ieri sera il `button-group` aveva preso lo slot HUG per rendere vivo
+> l'allineamento sulla radice, e il cancello «identico» era una corsa stantia: a xs i tre bottoni del kit si
+> impilano (136), in Figma stavano in riga (68), −1336 per vetrina. Slot FILL + WRAP; l'allineamento torna sullo
+> slot (override accettato dall'API) e chiede un carrier proprio (RESIDUI §72t).
+
+## Il settimo giro: l'asse `align`, due alias ri-puntati e la chiusura prima dell'handoff (11/09, sera)
+
+Cronaca in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+§«Settimo giro»; handoff in [`scratchpad/stress-provamatteoVOL/HANDOFF.md`](scratchpad/stress-provamatteoVOL/HANDOFF.md);
+cancello in `scratchpad/gate-provamatteo/after4/impronte.txt`: **1451243761 · 3716707128 · 1553767267 ·
+3976820568**, identiche al baseline su 204 frame. Eseguite le quattro decisioni dell'utente: asse `align`
+su `button-group` (12 varianti, Code Connect allineato), 13 `label-text` nascosti cancellati, i legami del
+pop chiusi come tocco involontario (guardia `tools/gate/pop_gemelle.js`), la fusione `content` +
+`content-wrap` decisa e lasciata al prossimo giro (RESIDUI §72y).
+
+> **Due pagine sorelle che divergono dello stesso numero a UNA banda nominano un valore per modo.** landing e
+> premium −32 a sm, ferme a xs/md/lg: `component/panel/lead/line-height` a sm puntava a `small` (20) dove la
+> sua stessa descrizione dice 28. Il confronto blocco per blocco col kit a 768 lo ha isolato in una corsa
+> (l'unico blocco diverso era il `content` col `panel tone=lead`); il totale della pagina diceva solo «−32».
+
+> **La guardia nuova ha trovato un alias ri-puntato novanta minuti dopo il censimento che lo dava a posto.**
+> `component/section/body/*` lg sui primitivi 16/24: non un residuo, un tocco in corso. Una guardia che si
+> lancia prima e dopo ogni cancello vale più di un censimento che si lancia una volta.
+
+> **Il nudge che sblocca una scatola TEXT stantia è a DUE scritture** (`ch + ' '`, poi `ch`): il round-trip
+> a stringa identica a volte non ricalcola. E il predicato «altezza / interlinea non intera» che sceglie i
+> bersagli accusa anche chi ha `paragraphSpacing`: i 3 residui per parte erano liste a paragrafi, non
+> scatole ferme.

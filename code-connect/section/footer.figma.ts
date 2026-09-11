@@ -25,6 +25,11 @@ const instance = figma.selectedInstance
 const area = instance.getEnum('area', {
   pubblica: 'pubblica',
   'privata-dispositive-VOL-preventivatori': 'privata',
+  // `funnel` (11/09): il footer dei funnel dispositivi — la SOLA coda, senza il
+  // marchio «Crescere sostenibili». Spostato qui da footer_milano-cortina.
+  // ⚠ Senza ancora nel kit: le 54 pagine includono footer-content-extra.html col
+  // marchio; il valore esiste per le tavole dei colleghi (provamatteoVOL).
+  funnel: 'funnel',
 })
 
 // ATTENZIONE — varianti breakpoint.
@@ -165,8 +170,29 @@ const mostraFasciaSuperiore = instance.getBoolean('show-top-band')
 // Pubblica: colonne di link (info) + coda. Privata: solo logo e social (main) +
 // la stessa coda, che è l'unico pezzo comune alle due aree — ed è anche l'unico
 // che resta quando la fascia superiore è spenta.
-const fasciaSuperiore = !mostraFasciaSuperiore ? '' : area === 'privata' ? mainBlock : infoBlock
-const body = figma.code`${fasciaSuperiore}${extraBlock}`
+const fasciaSuperiore =
+  !mostraFasciaSuperiore || area === 'funnel' ? '' : area === 'privata' ? mainBlock : infoBlock
+
+// `funnel`: la coda senza il marchio — stesso `.base-footer` di footer-content-extra.html
+// (righe 10-18), senza la colonna `col-sm-4` del logo. Dichiarato: non e' un include del kit.
+const extraFunnelBlock = figma.code`
+      <div class="content content-footer content-footer-extra">
+        <div class="content-wrap">
+          <div class="container">
+            <div class="row my-4">
+              <div class="col-sm-12">
+                <div class="base-footer">
+                  <ul class="list-unstyled pull-sm-right">
+                    <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                    <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Preferenze Cookie">Preferenze Cookie</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+const body = area === 'funnel' ? extraFunnelBlock : figma.code`${fasciaSuperiore}${extraBlock}`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `area` sceglie l'area di sito (`pubblica` vs `privata-dispositive-VOL-preventivatori`),

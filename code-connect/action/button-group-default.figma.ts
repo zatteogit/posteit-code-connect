@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14807
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=.button-group
+// component=button-group
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -44,6 +44,21 @@ const layout = instance.getEnum('layout', {
 })
 const impila = layout === 'stacked'
 
+// [11/09] `align` = le classi di allineamento del contenitore, censite sui 54
+// assemblati: `btn-container` 237 (flusso a sinistra) · `-left` 71 · `-center` 20
+// · `-right` 6 (core.css:9885-9930). `left` non emette classe (e' il default del
+// kit; `-left` e' un float che rende uguale). ⚠ `-xs-center` (13) e `-xs-left`/`-xs-right`
+// (core.css:12744-12770) valgono a xs soltanto e non sono modellati: chi ne ha bisogno
+// usa `align=center` sulla sola banda xs. In Figma l'allineamento vive sullo SLOT
+// (primaryAxisAlignItems), perche' lo slot deve essere FILL per impilare a xs e con lo
+// slot FILL quello della radice e' inerte.
+const align = instance.getEnum('align', {
+  left: '',
+  center: 'btn-container-center',
+  right: 'btn-container-right',
+})
+const classiContenitore = ['btn-container', align, 'clearfix'].filter(Boolean).join(' ')
+
 // ⚠ LO SLOT E' PER VARIANTE, e ce ne sono QUATTRO — `Buttons Inline`,
 // `Buttons Inline Responsive`, `Buttons Stacked`, `Buttons Stacked Responsive`.
 // E' il debito di `createSlot()`, che genera un id di property nuovo a ogni
@@ -81,11 +96,11 @@ const bottoni = instance.getSlot(nomeSlotBottoni)
 //    decide il consumatore.
 export default {
   example: impila
-    ? figma.code`<div class="btn-container clearfix"><span class="block-xs">${bottoni}</span></div>`
-    : figma.code`<div class="btn-container clearfix">${bottoni}</div>`,
+    ? figma.code`<div class="${classiContenitore}"><span class="block-xs">${bottoni}</span></div>`
+    : figma.code`<div class="${classiContenitore}">${bottoni}</div>`,
   id: 'button-group-default',
   metadata: {
     nestable: true,
-    props: { responsive, layout },
+    props: { responsive, layout, align },
   },
 }

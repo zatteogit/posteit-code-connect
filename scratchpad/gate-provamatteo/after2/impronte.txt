@@ -15,3 +15,7 @@ p3	51	3976820568	3976820568  (identica)
 # o fotogrammi lunghi — in ogni caso non di queste scritture. p0..p3.txt qui dentro sono la corsa intermedia.
 # Corsa FINALE-bis (~21:30 UTC), dopo summary-field (has-link/link, pubblicato), tier.js riscritto e i due
 # blocchi riallineati: p0 1451243761 · p1 3716707128 · p2 1553767267 · p3 3976820568 — identiche al baseline.
+# Corsa QUARTO GIRO (11/09 ~00:30 UTC), dopo il secondo stress test e il legame dell'itemSpacing dei due slot
+# di content-pills (21834:5579 / 21834:5586) a component/main-pills/margin-bottom: p0 1451243761 · p1 3716707128 ·
+# p2 1553767267 · p3 3976820568 — identiche al baseline, 204 frame, zero stantie, zero sbordi. Il gap dello slot
+# non muove nessuna pagina di esempio: nessuna delle 204 bande ha piu' di un figlio dentro lo slot di content-pills.

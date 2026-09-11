@@ -383,6 +383,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 | 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
+| 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 
@@ -680,6 +681,9 @@ scrittura non sia quella.*
 
 ### Letture che mentono
 
+- ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
+  `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
+  accusa ogni nodo spento.
 - **`overriddenFields` / `instance.overrides` è INCOMPLETO e non lo dichiara**: non elenca
   `minWidth`/`maxWidth`/`minHeight`/`maxHeight`, né i **legami di variabile sovrascritti**,
   né le `componentProperties`. Un'istanza può divergere dalla main con `overrides` **vuoto**
@@ -776,10 +780,19 @@ scrittura non sia quella.*
   duplicati `Content#…`. ⚠ Ripuntare `componentPropertyReferences` non rimuove l'orfana:
   serve `deleteComponentProperty`. **`editComponentProperty` conserva l'id**, quindi
   rinominare una property non svuota le istanze.
+- ⚠ **`resetOverrides()` NON riporta il contenuto di uno SLOT svuotato** (11/09): lo slot resta vuoto. Si
+  ricrea l'istanza del default (`importComponentByKeyAsync` + `createInstance`) e i default in più si
+  **spengono**; e i figli ereditati dello slot nascono alla larghezza della variante (`FIXED 360`): anche
+  loro a `FILL`. ⚠ **Uno SLOT con `clipsContent` taglia l'OMBRA di ciò che contiene** (l'elevazione del
+  pannello su 01.02: render bounds = bounding box) — `createSlot`/`createAutoLayout` nascono col clip, e nel
+  kit ritagliano solo `<main>` e `.slick-list`. ⚠ **Uno slot VUOTO rende 100×100**: uno slot opzionale va
+  legato a una property `has-*` (`panel › Media`), o alza il genitore di 100.
 - **Il primo `appendChild` che materializza uno slot deve stare DA SOLO nella sua chiamata**;
   poi i default si rimuovono **per posizione**, mai per id (la materializzazione li rigenera).
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
   distruttivo: si legge `instance.overrides` invece di provare.
+- ⚠ **Spostare nodi da un frame grezzo dentro uno SLOT, in un ciclo, invalida i proxy del frame SORGENTE** (11/09): dopo il primo `appendChild` la rilettura dei figli del frame grezzo — anche risolto di nuovo dal frame di pagina — solleva «node does not exist», e la transazione annulla tutto. Regge la forma **leggi tutto prima, costruisci nodi NUOVI (`createText`, `createInstance` + `setProperties`), rimuovi il grezzo alla fine**; i soli spostamenti sicuri sono quelli di ISTANZE, una per risoluzione dal frame di pagina. ⚠ E **`createInstance()` congela l'ALTEZZA** (una `grid-column` nasce `FIXED 100`): si scrive `layoutSizingVertical = 'HUG'` subito, o le colonne stanno a 100 col contenuto che sborda. ⚠ **`clone()` di una VARIANTE con uno SLOT degrada lo slot a FRAME**: un asse nuovo su un set con slot non si fa clonando le varianti (fallito su `button-group`: l'allineamento sta sulla radice, con lo slot a `HUG`).
+- ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
 - **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIA**; `createAutoLayout()` pure.
   ⚠ E **`createAutoLayout()` dipinge un fill BIANCO** (10/09: 85 frame di struttura nati bianchi
   in un giro). **`resize()` su un figlio `FILL` o `HUG` lo congela `FIXED`** alla misura del
@@ -836,6 +849,13 @@ scrittura non sia quella.*
   confrontabile con le altre bande). La **cache è chiavata sul contenuto del nodo**: due md5
   identici provano la cache solo se in mezzo hai scritto. Un `maxDimension` più piccolo del
   naturale **scala**, non ritaglia.
+- ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE o una VARIABILE è
+  stantio, anche con la camminata fino alle foglie** (11/09: tre volte in un pomeriggio, una p3 diversa dal
+  baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
+  numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca una scrittura sui `characters` **a due
+  passi** (`ch + ' '`, poi `ch`) — il round-trip a stringa identica a volte non ricalcola (32 TEXT a lg l'11/09 sera).
+  ⚠ E il predicato che sceglie i bersagli («altezza / interlinea non intera») accusa anche i TEXT con `paragraphSpacing`.
+  *Dopo una scrittura tipografica, il verdetto è la SECONDA corsa.*
 - ⚠ **Un raster preso subito dopo una raffica di scritture è un FOTOGRAMMA** — può mostrare
   un layout a metà assestamento, con la geometria che l'API dichiara già pulita.
 - **Un clone in sandbox rende al modo di DEFAULT della collection**: vanno copiati gli
@@ -946,6 +966,10 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   l'altezza della linea e la riga collassa: il `FILL` va solo sui corti.
 - **Il `min-height` di un blocco CSS lascia lo slack SOTTO; in auto-layout centrato Figma lo
   spartisce.** Il portatore fedele è il `paddingBottom`, non l'allineamento.
+- ⚠ **Uno SLOT (o frame) `HUG` in larghezza non va MAI a capo**, qualunque `layoutWrap` porti: il wrap
+  chiede una larghezza data dal genitore (`FILL`). `button-group` con lo slot HUG rendeva i tre bottoni in
+  riga a xs dove il kit li impila (11/09, −1336 per vetrina), e l'allineamento sulla radice, che quello slot
+  HUG rendeva vivo, con lo slot FILL è inerte: l'allineamento chiede un carrier suo (RESIDUI §72t).
 - **Il wrap**: `minWidth` è lo strumento, ma impila **solo** se il contenitore ha
   `layoutWrap: 'WRAP'`. ⚠ Impilare cambiando `layoutMode` a `VERTICAL` dà la stessa geometria
   e **si rompe al primo cambio di larghezza**. E a xs la soglia non dipende dalla ricetta:

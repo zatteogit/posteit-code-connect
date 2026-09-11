@@ -1,0 +1,51 @@
+assistenza-home	sm	768	4569.6499
+assistenza-chiamaci	sm	768	2935
+assistenza-recupero-credenziali	sm	768	979
+cerca	sm	768	1542
+cerca-mappa	sm	768	1603
+cerca-mappa-risultati	sm	768	1470
+cerca-risultati	sm	768	2804
+cerca-risultati-luoghi	sm	768	1887
+cerca-spedizioni	sm	768	4459.5498
+gamma · Gamma prodotto	sm	768	3604
+appuntamenti-home	sm	768	1710.1
+home · Homepage	sm	768	5236.5386
+hub-indice	sm	768	1907.25
+hub-scheda	sm	768	3314.5
+landing	sm	768	7520
+premium	sm	768	7786
+posteid	sm	768	1484.8806
+milano-cortina	sm	768	1167
+index · MyPoste (area clienti)	sm	768	4598.6401
+profilo · Il tuo profilo	sm	768	2005
+bacheca · Bacheca	sm	768	1177.64
+bacheca-messaggio · Messaggio	sm	768	2085.5901
+bpol/conti · Conti	sm	768	2680.25
+bpol/carte · Carte	sm	768	2885.0801
+brand · Pagina Brand	sm	768	5401.25
+a01 · Concept A (Elenco)	sm	768	1853
+a02 · Concept A (Elenco, no prezzo)	sm	768	2125
+a03 · Concept A (Tabella)	sm	768	1850
+a04 · Concept A (Base)	sm	768	1663
+a05 · Concept A (Boxed)	sm	768	1761
+a06 · Concept A (Promo)	sm	768	1889
+b01 · Concept B (Elenco)	sm	768	1809
+b02 · Concept B (Elenco, no prezzo)	sm	768	1757
+b03 · Concept B (Tabella)	sm	768	1784
+b04 · Concept B (Boxed)	sm	768	1743
+b05 · Concept B (Base)	sm	768	1697
+scheda-default · Scheda prodotto	sm	768	11083.6904
+approfondimento · Approfondimento	sm	768	2115
+documentale · Documentale	sm	768	1599.2
+glossario · Glossario	sm	768	1715
+login	sm	768	1295
+serv-online-pagamenti	sm	768	2978
+serv-online-spedizioni	sm	768	3062
+form-01 · Form Funnel	sm	768	1828.2
+form-privacy · Form Funnel (privacy)	sm	768	2299
+form-02 · Form Base	sm	768	923
+form-esito-01 · Form Esito	sm	768	824
+vol-01 · Vol Accordion	sm	768	1671
+ui-elements-form · UI Forms Elements	sm	768	28298.5859
+menu · Menu (drilldown aperto)	sm	768	1194
+menu-detail · Menu (drilldown, livello 2)	sm	768	1194

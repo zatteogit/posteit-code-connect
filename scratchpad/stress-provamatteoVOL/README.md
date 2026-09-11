@@ -337,3 +337,196 @@ nove set. Zero property senza nodo su 165, quattro impronte identiche al baselin
 ripubblicare: i nove compaiono ora fra le modifiche.
 
 **Ripubblicato**: `grid-column` importa dal consumer (set, 8 varianti, `push-1`), e i nove set risultano in libreria col nome locale — le sei famiglie `Is Link` hanno finalmente raggiunto i consumer coi nomi del 03/09. Il guscio è importabile per intero: voce **a** chiusa anche nella prova.
+
+## Quarto giro (11/09, notte): cinque schermate nuove dalla libreria PUBBLICATA
+
+Direttiva: *«prova ora a disegnare altre schermate e vediamo se abbiamo migliorato la situazione
+e se si può ancora migliorare»*. Stesse regole del primo giro — solo istanze, kit come criterio,
+tavola dei colleghi come contenuto — ma questa volta **tutto importato dal consumer dopo la
+pubblicazione**, cioè nella condizione di chi compone davvero. Cinque schermate fra quelle
+lasciate fuori il 10/09: 01.02 prefunnel (card Poste/SPID), 11.01 QAV, 13.02 FEA, 15.01
+scarica contratto, 16.03.02 KO. Sezioni sulla page di stress dopo la modale (y 10875 → 16940),
+ognuna con la sua nota gialla; screenshot `rc4-*.png` (ricomposizioni) e `orig4-*.png` (tavole).
+
+### Che cosa è cambiato per chi compone, misurato sulle cinque
+
+| | primo giro (8 schermate, 10/09) | quarto giro (5 schermate, libreria pubblicata) |
+|---|---|---|
+| guscio di pagina | **a mano**: container 1164 › row › col-lg-10 push-1 › col 946, coi numeri | `content-pills column=narrow` › `grid-row` › `grid-column` › `main-pills`, **tutto importato** (`remote: true`), zero frame di struttura |
+| stepper | fascia copiata da `form-01`, senza label | `content-stepper` con la label «Creazione account: N di 5» (il kit la rende, la tavola no) |
+| radio in linea | a mano, `toggle-single` affiancate | `toggle-group layout=inline` |
+| valore di sola lettura | TEXT battuti | `summary-field` (`has-link`/`link` disponibili) |
+| default dei controlli | 3 property da ribaltare per campo (icona, supporting, label) | 0 su `text-field`; su `select` solo il `placeholder` («Seleziona») |
+| esito | Title/Description cercando il TEXT; contenuto extra fuori dal pannello | property di testo; slot `Body` (qui spento) |
+| illustrazioni | segnaposto grigi | istanze remote della library illustrazioni/Loghi (KO, FEA, Poste Italiane, Spid) |
+| pezzi che la library non ha | 2–5 per schermata | **0–2**: avatar minore (asset), link inline nei label (senza ancora), bottone SPID (senza ancora) |
+
+**Il guscio si compone, e la profondità è il costo.** Un pannello sta a
+`content-pills › slot › grid-row › grid-column › slot › main-pills › slot`: sette livelli, di cui tre
+slot. Funziona — e da UI è «trascina nello slot» tre volte — ma ogni scrittura via script dentro
+uno slot materializzato va fatta **via percorso dal frame di pagina** (trappola già in `CLAUDE.md`:
+l'id nudo dopo la materializzazione manda i nodi in un ghost).
+
+### Quello che ancora blocca, per schermata (le note gialle lo ripetono sul posto)
+
+| schermata | resta | classe |
+|---|---|---|
+| 16.03.02 KO | `outcome` dentro `content-outcome` **eredita `breakpoint=xs`**: è una variante, non un modo, quindi pinnare Responsive lg sul frame non basta — si cambia la variante dell'istanza annidata | library |
+| 16.03.02 KO | l'illustrazione dell'esito è fissa (positivo): il KO chiede lo **swap manuale** dell'istanza remota (fatto: «Operazione - Annullata - richiesta negata») | library |
+| 15.01 | lo slot di `content-pills` aveva **gap 0** fra i pannelli (sovrascritto a 32 sull'istanza). In library l'`itemSpacing` dei due slot (`21834:5579`, `21834:5586`) è ora legato a `component/main-pills/margin-bottom` (16/24/32/32, `core.css:9509`) — **da ripubblicare** | library, corretta |
+| 15.01 · 13.02 | link inline nel label della checkbox («Leggi tutto», «Dichiaro di aver letto…»): la label è una property di testo. Nel kit **nessun `.form-check` porta un `<a>` nel label** → senza ancora, da dire ai colleghi | tavola |
+| 11.01 | le voci del breadcrumb dell'abstract sono **istanze annidate, non property** («Label», «Foglia» restano segnaposto) | library |
+| 11.01 | avatar «minore»: assente in library (già in `SEGNALAZIONE-LIBRARY.md`) → ellisse | asset |
+| 01.02 | «Entra con SPID»: il kit ha solo `.panel-tile-spid` (tile di stato in `posteid`), non il bottone → `button-solid` + icona, equivalente dichiarato nel nome | tavola |
+| tutte | `footer` md a lg resta **1199** su 1334 (voce già aperta nel set) | library |
+
+**Cancello**: le quattro impronte del dump altezze dopo il legame del gap di `content-pills` sono
+**identiche al baseline** (1451243761 · 3716707128 · 1553767267 · 3976820568, 204 frame, zero
+stantie, zero sbordi): nessuna delle 204 bande ha più di un figlio dentro lo slot di
+`content-pills`, quindi la correzione non muove le pagine di esempio e si vedrà solo nei consumer.
+
+**Trappole pagate in questo giro** (le due nuove sono in `CLAUDE.md`, sezione «Identità dei nodi»):
+un frame creato con `createFrame` dentro uno slot nasce `FIXED 100` di altezza e va portato a
+`HUG` prima di riempirlo; il `placeholder` di `select` è una property e non il testo del TEXT
+(«placeholder-text» resta se si scrive il nodo); un clone con testo cambiato tiene la scatola
+stantia finché non si tocca il sizing del frame interno.
+
+## Quinto giro (11/09): il criterio è il plug&play, senza perdere la resa
+
+Direttive del giro: *«vedo che ci sono cose fatte con frame grezzi… dobbiamo evitarlo»*; *«in nessun
+caso hai usato lo shell body»*; *«il footer è diverso da quelli in libreria, sei autorizzato a non usare
+il component»*; *«lo scopo del test è rendere la composizione il più plug&play possibile, senza perdere
+la resa rispetto al kit»*; *«togliere "pills" dai nomi»*. Risposte alle domande poste: nome **panel /
+content-panel**, titolo del pannello **come property**, riga di campi **`form-row` columns × breakpoint**,
+footer dei funnel **`area=funnel`**.
+
+### Che cosa è cambiato nella library (cancello a impronte identiche: 1451243761 · 3716707128 · 1553767267 · 3976820568)
+
+| # | modifica | perché (attrito misurato) |
+|---|---|---|
+| 1 | **`main-pills` → `panel`**, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, `.pill-showcase-image` → `.panel-showcase-image`; slot `Panel Full/Narrow`; 16 variabili `component/panel/*`, `panel-showcase/*`; 4 blocchi | «pills» è gergo dei frontend; l'ancora `.main-pills` resta nel kit e nei template. `presentation=pills` dell'accordion resta: è la classe del kit `.panel-group-pills` |
+| 2 | **`panel`: intestazione come property** — `has-title`/`Title` (h2.area-heading.mt-0), `has-description`/`Description` (p), slot `Media` a destra; tutto spento di default | su 6 tavole il titolo del pannello con avatar/illustrazione era un frame grezzo; nel kit è la prima `.row › .col-sm-12` del pannello (`pills-light-genericform-summary.html:4-6`), margini 8 (`core.css:251-257`, `:7795`) |
+| 3 | **`form-row`** (nuovo building block, Layout): `columns=1\|2\|3` × `breakpoint=sm-md-lg\|xs`, colonne FILL senza morsetti, gap `tech/grid/gutter-width`, xs impilato | la riga a due campi è la struttura più frequente dei form (58 righe a 2 colonne su 403 nel kit); con `grid-row › grid-column` chiedeva quattro livelli e due morsetti da sciogliere (a lg `content/col-6` = 558: due non stanno in 896) |
+| 4 | **`button-group`** (ex `.button-group`) pubblicato come building block; slot a HUG e radice a MIN, così l'allineamento si sceglie sulla radice dell'istanza | il `.btn-container` di chiusura era un frame grezzo su 13 schermate; l'allineamento della radice era inerte (slot FILL) |
+| 5 | **`footer area=funnel`**: le tre varianti «sola banda extra senza marchio» spostate da `footer_milano-cortina` (id invariati, zero consumatori sulle pagine di esempio) | è il footer delle tavole dei colleghi (56 a md, 88 a xs); non è Milano Cortina e non è il VOL del kit (banda gialla + extra col marchio, 68 consumatori). Senza ancora, dichiarato |
+| 6 | `summary-field`: `paddingBottom` 24 (il margin-bottom del `.form-group`, come `text-field`) | senza, due valori di sola lettura si toccavano |
+| 7 | `content-panel`: gap dello slot legato a `component/panel/margin-bottom` (era 0) — già fatto il giro prima | i pannelli nello slot si toccavano |
+
+Ricette di composizione dopo il giro: **`body › [header] · [abstract, content-stepper, content-panel › panel ›
+[form-row, toggle-group, summary-field…], button-group] · [footer area=funnel]`** — solo istanze e slot, zero
+frame e zero override.
+
+### Sulla page di stress, prima della ripubblicazione
+
+- Le 12 radici sono istanze di **`body`** (header/main/footer negli slot), a altezza identica.
+- I 4 form del primo giro sono passati a `content-stepper` + `content-pills narrow`; i `main-pills-wrap`
+  sono sciolti ovunque; su 05.02-DP le tre righe di campi sono `grid-row`/`grid-column` (con i morsetti
+  sciolti a mano: è questa misura che ha prodotto `form-row`), i radio in linea `toggle-group inline`, i
+  valori di sola lettura `summary-field`, il blocco PEP `form-fieldset`.
+- Le 12 pagine usano `footer area=funnel`.
+- ⚠ Tutto il resto (form-row, intestazione del pannello, button-group, `panel`) **arriva ai consumer solo
+  con la pubblicazione**: le ricomposizioni si rifanno dopo.
+
+### Misura del kit sulla domanda «content › wrap › content-wrap › container è la struttura più pratica?»
+
+Sui 54 assemblati (`tools/ssi_inline.py` + parser DOM): **250 `.content`**, 184 con **un solo**
+`.content-wrap`, 64 con due o tre e **tutti e 64 sono `content-multiwrap`** (che ha già il suo
+componente), 2 senza. Il `.content` dipinge in 14 casi (tutte intestazioni con componente proprio), il
+`.content-wrap` in 141. Un container per wrap in 332 casi su 338; una riga per container in 296 su 346;
+una colonna per riga in 340 su 403. **Fuori da `content-multiwrap` i due livelli sono 1:1**: la fusione
+in un solo componente `content` (fondo come property, slot = righe) toglierebbe un livello e uno slot a
+ogni fascia senza perdere un caso del kit. Decisione aperta (RESIDUI §72p).
+
+### Trappole pagate (in `CLAUDE.md`)
+
+Spostare nodi da un frame grezzo in uno slot dentro un ciclo invalida i proxy del frame sorgente;
+`createInstance()` congela l'altezza (grid-column e form-row nascono `FIXED`); `clone()` di una variante
+con slot degrada lo slot a FRAME; i morsetti di `grid-column` sono del primo livello.
+
+## Sesto giro (11/09, pomeriggio): le correzioni dopo la ripubblicazione, e una regressione trovata dal cancello
+
+Screenshot `rc5-*.png` (13 schermate). Correzioni sul **consumer**: la dropzone di 10.02 (`file-upload` era
+HUG con dentro un figlio FILL: 40 px, rimessa alla scatola del main, 287); la lista file di 04.01.02 (il frame
+grezzo `file (icona + testo)` è ora `list family=file` della library con un solo item visibile — ⚠
+`resetOverrides()` **non** riporta il contenuto di uno slot svuotato: lo slot torna vuoto, e i due item di
+default in più si spengono, non si tolgono).
+
+Correzioni sulla **library**, a cancello identico (`gate-provamatteo/after3`):
+
+| cosa | perché | misura |
+|---|---|---|
+| `panel` · property **`has-media`** (default off) sullo slot `Media` | uno slot vuoto rende 100×100 e alza l'intestazione di 72: 6 pannelli senza media erano alti 108 invece di 36 | 20 varianti |
+| **clip via** da `Panel Full/Narrow` (content-panel), `columns` (grid-row), `content` (grid-column), radice e `Content` di `panel` | uno SLOT che ritaglia taglia l'**ombra** del pannello (su 01.02 render bounds = bounding box); nel kit ritagliano solo `main` e `.slick-list` | 30 nodi |
+| label flottanti **nowrap + ellissi** (`select`, `text-field`, `text-area`): label-text FILL, 1 riga, `ENDING`, paddingRight 16 sul contenitore | kit `.form-group-abs label { white-space: nowrap; text-overflow: ellipsis; max-width: calc(100% − 16px) }` (core.css:4851) — su 11.01 la label lunga sbordava nella colonna accanto | 48 + 13 nascoste + 4 di `input-text` |
+| `summary-field`: `Label`, `Value` e `link` a **FILL** | il valore era HUG e a xs usciva dalla colonna («Via Gabriele D'Annunzio 10, 73100 Lecce (I»); nel kit va a capo | 1 main |
+| `button-group`: slot **da HUG a FILL** | ⚠ regressione di ieri sera: con lo slot HUG i bottoni non vanno a capo a xs (kit `.btn-container` impila: 136 contro 68) — `ui-elements-form` xs era −2712 | 4 varianti |
+
+> **Sette legami del `pop` erano sulla gemella costante, e il cancello lo ha detto in una riga per banda.**
+> Prima di ogni correzione: p2 e p3 diversi dal baseline, con **−2 a md e −14…−78 a lg su 40 pagine** — la
+> firma «una volta per pagina» che nessuna delle mie scritture poteva produrre. Il kit (`kit-altezze.tsv`
+> + Playwright su form-02) ha detto dove: la `h1` dell'abstract rendeva 28/42 a ogni banda dove il kit dà
+> 36/44 a md e 48/56 a lg. Lo stile `heading/title-extralarge-h1` era legato a `typography/heading/size/extralarge`
+> (Semantic, un modo) invece che a `semantic/typography/heading/size/extralarge` (Responsive, con `lg →
+> typography-variant`) — e con lui `body/large/regular|bold`, `.component/accordion/heading-checked`,
+> `.component/price/offer-value`, `.component/card/call/phone-number-link`, la spaziatura di `h1` e di
+> `.component/modal/title`, l'alias lg di `component/abstract/subtitle/*` e di `component/card/picture/*`.
+> Nessuna scrittura di questa sessione tocca stili o variabili: **la causa non è nota** (RESIDUI §72v).
+
+> ⚠ **Il cancello lanciato subito dopo una scrittura su stile o variabile è STANTIO — tre volte oggi.** La
+> stessa camminata completa, rifatta in una chiamata successiva, dava i numeri del kit. Su una scrittura
+> tipografica la lettura fresca è una **seconda** chiamata, non la camminata «fino alle foglie» nella stessa.
+
+Da fare **dopo la pubblicazione** (le istanze del consumer sono della versione pubblicata): `has-media=true`
+sui 6 pannelli con media; allineamento a destra dei 13 `button-group` sullo **slot** (`primaryAxisAlignItems`
+dello slot — l'API lo accetta come override; da verificare che l'interfaccia lo esponga), perché con lo slot
+FILL l'allineamento sulla radice è inerte; verifica della label troncata su 11.01.
+
+### Dopo la ripubblicazione (11/09, sera)
+
+Le istanze del consumer non seguono la library da sole: **152 swap** a chiave (`importComponentByKeyAsync` +
+`swapComponent`, una per camminata fresca, entrando nelle istanze solo dagli slot — un lotto unico
+invalida i proxy annidati e la transazione annulla tutto). Poi `has-media=true` sui 6 pannelli con media e
+l'allineamento della radice copiato sullo slot dei 9 `button-group` (8 `MAX`, 1 `CENTER`). Screenshot
+`rc6-*.png`: label troncate su 11.01, intestazioni senza il vuoto di 72, ombre dei pannelli visibili,
+valori dei `summary-field` a capo a xs, lista file di 04.01.02, «Continua» grigio su 11.01/15.01 è
+`State=disabled` autorato (come nel rc4).
+
+⚠ Un difetto nuovo, della stessa classe di `Media`: il pannello accent di 15.01 («Contratto firmato») ha lo
+slot `Content` **vuoto** e dopo l'aggiornamento rende **100 px** (318 invece di 170). In library `panel` ha
+ora **`has-content`** (default acceso) sullo slot; cancello identico; **da ripubblicare**, poi sul consumer
+`has-content=false` su quel pannello.
+
+## Settimo giro (11/09, sera): l'asse `align`, i 13 label nascosti, due alias ri-puntati e la chiusura prima dell'handoff
+
+Cancello identico su 4/4 (`gate-provamatteo/after4/impronte.txt`: 1451243761 · 3716707128 · 1553767267 ·
+3976820568). Decisioni dell'utente in questo giro: **asse `align` su `button-group`**, **fondere `content` +
+`content-wrap`** (da fare, RESIDUI §72y), «probabilmente ho toccato qualcosa io» sui legami del pop (chiusa),
+**cancellare i 13 `label-text` nascosti** (fatto).
+
+| cosa | misura |
+|---|---|
+| `button-group` · asse **`align=left\|center\|right`** | 12 varianti `responsive × layout × align`; inline: `primaryAxisAlignItems` dello slot; stacked: `counterAxisAlignItems`; default `left`. Provato in sandbox che `createSlot` con lo stesso nome fonde la property quando la variante entra nel set. Code Connect `button-group-default.figma.ts` mappa `center → btn-container-center`, `right → btn-container-right`. Screenshot `rc6-button-group-set.png` |
+| 13 `label-text` nascosti | cancellati (text-field 9, text-area 4), nessuna istanza li accendeva |
+| `component/section/body/font-size\|line-height` lg | trovati dalla guardia nuova `tools/gate/pop_gemelle.js` **ri-puntati sui primitivi 16/24 un'ora e mezza dopo il censimento che li dava a posto**; rimessi su `component/abstract/advantage/*`; 32 TEXT a lg sbloccati col nudge a due scritture |
+| `component/panel/lead/line-height` **sm** | puntava a `body/line-height/small` (20) dove la descrizione stessa dice 28 da sm (`core.css:9663`): la `p` del pannello lead a 20/20, **landing e premium −32 a sm** (4 righe × 8). Trovato confrontando i blocchi del kit a 768 (`sonda_landing_sm*.mjs`) con quelli di Figma: unico blocco diverso, il `content` col `panel tone=lead`. Rimesso su `large`, p1 identica |
+
+> **Il cancello lanciato subito dopo una scrittura tipografica è stantio, e la camminata fino alle foglie
+> non lo sblocca: lo sblocca una scrittura sul TEXT.** Un round-trip `characters = ch` non basta sempre;
+> `characters = ch + ' '` e poi `= ch` (due scritture) ricalcola la scatola. 32 TEXT a lg su una parte, e
+> il verdetto del cancello è la corsa DOPO.
+
+> **Il predicato «altezza / interlinea non intera» accusa anche chi ha `paragraphSpacing`.** I 3 «stantii»
+> per parte rimasti dopo il nudge sono il `✓ Lorem…` di `card-reactive_icon` (3 × 24 + 2 × 8 = 88): non
+> sono stantii, e il predicato va scritto escludendoli (RESIDUI §72z).
+
+> **Quando due pagine sorelle divergono dello stesso numero a una banda sola, il difetto è un VALORE PER MODO
+> di un pezzo che condividono.** landing e premium −32 a sm, ferme alle altre tre bande: la variabile per
+> modo del lead con un solo modo sbagliato. Il confronto blocco per blocco col kit alla stessa larghezza lo
+> nomina in una corsa; il totale no.
+
+⚠ **Due alias ri-puntati in un pomeriggio, entrambi nel verso «costante dove il kit varia»**, trovati a ore
+di distanza dai censimenti che li davano a posto. La guardia `pop_gemelle.js` vede il caso lg; il caso sm
+(§72x) no. Prima di ogni cancello chiedere all'utente di non toccare le variabili tipografiche, e lanciare
+la guardia prima e dopo.
+
+Handoff per il prossimo agente: [`HANDOFF.md`](HANDOFF.md).
