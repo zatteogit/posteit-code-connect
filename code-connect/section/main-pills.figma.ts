@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11765-3880
 // source=kit_posteit_current/includes-da/object/pills-light-wizard-04.html
-// component=main-pills
+// component=panel
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -61,6 +61,27 @@ const toneClass = instance.getEnum('tone', {
 // famiglie. Nel kit `separator` si applica a `tone=xs-basic`.
 const hasSeparator = instance.getBoolean('separator')
 
+// [11/09] L'INTESTAZIONE DEL PANNELLO come property: nel kit e' la prima
+// `.row > .col-sm-12 > h2.area-heading.mt-0` del `.main-pills`
+// (pills-light-genericform-summary.html:4-6), con un `<p>` opzionale sotto e —
+// nelle tavole dei funnel — un avatar/illustrazione a destra (slot `Media`, senza
+// ancora nel kit: lo emetto dopo il titolo, nella stessa colonna).
+const hasTitle = instance.getBoolean('has-title')
+const title = instance.getString('Title')
+const hasDescription = instance.getBoolean('has-description')
+const description = instance.getString('Description')
+const media = instance.getSlot('Media')
+const heading = !hasTitle
+  ? ''
+  : figma.code`
+      <div class="row">
+        <div class="col-sm-12">
+          <h2 class="area-heading mt-0">${title}</h2>
+          ${hasDescription ? figma.code`<p>${description}</p>` : ''}
+          ${media}
+        </div>
+      </div>`
+
 // Il breakpoint governa esclusivamente la resa Figma: nel kit è il CSS sullo
 // stesso markup a cambiare padding e superficie. Mappo tutti i valori per non
 // lasciare `undefined` nei metadata.
@@ -80,12 +101,12 @@ const classes = ['main-pills', toneClass, hasSeparator ? 'separator' : ''].filte
 export default {
   example: figma.code`
     <div class="${classes}">
-      <div class="main-pills-wrap">${content}</div>
+      <div class="main-pills-wrap">${heading}${content}</div>
     </div>
   `,
   id: 'main-pills',
   metadata: {
     nestable: true,
-    props: { tone: toneClass, separator: hasSeparator, breakpoint },
+    props: { tone: toneClass, separator: hasSeparator, breakpoint, hasTitle, title, hasDescription, description },
   },
 }
