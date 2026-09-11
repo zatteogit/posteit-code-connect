@@ -852,7 +852,9 @@ scrittura non sia quella.*
 - ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE o una VARIABILE è
   stantio, anche con la camminata fino alle foglie** (11/09: tre volte in un pomeriggio, una p3 diversa dal
   baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
-  numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca un round-trip dei `characters`.
+  numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca una scrittura sui `characters` **a due
+  passi** (`ch + ' '`, poi `ch`) — il round-trip a stringa identica a volte non ricalcola (32 TEXT a lg l'11/09 sera).
+  ⚠ E il predicato che sceglie i bersagli («altezza / interlinea non intera») accusa anche i TEXT con `paragraphSpacing`.
   *Dopo una scrittura tipografica, il verdetto è la SECONDA corsa.*
 - ⚠ **Un raster preso subito dopo una raffica di scritture è un FOTOGRAMMA** — può mostrare
   un layout a metà assestamento, con la geometria che l'API dichiara già pulita.

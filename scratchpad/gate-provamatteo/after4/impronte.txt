@@ -1,0 +1,13 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 11/09 sera — settimo giro (chiusura prima dell'handoff)
+# Scritture del giro: asse `align` su button-group (12 varianti), 13 label-text nascosti cancellati
+# (text-field 9 + text-area 4), alias lg di component/section/body/* rimessi (trovati dalla guardia
+# pop_gemelle.js), nudge a due scritture su 32 TEXT stantii a lg, e l'alias SM di
+# component/panel/lead/line-height rimesso su typography/body/line-height/large (era su `small`:
+# landing e premium −32 a sm, la p del pannello lead a 20/20 dove il kit dà 20/28, core.css:9663).
+# parte	n	impronta	baseline (before/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica — dopo la correzione del lead; prima 3946971980, landing 7488 / premium 7754)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica — dopo il nudge a due scritture; prima 1362840699)
+# I p*.txt sono copie di after3: le impronte sono FNV-1a sulle righe ordinate, quindi impronta identica = righe identiche.
+# p0/p2/p3 misurati PRIMA della scrittura sul lead (che tocca solo il modo sm), p1 dopo, in chiamata separata.

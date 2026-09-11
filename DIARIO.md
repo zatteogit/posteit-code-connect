@@ -19180,3 +19180,27 @@ Cronaca in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > l'allineamento sulla radice, e il cancello «identico» era una corsa stantia: a xs i tre bottoni del kit si
 > impilano (136), in Figma stavano in riga (68), −1336 per vetrina. Slot FILL + WRAP; l'allineamento torna sullo
 > slot (override accettato dall'API) e chiede un carrier proprio (RESIDUI §72t).
+
+## Il settimo giro: l'asse `align`, due alias ri-puntati e la chiusura prima dell'handoff (11/09, sera)
+
+Cronaca in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-provamatteoVOL/README.md)
+§«Settimo giro»; handoff in [`scratchpad/stress-provamatteoVOL/HANDOFF.md`](scratchpad/stress-provamatteoVOL/HANDOFF.md);
+cancello in `scratchpad/gate-provamatteo/after4/impronte.txt`: **1451243761 · 3716707128 · 1553767267 ·
+3976820568**, identiche al baseline su 204 frame. Eseguite le quattro decisioni dell'utente: asse `align`
+su `button-group` (12 varianti, Code Connect allineato), 13 `label-text` nascosti cancellati, i legami del
+pop chiusi come tocco involontario (guardia `tools/gate/pop_gemelle.js`), la fusione `content` +
+`content-wrap` decisa e lasciata al prossimo giro (RESIDUI §72y).
+
+> **Due pagine sorelle che divergono dello stesso numero a UNA banda nominano un valore per modo.** landing e
+> premium −32 a sm, ferme a xs/md/lg: `component/panel/lead/line-height` a sm puntava a `small` (20) dove la
+> sua stessa descrizione dice 28. Il confronto blocco per blocco col kit a 768 lo ha isolato in una corsa
+> (l'unico blocco diverso era il `content` col `panel tone=lead`); il totale della pagina diceva solo «−32».
+
+> **La guardia nuova ha trovato un alias ri-puntato novanta minuti dopo il censimento che lo dava a posto.**
+> `component/section/body/*` lg sui primitivi 16/24: non un residuo, un tocco in corso. Una guardia che si
+> lancia prima e dopo ogni cancello vale più di un censimento che si lancia una volta.
+
+> **Il nudge che sblocca una scatola TEXT stantia è a DUE scritture** (`ch + ' '`, poi `ch`): il round-trip
+> a stringa identica a volte non ricalcola. E il predicato «altezza / interlinea non intera» che sceglie i
+> bersagli accusa anche chi ha `paragraphSpacing`: i 3 residui per parte erano liste a paragrafi, non
+> scatole ferme.

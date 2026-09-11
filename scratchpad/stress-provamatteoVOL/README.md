@@ -495,3 +495,38 @@ valori dei `summary-field` a capo a xs, lista file di 04.01.02, «Continua» gri
 slot `Content` **vuoto** e dopo l'aggiornamento rende **100 px** (318 invece di 170). In library `panel` ha
 ora **`has-content`** (default acceso) sullo slot; cancello identico; **da ripubblicare**, poi sul consumer
 `has-content=false` su quel pannello.
+
+## Settimo giro (11/09, sera): l'asse `align`, i 13 label nascosti, due alias ri-puntati e la chiusura prima dell'handoff
+
+Cancello identico su 4/4 (`gate-provamatteo/after4/impronte.txt`: 1451243761 · 3716707128 · 1553767267 ·
+3976820568). Decisioni dell'utente in questo giro: **asse `align` su `button-group`**, **fondere `content` +
+`content-wrap`** (da fare, RESIDUI §72y), «probabilmente ho toccato qualcosa io» sui legami del pop (chiusa),
+**cancellare i 13 `label-text` nascosti** (fatto).
+
+| cosa | misura |
+|---|---|
+| `button-group` · asse **`align=left\|center\|right`** | 12 varianti `responsive × layout × align`; inline: `primaryAxisAlignItems` dello slot; stacked: `counterAxisAlignItems`; default `left`. Provato in sandbox che `createSlot` con lo stesso nome fonde la property quando la variante entra nel set. Code Connect `button-group-default.figma.ts` mappa `center → btn-container-center`, `right → btn-container-right`. Screenshot `rc6-button-group-set.png` |
+| 13 `label-text` nascosti | cancellati (text-field 9, text-area 4), nessuna istanza li accendeva |
+| `component/section/body/font-size\|line-height` lg | trovati dalla guardia nuova `tools/gate/pop_gemelle.js` **ri-puntati sui primitivi 16/24 un'ora e mezza dopo il censimento che li dava a posto**; rimessi su `component/abstract/advantage/*`; 32 TEXT a lg sbloccati col nudge a due scritture |
+| `component/panel/lead/line-height` **sm** | puntava a `body/line-height/small` (20) dove la descrizione stessa dice 28 da sm (`core.css:9663`): la `p` del pannello lead a 20/20, **landing e premium −32 a sm** (4 righe × 8). Trovato confrontando i blocchi del kit a 768 (`sonda_landing_sm*.mjs`) con quelli di Figma: unico blocco diverso, il `content` col `panel tone=lead`. Rimesso su `large`, p1 identica |
+
+> **Il cancello lanciato subito dopo una scrittura tipografica è stantio, e la camminata fino alle foglie
+> non lo sblocca: lo sblocca una scrittura sul TEXT.** Un round-trip `characters = ch` non basta sempre;
+> `characters = ch + ' '` e poi `= ch` (due scritture) ricalcola la scatola. 32 TEXT a lg su una parte, e
+> il verdetto del cancello è la corsa DOPO.
+
+> **Il predicato «altezza / interlinea non intera» accusa anche chi ha `paragraphSpacing`.** I 3 «stantii»
+> per parte rimasti dopo il nudge sono il `✓ Lorem…` di `card-reactive_icon` (3 × 24 + 2 × 8 = 88): non
+> sono stantii, e il predicato va scritto escludendoli (RESIDUI §72z).
+
+> **Quando due pagine sorelle divergono dello stesso numero a una banda sola, il difetto è un VALORE PER MODO
+> di un pezzo che condividono.** landing e premium −32 a sm, ferme alle altre tre bande: la variabile per
+> modo del lead con un solo modo sbagliato. Il confronto blocco per blocco col kit alla stessa larghezza lo
+> nomina in una corsa; il totale no.
+
+⚠ **Due alias ri-puntati in un pomeriggio, entrambi nel verso «costante dove il kit varia»**, trovati a ore
+di distanza dai censimenti che li davano a posto. La guardia `pop_gemelle.js` vede il caso lg; il caso sm
+(§72x) no. Prima di ogni cancello chiedere all'utente di non toccare le variabili tipografiche, e lanciare
+la guardia prima e dopo.
+
+Handoff per il prossimo agente: [`HANDOFF.md`](HANDOFF.md).
