@@ -560,6 +560,17 @@ La classe che **nessun censimento sui valori trova**, perché il numero torna:
   il totale è esatto e la distribuzione no. *La firma è che il cancello approvi.*
 - **un valore azzerato «perché non si vedeva»**: rende giusto dove è stato misurato e
   sbagliato altrove — ed è coerente con sé stesso, quindi nessun censimento lo trova.
+- ⚠ **il numero giusto misurato dall'ORIGINE sbagliata.** Un `top`/`left` CSS si conta dal
+  **blocco contenitore** (il primo antenato posizionato), non dalla scatola che si ha sotto
+  gli occhi: `.credenziali-attive` porta `top: 38.4px` rispetto al `.col-sm-12`, che sta 16
+  più in basso del `.panel-heading` — scritti dal pannello, i 38,4 rendono **16px più in
+  alto**, e il valore letto nel CSS «torna» a chiunque lo riverifichi. La firma è che un
+  nodo `ABSOLUTE` sbagli e **nessuna altezza si muova**.
+- ⚠ **N margini di coda ripiegati in UNO stacco solo.** Due righe che nel kit portano
+  ciascuna il proprio `margin-bottom` (16 e 20) diventano un `itemSpacing` di 36: il totale
+  è esatto, ma tutto lo spazio finisce **sopra** la seconda, che rende 20px più in basso con
+  altrettanti di vuoto in fondo. In auto-layout il margine di coda dell'ULTIMO figlio è il
+  `paddingBottom` del contenitore, mai il gap.
 
 ### 6. Gli alibi: perché un difetto sopravvive a tutti e tre i cancelli
 
@@ -635,6 +646,15 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   riga «spostane quattro» invece di «ridisegnane nove»; la **fase** di un motivo periodico
   trova uno sfasamento che l'estensione non vede; un delta **costante** su larghezze diverse
   falsifica una formula prima di qualunque esperimento.
+- **L'INCHIOSTRO PER RIGHE, dentro la finestra sospetta.** Un diff a blocchi
+  (`tools/gate/differenza.py`) accusa il 3-8% su due pagine che combaciano, perché Chromium e
+  il rasterizzatore di Figma non antialiasano i glifi allo stesso modo: su `posteid` le tre
+  regioni più estese erano tutte e tre **testo identico**. Il rilevatore che discrimina
+  scandisce le righe *con inchiostro* dei due PNG e produce due liste di intervalli: la
+  differenza fra i due `y0` **è** lo spostamento in pixel. Quattro righe di Python, e separa
+  «è più in basso di 20» da «è disegnato con un altro antialiasing». ⚠ E la firma delle fasce
+  (`fasce_png.py`) non discrimina dove c'è un **gradiente**: su `home` si frantuma in centinaia
+  di bande da 1px, e lì il predicato giusto è l'altro.
 
 ## Trappole dell'API Figma — una voce per trappola
 
@@ -862,11 +882,13 @@ scrittura non sia quella.*
   una chiamata e si scende solo in quelli nella seconda, oppure si spezza col **taglio
   interlacciato**. ⚠ Il costo è il **prodotto**, non la somma: una traversata per famiglia
   × 13 page va in timeout, una sola con join in memoria risponde subito.
-- **`get_screenshot` restituisce un URL, ha un tetto a 1024 px** sul lato lungo, e il
-  renderer **cappa a 32768** (una pagina più alta esce **riscalata**, e il suo diff non è
-  confrontabile con le altre bande). La **cache è chiavata sul contenuto del nodo**: due md5
-  identici provano la cache solo se in mezzo hai scritto. Un `maxDimension` più piccolo del
-  naturale **scala**, non ritaglia.
+- **`get_screenshot` restituisce un URL, e i 1024 px sul lato lungo sono il DEFAULT, non un
+  tetto** (misurato il 12/09): con `maxDimension` pari all'altezza naturale il render esce a
+  **scala 1** anche su un frame alto 6703, che è la condizione per affiancarlo al kit senza
+  riscalare. Il renderer **cappa a 32768** (una pagina più alta esce riscalata, e il suo diff
+  non è confrontabile con le altre bande), e un `maxDimension` più piccolo del naturale
+  **scala**, non ritaglia. La **cache è chiavata sul contenuto del nodo**: due md5 identici
+  provano la cache solo se in mezzo hai scritto.
 - ⚠ **Il cancello delle altezze lanciato nella chiamata DOPO una scrittura su uno STILE, una VARIABILE o la
   STRUTTURA DI UNA MAIN è stantio, anche con la camminata fino alle foglie** — e può essere stantio **due corse
   di fila**: il 12/09, dopo aver aggiunto uno slot a `content`, la prima corsa ha detto «identica» e la seconda

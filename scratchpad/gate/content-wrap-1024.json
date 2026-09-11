@@ -1,0 +1,170 @@
+{
+ "larghezza": 1024,
+ "misure": [
+  {
+   "slug": "posteid",
+   "file": "pages/posteit-area/iniziative/posteid/posteid.shtml",
+   "blocchi": [
+    {
+     "i": 0,
+     "classi": "content bg-cyan mb-0",
+     "content": {
+      "box": [
+       64,
+       64.27
+      ],
+      "marginBottom": 0,
+      "sfondo": "rgb(242, 248, 255)"
+     },
+     "wrap": {
+      "box": [
+       64,
+       64.27
+      ],
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "sfondo": "rgba(0, 0, 0, 0)",
+      "dipinge": false,
+      "classi": "content-wrap"
+     },
+     "container": {
+      "box": [
+       64,
+       64.27
+      ],
+      "padding": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "rowGap": 0
+     },
+     "righe": [
+      {
+       "tag": "div",
+       "classi": "row",
+       "box": [
+        64,
+        64.27
+       ],
+       "mT": 0,
+       "mB": 0
+      }
+     ],
+     "stacchi": []
+    },
+    {
+     "i": 1,
+     "classi": "content display-pop",
+     "content": {
+      "box": [
+       128.27,
+       168
+      ],
+      "marginBottom": 0,
+      "sfondo": "rgba(0, 0, 0, 0)"
+     },
+     "wrap": {
+      "box": [
+       168.27,
+       88
+      ],
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "sfondo": "rgba(0, 0, 0, 0)",
+      "dipinge": false,
+      "classi": "content-wrap"
+     },
+     "container": {
+      "box": [
+       168.27,
+       88
+      ],
+      "padding": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "rowGap": 0
+     },
+     "righe": [
+      {
+       "tag": "div",
+       "classi": "row",
+       "box": [
+        168.27,
+        88
+       ],
+       "mT": 0,
+       "mB": 0
+      }
+     ],
+     "stacchi": []
+    },
+    {
+     "i": 2,
+     "classi": "content bg-cyan",
+     "content": {
+      "box": [
+       296.27,
+       652.59
+      ],
+      "marginBottom": 0,
+      "sfondo": "rgb(242, 248, 255)"
+     },
+     "wrap": {
+      "box": [
+       296.27,
+       612.59
+      ],
+      "padding": [
+       32,
+       0,
+       32,
+       0
+      ],
+      "sfondo": "rgb(242, 248, 255)",
+      "dipinge": true,
+      "classi": "content-wrap content-bg bg-cyan mode-light"
+     },
+     "container": {
+      "box": [
+       328.27,
+       548.59
+      ],
+      "padding": [
+       0,
+       12,
+       0,
+       12
+      ],
+      "rowGap": 0
+     },
+     "righe": [
+      {
+       "tag": "div",
+       "classi": "row",
+       "box": [
+        328.27,
+        548.59
+       ],
+       "mT": 0,
+       "mB": 0
+      }
+     ],
+     "stacchi": []
+    }
+   ]
+  }
+ ]
+}

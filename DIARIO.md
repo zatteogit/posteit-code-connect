@@ -19383,3 +19383,46 @@ difetto non c'era.
 > dipinge **due box** — il `.content` e il `.content-wrap` che ci sta dentro con 32/32 di
 > padding proprio. Con un box solo non si tengono insieme; `wrap=nested` non serviva a
 > spostare un fondo, serve a tenere due livelli che il kit ha davvero.
+
+## Il cancello visivo che chiude la fusione, e tre difetti che nessuna altezza vedeva (12/09, sera)
+
+Un asse nuovo e 303 blocchi ristrutturati non muovono un pixel di altezza **per costruzione**:
+il confronto a scala 1 col kit era la sola verifica rimasta, e l'ho fatta su quattro schermate
+a 414 — `posteid` (l'unica che dipinge), `profilo` (una `flat` qualunque), `cerca-mappa` (uno
+dei grezzi di §65) e `home` (la più lunga, 6702) — più `posteid` a 768.
+
+**Verdetto: la fusione è pulita.** Su `profilo` la firma delle fasce combacia riga per riga,
+con l'unico scarto già dichiarato del rasterizzatore (`#fdfdfd` → 252). Sulle altre tre tutti
+i **bordi di fascia** e tutti i **fondi** combaciano: le divergenze stanno dentro i blocchi,
+non ai loro confini — cioè esattamente dove la migrazione non ha messo le mani.
+
+Verbale, misure e residui in `RESIDUI.md` §72y-septies. I tre difetti trovati — e chiusi —
+erano **tutti preesistenti**, e nessuno muove un'altezza: le quattro impronte restano
+`1451243761 · 3716707128 · 1553767267 · 3976820568`, confermate in due corse.
+
+> **Il cancello visivo non serve a trovare quello che cercavi.** Cercavo un colore o un ordine
+> di disegno rotti dalla fusione, e non c'erano; ho trovato due margini di coda ripiegati in
+> un gap, un `top` assoluto misurato dall'origine sbagliata e un fondo bianco senza ancora. È
+> la stessa lezione della firma delle fasce su `landing`: *uno strumento che guarda la resa
+> invece del modello non è vincolato dall'ipotesi con cui lo hai acceso.*
+
+> ⚠ **Il tetto di 1024 di `get_screenshot` era il DEFAULT, e l'avevo scritto come un limite.**
+> Con `maxDimension` pari all'altezza naturale il render esce a scala 1 anche su un frame alto
+> 6703. La riga di `CLAUDE.md` diceva il contrario da settembre, e quel numero decide se il
+> cancello visivo si può fare su una pagina lunga o no: *una costante scritta in una memoria
+> operativa va riprovata quando è lei a delimitare ciò che si può misurare.*
+
+> **Il diff a blocchi accusa il testo, e per tre regioni su tre mi ha mandato a guardare due
+> stringhe identiche.** Chromium e Figma non antialiasano i glifi allo stesso modo: l'8% di
+> blocchi «diversi» è rumore per costruzione. A nominare il difetto è stata una scansione
+> delle **righe con inchiostro** dentro la finestra sospetta — due liste di intervalli, e la
+> differenza fra i due `y0` *è* lo spostamento. Costa quattro righe, ed è ora in `CLAUDE.md`
+> fra i rilevatori.
+
+> **L'incoerenza fra bande sorelle ha detto quale delle quattro sbagliava.** Su `posteid` lo
+> slot `container` portava `gap 36 / padB 32` a xs e `gap 24 / padB 24`, `gap 32 / padB 32`
+> alle altre tre. Il kit non ha **nessuno** stacco fra le due righe: quei numeri sono i margini
+> di coda, e a sm/md/lg stavano già al posto giusto (gap = coda della prima riga, padB = coda
+> della seconda). A xs erano stati sommati e messi tutti e due sopra. *Non ho avuto bisogno del
+> kit per aprire il caso — solo per sapere chi aveva ragione, e non era la maggioranza per
+> caso: era la forma.*

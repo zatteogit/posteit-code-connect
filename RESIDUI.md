@@ -4327,3 +4327,72 @@ property ma una **ricostruzione**: il cambio di variante **parcheggia** il conte
 invece di spostarlo (misurato in sandbox), quindi servirebbero due spostamenti di nodi fuori e
 dentro uno slot per zero pixel. Dichiarata nella descrizione del set, dove guarda il prossimo
 censimento.
+
+### 72y-septies · Il cancello VISIVO chiude la fusione, e trova tre difetti che nessuna altezza vedeva — ✅ 12/09
+
+**La fusione è pulita.** Quattro schermate scattate a scala 1 e confrontate col kit alla stessa
+larghezza (`scatta_pagine.mjs --fermo` da una parte, `get_screenshot` con `maxDimension` pari
+all'altezza naturale dall'altra): su `profilo — xs` la firma delle fasce combacia **riga per
+riga**, e l'unica differenza è il livello di scarto già dichiarato del rasterizzatore
+(`#fdfdfd` → 252). Su `posteid`, `cerca-mappa` e `home` **tutti i bordi di fascia e tutti i
+fondi combaciano**: le divergenze stanno *dentro* i blocchi, non ai loro confini — che è
+esattamente ciò che la migrazione avrebbe potuto rompere e non ha rotto.
+
+⚠ **E il tetto di 1024 di `get_screenshot` è il DEFAULT, non il limite.** Con
+`maxDimension` pari all'altezza naturale il render esce a scala 1 anche su un frame alto
+6703 (`home — xs`): l'affiancamento col kit non ha bisogno di nessun riscalamento. La riga di
+`CLAUDE.md` che dava 1024 per tetto assoluto è stata corretta.
+
+**I tre difetti, tutti PREESISTENTI alla fusione, tutti chiusi.** Nessuno dei tre muove
+un'altezza: le quattro impronte restano `1451243761 · 3716707128 · 1553767267 · 3976820568`
+(somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`), verificate in **due corse**.
+
+1. **`posteid — xs`: due margini di coda ripiegati in un `itemSpacing` solo.** Lo slot
+   `container` del terzo blocco portava `gap 36` e `padB 32`; il kit non ha **nessuno** stacco
+   fra la riga delle card e la riga dell'accordion, e i 36 sono la somma di due margini di coda
+   **diversi** — 16 sotto le card, 20 sotto l'accordion. Messi tutti e due sopra, l'accordion
+   rendeva **20px più in basso** con altrettanti di vuoto in fondo, a totale invariato.
+   Corretto: `gap 16`, `padB 52`. *Le bande sorelle avevano già la distribuzione giusta* —
+   `gap` = margine di coda della prima riga, `padB` = margine di coda della seconda (sm 24/24,
+   md·lg 32/32) — ed è l'**incoerenza fra fratelli** ad aver detto quale delle quattro sbaglia.
+
+   | | kit: riga card · stacco · riga acc. | Figma prima: row-cards · gap · acc · padB |
+   |---|---|---|
+   | xs | 1050,19 · **0** · 122 | 1034,20 · **36** · 102 · 32 |
+   | sm | 791,59 · 0 · 126 | 767,60 · 24 · 102 · 24 |
+   | md | 430,59 · 0 · 118 | 398,60 · 32 · 86 · 32 |
+   | lg | 406,59 · 0 · 118 | 374,60 · 32 · 86 · 32 |
+
+2. ⚠ **`accordion_posteid-credentials`: un `top` assoluto misurato dall'origine sbagliata.**
+   Il kit dà `.credenziali-attive` `position: absolute; top: 38.4px` — ma il blocco contenitore
+   è il `.col-sm-12` **dentro** il `.panel-heading`, che sta 16 più in basso. In Figma i 38,4
+   erano scritti a partire dal pannello, quindi lo stato rendeva **16px troppo in alto** — su
+   `xs` **e** su `sm`, perché la variante è `breakpoint=xs-sm`. Corretto a `y 54,4`; l'inchiostro
+   ora combacia a 1px su tutte e due le bande (kit `1414..1425` / `1171..1182`, Figma
+   `1415..1426` / `1172..1183`). Il nodo è `ABSOLUTE`, quindi nessuna scatola si muove.
+
+3. **`abstract-search` dipingeva un fondo BIANCO che il kit non ha.** `#FFFFFF` legato a
+   `color/display/surface/default` sulla main, contro il `#FDFDFD` del `body` che il kit lascia
+   vedere: misurato con `elementsFromPoint` a 414, sotto quel punto **niente** dipinge —
+   `.content.display-pop`, `.content-wrap`, `.container`, la `.row` e la colonna sono tutte
+   trasparenti. E `abstract-search` **non è una classe del kit** (zero occorrenze in CSS e
+   markup): il bianco non ha ancora, e il fill è stato tolto. Vale per **24 istanze**, le sei
+   schermate `cerca-*` su quattro bande.
+
+> **Il confronto a blocchi accusa il TESTO, e il rilevatore che discrimina è l'INCHIOSTRO PER
+> RIGHE.** `differenza.py --blocco 8 --soglia 16` dà il 3-8% di blocchi diversi su due pagine
+> che combaciano, perché Chromium e il rasterizzatore di Figma non antialiasano i glifi allo
+> stesso modo — e su `posteid` le tre regioni più estese erano tutte e tre testo identico.
+> Quella che ha nominato il difetto è una scansione delle **righe con inchiostro** dentro la
+> finestra sospetta: due liste di intervalli `(y0, y1)`, e la differenza fra i due `y0` *è* lo
+> spostamento in pixel. Costa quattro righe di Python e separa «è più in basso di 20» da «è
+> disegnato con un altro antialiasing».
+
+**Restano aperte, e non sono della fusione**: le fasce di `cerca-mappa` fra 296 e 904 (la mappa
+e la lista dei risultati: è uno dei 16 frame grezzi di §65); su `home`, l'offset verticale di
+~8px del contenuto dentro le card dei due caroselli a xs (il `margin: -8px` del vendor: la
+ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora passate); e il
+`SEGNAPOSTO — Card Trendy soggetto 520×360`, che è **dichiarato** e sta in
+`SEGNALAZIONE-LIBRARY.md`, non qui. Il marchio grigio «Crescere sostenibili» compare come una
+regione da ~114 blocchi su **ogni** schermata: è la censura voluta del 26/08, e va saltata
+leggendo qualunque rapporto di questo cancello.
