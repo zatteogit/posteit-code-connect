@@ -19076,3 +19076,41 @@ Verbale in [`scratchpad/stress-provamatteoVOL/README.md`](scratchpad/stress-prov
 > **Ripubblicato: nove su nove.** `grid-column` importa dal consumer, e `link`, `title-link` e i quattro `button-*` stanno in libreria coi nomi del 03/09 per la prima volta. La voce a dello stress test e' chiusa dalla prova, non dalla rinomina.
 
 > **STRUCTURE puo' essere pubblicata** (decisione dell'utente, 10/09 notte). `main-pills` e `form-fieldset` restano STRUCTURE nella pill e senza punto nel nome; la guardia del tier verifica il punto solo su ATOM. Chiusa RESIDUI §72g-bis.
+
+## Il quarto giro: cinque schermate dalla libreria pubblicata (11/09, notte)
+
+Direttiva: *«prova ora a disegnare altre schermate e vediamo se abbiamo migliorato la situazione e
+se si può ancora migliorare»*. Cinque schermate fra quelle lasciate fuori il 10/09 — 01.02
+prefunnel, 11.01 QAV, 13.02 FEA, 15.01 scarica contratto, 16.03.02 KO — composte da
+`provamatteoVOL` con **soli import dalla libreria pubblicata**, cioè nella condizione di chi compone
+davvero. Verbale in `scratchpad/stress-provamatteoVOL/README.md` «Quarto giro»; note gialle sulla
+page di stress (sezioni 11052:1248 · 11053:1472 · 11056:1537 · 11058:1669 · 11060:1853, in fila a
+gap 80 dopo la modale); screenshot `rc4-*.png` / `orig4-*.png`.
+
+> **Il guscio si compone intero, e il costo è la profondità.** `content-pills › slot › grid-row ›
+> grid-column › slot › main-pills › slot`: sette livelli, tre slot, zero frame di struttura a mano
+> contro i quattro per schermata del primo giro. I pezzi che la library non ha scendono da 2–5 a
+> 0–2 per schermata, e i due che restano sono **senza ancora** (link inline nel label di una
+> checkbox, bottone SPID) o **asset** (avatar minore) — non decisioni di library.
+
+> **Una variante non è un modo, e si vede solo annidando.** `outcome` dentro `content-outcome`
+> resta a `breakpoint=xs` con Responsive pinnato a lg sul frame: l'asse è una variante, e il modo
+> non la muove. Su un'istanza di primo livello si cambia dal pannello; annidata, si entra. È la
+> stessa distinzione della sezione «Come si costruisce un asset complesso» (misure → FLOAT per
+> modo; struttura → variante), e qui il breakpoint dell'esito è struttura solo per storia —
+> RESIDUI §72j.
+
+> **Lo slot di `content-pills` aveva gap 0, e nessuna pagina d'esempio poteva dirlo.** I pannelli
+> nello slot si toccavano; l'`itemSpacing` dei due slot è ora legato a
+> `component/main-pills/margin-bottom` (16/24/32/32, `core.css:9509`), e le quattro impronte sono
+> **identiche** (1451243761 · 3716707128 · 1553767267 · 3976820568): nessuna delle 204 bande ha
+> più di un figlio nello slot. *Un cancello che non si muove qui non assolve: dice che il difetto
+> vive solo nei consumer* — da ripubblicare, RESIDUI §72m.
+
+> **Tre ancore cercate, due assenti, una tile.** Il link dentro il label di `.form-check`: zero
+> `<a>` su tutti i markup del kit. Il bottone «Entra con SPID»: il kit ha solo `.panel-tile-spid`,
+> una tile di stato in `posteid`. L'avatar minore: già in `SEGNALAZIONE-LIBRARY.md`. Tutte e tre
+> dichiarate nel nome del layer o nella nota, nessuna costruita.
+
+Altre voci: `outcome` con illustrazione fissa (swap manuale, §72k); voci del breadcrumb
+dell'abstract annidate e non property (§72l); `footer` md a lg 1199 (del set).

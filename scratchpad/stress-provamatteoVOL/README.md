@@ -337,3 +337,56 @@ nove set. Zero property senza nodo su 165, quattro impronte identiche al baselin
 ripubblicare: i nove compaiono ora fra le modifiche.
 
 **Ripubblicato**: `grid-column` importa dal consumer (set, 8 varianti, `push-1`), e i nove set risultano in libreria col nome locale — le sei famiglie `Is Link` hanno finalmente raggiunto i consumer coi nomi del 03/09. Il guscio è importabile per intero: voce **a** chiusa anche nella prova.
+
+## Quarto giro (11/09, notte): cinque schermate nuove dalla libreria PUBBLICATA
+
+Direttiva: *«prova ora a disegnare altre schermate e vediamo se abbiamo migliorato la situazione
+e se si può ancora migliorare»*. Stesse regole del primo giro — solo istanze, kit come criterio,
+tavola dei colleghi come contenuto — ma questa volta **tutto importato dal consumer dopo la
+pubblicazione**, cioè nella condizione di chi compone davvero. Cinque schermate fra quelle
+lasciate fuori il 10/09: 01.02 prefunnel (card Poste/SPID), 11.01 QAV, 13.02 FEA, 15.01
+scarica contratto, 16.03.02 KO. Sezioni sulla page di stress dopo la modale (y 10875 → 16940),
+ognuna con la sua nota gialla; screenshot `rc4-*.png` (ricomposizioni) e `orig4-*.png` (tavole).
+
+### Che cosa è cambiato per chi compone, misurato sulle cinque
+
+| | primo giro (8 schermate, 10/09) | quarto giro (5 schermate, libreria pubblicata) |
+|---|---|---|
+| guscio di pagina | **a mano**: container 1164 › row › col-lg-10 push-1 › col 946, coi numeri | `content-pills column=narrow` › `grid-row` › `grid-column` › `main-pills`, **tutto importato** (`remote: true`), zero frame di struttura |
+| stepper | fascia copiata da `form-01`, senza label | `content-stepper` con la label «Creazione account: N di 5» (il kit la rende, la tavola no) |
+| radio in linea | a mano, `toggle-single` affiancate | `toggle-group layout=inline` |
+| valore di sola lettura | TEXT battuti | `summary-field` (`has-link`/`link` disponibili) |
+| default dei controlli | 3 property da ribaltare per campo (icona, supporting, label) | 0 su `text-field`; su `select` solo il `placeholder` («Seleziona») |
+| esito | Title/Description cercando il TEXT; contenuto extra fuori dal pannello | property di testo; slot `Body` (qui spento) |
+| illustrazioni | segnaposto grigi | istanze remote della library illustrazioni/Loghi (KO, FEA, Poste Italiane, Spid) |
+| pezzi che la library non ha | 2–5 per schermata | **0–2**: avatar minore (asset), link inline nei label (senza ancora), bottone SPID (senza ancora) |
+
+**Il guscio si compone, e la profondità è il costo.** Un pannello sta a
+`content-pills › slot › grid-row › grid-column › slot › main-pills › slot`: sette livelli, di cui tre
+slot. Funziona — e da UI è «trascina nello slot» tre volte — ma ogni scrittura via script dentro
+uno slot materializzato va fatta **via percorso dal frame di pagina** (trappola già in `CLAUDE.md`:
+l'id nudo dopo la materializzazione manda i nodi in un ghost).
+
+### Quello che ancora blocca, per schermata (le note gialle lo ripetono sul posto)
+
+| schermata | resta | classe |
+|---|---|---|
+| 16.03.02 KO | `outcome` dentro `content-outcome` **eredita `breakpoint=xs`**: è una variante, non un modo, quindi pinnare Responsive lg sul frame non basta — si cambia la variante dell'istanza annidata | library |
+| 16.03.02 KO | l'illustrazione dell'esito è fissa (positivo): il KO chiede lo **swap manuale** dell'istanza remota (fatto: «Operazione - Annullata - richiesta negata») | library |
+| 15.01 | lo slot di `content-pills` aveva **gap 0** fra i pannelli (sovrascritto a 32 sull'istanza). In library l'`itemSpacing` dei due slot (`21834:5579`, `21834:5586`) è ora legato a `component/main-pills/margin-bottom` (16/24/32/32, `core.css:9509`) — **da ripubblicare** | library, corretta |
+| 15.01 · 13.02 | link inline nel label della checkbox («Leggi tutto», «Dichiaro di aver letto…»): la label è una property di testo. Nel kit **nessun `.form-check` porta un `<a>` nel label** → senza ancora, da dire ai colleghi | tavola |
+| 11.01 | le voci del breadcrumb dell'abstract sono **istanze annidate, non property** («Label», «Foglia» restano segnaposto) | library |
+| 11.01 | avatar «minore»: assente in library (già in `SEGNALAZIONE-LIBRARY.md`) → ellisse | asset |
+| 01.02 | «Entra con SPID»: il kit ha solo `.panel-tile-spid` (tile di stato in `posteid`), non il bottone → `button-solid` + icona, equivalente dichiarato nel nome | tavola |
+| tutte | `footer` md a lg resta **1199** su 1334 (voce già aperta nel set) | library |
+
+**Cancello**: le quattro impronte del dump altezze dopo il legame del gap di `content-pills` sono
+**identiche al baseline** (1451243761 · 3716707128 · 1553767267 · 3976820568, 204 frame, zero
+stantie, zero sbordi): nessuna delle 204 bande ha più di un figlio dentro lo slot di
+`content-pills`, quindi la correzione non muove le pagine di esempio e si vedrà solo nei consumer.
+
+**Trappole pagate in questo giro** (le due nuove sono in `CLAUDE.md`, sezione «Identità dei nodi»):
+un frame creato con `createFrame` dentro uno slot nasce `FIXED 100` di altezza e va portato a
+`HUG` prima di riempirlo; il `placeholder` di `select` è una property e non il testo del TEXT
+(«placeholder-text» resta se si scrive il nodo); un clone con testo cambiato tiene la scatola
+stantia finché non si tocca il sizing del frame interno.
