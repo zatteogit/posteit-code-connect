@@ -720,6 +720,17 @@ scrittura non sia quella.*
 - **`Object.values(v.valuesByMode)[0]` risolve al PRIMO modo, non a quello in vigore**:
   l'API che risolve nel contesto è **`variable.resolveForConsumer(nodo)`**. La firma
   dell'errore è che il valore «risolto» coincida con quello di `xs`.
+  ⚠ **E un risolutore scritto a mano che segue gli alias FUORI dalla collection inventa una
+  coincidenza** (12/09): risolvendo al `defaultModeId` della collection d'arrivo, le 12
+  variabili il cui `lg` punta a `semantic/typography-variant/…` — cioè il `pop` — risultano
+  identiche alla base, perché `Typography Variant` ha modi `default | pop` e il default *è* la
+  base. Si leggono come «il pop non scatta» e sono cablate bene. *Un risolutore o conosce il
+  modo in vigore, o dichiara di non conoscerlo e non conclude.*
+- ⚠ **Costante sul GREZZO e costante sul RISOLTO sono due domande, e sbagliano in direzioni
+  opposte** (12/09, `Responsive`: 71 contro 82). Lo **stesso alias** ai quattro modi può
+  risolvere `360 · 348 · 458 · 558` (forma giusta, sembra costante); **quattro alias diversi**
+  possono risolvere allo stesso numero (sembra responsive, è costante). Un censimento sui modi
+  li fa tutt'e due e stampa la differenza, che è essa stessa il dato.
 - **`getStyledTextSegments` è instabile alla PRIMA lettura** su un TEXT annidato: restituisce
   il testo intero col font del primo carattere. Si scarta la prima lettura, o si guarda il raster.
 - **`absoluteRenderBounds` di un vettore dentro un'istanza scalata è inaffidabile** e non si

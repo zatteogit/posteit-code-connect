@@ -19459,3 +19459,38 @@ sulla libreria e 93 sul file delle icone — e i quattro gate hanno potuto girar
 > `getEnum('breakpoint')` e quell'asse non esiste più — quindi resta aperta come decisione,
 > non come correzione. *Due righe di un rapporto che portano lo stesso nome sono spesso un
 > caso solo visto dai due lati.*
+
+## Le voci chiuse, e due censimenti che si sono smentiti da soli (12/09, notte)
+
+Giro di chiusura su richiesta dell'utente. Verbali in `RESIDUI.md` §45, §72y-nonies, §72y-decies
+e §73; quattro impronte identiche al baseline dopo ogni scrittura.
+
+**Chiuse**: le 11 voci del gate props (tre classi diverse, non una: maiuscola sbagliata, slot per
+variante letti con un nome solo, property lette su un nodo che non ne dichiara nessuna); il gate
+di copertura, che non sapeva leggere le proprie dichiarazioni; e **§45**, aperta dal 05/09 —
+`button-icon` ha ora `Icon Type`, INSTANCE_SWAP su 36 varianti su 36, con otto dei nove glifi del
+kit fra i valori preferiti.
+
+> **Due volte in un giro il censimento ha smentito la mia ipotesi di partenza, e in tutt'e due i
+> casi il rilevatore è stato contare la popolazione sana accanto al risultato.** Sui nomi per
+> variante stavo per «unificare in Figma», e quattro chiamate su nodi usa-e-getta hanno detto
+> che rinominare non fonde: lascia due property omonime, cioè il difetto che stavo correggendo
+> altrove. Sulle variabili di `Responsive` avevo dodici «pop rotti» e non lo erano: il mio
+> risolutore usciva dalla collection e leggeva `Typography Variant` al modo di *default*, che
+> per contratto vale quanto la base.
+
+> ⚠ **E una trappola l'ho pagata mentre la citavo.** Scrivendo la descrizione di `button-icon`
+> con un round-trip leggi→modifica→riscrivi ho aggiunto un livello di escaping a nove entità
+> già presenti — `&amp;lt;` è diventato `&amp;amp;lt;`. È la trappola scritta in `CLAUDE.md` da
+> settembre, e conoscerla non è servito a niente: a servire è stato il controllo nella **stessa
+> chiamata**, che l'ha riportato subito. *Una regola che vive solo nella memoria protegge chi
+> verifica, non chi scrive: il posto dove metterla è la guardia, non il paragrafo.*
+
+> **Sul rilievo dell'utente — «in Responsive ci sono un bel po' di variabili identiche ai 4
+> mode» — il numero che decide non è 70 ma NOVE.** Su 383, 301 variano; delle 70 costanti, 40
+> hanno sorelle che variano nella stessa famiglia (spostarle spaccherebbe la famiglia) e 21
+> portano un alias, cioè consumano la catena di tier. Restano 9 letterali, e tutti e nove hanno
+> già scritta la ragione per cui esistono: sono **aritmetica del kit che non ha nessun altro
+> posto dove vivere** — somme di padding che in CSS stanno su due elementi, `1.1rem`, `12 − 6`.
+> *La voce non è «togliere 70 variabili»: è che 30 stanno nella collection sbagliata, e l'API
+> non sposta una variabile fra collection.*

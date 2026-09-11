@@ -2442,7 +2442,7 @@ ridotto a un intero, e non chiede di ricucire il TSV a mano.
 opposto dentro la stessa parte danno la stessa somma — è già successo due volte.
 
 
-### 45 · `button-icon` non espone `Icon Type`, e il glifo si cambia solo con `swapComponent` — ⚪ aperta il 05/09
+### 45 · ~~`button-icon` non espone `Icon Type`~~ — ✅ CHIUSA il 12/09
 
 Trovata componendo la pillola [10] Buttons di `ui-elements-form`, dove il kit mette la freccia
 `001b-arrow-forward-m` su tutti e 48 i cta di lg. Il set (`9175:59885`, 36 varianti) dichiara
@@ -2479,6 +2479,31 @@ default e' `019a-plus-m`, che da solo copre l'83%. *Resta da fare la scrittura*:
 sul SET (`9175:59885`, 36 varianti) piu' il `componentPropertyReferences` sul nodo icona di
 ognuna — e le sei code lunghe da un'occorrenza dicono che senza la property il pannello non
 permette di comporle affatto.
+
+**✅ SCRITTA IL 12/09.** `Icon Type#22363:0`, INSTANCE_SWAP sul SET, **36 varianti su 36**
+cablate (`componentPropertyReferences = { mainComponent }` sul nodo icona), `defaultValue`
+`10528:15802` = `dettaglio/019a-plus-m`. **Zero altezze mosse** sulle varianti e **quattro
+impronte identiche al baseline** (1451243761 · 3716707128 · 1553767267 · 3976820568). Nei
+`preferredValues` otto dei nove glifi del censimento, cosi' il pannello li offre senza entrare
+nell'albero; il nono, `007b-expand-less-m`, **non ha nessuna istanza in questo file** e quindi
+non se ne puo' leggere la key — dichiarato nella descrizione del set, si aggiunge scegliendolo
+una volta dalla library.
+
+> ⚠ **`defaultValue` di una INSTANCE_SWAP vuole l'ID DEL NODO, non la key** — e il primo
+> tentativo e' fallito con «Property value is incompatible with component property type»
+> passando `icona.key`. La trappola era gia' scritta in `CLAUDE.md` («`Icon Type` vuole l'id del
+> nodo, non la key») e l'avevo applicata al contrario. A dirmi la forma giusta e' stato leggere
+> la definizione di una property INSTANCE_SWAP che esiste gia' nel file (`list-item`), invece di
+> dedurla: `{type, defaultValue: '10528:15000', preferredValues: [{type:'COMPONENT', key}]}` —
+> *l'id nel default, la key nei preferiti, nello stesso oggetto.*
+
+> ⚠ **E scrivendo la descrizione del set ho aggiunto io un livello di escaping.** Il round-trip
+> leggi→modifica→riscrivi ha portato `&amp;lt;a href&amp;gt;` a `&amp;amp;lt;` — **nove doppie**,
+> la trappola gia' documentata, pagata mentre la citavo. Riparata decodificando fino al punto
+> fisso (due giri) e riscrivendo nella **forma stabile**, che non contiene nessuno dei cinque
+> caratteri: `«a href»`, `”`, `’`. Censimento dopo: **zero entita'**. *Una trappola scritta nella
+> memoria non protegge chi scrive: protegge chi verifica — e il controllo che la trova costa una
+> riga (`d.match(/&amp;(amp|lt|gt|quot|#\d+|apos);/g)`), da fare nella stessa chiamata.*
 
 ⚠ **E il censimento e' stato sbagliato una volta prima di essere giusto**: un `cd` in un comando
 precedente aveva spostato la working directory, la radice relativa non esisteva piu' e la
@@ -4540,3 +4565,54 @@ inseguire un bersaglio che si muove»*. Risolti i due id: `3969:30230` è un `CO
 esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
 
 Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.
+
+### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — 🟡 misurata il 12/09
+
+Rilievo dell'utente: *«nella collection responsive ci sono un bel po' di variabili che sono
+identiche ai 4 mode»*. È vero, e la collection ha un contratto preciso — «cambia col contesto»
+(criterio §1.1 del 06/09) — quindi una costante lì dentro **dichiara il falso**. Ma il conto
+onesto riduce la lista di otto volte.
+
+| | n | |
+|---|---:|---|
+| variabili in `Responsive` | **383** | |
+| **variano** (sul valore RISOLTO) | **301** | fanno il loro lavoro |
+| costanti ai quattro modi | **70** | il rilievo |
+| · di cui con **sorelle che variano** nella stessa famiglia | **40** | *coerenza di famiglia*: spostarle spaccherebbe la famiglia fra due collection |
+| · di cui in famiglie **tutte costanti** | **30** | i candidati, in 22 famiglie |
+| · · che portano un **ALIAS** a un semantico o a un primitivo | **21** | §2-bis: un alias è *consumo della catena*, non una misura locale — sostituirlo con un letterale romperebbe la catena di tier |
+| · · che portano un **LETTERALE** | **9** | i soli candidati veri |
+
+⚠ **E tutti e nove i letterali hanno già una descrizione che li giustifica**, e sono la stessa
+cosa: **aritmetica del kit che non ha nessun altro posto dove vivere** —
+`component/accordion/item/header-padding-y` (10) è *«SOMMA di due padding che in CSS stanno su
+due elementi»*, `component/header/wrap/padding` (6) è *«`tech/grid/margin` (12) meno i 6 del
+`margin: 0 -6`»*, `component/abstract/hero/padding-bottom` (53) è *«somma di due misure che in
+Figma cadono sullo stesso nodo»*, e i due `17,6` sono `1.1rem` del kit. Il criterio §1.4 li
+tiene: sono **l'unico posto in cui quella derivazione è scritta**.
+
+**Quindi la voce non è «togliere 70 variabili»: è che 30 stanno nella collection sbagliata** —
+`Component` (modo unico `valore`) o `Semantic`, non `Responsive`. ⚠ E il costo non è simbolico:
+**l'API non sposta una variabile fra collection**, quindi «correggere» vuol dire crearne una
+nuova, ripuntare ogni consumatore e cancellare la vecchia — per **zero differenza di resa**. È
+esattamente il caso in cui, dice `CLAUDE.md`, *la fedeltà non discrimina e si sceglie con altri
+argomenti, dichiarando che è una scelta*. Proposta: **le 40 di coerenza restano e si dichiarano**
+(altrimenti il prossimo censimento le ri-accusa), le 30 si spostano **per famiglia, dentro il
+giro della schermata che le consuma**, non in una passata sola.
+
+> ⚠ **Il predicato grezzo e quello risolto sbagliano in DIREZIONI OPPOSTE, e vanno fatti
+> tutt'e due.** Costanti sul grezzo **71**, sul risolto **82**: non è che uno sia più severo.
+> Uno (`tech/grid/wrap/min-width/sm-6`) porta **lo stesso alias** ai quattro modi e risolve
+> `360 · 348 · 458 · 558` — sembra costante e è la forma giusta. Dodici fanno l'opposto:
+> quattro alias *diversi* che risolvono allo stesso numero. *Un censimento sui valori grezzi e
+> uno sui risolti non sono due precisioni della stessa domanda: sono due domande.*
+
+> ⚠ **E le dodici erano un FALSO POSITIVO MIO, verificato prima di riportarlo.** Sembravano
+> «il `pop` che non scatta»: il loro modo `lg` punta a `semantic/typography-variant/…` mentre
+> `xs/sm/md` puntano al primitivo. Ma `Typography Variant` è una collection con modi
+> **`default | pop`**, e il mio risolutore la leggeva al modo di **default** — che per contratto
+> vale quanto la base. *Sono cablate bene.* È la trappola già scritta («il valore risolto
+> coincide con quello di `xs`: è la firma dell'errore»), vista da un'altra faccia: **risolvere
+> un alias che esce dalla collection al modo di default della collection d'arrivo inventa una
+> coincidenza.** Un risolutore onesto o conosce il modo in vigore, o **dichiara** di non
+> conoscerlo e non conclude.
