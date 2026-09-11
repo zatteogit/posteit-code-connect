@@ -390,3 +390,55 @@ un frame creato con `createFrame` dentro uno slot nasce `FIXED 100` di altezza e
 `HUG` prima di riempirlo; il `placeholder` di `select` è una property e non il testo del TEXT
 («placeholder-text» resta se si scrive il nodo); un clone con testo cambiato tiene la scatola
 stantia finché non si tocca il sizing del frame interno.
+
+## Quinto giro (11/09): il criterio è il plug&play, senza perdere la resa
+
+Direttive del giro: *«vedo che ci sono cose fatte con frame grezzi… dobbiamo evitarlo»*; *«in nessun
+caso hai usato lo shell body»*; *«il footer è diverso da quelli in libreria, sei autorizzato a non usare
+il component»*; *«lo scopo del test è rendere la composizione il più plug&play possibile, senza perdere
+la resa rispetto al kit»*; *«togliere "pills" dai nomi»*. Risposte alle domande poste: nome **panel /
+content-panel**, titolo del pannello **come property**, riga di campi **`form-row` columns × breakpoint**,
+footer dei funnel **`area=funnel`**.
+
+### Che cosa è cambiato nella library (cancello a impronte identiche: 1451243761 · 3716707128 · 1553767267 · 3976820568)
+
+| # | modifica | perché (attrito misurato) |
+|---|---|---|
+| 1 | **`main-pills` → `panel`**, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, `.pill-showcase-image` → `.panel-showcase-image`; slot `Panel Full/Narrow`; 16 variabili `component/panel/*`, `panel-showcase/*`; 4 blocchi | «pills» è gergo dei frontend; l'ancora `.main-pills` resta nel kit e nei template. `presentation=pills` dell'accordion resta: è la classe del kit `.panel-group-pills` |
+| 2 | **`panel`: intestazione come property** — `has-title`/`Title` (h2.area-heading.mt-0), `has-description`/`Description` (p), slot `Media` a destra; tutto spento di default | su 6 tavole il titolo del pannello con avatar/illustrazione era un frame grezzo; nel kit è la prima `.row › .col-sm-12` del pannello (`pills-light-genericform-summary.html:4-6`), margini 8 (`core.css:251-257`, `:7795`) |
+| 3 | **`form-row`** (nuovo building block, Layout): `columns=1\|2\|3` × `breakpoint=sm-md-lg\|xs`, colonne FILL senza morsetti, gap `tech/grid/gutter-width`, xs impilato | la riga a due campi è la struttura più frequente dei form (58 righe a 2 colonne su 403 nel kit); con `grid-row › grid-column` chiedeva quattro livelli e due morsetti da sciogliere (a lg `content/col-6` = 558: due non stanno in 896) |
+| 4 | **`button-group`** (ex `.button-group`) pubblicato come building block; slot a HUG e radice a MIN, così l'allineamento si sceglie sulla radice dell'istanza | il `.btn-container` di chiusura era un frame grezzo su 13 schermate; l'allineamento della radice era inerte (slot FILL) |
+| 5 | **`footer area=funnel`**: le tre varianti «sola banda extra senza marchio» spostate da `footer_milano-cortina` (id invariati, zero consumatori sulle pagine di esempio) | è il footer delle tavole dei colleghi (56 a md, 88 a xs); non è Milano Cortina e non è il VOL del kit (banda gialla + extra col marchio, 68 consumatori). Senza ancora, dichiarato |
+| 6 | `summary-field`: `paddingBottom` 24 (il margin-bottom del `.form-group`, come `text-field`) | senza, due valori di sola lettura si toccavano |
+| 7 | `content-panel`: gap dello slot legato a `component/panel/margin-bottom` (era 0) — già fatto il giro prima | i pannelli nello slot si toccavano |
+
+Ricette di composizione dopo il giro: **`body › [header] · [abstract, content-stepper, content-panel › panel ›
+[form-row, toggle-group, summary-field…], button-group] · [footer area=funnel]`** — solo istanze e slot, zero
+frame e zero override.
+
+### Sulla page di stress, prima della ripubblicazione
+
+- Le 12 radici sono istanze di **`body`** (header/main/footer negli slot), a altezza identica.
+- I 4 form del primo giro sono passati a `content-stepper` + `content-pills narrow`; i `main-pills-wrap`
+  sono sciolti ovunque; su 05.02-DP le tre righe di campi sono `grid-row`/`grid-column` (con i morsetti
+  sciolti a mano: è questa misura che ha prodotto `form-row`), i radio in linea `toggle-group inline`, i
+  valori di sola lettura `summary-field`, il blocco PEP `form-fieldset`.
+- Le 12 pagine usano `footer area=funnel`.
+- ⚠ Tutto il resto (form-row, intestazione del pannello, button-group, `panel`) **arriva ai consumer solo
+  con la pubblicazione**: le ricomposizioni si rifanno dopo.
+
+### Misura del kit sulla domanda «content › wrap › content-wrap › container è la struttura più pratica?»
+
+Sui 54 assemblati (`tools/ssi_inline.py` + parser DOM): **250 `.content`**, 184 con **un solo**
+`.content-wrap`, 64 con due o tre e **tutti e 64 sono `content-multiwrap`** (che ha già il suo
+componente), 2 senza. Il `.content` dipinge in 14 casi (tutte intestazioni con componente proprio), il
+`.content-wrap` in 141. Un container per wrap in 332 casi su 338; una riga per container in 296 su 346;
+una colonna per riga in 340 su 403. **Fuori da `content-multiwrap` i due livelli sono 1:1**: la fusione
+in un solo componente `content` (fondo come property, slot = righe) toglierebbe un livello e uno slot a
+ogni fascia senza perdere un caso del kit. Decisione aperta (RESIDUI §72p).
+
+### Trappole pagate (in `CLAUDE.md`)
+
+Spostare nodi da un frame grezzo in uno slot dentro un ciclo invalida i proxy del frame sorgente;
+`createInstance()` congela l'altezza (grid-column e form-row nascono `FIXED`); `clone()` di una variante
+con slot degrada lo slot a FRAME; i morsetti di `grid-column` sono del primo livello.

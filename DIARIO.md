@@ -19114,3 +19114,30 @@ gap 80 dopo la modale); screenshot `rc4-*.png` / `orig4-*.png`.
 
 Altre voci: `outcome` con illustrazione fissa (swap manuale, §72k); voci del breadcrumb
 dell'abstract annidate e non property (§72l); `footer` md a lg 1199 (del set).
+
+## Il quinto giro: plug&play senza perdere la resa (11/09)
+
+Direttive: niente frame grezzi nelle ricomposizioni, `body` come radice, footer delle tavole
+autorizzato fuori dal componente, «pills» fuori dai nomi, e il criterio dichiarato: *rendere la
+composizione il più plug&play possibile senza perdere la resa rispetto al kit*. Verbale in
+`scratchpad/stress-provamatteoVOL/README.md` «Quinto giro».
+
+> **Il modo giusto di leggere un frame grezzo è chiedersi quale componente manca, non rifarlo a
+> mano meglio.** La migrazione a script di 05.02-DP — `grid-row › columns › grid-column › content`
+> con i morsetti da sciogliere, il titolo del pannello come TEXT con stile scelto a mano, il
+> `.btn-container` senza carrier pubblicato — ha prodotto tre componenti: `form-row` (colonne FILL,
+> nel kit sono percentuali della riga), l'intestazione di `panel` come property con lo slot `Media`,
+> `button-group` pubblicato con l'allineamento sulla radice. Il cancello è rimasto identico su
+> tutte e quattro le parti: aggiungere carrier spenti di default non muove un pixel.
+
+> **«Pills» esce dai nomi, non dalle ancore.** `panel`, `content-panel`, `panel-showcase`: la
+> classe `.main-pills` resta nel kit, nei template Code Connect e nelle descrizioni; `presentation=pills`
+> dell'accordion resta perché è `.panel-group-pills` del kit — quando il termine è del kit, resta.
+
+> **Un footer che non esiste nel kit ha comunque un posto giusto nella famiglia.** Le tre varianti «sola
+> banda extra senza marchio» erano in `footer_milano-cortina` senza esserlo: ora sono `footer
+> area=funnel`, id invariati, zero consumatori sulle pagine di esempio, dichiarate senza ancora.
+
+> **Il kit risponde alla domanda sulla struttura del guscio.** 184 `.content` su 186 hanno un solo
+> `.content-wrap`: fuori da `content-multiwrap` i due livelli sono 1:1, e la fusione è una decisione
+> (RESIDUI §72p), non una misura da fare.

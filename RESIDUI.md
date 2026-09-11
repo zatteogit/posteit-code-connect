@@ -4040,3 +4040,14 @@ struttura a mano; i pezzi mancanti per schermata scendono da 2–5 a 0–2. Rest
 
 Resta aperta anche **e-bis** (icona dentro il valore di sola lettura) e la voce del `footer` md a
 lg (1199 su 1334), che è del set e non di questo stress test.
+
+**Stato all'11/09 (quinto giro, plug&play):** **m CHIUSA** (ripubblicata); **o CHIUSA** come equivalente
+dichiarato; la library ha ora `panel` (ex main-pills) con intestazione a property, `form-row`,
+`button-group` pubblicato, `footer area=funnel`. Voci nuove:
+
+| # | voce | misura | per chiudere |
+|---|---|---|---|
+| p | **`content` + `content-wrap` in un componente solo?** | sui 54 assemblati 184 `.content` su 186 (esclusi i 64 `content-multiwrap`) hanno UN `.content-wrap`; il `.content` dipinge solo nelle 14 intestazioni, che hanno componente proprio | decisione dell'utente: fondere (fondo come property, slot = righe; −1 livello e −1 slot per fascia) o tenere i due livelli per fedeltà al DOM |
+| q | **slot con default da cancellare** (`toggle-group` 3 radio, `content-panel` un pannello) | chi inserisce deve prima togliere i default: 3 rimozioni per ogni gruppo di radio | ridurre i default a 1 dopo il censimento dei consumatori che li tengono (le bande di `form-privacy`), o `displayEmptyByDefault` |
+| r | **le ricomposizioni della page di stress vanno rifatte coi pezzi nuovi** (form-row, intestazione, button-group) | oggi 05.02-DP usa grid-row/grid-column con i morsetti sciolti a mano; le altre 12 hanno ancora righe grezze, contenitori bottoni grezzi e titoli a mano | dopo la ripubblicazione: rifare e contare i passi per schermata |
+| s | **`outcome` illustrazione fissa e `breakpoint` ereditato** (= j, k) | invariati | come j/k |
