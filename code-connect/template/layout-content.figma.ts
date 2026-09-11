@@ -29,11 +29,15 @@ const instance = figma.selectedInstance
 //   sparire è un livello di FIGMA, non uno del DOM.
 //
 // `nested` — il `.content-wrap` resta un box suo, e serve i **30** blocchi in
-//   cui quel livello fa un lavoro che la forma fusa non può fare:
-//   ⚠ otto DIPINGONO (`posteid`: `.content-wrap` con fondo `#f2f8ff` e
-//     `padding: 32 0`), e siccome qui il `margin-bottom` è modellato come
-//     `padding-bottom`, fondere i due livelli stenderebbe il fondo **anche
-//     sotto il margine**: con un box solo non c'è modo di evitarlo;
+//   cui quel livello fa un lavoro che la forma fusa non può fare: porta un
+//   FONDO proprio, oppure un PADDING proprio.
+//   ⚠ Il caso che decide, misurato nel DOM a 414 su `posteid`: il kit dipinge
+//     il `.content` (`content bg-cyan`) **e**, sul blocco grande, anche il
+//     `.content-wrap` (`content-wrap content-bg bg-cyan mode-light`, padding
+//     32/0/32/0). Sono **due box dipinti**, non uno — e siccome qui il
+//     `margin-bottom` del `.content` è modellato come `padding-bottom`, un box
+//     solo non può tenere insieme «fondo del content» e «fondo del wrap con un
+//     padding proprio dentro»;
 //   · gli altri 22 sono composizioni senza contenitore dedicato
 //     (`abstract-search`, `hero-content-double`) o frame grezzi in attesa di
 //     componente (RESIDUI §65): `cerca-mappa`, `cerca-mappa-risultati`,

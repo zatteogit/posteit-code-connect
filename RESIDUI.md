@@ -4287,3 +4287,43 @@ che questa sessione non ha.
 | `posteid — xs`, due blocchi | Sono rimasti in `wrap=flat` perché il primo giro li aveva già migrati prima che esistesse la regola «salta chi dipinge»: vanno riportati a `nested`, e il loro `content-wrap` va **ricostruito** (l'istanza era stata rimossa). |
 | cancello VISIVO | Un asse nuovo e 303 blocchi ristrutturati non muovono un pixel di altezza **per costruzione**: il confronto a scala 1 con il kit è l'unico che può vedere un colore o un ordine di disegno sbagliato. |
 | snapshot Code Connect | Da rigenerare col token, poi i due gate. |
+
+### 72y-sexies · `posteid`: la premessa della decisione era SBAGLIATA, e non c'è niente da normalizzare — ✅ 12/09
+
+La decisione dell'utente («normalizza il fondo sul livello che il kit dipinge») poggiava su una
+mia frase — *«il kit dipinge `.content-wrap`»* — che il DOM smentisce. La frase veniva da
+`sonda_content_wrap.mjs`, che nella tabella a schermo stampava **solo la colonna del wrap**: il
+campo `content.sfondo` era nel JSON e non lo avevo guardato.
+
+**Che cosa dipinge davvero `posteid`, misurato a 414:**
+
+| blocco | classi del `.content` | fondo del `.content` | classi del `.content-wrap` | fondo del wrap |
+|---|---|---|---|---|
+| #0 (64,27) | `content bg-cyan mb-0` | **`#f2f8ff`** | `content-wrap` | trasparente |
+| #1 (154) | `content display-pop` | trasparente | `content-wrap` | trasparente |
+| #2 (1276,19) | `content bg-cyan` | **`#f2f8ff`** | `content-wrap content-bg bg-cyan mode-light` (pad 32/0/32/0) | **`#f2f8ff`** |
+
+**Figma rispecchia già esattamente questo**, su tutte e quattro le bande: gli otto blocchi
+portano `#f2f8ff` sul `content`, e i tre grandi in forma `nested` lo portano **anche** sul
+`content-wrap` interno. Nessuna scrittura da fare: la voce è chiusa perché il difetto non
+esiste.
+
+> **Una sonda che non stampa una colonna la cancella dal ragionamento.** Il dato giusto era
+> già su disco dalla mattina, nello stesso file JSON da cui avevo tratto la distribuzione dei
+> padding: a mancare non era la misura, era la riga di `console.log`. *Il correttivo è lo
+> stesso già scritto per i censimenti — stampare accanto al risultato l'elenco di ciò che si
+> è guardato — applicato a una sonda invece che a una camminata.*
+
+**E il caso che decide l'asse resta, più forte di prima**: sul blocco #2 il kit dipinge **due
+box**, non uno — il `.content` e il `.content-wrap` che ci sta dentro con un padding proprio di
+32/32. Con un box solo non si tengono insieme «fondo del content» e «fondo del wrap con un
+padding dentro»: è la ragione misurata per cui `wrap=nested` esiste.
+
+⚠ **Scelta DICHIARATA, non un'incoerenza da uniformare**: i due blocchi di `posteid` a **xs**
+restano `flat` mentre i gemelli a sm/md/lg sono `nested`. A xs la resa è identica — i due box
+del kit portano lo **stesso** colore, quindi un box solo dipinge la stessa area, e il totale
+combacia col kit (1811,4807 contro 1811,4531) — e riportarli a `nested` non è una scrittura di
+property ma una **ricostruzione**: il cambio di variante **parcheggia** il contenuto dello slot
+invece di spostarlo (misurato in sandbox), quindi servirebbero due spostamenti di nodi fuori e
+dentro uno slot per zero pixel. Dichiarata nella descrizione del set, dove guarda il prossimo
+censimento.

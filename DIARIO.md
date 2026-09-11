@@ -19361,3 +19361,25 @@ impronte identiche al baseline misurate dopo ognuno dei tre passi.
 > nuovo non sa niente, quindi il mio enum non poteva verificarlo: l'ho verificato leggendo il
 > set. *Un rosso che nessuno può leggere nasconde il prossimo drift vero quanto un verde*, e la
 > cura è rigenerare il dump, non aggiustare il template finché il gate tace.
+
+### La premessa sbagliata su `posteid`, e la colonna che non avevo stampato (12/09, quinta parte)
+
+Verbale in `RESIDUI.md` §72y-sexies. Nessuna scrittura di resa: la voce si chiude perché il
+difetto non c'era.
+
+> ⚠ **Avevo fatto prendere all'utente una decisione su una premessa falsa.** Gli avevo scritto
+> che «il kit dipinge `.content-wrap`, e Figma mette il fondo sul `.content`»; il DOM dice che
+> a 414 `posteid` rende `content bg-cyan` sul `.content` di due blocchi su tre, e sul terzo
+> dipinge **anche** il `.content-wrap`. Figma rispecchiava già il kit su tutte e quattro le
+> bande. *La misura giusta stava nel JSON della mia stessa sonda dalla mattina: a mancare non
+> era il dato, era la colonna nella tabella che avevo stampato.*
+
+> **Il correttivo è quello che questo file ha già scritto per i censimenti, applicato alle
+> sonde.** «Stampare accanto al risultato l'elenco di ciò che si è visitato» vale identico per
+> i campi: una colonna che la sonda misura e non mostra è una colonna che non esiste per chi
+> legge — e in questo caso ha prodotto una diagnosi, una domanda all'utente e una decisione.
+
+> **E il caso che decide l'asse ne esce rafforzato, non indebolito.** Sul blocco grande il kit
+> dipinge **due box** — il `.content` e il `.content-wrap` che ci sta dentro con 32/32 di
+> padding proprio. Con un box solo non si tengono insieme; `wrap=nested` non serviva a
+> spostare un fondo, serve a tenere due livelli che il kit ha davvero.
