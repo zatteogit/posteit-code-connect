@@ -4616,3 +4616,93 @@ giro della schermata che le consuma**, non in una passata sola.
 > un alias che esce dalla collection al modo di default della collection d'arrivo inventa una
 > coincidenza.** Un risolutore onesto o conosce il modo in vigore, o **dichiara** di non
 > conoscerlo e non conclude.
+
+### 74 · Le illustrazioni della page `Image assets` NON sono duplicati della library — ✅ 12/09, risposto sul thread
+
+Commento aperto dell'utente (10/09, thread 1920406352 su `13191:106064`): *«controllare che le
+illustrazioni non siano dei duplicati di cose presenti nella library dedicata. In quel caso,
+toglierle da qui e sostituire le istanze»*. Tocca una regola non negoziabile — icone **e
+illustrazioni** si prendono sempre dalla library esterna — quindi valeva una misura vera.
+
+**Esito: zero duplicati, su 14 coppie confrontate a vista.**
+
+| | n |
+|---|---:|
+| componenti locali in «Immagini di esempio» | **44** |
+| catalogo della library esterna (REST `/v1/files/:key/components`) | **2932** componenti, **2173** nomi distinti |
+| · di cui sulle pagine **Web** | 710 (291 Hero, 271 Badge-Reactive, 145 +3) |
+| locali con almeno un nome plausibile | 25 su 39 |
+| coppie verificate **visivamente** a scala 1 | 14 |
+| duplicati trovati | **0** |
+
+> ⚠ **Il join sui nomi produce candidati, non verdetti — e qui avrebbe sbagliato QUATTORDICI
+> volte su quattordici.** `ico-cloud-lettera` ↔ «Lettera» fa **1.00** di somiglianza e sono due
+> disegni che non si somigliano affatto: una scena con la buca delle lettere contro un badge con
+> una busta. `ico-generic-business` è una valigetta, `ico-reactive-Business` un uomo in giacca.
+> *La regola già scritta — «il nome di un file non identifica un asset: la CARTELLA fa parte
+> dell'identità» — qui si legge al rovescio: **il nome somiglia proprio dove l'asset è diverso**,
+> perché i due lati nominano lo stesso SOGGETTO con vocabolari diversi.*
+
+> **E i punteggi più alti erano tutti sulla library sbagliata.** I 1.00 (`Lettera`,
+> `Raccomandata`, `Risparmio`, `SIM`, `Risparmia tempo`) stanno su **`Illustrazioni APP`**, che
+> per un kit **web** è un'altra library: stesso soggetto, altra mano. Un censimento che non
+> separa le due pagine trova cinque «duplicati» che non esistono.
+
+**La ragione per cui non ci sono duplicati è STRUTTURALE, e vale anche in futuro**: **38 delle
+44** portano un fill `IMAGE`, cioè sono i **PNG che il kit stesso spedisce**, mentre la library
+tiene illustrazioni **vettoriali**. Le due popolazioni non si sovrappongono per costruzione. I
+casi davvero a rischio sono i **5 vettoriali** — `ico-cloud-lettera`, `ico-cloud-raccomandata`,
+`ico-cloud-risparmia-tempo`, `ico-upload`, `payments-ppevo` — guardati uno per uno: disegni
+diversi anche loro. I primi due erano già stati creati qui il 19/08 dopo un censimento che li
+dava assenti dalla library, e la misura di oggi lo conferma.
+
+⚠ **Trovato di passaggio, e aperto**: `cart-promo` (160×160, `17464:46`) rende un **cerchio
+grigio pieno**. O è un segnaposto — e allora va dichiarato nel nome — o è una censura voluta come
+il marchio «Crescere sostenibili», e allora va scritta: *ciò che è deliberato va dichiarato, o il
+primo censimento lo ripristina*. Non l'ho toccato perché non so quale delle due sia.
+
+**Risposta scritta sul thread** (1923521489). La REST non risolve — `POST /comments/:id/resolve`,
+`PUT` e `PATCH` rispondono 404 e `resolved_at` è in sola lettura — quindi la spunta la mette una
+persona nell'interfaccia, e la risposta è il verbale che ci trova chi lo riapre.
+
+### 75 · `panel`: l'asse `breakpoint` porta quasi solo la LARGHEZZA — 🟡 misurata il 12/09, risposto sul thread
+
+Commento aperto dell'utente (10/09, thread 1920305794 su `block — STRUCTURE · panel`):
+*«è necessario che ci siano le variant per breakpoint? non dovrebbero essere fillxhug?»*.
+Misurate le **20 varianti** di `panel` (`11765:3880`, `tone` × `breakpoint`).
+
+| tone | classi strutturali sulle 4 bande | che cosa distingue le bande |
+|---|---|---|
+| `default` · `accent` · `lead` | **una sola** (`xs-sm-md-lg`) | **solo la larghezza** |
+| `basic` · `xs-basic` | due (`xs` · `sm-md-lg`) | 2 nodi in più a xs, più la larghezza |
+
+**La larghezza è `FIXED` a 336 · 744 · 964 · 1164 su tutte e venti**, cioè esattamente le
+larghezze del container — il numero che un `FILL` prende dal genitore senza che nessuno lo
+scriva. Nessuna delle venti ha la `width` legata a una variabile.
+
+⚠ **E il padding NON è nella variante.** Tutti e quattro i lati sono già legati a
+`component/card/default/panel-padding` e il raggio a `radius/default`: **i 16 a xs e i 24 da sm
+li risolve la banda, non la variante**. Affiancando le varianti si vede `16/24/24/24` e sembra
+che a dirlo sia l'asse; a dirlo è il carrier giusto, e la variante lo sta solo accompagnando.
+*Un censimento che leggesse i valori risolti concluderebbe che l'asse porta il padding — e
+sarebbe esattamente al contrario.*
+
+**Conto: 20 varianti → 5**, una per `tone`, con larghezza `FILL`, padding e raggio dove sono già,
+e un **booleano legato a una variabile per modo** per i due nodi di `basic`/`xs-basic` (lo stesso
+meccanismo di `component/header/main/show-left-group`). È la gerarchia dichiarata — *modo prima
+di slot prima di variante* — applicata a una famiglia che oggi la rispetta a metà.
+
+**Il costo, dichiarato**: un componente pilotato dai modi è **invisibile** finché non si
+costruiscono le anteprime (un frame per breakpoint con `setExplicitVariableModeForCollection`,
+come per l'header). Oggi le dodici varianti fanno anche da vetrina, ed è l'unica cosa che si
+perde: si ricompra con **quattro frame di anteprima** invece che con dodici varianti di prodotto.
+
+⚠ **Il censimento è stato sbagliato una volta prima di essere giusto, e per la trappola di
+sempre.** La prima passata, col `skipInvisibleInstanceChildren` al suo **default `true`**, dava
+`firme diverse: 4` su tutti e cinque i tone — cioè «la struttura cambia a ogni banda», che è la
+conclusione opposta. Erano **due nodi spenti** che sparivano dalla camminata. Con gli invisibili
+accesi tre tone su cinque hanno **una classe sola**. *Il default di quel flag non nasconde il
+contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma strutturale.*
+
+**Non è stato scritto niente**: è una migrazione su una famiglia viva, e la decisione è
+dell'utente. Risposta sul thread (1923524393).

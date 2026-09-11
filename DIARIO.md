@@ -19494,3 +19494,33 @@ kit fra i valori preferiti.
 > posto dove vivere** — somme di padding che in CSS stanno su due elementi, `1.1rem`, `12 − 6`.
 > *La voce non è «togliere 70 variabili»: è che 30 stanno nella collection sbagliata, e l'API
 > non sposta una variabile fra collection.*
+
+## I commenti aperti: due risposte, e due volte il censimento sbagliato prima di essere giusto (12/09, notte)
+
+`FIGMA_TOKEN` fornito dall'utente. Letti i commenti: **1037 in tutto, 603 radici, 58 aperte** — ma
+«aperto» non vuol dire «azionabile»: 45 sono del 2024-2025, su un design che nel frattempo è
+cambiato. Gli azionabili sono i **13 di settembre 2026**, e **12 non avevano risposta**.
+
+Risposti due, quelli con una misura decisiva. Verbali in `RESIDUI.md` §74 e §75.
+
+> **Sul primo — «controllare che le illustrazioni non siano duplicati della library» — la
+> risposta è zero duplicati su 14 coppie, e il join sui nomi avrebbe sbagliato tutte e
+> quattordici.** `ico-cloud-lettera` ↔ «Lettera» fa **1.00** di somiglianza e sono due disegni
+> che non si somigliano: una scena con la buca delle lettere contro un badge con una busta. *La
+> regola «il nome di un file non identifica un asset» qui si legge al rovescio: il nome somiglia
+> proprio dove l'asset è diverso, perché i due lati nominano lo stesso SOGGETTO con vocabolari
+> diversi.* E i punteggi più alti stavano tutti su `Illustrazioni APP`, che per un kit web è
+> un'altra library.
+
+> **Sul secondo — «servono davvero le variant per breakpoint?» — la risposta è più forte della
+> domanda**: su tre tone su cinque la struttura è identica alle quattro bande, e il padding non
+> è nella variante ma in una variabile per modo che c'è già. L'asse porta **la sola larghezza**,
+> cioè il numero che un `FILL` prende dal genitore. 20 varianti → 5.
+
+> ⚠ **Due volte in un'ora il censimento ha dato la conclusione opposta prima di essere
+> corretto, e la seconda per la trappola più vecchia del file.** Con
+> `skipInvisibleInstanceChildren` al suo default `true`, `panel` dava «struttura diversa a ogni
+> banda» su tutti e cinque i tone: erano **due nodi spenti** che sparivano dalla camminata.
+> Acceso il flag, tre tone su cinque hanno una classe sola. *Quel default non nasconde il
+> contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma strutturale* — ed è
+> scritto in `CLAUDE.md` da settembre.
