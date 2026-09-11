@@ -4197,3 +4197,48 @@ il rilevatore migliore. A `xs` il fill sta sul **`content`**; a `sm`, `md` e `lg
 `nested` non è solo il posto dove la fusione non arriva: è anche l'occasione per rimettere il
 fondo **sul livello che il kit dipinge**, togliendolo dal `content` — che oggi lo stende anche
 sotto il margine.
+
+### 72y-quater · Migrazione completata su 273 blocchi, e la popolazione vera di `nested` — 🟡 12/09
+
+**Fatto**: parti 1, 2 e 3 migrate con la routine **che trasferisce gli override** (il difetto della
+parte 0): `paddingTop`/`paddingBottom` dello slot interno **sommati** a quelli dell'istanza
+`content-wrap`, e il suo `itemSpacing`, riscritti sullo slot `container` di destinazione. Zero
+padding orizzontale da trasferire su tutte e tre le parti — il 12 sta già sul legame
+`tech/grid/margin`. **Le quattro impronte sono identiche al baseline**: 1451243761 · 3716707128 ·
+1553767267 · 3976820568.
+
+| parte | blocchi migrati |
+|---|---:|
+| 0 | 69 |
+| 1 | 67 |
+| 2 | 68 |
+| 3 | 68 |
+| **totale** | **273 su 303** |
+
+> **La correzione non era «stare più attenti», era leggere prima di spostare.** La parte 0 ha
+> perso 244 px perché lo spostamento delle righe scarta i due livelli in mezzo; le parti 1-3
+> hanno lo stesso codice più tre righe di lettura **prima** del primo `appendChild`. Delta zero
+> su 203 blocchi, senza nessuna riparazione dopo.
+
+**I 30 blocchi che restano annidati — la popolazione della variante `nested`:**
+
+| forma | n | dove |
+|---|---:|---|
+| `content-wrap` che **DIPINGE** | **6** | `posteid` sm · md · lg (due per banda) |
+| `abstract-search` | 4 | `cerca` |
+| `hero-content-double` | 4 | `hub-scheda` |
+| `FRAME row + content-wrap` | 8 | `cerca-mappa`, `cerca-mappa-risultati` |
+| `FRAME content-wrap` grezzo | 4 | `cerca-mappa` |
+| `FRAME container` grezzo | 4 | `ui-elements-form` |
+
+⚠ **E i due blocchi di `posteid — xs` sono già stati migrati a `flat`**, nel primo giro, prima
+che la regola «salta chi dipinge» esistesse: portano il fondo sul `content`, cioè **steso anche
+sotto il margine**. Vanno riportati a `nested` insieme agli altri sei, ed è la stessa scrittura
+che normalizza il portatore del fondo (decisione dell'utente: sul livello che il kit dipinge).
+
+⚠ **La costruzione dell'asse va PROVATA IN SANDBOX prima di toccare il set vivo**, e la ragione
+è scritta in `CLAUDE.md`: `combineAsVariants` **ri-chiava le property** (i template Code Connect
+vanno riallineati nello stesso passaggio), e cambiare variante **svuota lo slot** quando la
+variante d'arrivo ha una property slot diversa. Qui le istanze da far passare per quel cambio
+sono 30, e ognuna ha contenuto autorato dentro lo slot: una prova su due componenti usa-e-getta
+costa una chiamata e dice se il contenuto sopravvive.
