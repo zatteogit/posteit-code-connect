@@ -4242,3 +4242,48 @@ vanno riallineati nello stesso passaggio), e cambiare variante **svuota lo slot*
 variante d'arrivo ha una property slot diversa. Qui le istanze da far passare per quel cambio
 sono 30, e ognuna ha contenuto autorato dentro lo slot: una prova su due componenti usa-e-getta
 costa una chiamata e dice se il contenuto sopravvive.
+
+### 72y-quinquies · L'asse `wrap` è in piedi, e la fusione è chiusa — ✅ 12/09
+
+`content` è un **COMPONENT_SET** con l'asse `wrap = flat | nested` (decisione dell'utente), una
+sola property slot per ramo e **zero impalcatura**: `has-wrap` e `has-container` sono cancellate.
+**Le quattro impronte sono identiche al baseline** — 1451243761 · 3716707128 · 1553767267 ·
+3976820568, 204 frame, zero sbordi — misurate dopo *ognuno* dei tre passi (combine, spostamento
+delle 30 istanze, rimozione dell'impalcatura).
+
+| variante | slot | n |
+|---|---|---:|
+| `wrap=flat` | `container` (ricetta del contenitore: padding 12, morsetti 336/767, griglia 12 col., centraggio sulla radice) | **273** |
+| `wrap=nested` | `wrap` (il `.content-wrap` come box suo) | **30** |
+
+**La prova in sandbox che ha reso sicura la migrazione**, fatta prima di toccare le 303 istanze:
+`combineAsVariants` **fonde due slot OMONIMI in una property sola** e il contenuto autorato
+**segue** il cambio di variante; con nomi diversi restano due property e il contenuto viene
+**parcheggiato**, tornando identico se si rientra nella variante d'origine. La variante `nested`
+è stata quindi costruita con lo slot chiamato **`wrap`**, come quello che c'era: le 30 istanze
+sono passate senza perdere un nodo. *Quattro chiamate su componenti usa-e-getta al posto di una
+scommessa su centinaia di consumatori.*
+
+**Code Connect**: `code-connect/template/layout-content.figma.ts` riscritto sull'asse — `url`
+sul set (`22336-134722`), `getEnum('wrap', …)` con i due valori mappati, `flat` che emette
+`.content-wrap > .container` da sé e `nested` che lascia parlare lo slot. `npx tsc --noEmit`
+pulito, `figma connect parse` pulito.
+
+⚠ **Il gate degli enum è ROSSO su uno snapshot vecchio, non su un drift** — la classe che
+`CLAUDE.md` chiama «un gate che confronta col proprio snapshot sbaglia in tutti e due i versi».
+Accusa `footer [area]` di avere la chiave morta `funnel`, e Figma dice
+`area = pubblica | privata | funnel`: la chiave è viva, ed è lo snapshot a essere di prima
+dell'11/09 (dice ancora `privata-dispositive-VOL-preventivatori` dove il set dice `privata`).
+Il set `content` nuovo non c'è affatto, quindi il gate **non può** verificare il mio enum: l'ho
+verificato leggendo il set. **Per rimetterlo verde serve rigenerare il dump**
+(`FIGMA_TOKEN=… node tools/dump_component_props_rest.mjs`), che chiede un token di sola lettura
+che questa sessione non ha.
+
+**Restano aperte, e sono la coda di questo giro:**
+
+| | |
+|---|---|
+| `posteid`, il fondo | Normalizzarlo sul livello che il kit dipinge (decisione dell'utente): oggi sta sul `content` a xs e su `content` **e** `content-wrap` da sm. Il kit dipinge `.content-wrap` (`#f2f8ff`, `padding 32/0/32/0`). |
+| `posteid — xs`, due blocchi | Sono rimasti in `wrap=flat` perché il primo giro li aveva già migrati prima che esistesse la regola «salta chi dipinge»: vanno riportati a `nested`, e il loro `content-wrap` va **ricostruito** (l'istanza era stata rimossa). |
+| cancello VISIVO | Un asse nuovo e 303 blocchi ristrutturati non muovono un pixel di altezza **per costruzione**: il confronto a scala 1 con il kit è l'unico che può vedere un colore o un ordine di disegno sbagliato. |
+| snapshot Code Connect | Da rigenerare col token, poi i due gate. |

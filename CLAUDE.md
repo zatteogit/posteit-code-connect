@@ -808,7 +808,22 @@ scrittura non sia quella.*
 - **`combineAsVariants` vuole i nodi sulla stessa page del genitore** (`setCurrentPageAsync`
   prima, o solleva) **e RI-CHIAVA le property**: `label#11951:1` → `label#22183:1`. Le istanze
   conservano valori, booleani e contenuto degli slot (misurato su 24), ma un template o un
-  censimento scritto sull'id vecchio non trova più niente. ⚠ `editComponentProperty` su un asse
+  censimento scritto sull'id vecchio non trova più niente.
+  ⚠ **E DUE SLOT OMONIMI SU DUE VARIANTI DIVENTANO UNA PROPERTY SOLA** (misurato il 12/09 in
+  sandbox, prima di toccare `content` e le sue 303 istanze): due componenti con uno slot
+  `corpo` ciascuno escono dal combine con **un** `corpo#…`, e il contenuto autorato **segue il
+  cambio di variante**. È la leva che rende sicura una migrazione ad asse: si costruisce la
+  variante nuova con lo slot che porta **lo stesso nome** di quello vecchio, e nessuna istanza
+  perde niente. ⚠ Con nomi **diversi** restano due property, una per variante — e lì il
+  contenuto non si trasferisce: viene **parcheggiato** e torna identico rientrando nella
+  variante d'origine (`flat → nested → flat` restituisce il nodo, non lo distrugge). *La
+  prova costa quattro chiamate su nodi usa-e-getta e dice quale delle due cose sta per
+  succedere: senza, è una scommessa su centinaia di consumatori.*
+  ⚠ **`deleteComponentProperty` si chiama sul SET, non sulla variante**: su un `COMPONENT`
+  dentro un `COMPONENT_SET` solleva «Can only delete component property definitions on a
+  product component». Stessa famiglia della regola 18 di `figma-use` — `componentPropertyDefinitions`
+  su una variante solleva — e la firma è identica: la transazione **annulla tutto il lotto**,
+  comprese le scritture buone che la precedono. ⚠ `editComponentProperty` su un asse
   VARIANT manda il set in «existing errors» e la transazione annulla anche le scritture buone.
   **`createComponentFromNode` non conserva il sizing**; **`createInstance()` nasce alla
   larghezza della variante** con l'altezza congelata.

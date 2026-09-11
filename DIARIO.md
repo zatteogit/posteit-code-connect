@@ -19327,3 +19327,37 @@ baseline** (1451243761, delta 0, confermata in due corse).
 > `padding 32/0/32/0`. Fusi in un box solo, **il fondo si prende anche il margine**, e con un box
 > solo non c'è modo di evitarlo. *La fusione non è sbagliata: è sbagliata dove la fascia dipinge*
 > — che è esattamente la forma di un asse, non di un'impalcatura a slot spenti a turno.
+
+### L'asse `wrap`, e la prova che l'ha reso sicuro (12/09, quarta parte)
+
+Decisione dell'utente: **asse, non due slot spenti a turno**. Cronaca e numeri in `RESIDUI.md`
+§72y-quinquies. `content` è ora un set `wrap = flat | nested`, 273 contro 30, con le quattro
+impronte identiche al baseline misurate dopo ognuno dei tre passi.
+
+> **Ho invertito l'ordine che avevo proposto, e la ragione è una misura.** Costruire l'asse
+> *prima* di finire la migrazione avrebbe fatto passare tutte e 303 le istanze per un cambio di
+> variante; finendo prima, il componente attuale **è già** `flat` per costruzione e a passare
+> per quella scrittura sono **30**. Stesso esito, un ordine in cui l'operazione rischiosa tocca
+> un decimo dei consumatori.
+
+> **La prova in sandbox ha cambiato la costruzione, non l'ha confermata.** `CLAUDE.md` diceva
+> che cambiare variante **svuota** lo slot quando la variante d'arrivo ha una property slot
+> diversa, e ne avevo dedotto che le 30 istanze fossero a rischio. Misurato: il contenuto non
+> viene distrutto ma **parcheggiato** — `flat → nested → flat` restituisce il nodo — e
+> soprattutto **due slot OMONIMI si fondono in una property sola**, e allora il contenuto
+> semplicemente segue. Da cui la costruzione: la variante `nested` nasce con lo slot chiamato
+> `wrap`, come quello che c'era. *Quattro chiamate su nodi usa-e-getta invece di una scommessa
+> su trecento consumatori.*
+
+> ⚠ **`deleteComponentProperty` si chiama sul SET, non sulla variante** — «Can only delete
+> component property definitions on a product component», e la transazione annulla tutto il
+> lotto. È la stessa famiglia della regola che vieta `componentPropertyDefinitions` su una
+> variante: dopo il combine, il proprietario delle property non è più il componente che le
+> aveva.
+
+> **Il gate degli enum è rosso, e non è un drift.** Accusa `footer [area]` di avere la chiave
+> morta `funnel`; Figma dice `area = pubblica | privata | funnel`. Lo snapshot è di prima
+> dell'11/09 — nomina ancora `privata-dispositive-VOL-preventivatori` — e del set `content`
+> nuovo non sa niente, quindi il mio enum non poteva verificarlo: l'ho verificato leggendo il
+> set. *Un rosso che nessuno può leggere nasconde il prossimo drift vero quanto un verde*, e la
+> cura è rigenerare il dump, non aggiustare il template finché il gate tace.
