@@ -1,12 +1,24 @@
 {
- "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
+ "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «scopertiDeprecati» = set marcati ⛔ nel nome, in attesa di cancellazione dall'interfaccia, esclusi dal verdetto e non dalla vista; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-11T20:28:20.293Z",
+ "quando": "2026-09-12T08:58:06.595Z",
  "pagine": 17,
  "vivi": 269,
- "citati": 260,
+ "citati": 258,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
+  {
+   "id": "4028:131786",
+   "name": "⛔ DEPRECATO — abstract-myposte-conti",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  },
+  {
+   "id": "3988:100021",
+   "name": "⛔ DEPRECATO — abstract-myposte-bacheca",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  },
   {
    "id": "21679:136207",
    "name": "content-outcome",
@@ -191,6 +203,20 @@
   }
  ],
  "scopertiArchivio": [],
+ "scopertiDeprecati": [
+  {
+   "id": "4028:131786",
+   "name": "⛔ DEPRECATO — abstract-myposte-conti",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  },
+  {
+   "id": "3988:100021",
+   "name": "⛔ DEPRECATO — abstract-myposte-bacheca",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  }
+ ],
  "orfani": [],
  "orfaniDichiarati": [
   {

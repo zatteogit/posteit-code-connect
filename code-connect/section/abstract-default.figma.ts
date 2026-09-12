@@ -17,6 +17,29 @@ const hasBodyText = instance.getBoolean('has body text')
 const hasButton = instance.getBoolean('has button')
 const hasSecondButton = instance.getBoolean('has second button')
 
+// LA RIGA DEL TITOLO SI PUÒ TOGLIERE (12/09). `has-title` governa la
+// visibilità del WRAPPER `row`, non del solo blocco di testo: un frame HUG i
+// cui figli sono tutti invisibili non collassa a zero, quindi spegnere il
+// contenuto lasciava la riga alta quanto il testo nascosto. L'ancora è
+// `bacheca-messaggio.shtml`, il cui `#content-abstract` ha il solo breadcrumb.
+const hasTitle = instance.getBoolean('has-title')
+
+// LA COLONNA DESTRA (12/09). Nel kit l'intestazione è una `.row` e può avere
+// una seconda colonna accanto al titolo: `col-xs-12 col-sm-7` + `col-xs-12
+// col-sm-5` su conti.shtml e carte.shtml (righe 56-76), dove la seconda porta
+// il canale di accesso e la data dell'ultimo accesso in `fs-small`, allineati a
+// destra da sm. Il contenuto è uno SLOT perché cambia da pagina a pagina, e il
+// `margin-top` della colonna (`mt-0 mt-md-4`) sta nel contenuto autorato, che è
+// dove il kit lo mette.
+//
+// ⚠ LA SOGLIA DI WRAP LA DETTA IL CONTENUTO DELLO SLOT, non un morsetto: il
+// blocco titolo è FILL senza minimo, quindi la riga va a capo quando la colonna
+// destra non ci sta. È ciò che permette a `conti` (colonna 286/378/461, in
+// linea da sm) e a una colonna piena (impilata) di convivere nella stessa
+// variante.
+const hasSide = instance.getBoolean('has-side')
+const side = instance.getSlot('Side')
+
 // LA SAGOMA AZZURRA SOTTO LA FASCIA. `content-pattern` è la classe che accende
 // lo `::after` di `#content-abstract`: 120px di altezza a `bottom: -120px`, cioè
 // una banda che **sborda sotto** la fascia e su cui la card si appoggia
@@ -133,13 +156,21 @@ const buttons = hasButton
 //    ⚠ Le varianti portano un `minWidth` di radice (360 · 768 · 992 · 1200): in
 //    una colonna più stretta va azzerato sull'istanza, che è contenuto di pagina
 //    e quindi scrivibile.
-export default {
-  example: figma.code`
-    <div class="${abstractClasses}" id="content-abstract">
-      <div class="content-wrap">
-        <div class="container">${breadcrumbBlock}
+// La colonna del titolo è piena quando non c'è la colonna destra, e
+// `col-xs-12 col-sm-7` quando c'è — le due classi del kit su conti.shtml.
+const colonnaTitolo = hasSide ? 'col-xs-12 col-sm-7' : 'col-sm-12'
+
+const colonnaDestra = hasSide
+  ? figma.code`
+            <div class="col-xs-12 col-sm-5">
+              <div class="abstract-wrap mt-0 mt-md-4">${side}</div>
+            </div>`
+  : ''
+
+const rigaTitolo = hasTitle
+  ? figma.code`
           <div class="row">
-            <div class="col-sm-12">
+            <div class="${colonnaTitolo}">
               <div class="abstract">
                 <div class="abstract-heading">
                   <h1>Titolo pagina</h1>
@@ -148,8 +179,15 @@ export default {
                 ${bodyText}
                 ${buttons}
               </div>
-            </div>
-          </div>
+            </div>${colonnaDestra}
+          </div>`
+  : ''
+
+export default {
+  example: figma.code`
+    <div class="${abstractClasses}" id="content-abstract">
+      <div class="content-wrap">
+        <div class="container">${breadcrumbBlock}${rigaTitolo}
         </div>
       </div>
     </div>
@@ -157,6 +195,6 @@ export default {
   id: 'abstract-default',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasBreadcrumb, hasSubtitle, hasBodyText, hasButton, hasSecondButton, contentPattern: hasContentPattern },
+    props: { breakpoint, hasBreadcrumb, hasTitle, hasSubtitle, hasBodyText, hasButton, hasSecondButton, hasSide, contentPattern: hasContentPattern },
   },
 }

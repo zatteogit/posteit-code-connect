@@ -383,6 +383,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 | 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
+| 12/09 | **La fusione degli `abstract-*` si ferma a due su tre**: `bacheca` e `conti`/`carte` passano ad `abstract-default`, `abstract_my-poste` resta un set suo perché chiederebbe un **asse** e non un booleano (padding esterno 88·104·104·104 contro 40·72·80·80, deciso dalla classe `concept-app mode-reverse`). E i due set vuoti si **marcano** `⛔ DEPRECATO`: la cancellazione la fa l'utente dall'interfaccia. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
@@ -1755,11 +1756,11 @@ verifica dal fatto che NON muove niente* — e i 17 template allineati con una p
 ordina le chiavi **per lunghezza decrescente**, altrimenti `card-picture-mosaic` si mangia
 `card-picture-mosaic-stretch`.
 
-I quattordici: `accordion_posteid-credentials` · `box-summary_account` ·
+I quindici (`abstract_my-poste` si è aggiunto il 12/09): `accordion_posteid-credentials` · `box-summary_account` ·
 `button-default_on-intro` · `card-bg-config-01_stretch` · `card-default_call` ·
 `card-default_icon` · `card-default_news` · `card-detailed-bg_stretch` ·
 `card-picture_mosaic` · `card-picture_mosaic_stretch` · `card-picture_stretch` ·
-`card-reactive_icon` · `footer_milano-cortina` · `media_wizard`.
+`card-reactive_icon` · `footer_milano-cortina` · `media_wizard` · `abstract_my-poste`.
 
 ## Quando serve davvero una variabile, una variante, un nome (06/09) — la regola
 

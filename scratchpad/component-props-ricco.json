@@ -202,6 +202,10 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "Icon Type#22363:0": {
+     "type": "INSTANCE_SWAP",
+     "options": null
+    },
     "Type": {
      "type": "VARIANT",
      "options": [
@@ -4180,13 +4184,25 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "has-side#22393:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Side#22396:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "has-title#22399:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "breakpoint": {
      "type": "VARIANT",
      "options": [
-      "lg",
-      "md",
+      "xs",
       "sm",
-      "xs"
+      "md",
+      "lg"
      ]
     }
    }
@@ -4222,68 +4238,6 @@
      "type": "VARIANT",
      "options": [
       "lg",
-      "md",
-      "sm",
-      "xs"
-     ]
-    }
-   }
-  },
-  "3447:63563": {
-   "name": "abstract-my-poste",
-   "type": "COMPONENT_SET",
-   "props": {
-    "has subtitle#2928:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "content-pattern#13803:10": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "lg",
-      "md",
-      "sm",
-      "xs"
-     ]
-    }
-   }
-  },
-  "3988:100021": {
-   "name": "abstract-myposte-bacheca",
-   "type": "COMPONENT_SET",
-   "props": {
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "lg",
-      "md",
-      "sm",
-      "xs"
-     ]
-    },
-    "option": {
-     "type": "VARIANT",
-     "options": [
-      "close"
-     ]
-    }
-   }
-  },
-  "4028:131786": {
-   "name": "abstract-myposte-conti",
-   "type": "COMPONENT_SET",
-   "props": {
-    "has breadcrumb#2918:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
       "md",
       "sm",
       "xs"
@@ -4367,6 +4321,29 @@
      "options": [
       "close",
       "open"
+     ]
+    }
+   }
+  },
+  "3447:63563": {
+   "name": "abstract_my-poste",
+   "type": "COMPONENT_SET",
+   "props": {
+    "has subtitle#2928:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "content-pattern#13803:10": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "lg",
+      "md",
+      "sm",
+      "xs"
      ]
     }
    }

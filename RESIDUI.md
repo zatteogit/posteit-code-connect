@@ -4891,3 +4891,91 @@ hanno la stessa ancora `#content-abstract`** e differiscono solo per ciò che ag
 ⚠ **Non è una rinomina: è una migrazione con swap dei consumatori**, e va fatta col censimento
 degli ospiti prima e il cancello dopo. ⚠ E `abstract-myposte-bacheca` ha un secondo asse
 (`option`) che le altre non hanno: va deciso se sopravvive come booleano o se si perde.
+
+---
+
+## §79 — La fusione degli `abstract-*`: due set su tre, e i due booleani che non servivano (12/09)
+
+Esecuzione della decisione §78.4 («una famiglia sola, booleani»). **Il censimento fatto prima di
+eseguire ha cambiato la forma della fusione**, ed è la conferma dell'avvertenza in testa a questo
+file: *una voce è una traccia di dove guardare, mai una descrizione di che cosa è vero adesso.*
+
+### Il censimento dei consumatori
+
+Camminata **esplicita** su `.children` con `skipInvisibleInstanceChildren = false`, entrando in
+un'INSTANCE solo attraverso i suoi SLOT, su **tutte e 17 le page**. Risultato: **16 istanze su 4
+pagine, e zero fuori da `Pages`** — nemmeno nei blocchi di documentazione, che mostrano i
+COMPONENT_SET e non loro istanze.
+
+| set | istanze | dove |
+|---|---:|---|
+| `abstract-my-poste` | 4 | `index · MyPoste` |
+| `abstract-myposte-conti` | 8 | `bpol/conti`, `bpol/carte` |
+| `abstract-myposte-bacheca` | 4 | `bacheca · Bacheca` |
+
+### Due dei tre booleani proposti gatavano contenuto DUPLICATO
+
+`abstract-myposte-bacheca` portava `list-inline-basic` + `text-field-search` + `button-solid`;
+`abstract-myposte-conti` portava «Account States», che sono due `link-lever`. Nel kit **nessuno dei
+due sta in `#content-abstract`**: stanno in `#content-filter` (`bacheca.shtml:69-95`,
+`conti.shtml:81-95`), che è una fascia diversa e che in Figma **era già modellata** dalla `content`
+subito sotto — l'ho aperta, contiene esattamente quei pezzi. E **dodici consumatori su dodici li
+spegnevano**.
+
+Quindi `has-search` e `has-account-states` non erano da costruire: quel contenuto era da
+**eliminare**. Ed è caduta con loro anche la domanda sull'asse `option` di `bacheca`, che ha **un
+solo valore** (`option=close`) e non discrimina niente: la cosa che avrebbe dovuto aprire è il campo
+di ricerca, che esce dal componente.
+
+> **Il rilevatore non è «chi accende», è «chi SPEGNE».** Un censimento sulle property accese
+> avrebbe detto che i tre set differiscono per contenuto; quello che ha chiuso il caso guarda i
+> nodi che ogni consumatore mette a `visible: false`, ed è la forma già scritta in `CLAUDE.md`
+> («quando ogni consumatore SOVRASCRIVE la stessa cosa, il difetto è della main») applicata allo
+> spegnimento invece che alla scrittura.
+
+> ⚠ **E la divergenza era già scritta in `code-connect/pagine/README.md`**, riga 53: *«Intestazione
+> e filtri sono due `.content` distinti … In Figma sono disegnati come un blocco unico»*. Era vera
+> e ferma da settimane, in un file che si apre quando si scrive un template e non quando si
+> censisce un set.
+
+### Che cosa è stato fatto
+
+1. **`bacheca` → `abstract-default`** (4 istanze). Quello che rendeva davvero era breadcrumb + h1,
+   cioè `abstract-default` con `has breadcrumb` e tutto il resto spento. Altezze identiche alla
+   cifra: container **83 · 83 · 109 · 121** e padding esterno **40 · 72 · 80 · 80**, cioè
+   **123 · 155 · 189 · 201** come prima.
+2. **`abstract-default` ha ora una `row`**, lo SLOT **`Side`** con `has-side` (spento di default) e
+   **`has-title`**.
+3. **`conti` e `carte` → `abstract-default`** (8 istanze), con la colonna destra autorata nello
+   slot. Il modello regge **senza morsetti**: col blocco titolo `FILL` senza minimo, la soglia di
+   wrap la detta la larghezza del contenuto dello slot, e i conti tornano —
+   `720−24−286 = 410`, `940−24−378 = 538`, `1140−24−461 = 655`, cioè le colonne del kit.
+4. **`abstract-my-poste` → `abstract_my-poste`**, e resta un set suo (decisione dell'utente, v. sotto).
+5. I due set vuoti sono marcati **`⛔ DEPRECATO`** con la misura nella descrizione; la cancellazione
+   la fa l'utente dall'interfaccia, perché `remove()` via script lascia un ghost.
+
+**Cancello**: quattro impronte identiche al baseline dopo ognuno dei tre passi
+(1451243761 · 3716707128 · 1553767267 · 3976820568). `tsc` pulito, `check_template_props` «nessuna
+property letta e non dichiarata», `check_template_enums` zero drift su 185 template.
+
+### Perché la terza fusione si ferma — decisione dell'utente, 12/09
+
+`abstract-my-poste` chiedeva un **asse nuovo**, non un booleano: il padding esterno della fascia è
+**88 · 104 · 104 · 104** contro i **40 · 72 · 80 · 80** di `abstract-default`, e viene da
+`concept-app mode-reverse content-pattern pattern-01` sul `#content-abstract` di `index.shtml` —
+cioè da una **classe**, non da una scelta locale. In Figma un booleano non può pilotare un padding:
+può farlo solo una variabile per modo, e il modo lì è il breakpoint. Servirebbero **8 varianti
+invece di 4** per servire **una pagina sola**.
+
+L'utente ha scelto di fermarsi a due su tre, e la ragione sta già in questo progetto: *una property
+opzionale che il kit non esercita mai è un secondo carrier per una scelta che il kit fa altrove.*
+Il nome prende l'underscore — `abstract_my-poste`, «stesso componente, altro contesto» — e il
+template Code Connect lo segue.
+
+### Aperte
+
+- **a.** I due set `⛔ DEPRECATO` vanno **cancellati dall'interfaccia** alla prossima pubblicazione.
+- **b.** Il blocco di documentazione su `Content sections` contiene ancora i due set deprecati:
+  quando spariscono, la fila della page va ricollocata (passo 4 del ciclo).
+- **c.** `abstract_my-poste` non ha una `row` né lo slot `Side`: se un giorno servisse una seconda
+  colonna là dentro, la forma è quella di `abstract-default`.

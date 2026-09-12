@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3447-63563
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=abstract-my-poste
+// component=abstract_my-poste
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -142,7 +142,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'abstract-my-poste',
+  id: 'abstract_my-poste',
   metadata: {
     nestable: true,
     props: { breakpoint, hasSubtitle, contentPattern: hasContentPattern },

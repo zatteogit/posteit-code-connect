@@ -19614,3 +19614,114 @@ al baseline dopo ogni passo.
 > **Ricollocare una fila trova i difetti della fila.** Su `Content sections` «Content stepper»
 > stava in fondo invece che fra «Content search» e «Hero»: un difetto d'ordine che c'era prima e
 > che nessuno cercava, uscito dal passo 4 del ciclo.
+
+---
+
+## 12/09 — La fusione degli `abstract-*`: due su tre, e il censimento che guarda chi SPEGNE
+
+Esecuzione della decisione di §78.4. La cronaca sta qui, le voci aperte in `RESIDUI.md` §79.
+
+### Il censimento ha cambiato la forma della fusione
+
+Prima di toccare qualcosa, camminata esplicita su `.children` con
+`skipInvisibleInstanceChildren = false` su tutte e 17 le page, entrando in un'INSTANCE solo
+attraverso i suoi SLOT: **16 istanze su 4 pagine, zero fuori da `Pages`**.
+
+Poi la domanda che ha deciso il giro: non *«che cosa aggiungono questi tre set»* ma *«che cosa
+spengono i loro consumatori»*. `abstract-myposte-bacheca` porta le tab `list-inline-basic`, il
+campo di ricerca e il bottone; `abstract-myposte-conti` porta «Account States», cioè due
+`link-lever`. **Dodici consumatori su dodici li spengono**, e nel kit quei pezzi non stanno in
+`#content-abstract` ma in `#content-filter` — una fascia diversa, che in Figma era **già
+modellata** dalla `content` subito sotto.
+
+Quindi due dei tre booleani che §78 proponeva (`has-search`, `has-account-states`) non erano da
+costruire: gatavano una copia. E con loro è caduta la domanda sull'asse `option` di `bacheca`, che
+ha **un solo valore** e non discrimina niente.
+
+> **Il rilevatore è il gemello di uno che il file aveva già.** «Quando ogni consumatore SOVRASCRIVE
+> la stessa cosa, il difetto è della main» vale identico per lo spegnimento — e lo spegnimento è
+> più economico da censire, perché è un solo campo (`visible`) su un albero che si cammina una
+> volta.
+
+> ⚠ **E la divergenza era già scritta**, in `code-connect/pagine/README.md` riga 53: *«Intestazione
+> e filtri sono due `.content` distinti … In Figma sono disegnati come un blocco unico»*. Vera e
+> ferma da settimane, in un file che si apre quando si scrive un template e non quando si censisce
+> un set. *Un difetto scritto nel posto sbagliato è un difetto che nessuno rilegge.*
+
+### `bacheca` non era una fusione: era una cancellazione
+
+Quello che rende davvero è breadcrumb + `h1`, cioè `abstract-default` con `has breadcrumb` e tutto
+il resto spento. Le quattro bande combaciano alla cifra — container **83 · 83 · 109 · 121**,
+padding esterno **40 · 72 · 80 · 80**, totali **123 · 155 · 189 · 201** — quindi lo swap è a
+geometria invariata. Fatto, cancello identico.
+
+### Lo slot `Side`, e come si aggiunge uno SLOT a un set con 32 consumatori
+
+`conti` e `carte` hanno bisogno di una seconda colonna. In `abstract-default` il blocco titolo è
+finito dentro una `row`, e accanto c'è lo SLOT `Side` spento da `has-side`.
+
+Il problema tecnico: `createSlot()` su ognuna delle quattro varianti crea **quattro property
+omonime**, e `combineAsVariants` — l'unica fusione che il file conosceva — ri-chiava tutte le
+property e cambia la key pubblicata del set. La sonda su nodi usa-e-getta ha trovato la terza
+strada: **si estrae la variante dal set, le si crea lo slot con lo stesso nome, la si riappende**.
+Il set resta con **una** property, la variante conserva il proprio id, l'istanza che vi puntava
+sopravvive e vede la property nuova. Quattro chiamate in sandbox, e hanno deciso una migrazione.
+
+Il modello regge **senza morsetti**: col blocco titolo `FILL` senza minimo, la soglia di wrap la
+detta la larghezza del contenuto dello slot — `720−24−286 = 410`, `940−24−378 = 538`,
+`1140−24−461 = 655`, cioè le colonne del kit. È anche ciò che permette a `conti` (in linea da sm) e
+a una colonna piena (impilata) di stare nella stessa variante.
+
+### Tre errori miei, e come sono stati trovati
+
+1. **Lo SLOT degradato a FRAME in silenzio.** Ho scritto
+   `slot.componentPropertyReferences = { visible: 'has-side#…' }`, e quel campo **si scrive
+   intero**: su uno SLOT contiene anche `slotContentId`, e toglierlo degrada il nodo a FRAME senza
+   errore, lasciando la property viva e orfana. Non si annulla rimettendo il campo. La forma che
+   regge è il merge con `Object.assign`.
+2. **Il sizing reinterpretato.** Cambiando il `layoutMode` della riga xs da `HORIZONTAL` a
+   `VERTICAL`, la riga è rimasta `FIXED` a 202 e il blocco titolo `FILL` in verticale — la stessa
+   trappola che il file annota per `layoutAlign: STRETCH`. Costo: **+152 per istanza** su sei
+   pagine.
+3. **Il frame `HUG` con tutti i figli invisibili non collassa a zero.** Morde su `bacheca-messaggio`,
+   l'unica pagina il cui `#content-abstract` ha il solo breadcrumb e che quindi spegneva il blocco
+   titolo: la `row` restava alta **202 · 146 · 148 · 120**, cioè la scatola del contenuto nascosto.
+   Risolto con `has-title`, che spegne il **wrapper**.
+
+> **La prova che discrimina il terzo caso è controintuitiva e costa una chiamata**: accendendo
+> `has-side` — cioè aggiungendo uno slot vuoto da 100 — l'istanza **si accorcia** da 275 a 173. Un
+> contenitore che si accorcia aggiungendo un figlio non è un difetto di misura: è un contenitore
+> che non stava misurando i figli.
+
+> ⚠ **E il cancello ha accusato quattro pagine innocenti.** Subito dopo l'inserimento della `row`
+> ha riportato **+88** su `appuntamenti-home`, `hub-indice`, `posteid` e `approfondimento`: la
+> rilettura fatta dopo aver toccato un'istanza le ha date tutte al valore vecchio. Il file
+> annotava già che un cancello letto dopo una scrittura strutturale è stantio, ma nel verso
+> «assolve»; questo è il verso «accusa», ed è più caro, perché un rosso sembra un lavoro.
+
+### La terza fusione si ferma, e la ragione è un numero
+
+`abstract_my-poste` chiedeva un **asse**, non un booleano: il padding esterno della fascia è
+**88 · 104 · 104 · 104** contro i **40 · 72 · 80 · 80** di `abstract-default`, e viene dalla classe
+`concept-app mode-reverse content-pattern pattern-01` di `index.shtml`. In Figma un booleano non
+può pilotare un padding — può farlo solo una variabile per modo, e il modo lì è il breakpoint —
+quindi servirebbero otto varianti invece di quattro per servire **una pagina**. Decisione
+dell'utente: fermarsi a due su tre, e il nome prende l'underscore.
+
+### Un difetto trovato di passaggio, che nessun cancello poteva vedere
+
+Su `index · MyPoste — sm` il titolo rendeva «Pierferdinando» dove il kit rende «Ciao
+Pierferdinando»: lo span `visible-xs-inline visible-sm-inline` è visibile anche a sm, e la **main
+era giusta** — a sbagliare era un override `characters` sull'istanza di pagina. Una riga sola a
+quella larghezza, quindi zero pixel di differenza in altezza. Corretto.
+
+**Cancello del giro**: quattro impronte identiche al baseline dopo ognuno dei passi
+(1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, zero sbordi; `tsc` pulito;
+`check_template_props` «nessuna property letta e non dichiarata» su 346 template,
+`check_template_enums` zero drift su 185, `copertura_cc` zero orfani non dichiarati.
+
+> **E il gate di copertura è stato insegnato a leggere il `⛔ DEPRECATO`.** Marcati i due set vuoti,
+> il gate li contava fra gli «scoperti produttivi»: un rosso permanente su cui nessuno può agire,
+> che è esattamente ciò che la regola sui problemi dichiarati vieta. Ora stanno in una riga loro —
+> esclusi dal verdetto, non dalla vista — e il conto degli scoperti torna a 15, quello che era
+> prima del giro.
