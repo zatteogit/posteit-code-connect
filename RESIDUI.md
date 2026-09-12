@@ -4979,3 +4979,88 @@ template Code Connect lo segue.
   quando spariscono, la fila della page va ricollocata (passo 4 del ciclo).
 - **c.** `abstract_my-poste` non ha una `row` né lo slot `Side`: se un giorno servisse una seconda
   colonna là dentro, la forma è quella di `abstract-default`.
+
+---
+
+## §80 — Il push della colonna si può sostituire con la centratura? (verifica, 12/09)
+
+Domanda dell'utente: *«invece di avere il push della colonna, si può mettere semplicemente
+sempre l'allineamento al centro?»* Verifica fatta, **non eseguita**: la risposta è sì su 120
+nodi su 124, con tre limiti da scrivere e un difetto trovato di passaggio.
+
+### Che cos'è il push oggi, misurato
+
+**In Figma il `push-1` non sposta niente.** È un BOOLEAN di `grid-column` (`push-1#22070:0`)
+il cui unico nodo è il carrier 0×0 aggiunto il 10/09 per far pubblicare il componente: lo
+legge **solo Code Connect**, che emette `col-md-push-1`. Lo scostamento vero lo fa il
+`paddingLeft` della **riga**, legato a uno dei tre `tech/grid/width/container/col-{sm,md,lg}-push-1`.
+
+**Nel kit il push È una centratura** — misurato sul DOM renderizzato con
+`tools/gate/sonda_push.mjs`, non dedotto dal CSS:
+
+| banda | scatola sx | scatola dx | contenuto sx | contenuto dx |
+|---|---:|---:|---:|---:|
+| sm | 50 | 50 | 62 | 62 |
+| md | 68,33 | 68,34 | 80,33 | 80,34 |
+| lg | 85 | 85 | 97 | 97 |
+
+### I numeri che decidono
+
+- **124 nodi** portano un padding di push (120 su `Pages`, 4 sulle page di libreria), e
+  **tutti e 124 hanno UN figlio solo** — la condizione esatta sotto cui «padding a sinistra»
+  e «centrato» coincidono.
+- **Il booleano `push-1` ha zero consumatori**: le 72 istanze di `grid-column` del file sono
+  tutte `xs-12 push=false`.
+- **L'aritmetica**: centrato = `(content/col-12 − content/col-10) / 2` → **64 · 62 · 80,5 · 97**;
+  il token dà **64 · 62 · 80 · 97**. Tre bande identiche, e a md il centrato è **più vicino al
+  kit** (80,33) di quanto lo sia il token.
+- **Il movimento totale del cambio è quindi +0,5 px, e solo a md.** ⚠ Il cancello delle
+  altezze **non può vederlo per costruzione**: è uno spostamento di sola larghezza.
+
+**Il guadagno** non è mezzo pixel: spariscono **tre variabili** e, soprattutto, sparisce la
+scelta *quale delle tre* — che oggi dipende dalla ricetta della colonna e si fa a mano. La
+centratura è una cosa sola e vale a tutte le bande, perché dove la colonna è 12/12 centrare è
+un no-op.
+
+### I tre limiti, da scrivere se si esegue
+
+1. **«Sempre» no: il predicato è «riga con UNA colonna più stretta di 12».** Una riga
+   Bootstrap non deve chiudersi a 12 — `5+6` lascia 97 px vuoti ed è legittimo (CLAUDE.md) —
+   e lì `CENTER` sposterebbe di mezzo slot. Oggi la condizione è vera 124 volte su 124, ma la
+   regola va scritta col suo predicato, non come una convenzione universale.
+2. **Nel kit il push non è sempre una centratura.** Su **143 elementi con un push**, **95 sono
+   centrati e 48 no**: i `push-7`/`pull-5` sono **coppie di riordino** fra due colonne, non
+   offset. Nessuno dei 48 è modellato da `grid-column`, che ha una sola ricetta a dieci
+   (`xs-12-md-10`), quindi oggi non morde — ma modellare un riordino con la centratura sarebbe
+   sbagliato.
+3. **Il booleano resta.** Il suo lettore sta **fuori da Figma**: Code Connect emette
+   `col-md-push-1`, che è il markup vero del kit. È la voce già scritta in CLAUDE.md —
+   *«nessun nodo la referenzia» non è la definizione di orfana; la definizione è «nessuno la
+   legge»*. ⚠ E un booleano **non può pilotare un allineamento** in Figma (solo `visible`,
+   testo, instance-swap e varianti sono pilotabili da property): quindi la centratura sarebbe
+   una **convenzione di composizione** sulla riga autorata, non una property — e nulla
+   impedirebbe a un autore di centrare senza accendere il booleano, o viceversa.
+
+### ⚠ E la verifica ha trovato un difetto che non stavo cercando
+
+Su **`cerca-mappa-risultati`** (una riga, quattro bande) il `col` è legato a
+**`container/col-md-10`** — la larghezza **con** gutter — mentre gli altri 120 usano
+`content/col-N`. Con `padding: 0` e posizionato a 80, quella colonna rende **23 px più larga**
+del kit: a md occupa `80 → 883` dove il kit dà `80,33 → 859,67`.
+
+Non è un problema di allineamento, è il **legame sbagliato**: il nodo porta la misura della
+scatola ed è posizionato con la coordinata del contenuto. È §5, *«il numero giusto misurato
+dall'ORIGINE sbagliata»*.
+
+> ⚠ **E la centratura lo NASCONDEREBBE.** Centrando, quel nodo diventerebbe simmetrico
+> (68,5 / 68,5) e sembrerebbe a posto, restando largo un gutter di troppo. *L'asimmetria che
+> oggi produce è l'unico sintomo che lo rivela*: va corretto **prima** del cambio di modello,
+> non dopo.
+
+### Da decidere
+
+- **a.** Si esegue la sostituzione padding → centratura sui 120 nodi con legame `content/*`?
+- **b.** Si correggono prima i 4 nodi di `cerca-mappa-risultati` (`container/col-md-10` →
+  `content/col-md-10`), che è un difetto indipendente da questa scelta?
+- **c.** Se si esegue, i tre `container/col-{sm,md,lg}-push-1` restano a zero consumatori e
+  vanno cancellati col censimento sui quattro carrier (direttiva del 28/08).
