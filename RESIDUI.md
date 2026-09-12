@@ -4756,3 +4756,49 @@ allarga dello sbordo esatto e la fila si ricolloca. Va fatto con l'igiene della 
 lati (Layout e Content sections), che è un passo con sette condizioni: non l'ho eseguito qui
 perché farlo a metà — muovere senza riordinare — violerebbe la regola che sto applicando.
 Risposte sui thread: 1923633265 · 1923633261 · 1923633263.
+
+### 77 · I due `check` su `ui-elements-form`: uno non era un difetto, l'altro era 1px sulla main — ✅ 12/09
+
+**«check overflow arancione» (1921347926) — NON è un difetto.** L'arancione è un **bordo**:
+`.table-responsive.table-overflow-end { border-right: 2px solid #E47701 }` (core.css:11800), e
+la classe la mette il **JS** al caricamento se `scrollWidth > clientWidth`
+(`poste-it.js:611-615`). Quindi non è una proprietà del componente ma **della banda**.
+
+| | kit | Figma |
+|---|---|---|
+| **xs** | 10/10 sbordano (505 in 353), bordo `2px rgb(228,119,1)` | 10 con `table-overflow-end`, `strokeRightWeight 2`, `228,119,1`, altri tre lati 0, slot Table 515 in viewport 356 |
+| **sm · md · lg** | 0/10 sbordano (1090 = 1090), bordo `0px` | 10 ciascuna, nome nudo, bordo 0 |
+
+Combacia, compreso il dettaglio che il bordo sta **solo a destra**. Niente da scrivere.
+
+**«check allineamento icone (vale su tutti)» (1921341569) — era sulla MAIN.** L'icona è un frame
+**`ABSOLUTE` con vincolo `MIN`**: la sua `y` è un numero scritto a mano, che per costruzione non
+può seguire la prima riga. `large` porta 22,6 e il kit dà **22,59** (esatto); `medium` portava
+**18,4** contro **19,39**. Corretto su **24 varianti su 24**, zero altezze mosse, quattro
+impronte identiche al baseline.
+
+> ⚠ **Avevo letto l'allineamento del `wrap` e l'avevo chiamato allineamento dell'icona.** Il
+> primo censimento diceva «`large` usa MIN, `medium` usa CENTER» e da lì avevo proposto di
+> uniformare i due allineamenti: `MIN`/`CENTER` erano il `counterAxisAlignItems` del **wrap**, e
+> l'icona è `ABSOLUTE` in tutti e due i casi — quindi non c'era nessun allineamento da
+> uniformare, solo un numero sbagliato di 1px. *Una proprietà letta sul nodo sbagliato produce
+> una diagnosi che ha la forma giusta e il bersaglio sbagliato.*
+
+⚠ **E il modello scelto con l'utente non riproduce il kit: dichiarato invece che costruito.**
+Avevamo deciso «riga HUG sull'interlinea, icona centrata dentro». Misurando le due posizioni che
+il kit produce su `medium` — **19,39** e **23,39** — si vede che hanno la **stessa interlinea
+(24)** e la **stessa prima riga (24 alta)**: a cambiare è la composizione della **line box**,
+perché l'icona è uno `span` inline `vertical-align: middle` **alto 32** dentro una riga da 24.
+
+| | rect prima riga | centro riga | centro icona | Δ |
+|---|---|---|---|---|
+| `medium` caso base | 23,39 → 47,39 | **35,39** | **35,39** | **0** |
+| `medium` altro caso | 31,39 → 55,39 | 43,39 | 39,39 | −4 |
+| `large` | 28 → 52 | 40 | 38,59 | −1,41 |
+
+*La riga scende di 8 e l'icona di 4 — esattamente la metà, che è la firma dell'allineamento
+inline.* Una riga che hugga l'interlinea non può dare quella metà, perché l'interlinea nei due
+casi **è identica**: il carrier non esiste in Figma. Scritto quindi il valore del **caso base**,
+che è ciò che la main rende, e il limite resta **nominato**.
+
+Risposte sui thread: 1923660014 · 1923660018.

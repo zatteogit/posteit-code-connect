@@ -19550,3 +19550,25 @@ la risposta è **quattro blocchi su diciotto**. Verbale in `RESIDUI.md` §76.
 > `abstract-*` stanno più giù di sei livelli dentro la loro sezione, quindi la prima corsa
 > avrebbe concluso «`.content-pattern` non ha una casa» — un insieme vuoto che si legge come una
 > risposta. *Ci si ferma sul TIPO, non sulla profondità.*
+
+## I due `check` su `ui-elements-form`, e un modello che la misura ha smentito (12/09, notte)
+
+Verbale in `RESIDUI.md` §77. «check overflow arancione» non era un difetto — Figma combacia col
+kit banda per banda, compreso il fatto che il bordo sta solo a destra e solo dove la tabella
+sborda. «check allineamento icone» era invece un difetto della **main**, corretto su 24 varianti
+a impronte identiche.
+
+> ⚠ **Avevo letto una proprietà sul nodo sbagliato.** Il primo censimento diceva «`large` usa
+> MIN, `medium` usa CENTER», e ci avevo costruito sopra una diagnosi di allineamento: erano il
+> `counterAxisAlignItems` del **wrap**, mentre l'icona è `ABSOLUTE` in tutti e due i casi. *Una
+> proprietà letta sul nodo sbagliato produce una diagnosi che ha la forma giusta e il bersaglio
+> sbagliato* — e la forma giusta è ciò che la rende difficile da sospettare.
+
+> **E il modello che avevo proposto all'utente, e che lui ha scelto, non riproduce il kit.** Con
+> «riga HUG sull'interlinea, icona centrata dentro» avevo supposto che le due posizioni del kit
+> dipendessero dall'interlinea. Misurate: hanno la **stessa** interlinea e la **stessa** prima
+> riga. A cambiare è la line box, perché l'icona è uno `span` inline alto 32 in una riga da 24 —
+> la riga scende di 8 e l'icona di 4, cioè la metà, che è la firma dell'allineamento inline.
+> *Ho proposto una domanda con quattro opzioni prima di avere la misura che le discrimina, e la
+> misura ha escluso l'opzione consigliata.* Scritto il valore del caso base e nominato il
+> limite, invece di costruire un modello che sembra fedele e non lo è.
