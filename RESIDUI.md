@@ -4706,3 +4706,53 @@ contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma struttural
 
 **Non è stato scritto niente**: è una migrazione su una famiglia viva, e la decisione è
 dell'utente. Risposta sul thread (1923524393).
+
+### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
+
+Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi
+strutturali»): *«questo non credo dovrebbe stare qui ma in display»* (1920401725), *«questi
+dovrebbero stare vicino alle concept b»* (1920403025), *«questo dovrebbe stare in display»*
+(1920403773).
+
+⚠ **I pin non risolvono più, e questa è la prima cosa da dire.** Due cadono a `y` **14615** e
+**15786** su un frame che oggi è alto **12715**: il frame si è accorciato dal 10/09, e il terzo
+(9954) cade sul bordo fra due blocchi. *Una coordinata di commento è una fotografia con una
+data, esattamente come un id in un diario* — e un censimento che li risolvesse per posizione
+oggi nominerebbe blocchi a caso. I quattro bersagli sono stati identificati **per misura**.
+
+**Il predicato che li trova, ed è la regola del 03/09 letta al rovescio.** Su **18** blocchi,
+quattro hanno **zero SLOT e solo vettori**: dipingono e non contengono niente, cioè la
+negazione di *«tutta la roba che non dipinge e contiene altra roba è STRUTTURA»*. Gli altri 14
+hanno tutti almeno uno slot e non dipingono — stanno bene dove sono, e il censimento dice anche
+questo.
+
+**Le destinazioni le decidono gli OSPITI, non il tema** (§8), e su un caso il risultato
+**contraddice il commento**:
+
+| blocco | ospiti | page dell'ospite | destinazione |
+|---|---|---|---|
+| `.animation-objgroup-01` | `hero-intro` ×9, + bande `b01 b03 b04 b05 · Concept B` | Content sections | **accanto a Concept B** ✓ |
+| `.animation-objgroup-02` | nessun COMPONENT; banda `b02 · Concept B` | — | **accanto a Concept B** ✓ |
+| `.content-pattern` | `abstract-default` ×3, `abstract-registrazione-prelogin` ×3 | Content sections | **Content sections**, non Display |
+| `.content-multiwrap-pattern` | `content-multiwrap` ×4 | **Layout** | **resta dov'è** |
+
+> **Due dei tre commenti dicono «display», e la regola non manda nessuno dei due lì.** Il
+> pattern del multiwrap ha per unico ospite il multiwrap, che vive su Layout: per la regola
+> resta. Il `.content-pattern` va dove vivono le `abstract-*` che lo istanziano, cioè Content
+> sections. *Il disaccordo è scritto nella risposta al thread, non appianato: se il criterio
+> nella testa dell'utente è diverso da «la casa gliela dà l'ospite», la misura va rifatta su
+> quello — ma con la regola scritta oggi Display non è la destinazione di nessuno dei quattro.*
+
+⚠ **E il censimento degli ospiti ha risposto «tre mancanti» prima di essere giusto**, per la
+trappola con quattordici occorrenze: il **tetto di profondità** (`d > 6`). `hero-intro` e le due
+`abstract-*` stanno più in basso di sei livelli dentro la loro sezione, quindi la prima corsa le
+dava introvabili e la conclusione sarebbe stata «`.content-pattern` non ha una casa». Fermandosi
+sul **tipo** (`COMPONENT_SET`, e non si entra nelle INSTANCE) le trova tutte e tre.
+
+**Resta da fare: lo spostamento**, che è un'operazione sola e ha il suo cancello — §8 dice che si
+sposta **il blocco col suo cartiglio** (l'id del COMPONENT non cambia, quindi nessuna istanza se
+ne accorge), e che *un blocco spostato in una sezione più stretta sborda*, quindi la sezione si
+allarga dello sbordo esatto e la fila si ricolloca. Va fatto con l'igiene della tavola sui **due**
+lati (Layout e Content sections), che è un passo con sette condizioni: non l'ho eseguito qui
+perché farlo a metà — muovere senza riordinare — violerebbe la regola che sto applicando.
+Risposte sui thread: 1923633265 · 1923633261 · 1923633263.

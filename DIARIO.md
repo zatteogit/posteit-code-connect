@@ -19524,3 +19524,29 @@ Risposti due, quelli con una misura decisiva. Verbali in `RESIDUI.md` §74 e §7
 > Acceso il flag, tre tone su cinque hanno una classe sola. *Quel default non nasconde il
 > contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma strutturale* — ed è
 > scritto in `CLAUDE.md` da settembre.
+
+## I tre commenti di tassonomia, e un disaccordo misurato (12/09, notte)
+
+Presi i tre commenti sullo stesso frame di `Layout`. Sono la stessa domanda vista tre volte, e
+la risposta è **quattro blocchi su diciotto**. Verbale in `RESIDUI.md` §76.
+
+> ⚠ **I pin non risolvevano più, ed è la prima cosa che ho dovuto verificare invece di
+> assumere.** Due dei tre commenti stanno a `y` 14615 e 15786 su un frame oggi alto 12715: il
+> frame si è accorciato dal 10/09. *Una coordinata di commento è una fotografia con una data,
+> esattamente come un id scritto in un diario* — e risolverli per posizione oggi avrebbe
+> nominato blocchi a caso. I bersagli li ha trovati il predicato: **zero SLOT e solo vettori**,
+> cioè «dipinge e non contiene niente», che è la regola del 03/09 letta al rovescio.
+
+> **E la risposta contraddice due commenti su tre.** Tutti e due dicono «in display», e la
+> regola «la casa gliela dà l'ospite» non manda lì nessuno dei quattro: i due `animation-objgroup`
+> vanno accanto a Concept B (li usano `hero-intro` e le bande `b01…b05`), `.content-pattern` va
+> su Content sections con le `abstract-*` che lo istanziano, e `.content-multiwrap-pattern`
+> **resta su Layout**, perché il suo unico ospite è `content-multiwrap`, che vive lì. *Il
+> disaccordo sta scritto nella risposta al thread invece di essere appianato: una risposta che
+> dà ragione a tutti e tre avrebbe richiesto di non applicare la regola.*
+
+> ⚠ **Il censimento degli ospiti ha risposto «tre mancanti» prima di essere giusto**, e per la
+> trappola con quattordici occorrenze: il tetto di profondità `d > 6`. `hero-intro` e le due
+> `abstract-*` stanno più giù di sei livelli dentro la loro sezione, quindi la prima corsa
+> avrebbe concluso «`.content-pattern` non ha una casa» — un insieme vuoto che si legge come una
+> risposta. *Ci si ferma sul TIPO, non sulla profondità.*
