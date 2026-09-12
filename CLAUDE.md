@@ -676,6 +676,35 @@ che volevi, e a divergere è solo il render.
 | `layoutPositioning` | **solleva** su un'istanza: un figlio che resta `AUTO` non è un override, **è un altro main** | — |
 | `paragraphSpacing` su un TEXT d'istanza | scrive, rilegge il valore scritto e **rende come prima** | round-trip dei `characters`; o uno **stile** gemello |
 
+⚠ **`componentPropertyReferences` SI SCRIVE INTERO, e su uno SLOT contiene `slotContentId`.**
+Scrivere `slot.componentPropertyReferences = { visible: 'has-x#…' }` **sostituisce** l'oggetto e toglie
+`slotContentId`: lo SLOT **degrada a FRAME in silenzio** — nessun errore, la property `Side#…` resta viva
+e orfana nel set, e il difetto si vede solo perché gli slot smettono di essere slot. E **non si annulla**
+rimettendo `slotContentId`: il campo torna giusto, il nodo resta FRAME, e l'unica uscita è cancellare il
+nodo e la property e rifare lo slot. La forma che regge è sempre il **merge**:
+`n.componentPropertyReferences = Object.assign({}, n.componentPropertyReferences, { visible: CHIAVE })`.
+*Un campo che si legge come un dizionario si scrive come un valore: prima di assegnarlo, chiedi che cosa
+c'era dentro.*
+
+⚠ **Un frame `HUG` i cui figli sono TUTTI invisibili NON collassa a zero: tiene la scatola del
+contenuto nascosto** (misurato il 12/09 su `abstract-default`). Avvolgendo il blocco titolo in una `row`
+per farci stare accanto uno slot, l'unica pagina che il titolo lo spegne — `bacheca-messaggio`, che nel kit
+ha il solo breadcrumb — è cresciuta di 202 · 146 · 172 · 144, cioè esattamente l'altezza che il blocco
+*nascosto* avrebbe avuto (più il gap del Container a md e lg, che un figlio invisibile non produce). Da cui
+la regola: **un wrapper opzionale va legato a una property `has-*` che spenga IL WRAPPER**, non solo il suo
+contenuto — e la prova che discrimina è che accendendo l'altro figlio (lo slot vuoto, 100) l'istanza
+*si accorcia*.
+
+✓ **Come si aggiunge uno SLOT a un set multi-variante senza ricostruirlo** (provato il 12/09 in sandbox e
+poi su `abstract-default`, 4 varianti e 32 consumatori). `createSlot()` su ogni variante crea **N property
+omonime**, e cancellarne una degrada il suo nodo a FRAME. La fusione, che CLAUDE.md dava per esclusiva del
+`combineAsVariants`, si ottiene anche così: **si estrae la variante dal set** (`page.appendChild(v)`, dove
+`page` è l'antenato PAGE — `set.parent` è di solito il blocco di documentazione, non la page), **le si crea
+lo slot con lo STESSO nome**, e **la si riappende** con `set.insertChild(i, v)`. Il set resta con **una**
+property, la variante conserva **il proprio id** (quindi le istanze la seguono), e né le altre property né
+la key pubblicata del set vengono ri-chiavate. Vanno ripristinati a mano **ordine e `x`/`y`** della variante,
+e il legame `visible` si scrive **dopo** il rientro (prima punta alla property vecchia), col merge di cui sopra.
+
 ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento.**
 `const p = figma.variables.setBoundVariableForPaint(base,'color',TOK); n.fills=[p];` —
 altrimenti due letture su tre dicono che è a posto e il render mostra il colore di prima.
@@ -873,8 +902,9 @@ scrittura non sia quella.*
   **dentro** lo slot, o il testo deve uscire dallo slot. Un template che ci prova legge
   `undefined` su ogni valore e il pannello esce vuoto, senza che niente fallisca.
 - ⚠ **Rinominare una property slot col nome di un'altra NON le fonde: lascia DUE property
-  omonime** (provato il 12/09 su nodi usa-e-getta). La fusione avviene **solo** al
-  `combineAsVariants`, come già scritto lì. Quindi un set con slot per variante
+  omonime** (provato il 12/09 su nodi usa-e-getta). La fusione avviene al
+  `combineAsVariants` **oppure riappendendo al set una variante estratta** (v. la voce «✓ Come si aggiunge uno
+  SLOT a un set multi-variante»): quello che non la produce è la **rinomina**. Quindi un set con slot per variante
   (`Caption Top`/`Caption Bottom`) non si «unifica» a posteriori: o si ricostruisce col
   combine, o il ramo sta nel template, che legge la variante e sceglie lo slot.
 - ⚠ **Figma ACCETTA due property con lo stesso nome se sono di tipo diverso, e Code Connect
@@ -928,7 +958,11 @@ scrittura non sia quella.*
   di fila**: il 12/09, dopo aver aggiunto uno slot a `content`, la prima corsa ha detto «identica» e la seconda
   «+100», mentre il vero effetto era **+7400**; a scoprirlo è stata una scrittura su un'istanza, che ha forzato
   il ricalcolo di tutte. *Un cancello che assolve subito dopo una scrittura strutturale non è una prova: la
-  prova è una corsa dopo aver toccato un consumatore.*
+  prova è una corsa dopo aver toccato un consumatore.* ⚠ **E sbaglia anche nell'altro verso**: il 12/09,
+  dopo aver inserito una `row` nelle quattro varianti di `abstract-default`, il cancello ha accusato **+88 su
+  quattro pagine** (`appuntamenti-home`, `hub-indice`, `posteid`, `approfondimento`) che erano a posto — la
+  rilettura dopo aver toccato un'istanza le ha date tutte al valore vecchio. *Un rosso stantio manda a cercare
+  un difetto che non c'è, ed è più caro di un verde stantio perché sembra un lavoro.*
   (11/09: tre volte in un pomeriggio, una p3 diversa dal
   baseline con `a03`, `home`, `luoghi` ai numeri vecchi). La stessa camminata rifatta due chiamate dopo dà i
   numeri del kit. Un TEXT `HEIGHT` può restare fermo anche oltre: lo sblocca una scrittura sui `characters` **a due
