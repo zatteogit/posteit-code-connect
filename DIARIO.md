@@ -19590,3 +19590,27 @@ il gemello `-start` è un `border-left`). La classe la mette il **JS** al carica
 Quindi il bordo copre la `<caption>` (e deve: anche lì c'è contenuto tagliato a destra) e non
 copre la `<figcaption>`. In Figma esce per costruzione dalla scelta dello slot, e i numeri
 combaciano tabella per tabella: 350/57 contro 350/57, 277 contro 277, 477 contro 478.
+
+## Quattro decisioni dell'utente, tre eseguite (12/09, notte)
+
+Su richiesta — *«per le decisioni mie, fammi domande»* — quattro domande poste **con la misura
+già in mano**, non prima. Verbale in `RESIDUI.md` §78. Tre eseguite: la caption dichiarata,
+`outcome` in un frame suo su Feedback, il frame «Hero» coi tre heroes. Quattro impronte identiche
+al baseline dopo ogni passo.
+
+> **La domanda su `hero-content-double` aveva la risposta rovesciata, e solo la misura lo diceva.**
+> «Perché è separato da abstract?» presuppone che stare fuori sia l'anomalia. L'ancora dice il
+> contrario — `#carousel-hero-double` contro `#content-abstract` — quindi separarlo era giusto, e
+> a stare nel posto sbagliato erano `hero-intro` e `hero-homepage`, che sono heroes e stavano
+> dentro «Abstract». *Una domanda che nomina un'anomalia ne indica il posto, non la direzione.*
+
+> ⚠ **Quello che sembrava un doppione non lo era, e il mio censimento lo aveva mascherato.** Su
+> `Content sections` esisteva già un frame «Outcome»: contiene `content-outcome`, la **fascia**,
+> mentre `outcome` è il **contenuto** che ci sta dentro. E il mio conto dei consumatori dava
+> `outcome: []` perché il predicato faceva `return` al primo componente trovato — e `outcome` sta
+> dentro `content-outcome`. *Un censimento che si ferma al primo match non conta ciò che quel
+> match contiene.*
+
+> **Ricollocare una fila trova i difetti della fila.** Su `Content sections` «Content stepper»
+> stava in fondo invece che fra «Content search» e «Hero»: un difetto d'ordine che c'era prima e
+> che nessuno cercava, uscito dal passo 4 del ciclo.

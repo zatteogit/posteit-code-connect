@@ -4825,3 +4825,69 @@ casi **è identica**: il carrier non esiste in Figma. Scritto quindi il valore d
 che è ciò che la main rende, e il limite resta **nominato**.
 
 Risposte sui thread: 1923660014 · 1923660018.
+
+### 78 · Quattro decisioni dell'utente eseguite: `outcome`, il frame `Hero`, la caption dichiarata — ✅ 12/09
+
+Quattro domande poste con la misura in mano, e quattro risposte. Tre eseguite in questo giro, la
+quarta (i nomi degli `abstract-*`) è una migrazione e resta aperta qui sotto.
+
+**1. La `<caption>` che scorre è VOLUTA** (decisione dell'utente). Scritta nelle descrizioni di
+`table` (10697:238) e `figure-table` (10698:192), in forma stabile — **zero entità** dopo la
+scrittura. *Il fatto che si dichiara è la coppia*: la `<caption>` è figlia del `<table>`, sta
+dentro il wrapper, è larga quanto la tabella e scorre, quindi il bordo arancione la copre ed è
+giusto; la `<figcaption>` è figlia della `.figure-table`, sta fuori, è larga quanto il viewport e
+non scorre, quindi il bordo non la copre. Chi vuole una didascalia ferma usa la seconda.
+
+**2. `outcome` ha un frame suo su Feedback.** L'ancora è `#content-outcome` (core.css:4782), non
+`.box-messages`: non è un messaggio di stato, è la pagina di esito di un funnel. Frame creato
+nella forma degli altri (`_Status`, `Divider`, `Title`, VERTICAL gap 24, pad 70/40/40/40), blocco
+spostato **1578×2282 prima e dopo**. «Messages» scende 8404 → 6098. Fila della page in ordine
+alfabetico — Messages · Outcome · Progress · Tag — `y=0`, gutter **76** uniforme, zero
+sovrapposizioni.
+
+> ⚠ **E cercando dove metterlo ho trovato quello che sembrava un doppione e non lo è.** Su
+> `Content sections` c'era già un frame «Outcome», ma contiene **`content-outcome`**, che è la
+> **fascia** (uno SLOT `wrap` con dentro un `content-wrap`, tier CONTENT, consumatore
+> `form-esito-01`); `outcome` è il **contenuto** che ci sta dentro, con le sue quattro varianti —
+> e la descrizione di `content-outcome` lo dice già. *Due tier dello stesso elemento del kit non
+> sono una duplicazione: sono il guscio e ciò che ci va.* Il frame delle fasce è stato rinominato
+> **«Content outcome»**, così due frame non portano più lo stesso nome.
+
+> ⚠ **E il mio censimento dei consumatori diceva `outcome: []`.** Non perché non ne abbia: perché
+> il predicato faceva `return` al primo match, e `outcome` sta **dentro** `content-outcome`.
+> *Un censimento che si ferma al primo componente trovato non conta ciò che quel componente
+> contiene.*
+
+**3. Il frame `Hero`, e l'incoerenza era all'incontrario.** `hero-content-double` ha per ancora
+`#carousel-hero-double`, non `#content-abstract`: separarlo era **giusto**. A stare nel posto
+sbagliato erano `hero-intro` e `hero-homepage`, che sono heroes anche loro e stavano dentro
+«Abstract». «Hero content double» è diventato **«Hero»** e li contiene tutti e tre; `hero-intro`
+(4675×4918) e `hero-homepage` (1964×3419) spostati **intatti**. «Abstract» scende 13009 → 8011 e
+resta coi soli `abstract-*`. Il frame si è allargato dello **sbordo esatto** (1914 → 4755), come
+la regola prevede, e la fila di `Content sections` è stata ricollocata: Abstract · Banner campagna
+· Content cards · Content outcome · Content pills · Content search · Content stepper · Hero ·
+Showcase, `y=0`, gutter 76, zero sovrapposizioni, zero materiale sciolto.
+
+> **Di passaggio, un difetto d'ordine che la page aveva già**: «Content stepper» stava in fondo
+> alla fila invece che fra «Content search» e «Hero». *Ricollocare una fila trova i difetti della
+> fila, non solo quelli che hai introdotto tu.*
+
+**Cancello**: quattro impronte identiche al baseline dopo ognuno dei tre passi
+(1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+**4. RESTA APERTA — i nomi degli `abstract-*`, e la decisione è «una famiglia sola».** L'utente ha
+scelto di fondere `abstract-my-poste`, `abstract-myposte-conti` e `abstract-myposte-bacheca` in
+`abstract-default`, aggiungendo `has-greeting`, `has-account-states`, `has-search` ai suoi otto
+booleani. È la regola del 31/07 — *una famiglia con assi ortogonali invece di N famiglie
+parallele* — e toglie tre set dalla libreria. La misura che la rende possibile: **tutte e quattro
+hanno la stessa ancora `#content-abstract`** e differiscono solo per ciò che aggiungono.
+
+| set | aggiunge | varianti | consumatori da migrare |
+|---|---|---:|---|
+| `abstract-my-poste` | saluto + ultimo accesso + `box-message-head` | 4 | da censire |
+| `abstract-myposte-conti` | stato dei conti | 3 | da censire |
+| `abstract-myposte-bacheca` | campo di ricerca + bottone | 4 (asse `option`) | da censire |
+
+⚠ **Non è una rinomina: è una migrazione con swap dei consumatori**, e va fatta col censimento
+degli ospiti prima e il cancello dopo. ⚠ E `abstract-myposte-bacheca` ha un secondo asse
+(`option`) che le altre non hanno: va deciso se sopravvive come booleano o se si perde.
