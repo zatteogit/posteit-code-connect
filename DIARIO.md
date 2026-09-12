@@ -19572,3 +19572,21 @@ a impronte identiche.
 > *Ho proposto una domanda con quattro opzioni prima di avere la misura che le discrimina, e la
 > misura ha escluso l'opzione consigliata.* Scritto il valore del caso base e nominato il
 > limite, invece di costruire un modello che sembra fedele e non lo è.
+
+### Il bordo arancione delle tabelle responsive — non ri-derivare (12/09)
+
+`.table-responsive.table-overflow-end { border-right: 2px solid #E47701 }` (`core.css:11800`;
+il gemello `-start` è un `border-left`). La classe la mette il **JS** al caricamento se
+`scrollWidth > clientWidth` (`poste-it.js:611-615`), quindi è una proprietà **della banda**: su
+`ui-elements-form` a 414 sbordano **10 tabelle su 10** e a 1334 **zero su 10**.
+
+**Fin dove arriva la linea lo decide se quel pezzo SCORRE**, non se è una didascalia:
+
+| | dov'è | larghezza | scorre |
+|---|---|---|---|
+| `<caption>` | figlio del `<table>`, dentro il wrapper | **505,17** (la tabella) | **sì** — a `scrollLeft 152` il left va a −151 |
+| `<figcaption>` | figlia della `.figure-table`, fuori | **356** (il viewport) | no |
+
+Quindi il bordo copre la `<caption>` (e deve: anche lì c'è contenuto tagliato a destra) e non
+copre la `<figcaption>`. In Figma esce per costruzione dalla scelta dello slot, e i numeri
+combaciano tabella per tabella: 350/57 contro 350/57, 277 contro 277, 477 contro 478.

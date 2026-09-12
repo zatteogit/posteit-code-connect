@@ -4771,6 +4771,29 @@ la classe la mette il **JS** al caricamento se `scrollWidth > clientWidth`
 
 Combacia, compreso il dettaglio che il bordo sta **solo a destra**. Niente da scrivere.
 
+⚠ **Ma la domanda era un'altra, e il pin lo diceva.** Il commento sta a `y=16617`, cioè
+esattamente sull'attacco della **figcaption**: l'utente non chiedeva *se* il bordo ci sia, ma
+**fin dove arriva** — *«non so se la linea arancione debba esserci solo per alcune righe (no
+legenda)»*. Rimisurato, e il criterio non è «legenda sì / legenda no»: è **se quel pezzo
+SCORRE**.
+
+| | dov'è | larghezza | scorre? | il bordo lo copre |
+|---|---|---|---|---|
+| `<caption>` | figlio del `<table>`, **dentro** il wrapper | **505,17** (= la tabella) | **sì**: a `scrollLeft 152` il suo left va a **−151** | **sì, ed è giusto** |
+| `<figcaption>` | figlia della `.figure-table`, **fuori** | **356** (= il viewport) | no | no, ed è giusto |
+
+*Accanto alla caption c'è davvero contenuto oltre il bordo destro — la caption stessa è tagliata
+come le righe — quindi la linea lì porta informazione.* Non è una scelta di stile: è dove sta
+l'elemento nel DOM, e Figma lo rispecchia **per costruzione** (la caption nello slot del table,
+la figcaption in uno slot di `figure-table`). Numeri: wrap 350 con caption 57 contro 350/57 del
+kit, 277 contro 277, 477 contro 478; sulla `figure-table` del pin wrap 440 e figure 541, cioè i
+101 della figcaption restano fuori.
+
+**Resta una domanda che è del KIT, non di Figma**: *dovrebbe* la `<caption>` scorrere
+orizzontalmente insieme alla tabella? Oggi lo fa perché è un `<caption>` dentro un contenitore
+`overflow-x: auto`. Se la risposta è no, è un difetto del kit da segnalare, e la forma sarebbe
+una `<figcaption>` fuori dal wrapper — cioè il caso che il kit già usa altrove.
+
 **«check allineamento icone (vale su tutti)» (1921341569) — era sulla MAIN.** L'icona è un frame
 **`ABSOLUTE` con vincolo `MIN`**: la sua `y` è un numero scritto a mano, che per costruzione non
 può seguire la prima riga. `large` porta 22,6 e il kit dà **22,59** (esatto); `medium` portava
