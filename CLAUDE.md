@@ -1032,7 +1032,11 @@ scrittura non sia quella.*
   stessa chiamata **azzera le property di testo**, resetta la **larghezza** dell'istanza a
   quella della variante d'arrivo, e **svuota lo SLOT** se la variante d'arrivo ha una property
   slot diversa (il contenuto non è perso: è un frame orfano recuperabile per l'id **locale**
-  letto *prima*). ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
+  letto *prima*). ⚠ **E riporta ai valori della main gli override della RADICE — il padding
+  compreso** (16/09: `login` 374 → 258, cioè un `paddingTop: 140` autorato tornato a 24). Non
+  fallisce e non lo dichiara. La forma che regge è **cattura → scrivi → ri-scrivi ciò che è
+  cambiato**, con la guardia per nodo sull'altezza che solleva: `use_figma` è transazionale,
+  quindi il lotto si annulla e il file non vede mai il difetto. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
   della property **non sono l'icona giusta**.
 - **Quale dei due portatori dell'icona vince dipende dal caso**: a volte la property, a volte
   lo `swapComponent` sul nodo. Si scrivono **tutti e due** e si rilegge in chiamata pulita.
@@ -1976,6 +1980,14 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 | un valore deciso **per istanza** (`Size`, `State`, `Type`) | **la variante, e non c'e' alternativa** | Figma non sceglie una variabile per istanza |
 | il **contenuto** | slot | rimuove la property che governava quel contenuto |
 | la **struttura** | variante | |
+
+> ⚠ **Un'istanza NON eredita i modi espliciti della propria variante: una variabile per modo
+> risolve sulla banda del FRAME che ospita l'istanza.** Ne discende il predicato che dice se un
+> asse `breakpoint` porta ancora qualcosa: si cercano le istanze la cui banda **discorda** dal
+> frame e si legge il valore **risolto** lì. Su `panel` erano otto, e rendevano tutte il valore
+> della banda giusta — l'asse portava la sola larghezza di anteprima, e venti varianti sono
+> diventate cinque a cancello identico. *Affiancare le varianti fa vedere `16/24/24/24` e sembra
+> che a dirlo sia l'asse: a dirlo è il carrier, e la variante lo sta solo accompagnando.*
 
 > ⚠ **E una coppia di varianti identiche non autorizza un collasso: il collasso è
 > dell'ASSE, non della coppia.** Se `md == lg` in **tre gruppi su sei**, collassare dà cinque

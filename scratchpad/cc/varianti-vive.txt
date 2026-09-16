@@ -154,7 +154,7 @@
 2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm,md,lg
 11964:70=kind:default,basic
 16361:111170=type:offcanvas,modal
-11765:3880=tone:default,accent,basic,xs-basic,lead;breakpoint:lg,md,sm,xs
+11765:3880=tone:default,accent,basic,xs-basic,lead
 18027:63=pattern:01,02,none
 22336:134722=wrap:flat,nested
 17982:72=recipe:base,spaced,fixed,spaced-fixed,card-group

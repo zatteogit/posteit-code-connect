@@ -4665,121 +4665,146 @@ primo censimento lo ripristina*. Non l'ho toccato perché non so quale delle due
 `PUT` e `PATCH` rispondono 404 e `resolved_at` è in sola lettura — quindi la spunta la mette una
 persona nell'interfaccia, e la risposta è il verbale che ci trova chi lo riapre.
 
-### 75 · `panel`: l'asse `breakpoint` porta quasi solo la LARGHEZZA — 🟡 misurata il 12/09, risposto sul thread
+### 75 · `panel`: l'asse `breakpoint` è stato tolto — ✅ CHIUSA il 16/09, cancello identico 4/4
 
-Commento aperto dell'utente (10/09, thread 1920305794 su `block — STRUCTURE · panel`):
-*«è necessario che ci siano le variant per breakpoint? non dovrebbero essere fillxhug?»*.
-Misurate le **20 varianti** di `panel` (`11765:3880`, `tone` × `breakpoint`).
+Il comando dell'utente (12/09) era **«migra!»**. Fatta: **20 varianti → 5**, una per `tone`,
+219 consumatori ri-puntati, `breakpoint` sparito dalle property del set. La cronaca in
+`DIARIO.md`; qui restano i **fatti** che il giro ha stabilito, perché tre di loro smentiscono
+quello che §75 e §75-bis avevano scritto.
 
-| tone | classi strutturali sulle 4 bande | che cosa distingue le bande |
-|---|---|---|
-| `default` · `accent` · `lead` | **una sola** (`xs-sm-md-lg`) | **solo la larghezza** |
-| `basic` · `xs-basic` | due (`xs` · `sm-md-lg`) | 2 nodi in più a xs, più la larghezza |
+**1. L'asse non portava il padding, e nemmeno il difetto che gli avevo attribuito.** §75 aveva
+già misurato che i quattro lati sono legati a `component/card/default/panel-padding`; il
+passaggio che mancava è che **una variabile per modo risolve sulla banda del FRAME, non sulla
+variante**. La prova non è un ragionamento ma le **otto istanze con la banda discordante** —
+sei su `ui-elements-form` pinnate a `breakpoint=xs` su frame sm/md/lg, due su `scheda-default`
+pinnate a `lg` su frame sm/md: rendono **24 tutte e otto**, cioè il valore della banda giusta.
 
-**La larghezza è `FIXED` a 336 · 744 · 964 · 1164 su tutte e venti**, cioè esattamente le
-larghezze del container — il numero che un `FILL` prende dal genitore senza che nessuno lo
-scriva. Nessuna delle venti ha la `width` legata a una variabile.
+> ⚠ **E qui questo file aveva scritto il contrario.** Una nota di giro diceva che quelle sei
+> istanze «rendono 16 dove il kit dà 24» e che il collasso avrebbe corretto un difetto vero —
+> al punto che l'avevo annunciato come un movimento atteso del cancello, da scrivere prima per
+> non leggerlo come un danno. Il difetto non esisteva: bastava **leggere il padding risolto
+> sulle istanze** invece di dedurlo dal fatto che la variante fosse pinnata. *Una previsione
+> d'impatto scritta senza aprire i consumatori è un'ipotesi con l'aria di una misura, e costa
+> di più quando è pessimista, perché autorizza in anticipo un movimento che poi non arriva.*
 
-⚠ **E il padding NON è nella variante.** Tutti e quattro i lati sono già legati a
-`component/card/default/panel-padding` e il raggio a `radius/default`: **i 16 a xs e i 24 da sm
-li risolve la banda, non la variante**. Affiancando le varianti si vede `16/24/24/24` e sembra
-che a dirlo sia l'asse; a dirlo è il carrier giusto, e la variante lo sta solo accompagnando.
-*Un censimento che leggesse i valori risolti concluderebbe che l'asse porta il padding — e
-sarebbe esattamente al contrario.*
+**2. Ciò che l'asse portava davvero, e che qualcuno doveva raccogliere, era `xs-basic`.** Su
+tutte e cinque le famiglie la firma per banda, confrontata **campo per campo escludendo i campi
+legati**, dà zero differenze — tranne `xs-basic`, dove a xs il kit azzera bordo, fondo e padding
+orizzontale (`core.css:13360-13374`). Tre carrier per modo, tutti in `Responsive`:
 
-**Conto: 20 varianti → 5**, una per `tone`, con larghezza `FILL`, padding e raggio dove sono già,
-e un **booleano legato a una variabile per modo** per i due nodi di `basic`/`xs-basic` (lo stesso
-meccanismo di `component/header/main/show-left-group`). È la gerarchia dichiarata — *modo prima
-di slot prima di variante* — applicata a una famiglia che oggi la rispetta a metà.
+| variabile | xs | sm · md · lg | ancora |
+|---|---|---|---|
+| `component/panel/xs-basic/padding-x` | 0 | → `spacing/padding/large` | `padding-left/right: 0` (:13371) |
+| `component/panel/xs-basic/border-width` | 0 | → `stroke/default` | `border: none` (:13361) |
+| `component/panel/xs-basic/surface` | → `color/transparent/full/0` | → `color/display/surface/default` | `background-color: transparent` (:13369) |
 
-**Il costo, dichiarato**: un componente pilotato dai modi è **invisibile** finché non si
-costruiscono le anteprime (un frame per breakpoint con `setExplicitVariableModeForCollection`,
-come per l'header). Oggi le dodici varianti fanno anche da vetrina, ed è l'unica cosa che si
-perde: si ricompra con **quattro frame di anteprima** invece che con dodici varianti di prodotto.
+> **Il carrier del «niente bordo» è lo SPESSORE, non un colore trasparente.** Un bordo di 1px
+> trasparente vale comunque **2px di scatola** — è già scritto in questo file per `main-pills-clear`,
+> dove è il comportamento *giusto*. Qui il kit dice `border: none`, cioè zero scatola: legare il
+> colore avrebbe dato il colore giusto e la geometria sbagliata, che è la classe di difetto che
+> nessuna misura di colore vede.
 
-⚠ **Il censimento è stato sbagliato una volta prima di essere giusto, e per la trappola di
-sempre.** La prima passata, col `skipInvisibleInstanceChildren` al suo **default `true`**, dava
-`firme diverse: 4` su tutti e cinque i tone — cioè «la struttura cambia a ogni banda», che è la
-conclusione opposta. Erano **due nodi spenti** che sparivano dalla camminata. Con gli invisibili
-accesi tre tone su cinque hanno **una classe sola**. *Il default di quel flag non nasconde il
-contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma strutturale.*
+> **La prima delle tre esisteva già, orfana e col tone sbagliato nel nome.**
+> `component/panel/basic/padding-x` portava `0 · 24 · 24 · 24` e una descrizione che parlava per
+> intero di `.main-pills-xs-basic`: il valore era giusto, il nome nominava il fratello, e nessun
+> nodo la consumava. Rinominata `component/panel/xs-basic/padding-x` e legata. *Una variabile
+> creata e mai cablata non è un residuo innocuo: è un nome che il prossimo censimento troverà e
+> a cui crederà.*
 
-**Non è stato scritto niente**: è una migrazione su una famiglia viva, e la decisione è
-dell'utente. Risposta sul thread (1923524393).
+**3. L'ombra non ha avuto bisogno di niente**, ed è la conferma che la ricetta della superficie
+era già quella giusta: lo stile `elevation/responsive` a xs **non disegna**, quindi applicarlo a
+tutte le bande *è* il comportamento del kit.
 
-### ⚠ 75-bis · «migra!» — e la misura smentisce la premessa (12/09)
+### ⚠ 75-a · Cambiare variante PERDE gli override della radice, e non lo dichiara — ✅ misurata
 
-L'utente ha risposto **«migra!»**. Ri-censito prima di eseguire, e tre cose cambiano il quadro.
+La passata è fallita al terzo nodo, e l'ha fermata la **guardia per nodo**: `login — xs`
+374 → **258**, cioè un `paddingTop: 140` autorato tornato ai 24 della main. Siccome `use_figma` è
+transazionale, il lotto intero è stato annullato e il file non ha mai visto il difetto.
 
-**1. «FILL×HUG» non è una proprietà che una variante possa avere.** Il set ha
-`layoutMode: NONE` e tutte e venti le varianti sono `FIXED × HUG`: dentro un component set
-senza auto-layout il `FILL` non ha significato, perché non c'è nessun genitore che
-distribuisca. La larghezza di una variante è solo la sua larghezza di **anteprima**.
+La forma che regge è **cattura → scrivi → ri-scrivi ciò che è cambiato**, con un elenco di campi
+dichiarato (padding, gap, sizing, raggi, spessori, `fills`/`strokes`/`effects`, morsetti,
+`boundVariables` per campo) e la guardia sull'altezza che **solleva** su qualunque variazione.
+Su 160 istanze i ripristini sono stati **tre**: il `paddingTop` di `login` e i quattro lati di
+due pannelli di `vol-01`.
 
-**2. E il comportamento chiesto c'è già.** Censite le **214** istanze sulle 204 bande:
+> ⚠ **E il campo che avrebbe fatto il danno più grande è quello che non si vede.** Le 214
+> istanze hanno tutte `explicitVariableModes` fra i campi sovrascritti, e il valore
+> dell'override è `{}` — cioè **sganciano** il modo che la variante pinna. Se il cambio di
+> variante avesse fatto ereditare il pin `lg`, ogni pannello avrebbe reso i 24 di `lg` anche a
+> xs, su tutte le 204 bande. Non è successo (verificato prima e dopo su ogni nodo), ma la
+> passata lo ri-sgancia comunque: *un invariante che dipende da un default non verificato non è
+> un invariante.*
 
-| | n |
-|---|---:|
-| già `FILL` (override dell'istanza) | **191** |
-| `FIXED` a una larghezza che il genitore riprodurrebbe entro 0,5 px | 19 |
-| **da guardare** — tutte e quattro lo stesso caso, un genitore orizzontale a due figli | **4** |
+### 75-b · Le quattro anteprime per banda, che è ciò che le venti varianti facevano davvero
 
-> ⚠ **E il primo predicato era sbagliato, nel modo consueto.** Confrontavo la larghezza
-> dell'istanza con quella dell'**intero** genitore: sui genitori `HORIZONTAL` con più figli
-> quel numero non è la quota che spetta a un figlio, e ne usciva un Δ di 372…776 su 17 nodi
-> che sono semplicemente panel affiancati. Il discriminante onesto è *«l'istanza è già
-> `FILL`?»* — se sì, la larghezza gliela dà già il genitore e la variante non decide niente.
-> *Il numero che decide non è 218: è 4.*
+Il costo dichiarato del collasso era la vetrina: un componente pilotato dai modi è invisibile
+finché qualcuno non costruisce le anteprime. Ricomprato con **quattro colonne** dentro la
+`sample tray` — `anteprima — xs 336 / sm 744 / md 964 / lg 1164` — ognuna con
+`setExplicitVariableModeForCollection` sul proprio modo e le cinque tone dentro. Misurate: a xs
+rendono `16/16/16/16`, `xs-basic` `16/0/16/0` con spessore **0** e fondo ad alfa **0**; da sm
+`24` per tutte e `lead` `56/96`. È la stessa forma delle quattro colonne di `header`.
 
-**3. La prova che rende sicura la migrazione, fatta su nodi usa-e-getta.** Le due property
-SLOT (`Content#11765:0`, `Media#22256:84`) sono **una sola ciascuna**, condivisa da tutte le
-varianti: cambiando `breakpoint` il contenuto autorato **segue**. Verificato in chiamata
-pulita che sopravvivano anche `Title` e `Description`, che un cambio di variante di solito
-azzera. Cambia solo la larghezza — cioè esattamente ciò che si vuole togliere.
+### 75-c · Il separatore: due nodi clonati, e un limite dichiarato
 
-**Quindi togliere l'asse resta giusto, ma non è «cambiare una proprietà»**: è ri-puntare 214
-istanze a una superstite per tone e poi cancellare quindici varianti. Tone vivi: **due** —
-`default` 155, `basic` 63; `accent`, `lead` e `xs-basic` hanno **zero** consumatori.
+`separator` + `banda` vivevano solo sulle varianti xs di `basic` e `xs-basic`, e §75-bis aveva
+stabilito che era **giusto** — il nodo sta dove il kit ammette la classe. Con una variante sola
+sono stati clonati sulle superstiti (`clone()` perde i `componentPropertyReferences`: rimessi
+col **merge**, mai assegnando l'oggetto intero).
 
-### ⚠ E il difetto trovato di passaggio non era un difetto — la mia prima lettura era sbagliata
+**Limite dichiarato**: la property ora si può accendere a ogni banda, mentre `core.css:6677-6686`
+la rende solo sotto 768. Non è una perdita di fedeltà ma la metà che mancava: nel kit la classe
+sta **nel markup a ogni banda** (`form-01`, `form-privacy`) ed è il CSS a renderla inerte da sm.
+In questo file la banda la sceglie il frame, quindi sui frame sm/md/lg la property va spenta — ed
+è quello che i consumatori vivi già fanno. Scritto nella descrizione del set.
 
-`separator#13224:0` è una property BOOLEAN **senza nodo su 18 varianti su 20**: il nodo (un
-FRAME `separator` con dentro un RECTANGLE `banda`, tutti e due spenti) esiste solo su
-`basic/xs` e `xs-basic/xs`. L'avevo scritto sul thread come difetto di modellazione, con due
-rimedi — replicare il nodo ovunque, o togliere la property. **Tutti e due sbagliati**, e la
-prima cosa che avrei dovuto fare era cercare l'ancora:
+> **Perché NON è stato messo il carrier 0×0 che §75-bis prometteva.** La regola misurata il
+> 10/09 è che Figma esclude dal Publish una property **senza nodo**, non una property con un
+> nodo su parte delle varianti — e `separator` un nodo ce l'ha sempre avuto. Resta vero che il
+> dialogo è l'unico giudice: va guardato prima della prossima pubblicazione.
 
-```
-@media (max-width: 767px) {            ← SOLO xs
-  .main-pills-basic.separator,
-  .main-pills-xs-basic.separator { border-bottom: 8px solid #f0f0f3 !important; … }
-}                                        core.css:6677-6686
-```
+### ⚠ 75-d · `form-01` e `form-privacy` erano sul tone sbagliato, con la resa giusta — ✅ CHIUSA il 16/09
 
-La classe rende **solo a xs** e **solo** su `basic`/`xs-basic` — nel markup compare due volte
-(`form-01`, `form-privacy`), sempre come `main-pills main-pills-xs-basic separator`. Cioè in
-Figma il nodo sta **esattamente** dove il kit ammette quella classe.
+Trovato aprendo le due sole istanze del file col separatore acceso. Nel kit i **quattro**
+pannelli di quelle due pagine sono `main-pills main-pills-xs-basic` (`form-01.shtml:112` e `:124`,
+`form-privacy.shtml:87` e `:224`). In Figma erano composti così:
 
-> **Un nodo spento non è un nodo inutile: è un nodo che aspetta la sua banda.** E la firma
-> strutturale diversa fra le bande di `basic` — quella che §75 aveva misurato — non è resa:
-> è questo nodo, che esiste solo dove può essere acceso. *Il predicato «questo nodo dipinge?»
-> separa la struttura dall'inchiostro; quello che serviva qui è il suo gemello, «questo nodo
-> può essere acceso?», e nessuno dei due si legge dalla firma.*
+| frame | tone | padding | resa |
+|---|---|---|---|
+| xs | `basic` + **override `16/0/16/0` a mano** | 16/0/16/0 | giusta |
+| sm · md · lg | `default` | 24/24/24/24 | giusta |
 
-**Resta vero solo il pezzo di pubblicazione**: Figma non sa che la scelta è deliberata, e una
-property senza nodo esclude in silenzio dal dialogo di Publish — e `panel` è STRUCTURE
-pubblicata dal 10/09. Il rimedio è il **carrier 0×0** già usato sugli altri otto set, e va
-messo **dopo** il collasso, perché farlo ora vuol dire crearne 18 per poi cancellarne 15.
+Cioè **due toni più un override manuale** dove il kit ha **una classe sola**, il cui unico
+mestiere è essere quelle due cose. La resa è giusta a tutte e quattro le bande — quindi nessun
+cancello di altezza, nessuna firma di fasce, nessun raster poteva vederlo. A sbagliare era il
+**markup che ne usciva**: `main-pills-basic` o `main-pills` invece di `main-pills-xs-basic`.
 
-**L'ordine si inverte quindi rispetto a quello che avevo proposto**: prima il collasso
-dell'asse — con la superstite di `basic` che rende il separatore **solo a xs**, cioè la
-BOOLEAN legata a una variabile per modo che §75 aveva già proposto e che avevo perso di vista
-vedendo i due nodi spenti — poi i carrier sulle cinque varianti che restano.
+Sedici istanze portate a `tone=xs-basic`: padding identico a tutte le bande e ora **legato**
+(verticale su `component/card/default/panel-padding`, orizzontale sul token nuovo), spessore 0 e
+fondo ad alfa 0 a xs, 1 e bianco da sm. **Altezze identiche una per una**, cancello identico 4/4.
 
-**Non è stato scritto ancora niente in Figma**: la misura ha cambiato la premessa su cui era
-stato dato l'ordine, e va riletta prima di muovere 214 consumatori. Risposte sul thread
-(1928353364 e la correzione 1928355857).
+> **È la classe 5 di `CLAUDE.md` nella sua forma pura, e questo caso ne aggiunge il sintomo che
+> la tradisce: l'OVERRIDE COMPENSATIVO.** Chi compone scrive a mano il valore che il carrier
+> giusto avrebbe dato da solo, e da quel momento la resa e il modello dicono due cose diverse
+> senza mai contraddirsi in un numero. *Il rilevatore non è una misura: è chiedersi perché un
+> pannello abbia un padding scritto a mano quando la famiglia ha un tone che lo porta.*
 
+### 75-e · Il raggio di `lead` aliasava `radius/full` dove il kit dà 128 — ✅ CHIUSA il 16/09
+
+Trovato leggendo le anteprime: `component/panel/lead/radius` da sm puntava a
+`radius/full` (**999**) mentre la sua **descrizione** diceva «8rem = 128 da sm»
+(`core.css:9652`). Non è un cavillo: 999 e 128 rendono **identici** finché il pannello è alto
+meno di 256 — sopra, il browser clampa il raggio a metà altezza e 999 diventa `h/2` mentre 128
+resta 128. La vetrina è alta 214, cioè esattamente sotto la soglia: *un difetto latente si
+nasconde dietro il campione che lo dovrebbe mostrare.*
+
+Messo il **letterale 128**: la scala dei raggi del file è `0 · 4 · 8 · 16 · 24 · 32 · 999` e un
+gradino da 128 non c'è. Inventarne uno avrebbe nascosto il buco invece di colmarlo — stessa
+decisione già presa in Foundations per lo `stroke/4`. Zero consumatori vivi, cancello identico.
+
+> **La descrizione del token era giusta e il valore no**, che è il verso opposto del difetto che
+> questo file ha pagato sulla griglia `tech` (dove a mentire era la descrizione). *Fra i due, il
+> valore sbagliato con la descrizione giusta è il più fortunato: si trova rileggendo, e la
+> descrizione dice già che cosa scrivere.*
 ### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
 
 Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi

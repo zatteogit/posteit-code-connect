@@ -59,6 +59,17 @@ const toneClass = instance.getEnum('tone', {
 // su `.main-pills-basic`. Leggere il CSS dice cosa è POSSIBILE, non cosa il kit
 // RENDE — e la regola dell'ancora vale sulle combinazioni di classe come sulle
 // famiglie. Nel kit `separator` si applica a `tone=xs-basic`.
+//
+// ⚠ [16/09] E FINO A OGGI IN FIGMA NON ERA COSÌ, senza che nessuna misura potesse
+// vederlo. I quattro pannelli di `form-01` e `form-privacy` — gli unici del kit con
+// `main-pills-xs-basic` — erano composti come `tone=basic` sui frame xs, con un
+// override di padding `16/0/16/0` scritto a mano, e come `tone=default` sui frame
+// sm/md/lg. La RESA era giusta a tutte e quattro le bande, perché quei due toni più
+// l'override sono esattamente ciò che `xs-basic` fa da solo: sbagliato era il
+// carrier, e il markup che ne usciva diceva `main-pills-basic` o `main-pills`.
+// Sedici istanze portate a `tone=xs-basic`, padding tornato sui legami per modo,
+// cancello identico 4/4 — che è la firma della classe «valore giusto sul carrier
+// sbagliato»: non la trova nessun cancello, la trova il kit.
 const hasSeparator = instance.getBoolean('separator')
 
 // [11/09] L'INTESTAZIONE DEL PANNELLO come property: nel kit e' la prima
@@ -86,19 +97,15 @@ const heading = !hasTitle
         </div>
       </div>`
 
-// Il breakpoint governa esclusivamente la resa Figma: nel kit è il CSS sullo
-// stesso markup a cambiare padding e superficie. Mappo tutti i valori per non
-// lasciare `undefined` nei metadata.
-const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
-  sm: '',
-  xs: '',
-})
-
+// [16/09] L'ASSE `breakpoint` NON C'È PIÙ, e la ragione è che non portava niente.
+// Le venti varianti (5 tone × 4 bande) differivano per la sola larghezza di
+// anteprima: padding, raggio, superficie e bordo erano già legati a variabili per
+// modo, che risolvono sulla banda del FRAME e non sulla variante — misurato sulle
+// otto istanze che avevano la banda discordante dal frame, e che rendevano lo
+// stesso i 24 della banda giusta. Restano cinque varianti, una per `tone`.
 const classes = ['main-pills', toneClass, hasSeparator ? 'separator' : ''].filter(Boolean).join(' ')
 
-// Tutte le 20 varianti condividono la stessa property SLOT `Content#11765:0`, con cardinalità 1..n. Il componente
+// Tutte e cinque le varianti condividono la stessa property SLOT `Content#11765:0`, con cardinalità 1..n. Il componente
 // padre possiede il wrapper e il suo padding; nello slot entrano direttamente
 // i blocchi editoriali o compositivi, senza un secondo `main-pills-wrap`.
 
@@ -111,6 +118,6 @@ export default {
   id: 'main-pills',
   metadata: {
     nestable: true,
-    props: { tone: toneClass, separator: hasSeparator, breakpoint, hasTitle, title, hasDescription, description },
+    props: { tone: toneClass, separator: hasSeparator, hasTitle, title, hasDescription, description },
   },
 }

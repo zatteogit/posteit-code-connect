@@ -20730,3 +20730,83 @@ la colonna arrotonda a +16. Sotto la tolleranza, e **nominato**.
 
 **Cancello identico 4/4**, e igiene della tavola verde su dieci page: gutter 80, tutte a `y=0`,
 zero sovrapposizioni, zero sbordi.
+
+---
+
+## Giro 353 — 16/09 · `panel`: l'asse `breakpoint` tolto, e due difetti che nessun cancello poteva vedere
+
+Eseguito il «migra!» del 12/09 (RESIDUI §75). **20 varianti → 5**, una per `tone`; 219
+consumatori ri-puntati; `breakpoint` sparito dalle property del set. **Cancello identico 4/4**
+prima e dopo — `1451243761 · 3716707128 · 1553767267 · 3976820568`, somme
+`207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero stantie, zero sbordi.
+Prove in `scratchpad/gate-provamatteo/after16/impronte.txt`.
+
+### La misura che ha deciso, e la previsione che ha smentito
+
+§75 aveva già visto che i quattro lati del pannello sono legati a
+`component/card/default/panel-padding`. Il passaggio che mancava è che **una variabile per modo
+risolve sulla banda del FRAME, non sulla variante**: quindi un asse `breakpoint` i cui valori
+sono tutti su variabili per modo **non porta niente**. Il predicato che lo prova non è un
+ragionamento — sono le **otto istanze con la banda discordante dal frame** (sei su
+`ui-elements-form` pinnate a `xs` su frame sm/md/lg, due su `scheda-default` pinnate a `lg`):
+rendono `24` tutte e otto, cioè il valore della banda del frame.
+
+> ⚠ **E su quelle stesse sei istanze questo diario aveva scritto il contrario.** Una nota di
+> giro le dava per «16 dove il kit dà 24», e su quella lettura avevo annunciato che il collasso
+> avrebbe **mosso il cancello verso il kit**, da scrivere prima per non scambiarlo per un danno.
+> Il difetto non esisteva. Bastava leggere il padding *risolto* sui consumatori invece di
+> dedurlo dal fatto che la variante fosse pinnata. *Una previsione d'impatto scritta senza
+> aprire i consumatori è un'ipotesi con l'aria di una misura — e quella pessimista costa di più,
+> perché autorizza in anticipo un movimento che poi non arriva.*
+
+La firma per banda, confrontata **campo per campo escludendo i campi legati**, dà zero
+differenze su quattro tone su cinque. L'unica che ne aveva è `xs-basic`, e sono tre — bordo,
+fondo e padding orizzontale, tutti azzerati a xs da `core.css:13360-13374`. Tre variabili per
+modo in `Responsive`; una delle tre **esisteva già**, orfana e battezzata col tone del fratello
+(`component/panel/basic/padding-x`, con una descrizione che parlava per intero di `xs-basic`).
+
+### La guardia che ha fermato il lotto
+
+La passata è caduta al terzo nodo: `login — xs` 374 → **258**. Cambiare variante **riporta ai
+valori della main gli override della radice**, padding compreso, senza fallire e senza
+dichiararlo. `use_figma` è transazionale, quindi il lotto è stato annullato e il file non ha mai
+visto il difetto. Riscritta come **cattura → scrivi → ri-scrivi ciò che è cambiato**: su 160
+istanze i ripristini sono stati **tre**.
+
+> ⚠ **Il campo che avrebbe fatto il danno grande è quello che non si vede.** Tutte e 214 le
+> istanze hanno `explicitVariableModes` fra i campi sovrascritti, e il valore dell'override è
+> `{}` — cioè **sganciano** il pin della variante. Se il cambio avesse fatto ereditare il pin
+> `lg`, ogni pannello avrebbe reso 24 anche a xs su tutte le 204 bande. Non succede, ma la
+> passata lo ri-sgancia comunque: *un invariante che dipende da un default non verificato non è
+> un invariante.*
+
+### I due difetti trovati di passaggio, e sono della stessa famiglia
+
+**`form-01` e `form-privacy` erano sul tone sbagliato con la resa giusta.** Nel kit i quattro
+pannelli di quelle pagine sono `main-pills main-pills-xs-basic`. In Figma erano `tone=basic` sui
+frame xs — con un override di padding `16/0/16/0` scritto **a mano** — e `tone=default` da sm.
+Due toni più un override dove il kit ha una classe sola, il cui unico mestiere è essere quelle
+due cose. Sedici istanze portate a `tone=xs-basic`, altezze identiche una per una.
+
+> **La classe 5 di `CLAUDE.md` nella sua forma pura, e questo caso ne aggiunge il sintomo che la
+> tradisce: l'OVERRIDE COMPENSATIVO.** Chi compone scrive a mano il valore che il carrier giusto
+> avrebbe dato da solo, e da lì in poi resa e modello dicono due cose diverse senza mai
+> contraddirsi in un numero. *Il rilevatore non è una misura: è chiedersi perché un pannello
+> abbia un padding scritto a mano quando la famiglia ha un tone che lo porta.*
+
+**Il raggio di `lead` aliasava `radius/full` (999) dove il kit dà `8rem` = 128** — e la
+descrizione del token diceva già 128. I due valori rendono **identici** finché il pannello è
+alto meno di 256; sopra, il browser clampa a metà altezza e 999 diventa `h/2`. La vetrina è alta
+214. *Un difetto latente si nasconde dietro il campione che dovrebbe mostrarlo.* Messo il
+letterale 128: la scala dei raggi è `0 · 4 · 8 · 16 · 24 · 32 · 999` e un gradino da 128 non
+c'è — inventarlo avrebbe nascosto il buco invece di colmarlo.
+
+### Quel che resta del componente
+
+Cinque varianti, e **quattro colonne di anteprima** dentro la `sample tray`
+(`anteprima — xs 336 / sm 744 / md 964 / lg 1164`), ognuna col proprio modo esplicito: è il
+prezzo dichiarato di un componente pilotato dai modi, ed è la stessa forma che `header` ha dal
+31/07. I due nodi del separatore, clonati sulle superstiti coi
+`componentPropertyReferences` rimessi col **merge**. Template Code Connect senza più il ramo
+`breakpoint`, fotografia delle varianti aggiornata, `tsc` pulito e i tre gate Code Connect a
+zero problemi.
