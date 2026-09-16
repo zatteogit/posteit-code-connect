@@ -20577,3 +20577,71 @@ zero sbordi. Guardia del tier: 224 cartigli, zero difetti, e i conti si muovono 
 > questo giro — `.posteid-logo-spid`, e i due `⛔ DEPRECATO` — ha richiesto di aggiornare a mano
 > il `// component=` del template Code Connect e la fotografia. Il gate lo ha detto subito
 > (`PROBLEMI: 2`), che è il verso giusto in cui sbagliare.
+
+## 16/09 — Cancellati i due atom, e il bordo del puntino imita la barra
+
+### La cancellazione, verificata come dice la regola
+
+L'utente ha cancellato dall'interfaccia `.icon-link-document` e `.icon-link-arrow-forward`.
+Verificato **camminando le page**, non rileggendo gli id: **265 set** (Display 98 → 96), zero
+blocchi residui, zero istanze. E i due id **rispondono ancora**, con `removed: false` e
+`parent: null`.
+
+> **Il ghost non è un artefatto di `remove()` via script: è come Figma cancella.** La voce di
+> `CLAUDE.md` era stata misurata su nodi usa-e-getta in sandbox; qui la cancellazione l'ha fatta
+> una persona dall'interfaccia e il risultato è identico. *Quindi «l'id risponde ancora» non
+> falsifica mai una cancellazione, in nessuno dei due modi: l'unica prova è la camminata.*
+
+Rimossi i due template Code Connect e le due righe della fotografia. I tre gate verdi.
+
+### §90-b — il bordo del puntino, e la regola che stava sotto
+
+Il commento chiedeva il puntino; misurando il colore è saltata fuori una seconda cosa. Nel kit
+`#content-navbar .icon-alert::before` ha `border-color: #eedc00` e `#content-fedbar` **`#f2f8ff`**
+(`core.css:7939-7944`). Misurato sul DOM di `appuntamenti-home` — l'unica pagina che include il
+fedbar loggato — il caso fedbar **rende davvero**, col bordo `rgb(242,248,255)`.
+
+In Figma i due puntini avevano tutti e due `#EEDC00`, e uno dei due sta nel fedbar:
+
+| | riga che lo ospita | fondo della riga | bordo prima |
+|---|---|---|---|
+| `area=public` | **h44 · FEDBAR** | `242,248,255` | `238,220,0` ✗ |
+| `area=my` | h52 · NAVBAR | `238,220,0` | `238,220,0` ✓ |
+
+> **Il fondo della riga e il bordo del puntino sono lo stesso numero, e non per caso: il bordo
+> IMITA la barra.** È un anello di ritaglio che stacca il pallino dalla campanella. Una volta
+> vista così, la correzione non è «metti `#F2F8FF` qui»: è **legare il tratto al token del fondo
+> della sua barra**, così la relazione non può più divergere. Fatto — `color/display/surface/light`
+> sul fedbar, `color/feedback/background/accent` sulla navbar.
+
+### ⚠ E scrivendo il colore ho declassato un legame senza guardarlo
+
+Nella stessa passata ho riscritto anche i `fills`, che erano **già legati**, senza leggere a che
+cosa: li ho portati al primitivo `color/red/50` mentre esiste il semantico
+`color/feedback/background/notification` (→ `color/red/50`, scope `SHAPE_FILL`) che quasi
+certamente era quello di prima. Il valore reso non cambiava — 255,0,0 in tutti e due i casi —
+quindi **nessuna misura di resa poteva vederlo**: è esattamente il difetto «valore giusto sul
+carrier sbagliato», classe *tier sbagliato*, di questo stesso file. Riparato nello stesso giro.
+
+> **È la stessa forma della trappola dei `componentPropertyReferences`: un campo che si riscrive
+> intero va LETTO prima di assegnarlo.** Lì si perde `slotContentId`, qui si perde il tier del
+> legame. *La domanda che l'avrebbe evitato costa una riga — «che cosa c'era dentro?» — e non
+> l'ho fatta perché stavo correggendo il campo accanto.*
+
+### §90-c e §90-d, misurati e riconsegnati
+
+**Le didascalie non sono due blocchi: sono 48.** Su 221 cartigli che hanno sia `sample tray` sia
+colonna, **48** hanno il campione più corto della didascalia, **3** pari e **170 il contrario** —
+e l'allineamento della colonna è **uniforme su tutti e 221** (`MIN/MIN`, `HUG`). Non c'è un
+difetto locale: c'è una regola da scegliere, e cambiarla tocca 221 blocchi.
+
+**E l'inversione `table`/`viewport` descrive già la realtà.** Su 46 istanze di `table`, le **40
+composte in pagina stanno tutte dentro il viewport**; le 6 fuori sono dentro le main di libreria
+(2 in `figure-table`, 4 nelle varianti del viewport stesso). **Nessuno compone `table` nudo.**
+Quello che non concorda è il *tier*: `table` è COMPONENT pubblico e `table-responsive-viewport`
+è BUILDING BLOCK, cioè la gerarchia dichiarata è il rovescio di quella usata.
+
+### Cancello
+
+Identico 4/4 — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie,
+zero sbordi. Repo: `tsc` 0, i tre gate Code Connect verdi.

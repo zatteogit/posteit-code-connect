@@ -1,0 +1,23 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 16/09 — cancellati i due atom, chiuso §90-b
+#
+# Scritture del giro:
+#   1. i due atom involucro CANCELLATI dall'utente dall'interfaccia. Verificato camminando le
+#      page (265 set, Display 98 -> 96, zero blocchi residui), NON rileggendo gli id: i due id
+#      rispondono ancora con `parent: null`, cioe' sono ghost. Rimossi i loro due template Code
+#      Connect e le righe della fotografia.
+#   2. il bordo del puntino: sul fedbar era #EEDC00 e il kit da' #F2F8FF. Ora ogni puntino ha
+#      il tratto LEGATO al token del fondo della SUA barra, che e' l'invariante vero — il bordo
+#      imita la barra, e' un anello di ritaglio:
+#        FEDBAR (riga h44) -> color/display/surface/light   = 242,248,255
+#        NAVBAR (riga h52) -> color/feedback/background/accent = 238,220,0
+#   3. il fondo rosso rilegato a `color/feedback/background/notification` (semantico), dopo che
+#      una mia scrittura lo aveva declassato al primitivo `color/red/50`.
+#
+# parte	n	impronta	baseline (after12/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, zero stantie, zero sbordi. Repo: tsc 0 e i tre gate Code Connect verdi.

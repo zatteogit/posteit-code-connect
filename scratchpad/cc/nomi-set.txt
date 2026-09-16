@@ -12,8 +12,13 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 14 · Action 13 · Display 98 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  267
+#   Content sections 14 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
+#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  265
+#
+# ⚠ AGGIORNATA IL 16/09: i due atom involucro `.icon-link-document` e `.icon-link-arrow-forward`
+# sono stati CANCELLATI dall'utente dall'interfaccia, dopo che lo scioglimento delle sei istanze
+# in `list-file-item` li aveva portati a zero consumatori. Verificato camminando le page, non
+# rileggendo gli id: i due id rispondono ancora, con `parent: null` — sono ghost.
 #
 # ⚠ AGGIORNATA IL 12/09: le due `.animation-objgroup-*` sono passate da `Layout` a `Display`
 # (sezione `Animazioni`). Il TOTALE non cambia e nemmeno un id: cambia la page, cioe' la
@@ -68,8 +73,6 @@ Display	.carousel-arrows	6251:104558
 Display	.carousel-b	6428:97579
 Display	.carousel-dots	14378:122150
 Display	.carousel-track	19441:4986
-Display	.icon-link-arrow-forward ⛔ DEPRECATO	12135:10807
-Display	.icon-link-document ⛔ DEPRECATO	12135:10803
 Display	.level-range	10593:23900
 Display	.level-range-value	609:5107
 Display	.media-detailed-image-vertical	8750:12957

@@ -6107,14 +6107,19 @@ scelta. *Se lo è, va dichiarato, o la prima passata lo cancella* (regola §7).
 
 Quattro voci su otto eseguite (DIARIO 16/09). Queste restano.
 
-### §90-a — I due atom deprecati vanno cancellati dall'interfaccia
+### ~~§90-a~~ — CHIUSA il 16/09: i due atom sono stati cancellati dall'utente
 
-`.icon-link-document ⛔ DEPRECATO` e `.icon-link-arrow-forward ⛔ DEPRECATO`: **zero consumatori**
-su tutto il file, verificato dopo lo scioglimento delle sei istanze. Marcati, non cancellati —
-`remove()` su un COMPONENT non cancella, lo rende un ghost. I loro due template Code Connect
-portano il marcatore nel `// component=` e vanno rimossi con loro.
+Verificato camminando le page (265 set, Display 98 → 96, zero blocchi residui). I due id
+rispondono ancora con `parent: null`: sono ghost, ed è così che Figma cancella anche
+dall'interfaccia. Template Code Connect e righe della fotografia rimossi.
 
-### §90-b — Il bordo del puntino ha DUE colori nel kit, e Figma ne modella uno
+### ~~§90-b~~ — CHIUSA il 16/09: il bordo imita la barra, e ora è legato
+
+Misurato sul DOM di `appuntamenti-home`: il caso fedbar **rende**, col bordo `#F2F8FF`. In Figma
+il puntino del fedbar aveva `#EEDC00`. La regola sotto: **il bordo imita il fondo della sua
+barra** (anello di ritaglio) — quindi il tratto è ora **legato al token del fondo della riga**,
+`color/display/surface/light` sul fedbar e `color/feedback/background/accent` sulla navbar, così
+la relazione non può divergere. Testo originale della voce:
 
 `core.css:7939-7944`: `#content-navbar .icon.icon-alert:before { border-color: #eedc00 }` e
 `#content-fedbar .icon.icon-alert:before { border-color: #f2f8ff }`. In Figma tutti e due i
@@ -6146,3 +6151,33 @@ spostamento di costo.
 `1923723228` «dove sta?» (Showcase e Banner campagna) · `1920411137` «ricontrollare ed
 eventualmente aggiornare tutti i contenuti» (Foundations) · `1920324115` «check posizione (e
 numero dei) link» (Abstract).
+
+### §90-c — aggiornata il 16/09: la popolazione è 48, non 2
+
+Censiti i **221** cartigli che hanno sia `sample tray` sia colonna della didascalia:
+
+| | n |
+|---|---:|
+| campione **più corto** della didascalia (Δ < −8) | **48** |
+| circa pari (|Δ| ≤ 8) | 3 |
+| campione **più alto** | **170** |
+
+I 48 stanno su 8 page (Display 16, Navigation 14, Feedback 6, Input 5, Layout 3, Action 2,
+Content sections 1, Extra 1); i peggiori sono `divider-separator` (−174), `.carousel-dots`
+(−144), `.tab-line` (−143). ⚠ **E l'allineamento della colonna è UNIFORME su tutti e 221**
+(`MIN/MIN`, `sizV=HUG`): non c'è un difetto locale da correggere, c'è una **regola da scegliere**,
+e qualunque regola si scelga tocca 221 blocchi con 170 che oggi stanno bene. *Il numero che
+decide non è 48: è 170.*
+
+### §90-d — aggiornata il 16/09: l'inversione descrive già la realtà, il tier no
+
+Censite le istanze di `table` su tutto il file: **46**, di cui le **40 composte in pagina** (su
+`ui-elements-form`) stanno **tutte dentro `table-responsive-viewport`**. Le 6 fuori sono dentro
+le main di libreria — 2 in `figure-table`, 4 nelle varianti del viewport stesso. **Nessuno
+compone `table` nudo.**
+
+Quindi l'inversione proposta dal commento non sposta un costo: **descrive l'uso reale**. A non
+concordare è il **tier**: `table` è `COMPONENT` (pubblico) e `table-responsive-viewport` è
+`BUILDING BLOCK`, cioè la gerarchia dichiarata è il rovescio di quella usata. Invertirli vuol
+dire cambiare che cosa la libreria pubblica e che cosa chi compone importa, quindi è una
+decisione dell'utente e non una correzione — ma ora ha il numero che la sostiene: 40 su 40.
