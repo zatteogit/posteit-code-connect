@@ -20028,3 +20028,42 @@ perché per direttiva sono main remoti e non possono essere set di questo file.
 Verificato che fallisca, non solo che passi: rimettendo `Ripple` al posto di `.ripple` il gate dice
 `PROBLEMI: 1` **e nomina il candidato**. Oggi 258 confrontati, 4 nodi assenti dichiarati,
 `PROBLEMI: 0`.
+
+### §82-g: la collisione non era fra due famiglie, era dentro un cassetto
+
+Risolvendo ai quattro modi tutti e 33 i token di `tech/grid/width/content/*` e
+`tech/grid/wrap/min-width/*`, la voce si è rivelata più precisa di come era scritta. Nel cassetto
+`content/` convivevano due cose diverse con la stessa forma di nome: le dodici **costanti** `col-N`
+(la larghezza di una colonna da N/12, banda per banda) e quattro **rampe** `col-<bp>-N` (piena a xs,
+poi N/12 da quel breakpoint).
+
+⚠ E `col-8` e `col-sm-8` differiscono **solo a xs**: `487 · 472 · 619 · 752` contro
+`743 · 472 · 619 · 752`. Tre bande su quattro identiche alla cifra, i nomi a tre caratteri di
+distanza. Chi sceglie l'uno per l'altro ha ragione da sm in su e sbaglia a xs, che è la firma già
+pagata da questo file — 124 px a sm su 19 pagine, invisibili a ogni cancello di altezza.
+
+I doppioni veri non c'erano: `recipe/xs-12-sm-8` non esisteva, `col-md-8` nemmeno. Le due forme non
+si sovrapponevano, **si spartivano** lo stesso spazio di nomi senza una regola.
+
+A vincere è `recipe/`, e non per maggioranza: la forma infissa sa dire solo rampe a due gradini e le
+dice implicitamente (il `xs-12` non è scritto), mentre `recipe/` scrive la rampa per esteso ed è
+l'unica capace di `xs-12-sm-6-md-4-lg-3`, che esiste. Rinominate le quattro con l'id conservato;
+dopo, `content/` tiene `col-1`…`col-12` **e basta**, più la sottocartella `recipe/` con 13 rampe.
+Residuo nel namespace delle costanti: zero.
+
+### E la vetrina del componente era una cache dei nomi — tre voci su otto
+
+La `sample tray` di `.grid-column` scrive il token nel nome del frame **e** nel testo
+dell'etichetta. Non le ho corrette a mano: le ho **rigenerate dal legame**, leggendo
+`boundVariables` della variante e ricostruendo la stringa.
+
+Ed è così che è uscito un difetto che non stavo cercando: `box recipe=xs-12-sm-6` dichiarava
+`min tech/grid/wrap/xs-1-sm-2`, **un token che in quella famiglia non esiste e non esisteva già
+prima** — il legame vero è `wrap/min-width/sm-6`. Stantio da chissà quando, su nome *e* etichetta.
+
+> **Una correzione mirata trova i difetti che stai cercando; una rigenerata dalla fonte trova anche
+> quelli che non sapevi.** Il costo è identico — una passata invece di due `sed` — e a fare la
+> differenza non è la diligenza: è **da dove si copia**.
+
+Igiene della tavola verificata dopo (le etichette si sono allargate di ~47 px): nessuno sbordo a
+nessun livello. **Cancello identico 4/4** — una rinomina non muove un pixel.

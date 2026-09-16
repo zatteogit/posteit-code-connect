@@ -1809,7 +1809,14 @@ contesto ciascuno, non due livelli; `card-picture_mosaic_stretch` ne ha due davv
 l'unico con due underscore legittimi. *Quando una regola ha due metà, quella che nessuno
 ripete è quella che si dimentica: va scritta come esempio, non come principio.*
 
-> **Una tavola che documenta i nomi è una cache dei nomi, e diverge a ogni rinomina.** La
+> **Una tavola che documenta i nomi è una cache dei nomi, e diverge a ogni rinomina — e la
+> VETRINA di un componente lo è quanto una tavola.** La `sample tray` di `.grid-column` scrive il
+> token nel **nome del frame** e nel **testo dell'etichetta**: due cache per otto varianti, e il
+> 12/09 tre voci su otto erano stantie — una da chissà quando, che dichiarava un token
+> (`tech/grid/wrap/xs-1-sm-2`) mai esistito. *Non si correggono a mano: si **rigenerano dal
+> legame**, leggendo `boundVariables` e ricostruendo la stringa, così non possono divergere di
+> nuovo senza che qualcuno tocchi il legame.* Una correzione mirata trova i difetti che stai
+> cercando; una rigenerata dalla fonte trova anche quelli che non sapevi — a costo identico. La
 > sezione Tassonomia di Foundations citava `building-block-button-default` e
 > `building-block-table-row-cap` — il prefisso `building-block-` non esiste più nei nomi
 > dei set — e teneva fra le «eccezioni dichiarate» il `.layout/` che il 03/09 era stato

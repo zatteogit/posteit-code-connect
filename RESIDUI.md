@@ -3152,8 +3152,8 @@ frequenti.
    | `third` | **`xs-12-sm-6`** | `recipe/xs-12-sm-6` | `wrap/min-width/sm-6` |
    | `quarter` | **`xs-12-sm-6-md-4`** | `recipe/xs-12-sm-6-md-4` | `wrap/min-width/sm-6-md-4` |
    | `wide` | **`xs-12-sm-7`** | `recipe/xs-12-sm-7` ⟵ creato | nessuna (7/12 non lascia spazio a una seconda cella) |
-   | `narrow` | **`xs-12-sm-8`** | `content/col-sm-8` | nessuna |
-   | `centered` | **`xs-12-md-10`** | `content/col-md-10` | nessuna |
+   | `narrow` | **`xs-12-sm-8`** | `content/col-sm-8` → **`recipe/xs-12-sm-8`** (rinominata il 12/09, §85) | nessuna |
+   | `centered` | **`xs-12-md-10`** | `content/col-md-10` → **`recipe/xs-12-md-10`** (rinominata il 12/09, §85) | nessuna |
    | `full-desktop` | **`xs-6`** | `content/col-6` | `content/col-6` (min = max: due per linea a ogni banda) |
 
 2. ✅ **Migrare i grezzi su istanze delle due famiglie** — **ESEGUITO il 09/09**, la classe
@@ -5346,7 +5346,8 @@ Questa è l'ipotesi dell'utente, e ha un caso pulito:
 ### 5. Il vocabolario di `grid-column`: due famiglie per la stessa quantità
 
 Cinque ricette legano `tech/grid/width/content/recipe/xs-12-sm-*`, tre legano
-`content/col-sm-8`, `content/col-md-10`, `content/col-6`. È la classe che `CLAUDE.md` nomina —
+`content/col-sm-8`, `content/col-md-10`, `content/col-6` (le prime due rinominate il 12/09, §85).
+È la classe che `CLAUDE.md` nomina —
 *due schemi per la stessa quantità avevano prodotto due token identici alla cifra*. E
 `recipe=xs-12-sm-7` ha `maxWidth` **senza** `minWidth` mentre le sorelle hanno la coppia: è §70,
 già aperta, qui confermata.
@@ -5432,7 +5433,7 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
 - ~~**§82-d.**~~ **CHIUSA il 12/09 — l'asse NON era morto, e il diff che lo diceva ero io.** Vedi §84-b.
 - ~~**§82-e.**~~ **CHIUSA il 12/09 — identiche di proposito, e ora dichiarato.** Vedi §84-c.
 - ~~**§82-f.**~~ **CHIUSA il 12/09 — il verticale è il token, l'orizzontale è uno zero del kit.** Vedi §84-d.
-- **§82-g.** `grid-column`: una famiglia di token sola per la rampa.
+- ~~**§82-g.**~~ **CHIUSA il 12/09**: non erano due famiglie in concorrenza, era un namespace che teneva insieme costanti e rampe. Vedi §85.
 
 ---
 
@@ -5644,3 +5645,83 @@ non si muova: 326 → 326. Padding dopo: `16 / 0 / 16 / 0`, invariato.
 **Identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie,
 zero sbordi, somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`. Necessario e **non
 sufficiente** per §84-b, che è di sola posizione dentro un ritaglio: lì la prova è il raster.
+
+---
+
+## §85 — `grid-column`: non due famiglie in concorrenza, ma costanti e rampe nello stesso cassetto (12/09)
+
+§82-g diceva *«cinque ricette legano `content/recipe/xs-12-sm-*`, tre legano `content/col-sm-8`,
+`content/col-md-10`, `content/col-6`: due schemi per la stessa quantità»*. Risolvendo **tutti e 33**
+i token di `tech/grid/width/content/*` e `tech/grid/wrap/min-width/*` ai quattro modi, il quadro è
+un altro e più preciso.
+
+### Non c'erano doppioni: c'era una collisione di namespace
+
+Dentro `tech/grid/width/content/` convivevano **due cose diverse con la stessa forma di nome**:
+
+| | che cos'è | esempio | ai quattro modi |
+|---|---|---|---|
+| `col-N` (12 token) | la larghezza **COSTANTE** di una colonna da N/12, banda per banda | `col-8` | `487 · 472 · 619 · 752` |
+| `col-<bp>-N` (4 token) | una **RAMPA**: piena a xs, poi N/12 da quel breakpoint | `col-sm-8` | **`743`** · `472 · 619 · 752` |
+
+⚠ **`col-8` e `col-sm-8` differiscono SOLO a xs.** Tre bande su quattro identiche alla cifra, i nomi
+a tre caratteri di distanza, nello stesso cassetto. Chi sceglie l'uno per l'altro ha ragione da sm
+in su e sbaglia a xs — che è esattamente la firma già pagata da questo file: *«il difetto tipico non
+è il valore, è **dove** si applica — 124 px a sm su 19 pagine, invisibili a ogni cancello di
+altezza»*. Lo stesso vale per `col-10` contro `col-sm-10`, `col-md-10`, `col-lg-10`.
+
+E i doppioni veri non c'erano: `recipe/xs-12-sm-8` **non esisteva**, `col-md-8` nemmeno. Le due
+forme non si sovrapponevano, **si spartivano** lo stesso spazio di nomi senza una regola.
+
+### Quale forma vince, e non è per maggioranza
+
+La forma infissa (`col-sm-8`) sa dire **solo rampe a due gradini**, e lo dice **implicitamente**: il
+`xs-12` non è scritto da nessuna parte. La forma `recipe/` scrive la rampa per esteso ed è l'unica
+capace di `xs-12-sm-6-md-4-lg-3`, che esiste. *Non vince perché è la maggioranza (9 contro 4): vince
+perché l'altra non può esprimere il caso generale* — e `CLAUDE.md` avverte da tempo che in questo
+file la maggioranza non è un argomento.
+
+Rinominate le quattro, **id conservato**, quindi nessun consumatore se ne accorge:
+
+`content/col-sm-8` → `content/recipe/xs-12-sm-8` · `col-sm-10` → `recipe/xs-12-sm-10` ·
+`col-md-10` → `recipe/xs-12-md-10` · `col-lg-10` → `recipe/xs-12-lg-10`
+
+Verificato in chiamata pulita: `content/` contiene ora **`col-1`…`col-12` e basta** — dodici
+costanti, una scala completa — più la sottocartella `recipe/` con **13** rampe; `wrap/min-width/`
+ne ha **8**. Residuo nel namespace delle costanti: **zero**. Ogni variabile porta in descrizione da
+dove viene e perché.
+
+### ⚠ E la vetrina del componente è una CACHE DEI NOMI — tre voci stantie su otto
+
+La `sample tray` di `.grid-column` scrive il token nel **nome del frame** e nel **testo
+dell'etichetta**. Sono due cache, e la rinomina le avrebbe lasciate indietro esattamente come le tre
+di §83. Non corrette a mano: **rigenerate dal legame**, leggendo `boundVariables` della variante e
+ricostruendo la stringa — così non possono divergere di nuovo senza che qualcuno tocchi il legame.
+
+E la passata ha trovato **più di quello che avevo rotto io**: `box recipe=xs-12-sm-6` dichiarava
+`min tech/grid/wrap/xs-1-sm-2`, un nome che **nella famiglia `wrap` non esiste** e non esisteva già
+prima — il legame vero è `wrap/min-width/sm-6`. Stantio da chissà quando, su nome del frame *e*
+etichetta.
+
+> **Una correzione mirata trova i difetti che stai cercando; una rigenerata dalla fonte trova anche
+> quelli che non sapevi.** Il costo è identico — una passata invece di due `sed` — e la differenza
+> non è la diligenza, è **da dove si copia**.
+
+Igiene della tavola verificata dopo (le etichette si sono allargate di ~47 px): nessuno sbordo a
+nessun livello, dal frame `label` fino alla sezione. Cancello delle altezze **identico 4/4** —
+una rinomina non muove un pixel.
+
+### Resta aperto
+
+- **§85-a.** Cinque rampe non hanno la gemella di wrap (`xs-12-lg-10`, `xs-12-md-10`,
+  `xs-12-sm-10`, `xs-12-sm-7`, `xs-12-sm-8`). `CLAUDE.md` dice già che gli **spaiati non sono un
+  difetto** — a deciderlo è il layout del GENITORE — ma il conto non era mai stato scritto: 13
+  ricette contro 8 soglie.
+- **§85-b.** `recipe=xs-6` lega **lo stesso** token (`content/col-6`) a `minWidth` e a `maxWidth`.
+  Per una colonna che è metà riga a ogni banda il pin è corretto; quello che stona è il
+  **vocabolario**, perché la soglia di wrap ha la sua famiglia (`wrap/min-width/*`) e qui si usa
+  quella delle larghezze. Da decidere se è un sinonimo legittimo o il carrier sbagliato.
+- **§85-c.** I nomi dei frame della `sample tray` portano l'aritmetica (`box recipe=… · min … ·
+  max …`), contro la direttiva del 04/09 — *il nome del layer è il nome dell'elemento, la specifica
+  sta nella descrizione*. Sono otto, la convenzione è coerente, e cambiarla è un giro suo: qui i tre
+  stantii sono stati riportati **alla convenzione esistente**, non a quella giusta.
