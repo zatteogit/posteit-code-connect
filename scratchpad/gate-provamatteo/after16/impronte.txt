@@ -8,3 +8,7 @@ parte	impronta	somma	n
 2	1553767267	156673.8374	51
 3	3976820568	155964.4236	51
 # frameTotali 204 · stantie 0 · sbordi 0 · troppoGrandi 0 · sottoalberiScartati 1 (22542:125040, esclusione dichiarata)
+
+# 16/09, seconda corsa — dopo lo scambio delle quattro istanze di posteid-user-link
+# sulla famiglia link e dopo il viewport nel default dei due slot di figure-table.
+# IDENTICO, stessi quattro numeri e stesse quattro somme.

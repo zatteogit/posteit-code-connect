@@ -4805,6 +4805,74 @@ decisione già presa in Foundations per lo `stroke/4`. Zero consumatori vivi, ca
 > questo file ha pagato sulla griglia `tech` (dove a mentire era la descrizione). *Fra i due, il
 > valore sbagliato con la descrizione giusta è il più fortunato: si trova rileggendo, e la
 > descrizione dice già che cosa scrivere.*
+### 75-f · Il thread di `panel` ha risposta: 1929205258.
+
+### ⚠ 75-g · `posteid-user-link` era un doppione di `link` — ✅ CHIUSA il 16/09
+
+Commento dell'utente (16/09, 1928508524, pin su `Accordions`): *«questo non dovrebbe stare qui…
+non è roba di accordion ma specifico di abstract posteid»*. Il pin cade su
+`block — COMPONENT · posteid-user-link`, e la risposta è più netta dello spostamento che chiedeva:
+**quel componente non doveva esistere.**
+
+Nel kit è `posteid.shtml:78-89`, e le sue classi sono `btn btn-xs btn-default btn-link` — cioè
+l'ancora della famiglia `link`. Misurato nodo per nodo: `HORIZONTAL`, gap 4, padding 0, icona 24 +
+TEXT 16/24 Semi Bold, stesso blu. Identico. Le quattro istanze (una per banda di `posteid`) sono
+su `link / State=enabled, Icon Position=leading` con `Icon Type` = `dettaglio/080a-person-m` e
+`Label` = «Alfredo Cutolo»: **141×24 identiche**, cancello identico 4/4. Il componente è marcato
+`⛔ DEPRECATO` (zero istanze), il suo template Code Connect è stato rimosso, e la riga resta nella
+fotografia dei nomi finché una persona non lo cancella dall'interfaccia.
+
+> **Lo scambio ha anche chiuso un difetto che nessuno stava cercando: la label non aveva STILE.**
+> `textStyleId` vuoto, contro la direttiva del 13/08 — e il `link` gliene ha dato uno insieme al
+> legame del colore. *Un doppione non è solo ridondanza: è una copia che non riceve le correzioni
+> fatte all'originale.*
+
+> ⚠ **E la premessa del commento era imprecisa, il che non toglie niente alla conclusione.** Nel
+> kit quel link non sta nell'abstract ma nella fascia `.content.bg-cyan` subito sotto l'header
+> (logo PosteID a sinistra, link a destra) — ed è esattamente così che Figma lo compone. Il vicino
+> `.posteid-logo-spid` invece **resta** dov'è: lo istanzia `accordion_posteid-credentials`, e §8
+> dice che la casa la dà l'ospite. *Due blocchi accanto, due risposte opposte: a deciderlo non è
+> il nome ma chi li usa.*
+
+### 75-h · Il viewport della tabella: il tier era già giusto, la sua descrizione no — ✅ CHIUSA il 16/09
+
+Commento dell'utente (16/09, 1928562779): *«forse il contenitore (viewport) dovrebbe essere il
+public component, e table un suo figlio… anche nei casi in cui non scrolla»*. Lo è dal giro di
+§90-d — ma la **descrizione del viewport si contraddiceva da sola**: sotto la riga «PUBLIC
+COMPONENT · e questo il punto di ingresso della tabella» era rimasta la boilerplate vecchia
+«BUILDING BLOCK · va in uno SLOT, non composto in pagina». È quella che si legge aprendo il
+pannello. Tolta.
+
+**Il conto del kit che rende la cosa non opinabile**: `13 <table>` e `13 .table-wrap.table-responsive`,
+**uno a uno**, figure comprese (`pills-light-genericform-table.html`, `approfondimento.shtml`,
+`cerca-risultati-luoghi.shtml`). Non esiste una tabella nuda. Il viewport non è l'involucro di
+quando scrolla: è il wrapper che c'è sempre.
+
+E la composizione viva lo rispettava già: le **40** istanze di `table` sulle quattro bande di
+`ui-elements-form` sono tutte e quaranta dentro un viewport, anche quelle dentro una `figure`.
+
+**L'unico posto del file dove una tabella stava ancora nuda era il DEFAULT dei due slot di
+`figure-table`** — cioè ciò che si porta via chi compone una figure partendo dal componente:
+markup senza `.table-wrap.table-responsive`, quindi senza scroll orizzontale. Corretto: i due slot
+portano ora un `table-responsive-viewport` con la tabella dentro, e le altezze delle due varianti
+sono invariate (372 e 393). Chiuse anche le due divergenze che i template si portavano dietro
+(punto 5 di `figure-table`, punto 2 del viewport), che dicevano esattamente questo.
+
+> **È il gemello del rilevatore «quando ogni consumatore SOVRASCRIVE la stessa cosa».** Qui i sei
+> consumatori non sovrascrivevano: *autoravano* lo slot, e quindi il default non lo vedeva
+> nessuno. Un default sbagliato dietro sei contenuti autorati non produce nessun difetto di resa e
+> nessun numero — produce il markup sbagliato del **settimo** che comporrà. *Il default di uno
+> slot va misurato contro il kit, non contro i consumatori: i consumatori l'hanno già superato.*
+
+> ⚠ **E la sequenza per farlo è quella documentata, con una trappola pagata in diretta.** Inserire
+> il viewport, spostarci dentro la tabella e spegnere il default ereditato sono **tre chiamate
+> separate** (la materializzazione di uno slot sta da sola). Nella terza ho identificato il nodo da
+> spegnere **per id**, e dopo lo spostamento gli id sono diventati percorsi d'istanza
+> (`I…;…;…`): il confronto non ha agganciato niente, il ramo ha spento **tutti e due** i figli, e
+> il `children` successivo è tornato **vuoto** perché `skipInvisibleInstanceChildren` vale `true` di
+> default. Due trappole già scritte in `CLAUDE.md`, incontrate in fila. Il predicato che regge è la
+> **misura** — si accende quello alto 288 e si spegne quello alto 368 — non l'identità.
+
 ### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
 
 Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi

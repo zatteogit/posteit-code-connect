@@ -20810,3 +20810,57 @@ prezzo dichiarato di un componente pilotato dai modi, ed è la stessa forma che 
 `componentPropertyReferences` rimessi col **merge**. Template Code Connect senza più il ramo
 `breakpoint`, fotografia delle varianti aggiornata, `tsc` pulito e i tre gate Code Connect a
 zero problemi.
+
+---
+
+## Giro 354 — 16/09 · I due commenti nuovi: un doppione da togliere e un default che contraddiceva il kit
+
+**Cancello identico 4/4** su tutte e due i lavori — `1451243761 · 3716707128 · 1553767267 ·
+3976820568`.
+
+### «non è roba di accordion» — e la risposta non era spostarlo
+
+Il pin (1928508524) cade su `block — COMPONENT · posteid-user-link`, dentro `Accordions`. Nel kit
+è `posteid.shtml:78-89`, classi `btn btn-xs btn-default btn-link`: l'ancora della famiglia `link`.
+Misurato nodo per nodo — `HORIZONTAL`, gap 4, padding 0, icona 24, TEXT 16/24 Semi Bold, stesso
+blu — è **identico**. Quattro istanze scambiate su `link`, 141×24 invariate, componente marcato
+`⛔ DEPRECATO` e template Code Connect rimosso.
+
+> **Un doppione non è solo ridondanza: è una copia che non riceve le correzioni fatte
+> all'originale.** La label di `posteid-user-link` aveva `textStyleId` **vuoto**, contro la
+> direttiva del 13/08 — e lo scambio gliene ha dato uno insieme al legame del colore. Il difetto
+> non lo stava cercando nessuno, ed è uscito perché la famiglia buona lo portava già risolto.
+
+> **Due blocchi accanto, due risposte opposte.** Il vicino `.posteid-logo-spid` **resta** dov'è:
+> lo istanzia `accordion_posteid-credentials`, e §8 dice che la casa la dà l'ospite. *A decidere
+> non è il nome del componente ma chi lo usa* — e in questo caso uno degli ospiti c'era e l'altro
+> no.
+
+### «il viewport dovrebbe essere il public component» — lo era già, ma la sua descrizione diceva il contrario
+
+Il tier è invertito dal giro di §90-d. A contraddirlo era la **descrizione**: sotto la riga
+«PUBLIC COMPONENT · e questo il punto di ingresso della tabella» era rimasta appiccicata la
+boilerplate vecchia «BUILDING BLOCK · va in uno SLOT, non composto in pagina». *Una descrizione
+che contiene la propria versione precedente non è ambigua: è falsa per metà, e chi la legge
+prende la metà che gli capita.*
+
+Il conto del kit che chiude la questione: **13 `<table>` e 13 `.table-wrap.table-responsive`,
+uno a uno**, figure comprese. Non esiste una tabella nuda — quindi il viewport non è l'involucro
+di quando scrolla, è il wrapper che c'è sempre. E le **40** istanze di `table` sulle quattro bande
+di `ui-elements-form` sono tutte e quaranta dentro un viewport.
+
+**L'unico posto dove una tabella stava ancora nuda era il DEFAULT dei due slot di `figure-table`.**
+
+> **È il gemello del rilevatore «quando ogni consumatore SOVRASCRIVE la stessa cosa».** Qui i sei
+> consumatori non sovrascrivevano: *autoravano* lo slot, e quindi il default non lo vedeva
+> nessuno. Un default sbagliato dietro sei contenuti autorati non produce nessun numero e nessun
+> difetto di resa: produce il markup sbagliato del **settimo** che comporrà. *Il default di uno
+> slot va misurato contro il kit, non contro i consumatori — i consumatori l'hanno già superato.*
+
+> ⚠ **Due trappole di `CLAUDE.md` incontrate in fila, nella stessa chiamata.** La sequenza è di
+> tre chiamate separate (la materializzazione di uno slot sta da sola). Nella terza ho identificato
+> il nodo da spegnere **per id** — ma dopo lo spostamento gli id sono diventati percorsi d'istanza
+> (`I…;…;…`), il confronto non ha agganciato niente, e il ramo ha spento **tutti e due** i figli;
+> poi il `children` successivo è tornato **vuoto**, perché `skipInvisibleInstanceChildren` vale
+> `true` di default e fa sparire il nodo, non il suo contenuto. Il predicato che regge è la
+> **misura** — accendi quello alto 288, spegni quello alto 368 — non l'identità.

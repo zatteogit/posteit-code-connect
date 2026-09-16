@@ -39,12 +39,16 @@ const classes = ['table-wrap', 'table-responsive', overflowClass].filter(Boolean
 //    il div è sempre e solo `table-wrap table-responsive`. La variante `position`
 //    documenta quindi uno stato runtime, non una scelta d'autore: le emetto
 //    perché il modello Figma le espone, ma vanno lette come stato JS.
-// 2) Nel kit il viewport sta quasi sempre dentro <figure class="figure-table">,
-//    che è il componente `Figure/Table` (figure-table.figma.ts). Attenzione però:
-//    lo slot `Table` di quel componente punta direttamente a `Table/Default` e
-//    non a questo viewport, quindi la nidificazione corretta
-//    (figure > table-wrap > table) va composta a mano — vedi DIVERGENZE punto 5
-//    di figure-table.figma.ts.
+// 2) ✅ CHIUSA (16/09). Nel kit il viewport sta spesso dentro
+//    <figure class="figure-table">, e lo slot `Table` di quel componente puntava
+//    direttamente a `table`: la nidificazione corretta (figure > table-wrap >
+//    table) andava composta a mano. Ora è il default di `figure-table`.
+//
+// ⚠ E il conto che rende il viewport il PUNTO D'INGRESSO e non un'opzione: nel kit
+//    ci sono 13 `<table>` e 13 `.table-wrap.table-responsive`, uno a uno, figure
+//    comprese. Non esiste una tabella nuda. Per questo il tier è questo — viewport
+//    public component, `table` building block del suo slot — «anche nei casi in cui
+//    non scrolla».
 export default {
   example: figma.code`<div class="${classes}">${table}</div>`,
   id: 'building-blocks-table-responsive-viewport',
