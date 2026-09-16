@@ -4873,6 +4873,109 @@ sono invariate (372 e 393). Chiuse anche le due divergenze che i template si por
 > default. Due trappole già scritte in `CLAUDE.md`, incontrate in fila. Il predicato che regge è la
 > **misura** — si accende quello alto 288 e si spegne quello alto 368 — non l'identità.
 
+### ⚠ 75-i · `abstract-login`: l'icona veniva da un `<svg>` COMMENTATO — ✅ CHIUSA il 16/09
+
+Commento dell'utente (10/09, 1920324115): *«check posizione (e numero dei) link»*. Controllati
+tutti e due, e **erano giusti**: un link solo come il kit, e a centrarlo è il
+`counterAxisAlignItems: CENTER` del container, non una `x` scritta a mano. Aprendolo sono usciti
+tre difetti che la domanda non nominava, e nessuno muoveva un'altezza — cancello identico 4/4.
+
+| | prima | il kit | |
+|---|---|---|---|
+| etichetta | **«Link»** (il default della famiglia) | «Ipsum Business? Lorem qui» | `login.shtml:58` |
+| icona | `dettaglio/000a-placeholder-c` | `business-account.svg` | `login.shtml:55` |
+| larghezza | `FIXED` 217 | — | ora `HUG`, 239 |
+
+> ⚠ **L'icona non era un segnaposto messo apposta: era modellata dal `<svg>` che nel markup è
+> COMMENTATO** (`login.shtml:47-54`). Il commento nomina proprio `000a-placeholder-c`, quindi chi
+> ha costruito il componente ha letto il markup e non il DOM. È la regola dell'ancora sui commenti
+> HTML — *il markup dice cosa è scritto, il DOM cosa esiste* — e questa è la **quinta**
+> occorrenza. La firma che l'avrebbe trovata senza il kit: un segnaposto dichiarato in un
+> componente che non ha nessuna voce aperta in `SEGNALAZIONE-LIBRARY.md`.
+
+> **E la descrizione del set riportava l'attributo `title` al posto del testo del link.** Diceva
+> «Cliente Business? Accedi qui», che nel markup è il `title="…"`; il contenuto è un'altra
+> stringa. *Due stringhe nello stesso tag, e quella che si legge per prima non è quella che si
+> vede.* Corretta.
+
+L'icona è ora il COMPONENT `business-account` sulla page `Asset`, creato dall'SVG del kit con la
+cascata del 19/08 (20×20 `#0047BB` dentro la scatola 24 di `.icon`). Segnalazione alla library in
+`SEGNALAZIONE-LIBRARY.md` §18, **col limite dichiarato**: da `use_figma` non si riesce a elencare
+le librerie collegate, quindi «non c'è in library» qui è un *non verificato*, non un fatto.
+
+Trovato di passaggio e corretto: su `breakpoint=lg` il frame del testo si chiamava
+`title + subtitlexx` mentre le altre tre lo chiamano `Text Container`.
+
+### 75-j · `outcome`: il template non leggeva NESSUNA delle sue quattro property — ✅ CHIUSA il 16/09
+
+Commento dell'utente (12/09, 1923724127): *«la description non dovrebbe essere nel body?»*. Il kit
+gli dà ragione: quel paragrafo sta dentro `<div class="box-editable-area">`
+(`pills-light-genericform-esito.html:8`), cioè dentro un'area editabile da CMS, che per
+definizione può contenere più di un `<p>` — e il carrier di «contenuto libero» è lo slot.
+
+**Restano tutt'e due, e la ragione è il kit**: il `<p>` singolo è l'unica forma che il kit
+pubblica, quindi togliere `Description` costringerebbe a comporre uno slot per scrivere una riga.
+Ora stanno l'uno accanto all'altro dentro la stessa `box-editable-area`, nello stesso ordine in
+cui stanno in Figma.
+
+> ⚠ **Il difetto vero l'ha trovato la domanda, non la risposta: il template non leggeva NIENTE.**
+> `Title`, `Description`, `has-body`, `Body` erano dichiarate in Figma e il template emetteva
+> quattro segnaposto cablati — qualunque cosa si scrivesse nel pannello non usciva nel markup. Lo
+> diceva già `tools/check_template_props_unread.mjs`, che è un **censimento e non un cancello**:
+> 102 property dichiarate e mai lette su 59 template dopo questa correzione. *Un gate che nessuno
+> è obbligato a leggere è una lista, e una lista lunga si smette di leggere.*
+
+### 75-k · Le due vetrine vuote di `Content sections` — 🟡 misurata, domanda aperta all'utente
+
+Due commenti identici dell'utente (12/09, 1923723276 e 1923723228): *«dove sta?»*, su `Showcase` e
+su `Banner campagna`. **Non sta da nessuna parte**: tutti e due i blocchi tengono un'istanza di
+`content / wrap=flat` con lo slot `container` **vuoto** — i 100×100 che uno slot vuoto rende.
+
+Il censimento della page lo dice in una riga: **nove blocchi su undici** tengono un COMPONENT o un
+COMPONENT_SET vero (`content-outcome`, `hero-intro`, `hero-homepage`, `hero-content-double`,
+`content-cards`, `content-panel`, `content-search`, `content-stepper`). I due che non ce l'hanno
+sono questi, e in tutti e due **il nome del blocco promette una fascia mai costruita**.
+
+Che cosa dovrebbero mostrare, misurato sui consumatori vivi:
+
+- **Vetrina**: la ricetta esiste e si usa **12 volte** (4 su `brand`, 8 su `scheda-default`),
+  sempre nella stessa forma — `content/wrap=flat` › slot `container` › `row` › `col-structure` ›
+  `Content` › `panel-showcase`.
+- **Campagna**: `banner-campaign` ha **zero** istanze sulle 204 bande. Nel kit però
+  `pills-campaign-alfa-01.html` è incluso da **quattro pagine di produzione**
+  (`serv-online-pagamenti`, `landing`, `premium`, `scheda-default`), e su `scheda-default` Figma la
+  rende con un `content-panel/column=full` chiamato `content-campaign-alfa`. La fascia c'è, ma non
+  passa da `banner-campaign` — e questo è un secondo residuo dentro il primo.
+
+> **Un nome di blocco è una promessa, e questa page ne tiene due scoperte.** Il rilevatore non è
+> guardare i blocchi ma leggerne il `mainComponent`: nove dicono un componente, due dicono
+> «istanza generica con lo slot vuoto». *È lo stesso predicato che §8 chiama «il contatore della
+> migrazione», letto su una page dove la migrazione è ferma a 9 su 11.*
+
+Due strade, e la scelta è dell'utente perché è tassonomia e non misura: **(a)** riempire i due
+campioni con la composizione viva, lasciando i blocchi dove sono; **(b)** costruire due ricette
+dedicate `content_showcase` e `content_campaign` come le altre nove, e ri-puntarci i consumatori.
+Non è stato scritto niente: (b) muove dei consumatori, (a) lascia due blocchi fuori forma.
+Risposte sui thread (1929253574 e 1929253602).
+
+### 75-l · `banner-campaign` ha zero consumatori mentre il kit la rende su quattro pagine — 🔴 aperta, da misurare
+
+Uscita da §75-k. Nel kit `includes-da/object/pills-campaign-alfa-01.html` è incluso da
+`serv-online-pagamenti.shtml:168`, `landing.shtml:192`, `premium.shtml:177` e
+`scheda-default.shtml:529` — quattro **pagine di produzione** del ciclo, più la demo
+`ui-elements-components.shtml:122`. In Figma il set `banner-campaign` (`3416:10480`) ha **zero**
+istanze in tutte e 204 le bande.
+
+Su `scheda-default — lg` ci sono **tre** istanze di `content-panel/column=full` chiamate
+`content-campaign-alfa`: il nome del layer promette la campagna, il `mainComponent` dice un
+pannello generico. Da misurare: se quelle tre rendono davvero la campagna (e allora
+`banner-campaign` è il doppione, come `posteid-user-link` di §75-g) oppure se non la rendono
+affatto (e allora sono quattro pagine con una fascia mancante che il cancello delle altezze non
+vede perché il pannello, per caso o per compensazione, è alto uguale).
+
+⚠ **Il secondo ramo è il più insidioso e va escluso per primo**: una fascia mancante su quattro
+pagine a Σ 0 vorrebbe dire una compensazione, cioè la classe «due errori che si annullano».
+
 ### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
 
 Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi

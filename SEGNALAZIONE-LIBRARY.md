@@ -539,3 +539,29 @@ asset che un funnel di prodotto **usa davvero**, quindi la richiesta non è teor
 Trovate invece **senza buchi**: `base/002a-edit-m`, `dettaglio/021a-add-circle-m`,
 `dettaglio/012a-calendar-month-m`, `base/016b-visibility-on-m`, `base/036a-delete-m`,
 `dettaglio/063a-map-m`, `base/005a-info-m`, `dettaglio/076a-description-m-primary33`.
+
+## §18 — `business-account`, l'icona del link di `login` (16/09)
+
+Trovata rispondendo al commento «check posizione (e numero dei) link» su `abstract-login`.
+
+| asset nel kit | dove | cercato in library | esito | cosa c'è adesso |
+|---|---|---|---|---|
+| `business-account.svg` (valigetta, 20×20, `#0047BB`) | `assets-da/app/login/img/`, reso da `login.shtml:55` | non enumerabile da qui (`figma.teamLibrary.getAvailableLibrariesAsync` non esiste in questo runtime) | **non verificabile** | COMPONENT `business-account` 24×24 sulla page `Asset`, creato dall'SVG del kit |
+
+⚠ **Prima di oggi al suo posto c'era `dettaglio/000a-placeholder-c`, e non era un segnaposto
+messo apposta: era l'icona modellata dal `<svg>` che nel markup è COMMENTATO**
+(`login.shtml:47-54`). Il commento nomina proprio `000a-placeholder-c`, quindi chi ha
+costruito il componente ha letto il markup e non il DOM — è la regola dell'ancora sui commenti
+HTML, quinta occorrenza.
+
+**Richiesta alla library**: `business-account` fra le icone, se non c'è già. La copia sulla page
+`Asset` rende la pagina fedele e **non** fa entrare l'asset nel design system: la richiesta resta
+viva, e se la library lo pubblica va scambiato (scritto anche nella descrizione del componente).
+
+⚠ **E il limite del metodo va dichiarato**: da `use_figma` non si riesce a elencare le librerie
+collegate, quindi «non c'è in library» qui è un *non verificato*, non un fatto — a differenza
+delle righe di §17, dove la ricerca era stata fatta nell'interfaccia. La scatola 24×24 con dentro
+il vettore 20×20 a `(2,2)` è anch'essa dichiarata: `.icon` vale `1.5rem` (`core.css:7799-7804`) e
+un `<img>` senza regole di misura rende alla sua misura intrinseca dentro quel box, ma il
+`vertical-align: middle` di un inline-block non è esattamente un centraggio — la differenza è
+sotto il pixel e non è stata misurata sul DOM.

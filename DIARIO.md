@@ -20864,3 +20864,67 @@ di `ui-elements-form` sono tutte e quaranta dentro un viewport.
 > poi il `children` successivo è tornato **vuoto**, perché `skipInvisibleInstanceChildren` vale
 > `true` di default e fa sparire il nodo, non il suo contenuto. Il predicato che regge è la
 > **misura** — accendi quello alto 288, spegni quello alto 368 — non l'identità.
+
+---
+
+## Giro 355 — 16/09 · Quattro commenti vecchi, e un'icona che veniva da un `<svg>` commentato
+
+**Cancello identico 4/4** su tutto il giro. Dettaglio in `RESIDUI.md` §75-i…§75-l.
+
+### «check posizione (e numero dei) link» — e la posizione era giusta
+
+Su `abstract-login` numero e posizione erano corretti (un link solo, centrato dal
+`counterAxisAlignItems` del container). Aprendolo sono usciti **tre** difetti che la domanda non
+nominava: l'etichetta era «Link», cioè il default della famiglia; la larghezza era `FIXED 217`,
+un numero calibrato su quel default; e l'icona era il segnaposto `000a-placeholder-c`.
+
+> ⚠ **Quel segnaposto non era una scelta: era modellato dal `<svg>` che nel markup è
+> COMMENTATO** (`login.shtml:47-54`, e il commento nomina proprio `000a-placeholder-c`). L'icona
+> viva è `<img src="business-account.svg">` alla riga sotto. È la regola dell'ancora sui commenti
+> HTML, **quinta occorrenza** — *il markup dice cosa è scritto, il DOM cosa esiste*. E la firma
+> che l'avrebbe trovata senza il kit: un segnaposto dichiarato dentro un componente che non ha
+> nessuna voce aperta in `SEGNALAZIONE-LIBRARY.md`.
+
+> **La descrizione del set riportava il `title` al posto del testo.** Diceva «Cliente Business?
+> Accedi qui», che è l'attributo; il contenuto è «Ipsum Business? Lorem qui». *Due stringhe nello
+> stesso tag, e quella che si legge per prima non è quella che si vede.*
+
+L'icona è stata creata dall'SVG del kit con `figma.createNodeFromSvg` e messa sulla page `Asset`
+nella forma delle altre schede (cascata del 19/08), con la segnalazione §18 aperta e il **limite
+dichiarato**: da `use_figma` non si riesce a elencare le librerie collegate, quindi «non c'è in
+library» è un *non verificato*.
+
+### «la description non dovrebbe essere nel body?» — sì, e il template non leggeva niente
+
+Il kit dà ragione alla domanda: quel paragrafo sta dentro `<div class="box-editable-area">`, cioè
+un'area editabile da CMS. Restano tutt'e due i carrier — il `<p>` di `Description` e lo slot
+`Body` — perché il `<p>` singolo è l'unica forma che il kit pubblica.
+
+> ⚠ **Il difetto vero l'ha trovato la domanda, non la risposta.** `Title`, `Description`,
+> `has-body` e `Body` erano dichiarate in Figma e il template Code Connect **non ne leggeva
+> nessuna**: emetteva quattro segnaposto cablati, quindi qualunque cosa si scrivesse nel pannello
+> non usciva nel markup. Lo diceva già `check_template_props_unread.mjs`, che è un **censimento e
+> non un cancello**: 102 property dichiarate e mai lette su 59 template. *Un gate che nessuno è
+> obbligato a leggere è una lista, e una lista lunga si smette di leggere.*
+
+### «dove sta?» ×2 — non sta da nessuna parte
+
+I due blocchi `content_showcase` e `content_campaign` tengono un'istanza di `content / wrap=flat`
+con lo slot **vuoto**: i 100×100 di uno slot vuoto. Su `Content sections` **nove blocchi su
+undici** tengono un componente vero; questi due no, e il nome promette una fascia mai costruita.
+Misurate le due ricette vive (la vetrina esiste in 12 posti; la campagna in Figma passa da
+`content-panel`, non da `banner-campaign`) e posta all'utente la scelta fra riempire i campioni e
+costruire due ricette dedicate.
+
+> **Un nome di blocco è una promessa, e il rilevatore non è guardare i blocchi ma leggerne il
+> `mainComponent`.** Nove dicono un componente, due dicono «istanza generica con lo slot vuoto» —
+> lo stesso predicato che §8 chiama «il contatore della migrazione», su una page dove la
+> migrazione è ferma a 9 su 11.
+
+### E il residuo che ne è uscito
+
+`banner-campaign` ha **zero** istanze sulle 204 bande, mentre nel kit
+`pills-campaign-alfa-01.html` è incluso da **quattro pagine di produzione**. O le tre
+`content-panel` chiamate `content-campaign-alfa` su `scheda-default` rendono davvero la campagna —
+e allora `banner-campaign` è un doppione come `posteid-user-link` — o non la rendono, e allora
+quattro pagine a Σ 0 nascondono una compensazione. §75-l, da misurare.

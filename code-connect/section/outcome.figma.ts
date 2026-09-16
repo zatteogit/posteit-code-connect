@@ -16,6 +16,25 @@ const instance = figma.selectedInstance
 // e, sotto 768px, lo sfondo giallo (_forms.scss 7-10 e 1949-1952).
 const hasSecondaryButton = instance.getBoolean('has-secondary-button')
 
+// [16/09] TITOLO, TESTO E CORPO sono property, e fino a oggi il template non ne
+// leggeva nessuna: emetteva quattro segnaposto (era il punto 4 delle divergenze,
+// e `tools/check_template_props_unread.mjs` lo elencava).
+//
+// ⚠ E la domanda dell'utente sul thread — «la description non dovrebbe essere nel
+// body?» — ha una risposta nel kit, non nel gusto: quel paragrafo sta dentro
+// `<div class="box-editable-area">` (pills-light-genericform-esito.html riga 8),
+// cioè dentro un'AREA EDITABILE da CMS, che per definizione può contenere più di
+// un `<p>`. Quindi il corpo è il carrier giusto — ma il `<p>` singolo è l'unica
+// forma che il kit pubblica, e toglierlo costringerebbe a comporre uno slot per
+// scrivere una riga di testo. Restano tutti e due, nello stesso ordine in cui
+// stanno in Figma: il `<p>` di `Description` e, quando `has-body` è acceso, il
+// contenuto libero dello slot — l'uno accanto all'altro DENTRO la stessa
+// `box-editable-area`, che è ciò che il kit chiama corpo.
+const title = instance.getString('Title')
+const description = instance.getString('Description')
+const hasBody = instance.getBoolean('has-body')
+const body = instance.getSlot('Body')
+
 // Il kit pubblicato usa un solo carrier orizzontale (`btn-container-center`).
 // La presenza della CTA è governata dal boolean `has-cta`.
 const hasCta = instance.getBoolean('has-cta')
@@ -61,8 +80,10 @@ const ctaBlock = hasCta
 //    illustrazione di errore o di operazione non riuscita. Un componente "esito"
 //    che sa rappresentare solo il successo è incompleto — serve almeno una
 //    VARIANT `state` e l'asset corrispondente.
-// 4) NESSUN TESTO HA UNA PROPERTY: titolo, corpo, label delle due CTA, `alt`
-//    dell'illustrazione. Emetto segnaposto.
+// 4) ✅ CHIUSA A META' (16/09). Titolo, testo e corpo ORA hanno una property e il
+//    template le legge (`Title`, `Description`, `has-body`, `Body`). Restano senza
+//    property le label delle due CTA e l'`alt` dell'illustrazione: quelle sono
+//    ancora segnaposto.
 // 5) IL TITOLO È UN `<h1 class="h2">`. Nel kit l'esito porta l'`<h1>` della
 //    pagina con l'aspetto di un h2 — ma la pagina che lo include ha GIÀ un
 //    `<h1 class="sr-only">` (form-esito-01.shtml riga 33): due `<h1>` nella
@@ -84,12 +105,13 @@ export default {
               <div class="main-pills main-pills-xs-basic">
                 <div class="main-pills-wrap">
                   <div class="text-xs-center">
-                    <h1 class="h2">Operazione completata</h1>
+                    <h1 class="h2">${title}</h1>
                     <img loading="lazy" class="mt-2 mb-4" src="${ASSETS}/form-esito-confirm.png" srcset="${ASSETS}/form-esito-confirm@2x.png 2x" alt="">
                     <div class="row my-3">
                       <div class="col-sm-8 col-sm-push-2">
                         <div class="box-editable-area">
-                          <p>Testo di conferma dell'operazione.</p>
+                          <p>${description}</p>
+                          ${hasBody ? body : ''}
                         </div>
                       </div>
                     </div>
@@ -106,6 +128,6 @@ export default {
   id: 'outcome',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasSecondaryButton, hasCta },
+    props: { breakpoint, hasSecondaryButton, hasCta, title, description, hasBody },
   },
 }
