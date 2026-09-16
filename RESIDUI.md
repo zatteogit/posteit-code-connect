@@ -4925,38 +4925,45 @@ cui stanno in Figma.
 > 102 property dichiarate e mai lette su 59 template dopo questa correzione. *Un gate che nessuno
 > è obbligato a leggere è una lista, e una lista lunga si smette di leggere.*
 
-### 75-k · Le due vetrine vuote di `Content sections` — 🟡 misurata, domanda aperta all'utente
+### 75-k · Le due vetrine vuote di `Content sections` — ✅ CHIUSA il 16/09, due ricette dedicate
 
 Due commenti identici dell'utente (12/09, 1923723276 e 1923723228): *«dove sta?»*, su `Showcase` e
-su `Banner campagna`. **Non sta da nessuna parte**: tutti e due i blocchi tengono un'istanza di
-`content / wrap=flat` con lo slot `container` **vuoto** — i 100×100 che uno slot vuoto rende.
+su `Banner campagna`. **Non stava da nessuna parte**: tutti e due i blocchi tenevano un'istanza di
+`content / wrap=flat` con lo slot `container` **vuoto** — i 100×100 che uno slot vuoto rende. Su
+undici blocchi della page, **nove** tenevano un COMPONENT vero e questi due no: il nome del blocco
+prometteva una fascia mai costruita.
 
-Il censimento della page lo dice in una riga: **nove blocchi su undici** tengono un COMPONENT o un
-COMPONENT_SET vero (`content-outcome`, `hero-intro`, `hero-homepage`, `hero-content-double`,
-`content-cards`, `content-panel`, `content-search`, `content-stepper`). I due che non ce l'hanno
-sono questi, e in tutti e due **il nome del blocco promette una fascia mai costruita**.
+Messa la scelta all'utente fra riempire i campioni e costruire due ricette dedicate. **Risposta:
+ricette dedicate.** Fatte, e il metodo che le rende fedeli non è averle disegnate bene:
 
-Che cosa dovrebbero mostrare, misurato sui consumatori vivi:
+> **Il campione di ognuna è il CLONE della composizione VIVA** — `scheda-default` per la campagna,
+> `brand` per la vetrina. *Una vetrina costruita a mano è una seconda fonte che diverge; una
+> clonata da un consumatore è fedele per costruzione, e il giorno in cui diverge lo fa perché è
+> cambiato il consumatore.* Costa tre chiamate invece di dieci, e non richiede di ri-derivare
+> niente.
 
-- **Vetrina**: la ricetta esiste e si usa **12 volte** (4 su `brand`, 8 su `scheda-default`),
-  sempre nella stessa forma — `content/wrap=flat` › slot `container` › `row` › `col-structure` ›
-  `Content` › `panel-showcase`.
-- **Campagna**: `banner-campaign` ha **zero** istanze sulle 204 bande. Nel kit però
-  `pills-campaign-alfa-01.html` è incluso da **quattro pagine di produzione**
-  (`serv-online-pagamenti`, `landing`, `premium`, `scheda-default`), e su `scheda-default` Figma la
-  rende con un `content-panel/column=full` chiamato `content-campaign-alfa`. La fascia c'è, ma non
-  passa da `banner-campaign` — e questo è un secondo residuo dentro il primo.
+| | catena clonata | dove viveva |
+|---|---|---|
+| `content-campaign` | `content-panel/column=full` › `Panel Full` › `panel/tone=basic` › `Content` › `banner-campaign` | `scheda-default` |
+| `content-showcase` | `content/wrap=flat` › `container` › `row` › `col-structure` › `Content` › `panel-showcase` | `brand` |
 
-> **Un nome di blocco è una promessa, e questa page ne tiene due scoperte.** Il rilevatore non è
-> guardare i blocchi ma leggerne il `mainComponent`: nove dicono un componente, due dicono
-> «istanza generica con lo slot vuoto». *È lo stesso predicato che §8 chiama «il contatore della
-> migrazione», letto su una page dove la migrazione è ferma a 9 su 11.*
+Allineati anche i nomi alle nove sorelle — i blocchi erano `content_showcase` e `content_campaign`
+con l'**underscore**, che per la regola del 04/09 vuol dire «stessa base, altro contesto» e qui non
+c'entra: le nove sorelle sono tutte kebab (`content-cards`, `content-panel`, `content-search`,
+`content-stepper`, `content-outcome`). E il frame del campione si chiamava `Esempio completo` dove
+le sorelle hanno `sample tray`.
 
-Due strade, e la scelta è dell'utente perché è tassonomia e non misura: **(a)** riempire i due
-campioni con la composizione viva, lasciando i blocchi dove sono; **(b)** costruire due ricette
-dedicate `content_showcase` e `content_campaign` come le altre nove, e ri-puntarci i consumatori.
-Non è stato scritto niente: (b) muove dei consumatori, (a) lascia due blocchi fuori forma.
-Risposte sui thread (1929253574 e 1929253602).
+⚠ **Nessuna delle due ha un template Code Connect, ed è coerente**: nessuna delle nove sorelle ce
+l'ha. Sono composizioni, e i pezzi dentro portano il proprio template con `nestable: true`.
+
+**Resta aperto il secondo tempo, ed è dichiarato**: ri-puntare i consumatori (12 per la vetrina) a
+queste ricette. Va fatto **dopo** aver distinto le istanze autorate da quelle ereditate — v.
+§75-l-bis, dove quella distinzione è stata scritta come misurata senza esserlo.
+
+**Cancello identico 4/4**; igiene della fila verde — nove sezioni a `y=0`, gutter 80, ordine
+alfabetico. ⚠ I margini interni sono `70/40/40/40` su **tutte e nove**, cioè la norma di questa
+page e non una deriva delle due toccate: la regola dell'80 vale sulle page a SECTION, e qui la
+deviazione è uniforme e ora è scritta.
 
 ### ⚠ 75-l · «`banner-campaign` ha zero consumatori» era FALSO, e il colpevole era il mio predicato — ✅ CHIUSA il 16/09
 

@@ -20928,3 +20928,63 @@ costruire due ricette dedicate.
 `content-panel` chiamate `content-campaign-alfa` su `scheda-default` rendono davvero la campagna —
 e allora `banner-campaign` è un doppione come `posteid-user-link` — o non la rendono, e allora
 quattro pagine a Σ 0 nascondono una compensazione. §75-l, da misurare.
+
+---
+
+## Giro 356 — 16/09 · Due ricette clonate dal vivo, e un predicato che aveva mentito su otto pagine
+
+**Cancello identico 4/4.** Dettaglio in `RESIDUI.md` §75-k, §75-l e §75-l-bis.
+
+### Il predicato che rispondeva «zero» senza fallire
+
+Il giro doveva chiudere i due «dove sta?», e per la campagna serviva prima sapere che cosa ci va
+dentro. Aprendo un consumatore è uscito che `banner-campaign` — che il mio censimento dava a
+**zero istanze su 204 bande** — ne ha **28 su otto pagine**.
+
+Il difetto è una precisazione della regola del tier. `CLAUDE.md` dice *«dentro un'INSTANCE si
+entra solo per raggiungere i suoi SLOT»*, e io l'avevo scritto come `x.children.filter(c => c.type
+=== 'SLOT')` — i figli **diretti**. Ma lo slot può stare a qualunque profondità dentro il
+riflesso: su `content-panel` la catena è `INSTANCE › content-wrap › container › row › SLOT`, cioè
+il **quarto** livello. Il filtro trovava zero e tornava indietro, buttando via l'intero
+sottoalbero.
+
+> **Quello che avrebbe dovuto fermarmi non era una misura migliore: era il conflitto fra due
+> fonti.** Il kit dice che `pills-campaign-alfa-01.html` è incluso da quattro pagine di
+> produzione; il censimento diceva zero. *Un censimento che contraddice il kit su una famiglia
+> viva non è una scoperta: è un'ipotesi sul censimento* — e verificarla costava una chiamata.
+> Invece ci avevo scritto sopra un residuo, con due rami di indagine di cui uno allarmante, e
+> due risposte sui thread.
+
+> ⚠ **E correggendolo ho rifatto lo stesso errore, nel giro stesso.** Col predicato giusto `panel`
+> passa da 214 a **271** istanze, e ho scritto che i 57 in più sono «i default EREDITATI degli
+> slot» — con tanto di tabella a due popolazioni. *Non l'avevo misurato*: era la spiegazione più
+> comoda per una differenza che non capivo, messa nella forma di un fatto. Almeno due dei 57 sono
+> certamente autorati. Corretto in `CLAUDE.md` e in `RESIDUI.md`, e la distinzione resta da fare
+> **prima** di ri-puntare qualcosa.
+
+Quel che la misura dice davvero: i 57 stanno tutti su **md** e **lg** (a xs e sm i due predicati
+danno lo stesso numero), sono sparsi su 39 combinazioni pagina/tone, e **puntano tutti a una
+variante superstite** — quindi il collasso dell'asse del giro 353 non ha lasciato orfani. Fra loro
+ci sono 3 `accent` e 2 `lead`, cioè i due tone che §75-bis dava a zero consumatori.
+
+### Le due ricette, clonate invece che disegnate
+
+`content-campaign` e `content-showcase` sono COMPONENT nuovi su `Content sections`, e il campione
+di ognuno è il **clone della composizione viva** — `scheda-default` per la campagna, `brand` per
+la vetrina.
+
+> **Una vetrina costruita a mano è una seconda fonte che diverge; una clonata da un consumatore è
+> fedele per costruzione, e il giorno in cui diverge lo fa perché è cambiato il consumatore.**
+> Costa tre chiamate invece di dieci e non chiede di ri-derivare niente. ⚠ Il clone di un nodo che
+> sta nel contenuto autorato di uno slot **atterra sulla page Cover** — è già scritto in
+> `CLAUDE.md` — e va spostato nel blocco subito dopo.
+
+Allineati anche i nomi: i due blocchi erano `content_showcase` e `content_campaign` con
+l'**underscore**, che per la regola del 04/09 vuol dire «stessa base, altro contesto» e qui non
+c'entra — le nove sorelle sono tutte kebab. E il frame del campione si chiamava `Esempio completo`
+dove le sorelle hanno `sample tray`.
+
+> **Nessuna delle due ha un template Code Connect, e la coerenza si verifica contando le
+> sorelle**: zero delle nove ce l'ha. Sono composizioni, e i pezzi dentro portano il proprio
+> template con `nestable: true`. *Prima di aggiungere un artefatto «perché si fa così», si conta
+> quanti fratelli ce l'hanno.*

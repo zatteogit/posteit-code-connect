@@ -12,8 +12,16 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 14 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  265
+#   Content sections 16 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
+#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  267
+#
+# ⚠ 16/09 (terzo aggiornamento): due COMPONENT nuovi su `Content sections` — `content-campaign`
+# e `content-showcase`. Chiudono i due blocchi che erano SEGNAPOSTO (un'istanza di `content`
+# con lo slot vuoto): il campione di ognuno e' il CLONE della composizione viva — `scheda-default`
+# per la campagna, `brand` per la vetrina — quindi e' fedele per costruzione. Content sections
+# passa da 14 a 16 set, il totale da 265 a 267. Nessuno dei due ha un template Code Connect, ed e'
+# coerente: nessuna delle nove fasce sorelle ce l'ha (sono composizioni, e i pezzi dentro portano
+# il proprio template con `nestable: true`).
 #
 # ⚠ 16/09 (secondo aggiornamento): `posteid-user-link` e' stato marcato `⛔ DEPRECATO` — era un
 # doppione della famiglia `link` (stessa struttura, stessa ancora `btn btn-xs btn-default btn-link`
@@ -57,6 +65,8 @@ Content sections	content-stepper	22168:122540
 Content sections	hero-content-double	15631:5930
 Content sections	hero-homepage	3657:96423
 Content sections	hero-intro	12357:2958
+Content sections	content-campaign	22639:3292
+Content sections	content-showcase	22639:137302
 Action	.button-group-chip-multiple	9187:14846
 Action	.button-group-chip-single	18462:10174
 Action	.ripple	19417:23
