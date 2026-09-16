@@ -20163,3 +20163,60 @@ Cancello identico 4/4. Risposto sul thread col verbale — *la REST sa risponder
 quindi la spunta la mette una persona e la risposta è l'unica cosa che resta a chi lo rilegge*.
 Dettaglio in `RESIDUI.md` §86, con due voci aperte: lo 0,73 px del `small` (nominato, non inseguito)
 e le cinque famiglie di messaggio mai confrontate col DOM.
+
+---
+
+## 12/09 — «migra!» su `panel`: la misura smentisce la premessa, e il difetto che trovo non è un difetto
+
+Ordine dell'utente sul thread `1920305794`. Ri-censito prima di eseguire, come vuole la regola —
+e la premessa su cui l'ordine era stato dato non regge.
+
+**«FILL×HUG» non è una proprietà che una variante possa avere.** Il set ha `layoutMode: NONE` e
+le venti varianti sono `FIXED × HUG`: dentro un component set senza auto-layout il `FILL` non ha
+significato, perché non c'è nessun genitore che distribuisca. La larghezza di una variante è solo
+la sua **anteprima**.
+
+**E il comportamento chiesto c'è già**: delle 214 istanze sulle bande, **191 sono già `FILL`** come
+override, 19 sono `FIXED` a una larghezza che il genitore riprodurrebbe entro mezzo pixel, e **4**
+restano da guardare — tutte e quattro lo stesso caso. *Il FILL lo porta il consumatore, e la
+variante non decide niente.*
+
+> ⚠ **E il primo predicato era sbagliato nel modo consueto.** Confrontavo la larghezza
+> dell'istanza con quella dell'**intero** genitore: su un genitore orizzontale con più figli
+> quel numero non è la quota che spetta a un figlio, e ne usciva un Δ fino a 776 su diciassette
+> panel semplicemente affiancati. Il discriminante onesto è *«l'istanza è già FILL?»*. **Il
+> numero che decide non è 218: è 4.**
+
+La prova che rende sicuro il collasso l'ho fatta su nodi usa-e-getta, perché su centinaia di
+consumatori non si scommette: le due property SLOT sono **una sola ciascuna**, quindi cambiando
+`breakpoint` il contenuto autorato **segue** — e sopravvivono anche `Title` e `Description`, che
+un cambio di variante di solito azzera. Riletto in chiamata pulita.
+
+### Il difetto trovato di passaggio, e perché non era un difetto
+
+`separator` è una property BOOLEAN **senza nodo su 18 varianti su 20** — la condizione che fa
+escludere in silenzio un componente dal Publish. L'ho scritto sul thread come difetto di
+modellazione, con due rimedi. Poi ho cercato l'ancora, che era la prima cosa da fare:
+
+```
+@media (max-width: 767px) {            ← SOLO xs
+  .main-pills-basic.separator, .main-pills-xs-basic.separator { … }
+}
+```
+
+La classe rende **solo a xs** e **solo** su `basic`/`xs-basic`. In Figma il nodo sta esattamente
+lì. Non è un difetto: è la modellazione più precisa possibile — e ritirato sul thread dieci minuti
+dopo averlo scritto.
+
+> **Un nodo spento non è un nodo inutile: è un nodo che aspetta la sua banda.** La firma
+> strutturale diversa fra le bande di `basic`, che §75 aveva misurato, non è resa: è questo nodo,
+> che esiste solo dove può essere acceso. *Il predicato «questo nodo dipinge?» separa la struttura
+> dall'inchiostro; qui serviva il suo gemello — «questo nodo può essere acceso?» — e nessuno dei
+> due si legge dalla firma.*
+
+Resta vero il solo pezzo di pubblicazione, e il rimedio è il carrier 0×0 già usato altrove —
+**dopo** il collasso, o se ne creano 18 per cancellarne 15. L'ordine dei due lavori si inverte
+rispetto a quello che avevo proposto.
+
+**Niente scritto in Figma in questo giro**: la misura ha cambiato la premessa dell'ordine, e 214
+consumatori non si muovono su una premessa che non regge più. Dettaglio in `RESIDUI.md` §75-bis.

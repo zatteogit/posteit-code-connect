@@ -4707,6 +4707,79 @@ contenuto di un nodo: nasconde il nodo, e quindi falsifica ogni firma struttural
 **Non è stato scritto niente**: è una migrazione su una famiglia viva, e la decisione è
 dell'utente. Risposta sul thread (1923524393).
 
+### ⚠ 75-bis · «migra!» — e la misura smentisce la premessa (12/09)
+
+L'utente ha risposto **«migra!»**. Ri-censito prima di eseguire, e tre cose cambiano il quadro.
+
+**1. «FILL×HUG» non è una proprietà che una variante possa avere.** Il set ha
+`layoutMode: NONE` e tutte e venti le varianti sono `FIXED × HUG`: dentro un component set
+senza auto-layout il `FILL` non ha significato, perché non c'è nessun genitore che
+distribuisca. La larghezza di una variante è solo la sua larghezza di **anteprima**.
+
+**2. E il comportamento chiesto c'è già.** Censite le **214** istanze sulle 204 bande:
+
+| | n |
+|---|---:|
+| già `FILL` (override dell'istanza) | **191** |
+| `FIXED` a una larghezza che il genitore riprodurrebbe entro 0,5 px | 19 |
+| **da guardare** — tutte e quattro lo stesso caso, un genitore orizzontale a due figli | **4** |
+
+> ⚠ **E il primo predicato era sbagliato, nel modo consueto.** Confrontavo la larghezza
+> dell'istanza con quella dell'**intero** genitore: sui genitori `HORIZONTAL` con più figli
+> quel numero non è la quota che spetta a un figlio, e ne usciva un Δ di 372…776 su 17 nodi
+> che sono semplicemente panel affiancati. Il discriminante onesto è *«l'istanza è già
+> `FILL`?»* — se sì, la larghezza gliela dà già il genitore e la variante non decide niente.
+> *Il numero che decide non è 218: è 4.*
+
+**3. La prova che rende sicura la migrazione, fatta su nodi usa-e-getta.** Le due property
+SLOT (`Content#11765:0`, `Media#22256:84`) sono **una sola ciascuna**, condivisa da tutte le
+varianti: cambiando `breakpoint` il contenuto autorato **segue**. Verificato in chiamata
+pulita che sopravvivano anche `Title` e `Description`, che un cambio di variante di solito
+azzera. Cambia solo la larghezza — cioè esattamente ciò che si vuole togliere.
+
+**Quindi togliere l'asse resta giusto, ma non è «cambiare una proprietà»**: è ri-puntare 214
+istanze a una superstite per tone e poi cancellare quindici varianti. Tone vivi: **due** —
+`default` 155, `basic` 63; `accent`, `lead` e `xs-basic` hanno **zero** consumatori.
+
+### ⚠ E il difetto trovato di passaggio non era un difetto — la mia prima lettura era sbagliata
+
+`separator#13224:0` è una property BOOLEAN **senza nodo su 18 varianti su 20**: il nodo (un
+FRAME `separator` con dentro un RECTANGLE `banda`, tutti e due spenti) esiste solo su
+`basic/xs` e `xs-basic/xs`. L'avevo scritto sul thread come difetto di modellazione, con due
+rimedi — replicare il nodo ovunque, o togliere la property. **Tutti e due sbagliati**, e la
+prima cosa che avrei dovuto fare era cercare l'ancora:
+
+```
+@media (max-width: 767px) {            ← SOLO xs
+  .main-pills-basic.separator,
+  .main-pills-xs-basic.separator { border-bottom: 8px solid #f0f0f3 !important; … }
+}                                        core.css:6677-6686
+```
+
+La classe rende **solo a xs** e **solo** su `basic`/`xs-basic` — nel markup compare due volte
+(`form-01`, `form-privacy`), sempre come `main-pills main-pills-xs-basic separator`. Cioè in
+Figma il nodo sta **esattamente** dove il kit ammette quella classe.
+
+> **Un nodo spento non è un nodo inutile: è un nodo che aspetta la sua banda.** E la firma
+> strutturale diversa fra le bande di `basic` — quella che §75 aveva misurato — non è resa:
+> è questo nodo, che esiste solo dove può essere acceso. *Il predicato «questo nodo dipinge?»
+> separa la struttura dall'inchiostro; quello che serviva qui è il suo gemello, «questo nodo
+> può essere acceso?», e nessuno dei due si legge dalla firma.*
+
+**Resta vero solo il pezzo di pubblicazione**: Figma non sa che la scelta è deliberata, e una
+property senza nodo esclude in silenzio dal dialogo di Publish — e `panel` è STRUCTURE
+pubblicata dal 10/09. Il rimedio è il **carrier 0×0** già usato sugli altri otto set, e va
+messo **dopo** il collasso, perché farlo ora vuol dire crearne 18 per poi cancellarne 15.
+
+**L'ordine si inverte quindi rispetto a quello che avevo proposto**: prima il collasso
+dell'asse — con la superstite di `basic` che rende il separatore **solo a xs**, cioè la
+BOOLEAN legata a una variabile per modo che §75 aveva già proposto e che avevo perso di vista
+vedendo i due nodi spenti — poi i carrier sulle cinque varianti che restano.
+
+**Non è stato scritto ancora niente in Figma**: la misura ha cambiato la premessa su cui era
+stato dato l'ordine, e va riletta prima di muovere 214 consumatori. Risposte sul thread
+(1928353364 e la correzione 1928355857).
+
 ### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
 
 Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi
