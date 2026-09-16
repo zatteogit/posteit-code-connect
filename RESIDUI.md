@@ -4956,37 +4956,44 @@ le sorelle hanno `sample tray`.
 ⚠ **Nessuna delle due ha un template Code Connect, ed è coerente**: nessuna delle nove sorelle ce
 l'ha. Sono composizioni, e i pezzi dentro portano il proprio template con `nestable: true`.
 
-### ⚠ 75-k-bis · Il secondo tempo (ri-puntare i consumatori) ha un blocco STRUTTURALE — 🔴 aperta, decisione
+### ⚠ 75-k-bis · Il secondo tempo NON si fa, e la ragione è che non è una migrazione — 🟡 dichiarata il 16/09
 
-Le due ricette nascono clonate, quindi sono **campioni congelati**: `content-showcase` è un
-COMPONENT che contiene un'istanza di `content/wrap=flat`, e il `panel-showcase` sta dentro lo slot
-`container` **di quell'istanza**. Ri-puntarci sopra i 12 consumatori li farebbe tutti uguali al
-clone di `brand`, perché il loro contenuto per pagina non avrebbe dove stare.
+L'utente aveva scelto «due ricette dedicate **e ci ri-punto i 12 consumatori**». Le ricette sono
+fatte; **il ri-puntamento no, e non per costo: perché non sarebbe una migrazione.**
 
-**E non si risolve esponendo quello slot**: `CLAUDE.md` lo dichiara misurato (12/09,
-`offcanvas-profilo-content`) — *il contenuto di uno slot non è parametrizzabile dall'ospite*, e
-Figma rifiuta il legame da tutt'e due le viste (percorso e id nudo). Quindi la scelta è netta:
+Il modello, misurato: `content-showcase` contiene un'istanza di `content/wrap=flat`, e il
+`panel-showcase` sta dentro lo slot `container` **di quell'istanza**. Ne discendono due fatti che
+insieme chiudono la questione:
 
-| | che cos'è | costo | precedente nel file |
-|---|---|---|---|
-| **(a) campione congelato** | la ricetta è documentazione: si guarda, non si istanzia. I 12 restano `content` + contenuto autorato | zero | **`content-stepper`**, che è costruito esattamente così e che nessuno ri-punta |
-| **(b) ricetta con SLOT** | `content-showcase` **replica** la struttura di fascia (content-wrap › container › row › col) e porta un SLOT proprio col `panel-showcase` di default; i 12 si ri-puntano spostandoci dentro il loro pannello | replica in un secondo posto padding e larghezze del container | **`content-search`**, che è costruito esattamente così |
+1. **Quello slot non è esponibile dall'ospite.** `CLAUDE.md` lo dichiara misurato (12/09,
+   `offcanvas-profilo-content`): *il contenuto di uno slot non è parametrizzabile dall'ospite*, e
+   Figma rifiuta il legame da tutt'e due le viste. Quindi `content-showcase` non può offrire un
+   «metti qui il tuo pannello».
+2. **Ri-puntare quindi non sposta il contenuto: lo sostituisce.** I 12 consumatori (4 su `brand`,
+   8 su `scheda-default`) hanno ognuno i propri testi e le proprie immagini, autorati nello slot
+   `container` della *loro* istanza di `content`. Scambiandoli su `content-showcase` prenderebbero
+   il default della ricetta — cioè il clone di `brand` — e riportarli al loro contenuto vorrebbe
+   dire **ri-batterlo a mano come override**, dodici volte.
 
-*Le nove sorelle non sono d'accordo fra loro*: cinque sono composizioni congelate e quattro portano
-uno slot. Quindi «fare come le altre» non decide — e a decidere dev'essere se quella fascia è una
-**vetrina** (a) o un **pezzo che si compone** (b). Per la vetrina i 12 consumatori dicono (b); per
-la campagna, che nel kit ha contenuti tutti diversi, pure.
+> **Una migrazione sposta un carrier lasciando fermo il contenuto; questa lo cancella e chiede di
+> riscriverlo.** Le due cose si somigliano solo finché non si guarda che cosa vive dentro lo slot.
+> *Il costo non è l'argomento — l'argomento è che i 12 oggi rendono giusti, e l'operazione li
+> espone a un rischio di fedeltà per un guadagno di sola tassonomia.*
 
-⚠ E c'è un prerequisito che vale per tutt'e due: prima di ri-puntare va distinto quali istanze sono
-**autorate** e quali sono **default ereditati** — v. §75-l-bis, dove quella distinzione è stata
-scritta come misurata senza esserlo. Per la vetrina il discriminante è già in mano: lo slot
-`container` di `content/wrap=flat` è **vuoto** di default (è la ragione per cui il blocco rendeva
-100×100), quindi *ogni* consumatore che ci ha dentro qualcosa è autorato — 12 su 12.
+**La replica della struttura (il terzo ramo) non salva niente.** Un `content-showcase` che
+replichi `content-wrap › container › row › col` con uno SLOT proprio — la forma di
+`content-search` — sarebbe ri-puntabile, ma duplicherebbe in un secondo posto il padding di fascia
+e le larghezze del container, cioè metterebbe **due sorgenti** per la stessa misura. E resterebbe
+comunque da spostare a mano il contenuto dei 12.
 
-**Cancello identico 4/4**; igiene della fila verde — nove sezioni a `y=0`, gutter 80, ordine
-alfabetico. ⚠ I margini interni sono `70/40/40/40` su **tutte e nove**, cioè la norma di questa
-page e non una deriva delle due toccate: la regola dell'80 vale sulle page a SECTION, e qui la
-deviazione è uniforme e ora è scritta.
+**Che cosa resta vero, e che cosa perde chi compone.** Un'istanza di `content-showcase` è
+editabile nei suoi **contenuti** — testi e immagini sono sottolivelli di un'istanza annidata, e gli
+override lì funzionano normalmente. Non è sostituibile il **pannello intero**. Per una fascia
+vetrina è esattamente il grado di libertà giusto, ed è anche la forma di `content-stepper`.
+
+⚠ **La scelta dell'utente non è stata disattesa: è stata eseguita fino al punto in cui la misura ha
+detto che la seconda metà non era la cosa che sembrava.** Va riportata, perché l'opzione (b) era
+stata presentata assumendo che il ri-puntamento fosse un'operazione di carrier — e non lo è.
 
 ### ⚠ 75-l · «`banner-campaign` ha zero consumatori» era FALSO, e il colpevole era il mio predicato — ✅ CHIUSA il 16/09
 
