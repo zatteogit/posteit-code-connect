@@ -6326,21 +6326,64 @@ meccanismo:
 owner, col meccanismo scritto per famiglia — regola §7, altrimenti il prossimo censimento la
 ripristina. Cancello identico 4/4 (`scratchpad/gate-provamatteo/after10/`).
 
-### §88-a — `popover`: il `MIN/MIN` dentro un frame che non hugga
+### §88-a — `popover`: la domanda aperta ha una risposta, ed è SÌ — 🟡 misurata il 16/09, rifacimento specificato
 
-L'unico difetto vero uscito dal censimento. Il `Text` è `MIN/MIN` in un frame che **non hugga**:
-il fumetto è calibrato su **questa** stringa, e una più lunga esce dal palloncino. È la classe
-«contenitore congelato al valore giusto» — rende bene dov'è stato misurato e si rompe altrove.
+L'unico difetto vero uscito dal censimento dell'auto-layout. Il `Text` è `MIN/MIN` in un frame che
+**non hugga**, e in più ha `textAutoResize: HEIGHT` — cioè **cresce mentre il palloncino no**: il
+fumetto è calibrato su *questa* stringa e una più lunga ne esce. Classe «contenitore congelato al
+valore giusto».
 
-La forma giusta sarebbe la radice in auto-layout che hugga il testo col suo padding e la freccia
-in `ABSOLUTE`. ⚠ **Non è una conversione: è una ricostruzione.** Palloncino e freccia sono un
-solo `BOOLEAN_OPERATION` (`Union`), quindi il fondo del fumetto *è* la stessa forma che disegna
-la punta: per far huggare il palloncino bisogna prima separarli, e le quattro varianti
-(`placement=left|top|right|bottom`) hanno quattro Union diverse.
+§88-a lasciava aperta la domanda che decide se sia un difetto vero: *il kit il popover lo rende mai
+con un testo diverso da quello modellato?* Misurato con `tools/gate/sonda_popover.mjs` (dati in
+`scratchpad/popover-kit.json`). **Sì, e ne rende tre scatole:**
 
-Da decidere prima di toccarlo: se il kit il popover lo renda mai con un testo diverso da quello
-modellato. Nel kit il pannello **non esiste nel DOM al primo paint** (lo inietta il JS), quindi
-la misura chiede una sonda che apra il popover, non una che legga la pagina a riposo.
+| scatola | n | caratteri | bande |
+|---|---:|---:|---|
+| `144 × 102` | 44 | 57 e 69 | tutte |
+| `144 × 259` | 6 | 115 | 414, 768 |
+| `168,94 × 229` | 10 | 115 | 768, 992, 1334 |
+
+Il testo doppio — le due pillole «eliminabili al click» di `pills-light-popover.html` — porta il
+contenuto da **98 a 178** di altezza, e il palloncino a **259**. Figma può rendere solo la prima
+riga di quella tabella.
+
+> ⚠ **E la prima corsa della sonda aveva risposto «una sola misura», cioè la risposta sbagliata
+> alla domanda giusta.** La pillola del popover è un **taglio dichiarato** di `ssi_inline.py`
+> (decisione dell'utente, 05/09: la vetrina mostra l'innesco, non il pannello), quindi la sonda
+> vedeva tre trigger invece di nove — quelli di `genericform`, tutti col testo corto. *Un taglio
+> fatto per il cancello delle altezze non è un taglio valido per una misura di componente*, e non
+> lo dichiara: dichiara solo di aver tagliato. La sonda ora ri-inietta il frammento dal server del
+> kit e lo scrive nel proprio risultato (`reinserito: ok 6`).
+
+**E c'è un terzo fatto che nessuno aveva**: il kit rende un `.popover-title`, che in Figma **non
+esiste**. È lui a portare il popover a 168,94 di larghezza da sm in su — il titolo non è
+vincolato ai 140 del contenuto, solo `.popover-content` lo è (`core.css:9833`).
+
+#### La specifica del rifacimento, misurata dal DOM
+
+| nodo | misura |
+|---|---|
+| `.popover` | fondo `#5D5E61` · bordo 1 `rgba(0,0,0,.2)` · raggio 6 · padding 1 · ombra `0 5 10 rgba(0,0,0,.2)` · `max-width` 276 |
+| `.popover-title` | fondo `#5D5E61` · testo bianco 14/30 peso 600 · padding 8/14 · filetto sotto 1 `#EBEBEB` · **larghezza naturale**, non 140 |
+| `.popover-content` | testo bianco 14/20 peso 400 · padding 9/14 · **larghezza 140 FISSA** (`core.css:9833`, col commento `/* test */` che è un difetto del kit da segnalare) |
+| `.arrow` | triangolo CSS 22×11 (`top`/`bottom`) o 11×22 (`left`/`right`), `position: absolute`, fondo `#5D5E61` da `.arrow::after` |
+
+**La forma Figma che ne discende**: radice auto-layout VERTICAL `HUG×HUG` con `maxWidth` 276, la
+ricetta della superficie (`INSIDE` + `strokesIncludedInLayout`), il titolo come `FRAME` legato a
+una BOOLEAN `has-title` (default spento: il kit lo rende su 2 pillole su 9), il contenuto `FIXED
+140 × HUG` e la freccia in `ABSOLUTE` col constraint dal lato del `placement`.
+
+⚠ **Non è una conversione, è una ricostruzione**: palloncino e freccia sono oggi un solo
+`BOOLEAN_OPERATION` (`Union`), quindi il fondo *è* la stessa forma che disegna la punta, e le
+quattro varianti hanno quattro Union diverse.
+
+**Il rifacimento è SICURO**: `popover` ha **zero istanze** in tutto il file — 204 bande più nove
+page di libreria, col predicato corretto di §75-l. Niente può rompersi.
+
+⚠ Difetto del KIT da segnalare, trovato qui: `.popover-content { width: 140px; /* test */ }`
+(`core.css:9833-9836`). Un `width` fisso su un pannello che Bootstrap dimensiona col contenuto, con
+un commento che dice «test», è un valore lasciato lì — ed è quello che impedisce al popover di
+allargarsi fino ai 276 del `max-width`.
 
 ### §88-b — `drilldown-separator`: tre `MIN/MIN` e zero consumatori
 
