@@ -5057,7 +5057,7 @@ misura è quasi sempre quella che si scrive e quasi mai quella vera.*
 sbagliata** e sono state corrette con un secondo messaggio: il verbale di una misura sbagliata non
 si cancella, si smentisce dove è stato scritto.
 
-### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
+### 76 · I tre commenti di tassonomia su `Layout` — ✅ CHIUSA il 16/09, e due erano già stati eseguiti
 
 Tre commenti aperti dell'utente sullo stesso frame (`18474:9598`, «Layout - Elementi
 strutturali»): *«questo non credo dovrebbe stare qui ma in display»* (1920401725), *«questi
@@ -5099,13 +5099,40 @@ trappola con quattordici occorrenze: il **tetto di profondità** (`d > 6`). `her
 dava introvabili e la conclusione sarebbe stata «`.content-pattern` non ha una casa». Fermandosi
 sul **tipo** (`COMPONENT_SET`, e non si entra nelle INSTANCE) le trova tutte e tre.
 
-**Resta da fare: lo spostamento**, che è un'operazione sola e ha il suo cancello — §8 dice che si
-sposta **il blocco col suo cartiglio** (l'id del COMPONENT non cambia, quindi nessuna istanza se
-ne accorge), e che *un blocco spostato in una sezione più stretta sborda*, quindi la sezione si
-allarga dello sbordo esatto e la fila si ricolloca. Va fatto con l'igiene della tavola sui **due**
-lati (Layout e Content sections), che è un passo con sette condizioni: non l'ho eseguito qui
-perché farlo a metà — muovere senza riordinare — violerebbe la regola che sto applicando.
-Risposte sui thread: 1923633265 · 1923633261 · 1923633263.
+### ⚠ 76-bis · Ri-censito prima di eseguire, e il quadro era cambiato — 16/09
+
+`CLAUDE.md` dice di ri-censire prima di eseguire, e qui è servito due volte.
+
+**1. Due dei quattro blocchi erano già stati spostati.** `.animation-objgroup-01` e `-02` stanno
+su **`Display / Animazioni`**, non più su `Layout`: la sezione «Layout - Elementi strutturali» ha
+oggi **16** blocchi contro i 18 che questa voce dichiarava. Cioè i due commenti «questo dovrebbe
+stare in display» sono **già soddisfatti**, e la tabella qui sopra — che li mandava «accanto a
+Concept B» — descriveva un piano, non lo stato. *Una voce di RESIDUI è una traccia di dove
+guardare, mai una descrizione di che cosa è vero adesso: è la seconda volta in un giorno.*
+
+**2. E il censimento degli ospiti andava rifatto comunque**, perché il predicato della camminata
+era rotto (§75-l: si entrava in un'istanza solo dai suoi SLOT figli diretti). Rifatto col predicato
+giusto, il risultato per i due blocchi che restavano **regge**:
+
+| blocco | ospiti (predicato corretto) | dove sta | dove va |
+|---|---|---|---|
+| `.content-multiwrap-pattern` | `content-multiwrap` ×4 **[Layout]** | Layout | **resta** ✓ |
+| `.content-pattern` | `abstract-registrazione-prelogin` ×3 · `abstract-default` ×3 **[Content sections]** | Layout | **Content sections** |
+
+**Fatto: `.content-pattern` è su `Content sections`.** ⚠ E non dentro una delle due colonne della
+sezione `Abstract`, ma **a livello di sezione**: i suoi sei ospiti stanno in **tutte e due** le
+colonne (`abstract-registrazione-prelogin` nella prima, `abstract-default` nella seconda), quindi
+la *page* è univoca e la *colonna* no. È §8 alla lettera — *quando due candidati hanno lo stesso
+diritto, la risposta non è scegliere il più forte* — applicata un livello più in basso di dove la
+regola era stata scritta.
+
+Il blocco passa da 4340 a 3718 di larghezza (è `FILL`) e le due varianti del set **non si muovono**
+(1334×120 tutt'e due, prima e dopo): l'id del COMPONENT non cambia, quindi nessuna istanza se ne
+accorge. `Layout` perde 516 di altezza, `Content sections` ne guadagna 572.
+
+**Cancello identico 4/4.** Igiene verde su tutt'e due le page: fila a `y=0`, partenza da 0, gutter
+80, margini `70/40/40/40` uniformi, zero sezioni vuote — la `Composizione` di `Layout` che sembrava
+vuota ha sei figli: a dirla vuota era il mio filtro sul prefisso `block `, non la sezione.
 
 ### 77 · I due `check` su `ui-elements-form`: uno non era un difetto, l'altro era 1px sulla main — ✅ 12/09
 

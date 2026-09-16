@@ -21030,3 +21030,35 @@ quattro, cioè misurata e non supposta; e la riga dice da sé dove si spezzerà 
 Difetto del kit segnalato in `CENSIMENTO.md` §42: `.popover-content { width: 140px; /* test */ }`.
 Un valore lasciato lì con un commento che lo dichiara, e finché resta il `max-width: 276` del
 popover non governa niente.
+
+---
+
+## Giro 358 — 16/09 · §76: due dei tre spostamenti erano già stati fatti
+
+`.content-pattern` è passato da `Layout` a `Content sections`. **Cancello identico 4/4**, igiene
+verde su tutt'e due le page.
+
+> ⚠ **Ri-censire prima di eseguire è servito due volte nello stesso giro.** Primo:
+> `.animation-objgroup-01` e `-02` **stanno già su `Display / Animazioni`** — la sezione «Layout -
+> Elementi strutturali» ha 16 blocchi contro i 18 che §76 dichiarava, e due dei tre commenti erano
+> quindi già soddisfatti. Secondo: il censimento degli ospiti del 12/09 andava rifatto comunque,
+> perché il predicato della camminata era quello rotto di §75-l. *Il piano scritto allora li
+> mandava «accanto a Concept B», il che sarebbe stato sbagliato due volte: perché erano già
+> spostati, e perché su Content sections una sezione «Concept B» non esiste.*
+
+Col predicato corretto i due blocchi rimasti confermano la destinazione: `.content-multiwrap-pattern`
+ha per unico ospite `content-multiwrap`, che vive su Layout, quindi **resta**; `.content-pattern`
+ha sei ospiti su Content sections.
+
+> **E il posto dentro la page l'ha deciso la stessa regola, un livello più in basso di dove era
+> scritta.** I sei ospiti di `.content-pattern` stanno in **tutte e due** le colonne della sezione
+> `Abstract`: la page è univoca, la colonna no. §8 dice *quando due candidati hanno lo stesso
+> diritto, la risposta non è scegliere il più forte* — il blocco sta quindi a livello di sezione,
+> non dentro una colonna.
+
+Il blocco passa da 4340 a 3718 (è `FILL`) e le due varianti del set non si muovono: l'id del
+COMPONENT non cambia, quindi nessuna istanza se ne accorge.
+
+> ⚠ E la `Composizione` di `Layout` che avevo letto come **sezione vuota** — una violazione della
+> regola §7 dell'igiene — ha **sei figli**: a dirla vuota era il mio filtro sul prefisso `block `,
+> non la sezione. *Un censimento che conta una cosa sola non può dire che non c'è nient'altro.*
