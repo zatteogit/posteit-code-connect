@@ -6326,7 +6326,7 @@ meccanismo:
 owner, col meccanismo scritto per famiglia — regola §7, altrimenti il prossimo censimento la
 ripristina. Cancello identico 4/4 (`scratchpad/gate-provamatteo/after10/`).
 
-### §88-a — `popover`: la domanda aperta ha una risposta, ed è SÌ — 🟡 misurata il 16/09, rifacimento specificato
+### §88-a — `popover` RIFATTO: il palloncino ora hugga — ✅ CHIUSA il 16/09
 
 L'unico difetto vero uscito dal censimento dell'auto-layout. Il `Text` è `MIN/MIN` in un frame che
 **non hugga**, e in più ha `textAutoResize: HEIGHT` — cioè **cresce mentre il palloncino no**: il
@@ -6380,10 +6380,40 @@ quattro varianti hanno quattro Union diverse.
 **Il rifacimento è SICURO**: `popover` ha **zero istanze** in tutto il file — 204 bande più nove
 page di libreria, col predicato corretto di §75-l. Niente può rompersi.
 
-⚠ Difetto del KIT da segnalare, trovato qui: `.popover-content { width: 140px; /* test */ }`
-(`core.css:9833-9836`). Un `width` fisso su un pannello che Bootstrap dimensiona col contenuto, con
-un commento che dice «test», è un valore lasciato lì — ed è quello che impedisce al popover di
-allargarsi fino ai 276 del `max-width`.
+⚠ Difetto del KIT segnalato: `.popover-content { width: 140px; /* test */ }`
+(`core.css:9833-9836`) — `CENSIMENTO.md` §42. Un `width` fisso su un pannello che Bootstrap
+dimensiona col contenuto, con un commento che dice «test», è un valore lasciato lì: è quello che
+impedisce al popover di allargarsi fino ai 276 del `max-width`, e che lo fa **allungare** invece
+che allargare.
+
+#### Fatto, e la prova è che riproduce tutte e tre le scatole
+
+| | kit | Figma dopo |
+|---|---:|---:|
+| testo corto (57 car.) | 102 | **102** |
+| testo lungo (115 car.), senza titolo | 178 + 4 di scatola | **182** |
+| testo lungo **con titolo**, da sm | 229 | **229** |
+
+E i pezzi: `popover-content` **140×178** contro i 140×178 del DOM, `popover-title` alto **47**
+contro 47, freccia **22×11** su top/bottom e **11×22** su left/right. Il nuovo modello è una radice
+auto-layout che HUGGA con la ricetta della superficie, il titolo legato a `has-title` (spento di
+default: il kit lo rende su 2 pillole su 9) e la freccia in `ABSOLUTE` col vincolo dal lato del
+`placement`.
+
+> **La freccia non è stata posata con una formula ma per VERIFICA.** Un poligono ruotato di 180°
+> ha la scatola resa a `(x−w, y−h)`, quindi scrivere la posizione «giusta» la mette 22 a sinistra e
+> 11 in alto di dove serve — e a 90° la regola cambia ancora. Invece di derivare la convenzione, la
+> passata scrive, **rilegge `absoluteBoundingBox`** e corregge la differenza: quattro varianti,
+> quattro rotazioni diverse, e la posa resa combacia al centesimo su tutt'e quattro. *Quando una
+> trasformazione ha una convenzione che non ricordi, non cercarla: misurala.*
+
+Il set vecchio (`11830:83`) è marcato `⛔ DEPRECATO — popover (palloncino fisso)`, **zero istanze
+in tutto il file**, e la cancellazione la fa una persona dall'interfaccia. Template Code Connect
+ri-puntato al nodo nuovo e alle property nuove, con `dismissible` che ora si **deriva** dal titolo
+invece di essere una costante — nel kit le due cose coincidono 2 su 2 e 4 su 4.
+
+**Cancello identico 4/4**; igiene di `Overlay` verde (tre sezioni a `y=0`, gutter 80, zero
+sciolti).
 
 ### §88-b — `drilldown-separator`: tre `MIN/MIN` e zero consumatori
 

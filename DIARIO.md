@@ -20988,3 +20988,45 @@ dove le sorelle hanno `sample tray`.
 > sorelle**: zero delle nove ce l'ha. Sono composizioni, e i pezzi dentro portano il proprio
 > template con `nestable: true`. *Prima di aggiungere un artefatto «perché si fa così», si conta
 > quanti fratelli ce l'hanno.*
+
+---
+
+## Giro 357 — 16/09 · `popover` rifatto, e un taglio dichiarato che aveva falsato la misura
+
+**Cancello identico 4/4.** §88-a chiusa; dettaglio lì.
+
+Il popover era l'unico difetto vero uscito dal censimento dell'auto-layout: un palloncino
+`BOOLEAN_OPERATION` **fisso** 140×118 con dentro un TEXT `textAutoResize: HEIGHT`, cioè che
+**cresce mentre il fumetto no**. La domanda che teneva aperta la voce era se il kit lo rendesse mai
+con un testo diverso.
+
+> ⚠ **La prima corsa della sonda ha risposto «una misura sola», che è la risposta sbagliata alla
+> domanda giusta.** La pillola del popover è un **taglio dichiarato** di `ssi_inline.py` (decisione
+> dell'utente, 05/09: la vetrina mostra l'innesco, non il pannello), quindi la sonda vedeva tre
+> trigger invece di nove — e tutti e tre col testo corto. *Un taglio fatto per il cancello delle
+> altezze non è un taglio valido per una misura di componente, e non lo dichiara: dichiara solo di
+> aver tagliato.* La sonda ora ri-inietta il frammento dal server del kit e **scrive nel proprio
+> risultato** che l'ha fatto (`reinserito: ok 6`).
+
+Con nove trigger la risposta è netta: il kit rende **tre** scatole — `144×102` (57 e 69 caratteri,
+44 volte), `144×259` e `168,94×229` (115 caratteri, le due pillole «eliminabili al click»). E c'è
+un terzo fatto che nessuno aveva: il kit rende un `.popover-title` che **in Figma non esisteva**,
+ed è lui a portare il popover a 168,94 da sm in su, perché quel width 140 lo ha solo il contenuto.
+
+Il rifacimento riproduce tutte e tre — 102 · 182 · 229 — coi pezzi giusti alla cifra
+(`popover-content` 140×178, titolo alto 47, freccia 22×11 e 11×22).
+
+> **La freccia non è stata posata con una formula ma per verifica.** Un poligono ruotato di 180° ha
+> la scatola resa a `(x−w, y−h)`, e a 90° la regola cambia ancora. Invece di derivare la
+> convenzione, la passata scrive, rilegge `absoluteBoundingBox` e corregge la differenza: quattro
+> rotazioni diverse, quattro pose che combaciano al centesimo. *Quando una trasformazione ha una
+> convenzione che non ricordi, non cercarla: misurala.*
+
+Nel template `dismissible` ora si **deriva** da `has-title` invece di essere la costante `false`:
+nel kit le due cose coincidono — le uniche due occorrenze con un `title` sono esattamente le due
+`<a>` eliminabili, e le quattro `<button>` il titolo non ce l'hanno. Due su due e quattro su
+quattro, cioè misurata e non supposta; e la riga dice da sé dove si spezzerà se il kit cambia.
+
+Difetto del kit segnalato in `CENSIMENTO.md` §42: `.popover-content { width: 140px; /* test */ }`.
+Un valore lasciato lì con un commento che lo dichiara, e finché resta il `max-width: 276` del
+popover non governa niente.

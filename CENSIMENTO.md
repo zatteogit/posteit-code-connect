@@ -985,3 +985,18 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     due firme che dovevano essere una sola sono rimaste distinte. *Un refuso in un attributo
     `class` non produce un errore: produce una popolazione in più in un censimento, ed è l'unico
     posto dove si vede.* Rimedio: `flex-row`.
+
+## §42 — `.popover-content { width: 140px; /* test */ }` (16/09)
+
+`core.css:9833-9836`. Un `width` **fisso** su un pannello che Bootstrap dimensiona col contenuto,
+con un commento che dice letteralmente `/* test */`.
+
+**Che cosa produce, misurato** (`tools/gate/sonda_popover.mjs`, `scratchpad/popover-kit.json`): il
+`.popover` dichiara `max-width: 276px` e non lo raggiunge **mai** dal lato del contenuto — il
+contenuto resta 140 e il popover 144, e l'unica cosa che può allargarlo è il `.popover-title`, che
+quel `width` non ce l'ha (144 → **168,94** da sm in su, quando c'è un titolo). Il risultato è che
+un testo lungo non si allarga: si **allunga**, da 98 a 178 di altezza su 115 caratteri.
+
+Non è un difetto di resa — il kit rende quello che rende, e Figma ora lo riproduce alla cifra
+(102 · 182 · 229). È un valore **lasciato lì**: il commento lo dichiara da sé, e finché resta,
+`max-width: 276` è una riga che non governa niente.

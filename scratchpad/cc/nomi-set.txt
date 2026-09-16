@@ -13,7 +13,12 @@
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
 #   Content sections 16 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  267
+#   Overlay 5 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  268
+#
+# ⚠ 16/09 (quarto aggiornamento): `popover` e' stato RIFATTO. Il set vecchio (11830:83) resta in
+# fotografia col marcatore `⛔ DEPRECATO` finche' una persona non lo cancella, quello nuovo e'
+# 22645:162 — Overlay passa da 4 a 5, il totale da 267 a 268. Il template Code Connect e' stato
+# ri-puntato al nodo nuovo e legge le property nuove (`Content`, `has-title`, `Title`).
 #
 # ⚠ 16/09 (terzo aggiornamento): due COMPONENT nuovi su `Content sections` — `content-campaign`
 # e `content-showcase`. Chiudono i due blocchi che erano SEGNAPOSTO (un'istanza di `content`
@@ -254,7 +259,8 @@ Navigation	tab-vertical-item	11314:454
 Overlay	.modal-header	11964:70
 Overlay	.scrim	16361:111170
 Overlay	modal	2610:35267
-Overlay	popover	11830:83
+Overlay	⛔ DEPRECATO — popover (palloncino fisso)	11830:83
+Overlay	popover	22645:162
 Layout	.content-editable-area	17985:401
 Layout	.content-multiwrap-pattern	15136:5866
 Layout	.content-pattern	13803:5119

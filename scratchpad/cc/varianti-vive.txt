@@ -150,7 +150,7 @@
 18087:4869=network:facebook,twitter,linkedin,youtube,instagram
 14246:119148=state:closed,open
 18087:4936=layout:vertical,horizontal,horizontal-padded
-11830:83=placement:left,top,right,bottom
+22645:162=placement:top,bottom,left,right
 2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm,md,lg
 11964:70=kind:default,basic
 16361:111170=type:offcanvas,modal
