@@ -20067,3 +20067,43 @@ prima** — il legame vero è `wrap/min-width/sm-6`. Stantio da chissà quando, 
 
 Igiene della tavola verificata dopo (le etichette si sono allargate di ~47 px): nessuno sbordo a
 nessun livello. **Cancello identico 4/4** — una rinomina non muove un pixel.
+
+### §84-a chiusa misurando, e la mia proposta era sbagliata
+
+Avevo lasciato aperto il `::before`/`::after` di `content-multiwrap` come «incoerenza fra fratelli»,
+con la proposta di rendere `ABSOLUTE` anche il secondo e togliere i due numeri che si compensano.
+Misurato su `a01 — lg`, l'istanza `pattern=01`:
+
+| | y…y+h |
+|---|---|
+| istanza | `h 704`, `padTop 1`, `padBottom 33`, `gap −32` |
+| `::before` (ABSOLUTE) | 1 … 29 |
+| primo `content-wrap` | **29** … 95 |
+| ultimo `content-wrap` | 95 … **639** |
+| `::after flow anchor` (in flusso, 32) | 639 … 671 |
+| `::after` dentro l'ancora | **639 … 667** |
+
+Il kit dà `margin-top: 28px` al primo wrap (i 28 vuoti fra 1 e 29, dove cade il `::before` a
+`top: −28`) e `margin-bottom: 32px` all'ultimo (la banda 639…671, dove cade il `::after` a
+`bottom: −28`). Combacia alla cifra, e `1 + 670 + 33 = 704` torna.
+
+> ⚠ **La «semplificazione» avrebbe introdotto l'errore di classe 5 — il numero giusto misurato
+> dall'origine sbagliata.** Nel kit il blocco contenitore dei due pseudo-elementi è il
+> **`.content-wrap`**, non il multiwrap; un `ABSOLUTE` in Figma si aggancia al **contenitore**, e
+> sarebbe caduto al posto giusto solo finché `paddingBottom` resta 33. L'ancora in flusso segue
+> l'ultimo wrap **per costruzione**, che è esattamente ciò che fa il CSS. *La forma che sembrava
+> più goffa era quella fedele, e a dirlo non è stata l'eleganza del modello ma il blocco
+> contenitore.*
+
+Chiusa **scrivendo**: la descrizione porta ora il meccanismo, la misura di controllo, il vincolo
+«i due numeri devono restare uguali e nessun vincolo di Figma lo impone» e il divieto esplicito
+con la ragione. Censiti anche i consumatori: `pattern=01` **quaranta**, `pattern=02` **quattro**,
+`none` 63.
+
+> ⚠ **Due timeout di fila, e non era la dimensione: era il predicato.** La camminata che cercava le
+> istanze si fermava **solo sui frame che le interessavano**, quindi scendeva dentro tutti gli altri
+> 200 per intero. Ci si ferma su **ogni** frame di pagina e si filtra dopo. *Un perimetro sbagliato
+> non risponde «zero»: non risponde — e un timeout si legge come un problema di dimensione invece
+> che di predicato.*
+
+**Cancello identico 4/4** a fine giro.

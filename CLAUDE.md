@@ -590,7 +590,15 @@ La classe che **nessun censimento sui valori trova**, perché il numero torna:
   il totale è esatto e la distribuzione no. *La firma è che il cancello approvi.*
 - **un valore azzerato «perché non si vedeva»**: rende giusto dove è stato misurato e
   sbagliato altrove — ed è coerente con sé stesso, quindi nessun censimento lo trova.
-- ⚠ **il numero giusto misurato dall'ORIGINE sbagliata.** Un `top`/`left` CSS si conta dal
+- ⚠ **il numero giusto misurato dall'ORIGINE sbagliata.** ⚠ **E in Figma l'origine la sceglie il
+  CARRIER**: un `ABSOLUTE` si aggancia al **contenitore**, mentre il blocco contenitore del CSS può
+  essere un altro nodo. Su `content-multiwrap` i due pseudo-elementi del pattern hanno per blocco
+  contenitore il `.content-wrap`, non il multiwrap: l'`::after` è quindi un frame-ancora **in
+  flusso** con un `itemSpacing` negativo che lo annulla — brutto, e l'unico fedele, perché segue
+  l'ultimo wrap per costruzione. Renderlo `ABSOLUTE` «per semplificare» lo avrebbe agganciato al
+  contenitore, giusto solo finché il `paddingBottom` non cambia. *Prima di chiamare goffo un
+  modello, chiedi a che cosa è agganciato il numero.*
+  Un `top`/`left` CSS si conta dal
   **blocco contenitore** (il primo antenato posizionato), non dalla scatola che si ha sotto
   gli occhi: `.credenziali-attive` porta `top: 38.4px` rispetto al `.col-sm-12`, che sta 16
   più in basso del `.panel-heading` — scritti dal pannello, i 38,4 rendono **16px più in
@@ -998,7 +1006,11 @@ scrittura non sia quella.*
   giusto in cui fallire — ma va riletto lo stato.
 - **Camminare i 204 frame in una chiamata sola va in timeout**: si raccolgono gli **id** in
   una chiamata e si scende solo in quelli nella seconda, oppure si spezza col **taglio
-  interlacciato**. ⚠ Il costo è il **prodotto**, non la somma: una traversata per famiglia
+  interlacciato**. ⚠ **E una camminata che si ferma SOLO sui frame che le interessano scende dentro
+  tutti gli altri per intero** — due `use_figma` in timeout di fila il 12/09 cercando due frame su
+  204. Ci si ferma su **ogni** frame di pagina (il predicato è il suffisso ` — banda`) e si filtra
+  dopo: *un perimetro sbagliato non risponde «zero», non risponde affatto*, e un timeout si legge
+  come un problema di dimensione invece che di predicato. ⚠ Il costo è il **prodotto**, non la somma: una traversata per famiglia
   × 13 page va in timeout, una sola con join in memoria risponde subito.
 - **`get_screenshot` restituisce un URL, e i 1024 px sul lato lungo sono il DEFAULT, non un
   tetto** (misurato il 12/09): con `maxDimension` pari all'altezza naturale il render esce a

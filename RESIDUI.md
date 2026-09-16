@@ -5550,12 +5550,49 @@ Due prove, nessuna delle quali chiede il DOM:
 > che questo file usa per trovare i difetti; usarla per crearne uno è lo stesso errore al
 > contrario.*
 
-**Resta aperto, e vale più della voce vecchia: `::before` e `::after` sono modellati in due modi
-diversi dentro lo stesso componente.** Il primo è `ABSOLUTE`; il secondo è un frame in flusso più
-un gap negativo che lo compensa — cioè **due numeri che devono restare uguali, scritti in due posti
-e senza nessun legame dichiarato**. È l'incoerenza fra fratelli, il rilevatore migliore del file, e
-la forma nativa (`ABSOLUTE` con vincolo `MAX`) toglie tutt'e due i numeri. Non eseguito qui perché
-cambia dove il `::after` va a finire: chiede il **cancello visivo**, non una riscrittura al buio.
+**Restava aperto**, e vale più della voce vecchia: `::before` e `::after` sono modellati in due modi
+diversi dentro lo stesso componente. Il primo è `ABSOLUTE`; il secondo è un frame in flusso più un
+gap negativo che lo compensa — **due numeri che devono restare uguali, scritti in due posti e senza
+nessun legame dichiarato**. Avevo scritto che *«la forma nativa (`ABSOLUTE` con vincolo `MAX`)
+toglie tutt'e due i numeri»*.
+
+#### ✅ Misurato il 12/09 — il modello è giusto, e la mia proposta era sbagliata
+
+Misura su `a01 · Concept A (Elenco) — lg`, l'istanza `pattern=01`:
+
+| | y…y+h dentro l'istanza |
+|---|---|
+| istanza | `h = 704`, `padTop 1`, `padBottom 33`, `gap −32` |
+| SLOT `wraps` | 1 … 671 |
+| `::before` (ABSOLUTE) | 1 … 29 |
+| primo `content-wrap` | **29** … 95 |
+| ultimo `content-wrap` | 95 … **639** |
+| `::after flow anchor` (in flusso, 32) | 639 … 671 |
+| `::after` dentro l'ancora (28) | **639 … 667** |
+
+E il kit: `.content-wrap:first-of-type { margin-top: 28px }` → i 28 vuoti fra 1 e 29, dove il
+`::before` cade a `top: −28` del primo wrap; `.content-wrap:last-of-type { margin-bottom: 32px }` →
+la banda 639…671, dove il `::after` cade a `bottom: −28` dell'ultimo wrap. **Combacia alla cifra**,
+e `1 + 670 + 33 = 704` torna.
+
+> ⚠ **E la «semplificazione» che avevo proposto avrebbe introdotto l'errore di classe 5 — il numero
+> giusto misurato dall'ORIGINE sbagliata.** Nel kit il blocco contenitore dei due pseudo-elementi è
+> il **`.content-wrap`**, non il multiwrap. Un `ABSOLUTE` in Figma si aggancia al **contenitore**:
+> sarebbe caduto al posto giusto solo finché `paddingBottom` resta 33. L'ancora in flusso, invece,
+> **segue l'ultimo wrap per costruzione** — che è esattamente ciò che fa il CSS. *La forma che
+> sembrava più ingenua era quella fedele, e a dirlo non è stata l'eleganza del modello ma il blocco
+> contenitore.*
+
+Chiusa **scrivendo**, non cambiando: la descrizione del set ora porta il meccanismo, la misura di
+controllo, il vincolo *«i due numeri devono restare uguali e nessun vincolo di Figma lo impone»* e
+il divieto esplicito di rendere `ABSOLUTE` anche l'`::after`, con la ragione. Più i consumatori
+vivi, censiti nello stesso giro: **`pattern=01` quaranta** (`a01`…`a06`, `bacheca-messaggio`,
+`index`, `scheda-default`), **`pattern=02` quattro** (`home`), `pattern=none` 63.
+
+> ⚠ **Nota di metodo, pagata due volte con un timeout.** La camminata che cercava le istanze si
+> fermava **solo sui frame che le interessavano**, quindi scendeva dentro tutti gli altri 200 per
+> intero: due `use_figma` in timeout di fila. Il predicato giusto è *fermarsi su OGNI frame di
+> pagina* e filtrare dopo. *Un perimetro sbagliato non risponde «zero»: non risponde.*
 
 ### §84-b · L'asse `bordo` NON era morto, e il diff che lo diceva ero io — ✅
 
