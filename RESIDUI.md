@@ -5762,3 +5762,81 @@ una rinomina non muove un pixel.
   max …`), contro la direttiva del 04/09 — *il nome del layer è il nome dell'elemento, la specifica
   sta nella descrizione*. Sono otto, la convenzione è coerente, e cambiarla è un giro suo: qui i tre
   stantii sono stati riportati **alla convenzione esistente**, non a quella giusta.
+
+---
+
+## §86 — «io li vedo ancora disallineati»: il commento aveva ragione, e la risposta del 12/09 era mezza (12/09)
+
+Thread Figma `1921341569`, «check allineamento icone (vale su tutti)». La risposta del 12/09 aveva
+corretto `box-message-default-large` e dichiarato chiuso; l'utente ha riaperto con *«io li vedo
+ancora disallineati…»*. Aveva ragione: **`medium` era rimasto sbagliato, e di 8 px.**
+
+### Perché la prima diagnosi non bastava: il CSS dice metà della storia
+
+`core.css:11318-11331` è netto e sembra esaustivo:
+
+```
+.box-messages-large  .icon.icon-round { position: absolute; left: 1rem; top: 1.35rem }
+.box-messages-medium .icon.icon-round { position: absolute; left: 1rem; top: 1.15rem }
+```
+
+Ma il **markup** aggiunge utility sullo stesso elemento, e in `pills-light-genericform-message.html`
+i quattro `medium` sono scritti in **due modi**:
+
+| | icona | colonna del testo | bottone | asse Figma |
+|---|---|---|---|---|
+| `danger`, `warning` | `icon icon-round … **pt-2 mt-1**` | `col-… **pt-2**` | sì | `has-CTA=true` |
+| `success`, `info` | `icon icon-round …` (nuda) | `col-xs-12` | no | `has-CTA=false` |
+
+Su un elemento **assoluto** il `margin-top` sposta la **scatola** e il `padding-top` sposta il
+**contenuto dentro** la scatola. Cioè il kit fa **seguire l'icona al testo** che il `pt-2` della
+colonna ha spinto giù, e lo scarto fra i due centri resta **−1,61 in tutt'e due i casi**.
+
+> **Leggere il CSS dice cosa è possibile, non cosa il kit rende — e qui la differenza non è un
+> dettaglio: è metà della regola.** Le due utility non stanno nel foglio di stile, stanno
+> nell'attributo `class`, e un calcolo fatto sul solo CSS sbaglia **di quanto valgono**, in modo
+> perfettamente plausibile. *La prima risposta era aritmetica corretta su una fonte incompleta,
+> che è il modo più efficace di sembrare rigorosi.*
+
+### La misura, e lo strumento che la rifà
+
+Nuovo `tools/gate/sonda_msg_icona.mjs` su `pages/ui-elements-form.shtml`, quattro bande (numeri
+**identici** a xs/sm/md/lg). Misura la scatola dell'icona, quella del suo SVG e la **prima line
+box** del testo — via `Range`, non il rettangolo del paragrafo, che su una `p` di tre righe è alto
+quanto tutte e tre e il cui centro non è quello con cui l'occhio allinea.
+
+| posa dell'inchiostro dal border box | kit | Figma prima | Figma dopo |
+|---|---:|---:|---:|
+| `large` | 26,59 | 26,6 | **26,6** |
+| `medium` senza CTA | 23,39 | 23,39 | **23,39** |
+| `medium` **con** CTA | 31,39 | **23,39** ✗ | **31,39** |
+
+Corrette le **12** varianti `has-CTA=true`, verificate sulle **16 istanze vive** della pagina in
+chiamata pulita e con ricalcolo fino alle foglie. **Cancello identico 4/4** — un figlio `ABSOLUTE`
+non contribuisce al flusso, quindi non doveva muovere niente, e non l'ha mosso.
+
+### ⚠ E il primo tentativo non era arrivato: la `y` di un ABSOLUTE non propaga
+
+Avevo scritto la `y` del frame icona sulla main: **attecchisce**, la main la rilegge (23,39), e
+un'istanza **creata dopo** la eredita. Le **16 istanze vive** restavano a 19,39 — e il
+`paddingTop`, scritto nella stessa passata, era arrivato a tutte. Scrivere la `y` dentro
+un'istanza **solleva** («This property cannot be overridden in an instance: relative-transform»).
+
+La leva: il frame `ico` **non dipinge** (`fills: []`, nessun raggio, `ABSOLUTE`), quindi la sua
+scatola non si vede e l'unica quantità fedele è la **posa dell'inchiostro**. L'offset è passato
+dalla `y` al `paddingTop` (19,39 + 12 = 31,39), che propaga su ogni consumatore vivo. Il wrapper
+passa da 32 a 36 di altezza: invisibile e senza effetti, perché non dipinge e sta fuori dal flusso.
+
+> **Il discriminante fra «non propaga mai» e «queste istanze portano un override» costa
+> un'istanza usa-e-getta**: si crea, si legge, si rimuove. Senza quella prova le due ipotesi
+> portano a due lavori opposti — cambiare carrier, oppure ripulire override.
+
+### Resta aperto, dichiarato
+
+- **§86-a.** Sul `small` l'inchiostro sta a **14** dove il kit dà **13,27**: 0,73 px, sotto la
+  tolleranza dichiarata, e lo scarto fra i centri è **0** contro il **−0,23** del kit. Nominato,
+  non inseguito — ed è il modo in cui questo file chiude un residuo.
+- **§86-b.** Il commento diceva «vale su tutti» e sono state misurate le tre famiglie di
+  `box-message-default-*`. Restano **non misurate** `box-message-frame`,
+  `box-message-head-my-poste`, i tre `box-message-rack-*` e `.box-message-default-small-icon`:
+  hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha confrontate col DOM.

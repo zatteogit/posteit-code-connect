@@ -20107,3 +20107,59 @@ con la ragione. Censiti anche i consumatori: `pattern=01` **quaranta**, `pattern
 > che di predicato.*
 
 **Cancello identico 4/4** a fine giro.
+
+---
+
+## 12/09 — «io li vedo ancora disallineati»: avevo chiuso mezzo difetto
+
+Col token dell'utente ho riletto i commenti Figma aperti: **otto thread del 2026**, e **tre** hanno
+una risposta dell'utente *dopo* la mia — cioè tre volte in cui la mia risposta non ha chiuso.
+Il primo è `1921341569`, «check allineamento icone (vale su tutti)»: il 12/09 avevo corretto
+`box-message-default-large` e dichiarato chiuso.
+
+**Il difetto era su `medium`, e valeva 8 px.**
+
+### Il CSS diceva metà della storia, e l'altra metà stava nell'attributo `class`
+
+`core.css:11318-11331` è netto — `top: 1.35rem` a `large`, `top: 1.15rem` a `medium` — e sembra
+esaustivo. Ma nell'include i quattro `medium` sono scritti in **due modi**: `danger` e `warning`
+(quelli col bottone) portano `pt-2 mt-1` sull'icona e `pt-2` sulla colonna del testo; `success` e
+`info` non portano niente. Su un elemento **assoluto** il `margin-top` sposta la scatola e il
+`padding-top` sposta il contenuto: il kit fa **seguire l'icona al testo** che il `pt-2` ha spinto
+giù, e lo scarto fra i centri resta **−1,61 in tutt'e due i casi**.
+
+Figma modellava il lato testo — 33 contro 25, e l'asse `has-CTA` esiste già — e **non** il lato
+icona, ferma a 19,39 sempre.
+
+> **La prima risposta era aritmetica corretta su una fonte incompleta, che è il modo più efficace
+> di sembrare rigorosi.** Il file se l'era già scritto — *«leggere il CSS dice cosa è POSSIBILE,
+> non cosa il kit RENDE»* — e l'ho riletto dopo averlo ripagato.
+
+Nuovo strumento `tools/gate/sonda_msg_icona.mjs`: per ogni `.box-messages` misura la scatola
+dell'icona, quella del suo SVG e la **prima line box** del testo — via `Range`, non il rettangolo
+del paragrafo, che su una `p` di tre righe è alto quanto tutte e tre.
+
+| inchiostro dal border box | kit | prima | dopo |
+|---|---:|---:|---:|
+| `large` | 26,59 | 26,6 | 26,6 |
+| `medium` senza CTA | 23,39 | 23,39 | 23,39 |
+| `medium` **con** CTA | 31,39 | **23,39** | **31,39** |
+
+### E il primo tentativo non era arrivato ai consumatori
+
+Avevo scritto la `y` sulla main: attecchisce, la main la rilegge, e un'istanza **nuova** la eredita.
+Le **16 istanze vive** restavano al valore vecchio — mentre il `paddingTop` scritto nella stessa
+passata era arrivato a tutte. Dentro un'istanza la `y` **solleva**.
+
+La leva è stata chiedersi se quel frame **dipinge**: non dipinge (`fills: []`, nessun raggio,
+`ABSOLUTE`), quindi la sua scatola non si vede e l'unica quantità fedele è la posa
+dell'**inchiostro**. L'offset è passato dalla `y` al `paddingTop`, che propaga.
+
+> **Il discriminante fra «non propaga mai» e «queste istanze portano un override» costa un'istanza
+> usa-e-getta**: si crea, si legge, si rimuove. Le due ipotesi portano a due lavori opposti, e
+> senza quella prova avrei scelto per simmetria.
+
+Cancello identico 4/4. Risposto sul thread col verbale — *la REST sa rispondere ma non risolvere,
+quindi la spunta la mette una persona e la risposta è l'unica cosa che resta a chi lo rilegge*.
+Dettaglio in `RESIDUI.md` §86, con due voci aperte: lo 0,73 px del `small` (nominato, non inseguito)
+e le cinque famiglie di messaggio mai confrontate col DOM.

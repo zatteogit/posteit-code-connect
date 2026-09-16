@@ -718,7 +718,7 @@ che volevi, e a divergere è solo il render.
 | `layoutSizingHorizontal` | su un nodo **invisibile** (Figma non impagina ciò che non renderizza) | accendere → scrivere → rispegnere ⚠ e la scatola resta a quella accesa |
 | `slot.visible = false` | su un'istanza | la variante che non ha quel contenuto |
 | `minWidth`/`maxWidth`/`min-size` | **solleva** dentro un'istanza; si scrive sul contenuto **autorato di pagina** | cambiare portatore, o la main |
-| `x`/`y` (`relative-transform`) | **solleva** dentro un'istanza | un contenitore che allinea (`primaryAxisAlignItems`), o un padding per modo |
+| `x`/`y` (`relative-transform`) | **solleva** dentro un'istanza — ⚠ e scritta sulla MAIN di un figlio `ABSOLUTE` **non raggiunge le istanze gia' esistenti** (v. sotto) | un contenitore che allinea (`primaryAxisAlignItems`), o un padding per modo |
 | `layoutPositioning` | **solleva** su un'istanza: un figlio che resta `AUTO` non è un override, **è un altro main** | — |
 | `paragraphSpacing` su un TEXT d'istanza | scrive, rilegge il valore scritto e **rende come prima** | round-trip dei `characters`; o uno **stile** gemello |
 
@@ -750,6 +750,18 @@ lo slot con lo STESSO nome**, e **la si riappende** con `set.insertChild(i, v)`.
 property, la variante conserva **il proprio id** (quindi le istanze la seguono), e né le altre property né
 la key pubblicata del set vengono ri-chiavate. Vanno ripristinati a mano **ordine e `x`/`y`** della variante,
 e il legame `visible` si scrive **dopo** il rientro (prima punta alla property vecchia), col merge di cui sopra.
+
+⚠ **La `y` di un figlio `ABSOLUTE` scritta sulla MAIN non arriva alle istanze VIVE, e non lo
+dichiara** (misurato il 12/09 su `box-message-default-medium`, 12 varianti e 16 consumatori). La
+scrittura attecchisce, la main la rilegge, e **un'istanza creata dopo la eredita** — quindi ogni
+controllo fatto sul componente o su una sonda nuova assolve. Le istanze che esistevano restano al
+valore vecchio, `instance.overrides` non le riporta (è già dichiarato incompleto), e scrivere la `y`
+lì dentro **solleva** «This property cannot be overridden in an instance: relative-transform».
+Il `paddingTop` dello stesso frame, invece, **propaga**. Da cui la leva: se il frame **non dipinge**
+— e la prima domanda è sempre *questo nodo DIPINGE?* — la sua scatola non si vede, quindi l'offset
+si porta sul **padding** e non sulla posizione, e arriva su ogni consumatore vivo.
+*Il discriminante fra «non propaga mai» e «queste istanze portano un override» costa un'istanza
+usa-e-getta: si crea, si legge, si rimuove.*
 
 ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento.**
 `const p = figma.variables.setBoundVariableForPaint(base,'color',TOK); n.fills=[p];` —
