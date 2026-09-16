@@ -6573,3 +6573,68 @@ concordare è il **tier**: `table` è `COMPONENT` (pubblico) e `table-responsive
 `BUILDING BLOCK`, cioè la gerarchia dichiarata è il rovescio di quella usata. Invertirli vuol
 dire cambiare che cosa la libreria pubblica e che cosa chi compone importa, quindi è una
 decisione dell'utente e non una correzione — ma ora ha il numero che la sostiene: 40 su 40.
+
+## §91 — Foundations: che cosa resta dopo il giro 359 (16/09)
+
+Il commento `1920411137` («ricontrollare ed eventualmente aggiornare tutti i contenuti») ha
+prodotto quattro correzioni — timbro, guscio di Motion, filetti, testi di Tassonomia — e
+quattro voci aperte, tutte **con la misura**. Cronaca in `DIARIO.md`, giro 359.
+
+### §91-a — I quindici testi legati per PROSSIMITÀ, non per convenzione
+
+Su `Tassonomia`, 48 dei 63 testi neri hanno preso il token che le nove sezioni sane usano per
+quello stesso stile di testo (unanime su due stili, 40-contro-2 sul terzo). I **15 restanti**
+— 5 intestazioni di tabella in maiuscolo (stile `a46870dd…`, 11/600) e 10 etichette d'esempio
+(stile `0be84a9f…`, 13/500) — sono stati legati a **`text/strong`** perché è il token più
+vicino al `#000000` che rendevano, non perché la page lo dica: sullo stesso stile le sorelle
+danno `strong×69 · eyebrow×48` (e fra le sole maiuscole `heading×24 · caption×12 · eyebrow×2`)
+e `row-label×113 · default×53`. Restringere ai fratelli veri — i TEXT dentro un frame
+`intestazione`, `fs11 w600` — dà **due** occorrenze, discordi (`caption×1 · eyebrow×2`).
+
+*La misura non decide, e va detto: è una scelta.* Chi disegna la tavola la cambia in un click
+(sono due gruppi omogenei); il difetto vero — un colore fuori palette su un'intera sezione — è
+chiuso in ogni caso.
+
+### §91-b — I 490 letterali di Motion e i 403 di Breakpoint: dichiarati, mai ri-misurati
+
+Il censimento dei fill autorati di Foundations (senza entrare nelle INSTANCE) dà **1159
+letterali contro 2157 legati**. Dopo la chiusura di Tassonomia il grosso sta in due sezioni:
+
+| sezione | letterali | legati | che cosa sono |
+|---|---:|---:|---|
+| Motion | 490 | 110 | UI **simulata** in movimento: bottoni, card e drawer a corpi liberi. Dichiarato nel §9 di `scratchpad/verifica-foundations.md` |
+| Breakpoint, Grid & Layout | 403 | 239 | gli overlay della griglia |
+| Typography | 112 | 319 | non misurato |
+| Color | 35 | 622 | non misurato |
+
+⚠ **La dichiarazione di Motion copre i TESTI (80, §9 del verbale del 26/08), non i 490 fill.**
+E su Breakpoint il valore più frequente di tutta la page è `#0f52e0` con **255** occorrenze,
+che è alla cifra `.Documentation:accent/info`: un campione che ha smesso di legare il token, o
+non ha mai legato. Il predicato che discrimina non è il valore ma il **ruolo del nodo**: un
+overlay di griglia che porta il colore di `accent/info` per caso non esiste. Da misurare
+prima di toccare: `#8c5cdb×144`, `#4a90d9×69`, `#2e73fa×62` non corrispondono a nessun token,
+quindi almeno una parte della popolazione è arredo e non campione.
+
+### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento
+
+I timbri `_Status` sono 75 su dieci page, e la descrizione della variabile ne dichiarava 67:
+il numero era vero quando è stato scritto. La descrizione riscritta **non porta più il
+numero**: porta il censimento che lo ricalcola (cercare i frame `_Status` e contare i TEXT
+senza `boundVariables.characters`; se non sono zero, il timbro è tornato a essere una copia).
+
+⚠ Il timbro di **Motion** non era nei 75: il suo frame si chiamava `" "`, quindi nessun
+censimento scritto sul nome poteva vederlo — ed era l'unico del file a rendere `UI LIBRARY -
+POSTE.IT` **senza versione**. È la stessa firma del §83: un censimento per nome risponde
+«tutti a posto» sulla popolazione che riesce a vedere.
+
+### §91-d — Il contenuto vero e proprio non è stato ri-verificato contro il kit
+
+Questo giro ha chiuso **forma** (guscio, margini, sovrapposizione, filetti) e **portatori**
+(timbro, testi). Le sezioni che il kit può falsificare — Color, Typography, Spacing, Stroke,
+Elevation — sono state guardate solo dal lato dei legami, non ri-misurate contro il DOM: il
+verbale che le copre (`scratchpad/verifica-foundations.md`) è del 26/08, cioè **prima** di
+tutta la riorganizzazione di settembre. Le tre voci che quel verbale lasciava aperte nel suo
+§9 (i 33 testi del cartiglio con un colore fuori dai ruoli, le due primitive
+`effect/drop-shadow/*` senza consumatore, i tre scuri vicini) non sono state ri-censite qui, e
+vanno ri-misurate prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
+descrivevano più il difetto che dichiaravano.

@@ -1002,7 +1002,18 @@ scrittura non sia quella.*
   istanza finché non si fa `clearExplicitVariableModeForCollection` su tutte.
   Nel kit `.row` e `.col-*` non ritagliano mai: ogni frame creato qui va dichiarato
   `clipsContent = false`. E **`createText()` riempie `#000000`** — uno stile di testo non
-  porta il fill.
+  porta il fill. ⚠ Il costo lo si paga a giri di distanza: su `Tassonomia` (Foundations)
+  **63 testi su 63** erano rimasti a `#000000`, cioè un colore che la palette di
+  documentazione non ha (`ink/strong` è `#1a1c1e`), e una sezione intera rendeva fuori
+  sistema senza che nessun cancello potesse vederlo.
+- ⚠ **Se il portatore dello spazio è anche il portatore dell'INCHIOSTRO, il padding non
+  separa: dipinge** (16/09). Un filetto da 1px modellato come FRAME **senza figli** che
+  dipinge col proprio `fills` diventa, dandogli un `paddingTop` di 16, una banda alta 16
+  **tutta colorata** — e il totale della sezione non si muove, perché quell'altezza la
+  perde il blocco successivo. La firma che lo distingue da un contenitore sano è che il
+  frame **non ha figli**: lì `HUG` non hugga niente e il padding è l'unica cosa che decide
+  la scatola. Lo spazio va sul fratello (il `paddingBottom` di chi precede), mai sul nodo
+  che dipinge.
 - **`combineAsVariants` vuole i nodi sulla stessa page del genitore** (`setCurrentPageAsync`
   prima, o solleva) **e RI-CHIAVA le property**: `label#11951:1` → `label#22183:1`. Le istanze
   conservano valori, booleani e contenuto degli slot (misurato su 24), ma un template o un
@@ -1866,7 +1877,12 @@ indirizzano.
 
 ⚠ Danno collaterale identico e più piccolo: un blocco di documentazione su Action è finito
 troncato a `block`, perché la guardia proteggeva `block — COMPONENT · x` e i tre tier fratelli
-ma non `block — EXAMPLE / DOC · x`. Ricostruito dal cartiglio, che porta pill e titolo. *Una
+ma non `block — EXAMPLE / DOC · x`. Ricostruito dal cartiglio, che porta pill e titolo. ⚠ **E un
+terzo danno è saltato fuori il 16/09, undici giorni dopo**: i **nove** blocchi della sezione Motion
+di Foundations non erano stati troncati ma **svuotati**, cioè rinominati `" "` — un singolo spazio —
+e per undici giorni nessun censimento scritto sui nomi ha potuto vederli, timbro della versione
+compreso. *Una passata che rinomina lascia difetti che si trovano solo cercando i nomi VUOTI, e
+il censimento che li trova non è quello che cerca i nomi sbagliati.* *Una
 guardia scritta enumerando i valori noti fallisce sul primo valore nuovo.*
 
 ## L'underscore dice «stesso componente, altro contesto» (direttiva utente, 04/09)

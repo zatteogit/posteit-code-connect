@@ -21062,3 +21062,118 @@ COMPONENT non cambia, quindi nessuna istanza se ne accorge.
 > ⚠ E la `Composizione` di `Layout` che avevo letto come **sezione vuota** — una violazione della
 > regola §7 dell'igiene — ha **sei figli**: a dirla vuota era il mio filtro sul prefisso `block `,
 > non la sezione. *Un censimento che conta una cosa sola non può dire che non c'è nient'altro.*
+
+## Giro 359 — 16/09 · Foundations: il timbro era una copia in 75 posti, e il filetto aveva sei ricette
+
+Commento `1920411137` sulla page Foundations (`2141:5002`): *«ricontrollare ed eventualmente
+aggiornare tutti i contenuti»*. Prima di misurare ho letto
+`scratchpad/verifica-foundations.md` — 141 kb, ventiquattro sezioni, tutte del 26/08 — e poi
+ho ri-censito, perché una voce di diario è una traccia di dove guardare, non una descrizione
+di che cosa è vero adesso. Quattro difetti, e nessuno dei quattro stava in quel verbale.
+
+### 1. Il timbro della versione: una variabile che dichiarava un legame inesistente
+
+La variabile `.Documentation:meta/document-version-complete` portava `UI LIBRARY - POSTE.IT ·
+V 1.0` e una descrizione che diceva: *«È legata ai characters dei 67 timbri, quindi aggiornare
+la versione costa UNA scrittura invece di 67 modifiche a mano»*. Misurato: i timbri `_Status`
+sono **75** su dieci page, portano tutti `UI LIBRARY - POSTE.IT · V 1.13 WIP`, e **zero**
+hanno `boundVariables.characters`. Il meccanismo descritto non esisteva: esisteva solo la sua
+descrizione, e la stringa che avrebbe dovuto governare era ferma a tre versioni prima.
+
+> **Una descrizione che dichiara un meccanismo è una prova solo per chi non la verifica.**
+> Il §8 di `verifica-foundations.md` teneva le due `meta/*` fra le variabili «a zero
+> consumatori per costruzione, da stampare sulla Cover» — cioè il verbale e la descrizione
+> si contraddicevano, e nessuno dei due era stato riletto contro i nodi. Il censimento che
+> le separa costa una camminata a profondità 4 e risponde in un numero: 75 letterali.
+
+Fatto: valore portato alla stringa che i timbri rendono davvero (così il legame non muove un
+pixel), `meta/document-version` allineato a `1.13 WIP`, e i **75 `characters` legati** in tre
+lotti da 25, con la guardia per nodo sulla scatola — zero movimenti, `202×18` su 69 e `185×13`
+su 6 prima e dopo. Le due descrizioni riscritte perché dichiarino il vero: quella completa
+porta ora il **censimento che la falsifica** (`_Status` senza `boundVariables.characters`),
+quella del numero puro dichiara di essere senza consumatori **di proposito**.
+
+### 2. Motion aveva perso il guscio, e nove nomi erano un carattere di spazio
+
+Le nove sezioni sorelle hanno un solo figlio: un FRAME omonimo, auto-layout verticale, padding
+`70/40/40/40`, gap 0, che hugga — per questo i loro margini misurano `[0,0,0,0]`. Motion no:
+nove frame sciolti nella SECTION, margini `[70,40,31,40]` — gli stessi numeri del guscio,
+scritti a mano come coordinate — e **tutti e nove chiamati `" "`**, un singolo U+0020. È il
+danno collaterale della passata di rinomina del 04/09, la stessa che troncò 29 frame di pagina
+e un blocco di documentazione su Action: il predicato «nome con una nota» prendeva anche
+questi, e qui non ha troncato, ha **svuotato**.
+
+I nove blocchi erano già identici ai fratelli delle sorelle (1240 di larghezza a x+40, stessi
+padding, stesso stile del timbro): mancava solo il contenitore. Ricostruito, con lo scarto fra
+un blocco e il precedente portato nel **`paddingTop` del blocco** — così ogni inchiostro resta
+dov'era, verificato uno per uno in chiamata pulita (9 su 9 a delta 0).
+
+> ⚠ **Il primo tentativo ha allargato il filetto a 16px, e nessuna misura di altezza poteva
+> vederlo.** Il `Divider` di Motion è un frame **senza figli** che dipinge il filetto col
+> proprio fill, alto 1 e `HUG` in verticale — cioè un HUG che non hugga niente. Dandogli i 16
+> di scarto come `paddingTop` è diventato alto 16 **e dipinto per tutti e 16**: il totale della
+> sezione tornava lo stesso, perché l'altezza che il filetto guadagnava era lo spazio che il
+> blocco dopo perdeva. Rimesso `FIXED 1` con lo scarto spostato sul `paddingBottom` del timbro.
+> *Quando il portatore dello spazio è anche il portatore dell'inchiostro, il padding non separa:
+> dipinge.*
+
+E l'unica **sovrapposizione** della page: `Group — Ingresso e uscita` finiva a 7950 e
+`Group — Ambiente` cominciava a 7916, con `absoluteRenderBounds == absoluteBoundingBox` su
+tutti e due — 34px di inchiostro sovrapposto, non di slack. Portato al valore dei pari (10, lo
+scarto fra gli altri due Group) e dichiarato qui.
+
+### 3. Il filetto di documentazione: sei ricette per una riga da 1px
+
+Trentacinque `Divider` sulla page, e il censimento delle firme ne dà **sei**: blu pieno senza
+figli (16), `#E0E0E0` senza figli (13), `#E6E6E6` senza figli (1), nessun fill più un
+rettangolo nero al 10% (2), blu più `Line` nero al 10% (1), blu più `Rectangle` nero al 10%
+(2). Tutte alte 1, quindi **nessun cancello numerico poteva vederle**: le separa solo la
+comparazione visiva o il censimento delle firme.
+
+Il ruolo, letto dalla posizione: il filetto **sotto il timbro** è la riga del cartiglio (blu,
+otto sezioni su dieci), quello **fra due blocchi** è un separatore (grigio, cinque sezioni).
+Le due eccezioni sono le due sezioni più nuove — `Accessibility` e `Tassonomia` — che non hanno
+la riga del cartiglio e usano il blu **anche** come separatore: il loro primo filetto sta dopo
+`Content`, cioè nel posto del separatore. Spostato in posizione 1, che è la forma delle otto.
+
+Nati due token in `.Documentation`, accanto al `divider/padding/inline` che c'era già:
+`divider/color/rule` (#E0E0E0, 25 consumatori) e `divider/color/status` (alias di
+`text/page-status`, 10 consumatori — la stessa decisione del testo del timbro, tenuta una
+sola). Trentacinque filetti legati, i cinque rettangoli figli rimossi, altezze invariate.
+
+> **Un filetto non è testo, quindi non prende un token `text/`.** `text/page-status` esisteva
+> già ed è il colore giusto: legarlo direttamente al fill del frame sarebbe stato il numero
+> giusto sul **ruolo** sbagliato, la classe che nessun censimento sui valori trova. L'alias
+> costa una variabile e tiene la decisione sola.
+
+### 4. Tassonomia: 63 testi a `#000000`, cioè `createText()` mai finito
+
+Censimento dei fill autorati (l'INSTANCE è il riflesso di una main: non si entra): 1159
+letterali contro 2157 legati. Il grosso è dichiarato — le 490 di Motion sono UI **simulata**,
+le 403 di Breakpoint sono gli overlay della griglia — ma `Tassonomia` aveva **63 testi su 63**
+letterali, e tutti e 63 esattamente `#000000`: il fill di default di `createText()`, che nessuno
+stile di testo sovrascrive. Nella palette di documentazione il nero non esiste (`ink/strong` è
+`#1a1c1e`), quindi l'intera sezione rendeva un colore fuori sistema.
+
+> **La regola «il colore segue lo stile» è stata falsificata dalla misura, ed è il motivo per
+> cui la correzione è dichiarata a metà.** Costruita la mappa stile→token dalle nove sezioni
+> sane, due stili su cinque rispondono in modo unanime (celle di tabella `text/row-label`
+> 110/110, intro di blocco `text/caption` 3/3) e uno quasi (didascalia `text/eyebrow`, 40
+> contro 2). Gli altri due no: l'intestazione di tabella dà `strong×69 · eyebrow×48` e,
+> guardando le sole maiuscole, `heading×24 · caption×12 · eyebrow×2`; l'etichetta d'esempio dà
+> `row-label×113 · default×53`. Neanche restringendo ai fratelli veri (i TEXT dentro un frame
+> `intestazione`) si arriva a una funzione: due occorrenze, e discordi.
+>
+> Per quei 15 nodi ho scelto `text/strong` **per prossimità** — è il token più vicino al nero
+> che stavano rendendo, quindi toglie il valore fuori palette senza prendere al posto di chi
+> disegna la tavola una decisione che la tavola non ha mai preso. È una scelta, non una misura,
+> ed è scritta in `RESIDUI.md` §91 perché il prossimo giro la possa cambiare in un click.
+
+### Cancello
+
+Le quattro parti **identiche al baseline**: `1451243761 · 3716707128 · 1553767267 · 3976820568`,
+somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero stantie, zero
+sbordi, un sottoalbero scartato (`22542:125040`, esclusione dichiarata). I dieci margini di
+Foundations a `[0,0,0,0]` dopo aver rifilato tre sezioni sul proprio guscio (Motion +53, Color
+−56, Spacing −42: erano slack in fondo, cioè contenuto che si era accorciato senza che la
+sezione lo seguisse). Zero `#000000` rimasti sulla page.
