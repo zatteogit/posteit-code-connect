@@ -968,3 +968,20 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     Rimedio suggerito: `textarea.form-control` invece di `textarea` nella lista — una parola,
     e la riga `textarea.form-control { border-radius: 0.5rem }` a `core.css:5538` dimostra che
     l'autore quella forma la conosce.
+
+41. **`flex--row`: un trattino di troppo, e la classe non esiste.**
+    `pages/posteit-area/private/myposte/index.shtml` — il terzo `.box-frame` della pagina porta
+    `class="box-frame box-yellow flex flex--row m-0"`. La classe del kit è `flex-row`
+    (`core.css`, utility del flex); `flex--row` non compare **da nessuna parte** nel CSS, quindi
+    la regola non si applica e il box resta alla direzione di default di `.flex`, cioè `row`.
+
+    ⚠ **Il refuso è benigno per un motivo che non regge da solo**: `flex-direction` vale `row`
+    di default, quindi togliere la classe non cambia nulla *a questa larghezza*. Ma la sorella
+    `flex-sm-row` esiste e serve a **cambiare direzione da 768 in su**, e un autore che
+    correggesse `flex--row` in `flex-column` o in `flex-sm-row` scoprirebbe che la pagina si
+    comportava come si comporta per default, non per scelta scritta.
+
+    Trovato misurando §86-b: il censimento raggruppava i `.box-frame` per **firma di classi**, e
+    due firme che dovevano essere una sola sono rimaste distinte. *Un refuso in un attributo
+    `class` non produce un errore: produce una popolazione in più in un censimento, ed è l'unico
+    posto dove si vede.* Rimedio: `flex-row`.

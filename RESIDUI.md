@@ -5942,3 +5942,63 @@ const ESCLUSO = '22542:125040';   // duplicato NON nella base in repo — dichia
 ```
 in testa alla camminata, e ognuna riporta `sottoalberiScartati: 1`. Con l'esclusione le impronte
 sono identiche al baseline 4/4.
+
+## §86-b — misurata: le cinque famiglie hanno TRE ricette, due combaciano, tre restano aperte
+
+La voce diceva «hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha
+confrontate col DOM». Confrontate: **non ce l'hanno**, e le ricette sono tre.
+
+`tools/gate/sonda_msg_icona.mjs` ha ora `--sel`, perché `.box-frame` e `.box-rack` non sono
+`.box-messages` e un selettore solo non le vede. Misure in
+[`scratchpad/msg-icona/`](scratchpad/msg-icona/README.md).
+
+| meccanismo | famiglie | la quantità che risponde |
+|---|---|---|
+| icona **ASSOLUTA** posata con `top` + le utility del markup | `.box-messages` (§86) | scarto dalla prima riga |
+| icona **ASSOLUTA** **centrata sul box** | `.box-frame` e la sua variante gialla | scarto dal **centro del box** |
+| icona **IN FLUSSO**, in cima a un flex row | `.box-rack` | nessuna delle due: la posa è il `padding-top` |
+
+> **Su `.box-frame` lo scarto dalla prima riga va da 0 a 52 e non è un difetto: è la resa
+> voluta.** `dBox = 0` su **20 righe su 20** — cinque firme di classe, quattro bande, due
+> pagine — mentre `dCentri` è una funzione dell'altezza del box. *Applicare a una famiglia la
+> metrica di una sorella non dà un numero sbagliato: dà un difetto che non esiste, e con
+> l'aria di essere grosso.*
+
+### Chiuse
+
+- **`box-message-frame`** — **identico**, e non sulle varianti ma sulle **16 istanze vive**
+  (`index` e `ui-elements-form`, quattro bande, `type=H` e `type=V`): box e `icoTop` alla
+  cifra (V: 154/62 · 150/60 · 126/48 · 126/48 su `index`; H: 130/50 · 94/32 · 66/18 · 66/18).
+- **`box-message-rack-payment-card`** — **identico** 4/4: `80 / icoTop 16` a xs, `96 / 24` da
+  sm, icona 48 in flusso col `padding-top` della fascia.
+
+### Restano aperte, con la misura
+
+- **§86-b-1 · `box-message-head-my-poste`.** L'icona è **32** dove il kit dà **30**; il centro
+  coincide, quindi non muove niente (è assoluta) — ma è la scatola dell'asset, non l'inchiostro.
+  E il box: il kit rende **90 · 82 · 82 · 82**, le due varianti Figma sono **82 tutt'e due**,
+  cioè −8 a xs. ⚠ **Zero istanze vive trovate** sul frame `index`, dove il kit ha invece la sua
+  ancora (`myposte/index.shtml:58-86`): può voler dire che la pagina non la istanzia, oppure che
+  sta dentro gli interni di una main (`abstract_my-poste`) dove la camminata non entra per
+  contratto. *Il limite è del perimetro, non della misura, e va risolto prima di chiamarlo
+  difetto.*
+- **§86-b-2 · `box-message-rack-custom`.** A xs il kit **impila** (`flex-column`, `.flex-sm-row`
+  da 768) e l'icona finisce a `icoTop = 65`, cioè **sotto** il primo blocco di testo; in Figma
+  sta a **16** sull'istanza di `index` e a **72** su quella di `ui-elements-form`. Due istanze
+  della stessa variante `breakpoint=xs` a 56 px di distanza: prima di guardare il kit, è
+  l'**incoerenza fra fratelli** che apre il caso.
+- **§86-b-3 · `box-message-rack-file`.** Nel kit **non c'è nessun `.icon`**: il glifo è il
+  `::before` di `.list-file-excel`, cioè un marcatore di lista. Il box rende **46 costante**
+  alle quattro bande (`py-2` 8+8 su un `li` alto 30) contro i **62** di Figma: **+16**.
+  ⚠ E la classe vive solo su `ui-elements-applicative-components.shtml` — che **non è una delle
+  204 bande** — mentre in Figma la famiglia ha **6 istanze per banda sul frame
+  `ui-elements-form`**, alte da 62 a 259,2 perché stirate in una riga di tile. Prima di
+  correggere i 16 va stabilito **che cosa modellano quelle sei**: la catena degli antenati non
+  è stata letta (la camminata sul frame è andata in timeout).
+
+### E un difetto del kit, registrato dove va
+
+`index.shtml` porta `class="box-frame box-yellow flex **flex--row** m-0"` — due trattini, e la
+classe non esiste nel CSS. Benigno solo perché `row` è il default di `flex-direction`.
+`CENSIMENTO.md` §41. *L'ha trovato il raggruppamento per firma di classi: un refuso in un
+attributo `class` non produce un errore, produce una popolazione in più in un censimento.*

@@ -20278,3 +20278,65 @@ dall'interfaccia.
 > nel fatto che il numero esca nel risultato — un gate che scarta in silenzio assolve sé stesso,
 > uno che stampa `sottoalberiScartati: 1` chiede a chi lo legge se quel sottoalbero doveva
 > esserci. È la stessa forma già pagata con `// cc-gate: nodo-assente-dichiarato`.
+
+## 12/09 — §86-b: le cinque famiglie con un'icona, e la metrica che inventa un difetto
+
+La voce §86-b diceva che `box-message-frame`, `box-message-head-my-poste` e i tre
+`box-message-rack-*` «hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha
+confrontate col DOM». Confrontate. Le ricette sono **tre**, e la seconda è quella che rende
+sbagliata la domanda di partenza.
+
+`tools/gate/sonda_msg_icona.mjs` ha ora `--sel`: `.box-frame` e `.box-rack` non sono
+`.box-messages`, e un selettore solo non poteva vederle. Aggiunte anche le colonne del
+**meccanismo** (`position` dell'icona, `display`/`align-items` del contenitore) e la seconda
+quantità, `dBox`.
+
+| meccanismo | famiglie | la quantità che risponde |
+|---|---|---|
+| icona ASSOLUTA posata con `top` + le utility del markup | `.box-messages` (§86) | scarto dalla prima riga |
+| icona ASSOLUTA **centrata sul box** | `.box-frame`, `.box-frame.box-yellow` | **scarto dal centro del box** |
+| icona IN FLUSSO in cima a un flex row | `.box-rack` | nessuna: la posa è il `padding-top` |
+
+**`dBox = 0` su 20 righe su 20** di `.box-frame` — cinque firme di classe, quattro bande, due
+pagine — mentre sulle stesse righe lo scarto dalla prima riga va da **0 a 52**, perché è una
+funzione dell'altezza del box.
+
+> **Applicare a una famiglia la metrica di una sorella non dà un numero sbagliato: dà un
+> difetto che non esiste, e con l'aria di essere grosso.** Se avessi letto i 52 come li avevo
+> letti su `medium` il 12/09 mattina, avrei «corretto» la sola famiglia del file che è già
+> identica al kit.
+
+**Due combaciano.** `box-message-frame` è identico non sulle varianti ma sulle **16 istanze
+vive** (`index` e `ui-elements-form`, quattro bande, `type=H` e `type=V`), box e `icoTop` alla
+cifra. `box-message-rack-payment-card` è identico 4/4 (80/16 a xs, 96/24 da sm).
+**Tre restano aperte**, con la misura scritta: `RESIDUI.md` §86-b-1/2/3.
+
+### Le due trappole del predicato, pagate tutte e due
+
+**«La prima `.icon` del box» non è l'icona del messaggio.** Su `.box-rack` e `.box-frame` il box
+contiene anche le icone dei link in coda, e una `.icon` può essere **spenta** (scatola 0×0). Con
+la prima in ordine di documento uscivano scarti di **106** e **309**: hanno la forma di un
+difetto enorme e sono il predicato. Si prende la prima icona che **rende**, e il testo si cerca
+**dopo di lei** — perché su `.box-rack` il primo testo del box può precedere l'icona, e allora
+si sta misurando l'allineamento fra due elementi che non si guardano.
+
+**E in Figma il primo nodo che si chiama `icon` è la barra colorata `::before`** di `.box-frame`,
+alta quanto il box: `dBox = 0` **per costruzione**.
+
+> **Una misura che torna a zero va guardata due volte: può essere la risposta, o può essere il
+> nodo sbagliato, che non poteva rispondere altro.** Qui lo zero era vero *e* falso nello stesso
+> giro — vero sul glifo, falso sulla barra — e a separarli è stato un vincolo di altezza:
+> un'icona è alta al più 48.
+
+### Il difetto del kit uscito dal raggruppamento
+
+`index.shtml` porta `class="box-frame box-yellow flex flex--row m-0"`: **due trattini**, e
+`flex--row` non compare da nessuna parte nel CSS. È benigno solo perché `row` è il default di
+`flex-direction` — ma la sorella `flex-sm-row` esiste apposta per cambiare direzione, quindi la
+pagina si comporta come si comporta per default, non per scelta scritta. `CENSIMENTO.md` §41.
+
+> **Un refuso in un attributo `class` non produce un errore: produce una popolazione in più in
+> un censimento, ed è l'unico posto dove si vede.** Due firme che dovevano essere una sola.
+
+**Nessuna scrittura in Figma in questo giro**: tre famiglie su cinque chiedono ancora una
+decisione, e due sono già identiche al kit.

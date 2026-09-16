@@ -1,0 +1,56 @@
+pagina	banda	variante	stato	firma	display	alignItems	pos	boxH	icoTop	icoH	svgTop	svgH	rigaTop	rigaH	dCentri	dBox
+pages/ui-elements-form.shtml	xs	box-grey	-	box-summary.box-rack.box-grey	block	normal	static	245.64	121.64	24	121.64	24	172.64	17	-47.5	10.82
+pages/ui-elements-form.shtml	xs	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-01	block	normal	static	261.64	129.64	24	129.64	24	180.64	17	-47.5	10.82
+pages/ui-elements-form.shtml	xs	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan	flex	normal	static	110	65	24			66	15	3.5	22
+pages/ui-elements-form.shtml	xs	box-yellow	-	box-frame.box-yellow.flex.flex-sm-row.mb-3	flex	normal	absolute	130	50	30	50	30	17	20	38	0
+pages/ui-elements-form.shtml	xs	box-cyan	-	box-frame.box-cyan.flex.flex-column.mb-3	flex	normal	absolute	134	52	30	52	30	21	20	36	0
+pages/ui-elements-form.shtml	xs	box-cyan	-	box-rack.flex.flex-row.box-cyan.my-3.py-3.py-sm-4.gap-3	flex	normal	static	80	16	48			18	20	12	0
+pages/ui-elements-form.shtml	sm	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan.my-3	flex	normal	static	63.64	20.64	24	20.64	24	23	17	1.14	0.82
+pages/ui-elements-form.shtml	sm	box-grey	-	box-summary.box-rack.box-grey	block	normal	static	185.64	129.64	24	129.64	24	103	17	30.14	48.82
+pages/ui-elements-form.shtml	sm	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-01	block	normal	static	185.64	129.64	24	129.64	24	103	17	30.14	48.82
+pages/ui-elements-form.shtml	sm	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan	flex	normal	static	72	27	24			28	15	3.5	3
+pages/ui-elements-form.shtml	sm	box-yellow	-	box-frame.box-yellow.flex.flex-sm-row.mb-3	flex	normal	absolute	86	28	30	28	30	13	20	20	0
+pages/ui-elements-form.shtml	sm	box-cyan	-	box-frame.box-cyan.flex.flex-column.mb-3	flex	normal	absolute	114	42	30	42	30	17	20	30	0
+pages/ui-elements-form.shtml	sm	box-cyan	-	box-rack.flex.flex-row.box-cyan.my-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/ui-elements-form.shtml	md	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan.my-3	flex	normal	static	63.64	20.64	24	20.64	24	23	17	1.14	0.82
+pages/ui-elements-form.shtml	md	box-grey	-	box-summary.box-rack.box-grey	block	normal	static	185.64	129.64	24	129.64	24	103	17	30.14	48.82
+pages/ui-elements-form.shtml	md	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-01	block	normal	static	109.64	53.64	24	53.64	24	27	17	30.14	10.82
+pages/ui-elements-form.shtml	md	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan	flex	normal	static	72	27	24			28	15	3.5	3
+pages/ui-elements-form.shtml	md	box-yellow	-	box-frame.box-yellow.flex.flex-sm-row.mb-3	flex	normal	absolute	66	18	30	18	30	13	20	10	0
+pages/ui-elements-form.shtml	md	box-cyan	-	box-frame.box-cyan.flex.flex-column.mb-3	flex	normal	absolute	114	42	30	42	30	17	20	30	0
+pages/ui-elements-form.shtml	md	box-cyan	-	box-rack.flex.flex-row.box-cyan.my-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/ui-elements-form.shtml	lg	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan.my-3	flex	normal	static	63.64	20.64	24	20.64	24	23	17	1.14	0.82
+pages/ui-elements-form.shtml	lg	box-grey	-	box-summary.box-rack.box-grey	block	normal	static	185.64	129.64	24	129.64	24	103	17	30.14	48.82
+pages/ui-elements-form.shtml	lg	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-01	block	normal	static	109.64	53.64	24	53.64	24	27	17	30.14	10.82
+pages/ui-elements-form.shtml	lg	box-cyan	-	box-rack.flex.flex-column.flex-sm-row.box-cyan	flex	normal	static	72	27	24			28	15	3.5	3
+pages/ui-elements-form.shtml	lg	box-yellow	-	box-frame.box-yellow.flex.flex-sm-row.mb-3	flex	normal	absolute	66	18	30	18	30	23	20	0	0
+pages/ui-elements-form.shtml	lg	box-cyan	-	box-frame.box-cyan.flex.flex-column.mb-3	flex	normal	absolute	114	42	30	42	30	17	20	30	0
+pages/ui-elements-form.shtml	lg	box-cyan	-	box-rack.flex.flex-row.box-cyan.my-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/posteit-area/private/myposte/index.shtml	xs	box-yellow	-	box-frame.box-yellow.flex.flex-row.m-0	flex	normal	absolute	90	30	30	30	30	22	17	14.5	0
+pages/posteit-area/private/myposte/index.shtml	xs	box-cyan	-	box-frame.box-cyan.flex.flex-column.m-0	flex	normal	absolute	154	62	30	62	30	17	20	50	0
+pages/posteit-area/private/myposte/index.shtml	xs	box-yellow	-	box-frame.box-yellow.flex.flex--row.m-0	flex	normal	absolute	130	50	30	50	30	17	20	38	0
+pages/posteit-area/private/myposte/index.shtml	sm	box-yellow	-	box-frame.box-yellow.flex.flex-row.m-0	flex	normal	absolute	82	26	30	26	30	18	17	14.5	0
+pages/posteit-area/private/myposte/index.shtml	sm	box-cyan	-	box-frame.box-cyan.flex.flex-column.m-0	flex	normal	absolute	150	60	30	60	30	13	20	52	0
+pages/posteit-area/private/myposte/index.shtml	sm	box-yellow	-	box-frame.box-yellow.flex.flex--row.m-0	flex	normal	absolute	94	32	30	32	30	13	20	24	0
+pages/posteit-area/private/myposte/index.shtml	md	box-yellow	-	box-frame.box-yellow.flex.flex-row.m-0	flex	normal	absolute	82	26	30	26	30	18	17	14.5	0
+pages/posteit-area/private/myposte/index.shtml	md	box-cyan	-	box-frame.box-cyan.flex.flex-column.m-0	flex	normal	absolute	126	48	30	48	30	13	20	40	0
+pages/posteit-area/private/myposte/index.shtml	md	box-yellow	-	box-frame.box-yellow.flex.flex--row.m-0	flex	normal	absolute	66	18	30	18	30	13	20	10	0
+pages/posteit-area/private/myposte/index.shtml	lg	box-yellow	-	box-frame.box-yellow.flex.flex-row.m-0	flex	normal	absolute	82	26	30	26	30	18	17	14.5	0
+pages/posteit-area/private/myposte/index.shtml	lg	box-cyan	-	box-frame.box-cyan.flex.flex-column.m-0	flex	normal	absolute	126	48	30	48	30	13	20	40	0
+pages/posteit-area/private/myposte/index.shtml	lg	box-yellow	-	box-frame.box-yellow.flex.flex--row.m-0	flex	normal	absolute	66	18	30	18	30	23	20	0	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	xs	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-default.box-pattern.box-pattern-01.shadow	block	normal	static	292	19	24	19	24	107	17	-84.5	-115
+pages/posteit-area/private/myposte/bpol/carte.shtml	xs	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	80	16	48			18	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	xs	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	80	16	48			30	20	0	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	xs	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.gap-3	flex	normal	static	161.64	16	24	16	24	18	20	0	-52.82
+pages/posteit-area/private/myposte/bpol/carte.shtml	sm	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-default.box-pattern.box-pattern-01.shadow	block	normal	static	186	22	24	22	24	25	17	0.5	-59
+pages/posteit-area/private/myposte/bpol/carte.shtml	sm	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	sm	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			38	20	0	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	sm	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.gap-3	flex	normal	static	80	28	24	28	24	18	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	md	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-default.box-pattern.box-pattern-01.shadow	block	normal	static	300	22	24	22	24	25	17	0.5	-116
+pages/posteit-area/private/myposte/bpol/carte.shtml	md	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	md	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			38	20	0	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	md	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.gap-3	flex	normal	static	80	28	24	28	24	18	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	lg	box-cyan	-	box-summary.box-rack.box-cyan.box-bg.bg-config-default.box-pattern.box-pattern-01.shadow	block	normal	static	194	22	24	22	24	25	17	0.5	-63
+pages/posteit-area/private/myposte/bpol/carte.shtml	lg	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			26	20	12	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	lg	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3	flex	normal	static	96	24	48			38	20	0	0
+pages/posteit-area/private/myposte/bpol/carte.shtml	lg	box-cyan	-	box-rack.flex.flex-row.box-cyan.mb-3.gap-3	flex	normal	static	80	28	24	28	24	18	20	12	0
