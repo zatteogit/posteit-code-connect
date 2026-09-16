@@ -5057,10 +5057,141 @@ dall'ORIGINE sbagliata»*.
 > oggi produce è l'unico sintomo che lo rivela*: va corretto **prima** del cambio di modello,
 > non dopo.
 
-### Da decidere
+### ✅ Chiusa il 12/09 — e la voce qui sopra descriveva male ciò che aveva misurato
 
-- **a.** Si esegue la sostituzione padding → centratura sui 120 nodi con legame `content/*`?
-- **b.** Si correggono prima i 4 nodi di `cerca-mappa-risultati` (`container/col-md-10` →
-  `content/col-md-10`), che è un difetto indipendente da questa scelta?
-- **c.** Se si esegue, i tre `container/col-{sm,md,lg}-push-1` restano a zero consumatori e
-  vanno cancellati col censimento sui quattro carrier (direttiva del 28/08).
+**a, b e c sono tutte e tre fatte**, ma il giro che le chiude ha dovuto prima ri-misurare, e
+tre affermazioni della voce non reggono. Cancello identico 4/4 prima e dopo
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero sbordi,
+`scratchpad/gate-provamatteo/after5/`).
+
+**(a) era già eseguita.** La sessione interrotta dal limite ha applicato tutto dopo l'ultimo
+messaggio: oggi i 120 nodi portano `paddingLeft` **letterale 0** e rendono centrati. Il
+rilevatore non è un ricordo, è il **confine**: i 4 nodi su `sm-push-2`, che questa voce
+escludeva esplicitamente dal lotto, avevano ancora il legame. *Un censimento difettoso non
+riproduce il confine di un piano; un'esecuzione sì.* È la stessa regola già scritta in
+`CLAUDE.md` per il timeout — **dopo un'interruzione si rilegge lo stato, non si ri-esegue** —
+estesa da «un `use_figma` andato in timeout» a «una sessione tagliata a metà».
+
+**(c) l'hai eseguita tu dall'interfaccia**, e si vede dalla lista: delle cinque variabili di
+push presenti a inizio giro ne restano **due**, e le tre sparite sono **esattamente** le tre
+che questa voce nominava (`container/col-{sm,md,lg}-push-1`). Due di loro rispondono ancora a
+`getVariableByIdAsync` pur essendo assenti da `getLocalVariablesAsync`, che è la firma della
+**deleted-but-still-bound**; la terza non risolve più. Nessuna aveva legami, quindi la
+cancellazione è pulita.
+
+### ⚠ Le tre affermazioni che non reggono
+
+1. **«124 nodi portano un padding di push» era una descrizione sbagliata di una popolazione
+   giusta.** I nodi sono quelli — 120 + 4 — ma 120 di loro il padding **non ce l'hanno**: la
+   centratura la fanno `counterAxisAlignItems: CENTER` su una riga VERTICAL più un figlio
+   `FILL` con `maxWidth`. Il numero era giusto e il meccanismo no, che è la classe §5 —
+   *il valore giusto sul carrier sbagliato*, vista dal lato della lettura.
+2. **I token di push erano cinque, non tre.** `container/col-sm-push-2` e
+   `tech/grid/push/xs-0-sm-0-md-2-lg-3` non sono nominati da nessuna parte in §80, e il
+   secondo sta su righe a **DUE figli** — cioè contraddice da solo il «tutti e 124 hanno un
+   figlio solo» su cui la voce fonda l'equivalenza fra padding e centratura.
+3. **«124» non era un conteggio di nodi ma di nodi visti da una camminata inaffidabile.** Una
+   lettura di `boundVariables` fatta scorrendo 64 968 proxy interni d'istanza con
+   `findAllWithCriteria` ha riportato **64 hit dove ce n'erano 8**, e le sei firme in più
+   nominavano `paddingLeft` su nodi il cui `paddingLeft` non è legato affatto. La stessa
+   camminata rifatta un'ora dopo ha dato 8. Il correttivo è in `CLAUDE.md`.
+
+### Che cosa dice il kit, misurato (e «sempre» resta no)
+
+`tools/gate/sonda_col_sola.mjs` — strumento nuovo, il **gemello** di `sonda_push.mjs`: quella
+filtra su `[class*="-push-"]` e quindi, per costruzione, non può vedere le colonne strette
+**senza** push, che sono proprio quelle su cui centrare sarebbe sbagliato. 23 pagine × 4 bande,
+misure in `scratchpad/push-centratura/kit-colonne-singole.tsv`:
+
+| colonna sola, più stretta della riga | n | resa |
+|---|---:|---|
+| **con** push | **90** | CENTRATO |
+| con push | 2 | asimmetrico (le coppie `push-7`/`pull-5` di `brand`: riordino, non offset) |
+| **senza** push | **62** | **a sinistra** |
+| senza push | 6 | a destra (`col-xs-12 col-sm-8`) |
+
+Cioè su 160 casi la centratura è giusta 90 volte e **sbagliata 68**. Il predicato non è «una
+colonna sola» ed è più stretto di come §80 lo scriveva: è **«la colonna è spinta di
+esattamente metà dell'avanzo»**. Il riferimento va preso sulla **riga**, non sul `.container`:
+una riga annidata sta dentro una colonna già spostata, e misurare contro il container esterno
+somma lo scostamento del padre a quello del figlio (è la regola della *rampa come prodotto
+della catena*, vista sulle posizioni invece che sulle larghezze).
+
+**Il controllo che la migrazione eseguita non avesse ecceduto**: nessuna riga Figma a figlio
+singolo con un legame di larghezza è centrata su una rampa che il kit allinea a sinistra —
+le `col-xs-9`, `col-sm-7` e `col-sm-6 col-md-7` del kit non sono modellate così. Verificato
+sulle 17 sezioni di `Pages`.
+
+### Fatto in questo giro
+
+- **`cerca-mappa`, 4 col**: `maxWidth` da `tech/grid/width/container/col-md-10` (803/970, la
+  scatola **con** gutter) al gemello di contenuto `tech/grid/width/content/col-md-10`
+  (779/946). È lo stesso difetto che §80 aveva trovato e corretto sulla **sola** pagina
+  sorella. Dopo: md `779` con sx/dx **80,5 / 80,5** (era 803 a sx 68,5), lg `946` a **97 / 97**;
+  il kit dà 779,33 a 80,33 / 80,34. Altezze ferme (md 1775, lg 1753).
+- **`assistenza-home`, 8 righe**: dal padding alla centratura — `counterAxisAlignItems` sulle
+  4 verticali a un figlio, `primaryAxisAlignItems` sulle 4 orizzontali a due card, perché lì
+  lo scostamento è del **gruppo** e il carrier è l'asse primario. A md la riga a figlio singolo
+  passa da **161 / 160** a **160,5 / 160,5** (kit 160,66 / 160,69): la centratura non è solo
+  un modello unico, è mezzo pixel più fedele. Le altre sette righe a pixel invariati.
+- **Un modello solo in tutto il file**: `residuiPush: 0` su 19 439 nodi.
+- Le due variabili rimaste (`container/col-sm-push-2` e `tech/grid/push/xs-0-sm-0-md-2-lg-3`)
+  sono ora a **zero consumatori su cinque carrier** — alias fra variabili, legami da stile,
+  `node.boundVariables`, alias su component property, **default dichiarato dei set** — e sono
+  marcate `⛔ DEPRECATA` con la misura nella descrizione.
+
+### Resta aperto
+
+- **§80-a.** Cancellare le due variabili rimaste, come hai già fatto con le tre di §80(c).
+  Marcate e a zero consumatori: è una riga. Non l'ho fatto io perché è irreversibile e la
+  scelta di cancellare l'hai tenuta tu ogni volta.
+- **§80-b.** Il BOOLEAN `push-1` di `grid-column` resta, e resta **letto solo da Code
+  Connect** (emette `col-md-push-1`, che è il markup vero). Ma ora nessun nodo Figma reagisce
+  al suo valore, e nulla impedisce a chi compone di centrare senza accenderlo o viceversa: la
+  centratura è una **convenzione di composizione**, non una property. Da decidere se il
+  template debba invece dedurre il push dall'allineamento della riga.
+- **§80-c.** Popolazione non decisa: le righe a figlio singolo **senza** legame di larghezza,
+  centrate — 20 su `assistenza-home` e `brand`. Sono figli `HUG` in una riga centrata, quindi
+  non le tocca il predicato di questo giro; ma il kit su quelle due pagine ha anche colonne
+  **a sinistra** e **a destra**, e nessuno ha verificato quale sia quale.
+- **§80-d.** La tavola `Demo › Tabella` di Foundations documenta `col-md-push-1` e
+  `col-lg-push-1` come **classi del kit** (89 occorrenze, vive) con la loro glossa
+  «Offset da MD in poi». È documentazione del kit, non una cache di nomi di token, quindi
+  resta com'è — ma se un giorno si cancella la classe dal kit, quella riga va con lei.
+
+## §81 — Il gate delle varianti era rosso su quattro voci, e tutte e quattro erano la fotografia (12/09)
+
+Trovato di passaggio chiudendo §80: `node tools/check_template_variants.mjs` rispondeva
+**PROBLEMI: 4**, su un ramo in cui non avevo toccato né un template né un component set.
+
+| voce | verdetto |
+|---|---|
+| `button-group-default` · asse `align` «ASSE ASSENTE» | **fotografia vecchia** — il set live ha `align: center, right, left` |
+| `footer` · `area` «CHIAVI MORTE: privata» | **fotografia vecchia** — il set live ha `area: pubblica, privata, funnel` |
+| `footer` · `area` «VALORI NON MAPPATI: privata-dispositive-VOL-preventivatori» | **fotografia vecchia** — quel valore nel set live non c'è |
+| `footer-mico` · idem | **fotografia vecchia** — il set live ha il solo `pubblica` |
+
+Lo snapshot (`scratchpad/cc/varianti-vive.txt`) era stato rigenerato al **quinto** giro (`7a61c66`)
+e l'asse `align` è nato al **settimo** (`9bbdfb9`): la riga 5 diceva
+`9187:14807=responsive:false,true;layout:inline,stacked` mentre il set ne ha tre di assi. Cioè il
+commit che aggiunge un asse lascia rosso il gate che lo verifica, e nessuno se ne accorge finché
+non lo si esegue — *un gate citato non è un gate eseguito.*
+
+**Rigenerato** dal Plugin API, una `use_figma` per page in parallelo (il tool commutava page dentro
+un ciclo, che la skill `figma-use` vieta). Ora **PROBLEMI: 0**, `check_template_enums` zero drift su
+185 template, `tsc` pulito.
+
+> **Il perimetro di una fotografia va dichiarato dentro la fotografia.** La lista di nomi di page
+> del tool diceva ancora `Fasce content (WIP)`, che dal riordino si chiama `Content sections`: un
+> `find` su un nome che non esiste risponde `undefined` e il ciclo va avanti, quindi il modo in cui
+> questo snapshot muore è **per omissione silenziosa**, non per errore. È la stessa trappola già
+> pagata il 09/09 e già scritta nei commenti del tool — sopravvissuta perché il rimedio era una
+> nota e non del codice. Ora in testa al file c'è il perimetro con il conto dei set per page (167),
+> che è l'unica cosa che rende leggibile un buco.
+
+> **E due set mancano rispetto alla fotografia vecchia, per due ragioni diverse, verificate una per
+> una**: `3988:100021` non risolve più (cancellato), `4028:131786` è il ghost
+> `⛔ DEPRECATO — abstract-myposte-conti` che l'utente ha staccato dalla page — `parent: null`,
+> `removed: false`, esattamente la forma che `CLAUDE.md` descrive per `remove()` su un COMPONENT.
+> Nessuno dei due è citato da un template. *Un set che sparisce da un censimento per page non è
+> per forza cancellato: può essere vivo e senza casa.*

@@ -19725,3 +19725,84 @@ quella larghezza, quindi zero pixel di differenza in altezza. Corretto.
 > che è esattamente ciò che la regola sui problemi dichiarati vieta. Ora stanno in una riga loro —
 > esclusi dal verdetto, non dalla vista — e il conto degli scoperti torna a 15, quello che era
 > prima del giro.
+
+## 12/09 — Il push È la centratura, ma non sempre: §80 chiusa, e tre sue affermazioni smentite
+
+Ripreso dal punto in cui il limite di sessione aveva tagliato il giro precedente, subito dopo
+«eseguo con la guardia per nodo». **La prima cosa misurata è stata che quell'esecuzione era
+avvenuta**: i 120 nodi erano già migrati. A dirlo non è un ricordo ma il **confine del piano** —
+il lotto di §80 escludeva esplicitamente 4 nodi su `sm-push-2`, e quei 4 erano gli unici rimasti
+col vecchio modello. *Un censimento difettoso non riproduce il confine di un piano; un'esecuzione
+sì.* La regola del timeout («dopo un errore si rilegge lo stato, non si ri-esegue») vale identica
+per una sessione tagliata a metà, ed è salita in `CLAUDE.md`.
+
+### La lettura che ha quasi rifondato il giro su un numero inventato
+
+Il primo censimento dei consumatori di push, fatto con `findAllWithCriteria` su **64 968** proxi
+interni d'istanza, ha risposto **64 nodi**. Il secondo, identico, un'ora dopo: **8**. La terza
+misura — ri-risolvere per id gli otto campioni della prima, cioè un percorso d'accesso diverso —
+ha dato ragione al secondo: su sei degli otto il `paddingLeft` **non è legato affatto**, hanno un
+`paddingTop` legato ad altro.
+
+Non è riproducibile a comando, quindi non si difende con un secondo giro: si difende **cambiando
+perimetro**. Gli interni d'istanza sono il *riflesso* delle main, non una popolazione: entrando in
+un'INSTANCE solo attraverso i suoi SLOT, il perimetro onesto di `Pages` è **18 657** nodi invece di
+64 968, e la popolazione passa da 64 a 8 — con 8 su 8 che reggono la ri-risoluzione. È anche il
+motivo per cui il «124» di §80 non era un conteggio di nodi: era un conteggio di nodi **visti da
+quella camminata**.
+
+### Che cosa era vero, alla fine
+
+Il modello del file **è già la centratura**, e non da oggi: `counterAxisAlignItems: CENTER` su una
+riga `VERTICAL` col figlio `FILL` + `maxWidth`. Niente padding, niente token per modo. Rende
+`0 · 62 · 80,5 · 97` dove il kit dà `0 · 62 · 80,33 · 97`.
+
+E «sempre» resta **no**, ora con un numero. Strumento nuovo, `tools/gate/sonda_col_sola.mjs`: il
+**gemello** di `sonda_push.mjs`, che filtra su `[class*="-push-"]` e quindi per costruzione non può
+vedere le colonne strette **senza** push — cioè proprio quelle su cui centrare sarebbe sbagliato.
+23 pagine × 4 bande:
+
+| colonna sola più stretta della riga | n | resa |
+|---|---:|---|
+| **con** push | **90** | CENTRATO |
+| con push | 2 | asimmetrico (`push-7`/`pull-5` di `brand`: riordino) |
+| **senza** push | **62** | **a sinistra** |
+| senza push | 6 | a destra (`col-xs-12 col-sm-8`) |
+
+Su 160 casi la centratura è giusta 90 volte e sbagliata 68. Il predicato non è «una colonna sola»:
+è **«spinta di esattamente metà dell'avanzo»**. Verificato che la migrazione eseguita non avesse
+ecceduto: nessuna riga Figma è centrata su una rampa che il kit allinea a sinistra.
+
+> **Il riferimento della misura è la RIGA, non il `.container`.** La prima stesura della sonda
+> misurava contro il container esterno e dava per «centrate» quattro colonne annidate dentro una
+> colonna già spostata: lo scostamento del padre si sommava a quello del figlio. È la *rampa come
+> prodotto della catena* vista sulle posizioni invece che sulle larghezze, e si toglie di mezzo
+> cambiando il riferimento, non aggiungendo casi.
+
+### Fatto
+
+- **`cerca-mappa`, 4 col**: `maxWidth` dal token con gutter `container/col-md-10` (803/970) al
+  gemello di contenuto `content/col-md-10` (779/946). Stesso difetto che §80 aveva trovato e
+  corretto sulla **sola** pagina sorella `cerca-mappa-risultati` — 24px di troppo e 12 fuori posto,
+  invisibili a ogni cancello di altezza. Dopo: md 779 a 80,5 / 80,5, lg 946 a 97 / 97.
+- **`assistenza-home`, 8 righe** dal padding alla centratura: `counterAxisAlignItems` sulle quattro
+  verticali a un figlio, `primaryAxisAlignItems` sulle quattro orizzontali a due card, perché lì lo
+  scostamento è del **gruppo**. A md la riga a figlio singolo passa da **161 / 160** a
+  **160,5 / 160,5**, dove il kit dà 160,66 / 160,69: un modello solo *e* mezzo pixel più fedele.
+- **`residuiPush: 0`** su 19 439 nodi: in tutto il file il modello è uno.
+- Le due variabili rimaste marcate `⛔ DEPRECATA` con la misura, a **zero consumatori su cinque
+  carrier** — alias fra variabili, legami da stile, `node.boundVariables`, alias su component
+  property, e il **default dichiarato dei set**, che è quello che i censimenti dimenticano.
+
+> **E le altre tre le aveva già cancellate l'utente.** A inizio giro le variabili di push erano
+> cinque, alla fine due, e le tre sparite sono **esattamente** quelle che §80 proponeva di
+> cancellare. Due rispondono ancora a `getVariableByIdAsync` pur essendo assenti da
+> `getLocalVariablesAsync` — la firma della *deleted-but-still-bound* — e la terza non risolve più.
+> Nessuna aveva legami: cancellazione pulita. *Una divergenza fra due letture dello stesso stato non
+> è sempre un difetto della sonda: qui era il file che era cambiato sotto, per mano giusta.*
+
+**Cancello**: quattro impronte identiche al baseline **prima e dopo** le scritture
+(1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, zero stantie, zero sbordi,
+`scratchpad/gate-provamatteo/after5/`. ⚠ Necessario e **non sufficiente**: queste sono scritture di
+sola larghezza, e il cancello delle altezze non può vederle per costruzione. La prova è la geometria
+`sx`/`dx` riletta in chiamata pulita, riga per riga.

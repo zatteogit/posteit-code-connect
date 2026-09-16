@@ -1,0 +1,165 @@
+# Colonne singole nel kit, misurate sul DOM (tools/gate/sonda_col_sola.mjs), 12/09
+# Il gemello di sonda_push.mjs: quella filtra su [class*="-push-"] e quindi non puo' vedere
+# le colonne strette SENZA push, che sono esattamente quelle su cui centrare sarebbe sbagliato.
+
+pagina	banda	classi	push	contW	boxW	sxIn	dxIn	esito
+pages/posteit-area/assistenza/assistenza-home.shtml	sm	col-sm-8 col-sm-push-2	si	720	496	136	136	CENTRATO
+pages/posteit-area/assistenza/assistenza-home.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit-area/assistenza/assistenza-home.shtml	md	col-sm-8 col-sm-push-2	si	940	642.66	172.66	172.69	CENTRATO
+pages/posteit-area/assistenza/assistenza-home.shtml	md	col-md-10 col-md-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/assistenza/assistenza-home.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit-area/assistenza/assistenza-home.shtml	lg	col-sm-8 col-sm-push-2	si	1140	776	206	206	CENTRATO
+pages/posteit-area/assistenza/assistenza-home.shtml	lg	col-md-10 col-md-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/cerca/cerca-mappa-risultati.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/cerca/cerca-mappa-risultati.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	80.33	80.34	CENTRATO
+pages/posteit-area/cerca/cerca-mappa-risultati.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/cerca/cerca-mappa-risultati.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	97	97	CENTRATO
+pages/posteit-area/cerca/cerca-spedizioni.shtml	sm	col-sm-6	no	670	347	12	359	a-sinistra
+pages/posteit-area/cerca/cerca-spedizioni.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/cerca/cerca-spedizioni.shtml	md	col-sm-6	no	890	457	12	469	a-sinistra
+pages/posteit-area/cerca/cerca-spedizioni.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/cerca/cerca-spedizioni.shtml	lg	col-sm-6	no	1090	557	12	569	a-sinistra
+pages/posteit/brand.shtml	sm	col-sm-6 col-md-7	no	720	372	12	384	a-sinistra
+pages/posteit/brand.shtml	sm	col-xs-12 col-sm-7 col-sm-push-5 col-md-4 col-md-push-4 col-lg-5 col-lg-push-3	si	670	404.83	301.16	12.02	asimmetrico
+pages/posteit/brand.shtml	sm	col-xs-12 col-sm-8	no	670	462.66	243.33	12.02	asimmetrico
+pages/posteit/brand.shtml	md	col-sm-6 col-md-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/brand.shtml	md	col-xs-12 col-sm-7 col-sm-push-5 col-md-4 col-md-push-4 col-lg-5 col-lg-push-3	si	891	304.98	316.98	317.03	CENTRATO
+pages/posteit/brand.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/brand.shtml	md	col-xs-12 col-sm-8	no	729.33	502.22	263.11	12	asimmetrico
+pages/posteit/brand.shtml	lg	col-sm-6 col-md-7	no	1140	679	12	497	a-sinistra
+pages/posteit/brand.shtml	lg	col-xs-12 col-sm-7 col-sm-push-5 col-md-4 col-md-push-4 col-lg-5 col-lg-push-3	si	1066	454.16	284.5	375.34	asimmetrico
+pages/posteit/brand.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/brand.shtml	lg	col-xs-12 col-sm-8	no	896	613.33	318.66	12.02	asimmetrico
+pages/posteit-area/landing/landing.shtml	sm	col-sm-6 col-md-7	no	720	372	12	384	a-sinistra
+pages/posteit-area/landing/landing.shtml	md	col-sm-6 col-md-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit-area/landing/landing.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/landing/landing.shtml	lg	col-sm-6 col-md-7	no	1140	679	12	497	a-sinistra
+pages/posteit-area/landing/landing.shtml	lg	col-lg-10 col-lg-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/landing/landing.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/iniziative/premium/premium.shtml	sm	col-sm-6 col-md-7	no	720	372	12	384	a-sinistra
+pages/posteit-area/iniziative/premium/premium.shtml	md	col-sm-6 col-md-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit-area/iniziative/premium/premium.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/iniziative/premium/premium.shtml	lg	col-sm-6 col-md-7	no	1140	679	12	497	a-sinistra
+pages/posteit-area/iniziative/premium/premium.shtml	lg	col-lg-10 col-lg-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/iniziative/premium/premium.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-default.shtml	sm	col-xs-12 col-sm-8	no	670	462.66	243.33	12.02	asimmetrico
+pages/posteit/scheda-default.shtml	sm	col-sm-6 col-md-7	no	720	372	12	384	a-sinistra
+pages/posteit/scheda-default.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-default.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-default.shtml	md	col-xs-12 col-sm-8	no	729.33	502.22	263.11	12	asimmetrico
+pages/posteit/scheda-default.shtml	md	col-sm-6 col-md-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-default.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-default.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-default.shtml	lg	col-xs-12 col-sm-8	no	896	613.33	318.66	12.02	asimmetrico
+pages/posteit/scheda-default.shtml	lg	col-sm-6 col-md-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a01-elenco.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-a01-elenco.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-a01-elenco.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a01-elenco.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a01-elenco.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a01-elenco.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a01-elenco.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a03-tabella.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-a03-tabella.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-a03-tabella.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a03-tabella.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a03-tabella.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a03-tabella.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a03-tabella.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a04-base.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-a04-base.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-a04-base.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a04-base.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a04-base.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a04-base.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a04-base.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a05-boxed.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-a05-boxed.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-a05-boxed.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a05-boxed.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a05-boxed.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a05-boxed.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a05-boxed.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a06-promo.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-a06-promo.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-a06-promo.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a06-promo.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-a06-promo.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-a06-promo.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-a06-promo.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b01-elenco.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-b01-elenco.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-b01-elenco.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b01-elenco.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b01-elenco.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-b01-elenco.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b01-elenco.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b02-elenco-np.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-b02-elenco-np.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-b02-elenco-np.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b02-elenco-np.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b02-elenco-np.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-b02-elenco-np.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b02-elenco-np.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b03-tabella.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-b03-tabella.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-b03-tabella.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b03-tabella.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b03-tabella.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-b03-tabella.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b03-tabella.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b04-boxed.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-b04-boxed.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-b04-boxed.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b04-boxed.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b04-boxed.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-b04-boxed.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b04-boxed.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b05-base.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/scheda-concept-b05-base.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/scheda-concept-b05-base.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b05-base.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/scheda-concept-b05-base.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/scheda-concept-b05-base.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/scheda-concept-b05-base.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-01.shtml	xs	col-xs-9	no	390	310.5	12	115.5	a-sinistra
+pages/posteit-area/form-generic/form-01.shtml	sm	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-01.shtml	md	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-01.shtml	lg	col-lg-10 col-lg-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-01.shtml	lg	col-xs-12 col-lg-10 col-lg-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-01.shtml	lg	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-02.shtml	xs	col-xs-9	no	390	310.5	12	115.5	a-sinistra
+pages/posteit-area/form-generic/form-02.shtml	sm	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-02.shtml	md	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-02.shtml	lg	col-xs-12 col-lg-10 col-lg-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-02.shtml	lg	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-privacy.shtml	xs	col-xs-9	no	390	310.5	12	115.5	a-sinistra
+pages/posteit-area/form-generic/form-privacy.shtml	sm	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-privacy.shtml	md	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-privacy.shtml	lg	col-lg-10 col-lg-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-privacy.shtml	lg	col-xs-12 col-lg-10 col-lg-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-privacy.shtml	lg	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-esito-01.shtml	xs	col-xs-9	no	390	310.5	12	115.5	a-sinistra
+pages/posteit-area/form-generic/form-esito-01.shtml	sm	col-xs-12 col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	sm	col-sm-8 col-sm-push-2	si	546	380	107	107	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	sm	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-esito-01.shtml	md	col-xs-12 col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	md	col-sm-8 col-sm-push-2	si	729.33	502.22	137.55	137.56	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	md	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/form-esito-01.shtml	lg	col-xs-12 col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	lg	col-sm-8 col-sm-push-2	si	896	613.33	165.33	165.34	CENTRATO
+pages/posteit-area/form-generic/form-esito-01.shtml	lg	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/vol-01.shtml	xs	col-xs-9	no	390	310.5	12	115.5	a-sinistra
+pages/posteit-area/form-generic/vol-01.shtml	sm	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/vol-01.shtml	md	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit-area/form-generic/vol-01.shtml	lg	col-lg-10 col-lg-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/vol-01.shtml	lg	col-xs-12 col-lg-10 col-lg-push-1 col-structure	si	1140	970	109	109	CENTRATO
+pages/posteit-area/form-generic/vol-01.shtml	lg	col-xs-9	no	476	375	12	137	a-sinistra
+pages/posteit/menu.shtml	sm	col-sm-8 col-md-4	no	720	496	12	260	a-sinistra
+pages/posteit/menu.shtml	sm	col-sm-10 col-sm-push-1	si	720	620	74	74	CENTRATO
+pages/posteit/menu.shtml	md	col-sm-7	no	940	562.33	12	413.67	a-sinistra
+pages/posteit/menu.shtml	md	col-sm-10 col-sm-push-1	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/menu.shtml	md	col-md-10 col-md-push-1 col-structure	si	940	803.33	92.33	92.34	CENTRATO
+pages/posteit/menu.shtml	lg	col-sm-7	no	1140	679	12	497	a-sinistra
+pages/posteit/menu.shtml	lg	col-sm-10 col-sm-push-1	si	1140	970	109	109	CENTRATO
+pages/posteit/menu.shtml	lg	col-md-10 col-md-push-1 col-structure	si	1140	970	109	109	CENTRATO

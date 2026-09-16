@@ -612,6 +612,13 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
 > produce è una **cache dichiarata**: dopo un riordino metà libreria non c'era, e `find` su un
 > nome inesistente risponde `undefined` senza fallire. ⚠ Un template allineato a un set più
 > povero **resta verde mentre il set cresce**: il gate lo vede in una direzione sola.
+> ⚠ E **il commit che aggiunge un asse lascia ROSSO il gate che lo verifica**: il 12/09
+> `check_template_variants` dava PROBLEMI: 4 — l'asse `align` di `button-group`, nato due giri dopo
+> l'ultima rigenerazione, e tre voci di `footer`/`footer-mico` — e **tutte e quattro** erano la
+> fotografia, zero drift veri. *Un gate citato non è un gate eseguito, e un gate eseguito su una
+> fotografia vecchia accusa esattamente il lavoro appena fatto.* Il perimetro va **dichiarato dentro
+> la fotografia**, page per page e col conto dei set: è l'unica cosa che rende leggibile un buco,
+> perché `find` su un nome di page che non esiste risponde `undefined` senza fallire (RESIDUI §81).
 
 ### E i rilevatori che funzionano
 
@@ -731,6 +738,17 @@ scrittura non sia quella.*
 
 ### Letture che mentono
 
+- ⚠ **`boundVariables` letto scorrendo i proxy INTERNI DELLE ISTANZE può inventare legami, e non lo
+  dichiara** (12/09). Una camminata `findAllWithCriteria` su **64 968** nodi di `Pages` ha riportato **64**
+  nodi col `paddingLeft` legato a un token di push; ri-risolvendo gli stessi id con `getNodeByIdAsync` —
+  percorso d'accesso diverso, stessa chiamata — sei firme su otto sono **cadute**: quei nodi il
+  `paddingLeft` non ce l'hanno legato affatto, hanno un `paddingTop` legato ad altro. La stessa camminata
+  rifatta un'ora dopo ha detto **8**, e 8 su 8 hanno retto la ri-risoluzione. Non è riproducibile a
+  comando, quindi non si difende con un secondo giro: si difende **cambiando perimetro** — gli interni
+  d'istanza sono il *riflesso* delle main e non vanno censiti (si entra in un'INSTANCE solo attraverso i
+  suoi SLOT), e ogni hit che resta si **ri-risolve per id** prima di finire in un conto. Su questo file il
+  perimetro onesto è 18 657 nodi invece di 64 968, e la popolazione passa da 64 a 8.
+  *Una camminata che visita un quinto del file in proxy d'istanza non è più precisa: è più esposta.*
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
@@ -937,6 +955,11 @@ scrittura non sia quella.*
 
 ### Il canale e il render
 
+- ⚠ **E la regola vale anche per una SESSIONE tagliata a metà, non solo per una chiamata** (12/09).
+  Una sessione finita sul limite subito dopo «eseguo» aveva applicato **tutto**: 120 nodi migrati, che il
+  giro successivo stava per rifare. Il rilevatore non è la memoria né il diario — è il **confine del
+  piano**: il lotto escludeva 4 nodi su un token diverso, e quei 4 erano gli unici rimasti col vecchio
+  modello. *Un censimento difettoso non riproduce il confine di un piano; un'esecuzione sì.*
 - ⚠ **Un `use_figma` andato in timeout, o che risponde «internal error», PUÒ aver applicato
   TUTTO** — successo **nove volte**. *Dopo un errore si rilegge lo stato, non si ri-esegue*:
   è la ragione per cui ogni passata va scritta **idempotente**.
@@ -1048,6 +1071,20 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - **Una classe con l'INFISSO di breakpoint è un alias per modo, non una serie di numeri**:
   `col-md-10` non si applica sotto 992. Il difetto tipico non è il valore, è **dove** si
   applica — 124 px a sm su 19 pagine, invisibili a ogni cancello di altezza.
+- ⚠ **Una colonna sola più stretta della riga NON è per forza centrata, e in questo kit lo è meno di
+  due volte su tre** (misurato il 12/09 sul DOM, 23 pagine × 4 bande, `tools/gate/sonda_col_sola.mjs`,
+  dati in `scratchpad/push-centratura/`): **90** con push rendono CENTRATO, **62** senza push rendono
+  **a sinistra**, 6 a destra (`col-xs-12 col-sm-8`) e 2 sono coppie di riordino `push-7`/`pull-5`. Il
+  predicato che discrimina non è «un figlio solo» ma **«spinta di esattamente metà dell'avanzo»**.
+  In Figma la centratura si porta con **`counterAxisAlignItems: 'CENTER'`** su una riga `VERTICAL` col
+  figlio `FILL` + `maxWidth` (e `primaryAxisAlignItems` dove i figli sono più d'uno, perché lì lo
+  scostamento è del **gruppo**): niente padding, niente token per modo, e rende `0 · 62 · 80,5 · 97`
+  dove il kit dà `0 · 62 · 80,33 · 97`. ⚠ E **il riferimento della misura è la RIGA, non il
+  `.container`**: una riga annidata sta dentro una colonna già spostata, e misurare contro il container
+  esterno somma lo scostamento del padre a quello del figlio — è la *rampa come prodotto della catena*
+  vista sulle posizioni invece che sulle larghezze. ⚠ Una sonda scritta sul selettore `[class*="-push-"]`
+  non può falsificare niente di tutto questo: **vede solo ciò che è già spinto**, e la popolazione che
+  decide è quella che non lo è.
 - ⚠ **Il `col-*-push-N` è un `left`, quindi NON toglie larghezza alla colonna**, mentre il
   `maxWidth` di Figma **comprende** il padding: sono due nodi, e fonderli è esatto solo
   quando la colonna è piena e il push è 0.

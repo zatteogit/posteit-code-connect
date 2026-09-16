@@ -33,8 +33,22 @@
 // libreria mancava dallo snapshot e il gate accusava di «asse assente» template
 // perfettamente allineati. Rigenerare i nomi da `figma.root.children.map(p => p.name)`
 // prima di eseguire, e leggere le righe `# MANCA` come un errore, non come una nota.
-const PAGES = ['Action', 'Display', 'Feedback'];
-// secondo giro: ['Input', 'Navigation', 'Overlay', 'Layout', 'Image assets', 'Extra', 'Foundations', 'Fasce content (WIP)']
+// ⚠ UNA PAGE PER CHIAMATA, e le chiamate in PARALLELO (12/09). Il ciclo qui sotto faceva
+// `setCurrentPageAsync` dentro un `for`, che la skill `figma-use` vieta esplicitamente: una
+// sola commutazione di page per invocazione, e il lavoro multi-page si spezza in N chiamate
+// emesse insieme. Il ciclo resta perche' la forma e' quella, ma si esegue con `PAGES` a UN
+// elemento — e il perimetro complessivo si DICHIARA in testa allo snapshot, page per page e
+// col conto dei set: un perimetro dimezzato dentro una fotografia e' peggio della fotografia
+// vecchia, perche' il gate lo legge come «set senza assi» invece che come un buco.
+// ⚠ E LA LISTA DEI NOMI ERA ANCORA STALE: diceva `Fasce content (WIP)`, che dal riordino si
+// chiama `Content sections`. E' la stessa trappola gia' pagata il 09/09 e gia' scritta due
+// righe piu' su — sopravvissuta perche' il rimedio era stato scritto come nota e non come
+// codice. Rigenerare SEMPRE da `figma.root.children.map(p => p.name)` prima di eseguire.
+// Le page di libreria al 12/09, col numero di set trovati:
+//   Action 11 · Display 73 · Feedback 10 · Input 20 · Navigation 25 · Overlay 4 ·
+//   Layout 11 · Content sections 11 · Extra 1 · Image assets 1 · Foundations 0  = 167
+// Escluse: `Pages` (composizione, non libreria), `.backup`, `Cover`, i separatori `---`.
+const PAGES = ['Action'];
 const out = [];
 for (const nome of PAGES) {
   const p = figma.root.children.find(x => x.name === nome);
