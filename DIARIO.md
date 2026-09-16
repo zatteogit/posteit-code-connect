@@ -19725,3 +19725,70 @@ quella larghezza, quindi zero pixel di differenza in altezza. Corretto.
 > che è esattamente ciò che la regola sui problemi dichiarati vieta. Ora stanno in una riga loro —
 > esclusi dal verdetto, non dalla vista — e il conto degli scoperti torna a 15, quello che era
 > prima del giro.
+
+---
+
+## 12/09 — Il push della colonna diventa una centratura, e i tre token spariscono
+
+Domanda dell'utente: *«invece di avere il push della colonna, si può mettere semplicemente sempre
+l'allineamento al centro?»* La verifica sta in `RESIDUI.md` §80; qui la cronaca e le due cose che
+ho imparato.
+
+### La domanda si decideva nel kit, non in Figma
+
+Il push in Bootstrap è un `left` in percentuale, e dal CSS si **deduce** che `col-10 push-1`
+sia centrato — `1 + 10 + 1 = 12`. Dedurlo torna a chiunque lo riverifichi, ed è esattamente il
+modo in cui questo progetto ha già sbagliato. L'ho misurato sul DOM renderizzato
+(`tools/gate/sonda_push.mjs`, nuovo): a md la scatola ha **68,33** a sinistra e **68,34** a
+destra, il contenuto **80,33** e **80,34**. Il push **è** una centratura.
+
+Ma solo su quella forma: su **143 elementi con un push**, **95 sono centrati e 48 no** — i
+`push-7`/`pull-5` sono coppie di **riordino** fra due colonne. Nessuno dei 48 è modellato da
+`grid-column`, che ha una sola ricetta a dieci, quindi la sostituzione era sicura. *La regola però
+va scritta col suo predicato — «riga con UNA colonna più stretta di 12» — e non come «sempre».*
+
+### In Figma il push non era dove pensavo, e il booleano non serviva a niente
+
+`push-1` è un BOOLEAN di `grid-column` il cui unico nodo è il carrier 0×0 del 10/09: lo legge
+**solo Code Connect**. Lo scostamento lo faceva il `paddingLeft` della **riga**, legato a uno dei
+tre `container/col-{sm,md,lg}-push-1`. E il booleano ha **zero consumatori**: le 72 istanze del
+file sono tutte `push=false`.
+
+**124 nodi** portavano quel padding, e **tutti e 124 avevano un figlio solo** — la condizione
+esatta sotto cui padding e centratura coincidono.
+
+### Il difetto che la verifica ha trovato, e che la correzione avrebbe nascosto
+
+Su `cerca-mappa-risultati` il `col` era legato a `container/col-md-10` — la larghezza **con**
+gutter — mentre gli altri 120 usavano `content/col-N`. Con `padding: 0` e posizionato a 80,
+quella colonna rendeva **23 px più larga** del kit: portava la misura della **scatola** ed era
+posizionata con la coordinata del **contenuto**.
+
+> ⚠ **La centratura lo avrebbe nascosto.** Centrando, quel nodo diventa simmetrico e sembra a
+> posto, restando largo un gutter di troppo: *l'asimmetria che produceva era l'unico sintomo che
+> lo rivelava.* Per questo è stato corretto **prima** — ed è la ragione per cui la domanda
+> «eseguo o correggo prima?» andava posta invece che risolta da me.
+
+### Due lezioni sulla passata
+
+**La previsione si scrive prima, e poi si conta.** Dalla base geometrica avevo previsto che si
+muovessero **solo** i nodi con firma `940 | 80 | 779`, di **+0,5**: **22 su 124**. Ne sono mossi
+**22**, tutti di +0,5. *Una previsione che si verifica sul numero esatto vale più di un cancello
+verde, perché un cancello verde non distingue «non è successo niente» da «sono successe due cose
+che si annullano».*
+
+**E la passata ha lasciato 57 legami che si leggevano come sciolti.** `paddingLeft = 0` su un nodo
+il cui legame a quel modo vale **già 0** è un no-op: il nodo non si muove, il campo si legge `0`, e
+l'alias resta. Erano tutti e soli quelli sulle bande **xs e sm**, dove i token di push risolvono a
+zero — cioè la passata aveva sciolto i legami **esattamente dove il valore cambiava**, e lasciati
+dove non cambiava. Sciolti con `setBoundVariable(campo, null)`, e **nessuno dei 57 si è mosso**.
+
+> *Una passata che scioglie legami non si verifica sul valore: si verifica su `boundVariables`.*
+> Il valore è la cosa che il no-op lascia giusta.
+
+**Chiusura**: i tre token cancellati dopo il censimento sui quattro carrier — nodi **0** (38 367
+visitati su 17 page), alias fra variabili **0**, legami da stile **0**, alias su property **0**
+(10 567 istanze). Variabili locali **1042 → 1039**. Quattro impronte identiche al baseline prima e
+dopo la cancellazione; `tsc` pulito. E il commento di `layout-grid-column.figma.ts`, che
+dichiarava il meccanismo vecchio, è stato riscritto: *una nota che descrive un meccanismo è una
+cache del meccanismo, e diverge il giorno in cui lo cambi.*

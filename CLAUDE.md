@@ -677,6 +677,16 @@ che volevi, e a divergere è solo il render.
 | `layoutPositioning` | **solleva** su un'istanza: un figlio che resta `AUTO` non è un override, **è un altro main** | — |
 | `paragraphSpacing` su un TEXT d'istanza | scrive, rilegge il valore scritto e **rende come prima** | round-trip dei `characters`; o uno **stile** gemello |
 
+⚠ **Scrivere su un campo LEGATO il valore che il legame già produce è un NO-OP che lascia il legame.**
+Misurato il 12/09 sciogliendo i push: `riga.paddingLeft = 0` su un nodo il cui `paddingLeft` è legato a
+una variabile che a quel modo **vale già 0** non toglie l'alias — e il campo poi si **legge** `0`, quindi
+niente lo dice. Su 124 nodi ne sono rimasti legati **57**, tutti e soli quelli sulle bande dove il token
+risolveva a zero; sugli altri, dove il valore cambiava davvero, la scrittura aveva sciolto il legame. È una
+bomba a orologeria, perché il legame torna a mordere appena cambia il modo. Si scioglie **esplicitamente**
+con `n.setBoundVariable(campo, null)`, e la verifica si fa su `boundVariables`, **mai** sul valore.
+*Quando una passata scioglie legami, il numero da guardare non è quanti nodi hai scritto: è quanti
+`boundVariables` restano.*
+
 ⚠ **`componentPropertyReferences` SI SCRIVE INTERO, e su uno SLOT contiene `slotContentId`.**
 Scrivere `slot.componentPropertyReferences = { visible: 'has-x#…' }` **sostituisce** l'oggetto e toglie
 `slotContentId`: lo SLOT **degrada a FRAME in silenzio** — nessun errore, la property `Side#…` resta viva
@@ -1051,6 +1061,15 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - ⚠ **Il `col-*-push-N` è un `left`, quindi NON toglie larghezza alla colonna**, mentre il
   `maxWidth` di Figma **comprende** il padding: sono due nodi, e fonderli è esatto solo
   quando la colonna è piena e il push è 0.
+  ✓ **E su `push-1` + colonna da dieci il push È una CENTRATURA** — misurato sul DOM il 12/09
+  (`tools/gate/sonda_push.mjs`): a md la scatola ha **68,33** a sinistra e **68,34** a destra.
+  Dal 12/09 in Figma lo porta `counterAxisAlignItems: CENTER` sulla riga, e i tre
+  `tech/grid/width/container/col-{sm,md,lg}-push-1` sono **cancellati**: la centratura è anche
+  più fedele (a md dà 80,5 dove il token dava 80 e il kit rende 80,33), e non chiede di
+  scegliere a mano quale dei tre token usare. ⚠ **Il predicato è «riga con UNA colonna più
+  stretta di 12», non «sempre»**: nel kit **48 push su 143** sono coppie di **riordino**
+  (`push-7`/`pull-5`), dove centrare è sbagliato — e una riga che non chiude a 12 (`5+6`)
+  con `CENTER` si sposta di mezzo slot.
 - **Una riga Bootstrap non deve chiudersi**: `5+6` su 12 lascia 97 px vuoti, e va bene.
 - ⚠ **A xs la riga è FLUIDA e la soglia di wrap è una COSTANTE: l'intervallo richiesto è
   VUOTO.** Per impilare al tetto della banda servirebbe `minWidth > 371,5`, per non sbordare

@@ -33,13 +33,24 @@ const classes = instance.getEnum('recipe', {
 // Nel kit quella larghezza rende in due forme: CON il push
 // (`col-md-10 col-md-push-1` 53 volte + `col-xs-12 col-md-10 col-md-push-1` 4 =
 // 57) e SENZA (`col-sm-12 col-md-10`, 8). Ma in Figma le due sono
-// INDISTINGUIBILI: il push non sta sulla colonna, sta nel `paddingLeft` della
-// riga (`container/col-md-push-1`), perché il `maxWidth` di Figma comprende il
-// padding e il `left` del CSS no — convenzione dichiarata il 03/09.
-// Due varianti che rendono identiche non sono due varianti: la differenza è di
-// solo markup, quindi il carrier è una property non visiva letta soltanto da
-// qui. Stessa forma di `Is Link`, e stessa ragione per cui `sr-only` è una
-// property e non una variante di `form-fieldset`.
+// INDISTINGUIBILI: il push non sta sulla colonna, sta nella RIGA che la
+// contiene. Due varianti che rendono identiche non sono due varianti: la
+// differenza è di solo markup, quindi il carrier è una property non visiva
+// letta soltanto da qui. Stessa forma di `Is Link`, e stessa ragione per cui
+// `sr-only` è una property e non una variante di `form-fieldset`.
+//
+// ⚠ COME LA RIGA PORTA IL PUSH È CAMBIATO IL 12/09, e questa nota diceva il
+// meccanismo vecchio. Fino a ieri era un `paddingLeft` legato a uno dei tre
+// `tech/grid/width/container/col-{sm,md,lg}-push-1`; ora è
+// `counterAxisAlignItems: CENTER` sulla riga, e i tre token sono CANCELLATI.
+// La ragione è che nel kit il push-1 su una colonna da dieci è esattamente una
+// centratura — misurato sul DOM renderizzato con `tools/gate/sonda_push.mjs`:
+// a md la scatola ha 68,33 a sinistra e 68,34 a destra. Centrare non è solo
+// più semplice, è anche più fedele: a md dà 80,5 dove il token dava 80 e il kit
+// rende 80,33.
+// ⚠ E la centratura NON è una regola universale: vale per una riga con UNA
+// colonna più stretta di 12. Nel kit 48 push su 143 sono coppie di RIORDINO
+// (`push-7`/`pull-5`), che questo set non modella — v. RESIDUI §80.
 const push1 = instance.getBoolean('push-1')
 
 export default {

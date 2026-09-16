@@ -5057,10 +5057,35 @@ dall'ORIGINE sbagliata»*.
 > oggi produce è l'unico sintomo che lo rivela*: va corretto **prima** del cambio di modello,
 > non dopo.
 
-### Da decidere
+### ✓ ESEGUITA il 12/09 — decisione dell'utente: «si, ma prima il difetto»
 
-- **a.** Si esegue la sostituzione padding → centratura sui 120 nodi con legame `content/*`?
-- **b.** Si correggono prima i 4 nodi di `cerca-mappa-risultati` (`container/col-md-10` →
-  `content/col-md-10`), che è un difetto indipendente da questa scelta?
-- **c.** Se si esegue, i tre `container/col-{sm,md,lg}-push-1` restano a zero consumatori e
-  vanno cancellati col censimento sui quattro carrier (direttiva del 28/08).
+1. **Prima il difetto.** I 4 `col` di `cerca-mappa-risultati` ri-legati da
+   `container/col-md-10` a `content/col-md-10`: md **803 → 779**, lg **970 → 946**, altezze di
+   banda ferme (il contenuto non riflette).
+2. **Poi la centratura**, sui **124** nodi: via il `paddingLeft` legato, `counterAxisAlignItems:
+   CENTER`. Guardia **per nodo** sulla posizione attesa `(riga − figlio) / 2`, e ha retto 124
+   volte su 124.
+3. **Il movimento è stato esattamente quello previsto**: **22 nodi** mossi di **+0,5**, tutti e
+   soli quelli con firma `940 | 80 | 779`; gli altri 102 a delta **0**.
+4. **I tre token cancellati** dopo il censimento sui quattro carrier: nodi **0** (38 367 visitati
+   su 17 page), alias fra variabili **0**, legami da stile **0**, alias su property **0** (10 567
+   istanze). Variabili locali **1042 → 1039**.
+
+**Cancello**: quattro impronte identiche al baseline prima e dopo la cancellazione dei token
+(1451243761 · 3716707128 · 1553767267 · 3976820568). `tsc` pulito.
+
+> ⚠ **E la passata ha lasciato 57 legami che si leggevano come sciolti.** `riga.paddingLeft = 0`
+> su un nodo il cui legame a quel modo **vale già 0** è un no-op: il nodo non si muove, il campo
+> si legge `0`, e l'alias resta. Erano **tutti e soli** quelli sulle bande xs/sm, dove i token di
+> push risolvono a zero. Sciolti con `setBoundVariable(campo, null)` — e **nessuno dei 57 si è
+> mosso**, che è la prova che erano inerti. *Una passata che scioglie legami si verifica su
+> `boundVariables`, mai sul valore.* Trappola scritta in `CLAUDE.md`.
+
+### Resta aperto
+
+- Il booleano `push-1` di `grid-column` **resta** (il suo lettore è Code Connect, fuori da Figma)
+  e ha **zero consumatori**: nessuna istanza lo accende. Non è un difetto — è una property
+  disponibile a chi compone — ma va saputo, perché un censimento delle orfane la propone.
+- ⚠ **Niente lega il booleano alla centratura**: un booleano non può pilotare un allineamento in
+  Figma, quindi chi compone può centrare senza accendere `push-1`, o viceversa. È una
+  **convenzione di composizione**, ed è il limite dichiarato di questo modello.
