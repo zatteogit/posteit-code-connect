@@ -5913,3 +5913,32 @@ passa da 32 a 36 di altezza: invisibile e senza effetti, perché non dipinge e s
   `box-message-default-*`. Restano **non misurate** `box-message-frame`,
   `box-message-head-my-poste`, i tre `box-message-rack-*` e `.box-message-default-small-icon`:
   hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha confrontate col DOM.
+
+## §87 — Il duplicato `22542:125040` su `MyPoste — pagine`: da cancellare dall'interfaccia
+
+**Che cos'è.** Quattro frame di pagina in più su `Pages / MyPoste / MyPoste — pagine`: un
+duplicato delle quattro bande di `index · MyPoste (area clienti)`, nominato
+`myposte-index · MyPoste (area clienti)`, id **`22542:125040`**, figli
+`22542:125041 / 125043 / 125045 / 125047`, tutti **visibili**, 3900×5412, posato a `y=0` **sopra**
+l'originale `14272:107473`, che sta a `y=5612`. Tutti i fratelli della page portano id `14272:*`.
+
+**Come si è visto.** Non dall'impronta — dal **totale atteso** del cancello: `frameTotali: 208`
+invece di 204. Che sia nuovo lo prova la base in repo, che ne conta 204 e porta quel nome quattro
+volte (`scratchpad/ciclo-schermate/grezzo/parti/p*.txt`).
+
+**Perché è aperto invece che chiuso.** È una cancellazione su una page di composizione, di un nodo
+di provenienza incerta, su un file condiviso. Le due regole di questo file che valgono qui dicono
+la stessa cosa: `remove()` su un COMPONENT non cancella ma lascia un **ghost**, e la cancellazione
+vera si fa dall'interfaccia; e non si cancella ciò che non si è stabilito essere spazzatura —
+*la «spazzatura» può essere un pezzo vero del kit modellato male*.
+
+**Che cosa serve.** Che l'utente guardi i due sottoalberi affiancati e cancelli il duplicato
+dall'interfaccia. Se invece è materiale suo, deliberato, va **dichiarato nel nome** — e allora il
+totale atteso del gate sale a 208, che è la riga che se ne accorge.
+
+**Nel frattempo.** Le quattro parti del cancello girano con
+```js
+const ESCLUSO = '22542:125040';   // duplicato NON nella base in repo — dichiarato, non cancellato
+```
+in testa alla camminata, e ognuna riporta `sottoalberiScartati: 1`. Con l'esclusione le impronte
+sono identiche al baseline 4/4.

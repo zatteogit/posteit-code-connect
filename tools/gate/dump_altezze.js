@@ -37,10 +37,20 @@ const BANDE = ['xs', 'sm', 'md', 'lg'];
 // verso `use_figma`: si costruisce da `String.fromCharCode`, altrimenti la camminata
 // risponde `frames: 0` senza fallire.
 const RXFRAME = new RegExp('^(.*) ' + String.fromCharCode(8212) + ' (xs|sm|md|lg)$');
+// ESCLUSIONE DICHIARATA (12/09). Su `Pages / MyPoste / MyPoste — pagine` c'e' un DUPLICATO
+// delle quattro bande di `index · MyPoste (area clienti)` — `myposte-index · MyPoste (area
+// clienti)`, id 22542:125040, a y=0 sopra l'originale 14272:107473 — che la base in repo
+// (`scratchpad/ciclo-schermate/grezzo/parti/p*.txt`, 204 righe) NON contiene: e' nuovo. La
+// cancellazione la fa l'utente dall'interfaccia (RESIDUI §87): qui si SCARTA, e il numero di
+// sottoalberi scartati esce nel risultato. Un gate che scarta in silenzio assolve se' stesso.
+// Quando il duplicato sara' cancellato, questa lista torna vuota e il conto regge da solo.
+const ESCLUSI = ['22542:125040'];
+let scartati = 0;
 const righe = [];
 const stantie = [];
 const frames = [];
 (function cammina(n) {
+  if (ESCLUSI.indexOf(n.id) !== -1) { scartati++; return; }
   const m = RXFRAME.exec(n.name || '');
   if (m && n.width && n.height) {
     // `n.height` puo' essere STANTIO: dopo una scrittura su una main condivisa
@@ -174,6 +184,7 @@ const impronta = (() => { let h = 0x811c9dc5;
   return h; })();
 
 return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI, impronta,
+         sottoalberiScartati: scartati, esclusi: ESCLUSI,
          attesiParte: ATTESI / PARTI,
          ok: righe.length === ATTESI / PARTI && sbordi.length === 0 && troppoGrandi.length === 0,
          frameTotali: frames.length, stantie: stantie.filter(x => miei.some(f => f.name === x)),

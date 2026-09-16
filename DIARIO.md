@@ -20220,3 +20220,61 @@ rispetto a quello che avevo proposto.
 
 **Niente scritto in Figma in questo giro**: la misura ha cambiato la premessa dell'ordine, e 214
 consumatori non si muovono su una premessa che non regge più. Dettaglio in `RESIDUI.md` §75-bis.
+
+## 12/09 — Le animazioni lasciano Layout, e il cancello trova quattro frame di troppo
+
+Il commento Figma sulla page Layout chiedeva di portare le animazioni su `Display`. Le ho spostate
+— i cinque blocchi `.animation-objgroup-*` con i loro cartigli — in una **sezione nuova**,
+`Animazioni`, inserita in **ordine alfabetico** fra `Advantage` e `Box summary`. È il default che
+avevo dichiarato: una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti, e la
+terza uscita è una sezione sua.
+
+Lo spostamento non tocca il tier né l'identità: **gli id dei COMPONENT non cambiano**, quindi
+nessuna delle istanze se ne accorge. La page è la tassonomia della famiglia, il tier è una
+proprietà del componente, e i due possono non coincidere — cosa già scritta in `CLAUDE.md` §8.
+
+Dopo lo spostamento la fila di Display è stata rifilata: **16 sezioni, gutter 76** (quello
+dichiarato dal file), tutte a `y=0`, zero sovrapposizioni, ordine alfabetico. `Animazioni` sta a
+`x=4969`, 4420×1643, 5 figli. Layout scende da **12715 a 11507** di altezza, margini `[70,40,40,40]`.
+
+**Cancello identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, somme
+`207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero stantie, zero sbordi.
+Uno spostamento fra page non muove un pixel di prodotto, ed è la sola verifica che serve.
+Prove in [`scratchpad/gate-provamatteo/after9/impronte.txt`](scratchpad/gate-provamatteo/after9/impronte.txt).
+
+### ⚠ Ma la prima corsa ha risposto `frameTotali: 208`
+
+Quattro frame di troppo, e il rilevatore è stato **il totale atteso** — la guardia che questo file
+si è dato dopo aver perso `menu` il 14/08. Non l'impronta: quattro righe in più cambiano
+un'impronta esattamente come le cambierebbe una geometria mossa, e da sola manderebbe a cercare un
+difetto di resa.
+
+Sulla page `Pages / MyPoste / MyPoste — pagine` c'è un **duplicato** delle quattro bande di
+`index · MyPoste (area clienti)`: si chiama `myposte-index · MyPoste (area clienti)`, id
+**`22542:125040`**, figli `22542:125041/125043/125045/125047`, tutti visibili, 3900×5412, a `y=0`
+**sopra** l'originale `14272:107473` che sta a `y=5612`. Tutti i fratelli della page portano id
+`14272:*`: questo no.
+
+Che sia **nuovo** lo dice la base in repo, non la memoria:
+
+```
+$ cat scratchpad/ciclo-schermate/grezzo/parti/p*.txt | grep "MyPoste (area clienti)"
+index · MyPoste (area clienti)	xs	414	5411.6401
+index · MyPoste (area clienti)	sm	768	4598.6401
+index · MyPoste (area clienti)	md	1024	4280.6396
+index · MyPoste (area clienti)	lg	1334	4304.6396
+$ ... | grep -c .   →  204
+```
+
+**Non l'ho cancellato.** È una cancellazione su una page di composizione, di un nodo di cui non so
+stabilire la provenienza — su `Pages` non ho eseguito nessun `clone()` né `createFrame`, e l'unica
+cosa che ci ho messo è stata la sonda su `panel`, un'INSTANCE, rimossa e verificata a
+`figliRimastiSuPage: 0` — e il file è condiviso. Ho verificato il mio lavoro **escludendo il
+sottoalbero per id e dichiarando l'esclusione nel risultato** (`sottoalberiScartati: 1` su tutte e
+quattro le parti), e la voce è aperta in `RESIDUI.md` §87: la cancellazione la fa l'utente
+dall'interfaccia.
+
+> **Un'esclusione dichiarata non è una deroga: è un perimetro scritto.** La differenza sta tutta
+> nel fatto che il numero esca nel risultato — un gate che scarta in silenzio assolve sé stesso,
+> uno che stampa `sottoalberiScartati: 1` chiede a chi lo legge se quel sottoalbero doveva
+> esserci. È la stessa forma già pagata con `// cc-gate: nodo-assente-dichiarato`.
