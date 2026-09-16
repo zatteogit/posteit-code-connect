@@ -6156,7 +6156,12 @@ spostamento di costo.
 eventualmente aggiornare tutti i contenuti» (Foundations) · `1920324115` «check posizione (e
 numero dei) link» (Abstract).
 
-### §90-c — aggiornata il 16/09: la popolazione è 48, non 2
+### ~~§90-c~~ — CHIUSA il 16/09: didascalia allineata al campione, una ricetta sola
+
+Eseguita (decisione dell'utente: allineare alla prima riga). `col` 40→16 con top e bottom legati
+a **`tier/caption/tray-padding`** — lo stesso token del tray, perché è quello il fatto — e `desc`
+24→0. 223 cartigli, 223 legati, 72 blocchi accorciati e zero cresciuti. Tre `sample tray` col
+padding letterale legati al token; due erano a 24. Il censimento che l'aveva aperta:
 
 Censiti i **221** cartigli che hanno sia `sample tray` sia colonna della didascalia:
 

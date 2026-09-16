@@ -20684,3 +20684,49 @@ quanto devono**: `atom 54 → 52` (i due involucri cancellati stamattina) e lo s
 > **Un conteggio che si muove del numero previsto è una verifica; uno che si muove e basta è
 > un'impronta.** Le impronte del cancello dicono «qualcosa è cambiato»; il conto per tier dice
 > *che cosa*, e qui dice che è cambiato solo ciò che volevo cambiare.
+
+## 16/09 — §90-c: la didascalia allineata al campione, e il predicato che verificava peggio di quanto scriveva
+
+Decisione dell'utente: allineare la didascalia alla **prima riga** del campione. La misura del
+giro precedente aveva già detto che la causa non era locale — `col` (40) e `desc` (24) sono
+**letterali e identici su tutti e 223 i cartigli**, mentre i fratelli `body` e `tray` sono legati
+a `tier/caption/*`. Il testo partiva sempre 48 px più in basso del campione.
+
+**Il bersaglio è aritmetico**: perché la didascalia parta dove parte il campione serve
+`col.padT + desc.padT = tray.padT`. Il tray vale **16**, quindi `col` 16 e `desc` 0.
+
+> **E il carrier giusto non è un token nuovo: è lo STESSO del tray.** Legare
+> `col.paddingTop/Bottom` a `tier/caption/tray-padding` non è un'economia di variabili — è la
+> scrittura del fatto: *la colonna della didascalia è imbottita come il sample tray, ed è per
+> questo che si allineano*. Con due token distinti la relazione sarebbe una coincidenza che il
+> primo che cambia un valore rompe.
+
+223 cartigli, 223 legati, zero errori. **72 blocchi accorciati, zero cresciuti** — 46 di
+esattamente −96 e il resto parziale, dove il tray stava fra la vecchia e la nuova altezza di
+`col`. E **due** dei tre `sample tray` col padding letterale erano a 24 invece di 16: legati al
+token come gli altri 218.
+
+### ⚠ La verifica che ho scritto era più debole della scrittura che verificava
+
+Il primo controllo ha risposto «106 fuori asse su 223», con delta da **149 a 3185**. Nessuno di
+quei numeri era un disallineamento:
+
+- prendeva il **primo TEXT dentro `col` a profondità ≤4** e il **primo figlio visibile del
+  tray** — due nodi che su un blocco grande non si guardano;
+- e soprattutto **i blocchi di tier CONTENT hanno il cartiglio VERTICALE**: la didascalia sta
+  *sotto* il campione, non accanto. Su `content-cards` il `col` parte a `y=2449` perché segue
+  un tray alto 2345. Lì «allineare alla prima riga» non vuol dire niente, e il Δ di 2369 era
+  l'altezza del campione.
+
+Aperti tre cartigli e guardati i numeri veri: su `link`, `table` e `.tab-line` campione e
+didascalia partono **alla stessa y**. Restano **80 blocchi a Δ = −1**, e non è un difetto: è la
+`y` del blocco che cade su un frazionario (81 invece di 80) e il tray che arrotonda a +17 dove
+la colonna arrotonda a +16. Sotto la tolleranza, e **nominato**.
+
+> **Un aggregato che accusa metà della popolazione descrive il proprio predicato** — ottava
+> occorrenza, e stavolta l'ho fatta scrivendo lo strumento che doveva verificare il mio stesso
+> lavoro. *Il correttivo non è stato guardare meglio l'aggregato: è stato aprire tre nodi e
+> leggere le `y`.*
+
+**Cancello identico 4/4**, e igiene della tavola verde su dieci page: gutter 80, tutte a `y=0`,
+zero sovrapposizioni, zero sbordi.

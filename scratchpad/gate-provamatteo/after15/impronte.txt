@@ -1,0 +1,21 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 16/09 — §90-c: la didascalia allineata al campione
+#
+# Scritture del giro, TUTTE su page di libreria (documentazione, non prodotto):
+#   1. 223 cartigli: `col` da padding 40/24/40/24 a 16/24/16/24, col TOP e BOTTOM legati a
+#      `tier/caption/tray-padding` — lo STESSO token del sample tray, perche' e' quello il
+#      fatto: la colonna della didascalia e' imbottita come il tray, ed e' per questo che si
+#      allineano. `desc` da 24/0/24/0 a 0/0/0/0.
+#   2. tre `sample tray` col padding LETTERALE legati al token come gli altri 218; due di
+#      quei tre erano a 24 e sono scesi a 16 (offcanvas, drilldown-menu).
+#
+# 72 blocchi accorciati, ZERO cresciuti; 46 di esattamente -96, il resto parziale (dove il
+# tray stava fra la vecchia e la nuova altezza di col). 151 invariati.
+#
+# parte	n	impronta	baseline (after14/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# Igiene della tavola dopo: dieci page su dieci a gutter 80, tutte a y=0, partenza da 0,
+# zero sovrapposizioni fra sezioni, zero sbordi, zero sezioni vuote.
