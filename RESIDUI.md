@@ -6076,3 +6076,29 @@ un padding simmetrico di 12 attorno alla `Label` (119+126 contro 131+102), quind
 naturalmente; e la radice vuole la linea `STRETCH` con l'etichetta centrata sopra. Non l'ho fatto
 perché **non c'è un consumatore che dica se la misura 364 sia quella giusta**, e una conversione
 senza un caso reale calibra sul nulla.
+
+## §89 — Il gutter fra le sezioni: dichiarato 80, reso su tre valori
+
+`CLAUDE.md` dichiara `.Documentation:section/gap` = **80** e il cancello dell'ordine della tavola
+lo verifica. Misurato il 12/09 sulle dieci page di libreria:
+
+| gutter | page |
+|---:|---|
+| **80** | Display (rifilata in questo giro) |
+| **100** | Content sections · Action |
+| **76** | Feedback · Input · Navigation · Overlay · Layout · Image assets (1 sola sezione) · Extra |
+
+Cioè la regola vale su una page su dieci. ⚠ E il valore 76 è quello che `CLAUDE.md` già
+registrava come deriva («Foundations lo rispetta, `Card` sta a 76 — la regola vecchia diceva 200
+ed era stale»): non è nuovo, è **non censito**.
+
+**Che cosa serve.** Una passata sola, meccanica e identica a quella fatta su Display: si ordina
+la fila per `x`, si ripone ogni sezione a `cursore = precedente.x + precedente.w + 80`, con la
+guardia che larghezza, altezza e `y` non si muovano. Non tocca nessun pixel di prodotto — il
+cancello delle altezze è per costruzione insensibile a una page di documentazione.
+
+**Perché è aperto.** Sono otto page e l'utente stava lavorando a mano proprio lì: spostare le sue
+sezioni dentro una verifica che lui ha chiesto sarebbe stato il tipo di iniziativa che non si
+prende. E prima di uniformare va deciso se **100** su Content sections e Action sia deliberato —
+sono le due page con le sezioni più larghe, e un respiro maggiore fra fasce può essere una
+scelta. *Se lo è, va dichiarato, o la prima passata lo cancella* (regola §7).

@@ -20411,3 +20411,53 @@ pulita, 10/10.
 
 **Cancello identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero
 stantie, zero sbordi. Una descrizione non muove un pixel.
+
+## 12/09 — Verifica delle correzioni a mano dentro i cartigli: nessun danno, un buco meccanico
+
+L'utente ha sistemato dei componenti dentro i cartigli e ha chiesto di verificare. Quattro
+controlli, in ordine di quello che potevano rompere.
+
+**1 · Il cancello delle altezze: identico 4/4** — `1451243761 · 3716707128 · 1553767267 ·
+3976820568`, 204 frame, zero stantie, zero sbordi. Nessun pixel di prodotto si è mosso.
+
+**2 · La guardia del tier: verde** — 224 cartigli, **zero difetti**, e i conti per tier sono gli
+stessi di stamattina (atom 53 · bb 51 · comp 90 · doc 6 · structure 8 · content 16). I tre
+carrier — nome del blocco, testo della pill, colore legato a `tier/<x>/pill` — concordano su
+tutti. Restano dichiarate le due STRUCTURE pubblicate (`panel`, `form-fieldset`).
+
+**3 · I nomi dei set: nessuna rinomina.** Ed è qui che il controllo ovvio non basta:
+`check_template_names` confronta i template con la **fotografia**, quindi una rinomina fatta a
+mano lascerebbe il gate verde. Ho rigenerato dal vivo e confrontato **per impronta**, page per
+page e sul totale.
+
+> ⚠ **La prima rigenerazione ha detto 240 su 267, e i 27 mancanti erano il mio predicato.**
+> Avevo messo un tetto di profondità `d > 8`: nel file un set vive a **profondità 16**. È la
+> trappola numero uno di `CLAUDE.md`, quattordici occorrenze, e l'ho rifatta scrivendo lo
+> strumento che avrebbe dovuto trovare i danni di qualcun altro. *Un censimento che accusa un
+> decimo della popolazione descrive il proprio predicato* — e il confine giusto non è la
+> profondità, è il **tipo**: ci si ferma su `COMPONENT_SET`, `COMPONENT` e `INSTANCE`.
+
+Col predicato giusto: **267 set, impronta totale su «nome + id» identica alla fotografia**
+(`1926843321`). Due sole page divergono — Display **98** contro 96 e Layout **17** contro 19 —
+e le due righe che si spostano sono le `.animation-objgroup-*` che **ho spostato io stamattina**
+senza rigenerare la fotografia. Aggiornata, col perimetro riscritto.
+
+**4 · L'igiene della tavola: un difetto, ed era meccanico.** Su Display il gutter non era
+uniforme: **80 ovunque e due buchi da 482**. Il numero lo spiega da solo —
+
+> `Accordions` e `Boxes` sono stati stretti da **1722 a 1320**, cioè −402 ciascuno, e la fila
+> non è stata rifilata dopo. `80 + 402 = 482`, due volte. *Un gutter che diverge di un valore
+> ripetuto non è una scelta: è una sottrazione che non ha trovato il suo secondo tempo.*
+
+Rifilata la fila con la guardia per nodo (la rifilatura tocca **solo la x**: larghezza, altezza
+e `y` rilette prima e dopo ogni singolo spostamento, e una variazione solleva). 15 sezioni
+mosse, dopo: gutter **80 uniforme**, `x` che parte da 0, tutte a `y=0`, ordine alfabetico, zero
+sovrapposizioni. Cancello identico 4/4 anche dopo.
+
+### Aperto, e non l'ho toccato
+
+Il gutter dichiarato dal file è **80** (`.Documentation:section/gap`), e sulle dieci page di
+libreria convivono **tre valori**: 80 su Display (dopo questo giro), **100** su Content sections
+e Action, **76** sulle altre sei. `RESIDUI.md` §89. Non l'ho uniformato perché sono otto page e
+l'utente stava lavorando a mano proprio lì: è una passata da concordare, non da infilare in una
+verifica.

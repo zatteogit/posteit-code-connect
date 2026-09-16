@@ -12,8 +12,14 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 14 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 19 · Image assets 44 · Extra 2 · Foundations 0  =  267
+#   Content sections 14 · Action 13 · Display 98 · Feedback 15 · Input 21 · Navigation 39 ·
+#   Overlay 4 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  267
+#
+# ⚠ AGGIORNATA IL 12/09: le due `.animation-objgroup-*` sono passate da `Layout` a `Display`
+# (sezione `Animazioni`). Il TOTALE non cambia e nemmeno un id: cambia la page, cioe' la
+# tassonomia. Verificata dal vivo con un'impronta FNV-1a per page piu' una sul totale — le due
+# page divergenti erano esattamente queste, e l'impronta TOTALE su «nome+id» e' identica
+# (1926843321), che e' la prova che nessun set e' stato rinominato, aggiunto o tolto.
 #
 # Escluse, e dichiarate: `Cover`, `Pages` (composizione, non libreria), `.backup` e i tre
 # separatori `---`. NON sono escluse `Image assets` (44 set: illustrazioni e loghi che questo file
@@ -54,6 +60,8 @@ Action	link-lever	11696:282
 Action	title-link	18625:592
 Display	.accordion-indicator	10711:50
 Display	.advantage-detail-spec-container	631:4648
+Display	.animation-objgroup-01	13834:5249
+Display	.animation-objgroup-02	13835:5249
 Display	.carousel-arrow	13465:5144
 Display	.carousel-arrows	6251:104558
 Display	.carousel-b	6428:97579
@@ -227,8 +235,6 @@ Overlay	.modal-header	11964:70
 Overlay	.scrim	16361:111170
 Overlay	modal	2610:35267
 Overlay	popover	11830:83
-Layout	.animation-objgroup-01	13834:5249
-Layout	.animation-objgroup-02	13835:5249
 Layout	.content-editable-area	17985:401
 Layout	.content-multiwrap-pattern	15136:5866
 Layout	.content-pattern	13803:5119
