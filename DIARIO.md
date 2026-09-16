@@ -19806,3 +19806,69 @@ ecceduto: nessuna riga Figma è centrata su una rampa che il kit allinea a sinis
 `scratchpad/gate-provamatteo/after5/`. ⚠ Necessario e **non sufficiente**: queste sono scritture di
 sola larghezza, e il cancello delle altezze non può vederle per costruzione. La prova è la geometria
 `sx`/`dx` riletta in chiamata pulita, riga per riga.
+
+## 12/09 — Le quattro code di §80, chiuse: il push esce dal file, e una mia obiezione cade
+
+Quattro decisioni dell'utente, eseguite nello stesso giro. Cancello identico prima e dopo
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), 204 frame, zero sbordi; cinque cancelli
+del repo verdi, `copertura_cc` compresa.
+
+### Le due variabili, e il push esce dal vocabolario
+
+`container/col-sm-push-2` e `tech/grid/push/xs-0-sm-0-md-2-lg-3` cancellate con la guardia sugli
+alias entranti e sui legami da stile **dentro la passata che cancella**: 1039 → 1037. Nel file
+non resta nessuna variabile con `push` nel nome.
+
+### Il BOOLEAN, e la regola che aveva un secondo tempo
+
+L'utente ha scelto di togliere `push-1` da `grid-column`. Via la property, via gli **otto**
+frame `push-1 · carrier per Code Connect` (0×0, uno per variante, nati solo per far pubblicare
+il componente), via il ramo del template. `grid-column` resta con `content` e `recipe`, tutt'e
+due con un nodo, quindi pubblicabile.
+
+> **La guardia che autorizza non è «nessun nodo la referenzia», è «che cosa cambia nell'output
+> del suo unico lettore».** `CLAUDE.md` aveva già la regola giusta a metà — *«la definizione di
+> orfana è "nessuno la legge", e un lettore può stare fuori da Figma»* — e `push-1` ne era
+> l'esempio gemello di `Is Link`. Il secondo tempo è che **quel lettore può smettere di
+> leggere**: tutte e 72 le istanze avevano `push-1 = false`, quindi il template emetteva lo
+> stesso markup a prescindere dal valore. Una property viva grazie a un solo lettore si
+> ri-verifica sul lettore, non sui nodi.
+
+> ⚠ **E la mia obiezione era sovrastimata.** Avevo scritto che toglierlo «romperebbe l'ancora»,
+> perché nel kit `col-md-push-1` c'è 89 volte. Un `grep` su `code-connect/` l'ha smentita in una
+> riga: il push **strutturale** lo emettono già come stringhe letterali i template che lo
+> possiedono — `hero-intro` con le coppie di riordino `push-7`/`pull-5`, `outcome`,
+> `card-detailed-bg`. A sparire è solo la versione **parametrica** su una `grid-column` sciolta,
+> che nel kit non esiste. *Un'obiezione fondata sul conteggio di una classe non regge finché non
+> si guarda chi la emette: la stessa classe può avere già tre portatori.*
+
+⚠ **Decima occorrenza**: la chiamata che rimuoveva property e carrier è andata in **timeout** e
+aveva applicato **tutto** — zero riferimenti `visible` penzolanti alla rilettura.
+
+### §80-c: erano 32, e non c'era niente da correggere
+
+Le righe a figlio singolo centrate senza legame di larghezza sono 32, non 20, e sono **tutte
+giuste**. Non serviva una correzione, serviva l'ancora:
+
+| dove | n | il figlio | ancora |
+|---|---:|---|---|
+| `assistenza-home` | 24 | un'icona `ico-generic-*` FIXED 64 | la card è `panel-cards-default-icon **mode-center**` |
+| `brand · Pagina Brand` | 8 | `btn-container **btn-container-center**` HUG | `.btn-container-center { text-align: center }` (`core.css:9899`) |
+
+> **Il censimento che apre una voce e quello che la chiude possono avere lo stesso numero e
+> popolazioni diverse.** Avevo aperto la voce temendo che il kit, su quelle due pagine,
+> allineasse a sinistra dove Figma centra — vero, ma di **altre** righe: quelle con il legame di
+> larghezza, già coperte dal giro. Qui il discriminante non era l'allineamento, era «questo
+> figlio è una colonna?», e la risposta è no due volte su due.
+
+### Il token dell'utente, e i cinque cancelli
+
+Con un `FIGMA_TOKEN` passato in ambiente sulla singola chiamata è stata eseguita anche
+`copertura_cc`, che mancava da diversi giri: **0 orfani non dichiarati**, 0 scoperti deprecati,
+6 orfani dichiarati, 15 scoperti produttivi (il backlog noto, invariato).
+
+> **Due fotografie nello stesso repo, e solo la più vecchia era stantia.** `component-props.json`
+> e `component-props-ricco.json` rigenerati dalla REST escono **identici byte per byte**, perché
+> li aveva già rifatti il giro precedente; `varianti-vive.txt` era fermo di due giri. *La
+> staleness non è una proprietà del repo né dello strumento: è di ogni singola fotografia, e
+> «gli snapshot sono freschi» non è mai una risposta — lo è «questo snapshot è del …».*

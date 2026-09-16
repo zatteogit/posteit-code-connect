@@ -5140,24 +5140,60 @@ sulle 17 sezioni di `Pages`.
   `node.boundVariables`, alias su component property, **default dichiarato dei set** — e sono
   marcate `⛔ DEPRECATA` con la misura nella descrizione.
 
-### Resta aperto
+### ✅ Le quattro code, chiuse tutte lo stesso giorno (12/09, dopo le risposte dell'utente)
 
-- **§80-a.** Cancellare le due variabili rimaste, come hai già fatto con le tre di §80(c).
-  Marcate e a zero consumatori: è una riga. Non l'ho fatto io perché è irreversibile e la
-  scelta di cancellare l'hai tenuta tu ogni volta.
-- **§80-b.** Il BOOLEAN `push-1` di `grid-column` resta, e resta **letto solo da Code
-  Connect** (emette `col-md-push-1`, che è il markup vero). Ma ora nessun nodo Figma reagisce
-  al suo valore, e nulla impedisce a chi compone di centrare senza accenderlo o viceversa: la
-  centratura è una **convenzione di composizione**, non una property. Da decidere se il
-  template debba invece dedurre il push dall'allineamento della riga.
-- **§80-c.** Popolazione non decisa: le righe a figlio singolo **senza** legame di larghezza,
-  centrate — 20 su `assistenza-home` e `brand`. Sono figli `HUG` in una riga centrata, quindi
-  non le tocca il predicato di questo giro; ma il kit su quelle due pagine ha anche colonne
-  **a sinistra** e **a destra**, e nessuno ha verificato quale sia quale.
-- **§80-d.** La tavola `Demo › Tabella` di Foundations documenta `col-md-push-1` e
-  `col-lg-push-1` come **classi del kit** (89 occorrenze, vive) con la loro glossa
-  «Offset da MD in poi». È documentazione del kit, non una cache di nomi di token, quindi
-  resta com'è — ma se un giorno si cancella la classe dal kit, quella riga va con lei.
+**§80-a — le due variabili cancellate.** `container/col-sm-push-2` e
+`tech/grid/push/xs-0-sm-0-md-2-lg-3`, con la guardia sugli alias entranti e sui legami da stile
+dentro la stessa passata: **1039 → 1037**, e nel file non resta **nessuna** variabile con `push`
+nel nome. Le altre tre le aveva già cancellate l'utente dall'interfaccia.
+
+**§80-b — il BOOLEAN `push-1` rimosso** (decisione dell'utente). Con lui gli **otto** frame
+`push-1 · carrier per Code Connect` (0×0, uno per variante) che gli servivano solo per far
+pubblicare `grid-column`, e il ramo del template `layout-grid-column.figma.ts`. `grid-column`
+resta con `content` (SLOT) e `recipe` (VARIANT), tutt'e due con un nodo: pubblicabile.
+
+> **La guardia che autorizza la rimozione non è «nessun nodo la referenzia»: è «che cosa cambia
+> nell'output del suo unico lettore».** Tutte e **72** le istanze del file avevano
+> `push-1 = false`, quindi il template emetteva lo stesso markup a prescindere — e la rimozione
+> non cambia **un carattere**. Il controllo sta nella passata che scrive, e solleva se ne trova
+> una accesa.
+
+> ⚠ **E la cautela che avevo espresso era sovrastimata.** Avevo scritto che togliere il
+> booleano «romperebbe l'ancora», perché nel kit `col-md-push-1` c'è 89 volte. Falso: il push
+> **strutturale** lo emettono già come stringhe letterali i template che lo possiedono —
+> `hero-intro` (`col-sm-5 col-sm-push-7` / `col-sm-7 col-sm-pull-5`), `outcome`
+> (`col-sm-10 col-sm-push-1`, `col-sm-8 col-sm-push-2`), `card-detailed-bg`. A sparire è solo la
+> versione **parametrica** su una `grid-column` sciolta, che nel kit non esiste come forma
+> composta a mano. *Un'obiezione basata sul conteggio di una classe nel kit non regge finché non
+> si guarda CHI la emette: la stessa classe può avere già tre portatori.*
+
+**§80-c — le righe centrate senza legame di larghezza: erano 32, e sono tutte GIUSTE.** Non
+serviva una correzione, serviva l'ancora, e per tutt'e due le famiglie è esplicita:
+
+| dove | n | il figlio | ancora |
+|---|---:|---|---|
+| `assistenza-home` | 24 | un'icona `ico-generic-*` FIXED 64 | la card è `panel-cards-default-icon **mode-center**` |
+| `brand · Pagina Brand` | 8 | `btn-container **btn-container-center**` HUG | `.btn-container-center { text-align: center }` (`core.css:9899`) |
+
+Nessuna delle due è una colonna Bootstrap, quindi il predicato di questo giro non le toccava
+davvero: la mia preoccupazione — «il kit su quelle pagine ha anche colonne a sinistra e a
+destra» — era vera ma riguardava **altre** righe, quelle con il legame di larghezza, già
+coperte. *Il censimento che apre una voce e quello che la chiude possono avere lo stesso
+numero e popolazioni diverse: qui il discriminante non era l'allineamento, era «questo figlio
+è una colonna?».*
+
+**§80-d — la tavola di Foundations resta com'è**: `Demo › Tabella` documenta `col-md-push-1` e
+`col-lg-push-1` come **classi del kit**, vive e 89 volte, con la loro glossa «Offset da MD in
+poi». Non è una cache di nomi di token, quindi la cancellazione dei token non la tocca.
+
+**Cancello dopo tutte e quattro**: impronte identiche (`1451243761 · 3716707128 · 1553767267 ·
+3976820568`), 204 frame, zero sbordi; `tsc` 0, `check_template_variants` 0,
+`check_template_enums` zero drift su 185, `check_template_props` nessuna property letta e non
+dichiarata su 346, `copertura_cc` zero orfani non dichiarati.
+
+⚠ **Decima occorrenza del timeout che aveva applicato tutto**: la chiamata che rimuoveva
+property e carrier ha risposto timeout, e la rilettura l'ha trovata **completa** — zero
+riferimenti `visible` penzolanti. Riletto lo stato, non ri-eseguito.
 
 ## §81 — Il gate delle varianti era rosso su quattro voci, e tutte e quattro erano la fotografia (12/09)
 

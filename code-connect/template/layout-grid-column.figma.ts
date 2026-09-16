@@ -29,21 +29,32 @@ const classes = instance.getEnum('recipe', {
   'xs-12-md-10': 'col-xs-12 col-md-10',
 })
 
-// Il push è una BOOLEAN, non una nona rampa — e la ragione è misurata.
-// Nel kit quella larghezza rende in due forme: CON il push
-// (`col-md-10 col-md-push-1` 53 volte + `col-xs-12 col-md-10 col-md-push-1` 4 =
-// 57) e SENZA (`col-sm-12 col-md-10`, 8). Ma in Figma le due sono
-// INDISTINGUIBILI: il push non sta sulla colonna, sta nel `paddingLeft` della
-// riga (`container/col-md-push-1`), perché il `maxWidth` di Figma comprende il
-// padding e il `left` del CSS no — convenzione dichiarata il 03/09.
-// Due varianti che rendono identiche non sono due varianti: la differenza è di
-// solo markup, quindi il carrier è una property non visiva letta soltanto da
-// qui. Stessa forma di `Is Link`, e stessa ragione per cui `sr-only` è una
-// property e non una variante di `form-fieldset`.
-const push1 = instance.getBoolean('push-1')
+// ⚠ IL PUSH NON E' PIU' UNA PROPERTY DI QUESTO SET (decisione dell'utente, 12/09).
+// C'era una BOOLEAN `push-1` letta soltanto da qui, con otto frame carrier 0×0 che
+// servivano solo a far pubblicare il componente. E' stata rimossa, e le ragioni sono
+// misurate:
+//
+//  1. NESSUNA ISTANZA LA ACCENDEVA. Tutte e 72 le `grid-column` del file erano
+//     `push-1 = false`, quindi questa rimozione non cambia UN CARATTERE del markup
+//     emesso — verificato con una guardia prima di cancellare.
+//  2. IN FIGMA IL PUSH NON E' PIU' UN PADDING. Lo scostamento lo fa la CENTRATURA
+//     della riga (`counterAxisAlignItems: CENTER` su una riga verticale col figlio
+//     `FILL` + `maxWidth`), che non sta su questo componente ma sul suo genitore:
+//     una property di `grid-column` non poteva tenerla d'accordo, e nulla impediva
+//     di centrare senza accenderla o viceversa.
+//  3. IL PUSH DEL KIT RESTA ESPRESSO DOVE E' STRUTTURALE. Le coppie di riordino e
+//     gli offset veri li emettono gia' come stringhe letterali i template che li
+//     possiedono — `hero-intro` (`col-sm-5 col-sm-push-7` / `col-sm-7 col-sm-pull-5`),
+//     `outcome` (`col-sm-10 col-sm-push-1`, `col-sm-8 col-sm-push-2`) e
+//     `card-detailed-bg`. Quello che sparisce e' solo la versione PARAMETRICA su una
+//     colonna generica, che nessuno usava.
+//
+// Il costo, dichiarato: una `col-md-10 col-md-push-1` composta a mano in Figma esce
+// da qui senza la classe di push. Nel kit quella forma c'e' 57 volte, ma sempre
+// dentro fasce che hanno il proprio template — non dentro una `grid-column` sciolta.
 
 export default {
-  example: figma.code`<div class="${classes}${push1 ? ' col-md-push-1' : ''}">${content}</div>`,
+  example: figma.code`<div class="${classes}">${content}</div>`,
   id: 'layout-grid-column',
-  metadata: { nestable: true, props: { recipe: classes, 'push-1': push1 } },
+  metadata: { nestable: true, props: { recipe: classes } },
 }

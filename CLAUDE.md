@@ -105,7 +105,7 @@ lavora. Tutto il resto si apre su richiesta.
   (`Is Link`, `push-1`, `sr-only`, `mode-center`) non e' orfana — CLAUDE.md lo dice gia' — ma per
   pubblicare le serve un nodo: un frame **«<prop> · carrier per Code Connect»**, 0×0, ABSOLUTE,
   senza fill, bloccato, con `visible` legato alla property, dichiarato nella descrizione del set.
-  143 marcatori su 9 set, quattro impronte identiche. *Il censimento delle property senza nodo
+  143 marcatori su 9 set, quattro impronte identiche. ⚠ **Dal 12/09 sono 135 su 8**: `push-1` e i suoi otto carrier sono stati rimossi da `grid-column` (decisione dell'utente) perche' la centratura della riga ha sostituito il modello, e nessuna delle 72 istanze la accendeva. *Il censimento delle property senza nodo
   (`tools/gate/tier.js` non lo fa: v. la chiamata in RESIDUI §72a-bis) va rifatto prima di ogni
   pubblicazione, perche' il dialogo lo dice solo a chi lo apre.*
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
@@ -636,6 +636,7 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   visiva letta **solo da Code Connect**, come `Is Link` — un censimento delle orfane la
   propone per la cancellazione: *«nessun nodo la referenzia» non è la definizione di orfana;
   la definizione è «nessuno la legge», e un lettore può stare fuori da Figma.*
+  ⚠ **E la regola ha un secondo tempo: quel lettore puo' SMETTERE di leggere** (12/09). `push-1` era l'esempio gemello di `Is Link` in questa stessa riga; quando la centratura della riga ha sostituito il modello, la property e' rimasta non-orfana solo perche' un template la leggeva — e nessuna delle 72 istanze la accendeva, quindi quel lettore emetteva sempre lo stesso markup. *Una property viva grazie a un solo lettore va ri-verificata sul lettore, non sui nodi: si chiede che cosa cambia nel suo output al variare del valore, e se la risposta e' «niente su ogni istanza viva» la property e' morta comunque.* Rimossa con property, otto carrier e ramo del template; cancello identico 4/4.
 - **Il predicato «morde»** ordina il lavoro (un morsetto inerte, un gap con un figlio solo,
   un clamp che non tocca) — ma **non lo autorizza**: un morsetto si toglie solo se è inerte
   sulla main, inerte su **ogni istanza viva**, e **senza ancora nel kit**.
@@ -961,7 +962,7 @@ scrittura non sia quella.*
   piano**: il lotto escludeva 4 nodi su un token diverso, e quei 4 erano gli unici rimasti col vecchio
   modello. *Un censimento difettoso non riproduce il confine di un piano; un'esecuzione sì.*
 - ⚠ **Un `use_figma` andato in timeout, o che risponde «internal error», PUÒ aver applicato
-  TUTTO** — successo **nove volte**. *Dopo un errore si rilegge lo stato, non si ri-esegue*:
+  TUTTO** — successo **dieci volte** (la decima il 12/09: la rimozione di `push-1`, otto carrier e property, data per fallita e trovata gia' applicata alla rilettura). *Dopo un errore si rilegge lo stato, non si ri-esegue*:
   è la ragione per cui ogni passata va scritta **idempotente**.
 - **`use_figma` è transazionale**: un errore in fondo annulla anche le scritture riuscite
   (una riga sbagliata ha annullato sezione, frame, nota e quattro spostamenti). Il verso
@@ -1088,6 +1089,7 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - ⚠ **Il `col-*-push-N` è un `left`, quindi NON toglie larghezza alla colonna**, mentre il
   `maxWidth` di Figma **comprende** il padding: sono due nodi, e fonderli è esatto solo
   quando la colonna è piena e il push è 0.
+  ⚠ **E in Figma il push non ha piu' un carrier parametrico** (12/09): la BOOLEAN `push-1` di `grid-column` e' stata rimossa. Dove il push e' STRUTTURALE resta emesso come stringa letterale dai template che lo possiedono — `hero-intro` (le coppie `push-7`/`pull-5`), `outcome`, `card-detailed-bg` — e dove e' una centratura lo porta l'allineamento della riga. *Il perimetro che si perde e' solo la `grid-column` sciolta composta a mano, che nel kit non esiste.*
 - **Una riga Bootstrap non deve chiudersi**: `5+6` su 12 lascia 97 px vuoti, e va bene.
 - ⚠ **A xs la riga è FLUIDA e la soglia di wrap è una COSTANTE: l'intervallo richiesto è
   VUOTO.** Per impilare al tetto della banda servirebbe `minWidth > 371,5`, per non sbordare
