@@ -19872,3 +19872,63 @@ Con un `FIGMA_TOKEN` passato in ambiente sulla singola chiamata è stata eseguit
 > li aveva già rifatti il giro precedente; `varianti-vive.txt` era fermo di due giri. *La
 > staleness non è una proprietà del repo né dello strumento: è di ogni singola fotografia, e
 > «gli snapshot sono freschi» non è mai una risposta — lo è «questo snapshot è del …».*
+
+---
+
+## 12/09 — La riga e la colonna tornano atom, e tre didascalie vecchie vengono a galla
+
+Direttiva dell'utente sull'uscita (ii) di RESIDUI §82-b: **«ok con la 2»** — `grid-row` e
+`grid-column` diventano atom, fuori dalla libreria pubblicata. La ragione è la misura del giro
+precedente: sulle 204 bande l'**86%** delle righe e l'**83%** delle colonne sono frame a mano,
+delle otto rampe vive se ne usa **una** (`xs-12`, 247 su 247) e delle cinque ricette di riga una
+sola (`base`, 171 su 171); nei 73 set di `Display`, negli 11 di `Content sections` e nello stress
+test VOL la griglia **non compare mai**. Chi compone prende fasce, e il carrier della griglia è il
+frame `container` della fascia.
+
+Il tier sta in tre carrier e sono stati scritti tutti e tre: nome del set (`.grid-row`,
+`.grid-column`), nome del blocco (`block — ATOM · .grid-*`), testo della pill (`ATOM`) e fill
+della pill rilegato da `tier/internal/pill` a `tier/atom/pill` — col valore **risolto** scritto nel
+paint prima di legare, perché il render legge il grezzo. Nelle descrizioni dei due set la decisione
+e la sua misura: *ciò che è deliberato va dichiarato, o il primo censimento lo ripristina*.
+
+**Cancello identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero
+stantie, zero sbordi (`scratchpad/gate-provamatteo/after6/`). *Un cambio di tassonomia si verifica
+dal fatto che NON muove niente.*
+
+### La guardia del tier ha risposto rosso su tre cartigli che non c'entravano
+
+Ed è la parte che valeva il giro. `ok: false`, tre difetti, **nessuno dei due set appena
+retierati**: `abstract-logo-postepay-text` per `abstract-logo`, `abstract-my-poste` per
+`abstract_my-poste` (l'underscore del 12/09), e la pill di `button-group` ancora legata a
+`tier/atom/pill` benché il set sia pubblicato dall'11/09 — nome e testo aggiornati allora, il
+colore no.
+
+> **I tre carrier del tier non sono ridondanza: sono il rilevatore.** Il file li aveva presi per
+> una precauzione contro la distrazione; qui il terzo ha smentito gli altri due, e nessuna misura
+> di resa poteva vederlo — una pill è un colore, e un colore non impagina.
+
+Corretti, guardia verde: **224 cartigli**, `atom 53 · bb 51 · comp 90 · doc 6 · structure 8 ·
+content 16`, due STRUCTURE pubblicate dichiarate.
+
+### La stessa forma, cercata dove il repo la ripete
+
+Il join fra i **351** `// component=` dei template Code Connect e i **223** set di libreria dà
+**17** nomi che non combaciano, con **ogni node-id vivo**: quattro dichiarati (`carousel/h-scroll/*`),
+undici rinomine allineate, e **due che erano un altro componente** — `.message-state` che punta a
+`.box-message-default-small-icon`, e `button-default_on-intro` che punta a
+**`button-default_on-color`**. Il secondo stava nella lista dei quindici underscore di `CLAUDE.md`,
+mentre due sezioni più su lo stesso file scriveva `button-default_on-color` nell'elenco delle
+famiglie con `Is Link`: la contraddizione era dentro la memoria operativa, e non si era mai vista
+perché nessuno aveva chiesto al file la stessa cosa due volte.
+
+Dopo: zero orfani oltre ai quattro dichiarati, `tsc` pulito, i tre cancelli Code Connect verdi
+(varianti PROBLEMI: 0 · enum 185 senza drift · props 346 senza letture non dichiarate).
+
+> **Un id indirizza, un nome descrive, e solo il primo si rompe.** Le tre cache del nome di un set
+> — la didascalia del blocco, la pill, il `// component=` — puntano tutte per id: il cartiglio
+> disegna, il template compila, i gate sono verdi. L'unica domanda che le smaschera è *«il nome
+> scritto qui accanto è ancora il nome di quel nodo?»*, cioè un join e non una verifica; ed è la
+> domanda che nessuno scrive, perché il sistema non si lamenta mai.
+
+Dettaglio in `RESIDUI.md` §83, con la voce aperta §83-a: il `// component=` è il quarto carrier
+del nome, sta nel repo, e oggi nessun gate lo confronta.

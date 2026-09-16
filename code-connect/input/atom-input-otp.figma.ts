@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=5111-88023
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=.input-OTP
+// component=.input-otp
 import figma from 'figma'
 
 const instance = figma.selectedInstance

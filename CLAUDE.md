@@ -146,9 +146,15 @@ lavora. Tutto il resto si apre su richiesta.
   pubblicati, ed e' esattamente il difetto che ha lasciato passare. ⚠ **L'eccezione
   `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano come
   la classe del kit che modellano — e **dal 10/09 SENZA il punto**: `body`, `content`,
-  `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column` sono building block
+  `content-wrap`, `content-multiwrap` sono building block
   **pubblicati** (decisione dell'utente: chi compone deve poterli importare, e «struttura» non
-  basta a tenerli fuori). Il punto resta il tier e nient'altro. Il segmento
+  basta a tenerli fuori). ⚠ **Dal 12/09 la riga e la colonna NON sono piu' della partita**:
+  `.grid-row` e `.grid-column` sono tornati **atom** (decisione dell'utente) perche' la misura
+  dice che nessuno li compone — sulle 204 bande l'86% delle righe e l'83% delle colonne sono
+  frame a mano, delle otto rampe vive se ne usa **una** (`xs-12`, 247 su 247) e delle cinque
+  ricette di riga una sola (`base`, 171 su 171); nello stress test VOL, nei 73 set di `Display`
+  e negli 11 di `Content sections` **non compaiono mai**. Chi compone prende fasce, e il carrier
+  della griglia e' il frame `container` della fascia. Il punto resta il tier e nient'altro. Il segmento
   `layout` era un raggruppamento **inventato in Figma**, e il costo lo pagava chi parte dal
   markup: cercando `.content-wrap` non lo trovava. Con la rinomina il nome del componente **e'**
   il selettore, e nessuna traduzione sta in mezzo.
@@ -382,8 +388,9 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **La page delle fasce contiene SOLO fasce**: ciò che le compone torna alla page consona, e la casa gliela dà l'ospite che la istanzia. |
 | 10/09 | **«Pills» è gergo dei frontend**: nelle descrizioni e nella prosa si dice **contenitori** — la classe `main-pills` è l'ancora e resta. |
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
-| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column`) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
+| 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, e allora anche `grid-row`/`grid-column`, **retierati ad atom il 12/09**) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 | 12/09 | **La fusione degli `abstract-*` si ferma a due su tre**: `bacheca` e `conti`/`carte` passano ad `abstract-default`, `abstract_my-poste` resta un set suo perché chiederebbe un **asse** e non un booleano (padding esterno 88·104·104·104 contro 40·72·80·80, deciso dalla classe `concept-app mode-reverse`). E i due set vuoti si **marcano** `⛔ DEPRECATO`: la cancellazione la fa l'utente dall'interfaccia. |
+| 12/09 | **La riga e la colonna tornano ATOM** (`.grid-row`, `.grid-column`): il tier lo decide «lo usa l'utente?», e la misura dice di no — l'86% delle righe e l'83% delle colonne delle 204 bande sono frame a mano, si usa **una** rampa su otto e **una** ricetta su cinque, e nei set di `Display`, `Content sections` e nello stress test VOL la griglia **non compare mai**. Chi compone prende fasce. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
@@ -511,6 +518,17 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   **id** — ed è proprio questo a rendere una rinomina invisibile a uno strumento, mentre il
   commento che la nomina è la cache che diverge. *Un id scritto in un diario è una fotografia
   con una data: prima di citarlo come prova, risolvilo.*
+- ⚠ **E anche i SET si rinominano: il nome di un set vive in TRE cache fuori dal set**, e
+  tutt'e tre indirizzano per id, quindi nessuna si rompe. Misurate il 12/09: il **nome del
+  blocco** di documentazione (`block — <TIER> · <nome>`), la **pill** del cartiglio, e il
+  `// component=` dei template Code Connect. Il join fra i 351 `// component=` e i 223 set del
+  file dà **11 nomi stantii su 11 node-id vivi** — `Ripple` per `.ripple`, `.input-OTP` per
+  `.input-otp`, sei atom a cui il punto è stato aggiunto dopo, e due che non sono varianti di
+  scrittura ma **un altro componente**: `.message-state` punta a `.box-message-default-small-icon`
+  e `button-default_on-intro` a `button-default_on-color` (quest'ultimo era nella lista dei
+  quindici underscore di questo file, cioè la cache era anche qui). *Un nome scritto accanto a un
+  id non è una prova: è una didascalia, e la didascalia è l'unica cosa che una rinomina non
+  aggiorna.* Il censimento che le trova è il join nome-per-nome, e costa una riga.
 - **Lo slug non è il nome del frame**: `bacheca` sta in `bacheca · Bacheca — sm`, `a02` in
   `pages/posteit/scheda-concept-a02-elenco-np.shtml`, e l'em dash `—` non sopravvive al
   trasporto verso `use_figma` (si costruisce con `String.fromCharCode(8212)`).
@@ -1796,7 +1814,7 @@ ordina le chiavi **per lunghezza decrescente**, altrimenti `card-picture-mosaic`
 `card-picture-mosaic-stretch`.
 
 I quindici (`abstract_my-poste` si è aggiunto il 12/09): `accordion_posteid-credentials` · `box-summary_account` ·
-`button-default_on-intro` · `card-bg-config-01_stretch` · `card-default_call` ·
+`button-default_on-color` · `card-bg-config-01_stretch` · `card-default_call` ·
 `card-default_icon` · `card-default_news` · `card-detailed-bg_stretch` ·
 `card-picture_mosaic` · `card-picture_mosaic_stretch` · `card-picture_stretch` ·
 `card-reactive_icon` · `footer_milano-cortina` · `media_wizard` · `abstract_my-poste`.

@@ -5411,18 +5411,87 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
 
 - **§82-a.** Le 1016 righe e 1214 colonne a mano: è la voce §65 da ri-misurare e ri-decidere, non
   da citare come chiusa. È di gran lunga il numero più grosso di questo file.
-- **§82-b.** ⚠ **Riscritta dopo il §6-7**: la domanda non è più «come fattorizzare le cinque
-  ricette di `grid-row`», è **«`grid-row` e `grid-column` devono stare in mano a chi compone?»**.
-  La misura dice di no in tutti e tre i perimetri (stress test 0, dentro le fasce 0, sulle bande
-  minoranza schiacciante), e il carrier che funziona è il `container` della fascia. Le tre uscite:
-  (i) restano building block pubblicati e si fattorizzano lo stesso — costo basso, non cambia
-  che nessuno li usa; (ii) diventano **atom** (punto davanti, fuori dalla libreria pubblicata),
-  perché sono struttura interna e chi compone prende fasce; (iii) restano e si migra davvero,
-  cioè si porta a istanza il 86% di righe a mano — che è §82-a e vale un mese. *Non è una
-  decisione di modellazione: è una decisione su chi è il destinatario della libreria.*
+- ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
+  `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
+  pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del
+  blocco (`block — ATOM · .grid-*`), testo della pill, e il fill della pill rilegato da
+  `tier/internal/pill` a `tier/atom/pill`, col valore risolto scritto **prima** di legare.
+  Descrizioni dei due set: la decisione e la sua misura, perché *ciò che è deliberato va
+  dichiarato o il primo censimento lo ripristina*.
+  **Cancello identico 4/4** (`scratchpad/gate-provamatteo/after6/`): 204 frame, zero stantie, zero
+  sbordi. *Un cambio di tassonomia si verifica dal fatto che NON muove niente.*
+  Verificato prima di scrivere che nel file di prova VOL non ci sono consumatori remoti (5 page
+  su 27 lette, perimetro dichiarato) — e comunque l'azione è reversibile: togliere il punto
+  ripubblica.
+  ⚠ **Resta aperto il costo dichiarato**: un atom non si importa, quindi chi volesse comporre una
+  riga a mano in Figma non ha più il componente. È esattamente la popolazione che la misura dice
+  essere vuota — ma se un giorno smettesse di esserlo, il rilevatore è che qualcuno ricostruisca
+  a mano una `row` dentro una page di libreria, non dentro una fascia.
 - **§82-c.** `itemSpacing −32` di `content-multiwrap` legato al token che esiste già.
 - **§82-d.** L'asse `bordo` di `.content-multiwrap-pattern`: misurare sotto il secondo livello, e
   se non fa niente cancellarlo.
 - **§82-e.** `.offcanvas-panel level`: stessa domanda.
 - **§82-f.** `panel tone=xs-basic`: il padding 16/16 va legato o dichiarato locale.
 - **§82-g.** `grid-column`: una famiglia di token sola per la rampa.
+
+---
+
+## §83 — Il nome di un set vive in tre cache fuori dal set, e nessuna si rompe
+
+Trovato **di passaggio** chiudendo §82-b: la guardia del tier, rilanciata dopo il retier, ha
+risposto `ok: false` con **tre difetti — nessuno dei due set appena retierati**. Erano tutti e
+tre la stessa cosa, un nome vecchio rimasto in una didascalia:
+
+| cartiglio | diceva | il set si chiama | da quando |
+|---|---|---|---|
+| `Content sections › block — CONTENT · abstract-logo-postepay-text` | `abstract-logo-postepay-text` | **`abstract-logo`** | rinomina non datata |
+| `Content sections › block — CONTENT · abstract-my-poste` | `abstract-my-poste` | **`abstract_my-poste`** | underscore, 12/09 |
+| `Action › block — BUILDING BLOCK · button-group` | pill legata a `tier/atom/pill` | il set è **pubblicato** (`button-group`, ex `.button-group`) | 11/09 |
+
+I primi due sono la didascalia del blocco; il terzo è il **colore** della pill — cioè il carrier
+che l'11/09 non è stato aggiornato insieme al nome e al testo. È la prova che i tre carrier del
+tier servono: *uno solo che si può riscrivere per distrazione non basta*, e qui a smentire gli
+altri due è stato il terzo.
+
+Corretti tutti e tre. Guardia: **224 cartigli, `ok: true`**, `atom 53 · bb 51 · comp 90 · doc 6 ·
+structure 8 · content 16`, con le due STRUCTURE pubblicate dichiarate (`panel`, `form-fieldset`).
+
+### E la terza cache è fuori da Figma: il `// component=` dei template
+
+Visto che il difetto aveva una forma, l'ho cercata dove il file la ripete: i **351**
+`// component=` dei template Code Connect, join nome-per-nome coi **223** set delle page di
+libreria. Fuori dagli asset (icone, illustrazioni e i membri di `Image assets`, che non sono in
+quel perimetro) restano **17 nomi che non combaciano**, e ogni node-id citato **risolve**: non
+sono puntatori rotti, sono didascalie vecchie.
+
+- **quattro sono dichiarati** (`carousel/h-scroll/*`, marcatore `cc-gate: nodo-assente-dichiarato`
+  — non sono componenti ma una ricetta di composizione) e restano;
+- **undici erano rinomine**, allineati: `Ripple`→`.ripple`, `.input-OTP`→`.input-otp`,
+  `text-field-OTP`→`text-field-otp`, più sei atom a cui il punto è stato aggiunto dopo la
+  scrittura del template (`carousel-track`, `content-editable-area`, `offcanvas-item`,
+  `offcanvas-panel`, `tab-content`, `tab-panel`) e `abstract-logo-Postepay+text`→`abstract-logo`;
+- **due non erano varianti di scrittura, erano un ALTRO componente**:
+  `feedback/atom-message-state.figma.ts` dichiarava `.message-state` e punta a
+  `.box-message-default-small-icon`; `action/button-text-on-intro.figma.ts` dichiarava
+  `button-default_on-intro` e punta a **`button-default_on-color`**. Il secondo è quello che
+  costa: `button-default_on-intro` stava nella lista dei **quindici underscore** di `CLAUDE.md`,
+  cioè la cache era anche lì, e lo stesso file nominava `button-default_on-color` due sezioni più
+  su, nell'elenco delle famiglie con `Is Link`. *Un file che si contraddice su un nome non lo
+  segnala: risponde con quello che gli chiedi.* Corretto in `CLAUDE.md`.
+
+Dopo: **zero orfani** oltre ai quattro dichiarati; `npx tsc --noEmit` pulito; i tre cancelli Code
+Connect verdi — `check_template_variants` PROBLEMI: 0 (5 nodi assenti dichiarati),
+`check_template_enums` 185 template e nessun drift, `check_template_props` 346 template e
+nessuna property letta e non dichiarata.
+
+> **Il predicato che le trova costa una riga, e non è quello che si ha voglia di scrivere.** Le
+> tre cache indirizzano tutte per **id**, quindi nessuna si rompe mai: il cartiglio disegna, il
+> template compila, il gate degli enum è verde. L'unica domanda che le smaschera è *«il nome
+> scritto qui accanto è ancora il nome di quel nodo?»* — cioè un join, non una verifica.
+
+### Aperta
+
+- **§83-a.** La guardia del tier verifica tre carrier **dentro Figma**; il `// component=` è il
+  quarto e sta nel repo, e oggi nessuno lo confronta. Il join fatto a mano in questo giro va
+  messo in `ancore.mjs` accanto a `--dai-template`, che quel commento lo legge già: costa
+  l'elenco dei set, che il gate degli enum scarica comunque.

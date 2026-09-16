@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=17988-112551
 // source=kit_posteit_current/includes-da/object/pills-light-infotabs.html
-// component=tab-content
+// component=.tab-content
 import figma from 'figma'
 
 const instance = figma.selectedInstance

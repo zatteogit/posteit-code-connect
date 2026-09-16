@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=19441-4986
 // source=kit_posteit_current/assets-da/core/js/poste-it.js:264
-// component=carousel-track
+// component=.carousel-track
 import figma from 'figma'
 
 const instance = figma.selectedInstance
