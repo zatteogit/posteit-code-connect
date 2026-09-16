@@ -6077,7 +6077,11 @@ naturalmente; e la radice vuole la linea `STRETCH` con l'etichetta centrata sopr
 perché **non c'è un consumatore che dica se la misura 364 sia quella giusta**, e una conversione
 senza un caso reale calibra sul nulla.
 
-## §89 — Il gutter fra le sezioni: dichiarato 80, reso su tre valori
+## ~~§89~~ — CHIUSA il 16/09: gutter a 80 su tutte e dieci le page
+
+Eseguita (decisione dell'utente): 30 sezioni rispostate sulla sola `x`, guardia per nodo su
+larghezza, altezza e `y`. Dieci page su dieci a **80**, tutte a `y=0`, partenza da 0. Cancello
+identico 4/4. Il censimento che l'aveva aperta:
 
 `CLAUDE.md` dichiara `.Documentation:section/gap` = **80** e il cancello dell'ordine della tavola
 lo verifica. Misurato il 12/09 sulle dieci page di libreria:
@@ -6169,7 +6173,13 @@ Content sections 1, Extra 1); i peggiori sono `divider-separator` (−174), `.ca
 e qualunque regola si scelga tocca 221 blocchi con 170 che oggi stanno bene. *Il numero che
 decide non è 48: è 170.*
 
-### §90-d — aggiornata il 16/09: l'inversione descrive già la realtà, il tier no
+### ~~§90-d~~ — CHIUSA il 16/09: tier invertito
+
+Eseguita (decisione dell'utente): `table-responsive-viewport` è ora `COMPONENT`, `table` è
+`BUILDING BLOCK`. Cinque legami per parte, i nomi dei blocchi, le pill e la dichiarazione in
+prosa. ⚠ I **nomi dei set non cambiano** — fra i due tier pubblicati il nome non discrimina —
+quindi nessun template Code Connect e nessuna riga della fotografia da toccare. Misura che la
+sostiene, sotto:
 
 Censite le istanze di `table` su tutto il file: **46**, di cui le **40 composte in pagina** (su
 `ui-elements-form`) stanno **tutte dentro `table-responsive-viewport`**. Le 6 fuori sono dentro

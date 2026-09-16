@@ -20645,3 +20645,42 @@ Quello che non concorda è il *tier*: `table` è COMPONENT pubblico e `table-res
 
 Identico 4/4 — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie,
 zero sbordi. Repo: `tsc` 0, i tre gate Code Connect verdi.
+
+## 16/09 — Il tier di `table` invertito, e il gutter uniformato
+
+Due decisioni dell'utente, eseguite. Cancello **identico 4/4** su tutte e due.
+
+### §90-d — `table-responsive-viewport` diventa il pubblico
+
+Il commento diceva *«forse il contenitore (viewport) dovrebbe essere il public component, e
+table un suo figlio... anche nei casi in cui non scrolla»*, e la misura lo sostiene: su **46**
+istanze di `table`, le **40 composte in pagina stanno tutte dentro il viewport**; le 6 fuori
+sono dentro le main di libreria (2 in `figure-table`, 4 nelle varianti del viewport stesso).
+**Nessuno compone `table` nudo.**
+
+Scambiati i **cinque legami per parte** (`surface`, `border`, `pill`, `label` e il `filo`), i
+due nomi dei blocchi, le due pill e la **dichiarazione in prosa** nelle descrizioni.
+
+> **I nomi dei set non cambiano, e non è una dimenticanza.** Fra componente e building block
+> il nome **non discrimina**: sono pubblicati tutti e due, e il primo carattere dice solo se il
+> pezzo esce in libreria. Il tier lo portano la pill, il nome del blocco, il colore legato e la
+> prosa della descrizione — quattro carrier, nessuno dei quali è il nome. *Quindi questa
+> inversione non tocca né un template Code Connect né una riga della fotografia*, che è
+> l'opposto di ogni rinomina fatta oggi.
+
+### §89 — Il gutter a 80, dove il file lo dichiara
+
+Tre valori convivevano sulle dieci page: **80** su Display, **100** su Content sections e
+Action, **76** sulle altre sei. Uniformati a 80 — `.Documentation:section/gap` — con **30
+sezioni** rispostate sulla sola `x` e la guardia per nodo che larghezza, altezza e `y` non si
+muovano. Dopo: dieci page su dieci a gutter 80, tutte a `y=0`, tutte con partenza da 0.
+
+### Il conteggio che verifica
+
+La guardia del tier dà **222 cartigli, zero difetti**, e i conti si muovono **esattamente di
+quanto devono**: `atom 54 → 52` (i due involucri cancellati stamattina) e lo scambio
+`table`↔`viewport` a somma zero (`comp 89`, `bb 51`).
+
+> **Un conteggio che si muove del numero previsto è una verifica; uno che si muove e basta è
+> un'impronta.** Le impronte del cancello dicono «qualcosa è cambiato»; il conto per tier dice
+> *che cosa*, e qui dice che è cambiato solo ciò che volevo cambiare.
