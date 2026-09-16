@@ -20461,3 +20461,43 @@ libreria convivono **tre valori**: 80 su Display (dopo questo giro), **100** su 
 e Action, **76** sulle altre sei. `RESIDUI.md` §89. Non l'ho uniformato perché sono otto page e
 l'utente stava lavorando a mano proprio lì: è una passata da concordare, non da infilare in una
 verifica.
+
+## 16/09 — I commenti nuovi: `posteid-logo-spid` diventa atom (1 di 4)
+
+Otto commenti nuovi sul file, tutti dell'utente, risolti all'**offset dentro la sezione** perché
+sono appuntati alle sezioni e non ai componenti. Esecuzione autorizzata («vai») nell'ordine
+proposto; questa è la **prima voce**, le altre tre restano.
+
+### Fatto: `posteid-logo-spid` → ATOM
+
+Il commento diceva «dovrebbe essere atom», e la misura lo conferma senza ambiguità: **1 solo
+ospite** (`accordion_posteid-credentials`), **zero istanze composte in pagina**. Per il criterio
+«lo usa l'utente?» è un atomo.
+
+Cambiati i **tre carrier** più i legami di colore — cinque, non uno, perché il tier del cartiglio
+sta in `surface`, `border`, `pill` e `label`, non solo nella pill:
+
+| nodo | campo | da | a |
+|---|---|---|---|
+| blocco | `fills` | `tier/public/surface` | `tier/atom/surface` |
+| blocco | `strokes` | `tier/public/border` | `tier/atom/border` |
+| `pill` | `fills` | `tier/public/pill` | `tier/atom/pill` |
+| testo della pill | `fills` | `tier/public/label` | `tier/atom/label` |
+| `filo` | `fills` | `tier/public/border` | `tier/atom/border` |
+
+Più il **punto** in testa al nome del set (che è la condizione tecnica della non-pubblicazione,
+non una convenzione grafica), il nome del blocco e i due TEXT. Ogni legame scritto col valore
+**risolto prima del binding** — il render legge il grezzo — e verificato per nodo nella stessa
+passata: 5 su 5.
+
+**E la quarta cache del nome è stata aggiornata nello stesso giro**: il template Code Connect
+`code-connect/containment/posteid-logo-spid.figma.ts` portava `// component=posteid-logo-spid`,
+che una rinomina non tocca. `check_template_names` verde, `tsc` 0, fotografia riordinata.
+
+### Resta aperto di questo giro
+
+`.icon-link-arrow-forward` (zero consumatori, da marcare deprecato), `.icon-link-document` (6
+ospiti dentro `list-file-item`, da sciogliere sull'icona remota), il puntino del badge
+sull'header. E la **guardia del tier non è ancora stata riletta** in chiamata pulita: la
+verifica per nodo dice 5 su 5 sui legami, ma i tre carrier del cartiglio si confrontano solo
+con quella, e va corsa prima di chiudere.

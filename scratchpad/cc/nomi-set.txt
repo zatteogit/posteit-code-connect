@@ -31,6 +31,7 @@
 # questa lista: il gate li salta per prefisso, ed e' una dichiarazione, non una deroga.
 #
 # page	nome	id
+
 Content sections	abstract-default	3155:74312
 Content sections	abstract-login	2958:18847
 Content sections	abstract-logo	2894:47135
@@ -78,6 +79,7 @@ Display	.media-trendy-background	18462:11680
 Display	.media-trendy-subject	8847:24224
 Display	.offer-box	8827:10724
 Display	.panel-showcase-image	11777:62
+Display	.posteid-logo-spid	18462:11807
 Display	abstract-advantage	12415:18271
 Display	accordion	10712:139
 Display	accordion-header-closed-lg	2448:21952
@@ -138,7 +140,6 @@ Display	media_wizard	11760:2736
 Display	object-related	11304:10483
 Display	panel-showcase	645:11491
 Display	password-requirement	11861:10755
-Display	posteid-logo-spid	18462:11807
 Display	posteid-user-link	18462:11862
 Display	summary-field	11305:10474
 Display	table	10697:238
