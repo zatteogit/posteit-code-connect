@@ -177,6 +177,36 @@ lavora. Tutto il resto si apre su richiesta.
   la lista raddoppia); e si distingue l'istanza **autorata** da quella **ereditata** —
   camminando, dentro un'INSTANCE si entra solo per raggiungere i suoi SLOT.
 
+  ⚠⚠ **E «solo per raggiungere i suoi SLOT» NON vuol dire «solo i suoi figli diretti di tipo
+  SLOT»: lo slot puo' stare a QUALUNQUE profondita' dentro il riflesso** (misurato il 16/09).
+  Su `content-panel` la catena e' `INSTANCE > content-wrap > container > row > SLOT`, cioe' lo
+  slot e' al **quarto** livello: una camminata che sull'INSTANCE guarda `x.children.filter(c =>
+  c.type === 'SLOT')` trova zero e **torna indietro**, buttando via tutto il sottoalbero. Non
+  fallisce e non lo dichiara: risponde un numero plausibile. Costo reale: `banner-campaign`
+  censito a **ZERO istanze** su 204 bande quando ne ha **28 su otto pagine**, e su quello zero
+  era gia' stato scritto un residuo e risposto su due thread. La forma che regge scende in
+  **tutto** e conta solo cio' che e' stato raggiunto ATTRAVERSO uno slot:
+
+  ```js
+  async function cam(x, dentroSlot) {
+    if (x.type === 'INSTANCE') { if (dentroSlot) conta(x);
+      for (const c of x.children) await cam(c, false); return; }      // il riflesso: non si conta
+    if (x.type === 'SLOT') { for (const c of x.children) await cam(c, true); return; }
+    if (x.children) for (const c of x.children) await cam(c, dentroSlot);
+  }
+  ```
+
+  ⚠ **E il numero che ne esce e' piu' grande: su `panel`, 271 istanze sulle 204 bande contro le
+  214 del predicato vecchio.** I 57 in piu' non sono una categoria diversa: sono istanze che il
+  filtro sui figli diretti **non poteva raggiungere**, e stanno tutte sulle bande md e lg (su xs e
+  sm i due predicati danno lo stesso numero). Tutte e 271 puntano a una variante viva.
+  ⚠ **Che siano autorate o default ereditati NON e' stato misurato**: l'avevo scritto come un
+  fatto e era un'ipotesi, e almeno alcune — i due `lead` di `landing` e `premium` — sono
+  certamente autorate. La distinzione va fatta prima di ri-puntarle, non dopo: *un default
+  ereditato non si ri-punta, si cambia sulla main*, e `instance.overrides` non basta a dirlo
+  perche' e' gia' dichiarato incompleto. Conseguenza immediata: «`accent` e `lead` hanno zero
+  consumatori» (§75-bis) e' falso comunque — renderizzati ci sono.
+
   > **Non esiste un «usabile solo dentro i public component»**: o il componente e' pubblicato,
   > o lo slot del componente pubblico resta col solo contenuto di default. La condizione posta
   > dall'utente non si realizza, e la risposta e' quindi il primo ramo.

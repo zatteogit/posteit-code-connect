@@ -4958,23 +4958,67 @@ dedicate `content_showcase` e `content_campaign` come le altre nove, e ri-puntar
 Non è stato scritto niente: (b) muove dei consumatori, (a) lascia due blocchi fuori forma.
 Risposte sui thread (1929253574 e 1929253602).
 
-### 75-l · `banner-campaign` ha zero consumatori mentre il kit la rende su quattro pagine — 🔴 aperta, da misurare
+### ⚠ 75-l · «`banner-campaign` ha zero consumatori» era FALSO, e il colpevole era il mio predicato — ✅ CHIUSA il 16/09
 
-Uscita da §75-k. Nel kit `includes-da/object/pills-campaign-alfa-01.html` è incluso da
-`serv-online-pagamenti.shtml:168`, `landing.shtml:192`, `premium.shtml:177` e
-`scheda-default.shtml:529` — quattro **pagine di produzione** del ciclo, più la demo
-`ui-elements-components.shtml:122`. In Figma il set `banner-campaign` (`3416:10480`) ha **zero**
-istanze in tutte e 204 le bande.
+La voce precedente diceva che `banner-campaign` non ha istanze sulle 204 bande mentre il kit la
+include su quattro pagine, e proponeva due rami di indagine di cui uno («quattro pagine con una
+fascia mancante a Σ 0, cioè una compensazione») era allarmante. **Era tutto sbagliato, e non per
+poco**: `banner-campaign` ha **28 istanze su otto pagine** — `landing`, `premium`,
+`scheda-default` (3 per banda ciascuna), più `cerca`, `home`, `brand`, `serv-online-pagamenti`,
+`serv-online-spedizioni`.
 
-Su `scheda-default — lg` ci sono **tre** istanze di `content-panel/column=full` chiamate
-`content-campaign-alfa`: il nome del layer promette la campagna, il `mainComponent` dice un
-pannello generico. Da misurare: se quelle tre rendono davvero la campagna (e allora
-`banner-campaign` è il doppione, come `posteid-user-link` di §75-g) oppure se non la rendono
-affatto (e allora sono quattro pagine con una fascia mancante che il cancello delle altezze non
-vede perché il pannello, per caso o per compensazione, è alto uguale).
+**Il difetto era nel predicato della camminata, ed è una precisazione della regola del tier.**
+`CLAUDE.md` dice *«dentro un'INSTANCE si entra solo per raggiungere i suoi SLOT»*, e io l'avevo
+scritto come `x.children.filter(c => c.type === 'SLOT')` — cioè **i figli DIRETTI**. Ma lo slot
+può stare a qualunque profondità dentro il riflesso: su `content-panel` la catena è
 
-⚠ **Il secondo ramo è il più insidioso e va escluso per primo**: una fascia mancante su quattro
-pagine a Σ 0 vorrebbe dire una compensazione, cioè la classe «due errori che si annullano».
+```
+INSTANCE content-panel > content-wrap > container > row > SLOT Panel Full > panel > SLOT Content > banner-campaign
+```
+
+Lo slot è al **quarto** livello. Il filtro sui figli diretti trova zero e **torna indietro**,
+buttando via l'intero sottoalbero — senza fallire, e rispondendo un numero perfettamente
+plausibile. È la classe 2 di `CLAUDE.md` nella sua forma peggiore: *un predicato che risponde
+«niente» senza fallire*, e su quel niente erano già stati scritti un residuo e due risposte sui
+thread.
+
+> **La firma che l'avrebbe fermato prima è una che questo file si è già data e che non ho
+> applicato: il conflitto fra due fonti.** Il kit dice che `pills-campaign-alfa-01.html` è incluso
+> da quattro pagine di produzione; il censimento diceva zero. *Un censimento che contraddice il
+> kit su una famiglia viva non è una scoperta: è un'ipotesi sul censimento* — e il costo di
+> verificarla era una camminata su un consumatore, cioè una chiamata.
+
+**Il predicato corretto**, che è ora anche in `CLAUDE.md`: si scende in **tutto**, e si conta solo
+ciò che è stato raggiunto **attraverso** uno SLOT dall'ultimo confine d'istanza.
+
+### ⚠ 75-l-bis · E il numero corretto risponde a un'ALTRA domanda — da tenere distinte
+
+Con il predicato giusto `panel` ha **271** istanze sulle 204 bande, contro le **214** del
+predicato vecchio. Misurato di quei 57:
+
+- stanno **tutti** sulle bande **md** e **lg**; su xs e sm i due predicati danno lo stesso numero
+  (53 e 53). Sono sparsi su 39 combinazioni pagina/tone;
+- **puntano tutti a una variante superstite** — `nonSuperstite: 0` — quindi la migrazione del §75
+  non ha lasciato orfani, e infatti tutte e 271 leggono oggi `breakpoint: ASSENTE`;
+- fra loro ci sono **3 `accent` e 2 `lead`**, cioè i due tone che §75-bis dava a **zero
+  consumatori**. Quella frase è falsa.
+
+> ⚠ **E qui ho ripetuto l'errore che stavo correggendo, nel giro stesso in cui lo correggevo.**
+> La prima stesura di questa voce diceva che i 57 sono «i default EREDITATI degli slot» e ne
+> faceva una tabella di due popolazioni. *Non l'avevo misurato*: era la spiegazione più comoda
+> per una differenza che non capivo, scritta nella forma di un fatto. Almeno due dei 57 — i
+> `lead` di `landing` e `premium` — sono certamente **autorati**, perché sono i pannelli
+> `main-pills-lead` che quelle due pagine hanno nel kit. La distinzione autorato/ereditato resta
+> **da misurare**, e va misurata *prima* di ri-puntare qualcosa: un default ereditato non si
+> ri-punta, si cambia sulla main — e `instance.overrides` non basta a dirlo, perché è già
+> dichiarato incompleto.
+
+*Un numero che non torna chiede una causa, e la prima causa che spiega tutto senza costare una
+misura è quasi sempre quella che si scrive e quasi mai quella vera.*
+
+⚠ **Le due risposte già pubblicate sui thread 1923723276 e 1923723228 contengono la frase
+sbagliata** e sono state corrette con un secondo messaggio: il verbale di una misura sbagliata non
+si cancella, si smentisce dove è stato scritto.
 
 ### 76 · I tre commenti di tassonomia su `Layout` sono una domanda sola, e la risposta è quattro blocchi — 🟡 misurata il 12/09, risposto sui thread
 
