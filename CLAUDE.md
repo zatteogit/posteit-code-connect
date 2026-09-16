@@ -528,7 +528,10 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   e `button-default_on-intro` a `button-default_on-color` (quest'ultimo era nella lista dei
   quindici underscore di questo file, cioè la cache era anche qui). *Un nome scritto accanto a un
   id non è una prova: è una didascalia, e la didascalia è l'unica cosa che una rinomina non
-  aggiorna.* Il censimento che le trova è il join nome-per-nome, e costa una riga.
+  aggiorna.* Il censimento che le trova è il join nome-per-nome, e dal 12/09 è un gate:
+  **`tools/check_template_names.mjs`** contro la fotografia `scratchpad/cc/nomi-set.txt` (267 set,
+  perimetro dichiarato page per page, e la fotografia si autoverifica sul conto). I primi due
+  carrier li verifica `tools/gate/tier.js` dentro Figma.
 - **Lo slug non è il nome del frame**: `bacheca` sta in `bacheca · Bacheca — sm`, `a02` in
   `pages/posteit/scheda-concept-a02-elenco-np.shtml`, e l'em dash `—` non sopravvive al
   trasporto verso `use_figma` (si costruisce con `String.fromCharCode(8212)`).

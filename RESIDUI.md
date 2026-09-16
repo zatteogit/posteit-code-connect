@@ -5489,12 +5489,32 @@ nessuna property letta e non dichiarata.
 > template compila, il gate degli enum è verde. L'unica domanda che le smaschera è *«il nome
 > scritto qui accanto è ancora il nome di quel nodo?»* — cioè un join, non una verifica.
 
-### Aperta
+### ~~Aperta~~ — §83-a CHIUSA il 12/09
 
-- **§83-a.** La guardia del tier verifica tre carrier **dentro Figma**; il `// component=` è il
-  quarto e sta nel repo, e oggi nessuno lo confronta. Il join fatto a mano in questo giro va
-  messo in `ancore.mjs` accanto a `--dai-template`, che quel commento lo legge già: costa
-  l'elenco dei set, che il gate degli enum scarica comunque.
+- ~~**§83-a.**~~ **Fatto, e NON dentro `ancore.mjs`.** Quello legge già il `// component=`, ma lo
+  usa come chiave di un join con `scratchpad/gate/figma-*.json` — una fotografia di prima del
+  riordino delle page (i suoi file si chiamano ancora `figma-containment`, `figma-action`, e
+  `Containment` è confluita in `Display` il 03/09). Appendere lì il controllo avrebbe fondato un
+  gate nuovo su uno snapshot stantio, cioè la trappola scritta due sezioni più su.
+  Il gate sta quindi in **`tools/check_template_names.mjs`**, con la sua fotografia
+  **`scratchpad/cc/nomi-set.txt`** — 267 set, rigenerata in una `use_figma` sola, col **perimetro
+  dichiarato dentro la fotografia**: `Content sections 14 · Action 13 · Display 96 · Feedback 15 ·
+  Input 21 · Navigation 39 · Overlay 4 · Layout 19 · Image assets 44 · Extra 2 · Foundations 0 =
+  267`, più le esclusioni scritte (`Cover`, `Pages`, `.backup`, i tre separatori).
+  Tre cose che fa e che non sono ovvie:
+  1. **la fotografia si autoverifica**: se il conto dichiarato nell'intestazione non torna con le
+     righe, esce `2` invece di emettere un verdetto. *Una fotografia troncata a metà non si vede —
+     risponde a tutto, con meno nomi.*
+  2. **le icone e le illustrazioni della library esterna sono DICHIARATE, non derogate**: 93
+     template puntano a `base/…` e `dettaglio/…`, che per direttiva non negoziabile sono main
+     **remoti** e quindi non possono essere set di questo file. Il gate li conta e li nomina,
+     invece di filtrarli in silenzio.
+  3. **un difetto esce col candidato**: il join sa già qual è il nome giusto (differenza di sola
+     grafia, punto in testa, maiuscole) e lo stampa. *Un difetto senza candidato manda a cercare a
+     mano ciò che il join sa già.*
+  Verificato che **fallisca**, non solo che passi: rimettendo `Ripple` al posto di `.ripple` il
+  gate risponde `PROBLEMI: 1` e nomina `.ripple`. Oggi: **258 confrontati, 93 remoti dichiarati,
+  4 nodi assenti dichiarati, PROBLEMI: 0.**
 
 ---
 

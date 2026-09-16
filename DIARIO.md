@@ -20010,3 +20010,21 @@ non sono lo stesso zero*.
 **Cancello identico 4/4** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), 204 frame, zero
 stantie, zero sbordi — necessario e non sufficiente per il ritaglio, dove la prova è il raster.
 Dettaglio in `RESIDUI.md` §84.
+
+### E §83-a chiusa: il quarto carrier del nome ha il suo gate
+
+Il join fatto a mano nel giro precedente è diventato **`tools/check_template_names.mjs`**. Non
+dentro `ancore.mjs`, che pure il `// component=` lo legge già: lo usa come chiave di un join con
+`scratchpad/gate/figma-*.json`, e quei file si chiamano ancora `figma-containment` e `figma-action`
+— page che il 03/09 sono confluite in `Display`. *Appendere un gate nuovo a uno snapshot stantio è
+la trappola che questo file si è già scritto.*
+
+La fotografia è nuova (`scratchpad/cc/nomi-set.txt`, 267 set) e porta il **perimetro dichiarato
+dentro di sé**, page per page col conto — che è anche un'autoverifica: se il totale dichiarato in
+testa non torna con le righe, il gate esce `2` invece di emettere un verdetto. E le 93 icone e
+illustrazioni della library esterna non sono filtrate in silenzio: sono **contate e nominate**,
+perché per direttiva sono main remoti e non possono essere set di questo file.
+
+Verificato che fallisca, non solo che passi: rimettendo `Ripple` al posto di `.ripple` il gate dice
+`PROBLEMI: 1` **e nomina il candidato**. Oggi 258 confrontati, 4 nodi assenti dichiarati,
+`PROBLEMI: 0`.
