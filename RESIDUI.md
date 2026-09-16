@@ -5195,3 +5195,26 @@ un ciclo, che la skill `figma-use` vieta). Ora **PROBLEMI: 0**, `check_template_
 > `removed: false`, esattamente la forma che `CLAUDE.md` descrive per `remove()` su un COMPONENT.
 > Nessuno dei due è citato da un template. *Un set che sparisce da un censimento per page non è
 > per forza cancellato: può essere vivo e senza casa.*
+
+### §81-bis — E i cinque cancelli, eseguiti tutti (12/09, col `FIGMA_TOKEN` dell'utente)
+
+`copertura_cc` chiede un token REST e per questo era rimasto fuori da diversi giri. Eseguito:
+
+| cancello | esito |
+|---|---|
+| `check_template_variants` | **PROBLEMI: 0** (dopo la rigenerazione di §81) |
+| `check_template_enums` | **nessun drift**, 185 template |
+| `check_template_props` | **nessuna property letta e non dichiarata**, 346 template, 5 nodi assenti *dichiarati* |
+| `copertura_cc` | **0 orfani non dichiarati**, 0 scoperti deprecati, 6 orfani dichiarati, **15 scoperti produttivi** (il backlog noto, invariato) |
+| `npx tsc --noEmit` | **0** |
+
+> **Due fotografie nello stesso repo, e solo la più vecchia era stantia.** Rigenerati dalla REST
+> anche `component-props.json` e `component-props-ricco.json`: escono **identici byte per byte** a
+> quelli in repo, perché li aveva già rifatti il giro precedente (`04f4646`). `varianti-vive.txt`
+> era invece fermo al quinto giro (`7a61c66`). *La staleness non è una proprietà del repo né dello
+> strumento: è una proprietà di ogni singola fotografia, e va letta sulla sua data — il che vuol
+> dire che «gli snapshot sono freschi» non è mai una risposta, «questo snapshot è del …» sì.*
+
+⚠ Il token è stato passato **in ambiente sulla singola chiamata** e non compare in nessun file del
+repo (verificato con un `grep` sul valore, non sul segnaposto). Essendo transitato in chiaro nel
+transcript di una sessione remota, va comunque **rigenerato in Figma**.
