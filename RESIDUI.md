@@ -5254,3 +5254,119 @@ un ciclo, che la skill `figma-use` vieta). Ora **PROBLEMI: 0**, `check_template_
 ⚠ Il token è stato passato **in ambiente sulla singola chiamata** e non compare in nessun file del
 repo (verificato con un `grep` sul valore, non sul segnaposto). Essendo transitato in chiaro nel
 transcript di una sessione remota, va comunque **rigenerato in Figma**.
+
+## §82 — Che cosa di `Layout` viene usato davvero, e che cosa fa differenza (censimento, 12/09)
+
+Domanda dell'utente: *«capire cosa in layout viene effettivamente usato E FA LA DIFFERENZA nella
+costruzione delle pagine. Vedo ricette che si somigliano troppo, con valori che probabilmente
+vengono applicati in locale e non tramite variabile.»*
+
+Tradotta in tre predicati, perché «si somigliano troppo» da solo accusa mezza libreria — su questo
+file «firma strutturale identica» ne accusa 555 su 990, cioè descrive sé stesso:
+
+1. **viene usato?** — consumatori camminando le 204 bande, non `getInstancesAsync`;
+2. **fa differenza?** — che cosa cambia fra varianti sorelle, radice **e** figli;
+3. **chi porta il valore?** — legato o scritto sul nodo.
+
+⚠ **Perimetro dichiarato**: la camminata entra in un'INSTANCE **solo attraverso i suoi SLOT**,
+quindi un componente di Layout usato dentro gli interni di un altro componente è invisibile per
+costruzione. Per gli atom (`.tab-panel`, `.offcanvas-panel`, `.content-*-pattern`) «zero in
+composizione» è atteso e **non è un finding**; per `grid-row`, `grid-column`, `panel` e `content`,
+che sono componenti di composizione, lo è.
+
+### 1. Il numero di testa: la libreria di Layout non è usata dove conta
+
+| | a mano | istanze | grezzo |
+|---|---:|---:|---:|
+| righe (`row*`) | **1016** | 171 | **86%** |
+| colonne (`col*`) | **1214** | 247 | **83%** |
+
+E le istanze che ci sono usano **una ricetta sola**: `grid-row recipe=base` **171 su 171**,
+`grid-column recipe=xs-12` **247 su 247**. Cioè le altre quattro ricette di riga e le altre sette
+di colonna hanno **zero consumatori in composizione**.
+
+> **Due misure indipendenti che tornano alla cifra.** Il censimento dell'uso (per
+> `mainComponent.parent`) e il conteggio grezzo-vs-istanza (per `type`) sono passate diverse e
+> danno **171** e **247** tutt'e due. Non è una conferma di comodo: è il controllo che il
+> predicato «è un'istanza di Layout» e il predicato «si chiama `row`/`col` ed è un FRAME»
+> partizionino davvero la stessa popolazione.
+
+⚠ **E questo ri-apre §65.** Quella voce — *«Le pagine di esempio autorano righe e colonne a
+mano»* — è segnata «i QUATTRO passi CHIUSI il 09/09». I passi saranno anche stati fatti, ma la
+migrazione **non è arrivata**: 86% e 83% non sono un residuo, sono lo stato. Va ri-misurata prima
+di citarla, che è la regola generale su ogni voce di questo file.
+
+### 2. `grid-row` è un 2×2 enumerato come cinque valori
+
+Diffando i **figli** e non solo la radice, le cinque ricette differiscono per **un campo ciascuna**:
+
+| ricetta | margine sopra | gap verticale fra le linee | usata |
+|---|---|---|---:|
+| `base` | — | `itemSpacing → g/gutter-width` | **171** |
+| `spaced` | `paddingTop → c/main/row-space/margin-top` | — | 0 |
+| `fixed` | — | `counterAxisSpacing → spacing/4` | 0 |
+| `spaced-fixed` | `paddingTop` | `counterAxisSpacing → spacing/4` | 0 |
+| `card-group` | — | `counterAxisSpacing → spacing/3` | 0 |
+
+Sono **due domande indipendenti** — *ha il `row-space` sopra?* e *quale gap fra le linee?* —
+enumerate nei loro esiti. È esattamente la lezione del 31/07 già scritta in `CLAUDE.md`: *si
+fattorizzano le domande, non si enumerano gli esiti*; e `spaced-fixed` è la prova, perché il suo
+nome **è** la congiunzione degli altri due.
+
+### 3. Un asse che non fa niente, e uno che forse
+
+- **`.content-multiwrap-pattern`, asse `bordo`**: 4 varianti (`pattern` × `bordo`), e diffando i
+  figli restano **due** gruppi — `bordo=top` ≡ `bordo=bottom` per tutt'e due i pattern. L'asse ha
+  due valori che producono lo stesso albero. O è morto, o doveva fare qualcosa e non lo fa.
+- **`.offcanvas-panel`, asse `level`**: `none|0|1|2`, e le quattro varianti sono **identiche**
+  radice e figli (`metadata/panel-id`, `metadata/menu-name`, SLOT `Items`). Da misurare più a
+  fondo del secondo livello prima di concludere.
+
+### 4. I valori scritti sul nodo dove il token esiste già
+
+Questa è l'ipotesi dell'utente, e ha un caso pulito:
+
+- ⚠ **`content-multiwrap` porta `itemSpacing: −32` LETTERALE**, e il token
+  **`component/main/multiwrap/adjacent-margin-top` = −32 ai quattro modi ESISTE**, con l'ancora
+  scritta (`.content-multiwrap + .content-multiwrap`, `core.css:8196`). Valore giusto, carrier
+  sbagliato — e il token era stato creato apposta (PR #83) perché i due fatti del kit restassero
+  due portatori distinti.
+- **`panel tone=xs-basic` porta `paddingTop: 16` / `paddingBottom: 16` letterali**, dove il
+  fratello `tone=basic` non porta padding e `tone=default`/`accent`/`lead` legano un token. È
+  l'**incoerenza fra fratelli**, il rilevatore migliore del file: qui non dice ancora chi ha
+  ragione, dice che due sorelle dello stesso asse rispondono in due modi.
+
+> ⚠ **Ma l'ipotesi NON regge sulle larghezze, ed è il controllo che serviva.** Delle 1214 colonne
+> a mano, **171 portano un `maxWidth` legato** e le altre **1043 non ne portano nessuno** — perché
+> sono `FILL` a piena larghezza, che è la forma **giusta** e non chiede un token. Cioè sulle
+> colonne il difetto non è «valore letterale invece che variabile»: è che la **ricetta** viene
+> scavalcata, mentre il token no. *Contare anche la popolazione sana è ciò che distingue le due
+> diagnosi, e portano a due lavori diversi.*
+
+### 5. Il vocabolario di `grid-column`: due famiglie per la stessa quantità
+
+Cinque ricette legano `tech/grid/width/content/recipe/xs-12-sm-*`, tre legano
+`content/col-sm-8`, `content/col-md-10`, `content/col-6`. È la classe che `CLAUDE.md` nomina —
+*due schemi per la stessa quantità avevano prodotto due token identici alla cifra*. E
+`recipe=xs-12-sm-7` ha `maxWidth` **senza** `minWidth` mentre le sorelle hanno la coppia: è §70,
+già aperta, qui confermata.
+
+### Che cosa NON autorizza questo censimento
+
+Nessuna cancellazione. Una ricetta a zero consumatori **in composizione** non è una ricetta morta:
+il criterio resta l'**ancora nel kit**, e `spaced`/`fixed`/`card-group` mappano `row-space`,
+`row-fix` e la griglia di card, che nel kit esistono. Il finding non è «togliamole», è: **il
+modello enumera dove dovrebbe fattorizzare, e le pagine non lo usano comunque.**
+
+### Aperte, in ordine di valore
+
+- **§82-a.** Le 1016 righe e 1214 colonne a mano: è la voce §65 da ri-misurare e ri-decidere, non
+  da citare come chiusa. È di gran lunga il numero più grosso di questo file.
+- **§82-b.** `grid-row`: fattorizzare i cinque valori in due assi (`space` booleano ×
+  `gap` a tre valori), oppure dichiarare che l'enumerazione è voluta. Decisione dell'utente.
+- **§82-c.** `itemSpacing −32` di `content-multiwrap` legato al token che esiste già.
+- **§82-d.** L'asse `bordo` di `.content-multiwrap-pattern`: misurare sotto il secondo livello, e
+  se non fa niente cancellarlo.
+- **§82-e.** `.offcanvas-panel level`: stessa domanda.
+- **§82-f.** `panel tone=xs-basic`: il padding 16/16 va legato o dichiarato locale.
+- **§82-g.** `grid-column`: una famiglia di token sola per la rampa.
