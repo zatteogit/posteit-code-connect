@@ -20501,3 +20501,79 @@ ospiti dentro `list-file-item`, da sciogliere sull'icona remota), il puntino del
 sull'header. E la **guardia del tier non è ancora stata riletta** in chiamata pulita: la
 verifica per nodo dice 5 su 5 sui legami, ma i tre carrier del cartiglio si confrontano solo
 con quella, e va corsa prima di chiudere.
+
+## 16/09 — I commenti nuovi, quattro voci eseguite: e una regola di `CLAUDE.md` cade
+
+Seguito del giro precedente. Le prime tre voci vanno lisce; la quarta smentisce una regola che
+avevo scritto io quattro giorni fa.
+
+### `.icon-link-document` sciolto, e i due involucri marcati
+
+La misura che ha deciso: **le sei istanze dell'atom dentro `list-file-item` rendevano 24×24 in
+`HUG`, non 690**. L'atom è largo 690 sulla main e 24 in ogni consumatore, perché hugga attorno al
+suo unico figlio — quindi sostituirlo con l'icona remota diretta **non poteva muovere niente**, e
+infatti non ha mosso niente (sei varianti, zero delta sulle scatole).
+
+> **E il modello giusto era già dentro lo stesso componente, tre varianti più in là.** In
+> `list-file-item` il `delete-icon` è un'istanza remota **diretta** di `base/036a-delete-m`,
+> mentre il `document-icon` passava per un atom locale. Il kit non distingue i due casi.
+> *L'incoerenza fra fratelli non ha avuto bisogno del kit per aprire il caso: è bastato guardare
+> due figli dello stesso genitore.*
+
+Dopo lo scioglimento **entrambi** gli atom sono a zero consumatori (`.icon-link-arrow-forward` lo
+era già prima, su tutto il file), e sono stati marcati `⛔ DEPRECATO`.
+
+> ⚠ **Il marcatore va in CODA al nome, non in testa.** Il punto iniziale non è una convenzione
+> grafica: *è* la condizione tecnica che tiene l'atom fuori dalla library pubblicata, e un
+> simbolo davanti la spegnerebbe — oltre a far scattare la guardia del tier, che legge
+> `name.charAt(0) === '.'`. Primo carattere verificato dopo la scrittura: `.` su tutti e due.
+
+E non sono deprecati perché senza ancora: **l'ancora nel kit c'è ed è viva** per tutti e due
+(`076a-description-m-primary33` e `001b-arrow-forward-m-primary33` in `core.css`). Sono deprecati
+perché sono un involucro attorno a un'icona che sta già nella library esterna — che è
+esattamente quello che diceva il commento.
+
+### Il puntino del badge: il kit lo dice, e il file lo sbagliava due volte
+
+`.icon.icon-alert::before` — `core.css:7926` — è `position: absolute`, `right: 2px`, `top: 6px`,
+`0.6rem`, bordo 1px. ⚠ **E il blocco contenitore è lo span `.icon.icon-alert` stesso**, che porta
+`position: relative`: i due numeri si contano dalla scatola **24×24 dell'icona**, non dal `wrap`
+che la ospita. Misurato sul DOM, identico alle quattro bande: span 24×24, `::before` **9,59375**
+(lo snap a 1/64 di `0.6rem`) a `right 2` / `top 6`.
+
+In Figma i due `icon-alert` **non concordavano fra loro**, ed erano sbagliati tutti e due:
+
+| | destra dall'icona | top dall'icona |
+|---|---:|---:|
+| kit | **2** | **6** |
+| `area=public` | 2 ✓ | **0,2** ✗ |
+| `area=my` | **12** ✗ | **−3,8** ✗ |
+
+Il secondo aveva il puntino **sopra il bordo superiore** della campanella. Corretti tutti e due;
+la larghezza resta **9,6** contro 9,59375 — `0.6rem` è intenzionale, si converte e basta, e lo
+scarto è 0,006: nominato, non inseguito.
+
+### ⚠ E qui cade la regola: la `y` di un ABSOLUTE sulla main **può** propagare
+
+`CLAUDE.md` diceva, senza qualificazioni, che *«la `y` di un figlio ABSOLUTE scritta sulla MAIN
+non arriva alle istanze VIVE»* — misurato il 12/09 su `box-message-default-medium`. Qui il gesto
+è lo **stesso** (x e y su un nodo `ABSOLUTE` dentro due varianti di un set) e ha propagato su
+**8 istanze vive su 8**, rilette in chiamata pulita.
+
+> **Il discriminante fra i due casi non è noto, e non si deduce: si misura.** La verifica costa
+> una rilettura in chiamata pulita sui consumatori, ed è l'unica cosa che separa «fatto» da
+> «main e istanze divergenti senza che niente lo dica». *Una regola scritta su un caso solo è
+> una previsione, non una legge — e la forma giusta di scriverla non è «non propaga» ma
+> «verifica che abbia propagato».* Voce corretta in `CLAUDE.md`.
+
+### Cancello
+
+**Identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie,
+zero sbordi. Guardia del tier: 224 cartigli, zero difetti, e i conti si muovono di **uno solo**
+(`atom 53 → 54`, `comp 90 → 89`), che è il retier e nient'altro. Repo: `tsc` 0,
+`check_template_names` 0, `check_template_variants` 0, `check_template_enums` 185 senza drift.
+
+> **Le cache del nome sono tre, e una rinomina in Figma non ne tocca nessuna.** Ogni rinomina di
+> questo giro — `.posteid-logo-spid`, e i due `⛔ DEPRECATO` — ha richiesto di aggiornare a mano
+> il `// component=` del template Code Connect e la fotografia. Il gate lo ha detto subito
+> (`PROBLEMI: 2`), che è il verso giusto in cui sbagliare.

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12135-10807
 // source=kit_posteit_current/includes-da/object/object-related-01.html
-// component=.icon-link-arrow-forward
+// component=.icon-link-arrow-forward ⛔ DEPRECATO
 import figma from 'figma'
 
 // La freccia avanti blu: `001b-arrow-forward-m-primary33.svg`.

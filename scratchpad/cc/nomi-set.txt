@@ -68,8 +68,8 @@ Display	.carousel-arrows	6251:104558
 Display	.carousel-b	6428:97579
 Display	.carousel-dots	14378:122150
 Display	.carousel-track	19441:4986
-Display	.icon-link-arrow-forward	12135:10807
-Display	.icon-link-document	12135:10803
+Display	.icon-link-arrow-forward ⛔ DEPRECATO	12135:10807
+Display	.icon-link-document ⛔ DEPRECATO	12135:10803
 Display	.level-range	10593:23900
 Display	.level-range-value	609:5107
 Display	.media-detailed-image-vertical	8750:12957

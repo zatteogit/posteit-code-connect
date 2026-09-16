@@ -784,8 +784,14 @@ property, la variante conserva **il proprio id** (quindi le istanze la seguono),
 la key pubblicata del set vengono ri-chiavate. Vanno ripristinati a mano **ordine e `x`/`y`** della variante,
 e il legame `visible` si scrive **dopo** il rientro (prima punta alla property vecchia), col merge di cui sopra.
 
-⚠ **La `y` di un figlio `ABSOLUTE` scritta sulla MAIN non arriva alle istanze VIVE, e non lo
-dichiara** (misurato il 12/09 su `box-message-default-medium`, 12 varianti e 16 consumatori). La
+⚠ **La `y` di un figlio `ABSOLUTE` scritta sulla MAIN PUO' non arrivare alle istanze VIVE, e non lo
+dichiara — ma NON e' una legge, e va provata caso per caso** (16/09). Questa voce diceva «non arriva»
+senza qualificazioni, e il 16/09 lo stesso identico gesto — `x` e `y` su un `icon-alert` `ABSOLUTE`
+dentro due varianti del set `header` — ha **propagato su 8 istanze vive su 8**. Il discriminante fra i
+due casi non e' noto e non si deduce: *si misura, e la misura e' una rilettura in CHIAMATA PULITA sui
+consumatori*, che costa una chiamata e chiude la domanda. **Scrivere e poi non verificare e' l'unico
+errore vero**, perche' lascia main e istanze divergenti senza che niente lo dica. Il caso in cui non
+propago' (misurato il 12/09 su `box-message-default-medium`, 12 varianti e 16 consumatori): la
 scrittura attecchisce, la main la rilegge, e **un'istanza creata dopo la eredita** — quindi ogni
 controllo fatto sul componente o su una sonda nuova assolve. Le istanze che esistevano restano al
 valore vecchio, `instance.overrides` non le riporta (è già dichiarato incompleto), e scrivere la `y`

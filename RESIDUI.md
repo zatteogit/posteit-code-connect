@@ -6102,3 +6102,47 @@ sezioni dentro una verifica che lui ha chiesto sarebbe stato il tipo di iniziati
 prende. E prima di uniformare va deciso se **100** su Content sections e Action sia deliberato —
 sono le due page con le sezioni più larghe, e un respiro maggiore fra fasce può essere una
 scelta. *Se lo è, va dichiarato, o la prima passata lo cancella* (regola §7).
+
+## §90 — Le code dei commenti del 16/09
+
+Quattro voci su otto eseguite (DIARIO 16/09). Queste restano.
+
+### §90-a — I due atom deprecati vanno cancellati dall'interfaccia
+
+`.icon-link-document ⛔ DEPRECATO` e `.icon-link-arrow-forward ⛔ DEPRECATO`: **zero consumatori**
+su tutto il file, verificato dopo lo scioglimento delle sei istanze. Marcati, non cancellati —
+`remove()` su un COMPONENT non cancella, lo rende un ghost. I loro due template Code Connect
+portano il marcatore nel `// component=` e vanno rimossi con loro.
+
+### §90-b — Il bordo del puntino ha DUE colori nel kit, e Figma ne modella uno
+
+`core.css:7939-7944`: `#content-navbar .icon.icon-alert:before { border-color: #eedc00 }` e
+`#content-fedbar .icon.icon-alert:before { border-color: #f2f8ff }`. In Figma tutti e due i
+puntini hanno il tratto `#EEDC00`. Il caso fedbar (`header-content-fedbar-logged.html:68`) non è
+stato misurato sul DOM in questo giro — su `myposte/index` rende solo quello di navbar — quindi
+prima di aggiungere una variante va stabilito **se e dove il kit renda davvero quel secondo
+caso**. Regola dell'ancora: si cerca la resa, non il selettore.
+
+### §90-c — L'allineamento delle didascalie nei cartigli
+
+Commento `1928513063`. Misurato: nel blocco il `body` è `SPACE_BETWEEN` col `sample tray` alto
+**58** e la colonna della didascalia alta **176**, col testo centrato dentro. Quando il campione
+è corto la didascalia gli finisce una sessantina di pixel più in basso. ⚠ **Non riguarda i due
+blocchi del commento**: riguarda ogni cartiglio con un campione basso, quindi prima di toccare
+un allineamento va contata la popolazione — quanti blocchi hanno il `sample tray` più corto
+della colonna — o si corregge il caso che si sta guardando e si lascia il resto incoerente.
+
+### §90-d — `table-responsive-viewport` come pubblico, `table` come suo figlio
+
+Commento `1928562779`: *«forse il contenitore (viewport) dovrebbe essere il public component, e
+table un suo figlio... anche nei casi in cui non scrolla»*. È un'inversione di modello, non una
+correzione. Va misurato prima **quanti consumatori istanziano `table` senza il viewport**: sono
+loro a pagare la migrazione, e il numero decide se l'inversione è una semplificazione o uno
+spostamento di costo.
+
+### §90-e — I cinque commenti vecchi, ancora aperti
+
+`1923724127` «la description non dovrebbe essere nel body?» (Outcome) · `1923723276` e
+`1923723228` «dove sta?» (Showcase e Banner campagna) · `1920411137` «ricontrollare ed
+eventualmente aggiornare tutti i contenuti» (Foundations) · `1920324115` «check posizione (e
+numero dei) link» (Abstract).
