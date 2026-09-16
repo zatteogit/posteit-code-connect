@@ -4956,9 +4956,32 @@ le sorelle hanno `sample tray`.
 ⚠ **Nessuna delle due ha un template Code Connect, ed è coerente**: nessuna delle nove sorelle ce
 l'ha. Sono composizioni, e i pezzi dentro portano il proprio template con `nestable: true`.
 
-**Resta aperto il secondo tempo, ed è dichiarato**: ri-puntare i consumatori (12 per la vetrina) a
-queste ricette. Va fatto **dopo** aver distinto le istanze autorate da quelle ereditate — v.
-§75-l-bis, dove quella distinzione è stata scritta come misurata senza esserlo.
+### ⚠ 75-k-bis · Il secondo tempo (ri-puntare i consumatori) ha un blocco STRUTTURALE — 🔴 aperta, decisione
+
+Le due ricette nascono clonate, quindi sono **campioni congelati**: `content-showcase` è un
+COMPONENT che contiene un'istanza di `content/wrap=flat`, e il `panel-showcase` sta dentro lo slot
+`container` **di quell'istanza**. Ri-puntarci sopra i 12 consumatori li farebbe tutti uguali al
+clone di `brand`, perché il loro contenuto per pagina non avrebbe dove stare.
+
+**E non si risolve esponendo quello slot**: `CLAUDE.md` lo dichiara misurato (12/09,
+`offcanvas-profilo-content`) — *il contenuto di uno slot non è parametrizzabile dall'ospite*, e
+Figma rifiuta il legame da tutt'e due le viste (percorso e id nudo). Quindi la scelta è netta:
+
+| | che cos'è | costo | precedente nel file |
+|---|---|---|---|
+| **(a) campione congelato** | la ricetta è documentazione: si guarda, non si istanzia. I 12 restano `content` + contenuto autorato | zero | **`content-stepper`**, che è costruito esattamente così e che nessuno ri-punta |
+| **(b) ricetta con SLOT** | `content-showcase` **replica** la struttura di fascia (content-wrap › container › row › col) e porta un SLOT proprio col `panel-showcase` di default; i 12 si ri-puntano spostandoci dentro il loro pannello | replica in un secondo posto padding e larghezze del container | **`content-search`**, che è costruito esattamente così |
+
+*Le nove sorelle non sono d'accordo fra loro*: cinque sono composizioni congelate e quattro portano
+uno slot. Quindi «fare come le altre» non decide — e a decidere dev'essere se quella fascia è una
+**vetrina** (a) o un **pezzo che si compone** (b). Per la vetrina i 12 consumatori dicono (b); per
+la campagna, che nel kit ha contenuti tutti diversi, pure.
+
+⚠ E c'è un prerequisito che vale per tutt'e due: prima di ri-puntare va distinto quali istanze sono
+**autorate** e quali sono **default ereditati** — v. §75-l-bis, dove quella distinzione è stata
+scritta come misurata senza esserlo. Per la vetrina il discriminante è già in mano: lo slot
+`container` di `content/wrap=flat` è **vuoto** di default (è la ragione per cui il blocco rendeva
+100×100), quindi *ogni* consumatore che ci ha dentro qualcosa è autorato — 12 su 12.
 
 **Cancello identico 4/4**; igiene della fila verde — nove sezioni a `y=0`, gutter 80, ordine
 alfabetico. ⚠ I margini interni sono `70/40/40/40` su **tutte e nove**, cioè la norma di questa
