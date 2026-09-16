@@ -5427,11 +5427,11 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   riga a mano in Figma non ha più il componente. È esattamente la popolazione che la misura dice
   essere vuota — ma se un giorno smettesse di esserlo, il rilevatore è che qualcuno ricostruisca
   a mano una `row` dentro una page di libreria, non dentro una fascia.
-- **§82-c.** `itemSpacing −32` di `content-multiwrap` legato al token che esiste già.
-- **§82-d.** L'asse `bordo` di `.content-multiwrap-pattern`: misurare sotto il secondo livello, e
-  se non fa niente cancellarlo.
-- **§82-e.** `.offcanvas-panel level`: stessa domanda.
-- **§82-f.** `panel tone=xs-basic`: il padding 16/16 va legato o dichiarato locale.
+- ⚠ **§82-c.** ~~`itemSpacing −32` di `content-multiwrap` legato al token che esiste già.~~
+  **RIAPERTA il 12/09, con la premessa rovesciata: stesso numero, altro fatto.** Vedi §84-a.
+- ~~**§82-d.**~~ **CHIUSA il 12/09 — l'asse NON era morto, e il diff che lo diceva ero io.** Vedi §84-b.
+- ~~**§82-e.**~~ **CHIUSA il 12/09 — identiche di proposito, e ora dichiarato.** Vedi §84-c.
+- ~~**§82-f.**~~ **CHIUSA il 12/09 — il verticale è il token, l'orizzontale è uno zero del kit.** Vedi §84-d.
 - **§82-g.** `grid-column`: una famiglia di token sola per la rampa.
 
 ---
@@ -5495,3 +5495,132 @@ nessuna property letta e non dichiarata.
   quarto e sta nel repo, e oggi nessuno lo confronta. Il join fatto a mano in questo giro va
   messo in `ancore.mjs` accanto a `--dai-template`, che quel commento lo legge già: costa
   l'elenco dei set, che il gate degli enum scarica comunque.
+
+---
+
+## §84 — Le quattro code di §82, misurate una per una: tre chiuse, una rovesciata (12/09)
+
+Regola di questo file: *una voce è una traccia di dove guardare, mai una descrizione di che cosa
+è vero adesso.* Ri-censite prima di eseguire, **due su quattro non descrivevano più — o non
+avevano mai descritto — il difetto che dichiaravano.**
+
+### §84-a · `itemSpacing −32` di `content-multiwrap`: stesso numero, ALTRO FATTO — ⚠ §82-c rovesciata
+
+§82-c diceva: *«valore giusto, carrier sbagliato — il token
+`component/main/multiwrap/adjacent-margin-top` = −32 esiste già»*. È **falso**, e legarlo sarebbe
+stato l'errore di classe 5 scritto in `CLAUDE.md` commesso sulla mia stessa diagnosi.
+
+Due prove, nessuna delle quali chiede il DOM:
+
+1. **Il −32 dipende dal pattern, la regola di adiacenza no.** `pattern=none` ha `itemSpacing: 0`,
+   `pattern=01` e `02` hanno −32. La regola `.content-multiwrap + .content-multiwrap
+   { margin-top: −32 }` (`core.css:8196`) vale per **qualunque** multiwrap adiacente a un altro:
+   se fosse quella, il valore sarebbe lo stesso su tutt'e tre.
+2. **L'albero dice che cosa separa davvero.** La variante è un auto-layout VERTICAL con tre figli:
+   lo SLOT `wraps`, l'istanza `::before · pattern top` **`ABSOLUTE`** (fuori dal flusso) e un FRAME
+   **`::after flow anchor` alto 32** che contiene il `::after`. In flusso ci sono due figli, quindi
+   **un** gap: **−32 contro un'ancora alta 32**. Il −32 *è il meccanismo che annulla il contributo
+   al flusso dell'ancora*, perché nel kit il `::after` è `position: absolute` e al flusso non dà
+   niente (`_base-element.scss:689-708`).
+
+> **Un token il cui nome nomina un fatto diverso non è un carrier migliore: è un accoppiamento.**
+> Legandoli, il giorno in cui la regola di adiacenza cambiasse si romperebbe la cancellazione
+> dell'`::after`, che con l'adiacenza non c'entra nulla. *La coincidenza fra due numeri è la firma
+> che questo file usa per trovare i difetti; usarla per crearne uno è lo stesso errore al
+> contrario.*
+
+**Resta aperto, e vale più della voce vecchia: `::before` e `::after` sono modellati in due modi
+diversi dentro lo stesso componente.** Il primo è `ABSOLUTE`; il secondo è un frame in flusso più
+un gap negativo che lo compensa — cioè **due numeri che devono restare uguali, scritti in due posti
+e senza nessun legame dichiarato**. È l'incoerenza fra fratelli, il rilevatore migliore del file, e
+la forma nativa (`ABSOLUTE` con vincolo `MAX`) toglie tutt'e due i numeri. Non eseguito qui perché
+cambia dove il `::after` va a finire: chiede il **cancello visivo**, non una riscrittura al buio.
+
+### §84-b · L'asse `bordo` NON era morto, e il diff che lo diceva ero io — ✅
+
+§82-d diceva: *«diffando i figli restano due gruppi — `bordo=top` ≡ `bordo=bottom`»*. Il diff
+rifatto **fino alle foglie**, con firma su tipo, nome, scatola, layout, fill, stroke, testo,
+`boundVariables` e `componentPropertyReferences`, lo confermava: firme identiche, radice e corpo,
+su tutt'e quattro le varianti.
+
+⚠ **E la firma non conteneva `x` e `y`, che sono l'UNICO campo che porta la differenza.**
+
+Il modello è: un COMPONENT 1334×28 con `clipsContent`, dentro il quale sta un RECTANGLE **3300×100**
+alla misura naturale dell'immagine. Il ritaglio lo decide la **posizione** del rettangolo:
+
+| | `x` | `y` | mostra | kit |
+|---|---:|---:|---|---|
+| `bordo=top` | −983 | **0** | righe 0-27 | `background-position: center top` + `top: −28` |
+| `bordo=bottom` | −983 | **−72** | righe 72-99 | `background-position: center bottom` + `bottom: −28` |
+
+e −983 è esattamente `(1334 − 3300) / 2`, cioè il `center` orizzontale.
+
+**Che i due ritagli siano diversi è misurato, non dedotto**: decodificando `bg-pattern-content-01-cyan.png`
+e `-02-cyan.png` (3300×100, RGBA8) e confrontando le prime 28 righe con le ultime 28, **28 righe su 28
+differiscono, su tutt'e due i pattern.**
+
+**E dentro c'era un difetto vero**: `pattern=01, bordo=top` stava a **y 3** invece di 0 — tre righe di
+scarto, con la sorella `pattern=02, bordo=top` già a 0 e il kit che dice 0. Corretto. Nessuna altezza
+può vederlo (il rettangolo sta in un frame che ritaglia, `layoutMode: NONE`): è la classe *«un colore,
+un ordine di disegno non impaginano»*. La prova è il **raster** del set, dove le quattro bande sono
+visibilmente diverse fra loro.
+
+Il meccanismo è ora scritto nella descrizione del set, col divieto esplicito di collassare l'asse.
+
+> **Un diff strutturale è forte quanto i campi che ci metti dentro, e i campi che dimentichi non
+> lasciano traccia nel risultato: lasciano un'UGUAGLIANZA.** Una firma senza `x`/`y` su un
+> componente il cui modello *è* una posizione risponde «identiche» con la stessa faccia con cui
+> risponderebbe la verità. *Prima di concludere che due varianti sono uguali, chiedi quale campo
+> porterebbe la differenza se ci fosse — e verifica che la firma lo contenga.*
+
+### §84-c · `.offcanvas-panel level`: identiche di proposito, e ora è scritto — ✅
+
+Le quattro varianti sono identiche fino alle foglie **e devono esserlo**: la differenza non è di
+resa ma di **markup**, e la legge solo Code Connect (`navigation/offcanvas-panel.figma.ts`) —
+`none` emette `offcanvas-panel-show` senza attributi, `0` la stessa classe con
+`data-menu-lv`/`data-menu-name`, `1` e `2` emettono `offcanvas-panel-hide` con gli attributi. È la
+classe di `Is Link`: una property non visiva con un lettore fuori da Figma.
+
+⚠ **Ma la regola ha il suo «secondo tempo», e qui dà un dato più forte di `push-1`: le istanze sono
+ZERO.** Due misure indipendenti che concordano — la camminata onesta sulle 204 bande (18 393 nodi,
+due parti interlacciate, entrando in un'istanza solo via SLOT) e su tutte le page di libreria
+(18 826 nodi), più `getInstancesAsync` su tutte e quattro le varianti. Dove `push-1` era *«un lettore
+solo, e ogni istanza gli passa lo stesso valore»*, qui non c'è nessuna istanza: l'asse **non è
+esercitato**, non «emette sempre lo stesso markup».
+
+Non si cancella: l'ancora nel kit c'è (`includes-da/navigation/left-side-offcanvas-sites.html`,
+attributo `data-menu-lv`), e il criterio resta l'ancora. Scritta la dichiarazione nella descrizione
+del set, col divieto di collassare — *ciò che è deliberato va dichiarato, o il primo censimento lo
+ripristina*, e quattro varianti pixel-identiche sono la cosa più facile del file da «uniformare».
+
+### §84-d · `panel tone=xs-basic`: il verticale è il token, l'orizzontale è uno ZERO del kit — ✅
+
+§82-f diceva *«il padding 16/16 va legato o dichiarato locale»*, senza sapere quale delle due. Il
+kit lo dice alla lettera, e sono **tutt'e due**:
+
+```
+@media (max-width: 767px) {                       /* core.css:12703 */
+  .main-pills .main-pills-wrap      { padding: 16px }          /* :13357 */
+  .main-pills-xs-basic .main-pills-wrap { padding-left: 0; padding-right: 0 }   /* :13372 */
+}
+```
+
+Cioè a xs il **verticale** di `xs-basic` è lo stesso padding di ogni altro pannello — quindi
+`component/card/default/panel-padding` (16 a xs, 24 da sm), lo stesso token che le tre sorelle
+`default`/`accent`/`lead` e le sorelle sm/md/lg di `xs-basic` legavano già — e l'**orizzontale** è
+uno **zero dichiarato dalla classe**, non un token mancante.
+
+Legati `paddingTop` e `paddingBottom`, con la guardia che il token **risolva esattamente 16** sul
+nodo prima di scrivere (`resolveForConsumer`, e la variante è pinnata al modo `xs`) e che l'altezza
+non si muova: 326 → 326. Padding dopo: `16 / 0 / 16 / 0`, invariato.
+
+> **Due zeri nello stesso set non sono lo stesso zero.** `tone=basic` azzera tutt'e quattro i lati a
+> ogni banda (`.main-pills.main-pills-basic .main-pills-wrap { padding: 0 }`, `core.css:9549`);
+> `tone=xs-basic` azzera **solo l'orizzontale e solo a xs**. Scritti nella descrizione con le due
+> ancore separate: un censimento che vedesse quattro zeri e due li chiamerebbe incoerenza.
+
+### Cancello
+
+**Identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero stantie,
+zero sbordi, somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`. Necessario e **non
+sufficiente** per §84-b, che è di sola posizione dentro un ritaglio: lì la prova è il raster.

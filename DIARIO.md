@@ -19932,3 +19932,81 @@ Dopo: zero orfani oltre ai quattro dichiarati, `tsc` pulito, i tre cancelli Code
 
 Dettaglio in `RESIDUI.md` §83, con la voce aperta §83-a: il `// component=` è il quarto carrier
 del nome, sta nel repo, e oggi nessun gate lo confronta.
+
+---
+
+## 12/09 — Le quattro code di §82: tre chiuse, e una rovesciata dalla propria premessa
+
+Ri-censite prima di eseguire, come vuole la regola. **Due su quattro non descrivevano il difetto
+che dichiaravano**, e in un caso il predicato sbagliato era quello che avevo scritto io lo stesso
+giorno.
+
+### Il pattern del multiwrap, e la firma che non guardava dove serviva
+
+§82-d dava per morto l'asse `bordo` di `.content-multiwrap-pattern`: quattro varianti, due valori,
+alberi identici. Il diff rifatto **fino alle foglie** — tipo, nome, scatola, layout, fill, stroke,
+testo, `boundVariables`, `componentPropertyReferences` — lo confermava alla cifra.
+
+E non conteneva `x` e `y`, che sono l'unico campo che porta la differenza. Il modello è un COMPONENT
+1334×28 che **ritaglia**, con dentro un RECTANGLE alla misura naturale dell'immagine, **3300×100**:
+a decidere il ritaglio è la posizione del rettangolo. `top` sta a `y 0` e mostra le righe 0-27,
+`bottom` a `y −72` e mostra le righe 72-99 — cioè `background-position: center top | center bottom`
+di `_base-element.scss:700-708`; e `x = −983` è esattamente `(1334 − 3300) / 2`, il `center`
+orizzontale.
+
+**Che i due ritagli siano diversi non è dedotto: è misurato.** Decodificando i due PNG e
+confrontando le prime 28 righe con le ultime 28, **28 su 28 differiscono** su tutt'e due i pattern.
+
+Dentro c'era un difetto vero, e piccolo: `pattern=01, bordo=top` stava a **y 3** invece di 0, con la
+sorella `pattern=02` già a 0 e il kit che dice 0. Corretto. Nessuna altezza può vederlo, e la prova
+è il raster del set — quattro bande visibilmente diverse fra loro.
+
+> **Un campo che dimentichi in una firma non lascia un buco: lascia un'uguaglianza.** Ed è la
+> risposta più difficile da mettere in dubbio, perché ha esattamente la faccia che avrebbe la
+> verità. *Prima di concludere che due varianti sono uguali, chiedi quale campo porterebbe la
+> differenza se ci fosse.*
+
+### Il −32 che sembrava un token e non lo era
+
+§82-c proponeva la correzione più pulita del giro: `content-multiwrap` porta `itemSpacing: −32`
+letterale, e il token `component/main/multiwrap/adjacent-margin-top` vale −32 ai quattro modi. Valore
+giusto, carrier sbagliato.
+
+Due prove, nessuna delle quali chiede il DOM, dicono che è **un altro fatto**. Il −32 c'è su
+`pattern=01` e `02` e **non** su `pattern=none`, mentre la regola di adiacenza fra due multiwrap non
+dipende dal pattern. E l'albero spiega perché: in flusso ci sono due figli — lo slot `wraps` e un
+frame **`::after flow anchor` alto 32** — quindi un gap solo, e **il −32 annulla l'ancora**, perché
+nel kit il `::after` è `position: absolute` e al flusso non dà niente.
+
+> **La coincidenza fra due numeri è la firma che questo file usa per TROVARE i difetti; usarla per
+> crearne uno è lo stesso errore al contrario.** Legare quei due avrebbe accoppiato la cancellazione
+> di uno pseudo-elemento alla regola di adiacenza fra due fasce: il giorno che cambia l'una si rompe
+> l'altra, e nessun cancello lo direbbe.
+
+Resta aperto qualcosa che vale più della voce vecchia, e che la voce vecchia nascondeva: dentro lo
+stesso componente il `::before` è `ABSOLUTE` e il `::after` è un frame in flusso più un gap negativo
+che lo compensa. **Due numeri che devono restare uguali, scritti in due posti e senza legame
+dichiarato** — e la forma nativa li toglie tutt'e due. Non eseguito: sposta il `::after`, quindi
+chiede il cancello visivo.
+
+### Le due che si chiudono scrivendo
+
+**`.offcanvas-panel level`**: le quattro varianti sono identiche *di proposito* — la differenza è di
+markup e la legge solo Code Connect (`show`/`hide` più `data-menu-lv`). Ma il «secondo tempo» della
+regola dà qui un dato più forte che su `push-1`: **le istanze sono zero**, e lo dicono due misure
+indipendenti (camminata onesta su 204 bande e su tutte le page di libreria, più `getInstancesAsync`
+su ognuna delle quattro). Dove `push-1` aveva un lettore a cui ogni istanza passava lo stesso valore,
+qui non c'è nessuna istanza: l'asse non è *esercitato*. Non si cancella — l'ancora nel kit c'è — e la
+dichiarazione va nella descrizione, perché quattro varianti pixel-identiche sono la cosa più facile
+del file da «uniformare».
+
+**`panel tone=xs-basic`**: il kit risponde alla lettera, e la risposta è «tutt'e due». A xs
+`.main-pills .main-pills-wrap` vale `padding: 16px` e `.main-pills-xs-basic .main-pills-wrap` lo
+azzera **solo in orizzontale**: quindi il verticale è lo stesso token di ogni altro pannello — legato
+— e l'orizzontale è uno **zero dichiarato dalla classe**. Scritte nella descrizione le due ancore
+separate, perché `tone=basic` azzera tutt'e quattro i lati a ogni banda: *due zeri nello stesso set
+non sono lo stesso zero*.
+
+**Cancello identico 4/4** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), 204 frame, zero
+stantie, zero sbordi — necessario e non sufficiente per il ritaglio, dove la prova è il raster.
+Dettaglio in `RESIDUI.md` §84.

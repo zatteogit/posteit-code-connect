@@ -1,0 +1,20 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — §84: le quattro code di §82
+#
+# Scritture del giro:
+#   1. §84-b — `.content-multiwrap-pattern` / `pattern=01, bordo=top`: la y del rettangolo del
+#      ritaglio da 3 a 0 (la sorella `pattern=02` era gia' a 0; il kit dice 0). E' di sola
+#      POSIZIONE dentro un frame che ritaglia, quindi il cancello delle altezze non puo' vederla:
+#      la prova e' il raster del set.
+#   2. §84-d — `panel` / `tone=xs-basic, breakpoint=xs`: paddingTop e paddingBottom legati a
+#      `component/card/default/panel-padding`, con la guardia che il token risolvesse ESATTAMENTE
+#      16 sul nodo prima di scrivere. Padding invariato 16/0/16/0, altezza 326 -> 326.
+#   3. Tre descrizioni di set (pattern, offcanvas-panel, panel): prosa, non impagina.
+#
+# parte	n	impronta	baseline (after6/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, zero stantie, zero sbordi, zero `troppoGrandi` su tutte e quattro le parti.

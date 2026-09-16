@@ -547,6 +547,14 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
 - ⚠ E **una verifica letta nella STESSA chiamata della scrittura è stantia — in entrambi i
   versi**: conferma un difetto che non c'è (un `+44` sparito alla rilettura) e assolve una
   correzione che non è arrivata.
+- ⚠ **Un diff STRUTTURALE è forte quanto i campi che ci metti dentro, e il campo dimenticato non
+  lascia un buco: lascia un'UGUAGLIANZA.** Il 12/09 una firma su tipo, nome, scatola, layout, fill,
+  stroke, testo, `boundVariables` e `componentPropertyReferences` ha dichiarato identiche le quattro
+  varianti di `.content-multiwrap-pattern` — e il loro modello **è** una posizione: un rettangolo
+  3300×100 dentro un frame 1334×28 che ritaglia, dove `y = 0` mostra le prime 28 righe e `y = −72`
+  le ultime. La firma prendeva `absoluteBoundingBox` ma solo larghezza e altezza. *Prima di
+  concludere che due varianti sono uguali, chiedi quale campo porterebbe la differenza se ci fosse,
+  e verifica che la firma lo contenga* — altrimenti l'uguaglianza che leggi è la tua.
 - ⚠ **Una passata di scrittura e il censimento che la verifica devono avere lo STESSO
   perimetro.** Una passata a `skipInvisibleInstanceChildren` acceso ha ricablato **esattamente
   metà** dei nodi (56 su 112) riportando `falliti: []` e un conto che tornava; i 56 residui li
