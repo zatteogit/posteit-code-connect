@@ -5358,12 +5358,68 @@ il criterio resta l'**ancora nel kit**, e `spaced`/`fixed`/`card-group` mappano 
 `row-fix` e la griglia di card, che nel kit esistono. Il finding non è «togliamole», è: **il
 modello enumera dove dovrebbe fattorizzare, e le pagine non lo usano comunque.**
 
+### 6. Il gruppo di controllo: lo stress test VOL, dove qualcuno ha provato a usare la libreria sul serio
+
+Il file di prova dell'utente — `ACiK7RvHunsoWjugIcG0Gu`, page «🧪 Stress test» `11014:2` — è il
+controllo che a questo censimento mancava: dodici schermate del funnel VOL **ricomposte apposta**
+con sole istanze della library pubblicata, cercando *«la maniera più pratica e fedele possibile»*.
+Se anche lì la griglia non serve, il problema non è che le bande sono vecchie.
+
+⚠ **Prima una correzione di lettura**: la page conta 72 istanze e **327 frame grezzi**, che
+letti così direbbero il contrario. Ma le sezioni larghe (05.02 a 4020 px, 04.01.02 a 3580)
+contengono **l'originale dei colleghi accanto alla ricomposizione**, e i 154 frame grezzi di
+05.02 sono l'originale. Le ricomposizioni vere sono le sezioni a 2134:
+
+| schermata | nodi | istanze | frame grezzi |
+|---|---:|---:|---:|
+| 09.03 · 10.02 · 15.01 · 13.02 · 11.01 | 14 | **6** | 2 |
+| 01.02 | 13 | 5 | 2 |
+| 16.03.02 | 19 | 6 | 5 |
+
+**Sei istanze per schermata**: `body` · `header` · `abstract-registrazione-prelogin` ·
+`content-stepper` · `content-panel` · `footer`. *Il numero non è basso perché la schermata è
+semplice: è basso perché ogni pezzo è una fascia, e la fascia si porta dentro la propria
+struttura.*
+
+### 7. E la griglia non compare in NESSUNO dei due modi di comporre
+
+| dove | `grid-row` / `grid-column` |
+|---|---:|
+| ricomposizioni dello stress test (12 schermate) | **0** |
+| dentro i set di `Content sections` (11 set, tutte le varianti) | **0** |
+| dentro i set di `Display` (73 set, tutte le varianti) | **0** |
+| composizione sulle 204 bande | 171 + 247, ma contro 1016 + 1214 a mano |
+
+Al loro posto, dentro le fasce, c'è il **`container`**: un FRAME che porta `paddingLeft`,
+`maxWidth` e `minWidth` **legati direttamente ai token**. `abstract-login` e `abstract-logo`
+non hanno **nessun** nodo `row`/`col`; `abstract-default`, `abstract-vol` e `abstract_my-poste`
+ne hanno uno o due, e sono **frame a mano**, non istanze.
+
+> **Convivono tre modi di fare la stessa cosa, e il terzo è quello che funziona.**
+> (1) i componenti `grid-row`/`grid-column`, usati solo in composizione e solo nelle varianti
+> banali; (2) i frame `row`/`col` a mano, 2230 sulle bande e qualcuno dentro le fasce;
+> (3) il `container` della fascia che porta i token da sé, senza né l'uno né l'altro — ed è il
+> modo che rende una schermata **sei istanze**.
+
+> **Quindi la risposta alla domanda «che cosa fa la differenza in Layout» è: il CONTAINER.**
+> Cioè il portatore del margine e della larghezza massima. La riga e la colonna, in questo
+> sistema, non sono un'astrazione che chi compone usa: sono **struttura interna di una
+> fascia**, e chi compone non le incontra mai. *Un componente esposto a chi compone e mai usato
+> da chi compone non è poco usato: è al livello sbagliato.*
+
 ### Aperte, in ordine di valore
 
 - **§82-a.** Le 1016 righe e 1214 colonne a mano: è la voce §65 da ri-misurare e ri-decidere, non
   da citare come chiusa. È di gran lunga il numero più grosso di questo file.
-- **§82-b.** `grid-row`: fattorizzare i cinque valori in due assi (`space` booleano ×
-  `gap` a tre valori), oppure dichiarare che l'enumerazione è voluta. Decisione dell'utente.
+- **§82-b.** ⚠ **Riscritta dopo il §6-7**: la domanda non è più «come fattorizzare le cinque
+  ricette di `grid-row`», è **«`grid-row` e `grid-column` devono stare in mano a chi compone?»**.
+  La misura dice di no in tutti e tre i perimetri (stress test 0, dentro le fasce 0, sulle bande
+  minoranza schiacciante), e il carrier che funziona è il `container` della fascia. Le tre uscite:
+  (i) restano building block pubblicati e si fattorizzano lo stesso — costo basso, non cambia
+  che nessuno li usa; (ii) diventano **atom** (punto davanti, fuori dalla libreria pubblicata),
+  perché sono struttura interna e chi compone prende fasce; (iii) restano e si migra davvero,
+  cioè si porta a istanza il 86% di righe a mano — che è §82-a e vale un mese. *Non è una
+  decisione di modellazione: è una decisione su chi è il destinatario della libreria.*
 - **§82-c.** `itemSpacing −32` di `content-multiwrap` legato al token che esiste già.
 - **§82-d.** L'asse `bordo` di `.content-multiwrap-pattern`: misurare sotto il secondo livello, e
   se non fa niente cancellarlo.
