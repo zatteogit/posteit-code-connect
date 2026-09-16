@@ -1,0 +1,23 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — censimento auto-layout, e le dieci
+# descrizioni che dichiarano la scelta
+#
+# Scritture del giro: DIECI `node.description`, nient'altro.
+#   .media-trendy-background · embed-video · .animation-objgroup-01 · .animation-objgroup-02
+#   progress-bar · profile-completion-ring · .progress-bar-circle · drilldown-separator
+#   popover · .page-background
+#
+# Ogni descrizione e' cresciuta della lunghezza ESATTA della coda accodata (384, 366, 403, 334,
+# 452, 246, 273, 380, 472, 341) e ha introdotto ZERO entita': nessuno dei cinque caratteri che
+# `description` ri-scappa (& < > apice singolo apice doppio) compare nel testo scritto, e tutte
+# e dieci partivano pulite. Riletto in chiamata pulita: 10/10 dichiarate, entita' totali 0.
+#
+# Una descrizione non muove un pixel, ed e' la sola verifica che serve.
+#
+# parte	n	impronta	baseline (after9/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, 1 sottoalbero scartato (il duplicato di RESIDUI §87), zero stantie, zero sbordi.

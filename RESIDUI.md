@@ -6002,3 +6002,77 @@ confrontate col DOM». Confrontate: **non ce l'hanno**, e le ricette sono tre.
 classe non esiste nel CSS. Benigno solo perché `row` è il default di `flex-direction`.
 `CENSIMENTO.md` §41. *L'ha trovato il raggruppamento per firma di classi: un refuso in un
 attributo `class` non produce un errore, produce una popolazione in più in un censimento.*
+
+## §88 — L'auto-layout nel file: 93% delle varianti ce l'ha, e le 66 che non ce l'hanno sono modelli-posizione
+
+Domanda dell'utente: *«perché i component set non sono fatti con auto layout? Per non creare
+un'anteprima falsa?»* La premessa non reggeva, e la risposta vera è un'altra.
+
+| | set (167) | varianti (974) |
+|---|---:|---:|
+| VERTICAL | 104 | 395 |
+| HORIZONTAL | 19 | 513 |
+| GRID | 6 | — |
+| **NONE** | **38** | **66** |
+
+**Il contenitore del set è arredo di tavola**: un'istanza punta a una *variante*, mai al set, e
+il frame del set non rende da nessuna parte. Il suo `layoutMode` non può produrre un'anteprima
+falsa, perché non produce nessuna anteprima. I 6 in `GRID` sono le famiglie bottone (32, 40, 36,
+12 varianti), dove la griglia *è* la leggibilità: righe = un asse, colonne = un altro.
+
+**L'anteprima falsa esiste, ma è un'altra trappola** — già scritta in `CLAUDE.md`: un componente
+pilotato dai **modi** rende al default della collection, cioè `xs`, finché non si costruiscono le
+colonne di anteprima. È il motivo per cui le misure di §86-b sono state prese sulle istanze vive
+dei frame di pagina e non sui set.
+
+### Le 66, misurate
+
+**50 hanno zero o un figlio**: l'auto-layout lì non decide niente. Le **16 con ≥2 figli** sono
+tutte modelli-posizione, e il **constraint** dice quale — è lui il meccanismo, non un'assenza di
+meccanismo:
+
+| constraint | esprime | dove |
+|---|---|---|
+| `SCALE/STRETCH` | posizione **a percentuale** | 16 rail di `.animation-objgroup-*` (`left 10%…85%`) |
+| `STRETCH/STRETCH` | due figli **coestensivi** = stack | `progress-bar`: Track + SLOT Segments |
+| `CENTER/MIN` | pattern centrato, ancorato in alto | 15 bolle di `.page-background` |
+| `CENTER/CENTER` + `STRETCH/MAX` | play al centro **e** controlli a filo del fondo | `embed-video` |
+| `MIN/MIN` su misura fissa | niente da impaginare | `.progress-bar-circle` 64×64, `profile-completion-ring` 50×50 |
+
+> **La prova che il constraint funziona non è leggerlo, è aprire i consumatori.** Le **53 istanze
+> vive** di `progress-bar` vanno da **356 a 1090** di larghezza e i figli seguono sempre — 0,5 px
+> di arrotondamento sulle tre larghezze frazionarie (496,5 · 661,5 · 811,5), dentro la tolleranza
+> dichiarata. *La firma del contenitore congelato non è «il genitore non ha auto-layout»: è «i
+> figli non si muovono quando l'istanza cambia».*
+
+**Eseguito**: la scelta è deliberata, quindi è stata **dichiarata** nella descrizione dei 10
+owner, col meccanismo scritto per famiglia — regola §7, altrimenti il prossimo censimento la
+ripristina. Cancello identico 4/4 (`scratchpad/gate-provamatteo/after10/`).
+
+### §88-a — `popover`: il `MIN/MIN` dentro un frame che non hugga
+
+L'unico difetto vero uscito dal censimento. Il `Text` è `MIN/MIN` in un frame che **non hugga**:
+il fumetto è calibrato su **questa** stringa, e una più lunga esce dal palloncino. È la classe
+«contenitore congelato al valore giusto» — rende bene dov'è stato misurato e si rompe altrove.
+
+La forma giusta sarebbe la radice in auto-layout che hugga il testo col suo padding e la freccia
+in `ABSOLUTE`. ⚠ **Non è una conversione: è una ricostruzione.** Palloncino e freccia sono un
+solo `BOOLEAN_OPERATION` (`Union`), quindi il fondo del fumetto *è* la stessa forma che disegna
+la punta: per far huggare il palloncino bisogna prima separarli, e le quattro varianti
+(`placement=left|top|right|bottom`) hanno quattro Union diverse.
+
+Da decidere prima di toccarlo: se il kit il popover lo renda mai con un testo diverso da quello
+modellato. Nel kit il pannello **non esiste nel DOM al primo paint** (lo inietta il JS), quindi
+la misura chiede una sonda che apra il popover, non una che legga la pagina a riposo.
+
+### §88-b — `drilldown-separator`: tre `MIN/MIN` e zero consumatori
+
+Linea, fondo dell'etichetta e `Label` sono tutti e tre `MIN/MIN` in un frame 364×24, cioè
+appuntati in alto a sinistra. Oggi ha **zero istanze**, quindi non rende male da nessuna parte —
+ma un consumatore che lo allarga vedrebbe la linea restare a 316 e l'etichetta fuori centro.
+
+È anche l'unico dei dieci dove una conversione sarebbe *facile* e *corretta*: `bg text` porta già
+un padding simmetrico di 12 attorno alla `Label` (119+126 contro 131+102), quindi hugga
+naturalmente; e la radice vuole la linea `STRETCH` con l'etichetta centrata sopra. Non l'ho fatto
+perché **non c'è un consumatore che dica se la misura 364 sia quella giusta**, e una conversione
+senza un caso reale calibra sul nulla.

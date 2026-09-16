@@ -20340,3 +20340,74 @@ pagina si comporta come si comporta per default, non per scelta scritta. `CENSIM
 
 **Nessuna scrittura in Figma in questo giro**: tre famiglie su cinque chiedono ancora una
 decisione, e due sono già identiche al kit.
+
+## 12/09 — «perché i set non sono in auto-layout?»: la premessa cade, e il meccanismo è un altro
+
+Domanda dell'utente, con un'ipotesi attaccata: *«Per non creare un'anteprima falsa?»* Ho censito
+invece di rispondere a memoria, ed è andata bene così: **la premessa non regge**. Su **167
+COMPONENT_SET** l'auto-layout ce l'hanno **129** (104 VERTICAL, 19 HORIZONTAL) più 6 in `GRID`;
+su **974 varianti**, **908**. Senza sono 38 set e 66 varianti.
+
+E le due domande sono diverse, perché **il contenitore del set è arredo di tavola**: un'istanza
+punta a una *variante*, mai al set, e il frame del set non rende da nessuna parte. Non può
+produrre un'anteprima falsa perché non produce nessuna anteprima. I 6 in `GRID` sono le famiglie
+bottone, dove la griglia *è* la leggibilità: righe un asse, colonne l'altro — un VERTICAL su 40
+varianti darebbe una colonna sola.
+
+> **L'anteprima falsa che l'utente nominava esiste davvero, ed è un'altra trappola.** Un
+> componente pilotato dai **modi** rende al default della collection, cioè `xs`, finché non si
+> costruiscono le colonne di anteprima: è la lezione dell'header del 31/07, e non c'entra niente
+> con l'auto-layout. *Un'ipotesi sbagliata può nominare un rischio vero: la risposta utile non è
+> «no», è «no, e quello che stai cercando si chiama così».*
+
+## Il fatto che non sapevo: in un frame `NONE` a muovere i figli sono i CONSTRAINTS
+
+Delle 66 varianti senza auto-layout, **50 hanno zero o un figlio** — lì non c'è niente da
+impaginare. Ho misurato le **16 con ≥2 figli** una per una aspettandomi qualche frame mai
+convertito. **Zero.** Sono tutte modelli-posizione, e a dirlo è il constraint:
+
+| constraint | esprime | dove |
+|---|---|---|
+| `SCALE/STRETCH` | posizione **a percentuale** | 16 rail di `.animation-objgroup-*` (`left 10%…85%`) |
+| `STRETCH/STRETCH` | due figli coestensivi = stack | `progress-bar`: Track + SLOT Segments |
+| `CENTER/MIN` | pattern centrato, ancorato in alto | 15 bolle di `.page-background` |
+| `CENTER/CENTER` + `STRETCH/MAX` | play al centro **e** controlli a filo del fondo | `embed-video` |
+| `MIN/MIN` su misura fissa | niente | `.progress-bar-circle` 64×64 |
+
+L'auto-layout **non sa esprimere una posizione a percentuale**: convertire le rail non
+semplificherebbe il modello, lo cancellerebbe. È lo stesso pericolo dei quattro
+`.content-multiwrap-pattern` di stamattina, dove una firma strutturale senza `x`/`y` aveva
+dichiarato identiche quattro varianti il cui modello *è* una posizione.
+
+> **La prova che il constraint funziona non è leggerlo, è aprire i consumatori.** Le **53 istanze
+> vive** di `progress-bar` vanno da 356 a 1090 di larghezza, e i figli seguono sempre (0,5 px di
+> arrotondamento sulle tre larghezze frazionarie). *La firma del contenitore congelato non è «il
+> genitore non ha auto-layout»: è «i figli non si muovono quando l'istanza cambia», e le due si
+> confondono finché nessuno apre un'istanza.*
+
+## Il difetto vero è uno, e il predicato che lo trova non è il `layoutMode`
+
+**`popover`**: il `Text` è `MIN/MIN` dentro un frame che **non hugga**, quindi il fumetto è
+calibrato su *questa* stringa e una più lunga esce dal palloncino. La forma giusta — radice
+auto-layout che hugga, freccia in `ABSOLUTE` — non è una conversione ma una **ricostruzione**,
+perché palloncino e freccia sono un solo `BOOLEAN_OPERATION`. `RESIDUI.md` §88-a.
+
+E **`drilldown-separator`**, tre `MIN/MIN` in 364×24 con **zero consumatori**: convertirlo
+sarebbe facile e corretto, e non l'ho fatto perché non c'è un caso reale che dica se 364 sia la
+misura giusta. *Una conversione senza un consumatore calibra sul nulla.* §88-b.
+
+> **Il predicato che discrimina non è «il genitore ha auto-layout»: è «il genitore hugga».** Su
+> 19 nodi il primo predicato ne accusa 19 e ha ragione zero volte; il secondo ne accusa due, e
+> sono i due veri.
+
+## Eseguito
+
+La scelta è deliberata, quindi è stata **dichiarata** — regola §7, la stessa del grigio «Crescere
+sostenibili»: dieci `node.description`, col meccanismo scritto famiglia per famiglia, così il
+prossimo censimento non la ripristina. Ogni descrizione è cresciuta della lunghezza **esatta**
+della coda accodata e ha introdotto **zero entità** (nessuno dei cinque caratteri che
+`description` ri-scappa compare nel testo, e tutte e dieci partivano pulite); riletto in chiamata
+pulita, 10/10.
+
+**Cancello identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, 204 frame, zero
+stantie, zero sbordi. Una descrizione non muove un pixel.

@@ -191,12 +191,45 @@ lavora. Tutto il resto si apre su richiesta.
   ambito**: risolto dall'utente il 31/07 rifacendo l'header come famiglia unica.
   Riusando atomi e building block esistenti (es. famiglia button, icon button).
 - Su lavori grossi usare agenti con modello/effort commisurati.
-- **Auto-layout finché è possibile.** Un frame posizionato in assoluto è
-  l'eccezione da giustificare, non il default: vale per i componenti *e* per i
-  contenitori di composizione. Chi non lo usa lascia un layout che non regge il
-  primo cambio di contenuto. Gli strati decorativi (sfondi, pattern, pulsanti
-  flottanti) stanno in `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore
-  auto-layout, non in un genitore senza layout.
+- **Auto-layout finché è possibile — e l'eccezione si giustifica col CONSTRAINT, non
+  col silenzio** (censito il 12/09). Un frame posizionato in assoluto è l'eccezione da
+  giustificare, non il default: vale per i componenti *e* per i contenitori di
+  composizione. Chi non lo usa lascia un layout che non regge il primo cambio di
+  contenuto. Gli strati decorativi (sfondi, pattern, pulsanti flottanti) stanno in
+  `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore auto-layout, non in un genitore
+  senza layout.
+
+  ⚠ **Ma «senza auto-layout» non vuol dire «congelato»: in un frame `NONE` a muovere i
+  figli sono i CONSTRAINTS, e sono un meccanismo, non un'assenza.** Misurato sul file: su
+  **167 set** l'auto-layout ce l'hanno **129** (VERTICAL 104, HORIZONTAL 19) più 6 in
+  `GRID`, e su **974 varianti** ce l'hanno **908**. Le 66 che non ce l'hanno stanno in 19
+  set, e **50 hanno zero o un figlio** — lì l'auto-layout non decide niente. Delle 16 con
+  ≥2 figli, **nessuna** è un frame mai convertito: sono tutte modelli-posizione, e il
+  constraint dice quale.
+
+  | constraint | che cosa esprime | esempio |
+  |---|---|---|
+  | `SCALE/STRETCH` | **posizione a percentuale** — l'auto-layout non sa esprimerla | le 16 rail di `.animation-objgroup-*` (`left 10%…85%`) |
+  | `STRETCH/STRETCH` | due figli **coestensivi**, cioè uno stack | `progress-bar`: Track e lo SLOT Segments |
+  | `CENTER/MIN` | pattern centrato e ancorato in alto | le 15 bolle di `.page-background` |
+  | `CENTER/CENTER` + `STRETCH/MAX` | play al centro **e** controlli a filo del fondo | `embed-video` |
+  | `MIN/MIN` su un oggetto a misura fissa | niente: non c'è nulla da impaginare | `.progress-bar-circle` 64×64 |
+
+  **La prova che il constraint funziona non è leggerlo, è misurare i consumatori**: le 53
+  istanze vive di `progress-bar` vanno da **356 a 1090** di larghezza e i figli seguono
+  sempre (0,5 px di arrotondamento sulle tre larghezze frazionarie). *La firma del
+  contenitore congelato non è «il genitore non ha auto-layout»: è «i figli non si muovono
+  quando l'istanza cambia», e le due cose si confondono solo finché nessuno apre un
+  consumatore.*
+
+  ⚠ **Il `MIN/MIN` dentro un frame che NON hugga è invece la firma vera**, ed è il solo
+  difetto uscito dal censimento: `popover` è calibrato sulla stringa che ha dentro e una
+  più lunga esce dal palloncino (RESIDUI §88-a). *Il predicato che discrimina non è il
+  `layoutMode` del genitore: è se il genitore hugga.*
+
+  E siccome «senza auto-layout» è **deliberato**, va DICHIARATO nella descrizione del set,
+  o il prossimo censimento lo ripristina — regola §7, la stessa del grigio «Crescere
+  sostenibili». Fatto sui **10 owner**, col meccanismo scritto per famiglia.
 - **La superficie: una ricetta sola, e il `border-box` è una proprietà** (insegnata
   dall'utente, 08/08 — non ri-derivare). Ogni pannello del file — card, `main-pills`,
   `box-message`, `Tile`, banner — si stila **allo stesso modo**, sul nodo che dipinge:
