@@ -21408,3 +21408,85 @@ Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267
 204 frame, zero stantie, zero sbordi. Le dieci altezze di Foundations invariate. `Breakpoint,
 Grid & Layout` passa a **zero** fill letterali (642 legati) e **zero** stroke letterali (49
 legati); i fill letterali della page vanno da 1159 (ieri mattina) a **337**.
+
+## Giro 363 — 17/09 · Le tre voci aperte del 26/08, ri-misurate: una era già chiusa, una era localizzata male, la terza aveva la ragione sbagliata
+
+Scelta dell'utente: il prossimo giro sulle tre voci che il §9 di
+`scratchpad/verifica-foundations.md` lasciava aperte il 26/08. Ri-misurate prima di eseguire —
+ventidue giorni e tutta la riorganizzazione di settembre in mezzo — e **nessuna delle tre
+descriveva più il proprio difetto**.
+
+### 1 · «I tre scuri vicini del cartiglio»: il difetto non esiste più
+
+La voce diceva: *«il cartiglio porta tre scuri vicini (`text/default` nero 90%, `text/heading`
+#333, `text/strong` #1F1F1F): probabilmente uno è di troppo»*. Oggi tutti e tre **aliasano
+`ink/strong`** (`#1a1c1e`): i tre valori sono uno, e i tre nomi sono tre ruoli che condividono
+una decisione — che è la forma giusta, non un residuo. Chiusa senza scrivere niente.
+
+### 2 · «33 testi del cartiglio con un colore fuori dai ruoli»: sono 47, e non sono nel cartiglio
+
+Ri-censiti i TEXT con fill letterale su tutta la page: **47**, di cui **46 in Motion** e **1 in
+Accessibility**. Nessuno nel cartiglio. I 46 stanno dentro l'UI **simulata** — i due drawer, il
+modal, l'accordion, l'hero, le quattro card di slick, l'Intro B, lo sticky header, il
+back-to-top — e i loro valori sono `#1c1c1c · #333333 · #3e3e3e · #404040 · #4d4d4d · #5e5e5e ·
+#666666 · #1f1f1f · #1a1c1e · #ffffff`: **tutti grigi**, cioè esattamente ciò che la direttiva
+del 26/08 chiede («UI simulata in scala di grigi, annotazione in blu»). Essere letterali non è
+il difetto: **è il requisito** — un componente simulato che portasse i token di prodotto
+smetterebbe di essere una simulazione e diventerebbe un componente sbagliato.
+
+L'unico fuori Motion è un TEXT a `#3f51b5` che sembrava un indigo di Material incollato. Il suo
+nome dice `Aa — CAMPIONE: il colore È il contenuto`: è **dichiarato**, come i due `sample —
+#dbe8f8` accanto. La regola §7 che funziona vista dal lato giusto.
+
+> **Una voce che sbaglia la localizzazione manda a lavorare dove non c'è niente.** «Nel
+> cartiglio» erano zero; il numero, 33, era plausibile e vicino al vero (47) — ed è la
+> combinazione peggiore, perché un numero credibile fa saltare la ri-misura. *Di una voce
+> aperta si ri-misura il DOVE prima del QUANTO: il quanto si corregge, il dove manda a cercare
+> un difetto che non esiste.*
+
+### 3 · «Le due primitive d'ombra senza consumatore»: orfane sì, ma la ragione per tenerle era falsa
+
+La voce diceva: *«o si costruisce il livello overlay (semantici + stile + ancora nel kit), o si
+ritirano»*. La misura che decide non è il conto dei consumatori — è **se quel livello esiste nel
+kit**, e i due valori lo dicono: `offset-y/2` vale **3** e `blur/2` vale **24**.
+
+Inventario delle ombre esterne del kit, coi **blocchi di commento rimossi** (`re.sub` su
+`/*…*/`, perché il CSS morto è la sesta occorrenza della stessa trappola — v. sotto):
+
+| valore | n | chi |
+|---|---:|---|
+| `2 2 8 8 @5%` | 20 | il livello `raised`, **già modellato** |
+| `1 1 5 @65%` | 3 | `.back-to-top`, vivo in `core.css:10409` |
+| `0 5 10 @20%` · `0 6 12 @17,5%` · `0 3 9 @50%` · `0 5 15 @50%` | 2 ciascuna | bootstrap: popover, dropdown, modal |
+| `0 1 2 @7,5%` · `0 1 1 @5%` | 6 · 2 | default di bottoni e campi |
+| `-90 56 0 0 #fff` · `180 56 0 0 #fff` | 2 · 2 | ombre usate per **disegnare una forma**, rifiutate per categoria |
+
+**Un'ombra con y 3 o blur 24 ha ZERO occorrenze in tutto il CSS del kit.** Quindi il livello per
+cui le due primitive erano state tenute non è quello: l'overlay che il kit rende davvero ha altri
+numeri. Censimento sui quattro carrier prima di marcarle — alias fra variabili 0, legami da
+stile 0, `node.boundVariables` e alias su property su **19 320 nodi** (tutte le page, fermandosi
+sulle INSTANCE perché sono il riflesso delle main) 0 — e marcate `⛔ DEPRECATA` con la ragione
+misurata. La cancellazione la fa l'utente dall'interfaccia.
+
+> **E togliendole, il nome della famiglia torna vero.** `offset-y/1` vale 2 e `offset-y/2` valeva
+> 3: un indice che non è il suo valore, la trappola che il 26/08 ha fatto rinominare la scala
+> degli stroke **per valore**. Con le due fuori, `0` e `1` non sono due gradini di una scala —
+> sono i due **livelli** (`flat` e `raised`), e lì l'indice è il nome giusto. *Ritirare due
+> valori ha sistemato anche la grammatica dei sei che restano: è il caso in cui la pulizia non
+> toglie informazione, la libera.*
+
+### ⚠ Sesta occorrenza del CSS morto, e stava per diventare un difetto
+
+Il primo inventario, fatto col grep, dava `0px 1px 4px 0px rgba(0,0,0,.05)` **×8** su
+`.panel-cards` — cioè «il kit rende sulle card un'ombra che Figma non modella», che sarebbe una
+voce importante. È **dentro un commento**: la dichiarazione viva, due righe sotto, è
+`2px 2px 8px 8px rgba(0,0,0,0.05)`, quella già modellata. *Il markup dice cosa è scritto, il DOM
+cosa esiste* — e per il CSS il sostituto economico del DOM è togliere i commenti prima di
+contare, che è una riga di Python.
+
+### Che cosa apre, invece
+
+`Elevation` documenta **un** livello esterno (`flat` + `raised`) e il kit ne rende **cinque**
+distinti, quattro dei quali di bootstrap ma resi su pagine vere (popover, dropdown, modal) e uno
+proprio (`.back-to-top`). È la metà «si aggiunge ciò che il kit rende» della direttiva del
+26/08, con l'inventario già misurato: `RESIDUI.md` §92.

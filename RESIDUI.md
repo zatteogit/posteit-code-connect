@@ -6687,3 +6687,40 @@ registro blu/rosa che la sezione usa per **margin** e **padding**, quindi sono p
 marcatori di una misura — ma il ruolo non è stato accertato, e rinominarli su un'ipotesi
 sarebbe scrivere nel nome una cosa che non ho misurato (direttiva del 04/09: il nome è il nome
 dell'elemento). Da guardare con lo screenshot del blocco, non con l'API.
+
+## §92 — Elevation documenta un livello, il kit ne rende cinque (misurato il 17/09)
+
+Uscita dal giro 363, chiudendo la voce delle due primitive orfane. L'inventario delle ombre
+esterne **vive** del kit — CSS coi blocchi di commento rimossi, `inset` e `none` esclusi — dà
+cinque valori distinti resi su pagine vere, e Figma ne modella **uno**:
+
+| valore | n | chi | in Figma |
+|---|---:|---|---|
+| `2 2 8 8 @5%` | 20 | pannelli e card | `elevation/raised` + stile `.elevation/raised` ✓ |
+| `0 5 10 @20%` | 2 | `.popover` (bootstrap) | **letterale** sul componente, rifatto il 16/09 |
+| `0 6 12 @17,5%` | 2 | `.dropdown-menu` (bootstrap) | assente |
+| `0 3 9 @50%` · `0 5 15 @50%` | 2 · 2 | `.modal-content` (bootstrap) | assente |
+| `1 1 5 @65%` | 3 | `.back-to-top`, `core.css:10409` — **non** bootstrap | assente |
+| `0 1 2 @7,5%` · `0 1 1 @5%` | 6 · 2 | default di bottoni e campi | assente |
+
+**Che cosa serve prima di costruire, e perché non l'ho fatto in questo giro.** Tre domande, e
+nessuna si risponde dal CSS:
+
+1. **quali di queste il kit rende DAVVERO su una pagina del ciclo**, e su quale elemento. Le
+   quattro di bootstrap esistono nel foglio; il precedente di Motion (0,35s e 0,6s rifiutate
+   perché *di bootstrap*) non basta a escluderle, perché li' il discriminante era che nessuno le
+   innescasse — qui il popover e il modal si aprono. Serve la sonda DOM sugli elementi aperti,
+   non il grep;
+2. **se `.back-to-top` va in Foundations**: è l'unica non-bootstrap non modellata, ed è un
+   pulsante flottante — un livello «overlay» di un elemento solo. Un livello semantico con un
+   consumatore è la definizione di misura locale (§2), quindi forse è un token di componente e
+   non un gradino di Elevation;
+3. **con quale convenzione**: `elevation/<livello>/drop-shadow/{offset-x,offset-y,blur,spread,color}`
+   più uno stile d'effetto, come `flat` e `raised`. Sono cinque variabili e uno stile per
+   livello: il costo di costruirne quattro va deciso, non presunto.
+
+⚠ E la trappola da non ripetere: il primo inventario, col grep, riportava
+`0 1px 4px 0 @5%` ×8 su `.panel-cards` come ombra viva non modellata. È **dentro un commento**
+(`core.css:9000-9006`), e la dichiarazione viva due righe sotto è quella già modellata. Sesta
+occorrenza della classe «CSS morto letto come vivo»: prima di contare, i commenti si rimuovono.
+
