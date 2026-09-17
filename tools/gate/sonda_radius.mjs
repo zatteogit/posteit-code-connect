@@ -47,7 +47,13 @@ const RACCOGLI = () => {
   const r3 = n => Math.round(n * 1000) / 1000
   const cls = e => { const c = e.className; return String(c && c.baseVal !== undefined ? c.baseVal : c || '').trim() }
   const sel = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (cls(e) ? '.' + cls(e).split(/\s+/).slice(0, 3).join('.') : '')
-  const opaco = c => !!c && c !== 'transparent' && !/rgba?\([^)]*,\s*0\s*\)/.test(c)
+  // ⚠ L'ALFA SI LEGGE COME NUMERO, NON CON UNA REGEX. Il predicato di prima
+  // (`!/rgba?\([^)]*,\s*0\s*\)/`) intendeva «alfa zero» e catturava invece
+  // QUALUNQUE colore il cui ULTIMO canale sia 0: `rgb(238, 220, 0)` — il giallo
+  // Poste — e `rgb(255, 0, 0)` sono opachi e venivano letti come trasparenti.
+  const alfa = c => { const m = /^rgba?\(([^)]+)\)/.exec(String(c || '')); if (!m) return String(c) === 'transparent' ? 0 : 1
+    const p = m[1].split(/[,\/]/).map(x => parseFloat(x)); return p.length > 3 && isFinite(p[3]) ? p[3] : 1 }
+  const opaco = c => !!c && alfa(c) > 0
   const RIMPIAZZATI = new Set(['IMG', 'SVG', 'VIDEO', 'CANVAS', 'IFRAME', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'])
   const out = {}
   const add = (val, cat, dip, s) => {

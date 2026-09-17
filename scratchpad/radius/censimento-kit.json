@@ -122,37 +122,22 @@
   {
    "cat": "pillola",
    "val": 16,
-   "dipinge": false,
-   "n": 48,
-   "pagine": 2,
+   "dipinge": true,
+   "n": 288,
+   "pagine": 6,
    "larghezze": {
-    "414": 12,
-    "768": 12,
-    "1024": 12,
-    "1334": 12
+    "414": 72,
+    "768": 72,
+    "1024": 72,
+    "1334": 72
    },
    "esempi": [
     "span.tag.fs-extrasmall [lato corto 24]",
-    "span.tag.fs-extrasmall.ms-2 [lato corto 24]"
-   ]
-  },
-  {
-   "cat": "pillola",
-   "val": 16,
-   "dipinge": true,
-   "n": 240,
-   "pagine": 5,
-   "larghezze": {
-    "414": 60,
-    "768": 60,
-    "1024": 60,
-    "1334": 60
-   },
-   "esempi": [
     "span.tag.tag-success.fs-extrasmall [lato corto 24]",
     "span.mb-2.tag.tag-success [lato corto 24]",
     "span.mb-2.tag.tag-warning [lato corto 24]",
     "span.tag.tag-info.fs-extrasmall [lato corto 24]",
+    "span.tag.fs-extrasmall.ms-2 [lato corto 24]",
     "span.tag.tag-warning.fs-extrasmall [lato corto 24]",
     "span.tag.tag-danger.fs-extrasmall [lato corto 24]"
    ]
@@ -161,36 +146,20 @@
    "cat": "pillola",
    "val": 24,
    "dipinge": true,
-   "n": 544,
+   "n": 624,
    "pagine": 5,
    "larghezze": {
-    "414": 136,
-    "768": 136,
-    "1024": 136,
-    "1334": 136
+    "414": 156,
+    "768": 156,
+    "1024": 156,
+    "1334": 156
    },
    "esempi": [
     "div.progress.progress-multiple.progress-rounded [lato corto 12]",
+    "div#progessbar-stepper.progress-bar [lato corto 12]",
     "div.progress.progress-rounded [lato corto 12]",
     "div.progress-bar [lato corto 12]",
     "div.progress.progress-multiple.progress-extra-content [lato corto 12]"
-   ]
-  },
-  {
-   "cat": "pillola",
-   "val": 24,
-   "dipinge": false,
-   "n": 80,
-   "pagine": 4,
-   "larghezze": {
-    "414": 20,
-    "768": 20,
-    "1024": 20,
-    "1334": 20
-   },
-   "esempi": [
-    "div#progessbar-stepper.progress-bar [lato corto 12]",
-    "div.progress-bar [lato corto 12]"
    ]
   },
   {

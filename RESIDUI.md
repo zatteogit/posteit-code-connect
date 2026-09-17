@@ -7129,7 +7129,7 @@ il kit ha perso che un token di troppo — e in quel caso la voce va in `CENSIME
 |---|---|---|
 | `input/state/background-success` | `#047B42` | **zero occorrenze del valore in tutto il CSS del kit** |
 | `color/green/60` | `#00A751` | idem — ma è anche un gradino della rampa `green`, quindi §1.3 può salvarlo: il predicato è se la rampa lo dichiara |
-| `color/feedback/background/notification` | `#FF0000` | `CLAUDE.md` lo dà come reso sul badge della campanella, e la stringa `badge` **non compare in `core.css`**: l'ancora sta in un altro foglio, o è scritta col nome `red`. Da cercare prima di concludere |
+| ~~`color/feedback/background/notification`~~ | `#FF0000` | **CHIUSA il 17/09 (giro 376)**: è reso, e l'ancora non stava in un altro foglio — il kit scrive `background-color: **red**`, la parola chiave, non l'esadecimale (`core.css:7930`), quindi un grep dell'hex risponde zero. Il censimento dei pseudo-elementi lo trova su `.icon.icon-alert::before`, 28 occorrenze su 7 pagine, 9,59×9,59 r=50% col bordo 1px colorato dal contesto (`#eedc00` su navbar, `#F2F8FF` su fedbar) |
 
 ### §103-c — ⚠ `#DBE8F8` è reso dal kit e il file lo conosce solo come CAMPIONE
 
@@ -7146,11 +7146,43 @@ sono fuori dalla portata dello strumento, non assenti dal kit.
 | che cosa la sonda non vede | perché | esempi |
 |---|---|---|
 | gli stop di **gradiente** | legge `background-color`, non `background-image` | i 14 `color/gradient/bg-color-custom-*`, e `#DAC900` che è uno stop di **conic-gradient** dell'anello utente |
-| i **pseudo-elementi** | `getComputedStyle(e)` descrive l'elemento, non il suo `::before`/`::after` | `#ADB5BD` e `#222427` stanno su `.form-range input:disabled::-webkit-slider-track` |
+| ~~i **pseudo-elementi**~~ | **CHIUSA il 17/09 (giro 376)** con `tools/gate/sonda_pseudo.mjs`: 34 848 pseudo-elementi su 51 pagine × 4, di cui **5 319 dipingono**. Le 14 tinte che dipingono hanno **tutte** un token, e tre non compaiono mai sugli elementi: `#FF0000` (badge), `#222427` (`progress/divider-color`), `#ADB5BD` (`form-range/muted`) — **zero fuori palette** | ⚠ E il selettore che avevo scritto era sbagliato: non `:disabled::-webkit-slider-track` ma `.form-range-track::after` (il pollice, 24×24 r=50px) e `.progress-bar.progress-bar-extra::before` (un filetto 1×16) |
 | gli **stati da interazione** | la sonda misura a riposo | `#4270E4` (hover nel tema slick), `#323232` (l'ombra del `btn-cta`, già classificata `SOLO-DA-INTERAZIONE` dal giro 365) |
 
-**Che cosa chiuderebbe il perimetro**: un passaggio che legge i pseudo-elementi
-(`getComputedStyle(e, '::before')`) e uno che accende gli stati, come `sonda_stroke.mjs --focus` e
-come il censimento delle ombre che apre gli overlay. Non è un difetto del file: è misura che manca,
+**Che cosa resta del perimetro**: i pseudo sono misurati (giro 376). Restano i **gradienti** e
+gli **stati**, e il secondo è quello che si vede nel censimento dei pseudo: la freccia del popover
+non compare fra le 113 firme che dipingono, perché il popover esiste solo da interazione. Si
+chiude con `forcePseudoState`, come `sonda_stroke.mjs --focus` e come il censimento delle ombre che
+apre gli overlay. Non è un difetto del file: è misura che manca,
 e in questo kit i pseudo-elementi portano il filetto della tab, i pallini delle liste, la freccia
 del popover e le tracce degli slider — cioè non è un angolo.
+
+## §104 — ⚪ I sei pseudo-elementi che dipingono e non hanno una famiglia (17/09)
+
+Dal censimento del giro 376 (`tools/gate/sonda_pseudo.mjs`, 51 pagine × 4 larghezze, dati in
+`scratchpad/pseudo/`). Delle 24 famiglie che il kit disegna con `::before`/`::after`, diciotto le
+porta già un component set — verificate le tre più grosse coi numeri (`box-message-frame` ha il
+frame `icon (::before)` 50/66 con `topLeftRadius: 8`; `list` family=check ha il disco `#EEDC00`;
+`.tab-line` è `1140 × 1,01` `#C6C6C9`). Queste sei **non hanno nessuna famiglia**, e stanno tutte
+su una o due pagine:
+
+| che cos'è | selettore | misura | occ · pagine |
+|---|---|---|---:|
+| il contorno di selezione del box | `div.box-wrap::before` | bordo **2px `#0047BB`**, r=8, alla scatola del box | 4 · 1 |
+| i puntini di troncamento | `p.line-clamp::before` + `::after` | `"..."` su fondo bianco 13,23×24, e una maschera bianca 16×16 che lo stacca dal testo | 120 · 3 |
+| il pollice dello slider | `div.form-range-track::after` | 24×24 `#ADB5BD` r=50px (token `form-range/muted`, §100 lo cita per il raggio 6,4) | 4 · 1 |
+| il velo bianco dei layer | `div#layer-0N::before` | 800×892 `#FFFFFF` | 3 · 1 |
+| lo spaziatore dei decimali | `.input-group-addon-decimals` | `border-left: 1rem solid #fff` (`core.css:5222`) — **un bordo usato come vuoto**, non uno spessore | 12 · 1 |
+| la sfumatura di scorrimento | `div.slick-scroll-filter::after` | 40×35, immagine | 3 · 1 |
+
+**Perché è ⚪ e non 🟡**: nessuna di queste sei è un difetto di resa del file — sono pezzi che il
+file non modella *affatto*, e per cinque su sei il componente che le ospiterebbe non c'è. La voce
+esiste perché un censimento futuro le ritroverà, e deve trovare anche la popolazione: *il lavoro lo
+autorizza il componente, non il pseudo-elemento.* Il solo che vale una decisione a sé è il
+`line-clamp`, che ha 120 occorrenze su 3 pagine e in Figma si modella con `maxLines` — e allora i
+`...` li disegna Figma da sé, ma la **maschera bianca** no: va guardato se la resa combacia.
+
+⚠ **E il `.input-group-addon-decimals` va rifiutato per CATEGORIA**, come i triangoli da 50 e 100
+del censimento degli spessori: `border-left: 1rem solid #fff` non è un tratto, è un vuoto. In
+Figma è un `itemSpacing` o un padding, mai uno `stroke`. È la terza categoria di bordo-non-bordo
+che questo kit usa, e adesso sono nominate tutte e tre.

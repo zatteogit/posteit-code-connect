@@ -23,7 +23,7 @@
 // USO
 //   node tools/gate/sonda_stroke.mjs [--larghezze=414,768,1024,1334]
 //        [--pagine=home,banner] [--focus] [--json=FILE]
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
 import { preparaPagina, attendiImmagini } from './eager.mjs'
@@ -45,7 +45,13 @@ const RACCOGLI = () => {
   const r3 = n => Math.round(n * 1000) / 1000
   const cls = e => { const c = e.className; return String(c && c.baseVal !== undefined ? c.baseVal : c || '').trim() }
   const sel = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (cls(e) ? '.' + cls(e).split(/\s+/).slice(0, 3).join('.') : '')
-  const trasparente = c => /rgba?\([^)]*,\s*0\s*\)/.test(c)
+  // ⚠ L'ALFA SI LEGGE COME NUMERO, NON CON UNA REGEX. Il predicato di prima
+  // (`!/rgba?\([^)]*,\s*0\s*\)/`) intendeva «alfa zero» e catturava invece
+  // QUALUNQUE colore il cui ULTIMO canale sia 0: `rgb(238, 220, 0)` — il giallo
+  // Poste — e `rgb(255, 0, 0)` sono opachi e venivano letti come trasparenti.
+  const alfa = c => { const m = /^rgba?\(([^)]+)\)/.exec(String(c || '')); if (!m) return String(c) === 'transparent' ? 0 : 1
+    const p = m[1].split(/[,\/]/).map(x => parseFloat(x)); return p.length > 3 && isFinite(p[3]) ? p[3] : 1 }
+  const trasparente = c => alfa(c) === 0
   const out = {}
   const add = (k, v, s, extra) => {
     const key = `${k}|${r3(v)}`
@@ -93,11 +99,13 @@ const fondi = (dest, src, pagina, larghezza) => {
     ;(d.larghezze = d.larghezze || {})[larghezza] = (d.larghezze[larghezza] || 0) + v.n
   }
 }
-const saltate = []
+const saltate = [], artefatti = []
+try {
 for (const [nome, path] of pagine) {
   const slug = `__stroke_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
   try { execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), path, slug], { cwd: ROOT }) }
   catch (e) { saltate.push(`${nome}: ssi ${e.message}`); continue }
+  artefatti.push(join(KIT, slug))
   for (const L of LARG) {
     const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
     try {
@@ -132,7 +140,13 @@ for (const [nome, path] of pagine) {
   }
   process.stderr.write(`· ${nome}\n`)
 }
-await b.close(); srv.kill()
+} finally {
+  // ⚠ GLI ARTEFATTI `__*.html` RESTANO NEL KIT E GONFIANO OGNI CONTEGGIO SUL
+  // MARKUP (132 contro 31, classe 1). Questa sonda non li ripuliva: 51 file
+  // lasciati dalla corsa del giro 376.
+  await b.close(); srv.kill()
+  for (const f of artefatti) { try { unlinkSync(f) } catch (e) {} }
+}
 
 const righe = Object.values(tot).sort((a, b2) => a.tipo.localeCompare(b2.tipo) || a.val - b2.val)
   .map(r => ({ ...r, pagine: Object.keys(r.pagine).length }))

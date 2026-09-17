@@ -632,6 +632,23 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   voce con «56px fra due istanze della stessa variante», e le due erano la stessa freccia in due
   contesti. *Il correttivo non è un selettore migliore: è stampare accanto al numero CHE COSA si è
   misurato — nome, classe e scatola del nodo.*
+- ⚠⚠ **Una regex che legge una TUPLA per posizione non sa quante posizioni ci sono** (17/09, e
+  stava in **tre sonde su sedici**). `!/rgba?\([^)]*,\s*0\s*\)/.test(c)` vuol dire «alfa zero non
+  dipinge» e fa un'altra cosa: `[^)]*` si mangia i primi due canali e `,\s*0\s*\)` combacia col
+  **terzo**, quindi ogni colore il cui ultimo canale elencato è 0 viene letto come trasparente —
+  `rgb(238, 220, 0)`, che è **il giallo Poste**, e `rgb(255, 0, 0)`, che è il rosso del badge. Non
+  fallisce: risponde «questo nodo non ha fondo», che è un'assoluzione. Costo reale: il disco
+  `#EEDC00` di `.list-check li::before` censito **senza fondo** su 1 164 occorrenze in 22 pagine, e
+  il badge della campanella classificato «non dipinge». L'alfa si legge **contando i campi**
+  (`p.length > 3 ? p[3] : 1`), che è quello che faceva già `sonda_colore.mjs` — ed è la ragione per
+  cui i fatti dei colori sono rimasti validi mentre quelli degli spessori e dei raggi no. *Un
+  predicato scritto sull'ULTIMO campo di una struttura a lunghezza variabile risponde su tutte le
+  lunghezze e sbaglia su una.*
+- ⚠ **Un censimento sul TESTO del CSS non vede i colori scritti col NOME.** `background-color: red`
+  non contiene `#FF0000`, quindi un join fra una tavola di token e un grep di esadecimali legge
+  come «mai reso» un badge che sta su 7 pagine (`core.css:7930`). Il DOM risolve la parola chiave,
+  il grep no: è la distinzione fra «cosa è scritto» e «cosa il kit rende», applicata al **lessico**
+  invece che alla cascata.
 - ⚠ **Il correttivo che vale per tutti**: **stampare l'elenco di ciò che si è visitato**
   accanto al risultato — le page viste, i frame trovati, i nodi saltati. Un perimetro
   dimezzato si vede, invece di leggersi come uno zero.
@@ -1423,6 +1440,43 @@ senza le quali il conteggio è un altro numero:
 `#e2e2e6` (`core.css:13349-13356`), il raggio no. La tavola dichiarava `xs: 0 · sm–lg: 8` su un
 token (`component/main/radius`) che non esiste.
 
+### I pseudo-elementi (censiti sul DOM il 17/09, `tools/gate/sonda_pseudo.mjs` — non ri-derivare)
+
+51 pagine × 4 larghezze, zero saltate, **a riposo**. **34 848** pseudo-elementi esistono e
+**5 319 dipingono** (113 firme): l'85% sono ganci, e il grosso di quelli è il **clearfix di
+Bootstrap** — `content: " "` su `.container`, `.row`, `.navbar-header`, `.slick-track`. Tre
+predicati, e i primi due decidono il numero:
+
+- **esiste** solo se `content` non è `none` né `normal` — `getComputedStyle(e, '::before')`
+  risponde su ogni elemento, come il `font-size` della tipografia: senza, si censisce il DOM × 2;
+- **esistere non è dipingere**, e ⚠ **`content: " "` non è inchiostro**: un predicato «content non
+  vuoto» accusa **34 276 su 34 848**. Inchiostro è un **glifo non bianco**; fondo, bordo e ombra
+  dipingono solo su una scatola di area non nulla;
+- il **tipo** di `content` è un dato: stringa 33 848 · vuoto 1 000 · **`url`, `counter`, `attr`:
+  zero** — cioè in questo kit nessun pseudo genera contenuto che Figma non sappia riprodurre.
+
+**Le famiglie sono 24** e valgono il 98,3% di ciò che dipinge: `list-check` (2 340 su 23 pagine,
+disco `#EEDC00` 16×16 + spunta `010a-check-m.svg`), `accordion` (876 su 33, il `+`/`−` 30/12),
+`list-arrow` (404 su 7, scatola 24 con freccia 16), `toggle` (296, radio/checkbox 18×18 e il baffo
+`6,39×11,19` con bordo 2 su due lati), `breadcrumb` (220 su 32, `→` e ` / `), `abstract` (183 su
+13, `bg-circle-source.png` e i pattern), `slick` (197 su 13, frecce tonde 25,19 r=16),
+`citazione` (152, `open-quote`), `tab` (164 su 37: filetto attivo 3,008 `#0047BB` r=8/8/0/0 **e**
+filo di base 1px `#C6C6C9`), `line-clamp` (120 su 3), `steps` (108, binario 4×100%), più il
+`lever`, il badge, l'anello utente, la fascia del box e cinque code da una pagina (`RESIDUI.md`
+§104).
+
+Fatti da qui, tutti verificati contro il file: la fascia colorata di `.box-frame::before` è
+**50 a xs e 66 da sm** (`3.125rem`/`4.125rem`, `core.css:13089` e `:11215`) con raggio `8 0 0 8`, e
+`height: 100%` su un assoluto risolve sul **padding box**, cioè la scatola meno i due pixel di
+bordo — che è la ricetta della superficie. Il badge della campanella è
+`.icon.icon-alert::before`, `0.6rem` (rende **9,59375**) r=50%, fondo **`red` scritto come parola
+chiave** (`core.css:7930`) e bordo 1px colorato dal contesto: `#eedc00` su `#content-navbar`,
+`#F2F8FF` su `#content-fedbar`.
+
+⚠ **Il perimetro che resta è lo STATO**: la freccia del popover non compare fra le 113 firme,
+perché il popover esiste solo da interazione. Un censimento a riposo non lo dichiara da sé — lo
+dichiara questa riga.
+
 ### Equalizzazione, clamp e riflusso
 
 - **`doEqualize` (`utilita.js:315`) è JavaScript e a xs è SPENTA.** Scrive **`min-height`**
@@ -1827,14 +1881,24 @@ anche quelle scrivono nel file cose che nel kit non ci sono. Eseguita su Stroke 
 dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §12.
 
 **Inventario degli spessori, dal DOM renderizzato — questo sostituisce quello del §11, che era
-un grep.** `tools/gate/sonda_stroke.mjs`, 50 pagine × 4 larghezze, più un passaggio che mette
-davvero a fuoco gli elementi perché il ring esiste solo da focus: **1** (16.351 lati, 50
-pagine) · **2** (71, 7) · **4** (672, 9 — l'anello delle forme animate di Concept B) · **8**
-(6, 3) · **3** di `outline-width` (2.625, 50 — il ring di focus). Rifiutati per **categoria**,
-non per valore: **50 e 100**, che sono la proprietà `border` usata per *disegnare un
-triangolo*; l'**outline 5** dello user agent; il **3,846** di un `<path>` inline di una pagina
-sola. **0,5 non compare mai** e **1,5 nemmeno** — i sette `stroke-width="1.5"` stanno **dentro
-lo sprite delle icone**, che il DOM non raggiunge.
+un grep.** `tools/gate/sonda_stroke.mjs`, **51 pagine × 4 larghezze** (ri-corsa il 17/09, giro
+376), più un passaggio che mette davvero a fuoco gli elementi perché il ring esiste solo da
+focus: **1** (23.321 lati, 51 pagine) · **2** (313, 8) · **4** (672, 9 — l'anello delle forme
+animate di Concept B) · **8** (98, 4 — `border-bottom: 8px solid #f0f0f3` di `hr.separator` e
+di `.main-pills-xs-basic.separator` a xs, `core.css:4799` e `:6680`) · **3** di
+`outline-width` (2.703, 51 — il ring di focus). Rifiutati per **categoria**, non per valore:
+**50 e 100**, che sono la proprietà `border` usata per *disegnare un triangolo*; il **16** di
+`.input-group-addon-decimals`, che è `border-left: 1rem solid #fff`, cioè un bordo usato come
+**spaziatore** (`core.css:5222`); l'**outline 5** dello user agent; il **3,846** di un `<path>`
+inline di una pagina sola. **0,5 non compare mai** e **1,5 nemmeno** — i sette
+`stroke-width="1.5"` stanno **dentro lo sprite delle icone**, che il DOM non raggiunge.
+
+> ⚠ **I numeri di prima erano di un altro perimetro, e il perimetro non era scritto nel
+> numero**: 50 pagine invece di 51, e un `eager.mjs` che non generava ancora i segnaposto
+> esterni — quindi ogni bordo su un'immagine che non caricava non c'era. La **scala** non si è
+> mossa (`0 · 1 · 2 · 3 · 4 · 8`), si sono mosse tutte le popolazioni, di un fattore fra 1,4 e
+> 16. *Un conteggio senza il suo perimetro accanto non è un fatto: è una fotografia con una
+> data che nessuno ha scritto.*
 
 > **Il grep e il DOM danno due inventari diversi, e la differenza non è rumore: è il
 > fenomeno.** Il grep diceva «mancano 1,5 · 3 · 4, avanza 0,5»; il DOM dice che 1,5 è **fuori

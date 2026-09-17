@@ -22646,3 +22646,146 @@ Nessuna scrittura in Figma: il giro è una misura, e l'unico difetto che produce
 i due token `premium` — è una **cancellazione**, che per la direttiva del 28/08 passa dal
 censimento sui quattro carrier e la fa l'utente dall'interfaccia. In `RESIDUI.md` §103.
 Artefatti `__col_*.html` ripuliti dal `finally`. Ultimo cancello valido: giro 372, identico 4/4.
+
+## Giro 376 (17/09) — I pseudo-elementi, e la regex che leggeva il giallo come trasparente
+
+Il giro 375 aveva chiuso dichiarando un limite di perimetro: *una sonda sugli ELEMENTI non vede i
+pseudo-elementi*, e in questo kit là vivono il filetto della tab, i pallini delle liste, la freccia
+del popover e le tracce degli slider. Questo giro chiude quel perimetro —
+`tools/gate/sonda_pseudo.mjs`, 51 pagine × 4 larghezze, zero saltate — e nel farlo ha trovato un
+difetto **delle sonde**, non del file.
+
+### 1 · Il difetto: un predicato per l'alfa che catturava il canale BLU
+
+```js
+const opaco = c => !!c && c !== 'transparent' && !/rgba?\([^)]*,\s*0\s*\)/.test(c)
+```
+
+L'intenzione era «alfa zero non dipinge». Quello che la regex fa davvero è catturare **qualunque
+colore il cui ULTIMO canale elencato sia 0** — perché `[^)]*` si mangia i primi due e `,\s*0\s*\)`
+combacia col terzo. Cioè `rgb(238, 220, 0)`, che è **il giallo Poste**, e `rgb(255, 0, 0)`, che è
+il rosso del badge. Il predicato non falliva: rispondeva «questo nodo non ha fondo», che è
+un'assoluzione.
+
+Il costo, misurato: `.list-check li::before` — il disco `#EEDC00` sotto la spunta, `core.css:10850`
+— usciva dal censimento con **nessun fondo**, su 1 164 occorrenze in 22 pagine; e il badge della
+campanella (`.icon.icon-alert::before`, `core.css:7926`) usciva come un **gancio** che non dipinge,
+quando ha `background-color: red` e `border: 1px solid` col colore dato dal contesto. La firma è
+quella peggiore del file: *la scrittura non fallisce, la rilettura conferma, e a divergere è solo il
+render* — con l'aggravante che qui non c'era nessun render da guardare, perché il numero era un
+conteggio.
+
+Portata: tre sonde su sedici. `sonda_pseudo` (questo giro), `sonda_radius` (giro 372) e
+`sonda_stroke` (26/08), che ne aveva la variante gemella (`const trasparente = …` con la stessa
+regex). **`sonda_colore` non ce l'ha**: là l'alfa si legge numericamente
+(`p.length > 3 ? p[3] : 1`), quindi i fatti del giro 375 restano validi — e la prova incrociata è
+che il giallo c'è, 517 fondi su 51 pagine su 51. Corretto in tutte e tre con la lettura numerica:
+
+```js
+const alfa = c => { const m = /^rgba?\(([^)]+)\)/.exec(String(c || '')); if (!m) return String(c) === 'transparent' ? 0 : 1
+  const p = m[1].split(/[,\/]/).map(x => parseFloat(x)); return p.length > 3 && isFinite(p[3]) ? p[3] : 1 }
+```
+
+> **Una regex che legge una struttura per posizione non sa quante posizioni ci sono.**
+> `rgb(r,g,b)` e `rgba(r,g,b,a)` hanno lo stesso prefisso e un numero diverso di campi: un
+> predicato scritto sull'ULTIMO campo risponde su tutti e due e sbaglia su uno. Il correttivo non è
+> una regex migliore — è **contare i campi**, cioè smettere di trattare come testo una cosa che è
+> una tupla.
+
+**Ri-misurate le due sonde corrette.** Sui raggi il difetto vale **128 occorrenze su 38 952**: due
+gradini «pillola» (16 e 24) passano da `inerte` a `dipinge`, e la scala — `0 · 4 · 8 · 16 · 24 ·
+32` — non si muove. Sugli spessori il difetto **non toccava i conteggi** per costruzione (là il
+predicato scriveva solo la nota `trasparente`, non decideva se contare), ma la ri-corsa ha
+aggiornato l'inventario per una ragione diversa e va scritta: il vecchio stava su **50** pagine e
+su un `eager.mjs` che non generava i segnaposto esterni, quindi **1 → 23 321** lati (era 16 351),
+**2 → 313 su 8 pagine** (era 71 su 7), **8 → 98 su 4** (era 6 su 3), **4 → 672 su 9** identico, e
+il ring di focus **2 703 su 51** (era 2 625 su 50). E c'è un **16** che non c'era: `border-left: 1rem solid #fff` su `.input-group-addon-decimals`
+(`core.css:5222`), cioè un bordo usato come **spaziatore**. È una terza categoria da rifiutare
+accanto ai triangoli da 50 e 100: non uno spessore, un vuoto bianco.
+
+⚠ **E `sonda_stroke.mjs` non ripuliva i propri artefatti**: 51 `__stroke_*.html` lasciati nel kit
+dalla corsa, cioè esattamente la classe già registrata (132 contro 31 su un censimento del
+markup). Aggiunto il `finally`. *Una trappola scritta in `CLAUDE.md` non protegge gli strumenti
+scritti prima che venisse scritta* — e a trovarla non è stata una rilettura del codice, è stato un
+`ls` fatto per un'altra ragione.
+
+### 2 · Il censimento: 34 848 pseudo-elementi, e 5 319 dipingono
+
+Quattro distinzioni, e le prime due sono quelle che decidono il numero.
+
+| distinzione | effetto |
+|---|---|
+| **esiste** solo se `content` non è `none` né `normal` | senza, si censisce il DOM × 2 |
+| **esistere non è dipingere** | 29 529 su 34 848 sono ganci: l'85% |
+| il **tipo** di `content` è un dato | stringa 33 848 · vuoto 1 000 · **url, counter, attr: zero** |
+| la sonda misura **a riposo** | e lo dichiara: gli stati chiedono `forcePseudoState` |
+
+⚠ **E il predicato «dipinge» me lo sono sbagliato io, nella prima stesura, con la firma esatta
+della classe 1**: contavo inchiostro ogni `content` non vuoto, e `content: " "` — uno spazio — è il
+**clearfix di Bootstrap** su `.container`, `.row`, `.navbar-header`, `.slick-track`. Accusava
+**34 276 occorrenze su 34 848**, cioè il censimento di sé stesso. Inchiostro è **un glifo non
+bianco**; fondo, bordo e ombra dipingono solo su una scatola di area non nulla. Con quei termini:
+113 firme, 5 319 occorrenze.
+
+**Le 24 famiglie che dipingono**, e sono 5 231 delle 5 319 (il 98,3%):
+
+| famiglia | occ | pagine | che cos'è |
+|---|---:|---:|---|
+| `list-check` | 2 340 | 23 | disco `#EEDC00` 16×16 r=24 + spunta `010a-check-m.svg` 16×16 |
+| `accordion` | 876 | 33 | il `+` / `−`, 30/12 px |
+| `list-arrow` | 404 | 7 | scatola 24×24 con dentro la freccia da 16 (`001b-arrow-forward-m-primary33`, cioè §98) |
+| `toggle` | 296 | 4 | radio e checkbox: 18×18, r=50% o r=4, e il baffo della spunta (`6,39×11,19`, bordo 2 su due lati) |
+| `breadcrumb` | 220 | 32 | il separatore `→` e ` / ` |
+| `abstract` | 183 | 13 | il cerchio `bg-circle-source.png` e i pattern di Concept A/B |
+| `slick` | 197 | 13 | le frecce tonde (25,19 r=16, bordo 1 `#0047BB`; da disabilitate `#E2E2E6`), la pausa `⏸`, il velo di scorrimento |
+| `citazione` | 152 | 2 | `open-quote` / `close-quote` su `q` |
+| `tab` | 164 | 37 | il filetto attivo (3,008 `#0047BB` r=8/8/0/0) e il filo di base (1px `#C6C6C9`) |
+| `line-clamp` | 120 | 3 | i `...` e la maschera bianca 16×16 che li stacca |
+| `steps` | 108 | 1 | il binario verticale 4×100%, `#0047BB` / `#C6C6C9` / `#FFFFFF` |
+| `switch` · `header` · `box-frame` · `progress` · `input-group` · `form-range` · `drilldown` · `box-wrap` · `layer` | 4–40 | 1–7 | il `lever`, il badge e l'anello utente, la fascia colorata del box, il divisore, i decimali, il pollice dello slider, il separatore, il contorno 2px, il velo bianco |
+
+### 3 · Che cosa dice del file: conferma, non accusa
+
+Aperti i tre casi con la popolazione più grossa, il file **li porta già, e coi numeri del kit**:
+
+- **`box-message-frame`** ha il frame che si chiama `icon (::before)` — 50 di larghezza a xs, **66
+  da sm** (`4.125rem`, `core.css:11215`; `3.125rem` a xs, `:13089`), `topLeftRadius: 8` e
+  `topRightRadius: 0`, fill `#EEDC00` su `type=H` e `#F2F8FF` su `type=V`. L'altezza è la scatola
+  meno due, che è il `border-box` della ricetta della superficie — e combacia col CSS, dove
+  `height: 100%` su un assoluto risolve sul **padding box**;
+- **`list` family=check** ha `Check` 16×16 fill `#EEDC00`; il raggio è 16 dove il kit dichiara 24,
+  e su un lato da 16 sono lo stesso cerchio — la categoria «pillola per saturazione» già
+  dichiarata;
+- **`.tab-line`** è `1140 × 1,01` fill `#C6C6C9`, cioè esattamente `.default-nav-tabs-container::after`.
+
+Quello che **non ha una famiglia** è la coda da una pagina: `box-wrap` (contorno 2px `#0047BB`
+r=8), `form-range` (il pollice 24×24 `#ADB5BD`), `line-clamp` (i `...` e la maschera),
+`layer-0*` (il velo bianco 800×892), `.input-group-addon-decimals`, `.slick-scroll-filter`. Non
+diventa un lavoro: diventa `RESIDUI.md` §104, con la popolazione accanto.
+
+### 4 · E chiude §103-d, con tre tinte che l'altra sonda non poteva vedere
+
+Delle **14 tinte** che i pseudo-elementi dipingono, **tre non compaiono MAI sugli elementi**:
+`#FF0000` (28 occ, 7 pagine), `#222427` (16, 1) e `#ADB5BD` (4, 1). Tutte e tre hanno già un
+token — `color/red/50` + `color/feedback/background/notification`, `progress/divider-color`,
+`form-range/muted` — quindi il join sui pseudo esce a **zero fuori palette**: la palette regge
+anche sulla classe di nodo che lo strumento precedente non sapeva descrivere.
+
+E il `#FF0000` di §103-b si chiude con l'ancora, che non era in un altro foglio: il kit scrive
+**`background-color: red`**, la parola chiave, non l'esadecimale (`core.css:7930`). Ecco perché un
+grep dell'hex su `core.css` rispondeva zero. Il bordo da 1px lo colora il contesto — `#eedc00` su
+`#content-navbar` (`:7940`), `#F2F8FF` su `#content-fedbar` (`:7944`) — e il censimento trova
+esattamente le due firme, 24 occorrenze su 6 pagine e 4 su una. I `0.6rem` rendono **9,59375**, e
+`right: 2 / top: 6` sono quelli che `CLAUDE.md` già dichiarava.
+
+> **Un censimento sul testo del CSS non vede i colori scritti col NOME.** `red`, `white`,
+> `transparent` non sono esadecimali, e un join fra una tavola di token e un grep di hex li legge
+> come assenti. Il DOM li risolve; il grep no. *È la stessa distinzione fra «cosa è scritto» e
+> «cosa il kit rende», applicata al lessico invece che alla cascata.*
+
+### Cancello
+
+Nessuna scrittura in Figma: il giro è una misura e una correzione di strumenti, quindi il cancello
+delle altezze non è stato lanciato — e **questa riga è la dichiarazione**, non un'omissione.
+Ultimo cancello valido: giro 372, identico 4/4. Artefatti `__ps_*.html`, `__stroke_*.html` e
+`__radius_*.html` ripuliti dal `finally`; `__lc.html` della sonda mirata rimosso.
