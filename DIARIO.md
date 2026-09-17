@@ -21260,3 +21260,63 @@ I letterali autorati della page passano da **1159 a 733**, e `Typography` da 112
 Quattro parti **identiche al baseline**: `1451243761 · 3716707128 · 1553767267 · 3976820568`,
 somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero stantie, zero
 sbordi. Le dieci altezze di Foundations invariate rispetto alla fine del giro 359.
+
+## Giro 361 — 17/09 · I campioni di Foundations legano ancora il token che nominano: misurato, e la popolazione è dichiarata
+
+Il §2 del verbale del 26/08 si chiama *«Il difetto di sistema: i campioni hanno smesso di
+legare il token»*, e da allora nessuno l'aveva ri-misurato — mentre in mezzo c'è stata tutta
+la riorganizzazione di settembre. Questo giro non scrive niente in Figma: verifica.
+
+### Il predicato, e le due volte che ha sbagliato prima di reggere
+
+La forma di un campione è regolare e **autofalsificante**: una riga porta un FRAME il cui
+**nome è il nome del token**, un TEXT con la stessa stringa, un TEXT col valore in px (oppure
+`→ <token>` per un alias) e il nodo campione coi legami. Quindi si può chiedere al file:
+*ogni campione lega il token che dichiara, e mostra il valore che quel token ha adesso?*
+
+- **Primo giro: 77 sospetti su 197.** Cioè il 39%, che è la banda in cui questo file ha
+  imparato a non fidarsi — *un censimento che accusa un terzo della popolazione descrive il
+  proprio predicato*. E così era: cercavo il legame **dentro** il frame che porta il nome,
+  mentre su `Spacing` il campione è il **terzo fratello** (`Row > [nome][px][campione]`).
+  Cambiato il perimetro alla RIGA: 51.
+- **Secondo giro: dei 51 senza legame, zero sono difetti.** Guardati uno per uno: tre righe di
+  `Radius` e cinque di `Stroke` sono **voci di catalogo** senza forma da disegnare (il valore è
+  testo: `10px`, `→ stroke/default`, `xs: 1 · sm–lg: 0`); `stroke/0` ha per campione un `—`;
+  `spacing/0` ha un campione largo **zero**; i 41 `utility/spacing/*` sono la grammatica dei
+  nomi, non campioni. *Un nodo che non disegna non può legare un token, e contarlo fra i
+  difetti è la stessa domanda dimenticata di sempre: questo nodo DIPINGE?*
+
+### Il risultato, con la popolazione accanto
+
+Senza la popolazione il risultato non si può leggere: dei 197 campioni, il confronto numerico
+ne copre **22**, perché 165 documentano un **alias** e mostrano `→ <token>` invece di un
+numero. Sono due verifiche diverse, e vanno contate separate.
+
+| | n | esito |
+|---|---:|---|
+| campioni trovati | 197 | Color 113 · Spacing 55 · Stroke 15 · Radius 14 |
+| **confronto numerico** (un modo, un'etichetta px) | 22 | **22 su 22 corretti** |
+| **confronto dell'alias** (l'etichetta `→ X` contro il legame vero) | 162 | **162 su 162 coerenti** |
+| non confrontabili, dichiarati | 13 | 6 con più etichette px, 3 non-FLOAT, 3 senza freccia, 1 per modo |
+| senza legame | 51 | tutte righe **senza campione** (v. sopra) |
+
+⚠ **E l'unico rosso dell'alias era il mio matcher, non la tavola.** Tre righe di
+`utility/spacing` dichiaravano `spacing/2|3|5` dove il legame diretto è `utility/spacing/3|4|6`:
+il confronto guardava il **primo salto** della catena, la tavola documenta il **terminale** —
+`utility/spacing/3-sm-4-md-6 → utility/spacing/3 → spacing/2`, e così per gli altri due. Terzo
+falso positivo della giornata, e come i primi due è caduto risolvendo invece di concludere.
+
+### E la tabella `col-N`, che questo file dichiarava come il punto più fragile
+
+`CLAUDE.md` dice da settembre: *«La tabella col-N resta scritta a mano, perché `characters` non
+si lega a una variabile FLOAT… è l'unico punto della tavola che può ancora divergere in
+silenzio»*. Ri-derivata dall'aritmetica `tech` — `contenuto = (N/12) × riga − 24`, con riga
+`767 · 744 · 964 · 1164` (il 767 di xs è il Parcheggio 12 del 01/08) — le **28 voci** della
+tabella tornano **tutte e 28**, arrotondamento compreso (`col-2` a md: 160,67 − 24 = 136,67 →
+137).
+
+> **Il valore di questo giro è dire dove NON lavorare, e per riuscirci un risultato verde deve
+> portarsi dietro la propria copertura.** «Zero divergenze su 197 campioni» sarebbe stato un
+> overclaim di otto volte: i confronti veri sono 22 numerici e 162 sull'alias, e i 13 rimasti
+> sono dichiarati uno per categoria. *Quando un censimento assolve, il numero da leggere non è
+> il risultato ma la popolazione* — questa volta letto prima di scriverlo, non dopo.

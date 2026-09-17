@@ -6654,16 +6654,30 @@ censimento scritto sul nome poteva vederlo — ed era l'unico del file a rendere
 POSTE.IT` **senza versione**. È la stessa firma del §83: un censimento per nome risponde
 «tutti a posto» sulla popolazione che riesce a vedere.
 
-### §91-d — Il contenuto vero e proprio non è stato ri-verificato contro il kit
+### §91-d — Il contenuto: che cosa è stato verificato il 17/09 e che cosa resta
 
-Questo giro ha chiuso **forma** (guscio, margini, sovrapposizione, filetti) e **portatori**
-(timbro, testi). Le sezioni che il kit può falsificare — Color, Typography, Spacing, Stroke,
-Elevation — sono state guardate solo dal lato dei legami, non ri-misurate contro il DOM: il
-verbale che le copre (`scratchpad/verifica-foundations.md`) è del 26/08, cioè **prima** di
-tutta la riorganizzazione di settembre. Le tre voci che quel verbale lasciava aperte nel suo
-§9 (i 33 testi del cartiglio con un colore fuori dai ruoli, le due primitive
-`effect/drop-shadow/*` senza consumatore, i tre scuri vicini) non sono state ri-censite qui, e
-vanno ri-misurate prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
+Aggiornata dopo il giro 361, che ha misurato invece di rimandare. **Verificato, con la
+popolazione dichiarata:**
+
+- i **197 campioni** delle sezioni di token legano il token che nominano — 22 confronti
+  numerici (22/22) e 162 sull'alias dichiarato dall'etichetta (162/162 seguendo la catena fino
+  al terminale). I 51 senza legame sono righe **senza campione**: voci di catalogo, un `—`, un
+  campione largo zero, la grammatica dei nomi di `utility/spacing`;
+- la **tabella `col-N`** — che `CLAUDE.md` dichiarava come l'unico punto capace di divergere in
+  silenzio, perché `characters` non si lega a una variabile FLOAT — torna in **28 voci su 28**
+  contro l'aritmetica `tech`.
+
+**Resta da fare, e non è stato nemmeno cominciato:** la verifica contro il **DOM del kit**.
+Quella di sopra è una verifica di coerenza *interna* (l'etichetta contro il token), non dice
+niente su se il token porti il numero che il kit rende. Le due cose si confondono facilmente:
+una tavola può essere perfettamente coerente con sé stessa e sbagliata su tutta la linea, ed è
+esattamente la forma di difetto che il §5 di `CLAUDE.md` chiama «il valore giusto sul carrier
+sbagliato» vista dall'altro lato.
+
+Restano anche le tre voci che il §9 di `scratchpad/verifica-foundations.md` (26/08) lasciava
+aperte, mai ri-censite: i 33 testi del cartiglio con un colore fuori dai ruoli, le due
+primitive `effect/drop-shadow/offset-y/2` e `blur/2` senza consumatore, i tre scuri vicini del
+cartiglio. Da ri-misurare prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
 descrivevano più il difetto che dichiaravano.
 
 ### §91-e — Due nodi 2×2 chiamati `Divider` che non sono filetti
