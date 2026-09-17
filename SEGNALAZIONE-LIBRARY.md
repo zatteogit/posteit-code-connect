@@ -565,3 +565,28 @@ il vettore 20×20 a `(2,2)` è anch'essa dichiarata: `.icon` vale `1.5rem` (`cor
 un `<img>` senza regole di misura rende alla sua misura intrinseca dentro quel box, ma il
 `vertical-align: middle` di un inline-block non è esattamente un centraggio — la differenza è
 sotto il pixel e non è stata misurata sul DOM.
+
+## 17/09 — `076a-description-m-primary33` rende NERO dove il kit lo dà blu
+
+Trovato mettendo l'icona mancante sul link «Trascrizione del video» di `hub-scheda` (giro 368).
+
+| | |
+|---|---|
+| main remoto | `dettaglio/076a-description-m-primary33` (key `3b40b056099f85c3ad5da5dc88219751740a6480`) |
+| rende | `26,26,26` — misurato su un'istanza nuova, senza override |
+| il kit, stesso nome | `assets-da/core/img/iconset/076a-description-m-primary33.svg` → `fill="#0047BB"` |
+| il gemello | `dettaglio/076a-description-m` esiste in libreria, e rende anch'esso scuro |
+
+Nel kit i due file sono **la stessa forma in due colori** e servono i due casi di `core.css`:
+`.list-file li.list-file-pdf a` prende il blu (`-primary33`), `.list-file.list-black li.list-file-pdf a`
+prende il nero. In libreria i due asset rendono **lo stesso** colore, quindi il suffisso promette
+una variante che non c'è.
+
+**Che cosa chiediamo**: o l'asset `-primary33` porta `#0047BB` come il file del kit, o il suffisso
+esce dal nome — due nomi che rendono lo stesso colore sono una trappola per chi li sceglie dal
+pannello.
+
+⚠ **Non blocca il lavoro, e va detto perché**: in questo file il colore di un'icona lo porta
+**sempre un token** (misurate 14 istanze del file blu e 4 del file nero, tutte col fill legato, nei
+due versi opposti). Le quattro icone di `hub-scheda` sono legate a `color/text/accent`, cioè al
+token del testo del link: così l'icona e la sua etichetta non possono divergere.

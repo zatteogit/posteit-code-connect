@@ -774,6 +774,11 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   sufficiente** — sostituire un guscio conserva il totale per costruzione e può spostare
   tutto ciò che sta dentro: la verifica è la **posa** `(x, y, w, h)` catturata prima e
   riletta in chiamata pulita dopo.
+- ⚠ **Un thread Figma aperto su un nodo CANCELLATO resta aperto per sempre, e gonfia ogni conto
+  di «commenti da leggere»**: risolvendo il `client_meta.node_id` dei 51 thread aperti (17/09), **45
+  non hanno più un bersaglio** — 42 su id irrisolvibili e 3 su ghost. Il triage non legge i
+  messaggi, **risolve gli id**, e costa una chiamata; la spunta la mette una persona, perché la REST
+  non sa risolvere (`POST /comments/:id/resolve` → 404).
 - **Il conto per banda** trasforma un totale in quattro controlli indipendenti; **la banda
   che non torna con le sorelle è il difetto**. E un residuo che coincide con ciò che non hai
   ancora costruito è il modo più economico di verificare ciò che hai costruito.
@@ -1026,6 +1031,11 @@ scrittura non sia quella.*
   distruttivo: si legge `instance.overrides` invece di provare.
 - ⚠ **Spostare nodi da un frame grezzo dentro uno SLOT, in un ciclo, invalida i proxy del frame SORGENTE** (11/09): dopo il primo `appendChild` la rilettura dei figli del frame grezzo — anche risolto di nuovo dal frame di pagina — solleva «node does not exist», e la transazione annulla tutto. Regge la forma **leggi tutto prima, costruisci nodi NUOVI (`createText`, `createInstance` + `setProperties`), rimuovi il grezzo alla fine**; i soli spostamenti sicuri sono quelli di ISTANZE, una per risoluzione dal frame di pagina. ⚠ E **`createInstance()` congela l'ALTEZZA** (una `grid-column` nasce `FIXED 100`): si scrive `layoutSizingVertical = 'HUG'` subito, o le colonne stanno a 100 col contenuto che sborda. ⚠ **`clone()` di una VARIANTE con uno SLOT degrada lo slot a FRAME**: un asse nuovo su un set con slot non si fa clonando le varianti (fallito su `button-group`: l'allineamento sta sulla radice, con lo slot a `HUG`).
 - ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
+- ⚠ **`resizeWithoutConstraints()` fa esattamente quello che dice: i figli NON seguono**, e su un
+  clone si legge come un no-op parziale (17/09: un `misure` portato da 1200×232 a 1164×1084 col box
+  rimasto alla misura vecchia e il badge a metà altezza). Su un frame i cui figli hanno
+  `constraints`, la resize che li muove è **`resize()`**; l'altra serve quando NON li vuoi muovere.
+  *La firma è un figlio `STRETCH/STRETCH` che dopo la resize ha ancora la scatola di prima.*
 - **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIA**; `createAutoLayout()` pure.
   ⚠ E **`createAutoLayout()` dipinge un fill BIANCO** (10/09: 85 frame di struttura nati bianchi
   in un giro). **`resize()` su un figlio `FILL` o `HUG` lo congela `FIXED`** alla misura del
@@ -1291,6 +1301,14 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   'FILL'` **sui figli** (`counterAxisAlignItems` non accetta `STRETCH`).
   ⚠ In una riga `WRAP`, se **ogni** figlio è `FILL` sul counter axis niente definisce
   l'altezza della linea e la riga collassa: il `FILL` va solo sui corti.
+  ⚠ **E sul figlio `FILL` il contenuto non può crescere: il di più viene TAGLIATO** (misurato il
+  17/09 sul mosaico di `home`, allungando i titoli in una chiamata transazionale). Dal lato `HUG`
+  il modello è giusto — titolo 30 → 90 fa card 448 → 508 e **entrambe** le colonne 472 → 532 — ma
+  dal lato `FILL` lo stesso gesto lascia la riga ferma a 504 e taglia. Il kit, che pareggia con
+  `min-height`, è invece **simmetrico**: là cresce anche il corto e trascina il gruppo. *Il `FILL`
+  riproduce l'equalizzazione solo finché il contenuto variabile sta dalla parte che detta*, e
+  siccome in Figma non esiste un carrier per «il massimo dei fratelli», la scelta di quale figlio
+  è `HUG` è un'ipotesi sul contenuto (RESIDUI §97).
 - **Il `min-height` di un blocco CSS lascia lo slack SOTTO; in auto-layout centrato Figma lo
   spartisce.** Il portatore fedele è il `paddingBottom`, non l'allineamento.
 - ⚠ **Uno SLOT (o frame) `HUG` in larghezza non va MAI a capo**, qualunque `layoutWrap` porti: il wrap

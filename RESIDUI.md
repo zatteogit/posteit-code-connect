@@ -6677,7 +6677,12 @@ primitive `effect/drop-shadow/offset-y/2` e `blur/2` senza consumatore, i tre sc
 cartiglio. Da ri-misurare prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
 descrivevano più il difetto che dichiaravano.
 
-### §91-e — Due nodi 2×2 chiamati `Divider` che non sono filetti
+### ~~§91-e~~ — CHIUSA il 17/09 (giro 368): erano i campioni da 2px, e i dodici fratelli si chiamano `Spacer`
+
+Misurato con lo screenshot del blocco, come la voce stessa chiedeva: i due 2×2 stanno nella colonna
+dei campioni delle scale `PADDING · spazio interno` e `GAP · distanza in fila`, in fila coi quadrati
+4 · 8 · 16 · 24 · 32 — e **quei dodici si chiamano tutti `Spacer`**. Non era un ruolo da accertare,
+era una minoranza di due. Rinominati; zero pixel. Testo originale della voce:
 
 In `Spacing`, dentro `Token Semantici > Contenuto > Row > Row`, due FRAME di **2×2** al 70% di
 opacità (`#3873d9` e `#bf268c`) portano il nome `Divider` e sono l'unico figlio del proprio
@@ -6792,3 +6797,58 @@ sovrapposto. Che cosa resta, misurato:
 famiglie (allora si ricostruisce col vocabolario del kit) o se resta una cattura dichiarata
 (allora si nominano i nodi e si toglie il duplicato). Nessun pixel in gioco in entrambi i casi.
 
+## §96 — ⚪ I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09)
+
+Censimento del giro 368, dati in
+[`scratchpad/commenti-aperti-17-09.md`](scratchpad/commenti-aperti-17-09.md): risolvendo dentro
+Figma il `client_meta.node_id` dei **51 thread aperti**, su 25 nodi **5 sono vivi**, 2 sono
+**ghost** (`parent: null`: `input-field/special`, `single-button/on-light`) e **18 non esistono
+affatto**. In thread: **6 vivi** (tutti del 16-17/09, lavorati nel giro 368), **3 su ghost**,
+**42 su nodi inesistenti** — i più vecchi di dicembre 2024, su due nodi che tenevano dieci thread
+ciascuno.
+
+**Per chiuderla serve una mano sull'interfaccia, non una misura**: la REST sa rispondere e non sa
+risolvere (`POST /comments/:id/resolve` → 404), quindi la spunta la mette una persona. La lista è
+per nodo, con id e data, nel file citato.
+
+> «Aperto» non vuol dire «azionabile» — lo dichiarava già `tools/gate/commenti.py`. Quello che
+> mancava era il numero: **l'88% dei thread aperti punta a materiale cancellato**. *Un thread è
+> una nota attaccata a un nodo: quando il nodo muore la nota resta, e nessun conteggio di
+> «commenti aperti» dice che è vuota.*
+
+## §97 — 🟡 Il `FILL` sul counter axis non fa crescere il figlio: lo taglia (17/09)
+
+Misurato sul mosaico di `home` (commento `1930716084`, giro 368) allungando i titoli in una
+chiamata transazionale e rimettendoli:
+
+| direzione | titolo | esito |
+|---|---|---|
+| colonna `HUG` (sinistra) | 30 → 90 | card 448 → **508**, entrambe le colonne 472 → **532**, le due card strette 212 → **242**: equalizzazione corretta |
+| colonna `FILL` (destra) | 30 → 60 | riga **ferma** a 504, card ferma a 212, il di più **tagliato** |
+
+La ricetta di `CLAUDE.md` («il `FILL` va sui corti») è rispettata e resta giusta — ma il kit
+pareggia con `min-height`, cioè è **simmetrico**: là anche la card «corta» può crescere e trascinare
+il gruppo. In Figma non c'è un carrier per «il massimo dei fratelli»: se sono `FILL` tutti e due la
+riga collassa.
+
+**Che cosa chiude la voce**: censire quante righe equalizzate hanno il contenuto variabile **sul
+lato `FILL`** (là il taglio è latente) e decidere se su quelle il portatore diventa un `minHeight`
+per riga — che è simmetrico ma va scritto a mano e diverge al primo cambio di contenuto. Nessun
+pixel in gioco oggi: il difetto è latente per costruzione.
+
+## §98 — ⚪ `-primary33` in libreria è nero, e il nome promette il file blu del kit (17/09)
+
+Trovata mettendo l'icona mancante su `hub-scheda` (giro 368). Il main **remoto**
+`dettaglio/076a-description-m-primary33` rende **`26,26,26`**; il file del kit con lo stesso nome
+(`assets-da/core/img/iconset/076a-description-m-primary33.svg`) è `fill="#0047BB"`. Il suffisso
+nomina una variante di colore che l'asset non porta.
+
+⚠ **E la conseguenza NON è «asset sbagliato»**, come avevo scritto nella descrizione di
+`list-file-item` prima di misurare: in questo file **il colore di un'icona lo porta sempre un
+token** — 14 istanze del file blu e 4 del file nero, tutte col fill legato, e nei due versi
+opposti. Quindi il suffisso non discrimina niente qui e nessuna resa dipende da lui.
+
+**Che cosa resta**: la segnalazione alla library (`SEGNALAZIONE-LIBRARY.md`), perché due asset che
+rendono lo stesso colore con due nomi diversi sono una trappola per chi li sceglie dal pannello.
+Nel frattempo la regola operativa è quella misurata: *si scegli l'asset per la forma e il colore lo
+porta il token.*

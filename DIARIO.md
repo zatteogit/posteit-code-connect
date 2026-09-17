@@ -21806,3 +21806,134 @@ Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267
 204 frame, zero stantie, zero sbordi, e la parte 0 identica anche alla seconda corsa. I dieci
 margini di Foundations a `[0,0,0,0]` dopo aver rifilato `Motion`. Nessun nodo toccato ha
 consumatori su `Pages`.
+
+## Giro 368 (17/09) — i residui e i commenti aperti: 51 thread, 6 vivi
+
+L'utente: *«procedi coi residui e mettici dentro anche i commenti aperti»*. Il giro comincia dal
+censimento dei thread, che ha cambiato l'ordine di tutto il resto. Triage completo in
+[`scratchpad/commenti-aperti-17-09.md`](scratchpad/commenti-aperti-17-09.md).
+
+### 1 · Un thread aperto su un nodo cancellato resta aperto per sempre
+
+Risolvendo dentro Figma il `client_meta.node_id` dei **51 thread aperti**: su 25 nodi **5 sono
+vivi**, 2 sono **ghost** (`parent: null`) e **18 non esistono affatto**. In thread: **6 vivi, 3 su
+ghost, 42 su nodi inesistenti** — l'88% punta a materiale cancellato, e i più vecchi sono di
+dicembre 2024 su due nodi che tenevano dieci thread ciascuno.
+
+> **«Aperto» non vuol dire «azionabile», e questo file lo dichiarava già — quello che mancava era
+> il numero.** Un thread è una nota attaccata a un nodo: quando il nodo muore la nota resta, e
+> nessun conteggio di «commenti aperti» dice che è vuota. *Il censimento che discrimina non legge i
+> messaggi: risolve gli id, e costa una chiamata.* I 45 senza bersaglio vanno spuntati
+> dall'interfaccia (la REST non sa risolvere: `POST /comments/:id/resolve` risponde 404), e la
+> lista per nodo è nel diario del giro.
+
+### 2 · Accessibility: il livello WCAG calcolato dal rapporto, non trascritto
+
+Commenti `1930656208` e `1930657115`. Il blocco `Colore` aveva 28 righe `campione · coppia ·
+rapporto · note` senza intestazione e senza il livello. Aggiunti:
+
+- la colonna **`livello`**, calcolata **leggendo il rapporto nella cella** — `≥7 → AAA`,
+  `≥4,5 → AA`, altrimenti `—` — con le soglie che il blocco **dichiara da sé** nell'intro (4,5
+  per il testo corrente). Esito: 11 AAA su `TESTO DI CONTENUTO`, misto su `INTERAZIONE` e
+  `TESTO DI SERVIZIO`, tutte AA su `FEEDBACK`, e le due righe di `SOTTO SOGLIA` a `—` **per
+  costruzione** (4,4975 e 4,42). *Il livello non è una mia trascrizione: è una funzione del
+  numero che sta nella riga, quindi non può divergere da esso.*
+- l'**intestazione delle colonne**, clonata dall'idioma di `Tassonomia` (`.documentation/eyebrow`,
+  11/600) così porta stile e legami: `CAMPIONE · COPPIA · RAPPORTO · LIVELLO · NOTE`.
+
+⚠ **E una colonna da 60 non conteneva la propria etichetta**: «RAPPORTO» a 11px Semi Bold chiede
+63px e andava a capo (ink 36×21, cioè due righe). Allargata la colonna del rapporto a **68** su
+tutte e 28 le righe *e* sull'intestazione — il `note` è `FILL`, quindi assorbe. *Un'intestazione
+che va a capo non è un problema di testo: è la prova che la colonna è più stretta del suo nome.*
+
+### 3 · «mettiamo Ab»: il campione era «Aa», e stava in due sezioni
+
+Cambiati i **28** campioni di Accessibility — e il censimento ha trovato altri **24 su `Color`**,
+stesso ruolo e stesso stile. Lasciarli sarebbe stata l'incoerenza fra fratelli che questo file
+tratta come un difetto: cambiati anche quelli, **52 in tutto**, a geometria invariata (il
+`sample` è `FIXED 92×34`, il TEXT hugga dentro).
+
+⚠ **E lo stile si chiamava `.documentation/swatch-aa`**, cioè portava nel nome il *contenuto*:
+dopo il cambio era una didascalia stantia sui 52 nodi che lo usano. Rinominato
+**`.documentation/swatch-sample`** — il nome porta il ruolo, che è l'unica cosa che una modifica
+del contenuto non invalida.
+
+### 4 · Il `misure` che mancava, e i due blocchi che ne fanno a meno di proposito
+
+Commento `1930852298` sul blocco `panel` di `Layout`. Censiti i 15 blocchi della page: **12 hanno
+il layer `misure`** (o `anatomia`), tre no — `panel`, `.content-multiwrap-pattern`, `form-row`.
+L'idioma, letto e non inventato: `sample tray › campione › [misure ABSOLUTE, COMPONENT_SET]`, e il
+`misure` contiene un **box tratteggiato** col nome della classe più **un overlay per ogni token di
+spazio esterno**. Su `.tab-content` e `.content-editable-area` il `misure` contiene **solo il box**:
+quindi non dovevo inventare overlay dove non ce n'è uno da nominare.
+
+Costruito per `panel` clonando quello di `content` (così porta i legami del tratto e delle bande):
+`box .main-pills · fluido` + `overlay 16 = component/panel/margin-bottom`, che è un token vero
+(16 · 24 · 32 · 32). Blocco a 2256 prima e dopo.
+
+⚠ **`resizeWithoutConstraints` fa quello che dice: i figli NON seguono.** Il clone è stato portato
+da 1200×232 a 1164×1084 e il box è rimasto alla misura vecchia col badge a metà altezza — la
+rilettura l'ha detto subito (`overlay … y=216` su una scatola alta 1084). *Su un frame i cui figli
+hanno `constraints`, la resize che li muove è `resize()`; l'altra è per quando NON li vuoi muovere.*
+
+### 5 · §91-e chiusa: non erano filetti, erano i campioni da 2px
+
+I due nodi 2×2 chiamati `Divider` in `Spacing` stanno nella colonna dei campioni delle due scale
+(`PADDING · spazio interno` e `GAP · distanza in fila`), in fila coi quadrati 4 · 8 · 16 · 24 · 32
+— e **quei dodici si chiamano tutti `Spacer`**. Non era un ruolo da accertare: era una minoranza
+di due, e l'ha detta lo screenshot del blocco in una riga. Rinominati.
+
+### 6 · «manca icona»: era il `list-file` del kit, e ha tirato fuori due difetti di carrier
+
+Commento `1930605100`. La puntina è sul link **«Trascrizione del video»** di `hub-scheda`, che nel
+kit è `<ul class="list-file"><li class="list-file-pdf">`: l'icona è una **background-image** di 24px
+a `left 2px` con `padding-left: 35` (`core.css:11076-11106`). In Figma il frame era `HORIZONTAL`
+con `padding 3/0/3/0` e **gap 8**, col solo TEXT dentro: la scatola era già alta 30, cioè era stata
+costruita per l'icona e l'icona non era mai entrata.
+
+Messa l'icona su **tutte e quattro le bande** come istanza del main **remoto**
+`dettaglio/076a-description-m-primary33` (la stessa che usa `list-file-item` in libreria) e gap
+portato a **11**, che è l'aritmetica del kit: 24 + 11 = 35. Quattro bande, altezze invariate.
+
+⚠ **L'icona remota rende `26,26,26` dove il file del kit con lo STESSO NOME è `#0047BB`.** Il
+suffisso `-primary33` nomina il file blu del kit e l'asset di libreria è nero. Il fill delle quattro
+icone — e dei quattro `Label`, che portavano **#0047BB letterale** — è ora legato a
+`color/text/accent`, così l'icona e il testo del link non possono divergere.
+
+⚠ **E la conclusione che avevo scritto nella descrizione di `list-file-item` era sbagliata**: avevo
+dichiarato «colore giusto, asset sbagliato», poi la misura ha detto altro — **in questo file il
+colore di un'icona lo porta sempre un token**, 14 istanze del file blu e 4 del file nero, *tutte col
+fill legato e nei due versi opposti*. Quindi il suffisso non discrimina niente qui, e il `list-black`
+del kit (8 usi su 9 nel markup) è dichiarato dal token del fill. Descrizione corretta nello stesso
+giro. *Una nota scritta prima della misura successiva è un residuo che si firma da sé.*
+
+### 7 · L'equalizzazione della homepage: la risposta era «già così», e serviva una prova
+
+Commento `1930716084`: *«quando si allunga il titolo, si deve alzare la card e le due colonne si
+equalizzano»*. Non è un numero da leggere, è un **comportamento**: provato allungando davvero il
+titolo dentro una chiamata transazionale e rimettendolo, con la guardia che il ripristino sia
+identico.
+
+| | titolo 30 | titolo 90 |
+|---|---:|---:|
+| card grande | 448 | **508** |
+| colonna sinistra (`HUG`) | 472 | **532** |
+| colonna destra (`FILL`) | 472 | **532** |
+| ognuna delle due card strette | 212 | **242** |
+
+Il modello fa già quello che il commento chiede, su **tutte e quattro le bande** — e a **xs** le due
+colonne restano diverse (519 e 491, entrambe `HUG`), che è esattamente il kit, dove `doEqualize`
+è **spenta**.
+
+⚠ **Il verso opposto, misurato, non regge — ed è il limite della ricetta, non di questa pagina.**
+Allungando il titolo di una card della colonna `FILL` il titolo passa da 30 a 60 e **la riga non si
+muove**: la card resta 212 e il di più viene **tagliato**. In una riga `HUG` l'altezza la detta il
+figlio `HUG`; se fossero `FILL` tutti e due la riga collasserebbe (è già scritto in `CLAUDE.md`).
+Quindi il `FILL` va sui corti — ed è dove sta — ma *sul figlio `FILL` il contenuto non può crescere*,
+e questo va detto perché il kit, che pareggia con `min-height`, è simmetrico.
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero stantie, zero sbordi. I dieci margini di Foundations a `[0,0,0,0]` dopo aver
+rifilato `Accessibility` (4699 → 4732).
