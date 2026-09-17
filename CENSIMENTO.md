@@ -1000,3 +1000,15 @@ un testo lungo non si allarga: si **allunga**, da 98 a 178 di altezza su 115 car
 Non è un difetto di resa — il kit rende quello che rende, e Figma ora lo riproduce alla cifra
 (102 · 182 · 229). È un valore **lasciato lì**: il commento lo dichiara da sé, e finché resta,
 `max-width: 276` è una riga che non governa niente.
+
+## §43 — `.tag-recommended` ripete i valori di `.tag` (17/09)
+
+`core.css:10421` dà a `.tag` `background-color: #eedc00` e `color: #1a1c1e`; `core.css:10454`
+dà a `.tag-recommended` **gli stessi due valori**. È un modificatore che non modifica niente:
+nel DOM le due rese sono indistinguibili, ed è per questo che in Figma le varianti `tone=base` e
+`tone=recommended` hanno la firma identica (78×24, stesso fondo, stesso testo) — non è un
+duplicato della libreria, è il kit.
+
+Da decidere kit-side: se `recommended` deve distinguersi (un fondo diverso, o un'icona) o se la
+classe va tolta. Finché resta, Figma la tiene — regola dell'ancora — con la ragione dichiarata
+nella descrizione del set `.tag`.

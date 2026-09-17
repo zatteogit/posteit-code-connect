@@ -1330,6 +1330,13 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   prodotto due token identici alla cifra.
 - **`line-clamp` si modella con `maxLines`, non con un'altezza fissa**: un'altezza congelata
   dà lo stesso numero e si rompe al primo testo diverso.
+- ⚠ **Un triangolo di BORDI CSS e una `POLYGON` di Figma non rasterizzano uguale, e la
+  differenza è la riga di BASE** (17/09, la freccia del popover): il border-triangle ha l'outer
+  edge rettilineo, quindi la sua prima riga è **piena** alla larghezza intera; la `POLYGON` la
+  sfuma, e la silhouette esce **una riga più corta e una riga più in basso**. Da cui: la scatola
+  fedele è **1px più alta** dell'inner del kit (20×11 per un inner 20×10), e il criterio che
+  decide è *quello che il kit RENDE*, non il numero scritto nel CSS — si trova col conto
+  dell'inchiostro per righe, mai a occhio.
 
 ### Vendor e stati
 

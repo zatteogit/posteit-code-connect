@@ -21937,3 +21937,58 @@ e questo va detto perché il kit, che pareggia con `min-height`, è simmetrico.
 Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
 204 frame, zero stantie, zero sbordi. I dieci margini di Foundations a `[0,0,0,0]` dopo aver
 rifilato `Accessibility` (4699 → 4732).
+
+### 8 · La freccia del popover: la misura del filo non bastava, l'ha decisa il raster
+
+L'utente, mentre il giro era in corso: *«con la freccia ancora non ci siamo, fai verifica
+visiva»*. E aveva ragione: la mia prima correzione — il filo di `rgba(0,0,0,.25)` letto dal CSS
+— era **giusta sulla carta e peggiorativa nel render**, perché su un triangolo da 22×11 un filo
+INSIDE mangia un terzo del corpo e lo scurisce.
+
+**Fatti del kit, misurati dal DOM con il popover aperto — non ri-derivare.** Il palloncino è
+144×102, fondo `#5D5E61`, raggio 6, bordo `1px rgba(0,0,0,.2)`. La freccia è **due triangoli di
+BORDI**, non un vettore: l'esterno è la `.arrow` (`border-width: 11px 11px 0`, colore
+`rgba(0,0,0,.25)`, `top: 100px` — cioè **entra di 2px** nel palloncino) e l'interno è il suo
+`::after` (`border-width: 10px 10px 0`, colore `#5D5E61`, `bottom: 1px`, `margin-left: -10px`).
+Quindi **la silhouette che si vede è 20 × 10**, centrata, con la base 1px dentro il bordo del
+palloncino; del filo esterno resta un capello sui due lati obliqui.
+
+**Il rilevatore è stato il conto dell'inchiostro per righe** (`scratchpad/confronta_freccia.py`,
+che localizza il palloncino da sé e misura la larghezza della silhouette riga per riga, così i
+due raster non devono essere allineati né alla stessa scala):
+
+| riga sotto il bordo | kit | Figma prima | Figma dopo |
+|---|---:|---:|---:|
+| +1 | bordo | bordo | bordo |
+| +2 | **20** | *vuota* | 18 |
+| +3 | 18 | 18 | 18 |
+| +4 | 16 | 16 | 14 |
+| +7 … +10 | 8 · 6 · 4 · 2 | 8 · 6 · 4 · 2 | 8 · 6 · 4 · 2 |
+
+Prima la freccia era **staccata di 2px** (due righe vuote fra palloncino e freccia), 22×11 col
+filo scuro; ora è 20 di base, attaccata, dello stesso grigio, e la punta cade sulla stessa riga
+del kit. Le quattro varianti (`top`, `bottom`, `left`, `right`) portano la stessa ricetta, con la
+base 2px dentro il bordo del lato che tocca.
+
+⚠ **E il numero della scatola non è quello del kit, per una ragione di RASTER che va scritta**:
+la scatola è **20×11** dove l'inner del kit è 20×10. Un triangolo di **bordi CSS** ha la riga di
+base **piena** (l'outer edge è una retta), una `POLYGON` di Figma la **sfuma**: col 20×10 la riga
+da 20 non compare e tutta la silhouette scende di una riga. Il 20×11 è la sola scatola che
+riproduce ciò che il kit rende — e questo è il criterio di questo progetto, non il numero scritto
+nel CSS.
+
+⚠ **Zero consumatori sulle 204 bande** (misurato col taglio interlacciato, 208 frame visitati):
+la trappola «la `y` di un figlio ABSOLUTE scritta sulla main può non arrivare alle istanze» qui
+non morde perché istanze non ce ne sono — e la camminata in una chiamata sola è andata in
+timeout, come il file già dichiara.
+
+### 9 · «duplicato?» sul tag: il doppione è del KIT
+
+Commento `1931037681`. `tone=base` e `tone=recommended` hanno la firma identica (78×24, fondo
+`#EEDC00`, stesso testo) — e sono identici **perché lo sono nel kit**: `.tag` dà
+`background-color: #eedc00` e `color: #1a1c1e` (`core.css:10421`), e `.tag-recommended`
+(`core.css:10454`) **ripete gli stessi due valori**. Un modificatore che non modifica niente.
+
+La regola dell'ancora dice di tenere ciò che il kit rende, quindi la variante resta e la ragione
+è scritta nella descrizione del set — o il prossimo censimento delle firme doppie la cancella.
+Il difetto è del kit e va in `CENSIMENTO.md`.
