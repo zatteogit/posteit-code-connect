@@ -6726,11 +6726,22 @@ una tavola può essere perfettamente coerente con sé stessa e sbagliata su tutt
 esattamente la forma di difetto che il §5 di `CLAUDE.md` chiama «il valore giusto sul carrier
 sbagliato» vista dall'altro lato.
 
-Restano anche le tre voci che il §9 di `scratchpad/verifica-foundations.md` (26/08) lasciava
-aperte, mai ri-censite: i 33 testi del cartiglio con un colore fuori dai ruoli, le due
-primitive `effect/drop-shadow/offset-y/2` e `blur/2` senza consumatore, i tre scuri vicini del
-cartiglio. Da ri-misurare prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
-descrivevano più il difetto che dichiaravano.
+**Le tre voci del 26/08 sono CHIUSE il 17/09 (giro 371), e tutte e tre erano stantie** — che è
+esattamente la ragione per cui la regola dice di ri-misurare prima di eseguire. Cronaca in
+`DIARIO.md`, giro 371; qui gli esiti:
+
+| voce del 26/08 | che cosa dice la misura del 17/09 |
+|---|---|
+| «i **33 testi del cartiglio** con un colore fuori dai ruoli (#999999, #666666, #3366CC…)» | sbagliata nel **luogo** e nei valori: i letterali TEXT su Foundations sono **48**, di cui **47 su Motion** e uno su Accessibility già dichiarato nel nome. Non sono testi di cartiglio e non stanno su un badge di banda (quelli sono legati dal giro 362): sono i testi della **UI simulata** dentro le card di Motion, cioè la popolazione che l'altro punto dello stesso §9 dichiarava già. I colori sono quelli del **kit** (#333333, #1C1C1C, #5E5E5E, #404040, bianco su fondi scuri), non della palette di documentazione |
+| «le due primitive `effect/drop-shadow/offset-y/2` e **`blur/2`** senza consumatore» | falsa in **entrambe** le metà: `blur/2` **non esiste** (la scala è 0 · 5 · 8 · 9 · 10 · 15 · 24), e `offset-y/2` ha un alias entrante — `elevation/raised/drop-shadow/offset-y`. Censite tutte e 17 le primitive d'ombra: **16 hanno un alias entrante**, e la diciassettesima (`blur/24`) è già marcata `⛔ DEPRECATA`. Le ha chiuse il giro 365 costruendo i sei livelli, senza che nessuno se ne accorgesse |
+| «il cartiglio porta **tre scuri vicini**, probabilmente uno è di troppo» | la decisione **è già stata presa e dichiarata**: i tre (`text/default`, `text/heading`, `text/strong`) aliasano tutti `ink/strong` = #1A1C1E, e le descrizioni portano già il «ERA #000000 / #333333 / #1f1f1f». A distinguerli è il ruolo, con **225 · 121 · 327** consumatori distribuiti per sezione, e non si fondono: il giorno in cui le intestazioni prendono un altro scuro cambia un token invece di 121 nodi |
+
+L'unico difetto vero uscito dalla ri-misura era **dentro le tre descrizioni**: dichiaravano
+`53 · 109 · 154` nodi contro i `225 · 121 · 327` misurati — un numero in una descrizione è una
+cache, §91-c. Riscritte col **censimento che lo ricalcola** invece del numero, più la ragione per
+cui tre token che valgono lo stesso restano tre.
+
+**Resta aperta la sola cosa mai cominciata**: la verifica contro il **DOM del kit**.
 
 ### ~~§91-e~~ — CHIUSA il 17/09 (giro 368): erano i campioni da 2px, e i dodici fratelli si chiamano `Spacer`
 

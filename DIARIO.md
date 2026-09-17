@@ -22187,3 +22187,75 @@ Cinque paint su 342, e non sono un residuo: sono la popolazione dichiarata.
 delle due sezioni passano da **52 a 5**, tutti e cinque dichiarati. Quattro parti **identiche al
 baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), 204 frame, zero sbordi, un
 sottoalbero scartato (il duplicato §87, che è ancora lì).
+
+## Giro 371 — 17/09 · Le tre voci del 26/08: stantie tutte e tre, e il difetto era nelle descrizioni
+
+`RESIDUI.md` §91-d teneva in coda tre voci del §9 di `scratchpad/verifica-foundations.md`
+(26/08) con scritto accanto *«da ri-misurare prima di eseguirle: su venti voci ri-misurate il
+04/09, dodici non descrivevano più il difetto che dichiaravano»*. Ri-misurate: **tre su tre**.
+
+### 1 · I «33 testi del cartiglio fuori dai ruoli» sono 47 e non sono del cartiglio
+
+I TEXT con fill letterale su tutta Foundations sono **48**: 47 su `Motion` e uno su
+`Accessibility`, quest'ultimo dichiarato nel nome dal giro 359. Nessuno su un badge di banda —
+quelli li ha legati il giro 362 — e nessuno nel cartiglio. Sono i testi della **UI simulata**
+dentro le card di Motion, cioè la popolazione che *l'altro* punto dello stesso §9 dichiarava già:
+la voce descriveva due volte la stessa cosa, una volta bene e una volta attribuendola al posto
+sbagliato. E i colori lo confermano — `#333333`, `#1C1C1C`, `#5E5E5E`, `#404040`, bianco su fondi
+scuri: è la palette del **kit**, che è la discriminante trovata nel giro 370.
+
+### 2 · Le due primitive d'ombra «senza consumatore»: una non esiste, l'altra ce l'ha
+
+| | |
+|---|---|
+| `effect/drop-shadow/blur/2` | **non esiste** in `.Primitives`. La scala dei blur è `0 · 5 · 8 · 9 · 10 · 15 · 24` |
+| `effect/drop-shadow/offset-y/2` | ha un alias entrante: **`elevation/raised/drop-shadow/offset-y`** |
+
+Censite tutte e 17 le primitive d'ombra sui carrier che contano (alias fra variabili, legami da
+stili d'effetto): **16 hanno almeno un alias entrante**, distribuiti sui sei livelli
+`flat · raised · popover · floating · overlay · overlay-xs`; la diciassettesima è `blur/24`, già
+marcata `⛔ DEPRECATA` il 17/09 mattina. **Zero legami dagli stili** — i livelli passano tutti per
+i semantici, che è la forma giusta.
+
+> **Una voce si è chiusa da sola due giri prima, e nessuno lo sapeva.** È il giro 365 — quello
+> che ha costruito i sei livelli di elevazione — ad aver dato un consumatore a
+> `offset-y/2`: la voce del 26/08 chiedeva *«o si costruisce il livello overlay, o si
+> ritirano»*, e il livello è stato costruito per un'altra ragione. *Una voce aperta va ri-letta
+> contro il lavoro fatto nel frattempo, non solo contro il file: il lavoro che la chiude può
+> essere stato fatto per un altro motivo.*
+
+### 3 · I tre scuri: la decisione era già presa, e le descrizioni la dicevano
+
+`text/default`, `text/heading` e `text/strong` aliasano tutti e tre **`ink/strong` = #1A1C1E**, e
+le loro descrizioni portavano già il verbale del collasso (`ERA #000000` / `ERA #333333` /
+`ERA #1f1f1f, a un gradino da #1a1c1e e indistinguibile`). Il «probabilmente uno è di troppo»
+della voce era antecedente a quel lavoro. A distinguerli è il **ruolo**, e i consumatori misurati
+lo mostrano:
+
+| token | n | dove |
+|---|---:|---|
+| `text/strong` | **327** | l'unico presente su **tutte e dieci** le sezioni |
+| `text/default` | **225** | Accessibility 147 · Spacing 44 · Motion 24 · Typography 9 · Color 1 |
+| `text/heading` | **121** | Typography 97 · Color 21 · Motion 3 |
+
+### 4 · L'unico difetto vero stava DENTRO le tre descrizioni
+
+Dichiaravano `53 · 109 · 154` nodi contro i `225 · 121 · 327` misurati: un numero in una
+descrizione è una cache, ed è la stessa firma del §91-c (il timbro che diceva 67 su 75).
+Riscritte col **censimento che lo ricalcola** al posto del numero, e con la ragione per cui tre
+token che valgono lo stesso restano tre — altrimenti il prossimo censimento sui valori li fonde,
+che è la classe §7 «ciò che è deliberato va dichiarato, o il primo censimento lo ripristina».
+
+> **Tre voci aperte, zero pixel da correggere, e il giro è servito.** Due erano già chiuse da
+> lavoro fatto altrove, una era una doppia descrizione della stessa popolazione. *Il costo di
+> non ri-misurare non è sbagliare la correzione: è eseguire tre lavori che non esistono* — e la
+> lista che ne sarebbe uscita («lega 33 testi», «ritira due primitive», «fondi due scuri»)
+> sarebbe stata dannosa in tutti e tre i casi.
+
+### Cancello
+
+**Nessuna scrittura che renda**: tre descrizioni di variabile, che non hanno un pixel. Il
+cancello delle altezze non è stato ricorso di proposito, e la ragione è la regola stessa di
+questo file — subito dopo una scrittura su una variabile è **stantio**, quindi una corsa qui
+proverebbe solo che la cache non si è mossa. La guardia che vale è che il campo scritto sia
+`description`, che non entra nel layout.
