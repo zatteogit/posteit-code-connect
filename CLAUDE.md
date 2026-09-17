@@ -586,6 +586,13 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   quel nome lo NOMINA**: `^fieldset` aggancia `fieldset › .form-group · …`, che non è un
   fieldset ma la `.form-group` **dentro** — in questo file il `›` dice «da qui in poi è un
   discendente», e il predicato che regge è la forma dell'**elemento**, non il prefisso.
+- ⚠ **Il lato SINISTRO di un join è l'insieme DICHIARATO, non una famiglia di primitive** (17/09).
+  Il join fra la scala delle spaziature e il DOM accusava come «fuori scala» il **3** (3 209 lati su
+  49 pagine) e il **10** (1 269 su 50): sono dichiarati da due semantici che aliasano un'**altra**
+  famiglia primitiva — `spacing/padding/compact-block → measure/3`, `compact-inline → measure/10`.
+  *È il semantico a dire che una quantità è una decisione del sistema, quindi il lato sinistro si
+  legge sui semantici e non sui primitivi* — e un join col lato sinistro incompleto non risponde
+  «non so»: accusa, con un numero plausibile.
 - ⚠ **Un predicato per nome che EREDITA verso il basso sbaglia sul CONFINE, cioè sul nodo che
   porta il nome da cui eredita** (17/09). Una classificazione «questo nodo è una scena, e tutto
   ciò che sta dentro è scena» era giusta su 290 nodi su 291: l'unico classificato male era la
@@ -1317,6 +1324,35 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   **padding orizzontale proprio** di ogni figlio `FILL`, che dev'essere **zero su tutti** —
   altrimenti l'algebra non torna a nessuna scelta di pesi. (La nota vecchia «Figma divide in
   parti uguali» vale solo dove i pesi non ci sono.)
+
+### Le spaziature (censite sul DOM il 17/09, `tools/gate/sonda_spacing.mjs` — non ri-derivare)
+
+51 pagine × 4 larghezze, **133 881 lati**, zero saltate. È troppo grande per un inventario, quindi
+la domanda è un **JOIN**: *i valori che la tavola dichiara, il kit li rende?* Le quattro classi che
+vanno separate prima di contare, o il censimento misura Bootstrap invece del sistema:
+
+| classe | lati | |
+|---|---:|---|
+| `griglia` | **29 948** | il `padding: 0 12` di ogni `.col-*` e il `margin: 0 -12` di ogni `.row`: lo porta `tech/grid/*` |
+| `negativo` | 12 769 | meccanismi, non gradini — il `-1` degli `sr-only` da solo vale 10 489 lati su 51 pagine |
+| `centratura` | 3 262 | ⚠ **non sono spaziature**: v. sotto |
+| `scala` | 87 110 | la popolazione del join |
+
+**La scala regge**, e l'ordine d'uso è `8 (18 909 lati) · 4 · 24 · 2 · 16 · 12 · 3 · 20 · 10 · 32 ·
+40`; poi il salto — `48` sta su **2 pagine**, `96` su 23, `64` su 9, `112` su **4 lati**, `80` su
+**uno**. I valori «strani» del kit **non sono gradini mancanti: vivono al tier di COMPONENTE**, che
+è il modello di questo file — il `6` di 8 082 lati su 50 pagine è `component/header/wrap/padding`,
+l'`1` è `multiwrap/padding-y`, lo `0,125` è `link/lever/padding-y`. Solo tre non hanno nessun
+carrier fra le 676 FLOAT: **7** (lo skip-link, 51 pagine su 51), **13** (`.btn-cta`), **92**
+(`keybtn-wrap`) — RESIDUI §101.
+
+⚠ **Un `margin: auto` esce da `getComputedStyle` in PIXEL, e sono numeri plausibili.** Su
+`.container` centrato rende `(viewport − container)/2` — **30 a 1024 e 85 a 1334, su 51 pagine su
+51** — cioè la forma perfetta di un gradino non dichiarato; e un `margin 12` da 1 032 lati
+(`navbar-brand`) gonfiava `spacing/3-2` di un sesto. In Figma quella quantità non è un valore ma una
+**relazione** (`primaryAxisAlignItems: CENTER`). Si riconosce per firma — orizzontali simmetrici
+pari a metà dell'avanzo — e ⚠ **la firma non può essere esatta** (un `margin: 0 24px` con avanzo 48
+è indistinguibile da un `auto`): va dichiarata, non raffinata finché sembra esatta.
 
 ### I raggi (censiti sul DOM il 17/09, `tools/gate/sonda_radius.mjs` — non ri-derivare)
 

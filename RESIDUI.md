@@ -6748,7 +6748,8 @@ cui tre token che valgono lo stesso restano tre.
 | `Stroke` | ✅ 26/08, `tools/gate/sonda_stroke.mjs` (50 pagine × 4, e ha cambiato la scala) |
 | `Elevation` | ✅ 17/09 (giro 365), `tools/gate/sonda_ombre.mjs`: quattro valori d'ombra su tutto il kit |
 | `Radius` | ✅ 17/09 (giro 372), `tools/gate/sonda_radius.mjs`: 51 pagine × 4, zero saltate. La scala regge gradino per gradino; il difetto stava nelle righe di commento (v. §100) |
-| `Spacing` · `Typography` · `Color` | ⚪ **mai** |
+| `Spacing` | ✅ 17/09 (giro 373), `tools/gate/sonda_spacing.mjs`: 51 pagine × 4, zero saltate, 133 881 lati. Non un inventario ma un **join**, e il lato sinistro era incompleto due volte (v. §101) |
+| `Typography` · `Color` | ⚪ **mai** |
 | `Breakpoint, Grid & Layout` | 🟡 verificata contro l'aritmetica `tech` (che viene da `bootstrap.css`), non contro il DOM renderizzato |
 
 ⚠ Il perimetro delle tre che restano è molto più largo: gli spessori erano **sei valori**, i raggi
@@ -6981,3 +6982,63 @@ gioco**, perché entrambi i token portano il valore che i loro consumatori rende
 > censimento per sezione lo vede.** I 28 filetti sono unanimi, i 136 fondali sono unanimi: il
 > rilevatore che li mette in conflitto non è il valore ma la **domanda** — che è la stessa, e ha
 > due risposte.
+
+## §101 — 🟡 Spaziature: un gradino senza ancora e tre valori senza carrier (17/09)
+
+Dal join del giro 373 (`tools/gate/sonda_spacing.mjs` + `scratchpad/spacing/confronta.py`, dati in
+`scratchpad/spacing/censimento-kit.json`). La scala **regge**: quattordici gradini più tre
+semantici, tutti ancorati nel DOM. Restano quattro voci, e nessuna si chiude senza una decisione.
+
+### §101-a — `spacing/gap/media` (11) non compare MAI nel kit, e ha 11 consumatori in Figma
+
+`spacing/gap/media → measure/11`. Nel kit l'11 **non esiste**: non come `padding`, non come
+`margin`, non come `row-gap`/`column-gap`, su 51 pagine × 4 larghezze (l'unico valore vicino è un
+10,75 di centratura su una pagina). In Figma ha **11 legami su `itemSpacing`** più uno su `height`,
+sulle page di libreria — perimetro dichiarato: `Pages` e `Cover` non camminate.
+
+Non è un orfano (ha consumatori) e non è confermato (non ha ancora), quindi **non si cancella e
+non si tiene**: è un valore che qualcuno ha **misurato sul render**, e la distanza fra l'icona e il
+testo di un media object nel kit può essere prodotta da qualcosa che non è una proprietà di
+spaziatura — una line box, un `vertical-align`, un `display: table-cell`.
+
+**Che cosa chiude la voce**: aprire uno degli 11 nodi, trovare il suo corrispettivo nel kit e
+misurare la distanza **RESA** fra le due scatole (non cercare l'11 nel CSS, che è già stato fatto e
+risponde zero). Se la distanza resa è 11, il token è giusto e la descrizione deve dire *da dove*
+viene; se non lo è, è un valore inventato e cade sotto la direttiva del 26/08.
+
+### §101-b — Tre valori che il kit rende e nessuna delle 676 FLOAT porta
+
+| valore | lati · pagine | portatore nel kit | |
+|---:|---|---|---|
+| **7** | 1 896 · **51 su 51** | `a.skip-link.sr-only-focusable-abs` | lo **skip-link**, che non è modellato in Figma. È lo stesso elemento del 3px di raggio (§100): un controllo di accessibilità presente su ogni pagina, che il file non ha. E si vede **solo da focus** |
+| **13** | 408 · 15 | `.btn-cta` (`button.btn.btn-cta.btn-primary`) | il padding del bottone CTA. Il file ha `button/text/radius-xs` = 10 ma nessun token per questo padding |
+| **92** | 203 · 5 | `span.keybtn-wrap` | **nessuna variabile del file porta 92** |
+
+**Che cosa chiude la voce**: per il 7, la stessa decisione del §100 — se lo `skip-link` entra nel
+file, il token nasce col componente. Per il 13 e il 92, misurare l'ancora (quale classe, quale riga
+di `core.css`) e decidere se il componente che li porta è modellato: se lo è, il token manca e va
+creato; se non lo è, la voce aspetta il componente.
+
+### §101-c — I cinque gradini alti hanno un'ancora sottilissima, e va scritta
+
+`spacing/6` = 48 → **94 lati su 2 pagine** · `spacing/12` = 96 → 78 su 23 · `spacing/8` = 64 → 37 su
+9 · `spacing/14` = 112 → **4 lati su 1 pagina** · `spacing/10` = 80 → **1 lato su 1 pagina**
+(`div.carousel-wrap`). In Figma ognuno ha **un consumatore, ed è il proprio campione in tavola**.
+
+Sono legittimi per §1.3 — *una scala si tiene intera* — e hanno un'ancora vera nel kit, quindi la
+voce **non chiede una cancellazione**: chiede che l'ancora sia scritta nella descrizione, perché è
+l'unica cosa che impedisce al prossimo censimento delle orfane di proporli. *Senza l'ancora per
+gradino, «verificato» significa solo «guardato»* (lezione del giro 372).
+
+### §101-d — ⚠ Il limite del predicato della centratura, dichiarato
+
+Un `margin: auto` esce da `getComputedStyle` **in pixel**, quindi va riconosciuto per firma:
+margini orizzontali simmetrici pari a metà dell'avanzo rispetto al genitore. La firma **non può
+essere esatta**: un `margin: 0 24px` su un elemento il cui avanzo vale esattamente 48 è
+indistinguibile da un `auto`. I tre grandi (`container` a 30 e 85, `navbar-brand` a 12) sono
+certamente centrature; le firme piccole (`picture-wrap` 24 su 2 pagine, `img.pull-sm-left` 131 su
+32) possono essere margini veri catturati dalla firma. In tutto 46 firme e 3 262 lati.
+
+*Un predicato che non può essere esatto va dichiarato tale, non raffinato finché sembra esatto* — e
+la conseguenza pratica è che la popolazione dei gradini 12 · 24 · 4 · 32 è un **limite inferiore**
+di pochi punti percentuali.

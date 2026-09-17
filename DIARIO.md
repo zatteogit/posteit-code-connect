@@ -22343,3 +22343,131 @@ riga, e su questa page il canone è margini `[0,0,0,0]` — unanime su nove sezi
 Rifilata: `1320×1410`, margini `[0,0,0,0]`. La fila resta a passo 1400 (1320 + gutter 80).
 Cancello delle altezze **identico 4/4** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
 204 frame, zero sbordi. Artefatti `__*.html` ripuliti, quello di una sonda precedente compreso.
+
+## Giro 373 — 17/09 · Le spaziature contro il DOM: un JOIN, e il lato sinistro era incompleto
+
+Seconda delle tre sezioni che §91-d lasciava non verificate. Qui il metodo cambia, e la ragione
+è la dimensione: `stroke` sono sei valori, `radius` sedici firme, le spaziature **133 881 lati**.
+Un inventario non si legge, quindi la domanda si rovescia: **i valori che la tavola DICHIARA, il
+kit li rende?** — e il suo gemello, *quali valori il kit rende spesso che la tavola non ha?*
+
+`tools/gate/sonda_spacing.mjs`, 51 pagine × 4 larghezze, **zero saltate**, 203 firme.
+
+### 1 · Le quattro classi che vanno separate, o il censimento descrive Bootstrap
+
+| classe | lati | che cos'è |
+|---|---:|---|
+| `griglia` | **29 948** | il `padding: 0 12` di ogni `.col-*` e il `margin: 0 -12` di ogni `.row`. Nel file lo porta `tech/grid/*`, non `spacing/*`: contarlo insieme al resto fa sì che il censimento misuri Bootstrap |
+| `griglia-gx` | 792 | il gutter da 8 di `gx-3`, su 5 pagine |
+| `centratura` | **3 262** | ⚠ v. §2: **non sono spaziature** |
+| `negativo` | 12 769 | meccanismi, non gradini: il `-1` degli `sr-only` (10 489 lati su 51 pagine), il `-6` del wrap dell'header, il `-32` della sovrapposizione `.content-multiwrap` |
+| `scala` | 87 110 | la popolazione su cui si fa il join |
+
+### 2 · ⚠ Il primo difetto del predicato: `margin: auto` esce in PIXEL, e sono numeri plausibili
+
+La prima corsa metteva fra i valori «fuori scala» un `margin 30` e un `margin 85`, **948 e 934
+lati su 51 pagine su 51** — la forma perfetta di un gradino non dichiarato. Sono l'offset di
+centratura del `.container`: `(1024 − 964)/2 = 30` e `(1334 − 1164)/2 = 85`. `getComputedStyle`
+restituisce il valore **usato**, e di un `auto` il valore usato è un numero.
+
+In Figma quella quantità non è un valore ma una **relazione** (`primaryAxisAlignItems: CENTER`),
+quindi non appartiene a nessuna scala. Il predicato che la riconosce non guarda il valore: guarda
+la **firma** — margini orizzontali simmetrici pari a metà dell'avanzo rispetto al genitore. Con
+quello, 46 firme e 3 262 lati escono dalla scala, e fra loro c'era anche un `margin 12` da **1 032
+lati** (`a.navbar-brand`, `div.container`) che stava dentro `spacing/3-2` gonfiandolo di un sesto.
+
+> ⚠ **E il predicato corretto ha un limite che va DICHIARATO, perché non si può sciogliere dal
+> computed style:** un `margin: 0 24px` su un elemento il cui avanzo vale esattamente 48 è
+> **indistinguibile** da un `auto`. I tre grandi sono certamente centrature; le firme piccole
+> (`picture-wrap` 24 su 2 pagine, `img.pull-sm-left` 131 su 32) possono essere margini veri
+> catturati dalla firma. *Un predicato che non può essere esatto va dichiarato tale, non
+> raffinato finché sembra esatto.*
+
+### 3 · ⚠ Il secondo difetto: il rem arrotondato spezza una quantità in due firme
+
+`0.063rem` rende **1,008**, `0.188rem` → 3,008, `0.438rem` → 7,008, `0.813rem` → 13,008. Senza
+ripiegarli sull'intero — che è la regola non negoziabile di `CLAUDE.md`, *si modella il valore
+USATO* — la stessa quantità esce come due righe e **nessuna delle due porta la popolazione vera**:
+il 3 era 2 552 + 419, il 7 era 1 232 + 616, l'1 era 608 + 422.
+
+### 4 · ⚠ Il terzo difetto, e il più istruttivo: il lato SINISTRO del join era una famiglia, non l'insieme dichiarato
+
+La prima corsa accusava come «fuori scala» il **3** (3 209 lati su 49 pagine) e il **10** (1 269 su
+50). Sono **dichiarati**, e da un pezzo: `spacing/padding/compact-block → measure/3` e
+`spacing/padding/compact-inline → measure/10`. Avevo elencato le primitive `spacing/*` e chiamato
+quello «la scala», mentre la scala dichiarata comprende i **semantici**, che possono aliasare
+un'altra famiglia primitiva.
+
+> **Un join col lato sinistro incompleto non risponde «non so»: accusa.** Ed è la stessa firma
+> della classe 1 — il numero è plausibile (due valori su cinquanta pagine), la lista che ne esce è
+> di lavori che non esistono. *Il lato sinistro di un join è l'insieme DICHIARATO, e per sapere
+> qual è si guardano i semantici, non i primitivi: è il semantico a dire che quella quantità è una
+> decisione del sistema.*
+
+### 5 · La scala, gradino per gradino — con l'ancora di ognuno
+
+| gradino | valore | lati | pagine | |
+|---|---:|---:|---:|---|
+| `spacing/1` | 8 | **18 909** | 51 | il gradino più usato del kit |
+| `spacing/1-2` | 4 | 14 957 | 51 | |
+| `spacing/3` | 24 | 12 471 | 51 | |
+| `spacing/1-4` | 2 | 6 206 | 51 | |
+| `spacing/2` | 16 | 5 939 | 51 | ed è il più usato **dalle utility** (2 712 lati su `m-3`/`p-3`) |
+| `spacing/3-2` | 12 | 5 519 | 51 | |
+| `…/compact-block` | 3 | 3 209 | 49 | via `measure/3` |
+| `…/pill-inline` | 20 | 2 378 | 44 | |
+| `…/compact-inline` | 10 | 1 269 | 50 | via `measure/10` |
+| `spacing/4` | 32 | 1 604 | 51 | |
+| `spacing/5` | 40 | 445 | 50 | |
+| `spacing/6` | 48 | **94** | **2** | |
+| `spacing/12` | 96 | 78 | 23 | |
+| `spacing/8` | 64 | 37 | 9 | |
+| `spacing/14` | 112 | **4** | **1** | |
+| `spacing/10` | 80 | **1** | **1** | `div.carousel-wrap`: un lato, una pagina |
+| `spacing/gap/media` | 11 | **0** | **0** | ⚠ v. §6 |
+| `spacing/0` | 0 | — | — | per costruzione: la sonda scarta gli zeri, e il gradino dice «nessuna spaziatura, esplicita» |
+
+I cinque gradini alti hanno **un consumatore ciascuno in Figma, e è il proprio campione in
+tavola** (`width` del quadrato su Foundations): è il caso §2-bis, *una scala si tiene intera*. Ma
+l'ancora nel kit è reale e sottilissima, e adesso è scritta — che è la lezione del giro 372.
+
+### 6 · L'unico gradino dichiarato senza nessuna ancora, e non si cancella
+
+`spacing/gap/media` → `measure/11` = **11**, e nel kit **l'11 non compare mai**: non come padding,
+non come margine, non come gap, su 51 pagine × 4 larghezze. In Figma però ha **11 consumatori come
+`itemSpacing`** sulle page di libreria (perimetro dichiarato: `Pages` e `Cover` non camminate).
+
+Non è quindi né un token orfano né un valore confermato: è un valore che **qualcuno ha misurato
+sul render** — la distanza fra l'icona e il testo di un media object può essere prodotta da
+qualcosa che non è una proprietà di spaziatura (una line box, un `vertical-align`, un `display:
+table-cell`). *Il predicato che chiude non è cercare l'11 nel CSS: è aprire uno degli 11 nodi,
+trovare il suo corrispettivo nel kit e misurare la distanza RESA fra le due scatole.* In
+`RESIDUI.md` §101.
+
+### 7 · I valori che il kit rende e la scala non ha: quasi tutti hanno già un carrier, al tier giusto
+
+Cercati tutti fra le **676 variabili FLOAT** del file:
+
+| valore | lati · pagine | carrier |
+|---:|---|---|
+| **6** | 8 082 · 50 | `component/header/wrap/padding` (quattro modi), `component/pagination/gap`, `cart/heading-padding-y`, `footer/social/gap-vertical` — ✅ è il padding dei bottoni di header e fedbar, già documentato in `CLAUDE.md` |
+| **1** | 1 030 · 37 | `component/main/multiwrap/padding-y` (quattro modi) ✅ |
+| **0,125** | 200 · 6 | `link/lever/padding-y` ✅ |
+| **28** | 256 · 15 | `component/main/multiwrap/first-margin-top` ✅ — ma qui i portatori sono `content-bg.bg-cyan` e `form-group-abs`, cioè altri elementi: **stesso valore, altro ruolo** |
+| **7** | 1 896 · 51 | ❌ solo `component/card/detailed/picture-shift [md]`. I 1 896 lati sono lo **skip-link**, che non è modellato |
+| **13** | 408 · 15 | ❌ nessuno: è il padding di `.btn-cta` |
+| **92** | 203 · 5 | ❌ **nessuna variabile del file porta 92** |
+
+> **Il risultato che conta non è la lista dei tre buchi: è che i valori «strani» del kit vivano al
+> tier di COMPONENTE, che è il modello che questo file si è dato.** Il 6 non è un gradino mancante
+> della scala: è il padding dell'header, e sta in `component/header/wrap/padding` dove deve stare.
+> *Una scala non deve contenere tutto ciò che il kit rende — deve contenere le decisioni
+> condivise; il resto è una misura di componente, e il join che lo dimostra è quello sulle 676
+> FLOAT, non quello sui 14 primitivi.*
+
+### Cancello
+
+**Nessuna scrittura in Figma**: il giro è una misura, e il suo prodotto sono la sonda in repo, il
+join e tre voci. Il cancello delle altezze non è stato ricorso perché non c'è niente che possa
+averle mosse — e dirlo è più onesto che ricorrerlo per rito. Artefatti `__spacing_*.html` ripuliti
+dal `finally` della sonda; l'ultimo cancello valido resta quello del giro 372, identico 4/4.
