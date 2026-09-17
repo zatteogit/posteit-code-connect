@@ -22026,3 +22026,69 @@ Commento `1931037681`. `tone=base` e `tone=recommended` hanno la firma identica 
 La regola dell'ancora dice di tenere ciò che il kit rende, quindi la variante resta e la ragione
 è scritta nella descrizione del set — o il prossimo censimento delle firme doppie la cancella.
 Il difetto è del kit e va in `CENSIMENTO.md`.
+
+## Giro 369 (17/09) — avanti coi residui: quattro voci chiuse, e tre erano il perimetro
+
+L'utente: *«ora vai avanti coi residui»*. Chiuse §90-e, §86-b-1, §86-b-2, §86-b-3 e §85-c — e in
+tre casi su cinque il difetto non era dove la voce lo metteva.
+
+### 1 · §90-e: una voce che elenca thread «ancora aperti» è una cache dello stato dei thread
+
+Tutti e sei (`1923724127`, `1923723276`, `1923723228`, `1920411137`, `1920324115`, `1921341569`)
+portano `resolved_at`: li ha spuntati l'utente dopo le risposte dei giri 359-366. Si verifica
+risolvendola, non rileggendola — trenta secondi contro una voce che invecchia.
+
+### 2 · §86-b-1: il perimetro era il difetto, non la misura
+
+La voce diceva «zero istanze vive trovate», e la sua stessa nota sospettava il perimetro. Era
+così: camminando `index` **ed entrando anche negli interni delle main** le istanze ci sono su
+tutte e quattro le bande, dentro il riflesso di `abstract_my-poste`. E rendono i numeri del kit —
+**390×90 a xs**, 82 altrove, cioè proprio il 90 che la voce dava per mancante. Le due varianti a
+82 sono le **anteprime** della libreria alle loro larghezze (378 e 461), non ciò che rende.
+
+⚠ **E sull'icona il numero che decide è l'INCHIOSTRO, non la scatola** — fatto del kit, non
+ri-derivare. Misurato con `getBBox` (non col rettangolo dello span): il kit ha uno `<span>` di
+**30×30** con un `<use>` che disegna **24,88×24,88** centrato; la libreria ha la sua icona in una
+scatola di **32** con un vettore di **26**. I due rapporti non coincidono — 0,829 contro 0,8125 —
+quindi portare la scatola a 30 (fatto) lascia l'inchiostro a **24,38**: **0,5px**, e sono del
+rapporto dell'asset, non della posa. *Due misure «30 contro 32» e «24,88 contro 26» descrivono lo
+stesso nodo e non si possono correggere entrambe: si scegli quale delle due il kit dichiara, e si
+scrive l'altra.*
+
+### 3 · §86-b-2: la voce misurava la freccia del link, non l'icona del box
+
+I 65 di `icoTop` che la voce portava come prova non erano l'icona: nel kit quel box ha un `<img>`,
+e `sonda_msg_icona` cerca `.icon` — che lì è **solo il glifo del «Vedi dettaglio»** nel footer.
+Misurato il nodo giusto, il kit a xs dà **356×113,64** con l'immagine **25×25 a top 16, left 16**,
+il primo wrap `align-items: start` e il secondo in **colonna**; Figma dà **356×114** con l'icona
+**25×25 a 16** e la stessa impilatura. Identico a 0,36 di arrotondamento. E i «56px fra due
+istanze della stessa variante» erano la stessa cosa vista due volte.
+
+> **Un selettore che trova un nodo plausibile è peggio di uno che non trova niente.** `.icon`
+> dentro un box ne trova due: quella del box e quella del **link**, e la seconda sta dove il testo
+> la spinge — cioè produce un numero che varia con la banda e ha tutta l'aria di un difetto di
+> allineamento. *Il correttivo non è un selettore migliore: è stampare CHE COSA si è misurato —
+> nome, classe e scatola del nodo — accanto al numero.*
+
+### 4 · §86-b-3: il confronto era contro la pagina sbagliata
+
+La voce misurava `.list-file-excel` su `ui-elements-applicative-components`, che **non è una delle
+204 bande**, e ne ricavava un +16. Leggendo la catena degli antenati delle sei istanze — la
+camminata che prima andava in timeout, ristretta ai soli frame di `index` e `ui-elements-form` —
+si vede che modellano i box di `ul.list-file.list-black.list-tailback` dentro
+`pills-light-genericform-list`, che vive **su `ui-elements-form`**, cioè su una banda del ciclo. E
+le sei altezze combaciano: **110 · 259,2 · 134 · 86 · 86 · 110** su entrambi i lati.
+
+### 5 · §85-c: l'aritmetica esce dai nomi e resta nell'etichetta
+
+Gli otto frame della `sample tray` di `.grid-column` si chiamavano `box recipe=xs-12-sm-6 · min
+tech/grid/wrap/min-width/sm-6 · max tech/grid/width/content/recipe/xs-12-sm-6`. Ora si chiamano
+`box recipe=xs-12-sm-6`: l'**etichetta visibile** continua a portare i due token, perché quello è
+il *contenuto* della vetrina, e la descrizione del set dice che si rigenera da `boundVariables`.
+La distinzione che serviva è fra il **nome** (l'elemento) e il **contenuto** (la specifica): la
+direttiva del 04/09 parla del primo.
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, un sottoalbero scartato (il duplicato §87, che è ancora lì).

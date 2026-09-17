@@ -6135,7 +6135,10 @@ una rinomina non muove un pixel.
   Per una colonna che è metà riga a ogni banda il pin è corretto; quello che stona è il
   **vocabolario**, perché la soglia di wrap ha la sua famiglia (`wrap/min-width/*`) e qui si usa
   quella delle larghezze. Da decidere se è un sinonimo legittimo o il carrier sbagliato.
-- **§85-c.** I nomi dei frame della `sample tray` portano l'aritmetica (`box recipe=… · min … ·
+- **~~§85-c~~ — CHIUSA il 17/09 (giro 369).** Gli otto nomi portano ora solo la ricetta
+  (`box recipe=xs-12-sm-6`), e l'aritmetica resta nell'**etichetta visibile**, che è il contenuto
+  della vetrina e non un nome: la specifica sta nella descrizione del set, dove è scritto anche
+  che l'etichetta si rigenera da `boundVariables`. Zero pixel. Testo originale: I nomi dei frame della `sample tray` portano l'aritmetica (`box recipe=… · min … ·
   max …`), contro la direttiva del 04/09 — *il nome del layer è il nome dell'elemento, la specifica
   sta nella descrizione*. Sono otto, la convenzione è coerente, e cambiarla è un giro suo: qui i tre
   stantii sono stati riportati **alla convenzione esistente**, non a quella giusta.
@@ -6276,7 +6279,39 @@ confrontate col DOM». Confrontate: **non ce l'hanno**, e le ricette sono tre.
 - **`box-message-rack-payment-card`** — **identico** 4/4: `80 / icoTop 16` a xs, `96 / 24` da
   sm, icona 48 in flusso col `padding-top` della fascia.
 
-### Restano aperte, con la misura
+### ~~Restano aperte, con la misura~~ — CHIUSE tutte e tre il 17/09 (giro 369)
+
+**§86-b-1 · `box-message-head-my-poste` — il perimetro era il difetto, non la misura.** Le
+istanze **ci sono**: camminando `index` ed entrando anche negli interni delle main si trovano su
+tutte e quattro le bande, dentro il riflesso di `abstract_my-poste`. E rendono i numeri del kit:
+**390×90 a xs**, 82 a sm·md·lg — cioè il `90` che la voce dava per mancante. Le due varianti a 82
+sono le **anteprime** della libreria alle loro larghezze (378 e 461), non ciò che rende.
+⚠ Resta l'icona, e il numero che decide è l'**inchiostro**, non la scatola: il kit ha uno `<span>`
+di **30×30** con un `<use>` che disegna **24,88×24,88** centrato (misurato con `getBBox`, non col
+rettangolo dello span); la libreria ha l'icona in una scatola di **32** con un vettore di **26**.
+I due rapporti non coincidono (0,829 contro 0,8125), quindi portando la scatola a 30 — fatto —
+l'inchiostro va a **24,38**: restano **0,5px**, e sono del rapporto dell'asset, non della posa.
+Le varianti non si sono mosse, il cancello è identico 4/4.
+
+**§86-b-2 · `box-message-rack-custom` — la voce misurava il nodo sbagliato.** I 65 di `icoTop` non
+erano l'icona del box: erano la **freccia del link nel footer**, perché nel kit l'icona di quel
+box è un `<img>` e la sonda cerca `.icon` — che lì è solo il glifo del «Vedi dettaglio». Misurato
+il nodo giusto (`tools/gate/` non aveva il caso: sonda in `scratchpad/sonda_rack.mjs`), il kit a
+xs dà **356×113,64** con l'`<img>` **25×25 a top 16, left 16**, il primo wrap `align-items: start`
+e il secondo in **colonna** (body sopra, footer sotto). Figma dà **356×114**, icona **25×25 a 16**,
+stessa impilatura: **identico** a 0,36 di arrotondamento. *E i «56px di distanza fra due istanze
+della stessa variante» erano la stessa cosa: due frecce di link in due contesti diversi.*
+
+**§86-b-3 · `box-message-rack-file` — il confronto era contro la pagina sbagliata.** La voce
+misurava `.list-file-excel` su `ui-elements-applicative-components`, che **non è** una delle 204
+bande. Leggendo la catena degli antenati delle sei istanze (la camminata che prima andava in
+timeout, ora ristretta ai frame di `index` e `ui-elements-form`) si vede che modellano i box di
+`ul.list-file.list-black.list-tailback` dentro `pills-light-genericform-list`, che vive **su
+`ui-elements-form`** — cioè su una banda del ciclo. E le sei altezze combaciano col kit:
+**110 · 259,2 · 134 · 86 · 86 · 110** su entrambi i lati. *Il «+16» era la differenza fra due
+pagine diverse, non fra Figma e il kit.*
+
+Testo originale delle tre voci:
 
 - **§86-b-1 · `box-message-head-my-poste`.** L'icona è **32** dove il kit dà **30**; il centro
   coincide, quindi non muove niente (è assoluta) — ma è la scatola dell'asset, non l'inchiostro.
@@ -6526,7 +6561,13 @@ correzione. Va misurato prima **quanti consumatori istanziano `table` senza il v
 loro a pagare la migrazione, e il numero decide se l'inversione è una semplificazione o uno
 spostamento di costo.
 
-### §90-e — I cinque commenti vecchi, ancora aperti
+### ~~§90-e~~ — CHIUSA il 17/09 (giro 369): tutti e sei risultano RISOLTI
+
+Verificato sulla fotografia dei commenti (`scratchpad/commenti-368b.json`): `1923724127`,
+`1923723276`, `1923723228`, `1920411137`, `1920324115` e anche `1921341569` (§86) portano
+`resolved_at`. Li ha spuntati l'utente dopo le risposte dei giri 359-366. *Una voce che elenca
+thread «ancora aperti» è una cache dello stato dei thread, e si verifica risolvendola, non
+rileggendola.* Testo originale:
 
 `1923724127` «la description non dovrebbe essere nel body?» (Outcome) · `1923723276` e
 `1923723228` «dove sta?» (Showcase e Banner campagna) · `1920411137` «ricontrollare ed

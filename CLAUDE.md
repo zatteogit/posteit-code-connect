@@ -609,6 +609,13 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
 - **Lo slug non è il nome del frame**: `bacheca` sta in `bacheca · Bacheca — sm`, `a02` in
   `pages/posteit/scheda-concept-a02-elenco-np.shtml`, e l'em dash `—` non sopravvive al
   trasporto verso `use_figma` (si costruisce con `String.fromCharCode(8212)`).
+- ⚠ **Un selettore che trova un nodo PLAUSIBILE è peggio di uno che non trova niente** (17/09,
+  RESIDUI §86-b-2): `.icon` dentro un box ne trova due — quella del box e quella del **link** nel
+  footer — e la seconda sta dove il testo la spinge, cioè produce un numero che **varia con la
+  banda** e ha tutta l'aria di un difetto di allineamento. Su quel numero era stata scritta una
+  voce con «56px fra due istanze della stessa variante», e le due erano la stessa freccia in due
+  contesti. *Il correttivo non è un selettore migliore: è stampare accanto al numero CHE COSA si è
+  misurato — nome, classe e scatola del nodo.*
 - ⚠ **Il correttivo che vale per tutti**: **stampare l'elenco di ciò che si è visitato**
   accanto al risultato — le page viste, i frame trovati, i nodi saltati. Un perimetro
   dimezzato si vede, invece di leggersi come uno zero.
