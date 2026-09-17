@@ -22471,3 +22471,88 @@ Cercati tutti fra le **676 variabili FLOAT** del file:
 join e tre voci. Il cancello delle altezze non è stato ricorso perché non c'è niente che possa
 averle mosse — e dirlo è più onesto che ricorrerlo per rito. Artefatti `__spacing_*.html` ripuliti
 dal `finally` della sonda; l'ultimo cancello valido resta quello del giro 372, identico 4/4.
+
+## Giro 374 — 17/09 · La tipografia contro il DOM: l'unità è la COMBINAZIONE, e il join va fatto per BANDA
+
+Terza delle quattro sezioni di misura di Foundations (§91-d). Come per le spaziature è un join e
+non un inventario, ma l'unità cambia: **la tipografia non è un numero, è una combinazione** —
+famiglia, corpo, interlinea, peso, spaziatura. Un censimento dei soli `font-size` risponde a una
+domanda che il sistema non pone, perché uno stile lega tutti e cinque i campi insieme.
+
+`tools/gate/sonda_typo.mjs`, 51 pagine × 4 larghezze, **zero saltate**.
+
+### 1 · ⚠⚠ Il predicato che decide tutto: `getComputedStyle` dà un `font-size` a OGNI elemento
+
+Anche a un `div` vuoto. Contare tutti gli elementi significa **censire il DOM, non la
+tipografia**: su una pagina ci sono migliaia di contenitori che eredifcano 16/24 e non scrivono
+una lettera. Il predicato che regge è **«ha almeno un nodo di testo figlio DIRETTO con contenuto
+non bianco»**, cioè *è l'elemento che dipinge i glifi* — la stessa domanda di «questo nodo
+DIPINGE?», applicata al testo.
+
+Con quel predicato la popolazione è **19 976 elementi** in 81 firme, di cui **16 958 visibili** in
+65 firme e **3 018 `sr-only`** in 16 — quest'ultima una classe a parte, perché un testo per lo
+screen reader (1×1 ritagliato) è reso ma la sua tipografia non è una decisione di disegno.
+
+### 2 · ⚠ E il primo join era sbagliato per la STESSA ragione del giro precedente: il lato sinistro
+
+Confrontando le 65 firme contro il valore risolto degli 82 stili di prodotto, **21 firme
+risultavano senza stile** — fra cui le due `h1` più grandi del kit, su 49 e 47 pagine. Il pattern
+che si leggeva nelle bande era però troppo regolare per essere un buco:
+
+| firma | bande in cui compare |
+|---|---|
+| 28/42 | xs, sm |
+| **36/44** | **md** |
+| **48/56** | **lg** |
+
+Cioè l'`h1` è **responsive**, e in Figma i campi di uno stile di testo sono **legati a variabili
+per modo**: lo stile ha un valore solo perché l'API ne restituisce uno, ma il carrier ne ha
+quattro. Risolvendo i legami modo per modo, **dieci stili su 82 sono responsive** — e coprono
+**sei** delle ventuno firme accusate: `heading/title-extralarge-h1` (28/42 → 36/44),
+`.component/abstract/hero-heading` (28/36 → 36/44 → **48/56**), `price/value` (36 → 40),
+`price/supvalue` (20 → 24), `card/picture/body` (16/24 → 18/26 a lg),
+`advantage/spec-item` (16/24 → 20/24).
+
+> **È la stessa classe di errore del giro 373, sullo stesso lato del join: il lato sinistro è
+> l'insieme DICHIARATO, e «dichiarato» comprende la risoluzione per modo.** Là erano i semantici
+> che aliasavano un'altra famiglia primitiva, qui sono gli stili i cui campi sono legati a
+> variabili responsive. *Un join sbagliato a sinistra accusa il lavoro fatto bene, e la firma è
+> sempre la stessa: un numero plausibile e una lista di lavori che non esistono.*
+
+**Con il join per banda: 50 firme su 65 hanno uno stile, per 14 897 elementi su 16 958 — l'88%.**
+
+### 3 · I quattro difetti veri
+
+| | misura |
+|---|---|
+| **a. il link di colonna del footer** | `.component/footer/column-link` dichiara **14/24**, il kit rende **14/22** (`core.css:12585-12588`, `font-size: .875rem; line-height: 1.375rem`, **costante**). **1 650 elementi su 33 pagine**: è la divergenza tipografica più popolosa del file. ⚠ E compare solo da md non perché sia responsive, ma perché **a xs e sm la colonna del footer sta in un accordion CHIUSO** (`#accordion-footer-info`), quindi quei nodi non renderizzano |
+| **b. il toggle dell'accordion** | `.component/accordion/toggle` dichiara **Bold (700)** 16/20, il kit rende **Semi Bold (600)** — 180 elementi su 8 pagine. **Confermato dai due versi del join**: la firma 600 non ha stile *e* lo stile 700 non è realizzato da nessuna firma. È il rilevatore più forte che questo giro abbia prodotto |
+| **c. il sottotitolo di abstract non è responsive e il kit sì** | `.component/abstract/subtitle` è statico 20/28; a **lg** il kit rende **24/36** (57 elementi su 33 pagine, `span.abstract-subtitle`, `p.fs-large`). È l'**undicesimo** stile responsive, quello che non è stato fatto |
+| **d. un peso che il file non ha** | `16/24 w=**300**` (Light) su `span.kind.text-center`, 4 elementi su una pagina. La scala dei pesi del file è 400 · 500 · 600 · 700 |
+
+### 4 · E i dieci stili dichiarati che nessuna firma realizza si spiegano, tranne due
+
+- **quattro sono fuori dal PERIMETRO della sonda**: `.component/modal/title` e i tre
+  `.extra/cookie-banner/*` esistono solo **da interazione** — la sonda non apre gli overlay, ed è
+  lo stesso limite che il censimento delle ombre (giro 365) aveva dovuto risolvere con un
+  passaggio dedicato. *Non sono falsificati: sono non misurati, e la differenza va scritta*;
+- **tre sono gradini della scala `body/*`** (`extrasmall/bold`, `small/bold`,
+  `extralarge/regular`): §1.3, una scala si tiene intera;
+- **uno è il difetto (b)**;
+- restano `.component/cart/title-bold` e `.component/abstract/heading-note`, da misurare.
+
+### 5 · Il resto delle briciole, con il perimetro dichiarato
+
+`16/16` su `input-group-addon` (52 elementi, 6 pagine) · `18/24` su `li` a lg (28, 7) · `16/32` su
+`label` (12, 1) · `18/26` e `16/22` bold su `strong` · `9/0` su `sup` (line-height zero) · `16/20`
+bold ls 0,16 su `accordion-toggle` di una pagina. ⚠ **Due sono testo SVG** (`tspan` 24/24 e `text`
+14/24): dentro uno `<svg>` la tipografia non è uno stile del sistema — fuori perimetro,
+dichiarato.
+
+### Cancello
+
+**Nessuna scrittura in Figma**: il giro è una misura. I tre difetti (a), (b) e (c) muovono la resa
+su ogni pagina che ha un footer, un accordion o un abstract — cioè quasi tutte — quindi la
+correzione chiede la misura dei consumatori e sta in `RESIDUI.md` §102, non in questo giro.
+Artefatti `__typo_*.html` e `__t1422_*.html` ripuliti dal `finally`. L'ultimo cancello valido
+resta quello del giro 372, identico 4/4.

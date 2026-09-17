@@ -1325,6 +1325,31 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   altrimenti l'algebra non torna a nessuna scelta di pesi. (La nota vecchia «Figma divide in
   parti uguali» vale solo dove i pesi non ci sono.)
 
+### La tipografia (censita sul DOM il 17/09, `tools/gate/sonda_typo.mjs` — non ri-derivare)
+
+51 pagine × 4 larghezze, zero saltate. **L'unità non è un numero, è la COMBINAZIONE** — famiglia,
+corpo, interlinea, peso, spaziatura: uno stile lega tutti e cinque i campi, quindi un censimento
+dei soli `font-size` risponde a una domanda che il sistema non pone.
+
+⚠⚠ **`getComputedStyle` dà un `font-size` a OGNI elemento, anche a un `div` vuoto**: contare tutti
+gli elementi censisce il DOM, non la tipografia. Il predicato è **«ha un nodo di testo figlio
+DIRETTO non bianco»**, cioè *dipinge glifi*. Con quello: **19 976 elementi in 81 firme**, di cui
+**16 958 visibili in 65 firme** e **3 018 `sr-only` in 16** (resi ma 1×1 ritagliati: la loro
+tipografia non è una decisione di disegno).
+
+⚠ **E il join va fatto PER BANDA, perché i campi di uno stile sono legati a variabili per modo.**
+L'API restituisce un valore solo, il carrier ne ha quattro: **dieci stili su 82 sono responsive**,
+e confrontare il valore risolto contro tutte e quattro le bande accusa proprio loro — 21 firme
+«senza stile» diventano **15**, e la copertura passa a **50 firme su 65, l'88% degli elementi**.
+La rampa dell'`h1` è `28/42` (xs, sm) → `36/44` (md) → `48/56` (lg).
+
+Fatti del kit da qui: il **link di colonna del footer è 14/22** (`core.css:12585-12588`, costante)
+e si vede solo da md perché a xs/sm la colonna sta in un accordion **chiuso**; il **toggle
+dell'accordion è Semi Bold**, non Bold; il sottotitolo di abstract a lg è **24/36**. Tutti e tre
+divergono dal file: RESIDUI §102. ⚠ E il `14/24` dell'altro link di footer **non è dichiarato nel
+CSS: è la line box EREDITATA** dal `16/24` del contenitore — un `a` più piccolo dentro un genitore
+con interlinea assoluta, che è un fatto vero e non un errore.
+
 ### Le spaziature (censite sul DOM il 17/09, `tools/gate/sonda_spacing.mjs` — non ri-derivare)
 
 51 pagine × 4 larghezze, **133 881 lati**, zero saltate. È troppo grande per un inventario, quindi

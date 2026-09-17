@@ -6749,7 +6749,8 @@ cui tre token che valgono lo stesso restano tre.
 | `Elevation` | ✅ 17/09 (giro 365), `tools/gate/sonda_ombre.mjs`: quattro valori d'ombra su tutto il kit |
 | `Radius` | ✅ 17/09 (giro 372), `tools/gate/sonda_radius.mjs`: 51 pagine × 4, zero saltate. La scala regge gradino per gradino; il difetto stava nelle righe di commento (v. §100) |
 | `Spacing` | ✅ 17/09 (giro 373), `tools/gate/sonda_spacing.mjs`: 51 pagine × 4, zero saltate, 133 881 lati. Non un inventario ma un **join**, e il lato sinistro era incompleto due volte (v. §101) |
-| `Typography` · `Color` | ⚪ **mai** |
+| `Typography` | ✅ 17/09 (giro 374), `tools/gate/sonda_typo.mjs`: 51 pagine × 4, zero saltate. 65 firme visibili, **50 con uno stile dichiarato (l'88% degli elementi)**; quattro difetti veri in §102, e il join va fatto **per banda** perché dieci stili sono responsive |
+| `Color` | ⚪ **mai** |
 | `Breakpoint, Grid & Layout` | 🟡 verificata contro l'aritmetica `tech` (che viene da `bootstrap.css`), non contro il DOM renderizzato |
 
 ⚠ Il perimetro delle tre che restano è molto più largo: gli spessori erano **sei valori**, i raggi
@@ -7042,3 +7043,58 @@ certamente centrature; le firme piccole (`picture-wrap` 24 su 2 pagine, `img.pul
 *Un predicato che non può essere esatto va dichiarato tale, non raffinato finché sembra esatto* — e
 la conseguenza pratica è che la popolazione dei gradini 12 · 24 · 4 · 32 è un **limite inferiore**
 di pochi punti percentuali.
+
+## §102 — 🟡 Tipografia: quattro difetti misurati, e tre muovono la resa (17/09)
+
+Dal join del giro 374 (`tools/gate/sonda_typo.mjs`, dati in `scratchpad/typo/`). L'unità è la
+**combinazione** (corpo, interlinea, peso, spaziatura), e il lato sinistro è risolto **per banda**
+perché dieci stili su 82 hanno i campi legati a variabili responsive.
+
+### §102-a — Il link di colonna del footer: dichiarato 14/24, il kit rende 14/22
+
+**1 650 elementi su 33 pagine**, la divergenza tipografica più popolosa del file.
+`footer .content-footer-info ul.footer-column li a { font-size: .875rem; line-height: 1.375rem }`
+(`core.css:12585-12588`), **costante** — non è responsive: compare solo da md perché a xs e sm la
+colonna sta in un **accordion chiuso** (`#accordion-footer-info`), quindi quei nodi non
+renderizzano. `.component/footer/column-link` dichiara 14/**24**.
+
+⚠ **Non è una correzione da fare a cuor leggero**: il footer sta su tutte le 204 bande, quindi 2px
+di interlinea per riga di colonna muovono il cancello. Serve prima il conto: quante righe per
+colonna, quante colonne per pagina, e se il footer è `HUG` o se l'altezza la detta altro. *E va
+verificato che lo stile gemello `.component/footer/link` (14/24) sia invece giusto*: nel kit quel
+24 non è dichiarato, è **eredit­ato** dal `16/24` del contenitore — cioè è la line box di un
+antenato, che è un fatto vero e non un errore.
+
+### §102-b — `.component/accordion/toggle` dichiara Bold dove il kit rende Semi Bold
+
+16/20: il kit rende **600** su 180 elementi in 8 pagine, lo stile dichiara **700**. È il
+rilevatore più forte del giro perché **si conferma dai due versi del join**: la firma a 600 non ha
+stile *e* lo stile a 700 non è realizzato da nessuna firma. Correzione di un campo, ma cambia il
+peso di un titolo di accordion su 8 pagine: la resa si muove.
+
+### §102-c — `.component/abstract/subtitle` è statico e il kit è responsive
+
+Dichiarato 20/28 costante; a **lg** il kit rende **24/36** (57 elementi su 33 pagine,
+`span.abstract-subtitle` e `p.fs-large`). È l'**undicesimo** stile responsive della famiglia: i
+dieci che esistono coprono sei firme del kit, questo manca. Il carrier è lo stesso dei dieci —
+legare `fontSize` e `lineHeight` a una variabile per modo, non creare un secondo stile.
+
+### §102-d — Un peso 300 che la scala non ha, e le briciole
+
+`16/24 w=**300**` (Light) su `span.kind.text-center`, 4 elementi su una pagina: la scala dei pesi
+del file è 400 · 500 · 600 · 700. Da decidere se è un errore del kit (da segnalare) o un peso da
+aggiungere — il predicato è se il font caricato ha quel taglio.
+
+Le altre, tutte sotto i 60 elementi: `16/16` su `input-group-addon` (52, 6 pagine) · `18/24` su
+`li` a lg (28, 7) · `16/32` su `label` · `18/26` e `16/22` bold su `strong` · `9/0` su `sup`
+(interlinea zero) · `16/20` bold ls 0,16. ⚠ **Due sono testo SVG** (`tspan` 24/24, `text` 14/24):
+dentro uno `<svg>` la tipografia non è uno stile del sistema — **fuori perimetro, dichiarato**.
+
+### §102-e — ⚠ Quattro stili dichiarati NON sono falsificati: sono non misurati
+
+`.component/modal/title` e i tre `.extra/cookie-banner/*` esistono **solo da interazione**, e la
+sonda non apre gli overlay. È lo stesso limite che il censimento delle ombre ha risolto con un
+passaggio dedicato (giro 365): *fino a quel passaggio, «nessuna firma lo realizza» su questi
+quattro vuol dire «la sonda non ci è arrivata», e confonderlo con un difetto costa la
+cancellazione di uno stile giusto.* Restano da misurare, per ragioni loro,
+`.component/cart/title-bold` e `.component/abstract/heading-note`.
