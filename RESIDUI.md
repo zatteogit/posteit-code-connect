@@ -6595,25 +6595,52 @@ e `row-label×113 · default×53`. Restringere ai fratelli veri — i TEXT dentr
 (sono due gruppi omogenei); il difetto vero — un colore fuori palette su un'intera sezione — è
 chiuso in ogni caso.
 
-### §91-b — I 490 letterali di Motion e i 403 di Breakpoint: dichiarati, mai ri-misurati
+### §91-b — ⚠ RISCRITTA il 17/09: la voce che stava qui era sbagliata in tutte e due le metà
 
-Il censimento dei fill autorati di Foundations (senza entrare nelle INSTANCE) dà **1159
-letterali contro 2157 legati**. Dopo la chiusura di Tassonomia il grosso sta in due sezioni:
+La prima stesura (16/09) diceva: *«su Breakpoint il valore più frequente di tutta la page è
+`#0f52e0` con 255 occorrenze, che è alla cifra `accent/info`: un campione che ha smesso di
+legare il token»*, e metteva fra le cose da guardare la famiglia `overlay/*` come se fosse
+orfana. Misurato il 17/09:
 
-| sezione | letterali | legati | che cosa sono |
-|---|---:|---:|---|
-| Motion | 490 | 110 | UI **simulata** in movimento: bottoni, card e drawer a corpi liberi. Dichiarato nel §9 di `scratchpad/verifica-foundations.md` |
-| Breakpoint, Grid & Layout | 403 | 239 | gli overlay della griglia |
-| Typography | 112 | 319 | non misurato |
-| Color | 35 | 622 | non misurato |
+- i **255 `#0f52e0` non sono su Breakpoint ma su Motion**, e sono gli ELLIPSE `dot` delle sei
+  curve di easing. Legati (nuovo `diagram/curve`, alias di `accent/info`): **voce chiusa**;
+- la famiglia **`overlay/*` ha 139 consumatori sulla page `Layout`** — censita sui tre carrier
+  (alias fra variabili 0, stili 0, nodi su 18 732 con `Pages` esclusa e dichiarata). Non è
+  orfana, e Foundations non la usa perché sono i token dei diagrammi di griglia di un'altra
+  page: **voce chiusa, era un falso positivo.**
 
-⚠ **La dichiarazione di Motion copre i TESTI (80, §9 del verbale del 26/08), non i 490 fill.**
-E su Breakpoint il valore più frequente di tutta la page è `#0f52e0` con **255** occorrenze,
-che è alla cifra `.Documentation:accent/info`: un campione che ha smesso di legare il token, o
-non ha mai legato. Il predicato che discrimina non è il valore ma il **ruolo del nodo**: un
-overlay di griglia che porta il colore di `accent/info` per caso non esiste. Da misurare
-prima di toccare: `#8c5cdb×144`, `#4a90d9×69`, `#2e73fa×62` non corrispondono a nessun token,
-quindi almeno una parte della popolazione è arredo e non campione.
+*Il difetto della vecchia voce era di metodo, non di numero: avevo incrociato «il valore più
+frequente della page» con «i letterali di questa sezione», che sono due censimenti diversi.*
+
+### §91-b-bis — Che cosa resta davvero letterale, e perché non l'ho toccato
+
+Dopo i giri 359 e 360 i fill autorati letterali della page sono **733 contro 2563 legati**
+(erano 1159 / 2157). Restano addensati in due sezioni, e per ragioni diverse:
+
+| sezione | letterali | perché |
+|---|---:|---|
+| Motion | 235 | UI **simulata** in movimento — bottoni, card, drawer a corpi liberi. Dichiarato nel §9 di `scratchpad/verifica-foundations.md`. ⚠ Quella dichiarazione copre gli **80 TEXT**, non i 235 fill: il resto è da ri-misurare |
+| Breakpoint, Grid & Layout | 396 | i blocchi `Spacer` che illustrano colonne e gutter |
+| Color · Spacing · Elevation · Typography · Radius | 35 · 27 · 16 · 11 · 9 | non misurati uno per uno |
+
+**Il caso di Breakpoint è una decisione di colore, non un difetto misurabile, e per questo si
+ferma qui.** Lo stesso ruolo — un blocco che illustra una colonna — è disegnato in nove tinte:
+`#8c5cdb` ×144 (i sei blocchi di `Wrap Patterns`), `#4a90d9` ×69 e `#2e73fa` ×62 (`Lo scheletro
+di una pagina` e la tabella), `#f2f2f5` ×28 (`col-1`…`col-12`), `#f5f5f5` ×48, più `#e5e7eb`,
+`#cbd5e1`, `#eef2ff`, `#ff6b6b`. E **la convenzione intenzionale esiste e si vede in un blocco
+solo**: in `Larghezza Contenuto` i 28 `Spacer` sono legati a `accent/xs|sm|md|lg`, cioè il
+colore **codifica la banda**. Negli altri blocchi una tinta sola per blocco non codifica
+niente.
+
+Le tre uscite, e nessuna è misurabile dal kit (Foundations non ha un'ancora per il colore di
+un proprio diagramma):
+1. estendere la convenzione della banda dove ha senso (i blocchi che parlano di bande);
+2. un token unico per «blocco d'illustrazione» dove la banda non c'entra;
+3. lasciare tinte diverse per blocco, e allora **dichiararlo** (regola §7), o il prossimo
+   censimento le uniforma.
+
+⚠ Tre valori — `#e5e7eb`, `#cbd5e1`, `#eef2ff` — sono della palette di Tailwind, quindi almeno
+una parte è **materiale incollato**, che per la regola §2 non deve avere un token mai.
 
 ### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento
 
@@ -6638,3 +6665,14 @@ tutta la riorganizzazione di settembre. Le tre voci che quel verbale lasciava ap
 `effect/drop-shadow/*` senza consumatore, i tre scuri vicini) non sono state ri-censite qui, e
 vanno ri-misurate prima di eseguirle: su venti voci ri-misurate il 04/09, dodici non
 descrivevano più il difetto che dichiaravano.
+
+### §91-e — Due nodi 2×2 chiamati `Divider` che non sono filetti
+
+In `Spacing`, dentro `Token Semantici > Contenuto > Row > Row`, due FRAME di **2×2** al 70% di
+opacità (`#3873d9` e `#bf268c`) portano il nome `Divider` e sono l'unico figlio del proprio
+`Row`. Sono i soli 2 dei 145 `Divider` della page a non essere legati, e sono esclusi di
+proposito: un filetto è largo 1112 e alto 1, questi sono punti. I due colori stanno nel
+registro blu/rosa che la sezione usa per **margin** e **padding**, quindi sono probabilmente i
+marcatori di una misura — ma il ruolo non è stato accertato, e rinominarli su un'ipotesi
+sarebbe scrivere nel nome una cosa che non ho misurato (direttiva del 04/09: il nome è il nome
+dell'elemento). Da guardare con lo screenshot del blocco, non con l'API.

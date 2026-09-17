@@ -21177,3 +21177,86 @@ sbordi, un sottoalbero scartato (`22542:125040`, esclusione dichiarata). I dieci
 Foundations a `[0,0,0,0]` dopo aver rifilato tre sezioni sul proprio guscio (Motion +53, Color
 −56, Spacing −42: erano slack in fondo, cioè contenuto che si era accorciato senza che la
 sezione lo seguisse). Zero `#000000` rimasti sulla page.
+
+## Giro 360 — 17/09 · Foundations: il censimento dei filetti si era fermato al primo livello, e §91-b era sbagliata in tutte e due le metà
+
+Ripartito da `RESIDUI.md` §91-b, cioè dalla voce che avevo scritto io il giorno prima. La
+prima cosa che ha prodotto è stata **la propria smentita**, e vale più del lavoro che ha
+autorizzato.
+
+### 1. I due errori di §91-b, e come li ha trovati la misura
+
+§91-b diceva: *«su Breakpoint il valore più frequente di tutta la page è `#0f52e0` con 255
+occorrenze, che è alla cifra `.Documentation:accent/info`: un campione che ha smesso di legare
+il token, o non ha mai legato»*. Falso due volte:
+
+- **i 255 non sono su Breakpoint, sono su Motion**: sono gli ELLIPSE `dot` delle **sei curve
+  di easing** (68 + 68 + 51 + 34 + 17 + 17), cioè i punti con cui ogni diagramma è disegnato.
+  Avevo preso il valore più frequente da un conteggio **di pagina** e la sezione dal conteggio
+  dei letterali **per sezione**, e li avevo incrociati a mente;
+- **la famiglia `overlay/*` non è orfana affatto**: censita sui tre carrier (alias fra
+  variabili 0, stili 0, nodi su 18 732 — perimetro dichiarato, `Pages` esclusa) ha **139
+  consumatori sulla page `Layout`**. Sono i token dei diagrammi di griglia di quella page, e
+  Foundations non li usa **perché non le servono**. Avevo letto «zero consumatori su
+  Foundations» come «zero consumatori».
+
+> **Il vincolo che produce la regolarità di proposito, cercato un giorno troppo tardi.** La
+> regola sta in `CLAUDE.md` da settimane — *prima di chiamare deriva una regolarità, cerca il
+> vincolo che la produrrebbe di proposito* — e il vincolo qui era a una chiamata di distanza:
+> una famiglia di token si censisce sui **tre carrier e su tutte le page**, non sulla page
+> che si sta guardando. *Un residuo scritto da un aggregato eredita l'errore dell'aggregato:
+> «il valore più frequente della page» e «i letterali di questa sezione» sono due domande, e
+> la loro intersezione non è un fatto.*
+
+### 2. Il censimento dei filetti si era fermato a `g.children`: 35 su 145
+
+Il giro 359 aveva unificato **35** `Divider`, e li aveva cercati fra i figli diretti del
+guscio di sezione. I filetti su Foundations sono **145**: gli altri 110 stanno al **terzo
+livello**, dentro i blocchi — 101 nelle due tabelle di `Typography` (`Scala Tipografica` e
+`Stili per componente`), 7 in `Wrap Patterns`, 2 in `Spacing`.
+
+> **È il tetto di profondità nella sua forma più estrema: un livello.** La classe è già
+> censita in `CLAUDE.md` (quattordici occorrenze) e si difende sempre allo stesso modo — ci si
+> ferma sul **tipo**, non sulla profondità — ma qui il tetto non era nemmeno un numero
+> scritto: era la forma dell'iterazione, `for (const b of g.children)`. *Un perimetro che
+> coincide con la riga di codice che lo scorre non si legge come una scelta, e quindi nessuno
+> lo verifica.* Il giro 359 aveva chiuso 35 filetti su 145 e dichiarato la famiglia unificata.
+
+### 3. Le quattro tinte sono TRE ruoli, e a dirlo sono i vicini
+
+I 110 nuovi portavano tre grigi letterali: `#EBEBEB` (76), `#CCCCCC` (25), `#EDEDED` (7). Il
+predicato che discrimina non è il valore ma **che cosa sta prima e dopo il filetto**:
+
+| tinta | vicini | ruolo | n |
+|---|---|---|---:|
+| `#CCCCCC` | `Spacer` per parte (o `Row` prima) | fra due **gruppi** di righe | 25 |
+| `#EBEBEB` | due voci di contenuto (`heading/title-*`, `component/*`) | fra due **righe** | 76 |
+| `#EDEDED` | due esempi di ricetta (`sm-6-md-3`, `md-8`, …) | fra due righe, in un altro blocco | 7 |
+
+Quindi il `#CCCCCC` **non è deriva**: è una gerarchia, ed è più scuro di proposito. Nati
+`divider/color/row` (#EBEBEB) e `divider/color/group` (#CCCCCC); i 7 `#EDEDED` sono passati a
+`row` — due livelli su 255, cioè la firma «due grigi a un valore di distanza» della regola
+d'igiene §6, con il ruolo che decide quale dei due sopravvive. **143 filetti su 145 legati**,
+su quattro ruoli.
+
+> **Una tinta di minoranza va misurata sul ruolo prima di chiamarla errore.** Venticinque
+> `#CCCCCC` contro 76 `#EBEBEB` hanno la forma della minoranza da uniformare, e uniformarli
+> avrebbe cancellato l'unica gerarchia che quelle due tabelle hanno. Il rilevatore che li
+> separa costa una riga — il nome del fratello precedente e del successivo — e non guarda mai
+> il colore.
+
+### 4. I 255 punti delle curve di easing
+
+Un grafico ripetuto sei volte, 255 nodi che devono restare d'accordo: criterio §1.2, un token.
+Nato `diagram/curve` come **alias di `accent/info`** — stessa forma di `divider/color/status`
+del giorno prima: il valore è quello, ma un campione di curva non è una didascalia
+informativa, e legare direttamente `accent/info` sarebbe il numero giusto sul **ruolo**
+sbagliato. Zero movimenti: l'alias risolve allo stesso colore.
+
+I letterali autorati della page passano da **1159 a 733**, e `Typography` da 112 a 11.
+
+### Cancello
+
+Quattro parti **identiche al baseline**: `1451243761 · 3716707128 · 1553767267 · 3976820568`,
+somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero stantie, zero
+sbordi. Le dieci altezze di Foundations invariate rispetto alla fine del giro 359.

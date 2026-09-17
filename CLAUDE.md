@@ -562,7 +562,12 @@ di chiamarla deriva.
 
 Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assoluzione**.
 
-- **Il tetto di profondità** — quattordici volte. `depth=6` perdeva nove componenti;
+- **Il tetto di profondità** — quindici volte, e la quindicesima (17/09) non era un numero
+  scritto da nessuna parte: era la **forma dell'iterazione**, `for (const b of g.children)` —
+  un censimento dei filetti di Foundations ha chiuso **35 nodi su 145** e ha dichiarato la
+  famiglia unificata, perché gli altri 110 stavano al terzo livello. *Un perimetro che
+  coincide con la riga che lo scorre non si legge come una scelta, quindi nessuno lo
+  verifica.* `depth=6` perdeva nove componenti;
   `d>3` rispondeva «quella famiglia non esiste» su nodi a profondità 5; `d>14` mancava le
   istanze a 16 e ha lasciato passare una regressione da 34 px su quattro bande. *Il confine
   giusto non è la profondità, è il **tipo**: ci si ferma su `INSTANCE` / `COMPONENT_SET`.*
@@ -726,6 +731,14 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   sorelle, due bande della stessa pagina, due gemelli della stessa famiglia che divergono su
   un campo. **Non chiede il kit per aprire il caso**; il kit serve solo a dire chi ha ragione
   — e **non è sempre la maggioranza** (il ripple bianco era di minoranza 6 contro 6).
+  ⚠ E dove il kit non arbitra — una tavola di documentazione — **una tinta di minoranza va
+  misurata sul RUOLO prima di chiamarla errore, e il ruolo si legge dai VICINI, non dal
+  valore** (17/09): su Foundations 25 filetti `#CCCCCC` contro 76 `#EBEBEB` avevano la forma
+  della minoranza da uniformare, e uniformarli avrebbe cancellato l'unica gerarchia delle due
+  tabelle — il `#CCCCCC` è sempre flancheggiato da uno `Spacer` per parte (separa due
+  **gruppi**), l'`#EBEBEB` sempre fra due voci di contenuto (separa due **righe**). Il
+  rilevatore costa una riga — il nome del fratello precedente e del successivo — e non guarda
+  mai il colore.
 - **Quando ogni consumatore SOVRASCRIVE la stessa cosa, il difetto è della main** (88 istanze
   su 88); e il suo gemello: **quando ogni consumatore SUBISCE la stessa cosa** (72 su 72,
   contenuto di default dello slot mai autorato). Cinque occorrenze per famiglia.

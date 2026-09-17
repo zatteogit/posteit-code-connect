@@ -22,3 +22,12 @@ parte	impronta	somma	n
 1	3716707128	158823.5955	51
 2	1553767267	156673.8374	51
 3	3976820568	155964.4236	51
+
+# 17/09, giro 360 — 110 filetti annidati legati a divider/color/row e
+# divider/color/group, 255 punti delle curve di easing a diagram/curve.
+# IDENTICO, stessi quattro numeri e stesse somme.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
