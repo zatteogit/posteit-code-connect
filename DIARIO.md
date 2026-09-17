@@ -22092,3 +22092,98 @@ direttiva del 04/09 parla del primo.
 
 Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
 204 frame, un sottoalbero scartato (il duplicato §87, che è ancora lì).
+
+## Giro 370 — 17/09 · «UI simulata» misurata: la classe esisteva, il predicato che la nominava no
+
+`RESIDUI.md` §91-b-bis lasciava aperta una classe dichiarata e mai misurata — *«è simulata»* su
+342 nodi — con scritto dentro il predicato che l'avrebbe decisa: **questo nodo simula un
+componente del kit, o disegna il diagramma della tavola?** Eseguito. La classe c'è; il predicato
+con cui l'avevo abbozzata ne sbagliava un pezzo, e il pezzo si vede solo contando i fratelli.
+
+### 1 · Il primo predicato: la regex sui nomi, e i 290 contro 52
+
+Il predicato di partenza guardava il nome del nodo e dei suoi antenati contro un repertorio di
+parole di scena (`viewport|stage|modal|drawer|carousel|…`) ed **ereditava verso il basso**: tutto
+ciò che sta dentro un nodo di scena è scena. Su `Motion` (15781:2) e `Accessibility` (16264:333)
+dà **290 simulati** e **52 di diagramma**, e i 52 si aggregano in poche firme nette — le sei
+`curva` delle easing, i tre gruppi di `Durate`, i 28 filetti dei campioni di contrasto, due
+bianchi d'arredo.
+
+### 2 · I 47 legati, e i tre che decidono col vicino invece che col valore
+
+| n | che cos'era | dove è andato |
+|---:|---|---|
+| 6 | `strokes #0F52E0` sui VECTOR delle curve | `diagram/curve` — i **255 pallini** delle stesse curve erano già legati lì dal giro 360: era incoerenza fra fratelli, non un colore da decidere |
+| 1 | `strokes #0F52E0` della `Nota` di Motion | `accent/info` alla cifra. ⚠ **non** `diagram/curve`: stesso valore, altro ruolo — è la classe §5 «il valore giusto sul carrier sbagliato», e qui si sceglieva fra due token identici |
+| 2 | `fills #FFFFFF` d'arredo | `section/color/surface/default` |
+| 1 | `fills #F5F5F5` di un header d'esempio | `diagram/surface` |
+| 9 | `fills #F8F8F9` (6 `curva` + 3 `Durate`) | `section/color/surface/muted`, che vale **#F8F8F8**: un livello, dichiarato — due grigi a un valore di distanza sono un difetto (igiene della tavola §6), non una sfumatura |
+| 28 | `strokes #E0E0E3` dei campioni di contrasto | **nuovo** `swatch/border` |
+
+### 3 · Il ruolo si legge dai vicini, e i vicini hanno detto una cosa che non mi aspettavo
+
+Sui 28 filetti la tentazione era `sample/border`, che esiste e si chiama così. Misurato: ha **3
+consumatori**, tutti su `Tassonomia`, a **#C6C6C9** — 26 livelli più scuro. Legarli lì avrebbe
+scurito 28 campioni per far tornare un nome.
+
+I vicini veri di uno swatch di colore stanno su `Color`, e lì la misura ha cambiato la domanda:
+i **136 campioni di `Color` non hanno nessun tratto**, e `swatch/backdrop` ha **119 consumatori**
+in `Color | fills`. Cioè la tavola risolve «come si vede un campione chiaro su fondo bianco» in
+**due modi diversi**: su `Color` con un **fondale**, su `Accessibility` con un **filetto**. Non è
+un errore di uno dei due — sono due soluzioni coerenti al loro interno, e nessuna è dichiarata.
+Da qui il nome: `swatch/border` nella famiglia che già significa «campione di colore», gemello
+dichiarato di `swatch/backdrop`, col valore che i 28 rendono già (**zero pixel**). La scelta fra
+i due modi è dell'utente: `RESIDUI.md` §99.
+
+> **Un nome disponibile non è un ruolo disponibile.** `sample/border` era il nome giusto per il
+> filetto sbagliato, e a dirlo non è il vocabolario ma il conteggio dei consumatori: 3 contro 28,
+> su due sezioni che mostrano due cose diverse. *Prima di legare a un token perché si chiama come
+> il tuo nodo, guarda chi lo consuma già e che colore rende.*
+
+### 4 · ⚠ E il predicato aveva una falla che il valore non poteva mostrare: i 14 fratelli
+
+Fra i 52 c'era **una** card `Motion / Form interactions` — bianca, filetto #E5E7EB, raggio 24 —
+e l'ho legata. Aprendo i fratelli per scriverne il verbale: ne ha **quattordici identici**
+(`Motion / Side drawer`, `Motion / Modal`, `Motion / Popover`, …), e il censimento non li aveva
+visti perché i loro nomi **contengono una parola di scena**. La regex li classificava «UI
+simulata» insieme a tutto il loro contenuto, mentre la card non simula niente: **ospita** la
+simulazione. `Form interactions` era la sola a non avere una parola di scena nel nome, quindi
+l'unica a cadere nella classe giusta — e su quindici fratelli avevo legato **uno**, cioè creato
+l'incoerenza che questo file usa come rilevatore.
+
+Il predicato corretto non guarda il nome, guarda il **livello**: la card e il suo `header` sono
+arredo, tutto ciò che sta più dentro è simulazione. Dà **43** nodi d'arredo in tre firme, tutte
+complete: 14 `fills #FFFFFF` (il quindicesimo era il mio), 15 `strokes #E5E7EB`, 14 `fills
+#F5F5F5` delle pillole `Easing / …` nei loro header. Legati 43 su 43, col nuovo
+`section/color/border/card` (15 consumatori, tutti su Motion, zero altrove).
+
+> **La discriminante vera non era nei nomi: era nei COLORI.** Dentro le card i letterali che
+> restano sono `#0047BB`, `#404040`, `#333333` — la palette del **kit**, perché lì si sta
+> ridisegnando un bottone e un pannello veri. Fuori sono i grigi della palette di
+> documentazione. *Il predicato che costa meno di tutti è «di chi è questo colore?», e l'avevo
+> scritto come regex sui nomi quando era una domanda sulla tinta.*
+
+> **Un predicato che eredita verso il basso sbaglia sul CONFINE, e il confine è esattamente il
+> nodo che porta il nome.** La regex era giusta su 290 nodi su 291: l'unico che classificava male
+> era la radice da cui ereditava. *Una classificazione per antenato va verificata sul nodo che
+> fa da antenato, perché è l'unico a cui la regola non si applica.*
+
+### 5 · Che cosa resta letterale, e adesso è dichiarato nel nome
+
+Cinque paint su 342, e non sono un residuo: sono la popolazione dichiarata.
+
+- i **2** `sample — #dbe8f8` e il TEXT `Aa — CAMPIONE: il colore È il dato documentato…`, già
+  dichiarati nel nome dal giro 359;
+- il fondo **#F0F2FF** della `Nota` di Motion: mono-consumatore, costante, letterale, fuori da
+  ogni scala — cioè il predicato onesto del §2-bis, che dice di **lasciarlo**. Il nome ora lo
+  dichiara (`Nota — LETTERALE DICHIARATO: fondo #F0F2FF, mono-consumatore fuori palette (bordo
+  legato ad accent/info)`), perché una ragione che vive solo in un diario è a un censimento di
+  distanza dall'essere «uniformata».
+
+### Cancello
+
+**90 legami** in due passate (47 + 43), due variabili nuove in `.Documentation`
+(`swatch/border` 22778:38, `section/color/border/card` 22781:38), e i letterali di diagramma
+delle due sezioni passano da **52 a 5**, tutti e cinque dichiarati. Quattro parti **identiche al
+baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`), 204 frame, zero sbordi, un
+sottoalbero scartato (il duplicato §87, che è ancora lì).

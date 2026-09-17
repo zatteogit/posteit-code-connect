@@ -6653,7 +6653,7 @@ orfana. Misurato il 17/09:
 *Il difetto della vecchia voce era di metodo, non di numero: avevo incrociato «il valore più
 frequente della page» con «i letterali di questa sezione», che sono due censimenti diversi.*
 
-### §91-b-bis — CHIUSA per Breakpoint il 17/09; resta Motion e le briciole
+### ~~§91-b-bis~~ — CHIUSA il 17/09 (giro 370): la classe «UI simulata» c'era, il predicato no
 
 La voce chiedeva una decisione di colore sui 396 letterali di `Breakpoint, Grid & Layout`, e
 l'utente ha scelto «estendo la banda dove ha senso». Il censimento per blocco ha cambiato la
@@ -6672,13 +6672,27 @@ Contenuto` (già legate) e i quattro badge di banda. Cronaca in `DIARIO.md`, gir
 | Color · Spacing · Elevation · Typography · Radius · Stroke | 35 · 27 · 16 · 11 · 9 · 1 | 0 · 0 · 1 · 0 · 0 · 0 | non misurati uno per uno |
 | Breakpoint · Tassonomia | **0** · **0** | **0** · 1 | chiusi |
 
-⚠ **La classe che resta aperta ha un nome preciso: «UI simulata», e non è mai stata misurata
-come popolazione.** È dichiarata su 80 TEXT di Motion e vale plausibilmente per i 306 paint di
-Motion e i 36 di Accessibility, ma «plausibilmente» è esattamente la parola che questo file
-non accetta: il predicato che la deciderebbe è *questo nodo simula un componente del kit, o
-disegna il diagramma della tavola?*, e sui 255 punti delle curve di easing la risposta era la
-seconda (giro 360). Fino a quella misura, «è simulata» non è una dichiarazione: è un'ipotesi
-che copre 342 nodi.
+**CHIUSA il 17/09 (giro 370), eseguendo il predicato che la voce stessa scriveva** — *questo
+nodo simula un componente del kit, o disegna il diagramma della tavola?* Misurata su `Motion` e
+`Accessibility`: **90 legami** in due passate, e i letterali di diagramma passano da 52 a **5**,
+tutti dichiarati nel nome. Due variabili nuove in `.Documentation`: `swatch/border` (#E0E0E3, 28
+consumatori, gemello dichiarato di `swatch/backdrop`) e `section/color/border/card` (#E5E7EB, 15
+consumatori). Cronaca in `DIARIO.md`, giro 370; da lì escono due cose che valgono oltre la voce:
+
+- **la discriminante non è nei nomi, è nei colori**: dentro le scene i letterali sono la palette
+  del **kit** (`#0047BB`, `#404040`), fuori sono i grigi della documentazione;
+- ⚠ **un predicato che eredita verso il basso sbaglia sul confine**, cioè sul nodo che porta il
+  nome da cui eredita: le 15 card `Motion / …` risultavano «simulate» perché si chiamano `Modal`,
+  `Popover`, `Side drawer`, mentre la card **ospita** la scena. Su quindici fratelli identici il
+  censimento ne vedeva **uno**, e l'ho legato prima di accorgermene.
+
+Resta aperta la sola scelta che non è una misura: `RESIDUI.md` §99.
+
+Testo originale della voce: *«La classe che resta aperta ha un nome preciso: "UI simulata", e non
+è mai stata misurata come popolazione. È dichiarata su 80 TEXT di Motion e vale plausibilmente per
+i 306 paint di Motion e i 36 di Accessibility, ma "plausibilmente" è esattamente la parola che
+questo file non accetta … Fino a quella misura, "è simulata" non è una dichiarazione: è un'ipotesi
+che copre 342 nodi.»*
 
 ### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento
 
@@ -6893,3 +6907,33 @@ opposti. Quindi il suffisso non discrimina niente qui e nessuna resa dipende da 
 rendono lo stesso colore con due nomi diversi sono una trappola per chi li sceglie dal pannello.
 Nel frattempo la regola operativa è quella misurata: *si scegli l'asset per la forma e il colore lo
 porta il token.*
+
+## §99 — ⚪ Due soluzioni allo stesso problema sulla stessa tavola: il fondale e il filetto (17/09)
+
+Trovata misurando i vicini dei 28 filetti di `Accessibility` (giro 370), e **non è un difetto da
+correggere**: è una scelta che non è mai stata fatta, e ora ha i numeri.
+
+La domanda è una sola — *come si vede un campione di colore chiaro su fondo bianco?* — e la tavola
+la risolve in due modi, ognuno coerente al proprio interno:
+
+| sezione | soluzione | popolazione | portatore |
+|---|---|---:|---|
+| `Color` | un **fondale** grigio sotto il campione | 119 nodi (e **136 campioni senza alcun tratto**) | `swatch/backdrop` = `#D5D5D5` |
+| `Accessibility` | un **filetto** da 1px attorno al campione | 28 nodi | `swatch/border` = `#E0E0E3` (creato nel giro 370) |
+| `Tassonomia` | un filetto più scuro attorno a un campione di **UI**, non di colore | 3 nodi | `sample/border` = `#C6C6C9` |
+
+⚠ **La terza riga è un ruolo diverso e va tenuta fuori dalla decisione**: là il campione è una
+mini-UI su una card, non una tinta da misurare. A confondere le prime due con la terza è il
+**nome** (`sample —` in tutti e tre i casi), non il lavoro che fanno.
+
+**Che cosa serve per chiudere**: una decisione di chi disegna la tavola — fondale su tutte, filetto
+su tutte, o le due cose restano perché le sezioni mostrano due cose diverse (su `Accessibility` il
+campione è il *soggetto della misura di contrasto*, e un bordo scuro aggiunge un contrasto che
+compete con ciò che si sta dimostrando; su `Color` il campione è una tinta in una griglia). Fino
+alla decisione le due restano, dichiarate nella descrizione di `swatch/border`: **zero pixel in
+gioco**, perché entrambi i token portano il valore che i loro consumatori rendevano già.
+
+> **Una tavola può essere coerente in ogni sua sezione e incoerente nell'insieme, e nessun
+> censimento per sezione lo vede.** I 28 filetti sono unanimi, i 136 fondali sono unanimi: il
+> rilevatore che li mette in conflitto non è il valore ma la **domanda** — che è la stessa, e ha
+> due risposte.

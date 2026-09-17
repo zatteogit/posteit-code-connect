@@ -586,6 +586,15 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   quel nome lo NOMINA**: `^fieldset` aggancia `fieldset › .form-group · …`, che non è un
   fieldset ma la `.form-group` **dentro** — in questo file il `›` dice «da qui in poi è un
   discendente», e il predicato che regge è la forma dell'**elemento**, non il prefisso.
+- ⚠ **Un predicato per nome che EREDITA verso il basso sbaglia sul CONFINE, cioè sul nodo che
+  porta il nome da cui eredita** (17/09). Una classificazione «questo nodo è una scena, e tutto
+  ciò che sta dentro è scena» era giusta su 290 nodi su 291: l'unico classificato male era la
+  **radice**, perché le 15 card che *ospitano* le scene di Motion si chiamano `Motion / Modal`,
+  `Motion / Popover`, `Motion / Side drawer`. Su quindici fratelli identici il censimento ne
+  vedeva **uno** — quello il cui nome non conteneva una parola di scena — e l'ho legato prima di
+  aprire i fratelli. *Una regola per antenato va verificata sul nodo che fa da antenato, perché è
+  l'unico a cui non si applica.* ⚠ E il predicato che costava meno stava nel **colore**: dentro
+  le scene i letterali sono la palette del kit (`#0047BB`), fuori i grigi della documentazione.
 - ⚠ **Le page si rinominano, e un censimento scritto sui nomi vecchi risponde «zero».**
   `Card`, `Containment`, `Section` e `Data display` sono confluite in `Display`, e «Pagine di
   esempio» si chiama `Templates`. Il cancello **non si è rotto** perché indirizza la page per
@@ -759,6 +768,16 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   **gruppi**), l'`#EBEBEB` sempre fra due voci di contenuto (separa due **righe**). Il
   rilevatore costa una riga — il nome del fratello precedente e del successivo — e non guarda
   mai il colore.
+- ⚠ **Un nome disponibile non è un ruolo disponibile** (17/09). `sample/border` era il nome
+  esatto per i 28 filetti dei campioni di contrasto, e legarli lì li avrebbe scuriti di 26
+  livelli: quel token ha **3** consumatori, su un'altra sezione, attorno a un campione di **UI**
+  e non di tinta. *Prima di legare a un token perché si chiama come il tuo nodo, conta chi lo
+  consuma già e guarda che colore rende* — e i vicini veri li dà il ruolo, non il nome: sui
+  campioni di colore la risposta stava su `Color`, dove 136 campioni non hanno **nessun** tratto
+  perché la tavola li stacca col fondale (`swatch/backdrop`, 119 consumatori). ⚠ Da cui il
+  gemello: **una tavola può essere coerente in ogni sezione e incoerente nell'insieme** — due
+  popolazioni unanimi che rispondono in due modi alla stessa domanda, e nessun censimento per
+  sezione lo vede (RESIDUI §99).
 - **Quando ogni consumatore SOVRASCRIVE la stessa cosa, il difetto è della main** (88 istanze
   su 88); e il suo gemello: **quando ogni consumatore SUBISCE la stessa cosa** (72 su 72,
   contenuto di default dello slot mai autorato). Cinque occorrenze per famiglia.
