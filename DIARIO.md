@@ -21490,3 +21490,36 @@ contare, che è una riga di Python.
 distinti, quattro dei quali di bootstrap ma resi su pagine vere (popover, dropdown, modal) e uno
 proprio (`.back-to-top`). È la metà «si aggiunge ciò che il kit rende» della direttiva del
 26/08, con l'inventario già misurato: `RESIDUI.md` §92.
+
+## Giro 364 — 17/09 · Correzione: `offset-y/2` l'ancora ce l'ha, e il grep che diceva il contrario provava un'altra cosa
+
+Prima riga del giro su §92, e la prima cosa che ha prodotto è la correzione del giro 363,
+cioè di un'ora prima.
+
+Avevo marcato `⛔ DEPRECATA` **due** primitive d'ombra scrivendo nella descrizione: *«un'ombra
+con y 3 o blur 24 ha ZERO occorrenze in tutto il CSS»*. Il grep che mi aveva convinto era
+`box-shadow:[^;}]*(24px|[^0-9]3px [^;}]*24)`: cerca **24px**, oppure «3px … 24». Provava che il
+**blur 24** non c'è — non che la **y 3** non ci sia. E la y 3 c'è: sta in
+`0 3px 9px rgba(0,0,0,.5)`, che è l'ombra di `.modal-content` e che compare nel mio stesso
+inventario delle ombre vive, due righe sopra la conclusione sbagliata.
+
+> **Una conclusione più larga della misura che l'ha prodotta è la forma di errore che nessun
+> altro può correggere, perché la misura citata sembra sostenerla.** Il predicato cercava una
+> congiunzione (`3px … 24`) e la frase scritta era una disgiunzione (`y 3` **o** `blur 24`): la
+> prova valeva per un termine e la frase per due. *Prima di scrivere una conclusione, si rilegge
+> il predicato e si conta quanti termini copre* — e se ne copre uno, la frase ne nomina uno.
+
+La conferma indipendente è arrivata dal lato Figma, dove non la cercavo: il componente `modal`
+su `Overlay` **disegna già** `0,3 r9 a0,500` — come effetto letterale, non legato. Cioè il
+valore ha un'ancora, un consumatore reso, e serve al livello che §92 deve costruire.
+
+Toltа la marcatura da `effect/drop-shadow/offset-y/2`, con la ragione scritta nella descrizione
+perché il prossimo censimento non la ri-deprechi. `blur/2` resta deprecata, e la sua
+descrizione ora dice **che cosa è stato verificato** — il blur 24 fra le ombre esterne vive —
+invece di una frase su due valori.
+
+⚠ E la stessa lettura ha trovato il consumatore che il censimento sui quattro carrier non può
+vedere: il blocco `Scala Primitiva` di Elevation **stampa** `/2 = 24px` come **stringa**. È una
+cache, non un legame — quindi cancellando la variabile quella riga resterebbe a dichiarare un
+gradino che non esiste. Scritto nella descrizione: la riga va togliersi nello stesso giro della
+cancellazione.
