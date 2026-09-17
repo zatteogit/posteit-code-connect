@@ -21729,3 +21729,80 @@ banda da 16. Riportati a `FIXED 1`.
 Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
 204 frame, zero stantie, zero sbordi. I dieci margini di Foundations a `[0,0,0,0]` dopo aver
 rifilato `Color` (9869 → 10077) ed `Elevation` (1343 → 1748).
+
+## Giro 367 (17/09) — §94 sulle altre page: 341 accusati, 13 veri
+
+L'utente: *«fai anche §94 sulle altre page»*. Perimetro dichiarato: **undici page**, fuori
+`Pages` (le 204 bande le misura il cancello), `Cover`, `.backup` e **l'interno dei componenti**
+— la camminata si ferma su `COMPONENT`, `COMPONENT_SET` e `INSTANCE`, che è la regola del tipo:
+là un `FIXED` è una decisione di modello e il rilevatore è un altro
+(`absoluteRenderBounds ≠ absoluteBoundingBox`). Misure in
+[`scratchpad/sizing-94-altre-page.md`](scratchpad/sizing-94-altre-page.md).
+
+### 1 · Il primo predicato accusava 341 nodi sulla sola Foundations
+
+Cioè descriveva sé stesso — l'ottava occorrenza della classe 1 di `CLAUDE.md`. Due difetti, e
+stavano tutti e due nel calcolo dell'altezza «huggata», non nella soglia:
+
+- **la stima dell'hug dipende dall'ASSE.** `max(figlio.y + figlio.h) + paddingBottom` vale su
+  un `VERTICAL`, dove il primo figlio sta a `paddingTop`. Su un `HORIZONTAL` coi figli
+  **centrati** somma metà dello slack e **sovrastima**: le righe della `Token List` di Color
+  (h 48) uscivano a 38 invece di 28. Sul counter axis l'hug è `pt + max(figlio.h) + pb`.
+- **`layoutMode: 'NONE'` non può huggare**, e legge `FIXED` sempre: 126 nodi, che non sono
+  candidati ma **stage** — i viewport e i wireframe di Motion, gli overlay di misura di Layout.
+
+Con la formula giusta la popolazione si legge: 126 stage · 10 stage che sbordano di proposito ·
+204 pavimenti · 150 esatti · 3 che sbordano.
+
+### 2 · A trovare i tredici veri non è stato il predicato, è l'incoerenza fra FRATELLI
+
+Il confronto fra nodi che hanno lo **stesso ruolo**, che è il rilevatore migliore di questo
+file, e qui ha risposto in due numeri:
+
+- **wrapper di sezione: 60, uno solo `FIXED`** — `Boxes` su Display, 5396 contro 5391,52 di
+  contenuto. Gli altri 59 huggano, e Display è la page dove i blocchi si aggiungono: è
+  esattamente la trappola di §94. → `HUG`, e i 4,48 persi sono il vuoto misurato.
+- **timbro `_Status`: 76, dodici `FIXED`**, tutti su Display, tutti `h 58` con padding 20/20 e
+  ritaglio, cioè **congelati al valore esatto** (18 + 20 + 20): una stringa di versione più
+  lunga verrebbe tagliata senza che niente cresca. → `HUG`, 58 = 58 su 12 su 12, guardia per
+  nodo che avrebbe sollevato su qualunque movimento.
+
+### 3 · Censire i timbri per STILE invece che per altezza ha trovato un difetto di un'altra classe
+
+**Sei timbri su 76 non hanno lo stile di testo** — 11px letterali dove gli altri 70 portano
+`.documentation/page-status` (12/18) — e **uno ha il padding fuori scala** (Motion, 20/36). E i
+sei portavano anche il **colore letterale**: `rgb(0, 0.28, 0.73)` a mano dove gli altri legano
+`text/page-status` → `#0047BB` (`0, 0.278431, 0.733333`). Un livello di scarto su due canali,
+che nessuna misura di altezza può vedere e a occhio nemmeno.
+
+Allineati tutti e sette alla maggioranza: i sei allo stile **e** al legame del fill, Motion al
+padding 20/20. I sei wrapper crescono di 5 e sono frame sciolti (niente sezioni da rifilare);
+Motion cala di 16 e la sua sezione è stata rifilata di altrettanto, 9759 → 9743.
+
+> **Un'altezza anomala non è il difetto: è la sua firma.** I timbri da 53 si leggevano come uno
+> scarto di 5px, e i 5px erano la conseguenza di tre carrier sbagliati insieme — nessuno stile,
+> un font-size letterale, un colore letterale. *Chi censisce la misura trova il sintomo; chi
+> censisce il CARRIER trova la causa, e costa la stessa chiamata.*
+
+### 4 · Quattro sospetti su cinque non erano difetti, e ognuno per una ragione diversa
+
+- **`Popover · content 140 / radius 6`** (Motion, h 88, contenuto 107, senza ritaglio): i 19px
+  che escono sono la **freccia** del palloncino (`y = 97 h = 10`), fuori dalla scatola per
+  costruzione. Lo dice lo screenshot, non l'API.
+- **`Accordion viewport`, `Back-to-top viewport`**: un viewport con dentro una pagina più alta
+  **è** la simulazione dello scroll. **`btn-default · click target`** (52 con un ripple da 96) e
+  i due `animation-0N-objgroup`: lo sbordo ritagliato è il modello.
+- **DEM su Extra**: 97 celle congelate al valore esatto e 3 che sbordano di 26px sono una
+  **cattura** di una email — un albero di tabelle annidate preso com'era. Le due catture che
+  sbordano, fotografate, rendono integre. Resta il debito dei nomi (§95).
+- **I 204 pavimenti sono il ritmo dichiarato dalle tavole**, e un pavimento con aria sopra non è
+  una trappola: la trappola è `h == hug` col ritaglio. Non toccati, con il numero scritto — e
+  con il punto cieco nominato: quattro `Tabella` di Breakpoint danno `hug = 0` perché hanno
+  **tutti i figli invisibili**, e in quello stato un frame `HUG` non collassa.
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero stantie, zero sbordi, e la parte 0 identica anche alla seconda corsa. I dieci
+margini di Foundations a `[0,0,0,0]` dopo aver rifilato `Motion`. Nessun nodo toccato ha
+consumatori su `Pages`.

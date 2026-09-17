@@ -541,6 +541,7 @@ ridurli a 1.*
 | 132 | 31 | gli artefatti `__*.html` lasciati dalle sonde nel kit |
 | 74 | 2 | i gradini di scala documentati e i token che **aliasano** un semantico |
 | 49 | 7 | un tier derivato dal **nome** dopo che la convenzione era cambiata |
+| 341 | 13 | l'altezza «huggata» stimata con la formula dell'**asse sbagliato**, e i frame `NONE` |
 
 **Il correttivo generale**: contare anche la **popolazione sana** (senza, non sai se il tuo
 numero è grande), e cercare **il vincolo che produrrebbe la regolarità di proposito** prima
@@ -689,6 +690,13 @@ La classe che **nessun censimento sui valori trova**, perché il numero torna:
   del kit con dentro contenuto più alto: le altezze tornano, e il di più **esce dal fondo** o
   **viene ritagliato**. ⚠ La firma si legge **senza il kit**: un genitore `HUG` più corto del
   figlio che contiene, oppure `absoluteRenderBounds ≠ absoluteBoundingBox`.
+  ⚠ **E il predicato che lo cerca ha tre falsi amici, che insieme valgono il 96% degli accusati**
+  (17/09, 341 su Foundations per 13 veri): un `layoutMode: 'NONE'` **legge `FIXED` sempre** e non
+  può huggare — è uno **stage**, non un congelamento; un `FIXED` il cui figlio è **`FILL` sullo
+  stesso asse** non è congelato, è il **carrier della misura** (il figlio la prende da lui, e
+  convertirlo sarebbe circolare); e `h > hug` è un **pavimento con aria sopra**, che non morde —
+  *la trappola è `h == hug` col ritaglio, non `h > hug`*. Da cui il carrier: `minHeight` per un
+  pavimento, `FIXED` per chi dipinge senza figli o detta la misura a un figlio `FILL`.
 - **Un clamp che assorbe.** `min-height`, `doEqualize`, `line-clamp`, `max-height`: il difetto
   c'è a tutte le bande e produce un numero **solo dove il clamp non morde** — quasi sempre
   a xs, dove l'equalizzazione del kit è **spenta**.

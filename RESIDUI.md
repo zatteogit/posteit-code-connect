@@ -6725,7 +6725,7 @@ distinzione in Figma.*
 **Copertura**: lo sweep completo dà **quattro** valori d'ombra esterna su tutto il kit, e sono
 esattamente i quattro che il giro 365 ha tokenizzato.
 
-## §94 — Il congelamento al valore giusto sulla page Color (17/09)
+## §94 — CHIUSA il 17/09 (giro 367): 341 accusati, 13 veri
 
 Trovato chiudendo §93, e chiuso nello stesso giro: aggiungendo quattro righe alla `Token List`
 dell'elevazione il blocco non è cresciuto — era `FIXED` **al numero esatto** del contenuto
@@ -6738,9 +6738,57 @@ Convertiti a `HUG`, e dove il frame era più alto del contenuto il numero non er
 `Accessibilità` 200/126, `Effetti` 200/164). ⚠ Tre nodi erano stati presi di troppo: i `Divider`
 da 1px, che dipingono col proprio fill e non hanno figli — là `FIXED` è il carrier giusto.
 
-**Che cosa resta aperto, e vale per tutte le page di libreria**: il censimento del sizing è stato
-fatto **solo su `Color`**. Le altre nove sezioni di Foundations e le page di componenti non sono
-state guardate, e il predicato che le trova è scritto e costa una chiamata: *un frame `FIXED` e
-`clipsContent` la cui altezza è pari a quella del contenuto più il padding*. Da fare prima del
-prossimo giro che aggiunge una riga a una tavola.
+### Il seguito sulle altre page, eseguito il 17/09 (giro 367)
+
+Perimetro: **undici page**; fuori `Pages`, `Cover`, `.backup` e **l'interno dei componenti** (la
+camminata si ferma su `COMPONENT`, `COMPONENT_SET`, `INSTANCE`). Misure in
+[`scratchpad/sizing-94-altre-page.md`](scratchpad/sizing-94-altre-page.md).
+
+⚠ **Il predicato scritto qui sopra — «`FIXED` e `clipsContent` con altezza pari al contenuto più
+il padding» — accusava 341 nodi sulla sola Foundations**, cioè descriveva sé stesso. Due difetti,
+entrambi nella stima dell'hug e non nella soglia: la formula **dipende dall'asse** (sul counter
+axis è `pt + max(figlio.h) + pb`; `max(figlio.y + figlio.h)` sovrastima coi figli centrati) e un
+`layoutMode: 'NONE'` **legge `FIXED` sempre** senza poter huggare — 126 stage su Foundations.
+
+A trovare i tredici veri è stata l'**incoerenza fra fratelli**, non la soglia:
+
+| ruolo | popolazione | fuori riga | esito |
+|---|---:|---:|---|
+| wrapper di sezione | 60 | **1** (`Boxes`, Display, 5396 su 5391,52) | → `HUG` |
+| timbro `_Status` | 76 | **12** (tutti Display, `h 58` esatto col ritaglio) | → `HUG`, 58 = 58 |
+
+E censendo i timbri per **stile** invece che per altezza è uscito un difetto di un'altra classe:
+**sei senza stile di testo** (11px letterali, colore letterale `rgb(0, 0.28, 0.73)` dove gli
+altri 70 legano `text/page-status` → `#0047BB`) e **uno col padding fuori scala** (Motion,
+20/36). Allineati; Motion cala di 16 e la sezione è stata rifilata, 9759 → 9743.
+
+**Non toccati, con il numero scritto**: i **204 pavimenti** (righe della `Token List` a 48 su 28,
+celle di Breakpoint a 80 su 72, campioni di Accessibility a 34 su 22) sono il **ritmo dichiarato
+dalle tavole**, e un pavimento con aria sopra non è una trappola — la trappola è `h == hug` col
+ritaglio. ⚠ E su quattro `Tabella` di Breakpoint la formula **non decide**: hanno tutti i figli
+invisibili, quindi danno `hug = 0`, e in quello stato un frame `HUG` non collassa.
+
+**Non difetti, ognuno per una ragione sua**: la freccia del `Popover` di Motion (19px fuori dalla
+scatola per costruzione), i viewport con dentro una pagina più alta, il ripple più grande del
+bottone, i due `animation-0N-objgroup`, e la cattura DEM su Extra (§95).
+
+## §95 — ⚪ La cattura DEM su `Extra` è un incollato, e porta tre debiti (17/09)
+
+Trovata dal censimento §94, e non è un difetto di resa: il blocco `DEM` (18474:115528) tiene
+quattro catture di una email modellate come **tabelle annidate** (`Table › Body › Row › Data`),
+prese com'erano. Le due che sbordano sono state fotografate: il testo non è né tagliato né
+sovrapposto. Che cosa resta, misurato:
+
+1. **97 celle `FIXED` al valore esatto del proprio contenuto** e 3 che sbordano di 26px: è la
+   firma di una cattura, non di un modello. Nessuna cresce se il testo cambia;
+2. **i nomi sono quelli del costruttore** — `Frame`, `Group`, `Rectangle`, `Vector` — contro la
+   direttiva del 04/09 («il nome del layer è il nome dell'elemento»);
+3. **dentro ognuna delle quattro `Page N` c'è un DUPLICATO nascosto dal ritaglio**: il `Frame`
+   figlio è **alto il doppio** (1176 contro 2353, 926 contro 1854, 1287 contro 2575, 1175 contro
+   2352) e porta un `Group` a `y = 1177` alto quanto il primo. Il ritaglio lo nasconde, quindi
+   non si vede e non pesa sulla resa — pesa sul file.
+
+**Per chiuderla serve una decisione, non una misura**: se la DEM va documentata come le altre
+famiglie (allora si ricostruisce col vocabolario del kit) o se resta una cattura dichiarata
+(allora si nominano i nodi e si toglie il duplicato). Nessun pixel in gioco in entrambi i casi.
 
