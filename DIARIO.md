@@ -21635,3 +21635,97 @@ Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267
 perché il cancello subito dopo una scrittura su uno stile o una variabile è stantio e può
 esserlo due corse di fila: identica anche alla seconda corsa. I dieci margini di Foundations a
 `[0,0,0,0]` dopo aver rifilato `Elevation` (1343 → 1748).
+
+## Giro 366 — 17/09 · §93 chiusa dal foglio MINIFICATO e da 51 pagine su 51 — e il congelamento che aspettava di morderci
+
+Le quattro voci di §93 si chiudono tutte, e tre delle quattro **senza toccare Figma**: la
+risposta era nel perimetro, non nel lavoro.
+
+### 1 · Il foglio che le pagine caricano davvero è un altro
+
+L'inventario del giro 363 lo avevo fatto su `core.css` e `bootstrap.css`; le pagine caricano
+`core.min.css` e `bootstrap.min.css`. Rifatto sui **minificati** — che sono quelli che
+renderizzano — l'inventario delle ombre esterne passa da dodici valori a **dieci**, e cade
+proprio la voce che §93 teneva aperta: `0 1px 2px @7,5%` sta **solo** in `bootstrap-theme.css`,
+che **nessuna pagina include** (zero `<link>` in tutto il kit). Le sue tre classi —
+`.thumbnail`, `.img-thumbnail`, `.list-group` — hanno inoltre **zero occorrenze nel markup**.
+Fuori perimetro da due direzioni indipendenti.
+
+> **Il grep e il DOM non sono i soli due gradini: in mezzo c'è QUALE FOGLIO.** Questo file la
+> regola la ha già — *leggere il CSS dice cosa è possibile, non cosa il kit rende* — e la
+> applicava al CSS **sbagliato**: un foglio non incluso è codice morto quanto una regola
+> commentata, e il grep non lo distingue. *Prima di inventariare un CSS, si guarda l'elenco
+> dei `<link>`.*
+
+### 2 · Il dropdown non esiste, e il `.panel` nudo non rende
+
+- **`.dropdown-menu`**: `0 6 12 @17,5%` è in `bootstrap.min.css`, e la classe ha **zero
+  occorrenze nel markup** del kit. Lo sweep completo la conferma: zero sul DOM. È la classe
+  `segments-*`/`ctrl-btn-*` vista di nuovo — un selettore senza bersaglio. *Il silenzio della
+  sonda del giro 365 era corretto, e §93 lo aveva scritto come un dubbio sul predicato.*
+- **`.panel` / `.well`**: `0 1 1 @5%` è di bootstrap e `.panel` **esiste**, quindi la voce
+  restava aperta a ragione. Lo sweep completo — **51 pagine su 51, zero saltate** — dice
+  **zero occorrenze**: ogni `.panel` del kit porta un modificatore che la sovrascrive. Fuori
+  perimetro, ma solo dopo la misura.
+
+Lo sweep completo (una banda, 1334) dà **quattro** valori su tutto il kit: `2 2 8 8 @5%` (250
+elementi, 47 pagine), `1 1 5 @65%` (20 elementi, 20 pagine, solo dopo lo scroll), `0 5 10 @20%`
+(3, il popover) e `0 5 15 @50%` (2, il modale). Sono esattamente i quattro che il giro 365 ha
+tokenizzato: la copertura è **piena**.
+
+### 3 · Le due Swatch non erano un difetto, e il difetto era un altro
+
+§93 diceva: *«le due Swatch di Color portano `0 2 6 @0%` e `@5%` — la prima è trasparente,
+quindi non dipinge: un'ombra invisibile è la stessa classe del morsetto inerte»*. **Falso.** Il
+percorso dei nodi lo dice: `Semantic — Elevazione > Token List > elevation/flat/drop-shadow/color`.
+Sono i **campioni** dei token del colore d'ombra, e l'alfa zero **è il contenuto** — dimostra
+che `flat` non ha ombra. È lo stesso caso dell'`Aa — CAMPIONE: il colore È il contenuto` di ieri.
+
+Il difetto vero stava accanto: **il colore dei quattro campioni era letterale**, non legato al
+token che dimostrano. È il §2 del verbale del 26/08 («i campioni hanno smesso di legare il
+token») ancora vivo su quattro nodi. Legati.
+
+### 4 · La Token List era una cache, e la mia rinomina l'aveva resa stantia
+
+Il blocco elencava quattro token e la riga di `raised` diceva `→ color/transparent/dark/1`: il
+giro 365 aveva rinominato quella variabile in `/5`, quindi l'etichetta era **stantia da un
+giro**. E i quattro livelli nuovi non c'erano. Rigenerata **dai legami**: otto righe, il verso
+dell'alias e l'esadecimale ricavati dalla catena, così non può divergere di nuovo senza che
+qualcuno tocchi il legame.
+
+⚠ **E il clone portava DUE legami: ne ho ri-puntato uno.** Ogni riga ha un `Swatch` che porta il
+colore due volte — nel **fill** (il quadratino) e nell'**effetto** (l'ombra che getta). Avevo
+ri-puntato solo l'effetto, e le cinque righe nuove mostravano il disco del modello (nero al 5%)
+con l'ombra giusta: un campione **metà migrato**. Lo ha trovato lo screenshot, non l'API — i
+dischi erano quasi invisibili dove dovevano essere al 50%. *La regola del `clone()` di questo
+file dice «si rimettono per nome di nodo, con la guardia `rimessi === attesi`»: la guardia che
+serviva qui era `per ogni legame del clone`, non `per ogni nodo`.*
+
+### 5 · Il congelamento al valore giusto, e questa volta ha morso
+
+Aggiungendo quattro righe la `Token List` è passata da 204 a 412 — e il blocco è rimasto **268**:
+era `layoutSizingVertical: FIXED` **al numero esatto** del contenuto precedente (204 + 64 di
+padding), quindi il congelamento non si vedeva. La firma è quella che `CLAUDE.md` nomina e che
+si legge **senza il kit**: `absoluteRenderBounds` 236 contro `absoluteBoundingBox` 412.
+
+Il censimento del sizing sulla sezione ha trovato la classe intera: **18 blocchi `FIXED` e
+ritaglianti**, di cui **cinque congelati al valore esatto del proprio contenuto** (`Testo` 268,
+`Display` 892, `Interazione` 1828, `Feedback` 1464, `Info` 580) — cioè cinque trappole latenti,
+che sarebbero morse alla prima riga aggiunta, come è appena successo a `Elevazione`.
+
+Convertiti a `HUG`, **con la traduzione giusta del congelamento**: dove il frame era più alto
+del contenuto (le 11 rampe di colore a 200 contro 148, `Accessibilità` 200 contro 126, `Effetti`
+200 contro 164) il numero non era una misura ma un **pavimento**, e il carrier di un pavimento è
+`minHeight`. Ventuno blocchi, e la guardia per nodo sull'altezza avrebbe sollevato su qualunque
+variazione: zero movimenti.
+
+⚠ **E la passata aveva preso tre nodi di troppo**: i tre `Divider` da 1px, che dipingono col
+proprio fill e **non hanno figli**. Là `FIXED` non è un congelamento: è il carrier giusto,
+perché non c'è niente da huggare — è la stessa lezione di ieri sul filetto che diventava una
+banda da 16. Riportati a `FIXED 1`.
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero stantie, zero sbordi. I dieci margini di Foundations a `[0,0,0,0]` dopo aver
+rifilato `Color` (9869 → 10077) ed `Elevation` (1343 → 1748).

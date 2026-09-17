@@ -6711,23 +6711,36 @@ stesso giro: il set `modal` ha già un asse `breakpoint` e le due ombre sono dis
 correttamente su quello. *La domanda non è quale meccanismo abbia il kit, è chi porta già quella
 distinzione in Figma.*
 
-## §93 — Le ombre che restano fuori, e perché (17/09)
+## §93 — CHIUSA il 17/09: tre voci su quattro erano perimetro, non lavoro
 
-Dall'inventario del giro 365, quello che il kit rende e Figma non modella **ancora**:
+| voce | esito |
+|---|---|
+| `0 6 12 @17,5%` (`.dropdown-menu`) | la classe ha **zero occorrenze nel markup**, e lo sweep completo (51 pagine su 51) zero sul DOM: selettore senza bersaglio, come `segments-*`. Il silenzio della sonda era **corretto** |
+| `0 1 2 @7,5%` (`.thumbnail`, `.list-group`) | sta **solo** in `bootstrap-theme.css`, che **nessuna pagina include**; e le tre classi hanno zero markup. Fuori perimetro da due direzioni |
+| `0 1 1 @5%` (`.panel`, `.well`) | `.well` zero markup; `.panel` esiste ma rende **zero volte**: ogni `.panel` del kit porta un modificatore che la sovrascrive. Misurato, non dedotto |
+| le `inset` | **altra famiglia**: sono incassi di campi e bottoni, non elevazione. Etichettate dalla sonda e tenute fuori dall'inventario per **categoria**, come i due `box-shadow` usati per disegnare una forma |
+| `Accordion page` `0 2 12 s2 @6%` | **rimossa**: 13 viewport/stage fratelli su 13 non hanno ombra, e quel frame simula una PAGINA |
+| le due `Swatch` `@0%` / `@5%` | ⚠ **la voce era sbagliata**: non sono un'ombra invisibile da togliere, sono i **campioni** dei token del colore d'ombra, e l'alfa zero è il contenuto (dimostra che `flat` non ha ombra). Il difetto vero era che il colore era **letterale**: legati, 4 su 4 |
 
-| ombra | dove | stato |
-|---|---|---|
-| `0 6 12 @17,5%` | `.dropdown-menu` (bootstrap) | **mai vista dalla sonda**: il passaggio che apre i dropdown aggiunge `.open` a `.dropdown` e `.btn-group`, e su nessuna delle 20 pagine misurate ne è uscita un'ombra. O il kit non rende dropdown, o il predicato non li apre |
-| `0 1 2 @7,5%` · `0 1 1 @5%` | default di bottoni e campi (bootstrap) | non cercate: sono su `:active`/`:focus` di controlli, quindi chiedono il passaggio di stato che `sonda_stroke.mjs` fa per il ring |
-| le `inset` | campi di Bootstrap | **un'altra famiglia**: non sono elevazione, sono incassi. Etichettate dalla sonda e tenute separate |
+**Copertura**: lo sweep completo dà **quattro** valori d'ombra esterna su tutto il kit, e sono
+esattamente i quattro che il giro 365 ha tokenizzato.
 
-E due nodi con un'ombra **senza ancora nel kit**, da decidere:
+## §94 — Il congelamento al valore giusto sulla page Color (17/09)
 
-- `Accordion page · scroll target` (Motion) porta `0 2 12 s2 @6%`, che non compare fra le ombre
-  vive del kit. È una simulazione: o prende l'ombra del pannello (`2 2 8 8 @5%`) o non ne ha una;
-- le due `Swatch` di `Color` portano `0 2 6 @0%` e `@5%` — la prima è **trasparente**, quindi
-  non dipinge: un'ombra invisibile è la stessa classe del morsetto inerte.
+Trovato chiudendo §93, e chiuso nello stesso giro: aggiungendo quattro righe alla `Token List`
+dell'elevazione il blocco non è cresciuto — era `FIXED` **al numero esatto** del contenuto
+precedente. Il censimento del sizing ha poi trovato la classe intera sulla sezione: **18 blocchi
+FIXED e ritaglianti**, di cui **cinque congelati al valore esatto** del proprio contenuto
+(`Testo`, `Display`, `Interazione`, `Feedback`, `Info`) — cinque trappole latenti.
 
-⚠ La classe più grossa resta quella di §91-b-bis: i **235 fill e 71 stroke letterali di Motion**,
-dichiarati «UI simulata» su una popolazione (80 TEXT) più piccola di quella che coprono.
+Convertiti a `HUG`, e dove il frame era più alto del contenuto il numero non era una misura ma un
+**pavimento**, quindi è passato a `minHeight` (le 11 rampe a 200 contro 148 di contenuto,
+`Accessibilità` 200/126, `Effetti` 200/164). ⚠ Tre nodi erano stati presi di troppo: i `Divider`
+da 1px, che dipingono col proprio fill e non hanno figli — là `FIXED` è il carrier giusto.
+
+**Che cosa resta aperto, e vale per tutte le page di libreria**: il censimento del sizing è stato
+fatto **solo su `Color`**. Le altre nove sezioni di Foundations e le page di componenti non sono
+state guardate, e il predicato che le trova è scritto e costa una chiamata: *un frame `FIXED` e
+`clipsContent` la cui altezza è pari a quella del contenuto più il padding*. Da fare prima del
+prossimo giro che aggiunge una riga a una tavola.
 

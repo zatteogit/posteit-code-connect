@@ -987,7 +987,13 @@ scrittura non sia quella.*
   ⚠ E con `skipInvisibleInstanceChildren` al default `children` di quell'istanza è **vuoto**:
   «no slot» dove lo slot c'è.
 - **`clone()`**: perde i `componentPropertyReferences` dei discendenti (si rimettono **per
-  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); degrada uno **SLOT
+  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); ⚠ e **porta i LEGAMI
+  del modello, che vanno ri-puntati TUTTI, non quello a cui stavi pensando** (17/09): ogni riga
+  della Token List di Color porta il colore due volte — nel `fill` del quadratino e
+  nell'`effects` dell'ombra che getta — e ri-puntando solo il secondo le cinque righe nuove
+  mostravano il disco del modello con l'ombra giusta, un campione **metà migrato**. Lo ha
+  trovato lo screenshot, non l'API. *La guardia che serve è «per ogni legame del clone», non
+  «per ogni nodo».* degrada uno **SLOT
   a FRAME**; in un set `GRID` copia `gridRow/ColumnAnchorIndex` e il clone finisce **nella
   stessa cella**, sovrapposto e invisibile; in un set `NONE` finisce a `(0,0)`; porta con sé
   il **modo pinnato** della sorgente e i suoi morsetti.
@@ -1328,6 +1334,13 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
 - **Leggere il CSS dice cosa è POSSIBILE, non cosa il kit RENDE.** Vale sulle combinazioni di
   classe, sui selettori discendenti, e sulle regole **commentate**. Il controllo è contare i
   nodi che il selettore trova nel DOM: spesso sono zero.
+  ⚠ **E fra il grep e il DOM c'è un gradino in mezzo: QUALE FOGLIO.** Le pagine caricano
+  `core.min.css` e `bootstrap.min.css` (più i due di slick); un inventario fatto su `core.css`
+  e `bootstrap.css` legge un file **diverso da quello che renderizza**, e il 17/09 ha tenuto
+  aperta una voce per un'ombra che sta **solo** in `bootstrap-theme.css` — un foglio che
+  **nessuna pagina include** (zero `<link>` in tutto il kit). *Un foglio non incluso è codice
+  morto quanto una regola commentata, e il grep non li distingue.* Prima di inventariare un
+  CSS si guarda l'elenco dei `<link>`.
   ⚠ **E l'ancora si cerca anche nelle 204 bande di Figma**: `form-privacy` rendeva già i radio
   in linea a mano, e un giro li ha dichiarati «senza ancora» perché la classe di Bootstrap
   (`.radio-inline`) non c'era nel markup — la resa la fa `.form-inline .form-check`. *Si cerca la
