@@ -21970,12 +21970,46 @@ filo scuro; ora è 20 di base, attaccata, dello stesso grigio, e la punta cade s
 del kit. Le quattro varianti (`top`, `bottom`, `left`, `right`) portano la stessa ricetta, con la
 base 2px dentro il bordo del lato che tocca.
 
-⚠ **E il numero della scatola non è quello del kit, per una ragione di RASTER che va scritta**:
-la scatola è **20×11** dove l'inner del kit è 20×10. Un triangolo di **bordi CSS** ha la riga di
-base **piena** (l'outer edge è una retta), una `POLYGON` di Figma la **sfuma**: col 20×10 la riga
-da 20 non compare e tutta la silhouette scende di una riga. Il 20×11 è la sola scatola che
-riproduce ciò che il kit rende — e questo è il criterio di questo progetto, non il numero scritto
-nel CSS.
+⚠ **E la prima conclusione di questa stessa sezione era sbagliata**: avevo scritto «scatola 20×11,
+niente filo, lo scarto che resta è antialiasing», e l'utente ha risposto **due volte** che non ci
+eravamo. Aveva ragione, e a dirlo è stato il **confronto affiancato ingrandito 16×**
+(`scratchpad/affianca_freccia.py`, che ritaglia le due frecce e le impila in un PNG solo):
+
+1. **il filo del kit SI VEDE**, e il mio scan non poteva vederlo perché campiona il **centro**
+   della silhouette: il triangolo esterno al 25% di nero sta sulla **pagina bianca**, non sul
+   palloncino, quindi rende un contorno grigio chiaro sui due lati obliqui. Rimesso — ma come
+   **secondo triangolo**, non come `stroke` (un filo `INSIDE` su una forma così piccola mangia un
+   terzo del corpo e lo scurisce);
+2. ⚠ **una `POLYGON` di Figma a 3 punti NON riempie la sua scatola**: iscrive il triangolo
+   nell'ellisse, quindi in `22×11` disegna una base di **19** alta **8,25**. Era questo il difetto
+   vero, e nessuna misura sulle proprietà del nodo lo dichiarava — la scatola diceva 22×11. Rifatte
+   come **VECTOR col path esatto** (`M 0 0 L 22 0 L 11 11 Z`);
+3. **l'ombra cadeva anche sulla freccia**, perché l'effetto stava sulla **variante** e Figma lo
+   applica a tutti i figli. Nel kit il `box-shadow` è del box e la freccia non ha ombra: il corpo
+   del palloncino è diventato un frame suo (`popover`, auto-layout gemello) che si prende
+   l'ombra, e la variante è un contenitore trasparente.
+
+**Le misure finali, e perché non sono quelle del CSS.** `arrow` 22×10 al 25% di nero, `arrow
+::after` 20×9 nel grigio, base 1px fuori dal bordo. Il CSS dice 11 e 10 di altezza: un triangolo
+di **bordi** ha la riga di base piena e Chromium lo inchiostra in **9 righe**, un path da 20×10 ne
+fa 10. Confrontate le due candidate riga per riga contro il render del kit:
+
+| riga | kit | 20×10 | **20×9** |
+|---|---:|---:|---:|
+| +2 … +4 | 20 · 18 · 16 | 20 · 18 · 16 | 20 · 18 · 16 |
+| +5 | 14 | 14 | 13 |
+| +6 | 12 | 12 | 10 |
+| +7 … +10 | 8 · 6 · 4 · 2 | 10 · 8 · 6 · 4 | **8 · 6 · 4 · 2** |
+| +11 | vuota | 2 | **vuota** |
+
+La 20×9 sbaglia **due** righe su nove e finisce dove finisce il kit; la 20×10 ne sbaglia **cinque**
+ed è 1px più lunga. Vince la resa — che è il criterio di questo file — e la ragione sta nella
+descrizione del set, o il prossimo censimento «corregge» i numeri verso il CSS.
+
+> **Tre correzioni della stessa cosa in un giro, e ognuna l'ha trovata uno strumento diverso:** il
+> DOM ha dato i due triangoli, il conto per righe ha dato la posizione, e **solo l'affiancamento
+> ingrandito ha dato la forma**. *Un rilevatore che campiona il centro di una silhouette non può
+> vedere il suo bordo, e un bordo è esattamente ciò che distingue due triangoli identici.*
 
 ⚠ **Zero consumatori sulle 204 bande** (misurato col taglio interlacciato, 208 frame visitati):
 la trappola «la `y` di un figlio ABSOLUTE scritta sulla main può non arrivare alle istanze» qui
