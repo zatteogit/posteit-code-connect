@@ -1318,6 +1318,27 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   altrimenti l'algebra non torna a nessuna scelta di pesi. (La nota vecchia «Figma divide in
   parti uguali» vale solo dove i pesi non ci sono.)
 
+### I raggi (censiti sul DOM il 17/09, `tools/gate/sonda_radius.mjs` — non ri-derivare)
+
+51 pagine × 4 larghezze, zero saltate. **La scala è moltiplicativa su 8** — 0 · 4 · 8 · 16 · 24 ·
+32 — e il DOM la conferma gradino per gradino: 8 è *il* raggio (10 492 nodi su 49 pagine), 4 sta
+sulle frecce slick, 16 sul `box-summary` e sui `tag`, 24 sulla `progress-rounded`, 32 sullo
+`span.lever` dello switch (48 nodi su **una** pagina: ancora vera e sottile). Tre distinzioni
+senza le quali il conteggio è un altro numero:
+
+- ⚠ **un raggio su un nodo che non DIPINGE non si vede**: degli 8px, 5 892 su 16 384 sono inerti —
+  `.main-pills-basic` azzera fondo, bordo e ombra e **tiene** il raggio (`core.css:9529`);
+- **`50%` e `20%` sono categorie, non gradini** (cerchio; e «proporzionale ma non cerchio», che il
+  file non sa esprimere — RESIDUI §100);
+- **un raggio oltre metà scatola è la categoria «pillola»**: il kit dichiara `30px` sui bottoni e
+  ne rende **18** (lato corto 36), e `radius/full` = 999 è l'idioma con cui Figma esprime lo stadio
+  che il kit ottiene per saturazione. Scrivere 30 in una scala sarebbe scrivere un valore che
+  nessun pixel porta.
+
+⚠ **Il pannello tiene il raggio 8 a TUTTE le bande**: a xs cade l'ombra e il bordo passa a
+`#e2e2e6` (`core.css:13349-13356`), il raggio no. La tavola dichiarava `xs: 0 · sm–lg: 8` su un
+token (`component/main/radius`) che non esiste.
+
 ### Equalizzazione, clamp e riflusso
 
 - **`doEqualize` (`utilita.js:315`) è JavaScript e a xs è SPENTA.** Scrive **`min-height`**
@@ -2011,6 +2032,13 @@ avevo appena scritto io. `posteid-credentials`, `milano-cortina` e `on-intro` so
 contesto ciascuno, non due livelli; `card-picture_mosaic_stretch` ne ha due davvero, ed è
 l'unico con due underscore legittimi. *Quando una regola ha due metà, quella che nessuno
 ripete è quella che si dimentica: va scritta come esempio, non come principio.*
+
+> ⚠ **E una riga di tavola fatta di SOLO TESTO è una cache senza sorgente**: non si può
+> rigenerare, perché non c'è nessun legame da cui leggere. Sul blocco `Component` di `Radius`
+> **due righe su nove** erano stantie e una nominava un token cancellato (`component/main/radius`),
+> col valore sbagliato per soprammercato. *Dove non c'è un campione da cui rigenerare, l'unica
+> difesa è il join nome-per-nome contro le variabili vive* — lo stesso gate che ha trovato gli
+> undici `// component=` stantii.
 
 > **Una tavola che documenta i nomi è una cache dei nomi, e diverge a ogni rinomina — e la
 > VETRINA di un componente lo è quanto una tavola.** La `sample tray` di `.grid-column` scrive il

@@ -1,0 +1,83 @@
+· home
+· banner
+· menu
+· gamma
+ssi_inline: #echo su una var mai impostata: st-var
+· brand
+· scheda-default
+· approfondimento
+· documentale
+· glossario
+· a01
+· a02
+· a03
+· a04
+· a05
+· a06
+· b01
+· b02
+· b03
+· b04
+· b05
+· form-01
+· form-privacy
+· form-02
+· form-esito-01
+· vol-01
+· myposte-index
+· profilo
+· bacheca
+· bacheca-messaggio
+· conti
+· carte
+· serv-online-pagamenti
+· serv-online-spedizioni
+· assistenza-home
+· assistenza-chiamaci
+· assistenza-recupero-credenziali
+· cerca
+· cerca-mappa
+· cerca-mappa-risultati
+· cerca-risultati
+· cerca-risultati-luoghi
+· cerca-spedizioni
+· hub-indice
+· hub-scheda
+· appuntamenti-home
+· landing
+· premium
+· posteid
+ssi_inline: include mancante nel kit: /includes-da/navigation/left-side-offcanvas.html
+· milano-cortina
+· login
+· ui-elements-form
+percentuale     50% inerte   n=   476  pagine=46  span.icon.icon-round.icon-round-yellow span.icon.icon-round.icon-round-danger span.circle-progress
+percentuale     50% DIPINGE  n=  5252  pagine=50  span.icon.icon-round.icon-round-yellow span.icon.icon-round.icon-round-blue span.icon.icon-round.icon-round-white
+percentuale     20% DIPINGE  n=   176  pagine= 3  span.icon.icon-small-square.icon-square-info span.icon.icon-small-square.icon-square-success span.icon.icon-small-square.icon-square-danger
+pillola         6.4 DIPINGE  n=    48  pagine= 1  div.form-range-track [lato corto 6.391]
+pillola          10 DIPINGE  n=    48  pagine= 1  li.active [lato corto 12] li [lato corto 10]
+pillola        13.2 DIPINGE  n=   960  pagine=11  button [lato corto 13.188] button [lato corto 8] button [lato corto 6]
+pillola          16 inerte   n=    48  pagine= 2  span.tag.fs-extrasmall [lato corto 24] span.tag.fs-extrasmall.ms-2 [lato corto 24]
+pillola          16 DIPINGE  n=   240  pagine= 5  span.tag.tag-success.fs-extrasmall [lato corto 24] span.mb-2.tag.tag-success [lato corto 24] span.mb-2.tag.tag-warning [lato corto 24]
+pillola          24 DIPINGE  n=   544  pagine= 5  div.progress.progress-multiple.progress-rounded [lato corto 12] div.progress.progress-rounded [lato corto 12] div.progress-bar [lato corto 12]
+pillola          24 inerte   n=    80  pagine= 4  div#progessbar-stepper.progress-bar [lato corto 12] div.progress-bar [lato corto 12]
+pillola          30 DIPINGE  n=  7732  pagine=47  a.btn.btn-responsive.btn-primary [lato corto 36] a.btn.btn-xs.btn-secondary [lato corto 36] input#search-2.form-control [lato corto 60]
+pillola          32 DIPINGE  n=    48  pagine= 1  span.lever [lato corto 16]
+pillola          36 DIPINGE  n=   672  pagine=13  button.slick-prev.slick-arrow.slick-disabled [lato corto 36] button.slick-next.slick-arrow [lato corto 36] button.slick-prev.slick-arrow [lato corto 36]
+pillola         128 DIPINGE  n=    16  pagine= 2  div.main-pills.main-pills-lead.main-pills-clear [lato corto 250] div.main-pills.main-pills-lead.main-pills-clear [lato corto 256]
+px                2 inerte   n=    48  pagine= 2  a.accordion-toggle a.accordion-toggle.collapsed
+px                3 DIPINGE  n=  2464  pagine=51  a.skip-link.sr-only-focusable-abs button#skipBtnHelp.skip-link.sr-only-focusable-abs button#skipMenu.skip-link.sr-only-focusable-abs
+px                3 inerte   n=  1064  pagine=36  div#headingFooter01.panel-heading div#headingFooter02.panel-heading div#headingFooter03.panel-heading
+px                4 DIPINGE  n=   196  pagine= 9  button.slick-prev.slick-arrow button.slick-next.slick-arrow div.select-wrapper.select-cyan
+px                4 inerte   n=   788  pagine=35  ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a a a.text-uppercase
+px                6 DIPINGE  n=     2  pagine= 1  div.spid-logo
+px              6.4 DIPINGE  n=    96  pagine= 1  div.dragging-upload-percentage.p-3 div.dragging-upload-bordered.p-3
+px                7 DIPINGE  n=     2  pagine= 1  div.spid-logo
+px                8 DIPINGE  n= 10492  pagine=49  div.advantage-detail-spec.advantage-detail-spec-boxed.mb-3 span div.main-pills.obj-wrap.height-sm-auto
+px                8 inerte   n=  5892  pagine=49  a.keybtn.keybtn-large div.main-pills.main-pills-basic div.panel.panel-cards.panel-cards-basic
+px               10 DIPINGE  n=  1304  pagine=16  a.btn.btn-xs.btn-default a#cards-action-news-01_01.btn.btn-xs.btn-default a#cards-action-news-01_02.btn.btn-xs.btn-default
+px               12 DIPINGE  n=   160  pagine= 1  div.panel.panel-cards.panel-cards-service
+px               16 DIPINGE  n=    80  pagine= 1  div.box-rack.box-summary.box-yellow
+px               20 DIPINGE  n=     4  pagine= 1  div.spid-logo
+px               30 DIPINGE  n=    12  pagine= 1  div.carousel-obj-sublayer
+px              128 DIPINGE  n=     8  pagine= 2  div.main-pills.main-pills-lead.main-pills-clear

@@ -108,3 +108,13 @@ parte	impronta	somma	n
 1	3716707128	158823.5955	51
 2	1553767267	156673.8374	51
 3	3976820568	155964.4236	51
+# giro 372 (17/09): Radius verificata contro il DOM (sonda_radius.mjs, 51 pagine x 4, zero
+# saltate). La scala regge; tolta la riga che nominava component/main/radius (inesistente, e
+# valore smentito dal kit), rigenerata l'etichetta del lead dal token vivo, sezione rifilata a
+# 1320x1410 con margini [0,0,0,0]. Nuovo residuo 100 (quattro raggi senza carrier).
+# IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51

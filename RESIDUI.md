@@ -6741,7 +6741,40 @@ L'unico difetto vero uscito dalla ri-misura era **dentro le tre descrizioni**: d
 cache, §91-c. Riscritte col **censimento che lo ricalcola** invece del numero, più la ragione per
 cui tre token che valgono lo stesso restano tre.
 
-**Resta aperta la sola cosa mai cominciata**: la verifica contro il **DOM del kit**.
+**Resta aperta la verifica contro il DOM del kit, e adesso ha uno stato per sezione** (giro 372):
+
+| sezione | verificata contro il DOM? |
+|---|---|
+| `Stroke` | ✅ 26/08, `tools/gate/sonda_stroke.mjs` (50 pagine × 4, e ha cambiato la scala) |
+| `Elevation` | ✅ 17/09 (giro 365), `tools/gate/sonda_ombre.mjs`: quattro valori d'ombra su tutto il kit |
+| `Radius` | ✅ 17/09 (giro 372), `tools/gate/sonda_radius.mjs`: 51 pagine × 4, zero saltate. La scala regge gradino per gradino; il difetto stava nelle righe di commento (v. §100) |
+| `Spacing` · `Typography` · `Color` | ⚪ **mai** |
+| `Breakpoint, Grid & Layout` | 🟡 verificata contro l'aritmetica `tech` (che viene da `bootstrap.css`), non contro il DOM renderizzato |
+
+⚠ Il perimetro delle tre che restano è molto più largo: gli spessori erano **sei valori**, i raggi
+**sedici firme**, mentre i margini e i corpi tipografici sono migliaia di occorrenze — quindi la
+domanda non è «quali valori esistono» ma «quali valori la tavola DICHIARA, e il kit li rende?»,
+che è un join e non un inventario.
+
+## §100 — 🟡 Quattro raggi che il kit rende e la tavola non porta (17/09)
+
+Dal censimento del giro 372 (`tools/gate/sonda_radius.mjs`, 51 pagine × 4 larghezze, dati in
+`scratchpad/radius/censimento-kit.json`). Nessuno di questi è stato colmato: tre chiedono un
+carrier che non esiste e uno si rifiuta per categoria.
+
+| valore | popolazione | ancora | che cosa manca |
+|---|---:|---|---|
+| **3px** | **2 464 nodi su 51 pagine su 51** | `a.skip-link.sr-only-focusable-abs`, `button#skipBtnHelp` | il file non ha un 3 nella scala dei raggi, e non deve averlo: la scala è **moltiplicativa su 8** (0 · 4 · 8 · 16 · 24 · 32) e un 3 la romperebbe. Il carrier giusto è un token di componente — `component/skip-link/radius` — ma **il componente non c'è**, e il 28/08 ha insegnato che un fatto vero del kit non basta a salvare un token: serve una proprietà Figma che SIA quella quantità. ⚠ E si vede **solo da focus**, come il ring |
+| **6,4px** (0,4rem) | 96 + 48 | `div.dragging-upload-bordered`, `div.form-range-track` | due ruoli su due pagine, nessuno dei due modellato in Figma. Stessa ragione di sopra |
+| **20%** | 176 su 3 pagine | `span.icon.icon-small-square.icon-square-{info,success,…}` | è una **categoria che il file non ha**: proporzionale ma non un cerchio. `radius/full` dice «stadio o cerchio», `radius/N` dice un numero di px; «il 20% del lato» non ha carrier, e in Figma si può solo approssimare col px alla misura nota (4,8 su 24) |
+| **6 · 7 · 20** | 8 nodi, 1 pagina | `div.spid-logo` | **rifiutato per categoria**, come i bordi da 50 e 100 del censimento degli spessori: è un marchio di terzi disegnato in CSS, non una scelta del sistema |
+
+**Che cosa chiude la voce**: per i primi due, la decisione se i componenti (`skip-link`,
+`form-range`, l'area di upload) entrano nel file — e allora i token nascono col componente, non
+prima. Per il 20%, una decisione di modello: approssimare in px alla misura nota e dichiararlo,
+oppure lasciare i tre `icon-square` come sono e scriverlo. Per lo SPID, niente: la voce esiste
+perché un censimento futuro lo ritroverà e deve trovare anche il rifiuto.
+
 
 ### ~~§91-e~~ — CHIUSA il 17/09 (giro 368): erano i campioni da 2px, e i dodici fratelli si chiamano `Spacer`
 

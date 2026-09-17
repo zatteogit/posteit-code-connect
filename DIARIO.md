@@ -22259,3 +22259,87 @@ cancello delle altezze non è stato ricorso di proposito, e la ragione è la reg
 questo file — subito dopo una scrittura su una variabile è **stantio**, quindi una corsa qui
 proverebbe solo che la cache non si è mossa. La guardia che vale è che il campo scritto sia
 `description`, che non entra nel layout.
+
+## Giro 372 — 17/09 · I raggi contro il DOM: la scala regge, e la tavola nominava un token che non c'è
+
+§91-d dichiarava una cosa sola come «mai cominciata»: la verifica di Foundations contro il **DOM
+del kit**. Delle sette sezioni di misura, `Stroke` era già stata censita così il 26/08
+(`sonda_stroke.mjs`) e le ombre il 17/09 (`sonda_ombre.mjs`): restavano `Radius`, `Spacing`,
+`Typography`, `Color`. Fatta `Radius`, che ha il perimetro più netto.
+
+### 1 · La sonda, e le tre distinzioni senza le quali il numero non vuol dire niente
+
+`tools/gate/sonda_radius.mjs`, 51 pagine × 4 larghezze, **zero saltate**. Tre predicati, e ognuno
+cambia il risultato:
+
+1. ⚠ **un raggio su un nodo che non dipinge non si vede.** È la prima domanda di ogni censimento
+   di questo progetto, e qui pesa: degli 8px ce ne sono **10 492 su nodi che dipingono e 5 892
+   inerti** — questi ultimi sono `.main-pills-basic`, che azzera fondo, bordo e ombra e **tiene**
+   il raggio (`core.css:9529`). Un censimento che non lo chiede riporta 16 384 occorrenze di un
+   raggio di cui un terzo non produce un pixel;
+2. **le percentuali non sono gradini**: `50%` è la categoria *cerchio* (5 252 nodi su 50 pagine,
+   gli `icon-round`), e il suo valore in px cambia con la scatola;
+3. **un raggio più grande di metà scatola è la categoria *pillola*, non un numero**: il kit
+   dichiara `border-radius: 30px` sui bottoni e ne rende **18** (lato corto 36). Scrivere 30 in
+   una scala sarebbe scrivere un valore che nessun pixel porta — 7 732 nodi su 47 pagine.
+
+### 2 · La scala regge, e i due gradini «senza consumatore» non sono un buco
+
+| gradino | che cosa lo ancora nel DOM |
+|---|---|
+| `radius/0-5` = 4 | 196 nodi su 9 pagine (le frecce slick), più 788 inerti |
+| `radius/1` = 8 | **10 492 su 49 pagine**: è *il* raggio |
+| `radius/2` = 16 | 80 (`box-rack box-summary`) + 240 come pillola (i `tag`, lato corto 24) |
+| `radius/3` = 24 | 544 (`progress-rounded`, lato corto 12 → satura) |
+| `radius/4` = 32 | 48 su una pagina (`span.lever` dello switch, lato corto 16) — ancora **sottile ma vera** |
+| `radius/0` = 0 e `radius/full` = 999 | **non sono misure**: il primo dice «angoli vivi», il secondo è l'idioma con cui Figma esprime lo stadio che il kit ottiene per saturazione (30 · 36 · 50%). Le descrizioni lo dicevano già |
+
+E i quattro letterali di componente dichiarati sono tutti confermati dal DOM: **10** (1 304 nodi
+su 16 pagine, `.btn-xs`), **12** (160, `panel-cards-service`), **13,2** (960 su 11 pagine, i
+puntini del carosello), **128** (`main-pills-lead`).
+
+### 3 · ⚠ Il difetto vero non stava nella scala: stava nella riga che la commenta
+
+Il blocco `Component` della tavola ha le righe fatte di **solo testo** — nessun campione legato,
+quindi niente che le tenga oneste — e la prima nominava **`component/main/radius`**, che in tutto
+il file **non esiste**, col valore `xs: 0 · sm–lg: 8`. Misurato nel kit: a xs il pannello **tiene
+il raggio 8**; quello che cambia a xs è che cade l'ombra e il bordo passa a `#e2e2e6`
+(`core.css:13349-13356`). Cioè la riga era sbagliata due volte, nel nome e nel valore, e
+descriveva una responsività che non c'è.
+
+**Tolta**: il fatto che voleva registrare — il raggio del pannello — è già nel blocco `Token
+Semantici` (`radius/default`) e nella ricetta della superficie. La seconda riga nominava
+`component/main-pills/lead/radius`, **rinominato l'11/09** in `component/panel/lead/radius`
+(«Pills» esce dai nomi): rigenerata dal token vivo, e il suo valore riscritto sulla misura —
+`xs: 8 · sm: 128 · md–lg: pillola`, perché a 768 il lato corto è oltre 256 e i 128 rendono per
+intero, mentre a 1024 e 1334 il lato corto è 250 e 256 e saturano.
+
+> **Una riga di tavola fatta di solo testo è una cache senza sorgente.** Le otto voci della
+> `sample tray` di `.grid-column` (§85-c) si rigenerano da `boundVariables`, quindi non possono
+> divergere senza che qualcuno tocchi il legame; queste no: **due righe su nove** erano stantie, e
+> una nominava un token cancellato. *Dove non c'è un campione da cui rigenerare, l'unica difesa è
+> il join nome-per-nome contro le variabili vive* — lo stesso gate che il 12/09 ha trovato gli
+> undici `// component=` stantii.
+
+### 4 · Che cosa il kit rende e la tavola non porta — misurato, non colmato
+
+Quattro voci, tutte con la popolazione e l'ancora, in `RESIDUI.md` §100. La più netta: **3px su
+51 pagine su 51**, che è lo `skip-link` — un raggio che il file non ha su un controllo che
+esiste su ogni pagina. Le altre sono **6,4** (0,4rem, due ruoli su due pagine), la categoria
+**20%** (176 nodi, `icon-small-square`: proporzionale ma non un cerchio, e il file non ha un
+carrier per «proporzionale») e i tre raggi del **logo SPID** (6 · 7 · 20 su un nodo), che si
+rifiutano **per categoria** come i bordi da 50 e 100 del censimento degli spessori: è un marchio
+di terzi disegnato in CSS, non una scelta del sistema.
+
+> **Un censimento che conferma è utile quanto uno che accusa, e va scritto con gli stessi
+> numeri.** «La scala regge» non è un'assoluzione se non porta l'ancora di ogni gradino: il 32 sta
+> su **una** pagina e 48 nodi, e quello è il dato che dice quanto è fragile quel gradino. *Senza
+> l'ancora per gradino, «verificato» significa solo «guardato».*
+
+### Cancello
+
+Board hygiene su Foundations: la sezione `Radius` si era accorciata di 43 dopo la rimozione della
+riga, e su questa page il canone è margini `[0,0,0,0]` — unanime su nove sezioni su dieci.
+Rifilata: `1320×1410`, margini `[0,0,0,0]`. La fila resta a passo 1400 (1320 + gutter 80).
+Cancello delle altezze **identico 4/4** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero sbordi. Artefatti `__*.html` ripuliti, quello di una sonda precedente compreso.
