@@ -40,3 +40,15 @@ parte	impronta	somma	n
 1	3716707128	158823.5955	51
 2	1553767267	156673.8374	51
 3	3976820568	155964.4236	51
+
+# 17/09, giro 365 — quattro livelli d'ombra nuovi (overlay, overlay-xs, popover,
+# floating): 8 rinomine per valore, 12 primitive, 20 semantiche, 4 stili, 17 nodi
+# legati, due alfa corrette nelle simulazioni, tavola Elevation rigenerata.
+# IDENTICO 4/4, e la parte 0 identica anche alla SECONDA corsa (dopo aver toccato
+# un consumatore, perche' il cancello dopo una scrittura su stile o variabile e'
+# stantio e puo' esserlo due corse di fila).
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51

@@ -43,7 +43,7 @@ import { trovaChromium } from './chromium.mjs'
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
 const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
-const PORTA = Number(arg('porta', 8231))
+const PORTA = Number(arg('porta', 8299))
 const LARG = arg('larghezze', '414,768,1024,1334').split(',').map(Number)
 const JSONOUT = arg('json', join(ROOT, 'scratchpad', 'ombre', 'censimento-kit.json'))
 const SOLO = arg('pagine', '').split(',').filter(Boolean)
@@ -102,6 +102,10 @@ const fondi = (src, pagina, larghezza, fase) => {
 }
 const saltate = []
 const artefatti = []
+// ⚠ Il correttivo che vale per tutti: si stampa l'elenco di CIO' CHE SI E' VISITATO
+// accanto al risultato. Un overlay che non si e' aperto e una pagina saltata danno
+// lo stesso zero, e solo questa lista li distingue.
+const copertura = []
 try {
   for (const [nome, path] of pagine) {
     const slug = `__ombre_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
@@ -134,9 +138,15 @@ try {
         await pg.waitForTimeout(350)
         fondi(await pg.evaluate(RACCOGLI, 'overlay'), nome, L, 'overlay')
 
-        // 4 · la pillola del popover REINSERITA (taglio dichiarato di ssi_inline.py)
+        // 4 · le due pillole TAGLIATE, reinserite — popover E modale.
+        // ⚠ `ssi_inline.py` taglia entrambe di proposito (decisione dell'utente, 05/09:
+        // nella vetrina si mostrano i BOTTONI, non l'overlay aperto), e un taglio fatto
+        // per il cancello delle altezze non e' valido per una misura di componente.
+        // Senza il reinserimento del MODALE la sonda risponde «il kit non rende ombre di
+        // dialogo» su tutte e 50 le pagine: e' uno zero che non fallisce.
+        const rein = { popover: 0, modal: 0 }
         if (!aperti.popover) {
-          const rein = await pg.evaluate(async (url) => {
+          rein.popover = await pg.evaluate(async (url) => {
             try {
               const r = await fetch(url); if (!r.ok) return 0
               const host = document.createElement('div')
@@ -149,8 +159,25 @@ try {
               return t.length
             } catch (e) { return 0 }
           }, `http://127.0.0.1:${PORTA}/includes-da/object/pills-light-popover.html`)
-          if (rein) { await pg.waitForTimeout(350); fondi(await pg.evaluate(RACCOGLI, 'reinserito'), nome, L, 'reinserito') }
         }
+        if (!aperti.modal) {
+          rein.modal = await pg.evaluate(async (url) => {
+            try {
+              const r = await fetch(url); if (!r.ok) return 0
+              const host = document.createElement('div')
+              host.className = 'main-pills'
+              host.setAttribute('data-sonda', 'ombre-reinserito-modal')
+              host.innerHTML = await r.text()
+              ;(document.querySelector('main') || document.body).appendChild(host)
+              const m = window.jQuery('.modal', host)
+              if (!m.length) return 0
+              m.first().modal('show')
+              return m.length
+            } catch (e) { return 0 }
+          }, `http://127.0.0.1:${PORTA}/includes-da/object/pills-light-genericform-modal.html`)
+        }
+        if (rein.popover || rein.modal) { await pg.waitForTimeout(400); fondi(await pg.evaluate(RACCOGLI, 'reinserito'), nome, L, 'reinserito') }
+        copertura.push(`${nome}@${L} aperti:${JSON.stringify(aperti)} reinseriti:${JSON.stringify(rein)}`)
       } catch (e) { saltate.push(`${nome}@${L}: ${e.message}`) }
       await pg.close()
     }
@@ -171,6 +198,7 @@ try {
 const righe = Object.values(tot).sort((a, b2) => (a.inset - b2.inset) || b2.n - a.n)
   .map(r => ({ ...r, nPagine: Object.keys(r.pagine).length, pagineElenco: Object.keys(r.pagine).slice(0, 8),
     elementi: Math.max(...Object.values(r.fasi)), soloDaInterazione: !r.fasi.riposo }))
-writeFileSync(JSONOUT, JSON.stringify({ larghezze: LARG, pagine: pagine.length, saltate, valori: righe }, null, 1))
+writeFileSync(JSONOUT, JSON.stringify({ larghezze: LARG, pagine: pagine.length, saltate, copertura, valori: righe }, null, 1))
 console.log(righe.map(r => `${r.inset ? 'inset ' : 'OUTER '} elementi=${String(r.elementi).padStart(5)} pag=${String(r.nPagine).padStart(2)} ${r.soloDaInterazione ? 'SOLO-DA-INTERAZIONE' : 'a riposo          '} bande=${Object.keys(r.larghezze).join('/')}  ${r.val}\n        ${r.esempi.slice(0, 4).join('  ')}`).join('\n'))
+console.log('\nCOPERTURA: ' + copertura.length + ' passaggi; overlay aperti su ' + copertura.filter(c => /aperti:\{"popover":[1-9]|"modal":1|"dropdown":[1-9]/.test(c)).length + ', reinseriti su ' + copertura.filter(c => /reinseriti:\{"popover":[1-9]|"modal":[1-9]/.test(c)).length)
 if (saltate.length) console.log('\n⚠ SALTATE: ' + saltate.length + '\n' + saltate.slice(0, 8).join('\n'))

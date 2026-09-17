@@ -6688,39 +6688,46 @@ marcatori di una misura — ma il ruolo non è stato accertato, e rinominarli su
 sarebbe scrivere nel nome una cosa che non ho misurato (direttiva del 04/09: il nome è il nome
 dell'elemento). Da guardare con lo screenshot del blocco, non con l'API.
 
-## §92 — Elevation documenta un livello, il kit ne rende cinque (misurato il 17/09)
+## §92 — CHIUSA il 17/09: i livelli sono sei, e il DOM ha deciso anche il carrier
 
-Uscita dal giro 363, chiudendo la voce delle due primitive orfane. L'inventario delle ombre
-esterne **vive** del kit — CSS coi blocchi di commento rimossi, `inset` e `none` esclusi — dà
-cinque valori distinti resi su pagine vere, e Figma ne modella **uno**:
+Le tre domande che la voce lasciava aperte hanno tutte una risposta misurata (giro 365), e la
+voce si chiude. Quello che resta aperto sta qui sotto, in §93.
 
-| valore | n | chi | in Figma |
-|---|---:|---|---|
-| `2 2 8 8 @5%` | 20 | pannelli e card | `elevation/raised` + stile `.elevation/raised` ✓ |
-| `0 5 10 @20%` | 2 | `.popover` (bootstrap) | **letterale** sul componente, rifatto il 16/09 |
-| `0 6 12 @17,5%` | 2 | `.dropdown-menu` (bootstrap) | assente |
-| `0 3 9 @50%` · `0 5 15 @50%` | 2 · 2 | `.modal-content` (bootstrap) | assente |
-| `1 1 5 @65%` | 3 | `.back-to-top`, `core.css:10409` — **non** bootstrap | assente |
-| `0 1 2 @7,5%` · `0 1 1 @5%` | 6 · 2 | default di bottoni e campi | assente |
+1. **quali ombre il kit rende davvero**: misurate con `tools/gate/sonda_ombre.mjs` su 51 pagine
+   × 2 bande, in quattro passaggi (riposo, scroll, overlay aperti, le due pillole tagliate
+   reinserite). Cinque valori, e due fatti che il CSS non poteva dare: l'elevazione dei pannelli
+   è **davvero spenta a xs** (zero a 414, 149 elementi a 1334) e l'ombra del dialogo è
+   **responsive**, con la soglia fra 767 e 768;
+2. **se `.back-to-top` è un livello o un token di componente**: è un livello, perché il kit
+   rende la stessa ombra anche su `.floating-tgposte` — due consumatori che devono restare
+   d'accordo, criterio §1.2;
+3. **con quale convenzione**: primitive per **valore** (scelta dell'utente), quattro livelli
+   semantici, quattro stili d'effetto. Costruito: 8 rinomine, 12 primitive nuove, 20 variabili
+   semantiche, 4 stili, 17 nodi legati.
 
-**Che cosa serve prima di costruire, e perché non l'ho fatto in questo giro.** Tre domande, e
-nessuna si risponde dal CSS:
+⚠ **E il carrier non è quello che il kit suggerisce.** Il dialogo cambia con una media query,
+quindi il carrier fedele sarebbe una variabile per modo — che ho costruito e poi disfatto nello
+stesso giro: il set `modal` ha già un asse `breakpoint` e le due ombre sono distribuite
+correttamente su quello. *La domanda non è quale meccanismo abbia il kit, è chi porta già quella
+distinzione in Figma.*
 
-1. **quali di queste il kit rende DAVVERO su una pagina del ciclo**, e su quale elemento. Le
-   quattro di bootstrap esistono nel foglio; il precedente di Motion (0,35s e 0,6s rifiutate
-   perché *di bootstrap*) non basta a escluderle, perché li' il discriminante era che nessuno le
-   innescasse — qui il popover e il modal si aprono. Serve la sonda DOM sugli elementi aperti,
-   non il grep;
-2. **se `.back-to-top` va in Foundations**: è l'unica non-bootstrap non modellata, ed è un
-   pulsante flottante — un livello «overlay» di un elemento solo. Un livello semantico con un
-   consumatore è la definizione di misura locale (§2), quindi forse è un token di componente e
-   non un gradino di Elevation;
-3. **con quale convenzione**: `elevation/<livello>/drop-shadow/{offset-x,offset-y,blur,spread,color}`
-   più uno stile d'effetto, come `flat` e `raised`. Sono cinque variabili e uno stile per
-   livello: il costo di costruirne quattro va deciso, non presunto.
+## §93 — Le ombre che restano fuori, e perché (17/09)
 
-⚠ E la trappola da non ripetere: il primo inventario, col grep, riportava
-`0 1px 4px 0 @5%` ×8 su `.panel-cards` come ombra viva non modellata. È **dentro un commento**
-(`core.css:9000-9006`), e la dichiarazione viva due righe sotto è quella già modellata. Sesta
-occorrenza della classe «CSS morto letto come vivo»: prima di contare, i commenti si rimuovono.
+Dall'inventario del giro 365, quello che il kit rende e Figma non modella **ancora**:
+
+| ombra | dove | stato |
+|---|---|---|
+| `0 6 12 @17,5%` | `.dropdown-menu` (bootstrap) | **mai vista dalla sonda**: il passaggio che apre i dropdown aggiunge `.open` a `.dropdown` e `.btn-group`, e su nessuna delle 20 pagine misurate ne è uscita un'ombra. O il kit non rende dropdown, o il predicato non li apre |
+| `0 1 2 @7,5%` · `0 1 1 @5%` | default di bottoni e campi (bootstrap) | non cercate: sono su `:active`/`:focus` di controlli, quindi chiedono il passaggio di stato che `sonda_stroke.mjs` fa per il ring |
+| le `inset` | campi di Bootstrap | **un'altra famiglia**: non sono elevazione, sono incassi. Etichettate dalla sonda e tenute separate |
+
+E due nodi con un'ombra **senza ancora nel kit**, da decidere:
+
+- `Accordion page · scroll target` (Motion) porta `0 2 12 s2 @6%`, che non compare fra le ombre
+  vive del kit. È una simulazione: o prende l'ombra del pannello (`2 2 8 8 @5%`) o non ne ha una;
+- le due `Swatch` di `Color` portano `0 2 6 @0%` e `@5%` — la prima è **trasparente**, quindi
+  non dipinge: un'ombra invisibile è la stessa classe del morsetto inerte.
+
+⚠ La classe più grossa resta quella di §91-b-bis: i **235 fill e 71 stroke letterali di Motion**,
+dichiarati «UI simulata» su una popolazione (80 TEXT) più piccola di quella che coprono.
 

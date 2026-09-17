@@ -21523,3 +21523,115 @@ vedere: il blocco `Scala Primitiva` di Elevation **stampa** `/2 = 24px` come **s
 cache, non un legame — quindi cancellando la variabile quella riga resterebbe a dichiarare un
 gradino che non esiste. Scritto nella descrizione: la riga va togliersi nello stesso giro della
 cancellazione.
+
+## Giro 365 — 17/09 · I tre livelli d'ombra mancanti erano quattro, e il DOM ha deciso anche il carrier
+
+`RESIDUI.md` §92 diceva: *Elevation documenta un livello, il kit ne rende cinque*, e lasciava
+tre domande a cui il CSS non risponde. Scelta dell'utente sul modello: **primitive per valore,
+come gli stroke** — la catena di tier intera.
+
+### 1 · La sonda, e perché ne serviva una nuova
+
+`tools/gate/sonda_ombre.mjs`, gemella di `sonda_stroke.mjs`, con **quattro passaggi** invece di
+uno. La ragione non è la completezza: è che le ombre più interessanti stanno su elementi che a
+riposo **non rendono**. Il modale e il popover sono chiusi, il dropdown collassato,
+`.back-to-top` è `display:none` finché non si scrolla. Una sonda che legge lo stato di riposo
+risponde «una sola ombra» — ed è la stessa forma dello zero che non fallisce.
+
+I passaggi: riposo · scroll a fondo pagina · overlay aperti con `popover('show')` e
+`modal('show')` · **le due pillole tagliate reinserite**, popover *e* modale, perché
+`ssi_inline.py` le taglia di proposito (decisione dell'utente, 05/09) e *un taglio fatto per il
+cancello delle altezze non è valido per una misura di componente* — la lezione del giro 357,
+applicata prima di pagarla di nuovo.
+
+⚠ Due difetti dello strumento, trovati usandolo. **Il primo**: i quattro passaggi ricontano gli
+stessi nodi, quindi `n` è la loro somma e `n=102` si legge come 102 elementi quando sono 34. Il
+numero che descrive la popolazione è il **massimo per fase**, e la fase in cui cade dice se
+l'ombra esiste a riposo o solo da interazione. **Il secondo**: la prima corsa completa ha
+**saltato 31 pagine su 51** con `ERR_CONNECTION_REFUSED` — il server della corsa precedente,
+uccisa a metà, teneva la porta. La lista delle saltate era in output, quindi il buco si vedeva:
+*un perimetro dimezzato si legge come uno zero solo se non lo stampi.*
+
+### 2 · Che cosa rende il kit, misurato
+
+| ombra | xs (414/767) | sm+ (768/1334) | dove | fase |
+|---|---|---|---|---|
+| `2 2 8 8 @5%` | **assente** | 149 elementi, 33 pagine | pannelli e card | riposo |
+| `0 3 9 @50%` | **presente** | assente | `.modal-content` | overlay |
+| `0 5 15 @50%` | assente | **presente** | `.modal-content` | overlay |
+| `0 5 10 @20%` | presente | presente | `.popover` | overlay |
+| `1 1 5 @65%` | 46 elementi, 32 pagine | idem | `.back-to-top` | **scrolled** |
+
+Due fatti che il CSS non poteva dare:
+
+- **l'elevazione dei pannelli è davvero spenta a xs** — zero occorrenze a 414, 149 a 1334. È la
+  conferma indipendente di un fatto che `CLAUDE.md` dichiara da agosto;
+- **l'ombra del dialogo è RESPONSIVE**, con la soglia verificata fra 767 e 768: cambiano offset
+  e blur, l'alfa no. Non è un livello, sono due forme dello stesso livello.
+
+### 3 · Il carrier: il DOM dice «media query», il file dice «variante», e vince il file
+
+Costruita la famiglia `semantic/elevation/overlay/*` in `Responsive`, una variabile per modo —
+poi **disfatta nello stesso giro**. Il set `modal` ha già un asse `breakpoint`, e le due ombre
+sono distribuite correttamente su quello: le due varianti `xs` portano `0 3 9`, le altre otto
+`0 5 15`. Una variabile per modo risolverebbe sulla banda del **frame che ospita l'istanza**, non
+sulla variante scelta — quindi su un frame lg la variante xs renderebbe l'ombra di lg.
+
+> **Il carrier fedele al kit e il carrier fedele al modello non sono sempre lo stesso, e a
+> decidere è dove la banda è già scritta.** Su `panel` la banda non era da nessuna parte e
+> l'asse `breakpoint` portava solo la larghezza d'anteprima: là il collasso a variabile per modo
+> era giusto (giro 353). Su `modal` la banda *è* la variante, e ci si appoggia. *La domanda non
+> è quale meccanismo abbia il kit, è chi porta già quella distinzione in Figma* — ed è la stessa
+> regola del §4 letta al contrario.
+
+### 4 · Che cosa è stato costruito
+
+**Primitive per valore** (scelta dell'utente), perché l'indice era un **rango** e un rango non
+assorbe un inserimento: mettere blur 5, 9, 10 e 15 fra 0 e 8 avrebbe richiesto di renumerare
+tutto. Stessa decisione già presa per gli stroke il 26/08.
+
+| | prima (indice) | dopo (valore) |
+|---|---|---|
+| `offset-x` | /0=0 /1=2 | **/0 /1 /2** |
+| `offset-y` | /0=0 /1=2 /2=3 | **/0 /1 /2 /3 /5** |
+| `blur` | /0=0 /1=8 /2=24 | **/0 /5 /8 /9 /10 /15 /24⛔** |
+| `spread` | /0=0 /1=8 | **/0 /8** |
+
+⚠ La rinomina ha una **collisione** nell'ordine: `offset-y/2` valeva 3 e doveva diventare
+`/3`, mentre `offset-y/1` valeva 2 e doveva diventare `/2`. Spostando prima il primo la
+collisione non si presenta; farlo nell'altro ordine avrebbe fatto fallire la transazione — e
+siccome `use_figma` è transazionale, il lotto intero. Rinominate anche
+`color/transparent/dark/1` e `/2` in `/5` e `/12`, stesso argomento.
+
+Nuovi: sette primitive, `opacity/65`, `color/gray/shadow` (#323232 — il kit dà un grigio
+**puro**, che non sta nella rampa tonale: `gray/20` è `#2F3337`), tre colori composti, **venti
+variabili semantiche** in quattro livelli (`overlay`, `overlay-xs`, `popover`, `floating`),
+**quattro stili d'effetto** coi cinque campi legati, e **17 nodi** legati agli stili — dieci
+varianti di `modal`, quattro di `popover`, i tre `.floating-tgposte`.
+
+### 5 · Le due alfa sbagliate, e la tavola
+
+Le simulazioni di Motion portavano `.modal-dialog` a **@24%** dove il kit dà 50% e
+`.back-to-top` a **@35%** dove dà 65%. Corrette: un'ombra non impagina, quindi nessun cancello
+poteva vederle, e una simulazione con l'alfa sbagliata **misrappresenta** il kit.
+
+La tavola `Elevation` rigenerata: la `Scala Primitiva` **dalle variabili** (non a mano: così non
+può divergere), i quattro livelli nuovi come schede che portano il proprio stile, e le due frasi
+stantie riscritte — il sommario diceva «Due livelli semantici» e la nota «Non esiste un terzo
+livello. L'elevazione overlay per dialog e tooltip non ha stile né token».
+
+⚠ **E il marcatore `⛔` è finito su un token che non è deprecato**, per un predicato scritto
+male da me dieci minuti prima: `/DEPRECATA/.test(descrizione)` prende anche `offset-y/3`, la cui
+descrizione contiene «MARCATA DEPRECATA IL 17/09 PER ERRORE» — cioè la parola dentro la prosa
+che spiega di **non** esserlo. Il predicato che regge è **ancorato**: `/^⛔ DEPRECATA/`, perché
+la convenzione di questo file è il marcatore in **testa** alla descrizione. *Un predicato che
+cerca una parola dentro una prosa trova anche chi la nomina per negarla* — la stessa forma di
+`^fieldset` che agganciava `fieldset › .form-group`.
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero stantie, zero sbordi — e la parte 0 **rifatta dopo aver toccato un consumatore**,
+perché il cancello subito dopo una scrittura su uno stile o una variabile è stantio e può
+esserlo due corse di fila: identica anche alla seconda corsa. I dieci margini di Foundations a
+`[0,0,0,0]` dopo aver rifilato `Elevation` (1343 → 1748).

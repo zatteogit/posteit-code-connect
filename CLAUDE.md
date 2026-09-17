@@ -572,7 +572,12 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   istanze a 16 e ha lasciato passare una regressione da 34 px su quattro bande. *Il confine
   giusto non è la profondità, è il **tipo**: ci si ferma su `INSTANCE` / `COMPONENT_SET`.*
 - **Il selettore per NOME** — dodici volte, e trova oggetti diversi **anche dentro un solo
-  set**. Le card si chiamano ora come l'include, ora come il componente; `label-container`
+  set**. ⚠ E la variante più economica da sbagliare è il predicato su una PAROLA DENTRO UNA
+  PROSA: `/DEPRECATA/.test(descrizione)` ha marcato `⛔` un token **non** deprecato, la cui
+  descrizione conteneva «MARCATA DEPRECATA PER ERRORE» — cioè la parola nella frase che spiega
+  di non esserlo. Il predicato che regge è **ancorato** (`/^⛔ DEPRECATA/`), perché la
+  convenzione di questo file è il marcatore in TESTA alla descrizione. *Un predicato che cerca
+  una parola dentro una prosa trova anche chi la nomina per negarla.* Le card si chiamano ora come l'include, ora come il componente; `label-container`
   si chiama `label-text` su una famiglia e porta un suffisso di ragione su un'altra; un
   `panel-body` si chiama con l'id della main. **I nomi STORICI** sono il caso peggiore: 59
   frame grezzi portavano il nome che il set aveva prima di una rinomina, quindi un predicato
@@ -2039,6 +2044,16 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 | un valore deciso **per istanza** (`Size`, `State`, `Type`) | **la variante, e non c'e' alternativa** | Figma non sceglie una variabile per istanza |
 | il **contenuto** | slot | rimuove la property che governava quel contenuto |
 | la **struttura** | variante | |
+
+> ⚠ **E il carrier fedele al KIT e quello fedele al MODELLO non sono sempre lo stesso: a
+> decidere è chi porta GIÀ quella distinzione in Figma** (17/09). L'ombra del dialogo nel kit
+> cambia con una media query — soglia misurata fra 767 e 768 — quindi il carrier fedele sarebbe
+> una variabile per modo, che è stata costruita e **disfatta nello stesso giro**: il set `modal`
+> ha già un asse `breakpoint` e le due ombre (`0 3 9` a xs, `0 5 15` da sm) sono distribuite
+> correttamente su quello. Un token per modo risolverebbe sulla banda del frame che ospita
+> l'istanza, quindi su un frame lg la variante xs renderebbe l'ombra di lg. *Su `panel` la banda
+> non era da nessuna parte e il collasso a variabile per modo era giusto; su `modal` la banda È
+> la variante, e ci si appoggia.*
 
 > ⚠ **Un'istanza NON eredita i modi espliciti della propria variante: una variabile per modo
 > risolve sulla banda del FRAME che ospita l'istanza.** Ne discende il predicato che dice se un
