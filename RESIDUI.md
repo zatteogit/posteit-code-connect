@@ -6750,7 +6750,11 @@ cui tre token che valgono lo stesso restano tre.
 | `Radius` | ✅ 17/09 (giro 372), `tools/gate/sonda_radius.mjs`: 51 pagine × 4, zero saltate. La scala regge gradino per gradino; il difetto stava nelle righe di commento (v. §100) |
 | `Spacing` | ✅ 17/09 (giro 373), `tools/gate/sonda_spacing.mjs`: 51 pagine × 4, zero saltate, 133 881 lati. Non un inventario ma un **join**, e il lato sinistro era incompleto due volte (v. §101) |
 | `Typography` | ✅ 17/09 (giro 374), `tools/gate/sonda_typo.mjs`: 51 pagine × 4, zero saltate. 65 firme visibili, **50 con uno stile dichiarato (l'88% degli elementi)**; quattro difetti veri in §102, e il join va fatto **per banda** perché dieci stili sono responsive |
-| `Color` | ⚪ **mai** |
+| `Color` | ✅ 17/09 (giro 375), `tools/gate/sonda_colore.mjs`: 51 pagine × 4, zero saltate, 82 firme e **57 938 occorrenze**. Fuori palette **227, lo 0,39%**, e si classificano tutte; il difetto vero è uno (§103) |
+
+**§91-d è CHIUSA**: tutte e sei le sezioni di misura sono state verificate contro il DOM. Quello
+che resta sta in §100 (raggi), §101 (spaziature), §102 (tipografia) e §103 (colori) — e sono voci
+con la misura, non verifiche da fare.
 | `Breakpoint, Grid & Layout` | 🟡 verificata contro l'aritmetica `tech` (che viene da `bootstrap.css`), non contro il DOM renderizzato |
 
 ⚠ Il perimetro delle tre che restano è molto più largo: gli spessori erano **sei valori**, i raggi
@@ -7098,3 +7102,55 @@ passaggio dedicato (giro 365): *fino a quel passaggio, «nessuna firma lo realiz
 quattro vuol dire «la sonda non ci è arrivata», e confonderlo con un difetto costa la
 cancellazione di uno stile giusto.* Restano da misurare, per ragioni loro,
 `.component/cart/title-bold` e `.component/abstract/heading-note`.
+
+## §103 — 🟡 Colori: due token su una classe che non esiste, e tre da misurare (17/09)
+
+Dal join del giro 375 (`tools/gate/sonda_colore.mjs`, dati in `scratchpad/colore/`). La palette
+**regge**: su 57 938 occorrenze in sei ruoli, **227 stanno fuori** — lo 0,39% — e si classificano
+tutte (marchi di terzi, default di Bootstrap mai ristilati, una tavolozza di `progress-bar-extra`,
+due grigi di `dragging-upload`).
+
+### §103-a — ⛔ `color/navy/premium` e `color/display/surface/premium`: la regola c'è, la classe no
+
+`#002E5D`. Il CSS esiste — `#content-navbar.content-navbar-premium { background-color: #002e5d }`,
+`core.css:8519-8520` — e **`content-navbar-premium` non compare in nessun markup del kit**: zero
+occorrenze su tutti gli `.html` e `.shtml`. È la classe di difetto già registrata in
+`CENSIMENTO.md` per `segments-*` e `ctrl-btn-*`: una regola viva che nessuno attiva.
+
+**Che cosa chiude la voce**: il censimento sui quattro carrier (alias fra variabili, legami da
+stile, `node.boundVariables`, alias su property) e poi la **cancellazione**, che per la direttiva
+del 28/08 la fa l'utente dall'interfaccia. ⚠ Prima però va verificato che non sia un **difetto del
+KIT** da segnalare: una navbar premium disegnata e mai collegata è più probabilmente un pezzo che
+il kit ha perso che un token di troppo — e in quel caso la voce va in `CENSIMENTO.md`, non qui.
+
+### §103-b — Tre tinte dichiarate di cui il kit non porta traccia
+
+| token | valore | stato |
+|---|---|---|
+| `input/state/background-success` | `#047B42` | **zero occorrenze del valore in tutto il CSS del kit** |
+| `color/green/60` | `#00A751` | idem — ma è anche un gradino della rampa `green`, quindi §1.3 può salvarlo: il predicato è se la rampa lo dichiara |
+| `color/feedback/background/notification` | `#FF0000` | `CLAUDE.md` lo dà come reso sul badge della campanella, e la stringa `badge` **non compare in `core.css`**: l'ancora sta in un altro foglio, o è scritta col nome `red`. Da cercare prima di concludere |
+
+### §103-c — ⚠ `#DBE8F8` è reso dal kit e il file lo conosce solo come CAMPIONE
+
+Il kit lo rende su `div.drilldown-section.drilldown-section-dashboard` e su un bordo di colonna.
+In Figma esiste solo come `sample — #dbe8f8`, il campione dichiarato della coppia di contrasto
+sotto soglia (giro 359): *il colore era già stato misurato da qualcuno, e il token non è mai nato.*
+Da decidere se merita un token — il predicato è §1.2, due consumatori che devono restare d'accordo.
+
+### §103-d — ⚠ Il limite di perimetro, dichiarato: una sonda sugli ELEMENTI non vede tre cose
+
+Il join dice che 35 tinte di prodotto su 63 non sono rese, e **non è vero**: quindici di quelle
+sono fuori dalla portata dello strumento, non assenti dal kit.
+
+| che cosa la sonda non vede | perché | esempi |
+|---|---|---|
+| gli stop di **gradiente** | legge `background-color`, non `background-image` | i 14 `color/gradient/bg-color-custom-*`, e `#DAC900` che è uno stop di **conic-gradient** dell'anello utente |
+| i **pseudo-elementi** | `getComputedStyle(e)` descrive l'elemento, non il suo `::before`/`::after` | `#ADB5BD` e `#222427` stanno su `.form-range input:disabled::-webkit-slider-track` |
+| gli **stati da interazione** | la sonda misura a riposo | `#4270E4` (hover nel tema slick), `#323232` (l'ombra del `btn-cta`, già classificata `SOLO-DA-INTERAZIONE` dal giro 365) |
+
+**Che cosa chiuderebbe il perimetro**: un passaggio che legge i pseudo-elementi
+(`getComputedStyle(e, '::before')`) e uno che accende gli stati, come `sonda_stroke.mjs --focus` e
+come il censimento delle ombre che apre gli overlay. Non è un difetto del file: è misura che manca,
+e in questo kit i pseudo-elementi portano il filetto della tab, i pallini delle liste, la freccia
+del popover e le tracce degli slider — cioè non è un angolo.

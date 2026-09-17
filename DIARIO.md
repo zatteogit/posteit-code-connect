@@ -22556,3 +22556,93 @@ su ogni pagina che ha un footer, un accordion o un abstract — cioè quasi tutt
 correzione chiede la misura dei consumatori e sta in `RESIDUI.md` §102, non in questo giro.
 Artefatti `__typo_*.html` e `__t1422_*.html` ripuliti dal `finally`. L'ultimo cancello valido
 resta quello del giro 372, identico 4/4.
+
+## Giro 375 — 17/09 · I colori contro il DOM: 0,39% fuori palette, e il perimetro è la scoperta
+
+Ultima delle quattro sezioni di misura di Foundations. §91-d si chiude: `Stroke` (26/08),
+`Elevation` (365), `Radius` (372), `Spacing` (373), `Typography` (374), `Color` (qui).
+
+La verifica interna del 17/09 aveva confrontato i 197 campioni col token che **nominano** — una
+coerenza *fra l'etichetta e il legame*, che non dice niente su se il token porti il colore che
+il kit rende. Questo è il lato kit. `tools/gate/sonda_colore.mjs`, 51 pagine × 4 larghezze,
+**zero saltate**: 82 firme, **57 938 occorrenze**.
+
+### 1 · Il ruolo fa parte della firma, e i predicati sono quelli già pagati
+
+Lo stesso `#0047BB` come **testo** e come **fondo** sono due decisioni, e il file le tiene su
+due rami (`color/text/*` contro `color/display/surface/*`): un censimento che aggrega per sola
+tinta non può vedere la classe §5, *il valore giusto sul carrier sbagliato*. Le sei firme sono
+`testo · fondo · bordo · svg-fill · svg-stroke · ombra`, e ognuna ha il suo predicato: il colore
+di **testo** si registra solo su chi **dipinge glifi** (come nel giro 374), il **fondo** solo se
+non è trasparente, il **bordo** solo dove c'è davvero spessore e stile (come nel giro 372).
+
+### 2 · Il risultato: 227 occorrenze su 57 938 stanno fuori dalla palette — lo 0,39%
+
+| ruolo | firme | occorrenze | fuori palette |
+|---|---:|---:|---|
+| `bordo` | 27 | 20 456 | 6 firme, **105** |
+| `testo` | 14 | 19 440 | 2 firme, **40** |
+| `fondo` | 24 | 9 821 | 5 firme, **54** |
+| `svg-fill` | 16 | 7 471 | 6 firme, **28** |
+| `ombra` | 1 | 750 | **0** |
+| `svg-stroke` | 0 | 0 | 0 |
+
+E le 25 firme fuori palette si classificano **tutte**, senza residuo:
+
+- **marchi di terzi** (rifiutati per categoria, come il logo SPID del giro 372): `#F79E1B` ·
+  `#FF5F00` · `#EB001B` sono i colori di **Mastercard**; `#1D5B8E`, `#353434`, `#3F51B5` stanno
+  su `path` e `text` SVG di una pagina sola;
+- **default di Bootstrap che il kit non ha mai ristilato**: `#555555` (`.input-group-addon`),
+  `#3C763D` e `#A94442` (gli stati `has-success`/`has-error`), `#EEEEEE` (`hr`), `#DDDDDD` (il
+  bordo delle tabelle). Sono **resi**, ma non sono decisioni: sono vernice del vendor. ⚠ Il
+  `#DDDDDD` va letto con cautela, perché è anche il colore dei segnaposto che `eager.mjs`
+  inietta — qui però sta su `border-color` di `tbody`, non su un'immagine;
+- **una tavolozza vera che il file non ha**: `#458CFB` · `#F0873C` · `#FBCD45` su
+  `div.progress-bar.progress-bar-extra`, 44 occorrenze su una pagina — tre segmenti di una
+  progress bar multipla;
+- **`#DBE8F8`**, che il file conosce ma **solo come campione di documentazione**
+  (`sample — #dbe8f8`, la coppia di contrasto sotto soglia): il kit lo rende su
+  `drilldown-section-dashboard` e su un bordo. *Il colore era già stato misurato da qualcuno, e
+  il token non è mai nato;*
+- `#F6F6F6` e `#F9F9F9` su `dragging-upload`, una pagina.
+
+### 3 · ⚠ Il verso opposto è governato dal PERIMETRO, e questa è la scoperta del giro
+
+Il join dice che **35 tinte di prodotto su 63 non sono rese**. Sembra mezza palette morta, e non
+lo è: la sonda legge **gli elementi**, quindi non vede tre cose intere.
+
+| perché non è resa | n | prova |
+|---|---:|---|
+| è uno stop di **gradiente** (`background-image`, non `background-color`) | **14** | i sette `color/gradient/bg-color-custom-*/{from,to}` |
+| vive su un **pseudo-elemento** | ≥2 | `#ADB5BD` è `.form-range input:disabled::-webkit-slider-track` — un `::` su uno stato `:disabled`; `#222427` è il gemello |
+| esiste **solo da interazione** | ≥3 | `#4270E4` è l'hover (nel tema slick), `#323232` è l'ombra del `btn-cta` (che il censimento delle ombre del giro 365 aveva già classificato `SOLO-DA-INTERAZIONE`), `#DAC900` è uno stop di **conic-gradient** dell'anello utente |
+| è un **gradino di rampa primitiva** | ~13 | `blue/25` · `blue/60` · `gray/20` · `gray/98` · `green/60` · `green/90` · `orange/20` · `orange/90` · `red/90` · `yellow/90` · `yellow/97` · `ice-blue/95` · `ice-blue/98`: §1.3, *una scala si tiene intera* |
+
+> **Un censimento che non dichiara il proprio perimetro trasforma tre limiti dello strumento in
+> trentacinque difetti del file.** E il perimetro qui non è una larghezza o un elenco di pagine:
+> è la **classe di nodo** che `getComputedStyle` sa descrivere. Gli pseudo-elementi sono
+> invisibili a una sonda sugli elementi, e in questo kit ci vivono il filetto della tab, i
+> pallini delle liste, la freccia del popover e le tracce degli slider. *Prima di leggere un
+> «non reso» come un difetto, chiedi se lo strumento poteva vederlo.*
+
+### 4 · Il difetto vero, ed è uno: due token su una classe che non esiste
+
+**`color/navy/premium` e `color/display/surface/premium`** (`#002E5D`). La regola CSS esiste —
+`#content-navbar.content-navbar-premium { background-color: #002e5d }`, `core.css:8519-8520` — e
+la classe **`content-navbar-premium` non compare in NESSUN markup del kit**: zero file su tutti
+gli `.html` e `.shtml`. È esattamente la classe di difetto che `CENSIMENTO.md` registra su
+`segments-*` («morta per ammissione del CSS stesso») e su `ctrl-btn-*` («un handler JS senza
+bersaglio»): *una regola viva senza nessuno che la attivi*.
+
+Restano due sospetti più piccoli, senza **nessuna** occorrenza del valore in tutto il CSS del
+kit: `input/state/background-success` (`#047B42`) e `color/green/60` (`#00A751`). E uno da
+misurare con la cautela del perimetro: `color/feedback/background/notification` (`#FF0000`), che
+`CLAUDE.md` dà come reso sul badge della campanella — ma la stringa `badge` non compare in
+`core.css`, quindi l'ancora va cercata in un altro foglio prima di concludere.
+
+### Cancello
+
+Nessuna scrittura in Figma: il giro è una misura, e l'unico difetto che produce una decisione —
+i due token `premium` — è una **cancellazione**, che per la direttiva del 28/08 passa dal
+censimento sui quattro carrier e la fa l'utente dall'interfaccia. In `RESIDUI.md` §103.
+Artefatti `__col_*.html` ripuliti dal `finally`. Ultimo cancello valido: giro 372, identico 4/4.

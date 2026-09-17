@@ -1325,6 +1325,29 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   altrimenti l'algebra non torna a nessuna scelta di pesi. (La nota vecchia «Figma divide in
   parti uguali» vale solo dove i pesi non ci sono.)
 
+### I colori (censiti sul DOM il 17/09, `tools/gate/sonda_colore.mjs` — non ri-derivare)
+
+51 pagine × 4 larghezze, zero saltate: **82 firme, 57 938 occorrenze**, e la palette regge —
+**fuori palette 227, lo 0,39%**. Il **ruolo fa parte della firma** (`testo · fondo · bordo ·
+svg-fill · svg-stroke · ombra`), perché lo stesso `#0047BB` come testo e come fondo sono due
+decisioni e il file le tiene su due rami. Le 25 firme fuori si classificano tutte: marchi di terzi
+(i tre di **Mastercard**), **default di Bootstrap mai ristilati** (`#555555` dell'`input-group-addon`,
+`#3C763D`/`#A94442` degli stati, `#EEEEEE` dell'`hr`, `#DDDDDD` del bordo tabella), la tavolozza di
+`progress-bar-extra` (`#458CFB` · `#F0873C` · `#FBCD45`) e `#DBE8F8`, che il file conosce solo come
+campione di documentazione. Il difetto vero è uno: `color/navy/premium` (`#002E5D`) ha la regola
+CSS (`core.css:8519`) e **la classe `content-navbar-premium` non compare in nessun markup** —
+RESIDUI §103.
+
+⚠⚠ **E il verso opposto è governato dal PERIMETRO, non dal file: una sonda sugli ELEMENTI non vede
+tre cose intere.** Il join accusava 35 tinte di prodotto «non rese» su 63, e quindici sono fuori
+dalla portata dello strumento: gli stop di **gradiente** (si legge `background-color`, non
+`background-image` — i 14 `color/gradient/*` e il conic dell'anello utente), i **pseudo-elementi**
+(`getComputedStyle(e)` non descrive il suo `::before`: le tracce degli slider, e in questo kit
+anche il filetto della tab, i pallini delle liste e la freccia del popover), e gli **stati da
+interazione**. *Il perimetro di un censimento non è solo quante pagine e quante larghezze: è la
+CLASSE DI NODO che lo strumento sa descrivere — e senza dichiararla, tre limiti dello strumento si
+leggono come trentacinque difetti del file.*
+
 ### La tipografia (censita sul DOM il 17/09, `tools/gate/sonda_typo.mjs` — non ri-derivare)
 
 51 pagine × 4 larghezze, zero saltate. **L'unità non è un numero, è la COMBINAZIONE** — famiglia,
