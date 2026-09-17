@@ -6612,35 +6612,32 @@ orfana. Misurato il 17/09:
 *Il difetto della vecchia voce era di metodo, non di numero: avevo incrociato «il valore più
 frequente della page» con «i letterali di questa sezione», che sono due censimenti diversi.*
 
-### §91-b-bis — Che cosa resta davvero letterale, e perché non l'ho toccato
+### §91-b-bis — CHIUSA per Breakpoint il 17/09; resta Motion e le briciole
 
-Dopo i giri 359 e 360 i fill autorati letterali della page sono **733 contro 2563 legati**
-(erano 1159 / 2157). Restano addensati in due sezioni, e per ragioni diverse:
+La voce chiedeva una decisione di colore sui 396 letterali di `Breakpoint, Grid & Layout`, e
+l'utente ha scelto «estendo la banda dove ha senso». Il censimento per blocco ha cambiato la
+premessa: in quei blocchi il colore **non** codifica la banda, codifica il **ruolo**, e sono i
+blocchi a dichiararlo con la propria `Legenda` («Colonna», «Margin», «Gutter», «Offset (colonne
+vuote)»). Eseguito su quella base — dieci token `diagram/*`, 436 nodi, zero colori non
+classificati — e la banda applicata dove la banda è il soggetto: le barre di `Larghezza
+Contenuto` (già legate) e i quattro badge di banda. Cronaca in `DIARIO.md`, giro 362.
 
-| sezione | letterali | perché |
-|---|---:|---|
-| Motion | 235 | UI **simulata** in movimento — bottoni, card, drawer a corpi liberi. Dichiarato nel §9 di `scratchpad/verifica-foundations.md`. ⚠ Quella dichiarazione copre gli **80 TEXT**, non i 235 fill: il resto è da ri-misurare |
-| Breakpoint, Grid & Layout | 396 | i blocchi `Spacer` che illustrano colonne e gutter |
-| Color · Spacing · Elevation · Typography · Radius | 35 · 27 · 16 · 11 · 9 | non misurati uno per uno |
+**Che cosa resta letterale sulla page**, e con quale ragione:
 
-**Il caso di Breakpoint è una decisione di colore, non un difetto misurabile, e per questo si
-ferma qui.** Lo stesso ruolo — un blocco che illustra una colonna — è disegnato in nove tinte:
-`#8c5cdb` ×144 (i sei blocchi di `Wrap Patterns`), `#4a90d9` ×69 e `#2e73fa` ×62 (`Lo scheletro
-di una pagina` e la tabella), `#f2f2f5` ×28 (`col-1`…`col-12`), `#f5f5f5` ×48, più `#e5e7eb`,
-`#cbd5e1`, `#eef2ff`, `#ff6b6b`. E **la convenzione intenzionale esiste e si vede in un blocco
-solo**: in `Larghezza Contenuto` i 28 `Spacer` sono legati a `accent/xs|sm|md|lg`, cioè il
-colore **codifica la banda**. Negli altri blocchi una tinta sola per blocco non codifica
-niente.
+| | fill | stroke | perché |
+|---|---:|---:|---|
+| Motion | 235 | 71 | UI **simulata** in movimento. ⚠ La dichiarazione del §9 di `scratchpad/verifica-foundations.md` copre gli **80 TEXT**, non i 306 paint: il resto è da ri-misurare |
+| Accessibility | 3 | 33 | i 28 `#E0E0E3` sono i bordi dei controlli simulati — stessa classe di Motion, non misurata |
+| Color · Spacing · Elevation · Typography · Radius · Stroke | 35 · 27 · 16 · 11 · 9 · 1 | 0 · 0 · 1 · 0 · 0 · 0 | non misurati uno per uno |
+| Breakpoint · Tassonomia | **0** · **0** | **0** · 1 | chiusi |
 
-Le tre uscite, e nessuna è misurabile dal kit (Foundations non ha un'ancora per il colore di
-un proprio diagramma):
-1. estendere la convenzione della banda dove ha senso (i blocchi che parlano di bande);
-2. un token unico per «blocco d'illustrazione» dove la banda non c'entra;
-3. lasciare tinte diverse per blocco, e allora **dichiararlo** (regola §7), o il prossimo
-   censimento le uniforma.
-
-⚠ Tre valori — `#e5e7eb`, `#cbd5e1`, `#eef2ff` — sono della palette di Tailwind, quindi almeno
-una parte è **materiale incollato**, che per la regola §2 non deve avere un token mai.
+⚠ **La classe che resta aperta ha un nome preciso: «UI simulata», e non è mai stata misurata
+come popolazione.** È dichiarata su 80 TEXT di Motion e vale plausibilmente per i 306 paint di
+Motion e i 36 di Accessibility, ma «plausibilmente» è esattamente la parola che questo file
+non accetta: il predicato che la deciderebbe è *questo nodo simula un componente del kit, o
+disegna il diagramma della tavola?*, e sui 255 punti delle curve di easing la risposta era la
+seconda (giro 360). Fino a quella misura, «è simulata» non è una dichiarazione: è un'ipotesi
+che copre 342 nodi.
 
 ### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento
 

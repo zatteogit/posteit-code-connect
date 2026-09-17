@@ -21320,3 +21320,91 @@ tabella tornano **tutte e 28**, arrotondamento compreso (`col-2` a md: 160,67 �
 > overclaim di otto volte: i confronti veri sono 22 numerici e 162 sull'alias, e i 13 rimasti
 > sono dichiarati uno per categoria. *Quando un censimento assolve, il numero da leggere non è
 > il risultato ma la popolazione* — questa volta letto prima di scriverlo, non dopo.
+
+## Giro 362 — 17/09 · Breakpoint: il colore non codificava la banda, codificava il RUOLO — e a dirlo erano le legende del blocco
+
+Scelta dell'utente sulla domanda di §91-b-bis: *«estendo la banda dove ha senso»*, cioè
+`accent/xs|sm|md|lg` dove il blocco parla di bande e un token unico d'illustrazione dove non
+c'entra. Il censimento per blocco ha però cambiato la premessa **prima** di eseguire, e la
+scelta è stata applicata su quella nuova.
+
+### La premessa era sbagliata, e il blocco la smentisce da sé
+
+Avevo scritto che la convenzione intenzionale è la banda, «viva in un blocco solo». Falso: in
+`Breakpoint & Griglia` e in `Push & Offset` il colore è dichiarato da una **`Legenda`** dentro
+il blocco — «Colonna», «Margin», «Gutter», «Contenuto», «Offset (colonne vuote)». Cioè il
+colore codifica il **ruolo**, e la dichiarazione è già lì, scritta dall'autore.
+
+> **Una legenda è la dichiarazione del ruolo, e rende il difetto leggibile senza il kit.** Il
+> ruolo «colonna piena» era disegnato in **tre** tinte — `#2e73fa` nei due blocchi che lo
+> dichiarano, `#4a90d9` su `Content Recipes`, `#8c5cdb` su `Wrap Patterns` — e il ruolo
+> «colonna vuota» in tre (`#cbd5e1` dichiarato, più `#e0e0e0` e `#e5e7eb`). *Quando una tavola
+> porta una legenda, il valore giusto non si vota: è quello che la legenda dichiara.* Da qui i
+> token, che prendono il valore dal blocco con la legenda e non dalla maggioranza dei nodi —
+> che avrebbe dato il purple di `Wrap Patterns`, 144 contro 62.
+
+### La banda resta dove la banda è il soggetto
+
+Due posti: `Larghezza Contenuto`, che già lega le barre a `accent/<banda>`, e i **quattro badge
+di banda** di `Breakpoint & Griglia`, che erano `#1f1f1f` per XS/SM/MD e `#3d3e40` per LG.
+Legati ai quattro accent, cioè alla convenzione della sezione sorella: le due tavole ora
+dicono la stessa cosa nello stesso modo, e il badge LG non è più di un grigio diverso dagli
+altri tre.
+
+### Il nodo che sembra un blocco e invece è una PISTA
+
+Su `Larghezza Contenuto` ogni riga `col-N` è uno `Spacer` a piena larghezza (`#f2f2f5`) con
+**dentro** un secondo `Spacer` legato a `accent/<banda>`. Due nodi annidati, due ruoli: la
+pista e la barra. Un censimento che legge il fill esterno vede un grigio e lo classifica come
+«blocco d'illustrazione senza token»; è `diagram/track`, e si riconosce solo dall'annidamento.
+
+### ⚠ LG era l'anomalia quattro volte nello stesso blocco
+
+| | XS · SM · MD | LG |
+|---|---|---|
+| badge | `#1F1F1F` | **`#3D3E40`** |
+| pastiglia dell'intervallo | `#EEF2FF` | **`#DBEAFE`** |
+| bordo della scatola | `#D0D0D0` | **`#2E73FA`** (blu) |
+| spessore del bordo | 1 | **1,5** |
+
+Quattro campi indipendenti, quattro volte la stessa banda. *Non sono quattro coincidenze: è la
+firma di un elemento disegnato in un momento diverso dai suoi fratelli* — e nessuna delle
+quattro muove un pixel, quindi il cancello non può vederle. La sola che si vede a occhio è il
+bordo blu, e l'ho trovata **guardando lo screenshot dopo aver legato i fill**: le altre tre le
+ha trovate il censimento delle firme.
+
+### Che cosa è stato legato
+
+Dieci token nuovi in `.Documentation` — `diagram/column`, `column-empty`, `margin`, `gutter`,
+`track`, `surface`, `band-chip`, `border/box`, `border/grid`, `border/cell` — e **436 nodi**:
+
+| | n | |
+|---|---:|---|
+| `diagram/column` | 275 | le colonne piene dei quattro blocchi |
+| `diagram/surface` | 50 | fondi di cella, legenda, riga |
+| `diagram/track` | 28 | le piste delle barre |
+| `diagram/border/grid` | 24 | le cornici a 12 colonne di `Wrap Patterns` |
+| `diagram/border/cell` | 11 | i filetti interni ai riquadri `Demo` |
+| `diagram/column-empty` | 11 | offset e resto |
+| `diagram/margin` · `band-chip` · `border/box` | 9 · 4 · 5 | |
+| `accent/xs|sm|md|lg` | 4 | i badge di banda |
+| `divider/color/rule` | 8 | otto filetti verticali 1×24 che erano `#E0E0E0` letterale |
+| `section/color/surface/default` | 6 | i riquadri bianchi, che **non** sono il gutter |
+
+> **La prova che il classificatore è giusto non è il totale: è lo ZERO degli ignoti.** La
+> passata stampava, accanto ai conti, ogni colore che non sapeva classificare: `{}`. I 396 fill
+> letterali del blocco si partizionano **esattamente** nei ruoli dichiarati, senza resto — che
+> è una verifica più forte di «ne ho legati 396», perché un classificatore incompleto avrebbe
+> lasciato un residuo con un nome.
+
+⚠ E due valori identici sono finiti su token diversi **di proposito**: il bianco del campione
+«Gutter» è `diagram/gutter` (il vuoto fra due colonne, dichiarato dalla legenda), il bianco dei
+riquadri `Demo` è `section/color/surface/default`. *Lo stesso numero su due ruoli non è una
+duplicazione da collassare: è la ragione per cui i token hanno un nome.*
+
+### Cancello
+
+Quattro parti **identiche al baseline** (`1451243761 · 3716707128 · 1553767267 · 3976820568`),
+204 frame, zero stantie, zero sbordi. Le dieci altezze di Foundations invariate. `Breakpoint,
+Grid & Layout` passa a **zero** fill letterali (642 legati) e **zero** stroke letterali (49
+legati); i fill letterali della page vanno da 1159 (ieri mattina) a **337**.
