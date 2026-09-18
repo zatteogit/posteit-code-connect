@@ -1009,9 +1009,16 @@ nel DOM le due rese sono indistinguibili, ed è per questo che in Figma le varia
 `tone=recommended` hanno la firma identica (78×24, stesso fondo, stesso testo) — non è un
 duplicato della libreria, è il kit.
 
-Da decidere kit-side: se `recommended` deve distinguersi (un fondo diverso, o un'icona) o se la
-classe va tolta. Finché resta, Figma la tiene — regola dell'ancora — con la ragione dichiarata
-nella descrizione del set `.tag`.
+**DECISIONE DELL'UTENTE (18/09): `recommended` DEVE distinguersi, e la domanda al kit è COME.**
+Non è quindi codice morto da togliere: è una regola mai scritta. Quello che serve dal kit è una
+decisione di disegno — un fondo diverso, un'icona, un bordo — e finché non arriva Figma tiene la
+variante `tone=recommended` per la regola dell'ancora, con la ragione dichiarata nella descrizione
+del set `.tag`.
+
+> *Una classe chiamata `recommended` che rende identica alla base non è una scelta: è un
+> modificatore a cui nessuno ha dato un valore.* La prova che lo distingue da un duplicato è che il
+> nome porta un'intenzione — «consigliato» è un'informazione che il markup vuole dire — mentre il
+> CSS non la rende visibile a nessuno.
 
 ## §44 — `:active:focus` su un bottone torna ai valori di BOOTSTRAP, e il ring sparisce (18/09)
 
@@ -1127,6 +1134,16 @@ da sé, e sono l'unica cosa che l'utente legge come «qui manca del testo».
 in CSS puro non si può, ma il JS che il kit già carica potrebbe aggiungere una classe quando
 `scrollHeight > clientHeight`, come fa `doEqualize` per le altezze. In alternativa i puntini vanno
 tolti e il troncamento resta muto, che è il comportamento di `-webkit-line-clamp`.
+
+**DECISIONE DELL'UTENTE (18/09): Figma TIENE la propria resa, e la divergenza è dichiarata.** Il
+file usa `maxLines`, quindi mostra i puntini **solo dove tronca davvero**: 13 casi su 60 invece di
+60 su 60. È una divergenza voluta dalla resa del kit, ed è l'unica di questo tipo presa finora.
+
+> **La fedeltà alla resa è il criterio finché la resa è una DECISIONE; quando è un difetto, la
+> fedeltà lo copia.** Riprodurre il kit alla lettera qui vorrebbe dire disegnare «…» in fondo a
+> 47 testi che finiscono da sé — cioè mettere nel design system la cosa che questa segnalazione
+> chiede di togliere. *Il confine non è «quanto è grande la differenza»: è se dall'altra parte
+> c'è qualcuno che ha scelto.*
 
 > **Un pezzo che non ha uno stato «spento» non è un pezzo, è una decorazione.** Il `::before` è
 > disegnato bene — fondo bianco, maschera, posizione — e nessuno gli ha dato la condizione che lo

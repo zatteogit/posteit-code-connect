@@ -126,3 +126,4 @@ giro 384 · 18/09 · sezione Tokens su Foundations + accenti di Tassonomia · 14
 giro 387 · 18/09 · commenti aperti letti; §97 RIAPERTA (catena tutta FILL), §87 chiusa, ESCLUSI svuotato · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame)
 giro 389 · 18/09 · §110 chiusa (vocabolario di .box-message-default-small-icon), §111 aperta, snapshot enum rigenerato · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
 giro 390 · 18/09 · §108 e §100 chiuse, 12-quater chiusa con rilevatore nuovo, coda dichiarata su Radius · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 391 · 18/09 · §97 chiusa (pavimento invece di morsetto sul mosaico), tag/line-clamp/gradiente eseguiti · 1451243761 3716707128 1553767267 3976820568 · identico 4/4

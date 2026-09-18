@@ -23897,3 +23897,73 @@ quindi misurata e lasciata lì, con i numeri scritti.
 
 Altezze **identiche 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, 51 righe
 per parte. `node tools/gate/artefatti.mjs` → 0.
+
+---
+
+## Giro 391 (18/09) — le quattro decisioni dell'utente, e il mosaico chiuso da un cambio di meccanismo
+
+Quattro risposte, tre eseguite come dette e una **cambiata dalla misura**.
+
+### 1 · Il mosaico: il carrier fedele è un PAVIMENTO, non un morsetto
+
+L'utente aveva scelto «card che hugga + colonna che stira». Misurando il **kit** prima di eseguire, la
+forma giusta è risultata un'altra, e molto più piccola.
+
+`doEqualize` scrive **`min-height`**, e su `home` ha **due bersagli**:
+
+| banda | scope | bersaglio | valore |
+|---|---|---|---:|
+| xs · sm | `equalize-group-4` (`equalize-forced`) | **la CARD** | 389 · 397 |
+| md · lg | `equalize-mosaic-wrap-1` | **il `panel-wrap`** | 210 · 190 |
+
+Due scope perché a xs le tre card sono affiancate e uguali, a md il mosaico è 1 grande + 2 piccole e
+ad allinearsi sono solo i pannelli di testo.
+
+> ⚠⚠ **Il `FILL` di Figma e il `min-height` del kit sono meccanismi OPPOSTI che a riposo danno lo
+> stesso numero.** Uno è un morsetto — il contenuto che lo supera viene tagliato — l'altro un
+> pavimento, e il contenuto che lo supera cresce. *È per questo che nessun cancello li ha mai
+> distinti*, ed è esattamente il difetto che il commento aveva visto. Il carrier fedele
+> dell'equalizzazione non è `FILL`: è **`HUG` + `minHeight`**.
+
+Le due famiglie hanno **già** l'asse `breakpoint` — quindi niente variabile per modo, il numero sta
+sulla variante — e vivono **solo su `home`**: 12 istanze, 3 per banda. Cinque proprietà in tutto:
+`panel-wrap` a `HUG` + pavimento sulle varianti md e lg della card stretch, le card di md/lg/sm a
+`HUG`, e a sm il pavimento 397 sulla card.
+
+⚠ **Il pavimento di `lg` era sbagliato al primo colpo.** Avevo messo **208**, l'altezza naturale
+della variante larga 690, dove il kit dà **190**: l'istanza in pagina è larga 558 e il testo va a capo
+diversamente. *Un `minHeight` su una main è una costante, mentre il pavimento del kit è calcolato nel
+contesto: il numero si legge sull'ISTANZA, non sulla variante.*
+
+**La prova**: allungato il titolo nella colonna destra a md, `panel-wrap` 208 → 216, card 212 → 220,
+colonna 472 → 480, **riga 504 → 512**. A riposo: **delta 0 su tutte e quattro le bande** e quattro
+impronte identiche. *Il modello è cambiato, la geometria no.*
+
+Resta nominato, e c'era prima: a lg il `panel-wrap` rende **188** con contenuto **190**.
+
+### 2 · Il tag `recommended`: deve distinguersi, e la domanda al kit è COME
+
+Non è codice morto: è **un modificatore a cui nessuno ha dato un valore**. La prova che lo distingue
+da un duplicato è che il nome porta un'intenzione — «consigliato» è un'informazione che il markup
+vuole dire — mentre il CSS non la rende visibile. `CENSIMENTO.md` §43 aggiornata; in Figma la variante
+resta per la regola dell'ancora.
+
+### 3 · I puntini del line-clamp: Figma tiene la propria resa
+
+Il kit li disegna su **60 elementi su 60**, e solo **13** sono davvero troncati. Il file usa
+`maxLines` e li mostra solo dove tronca: divergenza **voluta**, scritta in `CENSIMENTO.md` §46.
+
+> **La fedeltà alla resa è il criterio finché la resa è una DECISIONE; quando è un difetto, la fedeltà
+> lo copia.** *Il confine non è «quanto è grande la differenza»: è se dall'altra parte c'è qualcuno
+> che ha scelto.*
+
+### 4 · Il gradiente segnaposto: dichiarato nel nome
+
+⚠ **E le istanze non erano due, erano OTTO**: §106-c contava le pagine (`landing` e `premium`), non i
+nodi — una per banda per pagina. Tutte e otto rinominate con la decisione nel nome, non lo stato:
+`content-multiwrap · SEGNAPOSTO: gradiente generato dal kit, non una scelta del sistema`.
+
+### Cancelli
+
+Quattro impronte **identiche** (1451243761 · 3716707128 · 1553767267 · 3976820568), somme identiche,
+204 frame, 51 righe per parte.

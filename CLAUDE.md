@@ -1555,7 +1555,17 @@ dichiara questa riga.
   `doEqualize` in **tutti e due i versi**. E nemmeno `WRAP` lo rompe: su una linea `120/120/120`, su
   due linee ogni linea prende il proprio massimo. Il limite vero è l'altro, che questo file dice già:
   *in una riga `WRAP` Figma pareggia per LINEA e il kit per GRUPPO.*
-  ⚠ **Ma il `FILL` su tutti non basta: un figlio `FILL` contribuisce al `HUG` del genitore col
+  ⚠⚠ **E il carrier FEDELE dell'equalizzazione non è `FILL`: è `HUG` più `minHeight`** (misurato il
+  18/09 sul kit, `home`, quattro larghezze). `doEqualize` scrive **`min-height`**, cioè un
+  **pavimento**: il contenuto che lo supera **cresce**. Il `FILL` di Figma è invece un **morsetto**:
+  il contenuto che lo supera viene tagliato. *Sono due meccanismi opposti che a riposo danno lo stesso
+  numero*, ed è per questo che nessun cancello li distingue. ⚠ E i bersagli del kit sono **due**, non
+  uno: su `home` a xs/sm l'equalizzazione sta sulla **card** (`min-height` 389 · 397), a md/lg sul
+  **`panel-wrap`** (210 · 190) — due scope con due selettori, perché a xs le card sono affiancate e
+  uguali e a md il mosaico è 1 grande + 2 piccole. ⚠ E il numero del pavimento si legge
+  sull'**ISTANZA**, non sulla variante: un `minHeight` su una main è una costante, mentre il kit lo
+  calcola nel contesto — la variante `lg` larga 690 dà 208 dove l'istanza larga 558 dà 190.
+  ⚠ **E il `FILL` su tutti non basta comunque: un figlio `FILL` contribuisce al `HUG` del genitore col
   proprio CONTENUTO, quindi una catena FILL fino alla foglia contribuisce ZERO.** Sul mosaico di
   `home` la colonna destra è `FILL` a cinque livelli (`col > card > wrap > panel-wrap`) e l'unica
   foglia `HUG` è il TEXT: allungando quel titolo da 30 a 60 **non si muove niente** — né la card, né

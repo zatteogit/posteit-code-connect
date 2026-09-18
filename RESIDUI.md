@@ -7060,7 +7060,79 @@ per nodo, con id e data, nel file citato.
 > una nota attaccata a un nodo: quando il nodo muore la nota resta, e nessun conteggio di
 > «commenti aperti» dice che è vuota.*
 
-## §97 — ⚠ RIAPERTA il 18/09 (giro 387): la chiusura misurava lo sbordo A RIPOSO, e il difetto è LATENTE
+## ~~§97~~ — CHIUSA il 18/09 (giro 391): il carrier fedele è un PAVIMENTO, non un morsetto
+
+**Decisione dell'utente: la forma fedele.** Ma la misura del kit ha cambiato che cosa vuol dire — e il
+risultato è molto più piccolo di quello che avevo proposto.
+
+### Il kit non equalizza le card: equalizza il `panel-wrap`, e lo fa con `min-height`
+
+Misurato sul DOM (`tools/gate/sonda_dom.mjs`, `home`, quattro larghezze):
+
+| banda | scope del kit | bersaglio | valore |
+|---|---|---|---:|
+| xs | `equalize-group-4` (`equalize-forced`) | **la CARD** (`.panel-cards`) | `min-height: 389` |
+| sm | idem | **la CARD** | `min-height: 397` |
+| md | `equalize-mosaic-wrap-1` | **il `panel-wrap`** | `min-height: 210` |
+| lg | idem | **il `panel-wrap`** | `min-height: 190` |
+
+Due scope diversi, due bersagli diversi — perché a xs/sm le tre card sono affiancate e uguali, a md/lg
+il mosaico è 1 grande + 2 piccole e a doversi allineare sono solo i pannelli di testo. E in tutti e
+quattro i casi il carrier è **`min-height`**, cioè un **pavimento**: il contenuto che lo supera
+**cresce**.
+
+> ⚠⚠ **Il `FILL` di Figma e il `min-height` del kit non sono lo stesso meccanismo: uno è un morsetto,
+> l'altro un pavimento.** È tutta qui la differenza che il commento aveva visto. *Il carrier fedele
+> dell'equalizzazione non è `FILL`: è `HUG` più `minHeight`* — e quando l'ho capito la correzione è
+> passata da «cambiare famiglia di card» a cinque proprietà.
+
+### Che cosa è stato scritto
+
+Le due famiglie del mosaico hanno **già** l'asse `breakpoint`, quindi non è servita nessuna variabile
+per modo: il numero sta sulla variante. E le due famiglie vivono **solo su `home`** — 12 istanze, 3
+per banda — quindi il raggio d'azione è chiuso.
+
+| dove | prima | dopo |
+|---|---|---|
+| `card-picture_mosaic_stretch`, varianti **md** e **lg** | `panel-wrap` **FILL** | **HUG** + `minHeight` **208** (md) e **190** (lg) |
+| istanze **md** (2) | card `FILL` | **HUG** |
+| istanze **lg** (2) | card `FILL` | **HUG** |
+| istanze **sm** (2) | card `FILL` | **HUG** + `minHeight` **397** |
+| istanze **xs** (3) | già `HUG` | invariate |
+
+⚠ **Il pavimento di `lg` era sbagliato al primo colpo, e il numero giusto non stava nella main.**
+Avevo messo 208 — l'altezza naturale della variante, larga 690 — dove il kit dà **190**, perché
+l'istanza in pagina è larga 558 e il testo va a capo diversamente. *Un `minHeight` su una main è una
+costante, mentre il pavimento del kit è calcolato nel contesto: il numero si legge sull'ISTANZA, non
+sulla variante.*
+
+### La prova, che è quella che il commento chiedeva
+
+Allungato il titolo della card nella **colonna destra** a md, da 30 a 60 px di altezza, e riletto in
+chiamata pulita:
+
+| | prima | dopo |
+|---|---:|---:|
+| `panel-wrap` | 208 | **216** |
+| card | 212 | **220** |
+| colonna destra | 472 | **480** |
+| **riga** | 504 | **512** |
+| banda md | 5569,69 | **5577,69** |
+
+E a riposo, ripristinato il titolo: **delta 0 su tutte e quattro le bande** (6702,8408 · 5236,5386 ·
+5569,6924 · 5138, identiche alla base in repo) e **quattro impronte identiche**. *Il modello è
+cambiato, la geometria no* — che è la firma di una correzione di modello fatta bene.
+
+### ⚪ Resta nominato, e non è questa voce
+
+A **lg** il `panel-wrap` rende **188** con un contenuto di **190**: due pixel schiacciati. C'erano
+**prima** di questo giro e non dipendono dal `FILL` — il conto dei figli più i padding dà 190 e la
+scatola ne dà 188. È piccolo, è pre-esistente, ed è nominato qui perché un delta senza causa è aperto
+a qualunque dimensione.
+
+Testo delle due stesure precedenti:
+
+### §97 — RIAPERTA il 18/09 (giro 387): la chiusura misurava lo sbordo A RIPOSO, e il difetto è LATENTE
 
 Riaperta dall'utente su commento Figma (`1930716084`), con tre parole: *«no, quando il TITOLO si
 allunga in questo caso la card non si alza!!»*. Il pin cade su `12602:23425` a `(2350, 1376)`, e
