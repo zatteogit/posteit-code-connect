@@ -187,3 +187,61 @@ muove**, perché la banda è una variante e il modo non la tocca.
 | `tools/gate/sonda_stress_contenuto.mjs` | la sonda DOM, rilanciabile: `node tools/gate/sonda_stress_contenuto.mjs [--tsv]` |
 | `rc7-B-stress.png` · `rc7-B-campo-sborda.png` | il clone B e il ritaglio che mostra il valore che scrive sopra il label |
 | sezione Figma `11138:2232` | i cinque cloni A · B · C · D · E, lasciati sul file come vetrina |
+
+---
+
+## Esecuzione — α chiusa, β misurata (18/09, stesso giorno)
+
+Decisione dell'utente: correggere tutti e quattro. Ordine: dal più sicuro al più strutturale,
+col cancello delle altezze prima e dopo ogni passo.
+
+### α — CHIUSA, cancello identico 4/4 su due corse
+
+`textTruncation = 'ENDING'` + `maxLines = 1` su **25 TEXT `input-text`**: 13 su `text-field`,
+12 su `select`. Il discriminante fra le due popolazioni dentro `text-field` è il **sizing** e
+non il nome — i 16 a `FIXED/HUG` sono i `cents`, già corretti.
+
+**Il raggio d'azione è stato previsto prima di scrivere**, ed è ciò che ha reso sicura la
+correzione: sulle 204 bande i **304 `input-text` erano tutti alti 24**. Nessuno andava a capo,
+quindi la correzione è a resa zero *per costruzione*. Guardia per nodo sull'altezza di ogni
+variante durante la scrittura: zero mosse. Cancello identico anche alla **seconda corsa**,
+quella dopo aver toccato due consumatori — l'unica che vale.
+
+**Prova funzionale, in chiamata pulita**: 155 caratteri nel valore di un campo largo 436 →
+`input-text` **420×24**, campo **436×92 invariato**, inchiostro fuori **0**. Prima: **420×72**
+e 12px fuori, sopra il label.
+
+Dichiarato nelle descrizioni dei due set, con l'ancora e l'approssimazione dell'ellissi.
+
+### β — misurata, e la diagnosi del verbale sopra va corretta
+
+Tre misure nuove, e la prima rovescia il quadro:
+
+1. **Sulle 204 bande i 16 item inline huggano davvero** (96 e 129, non 232) — ma perché ogni
+   consumatore sovrascrive a mano `primaryAxisSizingMode`, `width`, `height` e `textAutoResize`.
+   **Sedici su sedici.** Il costo non è la resa: è che comporre inline non è plug&play.
+2. **Riprodotto da zero**: istanza vera, solo `HUG` sull'item, nessun altro override, etichetta
+   lunga → **232×172 col testo fermo a 196**. Il `text` è `FILL` dentro un genitore che hugga, e
+   Figma risolve la circolarità sulla larghezza *corrente* del figlio. Un override non basta.
+3. **Sandbox a tre modelli**: solo `text` **HUG + `maxWidth`** riproduce il kit (item 896×38,
+   sbordo 0, impilati). È `inline-block; max-width: 100%` tradotto.
+
+⚠ **Ma un cap globale non si può mettere**, perché la stessa main serve i 20 gruppi `stacked`
+(52 item): **51 hanno il testo su una riga e uno no** — «Accetto e sottoscrivo…» su
+`ui-elements-form xs`, testo 320×**48**. Con un cap più largo di 320 quell'item tornerebbe a una
+riga e sborderebbe: il cancello si muoverebbe di −24. *Il caso che vincola non è la popolazione,
+è l'unico che va a capo.*
+
+**Quindi il carrier è un asse** — `toggle-single` `width = fill | hug`, 16 → 32 varianti — con la
+mossa sicura già documentata: **rinominare** le 16 esistenti aggiungendo `width=fill` (rinominare
+non cambia l'id, le 68 istanze seguono e restano al comportamento di oggi), poi **clonare** per
+`hug`, rimettendo i `componentPropertyReferences` di `value` e `Focus Ring` **per nome di nodo**
+con la guardia `rimessi === attesi`. È un giro suo, col suo cancello.
+
+### γ e δ — non eseguite
+
+Restano come misurate. `γ` è la ricostruzione degli slot di `button-group` (uno solo, stesso nome
+su tutte e quattro le combinazioni) più il rimappaggio di Code Connect; `δ` è il passaggio della
+banda dal carrier variante al carrier modo su `abstract-registrazione-prelogin` e `form-row`, che
+tocca i consumatori. Ognuna è un giro con il proprio cancello: farne due a metà costa più che
+farne una intera.

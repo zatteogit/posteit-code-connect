@@ -4659,7 +4659,7 @@ esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
 
 Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.
 
-### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🔴 misurata il 18/09
+### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🟡 α CHIUSA, β misurata, γ·δ aperte (18/09)
 
 Ottavo giro sullo stress test, con una domanda diversa dai sette precedenti (posta
 dall'utente): non *«si può comporre?»* ma **«ogni componente regge al variare del
@@ -4692,6 +4692,65 @@ il combine li fonde. È la leva delle migrazioni, vista dal lato di chi compone.
 | β | **il toggle INLINE impila dentro sé stesso invece di allargarsi** | stessa stringa da 149 car.: kit (`.form-inline .form-check {display:inline-block}`, `core.css:4912-4916`) item **848×52** e i due **IMPILATI** (dy 60, unità +60); Figma item **232×172** — sette righe dentro 196 — e i due **affiancati** (+144). Causa: la main è `FILL/HUG` col figlio `text` a **FILL**, l'istanza inline porta l'override HUG, ma **nessun ramo hugga** → larghezza congelata a 196 qualunque cosa ci scrivi. È la §97 applicata alla **larghezza** | `text` a HUG nel ramo inline (asse su `toggle-single`, o item HUG con `maxWidth`) + `layoutWrap: 'WRAP'` sullo slot `Items` quando `layout=inline`. ⚠ Figma non ha `max-width: 100%`: il cap lo porta una variabile per modo, o si dichiara il limite |
 | γ | **`button-group`: cambiare `layout` butta via i bottoni** | quattro slot con nomi **diversi**; `inline → stacked` fa sparire il `button-solid` autorato e compaiono i **due bottoni di default** dell'altro slot. Parcheggiato, non distrutto (il ritorno lo restituisce) — ma in mezzo il lavoro è da rifare, **e costa dove serve di più**: a xs il kit impila, quindi chi traduce una schermata lo incontra per forza | **uno slot solo** con lo stesso nome su tutte e quattro le combinazioni — è la fusione che fa già funzionare `panel` e `toggle-group` — e `layout`/`responsive` che cambiano solo il layout di quello slot |
 | δ | **tradurre a un altro breakpoint: due gesti bastano quasi, tre VARIANTI non seguono il modo** | `05.02-DP` lg 1334 → xs 360 con modo esplicito + larghezza: **1741,19** contro i **1746** della banda SM composta a mano. ⚠ I due totali quasi combaciano e **non provano niente** (le 3 istanze in più sono i `form-row` che SM non ha: il −4,81 è una somma di difetti che si compensano). Struttura per struttura: **24 sbordi** — `abstract-registrazione-prelogin` resta `breakpoint=lg`, **1334 dentro un frame da 360** (sborda **974**); `form-row` resta `sm-md-lg`, due colonne da **131** dove kit e banda SM danno un campo pieno da **302** (e da lì l'icona esce di 179); `panel` su SM porta ancora l'asse `breakpoint` **collassato in library**, cioè quell'istanza non è stata riscambiata | pilotare la banda dal **modo** dove si può (è la forma dell'`header` in questo file), o **dichiarare** quanti e quali cambi di variante costa una traduzione. ⚠ `form-row` la variante giusta **ce l'ha** (`sm-md-lg → xs` impila conservando tutt'e due le colonne, 112 → 204): il difetto non è che manchi, è che **nessuno la muove** |
+
+#### 72z-α · CHIUSA il 18/09 — cancello identico 4/4 su due corse
+
+`textTruncation = 'ENDING'` + `maxLines = 1` su **25 TEXT `input-text`** — 13 su `text-field`
+(`8841:166211`) e 12 su `select` (`2019:4719`). Il discriminante fra le due popolazioni dentro
+`text-field` è il **sizing**, non il nome: i 16 `input-text` a `FIXED/HUG` sono i `cents`, ed
+erano **già** `ENDING`/`maxLines 1` — cioè il fratello che dà ragione al kit.
+
+**Il raggio d'azione è stato previsto PRIMA di scrivere**, ed è ciò che ha reso la correzione
+sicura: sulle 204 bande i **304 `input-text` erano tutti alti 24**, nessuno andava a capo. Quindi
+la correzione è a resa zero *per costruzione*, e infatti il cancello è identico — anche alla
+**seconda corsa**, quella dopo aver toccato due consumatori, che è l'unica che vale.
+
+**Prova funzionale, in chiamata pulita**: 155 caratteri nel valore di un campo largo 436 danno
+`input-text` **420×24** — una riga — campo **436×92 invariato**, inchiostro fuori **0**. Prima
+lo stesso nodo era **420×72** e dipingeva 12px fuori, sopra il label.
+
+Dichiarato nelle descrizioni dei due set, con l'ancora e l'**approssimazione**: sull'`<input>` il
+kit rende `text-overflow: clip`, cioè taglia **senza** ellissi, e Figma non ha «una riga sola
+senza ellissi». L'ellissi è il prezzo — ed è la stessa che il label paga già, ma là è esatta
+perché là il kit l'ellissi ce l'ha (`core.css:4849-4862`).
+
+#### 72z-β · Misurata il 18/09: il difetto è della MAIN, e il carrier è un ASSE — 🔴 da eseguire
+
+Tre misure nuove, e la prima rovescia la diagnosi del verbale:
+
+1. **Sulle 204 bande i 16 item inline HUGGANO** (larghi 96 e 129, non 232) — ma **perché ogni
+   consumatore sovrascrive le stesse quattro cose a mano**: `primaryAxisSizingMode`, `width`,
+   `height`, `textAutoResize`. **Sedici su sedici.** *Quando ogni consumatore sovrascrive la
+   stessa cosa, il difetto è della main* — e qui il costo non è la resa, è che comporre inline
+   non è plug&play.
+2. **Riprodotto da zero**: istanza vera di `toggle-single`, solo `HUG` sull'item, nessun altro
+   override, etichetta lunga → **232×172 col testo fermo a 196**. Il `text` è `FILL` dentro un
+   genitore che hugga, e Figma risolve la circolarità sulla larghezza **corrente** del figlio.
+   Un solo override non basta: ne servono quattro.
+3. **Sandbox a tre modelli** (contenitore 896 `HORIZONTAL` + `WRAP`, etichetta corta e lunga):
+
+   | modello | corta | lunga | |
+   |---|---|---|---|
+   | `text` FILL (oggi) | 40 · 48, stessa riga | item **1142**, sborda **246** | ✗ |
+   | `text` HUG | 40 · 48, stessa riga | item **1142**, sborda **246** | ✗ |
+   | **`text` HUG + `maxWidth`** | 40 · 48, stessa riga | item **896×38**, sbordo **0**, **IMPILATI** | ✓ |
+
+   Solo il terzo riproduce il kit (848×52 e impilati): è `inline-block; max-width: 100%` tradotto.
+
+⚠ **E un cap GLOBALE non si può mettere, perché la main serve anche ai 20 gruppi `stacked`** (52
+item): **51 hanno il testo su una riga e uno no** — «Accetto e sottoscrivo…» su `ui-elements-form
+xs`, testo 320×**48**. Con `HUG` + un cap più largo di 320 quell'item tornerebbe a una riga e
+sborderebbe: **il cancello si muoverebbe di −24 su quella banda**. *Il caso che vincola non è la
+popolazione, è l'unico che va a capo.*
+
+**Quindi il carrier è un asse sull'item**: `toggle-single` `width = fill | hug`, 16 → 32 varianti.
+La mossa sicura è quella già documentata in `CLAUDE.md`: **rinominare** le 16 varianti esistenti
+aggiungendo `width=fill` (rinominare NON cambia l'id, quindi le 68 istanze seguono e restano al
+comportamento di oggi), poi **clonare** per il valore `hug`. ⚠ `clone()` perde i
+`componentPropertyReferences` dei discendenti — qui `value` e `Focus Ring` — che vanno rimessi
+**per nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`. È un giro suo, col
+suo cancello.
+
 
 > **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
 > `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
