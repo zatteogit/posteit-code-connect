@@ -28,7 +28,13 @@ lavora. Tutto il resto si apre su richiesta.
 > sezione intera è vissuta ventisette giorni in `scratchpad/CLAUDE.md` — un `cd` dimenticato
 > in un `cat >>` — e nessuno la cercava perché il diario la citava **cinque volte** come
 > forma stabilita: non un buco, un **rinvio a un buco**, che è la classe di assenze che dura
-> di più. Il predicato non è rileggere il diario, è chiedere di ogni precedente citato **dove
+> di più. ⚠ **Ed è successo di nuovo, su `§72a-bis`** (scoperto il 18/09): il censimento
+> che autorizza ogni pubblicazione era citato **cinque volte** — da questo file, da `DIARIO.md`,
+> due volte dallo stress test e da `RESIDUI.md` stesso — e la sezione **non era mai stata
+> scritta**. Il predicato è sopravvissuto per caso in una riga di un HANDOFF. *Due occorrenze,
+> stesso numero di rimandi: un precedente citato cinque volte è esattamente quello che nessuno
+> apre.* Il controllo costa un `grep` del proprio riferimento e va fatto **quando lo si cita**,
+> non quando serve. Il predicato non è rileggere il diario, è chiedere di ogni precedente citato **dove
 > sta scritto**. ⚠ E un `CLAUDE.md` in una sottocartella non è un file di appunti: è una
 > **memoria scopata a quella directory**, che il motore carica lavorando lì dentro —
 > `find . -name CLAUDE.md -not -path './.git/*'` deve rispondere **uno**.
@@ -106,8 +112,12 @@ lavora. Tutto il resto si apre su richiesta.
   pubblicare le serve un nodo: un frame **«<prop> · carrier per Code Connect»**, 0×0, ABSOLUTE,
   senza fill, bloccato, con `visible` legato alla property, dichiarato nella descrizione del set.
   143 marcatori su 9 set, quattro impronte identiche. ⚠ **Dal 12/09 sono 135 su 8**: `push-1` e i suoi otto carrier sono stati rimossi da `grid-column` (decisione dell'utente) perche' la centratura della riga ha sostituito il modello, e nessuna delle 72 istanze la accendeva. *Il censimento delle property senza nodo
-  (`tools/gate/tier.js` non lo fa: v. la chiamata in RESIDUI §72a-bis) va rifatto prima di ogni
-  pubblicazione, perche' il dialogo lo dice solo a chi lo apre.*
+  (`tools/gate/tier.js` non lo fa: predicato, perimetro e controllo positivo stanno in RESIDUI
+  §72a-bis, **scritta il 18/09** — fino ad allora quel rimando non aveva un bersaglio) va rifatto
+  prima di ogni pubblicazione, perche' il dialogo lo dice solo a chi lo apre.* Ultima corsa 18/09:
+  **verde su 267 owner e 473 property non-VARIANT, 17 page su 17** — e il perimetro va contato
+  sulle page **tutte**, separatori `---` compresi, perche' un set finito li' dentro sarebbe
+  invisibile proprio al censimento che deve autorizzare la pubblicazione.
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
   02/09: *«l'atom in pratica non viene usato dall'utente, ma e' un elemento
   ripetibile/variabile»*). In Figma un nome che comincia con `.` o `_` **non entra nella

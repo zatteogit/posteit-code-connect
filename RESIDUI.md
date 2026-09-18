@@ -4693,6 +4693,78 @@ il combine li fonde. È la leva delle migrazioni, vista dal lato di chi compone.
 | γ | **`button-group`: cambiare `layout` butta via i bottoni** | quattro slot con nomi **diversi**; `inline → stacked` fa sparire il `button-solid` autorato e compaiono i **due bottoni di default** dell'altro slot. Parcheggiato, non distrutto (il ritorno lo restituisce) — ma in mezzo il lavoro è da rifare, **e costa dove serve di più**: a xs il kit impila, quindi chi traduce una schermata lo incontra per forza | **uno slot solo** con lo stesso nome su tutte e quattro le combinazioni — è la fusione che fa già funzionare `panel` e `toggle-group` — e `layout`/`responsive` che cambiano solo il layout di quello slot |
 | δ | **tradurre a un altro breakpoint: due gesti bastano quasi, tre VARIANTI non seguono il modo** | `05.02-DP` lg 1334 → xs 360 con modo esplicito + larghezza: **1741,19** contro i **1746** della banda SM composta a mano. ⚠ I due totali quasi combaciano e **non provano niente** (le 3 istanze in più sono i `form-row` che SM non ha: il −4,81 è una somma di difetti che si compensano). Struttura per struttura: **24 sbordi** — `abstract-registrazione-prelogin` resta `breakpoint=lg`, **1334 dentro un frame da 360** (sborda **974**); `form-row` resta `sm-md-lg`, due colonne da **131** dove kit e banda SM danno un campo pieno da **302** (e da lì l'icona esce di 179); `panel` su SM porta ancora l'asse `breakpoint` **collassato in library**, cioè quell'istanza non è stata riscambiata | pilotare la banda dal **modo** dove si può (è la forma dell'`header` in questo file), o **dichiarare** quanti e quali cambi di variante costa una traduzione. ⚠ `form-row` la variante giusta **ce l'ha** (`sm-md-lg → xs` impila conservando tutt'e due le colonne, 112 → 204): il difetto non è che manchi, è che **nessuno la muove** |
 
+#### 72a-bis · Le property SENZA NODO, e il verbale che per settimane non è esistito — ✅ verde, 18/09
+
+⚠⚠ **Questa sezione è stata scritta il 18/09, ed è la prima volta che esiste.** Fino a oggi
+`§72a-bis` era citata **cinque volte** — da `CLAUDE.md`, da `DIARIO.md`, due volte dai file dello
+stress test e una da questo stesso file — sempre come il posto dove stava scritto il censimento da
+rifare prima di ogni pubblicazione. *Non c'era.* È esattamente la classe di assenza che `CLAUDE.md`
+dichiara in testa come la più duratura: **non un buco, un rinvio a un buco**, che nessuno cerca
+perché i rimandi lo danno per stabilito. Il predicato è sopravvissuto per caso, in una riga di
+[`scratchpad/stress-provamatteoVOL/HANDOFF.md`](scratchpad/stress-provamatteoVOL/HANDOFF.md):
+*«`componentPropertyDefinitions` non-VARIANT senza `componentPropertyReferences`»*.
+
+**Perché esiste.** Figma **non pubblica** un componente che ha una property senza nodo — «Unused
+properties» nel dialogo di Publish. Non è un avviso: è un'esclusione **silenziosa** dal lato
+dell'API (la key risponde «not found» e il resto della libreria esce normale). È ciò che ha tenuto
+`grid-column` fuori dalla library, e per settimane le sei famiglie con `Is Link` ai nomi di prima
+del 03/09. Il dialogo lo dice **solo a chi lo apre**, quindi il censimento va rifatto a ogni giro
+che tocchi le property.
+
+**Il predicato**: per ogni owner (COMPONENT_SET, o COMPONENT fuori da un set), ogni chiave di
+`componentPropertyDefinitions` il cui `type` non è `VARIANT` deve comparire in almeno un
+`componentPropertyReferences` di un discendente. Tre termini che decidono il risultato:
+
+1. **le VARIANT si escludono** — non hanno bisogno di un nodo, e contarle accusa ogni set;
+2. **`skipInvisibleInstanceChildren = false`** — i carrier sono `0×0 ABSOLUTE` col `visible`
+   legato alla property, quindi **possono essere spenti**: col default del runtime il censimento
+   non li vede e accusa proprio i set che sono stati riparati;
+3. **dentro un'INSTANCE si legge il nodo ma non il riflesso** — i suoi figli sono la main di
+   qualcun altro, e i loro riferimenti non sono di questo owner.
+
+**Risultato del 18/09 — verde su 267 owner, 473 property, 17 page su 17:**
+
+| gruppo di page | owner | property non-VARIANT | riferimenti visti | senza nodo |
+|---|---:|---:|---:|---:|
+| Action 13 · Overlay 4 · Feedback 15 · Extra 2 | 34 | 62 | 757 | **0** |
+| Display | 95 | 224 | 866 | **0** |
+| Input 21 · Navigation 39 · Layout 15 · Content sections 18 | 93 | 187 | 846 | **0** |
+| Image assets 45 · Foundations 0 · Pages 0 · Cover 0 · .backup 0 | 45 | 0 | 0 | **0** |
+| le tre page `---` | 0 | 0 | 0 | **0** |
+| **totale** | **267** | **473** | **2 469** | **0** |
+
+Per tipo: **TEXT 167 · BOOLEAN 163 · SLOT 120 · INSTANCE_SWAP 23**.
+
+> ⚠ **Il perimetro precedente ne copriva 12, di page, e questo 17.** Le cinque in più — `Cover`,
+> `.backup` e le **tre** chiamate `---` — sono tutte a zero owner, quindi il totale resta
+> confrontabile; ma finché non erano visitate, *un set finito lì dentro sarebbe stato invisibile al
+> censimento che doveva autorizzare la pubblicazione.* Un separatore è una page a tutti gli effetti.
+
+**Il controllo positivo, che è ciò che rende credibile lo zero.** Uno zero si legge identico a un
+predicato rotto, quindi va falsificato: il censimento conta anche i nodi **«<prop> · carrier per
+Code Connect»** e trova **135 carrier su 8 set** — `button-default` 40 · `button-icon` 36 ·
+`button-solid` 32 · `button-default_on-color` 12 · `link` 6 · `title-link` 6 · `form-fieldset` 2 ·
+`navigation-lever-strip` 1 — cioè **alla cifra** i numeri che `CLAUDE.md` dichiara dopo la rimozione
+di `push-1`. E **8 property dipendono SOLO da quel carrier**: i sei `Is Link`, il `mode-center` di
+`navigation-lever-strip` e lo `sr-only` di `form-fieldset`. *Togliendo quei nodi il censimento
+accuserebbe otto set: sta guardando esattamente dove si decide la pubblicazione.*
+
+**Fatto nello stesso giro: la fotografia dei nomi di set era stantia, ed è stata rigenerata.**
+`scratchpad/cc/nomi-set.txt` dichiarava 268 owner, il file ne ha 267. Il **join per ID** — non per
+nome: l'id è la chiave, il nome è la didascalia — spiega **ogni unità**:
+
+| | |
+|---|---|
+| **usciti 2** | i due set marcati `⛔ DEPRECATO`, cancellati dall'utente dall'interfaccia **come la fotografia stessa prevedeva**: `posteid-user-link` (Display) e il `popover` vecchio (Overlay) |
+| **entrato 1** | `business-account` (Image assets, `22628:38`) |
+| **cambiati page 2** | `.content-pattern` e `.content-pattern-reverse`, da `Layout` a `Content sections` |
+
+> **Un confronto dei soli CONTI avrebbe detto «−1», e si sarebbe letto come una perdita.** Sono
+> **cinque** movimenti che quasi si annullano, e a dire quali è solo il join. *Il conto dice che c'è
+> una differenza; i nomi dicono quale; l'id dice se è la stessa cosa.* Dopo la rigenerazione
+> `tools/check_template_names.mjs` resta verde — ma prima era verde **contro una fotografia che
+> conteneva due set cancellati**, che è il verde stantio già dichiarato in `CLAUDE.md`.
+
 #### 72z-α · CHIUSA il 18/09 — cancello identico 4/4 su due corse
 
 `textTruncation = 'ENDING'` + `maxLines = 1` su **25 TEXT `input-text`** — 13 su `text-field`

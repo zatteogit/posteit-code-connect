@@ -12,8 +12,8 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 16 · Action 13 · Display 96 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 5 · Layout 17 · Image assets 44 · Extra 2 · Foundations 0  =  268
+#   Content sections 18 · Action 13 · Display 95 · Feedback 15 · Input 21 · Navigation 39 ·
+#   Overlay 4 · Layout 15 · Image assets 45 · Extra 2 · Foundations 0  =  267
 #
 # ⚠ 16/09 (quarto aggiornamento): `popover` e' stato RIFATTO. Il set vecchio (11830:83) resta in
 # fotografia col marcatore `⛔ DEPRECATO` finche' una persona non lo cancella, quello nuovo e'
@@ -56,22 +56,34 @@
 #
 # page	nome	id
 
+# ⚠ 18/09 (quinto aggiornamento): rigenerata durante il censimento delle property senza nodo. Il
+# join per ID fra questa fotografia e gli owner vivi spiega OGNI unita' dei 268 -> 267:
+#   USCITI 2 — i due set marcati «⛔ DEPRECATO», che l'utente ha cancellato dall'interfaccia come
+#     la fotografia stessa prevedeva: `posteid-user-link` (Display) e il `popover` vecchio (Overlay).
+#   ENTRATO 1 — `business-account` (Image assets, 22628:38).
+#   CAMBIATI PAGE 2 — `.content-pattern` e `.content-pattern-reverse`, da Layout a Content sections.
+# *Il join si fa per ID e non per nome: l'id e' la chiave, il nome e' la didascalia.* Un confronto
+# dei soli CONTI avrebbe detto «-1» e sarebbe stato leggibile come una perdita; sono cinque
+# movimenti che si annullano quasi tutti, e solo il join dice quali.
+
+Content sections	.content-pattern	13803:5119
+Content sections	.content-pattern-reverse	14014:5341
 Content sections	abstract-default	3155:74312
 Content sections	abstract-login	2958:18847
 Content sections	abstract-logo	2894:47135
 Content sections	abstract-registrazione-prelogin	2287:5937
 Content sections	abstract-vol	2935:57382
 Content sections	abstract_my-poste	3447:63563
+Content sections	content-campaign	22639:3292
 Content sections	content-cards	21657:13590
 Content sections	content-outcome	21679:136207
 Content sections	content-panel	21834:5589
 Content sections	content-search	21679:136252
+Content sections	content-showcase	22639:137302
 Content sections	content-stepper	22168:122540
 Content sections	hero-content-double	15631:5930
 Content sections	hero-homepage	3657:96423
 Content sections	hero-intro	12357:2958
-Content sections	content-campaign	22639:3292
-Content sections	content-showcase	22639:137302
 Action	.button-group-chip-multiple	9187:14846
 Action	.button-group-chip-single	18462:10174
 Action	.ripple	19417:23
@@ -104,7 +116,6 @@ Display	.media-trendy-subject	8847:24224
 Display	.offer-box	8827:10724
 Display	.panel-showcase-image	11777:62
 Display	.posteid-logo-spid	18462:11807
-Display	⛔ DEPRECATO — posteid-user-link	18462:11862
 Display	abstract-advantage	12415:18271
 Display	accordion	10712:139
 Display	accordion-header-pills	2448:21952
@@ -259,12 +270,9 @@ Navigation	tab-vertical-item	11314:454
 Overlay	.modal-header	11964:70
 Overlay	.scrim	16361:111170
 Overlay	modal	2610:35267
-Overlay	⛔ DEPRECATO — popover (palloncino fisso)	11830:83
 Overlay	popover	22645:162
 Layout	.content-editable-area	17985:401
 Layout	.content-multiwrap-pattern	15136:5866
-Layout	.content-pattern	13803:5119
-Layout	.content-pattern-reverse	14014:5341
 Layout	.grid-column	17982:61
 Layout	.grid-row	17982:72
 Layout	.offcanvas-item	17996:2650
@@ -279,6 +287,7 @@ Layout	form-fieldset	17985:1257
 Layout	form-row	22255:134527
 Layout	panel	11765:3880
 Image assets	.page-background	12890:116781
+Image assets	business-account	22628:38
 Image assets	cart-promo	17464:46
 Image assets	ico-cloud-assistenza-01	15600:46
 Image assets	ico-cloud-consulente	14743:115444
