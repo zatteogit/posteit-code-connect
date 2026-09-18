@@ -169,3 +169,38 @@ frame pinnato a xs: carrier FLOAT risolve 354 (giusto), property VARIANT risolve
 Tolti i quattro pin → cancello identico 4/4 di nuovo, e la prova rende: cambiando il modo del
 frame da lg a xs la variante passa lg→xs, l'istanza 1334→360, lo sbordo 974→ZERO.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 397 · 18/09 · §72z-bis CHIUSE tutte e tre: iota, kappa, lambda — i testi che non potevano crescere.
+lambda: un SOLO nodo (11961:72, il `Modal title` della main `.modal-header/kind=default`, piu' il
+gemello `kind` del basic) da textAutoResize NONE a HEIGHT; le sei varianti di `modal` sono riflessi
+e hanno assorbito da se'. 3 righe -> header 145 contro 144,4219 del kit: +0,58, che e' l'arrotondamento
+a intero della scatola di un TEXT gia' dichiarato (interlinea 37,1429 = 26 x 1.42857143). Si paga 0,58
+per togliere 74, e l'inchiostro fuori passa da 15,18 a ZERO.
+⚠ La descrizione del set LO DICEVA DAL 05/08 — «con un titolo lungo l'header cresce (misurato
+70,14 -> 181,56)» — e l'header non cresceva: la ragione era scritta, il carrier no. *Una descrizione
+che dichiara il comportamento giusto non prova che il modello lo esegua, e siccome la ragione c'era
+nessuno e' andato a guardare il carrier.*
+⚠ E il bordo stava nel PADDING: paddingBottom 17 = 16 + il border-bottom 1px #e5e5e5 di Bootstrap che
+il kit non toglie. Il totale tornava a 70,14 e il filetto grigio sul giallo non si vedeva. Ora stroke
+bottom vero (INSIDE + strokesIncludedInLayout), padding 16/16, altezza invariata. Caduto anche il clip
+(nel kit `.modal-header` rende overflow: visible, misurato).
+iota: radice FIXED, badge ABSOLUTE a (0 , 5.6) come il ::after del kit, box-heading FILL/HUG con
+minHeight 24 — il 24 era un TETTO, ora e' un PAVIMENTO — testo HEIGHT+FILL. Prova a 358: larghezza
+COSTANTE, altezza 44 -> 120, box-heading 330 e rientro 38, i due numeri del kit alla cifra.
+kappa: document-title HEIGHT+FILL, box-body FILL (quattro varianti su sei erano HUG), clip via da
+radice e box-body. Prova a 1090 con 215 caratteri: 86 / 54 / 1034 — i TRE numeri del kit alla cifra.
+⚠⚠ E il verbale di kappa confrontava DUE FORME DIVERSE dello stesso selettore: core.css:11274
+(`.list-file .box-rack .box-wrap:has(.icon) a`) toglie background-image e rientro, quindi
+`.list-file li a` ha due rese — la semplice tiene la larghezza e va a capo, quella in box-rack si
+ALLARGA come fa Figma. Concludevo «il kit va a capo dove Figma si allarga»: falso. Il difetto vero
+era il RITAGLIO (kit overflow: visible) piu' il non-andare-a-capo a spazio esaurito.
+*Prima di applicare a un secondo caso il rimedio del primo si confrontano le ANCORE: su iota il badge
+andava reso assoluto, su kappa sarebbe stato sbagliato — e a separarli e' una riga con :has() che
+nessun grep sul nome della classe fa emergere.*
+RAGGIO D'AZIONE, misurato prima di ogni scrittura: `modal` ZERO consumatori sulle 204 bande (controllo
+positivo: 1496 istanze e 71 famiglie su 12 frame) e zero su Overlay/Feedback/Display/Content sections
+(2582 istanze viste); `password-requirement` ZERO ovunque (coerente con la sua ancora SOLO-VETRINA);
+`list-file-item` SEDICI, 4 per banda su ui-elements-form, tutte FILL/HUG — cioe' il cancello copre
+kappa e NON copre gli altri due. ⚠ Il primo censimento aveva risposto frameTotali: 0 — l'em dash che
+non sopravvive al trasporto verso use_figma, trappola gia' scritta e pagata un'altra volta.
+La seconda corsa del cancello e' quella DOPO aver attraversato i 16 consumatori: non e' il verde stantio.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

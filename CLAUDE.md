@@ -788,6 +788,16 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
 > **degrada il gate** (`// cc-gate: nodo-assente-dichiarato`, `valore-non-mappato-dichiarato`
 > — per **coppia** asse/valore, così un valore nuovo torna a essere un problema).
 
+> ⚠⚠ **E la regola ha un rovescio: una descrizione che DICHIARA il comportamento giusto non
+> prova che il modello lo esegua — anzi, lo protegge dall'essere verificato.** La descrizione di
+> `.modal-header` scriveva dal 05/08, testualmente, *«con un titolo lungo l'header cresce (misurato
+> 70,14 → 181,56)»*, e il TEXT era `textAutoResize: NONE`: l'header non cresceva di un pixel, e
+> l'inchiostro dipingeva 15,18 fuori dalla scatola. Un censimento che legge le descrizioni in cerca
+> di ciò che è dichiarato **assolve** quel nodo, perché la ragione c'è; e siccome la ragione c'è,
+> nessuno va a guardare il carrier. *Il predicato che lo trova non è «questa scelta è dichiarata?»
+> ma «il nodo fa ciò che la sua descrizione dice?», e si risponde solo PROVOCANDO il comportamento
+> descritto* — qui, una stringa lunga su un'istanza usa-e-getta.
+
 > ⚠ **E un gate che confronta col proprio SNAPSHOT sbaglia in tutti e due i versi.** Verde
 > per un dump stale (la fotografia conferma sé stessa), **rosso per una fotografia vecchia** —
 > e un rosso che nessuno può leggere nasconde il prossimo drift vero quanto un verde. Lo
@@ -1704,6 +1714,18 @@ col portatore giusto **12**.
   in linea a mano, e un giro li ha dichiarati «senza ancora» perché la classe di Bootstrap
   (`.radio-inline`) non c'era nel markup — la resa la fa `.form-inline .form-check`. *Si cerca la
   resa (due check sulla stessa riga), non il nome della classe.*
+- ⚠⚠ **LO STESSO SELETTORE PUÒ AVERE DUE RESE, e a separarle è una regola con `:has()` che
+  nessun grep sul nome della classe fa emergere** (18/09). `.list-file li a` rende in due modi:
+  da solo porta `padding-left: 35` e un `background-image` — l'icona **non è un elemento** e il
+  link tiene la larghezza e va a capo; dentro un `.box-rack` il cui `.box-wrap` contiene un
+  `.icon`, `core.css:11274` **azzera** rientro e sfondo — l'icona **è** un elemento e il link si
+  **allarga** fino al contenitore prima di andare a capo. Sono due componenti Figma diversi
+  (`list-file` e `list-file-item`), e un verbale che misura Figma su una forma e il kit sull'altra
+  conclude **a rovescio**: «il kit va a capo dove Figma si allarga» era falso, e la correzione che
+  ne sarebbe seguita avrebbe reso il componente *meno* fedele. Da cui il predicato: **prima di
+  applicare a un secondo caso il rimedio del primo, si confrontano le ANCORE**, che è il gemello
+  della regola «prima di fondere due set si confrontano le SCATOLE». *Due elementi che si chiamano
+  allo stesso modo possono avere due cascate diverse.*
 - **`element.textContent` non è il testo reso**: include il `<title>` degli SVG e gli span
   `data-obj` nascosti. ⚠ E in SVG `tagName` è **minuscolo**.
 - **Il nome di un file non identifica un asset: la CARTELLA fa parte dell'identità.** Lo stesso

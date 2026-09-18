@@ -318,3 +318,132 @@ dell'outcome lo nasconde. Da misurare a parte.
 property di testo proprie: il contenuto sta nei figli). `text-area` **non è presente** in nessuna
 delle schermate ricomposte. Bande: solo **lg** sul lato Figma, **lg e xs** sul lato kit. Stati:
 tutto a riposo.
+
+---
+
+## Terzo giro (18/09) — ι, κ e λ corrette, e due numeri del verbale erano sbagliati
+
+Cancello **identico 4/4** prima e dopo: `1451243761 · 3716707128 · 1553767267 · 3976820568`,
+somme `207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero sbordi. La
+seconda corsa è quella **dopo aver toccato i 16 consumatori** di `list-file-item`, quindi non
+è il verde stantio che questo progetto ha già pagato due volte.
+
+### λ · il titolo della modale ora cresce — e la descrizione lo diceva già dal 05/08
+
+Un solo nodo da correggere: `11961:72`, il `Modal title` della main `.modal-header / kind=default`
+(più il gemello `kind` di `kind=basic`). Le sei varianti di `modal` che lo mostrano sono **riflessi**,
+e hanno assorbito da sé. `textAutoResize` da `NONE` a `HEIGHT`.
+
+| | kit (DOM, `ui-elements-form`) | Figma prima | Figma dopo |
+|---|---:|---:|---:|
+| titolo a riposo | 37,1406 | 37,14 | **38** |
+| header a riposo | 70,1406 | 70,14 | **71** |
+| titolo a 3 righe | 111,4219 | 37,14 (non cresce) | **112** |
+| header a 3 righe | **144,4219** | 70,14 | **145** |
+| inchiostro fuori | — | **15,18** | **0** |
+
+Il delta di **0,58** è l'arrotondamento a intero della scatola di un TEXT, che `CLAUDE.md`
+dichiara già per l'interlinea 22,857 → 23. Qui l'interlinea è `37,1429` (26px × il moltiplicatore
+1.42857143 di Bootstrap), e 3 × 37,1429 = 111,4287 → 112. *Si paga 0,58 per togliere 74.*
+
+> **Una descrizione che dichiara il comportamento giusto non prova che il modello lo esegua.**
+> La descrizione di `.modal-header` scriveva dal 05/08, testualmente: *«con un titolo lungo
+> l'header cresce (misurato 70,14 → 181,56)»* — e l'header non cresceva. La ragione era scritta,
+> il carrier no; e siccome la ragione era scritta, nessuno è andato a guardare il carrier.
+
+**E il bordo era ripiegato nel padding.** `paddingBottom` era **17**, cioè 16 più il
+`border-bottom: 1px #e5e5e5` di Bootstrap che il kit non toglie: il totale tornava a 70,14 e il
+filetto grigio sul giallo **non si vedeva**. Ora è uno stroke bottom vero (`INSIDE` +
+`strokesIncludedInLayout`) e il padding è 16/16. Altezza invariata. È la classe «il valore giusto
+sul carrier sbagliato», e il totale che tornava è esattamente la ragione per cui nessun censimento
+l'aveva vista.
+
+**Il ritaglio è caduto** su tutte e due le varianti: nel kit `.modal-header` rende
+`overflow: visible` (misurato). Con l'hug è inerte, ma era l'alibi che nascondeva il testo tagliato.
+
+⚠ **Correzione al verbale del secondo giro**: là stava scritto «a lg l'header 70 → **144**», e i
+numeri veri sono **70,1406 → 144,4219**. Misurati con `undefined` in mezzo, come i quattro casi
+già corretti.
+
+### ι · `password-requirement` va a capo invece di allargarsi
+
+Kit, misurato sul DOM a lg e a xs (contenitore `col-sm-6 col-lg-4` da 366): `.box-rack.box-small`
+è un **blocco**, larghezza **costante 358** a qualunque lunghezza, altezza **44 → 141**. Le righe
+dopo la prima partono tutte a **37/38** dal bordo del box, perché `.object-state` ha
+`padding-left: 24` e il badge è un `::after` **assoluto** dentro quel rientro.
+
+Quattro cambi, e sono il terzo e il quarto a chiudere il difetto:
+
+1. la radice non hugga più in larghezza (`FIXED`): chi la compone la mette `FILL`;
+2. il badge diventa `ABSOLUTE` a `(0 , 5.6)` con constraint `MIN/MIN` — la forma del kit. Prima
+   era un fratello in flusso con gap 8: a riposo rende uguale (16 + 8 = 24), ma con più righe
+   `counterAxisAlignItems: CENTER` lo avrebbe portato a **metà** del blocco;
+3. `box-heading` da `HUG/FIXED` a `FILL/HUG` con **`minHeight: 24`**. Il 24 era un tetto, ora è
+   un **pavimento** — che è quello che quel numero voleva dire;
+4. il testo da `WIDTH_AND_HEIGHT` a `HEIGHT` + `FILL`.
+
+**Prova** (istanza larga 358, 209 caratteri): larghezza **costante 358**, altezza 44 → **120**,
+box-heading **330** e rientro **38** — i due numeri che il kit rende alla cifra. Sbordo zero.
+
+⚠ **Il contatore dei caratteri ha di nuovo fatto il suo lavoro**: `carPrima 65 → carDopo 315`
+per una stringa da 179, cioè +250 invece di +180. Non era la sonda: era `trim()`, che toglieva
+**148** caratteri di indentazione HTML prima dell'append e quasi nessuno dopo. Sul conto **grezzo**
+`213 → 393` = **+180 esatti**. *Una discrepanza va spiegata anche quando la misura che conta non
+ne dipende — costa una riga, e la riga dice qual è la sonda giusta.*
+
+### κ · `list-file-item` non tagliava... il difetto che pensavo
+
+⚠⚠ **Il verbale del secondo giro confrontava DUE FORME DIVERSE, e la conclusione era rovesciata.**
+`core.css:11274` dice:
+
+```css
+.list-file .box-rack .box-wrap:has(.icon) a { background-image: none; padding: 3px 0; }
+```
+
+cioè **lo stesso selettore `.list-file li a` ha due rese**, e una regola con `:has()` le separa:
+
+| | forma | rientro | come refluisce nel kit |
+|---|---|---|---|
+| **A** | `.list-file li a` semplice | `padding-left: 35` + `background-image` (l'icona **non** è un elemento) | larghezza **costante**, va a capo: a xs 48 → 120 → **168** |
+| **B** | dentro `.box-rack` | l'icona **è** un elemento | **si allarga** fino al contenitore (254 → 960 a lg) e *poi* va a capo |
+
+`list-file-item` modella la **B**; `list-file` (COMPONENT 11867:10704) la **A**. Il verbale
+metteva Figma-B contro kit-A e ne concludeva «il kit va a capo dove Figma si allarga»: **falso**,
+nella forma B il kit si allarga anche lui.
+
+Il difetto vero, che resta, è duplice: (a) radice e `box-body` avevano `clipsContent`, quindi
+Figma **tagliava** dove il kit ha `overflow: visible` e **mostra**; (b) il titolo era
+`WIDTH_AND_HEIGHT`, quindi non andava a capo **nemmeno quando lo spazio finiva**.
+
+Corretti: `document-title` → `HEIGHT` + `FILL`; `box-body` → `FILL` (quattro varianti su sei
+erano `HUG`); clip via da radice e `box-body`.
+
+**Prova a lg, istanza larga 1090 — la stessa larghezza del contenitore del kit — con la stessa
+stringa da 215 caratteri**, e i tre numeri combaciano:
+
+| | kit | Figma dopo |
+|---|---:|---:|
+| `li` / istanza | **86** | **86** |
+| `a` / `box-body` | **54** | **54** |
+| larghezza del link | **1034** | **1034** |
+| righe | 2 | 2 |
+
+> **Prima di applicare a un secondo caso il rimedio del primo, si confrontano le ANCORE.** Su ι
+> il badge andava reso assoluto perché il kit lo mette in un rientro; su κ stavo per fare lo
+> stesso, e sarebbe stato sbagliato — lì il kit **toglie** il rientro e l'icona è un elemento
+> vero. Due elementi che si chiamano allo stesso modo possono avere due cascate diverse, e a
+> separarle è una riga di CSS con `:has()` che nessun `grep` sul nome della classe fa emergere.
+
+### Il raggio d'azione, misurato prima di ogni scrittura
+
+| set | consumatori sulle bande | altrove | il cancello lo copre? |
+|---|---:|---|---|
+| `modal` | **0** su 204 (controllo positivo: 1496 istanze su 12 frame, 71 famiglie) | 0 su Overlay, Feedback, Display, Content sections (2582 istanze viste) | **no** |
+| `password-requirement` | **0** su 204 | 0 su Display e Input (2073 istanze viste) — coerente con l'ancora SOLO-VETRINA dichiarata nella sua descrizione | **no** |
+| `list-file-item` | **16**: 4 per banda, tutte su `ui-elements-form`, tutte `FILL/HUG` | — | **sì** |
+
+> **Uno zero va falsificato prima di essere usato come assoluzione.** I primi due zeri sono stati
+> creduti solo dopo un controllo positivo che contasse la **popolazione sana**: la stessa
+> camminata, sullo stesso perimetro, vede 1496 istanze e 71 famiglie distinte. E il primo
+> tentativo di censimento aveva risposto `frameTotali: 0` — l'em dash che non sopravvive al
+> trasporto verso `use_figma`, trappola già scritta in `CLAUDE.md` e pagata un'altra volta.

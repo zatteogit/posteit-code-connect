@@ -4901,11 +4901,56 @@ appendeva `' ' + undefined`, cioè **dieci caratteri**.
 `list-item` visibile (174 caratteri: due righe, cresce); `outcome` (Title 36→**72**,
 Description 24→**72**, esito 649→**733**).
 
-| # | difetto | misura |
-|---|---|---|
-| ι | **`password-requirement` si allarga invece di andare a capo** | kit: l'ancora vera è **`.box-rack.box-small`** — *non* esiste una classe col nome del componente, e la mia prima ricerca dell'ancora l'aveva cercata così, trovando zero. Va a capo **dentro** il contenitore: 44 → **164** a lg, «sta dentro» i 366. Figma: l'item è `HUG/HUG` e cresce in **larghezza fino a 1275** dentro un pannello da **896**, con l'altezza ferma a 44 |
-| κ | **`list-file-item` non cresce e RITAGLIA** | kit: `.list-file li a` è `display:block` senza troncamento e **va a capo** (a xs 88 → **112**). Figma: l'item resta **436×63,64**, i figli sbordano di **317** e **341**, e il genitore **ritaglia**. ⚠ Precisazione che la misura impone: il nome di file di prova è **una parola sola**, quindi nemmeno il kit può spezzarlo e a xs l'`a` esce dal `li` di 380 con `overflow: visible` — *dove il kit sborda in modo visibile, Figma taglia*, e con un nome spezzabile il kit va a capo e Figma taglia lo stesso |
-| λ | **il titolo della modale non va a capo** | kit: `.modal-header .modal-title` non ha `nowrap` — a lg l'header 70 → **144** (tre righe) e il dialogo 333 → **412**; a xs header → **219**. Figma: il TEXT è `textAutoResize = NONE` e `FILL/FIXED`, l'header resta **70,14** e l'inchiostro dipinge **15,18 fuori**; allo screenshot la seconda riga **tocca il bordo** della fascia gialla |
+| # | difetto | misura | stato |
+|---|---|---|---|
+| ι | **`password-requirement` si allarga invece di andare a capo** | kit: l'ancora vera è **`.box-rack.box-small`** — *non* esiste una classe col nome del componente, e la mia prima ricerca dell'ancora l'aveva cercata così, trovando zero. È un **blocco**: larghezza **costante 358** a qualunque lunghezza, altezza **44 → 141**, righe successive a rientro **38** (`.object-state` ha `padding-left: 24` e il badge è un `::after` assoluto). Figma: l'item era `HUG/HUG` e cresceva in **larghezza fino a 1275** dentro un pannello da **896**, con l'altezza ferma a 44 | ✅ **CHIUSA 18/09** |
+| κ | **`list-file-item` RITAGLIA, e non va a capo quando lo spazio finisce** | ⚠ il primo verbale confrontava **due forme diverse** e concludeva a rovescio: `core.css:11274` (`.box-wrap:has(.icon) a`) dà allo stesso selettore **due rese** — la forma semplice tiene la larghezza costante e va a capo, quella **in `.box-rack`** (che è quella modellata) **si allarga** fino al contenitore come fa Figma. Il difetto vero: radice e `box-body` avevano `clipsContent`, cioè Figma **tagliava** dove il kit ha `overflow: visible`; e il titolo `WIDTH_AND_HEIGHT` non andava a capo **nemmeno a spazio esaurito** | ✅ **CHIUSA 18/09** |
+| λ | **il titolo della modale non va a capo** | kit: `.modal-header .modal-title` non ha `nowrap` — a lg header **70,1406 → 144,4219** (tre righe); interlinea `37,1429`. Figma: il TEXT era `textAutoResize = NONE` e `FILL/FIXED`, l'header restava **70,14** e l'inchiostro dipingeva **15,18 fuori**. ⚠ E la descrizione del set **lo dichiarava dal 05/08** (*«con un titolo lungo l'header cresce»*): la ragione era scritta, il carrier no | ✅ **CHIUSA 18/09** |
+
+**Tutte e tre chiuse il 18/09**, cancello **identico 4/4** prima e dopo
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), con la seconda corsa fatta **dopo aver
+attraversato i 16 consumatori** di `list-file-item` — quindi non è il verde stantio già pagato.
+Verbale e misure dei due lati:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md) §terzo giro.
+
+Cosa è stato scritto, in una riga per difetto: **λ** un solo nodo (`11961:72`, il `Modal title`
+della main `.modal-header/kind=default`, più il gemello `kind` del `basic`) da `NONE` a `HEIGHT`
+— le sei varianti di `modal` sono riflessi e hanno assorbito da sé; **ι** radice `FIXED`, badge
+`ABSOLUTE` a `(0 , 5.6)` come il `::after` del kit, `box-heading` `FILL/HUG` con `minHeight: 24`
+(il 24 era un **tetto**, ora è un **pavimento**), testo `HEIGHT`+`FILL`; **κ** `document-title`
+`HEIGHT`+`FILL`, `box-body` `FILL` (quattro varianti su sei erano `HUG`), clip via da radice e
+`box-body`.
+
+**Le prove, sui numeri del kit**: λ 3 righe → header **145** contro 144,4219 (+0,58, che è
+l'arrotondamento a intero della scatola di un TEXT già dichiarato in `CLAUDE.md`: si paga 0,58
+per togliere 74); ι → larghezza costante **358**, altezza **120**, box-heading **330**, rientro
+**38** (i due numeri del kit alla cifra); κ a 1090 con 215 caratteri → **86 / 54 / 1034**, cioè
+i **tre** numeri del kit alla cifra.
+
+**E due correzioni di misura al verbale precedente**, tutte e due dal lato kit: λ era «70 → 144»
+e i valori veri sono **70,1406 → 144,4219**; ι era «44 → 164» ed è **44 → 141**. Erano state
+prese con `undefined` nella stringa, come i quattro casi già corretti nel giro 2.
+
+**Trovato mentre si correggeva λ, e corretto nello stesso giro**: il `paddingBottom` di
+`.modal-header` era **17**, cioè 16 più il `border-bottom: 1px #e5e5e5` di Bootstrap che il kit
+non toglie. Il totale tornava a 70,14 e **il filetto grigio sul giallo non si vedeva**: è la
+classe «il valore giusto sul carrier sbagliato», e il totale esatto è precisamente la ragione per
+cui nessun censimento poteva trovarlo. Ora è uno stroke bottom vero (`INSIDE` +
+`strokesIncludedInLayout`), padding 16/16, altezza invariata. Caduto anche il `clipsContent`, che
+nel kit non ha ancora (`overflow: visible`, misurato).
+
+#### 72z-ter · Il testo «Elimina» tagliato da `actions` — 🟡 aperta, non causata dallo stress
+
+In `list-file-item / action=delete, breakpoint=sm-md-lg` il frame `actions` è `HUG` a **24** di
+larghezza e contiene un TEXT da **51**: **27px di testo stanno fuori**, e a nasconderlo è un
+`clipsContent` che in questo giro è stato **deliberatamente lasciato** — toglierlo scoprirebbe un
+difetto che non è stato misurato, e questo giro correggeva altro. Da aprire con la misura del kit
+sul `.list-file` con azione di eliminazione (`pills-light-genericform.html:719-760`, l'`a` con
+l'icona invece del `button`).
+
+> *Un clip che nasconde un difetto non misurato non si toglie «per coerenza»: si toglie quando si
+> è pronti a guardare che cosa c'era sotto.* Il clip fratello, sulla radice e su `box-body`, è
+> caduto perché lì la misura c'era.
 
 **Trovato di passaggio, non causato dallo stress**: `outcome` ha `clipsContent = true` e **18px
 di inchiostro fuori già nel baseline** — l'illustrazione `img` è un frame **161×141** con dentro
