@@ -159,3 +159,13 @@ spento. Riacceso su tutte le bande → identico 4/4 in due corse:
 `findAllWithCriteria` non attraversa gli SLOT, la seconda perche' cercava `x.name ===
 'button-group'` mentre il layer si chiama `btn-container` — il nome di un'istanza e' il nome
 del LAYER, e il componente si risolve dalla main.
+giro 396 · 18/09 · §72z-δ CHIUSA: la banda dal MODO invece che dalla variante.
+Due STRING per modo nuove (`component/abstract/registrazione-prelogin/breakpoint` xs·sm·md·lg,
+`component/form-row/breakpoint` xs / sm-md-lg), legate alla property VARIANT con
+createVariableAlias sui 16 consumatori dell'abstract. Cancello identico 4/4 dopo il legame.
+⚠ E il legame NON funzionava: le quattro varianti dell'abstract erano PINNATE al proprio modo, e
+un modo esplicito sulla main pinna ogni sua istanza ovunque. Esperimento controllato, stesso
+frame pinnato a xs: carrier FLOAT risolve 354 (giusto), property VARIANT risolve lg (sbagliato).
+Tolti i quattro pin → cancello identico 4/4 di nuovo, e la prova rende: cambiando il modo del
+frame da lg a xs la variante passa lg→xs, l'istanza 1334→360, lo sbordo 974→ZERO.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

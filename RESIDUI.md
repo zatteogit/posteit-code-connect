@@ -4659,7 +4659,7 @@ esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
 
 Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.
 
-### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🟡 α CHIUSA, β misurata, γ·δ aperte (18/09)
+### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🟡 α·β·δ CHIUSE, γ eseguita ma la premessa era falsa (18/09)
 
 Ottavo giro sullo stress test, con una domanda diversa dai sette precedenti (posta
 dall'utente): non *«si può comporre?»* ma **«ogni componente regge al variare del
@@ -4827,6 +4827,46 @@ indipendente.*
 sei template che `check_template_props` **salta**, e nessun gate avrebbe visto i nomi morti:
 `getSlot` avrebbe reso `undefined` e il gruppo sarebbe uscito vuoto. Ora legge `getSlot('Buttons')`,
 costante, e il gate lo vede. `tsc` pulito, i due gate verdi.
+
+#### 72z-δ · CHIUSA il 18/09 — la banda dal MODO, e il pin che la rendeva inerte
+
+**Fatto**: due STRING per modo — `component/abstract/registrazione-prelogin/breakpoint`
+(xs·sm·md·lg) e `component/form-row/breakpoint` (xs / sm-md-lg) — legate alla property **VARIANT**
+con `setProperties({ breakpoint: createVariableAlias(v) })` sui **16 consumatori** dell'abstract.
+È la forma già in uso su `component/header/cta/label`.
+
+⚠⚠ **E al primo colpo NON ha funzionato: il legame si posa, si rilegge `legato: true`, e non muove
+niente.** Ri-pinnando il frame a xs la variante restava `lg`, l'istanza 1334 dentro 360, **sbordo
+974** — cioè il difetto intatto. La causa l'ha isolata un **esperimento controllato**, una variabile
+alla volta: nello stesso frame pinnato a xs,
+
+| carrier | risolve | atteso |
+|---|---|---|
+| FLOAT su un frame semplice (`maxWidth`) | **354** | 354 ✓ |
+| VARIANT sull'istanza | **lg** | xs ✗ |
+
+Le quattro varianti dell'abstract erano **pinnate al proprio modo**, e *un modo esplicito sulla
+main pinna ogni sua istanza ovunque: il modo del frame perde*. `CLAUDE.md` lo dice già — «keep
+mains unpinned, pin the preview wrappers» — ma lo dice come regola di igiene, non come **la
+condizione perché un asse si lasci pilotare dal modo**, che è il fatto nuovo.
+
+**Tolti i quattro pin** (`clearExplicitVariableModeForCollection`): cancello **identico 4/4** —
+le 16 istanze non si muovono, perché ogni frame è già della banda della sua variante. E la prova
+rende:
+
+| | prima di δ | dopo |
+|---|---|---|
+| variante al cambio di modo lg→xs | resta `lg` | **passa a `xs`** |
+| istanza dentro un frame da 360 | **1334** | **360** |
+| sbordo | **974** | **0** |
+
+⚠ **Conseguenza dichiarata**: senza pin, le quattro varianti rendono sulla tela al modo di default
+della collection (xs). Per vederle alle altre bande servono le **anteprime per banda**, come le
+quattro colonne del set `header`. Dichiarato nella descrizione del set; le anteprime restano da
+costruire.
+
+`form-row` era **già** senza modo esplicito, quindi lì il legame funziona da subito — e non ha
+consumatori sulle 204 bande: vive nelle ricomposizioni dello stress test, ed è lì che va messo.
 
 > **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
 > `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
