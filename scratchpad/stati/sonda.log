@@ -1,0 +1,55 @@
+· controllo su home@414: rgb(0, 71, 187) → rgb(66, 112, 228) OK
+· home
+· banner
+· menu
+· gamma
+ssi_inline: #echo su una var mai impostata: st-var
+· brand
+· scheda-default
+· approfondimento
+· documentale
+· glossario
+· a01
+· a02
+· a03
+· a04
+· a05
+· a06
+· b01
+· b02
+· b03
+· b04
+· b05
+· form-01
+· form-privacy
+· form-02
+· form-esito-01
+· vol-01
+· myposte-index
+· profilo
+· bacheca
+· bacheca-messaggio
+· conti
+· carte
+· serv-online-pagamenti
+· serv-online-spedizioni
+· assistenza-home
+· assistenza-chiamaci
+· assistenza-recupero-credenziali
+· cerca
+· cerca-mappa
+· cerca-mappa-risultati
+· cerca-risultati
+· cerca-risultati-luoghi
+· cerca-spedizioni
+· hub-indice
+· hub-scheda
+· appuntamenti-home
+· landing
+· premium
+· posteid
+ssi_inline: include mancante nel kit: /includes-da/navigation/left-side-offcanvas.html
+· milano-cortina
+· login
+· ui-elements-form
+regole dichiarate=621  ·  esercitate da almeno una pagina=224  ·  MAI agganciate=397  ·  con un effetto misurato=139

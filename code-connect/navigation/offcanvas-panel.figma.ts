@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=17996-112733
 // source=kit_posteit_current/includes-da/navigation/left-side-offcanvas-sites.html
-// component=offcanvas-panel
+// component=.offcanvas-panel
 import figma from 'figma'
 
 const instance = figma.selectedInstance

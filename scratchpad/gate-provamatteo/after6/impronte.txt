@@ -1,0 +1,23 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — §82-b chiusa: la griglia torna ATOM
+#
+# Scritture del giro (nessuna tocca la geometria, ed e' esattamente cio' che il cancello prova):
+#   1. `grid-row` -> `.grid-row`, `grid-column` -> `.grid-column` (set); nome del blocco a
+#      `block — ATOM · .grid-*`; testo della pill a ATOM; fill della pill rilegato da
+#      `tier/internal/pill` a `tier/atom/pill` (risolto scritto PRIMA di legare).
+#   2. Tre cartigli stantii, pre-esistenti e non causati dal retier:
+#      `block — CONTENT · abstract-logo-postepay-text` -> `· abstract-logo`
+#      `block — CONTENT · abstract-my-poste`           -> `· abstract_my-poste`
+#      pill di `button-group`: fill da `tier/atom/pill` a `tier/internal/pill` (pubblicato l'11/09,
+#      nome e testo aggiornati allora, il legame del fill no).
+#   3. Quattordici `// component=` dei template Code Connect, che sono commenti e non emettono nulla.
+#
+# parte	n	impronta	baseline (after5/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, zero stantie, zero sbordi, zero `troppoGrandi` su tutte e quattro le parti.
+# ⚠ I p*.txt non sono ricopiati: l'impronta e' FNV-1a sulle righe ORDINATE, quindi impronta
+# identica implica righe identiche, e la base da cui leggerle resta `after4/parti/`.

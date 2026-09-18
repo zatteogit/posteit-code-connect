@@ -10,14 +10,28 @@ const instance = figma.selectedInstance
 // concatenati con `+` o `.join()`.
 //   Figcaption -> l'istanza di `.table/figcaption`, che emette già il suo
 //                 <figcaption class="figcaption"> completo: qui non va riavvolto.
-//   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
-//                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
-const figcaption = instance.getSlot('Figcaption')
-const table = instance.getSlot('Table')
+//   Table      -> l'istanza del viewport `table-responsive-viewport`, che contiene
+//                 la tabella: nel kit quel wrapper c'è sempre (v. punto 5).
+// ⚠ GLI SLOT SONO PER VARIANTE, non uno solo (misurato il 12/09 rigenerando lo
+// snapshot). Il set dichiara `Figcaption Top`/`Figcaption Bottom` e `Table With
+// Top Caption`/`Table With Bottom Caption`: `getSlot('Figcaption')` non
+// risolveva niente, e la figure usciva senza didascalia e senza tabella.
+// Si sceglie con la variante, letta PRIMA perché serve qui.
+//
+// ⚠ E i due nomi NON si unificano in Figma: rinominare una property slot col nome
+// dell'altra non le fonde — lascia DUE property omonime (provato il 12/09 su nodi
+// usa-e-getta), cioè la collisione che Code Connect non sa risolvere. La fusione
+// avviene solo al `combineAsVariants`. Quindi il ramo sta qui, non là.
+const placementSlot = instance.getEnum('placement', { top: 'top', bottom: 'bottom' })
+const figcaption =
+  placementSlot === 'top' ? instance.getSlot('Figcaption Top') : instance.getSlot('Figcaption Bottom')
+const table =
+  placementSlot === 'top'
+    ? instance.getSlot('Table With Top Caption')
+    : instance.getSlot('Table With Bottom Caption')
 
-// Questo è il `<figure class="figure-table">` che mancava a
-// `building-block-table-responsive-viewport` (suo punto 3) e a `Table/Default`
-// (suo punto 5).
+// Questo è il `<figure class="figure-table">`: il viewport emette il
+// `.table-wrap.table-responsive` e `table` il `<table>`, la figure li avvolge.
 //
 // `placement` nel kit è PRIMA DI TUTTO ordine nel DOM, e solo in seconda battuta
 // una classe:
@@ -89,12 +103,15 @@ const example =
 //    DOM e ULTIMO visivamente (riga 590). È l'idioma corretto quando il caption
 //    deve essere letto prima della tabella pur comparendo sotto: non è
 //    riducibile né a `top` né a `bottom`. Servirebbe un terzo valore.
-// 5) Lo slot `Table` in Figma punta direttamente a `Table/Default`, ma nel kit il
-//    <table> dentro una figure è SEMPRE avvolto da
-//    `<div class="table-wrap table-responsive">` (righe 237, 477, 592) — cioè da
-//    `building-block-table-responsive-viewport`. Se in Figma si inserisce la
-//    tabella nuda, il markup emesso perde lo scroll orizzontale. Il viewport
-//    andrebbe reso obbligatorio nello slot (o assorbito qui).
+// 5) ✅ CHIUSA (16/09). Lo slot `Table` puntava direttamente a `table`, ma nel kit
+//    il <table> dentro una figure è SEMPRE avvolto da
+//    `<div class="table-wrap table-responsive">` (righe 237, 357, 477, 515, 592) —
+//    cioè dal viewport. Il conto che chiude la questione: nel kit ci sono 13
+//    `<table>` e 13 `.table-wrap.table-responsive`, uno a uno, nessuna tabella
+//    nuda. Il DEFAULT dei due slot porta ora un `table-responsive-viewport` con la
+//    tabella dentro; i sei consumatori vivi lo componevano già a mano, quindi a
+//    contraddire il kit era il default e non la composizione. Altezze delle due
+//    varianti invariate (372 e 393).
 // 6) Il legame `aria-describedby` fra <table> e <figcaption> (e gli `id`
 //    `figcap01`/`h-capt-01`/`desc-capt-01` che lo reggono) è per-istanza e non ha
 //    property in Figma: non lo emetto perché richiede di scrivere un attributo

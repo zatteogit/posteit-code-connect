@@ -1,0 +1,124 @@
+{
+ "larghezze": [
+  1334
+ ],
+ "pagine": 3,
+ "saltate": [],
+ "copertura": [
+  "cerca-spedizioni@1334 aperti:{\"popover\":0,\"modal\":1,\"dropdown\":0} reinseriti:{\"popover\":0,\"modal\":0}",
+  "login@1334 aperti:{\"popover\":0,\"modal\":1,\"dropdown\":0} reinseriti:{\"popover\":0,\"modal\":0}",
+  "ui-elements-form@1334 aperti:{\"popover\":3,\"modal\":0,\"dropdown\":0} reinseriti:{\"popover\":0,\"modal\":0}"
+ ],
+ "valori": [
+  {
+   "val": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+   "inset": false,
+   "n": 81,
+   "pagine": {
+    "cerca-spedizioni": 42,
+    "login": 9,
+    "ui-elements-form": 30
+   },
+   "esempi": [
+    "div.main-pills",
+    "div.panel.panel-cards.panel-cards-default",
+    "div.main-pills.main-pills-collection-link.obj-wrap",
+    "div.main-pills.mode-light",
+    "div.main-pills.mode-dark"
+   ],
+   "fasi": {
+    "riposo": 27,
+    "scrolled": 27,
+    "overlay": 27
+   },
+   "larghezze": {
+    "1334": 81
+   },
+   "nPagine": 3,
+   "pagineElenco": [
+    "cerca-spedizioni",
+    "login",
+    "ui-elements-form"
+   ],
+   "elementi": 27,
+   "soloDaInterazione": false
+  },
+  {
+   "val": "rgba(50, 50, 50, 0.65) 1px 1px 5px 0px",
+   "inset": false,
+   "n": 4,
+   "pagine": {
+    "cerca-spedizioni": 2,
+    "ui-elements-form": 2
+   },
+   "esempi": [
+    "button.btn.btn-cta.btn-primary"
+   ],
+   "fasi": {
+    "scrolled": 2,
+    "overlay": 2
+   },
+   "larghezze": {
+    "1334": 4
+   },
+   "nPagine": 2,
+   "pagineElenco": [
+    "cerca-spedizioni",
+    "ui-elements-form"
+   ],
+   "elementi": 2,
+   "soloDaInterazione": true
+  },
+  {
+   "val": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px",
+   "inset": false,
+   "n": 3,
+   "pagine": {
+    "ui-elements-form": 3
+   },
+   "esempi": [
+    "div#popover516031.popover.fade.top",
+    "div#popover785480.popover.fade.top",
+    "div#popover834124.popover.fade.top"
+   ],
+   "fasi": {
+    "overlay": 3
+   },
+   "larghezze": {
+    "1334": 3
+   },
+   "nPagine": 1,
+   "pagineElenco": [
+    "ui-elements-form"
+   ],
+   "elementi": 3,
+   "soloDaInterazione": true
+  },
+  {
+   "val": "rgba(0, 0, 0, 0.5) 0px 5px 15px 0px",
+   "inset": false,
+   "n": 2,
+   "pagine": {
+    "cerca-spedizioni": 1,
+    "login": 1
+   },
+   "esempi": [
+    "div.modal-content",
+    "div.modal-content.text-center"
+   ],
+   "fasi": {
+    "overlay": 2
+   },
+   "larghezze": {
+    "1334": 2
+   },
+   "nPagine": 2,
+   "pagineElenco": [
+    "cerca-spedizioni",
+    "login"
+   ],
+   "elementi": 2,
+   "soloDaInterazione": true
+  }
+ ]
+}

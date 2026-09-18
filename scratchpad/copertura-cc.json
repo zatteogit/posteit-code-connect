@@ -1,71 +1,77 @@
 {
- "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
+ "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «scopertiDeprecati» = set marcati ⛔ nel nome, in attesa di cancellazione dall'interfaccia, esclusi dal verdetto e non dalla vista; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-09T12:25:26.318Z",
- "pagine": 19,
+ "quando": "2026-09-16T03:37:22.574Z",
+ "pagine": 17,
  "vivi": 267,
- "citati": 259,
+ "citati": 258,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
    "id": "21679:136207",
    "name": "content-outcome",
    "type": "COMPONENT",
-   "page": "Fasce content (WIP)"
-  },
-  {
-   "id": "21679:136252",
-   "name": "content-search",
-   "type": "COMPONENT",
-   "page": "Fasce content (WIP)"
-  },
-  {
-   "id": "21834:5589",
-   "name": "content-pills",
-   "type": "COMPONENT_SET",
-   "page": "Fasce content (WIP)"
+   "page": "Content sections"
   },
   {
    "id": "21657:13590",
    "name": "content-cards",
    "type": "COMPONENT_SET",
-   "page": "Fasce content (WIP)"
+   "page": "Content sections"
+  },
+  {
+   "id": "21834:5589",
+   "name": "content-panel",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  },
+  {
+   "id": "21679:136252",
+   "name": "content-search",
+   "type": "COMPONENT",
+   "page": "Content sections"
+  },
+  {
+   "id": "22168:122540",
+   "name": "content-stepper",
+   "type": "COMPONENT",
+   "page": "Content sections"
   },
   {
    "id": "6428:97579",
    "name": ".carousel-b",
    "type": "COMPONENT",
-   "page": "Containment"
+   "page": "Display"
   },
   {
    "id": "20359:715",
    "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20366:676",
    "name": "table-row_anagrafica-trasposta",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20368:676",
    "name": "table-row_pacchetti",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20371:679",
    "name": "table-row_pianeti",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20371:744",
    "name": "table-row_poster",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "3966:106084",
@@ -97,61 +103,67 @@
    "id": "21679:136207",
    "name": "content-outcome",
    "type": "COMPONENT",
-   "page": "Fasce content (WIP)"
-  },
-  {
-   "id": "21679:136252",
-   "name": "content-search",
-   "type": "COMPONENT",
-   "page": "Fasce content (WIP)"
-  },
-  {
-   "id": "21834:5589",
-   "name": "content-pills",
-   "type": "COMPONENT_SET",
-   "page": "Fasce content (WIP)"
+   "page": "Content sections"
   },
   {
    "id": "21657:13590",
    "name": "content-cards",
    "type": "COMPONENT_SET",
-   "page": "Fasce content (WIP)"
+   "page": "Content sections"
+  },
+  {
+   "id": "21834:5589",
+   "name": "content-panel",
+   "type": "COMPONENT_SET",
+   "page": "Content sections"
+  },
+  {
+   "id": "21679:136252",
+   "name": "content-search",
+   "type": "COMPONENT",
+   "page": "Content sections"
+  },
+  {
+   "id": "22168:122540",
+   "name": "content-stepper",
+   "type": "COMPONENT",
+   "page": "Content sections"
   },
   {
    "id": "6428:97579",
    "name": ".carousel-b",
    "type": "COMPONENT",
-   "page": "Containment"
+   "page": "Display"
   },
   {
    "id": "20359:715",
    "name": "table-row_anagrafica",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20366:676",
    "name": "table-row_anagrafica-trasposta",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20368:676",
    "name": "table-row_pacchetti",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20371:679",
    "name": "table-row_pianeti",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "20371:744",
    "name": "table-row_poster",
    "type": "COMPONENT_SET",
-   "page": "Data display"
+   "page": "Display"
   },
   {
    "id": "3966:106084",
@@ -179,7 +191,9 @@
   }
  ],
  "scopertiArchivio": [],
- "orfani": [
+ "scopertiDeprecati": [],
+ "orfani": [],
+ "orfaniDichiarati": [
   {
    "id": "3969:30230",
    "file": "code-connect/feedback/progress-profile-level.figma.ts"

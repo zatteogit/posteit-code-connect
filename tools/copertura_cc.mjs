@@ -105,16 +105,43 @@ if (lette !== pagine.length) {
 const idVivi = new Set(vivi.map((v) => v.id))
 const scoperti = vivi.filter((v) => !citati.has(v.id))
 const isArchivio = (v) => /^(?:\.|archive\b|archivio\b|backup\b)/i.test(v.page.trim())
-const scopertiProduttivi = scoperti.filter((v) => !isArchivio(v))
+// ⚠ LO STESSO PRINCIPIO DEL MARCATORE, DAL LATO FIGMA (12/09). Un set marcato
+// «⛔ DEPRECATO» nel NOME e' un componente che sta per essere cancellato
+// dall'interfaccia — `remove()` via script lascerebbe un ghost — e scrivergli un
+// template Code Connect sarebbe il lavoro sbagliato. Contarlo fra gli scoperti
+// produttivi mette nel gate un rosso su cui nessuno puo' agire, che e'
+// esattamente cio' che la voce sotto dice di non fare. Restano STAMPATI, come
+// gli archiviati: esclusi dal verdetto, non dalla vista.
+const isDeprecato = (v) => /⛔|\bDEPRECAT[OAIE]\b/i.test(v.name || '')
+const scopertiDeprecati = scoperti.filter((v) => !isArchivio(v) && isDeprecato(v))
+const scopertiProduttivi = scoperti.filter((v) => !isArchivio(v) && !isDeprecato(v))
 const scopertiArchivio = scoperti.filter(isArchivio)
-const orfani = [...citati].filter(([id]) => !idVivi.has(id))
+const orfaniTutti = [...citati].filter(([id]) => !idVivi.has(id))
+// ⚠ UN PROBLEMA DICHIARATO CHE IL GATE NON SA LEGGERE DEGRADA IL GATE (12/09).
+// Tutti e sei gli orfani portavano gia' `// cc-gate: nodo-assente-dichiarato` —
+// lo stesso marcatore che `check_template_props.mjs` legge dal 09/09 — e questo
+// gate li contava lo stesso: un rosso permanente su cui nessuno puo' agire
+// nasconde il prossimo orfano vero quanto un verde. I dichiarati restano
+// STAMPATI, come gli scoperti in archivio: esclusi dal verdetto, non dalla vista.
+const haMarcatore = (file) => {
+  try {
+    return /\/\/\s*cc-gate:\s*nodo-assente-dichiarato/.test(readFileSync(join(ROOT, file), 'utf8'))
+  } catch {
+    return false
+  }
+}
+const orfaniDichiarati = orfaniTutti.filter(([, file]) => haMarcatore(file))
+const orfani = orfaniTutti.filter(([, file]) => !haMarcatore(file))
 
 const esito = {
   _nota:
     'Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi ' +
     'senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati ' +
-    'solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che ' +
-    'puntano a un nodo che non e\' piu\' un componente vivo sul fileKey. Fotografia: se qualcuno sta ' +
+    'solo in pagine il cui nome inizia con punto, archive, archivio o backup; «scopertiDeprecati» = set marcati ' +
+    '⛔ nel nome, in attesa di cancellazione dall\'interfaccia, esclusi dal verdetto e non dalla vista; «orfani» = template che ' +
+    'puntano a un nodo che non e\' piu\' un componente vivo sul fileKey, SENZA il marcatore ' +
+    '«cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template ' +
+    'con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta ' +
     'disegnando nel file, va riletta.',
   fileKey: FILE_KEY,
   quando: new Date().toISOString(),
@@ -125,14 +152,20 @@ const esito = {
   scoperti,
   scopertiProduttivi,
   scopertiArchivio,
+  scopertiDeprecati,
   orfani: orfani.map(([id, file]) => ({ id, file })),
+  orfaniDichiarati: orfaniDichiarati.map(([id, file]) => ({ id, file })),
 }
 writeFileSync(join(ROOT, 'scratchpad/copertura-cc.json'), JSON.stringify(esito, null, 1) + '\n')
 
 console.log(`pagine: ${pagine.length} — componenti e set vivi: ${vivi.length} — citati dal codice: ${citati.size}`)
 console.log(`SCOPERTI PRODUTTIVI (vivi senza template): ${scopertiProduttivi.length}`)
 for (const s of scopertiProduttivi) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
+console.log(`SCOPERTI DEPRECATI (marcati ⛔ in Figma, da cancellare dall'interfaccia): ${scopertiDeprecati.length}`)
+for (const s of scopertiDeprecati) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
 console.log(`SCOPERTI IN ARCHIVIO (censiti, esclusi dal gate produttivo): ${scopertiArchivio.length}`)
 for (const s of scopertiArchivio) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
-console.log(`ORFANI (template senza componente vivo): ${orfani.length}`)
+console.log(`ORFANI DICHIARATI (marcatore «cc-gate: nodo-assente-dichiarato»): ${orfaniDichiarati.length}`)
+for (const [id, file] of orfaniDichiarati) console.log(`  ${id.padEnd(14)} ${file}`)
+console.log(`ORFANI (template senza componente vivo, NON dichiarati): ${orfani.length}`)
 for (const [id, file] of orfani) console.log(`  ${id.padEnd(14)} ${file}`)

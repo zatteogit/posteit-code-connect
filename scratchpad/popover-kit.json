@@ -1,0 +1,3387 @@
+{
+  "firma": [
+    {
+      "scatola": "144x102",
+      "n": 44,
+      "nChar": [
+        57,
+        69
+      ],
+      "bande": [
+        "414",
+        "768",
+        "992",
+        "1334"
+      ]
+    },
+    {
+      "scatola": "144x259",
+      "n": 6,
+      "nChar": [
+        115
+      ],
+      "bande": [
+        "414",
+        "768"
+      ]
+    },
+    {
+      "scatola": "168.94x229",
+      "n": 10,
+      "nChar": [
+        115
+      ],
+      "bande": [
+        "768",
+        "992",
+        "1334"
+      ]
+    }
+  ],
+  "dettaglio": {
+    "ui-elements-form": {
+      "414": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "89.7344px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "89.7344px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "89.7344px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "37971.6px",
+              "bottom": "-37882.6px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 6,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "38030.4px",
+              "bottom": "-37941.4px"
+            }
+          },
+          {
+            "i": 7,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "38738.6px",
+              "bottom": "-38492.6px"
+            }
+          },
+          {
+            "i": 8,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "38798.1px",
+              "bottom": "-38552.1px"
+            }
+          }
+        ]
+      },
+      "768": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "26777.2px",
+              "bottom": "-26688.2px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 6,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "26777.2px",
+              "bottom": "-26688.2px"
+            }
+          },
+          {
+            "i": 7,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "27307.1px",
+              "bottom": "-27091.1px"
+            }
+          },
+          {
+            "i": 8,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "27364.8px",
+              "bottom": "-27118.8px"
+            }
+          }
+        ]
+      },
+      "992": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "26001.5px",
+              "bottom": "-25912.5px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 6,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "26001.5px",
+              "bottom": "-25912.5px"
+            }
+          },
+          {
+            "i": 7,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "26522.9px",
+              "bottom": "-26306.9px"
+            }
+          },
+          {
+            "i": 8,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "26522.9px",
+              "bottom": "-26306.9px"
+            }
+          }
+        ]
+      },
+      "1334": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "25481.4px",
+              "bottom": "-25392.4px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 6,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "25481.4px",
+              "bottom": "-25392.4px"
+            }
+          },
+          {
+            "i": 7,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "25997px",
+              "bottom": "-25781px"
+            }
+          },
+          {
+            "i": 8,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "25997px",
+              "bottom": "-25781px"
+            }
+          }
+        ]
+      }
+    },
+    "ui-elements-applicative-components": {
+      "414": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "5318.62px",
+              "bottom": "-5229.62px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "5377.44px",
+              "bottom": "-5288.44px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "5689.72px",
+              "bottom": "-5443.72px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "5749.25px",
+              "bottom": "-5503.25px"
+            }
+          }
+        ]
+      },
+      "768": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "3607.83px",
+              "bottom": "-3518.83px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3607.83px",
+              "bottom": "-3518.83px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3880.8px",
+              "bottom": "-3664.8px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 144,
+              "h": 259
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 140,
+              "h": 77
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3914.53px",
+              "bottom": "-3668.53px"
+            }
+          }
+        ]
+      },
+      "992": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "2935.88px",
+              "bottom": "-2846.88px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "2935.88px",
+              "bottom": "-2846.88px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3201.38px",
+              "bottom": "-2985.38px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3201.38px",
+              "bottom": "-2985.38px"
+            }
+          }
+        ]
+      },
+      "1334": {
+        "reinserito": "ok 6",
+        "misure": [
+          {
+            "i": 0,
+            "placement": "left",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "142px",
+              "top": "2899.02px",
+              "bottom": "-2810.02px"
+            }
+          },
+          {
+            "i": 1,
+            "placement": "top",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "100px",
+              "bottom": "-11px"
+            }
+          },
+          {
+            "i": 2,
+            "placement": "bottom",
+            "custom": false,
+            "nChar": 69,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 22,
+              "h": 11
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "0px 11px 11px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25)",
+              "pos": "absolute",
+              "left": "71px",
+              "top": "-11px",
+              "bottom": "100px"
+            }
+          },
+          {
+            "i": 3,
+            "placement": "right",
+            "custom": false,
+            "nChar": 57,
+            "popover": {
+              "w": 144,
+              "h": 102
+            },
+            "content": {
+              "w": 140,
+              "h": 98
+            },
+            "title": {
+              "w": 0,
+              "h": 0
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "144px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "2899.02px",
+              "bottom": "-2810.02px"
+            }
+          },
+          {
+            "i": 4,
+            "placement": "(auto)",
+            "custom": false,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3164.11px",
+              "bottom": "-2948.11px"
+            }
+          },
+          {
+            "i": 5,
+            "placement": "(auto)",
+            "custom": true,
+            "nChar": 115,
+            "popover": {
+              "w": 168.94,
+              "h": 229
+            },
+            "content": {
+              "w": 140,
+              "h": 178
+            },
+            "title": {
+              "w": 164.94,
+              "h": 47
+            },
+            "arrow": {
+              "w": 11,
+              "h": 22
+            },
+            "cs": {
+              "maxW": "276px",
+              "w": "168.938px",
+              "pad": "1px",
+              "bord": "1px",
+              "radius": "6px",
+              "bg": "rgb(93, 94, 97)",
+              "bordColore": "rgba(0, 0, 0, 0.2)",
+              "ombra": "rgba(0, 0, 0, 0.2) 0px 5px 10px 0px"
+            },
+            "csContent": {
+              "pad": "9px 14px",
+              "font": "14px/20px",
+              "peso": "400",
+              "col": "rgb(255, 255, 255)",
+              "w": "140px"
+            },
+            "csTitle": {
+              "pad": "8px 14px",
+              "font": "14px/30px",
+              "peso": "600",
+              "col": "rgb(255, 255, 255)",
+              "bg": "rgb(93, 94, 97)",
+              "bordBottom": "1px rgb(235, 235, 235)"
+            },
+            "csArrow": {
+              "bordW": "11px 11px 11px 0px",
+              "bordC": "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+              "pos": "absolute",
+              "left": "-11px",
+              "top": "3164.11px",
+              "bottom": "-2948.11px"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

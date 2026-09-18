@@ -1,0 +1,37 @@
+famiglia                               occ  firme  pagine(max)
+list-check  · disco + spunta          2340      2  23
+accordion   · + / −                    876     12  33
+list-arrow  · freccia                  404      1  7
+toggle      · radio / checkbox         296     14  4
+breadcrumb  · separatore               220      2  32
+abstract    · cerchio/pattern          183     20  13
+slick       · frecce tonde             174      4  13
+citazione   · virgolette               152      4  2
+tab         · filetto attivo           148      2  37
+line-clamp  · «...» e maschera         120      6  3
+steps       · binario                  108      2  1
+switch      · lever                     40      3  2
+header      · anello utente             28      1  7
+header      · badge notifiche           28      2  6
+box-frame   · fascia colorata           28     11  2
+slick       · pausa / filtro            23      2  5
+progress    · divisore                  16      1  1
+tab         · filo di base              16      4  4
+input-group · decimali                  12      2  1
+level-value · livello                    4      1  1
+form-range  · pollice                    4      1  1
+drilldown   · separatore                 4      3  1
+box-wrap    · contorno 2px               4      4  1
+layer       · velo bianco                3      1  1
+
+NON CLASSIFICATI: 8 firme, 88 occ
+     34 p=16 ::after | stringa | dipinge | static | autoxauto | txt=#1A1C1E 14/24px ['a']
+     24 p= 1 ::before | stringa | dipinge | absolute | 4pxx100% | bg=#C6C6C9 ['li']
+      8 p= 2 ::after | stringa | dipinge | absolute | 151.172pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px ['li#ctrl-movimenti.active']
+      6 p= 3 ::after | stringa | dipinge | static | autoxauto | txt=#FFFFFF 14/24px ['a']
+      6 p= 2 ::before | stringa | dipinge | absolute | 28pxx24px | txt=#0047BB 24/24px | tr ['span']
+      4 p= 1 ::after | stringa | dipinge | absolute | 148.375pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px ['li#label_tab_pn03.active']
+      4 p= 1 ::after | stringa | dipinge | absolute | 51.375pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px ['li.active']
+      2 p= 2 ::before | stringa | dipinge | absolute | 28pxxauto | txt=#0047BB 24/24px ['span']
+
+TOTALE classificato: 5231 occ su 5319

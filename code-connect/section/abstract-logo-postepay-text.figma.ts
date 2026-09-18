@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2894-47135
 // source=kit_posteit_current/pages/posteit/brand.shtml
-// component=abstract-logo-Postepay+text
+// component=abstract-logo
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -28,7 +28,7 @@ import figma from 'figma'
 //    (core.css 12901-12920). È la stessa tecnica dell'ellisse di Concept A, e
 //    la stessa trappola: leggere i numeri dell'elemento descrive con precisione
 //    una figura che non c'è. Quella forma è modellata come VECTOR dentro
-//    `abstract-my-poste` variante xs e **non passa da qui** — quindi questo
+//    `abstract_my-poste` variante xs e **non passa da qui** — quindi questo
 //    componente non va istanziato a xs.
 // 2) NON ESISTE UN `pattern-02` REVERSE. Entrambe le pagine reverse del kit —
 //    `myposte/index` e `myposte/profilo` — sono `pattern-01`, e per questo qui

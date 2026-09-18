@@ -1,0 +1,32 @@
+== JOIN per BANDA ==  firme visibili 65 (16958 elementi)
+   con stile:  50 firme, 14897 elementi
+   senza:      15 firme,  2061 elementi
+
+== le firme SENZA stile, per popolazione ==
+     14/22      w=400 ls=0     n= 1650 pag=33 bande=md,lg            a
+     16/20      w=600 ls=0     n=  180 pag= 8 bande=xs,sm,md,lg      a.accordion-toggle a.accordion-toggle.collapsed
+     24/36      w=400 ls=0     n=   57 pag=33 bande=lg               span.abstract-subtitle p.fs-large p
+     16/16      w=400 ls=0     n=   52 pag= 6 bande=xs,sm,md,lg      div.input-group-addon div.input-group-addon.input-group-addon-disabled
+     18/24      w=400 ls=0     n=   28 pag= 7 bande=lg               li
+     24/24      w=400 ls=0     n=   28 pag= 1 bande=xs,sm,md,lg      tspan
+     18/26      w=700 ls=0     n=   12 pag= 4 bande=lg               strong
+     20/28      w=700 ls=0.3   n=   12 pag= 3 bande=xs,sm,md,lg      span.fs-large.fw-bold
+     16/32      w=400 ls=0     n=   12 pag= 1 bande=xs,sm,md,lg      label
+     16/20      w=700 ls=0.16  n=    8 pag= 1 bande=xs,sm,md,lg      a.accordion-toggle a.accordion-toggle.collapsed
+     18/28      w=700 ls=0     n=    6 pag= 1 bande=md,lg            h4
+     14/24      w=700 ls=0     n=    4 pag= 1 bande=xs,sm,md,lg      text
+     16/24      w=300 ls=0     n=    4 pag= 1 bande=xs,sm,md,lg      span.kind.text-center
+     16/22      w=700 ls=0     n=    4 pag= 1 bande=xs,sm,md,lg      strong
+      9/0       w=400 ls=0     n=    4 pag= 1 bande=xs,sm,md,lg      sup
+
+== stili dichiarati che nessuna firma realizza: 10 su 82 ==
+    .component/abstract/heading-note
+    .component/accordion/toggle
+    .component/cart/title-bold
+    .component/modal/title
+    .extra/cookie-banner/body
+    .extra/cookie-banner/button
+    .extra/cookie-banner/title
+    body/extralarge/regular
+    body/extrasmall/bold
+    body/small/bold

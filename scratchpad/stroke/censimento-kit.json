@@ -5,14 +5,14 @@
   1024,
   1334
  ],
- "pagine": 50,
+ "pagine": 51,
  "saltate": [],
  "valori": [
   {
    "tipo": "border",
    "val": 1,
-   "n": 16351,
-   "pagine": 50,
+   "n": 23321,
+   "pagine": 51,
    "esempi": [
     "a.skip-link.sr-only-focusable-abs",
     "button#skipBtnHelp.skip-link.sr-only-focusable-abs",
@@ -26,35 +26,41 @@
     "a.btn.btn-responsive.btn-default"
    ],
    "note": {
-    "trasparente": 2824
+    "trasparente": 4032,
+    "dashed": 20
    },
    "larghezze": {
-    "414": 4377,
-    "768": 4436,
-    "1024": 3769,
-    "1334": 3769
+    "414": 6016,
+    "768": 6213,
+    "1024": 5546,
+    "1334": 5546
    }
   },
   {
    "tipo": "border",
    "val": 2,
-   "n": 71,
-   "pagine": 7,
+   "n": 313,
+   "pagine": 8,
    "esempi": [
     "span.news-date",
     "div#layer-03.col-sm-8.col-md-4",
     "div.table-wrap.table-responsive.table-overflow-end",
     "input#s001.form-control",
-    "div.table-wrap.table-responsive.table-radius"
+    "div.table-wrap.table-responsive.table-radius",
+    "input#s001b.form-control",
+    "input#s002b.form-control",
+    "input#s003b.form-control",
+    "input#007.form-control",
+    "div.input-group-addon"
    ],
    "note": {
-    "trasparente": 56
+    "dashed": 120
    },
    "larghezze": {
-    "414": 20,
-    "768": 17,
-    "1024": 17,
-    "1334": 17
+    "414": 88,
+    "768": 75,
+    "1024": 75,
+    "1334": 75
    }
   },
   {
@@ -76,19 +82,38 @@
   {
    "tipo": "border",
    "val": 8,
-   "n": 6,
-   "pagine": 3,
+   "n": 98,
+   "pagine": 4,
    "esempi": [
     "div.main-pills.main-pills-xs-basic.separator",
     "div.main-pills.main-pills-xs-basic.mode-light",
-    "hr.separator.mb-4.mt-0"
+    "hr.separator.mb-4.mt-0",
+    "fieldset.separator",
+    "hr.separator"
+   ],
+   "note": {},
+   "larghezze": {
+    "414": 26,
+    "768": 24,
+    "1024": 24,
+    "1334": 24
+   }
+  },
+  {
+   "tipo": "border",
+   "val": 16,
+   "n": 12,
+   "pagine": 1,
+   "esempi": [
+    "div.input-group-addon.input-group-addon-decimals",
+    "div.input-group-addon.input-group-addon-disabled.input-group-addon-decimals"
    ],
    "note": {},
    "larghezze": {
     "414": 3,
-    "768": 1,
-    "1024": 1,
-    "1334": 1
+    "768": 3,
+    "1024": 3,
+    "1334": 3
    }
   },
   {
@@ -128,8 +153,8 @@
   {
    "tipo": "focus-outline",
    "val": 3,
-   "n": 2625,
-   "pagine": 50,
+   "n": 2703,
+   "pagine": 51,
    "esempi": [
     "(elemento a fuoco)"
    ],
@@ -139,8 +164,8 @@
   {
    "tipo": "focus-outline",
    "val": 5,
-   "n": 35,
-   "pagine": 7,
+   "n": 60,
+   "pagine": 8,
    "esempi": [
     "(elemento a fuoco)"
    ],

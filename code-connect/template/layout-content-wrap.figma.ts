@@ -11,8 +11,15 @@ const instance = figma.selectedInstance
 //
 //   .content  →  .content-wrap  →  .container
 //
-// il `.content` dipinge solo nelle intestazioni, e una pagina con due fasce di colore diverse è **un
-// `.content` con due `.content-wrap`**, non due `.content`.
+// una pagina con due fasce di colore diverse è **un `.content` con due
+// `.content-wrap`**, non due `.content`.
+//
+// ⚠ MA NON È VERO CHE «il `.content` dipinge solo nelle intestazioni» — riga
+// che stava qui e che il DOM smentisce (12/09, `tools/gate/sonda_content_wrap.mjs`
+// su `posteid` a 414): `.content bg-cyan` dipinge su **2 blocchi su 3**, e su
+// uno di quei due dipinge **anche** il `.content-wrap` (`content-bg bg-cyan
+// mode-light`), dello stesso colore. Sono due box dipinti, non uno: è la
+// ragione misurata per cui `content` ha l'asse `wrap = flat | nested`.
 //
 // Il `.container` è Bootstrap puro (bootstrap.css 1584-1604): 744 · 964 · 1164
 // da 768 · 992 · 1200, e **nessuna width sotto 768**, cioè a xs resta fluido.

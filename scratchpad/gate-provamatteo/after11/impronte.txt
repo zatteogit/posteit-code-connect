@@ -1,0 +1,29 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — verifica delle correzioni a mano
+# dell'utente dentro i cartigli, e rifilatura della fila di Display
+#
+# Scrittura del giro: 15 sezioni di `Display` rispostate sulla sola X, per chiudere due buchi
+# da 482 nati stringendo `Accordions` e `Boxes` da 1722 a 1320 senza rifilare (80 + 402 = 482).
+# Guardia per nodo: larghezza, altezza e y rilette prima e dopo OGNI spostamento, con eccezione
+# su qualunque variazione. Dopo: gutter 80 uniforme, x da 0, tutte a y=0, ordine alfabetico,
+# zero sovrapposizioni.
+#
+# Il cancello e' stato corso DUE volte: prima di toccare qualcosa (per misurare le modifiche a
+# mano) e dopo la rifilatura. Identico tutte e due le volte.
+#
+# parte	n	impronta	baseline (after10/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, 1 sottoalbero scartato (il duplicato di RESIDUI §87), zero stantie, zero sbordi.
+#
+# Gli altri cancelli, tutti verdi:
+#   guardia del tier in Figma  — 224 cartigli, ZERO difetti; atom 53 · bb 51 · comp 90 ·
+#                                doc 6 · structure 8 · content 16; 2 STRUCTURE pubblicate dichiarate
+#   nomi di set vivi vs foto   — 267 = 267, impronta TOTALE su «nome+id» identica (1926843321)
+#   npx tsc --noEmit           — 0
+#   check_template_names       — PROBLEMI: 0 (258 confrontati, 93 icone remote dichiarate)
+#   check_template_variants    — PROBLEMI: 0
+#   check_template_enums       — 185 template, zero drift

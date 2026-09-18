@@ -1,0 +1,26 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 16/09 — i commenti nuovi, quattro voci eseguite
+#
+# Scritture del giro:
+#   1. `posteid-logo-spid` -> ATOM: cinque legami tier/public/* -> tier/atom/*, punto nel nome,
+#      nome del blocco, pill e titolo. Guardia del tier riletta: 224 cartigli, ZERO difetti,
+#      e i conti si muovono di uno solo (atom 53 -> 54, comp 90 -> 89).
+#   2. `.icon-link-document` sciolto: le sue SEI istanze dentro `list-file-item` sostituite con
+#      l'icona remota diretta. Guardia per nodo sulle scatole delle sei varianti: zero delta.
+#   3. i due atom involucro marcati DEPRECATO, col marcatore IN CODA al nome (il punto in testa
+#      e' la condizione tecnica della non-pubblicazione: un simbolo davanti la spegnerebbe).
+#   4. il puntino del badge: due `icon-alert` portati a destra 2 / top 6 dalla scatola 24x24
+#      della campanella, che e' quello che rende il kit (core.css:7926, misurato sul DOM a
+#      quattro bande: span 24x24, ::before 9,59375 a right 2 / top 6).
+#
+# parte	n	impronta	baseline (after11/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, 1 sottoalbero scartato (RESIDUI §87), zero stantie, zero sbordi.
+#
+# Repo: tsc 0 · check_template_names 0 · check_template_variants 0 · check_template_enums 185
+# senza drift. Le tre cache del nome aggiornate nello stesso giro (template Code Connect e
+# fotografia), perche' una rinomina in Figma non le tocca.

@@ -1,0 +1,130 @@
+# 16/09 — dopo il collasso dell'asse `breakpoint` di `panel` (20 varianti -> 5),
+# le tre variabili per modo di `xs-basic`, il raggio di `lead` a 128 e i sedici
+# pannelli di form-01/form-privacy passati a tone=xs-basic.
+# IDENTICO al baseline in tutte e quattro le parti.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+# frameTotali 204 · stantie 0 · sbordi 0 · troppoGrandi 0 · sottoalberiScartati 1 (22542:125040, esclusione dichiarata)
+
+# 16/09, seconda corsa — dopo lo scambio delle quattro istanze di posteid-user-link
+# sulla famiglia link e dopo il viewport nel default dei due slot di figure-table.
+# IDENTICO, stessi quattro numeri e stesse quattro somme.
+
+# 16/09, terza corsa — dopo il giro 359 su Foundations: 75 timbri legati a
+# `meta/document-version-complete`, guscio di Motion ricostruito, 35 filetti
+# unificati sui due token nuovi, 63 testi di Tassonomia legati, tre sezioni
+# rifilate sul proprio guscio. IDENTICO, stessi quattro numeri e stesse somme.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 360 — 110 filetti annidati legati a divider/color/row e
+# divider/color/group, 255 punti delle curve di easing a diagram/curve.
+# IDENTICO, stessi quattro numeri e stesse somme.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 362 — dieci token diagram/* su Breakpoint: 396 fill e 40 stroke
+# legati ai ruoli dichiarati dalle legende, e l'anomalia LG (badge, pastiglia,
+# bordo blu, spessore 1,5) ricondotta alle sorelle. IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 365 — quattro livelli d'ombra nuovi (overlay, overlay-xs, popover,
+# floating): 8 rinomine per valore, 12 primitive, 20 semantiche, 4 stili, 17 nodi
+# legati, due alfa corrette nelle simulazioni, tavola Elevation rigenerata.
+# IDENTICO 4/4, e la parte 0 identica anche alla SECONDA corsa (dopo aver toccato
+# un consumatore, perche' il cancello dopo una scrittura su stile o variabile e'
+# stantio e puo' esserlo due corse di fila).
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 366 — §93 chiusa (tre voci su quattro erano perimetro: il foglio
+# minificato, il dropdown senza bersaglio, il .panel che non rende), quattro
+# campioni legati, Token List dell'elevazione rigenerata a otto righe, e 21
+# blocchi di Color scongelati (cinque erano FIXED al valore esatto del contenuto).
+# IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 367 — §94 sulle altre page: il predicato accusava 341 nodi su
+# Foundations e i veri erano 13, trovati dall'incoerenza fra fratelli (1 wrapper
+# FIXED su 60, 12 timbri _Status su 76). Piu' sei timbri senza stile di testo e
+# col colore letterale, e il padding del timbro di Motion (sezione rifilata,
+# 9759 -> 9743). IDENTICO 4/4, e la parte 0 identica anche alla seconda corsa.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 368 — residui + commenti aperti: dei 51 thread aperti 45 non hanno
+# piu' un bersaglio (42 id irrisolvibili, 3 ghost). Lavorati i 6 vivi: colonna
+# livello + intestazione su Accessibility (28 righe, livello calcolato dal
+# rapporto), 52 campioni da Aa ad Ab, layer misure sul blocco panel di Layout,
+# icona list-file su hub-scheda (4 bande, fill legato a color/text/accent),
+# §91-e chiusa (i due 2x2 erano campioni: Spacer). IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+
+# 17/09, giro 369 — avanti coi residui: §90-e chiusa (i sei commenti risultano
+# risolti), §86-b-1 (le istanze c'erano, dentro il riflesso di abstract_my-poste:
+# 390x90 a xs = il kit; icona portata a 30, inchiostro a 0,5px), §86-b-2 (la voce
+# misurava la freccia del link: il kit da' 356x113,64 con l'img 25x25 a 16 e
+# Figma 356x114), §86-b-3 (il confronto era contro una pagina fuori dalle 204: le
+# sei altezze combaciano), §85-c (l'aritmetica fuori dagli otto nomi).
+# IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+# giro 370 (17/09): 91-b-bis chiusa. 90 legami sui letterali di diagramma di Motion e
+# Accessibility (47 + 43), due variabili nuove (swatch/border, section/color/border/card),
+# letterali di diagramma 52 -> 5 tutti dichiarati. Nuovo residuo 99 (fondale contro filetto).
+# IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+# giro 372 (17/09): Radius verificata contro il DOM (sonda_radius.mjs, 51 pagine x 4, zero
+# saltate). La scala regge; tolta la riga che nominava component/main/radius (inesistente, e
+# valore smentito dal kit), rigenerata l'etichetta del lead dal token vivo, sezione rifilata a
+# 1320x1410 con margini [0,0,0,0]. Nuovo residuo 100 (quattro raggi senza carrier).
+# IDENTICO 4/4.
+parte	impronta	somma	n
+0	1451243761	207469.8377	51
+1	3716707128	158823.5955	51
+2	1553767267	156673.8374	51
+3	3976820568	155964.4236	51
+giro 379 · 18/09 · dopo §102-b (peso accordion) · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4
+giro 380 · 18/09 · §105 (tavola States) + §103-a (rimossi i due campioni premium) · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4
+giro 381 · 18/09 · gradienti (§103-d chiusa), §71 chiusa, base p0/p1 rigenerata · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 382 · 18/09 · §97 §98 §101-a §102-d §102-e chiuse, §100 ridotta (slider a pillola) · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 384 · 18/09 · sezione Tokens su Foundations + accenti di Tassonomia · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 387 · 18/09 · commenti aperti letti; §97 RIAPERTA (catena tutta FILL), §87 chiusa, ESCLUSI svuotato · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame)
+giro 389 · 18/09 · §110 chiusa (vocabolario di .box-message-default-small-icon), §111 aperta, snapshot enum rigenerato · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 390 · 18/09 · §108 e §100 chiuse, 12-quater chiusa con rilevatore nuovo, coda dichiarata su Radius · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 391 · 18/09 · §97 chiusa (pavimento invece di morsetto sul mosaico), tag/line-clamp/gradiente eseguiti · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
+giro 392 · 18/09 · 14-sexies §111 §109 chiuse; §97-bis (bordo doppio su card-picture_mosaic_stretch) · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame)

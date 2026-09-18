@@ -3,12 +3,26 @@
 // component=offcanvas-profilo-content
 import figma from 'figma'
 
-const instance = figma.selectedInstance
-const intro = instance.getString('Intro')
-const consultantName = instance.getString('Consultant name')
-const email = instance.getString('Email')
-const phone = instance.getString('Phone')
-const office = instance.getString('Office')
+// ⚠ QUESTO COMPONENTE NON DICHIARA NESSUNA PROPERTY, e non può dichiararne
+// (misurato il 12/09). I cinque testi stanno nel contenuto AUTORATO dello SLOT
+// `Content` di due istanze di `.offcanvas-item`, e Figma rifiuta di legarli a una
+// property del componente esterno in ENTRAMBE le viste: via percorso
+// («Cannot set component property references on instance sublayer»), via id nudo
+// («Can only set component property references on symbol sublayer»). Le cinque
+// `getString` che stavano qui rendevano quindi `undefined` su tutti e cinque i
+// valori — il pannello usciva vuoto.
+//
+// Finché la struttura è questa, i valori sono quelli del kit, verbatim da
+// `right-side-offcanvas-profilo.html` (righe 31, 52, 60, 66, 72) — e coincidono
+// alla lettera con quelli che Figma rende. Sono contenuto di esempio del kit, non
+// dati: il giorno in cui servono come property, a doverle esporre è
+// `.offcanvas-item`, o i testi devono uscire dal contenuto dello slot.
+// Voce aperta in RESIDUI §72y-nonies.
+const intro = 'Gestisci le tue credenziali e i tuoi dati'
+const consultantName = 'Roberta Bianchi'
+const email = 'roberta.bianchi@posteitaliane.it'
+const phone = '+39 12345678'
+const office = 'Roma Uff. Poste Viale Europa 175'
 
 // ⚠ Il `<dl class="summary-list">` che questo template emetteva prima NON
 // esiste nel kit: né la classe né il tag compaiono in nessun foglio o markup.

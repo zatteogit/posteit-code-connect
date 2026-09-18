@@ -52,8 +52,14 @@ manca. Appena esiste, mapparlo in Code Connect è questione di minuti.
   colore diverse è un `.content` con due `.content-wrap`.
 - **Intestazione e filtri sono due `.content` distinti.** In bacheca e conti la
   ricerca e i filtri stanno in `#content-filter`, separato da
-  `#content-abstract`, perché il CSS li tratta diversamente. In Figma sono
-  disegnati come un blocco unico — vedi `abstract-myposte-bacheca`.
+  `#content-abstract`, perché il CSS li tratta diversamente. ✓ **Risolto il
+  12/09**: `abstract-myposte-bacheca` e `abstract-myposte-conti` portavano dentro
+  l'intestazione una copia di quei filtri (campo di ricerca, bottone, `link-lever`)
+  che **dodici consumatori su dodici spegnevano**, mentre la fascia `content`
+  sotto li rendeva già al posto giusto. I due set sono stati sostituiti da
+  `abstract-default`, e la copia è sparita. *Una divergenza scritta qui dentro
+  è rimasta vera per settimane: il censimento che l'ha chiusa è quello che
+  guarda chi SPEGNE un contenuto, non chi lo accende.*
 
 ---
 
@@ -64,8 +70,8 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 | Famiglia | Header | Intestazione | Corpo |
 |---|---|---|---|
 | Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
-| Area clienti | `header` (area=my) | `abstract-my-poste` | caroselli orizzontali di card |
-| Profilo / bacheca / conti | `header` (area=my) | `abstract/profilo-PosteId` ⚠, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
+| Area clienti | `header` (area=my) | `abstract_my-poste` | caroselli orizzontali di card |
+| Profilo / bacheca / conti | `header` (area=my) | `abstract-default` (12/09: bacheca e conti erano due set propri, ora migrati) | + `#content-filter` su bacheca e conti |
 | Scheda prodotto | `header` (area=public) | ⚠ **non più modellata** — vedi sotto | sezioni prodotto, vantaggi, banner |
 | Ricerca | `header` (area=public) | `abstract-search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
 | Login | `header` (area=vol, navbar ridotta) | `abstract-login` | blocchi modalità di accesso |

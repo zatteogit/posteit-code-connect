@@ -539,3 +539,77 @@ asset che un funnel di prodotto **usa davvero**, quindi la richiesta non è teor
 Trovate invece **senza buchi**: `base/002a-edit-m`, `dettaglio/021a-add-circle-m`,
 `dettaglio/012a-calendar-month-m`, `base/016b-visibility-on-m`, `base/036a-delete-m`,
 `dettaglio/063a-map-m`, `base/005a-info-m`, `dettaglio/076a-description-m-primary33`.
+
+## §18 — `business-account`, l'icona del link di `login` (16/09)
+
+Trovata rispondendo al commento «check posizione (e numero dei) link» su `abstract-login`.
+
+| asset nel kit | dove | cercato in library | esito | cosa c'è adesso |
+|---|---|---|---|---|
+| `business-account.svg` (valigetta, 20×20, `#0047BB`) | `assets-da/app/login/img/`, reso da `login.shtml:55` | non enumerabile da qui (`figma.teamLibrary.getAvailableLibrariesAsync` non esiste in questo runtime) | **non verificabile** | COMPONENT `business-account` 24×24 sulla page `Asset`, creato dall'SVG del kit |
+
+⚠ **Prima di oggi al suo posto c'era `dettaglio/000a-placeholder-c`, e non era un segnaposto
+messo apposta: era l'icona modellata dal `<svg>` che nel markup è COMMENTATO**
+(`login.shtml:47-54`). Il commento nomina proprio `000a-placeholder-c`, quindi chi ha
+costruito il componente ha letto il markup e non il DOM — è la regola dell'ancora sui commenti
+HTML, quinta occorrenza.
+
+**Richiesta alla library**: `business-account` fra le icone, se non c'è già. La copia sulla page
+`Asset` rende la pagina fedele e **non** fa entrare l'asset nel design system: la richiesta resta
+viva, e se la library lo pubblica va scambiato (scritto anche nella descrizione del componente).
+
+⚠ **E il limite del metodo va dichiarato**: da `use_figma` non si riesce a elencare le librerie
+collegate, quindi «non c'è in library» qui è un *non verificato*, non un fatto — a differenza
+delle righe di §17, dove la ricerca era stata fatta nell'interfaccia. La scatola 24×24 con dentro
+il vettore 20×20 a `(2,2)` è anch'essa dichiarata: `.icon` vale `1.5rem` (`core.css:7799-7804`) e
+un `<img>` senza regole di misura rende alla sua misura intrinseca dentro quel box, ma il
+`vertical-align: middle` di un inline-block non è esattamente un centraggio — la differenza è
+sotto il pixel e non è stata misurata sul DOM.
+
+## 17/09 — `076a-description-m-primary33` rende NERO dove il kit lo dà blu
+
+Trovato mettendo l'icona mancante sul link «Trascrizione del video» di `hub-scheda` (giro 368).
+
+| | |
+|---|---|
+| main remoto | `dettaglio/076a-description-m-primary33` (key `3b40b056099f85c3ad5da5dc88219751740a6480`) |
+| rende | `26,26,26` — misurato su un'istanza nuova, senza override |
+| il kit, stesso nome | `assets-da/core/img/iconset/076a-description-m-primary33.svg` → `fill="#0047BB"` |
+| il gemello | `dettaglio/076a-description-m` esiste in libreria, e rende anch'esso scuro |
+
+Nel kit i due file sono **la stessa forma in due colori** e servono i due casi di `core.css`:
+`.list-file li.list-file-pdf a` prende il blu (`-primary33`), `.list-file.list-black li.list-file-pdf a`
+prende il nero. In libreria i due asset rendono **lo stesso** colore, quindi il suffisso promette
+una variante che non c'è.
+
+**Che cosa chiediamo**: o l'asset `-primary33` porta `#0047BB` come il file del kit, o il suffisso
+esce dal nome — due nomi che rendono lo stesso colore sono una trappola per chi li sceglie dal
+pannello.
+
+⚠ **Non blocca il lavoro, e va detto perché**: in questo file il colore di un'icona lo porta
+**sempre un token** (misurate 14 istanze del file blu e 4 del file nero, tutte col fill legato, nei
+due versi opposti). Le quattro icone di `hub-scheda` sono legate a `color/text/accent`, cioè al
+token del testo del link: così l'icona e la sua etichetta non possono divergere.
+
+
+### ⚠ CORREZIONE del 18/09 — la richiesta cambia: non «uno dei due è sbagliato», ma «sono una COPPIA DI STATI»
+
+Il censimento degli stati d'interazione (giro 377, `tools/gate/sonda_stati_censimento.mjs`, 51
+pagine) misura che cosa fa davvero il suffisso `-primary33` nel kit: è **lo stato hover**.
+`.list-file li a:hover` scambia la **sorgente** dell'icona — `076a-description-m.svg` →
+`076a-description-m-primary33.svg` — su **12 pagine**, e identico sulle varianti `.list-black`,
+`-excel`, `-pdf`, `-doc`. Il gemello nel drilldown scambia la **forma**
+(`008a-navigate-next-m-primary33` → `001b-arrow-forward-m-primary33`, una pagina).
+
+Quindi i due file **non sono un doppione né un errore di colore**: sono le due facce di uno stato,
+e il nome non lo dice. Resta vero che il main remoto rende `26,26,26` mentre il file del kit è
+`fill="#0047BB"`, e resta vero che qui il colore lo porta sempre un token.
+
+**Che cosa chiediamo alla library, riformulato**: che la coppia sia **nominata come coppia** — un
+suffisso che dica «stato», non un suffisso che sembra una variante di colore da scegliere a
+riposo. Chi apre il pannello degli asset oggi vede due icone identiche con due nomi, e non ha modo
+di sapere che una delle due è l'hover dell'altra.
+
+> **Un nome che descrive un valore dove il sistema ha uno stato è una trappola silenziosa**: non
+> produce un difetto di resa — il colore lo porta il token — produce una scelta sbagliata a chi
+> compone, e quella non la vede nessun censimento sui pixel.

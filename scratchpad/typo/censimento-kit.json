@@ -1,0 +1,1667 @@
+{
+ "larghezze": [
+  414,
+  768,
+  1024,
+  1334
+ ],
+ "pagine": 51,
+ "saltate": [],
+ "valori": [
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 4196,
+   "esempi": [
+    "a.skip-link.sr-only-focusable-abs",
+    "button.skip-link.sr-only-focusable-abs",
+    "span.abstract-subtitle",
+    "p.line-clamp.line-clamp-3",
+    "p.line-clamp.line-clamp-2",
+    "p",
+    "span.news-date",
+    "q",
+    "div.main-pills-wrap.text-center",
+    "li"
+   ],
+   "pagine": 51,
+   "larghezze": {
+    "414": 1102,
+    "768": 1117,
+    "1024": 1098,
+    "1334": 879
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 22,
+   "peso": "400",
+   "ls": 0,
+   "n": 1650,
+   "esempi": [
+    "a"
+   ],
+   "pagine": 33,
+   "larghezze": {
+    "1024": 825,
+    "1334": 825
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 30,
+   "peso": "600",
+   "ls": 0,
+   "n": 1081,
+   "esempi": [
+    "h3",
+    "h2.h3.cards-text-heading",
+    "h3.cards-text-heading",
+    "h2.h3",
+    "a.stretched-link",
+    "h3.cards-text-heading.mt-2",
+    "h3.area-heading",
+    "h3.cards-text-heading.m-0",
+    "span.title-small.hidden-xs",
+    "h2.h3.text-left"
+   ],
+   "pagine": 37,
+   "larghezze": {
+    "414": 260,
+    "768": 273,
+    "1024": 274,
+    "1334": 274
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 1080,
+   "esempi": [
+    "span.slick-pause-text.slick-sr-only",
+    "span.sr-only",
+    "p.sr-only"
+   ],
+   "pagine": 50,
+   "larghezze": {
+    "414": 269,
+    "768": 269,
+    "1024": 271,
+    "1334": 271
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 30,
+   "peso": "600",
+   "ls": 0,
+   "n": 1056,
+   "esempi": [
+    "a.btn.btn-responsive",
+    "a.btn.btn-xs",
+    "a.btn.btn-secondary",
+    "a.btn.btn-primary",
+    "button.btn.btn-xs",
+    "span.hidden-xs.hidden-md",
+    "button.btn.btn-responsive",
+    "span.hidden-xs",
+    "span",
+    "h3.px-2.mb-0"
+   ],
+   "pagine": 41,
+   "larghezze": {
+    "414": 300,
+    "768": 305,
+    "1024": 225,
+    "1334": 226
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 20,
+   "peso": "400",
+   "ls": 0.3,
+   "n": 1038,
+   "esempi": [
+    "p.fs-small.fw-regular",
+    "p.fs-small",
+    "span.block.fs-small",
+    "a.block.fs-small",
+    "span.fs-small",
+    "p.price-info.fs-small",
+    "p.level-info.fs-small",
+    "p",
+    "a",
+    "p.fs-small.mt-4"
+   ],
+   "pagine": 51,
+   "larghezze": {
+    "414": 259,
+    "768": 259,
+    "1024": 260,
+    "1334": 260
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "700",
+   "ls": 0,
+   "n": 1002,
+   "esempi": [
+    "p.fs-medium.fw-bold",
+    "strong",
+    "th",
+    "span.stable.fw-bold",
+    "label.control-label.me-3",
+    "span.fw-bold.block",
+    "span.fw-bold",
+    "p.form-control-static.fw-bold",
+    "span.square-control-button-label",
+    "th.text-center.w-25"
+   ],
+   "pagine": 23,
+   "larghezze": {
+    "414": 253,
+    "768": 253,
+    "1024": 254,
+    "1334": 242
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 32,
+   "peso": "600",
+   "ls": 0,
+   "n": 838,
+   "esempi": [
+    "span.sr-xs-only.sr-sm-only",
+    "span.fedbar-object-login.sr-xs-only",
+    "span.sr-xs-only",
+    "span.sr-only",
+    "span.navbar-object-login.sr-xs-only"
+   ],
+   "pagine": 49,
+   "larghezze": {
+    "414": 208,
+    "768": 210,
+    "1024": 210,
+    "1334": 210
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "600",
+   "ls": 0,
+   "n": 790,
+   "esempi": [
+    "a.text-decoration-none",
+    "a.fw-semibold",
+    "button.btn.btn-default",
+    "a",
+    "span.fs-medium.fw-semibold",
+    "a.btn.btn-xs",
+    "button",
+    "span",
+    "p.fw-semibold",
+    "button.btn.btn-xs"
+   ],
+   "pagine": 34,
+   "larghezze": {
+    "414": 169,
+    "768": 191,
+    "1024": 215,
+    "1334": 215
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 20,
+   "peso": "400",
+   "ls": 0,
+   "n": 620,
+   "esempi": [
+    "a.accordion-toggle.collapsed",
+    "del",
+    "span",
+    "span.offer-box.offer-value",
+    "div.progress-bar",
+    "div.progress-bar.progress-bar-extra"
+   ],
+   "pagine": 37,
+   "larghezze": {
+    "414": 238,
+    "768": 238,
+    "1024": 72,
+    "1334": 72
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 588,
+   "esempi": [
+    "p.price-info",
+    "label.control-label.stable",
+    "button.btn.btn-xs",
+    "span.label-like.obj-wrap",
+    "span.label-like.stable",
+    "label.control-label",
+    "span.label-like.control-label",
+    "legend.label-like.stable",
+    "legend.label-like.control-label",
+    "span"
+   ],
+   "pagine": 18,
+   "larghezze": {
+    "414": 147,
+    "768": 147,
+    "1024": 147,
+    "1334": 147
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 36,
+   "peso": "700",
+   "ls": 0.16,
+   "n": 559,
+   "esempi": [
+    "h2.content-heading.text-left",
+    "h3.h2",
+    "h3.h2.cards-text-heading",
+    "h2.text-left",
+    "h2.content-heading",
+    "h2",
+    "h2.content-heading.text-center",
+    "h2.cards-text-heading",
+    "h2.mt-0",
+    "h2.area-heading.mt-sm-0"
+   ],
+   "pagine": 45,
+   "larghezze": {
+    "414": 168,
+    "768": 169,
+    "1024": 169,
+    "1334": 53
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 46,
+   "peso": "600",
+   "ls": 0,
+   "n": 437,
+   "esempi": [
+    "a.btn.btn-responsive",
+    "a.btn.btn-primary",
+    "button.btn.btn-primary",
+    "button.btn.btn-secondary",
+    "button.btn.btn-default",
+    "button.btn.btn-responsive",
+    "a.btn.btn-secondary",
+    "span",
+    "a.btn.btn-default"
+   ],
+   "pagine": 32,
+   "larghezze": {
+    "414": 63,
+    "768": 70,
+    "1024": 152,
+    "1334": 152
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 20,
+   "peso": "600",
+   "ls": 0.17,
+   "n": 402,
+   "esempi": [
+    "h3.h6.block",
+    "p.h6.mt-0"
+   ],
+   "pagine": 33,
+   "larghezze": {
+    "414": 2,
+    "768": 2,
+    "1024": 199,
+    "1334": 199
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 26,
+   "peso": "600",
+   "ls": 0,
+   "n": 349,
+   "esempi": [
+    "button.offcanvas-toggle.pi-targetarea",
+    "span"
+   ],
+   "pagine": 35,
+   "larghezze": {
+    "414": 34,
+    "768": 35,
+    "1024": 140,
+    "1334": 140
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 12,
+   "lh": 18,
+   "peso": "400",
+   "ls": 0.6,
+   "n": 276,
+   "esempi": [
+    "p.fs-extrasmall.text-sm-left",
+    "span",
+    "p.fs-extrasmall",
+    "span.fs-extrasmall.block",
+    "p.fs-extrasmall.text-xs-center",
+    "small.note",
+    "span.fs-extrasmall",
+    "span.block.note"
+   ],
+   "pagine": 20,
+   "larghezze": {
+    "414": 69,
+    "768": 69,
+    "1024": 69,
+    "1334": 69
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 29,
+   "peso": "600",
+   "ls": 0,
+   "n": 252,
+   "esempi": [
+    "a.link-lever",
+    "a.link-lever.active",
+    "span.lever"
+   ],
+   "pagine": 8,
+   "larghezze": {
+    "414": 60,
+    "768": 64,
+    "1024": 64,
+    "1334": 64
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 22.857,
+   "peso": "400",
+   "ls": 0,
+   "n": 247,
+   "esempi": [
+    "a",
+    "a.text-uppercase",
+    "span"
+   ],
+   "pagine": 6,
+   "larghezze": {
+    "414": 55,
+    "768": 64,
+    "1024": 64,
+    "1334": 64
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 0,
+   "lh": 0,
+   "peso": "400",
+   "ls": 0,
+   "n": 240,
+   "esempi": [
+    "span.slick-sr-only"
+   ],
+   "pagine": 11,
+   "larghezze": {
+    "414": 75,
+    "768": 59,
+    "1024": 53,
+    "1334": 53
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "400",
+   "ls": 0,
+   "n": 221,
+   "esempi": [
+    "p.fs-large",
+    "p",
+    "span.abstract-subtitle",
+    "span"
+   ],
+   "pagine": 38,
+   "larghezze": {
+    "414": 58,
+    "768": 60,
+    "1024": 80,
+    "1334": 23
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "600",
+   "ls": 0,
+   "n": 219,
+   "esempi": [
+    "h3.h4.cards-text-heading",
+    "h2.h4.content-heading",
+    "h4.area-heading",
+    "h4.cards-text-heading",
+    "a.callnumber-elem"
+   ],
+   "pagine": 5,
+   "larghezze": {
+    "414": 55,
+    "768": 55,
+    "1024": 55,
+    "1334": 54
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 20,
+   "peso": "600",
+   "ls": 0,
+   "n": 215,
+   "esempi": [
+    "span.keybtn-wrap",
+    "output.form-range-rangeBubble"
+   ],
+   "pagine": 6,
+   "larghezze": {
+    "414": 56,
+    "768": 53,
+    "1024": 53,
+    "1334": 53
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 24,
+   "peso": "600",
+   "ls": 0,
+   "n": 202,
+   "esempi": [
+    "span"
+   ],
+   "pagine": 35,
+   "larghezze": {
+    "414": 11,
+    "768": 11,
+    "1024": 90,
+    "1334": 90
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 36,
+   "peso": "700",
+   "ls": 0.16,
+   "n": 198,
+   "esempi": [
+    "h2.sr-only"
+   ],
+   "pagine": 49,
+   "larghezze": {
+    "414": 49,
+    "768": 49,
+    "1024": 50,
+    "1334": 50
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 18,
+   "lh": 26,
+   "peso": "400",
+   "ls": 0,
+   "n": 191,
+   "esempi": [
+    "p.line-clamp.line-clamp-3",
+    "p.line-clamp.line-clamp-2",
+    "p",
+    "a",
+    "li",
+    "p.clearfix"
+   ],
+   "pagine": 19,
+   "larghezze": {
+    "1334": 191
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 0,
+   "peso": "400",
+   "ls": 0,
+   "n": 188,
+   "esempi": [
+    "span.slick-sr-only"
+   ],
+   "pagine": 15,
+   "larghezze": {
+    "414": 54,
+    "768": 44,
+    "1024": 40,
+    "1334": 50
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 20,
+   "peso": "600",
+   "ls": 0,
+   "n": 180,
+   "esempi": [
+    "a.accordion-toggle",
+    "a.accordion-toggle.collapsed"
+   ],
+   "pagine": 8,
+   "larghezze": {
+    "414": 45,
+    "768": 45,
+    "1024": 45,
+    "1334": 45
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 21,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 172,
+   "esempi": [
+    "legend.sr-only"
+   ],
+   "pagine": 11,
+   "larghezze": {
+    "414": 43,
+    "768": 43,
+    "1024": 43,
+    "1334": 43
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 28,
+   "lh": 42,
+   "peso": "700",
+   "ls": 0.19,
+   "n": 116,
+   "esempi": [
+    "h2.content-heading.text-left",
+    "h3.h2",
+    "h3.h2.cards-text-heading",
+    "h2.content-heading",
+    "h2",
+    "h2.content-heading.text-center",
+    "h2.content-heading.mt-0",
+    "h2.content-heading.mb-0"
+   ],
+   "pagine": 34,
+   "larghezze": {
+    "1334": 116
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 28,
+   "lh": 42,
+   "peso": "600",
+   "ls": 0.19,
+   "n": 88,
+   "esempi": [
+    "h1",
+    "h1.clearfix",
+    "span.h1.block",
+    "span.visible-xs-inline.visible-sm-inline",
+    "h2.h4.content-heading",
+    "h2.h1.content-heading",
+    "h1.mt-0"
+   ],
+   "pagine": 43,
+   "larghezze": {
+    "414": 43,
+    "768": 44,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 12,
+   "lh": 18,
+   "peso": "600",
+   "ls": 0.6,
+   "n": 72,
+   "esempi": [
+    "span.tag.fs-extrasmall",
+    "span.tag.tag-success",
+    "span.mb-2.tag",
+    "span.tag.tag-info",
+    "span.tag.tag-warning",
+    "span.tag.tag-danger"
+   ],
+   "pagine": 6,
+   "larghezze": {
+    "414": 18,
+    "768": 18,
+    "1024": 18,
+    "1334": 18
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "700",
+   "ls": 0,
+   "n": 72,
+   "esempi": [
+    "label.sr-only",
+    "span.sr-only"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 18,
+    "768": 18,
+    "1024": 18,
+    "1334": 18
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 36,
+   "lh": 44,
+   "peso": "600",
+   "ls": 0.24,
+   "n": 71,
+   "esempi": [
+    "h2.h1",
+    "h1",
+    "h1.clearfix",
+    "span.h1.block",
+    "h2.h1.content-heading",
+    "h1.mt-0"
+   ],
+   "pagine": 49,
+   "larghezze": {
+    "1024": 69,
+    "1334": 2
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 26,
+   "peso": "600",
+   "ls": 0,
+   "n": 70,
+   "esempi": [
+    "span.price-supvalue",
+    "span.price-currency"
+   ],
+   "pagine": 10,
+   "larghezze": {
+    "768": 22,
+    "1024": 24,
+    "1334": 24
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 48,
+   "lh": 56,
+   "peso": "600",
+   "ls": 0.32,
+   "n": 67,
+   "esempi": [
+    "h2.h1",
+    "h1",
+    "h1.clearfix",
+    "span.h1.block",
+    "h2.h1.content-heading",
+    "h1.mt-0"
+   ],
+   "pagine": 47,
+   "larghezze": {
+    "1334": 67
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 30,
+   "peso": "700",
+   "ls": 0,
+   "n": 60,
+   "esempi": [
+    "span.text-emphasis"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "414": 15,
+    "768": 15,
+    "1024": 15,
+    "1334": 15
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 36,
+   "peso": "400",
+   "ls": 0,
+   "n": 57,
+   "esempi": [
+    "span.abstract-subtitle",
+    "p.fs-large",
+    "p",
+    "span"
+   ],
+   "pagine": 33,
+   "larghezze": {
+    "1334": 57
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 16,
+   "peso": "400",
+   "ls": 0,
+   "n": 52,
+   "esempi": [
+    "div.input-group-addon",
+    "div.input-group-addon.input-group-addon-disabled"
+   ],
+   "pagine": 6,
+   "larghezze": {
+    "414": 13,
+    "768": 13,
+    "1024": 13,
+    "1334": 13
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 28,
+   "lh": 36,
+   "peso": "600",
+   "ls": 0.24,
+   "n": 50,
+   "esempi": [
+    "h2.h1"
+   ],
+   "pagine": 5,
+   "larghezze": {
+    "414": 25,
+    "768": 25
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 29,
+   "peso": "600",
+   "ls": 0,
+   "n": 48,
+   "esempi": [
+    "span.sr-only"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "414": 12,
+    "768": 12,
+    "1024": 12,
+    "1334": 12
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "700",
+   "ls": 0,
+   "n": 47,
+   "esempi": [
+    "p.form-control-static.fs-large",
+    "strong"
+   ],
+   "pagine": 5,
+   "larghezze": {
+    "414": 12,
+    "768": 12,
+    "1024": 12,
+    "1334": 11
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 46,
+   "esempi": [
+    "label.control-label.sr-only"
+   ],
+   "pagine": 13,
+   "larghezze": {
+    "414": 13,
+    "768": 11,
+    "1024": 11,
+    "1334": 11
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0.6,
+   "n": 44,
+   "esempi": [
+    "p.price-subinfo"
+   ],
+   "pagine": 8,
+   "larghezze": {
+    "414": 11,
+    "768": 11,
+    "1024": 11,
+    "1334": 11
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 28,
+   "lh": 42,
+   "peso": "600",
+   "ls": 0.19,
+   "n": 37,
+   "esempi": [
+    "h1.sr-only",
+    "span.sr-only"
+   ],
+   "pagine": 19,
+   "larghezze": {
+    "414": 18,
+    "768": 18,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 40,
+   "lh": 34,
+   "peso": "700",
+   "ls": -0.6,
+   "n": 35,
+   "esempi": [
+    "span.price-value"
+   ],
+   "pagine": 10,
+   "larghezze": {
+    "768": 11,
+    "1024": 12,
+    "1334": 12
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 36,
+   "lh": 44,
+   "peso": "600",
+   "ls": 0.24,
+   "n": 34,
+   "esempi": [
+    "h1.sr-only",
+    "span.sr-only"
+   ],
+   "pagine": 18,
+   "larghezze": {
+    "1024": 18,
+    "1334": 16
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 20,
+   "peso": "600",
+   "ls": 0.17,
+   "n": 32,
+   "esempi": [
+    "span.block.my-2",
+    "h3.title-extrasmall.my-1",
+    "h4.h5",
+    "h3.title-extrasmall.mt-2"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "414": 8,
+    "768": 8,
+    "1024": 8,
+    "1334": 8
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 30,
+   "esempi": [
+    "span",
+    "span.block"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "768": 10,
+    "1024": 10,
+    "1334": 10
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 18,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 28,
+   "esempi": [
+    "li"
+   ],
+   "pagine": 7,
+   "larghezze": {
+    "1334": 28
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 32,
+   "peso": "600",
+   "ls": 0,
+   "n": 28,
+   "esempi": [
+    "span.fw-semibold"
+   ],
+   "pagine": 7,
+   "larghezze": {
+    "414": 7,
+    "768": 7,
+    "1024": 7,
+    "1334": 7
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "600",
+   "ls": 0,
+   "n": 28,
+   "esempi": [
+    "span.sr-only"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "414": 7,
+    "768": 7,
+    "1024": 7,
+    "1334": 7
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter-Regular",
+   "size": 24,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 28,
+   "esempi": [
+    "tspan"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 16,
+    "768": 4,
+    "1024": 4,
+    "1334": 4
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 26,
+   "peso": "600",
+   "ls": 0,
+   "n": 26,
+   "esempi": [
+    "span.price-supvalue",
+    "span.price-currency"
+   ],
+   "pagine": 10,
+   "larghezze": {
+    "414": 24,
+    "768": 2
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 20,
+   "peso": "400",
+   "ls": 0.3,
+   "n": 24,
+   "esempi": [
+    "span.sr-only"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 6,
+    "768": 6,
+    "1024": 6,
+    "1334": 6
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 22.857,
+   "peso": "600",
+   "ls": 0,
+   "n": 16,
+   "esempi": [
+    "a",
+    "a.text-uppercase"
+   ],
+   "pagine": 4,
+   "larghezze": {
+    "414": 4,
+    "768": 4,
+    "1024": 4,
+    "1334": 4
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 13.6,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 16,
+   "esempi": [
+    "i",
+    "span.credenziali-attive.small",
+    "small"
+   ],
+   "pagine": 3,
+   "larghezze": {
+    "414": 4,
+    "768": 4,
+    "1024": 4,
+    "1334": 4
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 22,
+   "lh": 30,
+   "peso": "700",
+   "ls": 0,
+   "n": 12,
+   "esempi": [
+    "h3",
+    "h3.cards-text-heading"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 5,
+    "1334": 5
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 18,
+   "lh": 26,
+   "peso": "700",
+   "ls": 0,
+   "n": 12,
+   "esempi": [
+    "strong"
+   ],
+   "pagine": 4,
+   "larghezze": {
+    "1334": 12
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "700",
+   "ls": 0.3,
+   "n": 12,
+   "esempi": [
+    "span.fs-large.fw-bold"
+   ],
+   "pagine": 3,
+   "larghezze": {
+    "414": 3,
+    "768": 3,
+    "1024": 3,
+    "1334": 3
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 22,
+   "peso": "400",
+   "ls": 0,
+   "n": 12,
+   "esempi": [
+    "span",
+    "figcaption.figcaption.figcaption-light"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 3,
+    "768": 3,
+    "1024": 3,
+    "1334": 3
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 32,
+   "peso": "400",
+   "ls": 0,
+   "n": 12,
+   "esempi": [
+    "label"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 3,
+    "768": 3,
+    "1024": 3,
+    "1334": 3
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 36,
+   "lh": 34,
+   "peso": "700",
+   "ls": -0.6,
+   "n": 11,
+   "esempi": [
+    "span.price-value"
+   ],
+   "pagine": 9,
+   "larghezze": {
+    "414": 11
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 30,
+   "peso": "600",
+   "ls": 0,
+   "n": 10,
+   "esempi": [
+    "h3.cards-text-heading.m-0"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 10
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 20,
+   "peso": "600",
+   "ls": 0.3,
+   "n": 9,
+   "esempi": [
+    "p.level-spec.fs-small",
+    "span.visible-xs.fs-small",
+    "span.fs-small.fw-semibold"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "414": 3,
+    "768": 2,
+    "1024": 2,
+    "1334": 2
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 32,
+   "lh": 30,
+   "peso": "600",
+   "ls": -0.6,
+   "n": 8,
+   "esempi": [
+    "span.price-value.price-value-text"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 2,
+    "768": 2,
+    "1024": 2,
+    "1334": 2
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 20,
+   "peso": "700",
+   "ls": 0.16,
+   "n": 8,
+   "esempi": [
+    "a.accordion-toggle",
+    "a.accordion-toggle.collapsed"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 2,
+    "768": 2,
+    "1024": 2,
+    "1334": 2
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 30,
+   "peso": "600",
+   "ls": 0,
+   "n": 8,
+   "esempi": [
+    "span.sr-only"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 2,
+    "768": 2,
+    "1024": 2,
+    "1334": 2
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter-Regular",
+   "size": 16,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 7,
+   "esempi": [
+    "tspan"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 4,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter-Regular",
+   "size": 14,
+   "lh": 24,
+   "peso": "400",
+   "ls": 0,
+   "n": 7,
+   "esempi": [
+    "tspan"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 4,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 18,
+   "lh": 28,
+   "peso": "700",
+   "ls": 0,
+   "n": 6,
+   "esempi": [
+    "h4"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "1024": 3,
+    "1334": 3
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 14,
+   "lh": 24,
+   "peso": "700",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "text"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 24,
+   "peso": "300",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "span.kind.text-center"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 16,
+   "lh": 22,
+   "peso": "700",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "strong"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 12,
+   "lh": 22,
+   "peso": "400",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "figcaption.figcaption.figcaption-light"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 9,
+   "lh": 0,
+   "peso": "400",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "sup"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 12,
+   "lh": 18,
+   "peso": "400",
+   "ls": 0,
+   "n": 4,
+   "esempi": [
+    "p.note.mt-2"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1,
+    "1334": 1
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "600",
+   "ls": 0,
+   "n": 3,
+   "esempi": [
+    "span.sr-only"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1,
+    "1024": 1
+   }
+  },
+  {
+   "cat": "sr-only",
+   "fam": "Inter",
+   "size": 48,
+   "lh": 56,
+   "peso": "600",
+   "ls": 0.32,
+   "n": 2,
+   "esempi": [
+    "span.sr-only",
+    "h1.sr-only"
+   ],
+   "pagine": 2,
+   "larghezze": {
+    "1334": 2
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 26,
+   "peso": "700",
+   "ls": -0.6,
+   "n": 2,
+   "esempi": [
+    "span.price-value"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1,
+    "768": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 20,
+   "lh": 28,
+   "peso": "600",
+   "ls": 0.19,
+   "n": 1,
+   "esempi": [
+    "h1.clearfix"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "414": 1
+   }
+  },
+  {
+   "cat": "visibile",
+   "fam": "Inter",
+   "size": 24,
+   "lh": 36,
+   "peso": "700",
+   "ls": 0,
+   "n": 1,
+   "esempi": [
+    "strong"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "1334": 1
+   }
+  }
+ ]
+}

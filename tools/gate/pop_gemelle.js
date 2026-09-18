@@ -9,7 +9,7 @@
 // li ha mostrati come «−2 a md, −14…−78 a lg su 40 pagine», cioe' UNA VOLTA PER PAGINA,
 // che e' la firma di uno stile e non di un componente. Questa guardia li trova prima.
 //
-// DUE PREDICATI.
+// TRE PREDICATI.
 //  1. STILI: un campo (fontSize / lineHeight / letterSpacing) legato a una variabile
 //     `typography/*` della collection Semantic per cui esiste la gemella
 //     `semantic/typography/*` in Responsive, e la gemella VARIA fra xs/sm/md/lg/lg-pop.
@@ -18,6 +18,15 @@
 //     Typography Variant / display-pop e il cui valore lg NON e' un alias in
 //     `semantic/typography-variant/*` ne' un primitivo diverso da quello di md
 //     (cioe' lg == md: il pop dichiarato non c'e').
+//  3. «DA SM»: una variabile di componente `*/font-size|line-height|letter-spacing`
+//     la cui DESCRIZIONE dichiara un valore «da sm» e che a sm risolve DIVERSO da md.
+//     Aggiunto l'11/09 sera (RESIDUI §72x): `component/panel/lead/line-height` a sm
+//     puntava a `body/line-height/small` (20) dove la sua stessa descrizione dice 28,
+//     e landing/premium rendevano -32 a sm. Il predicato 2 non lo vede: guarda solo lg
+//     contro md, e a lg quel valore era giusto. La descrizione e' il contratto: se
+//     dichiara «da sm», sm e md devono risolvere allo stesso numero.
+//     Popolazione: 31 variabili tipografiche di componente, 5 con «da sm» in descrizione
+//     (price/value, price/supvalue, panel/lead font-size e line-height, card/service/heading).
 //
 // ⚠ Il resolver segue gli alias; nella collection Typography Variant sceglie il modo
 // `pop` quando gli si chiede lg-pop, altrimenti il modo che non si chiama `pop`. Un
@@ -81,4 +90,17 @@ if (resp) {
     if (JSON.stringify(vLg) === JSON.stringify(vMd)) variabili.push({ variabile: v.name, lg: lgAlias || vLg, md: vMd, desc: (v.description || '').slice(0, 100) });
   }
 }
-return { stili, variabili, ok: stili.length === 0 && variabili.length === 0 };
+// PREDICATO 3 — la descrizione dichiara «da sm», e sm non e' d'accordo con md.
+const daSm = [];
+if (resp) {
+  const smId = resp.modes.find(m => m.name === 'sm').modeId;
+  const mdId = resp.modes.find(m => m.name === 'md').modeId;
+  for (const v of vars.filter(v => v.variableCollectionId === resp.id)) {
+    if (!/\/(font-size|line-height|letter-spacing)$/.test(v.name)) continue;
+    if (!/\bda\s+sm\b/i.test(v.description || '')) continue;
+    const vSm = await resolve(v, smId, false), vMd = await resolve(v, mdId, false);
+    if (JSON.stringify(vSm) !== JSON.stringify(vMd)) daSm.push({ variabile: v.name, sm: vSm, md: vMd, desc: (v.description || '').slice(0, 120) });
+  }
+}
+
+return { stili, variabili, daSm, ok: stili.length === 0 && variabili.length === 0 && daSm.length === 0 };

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=19417-23
 // source=kit_posteit_current/assets-da/core/js/poste-it.js:560
-// component=Ripple
+// component=.ripple
 import figma from 'figma'
 
 // ⚠ QUESTO COMPONENTE NON EMETTE MARKUP, ED E' CORRETTO COSI'.

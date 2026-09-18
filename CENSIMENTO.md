@@ -968,3 +968,210 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
     Rimedio suggerito: `textarea.form-control` invece di `textarea` nella lista — una parola,
     e la riga `textarea.form-control { border-radius: 0.5rem }` a `core.css:5538` dimostra che
     l'autore quella forma la conosce.
+
+41. **`flex--row`: un trattino di troppo, e la classe non esiste.**
+    `pages/posteit-area/private/myposte/index.shtml` — il terzo `.box-frame` della pagina porta
+    `class="box-frame box-yellow flex flex--row m-0"`. La classe del kit è `flex-row`
+    (`core.css`, utility del flex); `flex--row` non compare **da nessuna parte** nel CSS, quindi
+    la regola non si applica e il box resta alla direzione di default di `.flex`, cioè `row`.
+
+    ⚠ **Il refuso è benigno per un motivo che non regge da solo**: `flex-direction` vale `row`
+    di default, quindi togliere la classe non cambia nulla *a questa larghezza*. Ma la sorella
+    `flex-sm-row` esiste e serve a **cambiare direzione da 768 in su**, e un autore che
+    correggesse `flex--row` in `flex-column` o in `flex-sm-row` scoprirebbe che la pagina si
+    comportava come si comporta per default, non per scelta scritta.
+
+    Trovato misurando §86-b: il censimento raggruppava i `.box-frame` per **firma di classi**, e
+    due firme che dovevano essere una sola sono rimaste distinte. *Un refuso in un attributo
+    `class` non produce un errore: produce una popolazione in più in un censimento, ed è l'unico
+    posto dove si vede.* Rimedio: `flex-row`.
+
+## §42 — `.popover-content { width: 140px; /* test */ }` (16/09)
+
+`core.css:9833-9836`. Un `width` **fisso** su un pannello che Bootstrap dimensiona col contenuto,
+con un commento che dice letteralmente `/* test */`.
+
+**Che cosa produce, misurato** (`tools/gate/sonda_popover.mjs`, `scratchpad/popover-kit.json`): il
+`.popover` dichiara `max-width: 276px` e non lo raggiunge **mai** dal lato del contenuto — il
+contenuto resta 140 e il popover 144, e l'unica cosa che può allargarlo è il `.popover-title`, che
+quel `width` non ce l'ha (144 → **168,94** da sm in su, quando c'è un titolo). Il risultato è che
+un testo lungo non si allarga: si **allunga**, da 98 a 178 di altezza su 115 caratteri.
+
+Non è un difetto di resa — il kit rende quello che rende, e Figma ora lo riproduce alla cifra
+(102 · 182 · 229). È un valore **lasciato lì**: il commento lo dichiara da sé, e finché resta,
+`max-width: 276` è una riga che non governa niente.
+
+## §43 — `.tag-recommended` ripete i valori di `.tag` (17/09)
+
+`core.css:10421` dà a `.tag` `background-color: #eedc00` e `color: #1a1c1e`; `core.css:10454`
+dà a `.tag-recommended` **gli stessi due valori**. È un modificatore che non modifica niente:
+nel DOM le due rese sono indistinguibili, ed è per questo che in Figma le varianti `tone=base` e
+`tone=recommended` hanno la firma identica (78×24, stesso fondo, stesso testo) — non è un
+duplicato della libreria, è il kit.
+
+**DECISIONE DELL'UTENTE (18/09): `recommended` DEVE distinguersi, e la domanda al kit è COME.**
+Non è quindi codice morto da togliere: è una regola mai scritta. Quello che serve dal kit è una
+decisione di disegno — un fondo diverso, un'icona, un bordo — e finché non arriva Figma tiene la
+variante `tone=recommended` per la regola dell'ancora, con la ragione dichiarata nella descrizione
+del set `.tag`.
+
+> *Una classe chiamata `recommended` che rende identica alla base non è una scelta: è un
+> modificatore a cui nessuno ha dato un valore.* La prova che lo distingue da un duplicato è che il
+> nome porta un'intenzione — «consigliato» è un'informazione che il markup vuole dire — mentre il
+> CSS non la rende visibile a nessuno.
+
+## §44 — `:active:focus` su un bottone torna ai valori di BOOTSTRAP, e il ring sparisce (18/09)
+
+Misurato col censimento degli stati (`tools/gate/sonda_stati_censimento.mjs`, giro 377, dati in
+`scratchpad/stati/censimento-kit.json`): il kit ristila `.btn:active` coi propri valori —
+`background` e `border` a **`#00297A`**, cioè `color/blue/20` — ma **non ristila la
+combinazione `:active:focus`**, che resta quella di Bootstrap. Su un `a.btn.btn-responsive`,
+51 pagine su 51 e **980 bottoni**:
+
+| | `.btn:active` (kit) | `.btn:active:focus` (Bootstrap) |
+|---|---|---|
+| `background-color` | `#00297A` | **`#204D74`** |
+| `border-color` | `#00297A` | **`#122B40`** |
+| `outline` | nessuno | **`3px solid transparent`, offset −2** |
+
+Due conseguenze, e la seconda è la più grave:
+
+1. i due colori sono **fuori palette** — il censimento dei colori del 17/09 non poteva vederli
+   perché esistono solo da interazione, e nessuno dei due ha un token (`#204D74` e `#122B40`
+   sono il `darken()` di Bootstrap su `.btn-default`);
+2. **l'`outline` diventa trasparente**, quindi premendo un bottone che ha il fuoco da tastiera
+   il ring `3px #E47701` — l'unico anello di tutto il kit, `core.css:1367` — **scompare**. È lo
+   stato in cui un utente da tastiera passa ogni volta che attiva un bottone con Invio o Spazio.
+
+La combinazione si raggiunge anche col mouse (il `mousedown` dà il fuoco e poi l'active), dove
+`.focus-mouse` spegne il ring ma **non** riporta i colori: lì si vede solo il `#204D74`.
+
+Rimedio kit-side: aggiungere `.btn:active:focus` (e `.btn:active:focus:not(:focus-visible)`)
+all'elenco che già porta i valori del kit su `.btn:active`, oppure togliere la regola di
+Bootstrap dalla cascata. In Figma non c'è niente da correggere: il file **non modella gli stati
+di interazione** — v. `RESIDUI.md` §105.
+
+> **Un difetto che vive solo nell'INCROCIO di due stati non lo trova nessun censimento a
+> riposo, e nemmeno uno che provi gli stati uno per uno.** `:active` è giusto, `:focus` è
+> giusto, `:active:focus` no — e in CSS la specificità della coppia batte le due regole singole.
+> Il predicato che lo trova è leggere i selettori **come li dichiara il foglio**, combinazioni
+> comprese, invece di enumerare gli stati che ci si aspetta.
+
+## §44-bis — `content-navbar-premium`: la regola è viva, la classe non esiste in nessun markup (18/09)
+
+`core.css:8519-8520` dichiara `#content-navbar.content-navbar-premium { background-color: #002e5d }`
+e la classe **`content-navbar-premium` non compare in NESSUN file** del kit: zero occorrenze su
+tutti gli `.html` e `.shtml`. È la terza occorrenza della stessa classe di difetto già registrata
+qui — `segments-*` morta per ammissione del CSS, `ctrl-btn-*` handler JS senza bersaglio: *una
+regola viva senza nessuno che la attivi*.
+
+Il colore l'ha trovato il censimento del DOM del 17/09 dal lato opposto: `#002E5D` è fra le tinte
+che il file **dichiara** e il kit **non rende** — e lì la spiegazione ovvia («un token di troppo»)
+era sbagliata, perché il CSS ce l'ha.
+
+**Che cosa serve dal kit**: sapere se la navbar premium è un pezzo **perso** (il markup che la
+portava è stato rimosso, e allora la regola va ricollegata o cancellata) o **futuro** (sta lì per
+una variante d'ambito mai spedita). Nel frattempo in Figma i due token che la modellavano —
+`color/navy/premium` e `color/display/surface/premium` — sono marcati `⛔ DEPRECATA` col censimento
+sui quattro carrier in descrizione, e vengono cancellati: se il kit risponde, il token rinasce col
+componente.
+
+> **Un token senza ancora e una regola senza markup sono lo stesso difetto visto dai due lati, e
+> solo uno dei due lati sa quale dei due va corretto.** Dal lato Figma la voce si legge «questo
+> token non serve»; dal lato kit si legge «questa regola non la attiva nessuno». Cancellare il
+> token chiude la prima e lascia aperta la seconda — ed è per questo che la voce sta qui e non
+> solo in `RESIDUI.md`.
+
+
+## §45 — Il gradiente segnaposto di un generatore, lasciato in due pagine di produzione (18/09)
+
+`landing.shtml:200` e `premium.shtml:185` portano la fascia scura con un **attributo `style`**:
+
+```html
+<div class="content content-multiwrap mode-dark" style="background: rgb(2, 0, 36); background:
+    linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(121,9,111,0.7819328414959734) 50%,
+    rgba(201,0,255,1) 100%);">
+```
+
+Nero-viola-magenta con un'alfa a **sedici cifre decimali**: è l'output letterale di un generatore
+di gradienti CSS lasciato al suo valore di default. Non è una tinta del sistema — `#020024`,
+`#79096F` e `#C900FF` non compaiono da nessun'altra parte nel kit — e non è nemmeno una classe:
+è uno `style` inline su una pagina di esempio che il kit usa come riferimento di resa.
+
+Il censimento dei gradienti del 18/09 (`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze)
+lo trova in **8 occorrenze su 2 pagine**, e dipinge a tutte e quattro le bande.
+
+⚠ **E Figma lo riproduce alla cifra**: le due istanze di `content-multiwrap` di `landing` e
+`premium` portano un `GRADIENT_LINEAR [#020024 #79096F #C900FF]` **letterale**, non legato. È la
+regola della fedeltà applicata bene a una sorgente sbagliata: *il kit è la fonte di verità del
+rendering, non della tavolozza*, e qui il rendering è il default di un generatore.
+
+**Che cosa serve dal kit**: la tinta vera della fascia `mode-dark`, o la conferma che lo `style`
+inline è un residuo da togliere. La decisione su che cosa fare in Figma nel frattempo — tenerlo
+(fedeltà) o sostituirlo con un fondo del sistema (igiene della tavolozza) — sta in `RESIDUI.md`
+§106: non la prende questo file, ma va presa, perché finché resta implicita il gradiente è nel
+design system senza che nessuno l'abbia scelto.
+
+> **Un valore con troppe cifre è una firma.** `0.7819328414959734` non è una decisione di
+> nessuno: nessun designer scrive sedici decimali di alfa. Il numero stesso dice da dove viene il
+> pezzo, e il predicato costa un'occhiata — *più precisione di quanta ne possa portare
+> un'intenzione.*
+
+
+## §46 — I puntini di troncamento compaiono anche quando non c'è niente da troncare (18/09)
+
+`.line-clamp::before` porta `content: "..."` **senza condizione** (`core.css:460-471`): è un
+`::before` in posizione assoluta a `right: 0; bottom: 0` con fondo bianco, affiancato da un
+`::after` bianco 16×16 che lo stacca dal testo. Il clamp vero lo fa `max-height` più
+`overflow: hidden`, e i puntini **non sanno** se quel clamp abbia tagliato qualcosa.
+
+Misurato sul DOM, 51 pagine × 4 larghezze (`scratchpad/clamp/clamp.mjs`, dati in
+`clamp.json`): **60 elementi `.line-clamp`, e solo 13 sono davvero troncati** —
+`scrollHeight > clientHeight`. Sugli altri **47** i tre puntini si vedono su un testo che finisce
+da sé, e sono l'unica cosa che l'utente legge come «qui manca del testo».
+
+**Che cosa serve dal kit**: la regola del `::before` dovrebbe essere condizionata al troncamento —
+in CSS puro non si può, ma il JS che il kit già carica potrebbe aggiungere una classe quando
+`scrollHeight > clientHeight`, come fa `doEqualize` per le altezze. In alternativa i puntini vanno
+tolti e il troncamento resta muto, che è il comportamento di `-webkit-line-clamp`.
+
+**DECISIONE DELL'UTENTE (18/09): Figma TIENE la propria resa, e la divergenza è dichiarata.** Il
+file usa `maxLines`, quindi mostra i puntini **solo dove tronca davvero**: 13 casi su 60 invece di
+60 su 60. È una divergenza voluta dalla resa del kit, ed è l'unica di questo tipo presa finora.
+
+> **La fedeltà alla resa è il criterio finché la resa è una DECISIONE; quando è un difetto, la
+> fedeltà lo copia.** Riprodurre il kit alla lettera qui vorrebbe dire disegnare «…» in fondo a
+> 47 testi che finiscono da sé — cioè mettere nel design system la cosa che questa segnalazione
+> chiede di togliere. *Il confine non è «quanto è grande la differenza»: è se dall'altra parte
+> c'è qualcuno che ha scelto.*
+
+> **Un pezzo che non ha uno stato «spento» non è un pezzo, è una decorazione.** Il `::before` è
+> disegnato bene — fondo bianco, maschera, posizione — e nessuno gli ha dato la condizione che lo
+> rende informativo. È lo stesso difetto di `ctrl-btn-*` visto dall'altro lato: là un
+> comportamento senza nessuno che lo inneschi, qui un segnale che si accende sempre.
+
+
+## §47 — `$color_success_95` vale due colori diversi in due file del kit (18/09)
+
+| file | dichiarazione |
+|---|---|
+| `assets-da/core/css/dls/_variables.scss:42` | `$color_success_95: #EFF9EC` |
+| `assets-da/core/js/poste-it.js:41` | `var $color_success_95 = "#ccebc3"` |
+
+Stesso nome, due valori — e non sono vicini: `#EFF9EC` è un verde quasi bianco, `#CCEBC3` è un
+verde chiaro pieno. Il CSS compilato porta `#EFF9EC` (8 file, `core.css` compreso), il JS porta
+l'altro e nessuno dei due sa dell'altro.
+
+Trovato dal verso opposto, censendo la rampa `green` del design system (`RESIDUI.md` §103-b): in
+Figma la rampa ha **quattro** gradini (`40 · 60 · 90 · 95`) e il kit ne dichiara **due**. Dei due
+in più, `color/green/90` = `#CCEBC3` ha per unica ancora la riga del JS, cioè il valore che il JS
+chiama `95`; `color/green/60` = `#00A751` non compare da nessuna parte.
+
+**Che cosa serve dal kit**: quale dei due è il `success 95`, e se il `#CCEBC3` sia un gradino a sé
+(e allora gli manca un nome) o un residuo. Finché non arriva, in Figma i due gradini restano e la
+loro ancora è scritta com'è — una nel CSS, una in una variabile JavaScript.
+
+> **Una variabile duplicata in due linguaggi è una fonte di verità e mezza.** Il CSS si compila e
+> il JS no, quindi il secondo valore non viene mai verificato da niente: si vede solo mettendo i
+> due file uno accanto all'altro, che è una cosa che nessun censimento fa se non gli si dice di
+> guardare **fuori dal CSS**.

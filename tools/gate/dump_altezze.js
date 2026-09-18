@@ -37,10 +37,27 @@ const BANDE = ['xs', 'sm', 'md', 'lg'];
 // verso `use_figma`: si costruisce da `String.fromCharCode`, altrimenti la camminata
 // risponde `frames: 0` senza fallire.
 const RXFRAME = new RegExp('^(.*) ' + String.fromCharCode(8212) + ' (xs|sm|md|lg)$');
+// ESCLUSIONE RIENTRATA (18/09). Dal 12/09 questa lista conteneva 22542:125040, il DUPLICATO
+// delle quattro bande di `index · MyPoste (area clienti)` su `Pages / MyPoste / MyPoste —
+// pagine`, in attesa che l'utente lo cancellasse dall'interfaccia (RESIDUI §87). L'utente lo
+// ha risolto cancellando l'ORIGINALE (14272:107473, che oggi non si risolve piu') e tenendo
+// la copia: le quattro bande vive sono quindi 22542:125041/3/5/7, cioe' proprio il sottoalbero
+// che questa lista scartava.
+// ⚠ COSTO: il gate ha risposto `frameTotali: 200` e `n: 50` — cioe' si e' RIFIUTATO, che e' il
+// verso giusto in cui sbagliare, ma per un'esclusione stantia e non per un difetto. *Una lista
+// di esclusione scritta su un id e' una fotografia con una data: quando il problema che la
+// giustificava viene risolto, non diventa inerte — diventa il difetto.* La guardia che l'ha
+// detto non e' l'impronta (sarebbe stata «qualcosa si e' mosso») ma il TOTALE ATTESO.
+// Le quattro altezze della copia combaciano con la base in repo alla quarta cifra
+// (5411,6401 · 4598,6401 · 4280,6396 · 4304,6396) e le quattro impronte sono tornate identiche,
+// quindi la copia E' l'originale: niente da ri-misurare, e la lista torna vuota.
+const ESCLUSI = [];
+let scartati = 0;
 const righe = [];
 const stantie = [];
 const frames = [];
 (function cammina(n) {
+  if (ESCLUSI.indexOf(n.id) !== -1) { scartati++; return; }
   const m = RXFRAME.exec(n.name || '');
   if (m && n.width && n.height) {
     // `n.height` puo' essere STANTIO: dopo una scrittura su una main condivisa
@@ -174,6 +191,7 @@ const impronta = (() => { let h = 0x811c9dc5;
   return h; })();
 
 return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI, impronta,
+         sottoalberiScartati: scartati, esclusi: ESCLUSI,
          attesiParte: ATTESI / PARTI,
          ok: righe.length === ATTESI / PARTI && sbordi.length === 0 && troppoGrandi.length === 0,
          frameTotali: frames.length, stantie: stantie.filter(x => miei.some(f => f.name === x)),

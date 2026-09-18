@@ -14,12 +14,14 @@ const instance = figma.selectedInstance
 // Il blocco che lo distingue davvero è `.partnership-area` con il logo olimpico
 // (righe 232-236).
 //
-// `area` e `breakpoint` hanno gli stessi valori del `Footer` standard. Nel set
-// MiCo l'area pubblica rende fascia informativa + coda; l'area privata mantiene
-// soltanto la coda, perché la fascia di partnership è contenuto pubblico.
+// ⚠ QUESTO SET HA UN SOLO VALORE DI `area`: `pubblica` (misurato il 12/09 sullo
+// snapshot rigenerato). La variante privata è uscita di qui l'11/09, quando il
+// footer dei funnel dispositivi è diventato `footer area=funnel`: la partnership
+// Milano Cortina è contenuto pubblico e non ha un gemello privato. Restava
+// mappata una chiave morta (`privata-dispositive-VOL-preventivatori`), che non
+// fallisce — semplicemente non si verifica mai.
 const area = instance.getEnum('area', {
   pubblica: 'pubblica',
-  'privata-dispositive-VOL-preventivatori': 'privata',
 })
 
 // Come `Footer`, il set ha solo `xs`, `sm` e `md`: la variante `lg` non esiste.
@@ -112,7 +114,9 @@ const extraBlock = figma.code`
         </div>
       </div>`
 
-const body = area === 'privata' ? extraBlock : figma.code`${infoBlock}${extraBlock}`
+// Un solo ramo, perché `area` ha un solo valore: fascia informativa + coda. Il
+// ramo `privata`, che rendeva la sola coda, è morto con la variante.
+const body = figma.code`${infoBlock}${extraBlock}`
 
 // DIVERGENZE FIGMA/CODICE RESIDUE.
 // 1) Le colonne di link diventano un accordion sotto sm nel kit, con markup

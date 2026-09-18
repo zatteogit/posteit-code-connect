@@ -1,0 +1,25 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 16/09 — §90-d e §89
+#
+# Scritture del giro:
+#   1. TIER INVERTITO su `table` e `table-responsive-viewport` (decisione dell'utente). Dieci
+#      legami scambiati (surface, border, pill, label, filo per parte), i due nomi dei blocchi,
+#      le due pill e la DICHIARAZIONE IN PROSA nelle descrizioni, che e' il quarto carrier.
+#      I NOMI DEI SET non cambiano: building block e component sono tutti e due pubblicati e
+#      il nome non li distingue — quindi nessun template Code Connect e nessuna riga della
+#      fotografia da toccare.
+#   2. GUTTER a 80 su tutte e dieci le page di libreria: 30 sezioni rispostate sulla sola x,
+#      con guardia che larghezza, altezza e y non si muovano. Content sections e Action erano
+#      a 100, sei page a 76, Display gia' a 80.
+#
+# parte	n	impronta	baseline (after13/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+#
+# Guardia del tier: 222 cartigli, ZERO difetti — e i conti si muovono esattamente di quanto
+# devono: atom 54 -> 52 (i due involucri cancellati) e lo scambio table/viewport a somma zero
+# (comp 89, bb 51). *Un conteggio che si muove del numero previsto e' una verifica; uno che
+# si muove e basta e' un'impronta.*

@@ -1,0 +1,24 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — §80 chiusa: il push e' la centratura
+#
+# Scritture del giro (tutte di sola LARGHEZZA, quindi il cancello delle altezze e' necessario
+# e NON sufficiente: la prova e' la geometria sx/dx, riletta in chiamata pulita):
+#   1. cerca-mappa, 4 col: maxWidth da tech/grid/width/container/col-md-10 (803/970, scatola con
+#      gutter) al gemello di CONTENUTO tech/grid/width/content/col-md-10 (779/946). Era lo stesso
+#      difetto che §80 aveva trovato sulla sola pagina sorella cerca-mappa-risultati.
+#   2. assistenza-home, 8 righe: dal modello «paddingLeft legato a un token di push» alla
+#      CENTRATURA (counterAxisAlignItems CENTER sulle 4 righe verticali a un figlio,
+#      primaryAxisAlignItems CENTER sulle 4 orizzontali a due card).
+#
+# parte	n	impronta	baseline (after4/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# 204 frame, zero stantie, zero sbordi, su TUTTE E QUATTRO le corse — sia prima delle scritture
+# (baseline di questo giro, che conferma che il file non si era mosso dal settimo giro) sia dopo.
+# I p*.txt sono la corsa PRIMA: essendo le impronte identiche, le righe sono identiche.
+# ⚠ I p*.txt di questa cartella sono COPIE di after4: le impronte sono FNV-1a sulle righe
+# ordinate, quindi impronta identica implica righe identiche, e ricopiarle a mano dalla
+# risposta di use_figma introdurrebbe solo errori di trascrizione. Le impronte sopra sono
+# invece MISURATE, due volte, in corse separate.

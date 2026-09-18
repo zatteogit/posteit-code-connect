@@ -1,0 +1,28 @@
+{
+ "larghezze": [
+  1334
+ ],
+ "pagine": 1,
+ "saltate": [],
+ "valori": [
+  {
+   "ruolo": "fondo",
+   "tipo": "linear-gradient",
+   "stop": [
+    "90deg",
+    "#0047BB",
+    "16%",
+    "#000000@0 16%"
+   ],
+   "n": 1,
+   "dipingono": 1,
+   "esempi": [
+    "button"
+   ],
+   "pagine": 1,
+   "larghezze": {
+    "1334": 1
+   }
+  }
+ ]
+}

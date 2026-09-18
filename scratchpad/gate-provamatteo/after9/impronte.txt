@@ -1,0 +1,32 @@
+# dump_altezze.js sul file h5vaYJomRGgEPKXR1LsfYu, 12/09 — le animazioni passano da Layout a Display
+#
+# Scrittura del giro: SPOSTAMENTO di blocchi fra due page, piu' la rifilatura della fila.
+#   1. i blocchi delle animazioni (`.animation-objgroup-*`) escono dalla sezione di Layout e
+#      entrano in una sezione NUOVA di Display, `Animazioni`. Gli id dei COMPONENT non cambiano,
+#      quindi nessuna istanza se ne accorge: la page e' la tassonomia della famiglia, non il tier.
+#   2. la fila di Display e' stata ricollocata in ordine alfabetico: 16 sezioni, gutter 76
+#      dichiarato dal file, tutte a y=0, zero sovrapposizioni. `Animazioni` cade fra `Advantage`
+#      e `Box summary` (x=4969, 4420x1643, 5 figli).
+#   3. Layout scende da 12715 a 11507 di altezza, margini [70,40,40,40].
+#
+# ⚠ ESCLUSIONE DICHIARATA. La prima corsa ha risposto `frameTotali: 208` invece di 204: sulla page
+# `Pages / MyPoste / MyPoste — pagine` c'e' un DUPLICATO delle quattro bande di
+# `index · MyPoste (area clienti)`, chiamato `myposte-index · MyPoste (area clienti)`, id
+# 22542:125040, a y=0 sopra l'originale 14272:107473 (y=5612). La base in repo
+# (`scratchpad/ciclo-schermate/grezzo/parti/p*.txt`) ne conta 204 e quel nome quattro volte: il
+# duplicato NON e' nella base, cioe' e' nuovo. Non e' stato cancellato — e' una cancellazione su
+# una page di composizione, di un nodo di provenienza incerta, su un file condiviso: la fa
+# l'utente dall'interfaccia (RESIDUI §87). Le quattro parti girano con
+#   const ESCLUSO = '22542:125040';
+# in testa alla camminata, e ognuna dichiara `sottoalberiScartati: 1`.
+#
+# Uno spostamento fra page non muove un pixel di prodotto, ed e' la sola verifica che serve.
+#
+# parte	n	impronta	baseline (after8/impronte.txt)
+p0	51	1451243761	1451243761  (identica)
+p1	51	3716707128	3716707128  (identica)
+p2	51	1553767267	1553767267  (identica)
+p3	51	3976820568	3976820568  (identica)
+#
+# sommaParte: 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236
+# 204 frame, 1 sottoalbero scartato, zero stantie, zero sbordi, zero `troppoGrandi` su 4 parti su 4.

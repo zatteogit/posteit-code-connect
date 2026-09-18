@@ -46,17 +46,17 @@ const disabled = instance.getEnum('disabled', {
 // sinistra del titolo solo sugli step gia' validati del wizard VOL
 // (vol-01.shtml 179-260; core.css 9682-9765). Reso: 24x34, fill #006d36.
 //
-// ⚠ ERA L'UNICA COSA che distingueva i due componenti sciolti
-// `accordion-header-closed-lg` e `.accordion-header-VOL-open-true` da questo
-// building block: stessa classe, stesse righe di CSS, stesso markup, e la
-// spunta solo li'. Ora che la porta anche l'item, quei due sono doppioni di
-// due punti dello spazio di stati `state` x `has check`.
-//
-// ⚠ MA NON SONO ANCORA RITIRATI, e la ragione e' una misura: `getInstancesAsync`
-// li dava a sedici istanze TUTTE ghost, e camminando i frame di pagina se ne
-// trovano di VIVE su `vol-01` — che e' una schermata chiusa. Migrarle e'
-// un giro di famiglia (geometria da conservare), non una cancellazione.
-// Numeri in RESIDUI.md; punto 1 di DIVERGENZE-FIGMA.md ancora aperto.
+// ⚠ E NON SONO DOPPIONI: misurato il 18/09, l'ancora coincide e la SCATOLA no.
+// `accordion-header-pills` (ex `accordion-header-closed-lg`) modella il
+// `.panel-heading` di un pannello pills — 84 di altezza, padding 24/32 (24/16
+// a xs), titolo 24/36 — e bordo, raggio e ombra del pannello li porta l'ospite.
+// Questo set modella l'ITEM INTERO, col proprio bordo nel padding 2/1/2/1 e il
+// toggle 16/20, cioe' la geometria dell'accordion STANDARD: le sue tre varianti
+// `presentation=pills` dichiarano l'ancora dei pills e rendono la geometria
+// dello standard, e hanno ZERO consumatori sulle 204 bande. Fondere i due set
+// porterebbe ogni intestazione di `vol-01` da 84 a 45 — 39px LONTANO dal kit.
+// `.accordion-header-VOL-open-true` era invece davvero morto e il 04/09 e'
+// stato ritirato. RESIDUI 14-sexies: chiusa, con la premessa falsificata.
 const hasCheck = instance.getBoolean('has check')
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'

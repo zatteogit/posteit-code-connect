@@ -1,0 +1,230 @@
+pagine=51 larghezze=[414, 768, 1024, 1334]  firme=551 occ=34848  ·  dipingono: 113 firme, 5319 occ
+ganci: 438 firme, 29529 occ
+per tipo di content: {('stringa', False): 28981, ('stringa', True): 4867, ('vuoto', False): 548, ('vuoto', True): 452}
+
+  1176 p=23  ::after | stringa | dipinge | absolute | 16pxx16px | bg=img
+           cont=['" "'] es=['li', 'div.object-state.state-success']
+  1164 p=22  ::before | stringa | dipinge | absolute | 16pxx16px | bg=#EEDC00 | r=24px
+           cont=['" "'] es=['li']
+   404 p= 7  ::before | stringa | dipinge | absolute | 24pxx24px | bg=img
+           cont=['" "'] es=['li', 'li.col-sm-6']
+   332 p=33  ::after | stringa | dipinge | absolute | autoxauto | txt=#1A1C1E 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+   196 p=32  ::before | stringa | dipinge | static | autoxauto | txt=#1A1C1E 14/24px
+           cont=['"→"', '" / "'] es=['li.active', 'li']
+   166 p=33  ::after | stringa | dipinge | absolute | 388pxx12px | txt=#1A1C1E 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+   160 p=32  ::after | stringa | dipinge | absolute | 718pxx12px | txt=#1A1C1E 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+   156 p= 8  ::after | stringa | dipinge | absolute | 19.5625pxx12px | txt=#0047BB 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+   111 p=13  ::before | stringa | dipinge | absolute | 25.1875pxx25.1875px | bd=1/1/1/1:#0047BB | r=16px
+           cont=['" "'] es=['button.slick-next.slick-arrow', 'button.slick-prev.slick-arrow']
+    88 p= 1  ::before | stringa | dipinge | absolute | 4pxx100% | bg=#0047BB
+           cont=['" "'] es=['ol.steps.steps-vertical.clearfix', 'li.active', 'li.passed']
+    78 p=37  ::after | stringa | dipinge | absolute | 100%x3.008px | bg=#0047BB | r=8px 8px 0px 0px
+           cont=['" "'] es=['a.pi-targetarea.active']
+    76 p= 2  ::before | vuoto | dipinge | absolute | 18pxx18px | bd=1/1/1/1:#0047BB | r=50%
+           cont=[] es=['label#labelradioa01ok.control-label', 'label#labelradioa01ko.control-label', 'label#labelradioa02ok.control-label']
+    70 p=35  ::after | stringa | dipinge | absolute | 73.2188pxx3px | bg=#0047BB | r=8px 8px 0px 0px
+           cont=['" "'] es=['a.pi-targetarea.active']
+    57 p= 9  ::before | stringa | dipinge | absolute | 25.1875pxx25.1875px | bg=#E2E2E6 | bd=1/1/1/1:#E2E2E6 | r=16px
+           cont=['" "'] es=['button.slick-prev.slick-arrow.slick-disabled']
+    56 p= 2  ::before | stringa | dipinge | static | autoxauto | txt=#1A1C1E 16/24px
+           cont=['open-quote'] es=['q']
+    56 p= 2  ::after | stringa | dipinge | static | autoxauto | txt=#1A1C1E 16/24px
+           cont=['close-quote'] es=['q']
+    50 p= 3  ::after | vuoto | dipinge | absolute | 16pxx16px | bg=#FFFFFF
+           cont=[] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3', 'p.line-clamp.line-clamp-2.line-clamp-xs-3']
+    41 p= 3  ::before | stringa | dipinge | absolute | 13.2344pxx24px | bg=#FFFFFF | txt=#1A1C1E 16/24px
+           cont=['"..."'] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3', 'p.line-clamp.line-clamp-2.line-clamp-xs-3']
+    40 p= 2  ::after | vuoto | dipinge | absolute | 18pxx18px | bd=1/1/1/1:#0047BB | r=50% | tr
+           cont=[] es=['label#labelradioa01ko.control-label', 'label#labelradioa02ko.control-label', 'label#labelradioa03ko.control-label']
+    38 p= 4  ::before | vuoto | dipinge | absolute | 6.39062pxx11.1875px | bd=2/2/2/2:null | r=1px | tr
+           cont=[] es=['label.control-label', 'label#mylabelrad01inline.control-label.me-3.fw-bold', 'label#lab-ac01.control-label']
+    36 p= 2  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#0047BB | bd=1/1/1/1:#0047BB | r=50% | tr
+           cont=[] es=['label#labelradioa01ok.control-label', 'label#labelradioa02ok.control-label', 'label#labelradioa03ok.control-label']
+    34 p=16  ::after | stringa | dipinge | static | autoxauto | txt=#1A1C1E 14/24px
+           cont=['"..."'] es=['a']
+    32 p= 4  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#0047BB | bd=1/1/1/1:#0047BB | r=4px
+           cont=[] es=['label.control-label', 'label#mylabelrad01inline.control-label.me-3.fw-bold', 'label#lab-ac01.control-label']
+    28 p= 7  ::before | vuoto | dipinge | absolute | 32pxx32px | bg=img | r=50%
+           cont=[] es=['span.circle-progress']
+    24 p= 3  ::before | stringa | dipinge | static | autoxauto | txt=#FFFFFF 14/24px
+           cont=['" / "', '"→"'] es=['li', 'li.active']
+    24 p= 6  ::after | stringa | dipinge | absolute | 18.125pxx12px | txt=#0047BB 40/12px
+           cont=['"-"'] es=['a.accordion-toggle']
+    24 p= 6  ::before | vuoto | dipinge | absolute | 9.59375pxx9.59375px | bg=#FF0000 | bd=1/1/1/1:#EEDC00 | r=50%
+           cont=[] es=['span.icon.icon-alert']
+    24 p= 1  ::before | stringa | dipinge | absolute | 4pxx100% | bg=#C6C6C9
+           cont=['" "'] es=['li']
+    20 p= 5  ::before | stringa | dipinge | static | 20pxx20px | txt=#0047BB 18/20px
+           cont=['"⏸"'] es=['span.slick-pause-icon']
+    20 p= 1  ::before | stringa | dipinge | static | autoxauto | txt=#0047BB 16/24px
+           cont=['open-quote'] es=['q']
+    20 p= 1  ::after | stringa | dipinge | static | autoxauto | txt=#0047BB 16/24px
+           cont=['close-quote'] es=['q']
+    20 p= 1  ::before | stringa | dipinge | absolute | 4pxx100% | bg=#FFFFFF
+           cont=['" "'] es=['li.passed', 'li.active']
+    16 p= 3  ::after | vuoto | dipinge | absolute | 18pxx18px | bd=1/1/1/1:#0047BB | r=4px
+           cont=[] es=['label.control-label', 'label#lab-ac02.control-label']
+    16 p= 2  ::after | stringa | dipinge | absolute | 24pxx24px | bg=img
+           cont=['" "'] es=['span.lever']
+    16 p= 1  ::before | stringa | dipinge | absolute | 1pxx16px | bg=#222427
+           cont=['" "'] es=['div.progress-bar.progress-bar-extra']
+    13 p=11  ::after | stringa | dipinge | absolute | 1024pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan', 'div#content-abstract.content.concept-app.mode-reverse']
+    13 p=11  ::after | stringa | dipinge | absolute | 1334pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan', 'div#content-abstract.content.concept-app.mode-reverse']
+    13 p=13  ::before | stringa | dipinge | absolute | 375pxx375px | bg=img
+           cont=['" "'] es=['picture']
+    13 p=13  ::before | stringa | dipinge | absolute | 500pxx500px | bg=img
+           cont=['" "'] es=['picture']
+    13 p=13  ::before | stringa | dipinge | absolute | 530pxx530px | bg=img
+           cont=['" "'] es=['picture']
+    12 p=12  ::before | stringa | dipinge | absolute | 340pxx340px | bg=img
+           cont=['" "'] es=['picture']
+    12 p=10  ::after | stringa | dipinge | absolute | 768pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan', 'div#content-abstract.content.concept-app.mode-reverse']
+    12 p= 1  ::before | vuoto | dipinge | absolute | 18pxx18px | bg=#E2E2E6 | bd=1/1/1/1:#C6C6C9 | r=50%
+           cont=[] es=['label#lab-ak03.control-label', 'label#lab-at01.control-label', 'label#lab-at02.control-label']
+    12 p= 1  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#E2E2E6 | bd=1/1/1/1:#C6C6C9 | r=4px
+           cont=[] es=['label#lab-ac04.control-label', 'label#lab-abc01.control-label', 'label#lab-abc02.control-label']
+    12 p= 1  ::before | vuoto | dipinge | absolute | 20pxx20px | bg=#FFFFFF | bd=1/1/1/1:#0047BB | r=50%
+           cont=[] es=['span.lever']
+    12 p= 1  ::after | vuoto | dipinge | absolute | 20pxx20px | bg=img | bd=1/1/1/1:#0047BB | r=50%
+           cont=[] es=['span.lever']
+    11 p=10  ::before | stringa | dipinge | absolute | 414pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan']
+    11 p=10  ::before | stringa | dipinge | absolute | 768pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan']
+    11 p=10  ::before | stringa | dipinge | absolute | 1024pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan']
+    11 p=10  ::before | stringa | dipinge | absolute | 1334pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan']
+    10 p= 1  ::after | vuoto | dipinge | absolute | 16pxx18px | bg=#FFFFFF
+           cont=[] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3', 'p.line-clamp.line-clamp-2.line-clamp-xs-3']
+    10 p= 9  ::after | stringa | dipinge | absolute | 414pxx28px | bg=img
+           cont=['" "'] es=['div.content-wrap.content-bg.bg-cyan']
+     9 p= 1  ::before | stringa | dipinge | absolute | autoxauto | bg=#FFFFFF | txt=#1A1C1E 16/24px
+           cont=['"..."'] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3']
+     8 p= 8  ::before | vuoto | dipinge | absolute | 455.391pxx100px | r=0% 0% 50% 50% | sh
+           cont=[] es=['div.picture-wrap', 'div#content-abstract.content.concept-app.mode-reverse']
+     8 p= 8  ::after | vuoto | dipinge | absolute | 455.391pxx100px | r=0% 0% 50% 50% | sh
+           cont=[] es=['div.picture-wrap', 'div#content-abstract.content.concept-app.mode-reverse']
+     8 p= 2  ::after | stringa | dipinge | absolute | 24pxx24px | txt=#0047BB 30/36px
+           cont=['"+" / ""'] es=['a.accordion-toggle.collapsed']
+     8 p= 2  ::after | stringa | dipinge | absolute | 151.172pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px
+           cont=['" "'] es=['li#ctrl-movimenti.active']
+     8 p= 1  ::after | stringa | dipinge | absolute | autoxauto | txt=#0047BB 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+     8 p= 1  ::before | stringa | dipinge | absolute | 16pxx16px | txt=#555555 16/16px
+           cont=['","'] es=['div.input-group-addon.input-group-addon-decimals']
+     8 p= 1  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#E2E2E6 | bd=1/1/1/1:#C6C6C9 | r=50% | tr
+           cont=[] es=['label#lab-ak03.control-label', 'label#lab-at02.control-label']
+     8 p= 1  ::before | vuoto | dipinge | absolute | 18pxx18px | bd=1/1/1/1:#BA1B1B | r=50%
+           cont=[] es=['label#lab-as01.control-label', 'label#lab-as02.control-label']
+     8 p= 1  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#BA1B1B | bd=1/1/1/1:#BA1B1B | r=50% | tr
+           cont=[] es=['label#lab-as01.control-label', 'label#lab-as02.control-label']
+     7 p= 1  ::before | stringa | dipinge | absolute | 14.8906pxx26px | bg=#FFFFFF | txt=#1A1C1E 18/26px
+           cont=['"..."'] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3', 'p.line-clamp.line-clamp-2.line-clamp-xs-3']
+     6 p= 3  ::after | stringa | dipinge | static | autoxauto | txt=#FFFFFF 14/24px
+           cont=['"..."'] es=['a']
+     6 p= 6  ::after | stringa | dipinge | absolute | 768pxx29px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.display-pop.concept-b']
+     6 p= 6  ::after | stringa | dipinge | absolute | 1024pxx29px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.display-pop.concept-b']
+     6 p= 6  ::after | stringa | dipinge | absolute | 1334pxx29px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.display-pop.concept-b']
+     6 p= 2  ::before | stringa | dipinge | absolute | 28pxx24px | txt=#0047BB 24/24px | tr
+           cont=['"•"'] es=['span']
+     6 p= 1  ::before | stringa | dipinge | absolute | 66pxx124px | bg=#F2F8FF | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-cyan.flex']
+     6 p= 1  ::after | stringa | dipinge | absolute | 346pxx12px | txt=#1A1C1E 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+     4 p= 1  ::before | stringa | dipinge | absolute | 26pxx26px | bg=#EEDC00 | r=16px | tr
+           cont=['" "'] es=['li.level-value.active']
+     4 p= 4  ::after | stringa | dipinge | absolute | 384pxx1px | bg=#C6C6C9
+           cont=['" "'] es=['div.default-nav-tabs-container.scroll-content-x.mode-center', 'div.default-nav-tabs-container.scroll-content-x']
+     4 p= 1  ::after | stringa | dipinge | absolute | 148.375pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px
+           cont=['" "'] es=['li#label_tab_pn03.active']
+     4 p= 1  ::after | stringa | dipinge | absolute | 18.2969pxx12px | txt=#0047BB 40/12px
+           cont=['"-"'] es=['a.accordion-toggle']
+     4 p= 1  ::after | stringa | dipinge | absolute | 19.7188pxx12px | txt=#0047BB 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+     4 p= 4  ::after | stringa | dipinge | absolute | 714pxx1px | bg=#C6C6C9
+           cont=['" "'] es=['div.default-nav-tabs-container.scroll-content-x.mode-center', 'div.default-nav-tabs-container.scroll-content-x']
+     4 p= 4  ::after | stringa | dipinge | absolute | 934pxx1px | bg=#C6C6C9
+           cont=['" "'] es=['div.default-nav-tabs-container.scroll-content-x.mode-center', 'div.default-nav-tabs-container.scroll-content-x']
+     4 p= 4  ::after | stringa | dipinge | absolute | 1134pxx1px | bg=#C6C6C9
+           cont=['" "'] es=['div.default-nav-tabs-container.scroll-content-x.mode-center', 'div.default-nav-tabs-container.scroll-content-x']
+     4 p= 1  ::after | stringa | dipinge | absolute | 51.375pxx3.1875px | bg=#0047BB | r=8px 8px 0px 0px
+           cont=['" "'] es=['li.active']
+     4 p= 1  ::after | stringa | dipinge | absolute | autoxauto | txt=#FFFFFF 30/12px
+           cont=['"+"'] es=['a.accordion-toggle.collapsed']
+     4 p= 1  ::after | stringa | dipinge | absolute | 24pxx24px | txt=#0047BB 40/36px
+           cont=['"-" / ""'] es=['a.accordion-toggle']
+     4 p= 2  ::before | stringa | dipinge | absolute | 66pxx64px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     4 p= 1  ::before | vuoto | dipinge | absolute | 9.59375pxx9.59375px | bg=#FF0000 | bd=1/1/1/1:#F2F8FF | r=50%
+           cont=[] es=['span.icon.icon-alert']
+     4 p= 1  ::before | stringa | dipinge | absolute | 16pxx16px | txt=#909194 16/16px
+           cont=['","'] es=['div.input-group-addon.input-group-addon-disabled.input-group-addon-decimals']
+     4 p= 1  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#C6C6C9 | bd=1/1/1/1:#C6C6C9 | r=50% | tr
+           cont=[] es=['label#lab-at01.control-label']
+     4 p= 1  ::after | vuoto | dipinge | absolute | 18pxx18px | bg=#BA1B1B | bd=1/1/1/1:#BA1B1B | r=4px
+           cont=[] es=['label#lab-ac03.control-label']
+     4 p= 1  ::after | stringa | dipinge | absolute | 24pxx24px | bg=#ADB5BD | r=50px
+           cont=['" "'] es=['div.form-range-track']
+     3 p= 1  ::before | stringa | dipinge | absolute | autoxauto | bg=#FFFFFF | txt=#1A1C1E 18/26px
+           cont=['"..."'] es=['p.line-clamp.line-clamp-3', 'p.line-clamp.line-clamp-2.line-clamp-sm-3']
+     3 p= 1  ::before | stringa | dipinge | absolute | 800pxx892px | bg=#FFFFFF
+           cont=['" "'] es=['div#layer-03.col-sm-8.col-md-4', 'div#layer-01.col-sm-8.col-md-4.hidden-xs']
+     3 p= 1  ::before | stringa | dipinge | absolute | 50pxx152px | bg=#F2F8FF | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-cyan.flex']
+     3 p= 1  ::before | stringa | dipinge | absolute | 66pxx80px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     3 p= 1  ::before | stringa | dipinge | absolute | 66pxx148px | bg=#F2F8FF | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-cyan.flex']
+     3 p= 1  ::before | stringa | dipinge | absolute | 70%x70% | bg=#E2E2E6 | bd=1/1/1/1:#E2E2E6 | r=16px
+           cont=['" "'] es=['button.slick-prev.slick-arrow.slick-disabled']
+     3 p= 1  ::before | stringa | dipinge | absolute | 70%x70% | bd=1/1/1/1:#0047BB | r=16px
+           cont=['" "'] es=['button.slick-next.slick-arrow']
+     3 p= 1  ::after | stringa | dipinge | absolute | 40pxx35px | bg=img
+           cont=['" "'] es=['div.slick-scroll-filter']
+     3 p= 1  ::before | stringa | dipinge | absolute | 66pxx112px | bg=#F2F8FF | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-cyan.flex']
+     2 p= 1  ::before | stringa | dipinge | absolute | calc(100% - 48px)x1px | bg=#CCCCCC
+           cont=['" "'] es=['div.drilldown-section-obj.drilldown-section-separator']
+     2 p= 2  ::before | stringa | dipinge | absolute | 28pxxauto | txt=#0047BB 24/24px
+           cont=['"•"'] es=['span']
+     2 p= 2  ::after | stringa | dipinge | absolute | 768pxx120px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.concept-app.content-pattern', 'div#content-abstract.content.concept-app.content-bg']
+     2 p= 2  ::after | stringa | dipinge | absolute | 1024pxx120px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.concept-app.content-pattern', 'div#content-abstract.content.concept-app.content-bg']
+     2 p= 2  ::after | stringa | dipinge | absolute | 1334pxx120px | bg=img
+           cont=['" "'] es=['div#content-abstract.content.concept-app.content-pattern', 'div#content-abstract.content.concept-app.content-bg']
+     2 p= 2  ::before | stringa | dipinge | absolute | 50pxx128px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     2 p= 1  ::before | vuoto | dipinge | absolute | 6.4pxx11.2px | bd=2/2/2/2:null | r=1px
+           cont=[] es=['label#mylabelrad01inline.control-label.me-3.fw-bold']
+     1 p= 1  ::before | stringa | dipinge | absolute | 272.328pxx1px | bg=#CCCCCC
+           cont=['" "'] es=['div.drilldown-section-obj.drilldown-section-separator']
+     1 p= 1  ::before | stringa | dipinge | absolute | 339pxx1px | bg=#CCCCCC
+           cont=['" "'] es=['div.drilldown-section-obj.drilldown-section-separator']
+     1 p= 1  ::before | stringa | dipinge | absolute | 50pxx88px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     1 p= 1  ::before | stringa | dipinge | absolute | 66pxx92px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     1 p= 1  ::before | stringa | dipinge | absolute | 354pxx160px | bd=2/2/2/2:#0047BB | r=8px
+           cont=['" "'] es=['div.box-wrap']
+     1 p= 1  ::before | stringa | dipinge | absolute | 50pxx132px | bg=#F2F8FF | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-cyan.flex']
+     1 p= 1  ::before | stringa | dipinge | absolute | 668pxx120px | bd=2/2/2/2:#0047BB | r=8px
+           cont=['" "'] es=['div.box-wrap']
+     1 p= 1  ::before | stringa | dipinge | absolute | 66pxx84px | bg=#EEDC00 | r=8px 0px 0px 8px
+           cont=['" "'] es=['div.box-frame.box-yellow.flex']
+     1 p= 1  ::before | stringa | dipinge | absolute | 888pxx120px | bd=2/2/2/2:#0047BB | r=8px
+           cont=['" "'] es=['div.box-wrap']
+     1 p= 1  ::before | stringa | dipinge | absolute | 1088pxx120px | bd=2/2/2/2:#0047BB | r=8px
+           cont=['" "'] es=['div.box-wrap']
