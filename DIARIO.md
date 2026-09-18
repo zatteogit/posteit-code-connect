@@ -24071,3 +24071,84 @@ modello che quello stesso strumento ha permesso di costruire.
 > una **misura datata** no: il primo funziona, la seconda è una fotografia con la sua data scritta
 > sopra. *Prima di chiudere o mergiare un ramo fermo, il predicato non è «quanti commit è dietro»
 > ma «quali dei suoi file main non ha».*
+
+## Giro 393 (18/09) — «Composizione» spiega come si compone ogni TIPO di pagina
+
+Richiesta dell'utente: *«ci sarebbe da spiegare, nella page layout, in modo supersemplice come si
+usano quegli elementi per comporre i vari tipi di pagina»*. La sezione `Composizione` di `Layout`
+(`18474:9606`) aveva **lo scheletro** (`body` › header/main/footer › `content` › `content-wrap`) e
+due trappole, e si fermava lì: diceva di che cosa è fatta *una* pagina, mai quale pezzo scegliere
+per *questa* pagina. Aggiunti quattro blocchi, tutti scritti su una misura fatta in questo giro.
+
+### La misura: come sono composte davvero le 51 pagine — non ri-derivare
+
+Camminata sui **51 frame ` — lg`** della page `Pages`, entrando in un'INSTANCE **solo attraverso i
+suoi SLOT** e a qualunque profondità (il predicato di `CLAUDE.md`, non il filtro sui figli
+diretti), leggendo i figli degli slot `header` / `main` / `footer` del `body`.
+
+- **51 su 51** sono un `body` con quel terzetto: una forma sola, nessuna eccezione. Il solo
+  scostamento è `milano-cortina`, che nel footer mette `footer_milano-cortina`.
+- **La prima fascia del `main` È il tipo di pagina**, e il repertorio è chiuso a nove:
+
+  | intestazione | pagine |
+  |---|---:|
+  | `hero-intro` | **20** |
+  | `abstract-default` | **12** |
+  | `hero-homepage` · `abstract-registrazione-prelogin` | 4 · 4 |
+  | `content-search` | 3 |
+  | `abstract-login` · `abstract-vol` · `abstract_my-poste` | 1 · 1 · 1 |
+  | *nessuna* (la pagina entra subito nel contenuto) | 5 |
+
+  Le cinque senza sono `cerca`, `cerca-mappa`, `cerca-mappa-risultati`, `brand` e `posteid` —
+  e `posteid` l'`abstract-default` ce l'ha, ma **in seconda posizione**, dopo una `content`.
+- **Il corpo sono 164 fasce in tutto**, e cinque tipi: `content` **76** · `content-panel` **57** ·
+  `content-multiwrap` **23** · `content-cards` **4** · `content-outcome` **1** (più due
+  `content-multiwrap` accoppiate dentro un frame con `itemSpacing: -32`, su `landing` e `premium`).
+- **La mediana è due.** 31 pagine su 51 usano una o due fasce di corpo; la più lunga è
+  `scheda-default` con **18**, ed è sola nel suo ordine di grandezza (le seguono 10 e 9).
+- **Undici pagine hanno la stessa sequenza alla lettera**: `a01…a06` e `b01…b05` sono
+  `hero-intro › content-multiwrap › content-panel`, identiche. A variare è il contenuto dentro le
+  fasce, mai la sequenza — che è la prova, dal lato della composizione, che il `concept` è una
+  property di `hero-intro` e di nient'altro.
+- **Al primo livello del `main` non compare mai una `.grid-row`**: 164 fasce su 164 sono
+  `content*` / `abstract*` / `hero*`. È §82 vista dal lato di chi compone — *la riga e la colonna
+  non sono un'astrazione che chi compone incontra*, e da lì la terza nota della tavola.
+
+### Che cosa è stato scritto
+
+Quattro blocchi nuovi dentro `Composizione`, nello stile che la sezione aveva già (stili di testo
+esistenti, box a filetto `section/color/border/main`, note su `color/feedback/surface/warning-light`):
+
+1. **«Comporre in quattro mosse»** — parti da `body`; la prima fascia del `main` è l'intestazione;
+   sotto, impila le fasce del corpo (lo stacco ce l'ha già la fascia); `header` e `footer` sono
+   istanze, non si disegnano.
+2. **«Quale intestazione»** — la tabella delle nove, con le pagine contate.
+3. **«Quale fascia per il corpo»** — i cinque tipi, con la domanda che discrimina (*il contenuto
+   sta dentro un pannello, o no?*) e le occorrenze.
+4. **«Tre ricette pronte»** — prodotto (`hero-intro › content-multiwrap › content-panel`),
+   contenuto (`abstract-default › content › se serve › content-panel`), funnel
+   (`abstract-registrazione-prelogin › content`, con `panel › form-fieldset › form-row` dentro).
+
+Più la terza nota in «Nota bene» (righe e colonne non si compongono a mano) e due correzioni di
+prosa: il sottotitolo della sezione diceva ancora *«Righe e colonne della griglia»* — descriveva la
+page, non la sezione — e l'intro prometteva *«quale testata e quale piede per pagina»*, cioè i due
+italianismi che la direttiva del 03/09 vieta, in una frase che prometteva una mappa che non c'era.
+
+> **Una tavola può essere corretta e non rispondere alla domanda che le si porta.** Lo scheletro era
+> giusto, misurato e completo; ma chi apre `Layout` non chiede «di che cosa è fatta una pagina»,
+> chiede «quale di questi pezzi prendo per la pagina che devo fare». *La differenza fra le due non è
+> di accuratezza, è di direzione: la prima descrive, la seconda sceglie* — e a rispondere alla
+> seconda non serviva costruire niente di nuovo, serviva contare che cosa le 51 pagine fanno già.
+
+### Cancelli
+
+Zero componenti, zero variabili, zero stili toccati: tutte le scritture stanno dentro il sottoalbero
+`18474:9606`, quindi nessuna banda può muoversi — *e il perimetro è la prova, non una corsa che
+assolverebbe per costruzione*. Igiene della sezione ri-misurata dopo la scrittura:
+`absoluteRenderBounds` **identico** a `absoluteBoundingBox` (1240×3407), cioè zero sbordi, e la fila
+resta senza sovrapposizioni (la sezione accanto parte a `x = 1320`).
+
+> ⚠ **E lo sbordo c'era, alla prima stesura**: due testi introduttivi erano rimasti
+> `WIDTH_AND_HEIGHT`, quindi crescevano invece di andare a capo, e la sezione renderizzava **1576**
+> di larghezza contro 1240 di scatola. Non l'ha detto nessun errore: l'ha detto
+> `original_width` dello screenshot, che è la pipeline di render e non l'API di geometria.
