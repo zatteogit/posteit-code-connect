@@ -7018,7 +7018,7 @@ la segnalazione deve chiedere: *non «uno dei due è sbagliato», ma «questi du
 stati e il nome non lo dice»*. Il gemello nel drilldown è uno scambio di **forma**, non di colore
 (`008a-navigate-next-m-primary33` → `001b-arrow-forward-m-primary33`, 1 pagina).
 
-## §99 — ⚪ Due soluzioni allo stesso problema sulla stessa tavola: il fondale e il filetto (17/09)
+## ~~§99~~ — CHIUSA il 18/09 (giro 378): restano DUE, dichiarato — il fondale e il filetto
 
 Trovata misurando i vicini dei 28 filetti di `Accessibility` (giro 370), e **non è un difetto da
 correggere**: è una scelta che non è mai stata fatta, e ora ha i numeri.
@@ -7342,20 +7342,30 @@ del 28/08 la fa l'utente dall'interfaccia. ⚠ Prima però va verificato che non
 KIT** da segnalare: una navbar premium disegnata e mai collegata è più probabilmente un pezzo che
 il kit ha perso che un token di troppo — e in quel caso la voce va in `CENSIMENTO.md`, non qui.
 
-### §103-b — Tre tinte dichiarate di cui il kit non porta traccia
+### §103-b — Tre tinte dichiarate di cui il kit non porta traccia — **due su tre risolte il 18/09**
 
 | token | valore | stato |
 |---|---|---|
-| `input/state/background-success` | `#047B42` | **zero occorrenze del valore in tutto il CSS del kit** |
-| `color/green/60` | `#00A751` | idem — ma è anche un gradino della rampa `green`, quindi §1.3 può salvarlo: il predicato è se la rampa lo dichiara |
+| ~~`input/state/background-success`~~ | `#047B42` | ✅ **CHIUSA il 18/09 (giro 382): l'ancora c'è, ed è dentro un SVG.** `assets-da/app/generic/img/input-state-success.svg` — un badge 18×13 `rx 6.5` col fill `#047B42` e la spunta bianca — usato da `.object-state.state-success::after` (`core.css:7981`) e reso tre volte in `pills-light-genericform-otherelements.html`, più un `<img>` diretto in `pills-light-genericform.html`. Il grep del CSS rispondeva zero **perché il colore sta nel file dell'asset**, e la descrizione del token quell'ancora ce l'aveva già scritta: a sbagliare era il censimento, che ha guardato solo il testo del CSS |
+| `color/green/60` | `#00A751` | ⛔ **è un gradino inventato, e il predicato che la voce chiedeva risponde NO.** La rampa la dichiara il **kit**, in `assets-da/core/css/dls/_variables.scss`, e ha **due** gradini: `$color_success_40: #006d36` e `$color_success_95: #EFF9EC`. Il `#00A751` non compare in nessuna forma in tutto il kit. Censimento sui quattro carrier: alias **0**, stili **0** su 132, `boundVariables` **1 su 175 632 nodi** — e quell'uno è il suo campione in tavola — property **0**. Scritto nella descrizione; **la cancellazione la fa l'utente**, e il campione va rimosso insieme |
 | ~~`color/feedback/background/notification`~~ | `#FF0000` | **CHIUSA il 17/09 (giro 376)**: è reso, e l'ancora non stava in un altro foglio — il kit scrive `background-color: **red**`, la parola chiave, non l'esadecimale (`core.css:7930`), quindi un grep dell'hex risponde zero. Il censimento dei pseudo-elementi lo trova su `.icon.icon-alert::before`, 28 occorrenze su 7 pagine, 9,59×9,59 r=50% col bordo 1px colorato dal contesto (`#eedc00` su navbar, `#F2F8FF` su fedbar) |
 
-### §103-c — ⚠ `#DBE8F8` è reso dal kit e il file lo conosce solo come CAMPIONE
+### §103-c — `#DBE8F8`: misurato il 18/09 (giro 383) — non merita un token, e sotto c'era un difetto di resa
 
-Il kit lo rende su `div.drilldown-section.drilldown-section-dashboard` e su un bordo di colonna.
-In Figma esiste solo come `sample — #dbe8f8`, il campione dichiarato della coppia di contrasto
-sotto soglia (giro 359): *il colore era già stato misurato da qualcuno, e il token non è mai nato.*
-Da decidere se merita un token — il predicato è §1.2, due consumatori che devono restare d'accordo.
+**Il token non serve, e il kit è d'accordo**: `#DBE8F8` non è una voce di palette nemmeno per il kit, che lo scrive **letterale** in due punti del proprio SCSS (`dls/_base-element.scss:4874` e `:4915`) — non c'è nessun `$color_*` che lo dichiari. I due usi stanno **dentro lo stesso componente** (il menu drilldown, una pagina sola): per §2 è una misura locale, e sta sul nodo.
+
+**Ma misurando i due usi è uscito un difetto vero.** Il drilldown a md e lg rende **tre colonne**, e ognuna ha la sua `.drilldown-section-dashboard`:
+
+| | kit (DOM, md e lg) | Figma |
+|---|---|---|
+| colonna 1 e 2 | pannello `#F2F8FF` alto **240** (md) / **200** (lg) | `drilldown-item` con fondo `#F2F8FF` |
+| **colonna 3** | pannello **`#DBE8F8` alto quanto la colonna** (892) | **bianco** |
+| bordo sinistro colonna 2 | `1px #DBE8F8` | ✅ c'è, letterale |
+| bordo sinistro colonna 3 | `2px #FFFFFF` | ✅ c'è |
+
+Cioè il file porta i **due bordi** e non il **pannello**: la terza colonna del drilldown è azzurra nel kit e bianca in Figma, su due bande. È la classe «un colore non impagina» — nessun cancello di altezza poteva vederlo, e il censimento dei colori l'aveva registrato come *«il kit lo rende e il file lo conosce solo come campione»* senza che nessuno chiedesse **dove**.
+
+**Che cosa resta**: dipingere il pannello della terza colonna. Non è una riga sola — `menu` e `menu-detail` sono le due schermate col **taglio dichiarato** al viewport (decisione dell'utente, 26/08) e la loro geometria è volutamente diversa dal kit, quindi la correzione va fatta nel giro che apre il menu, non di passaggio.
 
 ### ~~§103-d~~ — CHIUSA il 18/09 (giro 381): le tre righe sono misurate tutte e tre
 

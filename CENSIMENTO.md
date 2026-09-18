@@ -1132,3 +1132,29 @@ tolti e il troncamento resta muto, che è il comportamento di `-webkit-line-clam
 > disegnato bene — fondo bianco, maschera, posizione — e nessuno gli ha dato la condizione che lo
 > rende informativo. È lo stesso difetto di `ctrl-btn-*` visto dall'altro lato: là un
 > comportamento senza nessuno che lo inneschi, qui un segnale che si accende sempre.
+
+
+## §47 — `$color_success_95` vale due colori diversi in due file del kit (18/09)
+
+| file | dichiarazione |
+|---|---|
+| `assets-da/core/css/dls/_variables.scss:42` | `$color_success_95: #EFF9EC` |
+| `assets-da/core/js/poste-it.js:41` | `var $color_success_95 = "#ccebc3"` |
+
+Stesso nome, due valori — e non sono vicini: `#EFF9EC` è un verde quasi bianco, `#CCEBC3` è un
+verde chiaro pieno. Il CSS compilato porta `#EFF9EC` (8 file, `core.css` compreso), il JS porta
+l'altro e nessuno dei due sa dell'altro.
+
+Trovato dal verso opposto, censendo la rampa `green` del design system (`RESIDUI.md` §103-b): in
+Figma la rampa ha **quattro** gradini (`40 · 60 · 90 · 95`) e il kit ne dichiara **due**. Dei due
+in più, `color/green/90` = `#CCEBC3` ha per unica ancora la riga del JS, cioè il valore che il JS
+chiama `95`; `color/green/60` = `#00A751` non compare da nessuna parte.
+
+**Che cosa serve dal kit**: quale dei due è il `success 95`, e se il `#CCEBC3` sia un gradino a sé
+(e allora gli manca un nome) o un residuo. Finché non arriva, in Figma i due gradini restano e la
+loro ancora è scritta com'è — una nel CSS, una in una variabile JavaScript.
+
+> **Una variabile duplicata in due linguaggi è una fonte di verità e mezza.** Il CSS si compila e
+> il JS no, quindi il secondo valore non viene mai verificato da niente: si vede solo mettendo i
+> due file uno accanto all'altro, che è una cosa che nessun censimento fa se non gli si dice di
+> guardare **fuori dal CSS**.

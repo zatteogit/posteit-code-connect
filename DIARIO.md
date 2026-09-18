@@ -23317,3 +23317,62 @@ di stati** (riposo e hover, 12 pagine). Riscritta.
 Quattro impronte identiche al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568), 204
 frame, somme invariate — l'unica scrittura di geometria del giro è un raggio per vertice, che non
 muove nessuna scatola (verificato per nodo prima e dopo).
+
+
+---
+
+## Giro 383 (18/09) — i verdi, l'azzurro del drilldown, e due colori che vivevano dentro un SVG
+
+Terza parte di *«chiudi tutti i tuoi»*. Tutte e tre le voci di colore che restavano aperte
+(§103-b e §103-c) sono misurate, e due su tre finiscono dove nessun censimento sul CSS guarda.
+
+### 1 · `#047B42` non mancava: era dentro un SVG
+
+`input/state/background-success` risultava «zero occorrenze del valore in tutto il CSS del kit».
+Il valore c'è, e sta in `assets-da/app/generic/img/input-state-success.svg` — un badge 18×13 con
+`rx 6.5`, fill `#047B42` e la spunta bianca — che `core.css:7981` applica come `background-image`
+di `.object-state.state-success::after`. Reso tre volte in `pills-light-genericform-otherelements`
+più un `<img>` diretto in `pills-light-genericform`. **La descrizione del token quell'ancora ce
+l'aveva già scritta**: a sbagliare era il censimento, non il file.
+
+> **È la terza volta in due giorni che la risposta sta dentro un `<svg>`** — i sei
+> `bg-gradient-*.svg`, lo sprite delle icone con i suoi `stroke-width="1.5"`, e ora il badge di
+> stato. *Il perimetro di una sonda sul DOM finisce dove comincia un file.*
+
+### 2 · `color/green/60` è un gradino inventato, e la rampa la dichiara il KIT
+
+Il predicato che la voce si dava — *la rampa lo dichiara?* — risponde **no**, e la risposta sta in
+un file che questo progetto non aveva mai aperto: `assets-da/core/css/dls/_variables.scss`. Lì la
+rampa del verde ha **due** gradini (`$color_success_40: #006d36`, `$color_success_95: #EFF9EC`), e
+il `#00A751` non compare in nessuna forma in tutto il kit.
+
+Censimento sui quattro carrier, come chiede la direttiva del 28/08: alias **0**, legami da stile
+**0** su 132, `node.boundVariables` **1 su 175 632 nodi** — e quell'uno è il **suo campione in
+tavola** — alias su property **0**. Scritto nella descrizione; la cancellazione la fa l'utente, e
+il campione va rimosso insieme.
+
+⚠ **E aprendo quel file è saltato fuori un difetto del kit**: `$color_success_95` vale `#EFF9EC`
+nello SCSS e `#ccebc3` in `poste-it.js`. Due valori, un nome, due linguaggi — e il secondo non lo
+verifica niente, perché il JS non si compila. `CENSIMENTO.md` §47.
+
+### 3 · `#DBE8F8`: il token non serve, il pannello sì
+
+Il kit stesso lo scrive **letterale** due volte nel proprio SCSS, dentro un componente solo: per §2
+è una misura locale e non merita un token. Ma misurando *dove* lo rende è uscito un difetto di
+resa che nessun cancello poteva vedere: il drilldown a md e lg ha **tre colonne**, e la terza ha un
+pannello `#DBE8F8` **alto quanto la colonna** (892). In Figma quella colonna è **bianca** — il file
+porta i due bordi (`1px #DBE8F8` sulla seconda, `2px #FFF` sulla terza, tutt'e due esatti) e non il
+pannello.
+
+La correzione non si fa di passaggio: `menu` e `menu-detail` sono le due schermate col **taglio
+dichiarato** al viewport, e la loro geometria è volutamente diversa dal kit.
+
+> **«Il kit lo rende e il file lo conosce solo come campione» è una frase che descrive due cose
+> diverse**, e per un giro sono state la stessa: *un colore assente dal file* e *un colore assente
+> da UN POSTO del file*. A separarle non è servita una sonda nuova — è servito chiedere **dove**.
+
+### Cancello
+
+Nessuna scrittura di geometria: una descrizione di variabile. Le quattro impronte restano quelle
+del giro 382 (1451243761 · 3716707128 · 1553767267 · 3976820568), verificate a fine giro 382 dopo
+l'ultima scrittura che toccava un nodo.
