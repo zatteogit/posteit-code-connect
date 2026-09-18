@@ -23376,3 +23376,74 @@ dichiarato** al viewport, e la loro geometria è volutamente diversa dal kit.
 Nessuna scrittura di geometria: una descrizione di variabile. Le quattro impronte restano quelle
 del giro 382 (1451243761 · 3716707128 · 1553767267 · 3976820568), verificate a fine giro 382 dopo
 l'ultima scrittura che toccava un nodo.
+
+
+---
+
+## Giro 384 (18/09) — `Tokens`: Foundations spiegava le scale e non il sistema che le tiene
+
+Rilievo dell'utente: *«nella page Foundations manca tutta la spiegazione su come fare i tier dei
+token, e le collection»*. Misurato prima di costruire, ed era vero in un modo preciso: **ogni
+sezione documenta le proprie primitive e i propri semantici** — `Color` lo dice in sei testi,
+`Spacing` in sei, `Stroke` in sei — e **nessuna dice che cosa sia un tier, quando si sale e quando
+si scende, né che cosa sia una collection**. Su 4 882 nodi della page, i testi che nominano
+«collection» erano **zero**: la parola non compare da nessuna parte.
+
+### 1 · La sezione
+
+`Tokens` (`22842:65`, 1320×2449), fra `Accessibility` e `Tassonomia` — le due tavole di grammatica
+diventano vicine, una per i token e una per i componenti. Costruita clonando `Tassonomia`, che
+aveva già le tre forme che servivano: una tavola a cinque colonne, due file di card, e le righe
+etichetta + testo. Quattro blocchi:
+
+- **Le otto collection** — la tavola, con i numeri misurati: `.Primitives` 182 (zero alias per
+  costruzione) · `Semantic` 266 (261 alias) · `Responsive` 380 su quattro modi (309 cambiano
+  davvero) · `Typography Variant` 10 · `Theme` 14 · `Component` 78 · `.Documentation` 143 ·
+  `.Demo` 14. Totale **1087**;
+- **I tre tier, e i tre carrier che non lo sono** — primitiva / semantico / componente, e sotto
+  layout / variante / stile, cioè i tre modi in cui un valore ha già un posto e il token non
+  serve;
+- **Quando serve davvero un token** — i quattro criteri, uno solo dei quali deve essere vero;
+- **Le trappole, misurate** — il campione che conta come consumatore (74 accusati, 2 veri),
+  costante-sul-grezzo contro costante-sul-risolto (71 contro 82), il tier sbagliato che porta il
+  numero giusto.
+
+### 2 · Il difetto l'ha trovato lo screenshot, e non era nel testo
+
+Clonando `Tassonomia` le sei card hanno portato con sé i **colori dei tier dei componenti** —
+grigio atom, viola building block, verde component, ciano structure, rosa content, arancio example
+— sopra i tre tier dei **token**. Ogni card diceva, nel vocabolario cromatico della tavola
+accanto, una cosa che non era vera: *«questo è un ATOM»*.
+
+> ⚠ **Il colore di una tavola è un vocabolario, e riusarlo su un'altra tassonomia fa mentire la
+> tavola.** È la classe «il valore giusto sul carrier sbagliato» applicata alla documentazione: i
+> numeri erano giusti, i testi erano giusti, e il significato era sbagliato. Neutralizzate su
+> `tier/lane/{surface,border}` — che è il neutro che la palette di documentazione ha già — e le
+> pill su `section/color/surface/muted` + `ink/strong`. *Nessuna API poteva vederlo.*
+
+### 3 · E `Tassonomia` era scritta con gli apostrofi al posto degli accenti
+
+Censite le vocali accentate scritte come vocale + apostrofo su tutta la page: **47 occorrenze in
+19 testi, tutte in `Tassonomia`** — il resto di Foundations è pulito. È lo stesso difetto del giro
+380 su `States`, e la stessa causa: la prosa dei `.md` di questo repo che attraversa il confine.
+Corrette tutte e 47 (24 testi riscritti a stile intatto, altezza della sezione invariata).
+
+⚠ E riscrivendo un testo a **tre segmenti** (Regular · Bold · Regular) il `textStyleId` è andato
+perso — la trappola che `CLAUDE.md` dichiara: *sovrascrivere una proprietà dopo aver applicato uno
+stile butta via l'intero stile, e i valori restano giusti, quindi nessuna misura se ne accorge*.
+Ripristinato leggendo lo stile di un fratello: `.documentation/prose`.
+
+### 4 · La tavola è una cache, e adesso ha uno strumento
+
+I numeri delle otto collection non hanno un campione da cui rigenerarsi: sono testo. È la classe
+di difetto che ha già prodotto due righe stantie su `Radius` e tre nomi abboliti su `Tassonomia`.
+Finché non c'è un legame, la difesa è un censimento **rieseguibile**: `tools/gate/collection.js`,
+da incollare in `use_figma`, stampa la stessa tavola dal vivo. La nota in coda al blocco lo dice, e
+dichiara anche che il conteggio dei modi è fatto **sul grezzo**, con la ragione.
+
+### Cancello
+
+Quattro impronte identiche (1451243761 · 3716707128 · 1553767267 · 3976820568) — Foundations non è
+in `Pages`, quindi il prodotto non si muove per costruzione, ma la corsa serve a dirlo. Ordine
+della tavola: **12 sezioni**, tutte a `y=0`, gutter 80 su undici stacchi, zero materiale sciolto.
+Screenshot a scala 1 in `scratchpad/tokens/`.

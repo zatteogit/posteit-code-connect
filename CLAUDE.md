@@ -2285,6 +2285,15 @@ ripete è quella che si dimentica: va scritta come esempio, non come principio.*
 > difesa è il join nome-per-nome contro le variabili vive* — lo stesso gate che ha trovato gli
 > undici `// component=` stantii.
 
+> ⚠ **E il COLORE di una tavola è un vocabolario: riusarlo su un'altra tassonomia fa mentire la
+> tavola.** La palette di documentazione ha una famiglia per ogni tier di COMPONENTE
+> (`tier/{public,internal,atom,structure,content,example}/{surface,border,pill,label}`), quindi una
+> card verde dice «questo è un COMPONENT» anche su una tavola che parla d'altro. Costruendo la
+> sezione `Tokens` (18/09) clonando `Tassonomia`, le sei card hanno portato i sei colori dei tier
+> dei componenti sopra i tre tier dei TOKEN: neutralizzate su `tier/lane/{surface,border}`. *È la
+> classe «il valore giusto sul carrier sbagliato» applicata al colore di una tavola — e a vederla
+> non è stata l'API, è stato lo screenshot.*
+
 > **Una tavola che documenta i nomi è una cache dei nomi, e diverge a ogni rinomina — e la
 > VETRINA di un componente lo è quanto una tavola.** La `sample tray` di `.grid-column` scrive il
 > token nel **nome del frame** e nel **testo dell'etichetta**: due cache per otto varianti, e il
