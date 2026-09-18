@@ -4659,6 +4659,53 @@ esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
 
 Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.
 
+### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🔴 misurata il 18/09
+
+Ottavo giro sullo stress test, con una domanda diversa dai sette precedenti (posta
+dall'utente): non *«si può comporre?»* ma **«ogni componente regge al variare del
+contenuto — e regge COME IL KIT?»**. Verbale e misure:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md);
+sonda DOM nuova **`tools/gate/sonda_stress_contenuto.mjs`**; sezione Figma
+«🔬 STRESS CONTENUTI» `11138:2232` coi cinque cloni A·B·C·D·E.
+
+> **Il metodo, ed è il punto**: un componente può reggere un testo lungo e reggerlo **in un
+> modo che il kit non ha**. A riposo i due lati combaciano, quindi nessun cancello di
+> altezza e nessun confronto visivo statico lo vede: la divergenza **va provocata sui due
+> lati con la stessa stringa**, e il numero che si confronta è il **delta**, non l'altezza.
+
+**Regge, e rende come il kit** (7 prove su 11): label troncato a una riga (kit
+`core.css:4849-4862` `nowrap` + ellissi + `max-width: calc(100% - 16px)`; Figma
+`trunc=ENDING, maxLines=1` a 420 = 436−16 — **identico alla regola**); supporting text e
+valore di sola lettura vanno a capo su tutt'e due i lati; **cambio variante su `text-field`,
+`panel`, `toggle-group`, `form-row`: zero perdite e reversibile**, contenuto degli slot
+compreso; riordino dentro lo slot; **inserimento di un campo nuovo dalla library, che nasce
+351×92 e diventa da solo 896×92 FILL/HUG** (pannello +92 esatti); la pagina intera con 21
+carrier allungati cresce di +306 **senza un solo sbordo**.
+
+⚠ Il quarto è il contrario dell'avviso di `CLAUDE.md` («`setProperties` su una VARIANT
+svuota lo SLOT»): non morde perché **gli slot hanno lo stesso nome su tutte le varianti** e
+il combine li fonde. È la leva delle migrazioni, vista dal lato di chi compone.
+
+| # | difetto | misura | per chiudere |
+|---|---|---|---|
+| α | **il VALORE del campo va a capo dove il kit tiene UNA RIGA** (`text-field`, `select`) | 155 car.: kit `.form-group` **64 invariato**, input **428×40 invariato** (un `<input>` non va a capo mai); Figma il TEXT `input-text` è `autoResize=HEIGHT, trunc=DISABLED` e passa **24 → 72**. Catena `wrap`(HUG 40) › `input`(**FIXED 40**) › frame(FILL 40) › TEXT(HUG 72), `clipsContent=false` ovunque → **l'inchiostro dipinge 12px fuori, sopra il label** (`bb.h=40`, `rb.h=63,27`; confermato allo screenshot). ⚠ Il fratello `cents` nello stesso componente è già `trunc=ENDING, maxLines=1` | `textTruncation='ENDING'` + `maxLines=1` sul TEXT `input-text` delle main `text-field` e `select`. **Approssimazione da dichiarare**: sull'`<input>` il kit rende `text-overflow: clip`, cioè taglia SENZA ellissi, e Figma non ha «una riga sola senza ellissi». NON tocca `text-area` (un `<textarea>` va a capo) né `summary-field` (è una `<p>`) |
+| β | **il toggle INLINE impila dentro sé stesso invece di allargarsi** | stessa stringa da 149 car.: kit (`.form-inline .form-check {display:inline-block}`, `core.css:4912-4916`) item **848×52** e i due **IMPILATI** (dy 60, unità +60); Figma item **232×172** — sette righe dentro 196 — e i due **affiancati** (+144). Causa: la main è `FILL/HUG` col figlio `text` a **FILL**, l'istanza inline porta l'override HUG, ma **nessun ramo hugga** → larghezza congelata a 196 qualunque cosa ci scrivi. È la §97 applicata alla **larghezza** | `text` a HUG nel ramo inline (asse su `toggle-single`, o item HUG con `maxWidth`) + `layoutWrap: 'WRAP'` sullo slot `Items` quando `layout=inline`. ⚠ Figma non ha `max-width: 100%`: il cap lo porta una variabile per modo, o si dichiara il limite |
+| γ | **`button-group`: cambiare `layout` butta via i bottoni** | quattro slot con nomi **diversi**; `inline → stacked` fa sparire il `button-solid` autorato e compaiono i **due bottoni di default** dell'altro slot. Parcheggiato, non distrutto (il ritorno lo restituisce) — ma in mezzo il lavoro è da rifare, **e costa dove serve di più**: a xs il kit impila, quindi chi traduce una schermata lo incontra per forza | **uno slot solo** con lo stesso nome su tutte e quattro le combinazioni — è la fusione che fa già funzionare `panel` e `toggle-group` — e `layout`/`responsive` che cambiano solo il layout di quello slot |
+| δ | **tradurre a un altro breakpoint: due gesti bastano quasi, tre VARIANTI non seguono il modo** | `05.02-DP` lg 1334 → xs 360 con modo esplicito + larghezza: **1741,19** contro i **1746** della banda SM composta a mano. ⚠ I due totali quasi combaciano e **non provano niente** (le 3 istanze in più sono i `form-row` che SM non ha: il −4,81 è una somma di difetti che si compensano). Struttura per struttura: **24 sbordi** — `abstract-registrazione-prelogin` resta `breakpoint=lg`, **1334 dentro un frame da 360** (sborda **974**); `form-row` resta `sm-md-lg`, due colonne da **131** dove kit e banda SM danno un campo pieno da **302** (e da lì l'icona esce di 179); `panel` su SM porta ancora l'asse `breakpoint` **collassato in library**, cioè quell'istanza non è stata riscambiata | pilotare la banda dal **modo** dove si può (è la forma dell'`header` in questo file), o **dichiarare** quanti e quali cambi di variante costa una traduzione. ⚠ `form-row` la variante giusta **ce l'ha** (`sm-md-lg → xs` impila conservando tutt'e due le colonne, 112 → 204): il difetto non è che manchi, è che **nessuno la muove** |
+
+> **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
+> `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
+> cambiarne la variante, cioè ha pagato a mano ciò che il modello sapeva già fare. *Una
+> property che funziona ma che nessuno trova è indistinguibile da una che non c'è.*
+
+**Perimetro dichiarato**: coperti `text-field`, `select`, `text-field-otp`, `toggle-group`,
+`toggle-single`, `summary-field`, `form-row`, `form-fieldset`, `panel`, `button-group`,
+`link`, `button-solid`, `abstract-registrazione-prelogin` e il guscio. **Non** coperti
+(stanno su altre schermate): `file-upload`, `list-file`, `box-message-rack-file`,
+`password-requirement`, `modal`, `outcome`, `list-item`. Bande: lg 1334 e xs (360 Figma /
+414 kit); **sm e md non provate**. Tutto **a riposo**: focus e hover restano fuori.
+
+
 ### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — 🟡 misurata il 12/09
 
 Rilievo dell'utente: *«nella collection responsive ci sono un bel po' di variabili che sono
