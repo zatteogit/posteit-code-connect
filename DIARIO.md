@@ -24071,3 +24071,77 @@ modello che quello stesso strumento ha permesso di costruire.
 > una **misura datata** no: il primo funziona, la seconda è una fotografia con la sua data scritta
 > sopra. *Prima di chiudere o mergiare un ramo fermo, il predicato non è «quanti commit è dietro»
 > ma «quali dei suoi file main non ha».*
+
+## Giro 393 (18/09) — le due code chiuse, e una resa segnalata dall'utente a metà giro
+
+**Coda 1 — l'interlinea di `card-default_call`.** Il 15 che il giro 392 non sapeva spiegare — e per
+cui aveva **annullato** la correzione — è il **`leadingTrim: CAP_HEIGHT`** dello stile
+`.component/card/call/phone-number-link`, **l'unico dei 118 stili di testo del file** ad avere un
+trim. Con l'interlinea tagliata l'altezza derivata è quella delle maiuscole, non l'interlinea: da qui
+il 15 e l'inchiostro a 17,74, due numeri che insieme non stavano in piedi.
+
+A trovarlo non è stato un carrier in più — che era il mio sospetto scritto a verbale — ma
+**l'incoerenza fra fratelli**: gli altri tre TEXT della stessa variante portano `NONE` e sono alti
+esattamente la propria interlinea (36→36, 28→28, 24→48 su due righe).
+
+E il numero del kit non era nemmeno il 24 che avevo in mano: `a.callnumber-elem` è **inline**, quindi
+la sua scatola non è l'altezza della riga. La line box si legge sul genitore — `.cards-content py-2`
+misura **44 = 8 + 28 + 8** a 414 · 768 · 992 · 1200 · 1334 — e il numero è **28**. È la stessa
+trappola già a verbale per il link di colonna del footer, e per la seconda volta l'avevo letta
+sull'elemento invece che sul blocco.
+
+Corretto lo stile. Il censimento preventivo dei 33 consumatori ha predetto l'effetto prima di
+scriverlo: **32 hanno la scatola congelata** (`ar=NONE`, `sv=FILL`) e non si muovono — il raster
+prima/dopo del set è **identico bit a bit** — e **uno solo** si muove, il campione di **Foundations**,
+da 15 a **28**. *Il trim era inerte ovunque e visibile solo sulla tavola che insegna quello stile*,
+cioè fuori dalle 204 bande e fuori da ogni cancello. Cancello identico 4/4 dopo aver forzato il
+relayout su un consumatore. Resta il pezzo strutturale (§72z-octies).
+
+**Coda 2 — le family di `list-item`.** `inline` e `applfunction` divergono dalle altre 15 varianti, e
+la misura dice che **hanno ragione loro**: `.list-inline-basic li` ha `white-space: nowrap` dentro un
+`ul` reso `display: flex` e allungando l'etichetta **si allarga** da 79,97 a 536,36 senza andare a
+capo, a 1334 come a 414; `.list-applfunction li` è `float: left` con dentro un `.btn`, che hugga.
+Le altre 15 modellano un `li` di blocco. Dichiarato nella descrizione del set — §7, o il prossimo
+censimento dei sizing le uniforma.
+
+**E a metà giro l'utente ha segnalato una resa**: nella banda tradotta a xs i campi non si
+impilavano, con le etichette troncate e due campi sovrapposti. Le tre `form-row` erano rimaste
+`breakpoint=sm-md-lg`.
+
+⚠ **Stavo per togliere l'asse invece di commutarlo.** `CLAUDE.md` dichiara dall'08/08 che impilare
+con `layoutMode: VERTICAL` è «un trucco per banda», e l'asse `xs` di `form-row` è esattamente quello.
+La misura del kit dice che lì il corollario non si applica, e lo dice con i due numeri nel verso
+opposto a quello che servirebbe: riga **694 → affiancate**, riga **767 → impilate**. A 767 la riga è
+più larga che a sm e i campi si impilano lo stesso, quindi nessun `minWidth` può riprodurlo —
+l'intervallo richiesto è vuoto. Nel kit l'impilamento è la **classe di breakpoint**, e la banda non si
+legge dalla larghezza del contenitore.
+
+Commutate: 92 → 184, 112 → 204, 122 → 214, frame +276, slot integri. Il censimento dei 38 consumatori
+ha poi trovato **cinque `Column 2` in override `HUG`** dove la main dice `FILL` — tre nella banda xs e
+**due già sbagliate a lg**, con la seconda colonna a **96** invece di 411 in una riga da 846.
+
+⚠ **Il legame automatico non si è potuto posare, e la ragione è una regola più larga di quella che
+avevo scritto.** §72z-δ aveva chiuso dicendo che su `form-row` il legame della property alla STRING
+per modo «funziona da subito». Posandolo, la guardia ha sollevato: il frame xs tornava indietro di
+276, cioè le tre righe risolvevano `sm-md-lg` dentro un frame pinnato a `xs`. In mezzo c'è
+un'istanza di `panel` col **proprio** `explicitVariableModes`, rimasto a `lg` perché quel frame era
+un clone di una banda lg — **51 pin interni** in tutto il file di stress. *Il file diceva «un modo
+esplicito sulla MAIN pinna ogni sua istanza»: la regola è che **vince il pin più vicino**, e
+un'istanza pinnata è un pin come un altro.* La transazione ha annullato tutto e il file è rimasto
+nello stato buono.
+
+⚠ E una mia conclusione intermedia era sbagliata: avevo letto `Layout` negli `explicitVariableModes`
+e `Responsive` fra le variabili, e ne avevo dedotto due librerie diverse e un legame impossibile.
+**Stessa key** (`bccb1bb1…`), stessa collection: a smentirmi è stato il valore risolto
+(`tech/viewport/min-width` → **1200** in un frame lg). *Due nomi per lo stesso oggetto sono una
+didascalia che diverge, non due oggetti.*
+
+**Infine l'utente ha chiesto se il disallineamento fra i due campi della riga fosse normale.** Lo è,
+e il kit fa lo stesso: in ogni riga mista il kit allinea alla cifra (controllo a **28** dalla cima
+della colonna, base a **68**, delta **0** su cinque righe su cinque) perché la label di
+`.form-group-abs` è in assoluto e non occupa flusso; l'unica eccezione sono i due OTP affiancati,
+dove l'icona nella `<legend>` accorcia la line box a **25,19** e alza il campo di **2,81**. È
+esattamente il numero che rende la nostra riga, quindi la libreria è fedele — e il 2,81 è un difetto
+del **kit**, ora a `CENSIMENTO.md` §49. Sul raster la differenza fra le due basi è di 3-4px: sembra
+molto di più perché la base dell'OTP è spessa 2 ed è colorata, quella del select è 1 e grigia, e il
+peso diverso si legge come posizione diversa.

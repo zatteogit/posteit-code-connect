@@ -317,6 +317,17 @@ lavora. Tutto il resto si apre su richiesta.
   > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
   > delta zero.
 
+  > ⚠ **Ma il corollario vale solo dove l'impilamento È una soglia di larghezza, e su una riga
+  > di FORM non lo è** (misurato il 18/09 su `form-01.shtml`, `.main-pills .row > .col-sm-6`):
+  > riga **920 → affiancate**, **914 → affiancate**, **694 → affiancate**, **767 → IMPILATE**,
+  > 414 → impilate. *A 767 la riga è più larga che a sm e i campi si impilano lo stesso*, quindi
+  > la soglia dovrebbe impilare a 767 e non impilare a 694: **l'intervallo è vuoto**. Nel kit lo
+  > decide la classe di breakpoint (`col-xs-12 col-sm-6`), che in Figma è la **banda** — e la
+  > banda non si legge dalla larghezza del contenitore. Lì il carrier giusto è un asse
+  > `breakpoint` con `layoutMode` diverso, ed è il caso di `form-row`. *Prima di sostituire una
+  > variante con un wrap, si misurano le due larghezze che delimiterebbero la soglia: se stanno
+  > nel verso opposto, non è una soglia.*
+
   **Quante variabili servono davvero** (censimento 08/08 su 202 file,
   `tools/gate/censimento_ricette.py`, dati in `scratchpad/censimento-ricette-colonne.md`
   — non ri-derivare): 380 righe con ≥2 colonne, **103 stabili** (nessuna variabile),
@@ -1321,6 +1332,14 @@ scrittura non sia quella.*
   un layout a metà assestamento, con la geometria che l'API dichiara già pulita.
 - **Un clone in sandbox rende al modo di DEFAULT della collection**: vanno copiati gli
   `explicitVariableModes` del nodo originale, o un'ombra responsive a `xs` non disegna nulla.
+  ⚠ **E fra il frame e il nodo vince il PIN PIÙ VICINO — un'istanza pinnata è un pin come un
+  altro** (18/09). Una property VARIANT legata a una STRING per modo non seguiva il modo del
+  frame: in mezzo c'era un'istanza di `panel` col proprio `explicitVariableModes`, rimasto a `lg`
+  perché quel frame era stato clonato da una banda lg. Il file diceva già «un modo esplicito sulla
+  MAIN pinna ogni sua istanza»: la regola è più larga, e vale per **qualunque** antenato pinnato.
+  La firma è che il legame si posi, si rilegga `legato: true` e risolva al valore di un'altra banda;
+  il censimento che la trova elenca i nodi **non di primo livello** con un `explicitVariableModes`
+  (51 nel file di stress, uno per `panel`).
 - ⚠ **`upload_assets` posa l'immagine su un frame della page «Cover»**, non sul nodo chiesto,
   e risponde `success` in entrambi i casi: si legge l'`imageHash` dalla risposta, si scrive a
   mano nei `fills` e **si rimuove il nodo posato**.
@@ -1507,6 +1526,12 @@ due sono la stessa lezione vista due volte (ri-misurate il 18/09, giro 379):
 ⚠ E il `14/24` dell'altro link di footer **non è dichiarato nel CSS: è la line box EREDITATA** dal
 `16/24` del contenitore — che è lo stesso meccanismo del punto due, e quando l'ho scritto la prima
 volta l'ho applicato al fratello invece che al bersaglio.
+
+⚠ **E la stessa lettura sbagliata è tornata il 18/09 su `a.callnumber-elem`**, che dichiara 20/28 e di
+cui `getBoundingClientRect()` dà **24**: quei 24 sono la scatola **inline del contenuto**, non
+l'altezza della riga. La line box si legge sul **genitore** — `.cards-content py-2` misura
+**44 = 8 + 28 + 8** a tutte e cinque le larghezze — e in Figma il TEXT deve portare **28**. *Su un
+elemento inline il numero che serve non sta mai sull'elemento: sta sul blocco che lo contiene.*
 
 ### Le spaziature (censite sul DOM il 17/09, `tools/gate/sonda_spacing.mjs` — non ri-derivare)
 

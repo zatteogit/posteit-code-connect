@@ -277,3 +277,10 @@ difetto che so descrivere.
 17 sono sane. Senza il controllo sulle sorelle avrei corretto due varianti su una misura presa altrove.
 Cancello identico 4/4.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 393 — leadingTrim dello stile phone-number-link a NONE (32 consumatori congelati fermi, 1 campione
+di Foundations 15 -> 28), dichiarazione delle due family di list-item, tre form-row commutate a
+breakpoint=xs nel file VOL e cinque Column 2 riportate da HUG a FILL (due gia' sbagliate a lg).
+Il cancello e' stato letto DOPO aver forzato il relayout su un consumatore, non subito dopo la
+scrittura sullo stile.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

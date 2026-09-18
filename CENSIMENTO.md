@@ -1199,3 +1199,21 @@ spento, a `xs` il contrario), che è la forma coerente con `hidden-xs`/`visible-
 > scatta solo sopra una soglia di viewport, cioè quando nessuno le sta confrontando. L'ha trovata un
 > censimento su Figma che cercava tutt'altro — un testo che credevo tagliato — e il predicato che
 > l'ha fatta emergere è stato leggere `visible` sui nodi invece di sommarne le larghezze.
+
+### §49 · L'icona nella legenda di un campo OTP alza il campo di 2,81 (18/09)
+
+Misurato sul DOM (`ui-elements-form.shtml`, 1334, `tools/gate/…sonda_allineamento.mjs`). In ogni riga
+di form con due `col-sm-6` il kit **allinea** i controlli alla cifra: la `.control-label` di
+`.form-group-abs` è in posizione assoluta (`top: 3,16`) e non occupa flusso, quindi il controllo parte
+sempre a **28** dalla cima della colonna e finisce a **68** — delta **0** su cinque righe miste su
+cinque, anche fra un campo abilitato e uno `disabled`.
+
+L'unica coppia che non torna sono i due OTP affiancati di `pills-light-genericform.html:419-448`:
+quello con `has-success` porta un'icona dentro la `<legend class="label-like control-label stable">`, e
+l'icona cambia la **line box** della legenda — 25,19 invece di 28. Il campo sotto risale di **2,81**,
+e le due colonne gemelle rendono disallineate.
+
+Non è un difetto di Figma: `text-field-otp` con `feedback` riproduce lo stesso 25,19, quindi la
+libreria è fedele. Da segnalare al kit perché **due controlli gemelli in una riga non devono sfasarsi
+per la presenza di un'icona nell'etichetta** — il rimedio kit-side è dare alla legenda un'altezza di
+riga esplicita invece di lasciarla derivare dall'inline più alto.

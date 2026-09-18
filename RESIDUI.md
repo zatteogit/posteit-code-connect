@@ -4934,7 +4934,7 @@ aveva già dimostrato (dove il kit tronca, è la forma giusta):
 | `abstract-vol · Discount Info` | **va a capo**: 56 → 280 | ✅ **CORRETTO** |
 | `square-control · Label` | va a capo **dentro una scatola che NON cresce** (il parent resta 195,38: la card ha aspect-ratio) | ✅ **assolto** — è lo stesso comportamento di `FILL·NONE` |
 | `.button-group-chip-*` · label | **si allarga**, `white-space: nowrap` | ✅ **assolto** |
-| `list-item · label` | ⚠ **misurato sulla family sbagliata** | 🟡 da rifare |
+| `list-item · label` | ⚠ **misurato sulla family sbagliata** → rifatto: v. §72z-nonies | ✅ chiusa |
 
 > **Il censimento propone, il kit decide — ed è questo che lo rende utile.** Due candidati su cinque
 > sono stati **assolti dal kit**, e uno dei due (la chip al 100% di riempimento, il rapporto più alto
@@ -4952,7 +4952,7 @@ ha risposto «va a capo» su un elemento che **non è quello accusato**, e senza
 sorelle avrei corretto due varianti su una misura presa altrove. Da rifare con l'ancora giusta di
 ognuna delle due family.
 
-#### 72z-septies · `card-default_call`: la correzione è stata ANNULLATA, e il perché è il residuo — 🔴 18/09
+#### 72z-septies · `card-default_call`: il 15 era il `leadingTrim` — ✅ 18/09
 
 Il difetto è vero e misurato: nel kit `a.callnumber-elem` **va a capo e fa crescere il contenitore**
 (44 → 212 a lg); in Figma il TEXT è `FILL/FILL` + `textAutoResize: NONE` su **otto nodi** e non
@@ -4985,10 +4985,115 @@ di partenza (varianti 366 · 294 · 294 · 294, e il `36` della variante lg torn
 riposo rende il valore del kit. *Lasciare il file in uno stato che non so spiegare è peggio che
 lasciarlo col difetto che so descrivere.*
 
-**Per chiuderla serve**: capire perché un TEXT con `lh 28` deriva un'altezza di 15 — sospetto una
-terza sorgente sull'interlinea (lo stile `.component/card/call/phone-number-link` ha *tutti* i campi
-legati, e `textStyleId` più i legami diretti sono due carrier sullo stesso campo). Poi la correzione
-è di una riga per otto nodi.
+**CHIUSA il 18/09 — il 15 era il `leadingTrim`, e la terza sorgente che sospettavo non c'era.**
+Lo stile `.component/card/call/phone-number-link` porta **`leadingTrim: CAP_HEIGHT`**, ed è **l'unico
+dei 118 stili di testo del file** ad avere un trim: con l'interlinea tagliata l'altezza derivata è
+l'altezza delle maiuscole (≈15 per Inter Semi Bold a 20), non l'interlinea (28) — ed è anche il
+motivo per cui l'inchiostro misurava 17,74. *Il rilevatore che l'ha trovato non è stato un carrier
+in più: è l'incoerenza fra FRATELLI* — gli altri tre TEXT della stessa variante portano `NONE`, e
+ognuno di loro è alto **esattamente** la propria interlinea (36→36, 28→28, 24→48 su due righe).
+
+**E il numero del kit non è né 15 né 24: è 28.** `a.callnumber-elem` è un elemento **inline**, quindi
+la sua `getBoundingClientRect().height` è la scatola inline del contenuto, non l'altezza della riga in
+cui rende. L'altezza della riga la porta la **line box** del blocco, e si legge sul genitore:
+`.cards-content py-2` misura **44 = 8 + 28 + 8** a *tutte e cinque* le larghezze sondate
+(414 · 768 · 992 · 1200 · 1334). È lo stesso meccanismo già a verbale per il link di colonna del
+footer, applicato a un altro elemento — e la prima volta l'avevo letto sul fratello invece che sul
+bersaglio.
+
+**Fatto**: `leadingTrim` → `NONE` sullo stile, con la ragione e le misure nella sua descrizione.
+L'effetto è **esattamente uno**, e il censimento preventivo lo aveva predetto:
+
+| consumatori | forma | effetto |
+|---:|---|---|
+| **32** | `ar=NONE`, `sv=FILL` (Pages 24, Display 8) | scatola **congelata**: non si muove, e il raster prima/dopo del set è **identico bit a bit** |
+| **1** | Foundations, `WIDTH_AND_HEIGHT/HUG` | **15 → 28**, cioè la line box del kit |
+
+> ⚠ **Il trim era inerte sui 32 e visibile sull'unica tavola che INSEGNA quello stile.** Il campione
+> di Foundations mostrava da mesi il numero di telefono all'altezza delle maiuscole, 13px più corto
+> della riga che documenta — e nessun cancello poteva vederlo, perché Foundations non è nelle 204
+> bande. *Un difetto che vive solo dove il sistema si descrive non lo trova la misura di resa: lo
+> trova il censimento del carrier.* La catena su Foundations è tutta `HUG`, quindi ha assorbito i 13
+> senza sbordi; cancello **identico 4/4** dopo aver forzato il relayout su un consumatore.
+
+**Resta aperto il pezzo STRUTTURALE, che è un'altra voce** (v. §72z-octies): il TEXT è ancora
+`FILL/FILL` dentro una `row` `FIXED 40`, quindi un numero più lungo non manda a capo come nel kit
+(`word-break: break-all`). E la misura di oggi ne scopre la causa: nella catena Figma il `py-2` di
+`.cards-content` vale **2** (`col-fixed`, pad 2/0/2/0) e gli **8 mancanti** sono stati rimessi sul
+frame dell'`<a>` (pad 8/0/8/0) — due errori che si annullano, totale 44 esatto e distribuzione
+sbagliata. La forma fedele è padding **8/8 su `col-fixed`**, **0 sull'`<a>`**, label a `HUG` +
+`textAutoResize: HEIGHT` → 28: `8 + 28 + 8 = 44`, cioè a totale invariato. Da fare in un giro suo,
+perché tocca quattro varianti e va misurata sui consumatori.
+
+#### 72z-octies · `form-row` a xs: l'impilamento del kit NON è una soglia di larghezza — 🟡 18/09
+
+**Segnalato dall'utente su una resa**: nella banda tradotta a xs i campi restavano affiancati, con le
+etichette troncate e «Provincia di nascita» sovrapposta a «Comune di nascita».
+
+Il frame è `05.02 — E · TRADOTTA a xs` (`11144:2826`): le tre `form-row` erano rimaste
+`breakpoint=sm-md-lg`, due colonne da **131** in un pannello da 286. Commutate a `xs`, le tre righe
+passano a 184 · 204 · 214,19 e il frame a **1975,19** (+276), slot integri (2 figli prima, 2 dopo).
+
+⚠ **Prima di commutarle ho quasi tolto l'asse.** `CLAUDE.md` dice dall'08/08 che impilare cambiando
+`layoutMode` a `VERTICAL` è *«un trucco per banda, che si rompe al primo cambio di larghezza»*, e
+`breakpoint=xs` di `form-row` è **esattamente** un `layoutMode: VERTICAL`. La misura del kit dice che
+qui quel corollario **non si applica**, e lo dice con due numeri che stanno nel verso opposto a quello
+che serve a una soglia (`tools/gate/…`, `form-01.shtml`, `.main-pills .row > .col-sm-6`):
+
+| riga | `col-sm-6` | affiancate |
+|---:|---:|---|
+| 920 (lg 1334 · 1200) | 460 | sì |
+| 914 (md 992) | 457 | sì |
+| **694** (sm 768) | **347** | **sì** |
+| **767** | 767 | **no** |
+| 414 | 414 | no |
+
+**A 767 la riga è più LARGA che a sm e i campi si impilano lo stesso.** Nessun `minWidth` può
+riprodurlo: servirebbe una soglia che impila a 767 e non impila a 694, e l'intervallo è vuoto —
+perché nel kit l'impilamento non è una soglia, è la **classe di breakpoint** (`col-xs-12 col-sm-6`),
+che in Figma è la banda e la banda non si legge dalla larghezza del contenitore. *L'asse `breakpoint`
+di `form-row` è quindi il carrier giusto, e il corollario dell'08/08 vale per le righe il cui
+impilamento È una soglia — non per queste.* È la §4 letta bene: a decidere il carrier è chi porta
+già quella distinzione, e qui il kit la porta con una media query.
+
+**Due difetti trovati di passaggio dal censimento dei 38 consumatori** (`Column 2` in override `HUG`
+dove la main dice `FILL`): i tre della banda xs, e **due già sbagliati a lg** su `16.01.02`, dove la
+seconda colonna era **96** invece di 411 in una riga da 846. Corretti tutti e cinque, zero residui
+alla rilettura in chiamata pulita, nessuno sbordo.
+
+⚠⚠ **E il legame automatico NON si è potuto posare: il pin più VICINO vince.** §72z-δ aveva chiuso
+dichiarando che su `form-row` il legame della property alla STRING per modo *«funziona da subito, e
+va messo nelle ricomposizioni»*. Posandolo sui 38 consumatori, la guardia ha sollevato: il frame xs
+tornava da 1975,19 a **1699,19**, cioè le tre righe risolvevano `sm-md-lg` dentro un frame pinnato a
+`xs`. La causa sono **51 pin interni** nel file di stress — ogni istanza di `panel` porta un
+`explicitVariableModes` proprio, e nella banda tradotta quel pin è rimasto a `lg` perché il frame è
+stato clonato da un DP. *§72z-δ aveva scritto «un modo esplicito sulla MAIN pinna ogni sua istanza»;
+la regola generale è più larga e più semplice — **fra il frame e il nodo vince il pin più vicino**, e
+un'istanza pinnata è un pin come un altro.* La transazione ha annullato tutto, quindi il file resta
+nello stato buono (varianti `xs` scritte a mano). Per chiudere: ripulire i pin di `panel` nelle
+ricomposizioni, poi riposare il legame.
+
+⚠ E una curiosità da non prendere per un difetto: la **stessa** collection
+(key `bccb1bb1d19e65b9c7dd204e6a5a41c4f09bce69`) si legge **`Layout`** negli `explicitVariableModes`
+dei frame e **`Responsive`** risolvendola dalle variabili. Avevo concluso che fossero due librerie
+diverse e che il legame non potesse funzionare: falso, ed è la key ad averlo detto. *Due nomi per lo
+stesso oggetto sono una didascalia che diverge, non due oggetti.*
+
+#### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
+
+La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`
+(`HUG/HUG` con il TEXT a `WIDTH_AND_HEIGHT`) contro le altre **15 su 17** (`FIXED/HUG` col Label a
+`FILL/HEIGHT`). Misurato sul DOM, non letto nel CSS:
+
+| family | ancora | allungando l'etichetta |
+|---|---|---|
+| `inline` | `.list-inline-basic li` — `white-space: nowrap` in un `ul` reso `display: flex` (`core.css:10788`) | **SI ALLARGA** 79,97 → 536,36, identico a 1334 e a 414 |
+| `applfunction` | `.list-applfunction li` — `float: left` con dentro un `.btn` (`core.css:10811-10819`) | il bottone **hugga** la propria etichetta |
+
+Le altre 15 modellano un `li` di blocco, che prende la riga e manda il testo a capo. **Non è un
+difetto: è la stessa famiglia con due ancore diverse**, ed è la gemella della regola «prima di fondere
+due set si confrontano le SCATOLE». Dichiarato nella descrizione del set, perché senza la riga il
+prossimo censimento dei sizing le uniforma alle sorelle — §7.
 
 #### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — 🟡 18/09
 
