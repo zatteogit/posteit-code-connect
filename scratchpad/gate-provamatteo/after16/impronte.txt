@@ -204,3 +204,40 @@ kappa e NON copre gli altri due. ⚠ Il primo censimento aveva risposto frameTot
 non sopravvive al trasporto verso use_figma, trappola gia' scritta e pagata un'altra volta.
 La seconda corsa del cancello e' quella DOPO aver attraversato i 16 consumatori: non e' il verde stantio.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 398 · 18/09 · Le quattro voci aperte, ri-censite prima di eseguire: TRE ERANO FALSI POSITIVI.
+gamma (togliere l'asse `layout` da button-group): CHIUSA COME NON DA FARE. La premessa era falsa in
+tutt'e due i pezzi — i bottoni non sono float ma `inline-flex` dentro UN WRAPPER PER BOTTONE,
+`span.block-xs`, che porta `display:block !important` sotto 768 (core.css:2436-2451, 17 file). Prova
+che discrimina: su `gamma` a xs i due bottoni sommano 274,66 in un contenitore di 390 — CI STAREBBERO
+in riga — e il kit li impila lo stesso. L'asse ha un'ancora e resta. Raggio d'azione ri-misurato: 436
+consumatori (non 328), di cui `stacked` CINQUE, e tre di quei cinque ci starebbero in riga: sono
+esattamente i casi che solo l'asse sa rendere. `align=center` e `align=right`: ZERO consumatori.
+Corretti invece i tre gap, misurati sul DOM: 4,5 sul container nudo (spazio del white-space fra
+inline-flex), 8 su -left/-right/-center, 16 fra due linee del wrap. ⚠ `itemSpacing` vuol dire due cose
+secondo il layoutMode dello slot: su VERTICAL E' il gap verticale — scritto senza guardarlo, accorcia
+le sei varianti stacked di 11,5 ciascuna (successo, ripristinato nella chiamata dopo).
+72z-ter (il testo «Elimina» tagliato): FALSO POSITIVO. Il TEXT e' `visible: false` su sm-md-lg e a xs
+e' spenta l'ICONA: il modello riproduce hidden-xs/visible-xs del kit, sbordo reale ZERO. Il mio
+censimento sommava le larghezze dei figli senza chiedere se dipingono, ed e' bastato leggere `visible`.
+⚠ E il numero riportato (27) non coincideva nemmeno col mio calcolo di oggi (55,5): *un numero che non
+si riproduce e' il primo segno che il predicato che lo ha prodotto non e' quello che credi.*
+Difetto del KIT uscito di qui (CENSIMENTO §48): le DUE righe di .list-file sono incoerenti fra loro —
+la prima ha `visible-xs` sul testo, la seconda no, quindi da sm una mostra la sola icona e l'altra
+icona e testo.
+outcome (18px di inchiostro fuori + illustrazione sovradimensionata): FALSO POSITIVO doppio. I 18 sono
+l'OMBRA (2+8+8), e a xs sono ZERO perche' li' l'elevazione non c'e' — firma che li identifica da sola.
+L'illustrazione e' scalata di proposito (1,12575 = 141/125,25, l'asset di library ha margine
+trasparente) e la descrizione del set lo dichiarava, RESIDUO COMPRESO (159,97 contro 161).
+*Tre voci su quattro avevano la risposta GIA' SCRITTA: nel markup del kit, nel campo `visible` dei nodi,
+nella descrizione del set. Il costo di aprire una voce senza leggere cio' che il sistema dichiara di se'
+non e' il lavoro di chiuderla: e' che per giorni quella voce fa da prova a chi la legge.*
+abstract-registrazione-prelogin: le larghezze di VETRINA erano incoerenti coi fratelli — `lg` largo 414,
+cioe' la larghezza di xs. Cinque abstract su sei fanno 360/768/992-998/1200: non e' «una scelta di
+design» come su `modal`, e' l'unico fuori. Allineato; xs 182 -> 266 perche' il testo riflue (vetrina,
+non consumatori, che sono FILL). Le anteprime per banda NON servono: esistono per l'header, che e' una
+famiglia unica pilotata dai modi e senza asse; qui l'asse c'e'.
+Aperte due voci nuove e NON toccate (un morsetto ha tre termini): `sm` porta maxWidth 767, il tetto di
+XS su una variante sm; e il `container` e' cappato a 767 su tutte e quattro le bande dove il kit da' 964
+e 1164 — difetto di SOLA LARGHEZZA, che nessun cancello di altezza puo' vedere.
+Cancello identico 4/4, e la corsa di verifica e' quella DOPO un relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

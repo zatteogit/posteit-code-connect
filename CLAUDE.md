@@ -1626,6 +1626,18 @@ dichiara questa riga.
   chiede una larghezza data dal genitore (`FILL`). `button-group` con lo slot HUG rendeva i tre bottoni in
   riga a xs dove il kit li impila (11/09, −1336 per vetrina), e l'allineamento sulla radice, che quello slot
   HUG rendeva vivo, con lo slot FILL è inerte: l'allineamento chiede un carrier suo (RESIDUI §72t).
+- ⚠⚠ **E l'impilamento dei bottoni a xs NON è il wrap: è `.block-xs`, un WRAPPER PER BOTTONE**
+  (misurato il 18/09). `<span class="block-xs">` porta `display: block !important` sotto 768
+  (`core.css:2436-2451`, 17 file), e i `.btn` dentro sono `inline-flex`, non float. La prova che
+  discrimina: su `gamma` a xs i due bottoni sommano **274,66** in un contenitore di **390** — *ci
+  starebbero in riga* — e il kit **li impila lo stesso**. Da cui l'asse `layout` di `button-group`
+  ha un'ancora e **non va tolto** (RESIDUI §72z-γ-bis, che chiude una proposta fondata sul
+  contrario). *Un «modo colonna» può stare su un elemento che il CSS del contenitore non nomina:
+  prima di dichiarare che un meccanismo non esiste, si guarda il markup RESO.*
+  I tre gap, misurati: **4,5** fra due `.btn` del container nudo (è lo spazio del white-space fra
+  inline-flex) · **8** su `-left`/`-right` (float con `margin: 8`) e su `-center` (`4+4`) ·
+  **16** fra due linee del wrap. ⚠ In Figma `itemSpacing` vuol dire due cose secondo il
+  `layoutMode` dello slot: su `VERTICAL` **è** il gap verticale, e vale 16.
 - **Il wrap**: `minWidth` è lo strumento, ma impila **solo** se il contenitore ha
   `layoutWrap: 'WRAP'`. ⚠ Impilare cambiando `layoutMode` a `VERTICAL` dà la stessa geometria
   e **si rompe al primo cambio di larghezza**. E a xs la soglia non dipende dalla ricetta:

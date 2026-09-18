@@ -4900,6 +4900,120 @@ sei template che `check_template_props` **salta**, e nessun gate avrebbe visto i
 `getSlot` avrebbe reso `undefined` e il gruppo sarebbe uscito vuoto. Ora legge `getSlot('Buttons')`,
 costante, e il gate lo vede. `tsc` pulito, i due gate verdi.
 
+#### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — 🟡 18/09
+
+**Fatto**: le quattro varianti avevano larghezze di vetrina **incoerenti coi fratelli**, e
+`breakpoint=lg` era largo **414** — la larghezza di *xs*. Il rilevatore è la coerenza fra fratelli,
+misurata su tutti i set con asse `breakpoint`:
+
+| set | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| `abstract-login` · `abstract-logo` | 360 | 768 | 992 | 1200 |
+| `abstract-default` · `abstract_my-poste` | 360 | 768 | 998 | 1200 |
+| `modal` | 732 | 768 | 992 | 1200 |
+| **`abstract-registrazione-prelogin`** (prima) | **767** | **767** | **1199** | **414** |
+
+Cinque abstract su sei hanno la stessa forma: **non è «una scelta di design»** come su `modal`, è
+l'unico fuori. Allineato a `360 · 768 · 992 · 1200` con `resize()` — l'altezza di `xs` sale da 182 a
+**266** perché il testo riflue, che è la vetrina e non i consumatori (tutti `FILL`). Cancello
+identico 4/4, verificato dopo un relayout forzato.
+
+**Le anteprime per banda non servono** — era la voce aperta da δ, e il ri-censimento la chiude: quelle
+esistono per l'`header`, che è una famiglia **unica pilotata dai modi** e senza asse; qui l'asse
+`breakpoint` c'è, quindi le quattro bande sono già affiancate in vetrina.
+
+🟡 **Due voci nuove, misurate e NON toccate** (un morsetto si toglie solo se è inerte sulla main,
+inerte su ogni istanza viva **e** senza ancora — e il secondo termine qui costa un censimento che va
+in timeout):
+
+| # | misura |
+|---|---|
+| a | `breakpoint=sm` porta **`maxWidth: 767`**, cioè il tetto della banda **xs** su una variante sm: è il morsetto che ha impedito al `resize()` di arrivare a 768, e la variante è rimasta a 767. Il delta è 1px con la causa scritta, quindi chiuso come tolleranza — ma il *cap* è sbagliato di banda |
+| b | il `container` dentro tutte e quattro le varianti ha **`min 336, max 767`**: a md e lg resta quindi **767** dove il kit dà **964** e **1164**. ⚠ È un difetto di **sola larghezza**, quindi nessun cancello di altezza può vederlo — la classe dichiarata in `CLAUDE.md`. Da chiudere misurando i consumatori, non la main |
+
+#### 72z-γ-bis · L'asse `layout` HA un'ancora — γ CHIUSA come «non da fare», 18/09
+
+⚠⚠ **La proposta di γ era falsa in tutti e due i suoi pezzi, e la misura la chiude.** §72z-γ diceva:
+*«`.btn-container` usa float con `margin-top: 8` e non ha nessun modo colonna, quindi l'impilamento
+è emergente dal wrap dei float; un solo layout `HORIZONTAL + WRAP` lo modellerebbe senza varianti da
+scambiare»*. Misurato sul DOM il 18/09:
+
+1. **I bottoni non sono float.** Su `gamma`, `a03`, `b03` e `b01` sono `inline-flex` dentro **un
+   wrapper per bottone**: `<span class="block-xs">`. E `.block-xs` è
+   `display: block !important` dentro `@media (max-width: 767px)` (`core.css:2436-2451`), presente in
+   **17 file** del kit. L'impilamento a xs è **dichiarato**, non emergente.
+2. **La prova che discrimina**: su `gamma` a xs i due bottoni sommano **274,66** in un contenitore di
+   **390** — *ci starebbero in riga* — e il kit **li impila lo stesso**. Un modello a solo wrap li
+   avrebbe affiancati.
+
+> **Un «modo colonna» può esistere su un elemento che non è quello che stai guardando.** Cercavo la
+> colonna sul `.btn-container` e non c'era; stava su un `<span>` in mezzo, che il CSS del contenitore
+> non nomina. *Prima di dichiarare che un meccanismo non esiste, si guarda il markup reso — non la
+> regola della classe che dà il nome al componente.*
+
+**Il raggio d'azione, ri-misurato**: **436 consumatori** sulle 204 bande (non 328: quel numero veniva
+da un censimento già dichiarato falso due volte). Di questi, `layout=stacked` ne ha **cinque** —
+`gamma` xs, `a03` xs, `b03` xs, `b01` xs, `b01` sm — e **tre ci starebbero in riga**, cioè sono
+esattamente i casi che solo l'asse sa rendere. `align=center` e `align=right`: **zero** consumatori.
+
+⚠ **`b01` a sm è un caso a parte, e non è stato toccato**: a 768 la media query non si applica, quindi
+lì il kit impila **per wrap** (contenitore 193, servono 235,5) mentre Figma usa la colonna forzata. A
+riposo rende uguale, il meccanismo no.
+
+**Corretto invece quello che la misura ha trovato: i tre gap.** Fra due `.btn` adiacenti il kit rende
+**4,5** sul `.btn-container` nudo (sono inline-flex: è lo spazio del white-space) = `align=left`;
+**8** su `-left`/`-right` (float con `margin: 8`) e **8** su `-center` (`margin-left 4` +
+`margin-right 4`). Fra due **linee** del wrap rende **16**. In Figma erano `4,5` ovunque e
+`counterAxisSpacing` 8 o 0: corretti tutti e dodici, e i consumatori rendono ora lo stacco **16** del
+kit. Cancello identico 4/4, verificato **dopo** un relayout forzato.
+
+⚠ **E `itemSpacing` vuol dire due cose diverse a seconda del `layoutMode` dello slot**: sulle sei
+varianti `stacked` lo slot è `VERTICAL`, quindi `itemSpacing` **è** il gap verticale e vale 16.
+Scritto senza guardare il `layoutMode`, le accorcia di 11,5 ciascuna — successo, e ripristinato nella
+chiamata dopo.
+
+#### 72z-ter · CHIUSA il 18/09 — era un FALSO POSITIVO del mio censimento
+
+La voce diceva: *«in `action=delete, sm-md-lg` il frame `actions` è `HUG` a 24 di larghezza e contiene
+un TEXT da 51: 27px di testo stanno fuori»*. **Non è vero, e il numero era sbagliato due volte.**
+
+Il TEXT «elimina» ha **`visible: false`** su `sm-md-lg`, e a `xs` è **spenta l'icona**: il modello
+riproduce esattamente le due classi del kit — `<span class="icon hidden-xs">` e
+`<span class="visible-xs …">elimina</span>`. `actions` hugga a 24 perché 24 è il suo unico figlio
+acceso. **Sbordo reale: zero.**
+
+> **Il mio censimento sommava le larghezze dei figli senza chiedere se dipingono** — la classe di
+> errore che `CLAUDE.md` chiama *«il predicato che manca più spesso è: questo nodo DIPINGE?»*, qui
+> nella variante più economica da evitare, perché bastava leggere `visible`. E il numero riportato
+> (27) non coincideva nemmeno col mio stesso calcolo di oggi (55,5): *un numero che non si riproduce
+> è il primo segno che il predicato che lo ha prodotto non è quello che credi.*
+
+Tolto il `clipsContent` da `actions` su tutte e due le varianti — non nascondeva niente e nel kit non
+ha ancora — a delta zero.
+
+⚠ **Difetto del KIT trovato qui** (→ `CENSIMENTO.md`): le **due** righe di `.list-file` in
+`pills-light-genericform.html:719-760` sono **incoerenti fra loro**. La prima ha
+`<span class="visible-xs fs-small fw-semibold">elimina</span>`, la seconda lo stesso span **senza
+`visible-xs`** — quindi da sm la prima riga mostra la sola icona e la seconda mostra icona *e* testo.
+Figma modella la prima.
+
+#### 72z-quater · `outcome`: anche questo era un FALSO POSITIVO — CHIUSA il 18/09
+
+La voce diceva *«`outcome` ha `clipsContent = true` e 18px di inchiostro fuori già nel baseline;
+l'illustrazione `img` è un frame 161×141 con dentro un figlio 228,18×158,73»*. Sono due osservazioni
+vere e **due conclusioni sbagliate**:
+
+| | |
+|---|---|
+| i 18 px | sono **l'ombra**: `2 + 8 + 8` dello stile `elevation/responsive`. E a **xs sono zero**, perché a xs l'elevazione non c'è — il che è la firma che li identifica senza guardare altro |
+| l'illustrazione | è **scalata di proposito**, e la descrizione del set lo dichiara da tempo: l'asset di library ha margine trasparente (inchiostro `142,1×125,25` su canvas `202,69×141`), e il fattore **1,12575 = 141/125,25** porta l'inchiostro ai `161×141` del kit. È posata in assoluto perché l'inchiostro cada al centro. **Il residuo è persino nominato**: la larghezza dell'inchiostro esce 159,97 contro 161 |
+
+> **Tre voci aperte su quattro erano falsi positivi, e tutte e tre avevano la risposta GIÀ SCRITTA**:
+> nel markup del kit (γ), nel campo `visible` dei nodi (ter), nella descrizione del set (quater). *Il
+> costo di aprire una voce senza leggere ciò che il sistema dichiara di sé non è il lavoro di
+> chiuderla: è che per giorni quella voce fa da prova a chi la legge.* È la §7 letta dal rovescio —
+> la dichiarazione c'era, e a non guardarla sono stato io.
+
 #### 72z-δ · CHIUSA il 18/09 — la banda dal MODO, e il pin che la rendeva inerte
 
 **Fatto**: due STRING per modo — `component/abstract/registrazione-prelogin/breakpoint`
@@ -5011,39 +5125,14 @@ cui nessun censimento poteva trovarlo. Ora è uno stroke bottom vero (`INSIDE` +
 `strokesIncludedInLayout`), padding 16/16, altezza invariata. Caduto anche il `clipsContent`, che
 nel kit non ha ancora (`overflow: visible`, misurato).
 
-#### 72z-ter · Il testo «Elimina» tagliato da `actions` — 🟡 aperta, non causata dallo stress
+#### 72z-ter (voce originale) · ⛔ ASSORBITA — non aprire due volte
 
-In `list-file-item / action=delete, breakpoint=sm-md-lg` il frame `actions` è `HUG` a **24** di
-larghezza e contiene un TEXT da **51**: **27px di testo stanno fuori**, e a nasconderlo è un
-`clipsContent` che in questo giro è stato **deliberatamente lasciato** — toglierlo scoprirebbe un
-difetto che non è stato misurato, e questo giro correggeva altro. Da aprire con la misura del kit
-sul `.list-file` con azione di eliminazione (`pills-light-genericform.html:719-760`, l'`a` con
-l'icona invece del `button`).
-
-> *Un clip che nasconde un difetto non misurato non si toglie «per coerenza»: si toglie quando si
-> è pronti a guardare che cosa c'era sotto.* Il clip fratello, sulla radice e su `box-body`, è
-> caduto perché lì la misura c'era.
-
-**Trovato di passaggio, non causato dallo stress**: `outcome` ha `clipsContent = true` e **18px
-di inchiostro fuori già nel baseline** — l'illustrazione `img` è un frame **161×141** con dentro
-un figlio **228,18×158,73**, che il ritaglio nasconde. Da misurare a parte.
-
-**Perimetro dichiarato**: `file-upload` e `box-message-rack-file` toccati ma **non stressati**
-(non hanno property di testo proprie); `text-area` **non è presente** in nessuna delle
-schermate ricomposte. Bande: solo **lg** sul lato Figma, lg e xs sul lato kit. Tutto a riposo.
-
-> **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
-> `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
-> cambiarne la variante, cioè ha pagato a mano ciò che il modello sapeva già fare. *Una
-> property che funziona ma che nessuno trova è indistinguibile da una che non c'è.*
-
-**Perimetro dichiarato**: coperti `text-field`, `select`, `text-field-otp`, `toggle-group`,
-`toggle-single`, `summary-field`, `form-row`, `form-fieldset`, `panel`, `button-group`,
-`link`, `button-solid`, `abstract-registrazione-prelogin` e il guscio. **Non** coperti
-(stanno su altre schermate): `file-upload`, `list-file`, `box-message-rack-file`,
-`password-requirement`, `modal`, `outcome`, `list-item`. Bande: lg 1334 e xs (360 Figma /
-414 kit); **sm e md non provate**. Tutto **a riposo**: focus e hover restano fuori.
-
+Questa voce diceva «27px di testo fuori sotto un clip» ed è stata **chiusa come falso positivo** lo
+stesso giorno: il TEXT è `visible: false`, e il modello riproduce `hidden-xs`/`visible-xs` del kit.
+La misura, il difetto del kit che ne è uscito e la lezione stanno in **§72z-ter (18/09)**, più sopra.
+*Lasciata qui come rimando e non cancellata, perché una voce che sparisce si riapre: quello che non
+deve restare è **una voce aperta e una chiusa sullo stesso difetto**, che è la firma dichiarata in
+testa a `CLAUDE.md`.*
 
 ### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — 🟡 misurata il 12/09
 
