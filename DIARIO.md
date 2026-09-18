@@ -23063,3 +23063,78 @@ screenshot del set a prova della resa. Le due voci false sono chiuse **con la mi
 falsifica**, non cancellate: `RESIDUI.md` §102-a e §102-c tengono il testo originale sotto la
 smentita, perché è la forma che impedisce di riaprirle fra un mese. E `CLAUDE.md` è corretto nel
 punto che le dichiarava fatti: i tre numeri del kit sono veri, «tutti e tre divergono dal file» no.
+
+
+---
+
+## Giro 380 (18/09) — la tavola `States`, e i due campioni premium che documentavano un valore morto
+
+Esegue le ultime due decisioni dell'utente: §105 uscita **3** (una tavola di Foundations, non un
+asse `state`) e il residuo di §103-a (i campioni vanno via **prima** che l'utente cancelli i
+token). Le due cose toccano la stessa page, quindi sono un giro solo.
+
+### 1 · `States`, costruita clonando `Stroke`
+
+Sezione `22803:65` / frame `22803:66`, 1320×1764, fra `Elevation` e `Motion` a x=9800, con
+`Motion`, `Accessibility` e `Tassonomia` spostate a destra. Il clone non è una scorciatoia: è il
+modo di ereditare stili, cartiglio `_Status` e ricette di blocco senza ricostruirli — e senza
+rischiare la classe di difetti che questo file paga da `createText()` in poi (fill `#000000`,
+frame bianchi, testi fuori stile).
+
+Dieci figli: `_Status [58] · Divider [1] · Content [242] · Come si progetta uno stato [424] ·
+Divider [1] · Il repertorio [342] · Divider [1] · Gli scambi d'asset [256] · Divider [1] ·
+Che cosa NON c'è [328]`. Quarantaquattro testi, e **cinque campioni legati**, non letterali:
+`color/accessibility/border/focus` + `stroke/focus-ring` (tratto 3px `INSIDE`),
+`color/interaction/default/border/hover` due volte, `.../pressed`, `.../enabled`.
+
+Il livello alto viene prima degli esempi (direttiva del 26/08): *come si progetta uno stato* sta
+sopra *il repertorio*, e dice cinque cose che il repertorio da solo non direbbe — il repertorio è
+chiuso, il fuoco è da tastiera, il portatore non è chi ha il fuoco, lo stato non è una property,
+`currentColor` non è una decisione. L'appendice *che cosa NON c'è* sta in coda, non in testa.
+
+### 2 · L'unico difetto del giro lo ha trovato lo screenshot
+
+Geometria esatta, stili intatti, fila in ordine, cancello verde: e la tavola era **scritta male**.
+Dodici testi portavano le vocali accentate come vocale + apostrofo — `e’`, `Puo’`, `piu’`,
+`perche’`, `c’e’` — che è l'abitudine con cui questo repo scrive i propri `.md` e che **non
+attraversa il confine**. In un file di lavoro è una comodità; su una tavola che insegna è prosa
+sbagliata, e la legge chi compone.
+
+> ⚠ **La prosa che finisce in Figma non è la prosa dei file di lavoro, e a vedere la differenza è
+> solo lo screenshot.** Nessuna misura poteva accusarla: l'altezza è la stessa, lo stile è lo
+> stesso, il legame è lo stesso. È la classe «un colore, un peso, una decorazione non impaginano»
+> vista sul **lessico** — e il correttivo non è ricordarsene, è che una tavola si chiude
+> guardandola, come le pagine.
+
+Il censimento che le trova va scritto sull'apostrofo **ricciolo** (`U+2019`): il primo, scritto
+sull'ASCII `'`, ha risposto **una** occorrenza su dodici e si leggeva come un'assoluzione — la
+stessa firma del predicato che risponde «niente» senza fallire. Corretti tutti e dodici con una
+passata che rilegge `getStyledTextSegments` per nodo e salta chi ha più di un segmento: 45 TEXT su
+45 con `textStyleId` non vuoto, zero sbordi, altezza **1764 invariata**.
+
+### 3 · I due campioni premium, e il blocco che si svuota
+
+Residuo di §103-a. Non era togliere due nodi: il `Color Ramp` di `Ramp — Navy` aveva **un solo
+figlio**, `premium`, quindi a cadere è la **banda intera** — la regola dell'ordine della tavola
+dice niente blocchi vuoti, e un blocco che documenta una rampa di un colore solo, morto, è peggio
+che assente. Il `Token List` di `Semantic — Display` passa da 16 voci a 15.
+
+Misura: frame `Color` 10 077 → **9 825**, cioè −252 = 200 (banda) + 48 (riga) + 4 (gap), e la
+previsione tornava alla cifra prima di scrivere. La SECTION non segue il frame: rifilata a
+1320×9825 con `resizeWithoutConstraints`, che è quella che **non** muove i figli. Poi il controllo
+che conta davvero: **zero menzioni** di `premium` o `navy` su 4 883 nodi di Foundations — perché il
+difetto da temere non è il nodo rimosso, è la didascalia rimasta.
+
+> **Un campione si rimuove prima del token, non dopo.** Se l'ordine si inverte, per il tempo che
+> passa in mezzo la tavola documenta un valore che non esiste, e nessun censimento se ne accorge:
+> il precedente è `component/main/radius`, che ha vissuto così per settimane.
+
+### Cancello
+
+Fila di Foundations: 11 sezioni, tutte a `y=0`, `x` da 0, gutter **80 × 10**, zero sovrapposizioni,
+zero materiale sciolto. Cancello delle altezze **identico 4/4** — 1451243761 · 3716707128 ·
+1553767267 · 3976820568, somme 207469,8377 · 158823,5955 · 156673,8374 · 155964,4236, 51 righe per
+parte, `ok: true` su tutte e quattro. Screenshot a scala 1 (1320×1764) in
+`scratchpad/stati/foundations-states.png`, riletto dopo la correzione degli accenti.
+
+Resta all'utente la cancellazione delle due variabili dall'interfaccia.

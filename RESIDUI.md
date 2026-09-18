@@ -7234,12 +7234,18 @@ rende la **variante**, non il set.
 > di Figma o materiale incollato non deve avere un token, mai*) e a trovarla è stato il predicato
 > dei fratelli, non quello dei valori.
 
-**Che cosa resta, e va fatto INSIEME a §105**: i due campioni su `Foundations` vanno rimossi con i
-token, o la tavola resta una cache che documenta un valore morto — il precedente è
-`component/main/radius`. E non è la rimozione di due nodi: il `Color Ramp` di `Ramp — Navy` ha
-**un solo figlio**, che è `premium`, quindi togliere il campione **svuota il blocco** e a cadere è
-la banda intera (regola dell'ordine della tavola: niente blocchi vuoti). Il `Token List` di
-`Semantic — Display` ha 16 voci e ne perde una (48 px più il gap).
+**I due campioni sono stati rimossi il 18/09 (giro 380), insieme a §105.** Non era la rimozione di
+due nodi: il `Color Ramp` di `Ramp — Navy` aveva **un solo figlio**, che era `premium`, quindi
+togliere il campione svuotava il blocco — e a cadere è stata la **banda intera** (regola
+dell'ordine della tavola: niente blocchi vuoti). Il `Token List` di `Semantic — Display` è passato
+da 16 voci a 15. Misura: il frame `Color` 10 077 → **9 825** (−252 = 200 della banda + 48 della
+riga + 4 di gap), la sezione rifilata alla stessa altezza, fila di Foundations verificata (11
+sezioni, tutte a `y=0`, gutter 80×10, zero sovrapposizioni) e **zero menzioni residue** di
+`premium`/`navy` su 4 883 nodi della page. Cancello identico 4/4.
+
+**Resta all'utente**: cancellare le due variabili dall'interfaccia (`color/navy/premium` e
+`color/display/surface/premium`). Da ora la tavola non le documenta più, quindi la cancellazione
+non lascia una cache che descrive un valore morto — il precedente è `component/main/radius`.
 
 ⚠ **La segnalazione kit-side è `CENSIMENTO.md` §44-bis**: una navbar premium disegnata nel CSS e
 mai collegata è più probabilmente un pezzo che il kit ha perso che un token di troppo, e la voce
@@ -7327,7 +7333,19 @@ del censimento degli spessori: `border-left: 1rem solid #fff` non è un tratto, 
 Figma è un `itemSpacing` o un padding, mai uno `stroke`. È la terza categoria di bordo-non-bordo
 che questo kit usa, e adesso sono nominate tutte e tre.
 
-## §105 — 🔵 Gli stati d'interazione: il file non li modella, e ora si sa quanto costerebbe (18/09)
+## ~~§105~~ — CHIUSA il 18/09 (giro 380): la tavola `States` è su Foundations, e l'uscita 3 è la scelta dell'utente
+
+**Decisione dell'utente (18/09): uscita 3 — una tavola in Foundations.** Non un asse `state` sulle famiglie interattive, che avrebbe moltiplicato per quattro le varianti delle famiglie con più consumatori del file; non il silenzio, che il prossimo censimento avrebbe letto come un buco. La sezione `States` (`22803:66`, 1320×1764) sta fra `Elevation` e `Motion`, costruita **clonando `Stroke`** perché ereditasse stili, legami e cartiglio, e porta quattro blocchi: *come si progetta uno stato* (cinque regole), *il repertorio* (cinque campioni legati ai token vivi), *gli scambi d'asset* (i due casi in cui a cambiare è il FILE), *che cosa NON c'è* (le 397 regole che nessuno aggancia, il ring che scompare su `:active:focus`, il perimetro della misura).
+
+I cinque campioni non sono letterali: `color/accessibility/border/focus` + `stroke/focus-ring` come tratto 3px INSIDE, `color/interaction/default/border/hover` (due volte), `.../pressed`, `.../enabled`. È la regola del 04/09 applicata a una tavola: *dove non c'è un campione da cui rigenerare, l'unica difesa è il join* — qui il campione c'è, quindi la tavola non può divergere senza che qualcuno tocchi il legame.
+
+> ⚠ **L'unico difetto uscito dal giro lo ha trovato lo SCREENSHOT, e nessuna API poteva vederlo**: dodici testi scrivevano le vocali accentate come vocale + apostrofo (`e’`, `Puo’`, `piu’`, `perche’`, `c’e’`), che è l'abitudine con cui questo repo scrive i propri `.md` e che **non attraversa il confine**: in un file di lavoro è una comodità, su una tavola di documentazione è prosa sbagliata. La geometria era esatta, gli stili intatti, il cancello verde. *Una tavola si giudica leggendola, e leggerla vuol dire guardarla.* Corretti tutti e dodici a stile intatto (`textStyleId` non vuoto su 45 TEXT su 45) e altezza invariata (1764).
+
+Restano fuori, dichiarati nella tavola stessa: gli stati che chiedono un gesto composto e i gradienti (si leggono da `background-image`, non da `background-color`).
+
+Testo originale della voce:
+
+### §105 — Gli stati d'interazione: il file non li modella, e ora si sa quanto costerebbe (18/09)
 
 Dal censimento del giro 377 (`tools/gate/sonda_stati_censimento.mjs`, dati in
 `scratchpad/stati/`). **È una decisione, non un difetto**: la library non ha nessun asse di stato

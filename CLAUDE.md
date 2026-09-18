@@ -1097,6 +1097,12 @@ scrittura non sia quella.*
   rimasto alla misura vecchia e il badge a metà altezza). Su un frame i cui figli hanno
   `constraints`, la resize che li muove è **`resize()`**; l'altra serve quando NON li vuoi muovere.
   *La firma è un figlio `STRETCH/STRETCH` che dopo la resize ha ancora la scatola di prima.*
+  ⚠ **E una SECTION non hugga: quando il frame che contiene si accorcia, la sezione resta alta**
+  (18/09, `Color` 10 077 → 9 825 dopo la rimozione di una banda), quindi va rifilata a mano — con
+  `resizeWithoutConstraints`, che qui è la leva giusta perché il frame dentro non si deve muovere.
+  ⚠ E **le `x`/`y` dei figli di una SECTION sono RELATIVE alla sezione**, non assolute: calcolare
+  una posa sommando la `x` della sezione mette il figlio a migliaia di pixel di distanza, e la
+  scrittura non fallisce.
 - **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIA**; `createAutoLayout()` pure.
   ⚠ E **`createAutoLayout()` dipinge un fill BIANCO** (10/09: 85 frame di struttura nati bianchi
   in un giro). **`resize()` su un figlio `FILL` o `HUG` lo congela `FIXED`** alla misura del
@@ -2134,6 +2140,15 @@ copia più recente a **zero istanze**, offset di (+16,+16) — un duplicato acci
 che lo attraversa muore: è così che è saltato fuori. Rimossa la copia, 19 → 18 varianti.
 *Un set con varianti in conflitto continua a rendere: non lo trova nessuna misura di geometria,
 lo trova chi interroga le property.*
+
+⚠ **E la prosa che finisce IN FIGMA non è la prosa dei file di lavoro.** Questo repo scrive i
+propri `.md` con le vocali accentate come vocale + apostrofo (`e'`, `puo'`, `perche'`): in un file
+di lavoro è una comodità, su una tavola che insegna è **prosa sbagliata**, e la legge chi compone.
+Il 18/09 dodici testi della sezione `States` sono usciti così, con geometria esatta, stili intatti
+e cancello verde: *a vedere la differenza è solo lo screenshot* — è la classe «un colore, un peso,
+una decorazione non impaginano» applicata al lessico. ⚠ E il censimento che le trova va scritto
+sull'apostrofo **ricciolo** (`U+2019`): quello sull'ASCII `'` risponde **una** occorrenza su dodici,
+cioè si legge come un'assoluzione.
 
 ⚠ **Restano in italiano, dichiarati**: i nomi di file del `scratchpad/` (sonde e misure di giri
 passati — `sonda-piede3.mjs`, `sonda-campagna*.mjs`), che sono materiale di lavoro citato nei
