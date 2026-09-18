@@ -7737,3 +7737,53 @@ correggere, avendo però **nominato** il residuo.
 > nessuno sopra i 2 px**. Non perché siano stati chiusi tutti in questo giro, ma perché **le voci
 > non si chiudono da sole quando il lavoro finisce**: si chiudono quando qualcuno ri-misura. *Il
 > costo di un residuo non è il lavoro che descrive: è il lavoro che descrive e che non c'è più.*
+
+---
+
+## §108 — ✅/🟡 Le due domande dei commenti aperti, misurate (18/09, giro 387)
+
+Due dei cinque thread aperti dell'utente erano domande senza risposta. Misurate entrambe, con esiti
+opposti: una era già fatta, l'altra ha tirato fuori due difetti che nessuno aveva chiesto.
+
+### (a) ✅ `Tables & figures` — *«immagino che pure questa diventi un bb»* (`1931098380`)
+
+**È già così, per undici famiglie su tredici.** Tier letto **per blocco** di documentazione (cartiglio
+e set nello stesso blocco, che è il solo modo di appaiarli senza affidarsi all'ordine di camminata):
+
+| tier | n | famiglie |
+|---|---:|---|
+| **BUILDING BLOCK** | **11** | `table`, `table-row`, `table-row_anagrafica`, `table-row_anagrafica-trasposta`, `table-row_pacchetti`, `table-row_pianeti`, `table-row_poster`, `table-row-bordered`, `table-row-cap`, `table-figcaption`, `table-caption` |
+| **COMPONENT** | 2 | `table-responsive-viewport`, `figure-table` |
+
+E la partizione è quella giusta secondo il criterio «lo usa l'utente?»: si compone il **contenitore**
+(la figura, o il viewport che scrolla) e la tabella nuda va nello **slot**. *Niente da fare: la
+risposta al commento è un censimento, non un lavoro.*
+
+### (b) 🟡 Lo `Scrim` — *«li separerei e li renderei atom di modal, offcanvas…»* (`1932106015`)
+
+**Il tier è già quello**: `.scrim` porta il punto come primo carattere, la pill dice `ATOM`, e i due
+contesti sono già i due valori di un asse — `type=offcanvas` e `type=modal`. Separarlo in due set
+duplicherebbe l'anatomia per togliere un asse che porta una scelta **per istanza**, che è esattamente
+il caso in cui la variante è il carrier giusto (regola §4).
+
+Ma misurandolo sono usciti **due difetti che il commento non chiedeva**:
+
+| | misura |
+|---|---|
+| `type=modal` | fill `#000000`, `opacity 0.5` → **esatto**: è `.modal-backdrop.in` di Bootstrap (`bootstrap.css:5901` e `:5914`), incluso da `head-tag.html` |
+| | ⚠ **zero consumatori**, e il set `modal` contiene **solo** `dialog`: in Figma un modale rende **senza il suo velo** |
+| `type=offcanvas` | fill `#1a1c1e`, `opacity 0.5`, **16 consumatori** |
+| | ⚠ **senza ancora**: in `core.css` non c'è nessun velo `rgba` a quel colore — il `#000000` di Bootstrap è l'unico velo dichiarato dal kit |
+
+E nelle otto bande di `menu` / `menu-detail` — dove il velo del drilldown starebbe — di scrim non ce
+n'è **nessuno** (368 nodi camminati).
+
+> **Un commento che propone una ristrutturazione va misurato sul tier E sulla resa, perché le due
+> risposte possono divergere.** Qui il tier era già a posto e la resa no: il modale non ha il velo, e
+> il velo che esiste porta un colore che il kit non dichiara. *La domanda giusta non era «di chi è
+> questo atomo», era «chi lo accende».*
+
+**Che cosa serve per chiudere**: (1) misurare dove stanno i 16 consumatori di `type=offcanvas` — il
+conto viene da `getInstancesAsync`, che questo file dichiara inaffidabile nei due versi, quindi va
+rifatto camminando; (2) trovare l'ancora del `#1a1c1e` (o portarlo a `#000000`); (3) decidere se il
+velo entra in `modal` come parte, che è la lettura utile del commento.
