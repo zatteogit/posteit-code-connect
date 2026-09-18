@@ -1092,6 +1092,13 @@ scrittura non sia quella.*
   distruttivo: si legge `instance.overrides` invece di provare.
 - ⚠ **Spostare nodi da un frame grezzo dentro uno SLOT, in un ciclo, invalida i proxy del frame SORGENTE** (11/09): dopo il primo `appendChild` la rilettura dei figli del frame grezzo — anche risolto di nuovo dal frame di pagina — solleva «node does not exist», e la transazione annulla tutto. Regge la forma **leggi tutto prima, costruisci nodi NUOVI (`createText`, `createInstance` + `setProperties`), rimuovi il grezzo alla fine**; i soli spostamenti sicuri sono quelli di ISTANZE, una per risoluzione dal frame di pagina. ⚠ E **`createInstance()` congela l'ALTEZZA** (una `grid-column` nasce `FIXED 100`): si scrive `layoutSizingVertical = 'HUG'` subito, o le colonne stanno a 100 col contenuto che sborda. ⚠ **`clone()` di una VARIANTE con uno SLOT degrada lo slot a FRAME**: un asse nuovo su un set con slot non si fa clonando le varianti (fallito su `button-group`: l'allineamento sta sulla radice, con lo slot a `HUG`).
 - ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
+- ⚠ **`cornerRadius` su un VECTOR è un NO-OP silenzioso, e il legame si posa lo stesso** (18/09,
+  la traccia dello slider): scritto 999, rilegge **0**, e `setBoundVariable('topLeftRadius', …)`
+  mette il legame nei `boundVariables` — cioè il modello **dichiara un raggio che non dipinge**, e
+  un censimento dei raggi legati lo conta come fatto. Il raggio di un vettore sta **per vertice**:
+  si legge `vectorNetwork.vertices[i].cornerRadius` e si scrive con `setVectorNetworkAsync` su una
+  copia profonda della rete. *Una scrittura che non attecchisce è meno pericolosa di una che
+  attecchisce SUL CAMPO SBAGLIATO: la prima non si vede, la seconda si legge come una prova.*
 - ⚠ **`resizeWithoutConstraints()` fa esattamente quello che dice: i figli NON seguono**, e su un
   clone si legge come un no-op parziale (17/09: un `misure` portato da 1200×232 a 1164×1084 col box
   rimasto alla misura vecchia e il badge a metà altezza). Su un frame i cui figli hanno

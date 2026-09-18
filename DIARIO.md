@@ -23229,3 +23229,91 @@ quattro bande non è un difetto di banda. `RESIDUI.md` §107.
 Quattro impronte identiche al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568), 204
 frame, somme invariate. `unisci_altezze.py` accetta la base rigenerata: 204 righe, 51 schermate,
 checksum 678931,6942. Una rinomina di variabile non muove un pixel, ed è la sola verifica che serve.
+
+
+---
+
+## Giro 382 (18/09) — sei voci misurate, e quattro erano già a posto
+
+Seconda parte di *«chiudi tutti i tuoi»*. Il metodo è sempre lo stesso — si ri-censisce prima di
+eseguire — e la resa di questo giro è che su sei voci aperte **quattro non descrivevano più un
+difetto**: una era già giusta, due erano fuori perimetro per dichiarazione, una chiedeva una
+decisione che le regole di questo file prendono da sé.
+
+### 1 · §97 — il `FILL` sul counter axis: 1086 righe, 9 mordono, zero collassano
+
+Censimento a **md**, la banda dove l'equalizzazione del kit morde e il wrap non c'è, sulle **22
+schermate che il kit equalizza** (17 869 nodi). Righe `HORIZONTAL` con ≥2 figli: **1086**; con
+almeno un `FILL` sul counter axis: **206**; tutti `FILL` dentro una riga che hugga: **5**;
+contenuto che eccede la scatola: **4**.
+
+E i cinque «collassi» non collassano: aperti uno per uno, l'altezza la detta sempre un figlio il
+cui `hug` coincide con la propria scatola, mentre l'altro `FILL` è la fascia colorata di
+`.box-frame::before`, che **deve** stirarsi. *Il `FILL` su tutti i figli è un difetto solo in una
+riga `WRAP`; in una riga semplice Figma risolve sul contenuto, e un predicato che accusa senza
+aprire i casi conta un meccanismo per un difetto.*
+
+### 2 · §101-a — l'11 non è una proprietà, è una DIFFERENZA
+
+`spacing/gap/media` valeva 11 e nel CSS del kit l'11 non compare: la voce lo dava per «misurato sul
+render» e chiedeva di aprirlo. `.list-file li a` ha `padding-left: 35px` e un'icona di sfondo
+`background-size: 24px` (`core.css:11076-11084`): **35 − 24 = 11**. In Figma il modello è
+equivalente alla cifra — `Indicator` 24 + `itemSpacing` 11 = 35.
+
+> **Un valore che il CSS non scrive non è un valore inventato: può essere una differenza.** Il
+> predicato che aveva aperto la voce — *cerca l'11 nel CSS* — non poteva trovarlo; quello che la
+> chiude non guarda il CSS, guarda **come è fatto il posto**.
+
+Scritte anche le ancore dei **cinque gradini alti** (§101-c) e trovate quelle dei tre valori senza
+carrier (§101-b): il **7** è lo skip-link, il **13** è `.btn-cta { padding: .125rem .813rem }` —
+dove `0.813rem` è il rem arrotondato di 13px — e il **92** è `.keybtn-wrap`, che lascia posto a
+un'icona da 64. Dei tre, due non hanno un componente e il terzo chiede un giro sulla famiglia dei
+bottoni.
+
+### 3 · §102-d e §102-e — «non misurato» non è un difetto
+
+Il peso **300**: il predicato che la voce si dava (*il font ha quel taglio?*) risponde sì e **non
+discrimina niente** — il kit dichiara tutti e nove i tagli di Inter e ne usa quattro. Quello che
+decide è **chi porta il peso**: `.fw-light` ha zero occorrenze nel markup, i due `::after` del 300
+danno forma al glifo `-` dell'accordion — che in Figma è un COMPONENT_SET di frame, non un TEXT — e
+la libreria non ha **nessun** TEXT in Light su 36 245 nodi. Resta un ruolo solo, e per §2 sta sul
+nodo quando il componente arriverà.
+
+I quattro stili «non falsificati»: misurati tutti e sei, **zero divergenze**.
+`.component/modal/title` rende `26 / 37,1429 / Bold / ls 0,16` ed è esatto alla cifra — per
+misurarlo bisogna **ri-iniettare il frammento**, perché il modale è un taglio dichiarato di
+`ssi_inline.py`. I tre `cookie-banner` sono fuori perimetro e **il file lo dichiarava già** sul
+proprio blocco: nel kit la parola «cookie» compare una volta sola, in un link di footer. E
+`.component/abstract/heading-note` è il caso del footer di §102-a una seconda volta — `.fs-extrasmall`
+dichiara `12/18` ma è **inline**, e i suoi genitori hanno `line-height: 24` in tutte le firme meno
+tre: 24 è la line box.
+
+### 4 · §100 — lo stesso 6,4 era tre cose, e una era un difetto
+
+Su `.form-range-track` il kit dichiara `height: 0.4rem` **e** `border-radius: 0.4rem`: raggio pari
+all'altezza, cioè la categoria **pillola**. Su `.dragging-upload-bordered` è un raggio vero su una
+scatola grande, e il file lo porta già letterale sulle tre varianti di `file-upload`. E in mezzo
+c'era il difetto: **la traccia piena dello slider era un VECTOR a spigolo vivo** dove il kit rende
+una pillola. Arrotondata a metà altezza sulle due varianti `active=true`; la traccia vuota resta a
+spigolo, ed è giusto — `::-webkit-slider-runnable-track` non ha `border-radius`.
+
+> ⚠ **E `cornerRadius` su un VECTOR è un no-op silenzioso**: scritto 999, rilegge 0 — ma
+> `setBoundVariable('topLeftRadius', …)` **posa il legame lo stesso**, cioè il modello dichiara un
+> raggio che non dipinge, e un censimento dei raggi legati lo conta come fatto. Il raggio di un
+> vettore sta per vertice. Tolti i quattro legami inerti; il raster conferma le estremità tonde.
+
+### 5 · §98 — la segnalazione c'era, e chiedeva la cosa sbagliata
+
+`SEGNALAZIONE-LIBRARY.md` era ferma alla diagnosi «uno dei due rende nero dove il kit lo dà blu»,
+mentre la voce che l'aveva generata era già stata corretta il 18/09: i due asset sono **una coppia
+di stati** (riposo e hover, 12 pagine). Riscritta.
+
+> **Chiudere una voce con «va segnalato» non la chiude: la sposta** — e il file dove la si sposta
+> invecchia come tutti gli altri. *Quando una voce si corregge, si corregge anche ciò che aveva
+> prodotto.*
+
+### Cancello
+
+Quattro impronte identiche al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568), 204
+frame, somme invariate — l'unica scrittura di geometria del giro è un raggio per vertice, che non
+muove nessuna scatola (verificato per nodo prima e dopo).

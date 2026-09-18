@@ -590,3 +590,26 @@ pannello.
 **sempre un token** (misurate 14 istanze del file blu e 4 del file nero, tutte col fill legato, nei
 due versi opposti). Le quattro icone di `hub-scheda` sono legate a `color/text/accent`, cioè al
 token del testo del link: così l'icona e la sua etichetta non possono divergere.
+
+
+### ⚠ CORREZIONE del 18/09 — la richiesta cambia: non «uno dei due è sbagliato», ma «sono una COPPIA DI STATI»
+
+Il censimento degli stati d'interazione (giro 377, `tools/gate/sonda_stati_censimento.mjs`, 51
+pagine) misura che cosa fa davvero il suffisso `-primary33` nel kit: è **lo stato hover**.
+`.list-file li a:hover` scambia la **sorgente** dell'icona — `076a-description-m.svg` →
+`076a-description-m-primary33.svg` — su **12 pagine**, e identico sulle varianti `.list-black`,
+`-excel`, `-pdf`, `-doc`. Il gemello nel drilldown scambia la **forma**
+(`008a-navigate-next-m-primary33` → `001b-arrow-forward-m-primary33`, una pagina).
+
+Quindi i due file **non sono un doppione né un errore di colore**: sono le due facce di uno stato,
+e il nome non lo dice. Resta vero che il main remoto rende `26,26,26` mentre il file del kit è
+`fill="#0047BB"`, e resta vero che qui il colore lo porta sempre un token.
+
+**Che cosa chiediamo alla library, riformulato**: che la coppia sia **nominata come coppia** — un
+suffisso che dica «stato», non un suffisso che sembra una variante di colore da scegliere a
+riposo. Chi apre il pannello degli asset oggi vede due icone identiche con due nomi, e non ha modo
+di sapere che una delle due è l'hover dell'altra.
+
+> **Un nome che descrive un valore dove il sistema ha uno stato è una trappola silenziosa**: non
+> produce un difetto di resa — il colore lo porta il token — produce una scelta sbagliata a chi
+> compone, e quella non la vede nessun censimento sui pixel.

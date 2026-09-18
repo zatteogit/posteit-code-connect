@@ -1109,3 +1109,26 @@ design system senza che nessuno l'abbia scelto.
 > nessuno: nessun designer scrive sedici decimali di alfa. Il numero stesso dice da dove viene il
 > pezzo, e il predicato costa un'occhiata — *più precisione di quanta ne possa portare
 > un'intenzione.*
+
+
+## §46 — I puntini di troncamento compaiono anche quando non c'è niente da troncare (18/09)
+
+`.line-clamp::before` porta `content: "..."` **senza condizione** (`core.css:460-471`): è un
+`::before` in posizione assoluta a `right: 0; bottom: 0` con fondo bianco, affiancato da un
+`::after` bianco 16×16 che lo stacca dal testo. Il clamp vero lo fa `max-height` più
+`overflow: hidden`, e i puntini **non sanno** se quel clamp abbia tagliato qualcosa.
+
+Misurato sul DOM, 51 pagine × 4 larghezze (`scratchpad/clamp/clamp.mjs`, dati in
+`clamp.json`): **60 elementi `.line-clamp`, e solo 13 sono davvero troncati** —
+`scrollHeight > clientHeight`. Sugli altri **47** i tre puntini si vedono su un testo che finisce
+da sé, e sono l'unica cosa che l'utente legge come «qui manca del testo».
+
+**Che cosa serve dal kit**: la regola del `::before` dovrebbe essere condizionata al troncamento —
+in CSS puro non si può, ma il JS che il kit già carica potrebbe aggiungere una classe quando
+`scrollHeight > clientHeight`, come fa `doEqualize` per le altezze. In alternativa i puntini vanno
+tolti e il troncamento resta muto, che è il comportamento di `-webkit-line-clamp`.
+
+> **Un pezzo che non ha uno stato «spento» non è un pezzo, è una decorazione.** Il `::before` è
+> disegnato bene — fondo bianco, maschera, posizione — e nessuno gli ha dato la condizione che lo
+> rende informativo. È lo stesso difetto di `ctrl-btn-*` visto dall'altro lato: là un
+> comportamento senza nessuno che lo inneschi, qui un segnale che si accende sempre.

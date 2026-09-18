@@ -1,0 +1,69 @@
+{
+ "tot": {
+  "tronca": 13,
+  "intero": 47,
+  "n": 60
+ },
+ "esempi": [
+  {
+   "nome": "home",
+   "L": 414,
+   "cls": "line-clamp line-clamp-3",
+   "sh": 96,
+   "ch": 72,
+   "troncato": true,
+   "prima": "\"...\"",
+   "align": "justify"
+  },
+  {
+   "nome": "home",
+   "L": 768,
+   "cls": "line-clamp line-clamp-3",
+   "sh": 96,
+   "ch": 72,
+   "troncato": true,
+   "prima": "\"...\"",
+   "align": "justify"
+  },
+  {
+   "nome": "home",
+   "L": 1024,
+   "cls": "line-clamp line-clamp-3",
+   "sh": 0,
+   "ch": 0,
+   "troncato": false,
+   "prima": "\"...\"",
+   "align": "justify"
+  },
+  {
+   "nome": "home",
+   "L": 1334,
+   "cls": "line-clamp line-clamp-3",
+   "sh": 0,
+   "ch": 0,
+   "troncato": false,
+   "prima": "\"...\"",
+   "align": "justify"
+  },
+  {
+   "nome": "brand",
+   "L": 414,
+   "cls": "line-clamp line-clamp-2 line-clamp-xs-3",
+   "sh": 72,
+   "ch": 72,
+   "troncato": false,
+   "prima": "\"...\"",
+   "align": "justify"
+  },
+  {
+   "nome": "brand",
+   "L": 768,
+   "cls": "line-clamp line-clamp-2 line-clamp-xs-3",
+   "sh": 72,
+   "ch": 48,
+   "troncato": true,
+   "prima": "\"...\"",
+   "align": "justify"
+  }
+ ]
+}

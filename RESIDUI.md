@@ -6793,11 +6793,14 @@ carrier che non esiste e uno si rifiuta per categoria.
 | **20%** | 176 su 3 pagine | `span.icon.icon-small-square.icon-square-{info,success,…}` | è una **categoria che il file non ha**: proporzionale ma non un cerchio. `radius/full` dice «stadio o cerchio», `radius/N` dice un numero di px; «il 20% del lato» non ha carrier, e in Figma si può solo approssimare col px alla misura nota (4,8 su 24) |
 | **6 · 7 · 20** | 8 nodi, 1 pagina | `div.spid-logo` | **rifiutato per categoria**, come i bordi da 50 e 100 del censimento degli spessori: è un marchio di terzi disegnato in CSS, non una scelta del sistema |
 
-**Che cosa chiude la voce**: per i primi due, la decisione se i componenti (`skip-link`,
-`form-range`, l'area di upload) entrano nel file — e allora i token nascono col componente, non
-prima. Per il 20%, una decisione di modello: approssimare in px alla misura nota e dichiararlo,
-oppure lasciare i tre `icon-square` come sono e scriverlo. Per lo SPID, niente: la voce esiste
-perché un censimento futuro lo ritroverà e deve trovare anche il rifiuto.
+**Ri-misurata il 18/09 (giro 382), e tre righe su quattro cambiano.**
+
+- **6,4px: non è un gradino mancante, sono DUE cose diverse.** Su `.form-range-track` il kit dichiara `height: 0.4rem` **e** `border-radius: 0.4rem` (`core.css:6483-6489`): raggio pari all'altezza, cioè la categoria **pillola** che questo file già ha — la stessa aritmetica dei bottoni, che dichiarano 30 e rendono 18. Su `.dragging-upload-bordered` (`core.css:6663-6666`) è invece un raggio vero su una scatola grande, e **il file lo porta già**: le tre varianti di `file-upload` hanno `6.400000095367432` letterale sul nodo, che per §2 è la forma giusta — un consumatore, costante, non un gradino di scala.
+- ⚠ **E da qui è uscito un difetto di resa vero, corretto**: la traccia piena dello slider in Figma era un VECTOR a **spigolo vivo** (4 vertici, 4 segmenti dritti, `cornerRadius 0`) dove il kit rende una pillola. Arrotondata a metà altezza (3 su 6) sulle due varianti `active=true`; la traccia **vuota** resta a spigolo, ed è giusto — `::-webkit-slider-runnable-track` non ha `border-radius` (`core.css:6406-6412`). Verificato col raster.
+- ⚠ **`cornerRadius` su un VECTOR è un NO-OP silenzioso**: scritto 999, rilegge **0**, e il legame a `radius/full` si posa lo stesso nei `boundVariables` — cioè il modello dichiarava un raggio che non dipingeva. Il raggio di un vettore sta **per vertice** (`vectorNetwork.vertices[i].cornerRadius`, via `setVectorNetworkAsync`); i quattro legami inerti sono stati tolti.
+- **3px e 20%**: invariati. Lo `skip-link` non ha un componente (verificato sui nomi e sulle descrizioni di tutti i set), quindi il token nasce con lui; il 20% resta la categoria che il file non sa esprimere, dichiarata qui. Per lo SPID, niente: la voce esiste perché un censimento futuro lo ritroverà e deve trovare anche il rifiuto.
+
+> **Un «valore fuori scala» può essere tre cose, e solo una chiede un token.** Qui lo stesso 6,4 era una **pillola** su un nodo, un **raggio vero** su un altro e un **difetto** su un terzo: separarli non ha richiesto una misura nuova, ha richiesto di guardare **l'altezza della scatola accanto al raggio**.
 
 
 ### ~~§91-e~~ — CHIUSA il 17/09 (giro 368): erano i campioni da 2px, e i dodici fratelli si chiamano `Spacer`
@@ -6939,7 +6942,27 @@ per nodo, con id e data, nel file citato.
 > una nota attaccata a un nodo: quando il nodo muore la nota resta, e nessun conteggio di
 > «commenti aperti» dice che è vuota.*
 
-## §97 — 🟡 Il `FILL` sul counter axis non fa crescere il figlio: lo taglia (17/09)
+## ~~§97~~ — CHIUSA il 18/09 (giro 381): misurato, morde su 9 righe su 1086 e nessuna collassa
+
+Il censimento che la voce chiedeva, fatto a **md** — la banda dove l'equalizzazione del kit morde e il wrap non c'è (a xs `doEqualize` è **spenta**, quindi lì il `FILL` non riproduce niente). Perimetro dichiarato: le **22 schermate che il kit equalizza** (grep di `equalize*` sul markup), **17 869 nodi**.
+
+| | n |
+|---|---:|
+| righe `HORIZONTAL` con ≥2 figli | **1086** |
+| con almeno un figlio `FILL` sul counter axis | **206** |
+| tutti i figli `FILL` dentro una riga a misura data | 37 |
+| tutti i figli `FILL` dentro una riga che **HUGGA** | **5** |
+| contenuto che eccede la scatola del figlio `FILL` | **4** |
+
+**E i cinque «collassi» non collassano.** Aperti uno per uno: in tutti e cinque l'altezza la detta un figlio il cui `hug` **coincide con la propria scatola** — `box-message-frame` 124/124, `box-rack` 96/96, `main-pills` 612 — mentre l'altro `FILL` è la **fascia colorata** di `.box-frame::before`, che deve stirarsi per costruzione (hug 30, resa 80 · 124 · 64). *Il `FILL` su tutti i figli è un difetto solo in una riga `WRAP`, dove la linea non ha chi la definisca: in una riga semplice Figma risolve sul contenuto, e il predicato che accusa senza aprire i casi conta un meccanismo per un difetto.*
+
+I quattro veri sono piccoli e ora hanno un nome: `assistenza-home` `link > icon-wrap` **29/24**, `appuntamenti-home` `container > right` **46/44**, `landing` e `premium` `input > prefix` **44/40**. Nessuno ritaglia (`clipsContent: false`), quindi oggi sbordano invece di tagliare — ed è la classe «un difetto di sola larghezza non muove nessuna altezza» vista sul verticale.
+
+**La decisione che la voce chiedeva non si prende**: il carrier resta `FILL`, perché su 206 righe il meccanismo regge e il `minHeight` per riga — l'alternativa — va scritto a mano e diverge al primo cambio di contenuto. Il limite resta dichiarato: *in Figma non esiste un carrier per «il massimo dei fratelli», quindi quale figlio è `HUG` è un'ipotesi sul contenuto.*
+
+Testo originale della voce:
+
+### §97 — Il `FILL` sul counter axis non fa crescere il figlio: lo taglia (17/09)
 
 Misurato sul mosaico di `home` (commento `1930716084`, giro 368) allungando i titoli in una
 chiamata transazionale e rimettendoli:
@@ -6959,7 +6982,15 @@ lato `FILL`** (là il taglio è latente) e decidere se su quelle il portatore di
 per riga — che è simmetrico ma va scritto a mano e diverge al primo cambio di contenuto. Nessun
 pixel in gioco oggi: il difetto è latente per costruzione.
 
-## §98 — ⚪ `-primary33` in libreria è nero, e il nome promette il file blu del kit (17/09)
+## ~~§98~~ — CHIUSA il 18/09 (giro 382): la segnalazione è scritta, e chiede la cosa giusta
+
+La voce si chiudeva con una segnalazione alla library, e la segnalazione c'era ma **nella forma sbagliata**: diceva «uno dei due rende nero dove il kit lo dà blu», cioè la lettura precedente alla correzione del 18/09. Riscritta in `SEGNALAZIONE-LIBRARY.md`: i due asset sono **una coppia di stati** (riposo e hover, 12 pagine), e quello che manca è un nome che lo dica.
+
+> **Chiudere una voce con «va segnalato» non la chiude: la sposta.** E il file dove la si sposta invecchia come tutti gli altri — qui la segnalazione era rimasta ferma alla diagnosi di un giro prima, mentre la voce che la generava era già stata corretta. *Quando una voce si corregge, si corregge anche ciò che aveva prodotto.*
+
+Testo originale della voce:
+
+### §98 — `-primary33` in libreria è nero, e il nome promette il file blu del kit (17/09)
 
 Trovata mettendo l'icona mancante su `hub-scheda` (giro 368). Il main **remoto**
 `dettaglio/076a-description-m-primary33` rende **`26,26,26`**; il file del kit con lo stesso nome
@@ -7038,7 +7069,15 @@ Dal join del giro 373 (`tools/gate/sonda_spacing.mjs` + `scratchpad/spacing/conf
 `scratchpad/spacing/censimento-kit.json`). La scala **regge**: quattordici gradini più tre
 semantici, tutti ancorati nel DOM. Restano quattro voci, e nessuna si chiude senza una decisione.
 
-### §101-a — `spacing/gap/media` (11) non compare MAI nel kit, e ha 11 consumatori in Figma
+### ~~§101-a~~ — CHIUSA il 18/09 (giro 382): l'11 non è una proprietà, è una DIFFERENZA
+
+Il token è **giusto**, e la ragione per cui il grep rispondeva zero è che nel CSS quel numero non c'è: `.list-file li a` ha `padding-left: 35px` e un'icona di sfondo `background-size: 24px` (`core.css:11076-11084`), quindi lo stacco **reso** fra il media e il testo è `35 − 24 = 11`. In Figma il modello è equivalente alla cifra: `Indicator` 24 + `itemSpacing` 11 = 35. I consumatori sono **12** (non 11), tutti `list-item` delle famiglie `file` e `icon`, più un campione in Foundations. L'ancora è ora nella descrizione del token.
+
+> **Un valore che il CSS non scrive non è un valore inventato: può essere una differenza.** Il predicato che aveva aperto la voce — *cerca l'11 nel CSS* — non poteva trovarlo, e quello che lo chiude non guarda il CSS: guarda **come è fatto il posto**. Icona di sfondo più padding è un idioma che questo kit usa ovunque, e in Figma diventa sempre due nodi e un gap: *la traduzione cambia il numero di quantità, non la geometria*.
+
+Testo originale della voce:
+
+#### §101-a — `spacing/gap/media` (11) non compare MAI nel kit, e ha 11 consumatori in Figma
 
 `spacing/gap/media → measure/11`. Nel kit l'11 **non esiste**: non come `padding`, non come
 `margin`, non come `row-gap`/`column-gap`, su 51 pagine × 4 larghezze (l'unico valore vicino è un
@@ -7063,10 +7102,15 @@ viene; se non lo è, è un valore inventato e cade sotto la direttiva del 26/08.
 | **13** | 408 · 15 | `.btn-cta` (`button.btn.btn-cta.btn-primary`) | il padding del bottone CTA. Il file ha `button/text/radius-xs` = 10 ma nessun token per questo padding |
 | **92** | 203 · 5 | `span.keybtn-wrap` | **nessuna variabile del file porta 92** |
 
-**Che cosa chiude la voce**: per il 7, la stessa decisione del §100 — se lo `skip-link` entra nel
-file, il token nasce col componente. Per il 13 e il 92, misurare l'ancora (quale classe, quale riga
-di `core.css`) e decidere se il componente che li porta è modellato: se lo è, il token manca e va
-creato; se non lo è, la voce aspetta il componente.
+**Le tre ancore, misurate il 18/09 (giro 382)** — la metà che la voce chiedeva:
+
+| valore | ancora esatta | il componente c'è in Figma? |
+|---:|---|---|
+| **7** | `a.skip-link.sr-only-focusable-abs`, e si vede solo da focus | **no** |
+| **13** | `.btn-cta { padding: 0.125rem 0.813rem }` (`core.css:10011-10013`): `0.813rem` è il rem arrotondato di **13px** (l'esatto sarebbe `0.8125`), quindi il kit dichiara 13 e rende 13 | **in parte**: `.btn.btn-cta` è l'ancora dichiarata di `button-icon`, che però è un quadrato 52×52 senza padding; il portatore del 13 nel DOM è `button.btn.btn-cta.btn-primary`, cioè un CTA **con testo** |
+| **92** | `.keybtn .keybtn-wrap { padding: 92px 8px 8px 8px }` con `background-size: 64px` a `center 0` (`core.css:12493-12500`): il 92 lascia posto all'icona da 64 più 28 di stacco — e la variante `extralarge` fa **122 con un'icona da 108**, cioè 14 di stacco, quindi non è una costante | **no**: nessun set nomina `keybtn` |
+
+**Che cosa resta**: per il 7 e per il 92, niente — il token nasce col componente, e i due componenti non ci sono (verificato sui nomi e sulle descrizioni di tutti i set delle page di libreria). Per il **13** resta una misura vera: dove sta il padding orizzontale nella famiglia dei bottoni, visto che la radice di `button-solid` e `button-default` ha `padding 0/0/0/0` e quindi lo porta un nodo interno. È un giro sulla famiglia bottoni, non una riga.
 
 ### §101-c — I cinque gradini alti hanno un'ancora sottilissima, e va scritta
 
@@ -7075,9 +7119,9 @@ creato; se non lo è, la voce aspetta il componente.
 (`div.carousel-wrap`). In Figma ognuno ha **un consumatore, ed è il proprio campione in tavola**.
 
 Sono legittimi per §1.3 — *una scala si tiene intera* — e hanno un'ancora vera nel kit, quindi la
-voce **non chiede una cancellazione**: chiede che l'ancora sia scritta nella descrizione, perché è
-l'unica cosa che impedisce al prossimo censimento delle orfane di proporli. *Senza l'ancora per
-gradino, «verificato» significa solo «guardato»* (lezione del giro 372).
+voce **non chiedeva una cancellazione**: chiedeva che l'ancora fosse scritta nella descrizione, perché è l'unica cosa che impedisce al prossimo censimento delle orfane di proporli. *Senza l'ancora per gradino, «verificato» significa solo «guardato»* (lezione del giro 372).
+
+**✅ FATTO il 18/09 (giro 382)**: le cinque descrizioni portano ora l'elemento che rende quel numero nel DOM — `.form-range` e i bottoni di due vetrine per il 48, `#content-outcome` e il `body` per il 64, `div.carousel-wrap` per l'**unico** lato da 80, il `padding` del `body` sulle pattern per il 96, `div.cards-wrap.panel-wrap` per i quattro lati da 112.
 
 ### §101-d — ⚠ Il limite del predicato della centratura, dichiarato
 
@@ -7197,25 +7241,38 @@ Dichiarato 20/28 costante; a **lg** il kit rende **24/36** (57 elementi su 33 pa
 dieci che esistono coprono sei firme del kit, questo manca. Il carrier è lo stesso dei dieci —
 legare `fontSize` e `lineHeight` a una variabile per modo, non creare un secondo stile.
 
-### §102-d — Un peso 300 che la scala non ha, e le briciole
+### ~~§102-d~~ — CHIUSA il 18/09 (giro 382): il 300 è vero, ha un ruolo solo, e il file non ha dove metterlo
 
-`16/24 w=**300**` (Light) su `span.kind.text-center`, 4 elementi su una pagina: la scala dei pesi
-del file è 400 · 500 · 600 · 700. Da decidere se è un errore del kit (da segnalare) o un peso da
-aggiungere — il predicato è se il font caricato ha quel taglio.
+`16/24 w=300` (Light) su `span.kind.text-center`, 4 elementi su una pagina. Il predicato che la voce si dava — *il font caricato ha quel taglio?* — risponde **sì**, ma da solo non decide: il kit dichiara **tutti e nove** i tagli di Inter (100→900) in un blocco `@font-face` copiato intero, e dichiarare un font non è usarlo. Le domande che decidono sono altre due, e sono misurate:
+
+| | |
+|---|---|
+| dove il kit **dichiara** 300 | quattro regole: `.fw-light`, `hN + .kind` (`core.css:9555-9562`) e i due `accordion-toggle::after` |
+| `.fw-light` nel markup | **zero occorrenze** — utility mai usata |
+| i due `::after` | il 300 dà forma al **glifo** `-` dell'accordion aperto, non a del testo — e in Figma `.accordion-indicator` è un COMPONENT_SET di **frame**, non un TEXT: quel peso non ha un carrier nel modello, e non deve averlo |
+| TEXT in Light o Thin nella libreria | **0 su 36 245 nodi** |
+
+Resta quindi **un solo ruolo testuale**: la riga `kind` sotto un titolo, su una pagina. Per §1 e §2 non merita una primitiva — un consumatore, costante, non un gradino di una scala dichiarata (quella del file è `400 · 600 · 700`) — e per la direttiva del 28/08 *un fatto vero del kit non basta a salvare un token: serve una proprietà Figma che SIA quella quantità*. Quando la riga `kind` verrà modellata, il peso va **sul nodo** con l'ancora nella descrizione.
+
+> **Il predicato «il font ha quel taglio» è necessario e non sufficiente, e in questo kit non discrimina affatto**: dichiara nove tagli e ne usa quattro. *Una domanda che risponde sì su tutto non è un predicato, è una premessa* — e quella che discrimina non guarda il font, guarda **chi porta il peso**: un glifo disegnato come forma non ha un peso da modellare.
 
 Le altre, tutte sotto i 60 elementi: `16/16` su `input-group-addon` (52, 6 pagine) · `18/24` su
 `li` a lg (28, 7) · `16/32` su `label` · `18/26` e `16/22` bold su `strong` · `9/0` su `sup`
 (interlinea zero) · `16/20` bold ls 0,16. ⚠ **Due sono testo SVG** (`tspan` 24/24, `text` 14/24):
 dentro uno `<svg>` la tipografia non è uno stile del sistema — **fuori perimetro, dichiarato**.
 
-### §102-e — ⚠ Quattro stili dichiarati NON sono falsificati: sono non misurati
+### ~~§102-e~~ — CHIUSA il 18/09 (giro 382): misurati tutti e sei, zero falsificati
 
-`.component/modal/title` e i tre `.extra/cookie-banner/*` esistono **solo da interazione**, e la
-sonda non apre gli overlay. È lo stesso limite che il censimento delle ombre ha risolto con un
-passaggio dedicato (giro 365): *fino a quel passaggio, «nessuna firma lo realizza» su questi
-quattro vuol dire «la sonda non ci è arrivata», e confonderlo con un difetto costa la
-cancellazione di uno stile giusto.* Restano da misurare, per ragioni loro,
-`.component/cart/title-bold` e `.component/abstract/heading-note`.
+La voce diceva «non misurati», ed era la lettura giusta. Misurati adesso, uno per uno:
+
+| stile | esito |
+|---|---|
+| `.component/modal/title` | ✅ **esatto alla cifra**: il kit rende `26 / 37,1429 / Bold / ls 0,16 / #1A1C1E`, identico alle quattro larghezze, e lo stile porta `37.14289855957031`. ⚠ Per misurarlo bisogna **ri-iniettare il frammento**: il modale è un **taglio dichiarato** di `ssi_inline.py` (decisione dell'utente, 05/09) e una sonda che non lo sa risponde «zero modali» — la stessa trappola già pagata su `sonda_popover.mjs` |
+| i tre `.extra/cookie-banner/*` | ✅ **fuori perimetro, e il file lo dichiarava già**: sul blocco di `Extra` c'è scritto *«il banner delle preferenze cookie, iniettato da un servizio di terze parti»*. Nel kit la parola «cookie» compare **una volta sola**, in un link di footer (`footer-content-extra.html:15`): non c'è CSS, non c'è markup, non c'è JS. Non sono da cancellare e non sono da misurare: sono **dichiarati** |
+| `.component/cart/title-bold` | ✅ ancora viva: la classe non è `cart-bar` ma **`#content-cart .cartbar-cart`** (`core.css:8617+`), resa da `vol-01`. Misurato dal DOM il 31/07, come dice la sua descrizione |
+| `.component/abstract/heading-note` | ✅ ed è il caso del footer di §102-a una seconda volta: `.fs-extrasmall` **dichiara 12/18** (`core.css:401-405`, con `!important`), e lo stile Figma porta **24**. Misurato su 51 pagine × 2 larghezze: lo span è inline e i suoi genitori hanno `line-height: 24px` in tutte le firme tranne tre (`h3.h2` 36 e 42, `h2.h4` 28 e 42) — quindi **24 è la line box**, e 18 è la dichiarazione |
+
+> **«Non misurato» non è un difetto, ed è la categoria che questo file dimentica più spesso.** Quattro stili su sei erano già giusti, e i due che sembravano divergere divergono **come deve fare un modello fedele**: uno perché il kit lo taglia dalla vetrina, l'altro perché una `line-height` su un elemento inline non è l'altezza della riga in cui rende. *La terza volta che questa lezione compare, vale la pena scriverla come predicato: prima di confrontare una `line-height` dichiarata con una scatola, chiedi se quell'elemento è inline.*
 
 ## §103 — 🟡 Colori: due token su una classe che non esiste, e tre da misurare (17/09)
 
@@ -7350,9 +7407,16 @@ su una o due pagine:
 **Perché è ⚪ e non 🟡**: nessuna di queste sei è un difetto di resa del file — sono pezzi che il
 file non modella *affatto*, e per cinque su sei il componente che le ospiterebbe non c'è. La voce
 esiste perché un censimento futuro le ritroverà, e deve trovare anche la popolazione: *il lavoro lo
-autorizza il componente, non il pseudo-elemento.* Il solo che vale una decisione a sé è il
-`line-clamp`, che ha 120 occorrenze su 3 pagine e in Figma si modella con `maxLines` — e allora i
-`...` li disegna Figma da sé, ma la **maschera bianca** no: va guardato se la resa combacia.
+autorizza il componente, non il pseudo-elemento.*
+
+### ✅ Il `line-clamp`, misurato il 18/09 (giro 382) — e `maxLines` NON è il carrier fedele
+
+La voce diceva «in Figma si modella con `maxLines`». Il file **lo fa già** (14 TEXT su `Display` e `Content sections` con `maxLines` 2 o 3), e il modello è un'altra cosa dal kit — due differenze, tutt'e due misurate:
+
+1. **il kit non clampa per RIGHE, clampa per ALTEZZA**: `.line-clamp` è `overflow: hidden` più `max-height` in rem (`1.5rem` · `3rem` · `4.5rem`…, `core.css:449-512`), e i `...` sono un `::before` **in posizione assoluta a `right: 0; bottom: 0`** su fondo bianco, con un `::after` bianco 16×16 che lo stacca dal testo. Figma con `maxLines` mette i puntini **in linea** dove tronca; il kit li appoggia **all'angolo**, e siccome il testo è `text-align: justify` l'ultima riga finisce dove capita: i due esiti coincidono solo per caso;
+2. ⚠ **il kit mostra i `...` anche quando NON tronca**, perché il `::before` non ha condizione. Misurato su 51 pagine × 4 larghezze (`scratchpad/clamp/clamp.mjs`): **60 elementi `.line-clamp`, 13 troncati e 47 no** — e i puntini dipingono su tutti e 60. Il conto torna col censimento dei pseudo, che ne contava 120: sono 60 elementi × due pseudo.
+
+**Da cui la decisione, che è dell'utente** (`CENSIMENTO.md` §46): il file oggi rende **meglio** del kit in 47 casi su 60, e riprodurre la resa alla lettera vorrebbe dire disegnare dei puntini di troncamento su un testo intero. È la stessa forma di §106-c: *la fedeltà alla resa è il criterio finché la resa è una decisione; quando è un difetto, la fedeltà lo copia.*
 
 ⚠ **E il `.input-group-addon-decimals` va rifiutato per CATEGORIA**, come i triangoli da 50 e 100
 del censimento degli spessori: `border-left: 1rem solid #fff` non è un tratto, è un vuoto. In
