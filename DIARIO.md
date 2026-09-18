@@ -23677,3 +23677,79 @@ Quattro impronte **identiche** al baseline (1451243761 · 3716707128 · 15537672
 identiche, **204 frame**, 51 righe per parte, zero sbordi — con `ESCLUSI` vuoto, che è la correzione di
 questo giro. Le prove di allungamento del titolo e lo spegnimento del ritaglio sono state tutte
 ripristinate e verificate in chiamata pulita.
+
+---
+
+## Giro 388 (18/09) — il «fallo» sui `box-message`: il kit mi dà torto, e la misura dà torto al piano
+
+L'utente ha scelto la forma **pulita a 12 varianti** — sciogliere prima l'asse `breakpoint` del
+`medium`, poi unire i tre set. Ri-censendo prima di eseguire, la misura **conferma metà del piano e
+falsifica l'altra metà**: niente eseguito, e la ragione è scritta.
+
+### 1 · Avevo raccomandato di non unire, e sbagliavo per la ragione non negoziabile
+
+Il 17/09 avevo propeso per lasciare i tre set. Il kit dice il contrario, e lo dice in una riga:
+
+```html
+class="box-advice box-messages box-danger box-messages-medium"
+```
+
+con il CSS che le concatena col punto — `.box-messages.box-messages-small`, `.box-messages.box-danger`
+(`core.css:11333`, `:11379`). **Size e state sono due modificatori della stessa classe base**, quindi
+tre set separati *sono* la divergenza. *Avevo pesato il costo di migrazione contro l'ancora, che è
+esattamente la cosa che la prima regola di questo file proibisce.* Il «fallo» era giusto.
+
+### 2 · La prima metà è raggiungibile: 24 varianti diventano 12
+
+Firma del `medium` a tutti gli altri assi fissi:
+
+| gruppo | altezze per banda | firme distinte (esclusa la larghezza) |
+|---|---|---:|
+| `has-CTA=true` | 126 · 98 · 86 | **3** |
+| `has-CTA=false` | 74 · 74 · 74 | 2 |
+
+E le due firme del `false` **non sono una differenza**: a xs la riga è `VERTICAL`, a sm e md
+`HORIZONTAL + WRAP` — con **un figlio solo** rendono identiche. Su quella metà l'asse non porta
+niente, quindi `has-CTA` è un **BOOLEAN** e le varianti passano a 12.
+
+### 3 · La seconda metà no, e a dirlo è una scrittura rifiutata
+
+Con `has-CTA=true` l'asse porta **le larghezze**, e il kit le dichiara nel markup, copia compresa:
+`col-xs-12 col-sm-8 col-md-9` per il testo, `col-xs-12 col-sm-4 col-md-3` per il bottone. In Figma
+quel rapporto lo porta **`layoutGrow`**: misurato `2/1` a sm e `3/1` a md, cioè **8/4 e 9/3 esatti**.
+E `layoutGrow` non è legabile:
+
+```
+setBoundVariable('layoutGrow', v)  →  SOLLEVA «Unknown field: 'layoutGrow'»
+setBoundVariable('minWidth',   v)  →  ACCETTATO
+```
+
+> ⚠⚠ **Un rapporto non ha un carrier per modo, e `minWidth` non lo sostituisce perché è un
+> ASSOLUTO.** `layoutGrow` dà 8/4 esatto a qualunque larghezza — che è ciò che serve, perché il box
+> segue la colonna che lo ospita e non è 940 in tutte le pagine. *Quando la quantità responsive è una
+> proporzione e non una misura, l'asse variante è il solo carrier che Figma ha*: è l'eccezione alla
+> regola «la variante è l'ultimo carrier», e va cercata **provando la scrittura**, non deducendola.
+
+Da cui: in un set unico `large` e `small` dovrebbero dichiarare un `breakpoint` che per loro non
+esiste. Tre uscite — **A** i tre set restano col `medium` a 12 (20 varianti, nessun valore inventato),
+**B** un set con `breakpoint=all` (20, ma un valore che il kit non ha e le property fuse su ogni
+variante), **C** un set `size × state` più la riga del `medium` come building block col proprio asse
+(12 + 3, fedele ma la banda la imposta chi compone) — e **nessuna è quella approvata**. Rimessa
+all'utente sul thread, con le misure.
+
+### 4 · E c'era un quarto set che la mia risposta di ieri non nominava
+
+`.box-message-default-small-icon` (ATOM, 4 varianti) sta nello stesso blocco e porta i valori di
+`state` in un **altro vocabolario**: `state=error small` invece di `danger`, e così per gli altri tre.
+È incoerenza fra fratelli della stessa famiglia, e va sanata **prima** di qualunque unione, perché un
+`combineAsVariants` su vocabolari diversi **moltiplica** i valori d'asse invece di fonderli.
+
+> **Una risposta scritta ieri su un censimento di ieri diceva «tre set», e sono quattro.** Non è un
+> dettaglio: è il numero che decide quante varianti esistono dopo l'unione. *Un piano si ri-censisce
+> prima di eseguirlo anche quando l'ha scritto chi lo esegue, e a un giorno di distanza.*
+
+### Cancello
+
+Nessuna scrittura di prodotto: le sole tre di questo giro sono in sandbox (due frame usa-e-getta per
+la prova su `layoutGrow`, rimossi nella stessa chiamata). Cancello non ri-lanciato, perché il giro
+387 l'ha chiuso identico 4/4 e qui non è stato toccato nessun nodo.

@@ -7787,3 +7787,91 @@ n'è **nessuno** (368 nodi camminati).
 conto viene da `getInstancesAsync`, che questo file dichiara inaffidabile nei due versi, quindi va
 rifatto camminando; (2) trovare l'ancora del `#1a1c1e` (o portarlo a `#000000`); (3) decidere se il
 velo entra in `modal` come parte, che è la lettura utile del commento.
+
+---
+
+## §109 — 🟡 L'unione dei tre `box-message`: il kit la chiede, e una metà del piano NON è raggiungibile (18/09, giro 388)
+
+Nasce dal commento `1931036148` e dal **«fallo»** dell'utente, e dalla scelta fra le due forme del
+17/09: l'utente ha scelto l'**unione pulita a 12 varianti** (sciogliere prima l'asse `breakpoint` del
+medium, poi unire). Ri-censendo prima di eseguire, la misura **conferma la prima metà e falsifica la
+seconda**.
+
+### Il kit chiede l'unione, e questo ribalta la mia raccomandazione del 17/09
+
+Il 17/09 avevo propeso per **non** unire. Sbagliato, e per la ragione che questo file dichiara non
+negoziabile: avevo pesato il costo di migrazione contro l'ancora. Il kit modella **una classe sola
+con due modificatori concatenati sullo stesso elemento**:
+
+```html
+class="box-advice box-messages box-danger box-messages-medium"
+```
+
+e il CSS li concatena col punto — `.box-messages.box-messages-small`, `.box-messages.box-danger`
+(`core.css:11333`, `:11379`). Cioè **size e state sono due modificatori della stessa classe base**:
+tre set separati *sono* la divergenza, e la fedeltà batte il costo di migrazione.
+
+### Prima metà: RAGGIUNGIBILE — `medium` da 24 a 12 varianti
+
+`box-message-default-medium` ha `state` × `breakpoint`(xs/sm/md) × `has-CTA` = 24 varianti. Misurando
+la firma a tutti gli altri assi fissi:
+
+| gruppo | bande | firme distinte (esclusa la larghezza) |
+|---|---|---:|
+| `has-CTA=true` | 126 · 98 · 86 | **3** |
+| `has-CTA=false` | 74 · 74 · 74 | 2 |
+
+E le due firme del `has-CTA=false` **non sono un difetto né una differenza**: a xs la riga
+`Txt + CTA` è `VERTICAL`, a sm e md è `HORIZONTAL + WRAP` — con **un figlio solo** rendono identiche.
+Cioè su quella metà l'asse `breakpoint` **non porta niente**.
+
+Da cui: `has-CTA` diventa un **BOOLEAN** (presenza → booleano, la regola del 31/07) e le varianti
+passano da 24 a **12**. Verificato che sia equivalente: a xs spegnere il bottone dà esattamente la
+variante `false`; a sm/md spegnere la colonna del bottone lascia la colonna del testo unica figlia
+`FILL`, che prende i 940 pieni — identico al `false` di oggi, dove il `txt` è figlio diretto a 940.
+
+### Seconda metà: NON raggiungibile — la differenza fra bande è un RAPPORTO
+
+Con `has-CTA=true` l'asse `breakpoint` porta **le larghezze delle colonne**, e il kit lo dichiara
+nel markup (`includes-da/object/pills-light-genericform-message.html:178` e `:209`), copia compresa:
+
+```html
+<div class="col-xs-12 col-sm-8  col-md-9  pt-2">        <!-- testo -->
+<div class="col-xs-12 col-sm-4  col-md-3  text-sm-right"> <!-- bottone -->
+```
+
+In Figma quel rapporto è portato da **`layoutGrow`** — misurato: sm `2/1`, md `3/1`, cioè esattamente
+8/4 e 9/3 — e **`layoutGrow` non si può legare a una variabile**:
+
+```
+a.setBoundVariable('layoutGrow', v)  →  SOLLEVA: Unknown field: 'layoutGrow'
+a.setBoundVariable('minWidth',   v)  →  ACCETTATO
+```
+
+> ⚠⚠ **Un rapporto non ha un carrier per modo, e `minWidth` non lo sostituisce perché è un
+> ASSOLUTO.** `layoutGrow` dà 8/4 esatto a **qualunque** larghezza — che è ciò che serve, perché il
+> box segue la colonna che lo ospita e non è 940 in tutte le pagine. Sostituirlo con `minWidth` per
+> modo scriverebbe pixel dove il kit dichiara una frazione: giusto nella vetrina, sbagliato in
+> pagina. *Quando la quantità responsive è una proporzione e non una misura, l'asse variante è il
+> solo carrier che Figma ha* — ed è l'eccezione alla regola «la variante è l'ultimo carrier».
+
+Conseguenza diretta: in un set unico, `size=large` e `size=small` dovrebbero dichiarare un valore
+per `breakpoint` che per loro non esiste. Le tre uscite, e nessuna è quella approvata:
+
+| | forma | varianti | costo |
+|---|---|---:|---|
+| **A** | i tre set restano; `medium` 24 → 12 | **20** in tutto | nessun valore inventato, nessuna property fusa — ma divergente dal kit sulla tassonomia |
+| **B** | un set, `size × state × breakpoint` con `breakpoint=all` su large e small | 20 | un valore d'asse che il kit non ha, e i 4 slot di large + il TEXT di small + il BOOLEAN esposti su **ogni** variante |
+| **C** | un set `size × state` (12) e la riga del medium estratta in un building block col proprio asse `breakpoint` | 12 + 3 | fedele e pulito, ma la banda la deve impostare **chi compone**, contro il criterio del plug&play (11/09) |
+
+**Non eseguita**: la scelta dell'utente era la forma a 12 varianti, che la misura dice irraggiungibile
+senza pagare una delle tre voci di cui sopra. La prima metà (A) è buona in sé ed è il prerequisito di
+qualunque unione, ma è anche una migrazione: 28 consumatori del `medium`, e togliere un asse VARIANT
+vuol dire cancellare 12 varianti e ri-puntare le istanze che le usavano (`swapComponent` + booleano),
+non una rinomina.
+
+⚠ E il censimento ha trovato un **quarto** set nello stesso blocco che la mia risposta del 17/09 non
+nominava: `.box-message-default-small-icon` (ATOM, 4 varianti) — con i valori di `state` scritti in
+un **altro vocabolario**: `state=error small` invece di `danger`, e così per gli altri tre. È
+incoerenza fra fratelli della stessa famiglia, e va sanata **prima** di qualunque unione, perché un
+`combineAsVariants` su vocabolari diversi moltiplica i valori d'asse invece di fonderli.
