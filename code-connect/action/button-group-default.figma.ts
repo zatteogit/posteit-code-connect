@@ -59,16 +59,20 @@ const align = instance.getEnum('align', {
 })
 const classiContenitore = ['btn-container', align, 'clearfix'].filter(Boolean).join(' ')
 
-// ⚠ LO SLOT E' PER VARIANTE, e ce ne sono QUATTRO — `Buttons Inline`,
-// `Buttons Inline Responsive`, `Buttons Stacked`, `Buttons Stacked Responsive`.
-// E' il debito di `createSlot()`, che genera un id di property nuovo a ogni
-// chiamata: le varianti nate per clone hanno preso il loro. Il template ne
-// leggeva uno chiamato `Bottoni`, che non esiste — `getSlot` tornava
-// `undefined` e il gruppo usciva VUOTO, su una famiglia con 685 istanze.
-// Il nome si compone dai due assi, che il template gia' legge piu' sotto:
-// vanno quindi letti PRIMA di qui (v. `layout` e `responsive`).
-const nomeSlotBottoni = `Buttons ${layout === 'stacked' ? 'Stacked' : 'Inline'}${responsive ? ' Responsive' : ''}`
-const bottoni = instance.getSlot(nomeSlotBottoni)
+// LO SLOT E' UNO SOLO, e si chiama `Buttons` (18/09). Fino a quel giorno erano
+// QUATTRO — `Buttons Inline`, `Buttons Inline Responsive`, `Buttons Stacked`,
+// `Buttons Stacked Responsive` — perche' `createSlot()` genera un id di property
+// nuovo a ogni chiamata e le varianti nate per clone avevano preso il loro. Il
+// template componeva il nome dai due assi, e quella composizione e' una LETTURA
+// INDIRETTA: `check_template_props` la salta, quindi se i nomi cambiano nessun
+// gate se ne accorge e `getSlot` torna `undefined` col gruppo VUOTO in uscita.
+// Adesso il nome e' costante, quindi il gate lo vede.
+// ⚠ E la fusione delle quattro property in una NON fa seguire il contenuto
+// autorato al cambio di variante: misurato il 18/09 su un'istanza usa-e-getta,
+// il bottone messo a mano sparisce passando a `stacked` e TORNA rimettendo
+// `inline`. Figma parcheggia il contenuto PER VARIANTE, e il nome dello slot non
+// c'entra. Verbale: RESIDUI 72z-gamma.
+const bottoni = instance.getSlot('Buttons')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `layout=stacked` NON È UNO STATO STABILE, È UNA BANDA. Il `block-xs` che

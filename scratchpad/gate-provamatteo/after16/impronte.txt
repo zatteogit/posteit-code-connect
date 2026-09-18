@@ -148,3 +148,14 @@ scambio dei consumatori — resa 96x28 e 129x28 su tutte e quattro le bande, com
 Prova funzionale: due item `hug` in un contenitore 896 pinnato a lg, etichetta da 149 caratteri
 -> item 896x52, IMPILATI con dy 60, sbordo 0. Il kit da' 848x52 e dy 60: stesso meccanismo,
 stesso numero di stacco. Prima: 232x172, sette righe, affiancati.
+giro 395 · 18/09 · §72z-γ: button-group da QUATTRO property slot a UNA (`Buttons`).
+Rinominata quella dei 328 consumatori (editComponentProperty conserva l'id) e convertite le
+altre nove col metodo estrai-crea-riappendi, che fonde lo slot omonimo nella property viva.
+⚠ IL CANCELLO SI E' MOSSO: p0 −166 e p1 −2, su quattro schermate (gamma −52, a03 −52, b03 −52,
+b01 −10 a xs e −2 a sm). Causa: nella conversione il secondo bottone EREDITATO e' rimasto
+spento. Riacceso su tutte le bande → identico 4/4 in due corse:
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+⚠ E il censimento dei consumatori aveva mancato quelle quattro DUE VOLTE: la prima perche'
+`findAllWithCriteria` non attraversa gli SLOT, la seconda perche' cercava `x.name ===
+'button-group'` mentre il layer si chiama `btn-container` — il nome di un'istanza e' il nome
+del LAYER, e il componente si risolve dalla main.

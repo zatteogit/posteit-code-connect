@@ -4784,6 +4784,50 @@ nei due casi. Dichiarato nel template (`cc-gate: property-non-letta-dichiarata`)
 descrizione del set; riga di snapshot rigenerata **dal Plugin API**, non scritta a mano; `tsc`
 pulito e i due gate verdi.
 
+#### 72z-γ · Eseguita il 18/09 — lo slot è uno solo, ma la PREMESSA era falsa
+
+**Fatto**: `button-group` passa da **quattro** property slot a **una**, `Buttons`. La property dei
+**328 consumatori** è stata **rinominata** (`editComponentProperty` conserva l'id → non si sono
+svuotati); le altre nove varianti sono state convertite col metodo documentato **estrai → crea lo
+slot omonimo → riappendi**, che fonde il nuovo slot nella property viva (`quanteButtons: 1`). Le
+tre property rimaste orfane sono state cancellate: il set ha ora 4 property invece di 7.
+
+⚠⚠ **E la premessa che giustificava γ è FALSA, misurata su un'istanza usa-e-getta**: con **una
+sola** property, un bottone autorato **sparisce** passando da `inline` a `stacked` e **torna**
+rimettendo `inline`. *Figma parcheggia il contenuto degli slot **per variante**, e il nome dello
+slot non c'entra niente.* Quindi γ **non risolve** il problema per cui era stata decisa: chi cambia
+`layout` deve comunque rifare i bottoni.
+
+> **Il rimedio vero è un altro, e lo dice il kit**: `.btn-container` usa **float** con
+> `margin-top: 8px` (`core.css:9885-9930`) e **non ha nessun modo colonna** — l'impilamento è
+> *emergente dal wrap dei float*. Un solo layout `HORIZONTAL` + `WRAP` lo modellerebbe senza
+> varianti da scambiare, e allora non ci sarebbe nessun contenuto da parcheggiare. Togliere
+> l'asse `layout` (e forse `responsive`) è la correzione che γ avrebbe dovuto essere.
+
+⚠ **E la conversione ha avuto un costo misurato, che il cancello ha trovato**: p0 **−166** e p1
+**−2** su quattro schermate — `gamma` −52, `a03` −52, `b03` −52 a xs, `b01` −10 a xs e −2 a sm.
+Causa: nel passaggio il secondo bottone **ereditato** è rimasto spento. Riacceso su tutte le
+bande, il cancello è tornato **identico 4/4**.
+
+⚠⚠ **Il censimento dei consumatori aveva mancato quelle quattro schermate DUE VOLTE, per due
+ragioni diverse** — ed è la lezione del giro:
+
+| | perché non le vedeva |
+|---|---|
+| primo censimento | `findAllWithCriteria` **non attraversa gli SLOT** (già scritto in `CLAUDE.md`, e ci sono ricascato) |
+| secondo censimento | cercava `x.name === 'button-group'`, ma il layer si chiama **`btn-container`** — *il nome di un'istanza è il nome del LAYER, e il componente si risolve dalla main* |
+
+Il censimento «328 consumatori, tutti sulla stessa variante» era quindi **falso in modo
+rassicurante**: diceva che le nove varianti da convertire non avevano nessuno da perdere, e
+invece ne avevano sette. *Un censimento che assolve è quello da rifare con un predicato
+indipendente.*
+
+**Code Connect**: il template componeva il nome dello slot a runtime
+(`Buttons ${layout === 'stacked' ? …}`), che è una **lettura indiretta** — quindi nella lista dei
+sei template che `check_template_props` **salta**, e nessun gate avrebbe visto i nomi morti:
+`getSlot` avrebbe reso `undefined` e il gruppo sarebbe uscito vuoto. Ora legge `getSlot('Buttons')`,
+costante, e il gate lo vede. `tsc` pulito, i due gate verdi.
+
 > **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
 > `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
 > cambiarne la variante, cioè ha pagato a mano ciò che il modello sapeva già fare. *Una
