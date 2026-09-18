@@ -7790,7 +7790,21 @@ velo entra in `modal` come parte, che è la lettura utile del commento.
 
 ---
 
-## §109 — 🟡 L'unione dei tre `box-message`: il kit la chiede, e una metà del piano NON è raggiungibile (18/09, giro 388)
+## §109 — ⏸ PARCHEGGIATA su decisione dell'utente (18/09): *«lascialo stare così, andiamo oltre»*
+
+**Non è una voce da riaprire.** Le tre uscite (A · B · C) sono state misurate e messe all'utente sul
+thread Figma `1931036148`; la risposta è stata di lasciare i tre set come sono. Quindi il `medium`
+resta a **24 varianti** e la tassonomia resta divergente dal kit **di proposito**: è una scelta
+dichiarata, non un residuo. Un censimento che ritrova «tre set dove il kit ha una classe» deve
+leggere questa riga e fermarsi.
+
+Restano validi e utili i due fatti misurati qui, che valgono fuori da questa voce: il rapporto non ha
+un carrier per modo (`layoutGrow` non è legabile) e `.box-message-default-small-icon` porta i valori
+di `state` in un vocabolario diverso dai fratelli — quello **sì** è un difetto aperto, e sta in §110.
+
+Misure originali della voce:
+
+### §109 — L'unione dei tre `box-message`: il kit la chiede, e una metà del piano NON è raggiungibile
 
 Nasce dal commento `1931036148` e dal **«fallo»** dell'utente, e dalla scelta fra le due forme del
 17/09: l'utente ha scelto l'**unione pulita a 12 varianti** (sciogliere prima l'asse `breakpoint` del
@@ -7875,3 +7889,100 @@ nominava: `.box-message-default-small-icon` (ATOM, 4 varianti) — con i valori 
 un **altro vocabolario**: `state=error small` invece di `danger`, e così per gli altri tre. È
 incoerenza fra fratelli della stessa famiglia, e va sanata **prima** di qualunque unione, perché un
 `combineAsVariants` su vocabolari diversi moltiplica i valori d'asse invece di fonderli.
+
+---
+
+## ~~§110~~ — CHIUSA il 18/09 (giro 389): vocabolario allineato ai fratelli, cancello identico 4/4
+
+Rinominati i quattro valori dell'asse `state` — `error small → danger`, `warning small → warning`,
+`success small → success`, `info small → info` — e **gli id delle quattro varianti non sono cambiati**
+(verificato nella stessa passata), che è ciò che rende sicura la rinomina di un valore d'asse.
+
+Allineato il **solo lettore**, `code-connect/feedback/atom-message-state.figma.ts`: tre mappe di enum
+(classe del quadratino, id dello sprite, `<title>` accessibile) più il commento, dove la nota
+«DIVERGENZE punto 1» passa da *«i nomi delle varianti contengono la taglia»* a metà risolta — il
+vocabolario è sanato, ma la taglia resta cablata nel **nome del set** invece di essere un asse `size`,
+e quella metà resta scritta lì.
+
+> ⚠ **Il gate degli enum ha continuato a dare rosso dopo la correzione, e aveva ragione: legge una
+> FOTOGRAFIA.** `check_template_enums.mjs` confronta i template con `scratchpad/component-props-ricco.json`,
+> e il rosso diceva `VARIANTI VIVE NON MAPPATE: success small…` più `CHIAVI MORTE: success, warning,
+> danger` — cioè accusava **esattamente il lavoro appena fatto**. Rigenerato dalla REST
+> (`node tools/dump_component_props_rest.mjs`, 343 bersagli risolti su 348), il gate è tornato verde.
+> *Aggiornare a mano la riga del vecchio dump — che è quello che ho provato per primo — non basta:
+> la fotografia che il gate legge non è quella, e correggerne una copia sbagliata lascia il rosso
+> dove era.*
+
+**Cancelli**: enum **184 template, zero drift**; varianti **PROBLEMI 0**; nomi **PROBLEMI 0**
+(«ogni `// component=` è un nome di set vivo»); `npx tsc --noEmit` pulito; altezze **identiche 4/4**
+(1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+⚠ **Trovato di passaggio, e non è questa voce**: camminando `Feedback` e `Pages` l'atomo risulta a
+**zero consumatori** — nessun set della famiglia lo istanzia, e i box large e medium si ricostruiscono
+l'icona da soli, che è la seconda metà della nota del template. Aperto come §111.
+
+Testo originale della voce:
+
+### §110 — `.box-message-default-small-icon` porta `state` in un vocabolario diverso dai fratelli
+
+Estratta da §109, che è parcheggiata: questo invece resta aperto e non dipende da nessuna decisione
+sull'unione.
+
+Nel blocco `Messages` (page `Feedback`) convivono quattro set della stessa famiglia, e tre su quattro
+scrivono i valori dell'asse `state` allo stesso modo:
+
+| set | valori di `state` |
+|---|---|
+| `box-message-default-large` | `danger` · `warning` · `success` · `info` |
+| `box-message-default-medium` | `danger` · `warning` · `success` · `info` |
+| `box-message-default-small` | `danger` · `warning` · `success` · `info` |
+| **`.box-message-default-small-icon`** | **`error small` · `warning small` · `success small` · `info small`** |
+
+Due difetti in uno, e il secondo è quello che conta: il termine (`error` invece di `danger`, e il kit
+dice **`box-danger`**) e il **suffisso `small`**, che ripete nel valore d'asse ciò che il nome del set
+già dice — cioè la stessa classe di errore del `building-block-` abolito, vista su un valore invece
+che su un nome.
+
+> **L'incoerenza fra fratelli non chiede il kit per aprire il caso, e qui il kit arbitra comunque**:
+> `core.css:11379` dà `.box-messages.box-danger`, quindi la maggioranza ha ragione e la minoranza è
+> il difetto.
+
+⚠ **Perché va sanato anche se l'unione non si fa**: `.box-message-default-small-icon` è il set che il
+gate dei nomi trova citato da un `// component=` **stantio** (`.message-state` punta qui), quindi è già
+un nodo che due cache nominano male. E un valore d'asse si rinomina **senza** perdere le istanze
+(`editComponentProperty` conserva l'id solo per le property non-VARIANT: su un asse VARIANT si
+rinomina la **variante**, e rinominare una variante non cambia il suo id).
+
+**Costo**: 4 valori su 4 varianti, più il join dei template Code Connect che li indirizzano. Zero
+pixel in gioco.
+
+---
+
+## §111 — ⚪ L'atomo dell'icona di stato ha ZERO consumatori, e i box se la ricostruiscono da soli (18/09)
+
+Uscito dal giro 389 misurando §110. `.box-message-default-small-icon` (4 varianti, ora `danger ·
+warning · success · info`) **non è istanziato da nessuno**: camminata su `Feedback` e `Pages`, zero.
+
+E la ragione la dice il suo stesso template Code Connect, in una nota che c'era già:
+
+> *«la taglia non è una property: è cablata nel nome del valore \[ora: nel nome del SET]. Nel DLS le
+> due taglie sono classi diverse sullo stesso posto — `icon-small-square icon-square-*` per i box
+> small e `icon-round icon-round-*` per large e medium. Così com'è, i box large e medium non hanno un
+> atomo che li serva e devono ricostruirsi l'icona da soli.»*
+
+Cioè: l'atomo serve **una** delle tre taglie, e quella taglia non lo usa. Nei tre set fratelli l'icona
+è un'istanza di un componente **remoto** della library icone (`Error Icon` dentro `box-message-default-medium`),
+non di questo atomo.
+
+**Il predicato che decide non è «quante istanze ha» ma «che cosa dovrebbe servire»**: un atomo a zero
+consumatori è un candidato alla cancellazione *solo* se il ruolo che descrive è già portato da
+qualcun altro. Qui lo è — dalle istanze remote — quindi le due uscite sono:
+
+1. **cancellarlo** (previo censimento sui quattro carrier, direttiva 28/08), e accettare che la
+   ricetta del quadratino colorato viva solo nel template Code Connect;
+2. **dargli l'asse `size`** (`small` per `icon-small-square`, `round` per `icon-round`) e farlo usare
+   da tutti e tre i box, che è la forma che il template chiede e che tolterebbe una ricostruzione a
+   mano da large e medium.
+
+La (2) è quella fedele — nel kit è **un posto** con due classi — ma tocca i tre set fratelli, quindi
+va decisa insieme a `§109`, che è parcheggiata. Nessun pixel in gioco in nessuna delle due.

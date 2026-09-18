@@ -23753,3 +23753,67 @@ all'utente sul thread, con le misure.
 Nessuna scrittura di prodotto: le sole tre di questo giro sono in sandbox (due frame usa-e-getta per
 la prova su `layoutGrow`, rimossi nella stessa chiamata). Cancello non ri-lanciato, perché il giro
 387 l'ha chiuso identico 4/4 e qui non è stato toccato nessun nodo.
+
+---
+
+## Giro 389 (18/09) — il vocabolario dell'atomo di stato, e un gate che accusa il lavoro appena fatto
+
+L'utente ha parcheggiato l'unione dei `box-message` (*«lascialo stare così, andiamo oltre»*): §109 è
+marcata **⏸ decisione dichiarata**, così il prossimo censimento non la riapre. Ma dentro quella misura
+c'era un difetto che non dipendeva dall'unione, e questo giro lo chiude.
+
+### 1 · L'incoerenza fra fratelli, e il kit che arbitra
+
+Nel blocco `Messages` quattro set della stessa famiglia, e tre su quattro scrivono `state` allo stesso
+modo:
+
+| set | valori |
+|---|---|
+| `box-message-default-large` · `-medium` · `-small` | `danger` · `warning` · `success` · `info` |
+| **`.box-message-default-small-icon`** | **`error small` · `warning small` · `success small` · `info small`** |
+
+Due difetti in uno: il termine (`error` dove il kit dice `box-danger`, `icon-square-danger`,
+`icon-round-danger`) e il **suffisso `small`**, che ripete nel VALORE ciò che il nome del set già dice —
+la stessa classe del prefisso `building-block-` abolito, vista su un valore invece che su un nome.
+Rinominati tutti e quattro, e **gli id delle varianti non sono cambiati**, che è la ragione per cui una
+rinomina di valore d'asse è sicura.
+
+⚠ **E il template Code Connect lo sapeva già**: `atom-message-state.figma.ts` portava, scritta di suo
+pugno, la frase *«Nel kit la classe dello stato di errore è `danger`, non `error`»* accanto alla mappa
+che usava `error small`. *Una divergenza documentata nel lettore non è documentata: è un difetto con
+una didascalia* — ed è la stessa classe del nome scritto accanto a un id.
+
+### 2 · Il gate ha dato rosso DOPO la correzione, e aveva ragione
+
+`check_template_enums.mjs` accusava `VARIANTI VIVE NON MAPPATE: success small…` e `CHIAVI MORTE:
+success, warning, danger`, cioè **esattamente il lavoro appena fatto**. Legge una **fotografia**
+(`scratchpad/component-props-ricco.json`), non Figma.
+
+> ⚠ **E il primo rimedio che ho provato era la fotografia sbagliata.** Ho aggiornato a mano la riga di
+> `scratchpad/cc/varianti-vive.txt` — che è la fotografia di un *altro* gate — e il rosso è rimasto
+> identico. *Correggere a mano una copia non aggiorna quella che il gate legge, e due fotografie che
+> descrivono la stessa cosa sono due cache da rigenerare, non una da correggere.* Rigenerata dalla
+> REST (`node tools/dump_component_props_rest.mjs`, **343 bersagli risolti su 348**), il gate è tornato
+> verde — ed è esattamente il motivo per cui quello strumento esiste: *finché rigenerare chiede Figma
+> aperto e un copia-incolla, il modo più comodo di eseguire il controllo è eseguirlo sui numeri di
+> ieri.*
+
+### 3 · E l'atomo non lo usa nessuno
+
+Camminando `Feedback` e `Pages`: **zero consumatori**. La ragione sta nella seconda metà della nota del
+template — l'atomo serve la taglia `small`, le altre due usano `icon-round` e **si ricostruiscono
+l'icona da sole**, con un'istanza remota della library icone. Aperta come §111 con le due uscite
+(cancellarlo, o dargli l'asse `size` e farlo usare da tutti e tre), che va decisa insieme a §109 e
+quindi non ora.
+
+> **Un atomo a zero consumatori non è automaticamente da cancellare: lo è solo se il ruolo che
+> descrive è già portato da qualcun altro.** Qui lo è — dalle istanze remote — ma il modello fedele è
+> l'opposto: nel kit quello è **un posto** con due classi, quindi l'atomo dovrebbe avere l'asse della
+> taglia e servirle tutte.
+
+### Cancelli
+
+Enum **184 template, zero drift** · varianti **PROBLEMI 0** · nomi **PROBLEMI 0** («ogni
+`// component=` è un nome di set vivo» — gli undici stantii del 12/09 sono sanati, e `CLAUDE.md` ora lo
+dice) · `npx tsc --noEmit` pulito · altezze **identiche 4/4** (1451243761 · 3716707128 · 1553767267 ·
+3976820568), 204 frame.

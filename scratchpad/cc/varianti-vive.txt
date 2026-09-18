@@ -103,7 +103,7 @@
 2228:19467=state:danger,info,success,warning
 2228:20499=state:danger,warning,success,info;breakpoint:xs,sm,md;has-CTA:true,false
 2230:23164=state:danger,success,info,warning
-2228:16829=state:success small,info small,warning small,error small
+2228:16829=state:danger,warning,success,info
 2438:28389=breakpoint:lg,md,sm,xs
 2019:4719=state:default,active,disabled;feedback:none,error,warning,valid;content:placeholder,value
 2276:11142=state:default,enabled,disabled;value:0,50,100,25,75

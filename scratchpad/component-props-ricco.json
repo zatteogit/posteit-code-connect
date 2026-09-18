@@ -1455,16 +1455,6 @@
     }
    }
   },
-  "12135:10807": {
-   "name": ".icon-link-arrow-forward",
-   "type": "COMPONENT",
-   "props": {}
-  },
-  "12135:10803": {
-   "name": ".icon-link-document",
-   "type": "COMPONENT",
-   "props": {}
-  },
   "11301:80983": {
    "name": "media",
    "type": "COMPONENT_SET",
@@ -1714,19 +1704,9 @@
    }
   },
   "18462:11807": {
-   "name": "posteid-logo-spid",
+   "name": ".posteid-logo-spid",
    "type": "COMPONENT",
    "props": {}
-  },
-  "18462:11862": {
-   "name": "posteid-user-link",
-   "type": "COMPONENT",
-   "props": {
-    "label#15959:1": {
-     "type": "TEXT",
-     "options": null
-    }
-   }
   },
   "11305:10474": {
    "name": "summary-field",
@@ -2265,10 +2245,10 @@
     "state": {
      "type": "VARIANT",
      "options": [
-      "success small",
-      "info small",
-      "warning small",
-      "error small"
+      "danger",
+      "warning",
+      "success",
+      "info"
      ]
     }
    }
@@ -4067,21 +4047,29 @@
     }
    }
   },
-  "11830:83": {
+  "22645:162": {
    "name": "popover",
    "type": "COMPONENT_SET",
    "props": {
-    "content#11830:0": {
+    "has-title#22645:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Title#22645:5": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Content#22645:10": {
      "type": "TEXT",
      "options": null
     },
     "placement": {
      "type": "VARIANT",
      "options": [
-      "left",
       "top",
-      "right",
-      "bottom"
+      "bottom",
+      "left",
+      "right"
      ]
     }
    }
@@ -5170,15 +5158,6 @@
       "xs-basic",
       "lead"
      ]
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "lg",
-      "md",
-      "sm",
-      "xs"
-     ]
     }
    }
   },
@@ -5384,7 +5363,7 @@
    }
   },
   "17982:61": {
-   "name": "grid-column",
+   "name": ".grid-column",
    "type": "COMPONENT_SET",
    "props": {
     "content#17982:0": {
@@ -5407,7 +5386,7 @@
    }
   },
   "17982:72": {
-   "name": "grid-row",
+   "name": ".grid-row",
    "type": "COMPONENT_SET",
    "props": {
     "columns#17982:9": {

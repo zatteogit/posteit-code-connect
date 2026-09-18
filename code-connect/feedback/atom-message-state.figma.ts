@@ -11,25 +11,29 @@ const instance = figma.selectedInstance
 // 329-336 per info). Il quadratino colorato è lo sfondo dello <span>, dato dalle
 // regole `.box-messages.box-* .icon-square-*` (_base-element.scss 4106-4139).
 //
-// ATTENZIONE: tutti e quattro i valori della variante finiscono per "small" —
-// vedi DIVERGENZE punto 1. Sono mappati TUTTI: un valore non mappato
+// ATTENZIONE: sono mappati TUTTI e quattro i valori — un valore non mappato
 // diventerebbe `undefined` a runtime.
 //
-// Nel kit la classe dello stato di errore è `danger`, non `error`: è il nome che
-// il DLS usa ovunque (`box-danger`, `icon-square-danger`, `icon-round-danger`).
+// I valori dell'asse sono `danger` · `warning` · `success` · `info`, cioè il
+// vocabolario del kit (`box-danger`, `icon-square-danger`, `icon-round-danger`) e
+// quello dei tre set fratelli. Fino al 18/09 erano `error small`, `warning small`,
+// `success small`, `info small`: due difetti in uno — il termine `error` invece di
+// `danger`, e il suffisso `small` che ripeteva nel VALORE ciò che il nome del set
+// già dice. Sanati (RESIDUI §110); questo file è il solo lettore, quindi la
+// rinomina e l'allineamento sono lo stesso commit.
 const squareClass = instance.getEnum('state', {
-  'success small': 'icon-square-success',
-  'info small': 'icon-square-info',
-  'warning small': 'icon-square-warning',
-  'error small': 'icon-square-danger',
+  'success': 'icon-square-success',
+  'info': 'icon-square-info',
+  'warning': 'icon-square-warning',
+  'danger': 'icon-square-danger',
 })
 
 // L'id nello sprite. Il kit usa le varianti `a` — vedi DIVERGENZE punto 2.
 const spriteId = instance.getEnum('state', {
-  'success small': '006a-success-m',
-  'info small': '005a-info-m',
-  'warning small': '004a-warning-m',
-  'error small': '003a-error-m',
+  'success': '006a-success-m',
+  'info': '005a-info-m',
+  'warning': '004a-warning-m',
+  'danger': '003a-error-m',
 })
 
 // Il <title> dentro l'<svg> è il nome accessibile dell'icona. Nel kit è sempre
@@ -37,23 +41,24 @@ const spriteId = instance.getEnum('state', {
 // perché è l'unica cosa che comunica la natura del messaggio a chi non vede il
 // colore.
 const iconTitle = instance.getEnum('state', {
-  'success small': 'Operazione riuscita',
-  'info small': 'Informazione',
-  'warning small': 'Attenzione',
-  'error small': 'Errore',
+  'success': 'Operazione riuscita',
+  'info': 'Informazione',
+  'warning': 'Attenzione',
+  'danger': 'Errore',
 })
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) I NOMI DELLE VARIANTI CONTENGONO LA TAGLIA. `success small`, `info small`…
-//    dicono che questo atomo è la versione piccola, ma la taglia non è una
-//    property: è cablata nel nome del valore. Nel DLS le due taglie sono classi
-//    diverse sullo stesso posto — `icon-small-square icon-square-*` per i box
-//    small (riga 4098) e `icon-round icon-round-*` per large e medium
-//    (righe 4048-4078). Servono due property: `state` (success/info/warning/error)
-//    e `size` (small/round). Così com'è, i box large e medium non hanno un atomo
-//    che li serva e devono ricostruirsi l'icona da soli.
+// 1) LA TAGLIA NON È UNA PROPERTY. Risolta a metà il 18/09: i valori dell'asse
+//    non portano più il suffisso `small` (erano `success small`, `info small`…),
+//    quindi il vocabolario è quello del kit. Ma la taglia resta cablata nel NOME
+//    DEL SET (`.box-message-default-small-icon`) invece di essere un asse: nel DLS
+//    le due taglie sono classi diverse sullo stesso posto — `icon-small-square
+//    icon-square-*` per i box small (riga 4098) e `icon-round icon-round-*` per
+//    large e medium (righe 4048-4078). Servirebbe un secondo asse `size`
+//    (small/round); così com'è, i box large e medium non hanno un atomo che li
+//    serva e si ricostruiscono l'icona da soli.
 // 2) LE ISTANZE ICONA IN FIGMA PUNTANO ALLE VARIANTI SBAGLIATE. Il componente
 //    dichiara `dettaglio/003b-error-m` e `dettaglio/005b-info-m`, cioè le
 //    varianti `b`, mentre il kit usa `003a-error-m` e `005a-info-m` in tutti e

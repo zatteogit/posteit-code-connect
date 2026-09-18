@@ -124,3 +124,4 @@ giro 381 · 18/09 · gradienti (§103-d chiusa), §71 chiusa, base p0/p1 rigener
 giro 382 · 18/09 · §97 §98 §101-a §102-d §102-e chiuse, §100 ridotta (slider a pillola) · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
 giro 384 · 18/09 · sezione Tokens su Foundations + accenti di Tassonomia · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
 giro 387 · 18/09 · commenti aperti letti; §97 RIAPERTA (catena tutta FILL), §87 chiusa, ESCLUSI svuotato · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame)
+giro 389 · 18/09 · §110 chiusa (vocabolario di .box-message-default-small-icon), §111 aperta, snapshot enum rigenerato · 1451243761 3716707128 1553767267 3976820568 · identico 4/4

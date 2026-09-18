@@ -616,7 +616,8 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   `.input-otp`, sei atom a cui il punto è stato aggiunto dopo, e due che non sono varianti di
   scrittura ma **un altro componente**: `.message-state` punta a `.box-message-default-small-icon`
   e `button-default_on-intro` a `button-default_on-color` (quest'ultimo era nella lista dei
-  quindici underscore di questo file, cioè la cache era anche qui). *Un nome scritto accanto a un
+  quindici underscore di questo file, cioè la cache era anche qui). ⚠ **Sanati tutti e undici**: dal
+  18/09 `check_template_names.mjs` risponde «nessun nome stantio». *Un nome scritto accanto a un
   id non è una prova: è una didascalia, e la didascalia è l'unica cosa che una rinomina non
   aggiorna.* Il censimento che le trova è il join nome-per-nome, e dal 12/09 è un gate:
   **`tools/check_template_names.mjs`** contro la fotografia `scratchpad/cc/nomi-set.txt` (267 set,
