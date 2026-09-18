@@ -839,10 +839,14 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   di «commenti da leggere»**: risolvendo il `client_meta.node_id` dei 50 thread aperti (18/09), **45
   non hanno più un bersaglio** — 42 su id irrisolvibili e 3 su ghost. Il triage non legge i
   messaggi, **risolve gli id**, e costa una chiamata.
-  ⚠ **La REST non sa RISOLVERE ma sa CANCELLARE, e solo i commenti PROPRI** (misurato il 18/09):
+  ⚠ **La REST non sa RISOLVERE ma sa CANCELLARE, e solo i commenti PROPRI** (misurato il 18/09, e
+  **ri-provato lo stesso giorno a distanza: identico**):
   `POST /comments/:id/resolve` → **404**, `DELETE /v1/files/:key/comments/:id` → **200 sui 23 thread
-  dell'utente e 403 su tutti e 22 quelli di un'altra persona**. Il 403 è una regola sull'**autore**,
-  non una quota: su 22 su 22 e zero sui propri. La sonda che lo dice senza cancellare niente è una
+  dell'utente e 403 su tutti e 22 quelli di un'altra persona**, col messaggio in chiaro *«You are not
+  allowed to delete that comment»*. Il 403 è una regola sull'**autore**, non una quota: su 22 su 22 e
+  zero sui propri, e `GET /v1/me` dice che il token è di chi **possiede** il file. *Possedere il file
+  dà il diritto di SPUNTARE un commento altrui, non di cancellarlo — cioè esattamente la cosa che la
+  REST non sa fare, quindi da script un thread di terzi non si chiude in nessun modo.* La sonda che lo dice senza cancellare niente è una
   `DELETE` su un id finto — **400** («must be a valid number») vuol dire endpoint vivo e token con
   lo scope, 403 scope mancante, 405 endpoint assente. *E siccome cancellare è irreversibile mentre
   la spunta no, il backup del testo si fa PRIMA e non entra nel repo: sono commenti di terzi.*

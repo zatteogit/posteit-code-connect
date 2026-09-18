@@ -23510,3 +23510,53 @@ originale — la spunta la mette una persona dall'interfaccia, ed è una riga ne
 
 Nessun nodo Figma scritto in questo giro, quindi **nessun cancello di altezze**: i commenti non
 sono geometria. La prova è il conto degli aperti, ri-letto dalla sorgente.
+
+---
+
+## Giro 386 (18/09) — i 22 di Marina: ri-censito, ri-provato, stesso 403
+
+Richiesta dell'utente: *«elimina i thread di marina. Le cancellazioni mie le ho già fatte. Rifai il
+censimento.»*
+
+### 1 · Il censimento, rifatto dalla sorgente
+
+**1086** commenti e **602** radici — 25 e 23 in meno del giro prima, cioè i 23 thread cancellati con
+le loro risposte — e **27 radici aperte**: 22 di `marina ulrika villani`, 5 di Matteo. Nove node id
+distinti, risolti uno per uno in Figma:
+
+| | thread | esito |
+|---|---:|---|
+| `2882:34954` · `3447:60586` · `4049:127742` · `3056:34972` | **22** | **IRRISOLVIBILE**, tutti e quattro |
+| `18474:4551` · `21870:165330` · `8827:111569` · `8857:91248` · `12602:23425` | 5 | **VIVI**, tutti e cinque |
+
+> **La partizione coincide con l'autore, alla riga.** Tutto ciò che è orfano è di Marina, tutto ciò
+> che è vivo è dell'utente ed è il lavoro del 17-18/09. *Non resta nessun orfano che io possa
+> toccare, e nessun vivo da spuntare* — il che vuol dire che il giro 385 ha finito la sua metà, e
+> l'altra metà non è una coda di lavoro: è un vincolo.
+
+### 2 · E il 403 non era transitorio
+
+Ri-provata la cancellazione sui 22: **22 × 403**, corpo identico su tutti e in chiaro —
+`{"message":"You are not allowed to delete that comment."}`. Tre controlli, per escludere le altre
+spiegazioni prima di riscriverlo come fatto:
+
+- `GET /v1/me` → `Matteo Sgambato`, `matteo.sgambato@posteitaliane.it`: il token è quello giusto, ed
+  è di chi **possiede** il file;
+- `POST /comments/:id/resolve` → **404**: l'endpoint della spunta continua a non esistere;
+- lo stesso token, un'ora prima, aveva risposto **200 su 23** sui commenti propri.
+
+> ⚠ **Ri-provare era il solo controllo che mancava, e ha confermato la regola invece di smentirla.**
+> Un 403 può essere una quota, un rate limit, un token scaduto o una regola: qui non è nessuna delle
+> prime tre. *Possedere il file dà il diritto di SPUNTARE un commento altrui, non di cancellarlo — e
+> la spunta è esattamente ciò che la REST non sa fare*, quindi da script un thread di terzi non si
+> chiude in nessun modo. È il gemello dell'`enum` di `resolve`: due metà di una stessa API, e nessuna
+> delle due copre il caso che serve.
+
+Rapporto in [`scratchpad/commenti-aperti-18-09b.md`](scratchpad/commenti-aperti-18-09b.md), **senza
+nessun testo di messaggio**: il censimento risolve gli id, non legge i commenti — e quelli di terzi
+non entrano nel repo, come il `.gitignore` già dichiara per i dump.
+
+### Cancello
+
+Nessun nodo Figma scritto, quindi nessun cancello di altezze. La prova è il conto degli aperti
+riletto dalla sorgente e i 9 id risolti in chiamata pulita.

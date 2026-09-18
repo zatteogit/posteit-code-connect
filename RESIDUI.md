@@ -6938,6 +6938,16 @@ Ri-censiti prima di eseguire: **50** thread aperti (non 51), **45 senza bersagli
 
 Stato dopo: **aperti 27** (5 vivi + 22 di terzi). I 22 restano, e per loro vale la voce originale: la spunta la mette una persona dall'interfaccia. Il testo integrale dei 45 è stato consegnato all'utente come file **prima** della cancellazione, e non entra nel repo — sono commenti di terzi (la stessa regola del `.gitignore` sui dump).
 
+### Ri-censita e ri-provata il 18/09 (giro 386), su richiesta dell'utente — il 403 non era transitorio
+
+Dump nuovo, **1086** commenti e **602** radici (25 e 23 in meno: sono i 23 cancellati con le loro risposte), **27 aperte**. Rapporto in [`scratchpad/commenti-aperti-18-09b.md`](scratchpad/commenti-aperti-18-09b.md), senza nessun testo di messaggio.
+
+**La partizione coincide con l'autore, esattamente**: i **9** node id distinti sono 4 di Marina — `2882:34954` (10 thread), `3447:60586` (10), `4049:127742`, `3056:34972` — e sono **IRRISOLVIBILI tutti e quattro**; i 5 di Matteo sono **VIVI tutti e cinque** (`Scrim` su Overlay, `Tables & figures` su Display, `Tag` e `Messages` su Feedback, `pagine — Homepage` su Pages). *Non resta nessun orfano che io possa toccare, e nessun vivo da spuntare.*
+
+Secondo tentativo sui 22: **22 × 403**, corpo identico e in chiaro — `{"message":"You are not allowed to delete that comment."}`. Con tre controlli per escludere le altre spiegazioni: `GET /v1/me` risponde `Matteo Sgambato` (token giusto, persona che possiede il file), `POST /comments/:id/resolve` risponde ancora **404**, e lo stesso token aveva dato **200 su 23** un'ora prima.
+
+> ⚠ **Ri-provare a un giorno di distanza era il solo controllo che mancava, e ha confermato la regola invece di smentirla.** *Possedere il file dà il diritto di SPUNTARE un commento altrui, non di cancellarlo — e la spunta è esattamente ciò che la REST non sa fare.* I 22 si chiudono solo dall'interfaccia: una riga della lista dell'utente, e da qui nessuna leva.
+
 Testo originale della voce:
 
 ### §96 — I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09)
