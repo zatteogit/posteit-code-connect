@@ -23560,3 +23560,120 @@ non entrano nel repo, come il `.gitignore` già dichiara per i dump.
 
 Nessun nodo Figma scritto, quindi nessun cancello di altezze. La prova è il conto degli aperti
 riletto dalla sorgente e i 9 id risolti in chiamata pulita.
+
+---
+
+## Giro 387 (18/09) — i commenti aperti, letti: un «fallo» mai eseguito, una mia affermazione smentita, e un gate che escludeva la cosa viva
+
+Richiesta dell'utente: *«affronta i commenti aperti»*. Il giro 386 li aveva **contati**; questo li
+**legge**, che è un'altra cosa — e tre dei tre fatti che ne escono, nessun censimento sugli id poteva
+vederli.
+
+### 1 · I 22 di Marina: generici, e ognuno oggi ha un censimento che lo copre
+
+Sono di **dicembre 2024 e primavera 2025**, su nodi che non esistono più, e sono tutti pin brevissimi:
+cinque «font troppo piccolo», sei «spazio errato», «margine a sinistra e destra è errato», «dimensione
+errato», «l'immagine è troppo piccolo», «troppo padding», «frecce grandi», «frecce sono strane»,
+«titolo troppo grande», «mancano tutte le card gialle», «è sbagliata l'onda» (due volte), «footer
+sbagliato».
+
+Non si eseguono uno per uno, e non perché siano orfani: perché **ognuna di quelle classi è oggi un
+censimento chiuso**, fatto sul DOM con perimetro dichiarato, che non esisteva quando il commento è
+stato scritto.
+
+| che cosa dice | dove è stato misurato dopo |
+|---|---|
+| font troppo piccolo / titolo troppo grande | tipografia, 51 pagine × 4 larghezze, **per banda**: 50 firme su 65, l'88% degli elementi |
+| spazio / margine / padding errato | spaziature, **133 881 lati**, join sulla scala: tre valori senza carrier in tutto (§101) |
+| l'immagine è troppo piccola | la fonte per le immagini è `ASSET-GRAFICI.md`, non il DOM (direttiva 09/08) |
+| frecce grandi / strane | slick misurate (tonde 25,19 r=16) e `list-arrow` (scatola 24, freccia 16) |
+| footer sbagliato | il footer è stato rifatto due volte da allora, fino al valore `area=funnel` |
+| card gialle / l'onda | `bg-config` e la famiglia `abstract` — 183 pseudo su 13 pagine, `bg-circle-source.png` e i pattern |
+
+⚠ E **«l'onda» non esiste come parola nel kit**: zero occorrenze di `onda`/`wave` in CSS e markup.
+L'oggetto che nominava è il fondo astratto di Concept B, cioè `bg-circle-complete.svg` e i
+`bg-pattern-abstract-*`. *Un commento che nomina una cosa col nome di chi disegna, e non con quello
+del kit, invecchia peggio di uno che nomina una misura: la misura si ri-fa, il nome va tradotto.*
+
+### 2 · Il commento sul mosaico: l'utente ha ragione e io avevo chiuso la voce sbagliata
+
+Il pin di `1930716084` sta a `(2350, 1376)` dentro `pagine — Homepage`, e risolvendolo si arriva
+**esattamente** al `Heading 3` della prima card nella **colonna destra** del mosaico a **md**: la
+colonna `FILL`. *«no, quando il TITOLO si allunga in questo caso la card non si alza!!»* — vero.
+
+Allungato davvero il titolo, da 30 a 60 px, e riletto in chiamata pulita: **niente si muove.** Non la
+card (212), non la colonna (472), non la riga (504), non la banda (5570). La ragione è che nella
+colonna destra **nessun nodo hugga**: è `FILL` per cinque livelli — `col > card > wrap > panel-wrap` —
+e l'unica foglia `HUG` è il TEXT. Un genitore `HUG` somma il **contenuto** dei figli `FILL`; se anche
+quel contenuto è `FILL`, non c'è niente da sommare, e la colonna vale zero.
+
+Provate e scartate come causa: portare a `FILL` anche la colonna sinistra (**zero pixel mossi**, e il
+titolo lungo continua a non alzare niente — ripristinata, perché così si toglie l'unico nodo che
+definisce l'altezza) e spegnere il `clipsContent` del `wrap` (la riga resta **504**: il ritaglio decide
+se il di più si **vede**, non se il genitore **cresce**).
+
+> ⚠⚠ **§97 era stata chiusa contando lo sbordo A RIPOSO, e questo difetto è latente.** Il censimento
+> del giro 381 cercava «contenuto che eccede la scatola del figlio `FILL`»: qui non eccede niente,
+> perché i titoli sono corti. *Il predicato che regge non guarda la scatola — guarda se in ogni ramo
+> esiste un nodo che HUGGA, e si prova muovendo il contenuto.* Riaperta, con la catena scritta e le due
+> uscite: la card si chiama `card-picture_mosaic_stretch`, cioè **è nata per seguire**, e farla
+> spingere vuol dire cambiare una main condivisa.
+
+### 3 · E il limite che questo file dichiarava era falso
+
+`CLAUDE.md` diceva che una riga con **tutti** i figli `FILL` sul counter axis collassa. Misurato in
+sandbox su tre righe gemelle, lette in chiamata pulita, poi allungando il contenuto del figlio
+**corto**:
+
+| modo | dopo aver allungato il CORTO |
+|---|---|
+| tutti `HUG` | riga 120, l'altro resta **60** → non equalizza |
+| uno `FILL` uno `HUG` | riga 120, l'altro resta **60** → non equalizza |
+| **tutti `FILL`** | riga 120, **tutti e due 120** → equalizza nei due versi |
+
+Non collassa: hugga al massimo e stira tutti. **E nemmeno con `WRAP`** — una linea `120/120/120`, due
+linee ogni linea col proprio massimo. Cioè `tutti FILL` è la forma **giusta**, l'unica che riproduce
+`doEqualize` nei due versi; il limite vero è l'altro, che il file dice già altrove (*in `WRAP` Figma
+pareggia per LINEA, il kit per GRUPPO*).
+
+> **Secondo limite dichiarato che cade in due giorni**, dopo il gap negativo del giro 381. *Un limite
+> dichiarato non invecchia come una misura: invecchia peggio, perché nessuno lo ri-misura e chi lo
+> legge smette di provare.*
+
+### 4 · Il gate escludeva le uniche quattro bande vive
+
+Lanciando il cancello: **`frameTotali: 200` e `n: 50`** invece di 204 e 51. Si è **rifiutato** — e non
+per un difetto mio: `ESCLUSI = ['22542:125040']` era il duplicato di `index · MyPoste` che §87 chiedeva
+di cancellare, e l'utente l'ha risolto **cancellando l'originale** (`14272:107473`, che oggi non si
+risolve più) e tenendo la copia. Le quattro bande vive sono quindi proprio il sottoalbero che il gate
+scartava.
+
+Le altezze della copia combaciano con la base in repo alla quarta cifra
+(`5411,6401 · 4598,6401 · 4280,6396 · 4304,6396`), quindi **la copia è l'originale** e non c'è niente
+da ri-misurare: lista svuotata, storia scritta accanto, §87 chiusa.
+
+> ⚠⚠ **Una lista di esclusione scritta su un id è una fotografia con una data, e quando il problema che
+> la giustificava viene risolto non diventa inerte: diventa il difetto.** Vale per ogni `ESCLUSI`,
+> `TAGLIATE` e `dichiarato` di questo repo. *A dirlo non è stata l'impronta — che si legge come
+> «qualcosa si è mosso» e manda a cercare una geometria — ma il TOTALE ATTESO*, cioè la guardia messa
+> dopo aver perso `menu` il 14/08. Terza volta che paga.
+
+### 5 · Restano tre risposte e un lavoro
+
+- **`1931036148` — «fallo»**: unire `box-message` large/medium/small in un set solo. La mia analisi
+  offriva (a) l'unione con `breakpoint=all` e le property fuse, oppure (b) lasciare i tre set; il
+  «fallo» risponde a *«se vuoi (a) la faccio»*, quindi vale **(a)**. È una migrazione con 32 varianti e
+  88 consumatori: giro suo.
+- **`1931037681`** — il `tag` `recommended` identico a `base` *perché lo è nel kit*: aspetta una
+  decisione kit-side (CENSIMENTO §43), non mia.
+- **`1931098380`** — *«immagino che pure questa diventi un bb»* su `Tables & figures`: da misurare col
+  predicato degli ospiti (§8).
+- **`1932106015`** — *«li separerei e li renderei atom di modal, offcanvas…»* sullo `Scrim`: da
+  misurare quanti lo istanziano.
+
+### Cancello
+
+Quattro impronte **identiche** al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568), somme
+identiche, **204 frame**, 51 righe per parte, zero sbordi — con `ESCLUSI` vuoto, che è la correzione di
+questo giro. Le prove di allungamento del titolo e lo spegnimento del ritaglio sono state tutte
+ripristinate e verificate in chiamata pulita.

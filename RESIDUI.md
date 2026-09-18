@@ -6239,7 +6239,31 @@ passa da 32 a 36 di altezza: invisibile e senza effetti, perché non dipinge e s
   `box-message-head-my-poste`, i tre `box-message-rack-*` e `.box-message-default-small-icon`:
   hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha confrontate col DOM.
 
-## §87 — Il duplicato `22542:125040` su `MyPoste — pagine`: da cancellare dall'interfaccia
+## ~~§87~~ — CHIUSA il 18/09 (giro 387): l'utente ha cancellato **l'originale** e tenuto la copia
+
+**Risolta, ma non nel verso che questa voce prevedeva** — ed è la ragione per cui va riletta tutta.
+L'utente ha cancellato `14272:107473`, cioè **l'originale**, e ha lasciato vivo `22542:125040`. Il
+risultato è corretto: sulla page c'è **una sola** `index · MyPoste (area clienti)`, le sue quattro
+bande sono `22542:125041/3/5/7`, e le altezze combaciano con la base in repo alla quarta cifra —
+`5411,6401 · 4598,6401 · 4280,6396 · 4304,6396`. Geometricamente la copia **è** l'originale.
+
+⚠ **Ma l'esclusione del gate era scritta sull'id della copia, quindi da quel momento il cancello
+scartava le uniche bande vive**: `frameTotali: 200` e `n: 50` invece di 204 e 51. Si è **rifiutato**,
+che è il verso giusto in cui sbagliare, e a dirlo è stato il **totale atteso** — non l'impronta, che
+si sarebbe letta come «qualcosa si è mosso» e avrebbe mandato a cercare una geometria.
+
+> ⚠⚠ **Una lista di esclusione scritta su un id è una fotografia con una data, e quando il problema
+> che la giustificava viene risolto non diventa inerte: diventa il difetto.** Vale per ogni
+> `ESCLUSI`, `TAGLIATE`, `dichiarato` di questo repo — sono tutte deroghe che sopravvivono alla
+> loro ragione. *Il predicato che le tiene oneste non è rileggerle: è che il gate conti anche la
+> popolazione SANA, perché è l'unico numero che cambia quando la deroga smette di servire.*
+
+`tools/gate/dump_altezze.js` ha ora `ESCLUSI = []` con la storia scritta accanto, e le quattro
+impronte sono tornate identiche al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+Testo originale della voce:
+
+### §87 — Il duplicato `22542:125040` su `MyPoste — pagine`: da cancellare dall'interfaccia
 
 **Che cos'è.** Quattro frame di pagina in più su `Pages / MyPoste / MyPoste — pagine`: un
 duplicato delle quattro bande di `index · MyPoste (area clienti)`, nominato
@@ -6969,7 +6993,102 @@ per nodo, con id e data, nel file citato.
 > una nota attaccata a un nodo: quando il nodo muore la nota resta, e nessun conteggio di
 > «commenti aperti» dice che è vuota.*
 
-## ~~§97~~ — CHIUSA il 18/09 (giro 381): misurato, morde su 9 righe su 1086 e nessuna collassa
+## §97 — ⚠ RIAPERTA il 18/09 (giro 387): la chiusura misurava lo sbordo A RIPOSO, e il difetto è LATENTE
+
+Riaperta dall'utente su commento Figma (`1930716084`), con tre parole: *«no, quando il TITOLO si
+allunga in questo caso la card non si alza!!»*. Il pin cade su `12602:23425` a `(2350, 1376)`, e
+risolvendolo si arriva **esattamente** al `Heading 3` della prima card nella **colonna destra** del
+mosaico di `home` a **md** — cioè la colonna `FILL`. Ha ragione lui, e la voce era stata chiusa su un
+predicato che non poteva vedere questo caso.
+
+### Perché la chiusura non teneva
+
+Il censimento del giro 381 contava *«contenuto che eccede la scatola del figlio `FILL`»* — cioè lo
+**sbordo di oggi**. Qui non sborda niente a riposo: i titoli sono corti e tutto ci sta. Il difetto è
+l'**incapacità strutturale di crescere**, che si manifesta solo quando il contenuto cambia.
+
+> ⚠⚠ **Un predicato che misura il sintomo a riposo non trova un difetto latente, e lo assolve con un
+> numero.** È la classe «un clamp che assorbe» vista dall'altro lato: là il difetto c'è sempre e si
+> vede solo dove il clamp non morde; qui il difetto è sempre, e non si vede **mai** finché il
+> contenuto non si muove. *Il predicato che regge non guarda la scatola: guarda se esiste, nella
+> catena, un nodo che HUGGA.*
+
+### La misura, fatta muovendo davvero il contenuto
+
+Allungato il titolo della card di destra da 30 a 60 px di altezza, in chiamata transazionale, e
+riletto in chiamata pulita:
+
+| | prima | dopo |
+|---|---:|---:|
+| titolo | 30 | **60** |
+| card | 212 | **212** |
+| colonna destra | 472 | **472** |
+| riga | 504 | **504** |
+| banda md | 5570 | **5570** |
+
+**La catena, e dove si spezza.** Dalla riga in giù, il sizing verticale è:
+
+```
+row-cards   HUG        ← l'altezza la detta il figlio che hugga
+├─ col sx   HUG  472   ← è LUI a dettare: unico nodo che hugga
+└─ col dx   FILL 472
+   └─ card-picture_mosaic_stretch  FILL 212   (HORIZONTAL)
+      └─ wrap                      FILL 210   (HORIZONTAL, clipsContent)
+         ├─ .media-picture-image   FILL 208
+         └─ panel-wrap             FILL 208   ← contenuto 216: 8 px mangiati
+            └─ Heading 3           HUG   60
+```
+
+Nella colonna destra **nessun nodo hugga**: è `FILL` a ogni livello fino alla foglia. Un genitore
+`HUG` somma i contributi dei figli, e il contributo di un figlio `FILL` è il proprio **contenuto** —
+ma se anche quel contenuto è `FILL`, non c'è nessun contributo da sommare. Quindi la colonna destra
+vale **zero** nel calcolo della riga, e la riga segue solo la sinistra.
+
+**Due cose provate e scartate come causa:**
+
+1. *«manca il `FILL` sulla colonna sinistra»* — portata a `FILL` anche quella: **zero pixel mossi**
+   (riga 504, entrambe 472), e il titolo lungo continua a non alzare niente. Ripristinata, perché
+   con entrambe `FILL` si toglie l'unico nodo che definisce l'altezza;
+2. *«è il ritaglio del `wrap`»* — spento `clipsContent`: la riga resta **504**. Il ritaglio decide se
+   il di più si **vede**, non se il genitore **cresce**.
+
+### E il limite che questo file dichiarava è FALSO
+
+`CLAUDE.md` diceva che una riga con **tutti** i figli `FILL` sul counter axis collassa, perché niente
+definisce l'altezza. Misurato in sandbox su tre righe gemelle (una per modo), lette in chiamata
+pulita, poi allungando il contenuto del figlio **corto**:
+
+| modo | riga | corto | alto | dopo aver allungato il CORTO |
+|---|---:|---:|---:|---|
+| tutti `HUG` | 60 | 15 | 60 | riga **120**, alto resta **60** → non equalizzato |
+| uno `FILL` uno `HUG` | 60 | 60 | 60 | riga **120**, alto resta **60** → non equalizzato |
+| **tutti `FILL`** | 60 | 60 | 60 | riga **120**, **tutti e due 120** → equalizzato nei due versi |
+
+Non collassa: hugga al massimo del contenuto e stira tutti. **E nemmeno con `WRAP` acceso** — su una
+linea dà `120/120/120`, su due linee ogni linea prende il proprio massimo (`120` e `60`). Il limite
+vero è quello che il file dice già altrove — *in una riga `WRAP` Figma pareggia per LINEA e il kit per
+GRUPPO* — mentre il «collasso» non esiste in questo runtime.
+
+> **Il `FILL` su tutti i figli è dunque la forma GIUSTA, ed è la sandbox a dirlo: riproduce
+> `doEqualize` in tutti e due i versi.** Non basta da solo perché la catena dentro la colonna deve
+> contenere un nodo che hugga — e nel mosaico non ce n'è.
+
+### Che cosa resta da decidere (è una scelta, non una misura)
+
+La card del mosaico si chiama `card-picture_mosaic_stretch`: **è nata per seguire**, e per farla
+spingere bisogna che `panel-wrap` (e quindi `wrap` e la card) huggi — cioè cambiare il modello di una
+main condivisa. Due uscite, e la differenza non è tecnica:
+
+- **(a)** la colonna usa la card **non-stretch** (che hugga) e a stirarla è la colonna: fedele al kit,
+  dove `doEqualize` scrive `min-height` su ogni membro e **ognuno** può spingere;
+- **(b)** resta lo `stretch` e si accetta che il titolo lungo venga tagliato, dichiarandolo.
+
+La (a) è quella fedele. Prima di eseguirla va contato chi consuma `card-picture_mosaic_stretch` e
+`card-picture_stretch`, perché la resa cambia dove il contenuto eccede — che è il punto.
+
+Testo della chiusura del giro 381, che resta valido per le altre 1085 righe:
+
+### ~~§97~~ — CHIUSA il 18/09 (giro 381): misurato, morde su 9 righe su 1086 e nessuna collassa
 
 Il censimento che la voce chiedeva, fatto a **md** — la banda dove l'equalizzazione del kit morde e il wrap non c'è (a xs `doEqualize` è **spenta**, quindi lì il `FILL` non riproduce niente). Perimetro dichiarato: le **22 schermate che il kit equalizza** (grep di `equalize*` sul markup), **17 869 nodi**.
 

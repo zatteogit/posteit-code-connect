@@ -1547,8 +1547,21 @@ dichiara questa riga.
   del contenuto** — e pareggia **tutti gli elementi del selettore insieme**, non per riga
   visiva. In Figma si riproduce con `minHeight` sull'elemento, oppure `layoutSizingVertical:
   'FILL'` **sui figli** (`counterAxisAlignItems` non accetta `STRETCH`).
-  ⚠ In una riga `WRAP`, se **ogni** figlio è `FILL` sul counter axis niente definisce
-  l'altezza della linea e la riga collassa: il `FILL` va solo sui corti.
+  ⚠⚠ **«Se ogni figlio è `FILL` la riga collassa» è FALSO, e il `FILL` su TUTTI è la forma
+  giusta** (ri-misurato il 18/09 in sandbox, tre righe gemelle lette in chiamata pulita e poi
+  allungando il contenuto del figlio **corto**): `tutti HUG` e `uno FILL uno HUG` fanno crescere
+  la riga ma lasciano l'altro fermo — cioè **non** equalizzano; `tutti FILL` dà `120/120/120`, cioè
+  `doEqualize` in **tutti e due i versi**. E nemmeno `WRAP` lo rompe: su una linea `120/120/120`, su
+  due linee ogni linea prende il proprio massimo. Il limite vero è l'altro, che questo file dice già:
+  *in una riga `WRAP` Figma pareggia per LINEA e il kit per GRUPPO.*
+  ⚠ **Ma il `FILL` su tutti non basta: un figlio `FILL` contribuisce al `HUG` del genitore col
+  proprio CONTENUTO, quindi una catena FILL fino alla foglia contribuisce ZERO.** Sul mosaico di
+  `home` la colonna destra è `FILL` a cinque livelli (`col > card > wrap > panel-wrap`) e l'unica
+  foglia `HUG` è il TEXT: allungando quel titolo da 30 a 60 **non si muove niente** — né la card, né
+  la colonna, né la riga, né la banda — e il ritaglio non c'entra (spento, resta identico). *Il
+  predicato che dice se una riga equalizza davvero non è il sizing dei figli: è se in ogni ramo
+  esiste un nodo che HUGGA*, e va provato muovendo il contenuto, perché a riposo non sborda niente
+  (RESIDUI §97).
   ⚠ **E sul figlio `FILL` il contenuto non può crescere: il di più viene TAGLIATO** (misurato il
   17/09 sul mosaico di `home`, allungando i titoli in una chiamata transazionale). Dal lato `HUG`
   il modello è giusto — titolo 30 → 90 fa card 448 → 508 e **entrambe** le colonne 472 → 532 — ma

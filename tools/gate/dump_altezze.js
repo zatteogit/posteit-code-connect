@@ -37,14 +37,21 @@ const BANDE = ['xs', 'sm', 'md', 'lg'];
 // verso `use_figma`: si costruisce da `String.fromCharCode`, altrimenti la camminata
 // risponde `frames: 0` senza fallire.
 const RXFRAME = new RegExp('^(.*) ' + String.fromCharCode(8212) + ' (xs|sm|md|lg)$');
-// ESCLUSIONE DICHIARATA (12/09). Su `Pages / MyPoste / MyPoste — pagine` c'e' un DUPLICATO
-// delle quattro bande di `index · MyPoste (area clienti)` — `myposte-index · MyPoste (area
-// clienti)`, id 22542:125040, a y=0 sopra l'originale 14272:107473 — che la base in repo
-// (`scratchpad/ciclo-schermate/grezzo/parti/p*.txt`, 204 righe) NON contiene: e' nuovo. La
-// cancellazione la fa l'utente dall'interfaccia (RESIDUI §87): qui si SCARTA, e il numero di
-// sottoalberi scartati esce nel risultato. Un gate che scarta in silenzio assolve se' stesso.
-// Quando il duplicato sara' cancellato, questa lista torna vuota e il conto regge da solo.
-const ESCLUSI = ['22542:125040'];
+// ESCLUSIONE RIENTRATA (18/09). Dal 12/09 questa lista conteneva 22542:125040, il DUPLICATO
+// delle quattro bande di `index · MyPoste (area clienti)` su `Pages / MyPoste / MyPoste —
+// pagine`, in attesa che l'utente lo cancellasse dall'interfaccia (RESIDUI §87). L'utente lo
+// ha risolto cancellando l'ORIGINALE (14272:107473, che oggi non si risolve piu') e tenendo
+// la copia: le quattro bande vive sono quindi 22542:125041/3/5/7, cioe' proprio il sottoalbero
+// che questa lista scartava.
+// ⚠ COSTO: il gate ha risposto `frameTotali: 200` e `n: 50` — cioe' si e' RIFIUTATO, che e' il
+// verso giusto in cui sbagliare, ma per un'esclusione stantia e non per un difetto. *Una lista
+// di esclusione scritta su un id e' una fotografia con una data: quando il problema che la
+// giustificava viene risolto, non diventa inerte — diventa il difetto.* La guardia che l'ha
+// detto non e' l'impronta (sarebbe stata «qualcosa si e' mosso») ma il TOTALE ATTESO.
+// Le quattro altezze della copia combaciano con la base in repo alla quarta cifra
+// (5411,6401 · 4598,6401 · 4280,6396 · 4304,6396) e le quattro impronte sono tornate identiche,
+// quindi la copia E' l'originale: niente da ri-misurare, e la lista torna vuota.
+const ESCLUSI = [];
 let scartati = 0;
 const righe = [];
 const stantie = [];
