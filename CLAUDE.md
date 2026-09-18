@@ -1394,12 +1394,36 @@ e confrontare il valore risolto contro tutte e quattro le bande accusa proprio l
 «senza stile» diventano **15**, e la copertura passa a **50 firme su 65, l'88% degli elementi**.
 La rampa dell'`h1` è `28/42` (xs, sm) → `36/44` (md) → `48/56` (lg).
 
-Fatti del kit da qui: il **link di colonna del footer è 14/22** (`core.css:12585-12588`, costante)
-e si vede solo da md perché a xs/sm la colonna sta in un accordion **chiuso**; il **toggle
-dell'accordion è Semi Bold**, non Bold; il sottotitolo di abstract a lg è **24/36**. Tutti e tre
-divergono dal file: RESIDUI §102. ⚠ E il `14/24` dell'altro link di footer **non è dichiarato nel
-CSS: è la line box EREDITATA** dal `16/24` del contenitore — un `a` più piccolo dentro un genitore
-con interlinea assoluta, che è un fatto vero e non un errore.
+Fatti del kit da qui, tutti e tre veri — ma **uno solo era una divergenza del file**, e le altre
+due sono la stessa lezione vista due volte (ri-misurate il 18/09, giro 379):
+
+- il **toggle dell'accordion è Semi Bold**, non Bold, ed **era** un difetto: lo stile dichiarava
+  700 con `ls 0`, e nel kit quella combinazione **non esiste** — i 600/`ls 0` sono 180 elementi su
+  8 pagine, e gli unici 700 su `a.accordion-toggle` sono 8 nodi su una pagina **con `ls 0,16`**,
+  cioè un titolo. Il 600 il toggle non lo dichiara: lo **eredita** dall'`hN` che lo contiene
+  (`core.css:260-292`). Corretto, cancello identico 4/4;
+- il **link di colonna del footer dichiara 14/22** (`core.css:12585-12588`) e il file porta 24 —
+  ⚠ **e il file ha ragione**: quel 22 sta sull'`a`, che è **inline**, e l'altezza della riga la
+  decide la **line box**, cioè il massimo fra lo strut del blocco (`li`, 16/24) e gli inline
+  dentro. Il `li` misura **36 a una riga e 60 a due**: 12 di padding più **24 per riga**. *Una
+  `line-height` su un elemento inline non è l'altezza della riga in cui rende*, e un TEXT di Figma
+  deve portare la line box, non la dichiarazione;
+- il **sottotitolo di abstract a lg è 24/36**, e il file **lo fa già**: `fontSize` e `lineHeight`
+  sono legati a `component/abstract/subtitle/*` nella collection `Responsive`, con `lg` che punta a
+  `semantic/typography-variant/body/*` — cioè al `pop`. ⚠ A dire il contrario è stato il join,
+  perché **dal lato dello STILE l'API restituisce un valore solo**, quello del modo di default: la
+  trappola che questa stessa sezione dichiara due paragrafi sopra, applicata a sé stessa.
+
+> ⚠⚠ **Un join «per banda» lo è solo se lo sono TUTTI E DUE i lati.** Il giro 374 ha risolto il
+> lato KIT alle quattro larghezze e ha letto il lato FIGMA al modo di default: su dieci stili
+> responsive su 82 il confronto è quindi fra il kit a lg e il file a xs, e accusa proprio i dieci
+> che sono cablati bene. Il correttivo è leggere il carrier (`boundVariables` + `valuesByMode`), non
+> il valore risolto dello stile — e il predicato che lo dice in una riga è *«questo stile ha campi
+> legati?»*: se sì, il suo numero non è un numero, è quattro.
+
+⚠ E il `14/24` dell'altro link di footer **non è dichiarato nel CSS: è la line box EREDITATA** dal
+`16/24` del contenitore — che è lo stesso meccanismo del punto due, e quando l'ho scritto la prima
+volta l'ho applicato al fratello invece che al bersaglio.
 
 ### Le spaziature (censite sul DOM il 17/09, `tools/gate/sonda_spacing.mjs` — non ri-derivare)
 

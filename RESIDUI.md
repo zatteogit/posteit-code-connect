@@ -7074,11 +7074,38 @@ certamente centrature; le firme piccole (`picture-wrap` 24 su 2 pagine, `img.pul
 la conseguenza pratica è che la popolazione dei gradini 12 · 24 · 4 · 32 è un **limite inferiore**
 di pochi punti percentuali.
 
-## §102 — 🟡 Tipografia: quattro difetti misurati, e tre muovono la resa (17/09)
+## §102 — 🟡 Tipografia: di quattro «difetti», UNO era del file (17/09, ri-misurata il 18/09)
+
+> ⚠ **Ri-misurata il 18/09 prima di eseguire (giro 379), e il verdetto è cambiato su due voci su
+> tre.** §102-b era vera e è corretta; **§102-a e §102-c non erano difetti** — la prima confonde la
+> `line-height` di un inline con la line box che rende, la seconda legge uno stile responsive al
+> suo modo di default. Restano aperte §102-d e §102-e. *Su venti voci ri-misurate il 04/09 dodici
+> non descrivevano più il difetto che dichiaravano: qui sono due su tre, e la causa è la stessa —
+> il predicato, non il file.*
 
 Dal join del giro 374 (`tools/gate/sonda_typo.mjs`, dati in `scratchpad/typo/`). L'unità è la
 **combinazione** (corpo, interlinea, peso, spaziatura), e il lato sinistro è risolto **per banda**
 perché dieci stili su 82 hanno i campi legati a variabili responsive.
+
+### ~~§102-a~~ — CHIUSA il 18/09 (giro 379): NON era un difetto, e il file ha ragione
+
+Ri-misurata prima di eseguire, come la regola chiede. Il `22` sta sull'`a`, che è **inline**: a
+decidere l'altezza della riga è la **line box**, cioè il massimo fra lo strut del blocco (il `li`,
+16/24) e gli inline che contiene. E il kit lo rende: il `li` misura **36 a una riga e 60 a due** —
+12 di padding più **24 per riga**. La descrizione dello stile lo diceva già, misurata dal DOM su
+`home` a 1024 e 1334; la voce l'aveva scritta il join, che confronta la dichiarazione dell'`a` col
+valore dello stile.
+
+> **Una `line-height` su un elemento INLINE non è l'altezza della riga in cui rende, e un TEXT di
+> Figma deve portare la line box.** Le due quantità hanno lo stesso nome e la stessa unità, quindi
+> un join non le distingue: a distinguerle è la scatola del blocco, che si misura una volta e vale
+> per tutta la famiglia.
+
+⚠ E la voce conteneva già la chiave, applicata al fratello: *«va verificato che lo stile gemello
+`.component/footer/link` (14/24) sia invece giusto: nel kit quel 24 non è dichiarato, è ereditato»*.
+Il meccanismo era lo stesso; l'avevo usato per assolvere l'altro e non per assolvere questo.
+
+Testo originale della voce:
 
 ### §102-a — Il link di colonna del footer: dichiarato 14/24, il kit rende 14/22
 
@@ -7095,12 +7122,55 @@ verificato che lo stile gemello `.component/footer/link` (14/24) sia invece gius
 24 non è dichiarato, è **eredit­ato** dal `16/24` del contenitore — cioè è la line box di un
 antenato, che è un fatto vero e non un errore.
 
+### ~~§102-b~~ — CORRETTA il 18/09 (giro 379): era l'unica vera delle tre
+
+`.component/accordion/toggle` portava **Inter Bold** col `fontWeight` legato a
+`typography/weight/bold`; ora è **Inter Semi Bold** legato a `typography/weight/semibold` — il
+gemello **nella stessa collection** (`Semantic`), così la catena di tier non cambia (`Semantic` →
+`Primitives`, 600).
+
+**Perché era vera, e con due prove invece di una.** Lo stile dichiarava `700` con `ls 0`, e nel kit
+quella combinazione **non è realizzata da nessuna firma**: i `16/20 600 ls 0` sono **180 elementi su
+8 pagine**, e gli unici `700` su `a.accordion-toggle` sono **8 nodi su una pagina con `ls 0,16`** —
+cioè un titolo, non questo. E il 600 il toggle non lo dichiara: lo **eredita** dall'`hN` che lo
+contiene (`h1..h6 { font-weight: 600 }`, `core.css:260-292`), perché
+`.panel-group-accordion .panel-heading .accordion-toggle` (`core.css:10682-10685`) porta solo
+`line-height: 1.25rem`. Scritto nella descrizione dello stile.
+
+**Cancello: identico 4/4** — impronte `1451243761 · 3716707128 · 1553767267 · 3976820568`, somme
+`207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero sbordi, zero stantie. Un
+peso non impagina, ed è la prima volta che questo file lo **misura** invece di dedurlo — con la
+cautela che il cancello delle altezze non può vedere un peso per costruzione, quindi la prova della
+resa è lo screenshot del set `accordion` (`scratchpad/typo/accordion-semibold.png`).
+⚠ Il cancello è stato lanciato **dopo aver toccato un consumatore** (round-trip dei `characters` su
+un TEXT dello stile): una corsa subito dopo una scrittura su uno STILE è stantia, e questo file l'ha
+già pagato due volte.
+
+Testo originale della voce:
+
 ### §102-b — `.component/accordion/toggle` dichiara Bold dove il kit rende Semi Bold
 
 16/20: il kit rende **600** su 180 elementi in 8 pagine, lo stile dichiara **700**. È il
 rilevatore più forte del giro perché **si conferma dai due versi del join**: la firma a 600 non ha
 stile *e* lo stile a 700 non è realizzato da nessuna firma. Correzione di un campo, ma cambia il
 peso di un titolo di accordion su 8 pagine: la resa si muove.
+
+### ~~§102-c~~ — CHIUSA il 18/09 (giro 379): il file lo fa GIÀ, e la voce era la trappola dei modi
+
+`component/abstract/subtitle/font-size` e `/line-height` stanno nella collection **`Responsive`**,
+e a `lg` puntano a `semantic/typography-variant/body/size|line-height/large` — cioè al `pop`. Il
+carrier c'è, è quello dei dieci fratelli, e la descrizione dello stile dichiara già la ragione
+(`.display-pop .abstract-subtitle` vive dentro `@media (min-width: 1200px)`, `core.css:14375`).
+
+⚠ **A dire il contrario è stato il join, e la ragione è la trappola che `CLAUDE.md` dichiara due
+paragrafi sopra la sezione che l'ha scritta**: `getLocalTextStylesAsync` restituisce **un** valore
+per campo, quello del modo di **default** (xs), quindi lo stile «legge» 20/28 anche quando a lg
+risolve 24/36. Il giro 374 aveva risolto per banda il lato **kit** e non il lato **file**.
+
+> **Un join «per banda» lo è solo se lo sono tutti e due i lati.** E il predicato che lo dice in una
+> riga è *«questo stile ha campi legati?»*: se sì, il suo numero non è un numero — è quattro.
+
+Testo originale della voce:
 
 ### §102-c — `.component/abstract/subtitle` è statico e il kit è responsive
 

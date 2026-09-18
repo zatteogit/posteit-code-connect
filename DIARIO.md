@@ -22987,3 +22987,79 @@ entità.
 Nessuna geometria toccata: quattro descrizioni di variabile e due colori di tratto su COMPONENT_SET,
 che sono cromo del canvas. Il cancello delle altezze non è stato lanciato, e **questa riga è la
 dichiarazione**. Ultimo cancello valido: giro 372, identico 4/4.
+
+## Giro 379 (18/09) — Le tre correzioni tipografiche: una era vera, e le altre due erano il predicato
+
+L'utente ha approvato **correggi tutte e tre** le divergenze tipografiche di §102. Ri-misurate prima
+di eseguire — regola del file, e mai stata così redditizia: **due su tre non erano difetti**, e per
+la stessa ragione vista da due lati diversi.
+
+### 1 · §102-b era vera: il toggle dell'accordion, con due prove invece di una
+
+Lo stile `.component/accordion/toggle` dichiarava **Inter Bold** (700) con `ls 0`. Il censimento
+tipografico del DOM lo falsifica dai due versi:
+
+| firma nel kit su `a.accordion-toggle` 16/20 | n | pagine | che cos'è |
+|---|---:|---:|---|
+| peso **400** `ls 0` | 620 | 37 | il toggle del **footer** (`.component/footer/accordion-toggle`, già dichiarato Regular) |
+| peso **600** `ls 0` | **180** | **8** | il `.panel-group-accordion`, cioè **questo** |
+| peso **700** `ls 0,16` | 8 | 1 | un **titolo**: la letter-spacing lo tradisce |
+
+Cioè la combinazione che lo stile dichiarava — 700 con `ls 0` — **non esiste nel kit**. E il 600 il
+toggle non lo dichiara: lo **eredita** dall'`hN` che lo contiene (`h1..h6 { font-weight: 600 }`,
+`core.css:260-292`), perché `.panel-group-accordion .panel-heading .accordion-toggle`
+(`core.css:10682-10685`) porta solo `line-height: 1.25rem`.
+
+Corretto: `fontName` a Inter Semi Bold e `fontWeight` ri-puntato a `typography/weight/semibold`, il
+gemello **nella stessa collection** (`Semantic`), così la catena di tier resta `Semantic → Primitives`
+e non si scavalca un livello. Ragione scritta nella descrizione.
+
+**Cancello identico 4/4** — `1451243761 · 3716707128 · 1553767267 · 3976820568`, somme
+`207469,8377 · 158823,5955 · 156673,8374 · 155964,4236`, 204 frame, zero sbordi, zero stantie.
+⚠ Lanciato **dopo aver toccato un consumatore** (round-trip dei `characters` su un TEXT dello
+stile), perché una corsa subito dopo una scrittura su uno STILE è stantia — questo file l'ha già
+pagato due volte. E siccome un peso è **per costruzione** invisibile a un cancello di altezze, la
+prova della resa è lo screenshot del set (`scratchpad/typo/accordion-semibold.png`).
+
+### 2 · §102-a non era un difetto: una `line-height` su un INLINE non è l'altezza della riga
+
+Il kit dichiara `line-height: 1.375rem` (22) su `footer … ul.footer-column li a`, il file porta 24,
+e la voce chiedeva di correggere 1 650 elementi su 33 pagine. **Il file ha ragione.** Quel 22 sta
+sull'`a`, che è inline: l'altezza della riga la decide la **line box**, cioè il massimo fra lo strut
+del blocco — il `li`, che è 16/24 — e gli inline che contiene. E il kit lo rende: il `li` misura
+**36 a una riga e 60 a due**, cioè 12 di padding più **24 per riga**. Un TEXT di Figma deve portare
+la line box, non la dichiarazione.
+
+⚠ **La descrizione dello stile lo diceva già**, misurata dal DOM su `home` a 1024 e 1334 — e la voce
+conteneva la chiave applicata al FRATELLO: *«va verificato che lo stile gemello
+`.component/footer/link` sia invece giusto: nel kit quel 24 non è dichiarato, è ereditato»*. Lo
+stesso meccanismo, usato per assolvere l'altro e non per assolvere questo.
+
+> **Due quantità con lo stesso nome e la stessa unità non sono la stessa quantità, e un join non lo
+> sa.** `line-height` dell'`a` e altezza della riga del `li` si scrivono identiche e misurano cose
+> diverse: a separarle è la scatola del blocco, che si misura una volta e vale per la famiglia.
+
+### 3 · §102-c non era un difetto: il file è già responsive, e la voce è la trappola dei MODI
+
+`component/abstract/subtitle/font-size` e `/line-height` stanno in **`Responsive`** e a `lg`
+puntano a `semantic/typography-variant/body/*`, cioè al `pop`: il sottotitolo **rende già 24/36 a
+lg**, col carrier dei dieci fratelli, e la descrizione dello stile dichiara anche la media query
+(`core.css:14375`).
+
+A dire il contrario è stato il join, e la ragione è la trappola che `CLAUDE.md` scrive **due
+paragrafi sopra la sezione che l'ha prodotta**: `getLocalTextStylesAsync` restituisce **un** valore
+per campo, quello del modo di default (xs). Il giro 374 aveva risolto per banda il lato **kit** e
+non il lato **file**.
+
+> ⚠⚠ **Un join «per banda» lo è solo se lo sono TUTTI E DUE i lati.** Dieci stili su 82 sono
+> responsive: su quei dieci il confronto era fra il kit a lg e il file a xs, e accusava proprio i
+> cablati bene. Il predicato che lo dice in una riga è *«questo stile ha campi legati?»* — se sì,
+> il suo numero non è un numero, è quattro.
+
+### Cancello
+
+Una scrittura sola (un peso su uno stile), cancello identico 4/4 dopo aver toccato un consumatore,
+screenshot del set a prova della resa. Le due voci false sono chiuse **con la misura che le
+falsifica**, non cancellate: `RESIDUI.md` §102-a e §102-c tengono il testo originale sotto la
+smentita, perché è la forma che impedisce di riaprirle fra un mese. E `CLAUDE.md` è corretto nel
+punto che le dichiarava fatti: i tre numeri del kit sono veri, «tutti e tre divergono dal file» no.
