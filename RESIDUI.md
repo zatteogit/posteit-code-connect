@@ -4868,6 +4868,53 @@ costruire.
 `form-row` era **già** senza modo esplicito, quindi lì il legame funziona da subito — e non ha
 consumatori sulle 204 bande: vive nelle ricomposizioni dello stress test, ed è lì che va messo.
 
+#### 72z-bis · Il secondo giro: gli altri componenti di form — 🔴 tre difetti nuovi, 18/09
+
+Perimetro: `file-upload`, `list-file`/`list-file-item`, `box-message-rack-file`,
+`box-message-default-small`, `password-requirement`, `list`/`list-item`, `modal`, `outcome`,
+`text-field-otp`. Sezione Figma «🔬 STRESS CONTENUTI · 2» coi cloni di 10.02, 09.03, 04.01.02,
+16.01.02, 08.01.01 e la modale di 17. Verbale:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md).
+
+⚠⚠ **Tre difetti della SONDA, e vanno prima dei difetti del file, perché tre numeri erano
+sbagliati e uno era già a verbale.** (a) `textContent` su un elemento che contiene markup ne
+**cancella i figli** — quattro casi su quattro a **zero**, e uno zero si legge come un difetto
+del kit; (b) la prima foglia con del testo non è la foglia che **rende** — il predicato pescava
+un `sr-only` da 1×1 o il `<title>` di un SVG, che è la regola «`textContent` non è il testo
+reso» già scritta in `CLAUDE.md`; (c) **le stringhe non arrivavano nella pagina**, e la sonda
+appendeva `' ' + undefined`, cioè **dieci caratteri**.
+
+> **A trovare (c) non è stato un errore, è stato il CONTATORE DEI CARATTERI**: `11→21`,
+> `30→40`, `329→339`, `175→185` — sempre **+10**, su casi che non hanno niente in comune. *Una
+> regolarità che attraversa casi indipendenti è della sonda, non del soggetto.* Ne discende la
+> guardia: `scriviTesto` **solleva** se la stringa non è una stringa, e il conto dei caratteri
+> si stampa accanto a ogni misura.
+
+> **E la forma giusta per uno stress è AGGIUNGERE, non sostituire.** Sostituire può
+> *accorciare*: due misure hanno dato delta **negativo** o **nullo** perché la mia stringa era
+> più corta di quella che c'era — il `box-message` originale aveva **160** caratteri e la mia
+> «lunga» ne aveva 163. Un nodo di testo appeso in coda non tocca gli elementi figli e non può
+> che far crescere: è l'unica forma in cui il delta significa quello che dice.
+
+**Regge e rende come il kit** (4 su 7): `text-field-otp` (label 24→48, supporting 24→72, campo
+125→**197**); `box-message-default-small` (430 caratteri: 64→**104**, zero taglio);
+`list-item` visibile (174 caratteri: due righe, cresce); `outcome` (Title 36→**72**,
+Description 24→**72**, esito 649→**733**).
+
+| # | difetto | misura |
+|---|---|---|
+| ι | **`password-requirement` si allarga invece di andare a capo** | kit: l'ancora vera è **`.box-rack.box-small`** — *non* esiste una classe col nome del componente, e la mia prima ricerca dell'ancora l'aveva cercata così, trovando zero. Va a capo **dentro** il contenitore: 44 → **164** a lg, «sta dentro» i 366. Figma: l'item è `HUG/HUG` e cresce in **larghezza fino a 1275** dentro un pannello da **896**, con l'altezza ferma a 44 |
+| κ | **`list-file-item` non cresce e RITAGLIA** | kit: `.list-file li a` è `display:block` senza troncamento e **va a capo** (a xs 88 → **112**). Figma: l'item resta **436×63,64**, i figli sbordano di **317** e **341**, e il genitore **ritaglia**. ⚠ Precisazione che la misura impone: il nome di file di prova è **una parola sola**, quindi nemmeno il kit può spezzarlo e a xs l'`a` esce dal `li` di 380 con `overflow: visible` — *dove il kit sborda in modo visibile, Figma taglia*, e con un nome spezzabile il kit va a capo e Figma taglia lo stesso |
+| λ | **il titolo della modale non va a capo** | kit: `.modal-header .modal-title` non ha `nowrap` — a lg l'header 70 → **144** (tre righe) e il dialogo 333 → **412**; a xs header → **219**. Figma: il TEXT è `textAutoResize = NONE` e `FILL/FIXED`, l'header resta **70,14** e l'inchiostro dipinge **15,18 fuori**; allo screenshot la seconda riga **tocca il bordo** della fascia gialla |
+
+**Trovato di passaggio, non causato dallo stress**: `outcome` ha `clipsContent = true` e **18px
+di inchiostro fuori già nel baseline** — l'illustrazione `img` è un frame **161×141** con dentro
+un figlio **228,18×158,73**, che il ritaglio nasconde. Da misurare a parte.
+
+**Perimetro dichiarato**: `file-upload` e `box-message-rack-file` toccati ma **non stressati**
+(non hanno property di testo proprie); `text-area` **non è presente** in nessuna delle
+schermate ricomposte. Bande: solo **lg** sul lato Figma, lg e xs sul lato kit. Tutto a riposo.
+
 > **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
 > `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di
 > cambiarne la variante, cioè ha pagato a mano ciò che il modello sapeva già fare. *Una

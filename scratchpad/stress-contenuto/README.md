@@ -245,3 +245,76 @@ su tutte e quattro le combinazioni) più il rimappaggio di Code Connect; `δ` è
 banda dal carrier variante al carrier modo su `abstract-registrazione-prelogin` e `form-row`, che
 tocca i consumatori. Ognuna è un giro con il proprio cancello: farne due a metà costa più che
 farne una intera.
+
+---
+
+## Secondo giro dello stress: gli altri componenti di form (18/09)
+
+Perimetro: `file-upload`, `list-file`/`list-file-item`, `box-message-rack-file`,
+`box-message-default-small`, `password-requirement`, `list`/`list-item`, `modal`, `outcome`,
+`text-field-otp`. Sezione Figma **«🔬 STRESS CONTENUTI · 2»** coi cloni di 10.02, 09.03,
+04.01.02, 16.01.02, 08.01.01 e la modale di 17; lato kit la stessa sonda, estesa.
+
+### ⚠ Tre difetti della SONDA, pagati prima di ogni misura
+
+Vanno scritti per primi, perché tre numeri di questo giro erano sbagliati e uno era già finito
+a verbale.
+
+1. **`textContent = …` su un elemento che contiene MARKUP ne cancella i figli.** Quattro casi su
+   quattro hanno misurato altezze a **zero** — e uno zero si legge come un difetto del kit, non
+   come un difetto della sonda.
+2. **La prima foglia con del testo non è la foglia che RENDE**: il predicato pescava un
+   `sr-only` da 1×1 o il `<title>` dentro un SVG. *`textContent` non è il testo reso* — è già
+   scritto in `CLAUDE.md`, e ci sono ricascato. Il predicato che regge: nessun figlio elemento,
+   testo non vuoto, **fuori da un `svg`**, non `sr-only`, **con una scatola resa**, e fra i
+   candidati vince quello di **area maggiore**.
+3. ⚠⚠ **La stringa non arrivava nella pagina, e la sonda scriveva `undefined`.** Le cinque
+   stringhe nuove non erano mai entrate nella tabella `L`: `' ' + undefined` sono **dieci
+   caratteri**, quindi ogni caso «cresceva» di 10 e il delta diceva «non cresce» di un kit a cui
+   non avevo scritto niente. **A trovarlo non è stato un errore, è stato il CONTATORE DEI
+   CARATTERI**: `11→21`, `30→40`, `329→339`, `175→185` — sempre **+10**, su casi che non hanno
+   niente in comune. *Una regolarità che attraversa casi indipendenti è della sonda, non del
+   soggetto.* Ora `scriviTesto` **solleva** se la stringa non è una stringa, e il conto dei
+   caratteri si stampa accanto a ogni misura.
+
+> **E la forma giusta per uno stress è AGGIUNGERE, non sostituire.** Sostituire può
+> *accorciare*: due misure di questo giro (il `list-item` del rack e il `box-message`) hanno dato
+> un delta **negativo** o **nullo** perché la mia stringa era più corta di quella che c'era già —
+> l'originale del box-message aveva **160 caratteri** e la mia «lunga» ne aveva 163. Un nodo di
+> testo appeso in coda non tocca gli elementi figli e non può che far crescere.
+
+### Regge, e rende come il kit
+
+| componente | prova | esito |
+|---|---|---|
+| `text-field-otp` | label 56 car. + supporting 131 car. | label 24→**48**, supporting 24→**72**, campo 125→**197** ✓ |
+| `box-message-default-small` | 430 caratteri | 64→**104**, Message 40→80, `inkGiu 0`, nessun taglio ✓ (kit: 336→360 a lg, stesso meccanismo) |
+| `list-item` (visibile) | label 174 car. | 54, due righe, cresce ✓ |
+| `outcome` | Title 143 car. + Description 223 car. | Title 36→**72**, Description 24→**72**, esito 649→**733** ✓ |
+
+### Non rende come il kit — tre difetti
+
+| # | difetto | kit | Figma |
+|---|---|---|---|
+| ι | **`password-requirement` si allarga invece di andare a capo** | `.box-rack.box-small` (l'ancora vera: **non** esiste una classe col nome del componente) va a capo **dentro** il contenitore: 44 → **164** a lg, «sta dentro» i 366 | l'item è `HUG/HUG` e cresce in **larghezza fino a 1275** dentro un pannello da **896**, altezza ferma a 44 |
+| κ | **`list-file-item` non cresce e RITAGLIA** | `.list-file li a` è `display:block` senza troncamento e **va a capo**: a xs 88 → **112**, l'`a` su due righe | l'item resta **436×63,64**, i figli sbordano di **317** e **341**, e il genitore **ritaglia** |
+| λ | **il titolo della modale non va a capo** | `.modal-header .modal-title` non ha `nowrap`: a lg l'header 70 → **144** (tre righe) e il dialogo 333 → **412**; a xs header → **219** | il TEXT è `textAutoResize = NONE` e `FILL/FIXED`: l'header resta **70,14** e l'inchiostro dipinge **15,18 fuori**. Allo screenshot la seconda riga **tocca il bordo** della fascia gialla (`rc8-modal-titolo-crop.png`) |
+
+⚠ **Su κ una precisazione che la misura impone**: il mio nome di file è **una parola sola**
+(underscore, nessuno spazio), quindi nemmeno il kit può mandarlo a capo — a xs l'`a` esce dal
+`li` di 380px con `overflow: visible`. La divergenza resta e va detta così: **dove il kit
+sborda in modo visibile, Figma taglia**; e con un nome *spezzabile* il kit va a capo e Figma
+taglia lo stesso.
+
+### Trovato di passaggio, non causato dallo stress
+
+`outcome` ha `clipsContent = true` e **18px di inchiostro fuori** già nel baseline:
+l'illustrazione `img` è un frame **161×141** con dentro un figlio **228,18×158,73**. Il ritaglio
+dell'outcome lo nasconde. Da misurare a parte.
+
+### Perimetro di questo giro, dichiarato
+
+`file-upload` e `box-message-rack-file` sono stati **toccati ma non stressati** (non hanno
+property di testo proprie: il contenuto sta nei figli). `text-area` **non è presente** in nessuna
+delle schermate ricomposte. Bande: solo **lg** sul lato Figma, **lg e xs** sul lato kit. Stati:
+tutto a riposo.
