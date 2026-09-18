@@ -241,3 +241,39 @@ XS su una variante sm; e il `container` e' cappato a 767 su tutte e quattro le b
 e 1164 — difetto di SOLA LARGHEZZA, che nessun cancello di altezza puo' vedere.
 Cancello identico 4/4, e la corsa di verifica e' quella DOPO un relayout forzato su un consumatore.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 399 · 18/09 · CENSIMENTO «testi che non possono crescere» su tutta la libreria, al posto dello
+stress a mano: sei difetti su sette dello stress erano la stessa cosa, quindi il predicato si applica
+a tutti invece di stressare componente per componente.
+PERIMETRO: 267 owner, 1616 TEXT, 17 page su 17. Popolazione SANA (FILL·HEIGHT) 1074, il 66%.
+Candidati 11 firme, lo 0,7%.
+DUE FIRME, non una: A = FILL + ar!=HEIGHT + non tronca (la larghezza gliela danno, l'altezza no: TAGLIA,
+ed e' lambda); B = WIDTH_AND_HEIGHT dentro un antenato che impone la larghezza (SFONDA, ed e' iota e kappa).
+⚠ La B accusava 122 nodi su Display soli, il 15%: descriveva se' stessa. Il termine mancante e' il
+RAPPORTO fra larghezza del testo e del contenitore — su iota 89%, su kappa 87%: il primo carattere in
+piu' sfonda. Con la soglia a 0,7 i 122 diventano 2, e la distribuzione dice che non e' arbitraria:
+sopra il 90% NESSUNO, fra 70 e 90 due, sotto 43.
+VERIFICA KIT-SIDE dei candidati, uno per uno (NONE non e' di per se' un difetto: alpha lo aveva gia'
+dimostrato). Due assolti DAL KIT: `square-control` (va a capo dentro una card con aspect-ratio, il
+parent resta 195,38 — identico a FILL·NONE) e le chip (white-space: nowrap, il kit stesso non manda a
+capo — ed erano il rapporto piu' alto della lista, 100%). *Un predicato che nessuna misura puo'
+smentire non sta cercando difetti: li sta dichiarando.*
+CORRETTO: `abstract-vol · Discount Info`, che era un'incoerenza fra fratelli — due varianti su tre
+gia' FILL/HEIGHT, una sola HUG/WIDTH_AND_HEIGHT.
+⚠⚠ ANNULLATO: `card-default_call · label` (8 nodi). Il difetto e' vero e misurato (il kit va a capo e
+il contenitore cresce 44 -> 212), ma la correzione ha scoperto tre cose: (1) `textAutoResize=HEIGHT`
+NON attecchisce finche' `layoutSizingVertical` e' FILL — torna a NONE e non solleva, e la mia guardia
+rileggeva `layoutSizingHorizontal` invece del campo scritto; (2) con l'ordine giusto la scatola esce
+15 con inchiostro 17,74, cioe' non contiene il proprio inchiostro, e non e' stantia; (3) il 15 NON SI
+SPIEGA: i legami risolti nel contesto danno fs 20, lh 28, weight 600, e getStyledTextSegments conferma.
+Un TEXT con interlinea 28 e altezza derivata deve essere alto 28. Ripristinato allo stato esatto di
+partenza (366 · 294 · 294 · 294, col 36 della variante lg tornato al suo posto).
+*Il FILL verticale stava mascherando una tipografia che non torna: a riposo rendeva 24, il numero del
+kit, ma quel 24 non veniva dall'interlinea — veniva dallo stiramento che l'icona del telefono tiene a
+24. E' «due errori che si annullano» nella forma piu' difficile da vedere, perche' il valore giusto lo
+produceva il difetto.* Lasciare il file in uno stato che non so spiegare e' peggio che lasciarlo col
+difetto che so descrivere.
+⚠ E su `list-item` ho misurato la family SBAGLIATA: ho sondato `.list-file-pdf`, che in Figma e'
+`family=file` — gia' FILL/HEIGHT. Le due divergenti sono `inline` e `applfunction`, e 15 varianti su
+17 sono sane. Senza il controllo sulle sorelle avrei corretto due varianti su una misura presa altrove.
+Cancello identico 4/4.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

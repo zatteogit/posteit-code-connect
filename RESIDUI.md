@@ -4900,6 +4900,96 @@ sei template che `check_template_props` **salta**, e nessun gate avrebbe visto i
 `getSlot` avrebbe reso `undefined` e il gruppo sarebbe uscito vuoto. Ora legge `getSlot('Buttons')`,
 costante, e il gate lo vede. `tsc` pulito, i due gate verdi.
 
+#### 72z-sexies · Il censimento dei TESTI CHE NON POSSONO CRESCERE — 18/09
+
+**Perché esiste.** Sei dei sette difetti trovati dallo stress a mano sono la stessa cosa detta in
+modi diversi: **un testo che non può crescere** (α · λ · ι · κ), un contenitore che non va a capo
+(β), un carrier che risolve sulla banda sbagliata (δ). Lo stress serviva a *scoprire* il predicato;
+scoperto, si applica a tutta la libreria in una passata invece che componente per componente.
+
+**Il predicato ha DUE firme, non una**, ed è la prima cosa che il censimento ha insegnato:
+
+| | firma | chi l'ha prodotta |
+|---|---|---|
+| **A** | `layoutSizingHorizontal = FILL` **e** `textAutoResize ≠ HEIGHT` **e** non tronca → la larghezza gliela dà il genitore ma l'altezza non è derivata: il testo che va a capo viene **tagliato** | λ |
+| **B** | `textAutoResize = WIDTH_AND_HEIGHT` dentro un antenato che **impone** la larghezza → **sfonda** invece di andare a capo | ι · κ |
+
+**Perimetro e risultato: 267 owner, 1 616 TEXT, 17 page su 17.** La popolazione sana —
+`FILL · HEIGHT`, cioè larghezza data e altezza derivata — è **1 074, il 66%**. I candidati sono
+**11 firme, lo 0,7%**.
+
+⚠ **E la firma B, così com'era, accusava 122 nodi su Display soli: il 15%, cioè descriveva sé
+stessa.** Il termine che mancava è il **rapporto fra la larghezza del testo e quella del suo
+contenitore** — su ι il testo riempiva l'89%, su κ l'87%: il primo carattere in più sfonda. Su
+un'etichetta corta (`Currency`, `Cents`, `prezzo`) il rapporto è basso e `WIDTH_AND_HEIGHT` è il
+modello. Con la soglia allo **0,7** i 122 diventano **2**, e la distribuzione dice che la soglia non
+è arbitraria: sopra il 90% **nessuno**, fra 70 e 90 **due**, sotto **43**.
+
+**I candidati, verificati KIT-SIDE uno per uno** — perché `NONE` non è di per sé un difetto, e α lo
+aveva già dimostrato (dove il kit tronca, è la forma giusta):
+
+| candidato | il kit | verdetto |
+|---|---|---|
+| `card-default_call · label` | **va a capo e il contenitore CRESCE**: 44 → 212 a lg, 44 → 128 a xs | 🔴 difetto, **non corretto** — v. sotto |
+| `abstract-vol · Discount Info` | **va a capo**: 56 → 280 | ✅ **CORRETTO** |
+| `square-control · Label` | va a capo **dentro una scatola che NON cresce** (il parent resta 195,38: la card ha aspect-ratio) | ✅ **assolto** — è lo stesso comportamento di `FILL·NONE` |
+| `.button-group-chip-*` · label | **si allarga**, `white-space: nowrap` | ✅ **assolto** |
+| `list-item · label` | ⚠ **misurato sulla family sbagliata** | 🟡 da rifare |
+
+> **Il censimento propone, il kit decide — ed è questo che lo rende utile.** Due candidati su cinque
+> sono stati **assolti dal kit**, e uno dei due (la chip al 100% di riempimento, il rapporto più alto
+> di tutti) era il più sospetto della lista. *Un predicato che nessuna misura può smentire non sta
+> cercando difetti: li sta dichiarando.*
+
+**`abstract-vol` era un'incoerenza fra fratelli**: delle tre varianti con `Discount Info`, **due**
+erano già `FILL/HEIGHT` e **una sola** (`breakpoint=xs`) era `HUG/WIDTH_AND_HEIGHT`. Allineata alle
+sorelle, cancello identico.
+
+⚠⚠ **`list-item`: ho misurato `.list-file-pdf`, che in Figma è `family=file` — e quella è già
+`FILL/HEIGHT`.** Le due divergenti sono `family=inline` e `family=applfunction` (15 varianti su 17
+sono sane). *Un selettore che trova un nodo plausibile è peggio di uno che non trova niente*: il kit
+ha risposto «va a capo» su un elemento che **non è quello accusato**, e senza il controllo sulle
+sorelle avrei corretto due varianti su una misura presa altrove. Da rifare con l'ancora giusta di
+ognuna delle due family.
+
+#### 72z-septies · `card-default_call`: la correzione è stata ANNULLATA, e il perché è il residuo — 🔴 18/09
+
+Il difetto è vero e misurato: nel kit `a.callnumber-elem` **va a capo e fa crescere il contenitore**
+(44 → 212 a lg); in Figma il TEXT è `FILL/FILL` + `textAutoResize: NONE` su **otto nodi** e non
+cresce. Ma la correzione è stata **rimessa indietro**, e queste sono le tre cose che l'hanno fermata:
+
+1. ⚠ **La prima scrittura non è attecchita, e la mia guardia non poteva vederlo.** `textAutoResize =
+   'HEIGHT'` su un TEXT con `layoutSizingVertical: FILL` **torna a `NONE`**: o l'altezza la impone il
+   layout, o la deriva il testo — sono mutuamente esclusivi. Non solleva. *E io me ne sono accorto
+   solo alla rilettura in chiamata pulita, perché nel log avevo riletto `layoutSizingHorizontal` e
+   non il campo che avevo scritto.* **La guardia deve rileggere IL CAMPO SCRITTO**, non uno accanto.
+2. Con l'ordine giusto (`layoutSizingVertical = 'HUG'` prima, poi `ar`) la scrittura attecchisce —
+   e la scatola esce **15**, con `absoluteRenderBounds` **17,74**: *non contiene il proprio
+   inchiostro*. Non è geometria stantia: `absoluteBoundingBox` dice 15 anche dopo il ricalcolo fino
+   alle foglie.
+3. **Il 15 non si spiega.** I legami risolti nel contesto del nodo danno `fontSize 20`
+   (`component/card/call/number/font-size`), `lineHeight 28`
+   (`semantic/typography/body/line-height/large`), `weight 600`, e `getStyledTextSegments` conferma
+   `fs=20 lh=28` sull'unico segmento. Un TEXT con interlinea 28 e altezza derivata deve essere alto
+   28. **Non 15.**
+
+> **Il `FILL` verticale stava mascherando una tipografia che non torna.** A riposo il TEXT rendeva
+> 24 — il numero del kit — ma quel 24 non veniva dalla tipografia: veniva dallo **stiramento**
+> imposto dalla riga, che l'icona del telefono tiene a 24. È la classe «due errori che si annullano»
+> nella sua forma più difficile da vedere, perché *il valore giusto lo produceva il difetto*.
+
+**Perché ho annullato invece di andare avanti**: la regola di questo file dice che quando una
+correzione misurata peggiora — o qui, produce un numero che non so spiegare — il sospettato non è la
+correzione ma ciò che quel totale stava compensando. Lo stato ripristinato è **esattamente** quello
+di partenza (varianti 366 · 294 · 294 · 294, e il `36` della variante lg tornato al suo posto), e a
+riposo rende il valore del kit. *Lasciare il file in uno stato che non so spiegare è peggio che
+lasciarlo col difetto che so descrivere.*
+
+**Per chiuderla serve**: capire perché un TEXT con `lh 28` deriva un'altezza di 15 — sospetto una
+terza sorgente sull'interlinea (lo stile `.component/card/call/phone-number-link` ha *tutti* i campi
+legati, e `textStyleId` più i legami diretti sono due carrier sullo stesso campo). Poi la correzione
+è di una riga per otto nodi.
+
 #### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — 🟡 18/09
 
 **Fatto**: le quattro varianti avevano larghezze di vetrina **incoerenti coi fratelli**, e

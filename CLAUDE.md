@@ -968,6 +968,21 @@ si porta sul **padding** e non sulla posizione, e arriva su ogni consumatore viv
 *Il discriminante fra «non propaga mai» e «queste istanze portano un override» costa un'istanza
 usa-e-getta: si crea, si legge, si rimuove.*
 
+⚠ **`textAutoResize = 'HEIGHT'` NON attecchisce finché `layoutSizingVertical` è `FILL`: torna a
+`NONE` e non solleva** (18/09, gli otto `label` di `card-default_call`). O l'altezza la **impone il
+layout** o la **deriva il testo**: i due campi sono mutuamente esclusivi, e l'ordine è
+`layoutSizingVertical = 'HUG'` **prima**, `textAutoResize` dopo. ⚠ E la ragione per cui ci ho messo
+una chiamata in più ad accorgermene è la guardia: **rileggeva `layoutSizingHorizontal`, non il campo
+che avevo scritto**. *Una guardia che rilegge un campo accanto a quello scritto conferma la
+scrittura che non c'è stata* — è la firma «la scrittura non fallisce, la rilettura conferma» vista
+dal lato di chi scrive la verifica.
+⚠⚠ E il `FILL` verticale su un TEXT **maschera la tipografia**: quegli otto rendevano 24, cioè il
+numero del kit, ma il 24 non veniva dall'interlinea — veniva dallo **stiramento** imposto dalla riga,
+che un'icona teneva a 24. Sciolto il FILL, l'altezza derivata esce **15** con un inchiostro di
+**17,74** e un'interlinea risolta di **28**: tre numeri che non possono stare insieme (RESIDUI
+§72z-septies, correzione **annullata** finché non si spiega). *È «due errori che si annullano» nella
+forma più difficile da vedere, perché il valore giusto lo produceva il difetto.*
+
 ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento.**
 `const p = figma.variables.setBoundVariableForPaint(base,'color',TOK); n.fills=[p];` —
 altrimenti due letture su tre dicono che è a posto e il render mostra il colore di prima.
