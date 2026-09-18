@@ -1,0 +1,73 @@
+[
+ {
+  "nome": "landing",
+  "larghezza": 1334,
+  "fermato": null,
+  "immaginiAZero": [],
+  "doc": 6245,
+  "docScroll": 6245,
+  "header": {
+   "h": 64
+  },
+  "main": {
+   "h": 6004
+  },
+  "footer": {
+   "h": 177
+  },
+  "nImg": 23,
+  "nContent": 10,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content display-pop",
+    "id": "content-main",
+    "h": 312
+   },
+   {
+    "cls": "content mb-4 mb-sm-5",
+    "id": null,
+    "h": 418
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content content-multiwrap mode-dark",
+    "id": null,
+    "h": 858
+   },
+   {
+    "cls": "content content-multiwrap",
+    "id": null,
+    "h": 503
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 1319
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 728
+   }
+  ]
+ }
+]

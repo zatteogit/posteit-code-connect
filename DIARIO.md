@@ -24047,3 +24047,27 @@ frame, 51 righe per parte, zero sbordi, zero stantie. `npx tsc --noEmit` pulito;
 («nessun nome stantio»), enum **184 template, zero drift**, varianti **PROBLEMI 0**, property
 «nessuna property letta e non dichiarata». Artefatti del kit: due trovati e rimossi
 (`tools/gate/artefatti.mjs --pulisci`), zero residui.
+
+### Coda del giro 392 — i file orfani delle quattro PR vecchie
+
+Mergiata la #88, restavano aperte **#82 · #83 · #84 · #87**, ferme al 10-11/09 e **69-111 commit
+dietro**. Misurate una per una invece di mergiarle:
+
+| PR | che cosa introduce ancora | esito |
+|---|---|---|
+| **#87** | solo CLAUDE/DIARIO/RESIDUI, più un template che main ha già | i suoi due fatti (*«spinta di esattamente metà dell'avanzo»*, *«il push non ha più un carrier parametrico»*) sono **già in main**, ri-misurati dalla #88 che ne ha smentite tre affermazioni: mergiarla **reinserirebbe la versione superata** |
+| **#82** | solo CLAUDE/DIARIO/RESIDUI | la regola della prova single-mode sul merge è già in main |
+| **#83** | **3 file che main non ha**: `tools/gate/stacco_fasce.mjs` e due JSON di misura | recuperati |
+| **#84** | **6 file che main non ha**: il baseline del 10/09 e `pulizia-variabili-10-09.md` | recuperati |
+
+Tutte e quattro **confliggono** sui tre file di memoria (`git merge-tree` contro la main nuova),
+cioè la parte che si perderebbe mergiandole è prosa superata, e la parte che si perderebbe
+chiudendole erano nove file. Recuperati quelli, con una nota in testa allo strumento: il suo
+commento dichiara *«Figma non sa fare un gap negativo»*, che il 18/09 è stato **falsificato** dal
+modello che quello stesso strumento ha permesso di costruire.
+
+> **Un ramo vecchio non è tutto vecchio allo stesso modo.** La prosa invecchia — anzi, peggio: una
+> misura superata rimessa in un file di memoria si legge come la verità di oggi. Uno **strumento** e
+> una **misura datata** no: il primo funziona, la seconda è una fotografia con la sua data scritta
+> sopra. *Prima di chiudere o mergiare un ramo fermo, il predicato non è «quanti commit è dietro»
+> ma «quali dei suoi file main non ha».*
