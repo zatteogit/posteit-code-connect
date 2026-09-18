@@ -829,7 +829,33 @@ tutti i prodotti e servizi» (206,27x24).
 
 📄 [`scratchpad/famiglia-button-default-mappa.md`](scratchpad/famiglia-button-default-mappa.md)
 
-### 12-quater. ⚠ 132 artefatti `__*.html` erano rimasti dentro il kit
+### ~~12-quater~~. CHIUSA il 18/09 (giro 390): il predicato era inapplicabile, e ora c'è un rilevatore
+
+**Misura di oggi: zero artefatti.** Ma la voce si chiudeva *«finché ogni sonda non ha il proprio
+`finally`»*, e quel predicato non si può soddisfare — perché è sbagliato.
+
+⚠ **A creare gli artefatti non sono le sonde: è `tools/ssi_inline.py`, e per contratto.** Assembla
+una pagina del kit risolvendo le direttive SSI e la scrive dove gli si dice: quel file **è il suo
+prodotto**, quindi non può cancellarlo da sé. A doverlo togliere è **chi lo ha chiamato** — e i
+chiamanti sono **quarantatré**, di cui **dodici senza nessuna pulizia**, molti dei quali sonde di
+giri passati che non gireranno più.
+
+> **Una regola che nessuno può verificare non è una regola: è un promemoria, e decade.** Questa è
+> decaduta due volte in tre giorni — 132 il 04/09, 4 il 07/09 — e ogni volta l'ha trovata un
+> censimento *che stava misurando un'altra cosa*, col numero già gonfiato. *Quando il rimedio è
+> «ricordarsi», il lavoro non è applicare il rimedio: è sostituirlo con una misura.*
+
+**Sostituita da `tools/gate/artefatti.mjs`**: cammina il kit, conta i file che cominciano per `__`,
+stampa **il perimetro accanto al risultato** (senza, uno zero non si distingue da una camminata che
+non è partita) ed **esce 1** se ne trova; con `--pulisci` li rimuove. Il conto si fa sul filesystem
+e non con `git status`, perché non sono tracciati e `git` non li vede — che è la ragione per cui
+sono sopravvissuti per giorni.
+
+Oggi: `artefatti trovati: 0`, uscita 0.
+
+Testo originale della voce:
+
+#### 12-quater. 132 artefatti `__*.html` erano rimasti dentro il kit
 
 Trovati il 04/09 **da un censimento che li ha contati**: le etichette nascoste dentro un `.btn`
 risultavano **132** e sono **31** — gli altri 101 erano copie assemblate dalle sonde
@@ -6804,7 +6830,48 @@ con la misura, non verifiche da fare.
 domanda non è «quali valori esistono» ma «quali valori la tavola DICHIARA, e il kit li rende?»,
 che è un join e non un inventario.
 
-## §100 — 🟡 Quattro raggi che il kit rende e la tavola non porta (17/09)
+## ~~§100~~ — CHIUSA il 18/09 (giro 390): due erano esatti, due sono rifiuti, e ora sono DICHIARATI in tavola
+
+Le quattro righe, tutte risolte — e **la terza era una mia misura sbagliata**.
+
+| valore | esito |
+|---|---|
+| **6,4px** | risolto dal giro 382: su `.form-range-track` è la categoria **pillola**, su `.dragging-upload-bordered` un raggio vero che il file porta già come letterale |
+| **20%** | ⚠ **il file lo rende ESATTO**, e il «4,8 su 24» di questa voce era mio |
+| **3px** (skip-link) | rifiuto dichiarato: romperebbe la scala moltiplicativa su 8, e il carrier nasce col componente, che non c'è |
+| **6 · 7 · 20** (SPID) | rifiuto dichiarato per categoria: marchio di terzi disegnato in CSS |
+
+### ⚠ Il 20% non chiedeva un carrier: chiedeva la scatola giusta
+
+Il kit dà `.icon.icon-small-square { width: 2rem; height: 2rem; border-radius: 20%; }`
+(`core.css:7898-7905`), cioè **32×32 e raggio 6,4**. In Figma le quattro varianti di
+`.box-message-default-small-icon` sono **32×32 con `cornerRadius` 6,400000095367432** su tutte e
+quattro: il 20% esatto, già lì.
+
+> ⚠ **Questa voce diceva «approssimare col px alla misura nota (4,8 su 24)», e 24 non è il
+> quadrato: è l'ICONA dentro.** Avevo preso la misura del figlio per quella del nodo che porta il
+> raggio — la stessa famiglia del «predicato che manca più spesso: questo nodo DIPINGE?», vista sulla
+> scatola invece che sull'inchiostro. *Una percentuale non si può valutare senza dire di che cosa è
+> percentuale, e il denominatore va letto sul nodo che ha la regola.*
+
+E il `6,4` che esce da qui è **lo stesso numero** della riga sopra, arrivato da un'altra regola:
+`0.4rem` dichiarato là, `20%` di 32 qui. Due strade, un pixel.
+
+### I due rifiuti ora stanno dove il prossimo censimento guarda
+
+Aggiunta alla sezione `Radius` di Foundations una coda **«Che cosa il kit rende e la scala non
+porta»** — un `Divider` più un blocco `Note`, clonati dalle forme esistenti della tavola così
+portano i legami dei colori e gli stili di testo — con i tre casi e la ragione di ciascuno. Sezione
+rifilata a mano da **1410 a 1869** (una SECTION non hugga), e la prosa verificata **col raster**:
+a vedere un `perché` scritto con l'accento grave non è l'API.
+
+> **Un rifiuto dichiarato solo in `RESIDUI.md` è un rifiuto che la tavola non conosce.** La regola
+> §7 dice che il deliberato va scritto dove guarda chi censisce: per una tavola, quel posto è la
+> tavola.
+
+Testo originale della voce:
+
+### §100 — Quattro raggi che il kit rende e la tavola non porta (17/09)
 
 Dal censimento del giro 372 (`tools/gate/sonda_radius.mjs`, 51 pagine × 4 larghezze, dati in
 `scratchpad/radius/censimento-kit.json`). Nessuno di questi è stato colmato: tre chiedono un
@@ -7740,7 +7807,7 @@ correggere, avendo però **nominato** il residuo.
 
 ---
 
-## §108 — ✅/🟡 Le due domande dei commenti aperti, misurate (18/09, giro 387)
+## §108 — ✅ Le due domande dei commenti aperti: CHIUSE (18/09, giri 387 e 390)
 
 Due dei cinque thread aperti dell'utente erano domande senza risposta. Misurate entrambe, con esiti
 opposti: una era già fatta, l'altra ha tirato fuori due difetti che nessuno aveva chiesto.
@@ -7787,6 +7854,51 @@ n'è **nessuno** (368 nodi camminati).
 conto viene da `getInstancesAsync`, che questo file dichiara inaffidabile nei due versi, quindi va
 rifatto camminando; (2) trovare l'ancora del `#1a1c1e` (o portarlo a `#000000`); (3) decidere se il
 velo entra in `modal` come parte, che è la lettura utile del commento.
+
+### ⚠ CHIUSA il 18/09 (giro 390), e DUE delle tre cose che avevo scritto erano sbagliate
+
+**(1) I 16 consumatori ci sono, e sono i drawer.** Contati camminando (non con `getInstancesAsync`):
+**16 istanze di `type=offcanvas`, tutte su `Pages`**, dentro i frame `drawer assistenza`,
+`drawer bacheca` e sorelle — quattro drawer × quattro bande. Uso corretto.
+
+**(2) ⚠ L'ancora del `#1a1c1e` ESISTE, e «senza ancora» era mio.** È **`#overlay`**,
+`core.css:12121-12131`:
+
+```css
+#overlay { position: fixed; top:0; right:0; bottom:0; left:0; z-index: 1040;
+           background-color: #1a1c1e; opacity: 0.5; width: 100vw; height: 100vh; }
+```
+
+ed è **codice vivo**: `overlayCreate()` (`utilita.js:420`) appende al body un div con `id`/`class`
+`overlay`, `offcanvasToggle()` lo accende (`utilita.js:576`) e `start-script.js:439` lo aggancia a
+`.offcanvas-toggle`.
+
+> ⚠⚠ **Avevo cercato `rgba(...)` e il kit scrive il velo come TINTA PIENA più `opacity` su una riga
+> a parte.** È la gemella esatta del `background-color: red` scritto col nome: *un grep su una
+> notazione non vede l'altra, e risponde «non c'è» invece di «non so»*. Il costo era una voce che
+> accusava il file di un valore inventato, quando il valore è il kit.
+
+**(3) ⚠ Il modale NON rende senza velo: lo dipinge da sé, e anche questo era mio.** Tutte e **dieci**
+le varianti di `modal` portano sul **proprio fondo** `#000000` al 50% — misurato 10 su 10, larghezze
+732 · 768 · 992 · 1200. `type=modal` ha zero consumatori **perché la decisione ha due portatori**, non
+perché manchi.
+
+> **Un'istanza che non c'è e un valore dipinto sul genitore rendono identici, e solo il secondo
+> predicato li distingue.** Avevo contato i consumatori dell'atomo e concluso sulla RESA: due domande
+> diverse. *Il predicato che risponde alla seconda non è «chi istanzia questo», è «chi dipinge
+> questo».*
+
+**E il TERZO velo del kit il file lo modella già**: `#content-menu` (`core.css:12135`),
+`rgba(0,0,0,0.5)` per il drilldown. Le **8** bande di `menu` e `menu-detail` lo portano come frame
+dipinto — `#000000` al 50%, 414 · 768 · 1024 · 1334 — col **nome della classe del kit**. Nessun difetto.
+
+**Che cosa resta, ed è una dichiarazione non un lavoro**: la duplicazione del velo modale è
+**consapevole** — la resa è identica, la forma dipinta costa un nodo in meno, e *la resa vince sul
+tier* (direttiva 10/09). Scritta nelle descrizioni di **tutt'e due** i set, perché è lì che il
+prossimo censimento guarda: `.scrim` dice che `type=modal` non va cancellato (nel kit
+`.modal-backdrop` è un elemento suo, quindi l'ancora c'è) e che chi vuole un portatore solo deve far
+usare la variante a `modal`; `modal` dice che il fondo è dipinto di proposito e che le dieci varianti
+non si ri-puntano senza decidere prima quale portatore resta.
 
 ---
 

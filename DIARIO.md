@@ -23817,3 +23817,83 @@ Enum **184 template, zero drift** · varianti **PROBLEMI 0** · nomi **PROBLEMI 
 `// component=` è un nome di set vivo» — gli undici stantii del 12/09 sono sanati, e `CLAUDE.md` ora lo
 dice) · `npx tsc --noEmit` pulito · altezze **identiche 4/4** (1451243761 · 3716707128 · 1553767267 ·
 3976820568), 204 frame.
+
+---
+
+## Giro 390 (18/09) — tre voci chiuse, e due erano mie misure sbagliate
+
+Ordine dato dall'utente: *«prosegui come meglio credi, cerchiamo di chiudere i residui e i
+commenti»*. Tre chiuse, e in due casi a cadere non è stato il difetto ma **la misura che lo
+dichiarava**.
+
+### 1 · §108 — lo `Scrim`: tre domande, due risposte mie sbagliate
+
+- **I 16 consumatori ci sono**: `type=offcanvas`, tutti su `Pages`, dentro i frame `drawer
+  assistenza`, `drawer bacheca` e sorelle — quattro drawer × quattro bande.
+- ⚠ **L'ancora del `#1a1c1e` esiste**: `#overlay`, `core.css:12121-12131`, `background-color:
+  #1a1c1e` + `opacity: 0.5`, viva via `overlayCreate()` → `offcanvasToggle()` →
+  `start-script.js:439`. *Avevo cercato `rgba(...)` e il kit scrive il velo come tinta piena più
+  `opacity` su una riga a parte* — la gemella del `background-color: red` scritto col nome: un grep
+  su una notazione non vede l'altra, e risponde «non c'è» invece di «non so».
+- ⚠ **Il modale non rende senza velo: lo dipinge da sé**, `#000000` al 50% sul fondo di tutte e
+  **dieci** le varianti. `type=modal` ha zero consumatori perché la decisione ha **due portatori**.
+
+> **Un'istanza che non c'è e un valore dipinto sul genitore rendono identici.** Avevo contato chi
+> *istanzia* e concluso sulla *resa*: due domande diverse, e quella giusta era «chi **dipinge**
+> questo».
+
+E il **terzo** velo del kit — `#content-menu`, `rgba(0,0,0,0.5)` per il drilldown — il file lo
+modella già: 8 frame dipinti nelle bande di `menu` e `menu-detail`, col nome della classe del kit.
+La duplicazione del velo modale è **consapevole** (la resa vince sul tier) e ora sta scritta nelle
+descrizioni di **tutt'e due** i set, con l'istruzione per chi verrà: non cancellare la variante, e
+non ri-puntare le dieci senza decidere prima quale portatore resta.
+
+### 2 · §100 — il 20% non chiedeva un carrier, chiedeva la scatola giusta
+
+Il kit dà `.icon.icon-small-square { width: 2rem; height: 2rem; border-radius: 20% }`
+(`core.css:7898`), cioè **32×32 → 6,4**. In Figma le quattro varianti sono **32×32 con
+`cornerRadius` 6,400000095367432**: esatto, già lì.
+
+> ⚠ **La voce diceva «4,8 su 24», e 24 non è il quadrato: è l'ICONA dentro.** Avevo preso la misura
+> del figlio per quella del nodo che porta la regola. *Una percentuale non si valuta senza dire di
+> che cosa è percentuale, e il denominatore si legge sul nodo che ha la regola.*
+
+E il `6,4` che ne esce è **lo stesso numero** dell'altra riga della voce, arrivato da un'altra
+regola: `0.4rem` dichiarato là, `20%` di 32 qui.
+
+Restano due **rifiuti**, e ora stanno dove il prossimo censimento guarda: aggiunta alla sezione
+`Radius` di Foundations la coda **«Che cosa il kit rende e la scala non porta»** — `Divider` + blocco
+`Note` clonati dalle forme della tavola, così portano legami e stili — col raggio 3 dello skip-link
+(romperebbe la scala su 8; il carrier nasce col componente, che non c'è) e i 6·7·20 del marchio SPID
+(terzi, rifiutati per categoria). Sezione rifilata **1410 → 1869** a mano, perché una SECTION non
+hugga. ⚠ E il raster ha trovato un `perché` scritto con l'accento **grave**: corretto.
+
+### 3 · 12-quater — il predicato era inapplicabile, e ora c'è un rilevatore
+
+Artefatti nel kit **oggi: zero**. Ma la voce si chiudeva *«finché ogni sonda non ha il proprio
+`finally`»*, e quel predicato non si può soddisfare: a creare gli artefatti non sono le sonde, è
+**`ssi_inline.py`, e per contratto** — la pagina assemblata *è* il suo prodotto, quindi non può
+cancellarla da sé. A doverla togliere è chi lo chiama, e i chiamanti sono **43, dodici senza nessuna
+pulizia**, molti sonde di giri che non gireranno più.
+
+> **Una regola che nessuno può verificare non è una regola: è un promemoria, e decade.** Questa è
+> decaduta due volte in tre giorni — 132 il 04/09, 4 il 07/09 — e ogni volta l'ha trovata un
+> censimento *che stava misurando un'altra cosa*, col numero già gonfiato di un fattore quattro.
+> *Quando il rimedio è «ricordarsi», il lavoro non è applicarlo: è sostituirlo con una misura.*
+
+Nato **`tools/gate/artefatti.mjs`**: cammina il kit, conta i `__*`, stampa **il perimetro accanto al
+risultato** ed esce 1 se ne trova; `--pulisci` li rimuove. Il conto si fa sul filesystem e non con
+`git status`, che non li vede — ed è la ragione per cui sono sopravvissuti per giorni.
+
+### 4 · E una migrazione misurata ma NON eseguita
+
+**14-sexies** ri-censita: le 8 istanze di `accordion-header-closed-lg` su `vol-01` ci sono ancora,
+due per banda, alte **84** (larghezze 388 · 718 · 938 · 944). La variante bersaglio
+`accordion-item presentation=pills, state=closed` ne dà **45**: 39 px per istanza, 78 per banda. Non
+è uno scambio, è un giro di famiglia con la geometria in gioco su una pagina chiusa a Σ 3,63 —
+quindi misurata e lasciata lì, con i numeri scritti.
+
+### Cancelli
+
+Altezze **identiche 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568), 204 frame, 51 righe
+per parte. `node tools/gate/artefatti.mjs` → 0.
