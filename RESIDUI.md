@@ -5079,6 +5079,45 @@ dei frame e **`Responsive`** risolvendola dalle variabili. Avevo concluso che fo
 diverse e che il legame non potesse funzionare: falso, ed è la key ad averlo detto. *Due nomi per lo
 stesso oggetto sono una didascalia che diverge, non due oggetti.*
 
+#### 72z-decies · Il pannello a xs: `tone` sbagliato su 21 istanze, e un `:not()` letto a metà — ✅ 18/09
+
+**Segnalato dall'utente su una resa**: *«ma sbaglio o su xs non si dovrebbero vedere i bordi del
+pannello?»* — e aveva ragione, per una ragione che il file non aveva mai scritto.
+
+`core.css:13349` è scritta `.main-pills:not(.main-pills-basic, .main-pills-xs-basic)`, quindi a xs
+**ci sono due rese** e a sceglierle è la classe. Misurato sul DOM a 414 e a 1334:
+
+| classe | 414 | 1334 |
+|---|---|---|
+| `.main-pills` nuda | bianco, bordo **1px `#e2e2e6`**, ombra none, wrap 16 | bianco, `#f3f3f3`, ombra, wrap 24 |
+| `.main-pills-xs-basic` | **trasparente, bordo 0, ombra none**, wrap **`16/0/16/0`** | identica a sopra |
+| `.main-pills-basic` | trasparente, bordo 0, wrap 0 | **trasparente anche a lg** |
+
+Le popolazioni sul kit: **36 `basic`**, **6 `xs-basic`** — e quei sei sono *tutti e quattro* i form
+del funnel generico (`form-01`, `form-02`, `form-privacy`, `form-esito-01`), cioè esattamente le
+schermate che le ricomposizioni modellano.
+
+**Il componente ce l'aveva già**: `panel` ha `tone=xs-basic` coi propri token per modo —
+`component/panel/xs-basic/padding-x → 0`, `/border-width → 0`, `/surface → trasparente` a xs, e i
+valori di `default` da sm. Il difetto era nella **composizione**: 21 istanze su 24 portavano
+`tone=default` (le 3 `accent` sono `.main-pills-clear.bg-cyan` e restano). Commutate; a lg nessuna
+si muove, perché da sm i due tone rendono identici.
+
+⚠ **E c'era un secondo strato sotto**: **24 istanze su 24** portavano un `explicitVariableModes`
+proprio, e nel frame tradotto era rimasto a `lg` dentro un frame `xs` — cioè anche col tone giusto
+avrebbe dipinto la card. Tolti tutti: ora ogni pannello segue la banda del frame che lo ospita. È
+la stessa regola di §72z-octies vista dal lato della resa invece che del legame.
+
+Dopo, in chiamata pulita: i due pannelli xs rendono **fondo assente, spessore 0, `Content` largo
+quanto il pannello** (336 su 336), e i 21 a lg restano `#ffffff` / `#f3f3f3` / ombra / contenuto 896.
+
+> ⚠ **E la descrizione del set dichiarava il comportamento giusto senza eseguirlo**: diceva
+> *«tone=default → .main-pills … **più .main-pills-xs-basic a xs**»*, mentre i token di `default`
+> sono `component/card/default/panel-padding`, `stroke/default` e `color/display/surface/default`,
+> cioè costanti. È la §7 dal rovescio: *chi leggeva la descrizione trovava la ragione e non andava a
+> guardare il carrier* — ed è per questo che 21 istanze hanno tenuto il tone sbagliato senza che
+> nessun censimento lo dicesse. Riscritta con le due rese misurate.
+
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
 La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`

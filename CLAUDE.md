@@ -1582,6 +1582,18 @@ senza le quali il conteggio è un altro numero:
 ⚠ **Il pannello tiene il raggio 8 a TUTTE le bande**: a xs cade l'ombra e il bordo passa a
 `#e2e2e6` (`core.css:13349-13356`), il raggio no. La tavola dichiarava `xs: 0 · sm–lg: 8` su un
 token (`component/main/radius`) che non esiste.
+⚠⚠ **E quella riga vale per `.main-pills` SENZA modificatori: a xs il pannello ha DUE rese, e a
+sceglierle è la CLASSE** (misurato sul DOM il 18/09 a 414 e 1334, `form-01.shtml`). La regola
+`core.css:13349` è scritta `:not(.main-pills-basic, .main-pills-xs-basic)`, e il ramo escluso fa
+l'opposto — `core.css:13360-13373` dà a `.main-pills-xs-basic` **fondo trasparente, bordo 0, ombra
+none** e al suo `.main-pills-wrap` **padding `16/0/16/0`**, cioè a xs la card sparisce e il
+contenuto va a filo del container; da sm torna identica a `default` (bianco, `#f3f3f3`, ombra,
+padding 24). Le popolazioni: **36 `main-pills-basic`** (trasparente a *ogni* banda), **6
+`main-pills-xs-basic`** — e quei sei sono *tutti* i form del funnel generico. In Figma i due rami
+sono `panel tone=basic` e `tone=xs-basic`, e il secondo ha i propri token per modo
+(`component/panel/xs-basic/{padding-x,border-width,surface}` → `0 · 0 · trasparente` a xs). *Una
+regola con un `:not()` in testa descrive due popolazioni, non una: leggerne metà dà un fatto che è
+vero sulla maggioranza e falso proprio dove si sta lavorando.*
 
 ### I pseudo-elementi (censiti sul DOM il 17/09, `tools/gate/sonda_pseudo.mjs` — non ri-derivare)
 

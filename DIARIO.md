@@ -24145,3 +24145,22 @@ esattamente il numero che rende la nostra riga, quindi la libreria è fedele —
 del **kit**, ora a `CENSIMENTO.md` §49. Sul raster la differenza fra le due basi è di 3-4px: sembra
 molto di più perché la base dell'OTP è spessa 2 ed è colorata, quella del select è 1 e grigia, e il
 peso diverso si legge come posizione diversa.
+
+**E l'utente ha chiuso il giro con una terza segnalazione, la più produttiva**: *«su xs non si
+dovrebbero vedere i bordi del pannello?»*. Sì, e il fatto che mancava sta in un `:not()`:
+`core.css:13349` è `.main-pills:not(.main-pills-basic, .main-pills-xs-basic)`, quindi a xs il
+pannello ha **due rese**. La nuda tiene la card col bordo `#e2e2e6`; `.main-pills-xs-basic` a xs è
+**piatta** — fondo trasparente, bordo 0, ombra none, wrap `16/0/16/0` — e da sm torna identica. Sul
+kit sono **6 occorrenze**, e sono i quattro form del funnel generico, cioè le schermate che le
+ricomposizioni modellano.
+
+Il componente il ramo ce l'aveva già (`tone=xs-basic`, coi token per modo cablati bene): sbagliata
+era la **composizione**, 21 istanze su 24 a `tone=default`. Commutate — a lg non si muove niente,
+perché da sm i due tone rendono identici. ⚠ E sotto c'era un secondo strato: **24 su 24** portavano
+un pin proprio, e nel frame tradotto era `lg` dentro un frame `xs`, quindi anche col tone giusto
+avrebbe dipinto la card. Tolti tutti.
+
+> ⚠ La descrizione del set dichiarava *«tone=default → … più .main-pills-xs-basic a xs»* e i token
+> di `default` sono costanti: la ragione c'era scritta, quindi nessuno è andato a guardare il
+> carrier. *Un `:not()` in testa a una regola descrive due popolazioni, e leggerne metà dà un fatto
+> vero sulla maggioranza e falso proprio dove stai lavorando.* Descrizione riscritta con le due rese.
