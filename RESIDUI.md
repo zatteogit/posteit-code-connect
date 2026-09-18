@@ -4714,7 +4714,7 @@ kit rende `text-overflow: clip`, cioè taglia **senza** ellissi, e Figma non ha 
 senza ellissi». L'ellissi è il prezzo — ed è la stessa che il label paga già, ma là è esatta
 perché là il kit l'ellissi ce l'ha (`core.css:4849-4862`).
 
-#### 72z-β · Misurata il 18/09: il difetto è della MAIN, e il carrier è un ASSE — 🔴 da eseguire
+#### 72z-β · CHIUSA il 18/09 — il difetto era della MAIN, e il carrier è un ASSE
 
 Tre misure nuove, e la prima rovescia la diagnosi del verbale:
 
@@ -4751,6 +4751,38 @@ comportamento di oggi), poi **clonare** per il valore `hug`. ⚠ `clone()` perde
 **per nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`. È un giro suo, col
 suo cancello.
 
+
+**Eseguita, cancello identico 4/4 su due corse.** Asse **`width = fill | hug`** su
+`toggle-single-checkbox-radio` (`2054:1303`), 16 → **32 varianti**, più la variabile per modo
+**`component/toggle-group/inline/item-max-width`** (354 · 634 · 854 · 860 = il contenitore meno i
+36 dell'item).
+
+⚠ **E il numero su cui avevo fondato il vincolo era sbagliato di sedici.** Avevo scritto «un solo
+item stacked va a capo»: il censimento completo su *tutte* le istanze di `toggle-single` delle 204
+bande dice **134 item, di cui 17 vanno a capo** — 16 su `form-privacy` (testi da 131 a 597
+caratteri, contenitori 354 · 634 · 854 · 860) e uno su `ui-elements-form xs`, in un contenitore da
+**320**. Il primo censimento guardava solo i `toggle-group` con `layout=stacked` e ne ha persi 16.
+*La conclusione non cambia — un cap unico resta impossibile — ma la ragione sì: non è «l'unico che
+va a capo», è che i contenitori vanno da 320 a 860 e un cap più largo del contenitore farebbe
+sbordare il testo dall'item.*
+
+| passo | esito |
+|---|---|
+| rinomina delle 16 varianti con `, width=fill` | asse aperto, **id invariati** (le 134 istanze seguono), chiavi `value#5154:0` e `Focus Ring#12064:5` intatte |
+| 16 cloni `width=hug` | ⚠ il ri-aggancio dei `componentPropertyReferences` **per nome** ha sollevato: dentro l'item ci sono **due** nodi chiamati `text` (il FRAME e il TEXT), e `characters` è finito sul frame. La chiave che regge è **tipo + nome**, e la transazione ha annullato tutto — il verso giusto in cui fallire |
+| cancello dopo l'asse | **identico 4/4**: le istanze esistenti sono rimaste `fill` |
+| 32 item inline portati a `width=hug` | resa **96×28 e 129×28 identica** su tutte e quattro le bande, altezze dei frame invariate |
+| cancello dopo i consumatori | **identico 4/4** — questa è la corsa che vale |
+
+**Prova funzionale**: due item `hug` in un contenitore 896 pinnato a lg, etichetta da 149
+caratteri → item **896×52**, **IMPILATI con dy 60**, sbordo **0**. Il kit dà 848×52 e **dy 60**:
+stesso meccanismo e **lo stesso stacco alla cifra**. Prima: 232×172, sette righe, affiancati.
+
+**Code Connect**: `width` **non si emette, di proposito** — nel kit la distinzione inline/stacked
+la porta il *contenitore* (`.form-inline`), non l'item, e `<div class="form-check">` è identico
+nei due casi. Dichiarato nel template (`cc-gate: property-non-letta-dichiarata`) e nella
+descrizione del set; riga di snapshot rigenerata **dal Plugin API**, non scritta a mano; `tsc`
+pulito e i due gate verdi.
 
 > **Il sintomo dello stesso problema, dal lato umano**: la banda SM composta a mano **non usa
 > `form-row`** — 31 istanze contro 34. Chi ha composto ha *tolto* le righe invece di

@@ -139,3 +139,12 @@ ripristinato, un'istanza usa-e-getta creata e rimossa): identico 4/4, stesse som
 Prova funzionale in chiamata pulita: 155 caratteri in un campo largo 436 danno
 `input-text 420x24` (una riga), campo 436x92 invariato, inchiostro fuori 0 — dove prima lo
 stesso nodo era 420x72 e dipingeva 12px fuori, sopra il label.
+giro 394 · 18/09 · §72z-β CHIUSA: asse `width = fill | hug` su toggle-single-checkbox-radio
+(16 -> 32 varianti) piu' la variabile per modo `component/toggle-group/inline/item-max-width`
+(354 · 634 · 854 · 860) e lo scambio dei 32 item inline di form-privacy su `width=hug`.
+Cancello identico 4/4 DOPO l'asse (le 134 istanze restano fill) e identico 4/4 anche DOPO lo
+scambio dei consumatori — resa 96x28 e 129x28 su tutte e quattro le bande, come prima.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+Prova funzionale: due item `hug` in un contenitore 896 pinnato a lg, etichetta da 149 caratteri
+-> item 896x52, IMPILATI con dy 60, sbordo 0. Il kit da' 848x52 e dy 60: stesso meccanismo,
+stesso numero di stacco. Prima: 232x172, sette righe, affiancati.
