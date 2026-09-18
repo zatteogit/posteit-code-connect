@@ -1,0 +1,225 @@
+pagine=51 larghezze=[414, 1334] controllo=True saltate=0
+dichiarate=621  esercitate=224  MAI agganciate=397  con effetto=139  esercitate-senza-effetto=76
+
+--- per stato: dichiarate / esercitate / con effetto ---
+hover          285 /  88 /  50
+focus          230 /  85 /  59
+focus-visible   36 /  17 /   5
+focus-within     0 /   0 /   0
+active          70 /  34 /  25
+
+--- per foglio ---
+accessible-slick-theme.min.css      15 dichiarate /  10 esercitate /   4 con effetto
+bootstrap.min.css                  345 dichiarate /  56 esercitate /  44 con effetto
+core.min.css                       260 dichiarate / 157 esercitate /  91 con effetto
+slick.min.css                        1 dichiarate /   1 esercitate /   0 con effetto
+
+--- il portatore: quante regole si accendono su un ANTENANTO ---
+  se stesso: 130   ·   un antenato: 9
+  antenati: {'button': 5, 'a': 4}
+
+--- i campi che gli stati muovono (n. di regole) ---
+  outlineColor                     113
+  borderTopColor                   88
+  borderBottomColor                88
+  borderLeftColor                  88
+  borderRightColor                 88
+  after.outlineColor               78
+  color                            77
+  textDecorationColor              77
+  before.color                     77
+  before.borderTopColor            77
+  before.borderBottomColor         77
+  before.borderLeftColor           77
+  before.borderRightColor          77
+  before.outlineColor              77
+  before.textDecorationColor       77
+  after.color                      77
+  after.borderTopColor             77
+  after.borderBottomColor          77
+  after.borderLeftColor            77
+  after.borderRightColor           77
+  after.textDecorationColor        77
+  outlineWidth                     63
+  outlineStyle                     63
+  backgroundColor                  42
+
+--- i VALORI d'arrivo distinti, per campo di colore ---
+  color                {'rgb(255, 255, 255)': 105, 'rgb(0, 71, 187)': 54, 'rgb(66, 112, 228)': 42, 'rgb(0, 41, 122)': 15, 'rgb(94, 94, 94)': 12, 'rgb(51, 51, 51)': 3}
+  backgroundColor      {'rgb(66, 112, 228)': 25, 'rgb(0, 41, 122)': 10, 'rgb(32, 77, 116)': 3, 'rgb(238, 238, 238)': 1, 'rgb(245, 245, 247)': 1, 'rgb(242, 248, 255)': 1, 'rgb(238, 240, 255)': 1, 'rgba(0, 0, 0, 0)': 1}
+  outlineColor         {'rgb(255, 255, 255)': 93, 'rgb(228, 119, 1)': 60, 'rgb(0, 71, 187)': 47, 'rgb(66, 112, 228)': 34, 'rgb(0, 41, 122)': 15, 'rgb(94, 94, 94)': 10, 'rgba(0, 0, 0, 0)': 4, 'rgb(16, 16, 16)': 3}
+  borderTopColor       {'rgb(255, 255, 255)': 78, 'rgb(0, 71, 187)': 61, 'rgb(66, 112, 228)': 58, 'rgb(0, 41, 122)': 21, 'rgb(94, 94, 94)': 12, 'rgba(0, 0, 0, 0)': 4, 'rgb(18, 43, 64)': 3, 'rgb(51, 51, 51)': 2}
+  textDecorationColor  {'rgb(255, 255, 255)': 105, 'rgb(0, 71, 187)': 54, 'rgb(66, 112, 228)': 42, 'rgb(0, 41, 122)': 15, 'rgb(94, 94, 94)': 12, 'rgb(51, 51, 51)': 3}
+  fill                 {'rgb(255, 255, 255)': 21, 'rgb(0, 71, 187)': 6}
+
+--- le 20 regole con effetto piu esercitate ---
+  a:hover                                                  hover  p=51 el= 4333 port=se stesso campi=18
+  a:focus                                                  focus  p=51 el= 4333 port=se stesso campi=21
+  a:focus:not(.stretched-link)                             focus  p=51 el= 4311 port=se stesso campi=21
+  a:focus:not(:focus-visible, .stretched-link)             focus  p=51 el= 4311 port=se stesso campi=21
+  a:focus-visible:not(.stretched-link)                     focus-visible p=51 el= 4311 port=se stesso campi=21
+  .btn:focus                                               focus  p=51 el=  980 port=se stesso campi=24
+  .btn:active:focus                                        active p=51 el=  980 port=se stesso campi=25
+  .btn:hover                                               hover  p=51 el=  980 port=se stesso campi=22
+  .btn:active                                              active p=51 el=  980 port=se stesso campi=22
+  .btn:focus:not(:focus-visible)                           focus  p=51 el=  980 port=se stesso campi=24
+  .btn:active:focus:not(:focus-visible)                    active p=51 el=  980 port=se stesso campi=24
+  .btn:focus-visible                                       focus-visible p=51 el=  980 port=se stesso campi=24
+  .btn:active:focus-visible                                active p=51 el=  980 port=se stesso campi=24
+  .btn-default:focus                                       focus  p=51 el=  516 port=se stesso campi=3
+  .btn-default:hover                                       hover  p=51 el=  516 port=se stesso campi=1
+  .btn-default:active                                      active p=51 el=  516 port=se stesso campi=17
+  .btn-default:active:hover                                active p=51 el=  516 port=se stesso campi=18
+  .btn-default:active:focus                                active p=51 el=  516 port=se stesso campi=20
+  .btn-xs.btn-default:not(.btn-cta):active                 active p=51 el=  444 port=se stesso campi=17
+  .btn-xs.btn-default:not(.btn-cta):active:hover           active p=51 el=  444 port=se stesso campi=18
+
+--- esercitate ma SENZA effetto (76) ---
+  :focus                                                     p=51 el=42005 port=se stesso 
+  :focus:not(:focus-visible)                                 p=51 el=42005 port=se stesso 
+  :focus-visible                                             p=51 el=42005 port=se stesso 
+  a:active                                                   p=51 el= 4333 port=se stesso 
+  .btn-primary:hover svg                                     p=51 el=  130 port=button    
+  .btn-primary:focus svg                                     p=51 el=  130 port=button    
+  .btn-primary:active svg                                    p=51 el=  130 port=button    
+  .close:hover                                               p=51 el=  112 port=se stesso 
+  .navbar-default .navbar-nav > li > a:hover                 p=49 el=   49 port=se stesso 
+  .breadcrumb.breadcrumb-xs-trim-a li + li:not(:last-child)  p=16 el=   17 port=a         
+  .breadcrumb.breadcrumb-xs-trim-a li + li:not(:last-child)  p=16 el=   17 port=a         
+  .breadcrumb.breadcrumb-sm-trim-a li + li:not(:last-child)  p=16 el=   17 port=a         
+  .breadcrumb.breadcrumb-sm-trim-a li + li:not(:last-child)  p=16 el=   17 port=a         
+  .breadcrumb.breadcrumb-md-trim-b li + li:not(:last-child)  p=16 el=   17 port=se stesso 
+  .breadcrumb.breadcrumb-md-trim-b li + li:not(:last-child)  p=16 el=   17 port=a         
+  .slick-list:focus                                          p=15 el=   28 port=se stesso 
+  .slick-prev:hover                                          p=15 el=   28 port=se stesso 
+  .slick-next:hover                                          p=15 el=   28 port=se stesso 
+  .slick-prev:hover .slick-prev-icon                         p=15 el=   28 port=button    
+  .slick-next:hover .slick-next-icon                         p=15 el=   28 port=button    
+  .form-check:not(.form-boxed) [type="checkbox"]:focus:not(. p=11 el=   32 port=None      portatore non e un antenato
+  .form-check:not(.form-boxed) [type="checkbox"]:focus:not(: p=11 el=   32 port=None      portatore non e un antenato
+  .form-check:not(.form-boxed) [type="checkbox"]:focus-visib p=11 el=   32 port=None      portatore non e un antenato
+  .slick-prev.slick-disabled:hover                           p= 9 el=   16 port=se stesso 
+  .form-group.form-group-abs label.control-label:has(+ .form p= 8 el=   32 port=None      pseudo-classe dentro :not() — e una regola di RIPOSO
+  .form-group.form-group-abs label.control-label:has(+ .inpu p= 7 el=   29 port=None      pseudo-classe dentro :not() — e una regola di RIPOSO
+  .nav-tabs > li > a:hover                                   p= 6 el=   51 port=se stesso 
+  .btn-responsive.btn-default:active                         p= 6 el=   25 port=se stesso 
+  .nav-tabs > li.active > a:hover                            p= 6 el=    6 port=se stesso 
+  .slick-autoplay-toggle-button:hover                        p= 5 el=    5 port=se stesso 
+
+--- MAI agganciate: per foglio ---
+  {'accessible-slick-theme.min.css': 5, 'bootstrap.min.css': 289, 'core.min.css': 103}
+  esempi da core.min.css:
+    a.stretched-link:focus::after
+    .btn:active.focus:focus
+    .btn.active.focus:focus
+    .box-rack:has(.form-check.form-boxed [type="radio"]:focus:not(.focus-mouse)) .box-wrap
+    a.stretched-link:focus:not(:focus-visible)::after
+    .navbar-toggle:focus:not(:focus-visible)
+    .dropdown-toggle:focus:not(:focus-visible)
+    .btn.active:focus:not(:focus-visible)
+    .btn.focus:not(:focus-visible)
+    .btn:active.focus:not(:focus-visible)
+    .btn.active.focus:not(:focus-visible)
+    .box-rack:has(.form-check.form-boxed [type="radio"]:focus:not(:focus-visible):not(.foc
+    a.stretched-link:focus-visible::after
+    .navbar-toggle:focus-visible
+    .dropdown-toggle:focus-visible
+    .btn.active:focus-visible
+    .btn:active.focus:focus-visible
+    .btn.active.focus:focus-visible
+    .box-rack:has(.form-check.form-boxed [type="radio"]:focus-visible:not(.focus-mouse)) .
+    .panel-cards-service.mode-ctaset .stretched-link:focus-visible::after
+    .panel-cards-service.mode-ctaset a.stretched-link:focus-visible::after
+    .form-range input[type="range"]:focus::-webkit-slider-thumb
+
+=== LA COLLASSATA: un campo che segue `color` non e una decisione ===
+campi grezzi = 1981   campi indipendenti = 601   (70% erano currentColor o eredita)
+regole con almeno un cambio INDIPENDENTE, per stato: {'hover': 50, 'focus': 59, 'focus-visible': 5, 'active': 25}
+
+i campi che gli stati decidono davvero:
+  color                          77 regole
+  outlineColor                   64 regole
+  outlineWidth                   63 regole
+  outlineStyle                   63 regole
+  borderTopColor                 50 regole
+  borderBottomColor              50 regole
+  borderLeftColor                50 regole
+  borderRightColor               50 regole
+  backgroundColor                42 regole
+  textDecorationLine             32 regole
+  outlineOffset                  8 regole
+  borderBottomWidth              8 regole
+  borderTopWidth                 7 regole
+  borderLeftWidth                7 regole
+  borderRightWidth               7 regole
+  backgroundImage                7 regole
+  opacity                        5 regole
+  after.outlineColor             3 regole
+  after.outlineWidth             3 regole
+  after.outlineStyle             3 regole
+
+=== LE DECISIONI DISTINTE, per stato (transizione → n. regole) ===
+
+--- hover ---
+  textDecorationLine: none → underline                                       15
+  color: rgb(0, 71, 187) → rgb(255, 255, 255)                                10
+  backgroundColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    10
+  color: rgb(26, 28, 30) → rgb(0, 71, 187)                                   9
+  borderTopColor: rgb(0, 71, 187) → rgb(66, 112, 228)                        7
+  borderBottomColor: rgb(0, 71, 187) → rgb(66, 112, 228)                     7
+  borderLeftColor: rgb(0, 71, 187) → rgb(66, 112, 228)                       7
+  borderRightColor: rgb(0, 71, 187) → rgb(66, 112, 228)                      7
+  color: rgb(0, 71, 187) → rgb(66, 112, 228)                                 6
+  borderTopColor: rgb(255, 255, 255) → rgb(66, 112, 228)                     5
+  borderBottomColor: rgb(255, 255, 255) → rgb(66, 112, 228)                  5
+  borderLeftColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    5
+  borderRightColor: rgb(255, 255, 255) → rgb(66, 112, 228)                   5
+  backgroundImage: url("http://localhost:8329/assets-da/core/img/iconset/076 5
+
+--- focus ---
+  outlineWidth: 0px → 3px                                                    52
+  outlineStyle: none → solid                                                 52
+  outlineColor: rgb(0, 71, 187) → rgb(228, 119, 1)                           19
+  outlineColor: rgb(26, 28, 30) → rgb(228, 119, 1)                           19
+  color: rgb(0, 71, 187) → rgb(255, 255, 255)                                9
+  textDecorationLine: none → underline                                       8
+  backgroundColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    7
+  borderBottomColor: rgb(144, 145, 148) → rgb(0, 71, 187)                    7
+  borderBottomWidth: 1px → 2px                                               7
+  color: rgb(0, 71, 187) → rgb(66, 112, 228)                                 6
+  borderTopColor: rgb(255, 255, 255) → rgb(66, 112, 228)                     6
+  borderBottomColor: rgb(255, 255, 255) → rgb(66, 112, 228)                  6
+  borderLeftColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    6
+  borderRightColor: rgb(255, 255, 255) → rgb(66, 112, 228)                   6
+
+--- focus-visible ---
+  outlineWidth: 0px → 3px                                                    3
+  outlineStyle: none → solid                                                 3
+  textDecorationLine: none → underline                                       3
+  color: rgb(0, 71, 187) → rgb(66, 112, 228)                                 2
+  outlineColor: rgb(0, 71, 187) → rgb(228, 119, 1)                           2
+  after.outlineColor: rgb(0, 71, 187) → rgb(228, 119, 1)                     2
+  after.outlineWidth: 0px → 3px                                              2
+  after.outlineStyle: none → solid                                           2
+  opacity: 0 → 1                                                             1
+  color: rgb(0, 71, 187) → rgb(255, 255, 255)                                1
+  backgroundColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    1
+  borderTopColor: rgb(255, 255, 255) → rgb(66, 112, 228)                     1
+  borderBottomColor: rgb(255, 255, 255) → rgb(66, 112, 228)                  1
+  borderLeftColor: rgb(255, 255, 255) → rgb(66, 112, 228)                    1
+
+--- active ---
+  color: rgb(0, 71, 187) → rgb(255, 255, 255)                                13
+  backgroundColor: rgb(255, 255, 255) → rgb(0, 41, 122)                      8
+  borderTopColor: rgb(255, 255, 255) → rgb(0, 41, 122)                       6
+  borderBottomColor: rgb(255, 255, 255) → rgb(0, 41, 122)                    6
+  borderLeftColor: rgb(255, 255, 255) → rgb(0, 41, 122)                      6
+  borderRightColor: rgb(255, 255, 255) → rgb(0, 41, 122)                     6
+  textDecorationLine: none → underline                                       6
+  outlineWidth: 0px → 3px                                                    5
+  outlineStyle: none → solid                                                 5
+  color: rgb(0, 71, 187) → rgb(0, 41, 122)                                   5
+  borderTopColor: rgb(0, 71, 187) → rgb(0, 41, 122)                          4
+  borderBottomColor: rgb(0, 71, 187) → rgb(0, 41, 122)                       4
+  borderLeftColor: rgb(0, 71, 187) → rgb(0, 41, 122)                         4
+  borderRightColor: rgb(0, 71, 187) → rgb(0, 41, 122)                        4

@@ -22789,3 +22789,131 @@ Nessuna scrittura in Figma: il giro è una misura e una correzione di strumenti,
 delle altezze non è stato lanciato — e **questa riga è la dichiarazione**, non un'omissione.
 Ultimo cancello valido: giro 372, identico 4/4. Artefatti `__ps_*.html`, `__stroke_*.html` e
 `__radius_*.html` ripuliti dal `finally`; `__lc.html` della sonda mirata rimosso.
+
+## Giro 377 (18/09) — Gli stati d'interazione, e tre volte lo stesso errore su un testo strutturato
+
+Ultima riga del perimetro che §103-d dichiarava. Il giro 375 (colori) e il 376 (pseudo-elementi)
+misurano il kit **a riposo**; qui si accendono `:hover`, `:focus`, `:focus-visible` e `:active`.
+Strumento nuovo — `tools/gate/sonda_stati_censimento.mjs` — e **non sostituisce
+`sonda_stati.mjs`**: quella risponde su un selettore che sospetti, col mouse vero e il controllo
+positivo; questa risponde «che cosa c'è», e per farlo rinuncia al mouse (che sotto la piega
+misurerebbe un altro elemento).
+
+### 1 · Il lato sinistro del join è il CSS che la pagina include, non un elenco di tag
+
+Un censimento degli stati scritto su `a, button, input, [tabindex]` misura la mia idea di che cosa
+è interattivo. Il lato sinistro onesto sono le **regole dichiarate**: si scorrono i
+`document.styleSheets` — cioè `core.min.css`, `bootstrap.min.css` e i due di slick, i fogli che il
+browser ha davvero caricato — e si tiene ogni selettore che contiene una pseudo-classe di stato.
+**621 regole.** Poi due passate, perché sono due domande: la A conta quanti elementi ogni regola
+aggancia su ognuna delle 51 pagine (mappa di **esercizio**); la B accende lo stato **una volta per
+regola** e misura la differenza (mappa di **effetto**). Senza la separazione il costo è il
+prodotto e la risposta è la stessa.
+
+| | n |
+|---|---:|
+| regole d'interazione dichiarate dai fogli inclusi | **621** |
+| esercitate da almeno una delle 51 pagine | **224** |
+| mai agganciate da nessuna pagina | **397** — di cui 289 di `bootstrap.min.css`, 66 di `core.min.css`, 41 fuori portata (il base contiene un pseudo-ELEMENTO, che `querySelectorAll` non aggancia) |
+| con un effetto misurato | **139** |
+
+### 2 · ⚠ Tre volte lo stesso errore: un testo strutturato letto come testo piatto
+
+Le prime tre corse hanno risposto zero, o hanno sollevato. Tutt'e tre le cause sono la stessa
+famiglia, e non c'entrano col kit:
+
+- **`if (r.cssRules) { scendi(r.cssRules); continue }` non distingue più un `@media` da una
+  regola normale.** Da quando Chrome supporta il CSS annidato, `CSSStyleRule` implementa
+  `CSSGroupingRule` e porta un `cssRules` **vuoto**: scritto in quell'ordine, il ramo del
+  `continue` prende **ogni** regola e `selectorText` non viene mai letto. Risultato: 1575 regole
+  in `core.min.css` e **zero** selettori con `:hover`, mentre il controllo positivo si muoveva.
+  *Il discriminante che usavo ha smesso di discriminare per un cambiamento del browser, e il
+  predicato non è fallito: ha assolto.*
+- **una lista di selettori non si spezza su `,`**: `:not(a, .b)`, `:is()`, `:where()` e `:has()`
+  ne contengono, e lo `split(',')` produce `a:not(` — una stringa non bilanciata che
+  `querySelectorAll` rifiuta. Si spezza sulle virgole di **livello zero**.
+- **togliere una pseudo-classe da dentro una funzionale lascia la virgola**:
+  `a:not(:hover, .x)` → `a:not(, .x)`, che non è un selettore. E la pseudo-classe **dentro un
+  `:not()` non è lo stato da accendere**: `a:not(:hover)` è una regola di **riposo**, e va cercata
+  a livello zero di parentesi o si accende l'opposto di quello che si vuole misurare.
+
+> **Un selettore CSS è una struttura, e ogni volta che l'ho trattato come una stringa ha ceduto
+> nello stesso modo: senza fallire dove poteva assolvere, sollevando dove non poteva.** È la
+> gemella esatta della regex sull'alfa del giro 376 — `rgb()` letto per posizione — a un giorno di
+> distanza. *Il correttivo non è una regex migliore: è contare le parentesi.*
+
+### 3 · ⚠ E il quarto errore era il più caro: forzavo lo stato sul nodo che misuravo
+
+`CLAUDE.md` lo dice da settembre — *«il nodo che porta la pseudo-classe e il nodo che cambia non
+sono lo stesso, in questo kit è la regola»* — e l'ho riletto **dopo** aver visto il numero.
+`.btn-primary:hover svg` chiede di accendere l'hover sul **bottone** e di misurare l'**SVG**: una
+sonda che fa tutt'e due sullo stesso nodo risponde «nessun effetto» su ogni regola discendente.
+
+Sulla sola `brand`: **77 regole esercitate senza effetto**, e le prime venticinque erano tutte di
+quella forma. Spezzando il selettore — `forza` è il prefisso fino alla fine del compound che porta
+la pseudo-classe, `misura` è il selettore intero, e il portatore si trova con `closest(forza)` dal
+bersaglio — diventano **12**. Sul file intero restano 76 su 224, e nove regole hanno un effetto che
+si vede **solo** accendendo un antenato (cinque su un `button`, quattro su un `a`).
+
+> **Una sonda che accende e misura lo stesso nodo non misura gli stati di questo kit: misura i
+> selettori a un solo compound.** E il segnale che l'ha tradita non è un errore ma un numero
+> plausibile — «77 regole dichiarate che non fanno niente» ha esattamente la forma della coda
+> morta da segnalare.
+
+### 4 · ⚠ E i campi che cambiano sono 601, non 1981: il resto è `currentColor`
+
+Il primo conteggio dava `outlineColor` come il campo più mosso del kit — 113 regole — davanti al
+`color`. È un artefatto: `outline-color`, `text-decoration-color` e i quattro `border-*-color`
+valgono `currentColor` per default, quindi **un** cambio di colore ne muove sette sul nodo e
+altri quattordici su `::before` e `::after`. Collassando ciò che segue il colore e ciò che
+eredita, **1 981 campi grezzi diventano 601**: il 70% era propagazione.
+
+Quello che il kit **decide** è un repertorio chiuso e piccolo — un anello e tre colori:
+
+| stato | decisione | regole |
+|---|---|---:|
+| focus | `outline: 3px solid #E47701` | 52 |
+| hover su link | `text-decoration: underline` (15), colore a `#4270E4` (6) | 21 |
+| hover su bottone | fondo a `#4270E4`, testo bianco | 10 |
+| active su bottone | fondo e bordo a `#00297A` | 10 |
+| focus su campo | `border-bottom` 1 → 2px, `#909194 → #0047BB` | 7 |
+| hover su `.list-file` | **scambio dell'asset**: `076a-description-m` → `-primary33` | 5 |
+| hover su drilldown | **scambio di forma**: `navigate-next` → `arrow-forward` | 1 |
+
+Tutte e quattro le decisioni di colore hanno già un token
+(`color/interaction/default/border/{hover,pressed}`, `color/accessibility/border/focus`,
+`stroke/focus-ring`). Il perimetro è quindi **coperto**, e la voce che resta è di modello:
+`RESIDUI.md` §105.
+
+### 5 · Due cose che solo l'interazione poteva dire
+
+**Un difetto del kit, e riguarda l'accessibilità.** `.btn:active` porta i valori del kit
+(`#00297A`); **`.btn:active:focus` no** — resta Bootstrap: fondo `#204D74`, bordo `#122B40`, e
+`outline-color: transparent` con offset −2. Cioè premendo un bottone che ha il fuoco da tastiera
+**il ring scompare**, e i due colori sono fuori palette. 980 bottoni, 51 pagine su 51.
+`CENSIMENTO.md` §44. *Un difetto che vive nell'INCROCIO di due stati non lo trova un censimento a
+riposo né uno che provi gli stati uno per uno: in CSS la specificità della coppia batte le due
+regole singole.*
+
+**E una correzione a §98.** Avevo chiuso quella voce scrivendo che il suffisso `-primary33` «non
+discrimina niente qui, perché in Figma il colore di un'icona lo porta sempre un token». Nel KIT
+discrimina, ed è **lo stato hover**: `.list-file li a:hover` scambia la sorgente da
+`076a-description-m.svg` a `076a-description-m-primary33.svg` su **12 pagine**, e identico sulle
+quattro varianti `list-black`/`-excel`/`-pdf`/`-doc`. Non cambia il rimedio in Figma; cambia che
+cosa la segnalazione deve chiedere alla library — *non «uno dei due è sbagliato» ma «questi due
+sono una coppia di stati, e il nome non lo dice»*.
+
+**Il `#5E5E5E` invece è inerte, e la domanda che lo dice è sempre la stessa.**
+`.navbar-brand:hover` porta il `color` da `#777777` a `#5E5E5E` su 51 pagine — due grigi di
+Bootstrap mai ristilati — ma il `.navbar-brand` contiene un `<img>`: quel colore **non dipinge
+nessun glifo**. Non è un difetto, ed è la terza volta in tre giri che il discriminante è *questo
+nodo dipinge?*.
+
+### Cancello
+
+Nessuna scrittura in Figma: il giro è una misura, e le due cose che produce sono una segnalazione
+kit-side (`CENSIMENTO.md` §44) e una decisione di modello (`RESIDUI.md` §105). Controllo positivo
+**verde in ogni corsa** (`.list-arrow li a`, `#0047BB → #4270E4`): senza quello ogni «nessuna
+differenza» di questo giro sarebbe spazzatura, e la sonda si rifiuta di scrivere il JSON.
+Artefatti `__st_*.html` ripuliti dal `finally`; zero pagine saltate su 51. Ultimo cancello valido:
+giro 372, identico 4/4.

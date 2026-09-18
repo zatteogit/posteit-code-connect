@@ -6958,6 +6958,17 @@ rendono lo stesso colore con due nomi diversi sono una trappola per chi li scegl
 Nel frattempo la regola operativa è quella misurata: *si scegli l'asset per la forma e il colore lo
 porta il token.*
 
+⚠ **CORREZIONE del 18/09 (giro 377), e ribalta la frase «il suffisso non discrimina niente
+qui»**: nel KIT `-primary33` discrimina, ed è **lo stato hover**. Il censimento degli stati misura
+lo scambio di sorgente su `.list-file li a:hover` — `076a-description-m.svg` →
+`076a-description-m-primary33.svg`, su **12 pagine**, e identico su `.list-file.list-black`,
+`-excel`, `-pdf`, `-doc` — cioè il suffisso nomina la variante **di interazione** dell'asset, non
+una variante di colore da scegliere a riposo. Resta vero che in Figma il colore lo porta il token
+e che il main remoto rende nero; cambia la ragione per cui i due file esistono, e cambia che cosa
+la segnalazione deve chiedere: *non «uno dei due è sbagliato», ma «questi due sono una coppia di
+stati e il nome non lo dice»*. Il gemello nel drilldown è uno scambio di **forma**, non di colore
+(`008a-navigate-next-m-primary33` → `001b-arrow-forward-m-primary33`, 1 pagina).
+
 ## §99 — ⚪ Due soluzioni allo stesso problema sulla stessa tavola: il fondale e il filetto (17/09)
 
 Trovata misurando i vicini dei 28 filetti di `Accessibility` (giro 370), e **non è un difetto da
@@ -7147,13 +7158,15 @@ sono fuori dalla portata dello strumento, non assenti dal kit.
 |---|---|---|
 | gli stop di **gradiente** | legge `background-color`, non `background-image` | i 14 `color/gradient/bg-color-custom-*`, e `#DAC900` che è uno stop di **conic-gradient** dell'anello utente |
 | ~~i **pseudo-elementi**~~ | **CHIUSA il 17/09 (giro 376)** con `tools/gate/sonda_pseudo.mjs`: 34 848 pseudo-elementi su 51 pagine × 4, di cui **5 319 dipingono**. Le 14 tinte che dipingono hanno **tutte** un token, e tre non compaiono mai sugli elementi: `#FF0000` (badge), `#222427` (`progress/divider-color`), `#ADB5BD` (`form-range/muted`) — **zero fuori palette** | ⚠ E il selettore che avevo scritto era sbagliato: non `:disabled::-webkit-slider-track` ma `.form-range-track::after` (il pollice, 24×24 r=50px) e `.progress-bar.progress-bar-extra::before` (un filetto 1×16) |
-| gli **stati da interazione** | la sonda misura a riposo | `#4270E4` (hover nel tema slick), `#323232` (l'ombra del `btn-cta`, già classificata `SOLO-DA-INTERAZIONE` dal giro 365) |
+| ~~gli **stati da interazione**~~ | **CHIUSA il 18/09 (giro 377)** con `tools/gate/sonda_stati_censimento.mjs`: 621 regole d'interazione dichiarate dai quattro fogli INCLUSI, 224 esercitate da almeno una delle 51 pagine, **139 con un effetto misurato**. `#4270E4` è l'hover di tutto il kit (non solo di slick) e ha due token; il repertorio degli stati è **chiuso e piccolo** (v. `CLAUDE.md`, «Gli stati d'interazione») | ⚠ E ne sono usciti due colori **fuori palette** che nessun censimento a riposo poteva vedere: `#204D74` e `#122B40` su `.btn:active:focus`, 980 bottoni su 51 pagine — difetto del KIT, `CENSIMENTO.md` §44 |
 
-**Che cosa resta del perimetro**: i pseudo sono misurati (giro 376). Restano i **gradienti** e
-gli **stati**, e il secondo è quello che si vede nel censimento dei pseudo: la freccia del popover
-non compare fra le 113 firme che dipingono, perché il popover esiste solo da interazione. Si
-chiude con `forcePseudoState`, come `sonda_stroke.mjs --focus` e come il censimento delle ombre che
-apre gli overlay. Non è un difetto del file: è misura che manca,
+**Che cosa resta del perimetro**: i pseudo sono misurati (giro 376), gli stati il 18/09 (giro
+377). Resta **una sola riga su tre**, i **gradienti** — `getComputedStyle` legge
+`background-color` e non gli stop di `background-image`, quindi i 14 `color/gradient/*` e il
+conic dell'anello utente sono ancora fuori portata. Il predicato che li misura non è
+`forcePseudoState` ma il parsing di `backgroundImage`, che il censimento degli stati ha già
+dimostrato leggibile: lì lo scambio di sorgente su `:hover` si legge per intero (la coppia
+`076a-description-m` → `-primary33` di `.list-file`, 12 pagine). Non è un difetto del file: è misura che manca,
 e in questo kit i pseudo-elementi portano il filetto della tab, i pallini delle liste, la freccia
 del popover e le tracce degli slider — cioè non è un angolo.
 
@@ -7186,3 +7199,48 @@ autorizza il componente, non il pseudo-elemento.* Il solo che vale una decisione
 del censimento degli spessori: `border-left: 1rem solid #fff` non è un tratto, è un vuoto. In
 Figma è un `itemSpacing` o un padding, mai uno `stroke`. È la terza categoria di bordo-non-bordo
 che questo kit usa, e adesso sono nominate tutte e tre.
+
+## §105 — 🔵 Gli stati d'interazione: il file non li modella, e ora si sa quanto costerebbe (18/09)
+
+Dal censimento del giro 377 (`tools/gate/sonda_stati_censimento.mjs`, dati in
+`scratchpad/stati/`). **È una decisione, non un difetto**: la library non ha nessun asse di stato
+(`state=hover|focus|pressed`) su nessuna famiglia, e finora non è mai stata posta la domanda
+perché il ciclo per schermata misura il kit a riposo — le 204 bande non hanno stati.
+
+**Il repertorio è chiuso e più piccolo di quanto sembri.** 621 regole dichiarate dai fogli
+inclusi, 224 esercitate, 139 con un effetto misurato — ma i campi che cambiano sono **601 e non
+1 981**: il 70% erano `currentColor` che segue il colore, o un `::before` che eredita. Quello che
+il kit decide davvero, in tutto:
+
+| stato | che cosa cambia | regole |
+|---|---|---:|
+| **focus** | `outline: 3px solid #E47701` (l'unico anello del kit) | 52 |
+| **hover** su link | `text-decoration: underline`, e il colore a `#4270E4` | 15 + 6 |
+| **hover** su bottone pieno | fondo `#FFFFFF → #4270E4`, testo a bianco, bordo che segue | 10 |
+| **active** su bottone | fondo e bordo a `#00297A` | 10 |
+| **focus** su campo | `border-bottom` 1 → 2px e `#909194 → #0047BB` | 7 |
+| **hover** su lista file | scambio dell'ASSET: `076a-description-m` → `-primary33` | 5 |
+| **hover** su voce di drilldown | scambio di FORMA: `navigate-next` → `arrow-forward` | 1 |
+
+Tre colori e un anello, cioè **quattro decisioni** che hanno già tutte un token
+(`color/interaction/default/border/hover` = `#4270E4`, `.../pressed` = `#00297A`,
+`color/accessibility/border/focus` = `#E47701`, `stroke/focus-ring` = 3).
+
+**Che cosa serve per chiudere**: una decisione di chi disegna la libreria, e le tre uscite sono
+diverse di costo.
+1. **Niente** — il file resta a riposo e lo dichiara: è la scelta implicita di oggi, e diventa
+   difendibile solo se scritta (regola §7, o il prossimo censimento la legge come un buco).
+2. **Un asse `state` sulle famiglie interattive** (`link`, i sei `button-*`, `text-field`,
+   `list-file`, `tab`, `drilldown-item`): moltiplica le varianti per quattro sulle famiglie con
+   più consumatori del file, e va contro «la variante è l'ULTIMO carrier».
+3. **Una tavola di Foundations che documenta i quattro valori e i loro portatori**, senza
+   toccare le famiglie. È l'uscita che costa meno e dice la stessa cosa: gli stati sono una
+   regola del sistema (*un anello, tre colori*), non una proprietà di ogni componente.
+
+La 3 è quella che questo file sceglierebbe se dovesse scegliere da sé — ma non gli tocca: le
+Foundations sono una tavola, e che cosa ci va lo decide l'utente (direttiva del 26/08).
+
+⚠ **Il ring ha un caso in cui SCOMPARE, e quello non è una decisione di modello ma un difetto del
+kit**: `.btn:active:focus` porta `outline-color: transparent`. È `CENSIMENTO.md` §44, e va
+segnalato kit-side prima di qualunque scelta qui, perché decide che cosa una tavola dovrebbe
+documentare.

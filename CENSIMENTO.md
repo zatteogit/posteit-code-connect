@@ -1012,3 +1012,40 @@ duplicato della libreria, è il kit.
 Da decidere kit-side: se `recommended` deve distinguersi (un fondo diverso, o un'icona) o se la
 classe va tolta. Finché resta, Figma la tiene — regola dell'ancora — con la ragione dichiarata
 nella descrizione del set `.tag`.
+
+## §44 — `:active:focus` su un bottone torna ai valori di BOOTSTRAP, e il ring sparisce (18/09)
+
+Misurato col censimento degli stati (`tools/gate/sonda_stati_censimento.mjs`, giro 377, dati in
+`scratchpad/stati/censimento-kit.json`): il kit ristila `.btn:active` coi propri valori —
+`background` e `border` a **`#00297A`**, cioè `color/blue/20` — ma **non ristila la
+combinazione `:active:focus`**, che resta quella di Bootstrap. Su un `a.btn.btn-responsive`,
+51 pagine su 51 e **980 bottoni**:
+
+| | `.btn:active` (kit) | `.btn:active:focus` (Bootstrap) |
+|---|---|---|
+| `background-color` | `#00297A` | **`#204D74`** |
+| `border-color` | `#00297A` | **`#122B40`** |
+| `outline` | nessuno | **`3px solid transparent`, offset −2** |
+
+Due conseguenze, e la seconda è la più grave:
+
+1. i due colori sono **fuori palette** — il censimento dei colori del 17/09 non poteva vederli
+   perché esistono solo da interazione, e nessuno dei due ha un token (`#204D74` e `#122B40`
+   sono il `darken()` di Bootstrap su `.btn-default`);
+2. **l'`outline` diventa trasparente**, quindi premendo un bottone che ha il fuoco da tastiera
+   il ring `3px #E47701` — l'unico anello di tutto il kit, `core.css:1367` — **scompare**. È lo
+   stato in cui un utente da tastiera passa ogni volta che attiva un bottone con Invio o Spazio.
+
+La combinazione si raggiunge anche col mouse (il `mousedown` dà il fuoco e poi l'active), dove
+`.focus-mouse` spegne il ring ma **non** riporta i colori: lì si vede solo il `#204D74`.
+
+Rimedio kit-side: aggiungere `.btn:active:focus` (e `.btn:active:focus:not(:focus-visible)`)
+all'elenco che già porta i valori del kit su `.btn:active`, oppure togliere la regola di
+Bootstrap dalla cascata. In Figma non c'è niente da correggere: il file **non modella gli stati
+di interazione** — v. `RESIDUI.md` §105.
+
+> **Un difetto che vive solo nell'INCROCIO di due stati non lo trova nessun censimento a
+> riposo, e nemmeno uno che provi gli stati uno per uno.** `:active` è giusto, `:focus` è
+> giusto, `:active:focus` no — e in CSS la specificità della coppia batte le due regole singole.
+> Il predicato che lo trova è leggere i selettori **come li dichiara il foglio**, combinazioni
+> comprese, invece di enumerare gli stati che ci si aspetta.

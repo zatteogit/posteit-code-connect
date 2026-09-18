@@ -644,6 +644,17 @@ Quindici occorrenze. Non è un errore: è un **no-op che si legge come un'assolu
   cui i fatti dei colori sono rimasti validi mentre quelli degli spessori e dei raggi no. *Un
   predicato scritto sull'ULTIMO campo di una struttura a lunghezza variabile risponde su tutte le
   lunghezze e sbaglia su una.*
+- ⚠⚠ **Un SELETTORE CSS è una struttura, e trattarlo come una stringa cede sempre nello stesso
+  modo** (18/09, tre volte in un'ora sulla stessa sonda). (a) `if (r.cssRules) { scendi; continue }`
+  non distingue più un `@media` da una regola normale: da quando Chrome supporta il CSS annidato,
+  `CSSStyleRule` implementa `CSSGroupingRule` e porta un `cssRules` **vuoto**, quindi quel ramo
+  prende **ogni** regola e `selectorText` non viene mai letto — 1575 regole di `core.min.css` e
+  **zero** selettori con `:hover`, mentre il controllo positivo si muoveva. (b) una lista di
+  selettori non si spezza su `,`: `:not(a, .b)`, `:is()`, `:where()`, `:has()` ne contengono, e lo
+  split produce `a:not(`. (c) togliere una pseudo-classe da dentro una funzionale lascia la virgola
+  (`a:not(, .x)`), e **la pseudo-classe dentro un `:not()` non è lo stato da accendere**:
+  `a:not(:hover)` è una regola di RIPOSO. *Il correttivo non è una regex migliore: è contare le
+  parentesi* — ed è la gemella esatta della regex sull'alfa, a un giorno di distanza.
 - ⚠ **Un censimento sul TESTO del CSS non vede i colori scritti col NOME.** `background-color: red`
   non contiene `#FF0000`, quindi un join fra una tavola di token e un grep di esadecimali legge
   come «mai reso» un badge che sta su 7 pagine (`core.css:7930`). Il DOM risolve la parola chiave,
@@ -1543,6 +1554,41 @@ dichiara questa riga.
   regola: si forza sull'**antenato** e si misura il discendente.
 - **`.form-control:focus` è l'unico stato che potrebbe muovere il layout, e non lo muove**:
   il campo resta 40 col bordo a 2 px, perché è border-box.
+
+### Gli stati d'interazione (censiti sul DOM il 18/09, `tools/gate/sonda_stati_censimento.mjs` — non ri-derivare)
+
+51 pagine × 2 larghezze, zero saltate, controllo positivo verde. Il lato sinistro è il CSS che le
+pagine **includono**: **621 regole** con una pseudo-classe di stato, **224 esercitate** da almeno
+una pagina, **397 mai agganciate** (289 di `bootstrap.min.css`, 66 di `core.min.css`, 41 fuori
+portata perché il base contiene un pseudo-elemento), **139 con un effetto misurato**.
+
+⚠ **I campi che cambiano sono 601, non 1 981: il 70% è `currentColor`.** `outline-color`,
+`text-decoration-color` e i quattro `border-*-color` valgono `currentColor` per default, quindi un
+solo cambio di `color` ne muove sette sul nodo e altri quattordici su `::before` e `::after` — e un
+censimento per campo mette `outlineColor` davanti a `color`, cioè la propagazione davanti alla
+decisione. Collassato, **il repertorio è chiuso: un anello e tre colori.**
+
+| stato | la decisione | regole |
+|---|---|---:|
+| focus | `outline: 3px solid #E47701` (`stroke/focus-ring` + `color/accessibility/border/focus`) | 52 |
+| hover su link | `text-decoration: underline`; colore a `#4270E4` | 21 |
+| hover su bottone | fondo a `#4270E4` (`color/interaction/default/border/hover`), testo bianco | 10 |
+| active su bottone | fondo e bordo a `#00297A` (`.../pressed`) | 10 |
+| focus su campo | `border-bottom` 1 → 2px e `#909194 → #0047BB` | 7 |
+| hover su `.list-file` | **scambio dell'ASSET**: `076a-description-m` → `-primary33` (12 pagine) | 5 |
+| hover su drilldown | **scambio di FORMA**: `008a-navigate-next` → `001b-arrow-forward` | 1 |
+
+⚠ **`.btn:active:focus` torna a BOOTSTRAP e il ring scompare** — fondo `#204D74`, bordo `#122B40`,
+`outline-color: transparent`: 980 bottoni su 51 pagine, difetto del kit (`CENSIMENTO.md` §44). *Un
+difetto che vive nell'INCROCIO di due stati non lo trova un censimento a riposo né uno che provi
+gli stati uno per uno: la specificità della coppia batte le due regole singole.* E `#5E5E5E` su
+`.navbar-brand:hover` è **inerte**: il brand contiene un `<img>`, quel `color` non dipinge glifi.
+
+⚠ **Il portatore non è il bersaglio, e in un CENSIMENTO costa il 65% del risultato.** Il selettore
+si spezza: `forza` è il prefisso fino alla fine del compound che porta la pseudo-classe, `misura` è
+il selettore intero, e il portatore si trova con `closest(forza)` dal bersaglio. Forzando e
+misurando lo stesso nodo, su una pagina sola le regole «esercitate senza effetto» erano **77**;
+col portatore giusto **12**.
 
 ### Trappole del kit come sorgente
 
