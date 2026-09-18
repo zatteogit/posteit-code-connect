@@ -1049,3 +1049,28 @@ di interazione** — v. `RESIDUI.md` §105.
 > giusto, `:active:focus` no — e in CSS la specificità della coppia batte le due regole singole.
 > Il predicato che lo trova è leggere i selettori **come li dichiara il foglio**, combinazioni
 > comprese, invece di enumerare gli stati che ci si aspetta.
+
+## §44-bis — `content-navbar-premium`: la regola è viva, la classe non esiste in nessun markup (18/09)
+
+`core.css:8519-8520` dichiara `#content-navbar.content-navbar-premium { background-color: #002e5d }`
+e la classe **`content-navbar-premium` non compare in NESSUN file** del kit: zero occorrenze su
+tutti gli `.html` e `.shtml`. È la terza occorrenza della stessa classe di difetto già registrata
+qui — `segments-*` morta per ammissione del CSS, `ctrl-btn-*` handler JS senza bersaglio: *una
+regola viva senza nessuno che la attivi*.
+
+Il colore l'ha trovato il censimento del DOM del 17/09 dal lato opposto: `#002E5D` è fra le tinte
+che il file **dichiara** e il kit **non rende** — e lì la spiegazione ovvia («un token di troppo»)
+era sbagliata, perché il CSS ce l'ha.
+
+**Che cosa serve dal kit**: sapere se la navbar premium è un pezzo **perso** (il markup che la
+portava è stato rimosso, e allora la regola va ricollegata o cancellata) o **futuro** (sta lì per
+una variante d'ambito mai spedita). Nel frattempo in Figma i due token che la modellavano —
+`color/navy/premium` e `color/display/surface/premium` — sono marcati `⛔ DEPRECATA` col censimento
+sui quattro carrier in descrizione, e vengono cancellati: se il kit risponde, il token rinasce col
+componente.
+
+> **Un token senza ancora e una regola senza markup sono lo stesso difetto visto dai due lati, e
+> solo uno dei due lati sa quale dei due va corretto.** Dal lato Figma la voce si legge «questo
+> token non serve»; dal lato kit si legge «questa regola non la attiva nessuno». Cancellare il
+> token chiude la prima e lascia aperta la seconda — ed è per questo che la voce sta qui e non
+> solo in `RESIDUI.md`.

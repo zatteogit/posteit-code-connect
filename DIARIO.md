@@ -22917,3 +22917,73 @@ kit-side (`CENSIMENTO.md` §44) e una decisione di modello (`RESIDUI.md` §105).
 differenza» di questo giro sarebbe spazzatura, e la sonda si rifiuta di scrivere il JSON.
 Artefatti `__st_*.html` ripuliti dal `finally`; zero pagine saltate su 51. Ultimo cancello valido:
 giro 372, identico 4/4.
+
+## Giro 378 (18/09) — Due decisioni dell'utente eseguite: il censimento dei token premium e la convivenza dei campioni
+
+Giro breve e di sole decisioni già prese: l'utente ha risposto a quattro domande aperte, e queste
+sono le due che si chiudono senza toccare la resa. Le altre due — le tre correzioni tipografiche di
+§102 e la tavola degli stati di §105 — sono giri a sé, perché muovono pixel.
+
+### 1 · §103-a: il censimento sui quattro carrier, e i due consumatori che non erano consumatori
+
+Decisione dell'utente: **censimento e poi cancella**. Eseguito col protocollo del 28/08, perimetro
+dichiarato: **181 948 nodi** — 36 166 sulle dodici page di libreria, 145 782 su `Pages` in quattro
+parti interlacciate, 106 su `.backup`, `skipInvisibleInstanceChildren = false`.
+
+| carrier | esito |
+|---|---|
+| alias fra variabili | solo la coppia interna semantico → primitivo |
+| legami da stile | **0** su 132 |
+| `node.boundVariables` | **4** |
+| alias su property | **0** |
+
+⚠ **E i quattro non erano quattro consumatori.** Due sono i campioni che documentano i token stessi
+(la rampa Navy e la Token List di `Semantic — Display`). Gli altri due erano il `strokes` dei
+COMPONENT_SET `abstract-registrazione-prelogin` e `abstract_my-poste`, legato a
+`color/display/surface/premium` — e a dire che cos'è quel tratto è stato il predicato dei
+**fratelli**: dei 12 set dentro le `sample tray` di `Content sections`, **cinque portano `#9747FF`
+letterale** e cinque non hanno tratto. `#9747FF` è il contorno che **Figma** disegna attorno a un
+set di varianti: cromo del canvas, non una decisione del sistema. Slegati e riportati al letterale
+(verifica in chiamata pulita: `strokesLegato: false`, `#9747FF`), zero pixel di prodotto — un'istanza
+rende la variante, non il set.
+
+> **Un censimento sui consumatori conta i LEGAMI, non i ruoli, e i due numeri non coincidono.**
+> «Quattro nodi» ha la forma di una migrazione da fare; la domanda che chiude è *che cosa è quel
+> nodo*, e la risposta era «il contorno che Figma disegna da sé». La regola era già scritta — §2,
+> *arredo di Figma o materiale incollato non deve avere un token, mai* — e a trovarla non è stato
+> il censimento dei valori: è stato quello dei fratelli.
+
+I due token sono ora marcati `⛔ DEPRECATA` col censimento in descrizione; **la cancellazione la fa
+l'utente dall'interfaccia**. Segnalazione kit-side aperta in `CENSIMENTO.md` §44-bis, perché una
+navbar premium disegnata nel CSS e mai collegata è più probabilmente un pezzo perso che un token di
+troppo. ⚠ Restano i due **campioni** su Foundations, che vanno via coi token o la tavola documenta
+un valore morto (precedente: `component/main/radius`) — e non è la rimozione di due nodi: il
+`Color Ramp` di `Ramp — Navy` ha **un solo figlio**, quindi togliere il campione svuota il blocco e
+a cadere è la banda intera. Si fa col giro di §105, che tocca la stessa page.
+
+### 2 · §99: le due soluzioni restano, e la ragione sta dove il prossimo censimento guarda
+
+Decisione dell'utente: **restano due, dichiarato**. Scritta nelle descrizioni di `swatch/border` e
+`swatch/backdrop`: su `Color` il campione è una tinta in una griglia e lo stacca il fondale (119
+consumatori, più 136 campioni senza nessun tratto); su `Accessibility` il campione **è** il soggetto
+della misura di contrasto, e un bordo scuro aggiungerebbe un contrasto che compete con ciò che si sta
+dimostrando. Zero pixel: entrambi i token portavano già il valore reso.
+
+### 3 · ⚠ E scrivendo quelle descrizioni ho violato la trappola che avevo sotto gli occhi
+
+`node.description` **ri-scappa `& < > ' "` a ogni scrittura**, e la forma stabile non contiene
+nessuno dei cinque. La prima stesura delle quattro descrizioni era piena di apostrofi **diritti**
+(`perche'`, `cio'`, `dell'utente`): il censimento `/&(amp|lt|gt|quot|#\d+|apos);/` lanciato **sulla
+mia stessa scrittura, nella stessa chiamata**, ha risposto `true`. Riscritte con
+`String.fromCharCode(8217)` per l'apostrofo e `8212` per l'em dash: quattro su quattro a zero
+entità.
+
+> **Una trappola scritta in `CLAUDE.md` non protegge la riga che la viola.** A proteggerla è il
+> censimento fatto sulla propria scrittura, nella chiamata che scrive — costa una riga di regex, e
+> l'alternativa è scoprire il quarto livello di escaping fra tre mesi contando i `&amp;amp;`.
+
+### Cancello
+
+Nessuna geometria toccata: quattro descrizioni di variabile e due colori di tratto su COMPONENT_SET,
+che sono cromo del canvas. Il cancello delle altezze non è stato lanciato, e **questa riga è la
+dichiarazione**. Ultimo cancello valido: giro 372, identico 4/4.

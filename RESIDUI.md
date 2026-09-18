@@ -6987,8 +6987,23 @@ la risolve in due modi, ognuno coerente al proprio interno:
 mini-UI su una card, non una tinta da misurare. A confondere le prime due con la terza è il
 **nome** (`sample —` in tutti e tre i casi), non il lavoro che fanno.
 
-**Che cosa serve per chiudere**: una decisione di chi disegna la tavola — fondale su tutte, filetto
-su tutte, o le due cose restano perché le sezioni mostrano due cose diverse (su `Accessibility` il
+**CHIUSA il 18/09 (giro 378), decisione dell'utente: restano DUE, dichiarato.** La ragione è
+scritta nelle descrizioni di **`swatch/border`** e **`swatch/backdrop`** — su `Color` il campione è
+una tinta in una griglia e lo stacca il fondale; su `Accessibility` il campione *è* il soggetto
+della misura di contrasto, e un bordo scuro aggiungerebbe un contrasto che compete con ciò che si
+sta dimostrando. Zero pixel: entrambi i token portavano già il valore che i loro consumatori
+rendevano. La terza riga (`sample/border` su `Tassonomia`) resta fuori: è un campione di **UI**.
+
+⚠ **E scrivendo quelle due descrizioni ho ri-sbagliato la trappola che questo file dichiara**: la
+prima stesura conteneva l'apostrofo **diritto**, uno dei cinque caratteri che `node.description`
+ri-scappa a ogni scrittura — il censimento `/&(amp|lt|gt|quot|#\d+|apos);/` sulla mia stessa
+scrittura ha risposto `true`. Riscritte con `’` (`String.fromCharCode(8217)`) e `—` (8212): quattro
+descrizioni su quattro a **zero entità**. *Una trappola scritta in `CLAUDE.md` non protegge la
+riga che la viola: la protegge solo il censimento fatto sulla propria scrittura, nella stessa
+chiamata.*
+
+Testo originale della richiesta di decisione: una decisione di chi disegna la tavola — fondale su
+tutte, filetto su tutte, o le due cose restano perché le sezioni mostrano due cose diverse (su `Accessibility` il
 campione è il *soggetto della misura di contrasto*, e un bordo scuro aggiunge un contrasto che
 compete con ciò che si sta dimostrando; su `Color` il campione è una tinta in una griglia). Fino
 alla decisione le due restano, dichiarate nella descrizione di `swatch/border`: **zero pixel in
@@ -7120,6 +7135,48 @@ Dal join del giro 375 (`tools/gate/sonda_colore.mjs`, dati in `scratchpad/colore
 **regge**: su 57 938 occorrenze in sei ruoli, **227 stanno fuori** — lo 0,39% — e si classificano
 tutte (marchi di terzi, default di Bootstrap mai ristilati, una tavolozza di `progress-bar-extra`,
 due grigi di `dragging-upload`).
+
+### ~~§103-a~~ — CENSITA il 18/09 (giro 378): quattro carrier su 181 948 nodi, e i due consumatori illegittimi sono spariti
+
+**Il censimento che la direttiva del 28/08 chiede è fatto**, e la cancellazione è ora sicura: la fa
+l'utente dall'interfaccia (`color/navy/premium` e `color/display/surface/premium`).
+
+| carrier | esito |
+|---|---|
+| alias fra variabili | **solo la coppia interna** semantico → primitivo: nessun terzo |
+| legami da stile | **0** su 132 stili (paint, text, effect, grid) |
+| `node.boundVariables` | **4 nodi** su 181 948 (36 166 di libreria + 145 782 di `Pages` in quattro parti interlacciate + 106 di `.backup`, `skipInvisibleInstanceChildren = false`) |
+| alias su property | **0** |
+
+⚠ **E i quattro non erano quattro consumatori: due sono i campioni che documentano i token, e due
+erano ARREDO DI FIGMA legato per errore.** Il `strokes` dei COMPONENT_SET
+`abstract-registrazione-prelogin` e `abstract_my-poste` era legato a `color/display/surface/premium`
+— e il censimento dei **fratelli** dice che cos'è quel tratto: dei 12 set dentro le `sample tray` di
+`Content sections`, cinque portano `#9747FF` **letterale** e cinque non hanno tratto. `#9747FF` è il
+contorno che **Figma** disegna attorno a un set di varianti: non è una decisione del sistema, è
+cromo del canvas. Slegati il 18/09 e riportati al letterale dei cinque fratelli (verificato in
+chiamata pulita: `strokesLegato: false`, `#9747FF`); zero pixel di prodotto, perché un'istanza
+rende la **variante**, non il set.
+
+> **Un censimento sui consumatori conta i legami, non i RUOLI — e i due numeri non coincidono.**
+> «Quattro nodi» sembra una migrazione da fare; la domanda che chiude è *che cosa è quel nodo*, e
+> la risposta era «il contorno che Figma disegna da sé». La regola c'era già scritta (§2: *arredo
+> di Figma o materiale incollato non deve avere un token, mai*) e a trovarla è stato il predicato
+> dei fratelli, non quello dei valori.
+
+**Che cosa resta, e va fatto INSIEME a §105**: i due campioni su `Foundations` vanno rimossi con i
+token, o la tavola resta una cache che documenta un valore morto — il precedente è
+`component/main/radius`. E non è la rimozione di due nodi: il `Color Ramp` di `Ramp — Navy` ha
+**un solo figlio**, che è `premium`, quindi togliere il campione **svuota il blocco** e a cadere è
+la banda intera (regola dell'ordine della tavola: niente blocchi vuoti). Il `Token List` di
+`Semantic — Display` ha 16 voci e ne perde una (48 px più il gap).
+
+⚠ **La segnalazione kit-side è `CENSIMENTO.md` §44-bis**: una navbar premium disegnata nel CSS e
+mai collegata è più probabilmente un pezzo che il kit ha perso che un token di troppo, e la voce
+serve a chiederlo. I due token si cancellano comunque: se il kit risponde, il token rinasce col
+componente.
+
+Testo originale della voce:
 
 ### §103-a — ⛔ `color/navy/premium` e `color/display/surface/premium`: la regola c'è, la classe no
 
