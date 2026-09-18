@@ -23967,3 +23967,83 @@ nodi — una per banda per pagina. Tutte e otto rinominate con la decisione nel 
 
 Quattro impronte **identiche** (1451243761 · 3716707128 · 1553767267 · 3976820568), somme identiche,
 204 frame, 51 righe per parte.
+
+---
+
+## Giro 392 (18/09) — 14-sexies, §111 e §109 chiuse; e un +4 su `home` che era di ieri
+
+Richiesta dell'utente: **«chiudile»**, cioè le tre voci rimaste dal giro precedente.
+
+### 1 · 14-sexies: la premessa era falsa, e a dirlo è la SCATOLA
+
+La voce prescriveva di migrare le 8 istanze di `accordion-header-closed-lg` su `vol-01` a
+`accordion-item presentation=pills, state=closed, has check=true`, «conservando la geometria».
+Ri-misurato prima di eseguire, sui due lati, la migrazione porterebbe la pagina **lontano** dal kit.
+
+Kit (`sonda_dom.mjs`, quattro larghezze, selettore corretto al secondo tentativo — il primo,
+`.pills-wrap-accordion .panel-group-pills .panel`, aveva l'annidamento rovesciato e rispondeva
+`None`): `.panel.panel-pills` chiuso **86,45**, `.panel-heading` **84,4531** *identico a tutte e
+quattro le bande* (388 · 718 · 938 · 944, padding 24/16 a xs e 24/32 da sm), toggle **36,4531**,
+spunta 24×34.
+
+Figma: le 8 istanze stanno nello SLOT `Content` di un'istanza di `panel` — che porta bordo, raggio
+e ombra — e rendono **84**. `accordion-item` modella invece l'**item intero**, col proprio bordo nel
+padding 2/1/2/1 e il toggle 16/20: la geometria dello **standard**. Le sue tre varianti
+`presentation=pills` dichiarano l'ancora dei pills e rendono lo standard, e hanno **ZERO consumatori
+sulle 204 bande** (censimento a due metà, 102 + 102 frame: `std/closed` 160, `std/open` 28,
+`header-closed-lg` 8, pills **0**; una istanza per variante nella sola vetrina `Accordions`).
+
+> **Due componenti che dichiarano la stessa ancora possono modellare due LIVELLI diversi della
+> cascata.** Fondere i due set porterebbe ogni intestazione **da 84 a 45**.
+
+E la **Σ 3,63** di `vol-01` — che il ciclo registra come `−0,91 ×4` — **è** la somma di otto
+arrotondamenti: 0,4531 per intestazione, 2 per banda, 4 bande = **3,625**. La scatola di un TEXT in
+Figma è intera, quindi la line box 36,4531 del kit rende 36. Niente da inseguire.
+
+Fatto: `accordion-header-closed-lg` → **`accordion-header-pills`** sui **tre** carrier del nome
+(COMPONENT, nome del blocco, TEXT del cartiglio) più `// component=`, `id:`, nome del file e la
+fotografia `scratchpad/cc/nomi-set.txt`. Il nome portava due particelle false — `lg` non è un
+breakpoint, e `closed` è smentito da **4 istanze vive su 8**, che scambiano `020a-minus-m` perché
+nel kit il primo pannello di `vol-01` è aperto. Misura del livello scritta nelle descrizioni di
+tutti e due i set; divergenza nuova dichiarata nel template (aperto e chiuso si distinguono per uno
+**swap**, non per una property, quindi Code Connect emette `aria-expanded="false"` anche sulle
+quattro aperte).
+
+### 2 · §111: l'atomo ha quattro consumatori, e l'asse `size` è falsificato dal kit
+
+Le quattro varianti di `box-message-default-small` ridisegnavano l'icona in un FRAME a mano identico
+all'atomo. Sostituito con un'**istanza** per tono, guardia per nodo: variante 53,6 invariata, scatola
+`Icon` 32×32 invariata. L'uscita (2) della voce — un asse `size` — non serve: nel kit
+`icon-small-square` e `icon-round` sono **due classi diverse sullo stesso posto**, e la tonda la
+library ce l'ha già (large e medium la prendono di lì come istanza remota).
+
+### 3 · §109: da parcheggiata a chiusa
+
+Nessun lavoro in attesa: la decisione dell'utente è la chiusura, con la misura e la ragione scritte.
+Se un giorno cambia, si riapre come voce nuova.
+
+### 4 · Il +4 su `home` a lg: un bordo contato due volte, scoperto dal pavimento di ieri
+
+Il cancello ha accusato **+4** sulla parte 3 (`home · Homepage lg` 5138 → 5142). Non era di oggi: il
+pavimento del mosaico, scritto nel giro 391, ne aveva tolto **uno** di due errori che si annullavano.
+Kit: pavimento 210 a md e 190 a lg, card 212 e 192 — *pavimento + 2*, i due pixel del bordo del
+pannello, senza nessun wrapper bordato in mezzo. Figma: `card-picture_mosaic_stretch` portava **due**
+stroke da 1px `INSIDE` con `strokesIncludedInLayout` — radice **e** `wrap` — e il pavimento di md era
+**208**. Con 208+4 md tornava; con 190+4 lg no.
+
+Il rilevatore è l'**incoerenza fra fratelli**, senza bisogno del kit: su **18 varianti** della
+famiglia `card-picture*`, **16** hanno lo stroke sul `wrap` e la radice nuda. Tolto lo stroke di
+radice sulle due (md, lg) e portato il pavimento di md a 210.
+
+> ⚠⚠ Il cancello del giro 391 era **verde due corse di fila** — a fine giro e a inizio di questo. Il
+> +4 è comparso solo quando una scrittura estranea (l'icona di §111) ha forzato il relayout, e si
+> presentava come colpa dell'ultima scrittura fatta. *Un verde di fine giro su una scrittura
+> strutturale non chiude niente.*
+
+### Cancelli
+
+Altezze **identiche 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568), somme identiche, 204
+frame, 51 righe per parte, zero sbordi, zero stantie. `npx tsc --noEmit` pulito; nomi **PROBLEMI 0**
+(«nessun nome stantio»), enum **184 template, zero drift**, varianti **PROBLEMI 0**, property
+«nessuna property letta e non dichiarata». Artefatti del kit: due trovati e rimossi
+(`tools/gate/artefatti.mjs --pulisci`), zero residui.

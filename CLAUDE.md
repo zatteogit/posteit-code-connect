@@ -487,6 +487,14 @@ con descrizione, non da cancellare finché hanno istanze.
 **La distinzione che mi era sfuggita**: la regola dell'ancora dice *se* una cosa
 esiste nel kit, non *quanti componenti* debbano rappresentarla.
 
+⚠ **E nemmeno a che LIVELLO della cascata lo facciano** (18/09). `accordion-header-pills` e
+`accordion-item` dichiarano la stessa ancora alla riga di CSS (`core.css:9682-9765`) e modellano
+due scatole diverse: il `.panel-heading` (84, padding 24/32, titolo 24/36, con bordo, raggio e
+ombra a carico dell'**ospite**) contro l'item intero (bordo proprio nel padding 2/1/2/1, toggle
+16/20). Un censimento che propone la fusione perché «stessa ancora, stesso markup» qui portava la
+pagina 39px per istanza **lontano** dal kit. *Prima di fondere due set si confrontano le SCATOLE,
+non le ancore.*
+
 ## Metodo (imparato a caro prezzo, 31/07)
 
 1. **Verità = DOM renderizzato**, non lettura del CSS: `tools/ssi_inline.py`
@@ -752,8 +760,13 @@ La classe che **nessun censimento sui valori trova**, perché il numero torna:
 - **Un clamp che assorbe.** `min-height`, `doEqualize`, `line-clamp`, `max-height`: il difetto
   c'è a tutte le bande e produce un numero **solo dove il clamp non morde** — quasi sempre
   a xs, dove l'equalizzazione del kit è **spenta**.
-- **Due errori che si annullano.** Cinque occorrenze, e la variante più insidiosa è dentro
-  **lo stesso nodo** (`paddingTop 16 + paddingBottom 8` contro `8 + 16`).
+- **Due errori che si annullano.** Sei occorrenze, e la variante più insidiosa è dentro
+  **lo stesso nodo** (`paddingTop 16 + paddingBottom 8` contro `8 + 16`). ⚠ **E correggerne uno
+  SCOPRE l'altro, addosso a chi ha fatto la correzione giusta**: su `card-picture_mosaic_stretch`
+  un pavimento portato al valore del kit (190) ha fatto emergere un bordo da 1px contato **due
+  volte** (stroke `INSIDE` con `strokesIncludedInLayout` sulla radice *e* sul `wrap`), e la pagina
+  è passata da un totale esatto a +4. *Quando una correzione misurata peggiora un totale che
+  tornava, il sospettato non è la correzione: è ciò che quel totale stava compensando.*
 - **Un difetto di sola LARGHEZZA non muove nessuna altezza**, e si vede solo dove il testo
   cambia riga: 124 px su 19 pagine, 200 px su tre schermate chiuse, 341 px di sbordo su 19
   frame — tutti su pagine a Σ 0.
@@ -792,7 +805,7 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
 
 ### E i rilevatori che funzionano
 
-- **L'incoerenza fra FRATELLI** — trentotto occorrenze, ed è il migliore: due varianti
+- **L'incoerenza fra FRATELLI** — trentanove occorrenze, ed è il migliore: due varianti
   sorelle, due bande della stessa pagina, due gemelli della stessa famiglia che divergono su
   un campo. **Non chiede il kit per aprire il caso**; il kit serve solo a dire chi ha ragione
   — e **non è sempre la maggioranza** (il ripple bianco era di minoranza 6 contro 6).
@@ -1247,7 +1260,13 @@ scrittura non sia quella.*
   di fila**: il 12/09, dopo aver aggiunto uno slot a `content`, la prima corsa ha detto «identica» e la seconda
   «+100», mentre il vero effetto era **+7400**; a scoprirlo è stata una scrittura su un'istanza, che ha forzato
   il ricalcolo di tutte. *Un cancello che assolve subito dopo una scrittura strutturale non è una prova: la
-  prova è una corsa dopo aver toccato un consumatore.* ⚠ **E sbaglia anche nell'altro verso**: il 12/09,
+  prova è una corsa dopo aver toccato un consumatore.*
+  ⚠⚠ **E il verde stantio può durare UN GIRO INTERO** (18/09): il pavimento del mosaico di `home`
+  è stato scritto nel giro 391 e il cancello ha detto «identico 4/4» a fine giro *e* all'inizio del
+  giro dopo; il +4 vero è comparso solo quando una scrittura **estranea** ha forzato il relayout, e
+  a quel punto si presentava come colpa dell'ultima scrittura fatta. *Chiudere un giro strutturale
+  su un verde di fine giro non chiude niente: o provochi tu il relayout toccando un consumatore, o
+  lo provocherà il giro dopo, addosso a un altro sospettato.* ⚠ **E sbaglia anche nell'altro verso**: il 12/09,
   dopo aver inserito una `row` nelle quattro varianti di `abstract-default`, il cancello ha accusato **+88 su
   quattro pagine** (`appuntamenti-home`, `hub-indice`, `posteid`, `approfondimento`) che erano a posto — la
   rilettura dopo aver toccato un'istanza le ha date tutte al valore vecchio. *Un rosso stantio manda a cercare

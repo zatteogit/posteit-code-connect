@@ -107,7 +107,7 @@ Display	.posteid-logo-spid	18462:11807
 Display	⛔ DEPRECATO — posteid-user-link	18462:11862
 Display	abstract-advantage	12415:18271
 Display	accordion	10712:139
-Display	accordion-header-closed-lg	2448:21952
+Display	accordion-header-pills	2448:21952
 Display	accordion-item	10711:86
 Display	accordion-rich-body	15595:5262
 Display	accordion_posteid-credentials	15564:5371

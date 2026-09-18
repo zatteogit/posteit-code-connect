@@ -1259,7 +1259,7 @@ una scelta di resa.
 
 ---
 
-### 14-sexies. Le otto istanze di `accordion-header-closed-lg` su `vol-01` — aperta il 04/09
+### 14-sexies. ~~Le otto istanze di `accordion-header-closed-lg` su `vol-01`~~ — CHIUSA il 18/09: **la premessa era falsa**
 
 Nasce dal thread «unificare» → **«perche’ closed e open dovrebbero essere due cose diverse?»**.
 Non dovrebbero: `accordion-item` ha gia’ l’asse `state = closed | open`, e i due componenti
@@ -1283,9 +1283,58 @@ cartiglio rimasto vuoto e il template Code Connect.
 ⚠ **Resta `accordion-header-closed-lg`, e la ragione e’ una misura che smentisce lo strumento.**
 `getInstancesAsync` lo dava a **10 istanze tutte ghost**; camminando i frame di pagina ce ne sono
 **8 VIVE, tutte su `vol-01`** (2 per banda) — la trappola nota, in versione peggiore, perche’ qui
-il conteggio sbagliato autorizzava una cancellazione. `vol-01` e’ **chiusa a Σ 3,63**, quindi la
-migrazione a `accordion-item presentation=pills, state=closed, has check=true` va fatta
-conservando la geometria: e’ un giro di famiglia, non una cancellazione.
+il conteggio sbagliato autorizzava una cancellazione.
+
+---
+
+#### Chiusura del 18/09: le due ancore coincidono, le due SCATOLE no
+
+La migrazione prescritta qui sopra — «a `accordion-item presentation=pills, state=closed, has
+check=true`, conservando la geometria» — **non si fa, e non perché costi: perché porterebbe la
+pagina LONTANO dal kit.** Misurato prima di eseguire, sui due lati.
+
+**Il kit** (`sonda_dom.mjs`, `vol-01`, quattro larghezze): il pannello chiuso è
+`.panel.panel-pills` **86,45**, cioè `.panel-heading` **84,4531** più i due pixel di bordo del
+pannello; l’intestazione è **identica a tutte e quattro le bande** (388 · 718 · 938 · 944 di
+larghezza, padding `24/16` a xs e `24/32` da sm), col toggle a **36,4531** — la line box di un
+titolo 24/36 — e la spunta 24×34.
+
+**Figma**: le 8 istanze stanno nello SLOT `Content` di un’istanza di `panel` (390×86, stroke 1,
+raggio 8, un’ombra), portano il padding del kit come override e rendono **84**. Il componente
+modella quindi il `.panel-heading`, e bordo, raggio e ombra li porta l’**ospite**.
+`accordion-item` modella invece l’**item intero** — bordo proprio nel padding `2/1/2/1`, toggle
+`16/20` — cioè la geometria dell’accordion **standard**: le sue tre varianti `presentation=pills`
+dichiarano l’ancora dei pills e rendono lo standard, e hanno **ZERO consumatori sulle 204 bande**
+(una istanza per variante nella sola vetrina `Accordions`). Fondere i due set porterebbe ogni
+intestazione **da 84 a 45**.
+
+> ⚠ **Due componenti che dichiarano la STESSA ancora possono modellare due LIVELLI diversi della
+> cascata.** Qui l’ancora coincide alla riga di CSS (`core.css:9682-9765`) e le scatole stanno a
+> due livelli: `.panel-heading` da una parte, `.panel` intero dall’altra. *Prima di fondere due
+> set si confrontano le SCATOLE, non le ancore* — l’ancora dice **quale** pezzo di kit modelli,
+> non **a che livello**.
+
+**E la Σ 3,63 di `vol-01` non è un residuo: è la somma di otto arrotondamenti dichiarati.** Il
+ciclo la registra come `−0,91 ×4`, e −0,91 = **2 × 0,4531**, cioè le due intestazioni di ogni
+banda: la scatola di un TEXT in Figma è intera, quindi la line box 36,4531 del kit rende 36. Otto
+istanze × 0,4531 = **3,625**. Non c’è niente da inseguire, e ogni tentativo di recuperare quei
+4 mm ripiegherebbe una line box dentro un padding.
+
+**Fatto in questo giro** (cancello a impronte identiche 4/4, una rinomina non muove un pixel):
+
+- `accordion-header-closed-lg` → **`accordion-header-pills`**, sui tre carrier del nome (il
+  COMPONENT, il nome del blocco di documentazione, il TEXT del cartiglio) più il `// component=`
+  del template, il suo `id:`, il nome del file e la fotografia `scratchpad/cc/nomi-set.txt`. Il
+  nome portava **due particelle false**: `lg` non è un breakpoint (il template lo dichiarava dal
+  06/08) e `closed` è smentito da **4 istanze vive su 8**, che scambiano `020a-minus-m` perché nel
+  kit il primo pannello di `vol-01` è **aperto**;
+- la misura del livello è scritta nelle descrizioni di **tutti e due** i set, perché è lì che il
+  prossimo censimento guarda prima di fondere (regola §7);
+- divergenza dichiarata nel template: **l’aperto e il chiuso si distinguono per uno SWAP, non per
+  una property**, quindi Code Connect emette `aria-expanded="false"` anche sulle quattro
+  intestazioni aperte. Il carrier giusto sarebbe un asse `state` coi due indicatori legati a
+  `visible`; rifarlo ora costringerebbe le 8 istanze vive a perdere lo swap
+  (`resetOverrides` annulla uno `swapComponent`).
 
 ---
 
@@ -7123,12 +7172,35 @@ E a riposo, ripristinato il titolo: **delta 0 su tutte e quattro le bande** (670
 5569,6924 · 5138, identiche alla base in repo) e **quattro impronte identiche**. *Il modello è
 cambiato, la geometria no* — che è la firma di una correzione di modello fatta bene.
 
-### ⚪ Resta nominato, e non è questa voce
+### §97-bis — i due pixel «schiacciati» erano un BORDO CONTATO DUE VOLTE, e il pavimento li ha scoperti — chiusa il 18/09
 
-A **lg** il `panel-wrap` rende **188** con un contenuto di **190**: due pixel schiacciati. C'erano
-**prima** di questo giro e non dipendono dal `FILL` — il conto dei figli più i padding dà 190 e la
-scatola ne dà 188. È piccolo, è pre-esistente, ed è nominato qui perché un delta senza causa è aperto
-a qualunque dimensione.
+La stesura del giro 391 lasciava nominato questo: *«a lg il `panel-wrap` rende 188 con un contenuto
+di 190: due pixel schiacciati, pre-esistenti»*. Erano la metà visibile di una **coppia di errori che
+si annullano**, e il pavimento — che è la correzione giusta — ne ha tolto uno solo, scoprendo
+l'altro: `home` a **lg** è passata da **5138** (il valore del kit, esatto) a **5142**.
+
+> ⚠⚠ **E il cancello del giro 391 era VERDE, due corse di fila, alla fine del giro e all'inizio di
+> questo.** Il +4 è comparso solo quando una scrittura **estranea** — l'istanza dell'icona dentro
+> `box-message-default-small`, §111 — ha forzato il relayout del file. Questo file dichiara già che
+> «un cancello che assolve subito dopo una scrittura strutturale non è una prova»; qui la prova è
+> arrivata **un giro dopo**, e il difetto si presentava come colpa dell'ultima scrittura fatta.
+> *Un verde di fine giro su una scrittura strutturale non chiude niente: la prova è il primo
+> relayout, e se non lo provochi tu lo provocherà il giro dopo, addosso a un altro sospettato.*
+
+**Il conto dei due lati.** Il kit: `min-height` del gruppo **210** a md e **190** a lg
+(`doEqualize`), card `.panel-cards-picture` **212** e **192** — cioè *pavimento + 2*, i due pixel
+del bordo `border-box` del pannello, che non ha nessun wrapper intermedio bordato. Figma:
+`card-picture_mosaic_stretch` portava **due** stroke da 1px `INSIDE` con
+`strokesIncludedInLayout: true` — uno sulla radice e uno sul `wrap` — cioè **+4**, e il pavimento
+di md era **208** invece di 210. Con 208+4 = 212 il totale di md tornava; con 190+4 = 194 quello di
+lg no.
+
+**Il rilevatore è stato l'incoerenza fra FRATELLI, e non ha avuto bisogno del kit per aprire il
+caso**: su **18 varianti** della famiglia `card-picture*`, **16** portano lo stroke sul `wrap` e la
+radice nuda; le due che lo portano su tutti e due sono `card-picture_mosaic_stretch` md e lg. Tolto
+lo stroke di radice su quelle due e portato il pavimento di md a **210**: cancello a impronte
+identiche 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568), `home` lg di nuovo a **5138** e
+md fermo a 5569,6924.
 
 Testo delle due stesure precedenti:
 
@@ -7974,13 +8046,17 @@ non si ri-puntano senza decidere prima quale portatore resta.
 
 ---
 
-## §109 — ⏸ PARCHEGGIATA su decisione dell'utente (18/09): *«lascialo stare così, andiamo oltre»*
+## §109 — ~~L'unione dei tre `box-message`~~ — CHIUSA il 18/09 su decisione dell'utente: *«lascialo stare così, andiamo oltre»*
 
-**Non è una voce da riaprire.** Le tre uscite (A · B · C) sono state misurate e messe all'utente sul
-thread Figma `1931036148`; la risposta è stata di lasciare i tre set come sono. Quindi il `medium`
-resta a **24 varianti** e la tassonomia resta divergente dal kit **di proposito**: è una scelta
-dichiarata, non un residuo. Un censimento che ritrova «tre set dove il kit ha una classe» deve
-leggere questa riga e fermarsi.
+**Chiusa, non parcheggiata, e la differenza conta: non c'è niente in attesa.** Le tre uscite
+(A · B · C) sono state misurate e messe all'utente sul thread Figma `1931036148`; la risposta è
+stata di lasciare i tre set come sono. Quindi il `medium` resta a **24 varianti** e la tassonomia
+resta divergente dal kit **di proposito** — una divergenza *decisa*, con la misura in fondo a
+questa voce e la ragione in chiaro: il kit concatena `box-messages` + `box-messages-medium` +
+`box-danger` sullo stesso elemento, quindi tre set sono la divergenza, e il costo di migrare i
+consumatori è stato giudicato più alto del guadagno. Un censimento che ritrova «tre set dove il
+kit ha una classe» deve leggere questa riga e **fermarsi**; se un giorno la decisione cambia, si
+riapre come voce nuova, non si riesuma questa.
 
 Restano validi e utili i due fatti misurati qui, che valgono fuori da questa voce: il rapporto non ha
 un carrier per modo (`layoutGrow` non è legabile) e `.box-message-default-small-icon` porta i valori
@@ -8142,7 +8218,25 @@ pixel in gioco.
 
 ---
 
-## §111 — ⚪ L'atomo dell'icona di stato ha ZERO consumatori, e i box se la ricostruiscono da soli (18/09)
+## §111 — ~~L'atomo dell'icona di stato ha ZERO consumatori~~ — CHIUSA il 18/09: ora ne ha quattro, e l'asse `size` non serve
+
+**Fatto**: le quattro varianti di `box-message-default-small` ridisegnavano l'icona in un FRAME a
+mano (`atom/message/state`) **pixel per pixel identico** all'atomo — 32×32, padding `4/4/4/4`,
+raggio 6,4, stesso fill legato, stessa istanza remota dentro. Sostituito con un'**istanza**
+dell'atomo, una per tono, con guardia per nodo sull'altezza: variante **53,6 invariata** su tutte
+e quattro, scatola `Icon` 32×32 invariata, cancello a impronte identiche 4/4. L'atomo passa da
+**1 consumatore** (la sola vetrina) a **5**.
+
+**E l'uscita (2) — dargli un asse `size` — è falsificata dal kit, non rimandata.** Nel kit le due
+taglie non sono due misure dello stesso elemento: sono **due classi diverse sullo stesso posto**,
+`icon-small-square icon-square-*` (un quadrato smussato con un fondo di tono, che la library non
+ha) e `icon-round icon-round-*` (un'icona tonda, che la library ha e che large e medium prendono
+di lì come **istanza remota**). Un asse `size` unirebbe due elementi che il kit tiene distinti, e
+non tocca quindi i tre set fratelli né dipende da §109. Scritto nella descrizione del set.
+
+Testo originale della voce:
+
+### §111 — L'atomo dell'icona di stato ha ZERO consumatori, e i box se la ricostruiscono da soli (18/09)
 
 Uscito dal giro 389 misurando §110. `.box-message-default-small-icon` (4 varianti, ora `danger ·
 warning · success · info`) **non è istanziato da nessuno**: camminata su `Feedback` e `Pages`, zero.
