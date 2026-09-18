@@ -27,7 +27,7 @@
 // cioè fuori dalla banda) e il carosello è fissato sulla slide 0.
 //
 // USO: node tools/gate/scatta_pagine.mjs [--out=DIR] [--pagine=a,b] [--larghezze=414,768] [--rifai] [--fermo]
-import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
 import { preparaPagina, attendiImmagini } from './eager.mjs'
@@ -63,12 +63,19 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, s
 await new Promise(r => setTimeout(r, 800))
 const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 const esito = []
+// ⚠ GLI ARTEFATTI SI RIPULISCONO, E QUESTO SCRIPT NON LO FACEVA (aggiunto il 18/09).
+// `ssi_inline.py` scrive un `__gate_pag_*.html` DENTRO il kit, e finora nessuno li
+// toglieva: il 18/09 ce n'erano 36 fermi lì. È il difetto che CLAUDE.md registra come
+// «132 accusati, 31 veri» — un censimento sul markup li conta come pagine del kit, e
+// nessuno sospetta un file che sembra generato da qualcuno.
+const artefatti = new Set()
 
 for (const [nome, path] of pagine) {
   if (!SOLO_MISURE && !RIFAI && LARG.every(L => existsSync(join(OUT, `${nome}-${L}.png`)))) {
     process.stderr.write(`${nome}: già presente a tutte le larghezze, salto\n`); continue
   }
   const slug = `__gate_pag_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
+  artefatti.add(join(KIT, slug))
   try {
     execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), path, slug], { cwd: ROOT })
   } catch (e) { esito.push({ nome, errore: 'ssi_inline: ' + e.message }); continue }
@@ -189,6 +196,7 @@ for (const [nome, path] of pagine) {
   }
 }
 await b.close(); srv.kill()
+for (const f of artefatti) { try { unlinkSync(f) } catch (e) {} }
 // il rapporto di questa esecuzione, non un rimpiazzo di quello completo: uno
 // script che salta i già fatti ha per forza un esito parziale
 writeFileSync(join(OUT, esito.length ? 'misure-ultima-corsa.json' : 'misure-vuoto.json'), JSON.stringify(esito, null, 1))

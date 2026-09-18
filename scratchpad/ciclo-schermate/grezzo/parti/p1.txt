@@ -12,8 +12,8 @@ appuntamenti-home	sm	768	1710.1
 home · Homepage	sm	768	5236.5386
 hub-indice	sm	768	1907.25
 hub-scheda	sm	768	3314.5
-landing	sm	768	7528
-premium	sm	768	7794
+landing	sm	768	7520
+premium	sm	768	7786
 posteid	sm	768	1484.8806
 milano-cortina	sm	768	1167
 index · MyPoste (area clienti)	sm	768	4598.6401

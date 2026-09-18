@@ -3743,7 +3743,25 @@ dopo ognuno dei sei interventi.
 > figli, ogni iterazione parte da uno stato fresco. Nel giro precedente due nodi erano falliti
 > con «genitore non risolve» proprio per questo.
 
-### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — 🔴 aperta il 10/09
+### ~~71~~ · CHIUSA il 18/09 (giro 381): la fascia è identica al kit e la pagina è a Σ 0 — a essere stale era la BASE
+
+Ri-misurata prima di eseguire, come vuole la regola, e il difetto non c'era più:
+
+| | kit (DOM, 18/09) | Figma | |
+|---|---:|---:|---|
+| fascia scura, xs | 2124 = 76 + 2048 | **2124 = 76 + 2048** | il −8 di §71 è sparito |
+| `main` di `landing`, xs | 11211,94 | **11211,98** | +0,04 |
+| `main` di `landing`, sm | 7279 | **7279** | 0 |
+
+⚠⚠ **E il +8 che il join accusava veniva dalla BASE FIGMA, che era stale su due parti su quattro.** Il lato kit è stato ri-misurato per intero (`scatta_pagine.mjs --solo-misure --fermo`, 204 misure): **zero righe mosse**, quindi `kit-altezze.tsv` era giusto. A divergere era `grezzo/parti/p*.txt`, la fotografia del lato Figma: `p0` e `p1` portavano ancora i valori di prima della correzione (`landing xs 11536,98`, `sm 7528`), mentre `p2` e `p3` combaciavano.
+
+> ⚠⚠ **E nessun cancello poteva vederlo, perché il cancello non legge quel file.** Le impronte di `impronte.txt` si calcolano **dal vivo** a ogni corsa e si confrontano fra loro: sono rimaste identiche per giri mentre il file su disco invecchiava. La prova sta nei numeri: le impronte ricalcolate su `p0.txt` e `p1.txt` danno **859278647** e **3725103013** contro i **1451243761** e **3716707128** del vivo — due parti su quattro — e nessuno le aveva mai messe a confronto, perché il gate confronta sé con sé. *Una base derivata tracciata è l'undo di una passata che non ne ha uno* (04/09, i 29 nomi troncati): se è stale, quell'undo non c'è più, e lo si scopre il giorno in cui serve. Rigenerate p0 e p1 dal vivo, con la guardia che l'impronta ricalcolata combaci e che le chiavi siano identiche riga per riga; `unisci_altezze.py` accetta (204 righe, 51 schermate, checksum 678931,6942).
+
+⚠⚠ **E la sovrapposizione negativa in Figma C'È**: le due fasce stanno in un FRAME loro (`content-multiwrap + content-multiwrap`) con `itemSpacing: -32`, misurato su **otto nodi su otto** (`landing` e `premium` × 4 bande). Il «limite dichiarato» del 10/09 — «Figma non sa fare un gap negativo fra fratelli», e quindi «+16 a xs e +8 a sm» — era falso, ed è corretto in `CLAUDE.md`: il gap negativo è del **contenitore**, quindi non si nega *uno* stacco fra molti figli, ma due fasce si avvolgono in un frame e il gap lo si scrive.
+
+Testo originale della voce:
+
+### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — aperta il 10/09
 
 **Eseguita** (§66-a): le 8 istanze `content-cards wrap=multiwrap` di `landing` e `premium` sono
 diventate `.content-multiwrap` › SLOT `wraps` › due `content-wrap`, come il lato pillola. La
@@ -7282,7 +7300,7 @@ In Figma esiste solo come `sample — #dbe8f8`, il campione dichiarato della cop
 sotto soglia (giro 359): *il colore era già stato misurato da qualcuno, e il token non è mai nato.*
 Da decidere se merita un token — il predicato è §1.2, due consumatori che devono restare d'accordo.
 
-### §103-d — ⚠ Il limite di perimetro, dichiarato: una sonda sugli ELEMENTI non vede tre cose
+### ~~§103-d~~ — CHIUSA il 18/09 (giro 381): le tre righe sono misurate tutte e tre
 
 Il join dice che 35 tinte di prodotto su 63 non sono rese, e **non è vero**: quindici di quelle
 sono fuori dalla portata dello strumento, non assenti dal kit.
@@ -7293,15 +7311,23 @@ sono fuori dalla portata dello strumento, non assenti dal kit.
 | ~~i **pseudo-elementi**~~ | **CHIUSA il 17/09 (giro 376)** con `tools/gate/sonda_pseudo.mjs`: 34 848 pseudo-elementi su 51 pagine × 4, di cui **5 319 dipingono**. Le 14 tinte che dipingono hanno **tutte** un token, e tre non compaiono mai sugli elementi: `#FF0000` (badge), `#222427` (`progress/divider-color`), `#ADB5BD` (`form-range/muted`) — **zero fuori palette** | ⚠ E il selettore che avevo scritto era sbagliato: non `:disabled::-webkit-slider-track` ma `.form-range-track::after` (il pollice, 24×24 r=50px) e `.progress-bar.progress-bar-extra::before` (un filetto 1×16) |
 | ~~gli **stati da interazione**~~ | **CHIUSA il 18/09 (giro 377)** con `tools/gate/sonda_stati_censimento.mjs`: 621 regole d'interazione dichiarate dai quattro fogli INCLUSI, 224 esercitate da almeno una delle 51 pagine, **139 con un effetto misurato**. `#4270E4` è l'hover di tutto il kit (non solo di slick) e ha due token; il repertorio degli stati è **chiuso e piccolo** (v. `CLAUDE.md`, «Gli stati d'interazione») | ⚠ E ne sono usciti due colori **fuori palette** che nessun censimento a riposo poteva vedere: `#204D74` e `#122B40` su `.btn:active:focus`, 980 bottoni su 51 pagine — difetto del KIT, `CENSIMENTO.md` §44 |
 
-**Che cosa resta del perimetro**: i pseudo sono misurati (giro 376), gli stati il 18/09 (giro
-377). Resta **una sola riga su tre**, i **gradienti** — `getComputedStyle` legge
-`background-color` e non gli stop di `background-image`, quindi i 14 `color/gradient/*` e il
-conic dell'anello utente sono ancora fuori portata. Il predicato che li misura non è
-`forcePseudoState` ma il parsing di `backgroundImage`, che il censimento degli stati ha già
-dimostrato leggibile: lì lo scambio di sorgente su `:hover` si legge per intero (la coppia
-`076a-description-m` → `-primary33` di `.list-file`, 12 pagine). Non è un difetto del file: è misura che manca,
-e in questo kit i pseudo-elementi portano il filetto della tab, i pallini delle liste, la freccia
-del popover e le tracce degli slider — cioè non è un angolo.
+**La terza riga — i GRADIENTI — misurata il 18/09** (`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze, **zero saltate**, dati in `scratchpad/gradienti/`): **14 firme, 139 occorrenze, 127 dipingono**. La sonda legge `background-image` (più `mask-image` e i due pseudo), estrae le funzioni `*-gradient(` contando le parentesi — stessa lezione del selettore CSS e della tupla dell'alfa — e scarta le `url()`, che non sono gradienti.
+
+**E il risultato rovescia la premessa: i 14 `color/gradient/*` non descrivono nessuno dei 14 gradienti che il kit rende.** Le sette famiglie `.bg-color-custom-0N` **non sono gradienti CSS**: sono `background-image: url(bg-gradient-<da>-<a>.svg)`, cioè **asset SVG** il cui nome di file porta i due stop — ed è dal nome del file che i token hanno preso il proprio. Una sonda sui gradienti non li vede per costruzione, e **non è un buco**: sono immagini.
+
+| classe | regola CSS | markup | asset |
+|---|---|---:|---|
+| `bg-color-custom-01` | sì | 3 | sì |
+| `-02` | sì | 2 | sì |
+| `-03` | sì | **0** | sì |
+| `-04` | sì | 1 | sì |
+| `-05` | sì | 2 | sì |
+| `-06` | sì | **0** | sì |
+| **`-07`** | **no** | **0** | **no** |
+
+Da cui due code, e sono in §106. Le 14 firme rese, invece, sono coperte: gli stop sono `#0047BB`, `#EEDC00`, `#DAC900`, `#E2E2E6`, `#F3F3F3`, `#F2F8FF` e il bianco — **tutti già token** — più i due grigi di `dragging-upload` (`#EEF0FF`, `#F6F6F6`) che questa stessa voce elencava già fra i fuori-palette, e il segnaposto di `landing`/`premium` (`CENSIMENTO.md` §45). L'anello utente si legge per intero, nelle sue due varianti: `conic-gradient(#0047BB 0→75%, #DAC900 75,2→100%)` su navbar e `#E2E2E6` altrove, **esattamente come `CLAUDE.md` lo descrive**.
+
+> **Un censimento che chiude un perimetro può non trovare nessun difetto e valere lo stesso**: qui il dato non è una tinta fuori palette (zero), è che **una famiglia di token descrive una cosa diversa da quella che il suo nome promette**. Il join sui valori non poteva vederlo — cercava i colori dei token nel DOM e li trovava dentro un `<svg>`, dove nessuna sonda sugli elementi guarda.
 
 ## §104 — ⚪ I sei pseudo-elementi che dipingono e non hanno una famiglia (17/09)
 
@@ -7389,3 +7415,105 @@ Foundations sono una tavola, e che cosa ci va lo decide l'utente (direttiva del 
 kit**: `.btn:active:focus` porta `outline-color: transparent`. È `CENSIMENTO.md` §44, e va
 segnalato kit-side prima di qualunque scelta qui, perché decide che cosa una tavola dovrebbe
 documentare.
+
+
+## §106 — 🟡 I gradienti del kit sono di DUE specie, e i token ne descrivono una sola (18/09)
+
+Dal censimento del giro 381 (`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze, zero
+saltate, dati in `scratchpad/gradienti/`). La riga che restava aperta di §103-d è misurata: **14
+firme, 139 occorrenze, 127 dipingono**. Nessuna tinta fuori palette. Quello che è uscito è un'altra
+cosa — **la famiglia `color/gradient/*` non descrive i gradienti CSS del kit**, ma sette *asset SVG*
+il cui nome di file porta i due stop (`bg-gradient-<da>-<a>.svg`).
+
+### §106-a — ✅ Il settimo non era orfano, era mal chiamato — RINOMINATO il 18/09
+
+`bg-color-custom-07` è l'unico della serie **senza regola CSS e senza asset in `core/img/bg/`**, e
+sembrava la coppia da cancellare come i due `premium` di §103-a. Il censimento sui quattro carrier
+dice l'opposto: alias fra variabili **0**, legami da stile **0** su 132, e `node.boundVariables`
+**24 hit su 36 373 nodi** — cioè **12 nodi × 2 stop**, fra `hero-homepage-slide` (building block) e
+`hero-homepage`. L'ancora c'è, e sta dove nessun grep di classi guarda: un `background-image`
+**inline** in `includes-da/object/content-hero-00.html:26`, che punta a
+`publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg`.
+
+La prova che il modello è giusto sta negli **offset**: l'SVG dichiara `14%` e `91%`, e i dodici
+fill di Figma portano esattamente `14%` e `91%`. A essere falso era solo il **nome**, che prometteva
+una classe `.bg-color-custom-07` inesistente. Rinominati in `color/gradient/hero-homepage-slide/
+{from,to}`, con l'ancora scritta nella descrizione — erano anche gli unici due token di gradiente
+**senza descrizione**, che è il modo in cui un nome falso sopravvive.
+
+> ⚠ **«Nessuna classe, nessun asset, nessun markup» sono tre predicati sul KIT, e nessuno dei tre
+> guarda dove la cosa vive davvero.** La serie si chiama `bg-color-custom-0N` perché sei fratelli
+> vengono da una classe; il settimo viene da un `style` inline in un include, e porta il nome della
+> famiglia per analogia. *Un nome dato per analogia è una didascalia, e la didascalia è l'unica
+> cosa che nessuna misura verifica* — la stessa riga di `CLAUDE.md` sugli undici `// component=`
+> stantii, vista sulle variabili.
+
+### §106-b — ⚪ Due classi vive che nessun markup usa, dichiarate
+
+`.bg-color-custom-03` e `.bg-color-custom-06` hanno **regola CSS e asset**, e **zero occorrenze**
+nel markup. È la classe di difetto già registrata in `CENSIMENTO.md` (`segments-*`,
+`ctrl-btn-*`, `content-navbar-premium`): una regola viva che nessuno attiva. I quattro token
+restano — l'asset c'è, la regola c'è, una pagina nuova può usarla — ma la popolazione va scritta,
+o il prossimo censimento delle orfane li propone per la cancellazione e la risposta sarà di nuovo
+questa.
+
+| classe | regola | markup | asset |
+|---|---|---:|---|
+| `-01` · `-02` · `-04` · `-05` | sì | 3 · 2 · 1 · 2 | sì |
+| `-03` · `-06` | sì | **0** | sì |
+
+### §106-c — 🟡 Il gradiente segnaposto di `landing`/`premium`: Figma lo riproduce, e nessuno l'ha scelto
+
+`CENSIMENTO.md` §45. Le due pagine portano la fascia `mode-dark` con uno `style` inline che è
+l'output di un generatore (`#020024 → #79096F` con alfa `0.7819328414959734` → `#C900FF`), e le due
+istanze Figma di `content-multiwrap` portano quel `GRADIENT_LINEAR` **letterale**. È fedeltà alla
+resa, ed è la cosa giusta per default — ma il risultato è che nel design system c'è un gradiente
+che nessuno ha deciso.
+
+**Decisione che serve** (dell'utente, non di questo file): **(a)** tenerlo finché il kit non
+risponde, dichiarandolo nel nome del nodo perché il prossimo censimento non lo «corregga» (regola
+§7); **(b)** sostituirlo con un fondo scuro del sistema e dichiarare la divergenza. Il costo è lo
+stesso — due istanze — e cambia solo quale dei due difetti resta nominato.
+
+### §106-d — ⚪ Il perimetro che resta, dichiarato
+
+Un censimento dei gradienti **non vede** i gradienti dentro un `<svg>`: i sei
+`bg-gradient-*.svg`, i `bg-poste-*.svg` (`#F4F8FF → #FFFFFF`) e lo sprite delle icone stanno fuori
+dalla portata di `getComputedStyle`, esattamente come gli `stroke-width="1.5"` del censimento
+degli spessori. *È la stessa frase, la terza volta: il perimetro di una sonda non è quante pagine
+guarda, è la classe di nodo che sa descrivere.*
+
+
+## §107 — ✅ Il ciclo per schermata è a Σ 0 su 204 bande su 204 (18/09, giro 381)
+
+Il join completo — `kit-altezze.tsv` ri-misurato oggi × `grezzo/parti/p*.txt` rigenerato oggi,
+chiavi normalizzate come fa `monta_altezze.py` (`capo.split(' · ')[0]` più i tre alias) — dà
+**204 righe confrontabili su 204, zero senza riscontro**. È la prima volta che questo numero esiste
+per intero: prima il confronto girava su 76 righe, perché una chiave che non combacia **sparisce
+dal join senza errore**.
+
+| | righe |
+|---|---:|
+| entro **0,5 px** | **181** |
+| fra 0,5 e 2 px | **15** |
+| ~~oltre~~ → **tagli dichiarati** (`menu`, `menu-detail`, 4 bande ciascuna) | 8 |
+| difetti veri | **0** |
+
+Le otto righe grosse sono le due schermate **tagliate di proposito** (decisione dell'utente,
+26/08: il drilldown copre fino al fondo del viewport, e il frame è `FIXED` + `clipsContent`) —
+`−1525` a xs, `−955` a md, `−700` a lg, `−615` a sm, identiche fra `menu` e `menu-detail`, che è
+la firma di un taglio e non di un difetto.
+
+Le quindici sotto i 2 px hanno tutte una **causa dichiarata**, ed è la tolleranza della
+conversione che `CLAUDE.md` descrive in tre punti: `vol-01` porta **−0,9063** *identico alle
+quattro bande* (= −58/64), `conti` e `carte` **−0,5156** su sette righe (= −33/64), e i due residui
+di `login` e `assistenza-home` valgono ±1. *Un delta costante su quattro bande non è un difetto di
+una banda: è un numero che cade sulla griglia di 1/64 px del browser da una parte e sul float32 di
+Figma dall'altra* — ed è esattamente il caso in cui la direttiva dell'08/08 autorizza a smettere di
+correggere, avendo però **nominato** il residuo.
+
+> **Questa voce è il contro-esempio della prima riga di `RESIDUI.md`.** La sezione «🔴 Resa — la
+> misura c'è, si esegue» elencava lavori veri; il join dice che di quei lavori **non ne resta
+> nessuno sopra i 2 px**. Non perché siano stati chiusi tutti in questo giro, ma perché **le voci
+> non si chiudono da sole quando il lavoro finisce**: si chiudono quando qualcuno ri-misura. *Il
+> costo di un residuo non è il lavoro che descrive: è il lavoro che descrive e che non c'è più.*

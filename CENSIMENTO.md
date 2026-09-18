@@ -1074,3 +1074,38 @@ componente.
 > token non serve»; dal lato kit si legge «questa regola non la attiva nessuno». Cancellare il
 > token chiude la prima e lascia aperta la seconda — ed è per questo che la voce sta qui e non
 > solo in `RESIDUI.md`.
+
+
+## §45 — Il gradiente segnaposto di un generatore, lasciato in due pagine di produzione (18/09)
+
+`landing.shtml:200` e `premium.shtml:185` portano la fascia scura con un **attributo `style`**:
+
+```html
+<div class="content content-multiwrap mode-dark" style="background: rgb(2, 0, 36); background:
+    linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(121,9,111,0.7819328414959734) 50%,
+    rgba(201,0,255,1) 100%);">
+```
+
+Nero-viola-magenta con un'alfa a **sedici cifre decimali**: è l'output letterale di un generatore
+di gradienti CSS lasciato al suo valore di default. Non è una tinta del sistema — `#020024`,
+`#79096F` e `#C900FF` non compaiono da nessun'altra parte nel kit — e non è nemmeno una classe:
+è uno `style` inline su una pagina di esempio che il kit usa come riferimento di resa.
+
+Il censimento dei gradienti del 18/09 (`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze)
+lo trova in **8 occorrenze su 2 pagine**, e dipinge a tutte e quattro le bande.
+
+⚠ **E Figma lo riproduce alla cifra**: le due istanze di `content-multiwrap` di `landing` e
+`premium` portano un `GRADIENT_LINEAR [#020024 #79096F #C900FF]` **letterale**, non legato. È la
+regola della fedeltà applicata bene a una sorgente sbagliata: *il kit è la fonte di verità del
+rendering, non della tavolozza*, e qui il rendering è il default di un generatore.
+
+**Che cosa serve dal kit**: la tinta vera della fascia `mode-dark`, o la conferma che lo `style`
+inline è un residuo da togliere. La decisione su che cosa fare in Figma nel frattempo — tenerlo
+(fedeltà) o sostituirlo con un fondo del sistema (igiene della tavolozza) — sta in `RESIDUI.md`
+§106: non la prende questo file, ma va presa, perché finché resta implicita il gradiente è nel
+design system senza che nessuno l'abbia scelto.
+
+> **Un valore con troppe cifre è una firma.** `0.7819328414959734` non è una decisione di
+> nessuno: nessun designer scrive sedici decimali di alfa. Il numero stesso dice da dove viene il
+> pezzo, e il predicato costa un'occhiata — *più precisione di quanta ne possa portare
+> un'intenzione.*

@@ -23138,3 +23138,94 @@ parte, `ok: true` su tutte e quattro. Screenshot a scala 1 (1320×1764) in
 `scratchpad/stati/foundations-states.png`, riletto dopo la correzione degli accenti.
 
 Resta all'utente la cancellazione delle due variabili dall'interfaccia.
+
+
+---
+
+## Giro 381 (18/09) — i gradienti, e due basi che si erano staccate senza dirlo
+
+L'utente: *«chiudi tutti i tuoi»*. Prima di eseguire si ri-censisce (regola di `CLAUDE.md`), e il
+ri-censimento ha chiuso più voci dell'esecuzione.
+
+### 1 · §103-d: la terza riga del perimetro, misurata
+
+`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze, **zero saltate**: **14 firme, 139
+occorrenze, 127 dipingono**. Legge `background-image` (più `mask-image` e i due pseudo), estrae le
+funzioni `*-gradient(` **contando le parentesi** e scarta le `url()`. Zero tinte fuori palette:
+gli stop sono `#0047BB`, `#EEDC00`, `#DAC900`, `#E2E2E6`, `#F3F3F3`, `#F2F8FF`, il bianco — tutti
+già token — più i due grigi di `dragging-upload` che §103 elencava già. L'anello utente si legge
+per intero nelle sue due varianti, **esattamente come `CLAUDE.md` lo descrive**: è il controllo
+positivo che il censimento vede ciò che deve vedere.
+
+**E il risultato rovescia la premessa.** I 14 `color/gradient/*` non descrivono nessuno dei 14
+gradienti CSS: le sette `.bg-color-custom-0N` sono `background-image: url(bg-gradient-<da>-<a>.svg)`,
+cioè **asset SVG** il cui nome di file porta i due stop. Una sonda sui gradienti non li vede per
+costruzione — sono immagini — e i token hanno preso il nome dal nome del file.
+
+> **Un censimento che chiude un perimetro può non trovare nessun difetto e valere lo stesso.** Qui
+> il dato non è una tinta fuori palette (zero): è che **una famiglia di token descrive una cosa
+> diversa da quella che il suo nome promette**, e il join sui valori non poteva vederlo perché
+> cercava quei colori nel DOM e stavano dentro un `<svg>`.
+
+### 2 · Il settimo non era orfano: era mal chiamato
+
+`bg-color-custom-07` è l'unico senza regola CSS e senza asset in `core/img/bg/` — la firma della
+coppia da cancellare, come i due `premium` di §103-a. Il censimento sui quattro carrier dice
+l'opposto: **24 hit su 36 373 nodi**, cioè 12 nodi × 2 stop fra `hero-homepage-slide` e
+`hero-homepage`. L'ancora sta dove nessun grep di classi guarda: un `background-image` **inline**
+in `includes-da/object/content-hero-00.html:26` verso
+`publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg`.
+
+La prova che il modello è giusto sono gli **offset**: l'SVG dichiara `14%` e `91%`, e i dodici fill
+portano `14%` e `91%`. Rinominati `color/gradient/hero-homepage-slide/{from,to}` con l'ancora in
+descrizione — erano anche gli unici due token di gradiente **senza descrizione**, che è il modo in
+cui un nome falso sopravvive.
+
+### 3 · §71 non esisteva più, e a essere stale era la base FIGMA
+
+La voce diceva `landing` +8 a xs. Ri-misurato: la fascia scura rende **2124 = 76 + 2048**, identica
+al kit alla cifra, e `main` sta a **11211,98 contro 11211,94**. Il +8 veniva dal join con
+`grezzo/parti/p*.txt`.
+
+Ri-misurato **tutto il lato kit** (`scatta_pagine.mjs --solo-misure --fermo`, 204 misure): **zero
+righe mosse**. A divergere era la fotografia del lato Figma, su **due parti su quattro**.
+
+> ⚠⚠ **E nessun cancello poteva vederlo, perché il cancello non legge quel file.** Le impronte si
+> calcolano dal vivo a ogni corsa e si confrontano fra loro: identiche per giri, mentre il file su
+> disco invecchiava. Ricalcolate su `p0` e `p1` danno **859278647** e **3725103013** contro
+> **1451243761** e **3716707128** del vivo. *Il gate confronta sé con sé; la base derivata è
+> l'undo, e un undo stale lo si scopre il giorno in cui serve.*
+
+Rigenerate p0 e p1, con due guardie: l'impronta ricalcolata deve combaciare col vivo, e le chiavi
+devono essere identiche riga per riga (cambiano **quattro valori**, due per parte).
+
+### 4 · E allora il ciclo intero, misurato: 204 su 204
+
+Con le chiavi normalizzate come fa `monta_altezze.py` il join è **completo per la prima volta** —
+prima girava su 76 righe, perché una chiave che non combacia sparisce **senza errore**.
+
+| | righe |
+|---|---:|
+| entro 0,5 px | **181** |
+| fra 0,5 e 2 px | 15 |
+| tagli dichiarati (`menu`, `menu-detail`) | 8 |
+| difetti veri | **0** |
+
+I quindici hanno cause dichiarate e **costanti sulle quattro bande** (`vol-01` −0,9063 = −58/64,
+`conti`/`carte` −0,5156 = −33/64): è la tolleranza della conversione, e un delta costante su
+quattro bande non è un difetto di banda. `RESIDUI.md` §107.
+
+### 5 · Due difetti di igiene trovati di passaggio
+
+- **36 artefatti `__gate_pag_*.html` fermi dentro il kit**: `scatta_pagine.mjs` non aveva **nessuna
+  ripulitura**, ed è il difetto che questo file registra come «132 accusati, 31 veri». Aggiunto il
+  `finally`; rimossi 51 file (i 36 più i 15 delle corse di oggi).
+- Il **gradiente segnaposto** di `landing`/`premium` — l'output letterale di un generatore, con
+  un'alfa a sedici decimali — è in `CENSIMENTO.md` §45, e Figma **lo riproduce alla cifra**: la
+  decisione se tenerlo o sostituirlo è in `RESIDUI.md` §106-c.
+
+### Cancello
+
+Quattro impronte identiche al baseline (1451243761 · 3716707128 · 1553767267 · 3976820568), 204
+frame, somme invariate. `unisci_altezze.py` accetta la base rigenerata: 204 righe, 51 schermate,
+checksum 678931,6942. Una rinomina di variabile non muove un pixel, ed è la sola verifica che serve.

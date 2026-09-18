@@ -1309,12 +1309,17 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   | sm | 24 | −32 | **−8** |
   | md · lg | 32 | −32 | **0** |
 
-  **Figma non sa fare un gap negativo fra fratelli di un auto-layout, e questo e' un limite
-  DICHIARATO** (decisione dell'utente, 10/09), non un valore da correggere: ogni fascia resta
-  alta quanto il kit e la pagina esce **+16 a xs e +8 a sm**. La strada alternativa — accorciare
-  la fascia che precede di quanto serve ad assorbire la sovrapposizione — e' esattamente la
-  **compensazione** che il file aveva senza saperlo, ed e' stata rotta di proposito: *due difetti
-  nominati valgono piu' di un Σ 0 ottenuto da due errori che si annullano.*
+  ⚠⚠ **E il «limite dichiarato» del 10/09 — «Figma non sa fare un gap negativo» — È FALSO, e il
+  file lo smentisce da sé** (ri-misurato il 18/09 su otto nodi: `landing` e `premium` × 4 bande).
+  Le due fasce che si sovrappongono stanno in un contenitore loro — un FRAME che si chiama
+  `content-multiwrap + content-multiwrap` — con **`itemSpacing: -32`**, e la pagina esce a Σ **0**
+  (`main` 11211,98 contro 11211,94 del kit a xs; 7279 contro 7279 a sm). La metà vera
+  dell'affermazione è un'altra, ed è il motivo per cui suonava giusta: **il gap negativo è del
+  CONTENITORE, non della coppia**, quindi in una fascia con molti figli non si può negativizzare
+  *uno* stacco — la leva è avvolgere le due fasce in un frame loro. *Un limite dichiarato non
+  invecchia come una misura: invecchia peggio, perché nessuno lo ri-misura e chi lo legge smette
+  di provare.* Con questa correzione cade anche il «+16 a xs e +8 a sm» che questo file dava per
+  inevitabile, e con lui la voce §71.
 - **Una classe con l'INFISSO di breakpoint è un alias per modo, non una serie di numeri**:
   `col-md-10` non si applica sotto 992. Il difetto tipico non è il valore, è **dove** si
   applica — 124 px a sm su 19 pagine, invisibili a ogni cancello di altezza.
