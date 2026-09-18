@@ -6923,7 +6923,24 @@ sovrapposto. Che cosa resta, misurato:
 famiglie (allora si ricostruisce col vocabolario del kit) o se resta una cattura dichiarata
 (allora si nominano i nodi e si toglie il duplicato). Nessun pixel in gioco in entrambi i casi.
 
-## §96 — ⚪ I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09)
+## ~~§96~~ — CHIUSA a metà il 18/09 (giro 385): 23 cancellati via REST, 22 **Figma non me li lascia toccare**
+
+**La REST non sa risolvere, ma sa cancellare** — e la voce diceva solo la prima metà. `POST /comments/:id/resolve` risponde **404** (nessun endpoint), ma `DELETE /v1/files/:key/comments/:id` **c'è**: la sonda non distruttiva su un id finto risponde **400** (*«comment_id must be a valid number»*), cioè l'endpoint esiste e il token ci arriva — un 403 avrebbe detto scope mancante, un 405 endpoint assente.
+
+Ri-censiti prima di eseguire: **50** thread aperti (non 51), **45 senza bersaglio** — 42 su id irrisolvibili, 3 su un ghost — e **5 vivi**, tutti del 17-18/09, cioè il lavoro corrente. Decisione dell'utente: cancellarli tutti e 45.
+
+| esito | n | |
+|---|---:|---|
+| **200** | **23** | i thread di cui l'utente è autore |
+| **403** | **22** | quelli di un'altra persona |
+
+> ⚠⚠ **Figma non lascia cancellare i commenti di qualcun altro, e non lo dice da nessuna parte finché non provi.** Il 403 è arrivato su **22 su 22** dei thread di `marina ulrika villani` e su **zero** dei 23 propri: non è una quota né un limite di traffico, è una regola sull'**autore**. *Una decisione che sembrava dell'utente — «cancello anche quelli degli altri?» — era già stata presa dall'API, e chiederla prima di provare è servito comunque: ha prodotto il backup.*
+
+Stato dopo: **aperti 27** (5 vivi + 22 di terzi). I 22 restano, e per loro vale la voce originale: la spunta la mette una persona dall'interfaccia. Il testo integrale dei 45 è stato consegnato all'utente come file **prima** della cancellazione, e non entra nel repo — sono commenti di terzi (la stessa regola del `.gitignore` sui dump).
+
+Testo originale della voce:
+
+### §96 — I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09)
 
 Censimento del giro 368, dati in
 [`scratchpad/commenti-aperti-17-09.md`](scratchpad/commenti-aperti-17-09.md): risolvendo dentro

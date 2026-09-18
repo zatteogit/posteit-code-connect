@@ -836,10 +836,16 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   tutto ciò che sta dentro: la verifica è la **posa** `(x, y, w, h)` catturata prima e
   riletta in chiamata pulita dopo.
 - ⚠ **Un thread Figma aperto su un nodo CANCELLATO resta aperto per sempre, e gonfia ogni conto
-  di «commenti da leggere»**: risolvendo il `client_meta.node_id` dei 51 thread aperti (17/09), **45
+  di «commenti da leggere»**: risolvendo il `client_meta.node_id` dei 50 thread aperti (18/09), **45
   non hanno più un bersaglio** — 42 su id irrisolvibili e 3 su ghost. Il triage non legge i
-  messaggi, **risolve gli id**, e costa una chiamata; la spunta la mette una persona, perché la REST
-  non sa risolvere (`POST /comments/:id/resolve` → 404).
+  messaggi, **risolve gli id**, e costa una chiamata.
+  ⚠ **La REST non sa RISOLVERE ma sa CANCELLARE, e solo i commenti PROPRI** (misurato il 18/09):
+  `POST /comments/:id/resolve` → **404**, `DELETE /v1/files/:key/comments/:id` → **200 sui 23 thread
+  dell'utente e 403 su tutti e 22 quelli di un'altra persona**. Il 403 è una regola sull'**autore**,
+  non una quota: su 22 su 22 e zero sui propri. La sonda che lo dice senza cancellare niente è una
+  `DELETE` su un id finto — **400** («must be a valid number») vuol dire endpoint vivo e token con
+  lo scope, 403 scope mancante, 405 endpoint assente. *E siccome cancellare è irreversibile mentre
+  la spunta no, il backup del testo si fa PRIMA e non entra nel repo: sono commenti di terzi.*
 - **Il conto per banda** trasforma un totale in quattro controlli indipendenti; **la banda
   che non torna con le sorelle è il difetto**. E un residuo che coincide con ciò che non hai
   ancora costruito è il modo più economico di verificare ciò che hai costruito.

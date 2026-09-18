@@ -23447,3 +23447,66 @@ Quattro impronte identiche (1451243761 · 3716707128 · 1553767267 · 3976820568
 in `Pages`, quindi il prodotto non si muove per costruzione, ma la corsa serve a dirlo. Ordine
 della tavola: **12 sezioni**, tutte a `y=0`, gutter 80 su undici stacchi, zero materiale sciolto.
 Screenshot a scala 1 in `scratchpad/tokens/`.
+
+---
+
+## Giro 385 (18/09) — i thread orfani: 23 cancellati, e 22 non sono miei da cancellare
+
+Richiesta dell'utente: *«puoi cancellare tu i thread su nodi inesistenti?»* — cioè i 45 thread di
+`RESIDUI.md` §96, aperti su nodi che non esistono più, che la voce dava per «da spuntare
+dall'interfaccia» perché `POST /comments/:id/resolve` risponde 404.
+
+### 1 · La voce diceva mezza verità: la REST non sa risolvere, ma sa cancellare
+
+La conclusione del giro 368 — «la spunta la mette una persona, perché la REST non sa risolvere» —
+era vera sul verbo sbagliato. **`DELETE /v1/files/:key/comments/:id` esiste**, e la sonda che lo
+dice senza cancellare niente costa una chiamata: una `DELETE` su un **id finto**
+(`…/comments/000000000000`) risponde **400** — *«comment_id must be a valid number»* — cioè
+l'endpoint è vivo e il token ci arriva. Un 403 avrebbe detto scope mancante, un 405 endpoint
+assente.
+
+> ⚠ **Un endpoint che manca e un endpoint che rifiuta danno due codici diversi, e provarlo su un id
+> finto non distrugge niente.** Avevo chiuso la porta avendo provato una sola maniglia: `resolve`
+> non c'è, e da quello avevo dedotto che l'intera famiglia dei commenti fosse in sola lettura.
+
+### 2 · Ri-censito prima di eseguire, e il numero era un altro
+
+Come vuole la regola di questo file — *una voce di RESIDUI è una traccia di dove guardare, mai una
+descrizione di che cosa è vero adesso* — i thread sono stati ri-scaricati e ri-risolti: **1111
+commenti, 625 radici, 50 aperti** (non 51), **25 `client_meta.node_id` distinti**.
+
+| bersaglio | n thread | |
+|---|---:|---|
+| **VIVO** | 5 | `18474:4551`, `21870:165330`, `8827:111569`, `8857:91248`, `12602:23425` — tutti del 17-18/09, cioè il lavoro corrente |
+| **GHOST** | 2 | nodo risolvibile, `parent: null` |
+| **IRRISOLVIBILE** | 18 | l'id non risponde più |
+
+Quarantacinque thread senza bersaglio, venti id morti. Decisione dell'utente, chiesta prima di
+toccare qualcosa: **tutti e 45**.
+
+### 3 · E la decisione l'aveva già presa l'API
+
+| esito | n | |
+|---|---:|---|
+| **200** | **23** | i thread di cui l'utente è autore |
+| **403** | **22** | quelli di `marina ulrika villani` |
+
+> ⚠⚠ **Figma non lascia cancellare i commenti di qualcun altro, e non lo dice da nessuna parte
+> finché non provi.** Il 403 è arrivato su **22 su 22** dei thread di terzi e su **zero** dei 23
+> propri: non è una quota, non è rate limit, è una regola sull'**autore**. *La domanda che avevo
+> messo all'utente — «cancello anche quelli degli altri?» — aveva già una risposta dal lato
+> dell'API; chiederla è servito comunque, perché è ciò che ha prodotto il backup.*
+
+Prima di cancellare, il testo integrale dei 45 thread (con le 2 risposte) è stato consegnato
+all'utente come file — e **non entra nel repo**: sono commenti di terzi, la stessa regola per cui i
+dump `scratchpad/commenti-*.json` sono in `.gitignore`. *Cancellare è irreversibile, la spunta no:
+il backup si fa prima, non dopo.*
+
+### Verifica, e che cosa resta
+
+Ri-scaricata la lista in chiamata pulita: **aperti 50 → 27** (5 vivi + 22 di terzi), e i 5 vivi
+intatti. I 22 restano nella voce §96, che ora è chiusa a metà: per quelli vale la conclusione
+originale — la spunta la mette una persona dall'interfaccia, ed è una riga nella lista dell'utente.
+
+Nessun nodo Figma scritto in questo giro, quindi **nessun cancello di altezze**: i commenti non
+sono geometria. La prova è il conto degli aperti, ri-letto dalla sorgente.
