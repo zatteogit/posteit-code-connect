@@ -1,0 +1,22 @@
+# Overlay — descrizioni tecniche archiviate (19/09)
+
+## modal — `2610:35267`
+
+[kit] .modal.fade » .modal-dialog » .modal-content — markup includes-da/object/pills-light-genericform-modal.html righe 46-72.
+
+ASSI, e perche' sono due e non uno (scissi il 14/08). `size` e `basic` cadono su ELEMENTI DIVERSI del markup e nel kit CONVIVONO:
+  size=lg  -» `modal-lg` sulla .modal-dialog: larghezza 900 contro 600.
+  basic    -» `modal-basic` sulla .modal esterna: toglie fondo e border-bottom all'header, porta i padding di header e body da 16 a 8, e non ha footer (core.css:9800-9808).
+Prima erano i tre valori di un asse solo `form`, che li rendeva mutuamente esclusivi; ma `cerca-spedizioni.shtml` righe 1110-1111 — l'unica modale di PRODUZIONE del kit — le rende insieme. Le due varianti che portavano quella combinazione erano gia' disegnate giuste (dialogo 900) sotto il nome `form=basic`.
+
+LA MATRICE E' SPARSA, ed e' voluto: `size=lg` esiste solo da md, perche' sotto 992 una `.modal-lg` e' larga quanto una normale (600) e due varianti identiche alle sorelle sarebbero copertura inventata. Per lo stesso motivo `basic` a md e lg esiste solo in coppia con `size=lg`: il kit non rende una modale basic a larghezza normale.
+
+Non modellati: il focus trap, il ritorno del focus all'elemento che l'ha aperta, e la centratura verticale — che e' JS (utilita.js:161-177), un margin-top inline pari a max(0,(H-h)/2), non un valore fisso.
+
+[colore del glifo di chiusura — 28/08] Il `button.close` del kit non porta NESSUNA classe di colore, e `.icon svg` (core.css:7806) dichiara solo height e width: il glifo cade quindi sul `fill` iniziale dell'user agent, cioe' #000000 — un valore che in tutto core.css compare una volta sola e non come inchiostro. In Figma e' modellato con color/interaction/default/icon/neutral (#1A1C1E), l'inchiostro che il kit usa ovunque abbia una classe: decisione dell'utente del 28/08, per non mettere in libreria un colore che nessuno ha scelto. Il nero puro resta archiviato come difetto del kit in CENSIMENTO.md, voce 27. Prima di questo giro i cinque vettori legavano `color/text/hint` (#5D5E61), che oltre al valore sbagliava l'AMBITO: quel token dichiara «Ambiti: TEXT_FILL» ed era legato a delle forme.
+
+[larghezza del set e delle varianti — 03/09] Il set era counterAxisSizingMode FIXED a 764 (la scatola della sola variante xs, mai ricresciuta quando sono nate le altre) e RITAGLIAVA: otto varianti su dieci rendevano 748 di inchiostro, cioe' il dialogo sliced fino a 452px. Le dieci varianti erano FILL con minWidth pari al pavimento di banda e maxWidth nullo, quindi sedevano al pavimento e il set non poteva huggare — un contenitore in HUG i cui figli sono TUTTI FILL non ha niente che ne definisca la misura, ed e' la stessa circolarita' gia' pagata sulle righe WRAP. Portate a FIXED alla larghezza che gia' rendevano (732 · 768 · 992 · 1200) e set a HUG: esce 1232 = 1200 + 16 + 16. E' la convenzione dei quattro set sorella di Card (card-bg-default, card-bg-config-01, card-bg-stretch, card-default-call): varianti FIXED, set che hugga. La sezione Modals e' passata da 1320 a 1780 = 1232 + 24 (gap del corpo) + 380 (col) + 64 (blocco) + 80 (sezione), e la fila della page e' stata ricollocata al gutter 76 dichiarato dal file.
+⚠ APERTA, e non decisa qui: la variante xs rende 732, che non e' ne' il pavimento (360) ne' il tetto (767) della sua banda — era la larghezza interna del vecchio set da 764, cioe' un accidente ora congelato. E maxWidth resta nullo su otto varianti su dieci, dove i set sorella lo mettono pari alla larghezza della variante. Quale viewport debba mostrare ogni variante e' una scelta di design, non una misura.
+
+[10/09 · uso] Il titolo è la property «title» dell'istanza annidata .modal-header, esposta nel pannello della modal (isExposedInstance su tutte le 10 varianti). Body e Actions sono slot con contenuto di default (h3 + p; Close + Save changes) da rimuovere o sostituire. Le azioni sono allineate a destra come nel kit.
+IL VELO E DIPINTO QUI, DI PROPOSITO (dichiarato il 18/09). Ogni variante porta sul proprio fondo il #000000 al 50% di .modal-backdrop.in (bootstrap.css:5901 e :5914), invece di istanziare l atomo .scrim type=modal, che esiste e ha la stessa ancora. E una duplicazione consapevole: la resa e identica e questa forma costa un nodo in meno, e la resa vince sul tier (direttiva 10/09). Un censimento che trova .scrim type=modal a zero consumatori NON deve cancellarlo ne ri-puntare queste dieci varianti senza decidere prima quale dei due portatori resta. RESIDUI §108-b.
