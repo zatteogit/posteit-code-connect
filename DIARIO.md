@@ -24517,3 +24517,91 @@ Su Action i blocchi che ricorrevano **identici** su più set — «Is Link», i 
 `.btn-default`, «Full Width At Xs», il tier, il gap dell'icona in coda — sono archiviati una volta
 sola in testa al file e richiamati per lettera: *un archivio che ripete cinque volte lo stesso
 paragrafo non conserva di più, rende solo più difficile trovare ciò che è diverso.*
+
+## Giro 400 (19/09) — tutte e 222: Input, Overlay, Navigation, Extra, Image assets, Display
+
+Chiuso il lavoro cominciato al giro 398: **ogni componente del file ha ora una descrizione scritta
+per chi lo sceglie**, e ogni variante la sua riga. Restavano sei gruppi; sono stati fatti page per
+page, nell'ordine Input · Overlay · Extra · Navigation · Image assets · Display, con un commit per
+page e l'archivio del testo tecnico scritto **prima** di sostituirlo.
+
+| page | famiglie | archivio | cartigli rigenerati |
+|---|---:|---|---:|
+| Input | 21 | `docs/descrizioni-archivio/input.md` (42 KB) | 20 su 22 |
+| Overlay | 4 | `overlay.md` (13 KB) | 4 su 4 |
+| Extra | 2 | `extra.md` (4,7 KB) | 2 su 2 |
+| Navigation | 39 | `navigation.md` (54 KB) | 39 su 41 |
+| Image assets | 45 | `image-assets.md` (15 KB) | 1 su 1 |
+| Display | 95 | `display.md` (135 KB) | 91 su 92 |
+
+I cartigli che risultano «non rigenerati» sono i sei `EXAMPLE`, che non documentano un componente
+e quindi non hanno una descrizione da cui derivare.
+
+### I cartigli EXAMPLE erano rimasti indietro, e l'ha chiesto l'utente
+
+*«visto che ci sei, controlla anche le descrizioni dei cartigli EXAMPLE»*. Il censimento — risolvere
+la pill di ogni blocco su tutte le page — ne trova **sei**, e tutti e sei erano ancora nel registro
+vecchio: nomi di token (`component/button/group/responsive-size`), righe di `core.css`, numeri di
+censimento («sulle 163 famiglie del file, 51 hanno un asse breakpoint»), e in due casi la prosa
+senza accenti (`gia'`), che è esattamente il difetto dichiarato il 18/09.
+
+Riscritti tutti e sei: `upload documenti` (Input), `button-group — le quattro bande` e `button — on
+dark` (Action), `card-default — i link correlati e la banda xs` (Display), `header — anteprime per
+modo` e `.offcanvas-item in uso` (Navigation).
+
+> **Un cartiglio EXAMPLE non ha una sorgente da cui rigenerarsi**, e per questo era sopravvissuto a
+> due giri di rigenerazione: la passata deriva il `desc` dalla descrizione del set, e un blocco senza
+> set viene **saltato senza errore** — contato fra quelli «senza componente», che è la risposta
+> giusta alla domanda sbagliata. Si trovano solo elencando i blocchi per tier e leggendo ciò che il
+> predicato ha scartato.
+
+### Una descrizione copiata, e nessuna misura poteva vederla
+
+Riscrivendo `cart-promo` (Image assets) il testo non tornava: dichiarava
+`assets-da/core/img/ico/ico-generic-sim@2x.png`, 160×160 resa 80, consumatori «i caroselli Servizi
+in evidenza» — cioè, parola per parola, la descrizione di `ico-generic-sim`, che sta due schede più
+su. Un copia-incolla mai corretto.
+
+Misurato nel kit: l'asset è `assets-da/app/generic/img/cart-promo.png`, **160×160** naturali (@2x
+320×320), reso da `img.cart-promoimg` in `pages/posteit-area/form-generic/vol-01.shtml:97` dentro
+`.abstract-cart`, e sotto i 992 il kit lo stringe a `max-width: 100px` (`core.css:6731` e `:6754`).
+Unica occorrenza in tutto il kit.
+
+> **Una descrizione è una cache senza sorgente: non si rigenera, quindi non diverge — si limita a
+> restare sbagliata.** Nessun cancello di geometria poteva vederla (il nodo è giusto, l'immagine è
+> giusta, le misure sono giuste), e nessun censimento sui valori nemmeno: a essere falsa era la
+> *prosa*. L'ha trovata l'unica cosa che legge la prosa, cioè riscriverla. Per questo l'errore è
+> annotato **nell'archivio**, accanto al testo vecchio: è il solo posto in cui il prossimo giro lo
+> ritroverà.
+
+Nello stesso passaggio è emerso che la terza variante di `.page-background` — `pattern=bottom-02`,
+le bolle raccolte in basso, su `home` e `milano-cortina` — non aveva nessuna descrizione: due su tre
+erano state scritte e la terza no.
+
+### Il metodo, page per page
+
+1. **leggere** i set e i loro assi (le varianti servono a scrivere le righe: senza, il lessico si
+   inventa valori che non esistono);
+2. **archiviare** il testo vecchio in `docs/descrizioni-archivio/<page>.md`, con il node-id;
+3. **scrivere** set e varianti in una passata sola, col lessico per asse e l'ordine di lettura
+   dichiarato;
+4. **rigenerare** i cartigli dalla prima frase della descrizione del set;
+5. **commit**.
+
+Il passo 3 usa sempre la stessa funzione: un dizionario `asse → { priorità, valori }`, la variante
+spezzata su `,`, i pezzi ordinati per priorità e uniti. È quella priorità a impedire che due valori
+si contraddicano nella stessa frase — il difetto del giro 398, dove usciva «Bottone pieno alto 52,
+bianco col bordo».
+
+Su Display l'archivio ha due **abbreviazioni dichiarate in testa**: il paragrafo `NOME (02/09)` e la
+riga d'intestazione `BUILDING BLOCK · va in uno SLOT`, identici su decine di voci. Tutto il resto è
+verbatim.
+
+### Cancello
+
+Nessuna scrittura tocca la geometria: una descrizione non impagina. Il controllo che vale qui è il
+**censimento della prosa** — su tutte e dieci le page, zero descrizioni che contengano `core.css`,
+`@ancora`, un `.shtml`, `RESIDUI`, `scratchpad` o `tools/gate`, zero varianti senza descrizione,
+zero descrizioni sopra i 1400 caratteri. Ha trovato gli ultimi due residui del file:
+`profile-completion-ring` (Feedback), che citava ancora un file del kit, e le cinque varianti di
+`panel` (Layout), che erano rimaste vuote.

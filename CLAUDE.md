@@ -453,6 +453,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 | 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, e allora anche `grid-row`/`grid-column`, **retierati ad atom il 12/09**) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 | 12/09 | **La fusione degli `abstract-*` si ferma a due su tre**: `bacheca` e `conti`/`carte` passano ad `abstract-default`, `abstract_my-poste` resta un set suo perché chiederebbe un **asse** e non un booleano (padding esterno 88·104·104·104 contro 40·72·80·80, deciso dalla classe `concept-app mode-reverse`). E i due set vuoti si **marcano** `⛔ DEPRECATO`: la cancellazione la fa l'utente dall'interfaccia. |
+| 19/09 | **La descrizione di un componente è scritta per chi lo SCEGLIE**: appare nell'elenco quando si compone, quindi dice che cos'è il pezzo, quando si sceglie quello e non un altro, che cosa si può cambiare, e chiude con la riga `Kit: <classe>`. **Set e variante hanno due registri distinti** — il set la famiglia, la variante una riga sola sul proprio valore. La roba tecnica esce e va in `docs/descrizioni-archivio/<page>.md`, nei template Code Connect e in `DIARIO.md`; la cronologia esce del tutto, perché la descrizione fotografa lo stato di adesso. Vale identico per i **cartigli**, EXAMPLE compresi. |
 | 12/09 | **La riga e la colonna tornano ATOM** (`.grid-row`, `.grid-column`): il tier lo decide «lo usa l'utente?», e la misura dice di no — l'86% delle righe e l'83% delle colonne delle 204 bande sono frame a mano, si usa **una** rampa su otto e **una** ricetta su cinque, e nei set di `Display`, `Content sections` e nello stress test VOL la griglia **non compare mai**. Chi compone prende fasce. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
@@ -2337,6 +2338,14 @@ ripete è quella che si dimentica: va scritta come esempio, non come principio.*
 > col valore sbagliato per soprammercato. *Dove non c'è un campione da cui rigenerare, l'unica
 > difesa è il join nome-per-nome contro le variabili vive* — lo stesso gate che ha trovato gli
 > undici `// component=` stantii.
+> ⚠ **E una DESCRIZIONE è il caso estremo: una cache che non si rigenera, quindi non diverge —
+> resta sbagliata.** Su `cart-promo` (Image assets) la descrizione era il copia-incolla di quella di
+> `ico-generic-sim`: file, misura e consumatori tutti di un altro asset. Nessun cancello di geometria
+> poteva vederla (nodo giusto, immagine giusta, misure giuste) e nessun censimento sui valori nemmeno:
+> a essere falsa era la **prosa**. L'ha trovata l'unica cosa che la legge, cioè riscriverla. *Il
+> correttivo non è un gate: è che quando si sostituisce una prosa, l'errore trovato si annota
+> nell'archivio accanto al testo vecchio, perché è il solo posto in cui il prossimo giro lo ritrova.*
+
 
 > ⚠ **E il COLORE di una tavola è un vocabolario: riusarlo su un'altra tassonomia fa mentire la
 > tavola.** La palette di documentazione ha una famiglia per ogni tier di COMPONENTE
