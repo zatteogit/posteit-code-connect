@@ -24467,3 +24467,53 @@ non coincidono, e va sciolto.
 Igiene di Content sections dopo la rigenerazione: dieci sezioni, `absoluteRenderBounds` uguale ad
 `absoluteBoundingBox` su tutte, zero figli fuori dai bordi. Nessun componente, variabile o stile
 toccato: descrizioni e testi di documentazione non muovono un pixel.
+
+## Giro 399 (19/09) — Action e Feedback, e il predicato del cartiglio riscritto sulla struttura
+
+Continua il giro 398. **61 componenti su 222** hanno la descrizione nuova: Layout 17, Content
+sections 16, **Action 13**, **Feedback 15** — e con loro circa **290 varianti**.
+
+### Le varianti si generano, non si scrivono
+
+Su Action le varianti sono 155, e scriverle a mano avrebbe prodotto 155 formulazioni diverse per
+gli stessi cinque assi. Sono generate da una tabella **asse → valore → parole**, con un **ordine
+dichiarato** (Type, Size, Padding, Icon Position, Full Width, State): esce «Bottone primario, blu
+pieno, alto 52, col mouse sopra», e la stessa combinazione dà sempre la stessa frase.
+
+> ⚠ **La prima stesura del generatore produceva frasi contraddittorie**, e la colpa era
+> dell'ordine: `button-solid` porta `Size` prima di `Type` nel nome della variante, quindi usciva
+> «Bottone pieno alto 52, bianco col bordo» — dove «pieno» veniva dal capofrase e «bianco col
+> bordo» dal Type. *Una descrizione generata concatenando i valori nell'ordine in cui il nome della
+> variante li elenca non è una frase: è un elenco che finge di esserlo.*
+
+### Il predicato del cartiglio saltava un blocco in silenzio
+
+La rigenerazione dei cartigli cercava il titolo come `TEXT il cui nome è «titolo»`. Su
+`progress-bar-item` quel nodo **si chiama `progress-bar-item`** — il nome dell'elemento, com'è
+giusto dopo la direttiva del 04/09 — quindi il predicato non lo trovava e il blocco veniva
+**saltato senza errore**, contato fra quelli «senza titolo».
+
+Riscritto sulla **struttura**, che è invariante: *il titolo è il TEXT figlio di `header` che non sta
+dentro `pill`*. E ripassate le tre page già fatte per verificare che non avessero saltati simili:
+Layout 15 blocchi **zero cambiamenti**, Content sections 17 **zero**, Action 13 con due soli
+`EXAMPLE` senza set — che è corretto, sono esempi e non documentano un componente.
+
+> **È la settima volta che un predicato scritto sul NOME risponde «niente» invece di fallire**, e
+> la firma è sempre la stessa: un conteggio plausibile, nessun errore, e un elemento in meno. Qui
+> il costo era un cartiglio; la lezione è che un predicato che cerca un nodo per nome dentro una
+> struttura fissa va scritto sulla struttura.
+
+### Numeri
+
+| page | componenti | prima | dopo |
+|---|---:|---:|---:|
+| Action | 13 | ~48 000 | ~4 700 |
+| Feedback | 15 | ~23 000 | ~5 000 |
+
+`button-default` 7158 → 745 · `link` 7255 → 610 · `.steps-item` 4183 → 375 ·
+`box-message-default-medium` 4027 → 364.
+
+Su Action i blocchi che ricorrevano **identici** su più set — «Is Link», i tre casi di
+`.btn-default`, «Full Width At Xs», il tier, il gap dell'icona in coda — sono archiviati una volta
+sola in testa al file e richiamati per lettera: *un archivio che ripete cinque volte lo stesso
+paragrafo non conserva di più, rende solo più difficile trovare ciò che è diverso.*
