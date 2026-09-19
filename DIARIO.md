@@ -24227,3 +24227,72 @@ Sezione `Composizione` 1240×**4351**, `absoluteRenderBounds` identico a `absolu
 figli fuori dai bordi, fila della page invariata (l'altra sezione parte a `x = 1320`). Nessun
 componente, variabile o stile toccato **oltre** la rinomina dichiarata: gli esempi sono nodi di
 documentazione, quindi nessuna banda può muoversi.
+
+## Giro 395 (19/09) — gli esempi diventano wireframe in scala 1:4, e il layer `misure` di `panel`
+
+Due rilievi dell'utente: *«mi aspettavo qualcosa di più grafico»* e *«dovresti anche rivedere il
+layer di misure main pills»*.
+
+### 1. Il layer `misure` di `panel` misurava il SET, non un pannello
+
+Il blocco `panel` (`block — STRUCTURE · panel`) ha la `sample tray` col component set impilato in
+verticale — cinque varianti, 1084 px in tutto. Il suo layer `misure` conteneva **un box solo**,
+`box .main-pills · fluido`, **1164×1084**: cioè il rettangolo di misura circoscriveva *tutte e
+cinque* le varianti, e l'overlay `16 = component/panel/margin-bottom` stava in fondo all'**ultima**.
+Come annotazione era falsa in due modi: un pannello `tone=default` è 190, non 1084, e il margine di
+16 appartiene a **ogni** pannello, non alla coda della colonna.
+
+È il residuo della resize dichiarata in `CLAUDE.md` — *«`resizeWithoutConstraints` fa esattamente
+quello che dice: i figli NON seguono»*, il `misure` portato da 1200×232 a 1164×1084 — vista un mese
+dopo dal lato dell'annotazione invece che da quello della geometria.
+
+**La convenzione la dicono gli altri dieci `misure` della page**, ed è *un box per VARIANTE*:
+`.grid-column` ne ha otto (`box recipe=xs-12`, `xs-6`, …), `.grid-row` cinque, `.tab-panel` due.
+Rifatto uguale: cinque box `box tone=… · fluido` alle y e alle altezze vere
+(0/190 · 230/190 · 460/140 · 640/190 · 870/214), l'overlay del margine spostato **sotto la variante
+di base**, e aggiunto l'overlay verticale del padding — `24 = component/card/default/panel-padding`,
+il token che le varianti legano davvero (`tone=basic` non ne ha, `lead` ha i suoi 56/96).
+
+> **Un box di misura che copre più varianti non è impreciso: è una didascalia che afferma una cosa
+> falsa.** E non lo trova nessun cancello di geometria, perché il layer di annotazione non tocca la
+> resa — lo trova solo chi confronta il campione con i suoi **fratelli**, che è il rilevatore che
+> questo file dichiara migliore.
+
+⚠ E l'overlay del padding, aggiunto per ultimo, copriva la label del primo box: in un layer di
+annotazione l'ordine di disegno **è** leggibilità. Messo per primo (dietro), la pill della label
+torna sopra.
+
+### 2. Gli esempi: da elenco annotato a wireframe misurato
+
+Gli scheletri scritti stamattina erano righe di testo: corretti e poco leggibili. Rifatti come
+**wireframe in scala 1:4 sulla banda lg**, con le altezze REALI delle fasce lette dalle tre pagine:
+
+| | a01 | hub-indice | form-01 |
+|---|---:|---:|---:|
+| header | 108 | 108 | **64** (navbar sola, area=vol) |
+| intestazione | 557 | 245 | 201 |
+| corpo | 704 + 114 | 861 | 120 + 1313 |
+| footer | 597 | 597 | **177** |
+| **pagina** | **2080** | 1811 | 1875 |
+
+Il wireframe esce 334×520, 334×452 e 334×468 — cioè la pagina divisa per quattro, alla cifra. La
+scala è la stessa sui due assi, quindi il disegno **non mente sulle proporzioni**: si vede a colpo
+d'occhio che il footer pubblico pesa quanto una fascia intera (597 su 2080) e che nel funnel il
+form è i due terzi della pagina. Dentro i blocchi, la UI è simulata in **scala di grigi** e le
+annotazioni stanno **in blu** — la direttiva del 26/08 sui due strati di una tavola.
+
+> ⚠ **Le etichette dentro i blocchi sono durate una corsa.** Scritte in alto a sinistra di ogni
+> fascia, finivano **sopra** il contenuto simulato (le card del multiwrap, le colonne del footer):
+> su un blocco alto 27 px non c'è posto per un'etichetta *e* per ciò che l'etichetta descrive.
+> Tolte; il collegamento con la legenda lo fa l'**ordine**, che è lo stesso, e ogni voce porta la
+> sua altezza in pixel — che è anche l'unica cosa che l'elenco sapeva dire meglio del disegno.
+
+### Cancelli
+
+Sezione `Composizione` 1240×**5021**, `absoluteRenderBounds` identico a `absoluteBoundingBox`, e il
+controllo degli sbordi fatto **su tutti i discendenti** (non solo sui figli diretti): zero. Nessun
+componente, variabile o stile toccato: il layer `misure` e i wireframe sono nodi di documentazione.
+
+⚠ **Nota di sessione**: durante il giro il titolo del terzo esempio è cambiato da «Passo di funnel»
+a «Step funnel» senza che lo toccassi — l'utente stava lavorando sul file in parallelo. Lasciato
+com'è. *Su un file condiviso una rilettura non descrive solo il proprio lavoro.*
