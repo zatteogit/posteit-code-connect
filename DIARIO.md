@@ -24152,3 +24152,78 @@ resta senza sovrapposizioni (la sezione accanto parte a `x = 1320`).
 > `WIDTH_AND_HEIGHT`, quindi crescevano invece di andare a capo, e la sezione renderizzava **1576**
 > di larghezza contro 1240 di scatola. Non l'ha detto nessun errore: l'ha detto
 > `original_width` dello screenshot, che è la pipeline di render e non l'API di geometria.
+
+## Giro 394 (19/09) — `abstract-funnel`, e gli esempi con il link alla pagina vera
+
+Due richieste dell'utente sullo stesso giro: *«vicino farei gli esempi spiegati già pronti»* e
+*«per Abstract-registrazione, dovendo essere usata anche altrove, troverei altro nome»*.
+
+### 1. La rinomina, e la misura che la precede
+
+Prima di proporre un nome ho confrontato le **scatole** — la regola del 18/09, *prima di fondere o
+di dichiarare due set la stessa cosa si confrontano le scatole, non le ancore* — perché
+`abstract-registrazione-prelogin` e `abstract-default` dichiarano la **stessa** ancora
+(`#content-abstract`, core.css:8658) e lo **stesso** markup (`approfondimento.shtml:62-90`):
+
+| | registrazione-prelogin | default |
+|---|---|---|
+| padding verticale | **24/16 alle quattro bande** | 24/16 a xs, **40/32** a sm, **40/40** a md e lg |
+| `container` | **VERTICAL** (colonna singola) | HORIZONTAL |
+
+Cioè non è un doppione: è l'intestazione **compatta a colonna singola**, e il nome vecchio
+descriveva l'**uso del momento**, non l'oggetto. Nome scelto dall'utente: **`abstract-funnel`**,
+coerente col valore `funnel` già adottato sul `footer` l'11/09. La ragione e la misura stanno
+**nella descrizione del set**, non solo qui — *ciò che è deliberato va dichiarato o il primo
+censimento lo ripristina*.
+
+**I sei carrier del nome, tutti scritti** (la voce del 12/09 ne elencava tre fuori dal set, e nel
+frattempo sono diventati sei): il `COMPONENT_SET`; il nome del blocco di documentazione
+(`block — CONTENT · abstract-funnel`); il **titolo del cartiglio**; la variabile
+`component/abstract/registrazione-prelogin/breakpoint` → **`component/abstract/funnel/breakpoint`**
+(il vocabolario chiede che il nome del token sia il nome del componente); il template Code Connect
+— **nome del file**, `// component=` e `id:`; e la fotografia `scratchpad/cc/nomi-set.txt`.
+Più la riga del `README` di `code-connect/pagine`.
+
+> **L'`id` di Code Connect si rinomina solo dopo aver contato chi lo referenzia.** La regola del
+> file dice di tenerlo fermo quando altri template lo risolvono per stringa
+> (`codeConnectId() === …`): qui il join dice **zero riferimenti incrociati**, quindi l'id stantio
+> sarebbe stato solo una didascalia che diverge. *La regola non era «non toccare l'id»: era «non
+> toccarlo finché qualcuno lo legge», e chi lo legge si conta.*
+
+Gate: `npx tsc --noEmit` pulito, `tools/check_template_names.mjs` **PROBLEMI: 0** («nessun nome
+stantio: ogni `// component=` è un nome di set vivo»). Gli id dei nodi non cambiano, quindi le 16
+istanze sulle 204 bande non se ne accorgono — e la rilettura delle tre pagine rappresentative le
+mostra già col nome nuovo.
+
+> ⚠ **E il paragrafo nuovo della descrizione l'ho scritto senza accenti** — «dell utente», «perche»,
+> «non e un doppione» — cioè esattamente l'errore che questo file dichiara dal 18/09: *la prosa che
+> finisce in Figma non è la prosa dei file di lavoro*. Corretto nella chiamata dopo. La regola
+> scritta non basta a evitarlo quando si scrive prosa dentro uno script: lì l'apostrofo ASCII è la
+> via di minor resistenza.
+
+### 2. Gli esempi: scheletro annotato + link al nodo
+
+Scelta dell'utente fra quattro forme: **scheletri annotati più il «link» alla pagina
+rappresentativa**. I tre box di «Tre ricette pronte» sono diventati **«Tre esempi, spiegati»**:
+ognuno porta ora la sequenza a pillole, lo **scheletro annotato riga per riga** (ogni pezzo con la
+sua nota: quale variante di `header`, che cosa c'è dentro la fascia, quale slot) e una riga di
+**link vero** — `setRangeHyperlink(0, n, { type: 'NODE', value: <id> })`, che in Figma porta al
+frame con un clic.
+
+Le annotazioni non sono descrizioni a memoria: sono la camminata di secondo livello sulle tre
+pagine (`a01` `12583:40`, `hub-indice` `12634:52210`, `form-01` `12602:24227`), più la lettura
+delle varianti di `header` e `footer` di ognuna — `area=public`/`pubblica` sulle prime due,
+**`area=vol` e `area=privata`** su `form-01`.
+
+> **E la misura ha corretto l'esempio che avevo scritto ieri.** La ricetta del funnel diceva
+> «`abstract-funnel › content`»: `form-01` ha **due** fasce, lo stepper e il form, e la seconda
+> non è un dettaglio interno — è `.content#content-stepper`, una fascia a sé. Aggiunta la pillola
+> e la riga. *Un esempio si verifica aprendo la pagina che dice di rappresentare*, ed è la stessa
+> ragione per cui l'utente li voleva «già pronti».
+
+### Cancelli
+
+Sezione `Composizione` 1240×**4351**, `absoluteRenderBounds` identico a `absoluteBoundingBox`, zero
+figli fuori dai bordi, fila della page invariata (l'altra sezione parte a `x = 1320`). Nessun
+componente, variabile o stile toccato **oltre** la rinomina dichiarata: gli esempi sono nodi di
+documentazione, quindi nessuna banda può muoversi.

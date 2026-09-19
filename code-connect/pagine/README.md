@@ -75,7 +75,7 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 | Scheda prodotto | `header` (area=public) | ⚠ **non più modellata** — vedi sotto | sezioni prodotto, vantaggi, banner |
 | Ricerca | `header` (area=public) | `abstract-search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
 | Login | `header` (area=vol, navbar ridotta) | `abstract-login` | blocchi modalità di accesso |
-| Moduli e flussi | `header` (area=vol) | `abstract-vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
+| Moduli e flussi | `header` (area=vol) | `abstract-vol` o `abstract-funnel` | `stepper` + campi + CTA |
 | Esito | `header` (area=vol) | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
 
 ⚠ **Due righe della tabella non hanno più il componente che citano** (misurato il

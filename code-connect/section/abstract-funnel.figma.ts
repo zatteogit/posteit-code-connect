@@ -1,11 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2287-5937
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract-registrazione-prelogin
+// component=abstract-funnel
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// L'intestazione del flusso di registrazione. È l'UNICO abstract di questa page
+// L'intestazione di un passo di flusso (era abstract-registrazione-prelogin: rinominato
+// il 19/09, il nome veniva dall'uso e non da un'ancora). È l'UNICO abstract di questa page
 // che ha davvero le property di testo — vedi DIVERGENZE punto 1.
 const h1 = instance.getString('h1')
 const subtitleText = instance.getString('subtitle')
@@ -93,7 +94,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'abstract-registrazione-prelogin',
+  id: 'abstract-funnel',
   metadata: {
     nestable: true,
     props: { breakpoint, hasSubtitle, contentPattern: hasContentPattern },
