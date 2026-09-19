@@ -24791,3 +24791,95 @@ locale.
 Gate della prosa su tutte: zero vuote, zero sopra i 560, zero marcatori tecnici, zero caratteri
 ri-scappati, zero apostrofi ASCII; media 217 caratteri. La section `Color` rifilata da 9825 a **9105**
 (una SECTION non hugga), fila e ordine invariati.
+
+## Giro 403 (19/09) — le voci aperte di `RESIDUI §112`: a, e, g
+
+Tre voci su quattro chiuse, e **due delle tre hanno smentito il numero che le descriveva**. La
+quarta — i 1887 vettori d'icona sul nero puro — non si tocca da qui: sono istanze di main **remoti**,
+e il ricablaggio va chiesto alla library delle icone.
+
+### g. Le due verifiche dichiarate e mai fatte
+
+Fatte dal DOM renderizzato, con una sonda che resta in repo
+(`tools/gate/sonda_btn_icon.mjs`, tre pagine × quattro larghezze).
+
+**`component/button/icon/padding` è giusto.** `.btn.btn-cta` rende **52×52 con padding 2 / 13,008** e
+un'icona da 24; in Figma il wrap esterno porta 2 e quello interno 11, che sommati fanno i 13
+orizzontali del kit e centrano l'icona nei 46 di contenuto. Il conto torna anche sulle altre due
+taglie (2+3 = 5 → 36; 2 → 30). La frase «Verify value against production render» — l'unica
+descrizione in inglese di tutto il file — esce, e al suo posto c'è l'ancora.
+
+**`radius/large` è giusto, e l'ancora è diretta**: `.tag { border-radius: 1rem }`, 16 esatti, su
+tutti e 42 i consumatori.
+
+> ⚠⚠ **E qui stavo per fare la pulizia sbagliata.** `.tag` è alto 24, quindi un raggio di 16 si
+> satura e quello che si vede è una **pillola**: la regola di questo file — *«un raggio oltre metà
+> scatola è la categoria pillola, e `radius/full` è l'idioma con cui Figma esprime lo stadio che il
+> kit ottiene per saturazione»* — sembrava chiedere di ripuntare tutti e 42 a `radius/full`. È
+> falso, e la ragione è a una riga di distanza: quella regola nasce sul **bottone**, dove il kit
+> dichiara 30 e rende 18, cioè il numero scritto non esiste in nessun pixel. Sul tag il kit dichiara
+> **16** e il file dichiara **16**: i due sono d'accordo *per dichiarazione*, e lo restano a
+> qualunque altezza del tag, mentre 999 li farebbe divergere al primo tag più alto. *Una regola
+> scritta su un caso si applica al caso gemello solo se il gemello ha lo stesso meccanismo: qui il
+> discriminante non è la saturazione, è se il numero dichiarato dai due lati coincide.*
+
+⚠ **Un consumatore su 42 era però davvero l'altro caso**: i due dischi `Check` della `list-check`
+sono 16×16 e legavano `radius/large`, mentre il kit lì dichiara **24** — cioè un cerchio ottenuto per
+saturazione, non un raggio da 16. Ripuntati a `radius/full`. Zero pixel.
+
+⚠ **E la verifica ha trovato un difetto che nessuno cercava** (`RESIDUI §113`):
+`.btn-responsive.btn-cta` rende **36 a 414 e 768 e 52 a 1024 e 1334**, mentre in Figma la taglia
+`responsive` porta un **letterale 3** sul wrap interno e resta 36 a tutte le bande — su 48 istanze.
+La sorella `default` lo stesso ruolo lo porta con una variabile per modo, quindi il carrier esiste
+già. Non corretto qui perché **muove la resa** a md e lg, e chiede la rigenerazione della base.
+
+### a. I 162 keyframe che legavano il primitivo: non esistono
+
+Tre censimenti indipendenti sulle 13 page di libreria, **33 229 nodi**: `manualKeyframeTracks` non
+vuoto su **zero** nodi, `reactions` che citano un `motion/*` **zero**, `boundVariables` su un
+`motion/*` — primitivo o semantico — **zero**. In questo file non c'è nessuna animazione legata a un
+token: le schede di Motion sono disegni statici, le bezier ridisegnate dai loro quattro numeri.
+
+> **Il numero stava in una descrizione, e la descrizione è sopravvissuta ai nodi.** È la stessa
+> classe della didascalia stantia, vista dal lato peggiore: una didascalia sbagliata si scopre
+> guardandola, una *voce aperta* sbagliata si scopre solo eseguendola — e intanto occupa un posto
+> nella lista delle cose da fare. *Una voce nata da una prosa si ri-censisce prima di eseguirla,
+> perché la prosa non si aggiorna da sé.*
+
+### e. Le diciannove primitive col tier scavalcato erano quattro
+
+Ri-censite: 180 primitive, **139** aliasate da un semantico, **22** legate da un nodo e da nessun
+alias. Ma **diciotto** di quelle ventidue hanno per unico consumatore il **proprio campione sulla
+rampa di Foundations** — la documentazione della scala, non un tier scavalcato: è il caso §2-bis, e
+un predicato che non lo esclude descrive sé stesso. (Tre sono comparse stamattina: le `color/*/90`
+hanno perso il loro semantico quando ho cancellato i tre `surface/*-light`.)
+
+I quattro veri hanno ora il semantico che mancava, ognuno con la sua ancora misurata:
+
+| primitivo | chi lo legava | semantico nuovo | ancora nel kit |
+|---|---|---|---|
+| `color/ice-blue/98` | 19 `bubble` di `.page-background` | `color/page-background/bubble` | il `fill` dei cerchi di `img/bg/bg-poste-*.svg` |
+| `radius/0-5` | 4 nodi di `.progress-bar` | `radius/small` | `.progress` e `.progress-bar-extra`, `0.25rem` |
+| `measure/inline-space` | 18 fra `itemSpacing` e `paddingLeft` | `spacing/gap/inline` | lo spazio reso fra due inline-block |
+| `typography/line-height/6` | 4 `obj-label` | **nessuno** | il carrier giusto è uno STILE, non una variabile |
+
+> **Il quarto è l'unico che non si chiude creando un token, ed è il più istruttivo.** Un'interlinea
+> legata a mano su un TEXT non chiede un semantico di interlinea: chiede lo **stile** che porta tutti
+> e cinque i campi insieme (direttiva del 13/08). Creare `typography/line-height/label` avrebbe
+> chiuso la voce lasciando il difetto — *un legame inventato nasconde il buco invece di colmarlo*, e
+> qui il buco non è il token, è che quei quattro testi non hanno uno stile.
+
+### La trappola che è costata una passata
+
+⚠ **`boundVariables.fills` è un ARRAY, e un ciclo generico che salta gli array salta TUTTI i
+colori.** La passata che ripunta i consumatori era scritta come
+`const val = bv[campo]; if (Array.isArray(val)) continue;` — la forma che questo file usa per
+proteggersi dai `fontWeight` per range — e ha ricablato **14 nodi su 33**, riportando `saltati: []` e
+un conto che tornava. I 19 `bubble` mancanti si sono visti solo rileggendo. *Un predicato difensivo
+copiato da un altro campo diventa un filtro silenzioso: `fills` e `strokes` si ripuntano leggendo i
+`paint`, non i `boundVariables` del nodo.*
+
+**Cancello**: quattro impronte identiche alla base — 1451243761 · 3716707128 · 1553767267 ·
+3976820568 — 204 frame, zero sbordi, zero stantie. Variabili **1075 → 1078**, gate della prosa
+pulito (media 218). Resta aperta di `§112` la sola **b**, che non si chiude da qui: le 1887 icone sul
+nero puro sono istanze di main remoti, e il ricablaggio va chiesto alla library delle icone.

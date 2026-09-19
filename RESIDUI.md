@@ -8279,6 +8279,16 @@ di questo semantico: 162 legami su Foundations scavalcano il tier. Ricablarli è
 esiste e non la consuma nessuno. Ricablare i 162 legami è un giro a sé, e va fatto sui keyframe,
 dove `applyManualKeyframeTrack` scrive per campo.
 
+**✅ CHIUSA il 19/09 (giro 403): non riproducibile, e il numero non descriveva niente di vivo.**
+Tre censimenti indipendenti sulle page di libreria (33 229 nodi): `manualKeyframeTracks` **non vuoto
+su ZERO nodi**, `reactions` che citano una variabile `motion/*` **ZERO**, `boundVariables` che legano
+un `motion/*` — primitivo **o** semantico — **ZERO**. Cioè in questo file non esiste nessuna
+animazione legata a un token: le schede di Motion sono disegni statici (le bezier ridisegnate dai
+loro quattro numeri), non timeline. I 162 legami stavano scritti in una descrizione, e la
+descrizione è sopravvissuta ai nodi. *Il correttivo non è un gate: è che una voce nata da una prosa
+si ri-censisce prima di eseguirla, perché la prosa non si aggiorna da sé.* La scala `motion/*` resta
+per il criterio §1.3 — una scala si tiene intera, e vale anche a zero consumatori.
+
 **b. `color/neutral/0` è il nero puro, e 1887 vettori d'icona lo legano.** Il kit non ce l'ha: parte
 da `#1a1c1e`, e le sue icone sono dipinte così. La descrizione lo diceva («voce aperta in backlog»)
 e il backlog non lo conteneva. Le 1887 icone sono istanze di main **remoti**, quindi il ricablaggio
@@ -8335,6 +8345,25 @@ gray/98, orange/20, transparent/dark/12}`, `radius/{4, 0-5}`, `spacing/{10, 12, 
 aggiungerne altri; i legami che esistono restano, e chiuderli vuol dire creare il semantico che
 manca — che per `stroke/4` la sua stessa descrizione dichiara come «un buco da colmare».
 
+**✅ FATTO il 19/09 (giro 403), e le diciannove erano QUATTRO.** Ri-censite: 180 primitive, 139
+aliasate da un semantico, **22** legate da un nodo senza nessuno che le nomini. Ma diciotto di quelle
+ventidue hanno per unico consumatore **il proprio campione sulla rampa di Foundations**, che è la
+documentazione della scala e non un tier scavalcato — è il caso §2-bis, e il predicato che non lo
+esclude descrive sé stesso. (Tre sono comparse proprio oggi: `color/{green,orange,red}/90` hanno
+perso il loro semantico quando sono stati cancellati i tre `surface/*-light`.) I quattro veri, tutti
+legati da nodi di **prodotto**, hanno ora il semantico che mancava:
+
+| primitivo | chi lo legava | semantico nuovo | ancora |
+|---|---|---|---|
+| `color/ice-blue/98` | 19 `bubble` di `.page-background` | **`color/page-background/bubble`** | il `fill` dei cerchi in `img/bg/bg-poste-*.svg` |
+| `radius/0-5` | 4 nodi di `.progress-bar` | **`radius/small`** | `.progress` e `.progress-bar-extra`, `0.25rem` |
+| `measure/inline-space` | 18 fra `itemSpacing` e `paddingLeft` | **`spacing/gap/inline`** | lo spazio reso fra due inline-block |
+| `typography/line-height/6` | 4 `obj-label` di `.top-menu-action` | **nessuno, e non va creato** | il carrier giusto è uno STILE di testo, non una variabile (direttiva 13/08) |
+
+Cancello identico 4/4, 1075 → 1078 variabili. ⚠ Il quarto resta aperto **come voce di tipografia**:
+i quattro `obj-label` portano un'interlinea legata a mano invece di uno stile, e la correzione è
+dare loro lo stile 16/32 dell'etichetta di menu — che è un'altra famiglia di lavoro.
+
 **f. `tier/cs/*` — cinque token di arredo che nessun documento spiegava, e un viola sospetto.**
 Erano cinque delle quattordici variabili senza descrizione. Misurati: `padding` 40 e `gap` 40
 (15 consumatori), `radius` 5 (17), `surface` bianco (15), `stroke` **#9747FF** (17), tutti e cinque
@@ -8356,3 +8385,42 @@ render»: la verifica non risulta fatta da nessuna parte. E `radius/large` dichi
 corrispettivo diretto nel kit, che tiene un raggio solo — verificarlo al ciclo dei tag»: il ciclo
 dei tag è passato e la verifica non è registrata. Sono due misure da mezz'ora ciascuna, e finché
 non si fanno i due token restano dichiarati come da verificare.
+
+**✅ FATTE il 19/09 (giro 403)**, dal DOM renderizzato e non dal CSS
+(`tools/gate/sonda_btn_icon.mjs`, tre pagine × quattro larghezze).
+
+- **`component/button/icon/padding` è giusto.** `.btn.btn-cta` rende **52×52 con padding
+  2 / 13,008** e un'icona da 24; in Figma il wrap esterno porta 2 e quello interno 11, che sommati
+  danno i 13 orizzontali del kit e centrano l'icona nei 46 di contenuto. Stesso conto sulla taglia
+  responsive (2 + 3 = 5, scatola 36) e su `xs`/`xxs` (2, scatola 30). La frase «Verify value against
+  production render» esce dalla descrizione, e al suo posto c'è l'ancora.
+- **`radius/large` è giusto, e l'ancora è diretta**: `.tag { border-radius: 1rem }`, cioè 16 esatti,
+  su tutti e 42 i suoi consumatori. La frase «nel kit non ha un corrispettivo diretto» era falsa.
+  ⚠ E il kit e il file **si dichiarano lo stesso numero**, quindi restano d'accordo a qualunque
+  altezza del tag: convertirli a `radius/full` perché a 24 di altezza il raggio si satura sarebbe
+  stato un peggioramento travestito da pulizia.
+- ⚠ **Un consumatore su 42 era però l'altro caso**: i due dischi `Check` della `list-check` sono
+  16×16 e legavano `radius/large`, mentre il kit lì dichiara **24** — un cerchio per saturazione.
+  Ripuntati a `radius/full`, che è l'idioma di quella categoria. Zero pixel.
+
+## §113 — 🔴 `button-icon Size=responsive` è congelata a 36, il kit ne rende 52 da md (19/09)
+
+Trovato misurando la verifica §112 g. Il kit (`tools/gate/sonda_btn_icon.mjs`, `ui-elements-form`,
+quattro larghezze): `.btn.btn-responsive.btn-cta` rende **36×36 a 414 e 768** e **52×52 a 1024 e
+1334** — cioè esattamente quello che la descrizione del set dichiara, *«36 su telefono e tablet e 52
+da desktop»*. In Figma quella taglia non risponde: il wrap interno porta un **letterale 3**, quindi
+la scatola resta 36 a tutte e quattro le bande.
+
+- **Consumatori**: 48 istanze sulle 204 bande (8 per ciascuna delle 6 varianti `responsive`), zero
+  sulle page di libreria.
+- **Il carrier c'è già e lo usa la sorella**: `Size=default` porta `component/button/icon/padding`,
+  una variabile per modo con 11 ai quattro modi. Basta un gemello `3 · 3 · 11 · 11` sul wrap interno
+  delle dodici varianti `responsive`, e la scatola diventa 36 · 36 · 52 · 52 da sé.
+- ⚠ **Ma la correzione MUOVE la resa** a md e lg (+16 per bottone), quindi non è una passata di
+  igiene: chiede il confronto kit-Figma su `ui-elements-form` prima e dopo, e la base delle altezze
+  in repo va **rigenerata**, non tenuta identica. È la ragione per cui non è stata fatta dentro la
+  verifica che l'ha trovata.
+- ⚠ **Secondo difetto nello stesso punto, più piccolo**: a 414 il `btn-default` responsive rende
+  `border-radius: 10px` dove gli altri due tipi rendono 30 — in Figma il raggio di quella variante è
+  legato a `radius/full` a tutte le bande, quindi lì il file dà una pillola e il kit un rettangolo
+  smussato. Da misurare insieme al resto.

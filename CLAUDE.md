@@ -1006,6 +1006,14 @@ scrittura non sia quella.*
   suoi SLOT), e ogni hit che resta si **ri-risolve per id** prima di finire in un conto. Su questo file il
   perimetro onesto è 18 657 nodi invece di 64 968, e la popolazione passa da 64 a 8.
   *Una camminata che visita un quinto del file in proxy d'istanza non è più precisa: è più esposta.*
+- ⚠⚠ **`boundVariables.fills` (e `strokes`) è un ARRAY — uno per paint — quindi una passata che
+  «salta gli array» salta TUTTI i colori, in silenzio.** La guardia `if (Array.isArray(val)) continue`
+  nasce giusta per `fontWeight`, che è un array per range; copiata in un ciclo che ripunta i
+  consumatori di un token ha ricablato **14 nodi su 33** riportando `saltati: []` e un conto che
+  tornava — i 19 mancanti (i `bubble` di `.page-background`) si sono visti solo alla rilettura.
+  *Un predicato difensivo copiato da un altro campo diventa un filtro silenzioso*: i fill si
+  ripuntano leggendo i **paint** (`n.fills.map(... setBoundVariableForPaint ...)`), non il
+  dizionario del nodo.
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
