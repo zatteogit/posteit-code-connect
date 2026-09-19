@@ -24883,3 +24883,47 @@ copiato da un altro campo diventa un filtro silenzioso: `fills` e `strokes` si r
 3976820568 — 204 frame, zero sbordi, zero stantie. Variabili **1075 → 1078**, gate della prosa
 pulito (media 218). Resta aperta di `§112` la sola **b**, che non si chiude da qui: le 1887 icone sul
 nero puro sono istanze di main remoti, e il ricablaggio va chiesto alla library delle icone.
+
+## Giro 404 (19/09) — `§113` a metà e la `b` chiusa: due voci, due numeri sbagliati
+
+### La taglia `responsive` del bottone di sola icona ora risponde
+
+Nato `component/button/icon/padding-responsive` (`3 · 3 · 11 · 11`, ambito GAP) e legato sui dodici
+wrap interni: la scatola passa da un letterale congelato a **36 · 36 · 52 · 52**, che è quello che
+il kit rende (misurato al giro 403). **Cancello identico 4/4**, e la ragione è istruttiva: le uniche
+48 istanze vive stanno su `ui-elements-form` a **xs e sm**, dove il valore non cambia.
+
+> ⚠ **E il motivo per cui a md e lg non ce n'è nessuna è il difetto stesso, visto dall'altro lato.**
+> Là la riga «responsive» è modellata con `Size=default` — scambiata a mano per ottenere i 52 che la
+> variante rotta non dava. È un **errore compensato**: il totale della banda torna, la resa è
+> giusta, e nessun cancello poteva vederlo. *Quando un censimento trova zero consumatori di una
+> variante esattamente sulle bande dove quella variante servirebbe, lo zero non è un'assenza: è la
+> firma del rimedio.*
+
+Non ho ripuntato le 48: stanno **dentro altre istanze**, cambiare la variante lì è la scrittura più
+fragile di questo file, e il guadagno non è un pixel — è che la vetrina nomini la variante giusta e
+che Code Connect emetta `.btn-responsive`. Voce aggiornata in `RESIDUI §113`.
+
+### `b` — il nero puro: 139 nodi, non 1887, e illustrazioni, non icone
+
+Ri-censito su tutte e 13 le page: `color/neutral/0` (→ `color/black/0` = `#000000`) è legato da
+**139** nodi. **136** stanno dentro istanze di main **remoti**, e sono i vettori di **sei
+illustrazioni** — `.Asset/Web/Tempo` (96), `.Asset/Persone/Uomo/In piedi` (16), `Risparmia tempo
+Copy` (10), `Operazione - Completata - C` (8), `.Asset/Cross/Pavimento` (4), `Carte/Circuiti` (2).
+Le **icone non ne hanno nemmeno uno**: il loro colore lo portano i token.
+
+> **La voce diceva «1887 vettori d'icona», ed erano sbagliati il numero (13×) e la categoria.** È la
+> terza voce di `§112` su quattro il cui numero non ha retto la ri-misura. *Il conteggio alto
+> misurava i vettori dentro i disegni, non i disegni: alla library si chiedono sei asset, non
+> centotrentasei nodi.* Segnalazione scritta in `SEGNALAZIONE-LIBRARY.md`.
+
+⚠ **E due dei tre nodi rimanenti erano correggibili qui, contro quello che la voce dichiarava**: la
+freccia `→` del breadcrumb, **due override neri** dentro le varianti md e lg di `abstract-funnel`.
+La main di `.breadcrumbs-item` porta già `#1A1C1E` legato a `Theme/text`, e il kit lo conferma
+(`.breadcrumb > li + li::before { color: #1a1c1e }`): erano due override e basta, riportati al token
+della main. *Una voce che dichiara «non si chiude da qui» va comunque ri-misurata, perché il
+perimetro che la rendeva vera può avere eccezioni — qui due su tre.*
+
+**Cancello**: quattro impronte identiche — 1451243761 · 3716707128 · 1553767267 · 3976820568 — 204
+frame, zero sbordi. Variabili **1078 → 1079**. Di `§112` non resta aperto niente: **a** chiusa come
+non riproducibile, **b** passata alla segnalazione, **c** · **d** · **e** · **f** · **g** fatte.

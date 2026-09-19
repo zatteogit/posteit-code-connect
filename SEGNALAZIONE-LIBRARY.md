@@ -613,3 +613,37 @@ di sapere che una delle due è l'hover dell'altra.
 > **Un nome che descrive un valore dove il sistema ha uno stato è una trappola silenziosa**: non
 > produce un difetto di resa — il colore lo porta il token — produce una scelta sbagliata a chi
 > compone, e quella non la vede nessun censimento sui pixel.
+
+---
+
+## Il nero puro dentro le illustrazioni remote (19/09)
+
+**Che cosa chiediamo**: che i vettori delle illustrazioni non siano dipinti di **nero puro**.
+
+Il kit non ha il nero: la sua rampa parte da **`#1A1C1E`** — `color/black/10`, che questo file
+chiama `color/text/default` — e ogni glifo, filetto e testo del kit rende quel valore. Il nero puro
+(`#000000`) compare in un posto solo, ed è dentro le illustrazioni che arrivano dalla library.
+
+**La misura** (19/09, tutte le page di libreria, 13 page): **139 nodi** legano `color/neutral/0`,
+cioè `color/black/0` = `#000000`. Di questi:
+
+| dove | n | |
+|---|---:|---|
+| dentro istanze di main **remoti** | **136** | i vettori delle illustrazioni: `.Asset/Web/Tempo` (96), `.Asset/Persone/Uomo/In piedi` (16), `Risparmia tempo Copy` (10), `Operazione - Completata - C` (8), `.Asset/Cross/Pavimento` (4), `Carte/Circuiti` (2) |
+| dentro main **locali** | 2 | la freccia del breadcrumb, **corretta in questo giro**: erano due override neri dentro `abstract-funnel`, e la main portava già `#1A1C1E` |
+| sciolto su Foundations | 1 | il campione della rampa, che è la documentazione del gradino |
+
+⚠ **Il numero e la categoria che questo repo si portava dietro erano sbagliati tutti e due**: una
+voce aperta diceva «1887 vettori d'**icona**». Sono **136**, e non sono icone — sono
+**illustrazioni**. Le icone (`Icone Web`, `Icone App`) non hanno un solo nodo nero: il colore lo
+portano i token, come deve essere.
+
+**Perché non lo correggiamo qui**: sono istanze di main remoti, e la regola non negoziabile di
+questo progetto è che icone e illustrazioni arrivino dalla library come istanze, mai ricostruite né
+ridipinte. Un override locale sul nero renderebbe la pagina giusta e la library sbagliata, e al
+primo aggiornamento dell'asset tornerebbe nera.
+
+**Che cosa serve, in concreto**: che nelle illustrazioni citate sopra il nero sia sostituito da
+`#1A1C1E`. Sono sei asset, non centotrentasei nodi: il conteggio alto è il numero di vettori dentro
+quei sei disegni.
+

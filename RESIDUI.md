@@ -8295,6 +8295,17 @@ e il backlog non lo conteneva. Le 1887 icone sono istanze di main **remoti**, qu
 non si fa qui: va chiesto alla library delle icone. Qui resta la voce, e il token resta col suo
 avvertimento.
 
+**✅ CHIUSA il 19/09 (giro 404): passata a `SEGNALAZIONE-LIBRARY.md`, e il numero e la categoria
+erano sbagliati tutti e due.** Ri-censito su tutte e 13 le page di libreria: i nodi che legano
+`color/neutral/0` sono **139**, non 1887, e **non sono icone** — sono **illustrazioni**: 136 vettori
+dentro sei asset remoti (`.Asset/Web/Tempo` 96, `.Asset/Persone/Uomo/In piedi` 16, `Risparmia tempo
+Copy` 10, `Operazione - Completata - C` 8, `.Asset/Cross/Pavimento` 4, `Carte/Circuiti` 2). Le icone
+non ne hanno **nemmeno uno**: il loro colore lo portano i token. Dei tre restanti, uno è il campione
+della rampa su Foundations e **due erano correggibili qui** — la freccia `→` del breadcrumb, due
+override neri dentro le varianti md e lg di `abstract-funnel`, mentre la main portava già `#1A1C1E`
+legato a `Theme/text`. Riportati al token della main. *Il conteggio alto misurava i vettori dentro i
+disegni, non i disegni: sei asset da chiedere, non centotrentasei nodi.*
+
 **c. `color/info/*` — dieci semantici con un consumatore a testa, che rifanno i ruoli di
 `color/feedback/*`.** Il censimento dei campi (19/09, 20 324 nodi sulle page di libreria) li trova
 tutti a `fills: 1`, tranne `info/label/inverted` a 7: cioè vivono sul campione in tavola e quasi
@@ -8424,3 +8435,17 @@ la scatola resta 36 a tutte e quattro le bande.
   `border-radius: 10px` dove gli altri due tipi rendono 30 — in Figma il raggio di quella variante è
   legato a `radius/full` a tutte le bande, quindi lì il file dà una pillola e il kit un rettangolo
   smussato. Da misurare insieme al resto.
+
+**🟡 META FATTA il 19/09 (giro 404): il componente è cablato, la vetrina no.** Nato
+`component/button/icon/padding-responsive` (`3 · 3 · 11 · 11`) e legato sui dodici wrap interni
+delle varianti `Size=responsive`: la taglia ora **risponde** — 36 su telefono e tablet, 52 da
+desktop — e il cancello è identico 4/4, perché le uniche istanze vive stanno su `ui-elements-form`
+a **xs e sm**, dove il valore non cambia.
+
+⚠ **Resta la vetrina, e la misura dice perché**: a md e lg la riga «responsive» non è
+`Size=responsive` con la scatola sbagliata — è `Size=default`, cioè **qualcuno l'ha scambiata a
+mano** per ottenere i 52. Sono 48 istanze, e stanno **dentro altre istanze** (le varianti di un
+component set di vetrina), quindi cambiarne la variante è la classe di scrittura che questo file
+tratta con le pinze. *La resa è già giusta a tutte le bande: quello che si guadagna ripuntandole non
+è un pixel, è che la vetrina nomini la variante che il kit rende* — e il markup che Code Connect
+emette per quei 48 nodi oggi dice `.btn-cta` dove il kit dice `.btn-responsive .btn-cta`.
