@@ -24387,3 +24387,83 @@ Tre cose che il disegno guadagna rispetto alle cornici annidate di prima:
 
 Sezione 1240×**6327**, `absoluteRenderBounds` identico a `absoluteBoundingBox`, sbordi controllati
 sui **quattro** lati su tutti i discendenti: zero. Fila della page invariata.
+
+## Giro 398 (19/09) — le descrizioni diventano un aiuto alla scelta; e i cartigli si rigenerano
+
+Direttiva dell'utente: *«le descrizioni dei componenti sono lunghissime, e non destinate ai
+designer che useranno il figma — appaiono anche quando vai a scegliere un componente dalla lista,
+quindi devono favorire la comprensione per la scelta giusta. La roba più tecnica va nella
+documentazione Code Connect. Inoltre va neutralizzata rispetto allo storico: deve solo fotografare
+e descrivere la situazione attuale.»* Poi, a lavoro iniziato: *«devi differenziare le descrizioni di
+component set e selected variant»*, *«ok per la riga Kit»* e *«il tutto deve essere coerente nei
+cartigli»*.
+
+### Il censimento, che dice perché il lavoro serve
+
+222 descrizioni lette (2 id su 224 non rispondono): **mediana 1907 caratteri**, p90 4009, massimo
+9037 (`hero-intro`), **mezzo megabyte** in tutto. E il contenuto non è descrizione:
+
+| | su 222 |
+|---|---:|
+| contengono una data (`12/09`, `07/08`…) | **199** |
+| citano `core.css` o un `.shtml` | **210** |
+| portano un ⚠ | 112 |
+| parlano di misure, censimenti, cancelli | 172 |
+
+> **Una descrizione che comincia con «⚠ «Is Link» RISULTA INUTILIZZATA A FIGMA» non è scritta per
+> chi sceglie un bottone: è il verbale di chi l'ha costruito.** Il posto giusto per quel verbale
+> esiste già ed è il diario; il posto per l'ancora è il template Code Connect. Nella descrizione
+> resta quello che serve davanti all'elenco dei componenti: che cos'è, quando si sceglie, che cosa
+> si può cambiare.
+
+### La forma, decisa con l'utente
+
+**Set** — identità in una frase · varianti col significato di ogni valore · contenuto (slot e
+property) · l'avvertenza che serve a chi compone · riga finale `Kit: <classe>`, l'unica parola di
+tecnico, che serve a parlare coi frontend.
+**Variante** — una o due righe che dicono che cosa fa *quel* valore, perché è quello che si legge
+col componente selezionato: «Piena sul telefono, un terzo di riga da tablet in su».
+**Cartiglio** — la **prima frase della descrizione del set**, rigenerata: non è una copia scritta a
+mano, quindi non può più divergere. Stessa cosa per il titolo, che è il nome del set.
+
+### Fatto finora: Layout e Content sections, 33 componenti e 76 varianti
+
+| | prima | dopo |
+|---|---:|---:|
+| Layout (17) | ~32 000 caratteri | ~6 000 |
+| Content sections (16) | ~35 000 | ~6 500 |
+| `hero-intro` da solo | 9 037 | 910 |
+| `panel` | 6 625 | 713 |
+
+Il testo vecchio non è perduto: sta per intero in **`docs/descrizioni-archivio/`**, un file per page,
+col node-id accanto a ogni voce.
+
+### Tre difetti trovati leggendo, che nessuna misura di resa poteva vedere
+
+- **Le otto varianti di `.grid-column` avevano le descrizioni sfalsate di una posizione**:
+  `recipe=xs-12-sm-4` diceva «col-xs-12 col-sm-6», `xs-12-sm-6` diceva «…col-md-4», `xs-6` diceva
+  «col-sm-12». Le nuove sono derivate dal nome della ricetta, quindi tornano per costruzione.
+- **Quattro cartigli di Layout portavano il nome col punto** — `.body`, `.content`, `.content-wrap`,
+  `.content-multiwrap` — tolto il 10/09 quando quei quattro sono diventati building block
+  pubblicati. Il punto **è** il tier: il cartiglio dichiarava «non pubblicato» di componenti che lo
+  sono. Otto titoli stantii anche su Content sections.
+- **Il `desc` del cartiglio di `body` diceva «la testata, il corpo e il piede»**: i due italianismi
+  che la direttiva del 03/09 vieta, sopravvissuti in una cache che nessun censimento sui nomi
+  guarda.
+
+> **Un cartiglio è una cache della descrizione, e va trattato come tale.** Finché lo si scrive a
+> mano diverge al primo cambio — ed è la stessa lezione della `sample tray` di `.grid-column`, dove
+> tre etichette su otto nominavano token stantii. *Il correttivo non è riscriverlo: è generarlo dalla
+> fonte*, che qui è la prima frase della descrizione.
+
+⚠ **Restano da decidere le pill.** Su Layout dicono tutte `STRUCTURE`, anche su `.grid-row` e
+`.grid-column`, che il 12/09 sono tornati **atom**. Non le ho toccate perché pill e punto rispondono
+a due domande diverse — *che cosa fa* e *se è pubblicato* — e CLAUDE.md dichiara che una STRUCTURE
+può essere pubblicata. Ma sui due della griglia il tier dichiarato nel diario e quello della pill
+non coincidono, e va sciolto.
+
+### Cancelli
+
+Igiene di Content sections dopo la rigenerazione: dieci sezioni, `absoluteRenderBounds` uguale ad
+`absoluteBoundingBox` su tutte, zero figli fuori dai bordi. Nessun componente, variabile o stile
+toccato: descrizioni e testi di documentazione non muovono un pixel.
