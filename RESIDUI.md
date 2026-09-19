@@ -8264,3 +8264,65 @@ qualcun altro. Qui lo è — dalle istanze remote — quindi le due uscite sono:
 
 La (2) è quella fedele — nel kit è **un posto** con due classi — ma tocca i tre set fratelli, quindi
 va decisa insieme a `§109`, che è parcheggiata. Nessun pixel in gioco in nessuna delle due.
+
+## §112 — 🟡 Le sette voci che la riscrittura delle descrizioni ha messo allo scoperto (19/09)
+
+Riscrivere 1087 descrizioni è l'unica cosa che le legge tutte, e ne esce un elenco di cose vere che
+stavano scritte **soltanto** là dentro — cioè a un giro di distanza dall'essere cancellate insieme
+al testo che le conteneva. Le prime due sono voci aperte vecchie che nessun file tracciava; le altre
+cinque sono nuove.
+
+**a. I 162 keyframe di Motion legano il PRIMITIVO invece del semantico.** Lo dichiaravano le sei
+`motion/*/easing/*` di `Semantic`: «oggi i keyframe della sezione Motion legano il primitivo invece
+di questo semantico: 162 legami su Foundations scavalcano il tier. Ricablarli è voce aperta». In
+`RESIDUI.md` non c'era, e nelle descrizioni nuove non c'è più: la scala semantica del movimento
+esiste e non la consuma nessuno. Ricablare i 162 legami è un giro a sé, e va fatto sui keyframe,
+dove `applyManualKeyframeTrack` scrive per campo.
+
+**b. `color/neutral/0` è il nero puro, e 1887 vettori d'icona lo legano.** Il kit non ce l'ha: parte
+da `#1a1c1e`, e le sue icone sono dipinte così. La descrizione lo diceva («voce aperta in backlog»)
+e il backlog non lo conteneva. Le 1887 icone sono istanze di main **remoti**, quindi il ricablaggio
+non si fa qui: va chiesto alla library delle icone. Qui resta la voce, e il token resta col suo
+avvertimento.
+
+**c. `color/info/*` — dieci semantici con un consumatore a testa, che rifanno i ruoli di
+`color/feedback/*`.** Il censimento dei campi (19/09, 20 324 nodi sulle page di libreria) li trova
+tutti a `fills: 1`, tranne `info/label/inverted` a 7: cioè vivono sul campione in tavola e quasi
+nient'altro, mentre la famiglia `feedback` porta le stesse cinque varianti (accent, error, info,
+success, warning) su fondi, bordi, icone ed etichette, con centinaia di consumatori. Non è un
+difetto di resa: è **un secondo vocabolario per la stessa domanda**, e va deciso se la famiglia
+serve o se i suoi dieci consumatori vanno spostati su `feedback`. Deciderlo chiede il kit, non la
+misura in Figma: quali classi rendono un «blocco informativo» che non sia un `.box-messages`.
+
+**d. Su `info` la coppia tenue è INVERTITA rispetto agli altri tre stati.** `feedback/surface/error`
+aliasa `red/95` e `surface/error-light` aliasa `red/90`, cioè il «-light» è **più saturo**; idem su
+`success` e `warning`. Su `info` invece `surface/info` è `blue/90` e `surface/info-light` è
+`#f2f8ff`, cioè il «-light» è davvero più chiaro — ed è quello che il kit usa come fondo del box,
+mentre la tinta più scura è l'icona. Le descrizioni nuove lo dichiarano voce per voce, perché non
+si può dedurre dal nome; la correzione vera è **un nome**, e tocca quattro coppie e i loro
+consumatori.
+
+**e. Diciannove primitive sono legate direttamente dai nodi, senza un semantico che le nomini.**
+Misurato il 19/09 incrociando gli alias fra collection e i legami dei nodi: su 180 primitive, 142
+sono aliasate da un semantico o da un token di componente, 19 non lo sono **ma hanno nodi che le
+legano** e 19 non hanno né alias né nodi. Le diciannove del mezzo sono il tier scavalcato:
+`color/{yellow/97, yellow/90, yellow/80, blue/25, blue/60, ice-blue/95, ice-blue/98, gray/20,
+gray/98, orange/20, transparent/dark/12}`, `radius/{4, 0-5}`, `spacing/{10, 12, 14}`,
+`typography/line-height/6`, `stroke/4`, `measure/inline-space`. Gli ambiti vuoti impediscono di
+aggiungerne altri; i legami che esistono restano, e chiuderli vuol dire creare il semantico che
+manca — che per `stroke/4` la sua stessa descrizione dichiara come «un buco da colmare».
+
+**f. `tier/cs/*` — cinque token di arredo che nessun documento spiegava, e un viola sospetto.**
+Erano cinque delle quattordici variabili senza descrizione. Misurati: `padding` 40 e `gap` 40
+(15 consumatori), `radius` 5 (17), `surface` bianco (15), `stroke` **#9747FF** (17), tutti e cinque
+su `Display` e `Feedback`. ⚠ `#9747FF` è **il viola con cui Figma disegna le sezioni per default**:
+su un riquadro di documentazione ha tutta l'aria di un default mai ristilato, non di una scelta —
+e la sigla `cs`, che nessun file spiega, è la seconda metà dello stesso dubbio. Da decidere:
+ribattezzare col nome del ruolo e dare al bordo un colore dell'arredo, o dichiarare il viola.
+
+**g. Due verifiche che la prosa chiedeva e nessuno ha fatto.** `component/button/icon/padding` era
+l'unica descrizione **in inglese** di tutto il file e finiva con «Verify value against production
+render»: la verifica non risulta fatta da nessuna parte. E `radius/large` dichiarava «non ha
+corrispettivo diretto nel kit, che tiene un raggio solo — verificarlo al ciclo dei tag»: il ciclo
+dei tag è passato e la verifica non è registrata. Sono due misure da mezz'ora ciascuna, e finché
+non si fanno i due token restano dichiarati come da verificare.

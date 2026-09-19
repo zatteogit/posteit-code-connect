@@ -24605,3 +24605,95 @@ Nessuna scrittura tocca la geometria: una descrizione non impagina. Il controllo
 zero descrizioni sopra i 1400 caratteri. Ha trovato gli ultimi due residui del file:
 `profile-completion-ring` (Feedback), che citava ancora un file del kit, e le cinque varianti di
 `panel` (Layout), che erano rimaste vuote.
+
+## Giro 401 (19/09) — le 1087 variabili: descrizioni e destinazione d'uso
+
+Richiesta dell'utente: *«Lavoriamo su descrizioni variabili e destinazione d'uso delle stesse»*, e
+poi due scelte — **ambiti «ruolo stretto»** e **perimetro «tutte e 1087»**. In Figma la destinazione
+d'uso di una variabile è un campo: gli **Ambiti**, cioè dove il token viene offerto nei picker. Il
+giro è quindi doppio — la prosa e gli ambiti — e il criterio è lo stesso del giro 400 sui
+componenti: *la descrizione è scritta per chi sceglie*.
+
+### Il registro, e le tre cache che sono uscite
+
+| che cosa | prima | dopo |
+|---|---|---|
+| lunghezza media | oltre 400 caratteri | **215** |
+| la più lunga | 3 139 (`tech/grid/width/container/col-11`) | 557 (una `motion/*`) |
+| senza descrizione | 21 | **0** |
+| con marcatori tecnici | 419 | **0** |
+
+Fuori dalle descrizioni sono usciti il **valore risolto**, la **catena di alias** e l'**elenco degli
+ambiti**: tre cose che il pannello di Figma mostra già, e che erano esattamente quelle andate
+stantie. Dentro è entrato, dove esiste, il discriminante contro il token che somiglia — «non è
+`surface/default`, che è il bianco delle card», «non è l'interlinea del testo corrente, è quella di
+Bootstrap», «⚠ dentro una card il kit lo azzera: il discriminante è l'antenato, non la banda».
+
+### Il rilevatore che ha trovato la classe: descrizioni identiche, valori diversi
+
+Un join di una chiamata su tutte e 1087, e **19 gruppi**. Tredici voci portavano un **numero falso**:
+le sei `spacing/margin/*` dichiaravano tutte «8px» e tutte «è l'unico margin tokenizzato» su una
+scala di sei gradini; le quattro `spacing/padding/{extralarge,2xlarge,3xlarge,4xlarge}` dichiaravano
+tutte «32px» valendo 32·40·48·64; le tre `size/icon/*` dichiaravano tutte «1.5rem = 24px» valendo
+24·32·48. Il testo era vero quando la famiglia aveva **un** membro, ed è stato copiato sui fratelli
+nati dopo. E la stessa classe in forma moltiplicata: le 24 descrizioni delle colonne di griglia
+portavano **2 400 caratteri identici a testa, 61 kb**, e dichiaravano ancora la base `743` a sm —
+lo stato del file prima della ribasatura del 01/08. Il predicato va qualificato, o accusa la
+popolazione sana: le 108 primitive che condividono «valore grezzo della scala» parlano del tier e
+non del numero. Regola in `CLAUDE.md`.
+
+### Gli ambiti: 465 variabili strette al ruolo, zero pixel mossi
+
+La decisione non è stata presa sui nomi ma **misurando quali campi consumano ogni token**, con una
+camminata sulle 12 page di libreria (20 324 nodi, `Pages` esclusa e dichiarata: i 204 frame di
+esempio sono riflessi delle main, e gli interni d'istanza inventano legami).
+
+| collection | strette | che cosa era sbagliato |
+|---|---:|---|
+| `Semantic` | 38 | i quattro livelli di elevazione erano `ALL_SCOPES` e consumano solo `effects`; i tre `h4` e i quattro `h6` portavano ambiti incrociati (un corpo offerto anche come spaziatura); cinque interlinee portavano larghezza e altezza senza usarla |
+| `Responsive` | 183 | 54 FLOAT su `ALL_SCOPES`, 127 con ambiti doppi — `GAP+WIDTH_HEIGHT` su 108, che è «una spaziatura offerta come misura» |
+| `Component` | 14 | 12 `ALL_SCOPES` fra minimi, bordi e superfici |
+| `Theme` | 5 | due colori di stato offerti su tutti e quattro i riempimenti |
+| `.Primitives` | 150 | un primitivo non si sceglie: si sceglie il semantico che lo nomina |
+| `.Documentation` | 83 | 54 `ALL_SCOPES`; dopo, in quella collection non ne resta nessuno |
+| `.Demo` | 2 | i due stop del gradiente hero |
+
+**Su `.Primitives` il predicato onesto non è «sono primitivi», è «c'è un semantico che li aliasa?»** —
+perché dove il primitivo è l'unico portatore, nasconderlo toglierebbe l'unico modo di sceglierlo.
+Misurato: **142 su 180** sono aliasate da un semantico o da un token di componente, **19** non lo
+sono ma hanno nodi che le legano (il tier scavalcato, `RESIDUI §112-e`) e **19** non hanno né alias
+né nodi — fra queste tutte e otto le `opacity/*`, e infatti nasconderle non costa niente.
+
+⚠ **E due controprove che hanno cambiato una decisione già presa.** Su `Theme/text` avevo tolto
+l'ambito forma: la misura dice che **64 vettori** lo usano come riempimento — le icone monocrome
+seguono il colore del testo, ed è un ruolo vero, rimesso. Su `component/accordion/indicator/size`
+avevo dedotto `FONT_SIZE` dal fatto che nel kit il più e il meno sono un glifo: i 18 nodi che lo
+consumano ci legano `width` e `height`.
+
+### La trappola nuova: `scopes` non è scrivibile su ogni tipo
+
+Misurata su tre variabili usa-e-getta: **TIMING** ed **EASING** sollevano «Cannot set scopes on this
+variable type» a qualunque scrittura; **BOOLEAN** solleva «Invalid scope for this variable type» se
+si prova l'array vuoto, cioè `ALL_SCOPES` è il suo unico valore; **STRING** e **FLOAT** accettano
+`[]`. Gli **80 ambiti aperti** che restano sul file sono esattamente 48 TIMING + 13 EASING + 19
+BOOLEAN: un censimento che li accusa sta descrivendo il proprio predicato, e la riga è in
+`CLAUDE.md`.
+
+### L'archivio, e i sette residui
+
+Il testo tecnico sostituito sta in **sette file** — `variabili-semantic.md` (33 kb),
+`variabili-responsive.md` (72 kb), `variabili-component.md`, `variabili-primitives.md`,
+`variabili-documentation.md`, `variabili-theme-typvar.md` — con la stessa tecnica delle
+abbreviazioni dichiarate del giro 400: dove il testo era generato da un modello, il modello sta una
+volta con l'elenco dei membri; dove era proprio, sta verbatim.
+
+E riscrivere 1087 descrizioni è l'unica cosa che le legge tutte: ne sono uscite **sette voci aperte**
+che stavano scritte soltanto là dentro (`RESIDUI §112`) — i 162 keyframe di Motion che legano il
+primitivo invece del semantico, i 1887 vettori d'icona sul nero puro, i dieci `color/info/*` che
+rifanno i ruoli di `feedback`, la coppia tenue invertita su `info`, le 19 primitive col tier
+scavalcato, i cinque `tier/cs/*` col viola di default di Figma, e due verifiche che la prosa chiedeva
+e che nessuno ha fatto.
+
+**Cancello**: zero descrizioni vuote, zero sopra i 560 caratteri, zero marcatori tecnici, zero
+caratteri che `node.description` ri-scappa, zero apostrofi ASCII. Nessun pixel mosso: gli ambiti
+governano ciò che viene **offerto**, non ciò che è legato.
