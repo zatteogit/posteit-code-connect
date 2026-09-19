@@ -24927,3 +24927,44 @@ perimetro che la rendeva vera può avere eccezioni — qui due su tre.*
 **Cancello**: quattro impronte identiche — 1451243761 · 3716707128 · 1553767267 · 3976820568 — 204
 frame, zero sbordi. Variabili **1078 → 1079**. Di `§112` non resta aperto niente: **a** chiusa come
 non riproducibile, **b** passata alla segnalazione, **c** · **d** · **e** · **f** · **g** fatte.
+
+## Giro 405 (19/09) — l'interlinea della fedbar: la voce diceva «manca lo stile», e lo stile c'era
+
+Ultima delle quattro di `§112 e`, e **la premessa era falsa**. I quattro `obj-label` di
+`.top-menu-action` non hanno un'interlinea legata a mano: portano lo stile
+`.component/header/top-menu-action` (16/32 Semi Bold), e il legame che avevo censito sul nodo era
+il legame **dello stile**, riflesso lì.
+
+> ⚠⚠ **`boundVariables` di un TEXT con uno STILE applicato riporta i legami DELLO STILE, e non
+> dice che vengono da lì.** Un censimento «quali nodi legano questo primitivo» conta quindi i
+> consumatori dello stile come consumatori del nodo, e manda a cercare un difetto di nodo dove
+> il difetto — se c'è — sta sullo stile. Il discriminante costa un campo: `textStyleId`.
+
+Il difetto vero stava un piano più sopra, e a trovarlo è il rilevatore migliore del file: su
+**78 stili** con l'interlinea legata, **77** legano un semantico o un token di componente e **uno
+solo** legava un primitivo — proprio quello — mentre il fratello
+`.component/header/top-menu-item` lega `header/top-menu-item/line-height` (26). *Due stili della
+stessa barra che rispondono in due modi alla stessa domanda: non serve il kit per aprire il caso.*
+
+**Fatto del kit, non ri-derivare** — misurato sul DOM a quattro larghezze: `#content-fedbar
+.fedbar-object` rende `font-size 16 · line-height 24 · weight 600 · height 38 · padding 10`, e il
+suo `.obj-label` porta **una line box propria da 32**, cioè più alta della barra che lo contiene.
+Il 32 del file è giusto: a essere sbagliato era solo il tier di chi lo portava.
+
+Nato **`header/top-menu-action/line-height`** (Component, alias di `typography/line-height/6`,
+ambito `LINE_HEIGHT`) e legato allo stile. `typography/line-height/6` resta ora senza nessun
+consumatore — né stile né nodo — e per il criterio §1.3 si tiene lo stesso: una scala si tiene
+intera.
+
+### Le altre tre decisioni dell'utente
+
+- **La vetrina di `§113` resta com'è.** La resa è già giusta a tutte le bande; ripuntare 48
+  sottolivelli d'istanza costa più di quello che rende. Resta scritto con la misura.
+- **Il raggio 10 a xs** del `btn-default` responsive si misura e si corregge in un giro suo.
+- **Sulla pubblicazione**: l'utente dichiara che il file **non è pubblicato**, quindi le dodici
+  cancellazioni e le cinque rinomine di ieri non hanno consumatori fuori da qui. ⚠ È una
+  dichiarazione, non una misura — e va riverificata prima della prossima cancellazione, perché la
+  regola del 28/08 nasce dall'ipotesi opposta.
+
+**Cancello**: quattro impronte identiche — 1451243761 · 3716707128 · 1553767267 · 3976820568 —
+204 frame, zero sbordi. Variabili **1079 → 1080**, gate della prosa pulito (media 218).

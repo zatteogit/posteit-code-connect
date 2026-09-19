@@ -1014,6 +1014,14 @@ scrittura non sia quella.*
   *Un predicato difensivo copiato da un altro campo diventa un filtro silenzioso*: i fill si
   ripuntano leggendo i **paint** (`n.fills.map(... setBoundVariableForPaint ...)`), non il
   dizionario del nodo.
+- ⚠⚠ **`boundVariables` di un TEXT con uno STILE applicato riporta i legami DELLO STILE, e non
+  dichiara che vengono da lì.** Un censimento «quali NODI legano questo token» conta quindi i
+  consumatori dello stile come consumatori del nodo — e manda a cercare un difetto di nodo dove il
+  difetto, se c'è, sta sullo stile. Costo reale (19/09): i quattro `obj-label` della fedbar
+  risultavano con l'interlinea «legata a mano», ed è finita in `RESIDUI` come voce aperta; lo stile
+  c'era, ed era **lui** a legare un primitivo. *Il discriminante costa un campo: `textStyleId`* — e
+  il censimento onesto sui token di tipografia si fa sugli STILI, dove `getLocalTextStylesAsync()`
+  dà i legami veri, e sui nodi solo per quelli senza stile.
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
@@ -2126,7 +2134,12 @@ approssimarlo con una bezier disegnerebbe un'altra curva con l'aria di essere qu
 
 Sostituisce la prassi precedente, scritta il 26/08 su `hero/scheda-prodotto/*` e ripetuta sui
 token di `main` — «nessuna cancellata: la library è pubblicata, quindi *zero consumatori in
-questo file* non è zero consumatori». Il rischio che quella prassi proteggeva resta reale, e
+questo file* non è zero consumatori». ⚠ **E il 19/09 l'utente ha dichiarato che il file NON è
+pubblicato** («non fa niente se non è pubblicata»), cioè l'ipotesi da cui nasce tutta questa
+sezione. Non cambia la procedura — il censimento sui quattro carrier costa una chiamata e resta il
+prerequisito — ma cambia il **rischio**: finché il file non esce, «zero consumatori qui» *è* zero
+consumatori. È una dichiarazione, non una misura, e va richiesta prima della prossima cancellazione
+invece che dedotta da questa riga. Il rischio che quella prassi proteggeva resta reale, e
 la mitigazione è la stessa che rendeva sicura la sezione «Deprecati»: il **censimento sui
 quattro carrier prima di cancellare**, non la sopravvivenza del nodo. Eseguito su 27 variabili
 (21 già marcate `⛔ DEPRECATA` + 6 nuove): alias fra variabili **0**, legami da stile **0**,

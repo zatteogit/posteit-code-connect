@@ -8371,6 +8371,18 @@ legati da nodi di **prodotto**, hanno ora il semantico che mancava:
 | `measure/inline-space` | 18 fra `itemSpacing` e `paddingLeft` | **`spacing/gap/inline`** | lo spazio reso fra due inline-block |
 | `typography/line-height/6` | 4 `obj-label` di `.top-menu-action` | **nessuno, e non va creato** | il carrier giusto è uno STILE di testo, non una variabile (direttiva 13/08) |
 
+⚠ **✅ FATTA il 19/09 (giro 405), e la riga qui sopra era sbagliata**: i quattro `obj-label` uno
+stile **ce l'hanno già** — `.component/header/top-menu-action`, 16/32 Semi Bold — e il legame che
+avevo letto sul nodo era il legame **dello stile**, riflesso lì. Il difetto era un piano più
+sopra: su **78 stili** con un'interlinea legata, **77** legano un semantico o un token di
+componente e **uno solo** legava un primitivo, ed era proprio quello — mentre il fratello
+`.component/header/top-menu-item` lega `header/top-menu-item/line-height`. Nato il gemello
+**`header/top-menu-action/line-height`** (Component, alias di `typography/line-height/6`, ambito
+`LINE_HEIGHT`) e legato allo stile. Il valore è confermato dal kit: `#content-fedbar
+.fedbar-object .obj-label` rende **16/32 semibold** con box 32, mentre il bottone che lo contiene
+è alto 38 con interlinea 24. Cancello identico 4/4; `typography/line-height/6` resta senza
+consumatori, e per il criterio §1.3 resta come gradino di scala.
+
 Cancello identico 4/4, 1075 → 1078 variabili. ⚠ Il quarto resta aperto **come voce di tipografia**:
 i quattro `obj-label` portano un'interlinea legata a mano invece di uno stile, e la correzione è
 dare loro lo stile 16/32 dell'etichetta di menu — che è un'altra famiglia di lavoro.
@@ -8435,6 +8447,10 @@ la scatola resta 36 a tutte e quattro le bande.
   `border-radius: 10px` dove gli altri due tipi rendono 30 — in Figma il raggio di quella variante è
   legato a `radius/full` a tutte le bande, quindi lì il file dà una pillola e il kit un rettangolo
   smussato. Da misurare insieme al resto.
+
+**Decisioni dell'utente, 19/09.** La **vetrina resta com'è**: la resa è già giusta a tutte le
+bande, e ripuntare 48 sottolivelli d'istanza costa più di quello che rende. Il **raggio 10 a xs**
+si misura e si corregge in un giro suo.
 
 **🟡 META FATTA il 19/09 (giro 404): il componente è cablato, la vetrina no.** Nato
 `component/button/icon/padding-responsive` (`3 · 3 · 11 · 11`) e legato sui dodici wrap interni
