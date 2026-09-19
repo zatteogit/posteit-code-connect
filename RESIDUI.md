@@ -8465,3 +8465,46 @@ component set di vetrina), quindi cambiarne la variante è la classe di scrittur
 tratta con le pinze. *La resa è già giusta a tutte le bande: quello che si guadagna ripuntandole non
 è un pixel, è che la vetrina nomini la variante che il kit rende* — e il markup che Code Connect
 emette per quei 48 nodi oggi dice `.btn-cta` dove il kit dice `.btn-responsive .btn-cta`.
+
+**🟢 CHIUSO il sotto-punto del raggio, 19/09 (giro 406) — ed erano tre difetti, non uno.** La voce
+qui sopra lo scopava al bottone di sola icona e ai 10 pixel. Misurato:
+
+1. **il raggio**: la regola è `.btn-responsive.btn-default { border-radius: 10px }`, scritta in
+   **pixel** e non in rem, dentro le due media query sotto i 992 — e **non** porta il
+   `:not(.btn-cta)` che invece porta la regola gemella della taglia `xs`. È per questo che in Figma
+   `Size=xs` è pillola e `Size=responsive` no, a parità di numero;
+2. **l'anello di focus**, che è l'unico posto in cui quei 10 si vedono, perché sul tertiary
+   responsive il bottone non dipinge mai;
+3. **il filetto**, che invece dipinge e stava sbagliato: il kit azzera bordo e fondo con
+   `!important` in **ogni stato** sotto i 992, mentre in Figma hover e pressed portavano il blu di
+   interazione a tutte le bande.
+
+Cablati con quattro variabili per modo sul solo `Type=tertiary, Size=responsive`
+(`radius-responsive` 10, `focus-ring-radius-responsive` 13, `border-hover-responsive` e
+`border-pressed-responsive` trasparenti fin sotto i 992), verificati con due anteprime a modo
+esplicito; cancello identico 4/4. Cronaca e trappole in `DIARIO.md`, giro 406.
+
+**Resta aperta la sola vetrina**, per decisione dell'utente del 19/09 (le 48 istanze scambiate a
+mano a `Size=default`): la resa è giusta, a essere sbagliato è il nome della variante e il markup
+che Code Connect ne emette.
+
+## §114 — 🟡 Nessuna variante `State=enabled` di `button-icon` ha l'anello di focus (19/09)
+
+Trovato chiudendo §113. Il set dichiara la property `Focus Ring`, e il nodo `focus-ring` esiste
+**solo** sulle varianti `hover`, `pressed` e `disabled`: sulle nove `State=enabled` (tre taglie ×
+tre tipi) accendere la property non accende niente.
+
+Nel kit focus e hover sono **stati indipendenti** — l'anello è `outline: 3px solid #E47701` su
+`:focus:not(.focus-mouse)` e non richiede il passaggio del mouse — quindi il bottone a riposo col
+fuoco da tastiera oggi non è rappresentabile: chi lo vuole mostrare deve scegliere `State=hover`,
+che però cambia anche fondo e filetto.
+
+- **Perimetro**: 9 varianti di `button-icon`. Da verificare se le famiglie sorelle (`button-solid`,
+  `button-default`) hanno lo stesso buco, perché il modello dell'anello è lo stesso.
+- **Costo**: un nodo `focus-ring` per variante, con la stessa geometria delle sorelle (scatola +3
+  per lato, raggio del bottone +3) e il `visible` legato alla property che già esiste. Non muove
+  nessuna altezza.
+- ⚠ **Prima di eseguirlo va deciso se è un buco o una scelta**: un set che tiene il focus solo
+  dentro gli altri stati è più piccolo, e la regola §7 dice che una scelta deliberata va
+  **dichiarata nella descrizione del set** — oggi non lo è, quindi non si distingue da una
+  dimenticanza.

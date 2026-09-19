@@ -974,6 +974,15 @@ file sono esattamente 48 + 13 + 19.
 `const p = figma.variables.setBoundVariableForPaint(base,'color',TOK); n.fills=[p];` —
 altrimenti due letture su tre dicono che è a posto e il render mostra il colore di prima.
 
+⚠⚠ **E l'`opacity` di un paint NON È per modo: legando una variabile COLOR che al modo di
+DEFAULT risolve ad alfa 0, Figma la riporta a 0 e la spegne a TUTTE le bande.** Misurato il 19/09
+sul filetto del bottone di sola icona: il paint di partenza aveva `opacity: 1`, la variabile
+risolve trasparente a `xs` e opaca da `md`, e dopo `setBoundVariableForPaint` il campo leggeva
+**0** — cioè la correzione avrebbe spento proprio la banda che stava sistemando, e ogni rilettura
+avrebbe detto «legato, valore giusto». Si riscrive `opacity: 1` **dopo** il legame e si lascia
+decidere l'alfa del token. *La prova non è il campo: è l'anteprima al modo in cui la variabile è
+opaca*, perché al modo di default il paint giusto e quello spento rendono identici.
+
 ⚠ **Il render legge il GREZZO di un paint legato.** Si scrive il valore risolto
 (`tok.resolveForConsumer(nodo).value`) **prima** di legare. Vale al contrario per
 `minWidth`/`maxWidth`, dove il layout risolve e il grezzo resta a mentire a chi legge il

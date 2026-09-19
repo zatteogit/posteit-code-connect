@@ -24968,3 +24968,132 @@ intera.
 
 **Cancello**: quattro impronte identiche — 1451243761 · 3716707128 · 1553767267 · 3976820568 —
 204 frame, zero sbordi. Variabili **1079 → 1080**, gate della prosa pulito (media 218).
+
+## Giro 406 (19/09) — il raggio del tertiary responsive: la voce ne nominava uno, i difetti erano tre
+
+Il residuo che l'utente aveva rinviato a «un giro suo» (`RESIDUI §113`, sotto-punto del raggio).
+La voce lo descriveva così: *«a 414 il `btn-default` responsive rende `border-radius: 10px` dove gli
+altri due tipi rendono 30»*. È vero, e non era tutto.
+
+### Da dove vengono i 10, e perché il grep non li trovava
+
+Il giro precedente aveva cercato `0.625rem` in `core.css` e trovato **una** regola,
+`.btn-xs.btn-default:not(.btn-cta)` — che porta il `:not(.btn-cta)` e quindi **non** può essere
+quella. La regola vera è scritta **`10px` letterale**, non in rem, e sta in `core.min.css` dentro
+due media query:
+
+| media query | regola |
+|---|---|
+| `(max-width: 767px)` | `.btn-responsive.btn-default, .btn-xs-responsive.btn-default { border-radius: 10px; padding: 2px 8px }` |
+| `(min-width: 768px) and (max-width: 991px)` | la stessa, con `.btn-sm-responsive` |
+
+> **Due regole del kit mettono un raggio di 10 su un `.btn-default`, e si distinguono ESATTAMENTE
+> sul `:not(.btn-cta)`.** Quella della taglia `xs` esclude il bottone di sola icona, quella della
+> taglia `responsive` no. È la ragione per cui in Figma `Size=xs` è pillola e `Size=responsive`
+> deve essere smussata — e un censimento che cerca il valore invece della regola le confonde,
+> perché il numero è lo stesso.
+
+⚠ E il grep non poteva vederle **anche** per un'altra ragione, già scritta in `CLAUDE.md` e pagata
+di nuovo: le pagine caricano `core.min.css`, e un inventario fatto su `core.css` legge un file
+diverso da quello che renderizza. Qui i due file concordano, ma a rispondere è stata la forma del
+valore — `10px` contro `0.625rem` — cioè *un censimento sul testo del CSS non vede un numero
+scritto in un'altra unità*, gemello esatto del «non vede i colori scritti col nome».
+
+### Il perimetro vero: `.btn-responsive.btn-default` esiste anche SENZA `.btn-cta`
+
+La voce parlava del bottone di sola icona. Il markup dice che quella coppia di classi sta in **30
+file** anche come bottone **testuale**. Misurato dal DOM
+(`tools/gate/sonda_btn_responsive.mjs`, 5 pagine × 4 larghezze, 76 firme) — **non ri-derivare**:
+
+| | xs (414) · sm (768) | md (1024) · lg (1334) |
+|---|---|---|
+| `.btn-responsive.btn-default` | box **36**, padding x **8**, r **10** | box **52**, padding x **24**, r 30 (pillola) |
+| `.btn-responsive.btn-primary` / `-secondary` | box 36, padding x **20**, r 30 | box 52, padding x 24, r 30 |
+
+**E dal lato del testo il file non ha nessun difetto**: `button-default` porta l'asse
+`Padding=[adjacent|none|responsive]`, e la coppia `Size=xs, Padding=responsive` rende **36, padding
+8, raggio `button/text/radius-xs`** mentre `Size=default, Padding=responsive` rende **52, padding
+24, `radius/full`**. Là la banda la porta l'asse `Size`, e i valori sono tutti giusti. Il difetto è
+solo su `button-icon`, dove `responsive` è **una** variante che deve rispondere per modo.
+
+> **Due famiglie possono modellare la stessa classe del kit con due carrier diversi, e avere
+> ragione tutt'e due.** Prima di portare un difetto da una famiglia all'altra si guarda **chi porta
+> già la banda**: su `button-default` è l'asse, su `button-icon` è il modo.
+
+### Il secondo difetto: il filetto, che DIPINGE
+
+Guardando i `fills` e gli `strokes` per rispondere alla domanda «questo nodo dipinge?», le dodici
+varianti `Size=responsive` sono risultate identiche alle sorelle `default` e `xs`: filetto
+`interaction/border` a hover e `interaction/border-pressed` a pressed. Il kit no. Misurato col
+cancello degli stati (`tools/gate/sonda_stati.mjs`, controllo positivo OK):
+
+| | riposo | hover | pressed |
+|---|---|---|---|
+| `.btn-responsive.btn-cta.btn-default` **a 414** | bordo trasparente | **trasparente** | **trasparente** |
+| lo stesso **a 1024** | trasparente | **#0047BB** | **#00297A** |
+
+La regola che lo produce è `.btn-responsive.btn-default:hover, …:active { background-color:
+rgba(0,0,0,0) !important; border-color: rgba(0,0,0,0) !important }`, che vive dentro le stesse due
+media query: sotto i 992 quel bottone **non ha nessun contorno in nessuno stato**.
+
+> **Un difetto di colore non muove nessuna altezza e non lo trova nessun cancello numerico — ma
+> nemmeno un censimento dei raggi.** L'ho trovato perché correggere il raggio obbliga a chiedere
+> *dove si vede*: sul tertiary responsive il `wrap` non dipinge mai, quindi i 10 si vedono **solo
+> attraverso l'anello di focus**. La domanda «questo nodo dipinge?» ha risposto «no» sul raggio e
+> «sì, e sbagliato» sul filetto.
+
+### Che cosa è stato scritto: quattro variabili per modo, tutte sul solo tertiary
+
+| variabile | xs · sm | md · lg | dove |
+|---|---|---|---|
+| `component/button/icon/tertiary/radius-responsive` | **10** | → `radius/full` | i 4 `wrap` |
+| `component/button/icon/tertiary/focus-ring-radius-responsive` | **13** | → `radius/full` | i 3 `focus-ring` |
+| `component/button/icon/tertiary/border-hover-responsive` | → `color/interaction/default/border/transparent` | → `interaction/border` | `wrap` di hover |
+| `component/button/icon/tertiary/border-pressed-responsive` | → `color/interaction/default/border/transparent` | → `interaction/border-pressed` | `wrap` di pressed |
+
+Il **13** dell'anello non è un numero inventato: è il raggio più i tre pixel dell'outline, ed è la
+convenzione che `button-default Size=xs, Padding=responsive` porta già come letterale. Le due
+variabili di colore non introducono nessuna tinta nuova: aliasano da una parte il `transparent` che
+il file usa già a riposo (→ `color/transparent/full/0`, alfa 0) e dall'altra i token di interazione
+che le sorelle portano.
+
+⚠ **Un alias da `Responsive` a `Theme`** è la sola cosa nuova nel modello: i due token di bordo
+vivono in `Theme` (light/dark), quindi la catena diventa `Responsive → Theme → Semantic →
+Primitive`. L'alias si risolve nel contesto del consumatore, quindi il tema continua a funzionare.
+
+### La prova, che non è l'API
+
+Due anteprime usa-e-getta in sandbox con `setExplicitVariableModeForCollection`, xs e md, con
+l'anello acceso e poi rimosse:
+
+- **xs** — tertiary enabled, hover e pressed **senza nessun contorno**; l'anello di focus è un
+  **rettangolo smussato**; il primary accanto è un cerchio pieno. Frame 264×84, cioè quattro
+  bottoni da 36.
+- **md** — tertiary enabled senza contorno, hover con **cerchio blu**, pressed con **cerchio blu
+  scuro**; anelli tutti circolari. Frame 328×100, cioè quattro bottoni da 52.
+
+> **Il campo `opacity` di un paint non è per modo, e legare una variabile COLOR ad alfa 0 ce lo
+> scrive dentro.** `setBoundVariableForPaint` ha riportato `opacity: 0` su un paint che ne aveva 1,
+> perché al modo di default (xs) la variabile risolve trasparente: lasciato così, il filetto
+> sarebbe rimasto invisibile **anche a md e lg**, dove la variabile è opaca — cioè la correzione
+> avrebbe spento quello che stava sistemando, e la rilettura del campo lo avrebbe confermato
+> «legato». Si rimette `opacity: 1` dopo il legame e si lascia decidere l'alfa del token; a dirlo è
+> l'anteprima al modo alto, non l'API.
+
+### Rimasto aperto, misurato
+
+**Nessuna variante `State=enabled` di `button-icon` ha il nodo `focus-ring`** — nove varianti su
+tre taglie e tre tipi. La property `Focus Ring` c'è e su quelle varianti non accende niente, quindi
+il bottone a riposo col fuoco da tastiera non è rappresentabile: l'anello lo si vede solo
+scegliendo `State=hover` o `pressed`, che nel kit sono stati indipendenti dal focus. Non toccato
+in questo giro: v. `RESIDUI §114`.
+
+**Cancello**: quattro impronte identiche — 1451243761 · 3716707128 · 1553767267 · 3976820568 — 204
+frame, zero sbordi, zero stantie. `npx tsc --noEmit` pulito; `check_template_names` 0,
+`check_template_enums` 184 template senza drift, `check_template_variants` 0. Variabili **1080 →
+1084**, prosa delle quattro descrizioni pulita.
+
+⚠ E le quattro descrizioni erano da riscrivere: le avevo battute con `pero'`, `piu'` e `li'`, cioè
+la vocale accentata resa con l'apostrofo — la convenzione dei `.md` di questo repo, che su una
+descrizione che legge chi compone è **prosa sbagliata**. È la stessa trappola del 18/09 sulla
+sezione `States`, ripetuta a un giorno di distanza da chi l'aveva scritta.
