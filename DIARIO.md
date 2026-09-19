@@ -24296,3 +24296,41 @@ componente, variabile o stile toccato: il layer `misure` e i wireframe sono nodi
 ⚠ **Nota di sessione**: durante il giro il titolo del terzo esempio è cambiato da «Passo di funnel»
 a «Step funnel» senza che lo toccassi — l'utente stava lavorando sul file in parallelo. Lasciato
 com'è. *Su un file condiviso una rilettura non descrive solo il proprio lavoro.*
+
+## Giro 396 (19/09) — le didascalie si agganciano ai blocchi
+
+Rilievo dell'utente: *«i wireframe sono "slegati" dalle didascalie»*. Vero, e la causa era
+strutturale: wireframe e legenda erano **due colonne di un auto-layout orizzontale**, cioè due
+stack indipendenti — l'unico legame era l'ordine, che il lettore deve ricostruire da sé.
+
+Rifatto il contenitore dello schema in **posizionamento assoluto**, e ogni didascalia ancorata al
+proprio blocco con tre elementi: un **marcatore** a cavallo del bordo destro del wireframe, alla y
+del blocco; la **linea di richiamo** fino al testo; la didascalia posata alla stessa y.
+
+**Il problema vero è la collisione, e si risolve con un solo passaggio.** Una didascalia alta 41-61
+px non ci sta accanto a un blocco alto 16 (l'`header` del funnel) o 29 (il `content-panel` di a01):
+le note vanno fatte **scivolare** verso il basso. La regola è
+`y = max(yBlocco, yPrecedente + hPrecedente + 12)`, applicata in ordine — e siccome è monotòna, **le
+linee di richiamo non si incrociano mai**, che è la proprietà che rende leggibile il disegno. Dove
+la nota scivola, il richiamo diventa un gomito a tre segmenti; dove non scivola, una linea dritta.
+
+| esempio | blocchi (y/h) | note (y) | gomiti |
+|---|---|---|---:|
+| prodotto | 0/27 · 27/139 · 166/176 · 342/29 · 371/149 | 0 · 53 · 166 · 342 · 395 | 2 |
+| contenuto | 0/27 · 27/61 · 88/215 · 303/149 | 0 · 53 · 126 · 303 | 2 |
+| funnel | 0/16 · 16/50 · 66/30 · 96/328 · 424/44 | 0 · 53 · 126 · 179 · 424 | 3 |
+
+L'altezza dello schema resta quella del wireframe in tutti e tre i casi (520 · 452 · 468), cioè la
+colonna delle note **non** allunga il blocco: l'anti-collisione finisce sempre prima.
+
+> **Due stack affiancati non sono un diagramma: sono due elenchi.** Finché la corrispondenza è
+> lasciata all'ordine, il lettore la deve ricostruire a ogni riga — e più il wireframe è fedele
+> (blocchi alti in proporzione, quindi molto diversi fra loro) **più le due colonne divergono**.
+> *La fedeltà delle proporzioni e l'allineamento delle didascalie sono in conflitto per
+> costruzione: o si rinuncia a una, o si mette in mezzo un richiamo.*
+
+### Cancelli
+
+Sezione 1240×5021, `absoluteRenderBounds` identico a `absoluteBoundingBox`; controllo degli sbordi
+esteso **anche al bordo inferiore** e fatto su tutti i discendenti: zero. Per ciascuno dei tre
+schemi, `render` = `height` e nessun figlio oltre la scatola.
