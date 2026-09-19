@@ -141,3 +141,15 @@ la consumano e page su cui vive.
 ambiti multipli che restano sono gli otto `accent/*`, che il file usa davvero sia come testo sia come
 fondo di un badge; e `overlay/column/base` resta senza ambiti, perché non si sceglie: è la base di
 una composizione.
+
+## Poscritto — giro 402 (19/09)
+
+I cinque `tier/cs/*` si chiamano ora **`component-set/{surface,stroke,radius,padding,gap}`**. La
+misura che lo ha deciso: i consumatori sono nodi `COMPONENT_SET`, e `padding 40 · gap 40 · radius 5 ·
+fondo bianco · bordo #9747FF` sono esattamente come Figma stessa disegna la cornice di un component
+set — quindi il viola non è un default mai ristilato ma la riproduzione deliberata di quella cornice,
+e le cinque descrizioni ora lo dichiarano. Il namespace `tier/*` resta al vocabolario dei livelli di
+componente, dove il colore codifica il livello. `cs` era `component set`.
+
+La cronaca sta in `DIARIO.md`, giro 402; la voce chiusa in `RESIDUI §112 f`.
+

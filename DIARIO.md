@@ -24697,3 +24697,97 @@ e che nessuno ha fatto.
 **Cancello**: zero descrizioni vuote, zero sopra i 560 caratteri, zero marcatori tecnici, zero
 caratteri che `node.description` ri-scappa, zero apostrofi ASCII. Nessun pixel mosso: gli ambiti
 governano ciò che viene **offerto**, non ciò che è legato.
+
+## Giro 402 (19/09) — le tre voci decise dall'utente: `color/info/*`, la coppia tenue, `tier/cs/*`
+
+Risposta dell'utente alle tre voci di `RESIDUI §112`: *«1 sposta su feedback / 2 rinominale, se è
+coerente col kit / 3 ok»*. Tutte e tre eseguite, e **due su tre hanno ribaltato la voce che le
+descriveva** — perché la voce era stata scritta leggendo le descrizioni, e chiuderla ha richiesto di
+leggere il kit.
+
+### 1. `color/info/*` — nove su dieci erano un doppione, il decimo era il popover
+
+Il censimento sui quattro carrier (alias fra variabili **0**, stili **0**, nodi su tutte le page
+comprese le 204 bande in quattro parti interlacciate, property d'istanza **0**) dice che nove dei
+dieci hanno **un solo consumatore: il proprio campione in tavola**, e che ognuno ha un gemello già
+mostrato altrove — `feedback/background/accent` per l'accent, `feedback/surface/{info,error,success,warning}`
+per le quattro tinte, `feedback/label/default` e `color/text/{default,inverted}` per etichette e icone.
+⚠ E il gemello **non si trova per nome**: nella famiglia `feedback` il `background` è la tinta
+**satura** (`#BA1B1B`) e il `surface` quella tenue, mentre in `info` il `background` era la tenue.
+*Un secondo vocabolario per la stessa domanda non si riconosce confrontando i segmenti: si riconosce
+confrontando i valori.*
+
+`color/info/label/inverted` aveva invece **23 consumatori veri** — tre `button > Invia` e un campione
+della tavola di contrasto su Foundations, e il `Page Number` delle due varianti `state=hover|active`
+di `.pagination-item`, che si riflette su 15 istanze delle bande. Ripuntati sui sei nodi **main**
+(`color/interaction/default/label/inverted`, stesso bianco), le quindici istanze seguono.
+
+> ⚠⚠ **E il decimo non era un doppione affatto: era l'unico posto in cui viveva una decisione del
+> kit.** `color/info/background/inverted` vale `#5D5E61` e **non ha nessun gemello** — è il fondo del
+> popover (`.popover, .popover-title`, `core.css:9809`), che in Figma era dipinto con **24 fill
+> letterali** su quattro varianti. Cancellarlo «perché ha un consumatore solo» avrebbe buttato via la
+> cosa giusta: rinominato **`color/popover/surface`**, e i 12 fill grigi più gli 8 bianchi del testo
+> sono stati cablati (`color/text/inverted`). *Il predicato «un consumatore solo» dice dove guardare;
+> a dire se si tocca è la domanda opposta — il nodo che questo token descrive, a che cosa è legato
+> adesso?* Era già la lezione del 28/08, e qui l'ho ritrovata dal lato in cui costa di più.
+
+Il blocco `Semantic — Info` è uscito dalla tavola Color (dieci righe), e al posto suo c'è una riga in
+`Semantic — Altri ruoli`, che da due ruoli legati a un componente passa a tre. Nove variabili
+cancellate.
+
+### 2. La coppia tenue: l'inversione era sul trio, non su `info` — e il kit lo dice in otto righe
+
+**Fatto del kit, non ri-derivare** — `core.css:11359-11455`, misurato: `.box-messages.box-{danger,warning,success}` danno al **box** e al
+**quadrato dell'icona** lo **stesso** colore (`#FFE9E5`, `#FFF0E5`, `#EFF9EC`); solo `.box-info` ne ha
+due, `#f2f8ff` sul box e `#dae2ff` sul quadrato. E il modello lo rispettava già: il censimento trova
+`wrap` legato a `surface/{error,warning,success}` e a **`surface/info-light`**, il quadrato legato a
+`surface/{error,warning,success}` e a **`surface/info`**. Cioè i legami erano giusti e a mentire era
+il nome.
+
+Da cui il ribaltamento: su `info` il `-light` è **letteralmente vero** (più chiaro della tinta di
+stato) e ha 15 consumatori; sul trio `error-light`/`success-light`/`warning-light` è **falso** — sono
+i gradini 90, cioè **più scuri** dei 95 che portano il nome base — e non hanno nessuna ancora:
+`#FFDAD4` e `#FFDCC3` **non compaiono in nessun file del kit**, `#CCEBC3` compare una volta sola in
+`poste-it.js` come `var $color_success_95` **sovrascritta dalla riga successiva**, cioè codice morto.
+Un consumatore a testa, il proprio campione. La condizione posta dall'utente — *«rinominale, se è
+coerente col kit»* — non si può soddisfare per un token che il kit non rende da nessuna parte:
+cancellati tutti e tre, con le loro righe in tavola, per la regola bidirezionale del 20/08.
+
+Resta la coppia di `info` **col suo nome**, che ora è l'unico `-light` della famiglia e quindi non si
+può più leggere al contrario; le due descrizioni portano il discriminante (box contro quadrato), e
+`surface/info-light` è passato dal **letterale `#F2F8FF`** all'alias `color/ice-blue/97`, che vale
+esattamente quel colore: stesso pixel, un tier in meno scavalcato.
+
+### 3. `tier/cs/*` — non era un default mai ristilato, era Figma
+
+Il dubbio della voce (*«`#9747FF` è il viola con cui Figma disegna le sezioni per default»*) si
+scioglie guardando **chi** consuma: i consumatori sono nodi `COMPONENT_SET`, e i cinque valori —
+`padding 40`, `gap 40`, `radius 5`, fondo bianco, bordo `#9747FF` — sono esattamente come Figma stessa
+disegna la cornice di un component set. Non è un default dimenticato: è la **riproduzione
+deliberata** di quella cornice, per tenerla uguale ovunque. Rinominati `component-set/{surface,
+stroke,radius,padding,gap}`, fuori dal namespace `tier/*` che è il vocabolario dei livelli di
+componente, e la ragione sta ora nelle cinque descrizioni. ⚠ La sigla `cs` non la spiegava nessun
+file: era `component set`.
+
+### Di passaggio: due didascalie stantie, trovate dal join nome-per-nome
+
+Lo stesso gate che ha trovato gli undici `// component=` stantii, applicato alle **91 righe** delle
+Token List di Color: per ogni riga si legge il nome del token dal nome del frame, si risolve il
+legame vivo e si confronta con la stringa stampata. Due non tornavano, e tutt'e due nel verso in cui
+a mentire è la **stampa**: `color/feedback/label/warning` stampava `→ color/black/10  #1A1C1E` con il
+campione che rendeva **arancione** (il legame è `color/orange/40`, e il kit gli dà ragione —
+`.has-warning .control-label { color: #df7400 }`, `core.css:5039-5056`), e
+`color/effect/drop-shadow/raised` stampava `dark/1` dove il legame è `dark/5`, che è il 5% del kit.
+*Una didascalia è una cache che non si rigenera: non diverge, resta sbagliata* — e questa volta il
+rilevatore è costato una chiamata.
+
+⚠ E la freccia esterna del popover, `#000000` letterale, **non** è un difetto: ha `opacity 0.25`,
+cioè esattamente `rgba(0,0,0,.25)` di `bootstrap.css:6153`. Non esiste un `transparent/dark/25` e non
+va creato: un consumatore solo, costante, letterale e fuori da ogni scala è la definizione di misura
+locale.
+
+**Cancello**: quattro impronte **identiche** alla base in repo — 1451243761 · 3716707128 ·
+1553767267 · 3976820568 — 204 frame, zero sbordi, zero stantie. Variabili locali **1087 → 1075**.
+Gate della prosa su tutte: zero vuote, zero sopra i 560, zero marcatori tecnici, zero caratteri
+ri-scappati, zero apostrofi ASCII; media 217 caratteri. La section `Color` rifilata da 9825 a **9105**
+(una SECTION non hugga), fila e ordine invariati.

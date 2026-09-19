@@ -557,6 +557,18 @@ ridurli a 1.*
 numero è grande), e cercare **il vincolo che produrrebbe la regolarità di proposito** prima
 di chiamarla deriva.
 
+> ⚠⚠ **Una famiglia che sembra un DOPPIONE va falsificata membro per membro, e il gemello si cerca
+> per VALORE.** I dieci `color/info/*` avevano tutti la forma del secondo vocabolario — un consumatore
+> a testa, i ruoli già coperti da `color/feedback/*` — e nove lo erano davvero; il decimo
+> (`background/inverted`, `#5D5E61`) era l'**unico posto in cui viveva il fondo del popover**, che in
+> Figma stava su 24 fill letterali. Cancellare la famiglia «perché ha un consumatore solo» avrebbe
+> buttato via la cosa giusta insieme a nove doppioni veri. ⚠ E il gemello **non si trova confrontando
+> i segmenti del nome**: in `feedback` il `background` è la tinta satura e il `surface` quella tenue,
+> in `info` il `background` era la tenue — un join sui nomi avrebbe appaiato `info/background/error`
+> con `feedback/background/error`, che è un altro colore. *Il predicato «un consumatore solo» dice
+> dove guardare; a dire se si tocca è la domanda opposta — il nodo che questo token descrive, a che
+> cosa è legato adesso?*
+
 > **Un conteggio di CELLE non è un conteggio di POSTI.** «32 celle su 32 file» ha la forma
 > della coda lunga da colmare ed è **una riga di markup** che 33 pagine includono. Su pagine
 > **assemblate** ogni include si ripete: il discriminante non è quante celle, è **quante

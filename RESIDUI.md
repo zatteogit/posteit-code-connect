@@ -8294,6 +8294,18 @@ difetto di resa: è **un secondo vocabolario per la stessa domanda**, e va decis
 serve o se i suoi dieci consumatori vanno spostati su `feedback`. Deciderlo chiede il kit, non la
 misura in Figma: quali classi rendono un «blocco informativo» che non sia un `.box-messages`.
 
+**✅ FATTO il 19/09 (giro 402)**, e la voce era giusta per **nove** su dieci. I nove hanno un gemello
+già mostrato in tavola — e il gemello non si trova per nome, perché in `feedback` il `background` è la
+tinta satura e il `surface` quella tenue, mentre in `info` il `background` era la tenue: cancellati
+dopo il censimento sui quattro carrier (alias 0, stili 0, property 0, nodi solo il proprio campione).
+I **23** consumatori di `info/label/inverted` — tre `button > Invia`, un campione della tavola di
+contrasto e il `Page Number` di `state=hover|active` di `.pagination-item`, che si riflette su 15
+istanze — ripuntati sui sei **main** a `color/interaction/default/label/inverted`.
+⚠ **Il decimo non era un doppione**: `info/background/inverted` (`#5D5E61`) non ha nessun gemello ed è
+il fondo del popover (`core.css:9809`), che in Figma stava su **24 fill letterali**. Rinominato
+`color/popover/surface` e cablato (12 grigi più 8 bianchi su `color/text/inverted`). Il blocco
+`Semantic — Info` è uscito dalla tavola, e `Semantic — Altri ruoli` passa da due ruoli a tre.
+
 **d. Su `info` la coppia tenue è INVERTITA rispetto agli altri tre stati.** `feedback/surface/error`
 aliasa `red/95` e `surface/error-light` aliasa `red/90`, cioè il «-light» è **più saturo**; idem su
 `success` e `warning`. Su `info` invece `surface/info` è `blue/90` e `surface/info-light` è
@@ -8301,6 +8313,17 @@ aliasa `red/95` e `surface/error-light` aliasa `red/90`, cioè il «-light» è 
 mentre la tinta più scura è l'icona. Le descrizioni nuove lo dichiarano voce per voce, perché non
 si può dedurre dal nome; la correzione vera è **un nome**, e tocca quattro coppie e i loro
 consumatori.
+
+**✅ FATTO il 19/09 (giro 402)**, e la voce aveva l'inversione **dalla parte sbagliata**. Il kit
+(`core.css:11359-11455`) dà al box e al quadrato dell'icona lo **stesso** colore su danger, warning e
+success, e due colori diversi **solo** su info — e il modello lo rispettava già: `wrap` legato a
+`surface/{error,warning,success}` e a `surface/info-light`, il quadrato a `surface/{error,warning,
+success}` e a `surface/info`. Quindi su `info` il `-light` è vero e ha 15 consumatori, mentre sul trio
+è falso (i gradini 90 sono più scuri dei 95) e **senza ancora**: `#FFDAD4` e `#FFDCC3` non compaiono in
+nessun file del kit, `#CCEBC3` solo come `var $color_success_95` sovrascritta dalla riga dopo.
+`error-light`, `success-light`, `warning-light` cancellati con le loro righe in tavola; la coppia di
+`info` tiene il nome, con il discriminante nelle due descrizioni, e `surface/info-light` passa dal
+letterale `#F2F8FF` all'alias `color/ice-blue/97`.
 
 **e. Diciannove primitive sono legate direttamente dai nodi, senza un semantico che le nomini.**
 Misurato il 19/09 incrociando gli alias fra collection e i legami dei nodi: su 180 primitive, 142
@@ -8319,6 +8342,13 @@ su `Display` e `Feedback`. ⚠ `#9747FF` è **il viola con cui Figma disegna le 
 su un riquadro di documentazione ha tutta l'aria di un default mai ristilato, non di una scelta —
 e la sigla `cs`, che nessun file spiega, è la seconda metà dello stesso dubbio. Da decidere:
 ribattezzare col nome del ruolo e dare al bordo un colore dell'arredo, o dichiarare il viola.
+
+**✅ FATTO il 19/09 (giro 402)**, e il sospetto era **infondato**: i consumatori sono nodi
+`COMPONENT_SET`, e `padding 40 · gap 40 · radius 5 · fondo bianco · bordo #9747FF` sono esattamente
+come Figma stessa disegna la cornice di un component set. Non un default dimenticato: la riproduzione
+deliberata di quella cornice. Rinominati `component-set/{surface,stroke,radius,padding,gap}` — fuori
+dal namespace `tier/*`, che è il vocabolario dei livelli di componente — e la ragione sta nelle cinque
+descrizioni. `cs` era `component set`.
 
 **g. Due verifiche che la prosa chiedeva e nessuno ha fatto.** `component/button/icon/padding` era
 l'unica descrizione **in inglese** di tutto il file e finiva con «Verify value against production

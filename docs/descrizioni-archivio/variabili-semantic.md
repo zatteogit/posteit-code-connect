@@ -365,3 +365,24 @@ invece di un altro, l’ancora nel kit e la dichiarazione degli ambiti aperti di
 larghezza e altezza senza usarla), 5 sui colori (i due veli bianchi, la coppia della selezione,
 l’utility di testo) e `stroke/focus-ring`. Restano su ALL_SCOPES le **31 `motion/*`**, e è una
 scelta dichiarata in ogni descrizione: Figma non offre ambiti per i tipi durata e curva.
+
+## Poscritto — giro 402 (19/09)
+
+Questo file resta la fotografia del 19/09 e **non è stato riscritto**. Dodici delle 265 voci non
+descrivono più una variabile viva, e la riga qui sotto è l'unica cosa che lo dice:
+
+- i nove `color/info/{background/{accent,default,error,success,warning},icon/{default,inverted},
+  label/{default,inverted}}` sono stati **cancellati**: avevano un gemello già in tavola nella
+  famiglia `feedback` (dove però il `background` è la tinta satura e il `surface` quella tenue, cioè
+  il gemello si trova per valore e non per nome);
+- `color/info/background/inverted` è stato **rinominato `color/popover/surface`**: non era un
+  doppione ma il fondo del popover (`.popover, .popover-title`), che in Figma stava su 24 fill
+  letterali, ora cablati;
+- `color/feedback/surface/{error-light,success-light,warning-light}` sono stati **cancellati**: i
+  gradini 90 non compaiono in nessun file del kit, e il `-light` li chiamava più chiari mentre sono
+  più scuri dei 95 omonimi;
+- `color/feedback/surface/info-light` tiene il nome — è l'unico `-light` della famiglia, ed è vero —
+  ma il suo valore non è più il letterale `#F2F8FF`: aliasa `color/ice-blue/97`.
+
+La cronaca sta in `DIARIO.md`, giro 402; le voci chiuse in `RESIDUI §112 c` e `§112 d`.
+
