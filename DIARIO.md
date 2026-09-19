@@ -24334,3 +24334,56 @@ colonna delle note **non** allunga il blocco: l'anti-collisione finisce sempre p
 Sezione 1240×5021, `absoluteRenderBounds` identico a `absoluteBoundingBox`; controllo degli sbordi
 esteso **anche al bordo inferiore** e fatto su tutti i discendenti: zero. Per ciascuno dei tre
 schemi, `render` = `height` e nessun figlio oltre la scatola.
+
+## Giro 397 (19/09) — il check delle chiose, e l'albero padre-figlio rimesso
+
+Due richieste: *«fai check che le chiose siano correttamente collegate al contenitore»* e *«uno
+schema di "padre-figlio layer" com'era prima (ma fatto meglio) serve metterlo»*.
+
+### 1. Il check, misurato e non guardato
+
+Il collegamento fra blocco e chiosa è fatto di tre cose che possono divergere in silenzio: il
+**marcatore** sul wireframe, il **segmento in arrivo** alla nota, e l'**accoppiamento** fra i due
+elenchi. Verificate tutte e tre su 14 chiose (5 + 4 + 5), con quattro predicati:
+
+| predicato | esito |
+|---|---|
+| nome del blocco == nome della nota, per posizione | 14/14 |
+| `y` del marcatore == `yBlocco + min(10, h/2)` | scarto **0,0** su 14 |
+| il marcatore cade dentro la banda verticale del suo blocco | 14/14 |
+| segmenti che arrivano alla `y` della nota (x+w == 366) | **esattamente 1** per nota |
+
+> **Il predicato che conta non è «la linea tocca la nota», è «quante linee la toccano».** Un
+> richiamo che ne aggancia due (o zero) rende esattamente come uno giusto finché non lo conti: la
+> geometria è plausibile in tutti e tre i casi. *Un controllo di collegamento si scrive sulla
+> CARDINALITÀ, non sulla vicinanza* — ed è lo stesso motivo per cui l'accoppiamento va verificato
+> per nome e non per ordine, benché sia l'ordine a costruirlo.
+
+### 2. L'albero dei layer, che il wireframe non può sostituire
+
+Il wireframe dice **quanto pesa** ogni fascia; non dice **chi sta dentro chi**, e quella era la
+metà che gli schemi rimossi il giro scorso portavano. Rimessa, e la differenza rispetto a prima è
+che l'albero è **misurato** invece che scritto: camminata che entra in un'istanza solo attraverso i
+suoi SLOT, quindi l'albero disegnato *è* la forma che chi compone incontra.
+
+Tre cose che il disegno guadagna rispetto alle cornici annidate di prima:
+
+- **i rami** (`├` e `└` come rettangoli, con la verticale che passa solo dove il livello continua):
+  a sei o sette livelli di profondità le cornici annidate finiscono lo spazio orizzontale, i rami no;
+- **la pill del tipo** su ogni riga — `istanza` · `slot` · `frame` · `testo` — che rende visibile
+  in un colpo d'occhio dove la libreria finisce e comincia la roba a mano: nel funnel la catena
+  `row > col-structure` è arancione, e nella pagina di contenuto lo sono `col-structure`,
+  `scroll-content-x` e `row-cards`;
+- il **suffisso grigio** che distingue due fratelli omonimi (`content · lo stepper` e
+  `content · il form`) senza sporcare il nome del layer.
+
+> ⚠ **L'aggregazione dei fratelli identici è comoda e mente.** La prima camminata riportava
+> `content ×2` su `form-01` e `content-wrap ×2` su `a01`: stesso nome, stesso numero di figli,
+> contenuto **diverso** — lo stepper e il form, il titolo e le card. Un albero che li fonde
+> nasconde proprio ciò che l'albero serve a mostrare. *Prima di aggregare due nodi, chiedi se ciò
+> che li distingue sta più in basso di dove ti sei fermato.*
+
+### Cancelli
+
+Sezione 1240×**6327**, `absoluteRenderBounds` identico a `absoluteBoundingBox`, sbordi controllati
+sui **quattro** lati su tutti i discendenti: zero. Fila della page invariata.
