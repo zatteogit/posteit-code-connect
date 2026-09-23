@@ -24071,3 +24071,33 @@ modello che quello stesso strumento ha permesso di costruire.
 > una **misura datata** no: il primo funziona, la seconda è una fotografia con la sua data scritta
 > sopra. *Prima di chiudere o mergiare un ramo fermo, il predicato non è «quanti commit è dietro»
 > ma «quali dei suoi file main non ha».*
+
+## 23/09 — Il file MFA (`7kk8mlY1quum55JjOlSV75`) corretto sulle voci «A»
+
+Non è un giro sulla libreria: è un **file consumatore**, confrontato col kit (`login.shtml`, OTP di
+`ui-elements-form`, bottoni di `vol-01`) e corretto sulle voci che non erano scelte di design.
+Libreria **non toccata**.
+
+- **Pin di modo**: 12 `Pannello MFA` e 4 riquadri sulle schermate mobile erano pinnati a `lg` dentro
+  frame `xs` (copiati dal desktop) — padding 24 invece di 16, gap OTP 8 invece di 4. Tolti; resta solo
+  il pin `md` di `.modal-header`, che è **della libreria** (tutte e 10 le varianti di `modal`): da
+  verificare là.
+- **Modale**: il velo grezzo al 45% sopra il velo della libreria spento → velo della libreria (50%,
+  come `.modal-backdrop`), istanza grande quanto il frame, finestra in alto a 30/10 come
+  `.modal-dialog` (la libreria la centra in verticale: altra voce da verificare). Mobile 362 → **394**.
+  ⚠ Sui frame più bassi del viewport il `minHeight` è legato a `tech/viewport/min-height`: non si
+  sovrascrive, il frame ritaglia — e spostato il vincolo a `MIN`, perché con `STRETCH` l’istanza
+  scivolava a y −205.
+- **Istanze al posto di copie staccate**: 12 `box-message-rack-custom`, 18 `button-group`
+  (gap 4,5 del kit al posto di 16), 22 `link`. ⚠ L’icona 48 del `Launcher` nel riquadro non entra:
+  `resize()` dentro l’istanza è no-op, resta 24 come nel kit; per questo le 4 card della Fase 2 sono
+  rimaste frame (lì l’illustrazione a 48 è il contenuto).
+- **QR 200 → 240**, e il pannello QR che non cresceva: catena `FILL` fino allo slot, cioè la
+  trappola «una catena FILL contribuisce zero». Slot e contenuto a `HUG`, pannello `HUG`, fratello `FILL`.
+- OTP: nota dei tentativi spostata nella `supporting-text` del componente; timer a 16/24; copy della
+  modale e-mail (diceva «numero di cellulare»).
+
+> **Il «testo senza stile» del primo censimento era quasi tutto falso**: 24 titoli su 32 hanno **due
+> stili per intervallo** e `textStyleId` risponde `mixed`. Il predicato che regge è
+> `getStyledTextSegments(['textStyleId']).every(s => s.textStyleId)`. Senza stile ne restano 8, tutti
+> sugli asset segnalati in `SEGNALAZIONE-LIBRARY.md` §19 e sul separatore «OPPURE».

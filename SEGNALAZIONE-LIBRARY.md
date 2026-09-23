@@ -613,3 +613,23 @@ di sapere che una delle due è l'hover dell'altra.
 > **Un nome che descrive un valore dove il sistema ha uno stato è una trappola silenziosa**: non
 > produce un difetto di resa — il colore lo porta il token — produce una scelta sbagliata a chi
 > compone, e quella non la vede nessun censimento sui pixel.
+
+## §19 — Gli asset del flusso MFA che la library non ha (23/09)
+
+Trovati correggendo il file consumatore **UI - MFA rafforzamento accesso**
+(`7kk8mlY1quum55JjOlSV75`, page `UI Poste.it · MFA`), dove erano vettori incollati.
+
+| asset | dove | ricerca in library | stato nel file MFA |
+|---|---|---|---|
+| badge **Scarica su App Store** | Fase 2 · Accesso con app (desktop e mobile) | `App Store` → nessun risultato pertinente | vettori tenuti, nodo rinominato `badge App Store (non in library, segnalato)` |
+| badge **Disponibile su Google Play** | idem | `Google Play` → nessun risultato pertinente | idem, `badge Google Play (…)` |
+| **pallino di notifica** sul `Launcher` (`.icon-alert::before`: `0.6rem`, `red`, bordo 1px) | Scelta del metodo · pannello notifica (4 schermate) | `notifications-alert` → solo `dettaglio/notifications_unread` (icona campanella) e Zenit | ellisse tenuta, rinominata `badge notifica · .icon-alert::before (…)` |
+| illustrazione `libretti-794` (persona con smartphone davanti all’Ufficio Postale) | modale Recupero e-mail / cellulare | nessuna identica | sostituita con **l’equivalente** `Prenotazioni e operazioni in Ufficio Postale` (230×160, portata a 200 di larghezza); nome del nodo nella forma della regola |
+
+**Che cosa chiediamo**: i due badge ufficiali degli store in `Loghi`, e un pallino di notifica
+componibile sopra un `Launcher` (una property del `Launcher` basterebbe). L’illustrazione è la
+richiesta meno urgente: l’equivalente rende la pagina leggibile, ma la scena è un’altra.
+
+> L’icona chiave del link «Recupera nome utente o password» **non** è in questa lista: la sola chiave
+> trovata sta nella libreria app Zenit (`generali/base/chiave`), e al suo posto è stata messa la
+> freccia `001b-arrow-forward-m`, che è l’icona che il kit mette su quel link (`login.shtml`).
