@@ -5277,8 +5277,26 @@ Template `box-message-frame` e `box-message-head-my-poste` passati da `findConne
 a `getInstanceSwap('Icon Type')`: il primo sul `type=V` cercava un calendario che in Figma non c'è ed emetteva
 l'icona vuota. Fotografia delle property aggiornata, cinque gate a zero, cancello identico 4/4 dopo relayout forzato.
 
-**Resta**: le property di scambio non hanno `preferredValues` (chi compone sfoglia la library intera). Metterci le
-icone che il kit usa in quella posizione è un miglioramento di comodità, non di fedeltà.
+**Preferiti (23/09, su richiesta dell'utente): FATTO.** Le 16 property di scambio d'icona hanno ora i
+`preferredValues` misurati sul kit — per ogni property le icone che il kit mette nelle posizioni che quella property
+modella, ordinate per numero di pagine e poi di occorrenze, senza il segnaposto `042a-panorama-m` e senza l'arredo di
+header, fedbar e social bar (liste in `scratchpad/detach/preferiti-icone.json`):
+
+| property | icone |
+|---|---|
+| `button-solid` · `button-default` · `button-icon` | 12: freccia avanti, cerca, più, scarica, inventario, occhio chiuso, condividi, chiudi, info, cestino, mappa, freccia indietro |
+| `link` · `title-link` · `link-icon` | 7: freccia avanti, telefono, spunta, occhio, orologio, mappa, cestino |
+| `link-lever` · le due chip | 4: redeem, spedizione, volto, salvadanaio |
+| `card-service` | 6: portafoglio, carta, persona, sim, salvadanaio, spedizione |
+| `text-field` | 6: occhio, info, cartella, calendario, occhio chiuso, posizione |
+| `navbar-object` | 6: cerca, menu, aiuto, chiudi, notifiche, freccia indietro |
+| `list-item` · `box-message-frame` · `box-message-head-my-poste` · `tab-tab-item` | 3 · 2 · 2 · 1 |
+
+I preferiti che c'erano (`button-icon` 2, `list-item` 1, `text-field` 1) sono **conservati in coda**. Chiavi delle
+property invariate (Code Connect e fotografia non si muovono), 32 key distinte tutte importabili. ⚠ Esclusi di
+proposito: le 8 property che scambiano **illustrazioni** (card, caroselli, logo della carta: è un altro vocabolario),
+`list-content-item` (il pallino, non un'icona del kit) e `box-message-rack-custom`, perché nel `box-rack` del kit
+l'icona del box compare solo come segnaposto.
 
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 

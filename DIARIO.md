@@ -24214,3 +24214,8 @@ posizioni su 102 sono arredo, e delle 25 variabili solo **quattro set** non offr
 scambiati a mano. RESIDUI §72z-terdecies.
 
 > *`042a-panorama-m` nel kit è il segnaposto: una posizione che «varia» fra una icona vera e panorama non varia.*
+
+Coda del giro 396, su richiesta dell'utente: i **preferiti** delle 16 property di scambio d'icona, misurati sul kit
+dalla stessa sonda (per property le icone delle sue posizioni, per pagine e occorrenze, senza segnaposto né arredo di
+testata). Le liste sono corte perché il kit è piccolo — 36 icone nel contenuto — e questa è la notizia: la library ne
+ha 115, e il pannello ora propone per prime quelle che il kit usa davvero. RESIDUI §72z-terdecies.
