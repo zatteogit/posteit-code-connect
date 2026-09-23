@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-10174
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=.button-group-chip-single
+// component=button-group-chip-single
 // ⚠ IL NODO CITATO SOPRA E' STATO RIPUNTATO IL 06/09: `9187:14833` e' un
 // FANTASMA (`parent: null`, `removed: false`), cioe' il set che c'era prima del
 // rifacimento. Il gemello vivo e' `18462:10174`, e le property dichiarate sono

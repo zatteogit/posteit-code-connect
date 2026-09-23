@@ -141,7 +141,8 @@ lavora. Tutto il resto si apre su richiesta.
   I conteggi sono del censimento del 02/09, meno i due retier del 10/09 (`carousel-dot` e
   `progress-bar-item`, da atom a building block) e i sei del guscio, pubblicati il 10/09 sera:
   non sono stati ri-censiti tutti; `summary-field` e' passato da atom a building block il 10/09
-  notte. La guardia `tools/gate/tier.js` e' stata riscritta il 10/09 col vocabolario di oggi (sei
+  notte, `button-group-chip-single` e `-multiple` il 23/09 (figli dello slot `Items`: senza, da libreria
+  non si inseriscono). La guardia `tools/gate/tier.js` e' stata riscritta il 10/09 col vocabolario di oggi (sei
   tier, page lette dal file, cartiglio riconosciuto dal figlio `pill`): 225 cartigli. **STRUCTURE puo'
   essere pubblicata** (decisione dell'utente, 10/09 notte): `main-pills` e `form-fieldset` restano
   STRUCTURE nella pill e senza punto nel nome, perche' chi compone li importa; il punto e' il

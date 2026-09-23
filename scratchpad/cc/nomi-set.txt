@@ -84,8 +84,8 @@ Content sections	content-stepper	22168:122540
 Content sections	hero-content-double	15631:5930
 Content sections	hero-homepage	3657:96423
 Content sections	hero-intro	12357:2958
-Action	.button-group-chip-multiple	9187:14846
-Action	.button-group-chip-single	18462:10174
+Action	button-group-chip-multiple	9187:14846
+Action	button-group-chip-single	18462:10174
 Action	.ripple	19417:23
 Action	button-default	9175:60198
 Action	button-default_on-color	9225:20778

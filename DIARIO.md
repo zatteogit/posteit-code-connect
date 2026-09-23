@@ -24183,3 +24183,20 @@ entro il mezzo pixel con la causa scritta. Dettaglio in RESIDUI §72z-undecies.
 la fusione dei quattro slot né l'asse `width` di `toggle-single`. La trappola è quella di sempre — *un gate
 su una fotografia vecchia accusa il lavoro appena fatto* — e la si scioglie aggiornando la fotografia, non
 il template.
+
+## Giro 395 (23/09) — stress «senza detach», secondo pezzo: la cardinalità fissa
+
+Rovesciata la domanda del giro prima. Senza staccare si cambia quasi tutto — testi, varianti, property,
+swap — e si **nasconde**; quello che non si può è **aggiungere** un figlio fuori da uno slot. Il bisogno di
+stacco che un componente crea da sé è quindi la cardinalità fissa, e si misura con un join: il massimo di
+item che il kit rende per famiglia (`sonda_cardinalita.mjs`, 51 pagine) contro i set che hanno figli
+ripetuti non-slot (19 su 207). Tutti coprono il massimo del kit tranne **uno**: `button-group-chip`, 5 chip
+in un frame contro le **9** di `cerca-mappa` — e infatti quelle bande sono composte a mano con le chip
+sciolte, cioè con un atom che da libreria non sarebbe nemmeno raggiungibile.
+
+Il `row` è diventato lo SLOT `Items` (ricetta dell'estrai-e-riappendi, una property sola), la radice ritaglia
+perché nel kit la riga scorre (`.scroll-content-x`), e le due chip sono passate a building block. Il template
+non ha più il tetto a quattro. Cancello identico 4/4. Dettaglio e residui in RESIDUI §72z-duodecies.
+
+> *Un censimento di «che cosa si può fare» è infinito; quello di «che cosa obbliga a staccare» è un join con
+> una colonna sola, e ha dato un solo colpevole su diciannove.*

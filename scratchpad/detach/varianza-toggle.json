@@ -1,0 +1,284 @@
+{
+ "pagine": 51,
+ "saltate": [],
+ "righe": [
+  {
+   "firma": "radio | switch=1 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 38,
+   "pagine": [
+    "conti",
+    "carte",
+    "cerca-mappa",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "visualizza 30 risultati ‹switch switch-round my-1›",
+    "visualizza 20 risultati ‹switch switch-round my-1›",
+    "visualizza 10 risultati ‹switch switch-round my-1›",
+    "Uffici Postali ‹relative switch›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 16,
+   "pagine": [
+    "form-privacy",
+    "bacheca",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Ho letto ed accettato le Condizioni Gene ‹form-check›",
+    "Costituisco clausole vessatorie contenut ‹form-check›",
+    "Attivo il servizio gratuito Ritiro Digit ‹form-check›",
+    "seleziona il messaggio ‹form-check›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 8,
+   "pagine": [
+    "form-privacy",
+    "login",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Ho preso visione dell'informativa sulla  ‹form-check›",
+    "Ricorda il mio nome utente ‹form-check mt-1›",
+    "Checkbox di esempio 1 ‹form-check›",
+    "Checkbox di esempio 2 ‹form-check›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=0 | inline=1 | card=0",
+   "n": 24,
+   "pagine": [
+    "form-privacy",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Accetto ‹form-check›",
+    "Non accetto ‹form-check›",
+    "Radio di esempio 1 ‹form-check›",
+    "Radio di esempio 2 ‹form-check›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=1 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 22,
+   "pagine": [
+    "cerca-mappa-risultati",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Punto Poste Locker ‹relative switch switch-right›",
+    "Punto Poste e PuntoLis ‹relative switch switch-right›",
+    "Cassette Postali ‹relative switch switch-right›",
+    "Checkbox element 1 ‹relative switch›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=0 | inline=1 | card=0",
+   "n": 3,
+   "pagine": [
+    "bacheca",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Seleziona tutti ‹form-check hidden-xs hidden-sm me-2 mt-0›",
+    "Ricorda i miei dati di accesso ‹form-check›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 14,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Radio di esempio 1 ‹form-check›",
+    "Radio di esempio 2 ‹form-check›",
+    "Accetto ‹form-check›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=1 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 12,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Radio label 1-1 ‹square-control-label›",
+    "Radio label 1-2 ‹square-control-label›",
+    "Radio label 1 ‹square-control-label›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=1 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Check label 1 ‹square-control-label›",
+    "Check label 2 ‹square-control-label›",
+    "Check label 3 ‹square-control-label›"
+   ]
+  },
+  {
+   "firma": "radio | switch=1 | link=0 | grassetto=0 | descr=0 | icona=1 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Lorem ipsum Radio element 1 ‹relative switch›",
+    "Lorem ipsum Radio element 2 ‹relative switch›",
+    "Lorem ipsum Radio element 3 ‹relative switch›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=1 | link=0 | grassetto=0 | descr=0 | icona=1 | righe=2+ | dis=0 | errore=0 | inline=0 | card=0",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Lorem ipsum Checkbox element 1 ‹relative switch›",
+    "Lorem ipsum Checkbox element 2 ‹relative switch›",
+    "Lorem ipsum Checkbox element 3 ‹relative switch›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=1 | errore=0 | inline=0 | card=0",
+   "n": 6,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Radio di esempio 3 - Disabled ‹form-check›",
+    "Radio di esempio 1 - Disabled ‹form-check›",
+    "Radio di esempio 2 - Disabled ‹form-check›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=1 | errore=0 | inline=0 | card=0",
+   "n": 6,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Checkbox di esempio 4 - Disabled ‹form-check›",
+    "Checkbox di esempio 1 - Disabled ‹form-check›",
+    "Checkbox di esempio 2 - Disabled ‹form-check›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=1 | inline=0 | card=0",
+   "n": 3,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Non accetto il contratto ‹form-check has-error›",
+    "Accetto e sottoscrivo il contratto in og ‹form-check has-error›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=1 | dis=0 | errore=1 | inline=0 | card=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Checkbox di esempio 3 ‹form-check has-error›"
+   ]
+  },
+  {
+   "firma": "checkbox | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=2+ | dis=1 | errore=0 | inline=0 | card=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Voce label DX, disabilitata ‹›"
+   ]
+  },
+  {
+   "firma": "radio | switch=0 | link=0 | grassetto=0 | descr=0 | icona=0 | righe=2+ | dis=0 | errore=1 | inline=0 | card=0",
+   "n": 1,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    414
+   ],
+   "esempi": [
+    "Accetto e sottoscrivo il contratto in og ‹form-check has-error›"
+   ]
+  }
+ ]
+}

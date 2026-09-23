@@ -5169,6 +5169,61 @@ Template Code Connect allineato (`has-suffix`, suffisso dopo l'input, divergenza
 `scratchpad/component-props.json` aggiornata su tre voci che il 18/09 non conosceva. Cancello identico 4/4
 dopo relayout forzato.
 
+#### 72z-duodecies · Stress «senza detach»: la cardinalità fissa, e l'unico set che la sbagliava — 🟡 23/09
+
+**La domanda giusta non è «che cosa si può cambiare», è «che cosa NON si può».** Senza staccare, Figma lascia
+cambiare testi, varianti, property, istanze annidate (swap), e **nascondere** figli. Non lascia **aggiungere,
+togliere o riordinare** figli fuori da uno SLOT. Quindi l'unico bisogno di stacco che un componente crea da sé è
+la **cardinalità fissa**: un set con N figli ripetuti va bene solo se N è almeno il massimo che il kit rende —
+il resto si ottiene nascondendo.
+
+**Il censimento**, sui due lati:
+- **file**: 19 set pubblici su 207 hanno figli ripetuti non-slot;
+- **kit**: `tools/gate/sonda_cardinalita.mjs` (51 pagine a 1334, zero saltate, → `scratchpad/detach/cardinalita.json`)
+  misura il massimo per contenitore.
+
+| famiglia | massimo nel kit | Figma | |
+|---|---:|---:|---|
+| `social-bar` | 5 | 5 | ok |
+| `fedbar-nav` | 5 (4 testi + logo TG Poste) | 4 + logo | ok |
+| azioni della navbar | 3 | 3 | ok |
+| OTP | 8 | 8 | ok |
+| `list-check` nell'accordion, lista `bg-config` | 2 | ≥ 2 | ok |
+| `panel-cards-comparison` (offerte · lista) | 2 · 5 | ≥ | ok |
+| `steps` · paginazione | 4/6 · 5 | 6 · 7 | ok (si nasconde) |
+| **chip** (`.container-switch`) | **9** (cerca-mappa) | **5, in un FRAME** | **stacco obbligato** |
+
+**Il riscontro nelle Pages lo conferma**: le bande di `cerca-mappa` non usano `button-group-chip` ma **nove istanze
+sciolte** dell'atom `.button-group-chip-single`, e `cerca-mappa-risultati` tre di `-multiple`. Chi le ha composte
+non poteva fare altrimenti — e poteva farlo solo perché era un atom non pubblicato ma raggiungibile *dentro questo
+file*: da libreria non ci sarebbe riuscito.
+
+**Fatto**:
+1. `row` di `button-group-chip` (9187:14817) → **SLOT `Items#23236:1`** su entrambe le varianti, con la ricetta
+   «estrai, `createSlot` omonimo, riappendi» (una property sola, id delle varianti conservati, 529×51 invariato).
+   Provato su un'istanza usa-e-getta con le **9 chip** di cerca-mappa: entrano, nessuno stacco;
+2. la radice **ritaglia** (`clipsContent`): lo slot hugga 1222 dentro 529 e le chip uscivano dal bordo. Nel kit
+   la riga **scorre** — `.scroll-content-x > ul { overflow-x: auto; flex-wrap: nowrap }` (`core.css:632`) — quindi
+   il disegno a riposo è la parte che sta nella larghezza. Dichiarato nella descrizione del set (§7);
+3. le due chip passano da **atom a building block** (`button-group-chip-single`, `-multiple`, senza punto): sono
+   figli diretti di uno SLOT, quindi chi compone le usa — e da un'altra libreria un atom non si inserisce. Blocco,
+   pill, titolo e colori del cartiglio (`tier/atom/*` → `tier/internal/*`) riallineati; `// component=` e
+   `scratchpad/cc/nomi-set.txt` aggiornati, `check_template_names` a 0;
+4. template `button-group-chip.figma.ts`: emette **tutte** le chip (il tetto a quattro era la cardinalità fissa),
+   ognuna nel suo `<li class="mb-2">`, e il contenitore porta `scroll-content-x` perché ora il disegno ritaglia;
+   fotografia `component-props.json` con `Items`. `tsc` pulito, i cinque gate a zero.
+
+Cancello identico 4/4 dopo relayout forzato su un consumatore.
+
+**Resta aperto**:
+- **le bande di `cerca-mappa` e `cerca-mappa-risultati` sono ancora composte a mano** con le chip sciolte. Migrarle
+  a `button-group-chip` è ora possibile, ma nel kit la riga sta dentro `.slick-scroll-filter` con due sfumature
+  bianche ai lati (`cerca.css:33-62`, visibili solo se lo slider ha la freccia attiva) che il gruppo non modella:
+  si decide lì se le sfumature sono della fascia o del gruppo, con la misura;
+- **le tre forme del kit** (`scroll-content-x` con `ul`, senza — che va a capo —, e label dirette dentro slick)
+  non hanno una property che le distingua. Si differenziano solo quando le chip non stanno nella larghezza, e in
+  produzione la forma che va a capo ha sempre poche chip: nessun asse finché un consumatore non lo chiede.
+
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
 La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`
