@@ -630,6 +630,7 @@ Trovati correggendo il file consumatore **UI - MFA rafforzamento accesso**
 componibile sopra un `Launcher` (una property del `Launcher` basterebbe). L’illustrazione è la
 richiesta meno urgente: l’equivalente rende la pagina leggibile, ma la scena è un’altra.
 
-> L’icona chiave del link «Recupera nome utente o password» **non** è in questa lista: la sola chiave
-> trovata sta nella libreria app Zenit (`generali/base/chiave`), e al suo posto è stata messa la
-> freccia `001b-arrow-forward-m`, che è l’icona che il kit mette su quel link (`login.shtml`).
+| icona **chiave** del link «Recupera nome utente o password» | Login e Solo credenziali (18 schermate) | nella library web non c’è; esiste solo in Zenit (`generali/base/chiave`) | istanza della chiave Zenit `style=outline, size=s` dentro il `link`, colorata col paint del link (decisione dell’utente, 23/09: il kit mette la freccia, il design vuole la chiave) |
+
+**Aggiunta alla richiesta**: la chiave anche nella library web, così il file non deve pescare da
+Zenit.

@@ -24089,7 +24089,7 @@ Libreria **non toccata**.
   sovrascrive, il frame ritaglia — e spostato il vincolo a `MIN`, perché con `STRETCH` l’istanza
   scivolava a y −205.
 - **Istanze al posto di copie staccate**: 12 `box-message-rack-custom`, 18 `button-group`
-  (gap 4,5 del kit al posto di 16), 22 `link`. ⚠ L’icona 48 del `Launcher` nel riquadro non entra:
+  (gap 4,5 del kit al posto di 16), 22 `link`. La chiave incollata era diventata la freccia del kit; **l’utente vuole la chiave**, quindi è rientrata come istanza Zenit (`generali/base/chiave`, l’unica in libreria) — la resa è una scelta di design che il kit non arbitra. ⚠ L’icona 48 del `Launcher` nel riquadro non entra:
   `resize()` dentro l’istanza è no-op, resta 24 come nel kit; per questo le 4 card della Fase 2 sono
   rimaste frame (lì l’illustrazione a 48 è il contenuto).
 - **QR 200 → 240**, e il pannello QR che non cresceva: catena `FILL` fino allo slot, cioè la
