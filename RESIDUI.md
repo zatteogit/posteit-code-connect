@@ -5224,6 +5224,32 @@ Cancello identico 4/4 dopo relayout forzato su un consumatore.
   non hanno una property che le distingua. Si differenziano solo quando le chip non stanno nella larghezza, e in
   produzione la forma che va a capo ha sempre poche chip: nessun asse finché un consumatore non lo chiede.
 
+#### 72z-terdecies · Stress «senza detach»: le icone NON chiedono uno slot, chiedono di essere raggiungibili — 🟡 23/09
+
+**Domanda dell'utente**: *«mettere slot intorno alle icone: se non è in library, devi staccare»*.
+
+**Misurato in sandbox (text-field, `Icon Type`), riletto in chiamata pulita**: la property INSTANCE_SWAP accetta
+un componente **locale, fuori dai `preferredValues`**, e l'istanza resta istanza (`detachedInfo` assente). Con un
+componente 40×40 la scatola dell'icona resta **24×24 FIXED**. Quindi un'icona che manca in library **non obbliga a
+staccare**: la si fa componente nel file di chi compone (o si prende l'equivalente, regola del 16/08) e si scambia.
+
+**Perché uno slot sarebbe peggio**: perde la scatola del kit (lo slot hugga il contenuto, e vuoto rende 100×100),
+perde il legame Code Connect (`Icon Type` → nome dell'icona), e **invita a incollare SVG**, cioè esattamente ciò che
+la regola non negoziabile «icone dalla library come istanze remote» vieta. Lo slot resta il carrier giusto solo dove
+il kit mette in quel punto contenuti **eterogenei** (icona *o* illustrazione *o* immagine), come `panel › Media`.
+
+**Il difetto vero è un altro, e il censimento lo ha misurato** (13 page di libreria, 84 set pubblici con icone;
+conteggi per variante, non per posizione): **1275** icone remote, di cui **166** scambiabili dal pannello, **435**
+legate alla property di un'istanza annidata **non esposta**, **674** solo scendendo nei livelli. Non è uno stacco, è
+**reperibilità**. ⚠ E il numero non è una lista di lavoro (classe 1): dentro ci sono le icone che il kit **non
+cambia mai** — la freccia del `select`, il `+`/`−` dell'accordion, la X del `modal`, le frecce dei caroselli — per le
+quali non esporre nulla è la forma giusta.
+
+**Prossimo passo**: il lato kit, come per i campi — per ogni posizione d'icona, quante icone **diverse** il kit ci
+mette sul DOM. Dove è una sola è arredo e resta com'è; dove varia si espone l'istanza annidata (`isExposedInstance`,
+già fatto sul prefisso di `text-field`) o si lega una property di swap. I primi candidati per numero: `hero-intro`,
+`abstract-advantage`, `card-bg-default`, `box-message-default-medium`, le card `detailed`.
+
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
 La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`
