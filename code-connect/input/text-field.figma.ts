@@ -16,6 +16,7 @@ const hasSupportingText = instance.getBoolean('has-supporting-text')
 const hasTrailingIcon = instance.getBoolean('has-trailing-icon')
 const hasPrefix = instance.getBoolean('has-prefix')
 const hasCentsField = instance.getBoolean('has-cents-field')
+const hasSuffix = instance.getBoolean('has-suffix')
 
 // `state` produce due cose diverse: `disabled` è sia la classe sul `.form-group`
 // (pills-light-genericform.html riga 86) sia l'attributo sull'input; `active` è
@@ -56,12 +57,27 @@ if (feedbackClass && stateAtom && stateAtom.type === 'INSTANCE') {
   stateIconCode = stateAtom.executeTemplate().example
 }
 
-// Il prefisso è un figlio già mappato (`.text-input-input-field-prefix`).
-const prefixAtom = instance.findConnectedInstance('atom-text-input-input-field-prefix')
-let prefixCode
-if (hasPrefix && prefixAtom && prefixAtom.type === 'INSTANCE') {
-  prefixCode = prefixAtom.executeTemplate().example
+// Prefisso e suffisso sono lo STESSO atom (`.text-input-input-field-prefix`,
+// cioè `.input-group-addon`), in due posti: prima e dopo l'input. Il suffisso è
+// nato il 23/09 dallo stress «senza detach»: nel kit l'addon sta anche DOPO
+// (`€` di «Importo parziale 1», pills-light-genericform.html riga 240), e in
+// Figma l'unico modo di ottenerlo era staccare il componente.
+// `findConnectedInstances` li restituisce in ordine di documento; il ramo regge
+// sia se l'API include i nodi spenti (due elementi) sia se li esclude (uno).
+const addonAtoms = instance
+  .findConnectedInstances((node) => node.codeConnectId() === 'atom-text-input-input-field-prefix')
+  .filter((node) => node.type === 'INSTANCE')
+let prefixAtom
+let suffixAtom
+if (addonAtoms.length >= 2) {
+  prefixAtom = addonAtoms[0]
+  suffixAtom = addonAtoms[1]
+} else if (addonAtoms.length === 1) {
+  if (hasSuffix && !hasPrefix) suffixAtom = addonAtoms[0]
+  else prefixAtom = addonAtoms[0]
 }
+const prefixCode = hasPrefix && prefixAtom ? prefixAtom.executeTemplate().example : ''
+const suffixCode = hasSuffix && suffixAtom ? suffixAtom.executeTemplate().example : ''
 
 // L'icona in coda: nel kit sta dentro un `.input-group-addon` ed è quasi sempre
 // cliccabile — calendario (riga 286), occhio della password (riga 337), popover
@@ -125,10 +141,10 @@ const input = figma.code`<input type="text" class="form-control" id="text-field-
 // L'`.input-group` serve SOLO se c'è qualcosa attorno all'input: prefisso, icona
 // in coda o campo centesimi. Un campo semplice nel kit non lo ha (righe 28-31):
 // aggiungerlo cambierebbe il layout.
-const needsGroup = Boolean(prefixCode) || Boolean(trailingAddon) || hasCentsField
+const needsGroup = Boolean(prefixCode) || Boolean(suffixCode) || Boolean(trailingAddon) || hasCentsField
 
 const control = needsGroup
-  ? figma.code`<div class="input-group">${prefixCode}${input}${trailingAddon}${centsField}</div>`
+  ? figma.code`<div class="input-group">${prefixCode}${input}${suffixCode}${trailingAddon}${centsField}</div>`
   : input
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
@@ -148,11 +164,11 @@ const control = needsGroup
 //    emetto un <a> generico con `title="Apri"`. Servono una VARIANT per
 //    l'elemento e una property TEXT per il titolo, altrimenti l'azione non ha
 //    nome accessibile.
-// 4) LO STATO DISABILITATO NON SCENDE NEGLI ATOMI. `input-group-addon-disabled`
-//    (righe 136, 250, 273) la aggiungo io sugli addon che emetto direttamente,
-//    ma NON posso iniettarla nell'output di `.text-input-input-field-prefix`,
-//    che non ha una property `state`. Un campo con prefisso e `state=disabled`
-//    esce quindi con il prefisso ancora acceso. Va aggiunta la property all'atomo.
+// 4) (RISOLTA il 23/09) LO STATO DISABILITATO SCENDE NEGLI ATOMI. L'atom ha
+//    `state=enabled|disabled` e dal 23/09 le varianti `state=disabled` del campo
+//    portano prefisso e suffisso a `state=disabled` (prima restavano `enabled`,
+//    e il prefisso di un campo disabilitato si disegnava attivo). Il template
+//    dell'atom emette `input-group-addon-disabled` da solo.
 // 5) `form-group-abs` è la classe dell'etichetta flottante ed è su TUTTI i campi
 //    del kit: non è modellata in Figma, la emetto sempre. Se esistesse un campo
 //    con etichetta fissa servirebbe una variante.
@@ -170,6 +186,7 @@ export default {
       feedback: feedbackClass,
       disabled: isDisabled,
       hasPrefix,
+      hasSuffix,
       hasTrailingIcon,
       hasCentsField,
       hasSupportingText,

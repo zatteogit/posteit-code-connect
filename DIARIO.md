@@ -24164,3 +24164,22 @@ avrebbe dipinto la card. Tolti tutti.
 > di `default` sono costanti: la ragione c'era scritta, quindi nessuno è andato a guardare il
 > carrier. *Un `:not()` in testa a una regola descrive due popolazioni, e leggerne metà dà un fatto
 > vero sulla maggioranza e falso proprio dove stai lavorando.* Descrizione riscritta con le due rese.
+
+## Giro 394 (23/09) — stress «senza detach», primo pezzo: il campo di testo
+
+Direttiva: *«deve poter esser fatto di tutto senza dover detachare il componente»*. Il rilevatore
+naturale è `detachedInfo`: le 17 page dei colleghi nel file VOL hanno **zero istanze** e il 36-40% dei
+frame nato da uno stacco; le 22 ricomposizioni **zero stacchi**, slot compresi. Ma il diff fra un frame
+staccato e la main di oggi misura la storia della libreria, non il bisogno: abbandonato.
+
+Il metodo che regge parte dal kit: le **53 forme** che un `.form-group` assume sul DOM (51 pagine), una
+per una contro le property. Ne escono due buchi veri — il tipo del prefisso sepolto in un'istanza non
+esposta, e **il suffisso che non esisteva** (`€` dopo il campo: si otteneva solo staccando) — e due
+difetti di passaggio: il prefisso dipinto **attivo** sui campi disabilitati (8 consumatori), e un secondo
+filo tratteggiato sotto l'addon disabilitato. Chiusi; tre casi del kit ricostruiti solo dal pannello,
+entro il mezzo pixel con la causa scritta. Dettaglio in RESIDUI §72z-undecies.
+
+⚠ Il `check_template_props` ha accusato `button-group`: era la **fotografia** del 18/09, che non conosceva
+la fusione dei quattro slot né l'asse `width` di `toggle-single`. La trappola è quella di sempre — *un gate
+su una fotografia vecchia accusa il lavoro appena fatto* — e la si scioglie aggiornando la fotografia, non
+il template.

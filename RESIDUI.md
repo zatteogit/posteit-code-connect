@@ -5118,6 +5118,57 @@ quanto il pannello** (336 su 336), e i 21 a lg restano `#ffffff` / `#f3f3f3` / o
 > guardare il carrier* — ed è per questo che 21 istanze hanno tenuto il tone sbagliato senza che
 > nessun censimento lo dicesse. Riscritta con le due rese misurate.
 
+#### 72z-undecies · Stress «senza detach»: il campo di testo — 🟡 23/09
+
+**Direttiva dell'utente**: *«deve poter esser fatto di tutto senza dover detachare il componente»*.
+
+**Il rilevatore**: Figma marca ogni frame nato da uno stacco con `detachedInfo`. Nel file VOL le 17
+page dei colleghi hanno **zero istanze** e il **36-40%** dei frame staccati — le schermate originali
+sono interamente staccate. Le **22 ricomposizioni** dello stress test ne hanno **zero**, slot compresi.
+⚠ Il confronto «frame staccato contro main di oggi» **non dice perché** hanno staccato: dei 58 stacchi
+della tavola 05.01 solo 6 sono principali (gli altri sono istanze annidate che si staccano insieme),
+due chiavi non risolvono più, e le differenze che escono sono l'evoluzione della libreria dopo lo
+stacco. *Un diff contro la main di oggi misura la storia della libreria, non il bisogno di chi ha
+staccato.*
+
+**Il metodo che regge parte dal kit**: `tools/gate/sonda_varianza_form.mjs` censisce le forme che un
+`.form-group` assume sul DOM — **53 firme su 51 pagine**, zero saltate — e ogni forma è una cosa che
+chi compone deve ottenere dal pannello. Contro le property di `text-field`:
+
+| forma del kit | esempio | prima | ora |
+|---|---|---|---|
+| addon **prima**, testo | `+39` · `€` | `has-prefix`, ma il TIPO stava in un'istanza annidata non esposta | l'atom è **esposto**: `type` sul pannello |
+| addon **dopo**, testo | `€` di «Importo parziale 1» | **impossibile senza staccare** | **`has-suffix`** (stesso atom, `monetary`) |
+| prima + centesimi | «Importo parziale 2» | sì | sì |
+| addon dopo, icona / bottone | occhio, calendario, `005a-info-m` | `has-trailing-icon` + `Icon Type` | invariato |
+| stati, disabilitato, aiuto | | sì | sì |
+
+Misurato su istanze usa-e-getta a 533, **solo dal pannello**: `+39` 47 (kit 46,53), `€` dopo 27 (26,64),
+`€` prima 27 + campo 445 + centesimi 61 (kit 26,64 · 446,36 · 60). Tutti i residui sotto il pixel hanno
+la causa scritta (scatola del TEXT arrotondata all'intero).
+
+**Due difetti trovati di passaggio**:
+1. **incoerenza fra sorelle**: nelle due varianti `state=disabled` il prefisso restava `state=enabled`, cioè
+   dipinto attivo su un campo spento. Il kit (`input-group-addon-disabled`) dà `#909194` e filo tratteggiato
+   `#c6c6c9`: esattamente la variante disabilitata dell'atom. **8 consumatori** sulle Pages ora sono più fedeli;
+2. le tre varianti disabilitate dell'atom dipingevano **un filo loro** sotto quello del campo (`4,4` sopra
+   `6,4`): tolto, come le abilitate — **22 pixel cambiati, tutti sulla riga del tratteggio**, il resto identico.
+
+⚠ **Falso positivo della sonda, e va scritto**: «select con prefisso» era un campo di testo il cui addon è
+un **selettore di prefisso** (`.input-group-addon-prefix`) — la sonda prendeva il primo `<select>` del gruppo
+per il controllo. Lo copre già `type=phone-choice`.
+
+**Restano aperti, con la misura**:
+- **centesimi 61 contro 60** (1 px, precedente a oggi, causa non nominata);
+- **`phone-choice` 94 contro 91,59**: il frame `prefix` aggiunge `0 8` e il kit sulla variante-selettore ha
+  padding 0 (`.input-group-addon-prefix`);
+- **il colore dell'addon**: il kit rende `#555555` (default di Bootstrap mai ristilato, già fra i «fuori
+  palette»), l'atom `#1a1c1e`. È una decisione di palette, non di modello: all'utente.
+
+Template Code Connect allineato (`has-suffix`, suffisso dopo l'input, divergenza 4 chiusa); fotografia
+`scratchpad/component-props.json` aggiornata su tre voci che il 18/09 non conosceva. Cancello identico 4/4
+dopo relayout forzato.
+
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
 La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`

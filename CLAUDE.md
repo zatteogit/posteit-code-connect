@@ -895,6 +895,13 @@ colonne a `opacity: 0` di Foundations erano una scelta editoriale, e le ho acces
   `DELETE` su un id finto — **400** («must be a valid number») vuol dire endpoint vivo e token con
   lo scope, 403 scope mancante, 405 endpoint assente. *E siccome cancellare è irreversibile mentre
   la spunta no, il backup del testo si fa PRIMA e non entra nel repo: sono commenti di terzi.*
+- ⚠ **`detachedInfo` dice DOVE qualcuno ha dovuto staccare un componente, non PERCHÉ** (23/09). Ogni
+  frame nato da uno stacco lo porta (`{type, componentKey}`), quindi «zero stacchi» su una composizione
+  si misura in una chiamata — entrando negli SLOT, o si contano metà dei nodi. Ma il confronto fra il
+  frame staccato e la main **di oggi** misura l'evoluzione della libreria dopo lo stacco, non il bisogno
+  di chi l'ha fatto; e staccando una main si staccano anche le istanze annidate (58 frame marcati, 6
+  stacchi veri). *Il bisogno si legge dal KIT*: le forme che un elemento assume sul DOM
+  (`tools/gate/sonda_varianza_form.mjs`), una per una contro le property del componente.
 - **Il conto per banda** trasforma un totale in quattro controlli indipendenti; **la banda
   che non torna con le sorelle è il difetto**. E un residuo che coincide con ciò che non hai
   ancora costruito è il modo più economico di verificare ciò che hai costruito.
