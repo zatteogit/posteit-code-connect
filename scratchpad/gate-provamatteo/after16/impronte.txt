@@ -293,3 +293,7 @@ letto dopo relayout forzato su un consumatore.
 giro 395 — button-group-chip: row → SLOT Items (2 varianti), radice clipsContent, chip single/multiple
 da atom a building block. Cancello letto dopo relayout forzato su un consumatore.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 396 — Icon Type (INSTANCE_SWAP) su box-message-frame, box-message-head-my-poste, button-group-chip-single,
+-multiple. Cancello letto dopo relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

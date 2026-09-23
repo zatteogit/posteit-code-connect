@@ -7,7 +7,8 @@
     "Label#9091:0",
     "State",
     "Selected",
-    "Checked"
+    "Checked",
+    "Icon Type#23243:21"
    ],
    "18462:10174": [
     "Has icon#2250:7",
@@ -15,7 +16,8 @@
     "State",
     "Selected",
     "Checked",
-    "shape"
+    "shape",
+    "Icon Type#23243:12"
    ],
    "9175:59572": [
     "Label Text#120:0",
@@ -509,11 +511,13 @@
    "2240:6040": [
     "Action#18088:9",
     "type",
-    "breakpoint"
+    "breakpoint",
+    "Icon Type#23243:0"
    ],
    "3447:67134": [
     "has-CTA#2228:21",
-    "breakpoint"
+    "breakpoint",
+    "Icon Type#23243:9"
    ],
    "2228:19467": [
     "Corpo Danger#20121:5",

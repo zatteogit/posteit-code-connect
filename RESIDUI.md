@@ -5224,7 +5224,7 @@ Cancello identico 4/4 dopo relayout forzato su un consumatore.
   non hanno una property che le distingua. Si differenziano solo quando le chip non stanno nella larghezza, e in
   produzione la forma che va a capo ha sempre poche chip: nessun asse finché un consumatore non lo chiede.
 
-#### 72z-terdecies · Stress «senza detach»: le icone NON chiedono uno slot, chiedono di essere raggiungibili — 🟡 23/09
+#### 72z-terdecies · Stress «senza detach»: le icone NON chiedono uno slot, chiedono di essere raggiungibili — ✅ 23/09
 
 **Domanda dell'utente**: *«mettere slot intorno alle icone: se non è in library, devi staccare»*.
 
@@ -5245,10 +5245,40 @@ legate alla property di un'istanza annidata **non esposta**, **674** solo scende
 cambia mai** — la freccia del `select`, il `+`/`−` dell'accordion, la X del `modal`, le frecce dei caroselli — per le
 quali non esporre nulla è la forma giusta.
 
-**Prossimo passo**: il lato kit, come per i campi — per ogni posizione d'icona, quante icone **diverse** il kit ci
-mette sul DOM. Dove è una sola è arredo e resta com'è; dove varia si espone l'istanza annidata (`isExposedInstance`,
-già fatto sul prefisso di `text-field`) o si lega una property di swap. I primi candidati per numero: `hero-intro`,
-`abstract-advantage`, `card-bg-default`, `box-message-default-medium`, le card `detailed`.
+**Il lato kit** (`tools/gate/sonda_varianza_icone.mjs`, 51 pagine × 1334 e 414, zero saltate, →
+`scratchpad/detach/varianza-icone.json`): per ogni icona dello sprite o dell'iconset resa sul DOM, la **posizione**
+(prime tre classi significative degli antenati + ruolo bottone/link) e quante icone **diverse** ci compaiono.
+**1828 icone in 102 posizioni: 77 hanno sempre la stessa icona**, cioè sono arredo. ⚠ Perimetro dichiarato: le icone
+disegnate da CSS (`list-check`, `list-file`, frecce slick) non sono elementi e la sonda non le vede — le conosce
+`sonda_pseudo.mjs`, e sono tutte arredo di famiglia. ⚠ E `042a-panorama-m` **è il segnaposto del kit**: dove compare
+accanto a un'altra icona (`form-searchbar` su una pagina, il secondo bottone dell'IBAN su `conti`) non è una
+variazione vera.
+
+Le 25 posizioni variabili, raggruppate per famiglia e incrociate col file:
+
+| posizione nel kit | icone | Figma | esito |
+|---|---:|---|---|
+| `.panel-cards-service .panel-heading` (tonda gialla) | 6 | `card-service` · property `icon` | già scambiabile |
+| `.input-group-addon` | 4 | `text-field` · `Icon Type` + atom esposto (giro 394) | già scambiabile |
+| `.switch .lever` (chip con icona) | 4 | `button-group-chip-single` / `-multiple` | **fatto: `Icon Type`** (4 + 2 nodi) |
+| `.box-frame .picture-wrap` | 2 (info · calendario) | `box-message-frame` | **fatto: `Icon Type`** (8 nodi) |
+| `.box-yellow .picture-wrap` | 2 (volto · info) | `box-message-head-my-poste` | **fatto: `Icon Type`** (2 nodi) |
+| `.default-nav-tabs` | 2 | `tab-tab-item` · `Icon Type`, dentro lo slot `Items` | già scambiabile |
+| `.list-unstyled` nelle card | 3 | `list-item` · `Icon Type` | già scambiabile |
+| bottoni nei contenitori (`main-pills`, `tab-pane`, `content-wrap`, IBAN di `conti`) | 2-3 | bottoni **composti** negli slot o in banda | già scambiabili |
+| bottoni **dentro** un componente (footer di card e box, `abstract-advantage`, `tile`) | **1** | annidati | arredo: sempre `001b-arrow-forward` |
+| `social-bar`, `fedbar`, navbar | 1 per voce | liste fisse | arredo |
+
+**Risultato**: delle 1275 icone del censimento Figma, quelle che il kit fa variare e che il pannello non raggiungeva
+erano in **quattro set**, ora con `Icon Type` legata a ogni variante (merge dei riferimenti). ⚠ **Nessuno scambio
+perso**: gli 8 consumatori di `box-message-frame` che avevano già il calendario lo conservano, e la property ora lo
+riporta (72 istanze lette: 64 info + 8 calendario, zero divergenze; 12 + 184 + 125 sugli altri tre set, idem).
+Template `box-message-frame` e `box-message-head-my-poste` passati da `findConnectedInstance('icon-<nome fisso>')`
+a `getInstanceSwap('Icon Type')`: il primo sul `type=V` cercava un calendario che in Figma non c'è ed emetteva
+l'icona vuota. Fotografia delle property aggiornata, cinque gate a zero, cancello identico 4/4 dopo relayout forzato.
+
+**Resta**: le property di scambio non hanno `preferredValues` (chi compone sfoglia la library intera). Metterci le
+icone che il kit usa in quella posizione è un miglioramento di comodità, non di fedeltà.
 
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 

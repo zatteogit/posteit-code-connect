@@ -24200,3 +24200,17 @@ non ha più il tetto a quattro. Cancello identico 4/4. Dettaglio e residui in RE
 
 > *Un censimento di «che cosa si può fare» è infinito; quello di «che cosa obbliga a staccare» è un join con
 > una colonna sola, e ha dato un solo colpevole su diciannove.*
+
+## Giro 396 (23/09) — stress «senza detach», terzo pezzo: le icone
+
+La proposta dell'utente era uno slot intorno alle icone, «se non è in library devi staccare». Misurato, non serve:
+la property di scambio accetta un componente **locale** fuori dai valori proposti, l'istanza resta istanza e la
+scatola resta 24×24 anche con un 40×40. Uno slot perderebbe proprio la scatola e il legame Code Connect.
+
+Il problema vero era la reperibilità, e il numero grezzo (1275 icone, 166 dal pannello) non era una lista di lavoro.
+L'ha ridotta il kit: `sonda_varianza_icone.mjs` conta per ogni posizione quante icone diverse ci compaiono — 77
+posizioni su 102 sono arredo, e delle 25 variabili solo **quattro set** non offrivano la property. Ora
+`box-message-frame`, `box-message-head-my-poste` e le due chip hanno `Icon Type`, senza perdere gli 8 calendari già
+scambiati a mano. RESIDUI §72z-terdecies.
+
+> *`042a-panorama-m` nel kit è il segnaposto: una posizione che «varia» fra una icona vera e panorama non varia.*
