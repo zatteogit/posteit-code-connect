@@ -278,22 +278,22 @@ difetto che so descrivere.
 Cancello identico 4/4.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 
-giro 393 — leadingTrim dello stile phone-number-link a NONE (32 consumatori congelati fermi, 1 campione
+giro 407 — leadingTrim dello stile phone-number-link a NONE (32 consumatori congelati fermi, 1 campione
 di Foundations 15 -> 28), dichiarazione delle due family di list-item, tre form-row commutate a
 breakpoint=xs nel file VOL e cinque Column 2 riportate da HUG a FILL (due gia' sbagliate a lg).
 Il cancello e' stato letto DOPO aver forzato il relayout su un consumatore, non subito dopo la
 scrittura sullo stile.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 
-giro 394 — text-field: has-suffix (16 varianti), atom del prefisso esposto, prefisso disabilitato sulle
+giro 408 — text-field: has-suffix (16 varianti), atom del prefisso esposto, prefisso disabilitato sulle
 varianti disabled (8 consumatori sulle Pages), filo ridondante tolto dall'atom disabilitato. Cancello
 letto dopo relayout forzato su un consumatore.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 
-giro 395 — button-group-chip: row → SLOT Items (2 varianti), radice clipsContent, chip single/multiple
+giro 409 — button-group-chip: row → SLOT Items (2 varianti), radice clipsContent, chip single/multiple
 da atom a building block. Cancello letto dopo relayout forzato su un consumatore.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 
-giro 396 — Icon Type (INSTANCE_SWAP) su box-message-frame, box-message-head-my-poste, button-group-chip-single,
+giro 410 — Icon Type (INSTANCE_SWAP) su box-message-frame, box-message-head-my-poste, button-group-chip-single,
 -multiple. Cancello letto dopo relayout forzato su un consumatore.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

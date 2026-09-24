@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 397) — stress test: contenuti, form, e «senza detach»
+# Stato al 24/09 (giri 384 → 411) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -9,6 +9,16 @@ giro, letto **dopo** un relayout forzato su un consumatore — `1451243761 · 37
 somme `207469.8377 · 158823.5955 · 156673.8374 · 155964.4236`. Storia in
 `scratchpad/gate-provamatteo/after16/impronte.txt`. Gate Code Connect (`check_template_{enums,variants,names,props}`)
 a zero, `tsc` pulito.
+
+## Due rami paralleli, uniti il 24/09
+
+- **PR #91** (giri 393-406, 18-19/09, altra sessione): la pagina **«Composizione»** (come si compone ogni tipo di
+  pagina, esempi in wireframe 1:4 col link alla pagina vera), `abstract-registrazione-prelogin` → **`abstract-funnel`**,
+  le **descrizioni** di tutti i 222 set e delle 1087 variabili (archivio in `docs/descrizioni-archivio/`), le voci
+  §112-§113 di RESIDUI. Cronaca in `DIARIO.md`, giri 393-406.
+- **PR #92** (altra sessione): la segnalazione degli asset del flusso MFA in `SEGNALAZIONE-LIBRARY.md`.
+- **PR #90** e il merge dei due (giri 384-392 e 407-411, questa sessione): la tabella qui sotto. ⚠ I giri 407-411
+  sono nati come 393-397 e sono stati rinumerati al merge: i messaggi di commit tengono i numeri vecchi.
 
 ## Che cosa è stato fatto (PR #90)
 
@@ -29,8 +39,9 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
 1. **`cerca-mappa` e `cerca-mappa-risultati` composte a mano** con chip sciolte: ora migrabili a `button-group-chip`,
    ma prima si decide con la misura se le sfumature bianche di `.slick-scroll-filter` sono della fascia o del gruppo
    (§72z-duodecies).
-2. **Cinque asset che il kit rende e il file non ha**: `payments-visa`, `-visa-electron`, `-maestro`, `-vpay`
-   (marchi di terzi: prima sentire chi governa la library illustrazioni) e `ico-generic-patrimonio` (§72z-terdecies).
+2. **`ico-generic-patrimonio`** (`box-rack`, 4 pagine) non è né nel file né identico in library: ci sono illustrazioni
+   sul tema da confrontare (§72z-terdecies). ⚠ I quattro loghi di carte che avevo dato per mancanti stanno in
+   library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
 3. **`form-row` legata alla banda**: i pin di `panel` sono tolti (§72z-decies), resta da riposare il legame della
    variante `breakpoint` alla STRING per modo (§72z-octies).
 4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del

@@ -475,6 +475,8 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 | 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, e allora anche `grid-row`/`grid-column`, **retierati ad atom il 12/09**) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 | 12/09 | **La fusione degli `abstract-*` si ferma a due su tre**: `bacheca` e `conti`/`carte` passano ad `abstract-default`, `abstract_my-poste` resta un set suo perché chiederebbe un **asse** e non un booleano (padding esterno 88·104·104·104 contro 40·72·80·80, deciso dalla classe `concept-app mode-reverse`). E i due set vuoti si **marcano** `⛔ DEPRECATO`: la cancellazione la fa l'utente dall'interfaccia. |
+| 19/09 | **La descrizione di un componente è scritta per chi lo SCEGLIE**: appare nell'elenco quando si compone, quindi dice che cos'è il pezzo, quando si sceglie quello e non un altro, che cosa si può cambiare, e chiude con la riga `Kit: <classe>`. **Set e variante hanno due registri distinti** — il set la famiglia, la variante una riga sola sul proprio valore. La roba tecnica esce e va in `docs/descrizioni-archivio/<page>.md`, nei template Code Connect e in `DIARIO.md`; la cronologia esce del tutto, perché la descrizione fotografa lo stato di adesso. Vale identico per i **cartigli**, EXAMPLE compresi. |
+| 19/09 | **La descrizione di una VARIABILE è scritta per chi la lega**: ruolo in una frase, il discriminante contro il token che le somiglia, la riga `Kit:` dove l'ancora esiste. **Non ripete il valore risolto, la catena di alias né l'elenco degli ambiti**, che il pannello mostra già ed erano le tre cache andate stantie. E la **destinazione d'uso è un campo**: gli ambiti si stringono al ruolo, decidendo con la misura di quali campi consumano il token — non col nome. Il tecnico esce in `docs/descrizioni-archivio/variabili-<collection>.md`. |
 | 12/09 | **La riga e la colonna tornano ATOM** (`.grid-row`, `.grid-column`): il tier lo decide «lo usa l'utente?», e la misura dice di no — l'86% delle righe e l'83% delle colonne delle 204 bande sono frame a mano, si usa **una** rampa su otto e **una** ricetta su cinque, e nei set di `Display`, `Content sections` e nello stress test VOL la griglia **non compare mai**. Chi compone prende fasce. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
@@ -576,6 +578,18 @@ ridurli a 1.*
 **Il correttivo generale**: contare anche la **popolazione sana** (senza, non sai se il tuo
 numero è grande), e cercare **il vincolo che produrrebbe la regolarità di proposito** prima
 di chiamarla deriva.
+
+> ⚠⚠ **Una famiglia che sembra un DOPPIONE va falsificata membro per membro, e il gemello si cerca
+> per VALORE.** I dieci `color/info/*` avevano tutti la forma del secondo vocabolario — un consumatore
+> a testa, i ruoli già coperti da `color/feedback/*` — e nove lo erano davvero; il decimo
+> (`background/inverted`, `#5D5E61`) era l'**unico posto in cui viveva il fondo del popover**, che in
+> Figma stava su 24 fill letterali. Cancellare la famiglia «perché ha un consumatore solo» avrebbe
+> buttato via la cosa giusta insieme a nove doppioni veri. ⚠ E il gemello **non si trova confrontando
+> i segmenti del nome**: in `feedback` il `background` è la tinta satura e il `surface` quella tenue,
+> in `info` il `background` era la tenue — un join sui nomi avrebbe appaiato `info/background/error`
+> con `feedback/background/error`, che è un altro colore. *Il predicato «un consumatore solo» dice
+> dove guardare; a dire se si tocca è la domanda opposta — il nodo che questo token descrive, a che
+> cosa è legato adesso?*
 
 > **Un conteggio di CELLE non è un conteggio di POSTI.** «32 celle su 32 file» ha la forma
 > della coda lunga da colmare ed è **una riga di markup** che 33 pagine includono. Su pagine
@@ -998,13 +1012,30 @@ dal lato di chi scrive la verifica.
 ⚠⚠ E il `FILL` verticale su un TEXT **maschera la tipografia**: quegli otto rendevano 24, cioè il
 numero del kit, ma il 24 non veniva dall'interlinea — veniva dallo **stiramento** imposto dalla riga,
 che un'icona teneva a 24. Sciolto il FILL, l'altezza derivata esce **15** con un inchiostro di
-**17,74** e un'interlinea risolta di **28**: tre numeri che non possono stare insieme (RESIDUI
-§72z-septies, correzione **annullata** finché non si spiega). *È «due errori che si annullano» nella
+**17,74** e un'interlinea risolta di **28**: tre numeri che non possono stare insieme finché non
+si nomina il `leadingTrim: CAP_HEIGHT` dello stile, che era la causa (RESIDUI §72z-septies, chiusa il 18/09). *È «due errori che si annullano» nella
 forma più difficile da vedere, perché il valore giusto lo produceva il difetto.*
+
+⚠ **`variable.scopes` NON è scrivibile su ogni tipo, e i due rifiuti sono diversi** (misurato il
+19/09 su tre variabili usa-e-getta): su **TIMING** e **EASING** qualunque scrittura solleva
+«Cannot set scopes on this variable type»; su **BOOLEAN** l'array vuoto solleva «Invalid scope for
+this variable type», cioè `ALL_SCOPES` è il suo unico valore; **STRING** e **FLOAT** accettano `[]`
+e lo rileggono. Ne discende il predicato: **un censimento degli «ambiti aperti» deve escludere
+TIMING, EASING e BOOLEAN**, o accusa 80 variabili su 1087 per una proprietà del tipo — e su questo
+file sono esattamente 48 + 13 + 19.
 
 ⚠ **`setBoundVariableForPaint` RESTITUISCE il paint legato, non muta l'argomento.**
 `const p = figma.variables.setBoundVariableForPaint(base,'color',TOK); n.fills=[p];` —
 altrimenti due letture su tre dicono che è a posto e il render mostra il colore di prima.
+
+⚠⚠ **E l'`opacity` di un paint NON È per modo: legando una variabile COLOR che al modo di
+DEFAULT risolve ad alfa 0, Figma la riporta a 0 e la spegne a TUTTE le bande.** Misurato il 19/09
+sul filetto del bottone di sola icona: il paint di partenza aveva `opacity: 1`, la variabile
+risolve trasparente a `xs` e opaca da `md`, e dopo `setBoundVariableForPaint` il campo leggeva
+**0** — cioè la correzione avrebbe spento proprio la banda che stava sistemando, e ogni rilettura
+avrebbe detto «legato, valore giusto». Si riscrive `opacity: 1` **dopo** il legame e si lascia
+decidere l'alfa del token. *La prova non è il campo: è l'anteprima al modo in cui la variabile è
+opaca*, perché al modo di default il paint giusto e quello spento rendono identici.
 
 ⚠ **Il render legge il GREZZO di un paint legato.** Si scrive il valore risolto
 (`tok.resolveForConsumer(nodo).value`) **prima** di legare. Vale al contrario per
@@ -1038,6 +1069,22 @@ scrittura non sia quella.*
   suoi SLOT), e ogni hit che resta si **ri-risolve per id** prima di finire in un conto. Su questo file il
   perimetro onesto è 18 657 nodi invece di 64 968, e la popolazione passa da 64 a 8.
   *Una camminata che visita un quinto del file in proxy d'istanza non è più precisa: è più esposta.*
+- ⚠⚠ **`boundVariables.fills` (e `strokes`) è un ARRAY — uno per paint — quindi una passata che
+  «salta gli array» salta TUTTI i colori, in silenzio.** La guardia `if (Array.isArray(val)) continue`
+  nasce giusta per `fontWeight`, che è un array per range; copiata in un ciclo che ripunta i
+  consumatori di un token ha ricablato **14 nodi su 33** riportando `saltati: []` e un conto che
+  tornava — i 19 mancanti (i `bubble` di `.page-background`) si sono visti solo alla rilettura.
+  *Un predicato difensivo copiato da un altro campo diventa un filtro silenzioso*: i fill si
+  ripuntano leggendo i **paint** (`n.fills.map(... setBoundVariableForPaint ...)`), non il
+  dizionario del nodo.
+- ⚠⚠ **`boundVariables` di un TEXT con uno STILE applicato riporta i legami DELLO STILE, e non
+  dichiara che vengono da lì.** Un censimento «quali NODI legano questo token» conta quindi i
+  consumatori dello stile come consumatori del nodo — e manda a cercare un difetto di nodo dove il
+  difetto, se c'è, sta sullo stile. Costo reale (19/09): i quattro `obj-label` della fedbar
+  risultavano con l'interlinea «legata a mano», ed è finita in `RESIDUI` come voce aperta; lo stile
+  c'era, ed era **lui** a legare un primitivo. *Il discriminante costa un campo: `textStyleId`* — e
+  il censimento onesto sui token di tipografia si fa sugli STILI, dove `getLocalTextStylesAsync()`
+  dà i legami veri, e sui nodi solo per quelli senza stile.
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
@@ -2200,7 +2247,12 @@ approssimarlo con una bezier disegnerebbe un'altra curva con l'aria di essere qu
 
 Sostituisce la prassi precedente, scritta il 26/08 su `hero/scheda-prodotto/*` e ripetuta sui
 token di `main` — «nessuna cancellata: la library è pubblicata, quindi *zero consumatori in
-questo file* non è zero consumatori». Il rischio che quella prassi proteggeva resta reale, e
+questo file* non è zero consumatori». ⚠ **E il 19/09 l'utente ha dichiarato che il file NON è
+pubblicato** («non fa niente se non è pubblicata»), cioè l'ipotesi da cui nasce tutta questa
+sezione. Non cambia la procedura — il censimento sui quattro carrier costa una chiamata e resta il
+prerequisito — ma cambia il **rischio**: finché il file non esce, «zero consumatori qui» *è* zero
+consumatori. È una dichiarazione, non una misura, e va richiesta prima della prossima cancellazione
+invece che dedotta da questa riga. Il rischio che quella prassi proteggeva resta reale, e
 la mitigazione è la stessa che rendeva sicura la sezione «Deprecati»: il **censimento sui
 quattro carrier prima di cancellare**, non la sopravvivenza del nodo. Eseguito su 27 variabili
 (21 già marcate `⛔ DEPRECATA` + 6 nuove): alias fra variabili **0**, legami da stile **0**,
@@ -2441,6 +2493,34 @@ ripete è quella che si dimentica: va scritta come esempio, non come principio.*
 > col valore sbagliato per soprammercato. *Dove non c'è un campione da cui rigenerare, l'unica
 > difesa è il join nome-per-nome contro le variabili vive* — lo stesso gate che ha trovato gli
 > undici `// component=` stantii.
+> ⚠ **E una DESCRIZIONE è il caso estremo: una cache che non si rigenera, quindi non diverge —
+> resta sbagliata.** Su `cart-promo` (Image assets) la descrizione era il copia-incolla di quella di
+> `ico-generic-sim`: file, misura e consumatori tutti di un altro asset. Nessun cancello di geometria
+> poteva vederla (nodo giusto, immagine giusta, misure giuste) e nessun censimento sui valori nemmeno:
+> a essere falsa era la **prosa**. L'ha trovata l'unica cosa che la legge, cioè riscriverla. *Il
+> correttivo non è un gate: è che quando si sostituisce una prosa, l'errore trovato si annota
+> nell'archivio accanto al testo vecchio, perché è il solo posto in cui il prossimo giro lo ritrova.*
+
+> ⚠⚠ **E il rilevatore esiste, costa una chiamata e trova la classe intera: il join fra descrizioni
+> IDENTICHE e valori DIVERSI.** Sulle 1087 variabili (19/09) ha risposto **19 gruppi**, di cui 13
+> voci con un **numero falso nella prosa** — le sei `spacing/margin/*` dichiaravano tutte «8px» e
+> tutte «è l'unico margin tokenizzato» su una scala di sei gradini (4·8·16·24·32·40), le quattro
+> `spacing/padding/{extralarge,2xlarge,3xlarge,4xlarge}` dichiaravano tutte «32px» valendo
+> 32·40·48·64, le tre `size/icon/*` dichiaravano tutte «= 1.5rem = 24px» valendo 24·32·48. Il testo
+> era vero quando la famiglia aveva **un** membro, ed è stato copiato sui fratelli nati dopo.
+> ⚠ Il predicato va qualificato, o accusa la popolazione sana: una descrizione identica su valori
+> diversi è un difetto **solo se dice qualcosa del valore** — le 108 primitive che condividono «valore
+> grezzo della scala, non legarlo su un nodo» parlano del tier, non del numero, e sono giuste.
+> *Da cui il correttivo che chiude la classe: una descrizione non ripete i numeri che il pannello
+> mostra già.* Sulle variabili quel principio toglie tre cache in un colpo — il valore risolto, la
+> catena di alias e l'elenco degli ambiti — e la media è scesa da oltre 400 a 215 caratteri.
+
+> ⚠ **La stessa classe, in forma di copia moltiplicata**: le 24 descrizioni di
+> `tech/grid/width/{container,content}/col-*` portavano **2 400 caratteri identici a testa, 61 kb**, e
+> dichiaravano ancora «a sm la base in file è 743, e il vero è 744» — lo stato del file **prima della
+> ribasatura del 01/08**, che questo stesso file documenta due sezioni più sopra. Una prosa duplicata
+> non invecchia in un posto: invecchia in ventiquattro.
+
 
 > ⚠ **E il COLORE di una tavola è un vocabolario: riusarlo su un'altra tassonomia fa mentire la
 > tavola.** La palette di documentazione ha una famiglia per ogni tier di COMPONENTE

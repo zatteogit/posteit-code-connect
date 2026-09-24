@@ -613,3 +613,56 @@ di sapere che una delle due è l'hover dell'altra.
 > **Un nome che descrive un valore dove il sistema ha uno stato è una trappola silenziosa**: non
 > produce un difetto di resa — il colore lo porta il token — produce una scelta sbagliata a chi
 > compone, e quella non la vede nessun censimento sui pixel.
+
+---
+
+## Il nero puro dentro le illustrazioni remote (19/09)
+
+**Che cosa chiediamo**: che i vettori delle illustrazioni non siano dipinti di **nero puro**.
+
+Il kit non ha il nero: la sua rampa parte da **`#1A1C1E`** — `color/black/10`, che questo file
+chiama `color/text/default` — e ogni glifo, filetto e testo del kit rende quel valore. Il nero puro
+(`#000000`) compare in un posto solo, ed è dentro le illustrazioni che arrivano dalla library.
+
+**La misura** (19/09, tutte le page di libreria, 13 page): **139 nodi** legano `color/neutral/0`,
+cioè `color/black/0` = `#000000`. Di questi:
+
+| dove | n | |
+|---|---:|---|
+| dentro istanze di main **remoti** | **136** | i vettori delle illustrazioni: `.Asset/Web/Tempo` (96), `.Asset/Persone/Uomo/In piedi` (16), `Risparmia tempo Copy` (10), `Operazione - Completata - C` (8), `.Asset/Cross/Pavimento` (4), `Carte/Circuiti` (2) |
+| dentro main **locali** | 2 | la freccia del breadcrumb, **corretta in questo giro**: erano due override neri dentro `abstract-funnel`, e la main portava già `#1A1C1E` |
+| sciolto su Foundations | 1 | il campione della rampa, che è la documentazione del gradino |
+
+⚠ **Il numero e la categoria che questo repo si portava dietro erano sbagliati tutti e due**: una
+voce aperta diceva «1887 vettori d'**icona**». Sono **136**, e non sono icone — sono
+**illustrazioni**. Le icone (`Icone Web`, `Icone App`) non hanno un solo nodo nero: il colore lo
+portano i token, come deve essere.
+
+**Perché non lo correggiamo qui**: sono istanze di main remoti, e la regola non negoziabile di
+questo progetto è che icone e illustrazioni arrivino dalla library come istanze, mai ricostruite né
+ridipinte. Un override locale sul nero renderebbe la pagina giusta e la library sbagliata, e al
+primo aggiornamento dell'asset tornerebbe nera.
+
+**Che cosa serve, in concreto**: che nelle illustrazioni citate sopra il nero sia sostituito da
+`#1A1C1E`. Sono sei asset, non centotrentasei nodi: il conteggio alto è il numero di vettori dentro
+quei sei disegni.
+
+## §19 — Gli asset del flusso MFA che la library non ha (23/09)
+
+Trovati correggendo il file consumatore **UI - MFA rafforzamento accesso**
+(`7kk8mlY1quum55JjOlSV75`, page `UI Poste.it · MFA`), dove erano vettori incollati.
+
+| asset | dove | ricerca in library | stato nel file MFA |
+|---|---|---|---|
+| badge **Scarica su App Store** | Fase 2 · Accesso con app (desktop e mobile) | `App Store` → nessun risultato pertinente | vettori tenuti, nodo rinominato `badge App Store (non in library, segnalato)` |
+| badge **Disponibile su Google Play** | idem | `Google Play` → nessun risultato pertinente | idem, `badge Google Play (…)` |
+| **pallino di notifica** sul `Launcher` (`.icon-alert::before`: `0.6rem`, `red`, bordo 1px) | Scelta del metodo · pannello notifica (4 schermate) | `notifications-alert` → solo `dettaglio/notifications_unread` (icona campanella) e Zenit | ellisse tenuta, rinominata `badge notifica · .icon-alert::before (…)` |
+| illustrazione `libretti-794` (persona con smartphone davanti all’Ufficio Postale) | modale Recupero e-mail / cellulare | nessuna identica | sostituita con **l’equivalente** `Prenotazioni e operazioni in Ufficio Postale` (230×160, portata a 200 di larghezza); nome del nodo nella forma della regola |
+| icona **chiave** del link «Recupera nome utente o password» | Login e Solo credenziali (18 schermate) | nella library web non c’è; esiste solo in Zenit (`generali/base/chiave`) | istanza della chiave Zenit `style=outline, size=s` dentro il `link`, colorata col paint del link (decisione dell’utente, 23/09: il kit mette la freccia, il design vuole la chiave) |
+
+**Che cosa chiediamo**: i due badge ufficiali degli store in `Loghi`, e un pallino di notifica
+componibile sopra un `Launcher` (una property del `Launcher` basterebbe). L’illustrazione è la
+richiesta meno urgente: l’equivalente rende la pagina leggibile, ma la scena è un’altra.
+
+**Aggiunta alla richiesta**: la chiave anche nella library web, così il file non deve pescare da
+Zenit.

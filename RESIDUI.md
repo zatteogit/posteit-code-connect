@@ -5259,7 +5259,7 @@ Le 25 posizioni variabili, raggruppate per famiglia e incrociate col file:
 | posizione nel kit | icone | Figma | esito |
 |---|---:|---|---|
 | `.panel-cards-service .panel-heading` (tonda gialla) | 6 | `card-service` · property `icon` | già scambiabile |
-| `.input-group-addon` | 4 | `text-field` · `Icon Type` + atom esposto (giro 394) | già scambiabile |
+| `.input-group-addon` | 4 | `text-field` · `Icon Type` + atom esposto (giro 408) | già scambiabile |
 | `.switch .lever` (chip con icona) | 4 | `button-group-chip-single` / `-multiple` | **fatto: `Icon Type`** (4 + 2 nodi) |
 | `.box-frame .picture-wrap` | 2 (info · calendario) | `box-message-frame` | **fatto: `Icon Type`** (8 nodi) |
 | `.box-yellow .picture-wrap` | 2 (volto · info) | `box-message-head-my-poste` | **fatto: `Icon Type`** (2 nodi) |
@@ -5319,10 +5319,16 @@ trova la famiglia più usata non dice che la famiglia non c'è: dice che il carr
 Tutti componenti della page `Image assets` (secondo gradino della cascata), segnaposto esclusi. 20 key, tutte
 risolvibili.
 
-**Aperto, cascata al terzo gradino**: il kit rende anche `payments-visa`, `payments-visa-electron`, `payments-maestro`,
-`payments-vpay` (lista dei metodi di pagamento, una pagina) e `ico-generic-patrimonio` (`box-rack`, 4 pagine), che non
-stanno né in library né in `Image assets`. Per la cascata (19/08) vanno aggiunti alla page `Image assets`; i quattro
-loghi sono marchi di terzi, quindi prima va sentito chi governa la library illustrazioni (`SEGNALAZIONE-LIBRARY.md`).
+**Corretto al merge del 24/09 — i loghi NON mancavano.** Questa voce diceva che `payments-visa`, `-visa-electron`,
+`-vpay` e `-maestro` non stavano «né in library né in `Image assets`»: stanno nella library illustrazioni come
+**`Carte/Circuiti`** (page `Illustrazioni APP`), e `SEGNALAZIONE-LIBRARY.md` §16 lo registrava dal 06/09. ⚠ La ricerca
+guardava i componenti **del file**, e una library che il file non ha ancora importato non ci compare: *un «non
+trovato» nel file non è un «non esiste» nella library.* Aggiunti in coda ai preferiti del `Logo` (8 in tutto);
+Mastercard resta la copia di `Image assets`, perché quella della library non scala col riquadro (§16).
+
+**Aperto, e ora è uno solo**: `ico-generic-patrimonio` (`box-rack`, 4 pagine). In library ci sono illustrazioni sul
+tema (`Patrimonio`, `Scopri il Patrimonio`, `Variant=ScopriPatrimonio`), da confrontare col disegno del kit prima di
+scegliere un'equivalente (direttiva 16/08) o di aggiungerlo a `Image assets`.
 
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
@@ -9179,3 +9185,247 @@ qualcun altro. Qui lo è — dalle istanze remote — quindi le due uscite sono:
 
 La (2) è quella fedele — nel kit è **un posto** con due classi — ma tocca i tre set fratelli, quindi
 va decisa insieme a `§109`, che è parcheggiata. Nessun pixel in gioco in nessuna delle due.
+
+## §112 — 🟡 Le sette voci che la riscrittura delle descrizioni ha messo allo scoperto (19/09)
+
+Riscrivere 1087 descrizioni è l'unica cosa che le legge tutte, e ne esce un elenco di cose vere che
+stavano scritte **soltanto** là dentro — cioè a un giro di distanza dall'essere cancellate insieme
+al testo che le conteneva. Le prime due sono voci aperte vecchie che nessun file tracciava; le altre
+cinque sono nuove.
+
+**a. I 162 keyframe di Motion legano il PRIMITIVO invece del semantico.** Lo dichiaravano le sei
+`motion/*/easing/*` di `Semantic`: «oggi i keyframe della sezione Motion legano il primitivo invece
+di questo semantico: 162 legami su Foundations scavalcano il tier. Ricablarli è voce aperta». In
+`RESIDUI.md` non c'era, e nelle descrizioni nuove non c'è più: la scala semantica del movimento
+esiste e non la consuma nessuno. Ricablare i 162 legami è un giro a sé, e va fatto sui keyframe,
+dove `applyManualKeyframeTrack` scrive per campo.
+
+**✅ CHIUSA il 19/09 (giro 403): non riproducibile, e il numero non descriveva niente di vivo.**
+Tre censimenti indipendenti sulle page di libreria (33 229 nodi): `manualKeyframeTracks` **non vuoto
+su ZERO nodi**, `reactions` che citano una variabile `motion/*` **ZERO**, `boundVariables` che legano
+un `motion/*` — primitivo **o** semantico — **ZERO**. Cioè in questo file non esiste nessuna
+animazione legata a un token: le schede di Motion sono disegni statici (le bezier ridisegnate dai
+loro quattro numeri), non timeline. I 162 legami stavano scritti in una descrizione, e la
+descrizione è sopravvissuta ai nodi. *Il correttivo non è un gate: è che una voce nata da una prosa
+si ri-censisce prima di eseguirla, perché la prosa non si aggiorna da sé.* La scala `motion/*` resta
+per il criterio §1.3 — una scala si tiene intera, e vale anche a zero consumatori.
+
+**b. `color/neutral/0` è il nero puro, e 1887 vettori d'icona lo legano.** Il kit non ce l'ha: parte
+da `#1a1c1e`, e le sue icone sono dipinte così. La descrizione lo diceva («voce aperta in backlog»)
+e il backlog non lo conteneva. Le 1887 icone sono istanze di main **remoti**, quindi il ricablaggio
+non si fa qui: va chiesto alla library delle icone. Qui resta la voce, e il token resta col suo
+avvertimento.
+
+**✅ CHIUSA il 19/09 (giro 404): passata a `SEGNALAZIONE-LIBRARY.md`, e il numero e la categoria
+erano sbagliati tutti e due.** Ri-censito su tutte e 13 le page di libreria: i nodi che legano
+`color/neutral/0` sono **139**, non 1887, e **non sono icone** — sono **illustrazioni**: 136 vettori
+dentro sei asset remoti (`.Asset/Web/Tempo` 96, `.Asset/Persone/Uomo/In piedi` 16, `Risparmia tempo
+Copy` 10, `Operazione - Completata - C` 8, `.Asset/Cross/Pavimento` 4, `Carte/Circuiti` 2). Le icone
+non ne hanno **nemmeno uno**: il loro colore lo portano i token. Dei tre restanti, uno è il campione
+della rampa su Foundations e **due erano correggibili qui** — la freccia `→` del breadcrumb, due
+override neri dentro le varianti md e lg di `abstract-funnel`, mentre la main portava già `#1A1C1E`
+legato a `Theme/text`. Riportati al token della main. *Il conteggio alto misurava i vettori dentro i
+disegni, non i disegni: sei asset da chiedere, non centotrentasei nodi.*
+
+**c. `color/info/*` — dieci semantici con un consumatore a testa, che rifanno i ruoli di
+`color/feedback/*`.** Il censimento dei campi (19/09, 20 324 nodi sulle page di libreria) li trova
+tutti a `fills: 1`, tranne `info/label/inverted` a 7: cioè vivono sul campione in tavola e quasi
+nient'altro, mentre la famiglia `feedback` porta le stesse cinque varianti (accent, error, info,
+success, warning) su fondi, bordi, icone ed etichette, con centinaia di consumatori. Non è un
+difetto di resa: è **un secondo vocabolario per la stessa domanda**, e va deciso se la famiglia
+serve o se i suoi dieci consumatori vanno spostati su `feedback`. Deciderlo chiede il kit, non la
+misura in Figma: quali classi rendono un «blocco informativo» che non sia un `.box-messages`.
+
+**✅ FATTO il 19/09 (giro 402)**, e la voce era giusta per **nove** su dieci. I nove hanno un gemello
+già mostrato in tavola — e il gemello non si trova per nome, perché in `feedback` il `background` è la
+tinta satura e il `surface` quella tenue, mentre in `info` il `background` era la tenue: cancellati
+dopo il censimento sui quattro carrier (alias 0, stili 0, property 0, nodi solo il proprio campione).
+I **23** consumatori di `info/label/inverted` — tre `button > Invia`, un campione della tavola di
+contrasto e il `Page Number` di `state=hover|active` di `.pagination-item`, che si riflette su 15
+istanze — ripuntati sui sei **main** a `color/interaction/default/label/inverted`.
+⚠ **Il decimo non era un doppione**: `info/background/inverted` (`#5D5E61`) non ha nessun gemello ed è
+il fondo del popover (`core.css:9809`), che in Figma stava su **24 fill letterali**. Rinominato
+`color/popover/surface` e cablato (12 grigi più 8 bianchi su `color/text/inverted`). Il blocco
+`Semantic — Info` è uscito dalla tavola, e `Semantic — Altri ruoli` passa da due ruoli a tre.
+
+**d. Su `info` la coppia tenue è INVERTITA rispetto agli altri tre stati.** `feedback/surface/error`
+aliasa `red/95` e `surface/error-light` aliasa `red/90`, cioè il «-light» è **più saturo**; idem su
+`success` e `warning`. Su `info` invece `surface/info` è `blue/90` e `surface/info-light` è
+`#f2f8ff`, cioè il «-light» è davvero più chiaro — ed è quello che il kit usa come fondo del box,
+mentre la tinta più scura è l'icona. Le descrizioni nuove lo dichiarano voce per voce, perché non
+si può dedurre dal nome; la correzione vera è **un nome**, e tocca quattro coppie e i loro
+consumatori.
+
+**✅ FATTO il 19/09 (giro 402)**, e la voce aveva l'inversione **dalla parte sbagliata**. Il kit
+(`core.css:11359-11455`) dà al box e al quadrato dell'icona lo **stesso** colore su danger, warning e
+success, e due colori diversi **solo** su info — e il modello lo rispettava già: `wrap` legato a
+`surface/{error,warning,success}` e a `surface/info-light`, il quadrato a `surface/{error,warning,
+success}` e a `surface/info`. Quindi su `info` il `-light` è vero e ha 15 consumatori, mentre sul trio
+è falso (i gradini 90 sono più scuri dei 95) e **senza ancora**: `#FFDAD4` e `#FFDCC3` non compaiono in
+nessun file del kit, `#CCEBC3` solo come `var $color_success_95` sovrascritta dalla riga dopo.
+`error-light`, `success-light`, `warning-light` cancellati con le loro righe in tavola; la coppia di
+`info` tiene il nome, con il discriminante nelle due descrizioni, e `surface/info-light` passa dal
+letterale `#F2F8FF` all'alias `color/ice-blue/97`.
+
+**e. Diciannove primitive sono legate direttamente dai nodi, senza un semantico che le nomini.**
+Misurato il 19/09 incrociando gli alias fra collection e i legami dei nodi: su 180 primitive, 142
+sono aliasate da un semantico o da un token di componente, 19 non lo sono **ma hanno nodi che le
+legano** e 19 non hanno né alias né nodi. Le diciannove del mezzo sono il tier scavalcato:
+`color/{yellow/97, yellow/90, yellow/80, blue/25, blue/60, ice-blue/95, ice-blue/98, gray/20,
+gray/98, orange/20, transparent/dark/12}`, `radius/{4, 0-5}`, `spacing/{10, 12, 14}`,
+`typography/line-height/6`, `stroke/4`, `measure/inline-space`. Gli ambiti vuoti impediscono di
+aggiungerne altri; i legami che esistono restano, e chiuderli vuol dire creare il semantico che
+manca — che per `stroke/4` la sua stessa descrizione dichiara come «un buco da colmare».
+
+**✅ FATTO il 19/09 (giro 403), e le diciannove erano QUATTRO.** Ri-censite: 180 primitive, 139
+aliasate da un semantico, **22** legate da un nodo senza nessuno che le nomini. Ma diciotto di quelle
+ventidue hanno per unico consumatore **il proprio campione sulla rampa di Foundations**, che è la
+documentazione della scala e non un tier scavalcato — è il caso §2-bis, e il predicato che non lo
+esclude descrive sé stesso. (Tre sono comparse proprio oggi: `color/{green,orange,red}/90` hanno
+perso il loro semantico quando sono stati cancellati i tre `surface/*-light`.) I quattro veri, tutti
+legati da nodi di **prodotto**, hanno ora il semantico che mancava:
+
+| primitivo | chi lo legava | semantico nuovo | ancora |
+|---|---|---|---|
+| `color/ice-blue/98` | 19 `bubble` di `.page-background` | **`color/page-background/bubble`** | il `fill` dei cerchi in `img/bg/bg-poste-*.svg` |
+| `radius/0-5` | 4 nodi di `.progress-bar` | **`radius/small`** | `.progress` e `.progress-bar-extra`, `0.25rem` |
+| `measure/inline-space` | 18 fra `itemSpacing` e `paddingLeft` | **`spacing/gap/inline`** | lo spazio reso fra due inline-block |
+| `typography/line-height/6` | 4 `obj-label` di `.top-menu-action` | **nessuno, e non va creato** | il carrier giusto è uno STILE di testo, non una variabile (direttiva 13/08) |
+
+⚠ **✅ FATTA il 19/09 (giro 405), e la riga qui sopra era sbagliata**: i quattro `obj-label` uno
+stile **ce l'hanno già** — `.component/header/top-menu-action`, 16/32 Semi Bold — e il legame che
+avevo letto sul nodo era il legame **dello stile**, riflesso lì. Il difetto era un piano più
+sopra: su **78 stili** con un'interlinea legata, **77** legano un semantico o un token di
+componente e **uno solo** legava un primitivo, ed era proprio quello — mentre il fratello
+`.component/header/top-menu-item` lega `header/top-menu-item/line-height`. Nato il gemello
+**`header/top-menu-action/line-height`** (Component, alias di `typography/line-height/6`, ambito
+`LINE_HEIGHT`) e legato allo stile. Il valore è confermato dal kit: `#content-fedbar
+.fedbar-object .obj-label` rende **16/32 semibold** con box 32, mentre il bottone che lo contiene
+è alto 38 con interlinea 24. Cancello identico 4/4; `typography/line-height/6` resta senza
+consumatori, e per il criterio §1.3 resta come gradino di scala.
+
+Cancello identico 4/4, 1075 → 1078 variabili. ⚠ Il quarto resta aperto **come voce di tipografia**:
+i quattro `obj-label` portano un'interlinea legata a mano invece di uno stile, e la correzione è
+dare loro lo stile 16/32 dell'etichetta di menu — che è un'altra famiglia di lavoro.
+
+**f. `tier/cs/*` — cinque token di arredo che nessun documento spiegava, e un viola sospetto.**
+Erano cinque delle quattordici variabili senza descrizione. Misurati: `padding` 40 e `gap` 40
+(15 consumatori), `radius` 5 (17), `surface` bianco (15), `stroke` **#9747FF** (17), tutti e cinque
+su `Display` e `Feedback`. ⚠ `#9747FF` è **il viola con cui Figma disegna le sezioni per default**:
+su un riquadro di documentazione ha tutta l'aria di un default mai ristilato, non di una scelta —
+e la sigla `cs`, che nessun file spiega, è la seconda metà dello stesso dubbio. Da decidere:
+ribattezzare col nome del ruolo e dare al bordo un colore dell'arredo, o dichiarare il viola.
+
+**✅ FATTO il 19/09 (giro 402)**, e il sospetto era **infondato**: i consumatori sono nodi
+`COMPONENT_SET`, e `padding 40 · gap 40 · radius 5 · fondo bianco · bordo #9747FF` sono esattamente
+come Figma stessa disegna la cornice di un component set. Non un default dimenticato: la riproduzione
+deliberata di quella cornice. Rinominati `component-set/{surface,stroke,radius,padding,gap}` — fuori
+dal namespace `tier/*`, che è il vocabolario dei livelli di componente — e la ragione sta nelle cinque
+descrizioni. `cs` era `component set`.
+
+**g. Due verifiche che la prosa chiedeva e nessuno ha fatto.** `component/button/icon/padding` era
+l'unica descrizione **in inglese** di tutto il file e finiva con «Verify value against production
+render»: la verifica non risulta fatta da nessuna parte. E `radius/large` dichiarava «non ha
+corrispettivo diretto nel kit, che tiene un raggio solo — verificarlo al ciclo dei tag»: il ciclo
+dei tag è passato e la verifica non è registrata. Sono due misure da mezz'ora ciascuna, e finché
+non si fanno i due token restano dichiarati come da verificare.
+
+**✅ FATTE il 19/09 (giro 403)**, dal DOM renderizzato e non dal CSS
+(`tools/gate/sonda_btn_icon.mjs`, tre pagine × quattro larghezze).
+
+- **`component/button/icon/padding` è giusto.** `.btn.btn-cta` rende **52×52 con padding
+  2 / 13,008** e un'icona da 24; in Figma il wrap esterno porta 2 e quello interno 11, che sommati
+  danno i 13 orizzontali del kit e centrano l'icona nei 46 di contenuto. Stesso conto sulla taglia
+  responsive (2 + 3 = 5, scatola 36) e su `xs`/`xxs` (2, scatola 30). La frase «Verify value against
+  production render» esce dalla descrizione, e al suo posto c'è l'ancora.
+- **`radius/large` è giusto, e l'ancora è diretta**: `.tag { border-radius: 1rem }`, cioè 16 esatti,
+  su tutti e 42 i suoi consumatori. La frase «nel kit non ha un corrispettivo diretto» era falsa.
+  ⚠ E il kit e il file **si dichiarano lo stesso numero**, quindi restano d'accordo a qualunque
+  altezza del tag: convertirli a `radius/full` perché a 24 di altezza il raggio si satura sarebbe
+  stato un peggioramento travestito da pulizia.
+- ⚠ **Un consumatore su 42 era però l'altro caso**: i due dischi `Check` della `list-check` sono
+  16×16 e legavano `radius/large`, mentre il kit lì dichiara **24** — un cerchio per saturazione.
+  Ripuntati a `radius/full`, che è l'idioma di quella categoria. Zero pixel.
+
+## §113 — 🔴 `button-icon Size=responsive` è congelata a 36, il kit ne rende 52 da md (19/09)
+
+Trovato misurando la verifica §112 g. Il kit (`tools/gate/sonda_btn_icon.mjs`, `ui-elements-form`,
+quattro larghezze): `.btn.btn-responsive.btn-cta` rende **36×36 a 414 e 768** e **52×52 a 1024 e
+1334** — cioè esattamente quello che la descrizione del set dichiara, *«36 su telefono e tablet e 52
+da desktop»*. In Figma quella taglia non risponde: il wrap interno porta un **letterale 3**, quindi
+la scatola resta 36 a tutte e quattro le bande.
+
+- **Consumatori**: 48 istanze sulle 204 bande (8 per ciascuna delle 6 varianti `responsive`), zero
+  sulle page di libreria.
+- **Il carrier c'è già e lo usa la sorella**: `Size=default` porta `component/button/icon/padding`,
+  una variabile per modo con 11 ai quattro modi. Basta un gemello `3 · 3 · 11 · 11` sul wrap interno
+  delle dodici varianti `responsive`, e la scatola diventa 36 · 36 · 52 · 52 da sé.
+- ⚠ **Ma la correzione MUOVE la resa** a md e lg (+16 per bottone), quindi non è una passata di
+  igiene: chiede il confronto kit-Figma su `ui-elements-form` prima e dopo, e la base delle altezze
+  in repo va **rigenerata**, non tenuta identica. È la ragione per cui non è stata fatta dentro la
+  verifica che l'ha trovata.
+- ⚠ **Secondo difetto nello stesso punto, più piccolo**: a 414 il `btn-default` responsive rende
+  `border-radius: 10px` dove gli altri due tipi rendono 30 — in Figma il raggio di quella variante è
+  legato a `radius/full` a tutte le bande, quindi lì il file dà una pillola e il kit un rettangolo
+  smussato. Da misurare insieme al resto.
+
+**Decisioni dell'utente, 19/09.** La **vetrina resta com'è**: la resa è già giusta a tutte le
+bande, e ripuntare 48 sottolivelli d'istanza costa più di quello che rende. Il **raggio 10 a xs**
+si misura e si corregge in un giro suo.
+
+**🟡 META FATTA il 19/09 (giro 404): il componente è cablato, la vetrina no.** Nato
+`component/button/icon/padding-responsive` (`3 · 3 · 11 · 11`) e legato sui dodici wrap interni
+delle varianti `Size=responsive`: la taglia ora **risponde** — 36 su telefono e tablet, 52 da
+desktop — e il cancello è identico 4/4, perché le uniche istanze vive stanno su `ui-elements-form`
+a **xs e sm**, dove il valore non cambia.
+
+⚠ **Resta la vetrina, e la misura dice perché**: a md e lg la riga «responsive» non è
+`Size=responsive` con la scatola sbagliata — è `Size=default`, cioè **qualcuno l'ha scambiata a
+mano** per ottenere i 52. Sono 48 istanze, e stanno **dentro altre istanze** (le varianti di un
+component set di vetrina), quindi cambiarne la variante è la classe di scrittura che questo file
+tratta con le pinze. *La resa è già giusta a tutte le bande: quello che si guadagna ripuntandole non
+è un pixel, è che la vetrina nomini la variante che il kit rende* — e il markup che Code Connect
+emette per quei 48 nodi oggi dice `.btn-cta` dove il kit dice `.btn-responsive .btn-cta`.
+
+**🟢 CHIUSO il sotto-punto del raggio, 19/09 (giro 406) — ed erano tre difetti, non uno.** La voce
+qui sopra lo scopava al bottone di sola icona e ai 10 pixel. Misurato:
+
+1. **il raggio**: la regola è `.btn-responsive.btn-default { border-radius: 10px }`, scritta in
+   **pixel** e non in rem, dentro le due media query sotto i 992 — e **non** porta il
+   `:not(.btn-cta)` che invece porta la regola gemella della taglia `xs`. È per questo che in Figma
+   `Size=xs` è pillola e `Size=responsive` no, a parità di numero;
+2. **l'anello di focus**, che è l'unico posto in cui quei 10 si vedono, perché sul tertiary
+   responsive il bottone non dipinge mai;
+3. **il filetto**, che invece dipinge e stava sbagliato: il kit azzera bordo e fondo con
+   `!important` in **ogni stato** sotto i 992, mentre in Figma hover e pressed portavano il blu di
+   interazione a tutte le bande.
+
+Cablati con quattro variabili per modo sul solo `Type=tertiary, Size=responsive`
+(`radius-responsive` 10, `focus-ring-radius-responsive` 13, `border-hover-responsive` e
+`border-pressed-responsive` trasparenti fin sotto i 992), verificati con due anteprime a modo
+esplicito; cancello identico 4/4. Cronaca e trappole in `DIARIO.md`, giro 406.
+
+**Resta aperta la sola vetrina**, per decisione dell'utente del 19/09 (le 48 istanze scambiate a
+mano a `Size=default`): la resa è giusta, a essere sbagliato è il nome della variante e il markup
+che Code Connect ne emette.
+
+## §114 — 🟡 Nessuna variante `State=enabled` di `button-icon` ha l'anello di focus (19/09)
+
+Trovato chiudendo §113. Il set dichiara la property `Focus Ring`, e il nodo `focus-ring` esiste
+**solo** sulle varianti `hover`, `pressed` e `disabled`: sulle nove `State=enabled` (tre taglie ×
+tre tipi) accendere la property non accende niente.
+
+Nel kit focus e hover sono **stati indipendenti** — l'anello è `outline: 3px solid #E47701` su
+`:focus:not(.focus-mouse)` e non richiede il passaggio del mouse — quindi il bottone a riposo col
+fuoco da tastiera oggi non è rappresentabile: chi lo vuole mostrare deve scegliere `State=hover`,
+che però cambia anche fondo e filetto.
+
+- **Perimetro**: 9 varianti di `button-icon`. Da verificare se le famiglie sorelle (`button-solid`,
+  `button-default`) hanno lo stesso buco, perché il modello dell'anello è lo stesso.
+- **Costo**: un nodo `focus-ring` per variante, con la stessa geometria delle sorelle (scatola +3
+  per lato, raggio del bottone +3) e il `visible` legato alla property che già esiste. Non muove
+  nessuna altezza.
+- ⚠ **Prima di eseguirlo va deciso se è un buco o una scelta**: un set che tiene il focus solo
+  dentro gli altri stati è più piccolo, e la regola §7 dice che una scelta deliberata va
+  **dichiarata nella descrizione del set** — oggi non lo è, quindi non si distingue da una
+  dimenticanza.
