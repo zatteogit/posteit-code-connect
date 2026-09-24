@@ -25609,3 +25609,47 @@ all'intero (§117, nuova). E a xs la riga di `cerca-mappa-risultati` era `FIXED`
 nodo**, 17 page su 17, controllo positivo a **135 carrier** (alla cifra). La pubblicazione resta dell'utente.
 
 Cancello: identico 4/4. Relayout forzato sulle 8 righe dei filtri e sulle 4 istanze del riquadro su `index`.
+
+## Giro 417 (24/09) — i commenti aperti, uno per uno
+
+Richiesta dell'utente: *«smistali e chiudi quelli che puoi, compresi i commenti ancora aperti»*, col token REST
+fornito in chat (usato da un file privato nello scratchpad, mai nel repo).
+
+**Il triage.** 34 thread aperti. **22 di un'altra persona** puntano a 4 nodi irrisolvibili (dicembre 2024 – maggio
+2025): la tavola che commentavano non esiste più. **12 su nodi vivi**, gli 11 dell'utente e 1 di ieri
+dell'altra persona. Per trovare l'elemento dentro frame alti migliaia di pixel serve l'**offset** del commento
+(`client_meta.node_offset`) e un hit-test: il nodo più profondo che contiene il punto.
+
+**Che cosa hanno trovato, e com'è finita:**
+
+| thread | trovato | fatto |
+|---|---|---|
+| «allineament» + «colore freccia» (`assistenza-home`) | le `cards-default-icon-05` composte a mano: `title-link` in `FILL` a sinistra dove il kit (`mode-center`) centra, freccia `Illu_Cross/Nero` dove il kit dà `#0047BB` anche in hover | 19 link in `HUG` (Chatta a 63,5 contro 63,63), frecce ricolorate dalla main |
+| «colore della x», «colore icona» (drawer) | X `#0047bb` dove il kit dà `#000000` (`.close` di Bootstrap); frecce dei link nere; icone delle liste `#1a1a1a` dove il kit (SVG senza `fill`) dà `#000000` | X legata a `color/neutral/0` nella main `offcanvas`, 12 frecce dalla main, 20 icone a `neutral/0` |
+| «perché in questo breakpoint sono neri?» (`a05` sm) | lo slot `Box` a sm non era mai stato autorato: mostrava il default di `abstract-advantage` (testi di `cards-detailed-bg-03`, `value-emphasis=False`) | tre righe come le sorelle: «50Gb in 4G+», «€6,99», `#0047bb` |
+| «check colore» (`index` lg) | «Vai a Poste.it» nella navbar gialla blu; il kit lo rende `#1A1C1E` | main `header area=my`: `label/neutral` + `icon/neutral` |
+| «padding per staccare dalla linea viola» (`panel`) | set `NONE` con le varianti a filo del bordo | `VERTICAL`, padding e gap su `section/spacing/default` (40), come la maggioranza |
+| «check» (overlay di `panel`) | l'overlay del padding disegnato a 24 (valore sm), quello del margine a 16 (valore xs), tutti e due scritti a mano | scatole legate ai token, etichette con la rampa (`16 · 24 · 24 · 24`, `16 · 24 · 32 · 32`) |
+| «inserire immagine da kit» (`card-detailed-bg`) | l'atom aveva già la foto del kit; 6 varianti la coprivano con un grigio «SEGNAPOSTO» come override | override tolti |
+| «immagino che diventi un bb» (`figure-table`) | cartiglio COMPONENT | BUILDING BLOCK: nome, pill, 5 colori `tier/internal/*` |
+| «dove sono le varianti per breakpoint?» (`Content sections`) | le 7 fasce guidate dai modi si vedevano a un modo solo | anteprime a 390 · 768 · 992 · 1200; ne sono usciti **due difetti veri** (§118) |
+| «mancano le combinazioni per gli elementi grafici» | la tavola dei contrasti non aveva la soglia 3:1 | gruppo nuovo di 8 coppie; ne è uscito il focus a **2,98** sul fondo pagina (§119) |
+
+⚠ **Due effetti collaterali miei, presi prima di chiudere.** Convertendo `panel` ad auto-layout, l'overlay `misure`
+(ABSOLUTE, figli in `STRETCH`) è cresciuto di 82 e ha **stirato le sue scatole** da 190 a 272: riportato con `resize()`
+all'indietro e spostato a 41,41. Sulla sezione Accessibility, che non hugga, il frame cresciuto sbordava di 465: rifilata.
+
+⚠ **Un rimedio provato e tolto**: legare la variante di `panel-showcase` dentro `content-showcase` a una STRING per modo.
+Cambia banda, ma scarta gli override della main su ogni istanza (trappola nuova in `CLAUDE.md`).
+
+**Il difetto trasversale**, trovato inseguendo il colore delle frecce: un'**icona scambiata perde il colore della main**
+e ricade su `Illu_Cross/Nero`. Censite le 204 bande in 16 parti (zero saltate): **92** icone riparate dalla main
+dell'ospite (20 per banda su `index`: `link` e `card-service`; 12 su `ui-elements-form`), più 8+8+8+12 autorate negli slot
+(`tile-content` di `bacheca`, i `select` di `brand` e `scheda-default`, il `panel` di `bacheca-messaggio`) sul colore del
+kit misurato. Restano le 4 per banda di `list-file-item`, che sono la voce di libreria già segnalata (`-primary33`).
+
+**La chiusura dei thread.** La REST non sa spuntare e cancella solo i commenti propri: **cancellati gli 11 dell'utente**
+(backup fuori dal repo), **risposta** sul thread recente dell'altra persona. Restano **23** thread, tutti suoi (22 orfani +
+quello risolto): 403, quindi la spunta dall'interfaccia (RESIDUI §96).
+
+Cancello: identico 4/4.

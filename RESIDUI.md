@@ -8063,6 +8063,13 @@ per nodo, con id e data, nel file citato.
 > una nota attaccata a un nodo: quando il nodo muore la nota resta, e nessun conteggio di
 > «commenti aperti» dice che è vuota.*
 
+**Aggiornamento del 24/09 (giro 417)**: rifatto il triage via REST col token dell'utente. **34** thread aperti:
+**11 dell'utente**, tutti su nodi vivi e tutti lavorati nel giro (poi **cancellati**, l'unico modo di chiuderli via REST,
+con backup del testo fuori dal repo); **23 di un'altra persona**, di cui **22 su 4 nodi irrisolvibili** (dicembre 2024 –
+maggio 2025) e **1 recente** («allineament» su `assistenza-home`, corretto nel giro e con la risposta sul thread).
+⚠ Restano quei **23**: la cancellazione di un commento altrui risponde 403, quindi **la spunta la mette l'utente
+dall'interfaccia**.
+
 ## ~~§97~~ — CHIUSA il 18/09 (giro 391): il carrier fedele è un PAVIMENTO, non un morsetto
 
 **Decisione dell'utente: la forma fedele.** Ma la misura del kit ha cambiato che cosa vuol dire — e il
@@ -9573,3 +9580,32 @@ chiede i decimali.
 ogni colonna di qualche decimo e può mandare a capo un testo che oggi sta al pixel, cioè muovere altezze che il
 cancello oggi dà per identiche. Serve la previsione per chiusura transitiva degli alias (cfr. la ribasatura del
 01/08) e un cancello dopo relayout forzato. Si esegue come giro a sé.
+
+## §118 — 🟡 `content-showcase` e `content-campaign` non reggono sotto md (24/09, giro 417)
+
+Trovato costruendo le **anteprime per breakpoint** chieste dal commento su `Content sections` (quattro frame per fascia,
+390 · 768 · 992 · 1200, col modo `Responsive` esplicito). Delle sette fasce guidate dai modi, cinque rendono giuste a
+tutte le bande (`content-cards` passa da 1 a 2 a 4 colonne, `content-panel`, `content-search`, `content-stepper`,
+`content-outcome` col fondo giallo a xs, che è del kit: `core.css:6687`). **Due no**:
+
+- **`content-showcase`** contiene `panel-showcase` fissato a `breakpoint=lg`: a xs la colonna del testo si schiaccia e
+  va a capo lettera per lettera (istanza alta 5 774);
+- **`content-campaign`** contiene `banner-campaign` fissato a `breakpoint=lg` con una `campaign-slide` lg che porta 11
+  override: a xs resta solo l'immagine, a sm i testi si sovrappongono.
+
+⚠ **Il rimedio ovvio NON funziona, ed è stato provato**: legare l'asse `breakpoint` dell'istanza annidata a una STRING
+per modo (la forma di `form-row`) fa cambiare variante, ma la sostituzione **scarta gli override della main** (titolo e
+contenuto degli slot) su tutte le istanze, lg compresa. E le istanze create prima del legame non lo ricevono affatto.
+Tolto il legame e la variabile nello stesso giro. La forma giusta è la stessa delle `abstract-*` della stessa page:
+**un asse `breakpoint` sulla fascia**, con ogni variante autorata. Non è un giro di pulizia: gli slot per banda di
+`panel-showcase` hanno nomi incoerenti (`Body XS Left`… nelle definizioni, `Body Right` sull'istanza), e va chiarito
+prima.
+
+## §119 — 🟡 L'anello di focus sul fondo della pagina fa 2,98 (24/09, giro 417)
+
+Emerso aggiungendo a Foundations › Accessibility il gruppo delle coppie per gli **elementi grafici** (soglia 3:1,
+WCAG 1.4.11), che mancava. `color/accessibility/border/focus` (`#E47701`) fa **3,03** sul bianco di card e pannelli e
+**2,98** sul fondo della pagina (`#FDFDFD`): sotto soglia per cinque centesimi, come il blu di hover dei link (4,4975).
+È il colore del kit (`core.css:1367`), quindi non si corregge in Figma: **decisione di palette dell'utente**, e se la
+si prende va segnalata al kit. Il resto del gruppo regge: bordo del campo a riposo 3,15, avviso 3,16, focus, errore
+e valido fra 6,44 e 8,02; il disabilitato (1,70) è esente.

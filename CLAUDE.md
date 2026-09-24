@@ -1320,6 +1320,15 @@ scrittura non sia quella.*
   cambiato**, con la guardia per nodo sull'altezza che solleva: `use_figma` è transazionale,
   quindi il lotto si annulla e il file non vede mai il difetto. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
   della property **non sono l'icona giusta**.
+- ⚠ **Un'icona scambiata PERDE il colore della main e ricade su quello della library** (24/09): il vettore torna
+  legato a `Illu_Cross/Nero` (`#1a1a1a`), che è il default dell'icona remota. Il censimento che lo trova in una
+  chiamata è «vettore d'icona visibile legato a una variabile NON locale»: 92 casi sulle 204 bande e 32 nei drawer,
+  riparati ricopiando i fill del vettore corrispondente nella main dell'ospite (id dell'icona meno il prefisso
+  dell'ospite). Dove l'icona è autorata in uno slot non c'è main a cui rifarsi, e decide il kit.
+- ⚠ **Legare a una STRING per modo la VARIANT di un'istanza ANNIDATA dentro una main non regge** (24/09,
+  `content-showcase`): la variante cambia banda per banda, ma la sostituzione **scarta gli override della main** (testi
+  e slot) su ogni istanza, e le istanze create **prima** del legame non lo ricevono. Regge solo su istanze autorate in
+  pagina (`form-row`); dentro una main il carrier è un asse della main stessa.
 - **Quale dei due portatori dell'icona vince dipende dal caso**: a volte la property, a volte
   lo `swapComponent` sul nodo. Si scrivono **tutti e due** e si rilegge in chiamata pulita.
 - **`swapComponent` si porta dietro gli override del nodo che sostituisce** — tipicamente un
