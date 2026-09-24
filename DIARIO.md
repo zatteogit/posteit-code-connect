@@ -25653,3 +25653,23 @@ kit misurato. Restano le 4 per banda di `list-file-item`, che sono la voce di li
 quello risolto): 403, quindi la spunta dall'interfaccia (RESIDUI §96).
 
 Cancello: identico 4/4.
+
+## Giro 418 (24/09) — residui chiusi dal triage, e la domanda sui pin
+
+- **§115-b**: stile gemello `.component/message/body-strong`, applicato per segmento al «Sospeso» dei quattro
+  `box-message-default-large`.
+- **§7**: `component/stepper/margin-top` era il doppione di `utility/spacing/0-sm-5` (0·32·32·32 ai quattro modi).
+  L'ancora è `row mt-sm-5` (`form-01.shtml:123`, `form-privacy`). L'unico consumatore era il `paddingTop` del main
+  `stepper`: su 16 page e 204 bande (19 622 nodi) non ce ne sono altri. È stato ricollegato all'utility e il
+  doppione è cancellato. Il reperto di pin su `scheda-default` non riproduce più: zero pin `Responsive` discordi
+  sulle 204 bande.
+- **§46**: su `payments-mastercard` l'immagine è scesa su un rettangolo interno 48×32,59 `CENTER/CENTER`, lo stesso
+  modello di `payments-ppevo`. Le 12 istanze scambiate (conti, carte e ui-elements-form × 4 bande) sono tutte box
+  48×32 con inchiostro 48×32,59, cioè il kit.
+- **§50, a metà**: quattro CTA secondarie con l'etichetta di default `Button` sono passate a etichetta del kit e
+  `Padding=responsive`, e rendono 130/205 contro 129,97/204,31. Il resto è scritto nella voce.
+- **Pin di modo**: l'utente propone che i pin di presentazione stiano sui contenitori padre e non sui componenti.
+  Prima di spostarli va misurato se il pin della main arriva alle istanze: CLAUDE.md si contraddice (skill contro
+  §4 del 17/09). Sulle bande il primo quarto conta 44 pin «da main» e decine di ridondanti autorati; i pin `pop`
+  e `mode-dark` sono voluti. Da fare nel prossimo giro.
+- Rimosso l'artefatto `__sonda_form_01.html` rimasto nel kit.

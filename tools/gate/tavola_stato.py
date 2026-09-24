@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le quattro colonne della tavola `STATO — ciclo per schermata` (page «Pagine di esempio»).
+"""Le quattro colonne della tavola `STATO — ciclo per schermata` (page «Pages» (id 11039:77203)).
 
 PERCHE' ESISTE. `PIANO-SCHERMATE.md` dice che la tabella si rigenera e che a mano si
 scrive **solo lo stato**; la tavola Figma invece era compilata a mano, ed era ferma di

@@ -1,5 +1,5 @@
 // Lato Figma della base di misura del ciclo per schermata: legge l'altezza di
-// OGNI frame di pagina su «Pagine di esempio» e la stampa come TSV grezzo.
+// OGNI frame di pagina su «Pages» (id 11039:77203) e la stampa come TSV grezzo.
 //
 // PERCHE' ESISTE. `scratchpad/ciclo-schermate/figma-altezze.json` era stato
 // compilato senza uno strumento, e il 13/08 era stale su quattro pagine (a01,

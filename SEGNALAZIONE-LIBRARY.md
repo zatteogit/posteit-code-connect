@@ -684,3 +684,15 @@ si vedeva l'icona `076a-description`, che nel kit lì non compare mai.
 
 **Richiesta**: la moneta da sola, senza anello, in `Illustrazioni Web` (o fra le icone illustrate), 25×25 o
 scalabile. Quando c'è, si cambia il default di `Icon Type` in un click.
+
+## §21 — `ico-pin`, il pin giallo senza logo (24/09)
+
+**Che cosa manca**: `assets-da/core/img/ico/ico-pin.png` (35×43, @2x 70×86), il pin giallo **pieno, senza logo**.
+Il kit lo usa come illustrazione di sfondo del riquadro azzurro del riepilogo (`.box-summary.box-rack.box-cyan`):
+56×68,8 in basso a destra a xs, 52,09×64 in alto a destra da sm.
+
+**Cercato in library**: niente di equivalente (`Mappe` è un'altra illustrazione). In `Image assets` ci sono i tre pin
+della mappa (`ico-pin-pt`, `-puntoposte`, `-locker`), ma hanno tutti un logo dentro.
+
+**Che cosa è stato fatto**: aggiunto a `Image assets` come componente 70×86 col PNG del kit, terzo gradino della
+cascata degli asset. **Richiesta**: pubblicarlo in `Illustrazioni Web` insieme agli altri pin; quando c'è, si scambia.
