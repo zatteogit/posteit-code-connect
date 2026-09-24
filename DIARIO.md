@@ -25694,3 +25694,15 @@ Cancello: identico 4/4.
 - **§50 chiusa**: `menu` xs·sm allineato a `b01`, `a03`/`b03` sm con etichetta e padding del kit, `b03` su
   `_on-color` neutro (al set è stato aggiunto `Padding=responsive`), `b01`/`menu` md·lg su `button-default`.
 - Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 418, terza parte — le decisioni dell'utente
+
+L'utente ha deciso le voci aperte che aspettavano una persona:
+- **§119**: il focus resta `#E47701`, e lo scarto va al kit (`CENSIMENTO.md` §50; `#DE7200` reggerebbe 3,17 e 3,22).
+- **§106-c**: il gradiente del generatore si tiene. Gli 8 nodi non dicono più «SEGNAPOSTO» ma nominano la decisione.
+- **§103**: i token navy e `green/60` erano già stati cancellati; tolto anche il campione orfano della rampa Green.
+- **§95**: la DEM resta una cattura dichiarata. Il blocco contiene otto catture (4 a tabelle e 4 piatte): tolti i 4
+  duplicati interamente ritagliati, rinominate le catture piatte, completato il cartiglio.
+- **14-quinquies**: gli sr-only non si disegnano. Il file lo fa già: la «label disegnata» del censimento era il
+  placeholder del campo, visibile anche nel kit.
+- **§117**: si farà in un giro dedicato. **§118**: si fa subito.

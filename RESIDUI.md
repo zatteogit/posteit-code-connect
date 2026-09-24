@@ -1227,7 +1227,14 @@ impilando: si chiude trovando chi calcola quella larghezza. Elenco riproducibile
 
 ---
 
-### 14-quinquies. Gli 843 elementi che il kit non mostra mai — censiti il 04/09
+### ~~14-quinquies~~. Gli 843 elementi che il kit non mostra mai — ✅ decisa il 24/09: **sr-only non si disegna**
+
+✅ Decisione dell'utente: *«tutto ciò che è sr-only non deve essere rappresentato in Figma»*, con l'informazione tenuta
+in Code Connect (property su un nodo spento, o testo del template). Verificato il 24/09 che il file lo fa già: la
+«label disegnata su `abstract-search`» della tabella sotto **era il placeholder del campo**, che nel kit è visibile
+anch'esso (`cerca.shtml:86`), e la legend di `form-fieldset` è un TEXT spento legato a `Legend` e letto dal template
+con la property `sr-only`. Niente da togliere.
+
 
 Nasce dal thread «vanno resi tutti visibili come fatto per fieldset». Censito il kit su tutte e
 50 le pagine (`scratchpad/btnd/sonda_sronly.mjs`, `sronly.json`): **1146 elementi con una classe
@@ -8065,7 +8072,16 @@ invisibili, quindi danno `hug = 0`, e in quello stato un frame `HUG` non collass
 scatola per costruzione), i viewport con dentro una pagina più alta, il ripple più grande del
 bottone, i due `animation-0N-objgroup`, e la cattura DEM su Extra (§95).
 
-## §95 — ⚪ La cattura DEM su `Extra` è un incollato, e porta tre debiti (17/09)
+## ~~§95~~ — La cattura DEM su `Extra`: ✅ chiusa il 24/09 — **cattura dichiarata, ripulita** (decisione dell'utente)
+
+✅ I quattro `Group` duplicati, tutti sotto il bordo del proprio frame e quindi interamente ritagliati, sono tolti (zero
+pixel mossi). ⚠ Il blocco non contiene quattro catture ma **otto**: le quattro `DEM … · cattura N` a tabelle e le
+quattro ex «Page N», che sono catture **piatte** delle stesse email (vettori e rettangoli): rinominate
+`DEM <w>w · cattura piatta N`, e i loro `Frame` → `email`. Il cartiglio dichiara ora che sono catture di riferimento
+e non componenti (e «la larghezza e fissa» è diventato «è fissa»). I nomi dei livelli interni restano quelli della
+cattura: rinominarli vorrebbe dire inventarne il ruolo. ⚠ La page `Extra` tiene i blocchi sciolti, fuori da una
+SECTION: condizione preesistente, non toccata.
+
 
 Trovata dal censimento §94, e non è un difetto di resa: il blocco `DEM` (18474:115528) tiene
 quattro catture di una email modellate come **tabelle annidate** (`Table › Body › Row › Data`),
@@ -8715,7 +8731,12 @@ componente.
 
 Testo originale della voce:
 
-### §103-a — ⛔ `color/navy/premium` e `color/display/surface/premium`: la regola c'è, la classe no
+### ~~§103-a~~ — `color/navy/premium` e `color/display/surface/premium`: ✅ chiusa (24/09, decisione dell'utente)
+
+✅ I due token erano già stati cancellati dal giro del 18/09 (zero variabili `premium` nel file, riletto il 24/09); la
+navbar mai collegata resta **segnalata al kit** in `CENSIMENTO.md` §44-bis. Decisione dell'utente del 24/09: se il kit
+risponde che è un pezzo vero, il token rinasce col componente.
+
 
 `#002E5D`. Il CSS esiste — `#content-navbar.content-navbar-premium { background-color: #002e5d }`,
 `core.css:8519-8520` — e **`content-navbar-premium` non compare in nessun markup del kit**: zero
@@ -8733,7 +8754,7 @@ il kit ha perso che un token di troppo — e in quel caso la voce va in `CENSIME
 | token | valore | stato |
 |---|---|---|
 | ~~`input/state/background-success`~~ | `#047B42` | ✅ **CHIUSA il 18/09 (giro 382): l'ancora c'è, ed è dentro un SVG.** `assets-da/app/generic/img/input-state-success.svg` — un badge 18×13 `rx 6.5` col fill `#047B42` e la spunta bianca — usato da `.object-state.state-success::after` (`core.css:7981`) e reso tre volte in `pills-light-genericform-otherelements.html`, più un `<img>` diretto in `pills-light-genericform.html`. Il grep del CSS rispondeva zero **perché il colore sta nel file dell'asset**, e la descrizione del token quell'ancora ce l'aveva già scritta: a sbagliare era il censimento, che ha guardato solo il testo del CSS |
-| `color/green/60` | `#00A751` | ⛔ **è un gradino inventato, e il predicato che la voce chiedeva risponde NO.** La rampa la dichiara il **kit**, in `assets-da/core/css/dls/_variables.scss`, e ha **due** gradini: `$color_success_40: #006d36` e `$color_success_95: #EFF9EC`. Il `#00A751` non compare in nessuna forma in tutto il kit. Censimento sui quattro carrier: alias **0**, stili **0** su 132, `boundVariables` **1 su 175 632 nodi** — e quell'uno è il suo campione in tavola — property **0**. Scritto nella descrizione; **la cancellazione la fa l'utente**, e il campione va rimosso insieme |
+| ~~`color/green/60`~~ | `#00A751` | ✅ **cancellato** (variabile già assente al 24/09; il campione orfano «60 #00A751» della rampa Green su Foundations tolto il 24/09, decisione dell'utente). ⛔ **era un gradino inventato, e il predicato che la voce chiedeva risponde NO.** La rampa la dichiara il **kit**, in `assets-da/core/css/dls/_variables.scss`, e ha **due** gradini: `$color_success_40: #006d36` e `$color_success_95: #EFF9EC`. Il `#00A751` non compare in nessuna forma in tutto il kit. Censimento sui quattro carrier: alias **0**, stili **0** su 132, `boundVariables` **1 su 175 632 nodi** — e quell'uno è il suo campione in tavola — property **0**. Scritto nella descrizione; **la cancellazione la fa l'utente**, e il campione va rimosso insieme |
 | ~~`color/feedback/background/notification`~~ | `#FF0000` | **CHIUSA il 17/09 (giro 376)**: è reso, e l'ancora non stava in un altro foglio — il kit scrive `background-color: **red**`, la parola chiave, non l'esadecimale (`core.css:7930`), quindi un grep dell'hex risponde zero. Il censimento dei pseudo-elementi lo trova su `.icon.icon-alert::before`, 28 occorrenze su 7 pagine, 9,59×9,59 r=50% col bordo 1px colorato dal contesto (`#eedc00` su navbar, `#F2F8FF` su fedbar) |
 
 ### ~~§103-c~~ — `#DBE8F8`: ✅ colonna 3 chiusa il 24/09 (giro 418)
@@ -8928,7 +8949,12 @@ questa.
 | `-01` · `-02` · `-04` · `-05` | sì | 3 · 2 · 1 · 2 | sì |
 | `-03` · `-06` | sì | **0** | sì |
 
-### §106-c — 🟡 Il gradiente segnaposto di `landing`/`premium`: Figma lo riproduce, e nessuno l'ha scelto
+### ~~§106-c~~ — Il gradiente segnaposto di `landing`/`premium`: ✅ decisa il 24/09 — **(a) tenuto, dichiarato**
+
+✅ Decisione dell'utente: resta finché il kit non risponde (`CENSIMENTO.md` §45). Gli 8 nodi (`landing` e `premium` ×
+quattro bande) si chiamavano «SEGNAPOSTO: …», cioè il vocabolario di un difetto aperto contro la regola §7: rinominati
+`content-multiwrap · gradiente inline del kit, tenuto di proposito (decisione 24/09, CENSIMENTO §45)`.
+
 
 `CENSIMENTO.md` §45. Le due pagine portano la fascia `mode-dark` con uno `style` inline che è
 l'output di un generatore (`#020024 → #79096F` con alfa `0.7819328414959734` → `#C900FF`), e le due
@@ -9648,6 +9674,10 @@ e riflessi prima e dopo. Chiude anche `component/tile/field/gap`, che oggi vale 
 
 ## §117 — 🟡 La famiglia `tech/grid/width/*` è arrotondata all'intero (24/09, giro 416)
 
+**Decisione dell'utente (24/09): si corregge, in un giro dedicato** — decimali del kit, previsione per chiusura
+transitiva degli alias, cancello dopo relayout forzato.
+
+
 Trovata nel giro 416 misurando la fila dei filtri di `cerca-mappa`, che a md rendeva 110,5 dove il kit dà 110,33.
 **Tutti** i token `tech/grid/width/{container,content}/col-N` hanno valori interi, mentre il kit rende percentuali
 della riga: `container/col-10` md vale **803** contro **803,33** (964 × 10/12), `col-1` md 80 contro 80,33, `col-5`
@@ -9681,7 +9711,11 @@ Tolto il legame e la variabile nello stesso giro. La forma giusta è la stessa d
 `panel-showcase` hanno nomi incoerenti (`Body XS Left`… nelle definizioni, `Body Right` sull'istanza), e va chiarito
 prima.
 
-## §119 — 🟡 L'anello di focus sul fondo della pagina fa 2,98 (24/09, giro 417)
+## ~~§119~~ — L'anello di focus sul fondo della pagina fa 2,98: ✅ decisa il 24/09 — **Figma resta, si segnala al kit**
+
+✅ Decisione dell'utente: `#E47701` resta com'è (fedeltà); lo scarto è in `CENSIMENTO.md` §50 come difetto del kit da
+segnalare.
+
 
 Emerso aggiungendo a Foundations › Accessibility il gruppo delle coppie per gli **elementi grafici** (soglia 3:1,
 WCAG 1.4.11), che mancava. `color/accessibility/border/focus` (`#E47701`) fa **3,03** sul bianco di card e pannelli e
