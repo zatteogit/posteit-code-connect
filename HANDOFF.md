@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 415) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 416) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -27,6 +27,11 @@ variabili `⛔ DEPRECATA`, cancellate nel giro 414 (1075 variabili).
 **Giro 415**: `bacheca` senza wrapper (le 24 `tile-field` portano il padding del `.tile-wrap` come in `conti` e
 `carte`); `text-field` alla misura del kit sul prefisso (`phone-choice` 91,59) e sui centesimi (60).
 
+**Giro 416**: chiuse tutte le voci dell'elenco qui sotto che non dipendono da una persona. L'addon di `text-field`
+ha i tre colori del kit (`state=feedback`); in `box-message-rack-custom` c'è la moneta di libreria al posto del PNG
+incollato; le chip di `cerca-mappa` sono su `button-group-chip`, e la fila è al box della colonna `p-0` (era +12).
+Il censimento §72a-bis è verde. Nuova §117: la griglia `tech/grid/width/*` è arrotondata all'intero.
+
 ## Due rami paralleli, uniti il 24/09
 
 - **PR #91** (giri 393-406, 18-19/09, altra sessione): la pagina **«Composizione»** (come si compone ogni tipo di
@@ -53,18 +58,13 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
 
 ## Aperto, in ordine di utilità
 
-1. **`cerca-mappa` e `cerca-mappa-risultati` composte a mano** con chip sciolte: ora migrabili a `button-group-chip`,
-   ma prima si decide con la misura se le sfumature bianche di `.slick-scroll-filter` sono della fascia o del gruppo
-   (§72z-duodecies).
-2. **`ico-generic-patrimonio`** (`box-rack`, 4 pagine) non è né nel file né identico in library: ci sono illustrazioni
-   sul tema da confrontare (§72z-terdecies). ⚠ I quattro loghi di carte che avevo dato per mancanti stanno in
-   library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
-3. ~~**`form-row` legata alla banda**~~ — ✅ **fatta il 24/09 (giro 413)**: le 38 `form-row` del file di stress legano
-   `component/form-row/breakpoint` sulla property `breakpoint`.
-4. `text-field`: ~~centesimi 61 contro 60~~ e ~~`phone-choice` 94 contro 91,59~~ ✅ **fatte (giro 415)**; resta il
-   colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette, dell'utente** (§72z-undecies).
-5. I preferiti di `Image assets` si vedono da un altro file solo se quei componenti sono **pubblicati** con la
-   libreria. La pubblicazione resta una decisione umana — e prima va rifatto il censimento §72a-bis.
+1. ~~`cerca-mappa` composte a mano~~, ~~`ico-generic-patrimonio`~~, ~~`form-row` legata alla banda~~, ~~`text-field`~~:
+   ✅ **fatte (giri 413-416)**. `ico-generic-patrimonio` ha un'equivalente di libreria; l'asset vero resta chiesto in
+   `SEGNALAZIONE-LIBRARY.md` §20.
+2. **§117 — la griglia `tech/grid/width/*` arrotondata all'intero** (sotto il mezzo pixel, 48 token, tutte le bande):
+   la correzione è un giro a sé, con previsione e cancello.
+3. **La pubblicazione** è una decisione umana. Il censimento §72a-bis è verde al 24/09 (267 owner, 479 property, 0
+   senza nodo): va rifatto se prima della pubblicazione si toccano le property.
 
 ## Da sapere prima di ripartire
 

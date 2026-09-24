@@ -25553,3 +25553,59 @@ decisione di palette, dell'utente.
 
 Cancello: identico 4/4 due volte, dopo `bacheca` e il prefisso (relayout forzato su 20 frame) e dopo i
 centesimi (relayout forzato sulle 12 istanze).
+
+## Giro 416 (24/09) — «chiudi tutto il residuo»: l'addon, la moneta, le chip di `cerca-mappa`, il censimento
+
+Richiesta dell'utente: *«vai chiudi tutto il residuo»*, cioè le voci ancora aperte nell'elenco del giro 415.
+
+**1. Il colore dell'addon di `text-field`, che avevo lasciato come «decisione di palette».** Non lo era: la
+fedeltà decide, e il kit dice **tre** colori, non uno. A riposo `.input-group-addon` non ha un colore in `core.css`,
+quindi vale il `#555555` di Bootstrap (tutti gli addon di sei pagine); con un feedback `.has-error|warning|success
+.input-group-addon { color: inherit }` (`core.css:5012-5017`) dà `#1a1c1e`; disabilitato `#909194`. Il selettore di
+`phone-choice` è un `.form-control` e resta `#1a1c1e`, mentre la virgola dei centesimi, che è il `::before`
+dell'addon, eredita il grigio: in Figma era `#5d5e61` (`color/neutral/40`), cioè un terzo grigio che il kit non ha.
+Nuovi `color/gray/addon` (primitivo, sulla scia di `color/gray/legend`) e `input/addon/color` (Component, accanto a
+`input/state/*`). ⚠ **Il primo modello era sbagliato, e l'ha detto un'istanza usa-e-getta**: il colore di feedback
+scritto come override sui due atom annidati nelle nove varianti con feedback **spariva cambiando il `type`** del
+prefisso (`phone` → `monetary`), perché un override su un'istanza annidata non sopravvive al cambio di variante. Il
+colore è andato nell'atom, come `state=feedback` (tre varianti nuove, testo su `text`), e le nove varianti del
+campo accendono quello stato da sole: zero override, e il `type` si cambia senza perdere niente. Template
+Code Connect: `feedback` mappato a nessuna classe, perché nel markup la emette il `.form-group`; fotografie
+`varianti-vive.txt` e `component-props-ricco.json` allineate, `check_template_enums` a zero.
+
+**2. `ico-generic-patrimonio`.** La moneta del kit è 25×25. Fra i cinque candidati della library il più vicino è
+**`Patrimonio e Rendimenti`**: la stessa moneta, dentro un anello. In `box-message-rack-custom` ho trovato due difetti
+in uno. Il rettangolo «Asset patrimonio» portava il **PNG del kit incollato** come fill IMAGE, cioè la cosa che la
+regola sulle icone vieta; ed era spento, per cui in pagina si vedeva `076a-description`, un'icona che nel
+`.box-rack.box-cyan` del kit non compare mai. Ora l'equivalente remoto sta nella scatola del kit, è il default di
+`Icon Type` (property ripuntata, id conservato: le istanze la seguono) e porta il nome
+`ico-generic-patrimonio → Patrimonio e Rendimenti (equivalente di libreria)`. Segnalazione aperta:
+`SEGNALAZIONE-LIBRARY.md` §20.
+
+**3. Le chip di `cerca-mappa` e `cerca-mappa-risultati`.** La domanda aperta («le sfumature sono della fascia o del
+gruppo?») si è chiusa leggendo `cerca.css`: sono pseudo-elementi di `.slick-scroll-filter`, e il `::before` si
+posiziona sul `.content-filter-button` (`left: 6.875rem`), che è fratello del gruppo. Sono quindi della fascia, e in
+Figma stavano già lì. Migrazione, per le 8 bande:
+- istanza di `button-group-chip`, con le chip spostate una per risoluzione nello slot `Items`;
+- materializzazione dello slot da sola nella sua chiamata, default tolti per posizione;
+- slot a `3/0/3/0` (`.slick-slider .slick-list`, `cerca.css:43`).
+
+Pose delle chip **identiche alla fotografia su 8 bande su 8**, e la riga ora ritaglia a tutte le bande come
+la `.slick-list` del kit (a xs prima non lo faceva).
+
+⚠ **Misurando la fila, è uscito un difetto della fascia che nessun cancello di altezza poteva vedere**: tutta la fila
+stava **12px a destra a tutte le bande** (pulsante 22 · 74 · 122,5 · 127 contro 10 · 62 · 110,33 · 115 del kit).
+La colonna del kit è `col-md-10 col-md-push-1 col-structure p-0`, e il `p-0` le dà il **box**, non il contenuto. Il
+primo carrier provato, due frame vuoti con `itemSpacing: -12` attorno a una colonna `FILL`, **non funziona**: un gap
+negativo non allarga un figlio `FILL` (resta 390). Quello che regge è una colonna `FIXED` al box, centrata dalla
+riga (`counterAxisAlignItems: CENTER`) e sbordante di 12 per lato. Il box lo lega il nuovo
+`tech/grid/width/container/recipe/xs-12-md-10`, gemello della ricetta di contenuto; a xs, dove il box è fluido e
+nessun numero per modo è fedele, 414: scelta dichiarata. Risultato: 10 · 62 · 110,5 · 115, frecce e sfumatura
+trascinate con la fila. Il mezzo decimo di md ha una causa scritta: la famiglia `tech/grid/width/*` è arrotondata
+all'intero (§117, nuova). E a xs la riga di `cerca-mappa-risultati` era `FIXED` 277 in una banda da 414 e sbordava
+(142 + 277): ora è 277 per costruzione.
+
+**4. Il censimento §72a-bis prima della pubblicazione: verde.** 267 owner, 479 property non-VARIANT, **0 senza
+nodo**, 17 page su 17, controllo positivo a **135 carrier** (alla cifra). La pubblicazione resta dell'utente.
+
+Cancello: identico 4/4. Relayout forzato sulle 8 righe dei filtri e sulle 4 istanze del riquadro su `index`.

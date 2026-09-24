@@ -666,3 +666,21 @@ richiesta meno urgente: l’equivalente rende la pagina leggibile, ma la scena �
 
 **Aggiunta alla richiesta**: la chiave anche nella library web, così il file non deve pescare da
 Zenit.
+
+## §20 — `ico-generic-patrimonio`, la moneta del riquadro informativo (24/09)
+
+**Che cosa manca**: `assets-da/app/generic/img/ico-generic-patrimonio.png` (25×25, @2x 50×50), una moneta gialla
+con l'euro su fondo trasparente. È il `<img>` di `.box-rack.box-cyan` in `myposte/index.shtml:372` e nella demo
+`pills-light-genericform-otherelements.html:86`: l'unica illustrazione che il kit mette in quel riquadro.
+
+**Cercato in library**: `Patrimonio` e i due `Scopri il Patrimonio` sono scene con persone (128×120, 230×160),
+`Gestione patrimoniale` è un grafico. Il più vicino è **`Patrimonio e Rendimenti`** (40×40): la stessa moneta
+gialla con l'euro, ma dentro un anello a due colori.
+
+**Che cosa è stato fatto**: in `box-message-rack-custom` l'equivalente di libreria sta nella scatola del kit
+(25×25), col nome `ico-generic-patrimonio → Patrimonio e Rendimenti (equivalente di libreria)`, ed è il valore di
+default di `Icon Type`. Prima c'era un rettangolo col PNG del kit incollato come fill IMAGE, spento, e al suo posto
+si vedeva l'icona `076a-description`, che nel kit lì non compare mai.
+
+**Richiesta**: la moneta da sola, senza anello, in `Illustrazioni Web` (o fra le icone illustrate), 25×25 o
+scalabile. Quando c'è, si cambia il default di `Icon Type` in un click.

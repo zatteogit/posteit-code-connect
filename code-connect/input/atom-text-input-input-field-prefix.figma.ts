@@ -24,8 +24,13 @@ const type = instance.getEnum('type', {
 
 // Lo stato disabilitato aggiunge la classe dell'addon: testo grigio, bordo
 // inferiore tratteggiato e icona decorativa nascosta (core.css 5248-5257).
+// `feedback` NON e' una classe dell'addon: e' il colore che l'addon eredita
+// quando il `.form-group` porta `has-error|has-warning|has-success`
+// (`color: inherit`, core.css 5012-5017). A riposo l'addon resta al #555 di
+// Bootstrap. La classe la emette il campo di testo, quindi qui non c'e' niente.
 const stateClass = instance.getEnum('state', {
   enabled: '',
+  feedback: '',
   disabled: 'input-group-addon-disabled',
 })
 const isDisabled = stateClass === 'input-group-addon-disabled'

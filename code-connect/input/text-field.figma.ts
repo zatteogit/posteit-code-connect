@@ -168,7 +168,10 @@ const control = needsGroup
 //    `state=enabled|disabled` e dal 23/09 le varianti `state=disabled` del campo
 //    portano prefisso e suffisso a `state=disabled` (prima restavano `enabled`,
 //    e il prefisso di un campo disabilitato si disegnava attivo). Il template
-//    dell'atom emette `input-group-addon-disabled` da solo.
+//    dell'atom emette `input-group-addon-disabled` da solo. Dal 24/09 (giro 416)
+//    anche il feedback scende: le varianti `feedback=error|warning|valid` portano
+//    gli addon a `state=feedback`, che in Figma e' il colore del testo ereditato
+//    (`color: inherit`, core.css 5012-5017) e nel markup non aggiunge classi.
 // 5) `form-group-abs` è la classe dell'etichetta flottante ed è su TUTTI i campi
 //    del kit: non è modellata in Figma, la emetto sempre. Se esistesse un campo
 //    con etichetta fissa servirebbe una variante.

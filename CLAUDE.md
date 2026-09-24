@@ -114,8 +114,8 @@ lavora. Tutto il resto si apre su richiesta.
   143 marcatori su 9 set, quattro impronte identiche. ⚠ **Dal 12/09 sono 135 su 8**: `push-1` e i suoi otto carrier sono stati rimossi da `grid-column` (decisione dell'utente) perche' la centratura della riga ha sostituito il modello, e nessuna delle 72 istanze la accendeva. *Il censimento delle property senza nodo
   (`tools/gate/tier.js` non lo fa: predicato, perimetro e controllo positivo stanno in RESIDUI
   §72a-bis, **scritta il 18/09** — fino ad allora quel rimando non aveva un bersaglio) va rifatto
-  prima di ogni pubblicazione, perche' il dialogo lo dice solo a chi lo apre.* Ultima corsa 18/09:
-  **verde su 267 owner e 473 property non-VARIANT, 17 page su 17** — e il perimetro va contato
+  prima di ogni pubblicazione, perche' il dialogo lo dice solo a chi lo apre.* Ultima corsa 24/09:
+  **verde su 267 owner e 479 property non-VARIANT, 17 page su 17, 135 carrier nel controllo positivo** — e il perimetro va contato
   sulle page **tutte**, separatori `---` compresi, perche' un set finito li' dentro sarebbe
   invisibile proprio al censimento che deve autorizzare la pubblicazione.
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,

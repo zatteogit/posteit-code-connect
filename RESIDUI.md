@@ -4740,6 +4740,12 @@ Per tipo: **TEXT 167 · BOOLEAN 163 · SLOT 120 · INSTANCE_SWAP 23**.
 > confrontabile; ma finché non erano visitate, *un set finito lì dentro sarebbe stato invisibile al
 > censimento che doveva autorizzare la pubblicazione.* Un separatore è una page a tutti gli effetti.
 
+**Ri-corsa il 24/09 (giro 416), prima di qualunque pubblicazione — verde**: 267 owner, **479** property non-VARIANT
+(TEXT 167 · BOOLEAN 164 · SLOT 121 · INSTANCE_SWAP 27), **0 senza nodo**, 17 page su 17 separatori compresi, e il
+controllo positivo di nuovo alla cifra: **135 carrier** (Action 132 · Navigation 1 · Layout 2). Le sei property in
+più rispetto al 18/09 sono quelle nate nel frattempo (`has-suffix`, lo slot `Items` di `button-group-chip`, …), e
+tutte hanno il loro nodo.
+
 **Il controllo positivo, che è ciò che rende credibile lo zero.** Uno zero si legge identico a un
 predicato rotto, quindi va falsificato: il censimento conta anche i nodi **«<prop> · carrier per
 Code Connect»** e trova **135 carrier su 8 set** — `button-default` 40 · `button-icon` 36 ·
@@ -5170,8 +5176,15 @@ per il controllo. Lo copre già `type=phone-choice`.
 - ~~**`phone-choice` 94 contro 91,59**~~ — ✅ **chiusa il 24/09 (giro 415)**: il padding passa dal frame
   `prefix` all'atom per tipo (`phone`/`monetary` 8/8, `phone-choice` 8/4), frame `suffix` azzerato di
   conseguenza; 224 riflessioni del prefisso sulle Pages identiche;
-- **il colore dell'addon**: il kit rende `#555555` (default di Bootstrap mai ristilato, già fra i «fuori
-  palette»), l'atom `#1a1c1e`. È una decisione di palette, non di modello: all'utente.
+- ~~**il colore dell'addon**~~ — ✅ **chiusa il 24/09 (giro 416)**, e la misura ha detto più di quanto chiedeva la
+  voce: i colori sono **tre**, decisi dal contesto. A riposo `#555555` (il default di Bootstrap, che `core.css` non
+  ristila: 13+1+2 addon su `ui-elements-form` e tutti quelli di form-01, vol-01, bacheca, conti e login); con un
+  feedback `color: inherit` → `#1a1c1e` (`core.css:5012-5017`); disabilitato `#909194`. Il selettore di
+  `phone-choice` è un `.form-control` e resta `#1a1c1e`; la virgola dei centesimi è il `::before` dell'addon e
+  eredita `#555555` (in Figma era `#5d5e61`, un terzo grigio). Nuovi `color/gray/addon` (primitivo) e
+  `input/addon/color` (Component); l'atom ha un valore d'asse in più, `state=feedback`, che le nove varianti con
+  feedback di `text-field` accendono da sole. ⚠ Il colore NON poteva stare in un override sulla main: su
+  un'istanza usa-e-getta, cambiando il `type` del prefisso l'override spariva e il simbolo tornava grigio.
 
 Template Code Connect allineato (`has-suffix`, suffisso dopo l'input, divergenza 4 chiusa); fotografia
 `scratchpad/component-props.json` aggiornata su tre voci che il 18/09 non conosceva. Cancello identico 4/4
@@ -5224,10 +5237,17 @@ file*: da libreria non ci sarebbe riuscito.
 Cancello identico 4/4 dopo relayout forzato su un consumatore.
 
 **Resta aperto**:
-- **le bande di `cerca-mappa` e `cerca-mappa-risultati` sono ancora composte a mano** con le chip sciolte. Migrarle
-  a `button-group-chip` è ora possibile, ma nel kit la riga sta dentro `.slick-scroll-filter` con due sfumature
-  bianche ai lati (`cerca.css:33-62`, visibili solo se lo slider ha la freccia attiva) che il gruppo non modella:
-  si decide lì se le sfumature sono della fascia o del gruppo, con la misura;
+- ~~**le bande di `cerca-mappa` e `cerca-mappa-risultati` composte a mano**~~ — ✅ **chiusa il 24/09 (giro 416)**. Le
+  sfumature sono della **fascia**: sono pseudo-elementi di `.slick-scroll-filter`, che avvolge il gruppo, e il
+  `::before` si posiziona sul `.content-filter-button` (`left: 6.875rem`), che è un fratello del gruppo — e in Figma
+  stavano già lì, sorelle della riga. Le 8 bande hanno ora un'istanza di `button-group-chip` con le 9 (o 3) chip
+  nello slot `Items`, pose identiche alla fotografia su 8 bande su 8; lo slot porta `3/0/3/0`
+  (`.slick-slider .slick-list`, `cerca.css:43`) invece dell'8 del gruppo. Di passaggio, due difetti della fascia:
+  (1) la fila stava **12px a destra a tutte le bande** perché la colonna del kit è `p-0` (prende il box, non il
+  contenuto): ora la colonna è `FIXED` al box — nuovo `tech/grid/width/container/recipe/xs-12-md-10`, gemello
+  della ricetta di contenuto — centrata dalla riga e sbordante di 12 per lato, e rende 10 · 62 · 110,5 · 115 contro
+  10 · 62 · 110,33 · 115 del kit (a xs, dove il box è fluido, 414: scelta dichiarata); (2) a xs la riga di
+  `cerca-mappa-risultati` era `FIXED` 277 in una banda da 414 e sbordava: ora è 277 per costruzione;
 - **le tre forme del kit** (`scroll-content-x` con `ul`, senza — che va a capo —, e label dirette dentro slick)
   non hanno una property che le distingua. Si differenziano solo quando le chip non stanno nella larghezza, e in
   produzione la forma che va a capo ha sempre poche chip: nessun asse finché un consumatore non lo chiede.
@@ -5334,9 +5354,14 @@ guardava i componenti **del file**, e una library che il file non ha ancora impo
 trovato» nel file non è un «non esiste» nella library.* Aggiunti in coda ai preferiti del `Logo` (8 in tutto);
 Mastercard resta la copia di `Image assets`, perché quella della library non scala col riquadro (§16).
 
-**Aperto, e ora è uno solo**: `ico-generic-patrimonio` (`box-rack`, 4 pagine). In library ci sono illustrazioni sul
-tema (`Patrimonio`, `Scopri il Patrimonio`, `Variant=ScopriPatrimonio`), da confrontare col disegno del kit prima di
-scegliere un'equivalente (direttiva 16/08) o di aggiungerlo a `Image assets`.
+~~**Aperto, e ora è uno solo**: `ico-generic-patrimonio`~~ — ✅ **chiusa il 24/09 (giro 416)**. Il disegno del kit è
+una moneta gialla con l'euro, 25×25; fra i cinque candidati della library il più vicino è **`Patrimonio e
+Rendimenti`** (la stessa moneta dentro un anello). In `box-message-rack-custom` c'era un rettangolo col **PNG del kit
+incollato** come fill IMAGE, spento, e al suo posto si vedeva `076a-description`, che nel `.box-rack.box-cyan` del kit
+non compare mai (la demo e `myposte/index` portano sempre la moneta). Ora l'equivalente remoto sta nella scatola del
+kit, è il default di `Icon Type` (id della property conservato) e ha il nome `ico-generic-patrimonio → Patrimonio e
+Rendimenti (equivalente di libreria)`; icona e rettangolo tolti. La richiesta dell'asset vero è
+`SEGNALAZIONE-LIBRARY.md` §20.
 
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
@@ -9533,3 +9558,18 @@ Misurato il 24/09 (giro 413, dettaglio in `DIARIO.md`). Kit (`conti`, 1334): `.t
 — padding legato, gap su `component/tile/field/gap` riportato a 4, etichetta `.component/form/label`; (3) dare
 alle 24 di `bacheca` gli override che conservano la loro resa (o correggerle, secondo il punto 1); (4) cancello
 e riflessi prima e dopo. Chiude anche `component/tile/field/gap`, che oggi vale il 2 sbagliato della main.
+
+## §117 — 🟡 La famiglia `tech/grid/width/*` è arrotondata all'intero (24/09, giro 416)
+
+Trovata nel giro 416 misurando la fila dei filtri di `cerca-mappa`, che a md rendeva 110,5 dove il kit dà 110,33.
+**Tutti** i token `tech/grid/width/{container,content}/col-N` hanno valori interi, mentre il kit rende percentuali
+della riga: `container/col-10` md vale **803** contro **803,33** (964 × 10/12), `col-1` md 80 contro 80,33, `col-5`
+md 402 contro 401,67, `col-7` md 562 contro 562,33. Lo scarto è sempre sotto il mezzo pixel, e la causa è scritta
+qui, quindi per la regola della tolleranza il residuo è **nominato**. Non è ancora **corretto**, però: il valore
+che il kit USA è frazionario e intenzionale (una percentuale, non un rem arrotondato), quindi la fedeltà
+chiede i decimali.
+
+**Perché non l'ho fatto di passaggio**: 48 token con consumatori su tutte le 204 bande. Cambiare i valori sposta
+ogni colonna di qualche decimo e può mandare a capo un testo che oggi sta al pixel, cioè muovere altezze che il
+cancello oggi dà per identiche. Serve la previsione per chiusura transitiva degli alias (cfr. la ribasatura del
+01/08) e un cancello dopo relayout forzato. Si esegue come giro a sé.

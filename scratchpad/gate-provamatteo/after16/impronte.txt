@@ -312,3 +312,7 @@ giro 414 — tile-field alla ricetta del .tile-wrap (46 → 69), 184 istanze rip
 giro 415 — bacheca senza wrapper tile-wrap (24 istanze), prefisso di text-field con il padding nell'atom (phone-choice 91,59),
 centesimi a 60 (box FIXED 36). Relayout forzato su 20 frame e sulle 12 istanze con i centesimi.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 416 — addon a tre colori (state=feedback), moneta di libreria in box-message-rack-custom, chip di cerca-mappa su
+button-group-chip + fila al box della colonna p-0, censimento §72a-bis verde. Relayout forzato su 8 righe e 4 istanze.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
