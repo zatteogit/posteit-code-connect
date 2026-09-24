@@ -1,0 +1,1467 @@
+{
+ "pagine": 51,
+ "larghezze": [
+  1334,
+  414
+ ],
+ "saltate": [],
+ "righe": [
+  {
+   "posizione": "panel-cards-service > cards-wrap > panel-heading · - · icon-round.icon-round-yellow",
+   "n": 12,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 6,
+   "ids": {
+    "015a-account-balance-wallet-m": 2,
+    "066a-credit-card-m": 2,
+    "080a-person-m": 2,
+    "064a-sim-card-m": 2,
+    "048a-savings-m": 2,
+    "070a-local-shipping-2-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > social-bar-container > social-bar · - · icon-round.icon-round-blue",
+   "n": 490,
+   "pagine": [
+    "home",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "posteid",
+    "milano-cortina",
+    "ui-elements-form"
+   ],
+   "icone": 5,
+   "ids": {
+    "503a-facebook-c": 98,
+    "505a-twitter-c": 98,
+    "507a-linkedin-c": 98,
+    "506a-youtube-c": 98,
+    "504a-Instagram-c": 98
+   }
+  },
+  {
+   "posizione": "list-inline-basic > switch > lever · -",
+   "n": 14,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 4,
+   "ids": {
+    "048a-savings-m": 2,
+    "067a-redeem-m": 4,
+    "070a-local-shipping-2-m": 4,
+    "068a-face-m": 4
+   }
+  },
+  {
+   "posizione": "form-group-abs > input-group > input-group-addon · link",
+   "n": 10,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 4,
+   "ids": {
+    "012a-calendar-month-m": 2,
+    "016b-visibility-on-m": 4,
+    "016a-visibility-off-m": 2,
+    "062a-my-location-m": 2
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > social-bar-container-right > social-bar · - · icon-round.icon-round-blue",
+   "n": 8,
+   "pagine": [
+    "hub-scheda"
+   ],
+   "icone": 4,
+   "ids": {
+    "503a-facebook-c": 2,
+    "505a-twitter-c": 2,
+    "507a-linkedin-c": 2,
+    "083a-mail-m": 2
+   }
+  },
+  {
+   "posizione": "container-switch > list-inline-basic > link-lever · link",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 4,
+   "ids": {
+    "048a-savings-m": 2,
+    "067a-redeem-m": 2,
+    "070a-local-shipping-2-m": 2,
+    "068a-face-m": 2
+   }
+  },
+  {
+   "posizione": "box-body > btn-container > btn-default · btn",
+   "n": 8,
+   "pagine": [
+    "profilo",
+    "conti",
+    "ui-elements-form"
+   ],
+   "icone": 3,
+   "ids": {
+    "001b-arrow-forward-m": 4,
+    "077a-share-m": 2,
+    "042a-panorama-m": 2
+   }
+  },
+  {
+   "posizione": "main-pills > main-pills-wrap > btn-primary · btn",
+   "n": 6,
+   "pagine": [
+    "bacheca-messaggio"
+   ],
+   "icone": 3,
+   "ids": {
+    "036a-delete-m": 2,
+    "076a-description-m": 2,
+    "017a-file-download-m": 2
+   }
+  },
+  {
+   "posizione": "panel-body > cards-content > list-unstyled · link · icon-black",
+   "n": 6,
+   "pagine": [
+    "appuntamenti-home"
+   ],
+   "icone": 3,
+   "ids": {
+    "001b-arrow-forward-m": 2,
+    "026a-schedule-m": 2,
+    "063a-map-m": 2
+   }
+  },
+  {
+   "posizione": "fedbar-wrap > fedbar-nav > offcanvas-toggle · btn",
+   "n": 104,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "milano-cortina"
+   ],
+   "icone": 2,
+   "ids": {
+    "007a-expand-more-m": 35,
+    "028a-help-m": 69
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > btn-container-left > btn-primary · btn",
+   "n": 80,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "001b-arrow-forward-m": 32,
+    "019a-plus-m": 48
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > btn-container-left > btn-secondary · btn",
+   "n": 80,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "001b-arrow-forward-m": 32,
+    "019a-plus-m": 48
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > btn-container-left > btn-default · btn",
+   "n": 80,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "001b-arrow-forward-m": 32,
+    "019a-plus-m": 48
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > btn-container-left > btn-responsive · btn",
+   "n": 72,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "001b-arrow-forward-m": 24,
+    "019a-plus-m": 48
+   }
+  },
+  {
+   "posizione": "content-wrap > form-searchbar > btn-primary · btn",
+   "n": 18,
+   "pagine": [
+    "glossario",
+    "bacheca",
+    "assistenza-home",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni"
+   ],
+   "icone": 2,
+   "ids": {
+    "025a-search-m": 16,
+    "042a-panorama-m": 2
+   }
+  },
+  {
+   "posizione": "main-pills > main-pills-wrap > btn-default · btn",
+   "n": 14,
+   "pagine": [
+    "cerca-spedizioni",
+    "login"
+   ],
+   "icone": 2,
+   "ids": {
+    "019a-plus-m": 10,
+    "001b-arrow-forward-m": 4
+   }
+  },
+  {
+   "posizione": "content-wrap > default-nav-tabs-container > default-nav-tabs · link",
+   "n": 12,
+   "pagine": [
+    "conti",
+    "carte"
+   ],
+   "icone": 2,
+   "ids": {
+    "042a-panorama-m": 8,
+    "005a-info-m": 4
+   }
+  },
+  {
+   "posizione": "tab-content > tab-pane > btn-default · btn",
+   "n": 10,
+   "pagine": [
+    "glossario",
+    "conti",
+    "carte"
+   ],
+   "icone": 2,
+   "ids": {
+    "019a-plus-m": 2,
+    "017a-file-download-m": 8
+   }
+  },
+  {
+   "posizione": "input-group > input-group-addon > btn-addon · btn",
+   "n": 8,
+   "pagine": [
+    "login",
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "016b-visibility-on-m": 2,
+    "005a-info-m": 6
+   }
+  },
+  {
+   "posizione": "draggable > box-frame > picture-wrap · -",
+   "n": 6,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 2,
+   "ids": {
+    "005a-info-m": 4,
+    "012a-calendar-month-m": 2
+   }
+  },
+  {
+   "posizione": "content > content-wrap > btn-responsive · btn",
+   "n": 4,
+   "pagine": [
+    "bacheca",
+    "cerca-risultati"
+   ],
+   "icone": 2,
+   "ids": {
+    "025a-search-m": 2,
+    "019a-plus-m": 2
+   }
+  },
+  {
+   "posizione": "content > content-wrap > btn-default · btn",
+   "n": 4,
+   "pagine": [
+    "bacheca",
+    "posteid"
+   ],
+   "icone": 2,
+   "ids": {
+    "051a-forum-m": 2,
+    "080a-person-m": 2
+   }
+  },
+  {
+   "posizione": "carousel-control-wrap > btn-container > btn-primary · btn",
+   "n": 4,
+   "pagine": [
+    "hub-scheda"
+   ],
+   "icone": 2,
+   "ids": {
+    "001a-arrow-back-m": 2,
+    "001b-arrow-forward-m": 2
+   }
+  },
+  {
+   "posizione": "form-inline > form-group > btn-default · btn",
+   "n": 3,
+   "pagine": [
+    "bacheca"
+   ],
+   "icone": 2,
+   "ids": {
+    "083a-mail-m": 1,
+    "036a-delete-m": 2
+   }
+  },
+  {
+   "posizione": "drilldown-section-obj > btn-container > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "menu"
+   ],
+   "icone": 2,
+   "ids": {
+    "082a-notifications-m": 1,
+    "014a-edit-calendar-m": 1
+   }
+  },
+  {
+   "posizione": "panel-footer > btn-container > btn-default · btn",
+   "n": 92,
+   "pagine": [
+    "home",
+    "brand",
+    "myposte-index",
+    "profilo",
+    "posteid"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 92
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > navbar-object · link · icon-round.icon-round-yellow",
+   "n": 74,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "025a-search-m": 74
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > navbar-object-mainmenu · btn · icon-round.icon-round-yellow.icon-round-xs-trasparent",
+   "n": 70,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "034a-menu-m": 70
+   }
+  },
+  {
+   "posizione": "fedbar-wrap > fedbar-nav > fedbar-object · link",
+   "n": 67,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "027a-account-circle-m": 67
+   }
+  },
+  {
+   "posizione": "cards-wrap > panel-heading > cards-text-heading · link",
+   "n": 51,
+   "pagine": [
+    "brand",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "cerca-spedizioni",
+    "hub-indice",
+    "appuntamenti-home"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 51
+   }
+  },
+  {
+   "posizione": "content-fedbar-wrap > fedbar-wrap > offcanvas-toggle · btn",
+   "n": 34,
+   "pagine": [
+    "home",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "007a-expand-more-m": 34
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > offcanvas-toggle · btn",
+   "n": 24,
+   "pagine": [
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "login"
+   ],
+   "icone": 1,
+   "ids": {
+    "028a-help-m": 24
+   }
+  },
+  {
+   "posizione": "cards-content > btn-container > btn-default · btn",
+   "n": 22,
+   "pagine": [
+    "gamma",
+    "brand",
+    "cerca-risultati"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 22
+   }
+  },
+  {
+   "posizione": "box-wrap > box-footer > btn-default · btn",
+   "n": 22,
+   "pagine": [
+    "myposte-index",
+    "conti",
+    "carte",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 22
+   }
+  },
+  {
+   "posizione": "square-control-label > square-control-button > square-control-button-icon · -",
+   "n": 20,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "042a-panorama-m": 20
+   }
+  },
+  {
+   "posizione": "panel-body > btn-container > btn-default · btn",
+   "n": 14,
+   "pagine": [
+    "home",
+    "serv-online-spedizioni"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 14
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > navbar-object · link",
+   "n": 12,
+   "pagine": [
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "login"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 12
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > offcanvas-toggle · btn · icon-alert",
+   "n": 12,
+   "pagine": [
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte"
+   ],
+   "icone": 1,
+   "ids": {
+    "082a-notifications-m": 12
+   }
+  },
+  {
+   "posizione": "panel-body > cards-content > callnumber-elem · link",
+   "n": 12,
+   "pagine": [
+    "assistenza-chiamaci"
+   ],
+   "icone": 1,
+   "ids": {
+    "038a-call-m": 12
+   }
+  },
+  {
+   "posizione": "figure-table-bordered > table-responsive > table-bordered · - · icon-success",
+   "n": 10,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "010a-check-m": 10
+   }
+  },
+  {
+   "posizione": "figure-table-bordered > table-overflow-end > table-bordered · - · icon-success",
+   "n": 10,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "010a-check-m": 10
+   }
+  },
+  {
+   "posizione": "box-frame > box-wrap > btn-default · btn",
+   "n": 8,
+   "pagine": [
+    "myposte-index",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 8
+   }
+  },
+  {
+   "posizione": "panel-cards-service > cards-wrap > panel-heading · - · icon-round.icon-round-cyan",
+   "n": 8,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 1,
+   "ids": {
+    "042a-panorama-m": 8
+   }
+  },
+  {
+   "posizione": "panel-footer > btn-container > btn-primary · btn",
+   "n": 8,
+   "pagine": [
+    "cerca-mappa-risultati"
+   ],
+   "icone": 1,
+   "ids": {
+    "019a-plus-m": 8
+   }
+  },
+  {
+   "posizione": "figure-table-bordered > table-responsive > table-bordered · - · icon-error",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 8
+   }
+  },
+  {
+   "posizione": "separator > box-messages-large > box-messages-dismiss · btn",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 8
+   }
+  },
+  {
+   "posizione": "figure-table-bordered > table-overflow-end > table-bordered · - · icon-error",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 8
+   }
+  },
+  {
+   "posizione": "abstract-advantage > btn-container > btn-responsive · btn",
+   "n": 6,
+   "pagine": [
+    "menu",
+    "gamma",
+    "b01"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 6
+   }
+  },
+  {
+   "posizione": "content-wrap > btn-container-xs-center > btn-xs-expand · btn",
+   "n": 6,
+   "pagine": [
+    "form-01",
+    "form-privacy",
+    "vol-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "047a-inventory-m": 6
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > btn-default · btn",
+   "n": 6,
+   "pagine": [
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte"
+   ],
+   "icone": 1,
+   "ids": {
+    "001a-arrow-back-m": 6
+   }
+  },
+  {
+   "posizione": "box-yellow > box-wrap > btn-default · btn",
+   "n": 6,
+   "pagine": [
+    "myposte-index",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 6
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > table-responsive > table-bordered · - · icon-success",
+   "n": 5,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "010a-check-m": 5
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > table-overflow-end > table-bordered · - · icon-success",
+   "n": 5,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "010a-check-m": 5
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > form-searchbar > btn-primary · btn",
+   "n": 4,
+   "pagine": [
+    "home",
+    "documentale"
+   ],
+   "icone": 1,
+   "ids": {
+    "025a-search-m": 4
+   }
+  },
+  {
+   "posizione": "abstract-advantage-list > btn-container > btn-responsive · btn",
+   "n": 4,
+   "pagine": [
+    "a03",
+    "b03"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 4
+   }
+  },
+  {
+   "posizione": "content-wrap > box-messages-medium > box-heading · - · icon-round.icon-round-danger",
+   "n": 4,
+   "pagine": [
+    "form-01",
+    "vol-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 4
+   }
+  },
+  {
+   "posizione": "pills-wrap-accordion > panel-title > accordion-toggle · link · icon-success",
+   "n": 4,
+   "pagine": [
+    "vol-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "010a-check-m": 4
+   }
+  },
+  {
+   "posizione": "tile-col-addon > tile-wrap > btn-default · btn",
+   "n": 4,
+   "pagine": [
+    "bacheca"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 4
+   }
+  },
+  {
+   "posizione": "box-body > btn-container-right > btn-default · btn",
+   "n": 4,
+   "pagine": [
+    "conti",
+    "carte"
+   ],
+   "icone": 1,
+   "ids": {
+    "016a-visibility-off-m": 4
+   }
+  },
+  {
+   "posizione": "tab-pane > box-rack > box-wrap · -",
+   "n": 4,
+   "pagine": [
+    "conti",
+    "carte"
+   ],
+   "icone": 1,
+   "ids": {
+    "042a-panorama-m": 4
+   }
+  },
+  {
+   "posizione": "tab-content > tab-pane > btn-responsive · btn",
+   "n": 4,
+   "pagine": [
+    "conti",
+    "carte"
+   ],
+   "icone": 1,
+   "ids": {
+    "042a-panorama-m": 4
+   }
+  },
+  {
+   "posizione": "container-slider-search > content-filter-button > btn-filter-search · btn",
+   "n": 4,
+   "pagine": [
+    "cerca-mappa",
+    "cerca-mappa-risultati"
+   ],
+   "icone": 1,
+   "ids": {
+    "063a-map-m": 4
+   }
+  },
+  {
+   "posizione": "navbar-wrap > navbar-nav > offcanvas-toggle · btn · icon-round.icon-round-yellow.icon-round-xs-trasparent",
+   "n": 4,
+   "pagine": [
+    "landing",
+    "premium"
+   ],
+   "icone": 1,
+   "ids": {
+    "034a-menu-m": 4
+   }
+  },
+  {
+   "posizione": "panel-footer > btn-container-center > btn-default · btn",
+   "n": 4,
+   "pagine": [
+    "landing",
+    "premium"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 4
+   }
+  },
+  {
+   "posizione": "cards-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-success",
+   "n": 4,
+   "pagine": [
+    "posteid"
+   ],
+   "icone": 1,
+   "ids": {
+    "006a-success-m": 4
+   }
+  },
+  {
+   "posizione": "input-upload > input-group > input-group-addon · -",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "022a-folder-open-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > table-responsive > table-bordered · - · icon-error",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 4
+   }
+  },
+  {
+   "posizione": "box-body > form-group > form-control-static · link",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "016b-visibility-on-m": 4
+   }
+  },
+  {
+   "posizione": "separator > box-messages-medium > box-messages-dismiss · btn",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-danger",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "003a-error-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-warning",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "004a-warning-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-success",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "006a-success-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-info",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 4
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > table-overflow-end > table-bordered · - · icon-error",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 4
+   }
+  },
+  {
+   "posizione": "display-pop > content-wrap > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "gamma"
+   ],
+   "icone": 1,
+   "ids": {
+    "019a-plus-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > box-messages-small > box-body · - · icon-small-square.icon-square-info",
+   "n": 2,
+   "pagine": [
+    "scheda-default"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 2
+   }
+  },
+  {
+   "posizione": "box-editable-area > btn-container > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "scheda-default"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 2
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > btn-container-xs-center > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "scheda-default"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 2
+   }
+  },
+  {
+   "posizione": "main-pills-basic > main-pills-wrap > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "documentale"
+   ],
+   "icone": 1,
+   "ids": {
+    "019a-plus-m": 2
+   }
+  },
+  {
+   "posizione": "abstract-wrap > box-yellow > picture-wrap · -",
+   "n": 2,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 1,
+   "ids": {
+    "068a-face-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > btn-container-right > show-details · btn",
+   "n": 2,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 1,
+   "ids": {
+    "016a-visibility-off-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > box-yellow > picture-wrap · -",
+   "n": 2,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > btn-container > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "profilo"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > box-messages-medium > box-body · - · icon-round.icon-round-danger",
+   "n": 2,
+   "pagine": [
+    "conti"
+   ],
+   "icone": 1,
+   "ids": {
+    "003a-error-m": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > box-messages-medium > box-messages-dismiss · btn",
+   "n": 2,
+   "pagine": [
+    "conti"
+   ],
+   "icone": 1,
+   "ids": {
+    "009a-close-m": 2
+   }
+  },
+  {
+   "posizione": "panel-body > cards-content > btn-default · btn",
+   "n": 2,
+   "pagine": [
+    "cerca-risultati"
+   ],
+   "icone": 1,
+   "ids": {
+    "001b-arrow-forward-m": 2
+   }
+  },
+  {
+   "posizione": "fedbar-wrap > fedbar-nav > offcanvas-toggle · btn · icon-alert",
+   "n": 2,
+   "pagine": [
+    "appuntamenti-home"
+   ],
+   "icone": 1,
+   "ids": {
+    "082a-notifications-m": 2
+   }
+  },
+  {
+   "posizione": "panel-footer > btn-container > btn-secondary · btn",
+   "n": 2,
+   "pagine": [
+    "appuntamenti-home"
+   ],
+   "icone": 1,
+   "ids": {
+    "061a-edit-location-alt-m": 2
+   }
+  },
+  {
+   "posizione": "list-file-excel > box-rack > box-wrap · link",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "036a-delete-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-large > box-heading · - · icon-round.icon-round-danger",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "003a-error-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-large > box-heading · - · icon-round.icon-round-warning",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "004a-warning-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-large > box-heading · - · icon-round.icon-round-success",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "006a-success-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-large > box-heading · - · icon-round.icon-round-info",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-medium > box-body · - · icon-round.icon-round-danger",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "003a-error-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-medium > box-body · - · icon-round.icon-round-warning",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "004a-warning-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-medium > box-body · - · icon-round.icon-round-success",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "006a-success-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-messages-medium > box-body · - · icon-round.icon-round-info",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-yellow > picture-wrap · -",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "005a-info-m": 2
+   }
+  },
+  {
+   "posizione": "separator > box-frame > picture-wrap · -",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "012a-calendar-month-m": 2
+   }
+  },
+  {
+   "posizione": "cards-content > btn-container > btn-primary · btn",
+   "n": 1,
+   "pagine": [
+    "menu"
+   ],
+   "icone": 1,
+   "ids": {
+    "025a-search-m": 1
+   }
+  },
+  {
+   "posizione": "drilldown-section-obj > btn-container > btn-secondary · btn",
+   "n": 1,
+   "pagine": [
+    "menu"
+   ],
+   "icone": 1,
+   "ids": {
+    "015a-account-balance-wallet-m": 1
+   }
+  },
+  {
+   "posizione": "drilldown-section-pinned > drilldown-section-obj > btn-default · btn",
+   "n": 1,
+   "pagine": [
+    "menu"
+   ],
+   "icone": 1,
+   "ids": {
+    "001a-arrow-back-m": 1
+   }
+  }
+ ]
+}

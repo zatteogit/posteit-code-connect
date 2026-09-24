@@ -1,5 +1,5 @@
 {
- "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto da tools/dump_component_props_rest.mjs sui fileKey letti dalle intestazioni `// url=`. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. Gli id che non compaiono qui sono quelli che Figma non risolve piu', e li nomina check_template_props.mjs.",
+ "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto da tools/dump_component_props_rest.mjs sui fileKey letti dalle intestazioni `// url=`. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. Gli id che non compaiono qui sono quelli che Figma non risolve piu', e li nomina check_template_props.mjs. · 23/09: aggiornata la voce 8841:166211 (text-field, +has-suffix); campioni di controllo identici al dump del 23/09. Aggiornate anche 9187:14807 (button-group: i quattro slot fusi in Buttons, giro gamma) e 2054:1303 (toggle-single: asse width, giro beta), che la fotografia del 18/09 non conosceva.",
  "props": {
   "h5vaYJomRGgEPKXR1LsfYu": {
    "9187:14846": [
@@ -7,7 +7,8 @@
     "Label#9091:0",
     "State",
     "Selected",
-    "Checked"
+    "Checked",
+    "Icon Type#23243:21"
    ],
    "18462:10174": [
     "Has icon#2250:7",
@@ -15,7 +16,8 @@
     "State",
     "Selected",
     "Checked",
-    "shape"
+    "shape",
+    "Icon Type#23243:12"
    ],
    "9175:59572": [
     "Label Text#120:0",
@@ -29,13 +31,11 @@
     "Full Width At Xs"
    ],
    "9187:14817": [
-    "Selection"
+    "Selection",
+    "Items#23236:1"
    ],
    "9187:14807": [
-    "Buttons Inline#14575:0",
-    "Buttons Inline Responsive#14575:5",
-    "Buttons Stacked#14575:10",
-    "Buttons Stacked Responsive#14575:15",
+    "Buttons#14575:0",
     "responsive",
     "layout",
     "align"
@@ -511,11 +511,13 @@
    "2240:6040": [
     "Action#18088:9",
     "type",
-    "breakpoint"
+    "breakpoint",
+    "Icon Type#23243:0"
    ],
    "3447:67134": [
     "has-CTA#2228:21",
-    "breakpoint"
+    "breakpoint",
+    "Icon Type#23243:9"
    ],
    "2228:19467": [
     "Corpo Danger#20121:5",
@@ -698,6 +700,7 @@
     "has-cents-field#8841:106",
     "Icon Type#12025:0",
     "Focus Ring#12543:13",
+    "has-suffix#23228:0",
     "state",
     "feedback",
     "content"
@@ -733,7 +736,8 @@
     "type",
     "state",
     "error",
-    "selected"
+    "selected",
+    "width"
    ],
    "2054:1600": [
     "value#6231:0",

@@ -1175,3 +1175,45 @@ loro ancora è scritta com'è — una nel CSS, una in una variabile JavaScript.
 > il JS no, quindi il secondo valore non viene mai verificato da niente: si vede solo mettendo i
 > due file uno accanto all'altro, che è una cosa che nessun censimento fa se non gli si dice di
 > guardare **fuori dal CSS**.
+
+## §48 — Le due righe di `.list-file` si comportano in modo diverso da sm in su (18/09)
+
+`includes-da/object/pills-light-genericform.html:719-760` rende due `<li class="list-file-excel">`
+che nelle intenzioni sono la stessa riga — stesso box, stesso link di eliminazione. Il markup
+dell'azione però differisce di **una classe**:
+
+| | icona | testo «elimina» |
+|---|---|---|
+| primo `<li>` | `<span class="icon hidden-xs">` | `<span class="visible-xs fs-small fw-semibold">` |
+| secondo `<li>` | `<span class="icon hidden-xs">` | `<span class="fs-small fw-semibold">` — **senza `visible-xs`** |
+
+Conseguenza resa: **a xs** le due righe sono identiche (icona nascosta, testo mostrato); **da sm** la
+prima mostra la sola icona e la seconda mostra **icona e testo insieme**. Nessuna delle due forme è
+dichiarata da nessuna parte, e la seconda non compare in nessun'altra pagina del kit.
+
+Figma modella la **prima** (`list-file-item / action=delete`: a `sm-md-lg` l'icona accesa e il TEXT
+spento, a `xs` il contrario), che è la forma coerente con `hidden-xs`/`visible-xs` — e va bene così.
+
+> **Un'incoerenza fra due elementi gemelli nello stesso include è più difficile da vedere di una
+> fra due pagine**, perché chi guarda la pagina vede due righe che *sembrano* uguali: la differenza
+> scatta solo sopra una soglia di viewport, cioè quando nessuno le sta confrontando. L'ha trovata un
+> censimento su Figma che cercava tutt'altro — un testo che credevo tagliato — e il predicato che
+> l'ha fatta emergere è stato leggere `visible` sui nodi invece di sommarne le larghezze.
+
+### §49 · L'icona nella legenda di un campo OTP alza il campo di 2,81 (18/09)
+
+Misurato sul DOM (`ui-elements-form.shtml`, 1334, `tools/gate/…sonda_allineamento.mjs`). In ogni riga
+di form con due `col-sm-6` il kit **allinea** i controlli alla cifra: la `.control-label` di
+`.form-group-abs` è in posizione assoluta (`top: 3,16`) e non occupa flusso, quindi il controllo parte
+sempre a **28** dalla cima della colonna e finisce a **68** — delta **0** su cinque righe miste su
+cinque, anche fra un campo abilitato e uno `disabled`.
+
+L'unica coppia che non torna sono i due OTP affiancati di `pills-light-genericform.html:419-448`:
+quello con `has-success` porta un'icona dentro la `<legend class="label-like control-label stable">`, e
+l'icona cambia la **line box** della legenda — 25,19 invece di 28. Il campo sotto risale di **2,81**,
+e le due colonne gemelle rendono disallineate.
+
+Non è un difetto di Figma: `text-field-otp` con `feedback` riproduce lo stesso 25,19, quindi la
+libreria è fedele. Da segnalare al kit perché **due controlli gemelli in una riga non devono sfasarsi
+per la presenza di un'icona nell'etichetta** — il rimedio kit-side è dare alla legenda un'altezza di
+riga esplicita invece di lasciarla derivare dall'inline più alto.

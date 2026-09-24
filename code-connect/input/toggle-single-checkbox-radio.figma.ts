@@ -55,6 +55,16 @@ if (element && element.type === 'INSTANCE') {
 
 const classes = ['form-check', feedbackClass].filter(Boolean).join(' ')
 
+// L'ASSE `width` (fill|hug) NON SI LEGGE, DI PROPOSITO — non è una property
+// dimenticata. Nel kit la distinzione inline/stacked la porta il CONTENITORE
+// (`.form-inline .form-check { display: inline-block; max-width: 100% }`,
+// core.css:4912-4916), non l'item: `<div class="form-check">` è identico nei due
+// casi, e a cambiare è la classe del genitore, che emette `toggle-group`.
+// In Figma l'asse serve perché il testo è FILL dentro un item che hugga e Figma
+// risolve la circolarità sulla larghezza CORRENTE del figlio: senza l'asse l'item
+// restava 232 col testo fermo a 196 qualunque etichetta ci si scrivesse.
+// cc-gate: property-non-letta-dichiarata (width)
+
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Lo stato di errore corrisponde a `.form-check.has-error` (core.css:5417-5424, 5510-5517).
 // 2) Gli assi `state = enabled|disabled` ed `error = false|true` sono ortogonali:

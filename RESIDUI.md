@@ -4659,6 +4659,921 @@ esiste. Ripuntare l'url non basta: resta legata a §55, come già dichiarato.
 
 Il verdetto resta `false` per i **15 set scoperti**, che sono lavoro vero e non un gate degradato.
 
+### 72z · Lo stress test sul CONTENUTO: quattro difetti che nessun cancello di altezza può vedere — 🟡 α·β·δ CHIUSE, γ eseguita ma la premessa era falsa (18/09)
+
+Ottavo giro sullo stress test, con una domanda diversa dai sette precedenti (posta
+dall'utente): non *«si può comporre?»* ma **«ogni componente regge al variare del
+contenuto — e regge COME IL KIT?»**. Verbale e misure:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md);
+sonda DOM nuova **`tools/gate/sonda_stress_contenuto.mjs`**; sezione Figma
+«🔬 STRESS CONTENUTI» `11138:2232` coi cinque cloni A·B·C·D·E.
+
+> **Il metodo, ed è il punto**: un componente può reggere un testo lungo e reggerlo **in un
+> modo che il kit non ha**. A riposo i due lati combaciano, quindi nessun cancello di
+> altezza e nessun confronto visivo statico lo vede: la divergenza **va provocata sui due
+> lati con la stessa stringa**, e il numero che si confronta è il **delta**, non l'altezza.
+
+**Regge, e rende come il kit** (7 prove su 11): label troncato a una riga (kit
+`core.css:4849-4862` `nowrap` + ellissi + `max-width: calc(100% - 16px)`; Figma
+`trunc=ENDING, maxLines=1` a 420 = 436−16 — **identico alla regola**); supporting text e
+valore di sola lettura vanno a capo su tutt'e due i lati; **cambio variante su `text-field`,
+`panel`, `toggle-group`, `form-row`: zero perdite e reversibile**, contenuto degli slot
+compreso; riordino dentro lo slot; **inserimento di un campo nuovo dalla library, che nasce
+351×92 e diventa da solo 896×92 FILL/HUG** (pannello +92 esatti); la pagina intera con 21
+carrier allungati cresce di +306 **senza un solo sbordo**.
+
+⚠ Il quarto è il contrario dell'avviso di `CLAUDE.md` («`setProperties` su una VARIANT
+svuota lo SLOT»): non morde perché **gli slot hanno lo stesso nome su tutte le varianti** e
+il combine li fonde. È la leva delle migrazioni, vista dal lato di chi compone.
+
+| # | difetto | misura | per chiudere |
+|---|---|---|---|
+| α | **il VALORE del campo va a capo dove il kit tiene UNA RIGA** (`text-field`, `select`) | 155 car.: kit `.form-group` **64 invariato**, input **428×40 invariato** (un `<input>` non va a capo mai); Figma il TEXT `input-text` è `autoResize=HEIGHT, trunc=DISABLED` e passa **24 → 72**. Catena `wrap`(HUG 40) › `input`(**FIXED 40**) › frame(FILL 40) › TEXT(HUG 72), `clipsContent=false` ovunque → **l'inchiostro dipinge 12px fuori, sopra il label** (`bb.h=40`, `rb.h=63,27`; confermato allo screenshot). ⚠ Il fratello `cents` nello stesso componente è già `trunc=ENDING, maxLines=1` | `textTruncation='ENDING'` + `maxLines=1` sul TEXT `input-text` delle main `text-field` e `select`. **Approssimazione da dichiarare**: sull'`<input>` il kit rende `text-overflow: clip`, cioè taglia SENZA ellissi, e Figma non ha «una riga sola senza ellissi». NON tocca `text-area` (un `<textarea>` va a capo) né `summary-field` (è una `<p>`) |
+| β | **il toggle INLINE impila dentro sé stesso invece di allargarsi** | stessa stringa da 149 car.: kit (`.form-inline .form-check {display:inline-block}`, `core.css:4912-4916`) item **848×52** e i due **IMPILATI** (dy 60, unità +60); Figma item **232×172** — sette righe dentro 196 — e i due **affiancati** (+144). Causa: la main è `FILL/HUG` col figlio `text` a **FILL**, l'istanza inline porta l'override HUG, ma **nessun ramo hugga** → larghezza congelata a 196 qualunque cosa ci scrivi. È la §97 applicata alla **larghezza** | `text` a HUG nel ramo inline (asse su `toggle-single`, o item HUG con `maxWidth`) + `layoutWrap: 'WRAP'` sullo slot `Items` quando `layout=inline`. ⚠ Figma non ha `max-width: 100%`: il cap lo porta una variabile per modo, o si dichiara il limite |
+| γ | **`button-group`: cambiare `layout` butta via i bottoni** | quattro slot con nomi **diversi**; `inline → stacked` fa sparire il `button-solid` autorato e compaiono i **due bottoni di default** dell'altro slot. Parcheggiato, non distrutto (il ritorno lo restituisce) — ma in mezzo il lavoro è da rifare, **e costa dove serve di più**: a xs il kit impila, quindi chi traduce una schermata lo incontra per forza | **uno slot solo** con lo stesso nome su tutte e quattro le combinazioni — è la fusione che fa già funzionare `panel` e `toggle-group` — e `layout`/`responsive` che cambiano solo il layout di quello slot |
+| δ | **tradurre a un altro breakpoint: due gesti bastano quasi, tre VARIANTI non seguono il modo** | `05.02-DP` lg 1334 → xs 360 con modo esplicito + larghezza: **1741,19** contro i **1746** della banda SM composta a mano. ⚠ I due totali quasi combaciano e **non provano niente** (le 3 istanze in più sono i `form-row` che SM non ha: il −4,81 è una somma di difetti che si compensano). Struttura per struttura: **24 sbordi** — `abstract-registrazione-prelogin` resta `breakpoint=lg`, **1334 dentro un frame da 360** (sborda **974**); `form-row` resta `sm-md-lg`, due colonne da **131** dove kit e banda SM danno un campo pieno da **302** (e da lì l'icona esce di 179); `panel` su SM porta ancora l'asse `breakpoint` **collassato in library**, cioè quell'istanza non è stata riscambiata | pilotare la banda dal **modo** dove si può (è la forma dell'`header` in questo file), o **dichiarare** quanti e quali cambi di variante costa una traduzione. ⚠ `form-row` la variante giusta **ce l'ha** (`sm-md-lg → xs` impila conservando tutt'e due le colonne, 112 → 204): il difetto non è che manchi, è che **nessuno la muove** |
+
+#### 72a-bis · Le property SENZA NODO, e il verbale che per settimane non è esistito — ✅ verde, 18/09
+
+⚠⚠ **Questa sezione è stata scritta il 18/09, ed è la prima volta che esiste.** Fino a oggi
+`§72a-bis` era citata **cinque volte** — da `CLAUDE.md`, da `DIARIO.md`, due volte dai file dello
+stress test e una da questo stesso file — sempre come il posto dove stava scritto il censimento da
+rifare prima di ogni pubblicazione. *Non c'era.* È esattamente la classe di assenza che `CLAUDE.md`
+dichiara in testa come la più duratura: **non un buco, un rinvio a un buco**, che nessuno cerca
+perché i rimandi lo danno per stabilito. Il predicato è sopravvissuto per caso, in una riga di
+[`scratchpad/stress-provamatteoVOL/HANDOFF.md`](scratchpad/stress-provamatteoVOL/HANDOFF.md):
+*«`componentPropertyDefinitions` non-VARIANT senza `componentPropertyReferences`»*.
+
+**Perché esiste.** Figma **non pubblica** un componente che ha una property senza nodo — «Unused
+properties» nel dialogo di Publish. Non è un avviso: è un'esclusione **silenziosa** dal lato
+dell'API (la key risponde «not found» e il resto della libreria esce normale). È ciò che ha tenuto
+`grid-column` fuori dalla library, e per settimane le sei famiglie con `Is Link` ai nomi di prima
+del 03/09. Il dialogo lo dice **solo a chi lo apre**, quindi il censimento va rifatto a ogni giro
+che tocchi le property.
+
+**Il predicato**: per ogni owner (COMPONENT_SET, o COMPONENT fuori da un set), ogni chiave di
+`componentPropertyDefinitions` il cui `type` non è `VARIANT` deve comparire in almeno un
+`componentPropertyReferences` di un discendente. Tre termini che decidono il risultato:
+
+1. **le VARIANT si escludono** — non hanno bisogno di un nodo, e contarle accusa ogni set;
+2. **`skipInvisibleInstanceChildren = false`** — i carrier sono `0×0 ABSOLUTE` col `visible`
+   legato alla property, quindi **possono essere spenti**: col default del runtime il censimento
+   non li vede e accusa proprio i set che sono stati riparati;
+3. **dentro un'INSTANCE si legge il nodo ma non il riflesso** — i suoi figli sono la main di
+   qualcun altro, e i loro riferimenti non sono di questo owner.
+
+**Risultato del 18/09 — verde su 267 owner, 473 property, 17 page su 17:**
+
+| gruppo di page | owner | property non-VARIANT | riferimenti visti | senza nodo |
+|---|---:|---:|---:|---:|
+| Action 13 · Overlay 4 · Feedback 15 · Extra 2 | 34 | 62 | 757 | **0** |
+| Display | 95 | 224 | 866 | **0** |
+| Input 21 · Navigation 39 · Layout 15 · Content sections 18 | 93 | 187 | 846 | **0** |
+| Image assets 45 · Foundations 0 · Pages 0 · Cover 0 · .backup 0 | 45 | 0 | 0 | **0** |
+| le tre page `---` | 0 | 0 | 0 | **0** |
+| **totale** | **267** | **473** | **2 469** | **0** |
+
+Per tipo: **TEXT 167 · BOOLEAN 163 · SLOT 120 · INSTANCE_SWAP 23**.
+
+> ⚠ **Il perimetro precedente ne copriva 12, di page, e questo 17.** Le cinque in più — `Cover`,
+> `.backup` e le **tre** chiamate `---` — sono tutte a zero owner, quindi il totale resta
+> confrontabile; ma finché non erano visitate, *un set finito lì dentro sarebbe stato invisibile al
+> censimento che doveva autorizzare la pubblicazione.* Un separatore è una page a tutti gli effetti.
+
+**Il controllo positivo, che è ciò che rende credibile lo zero.** Uno zero si legge identico a un
+predicato rotto, quindi va falsificato: il censimento conta anche i nodi **«<prop> · carrier per
+Code Connect»** e trova **135 carrier su 8 set** — `button-default` 40 · `button-icon` 36 ·
+`button-solid` 32 · `button-default_on-color` 12 · `link` 6 · `title-link` 6 · `form-fieldset` 2 ·
+`navigation-lever-strip` 1 — cioè **alla cifra** i numeri che `CLAUDE.md` dichiara dopo la rimozione
+di `push-1`. E **8 property dipendono SOLO da quel carrier**: i sei `Is Link`, il `mode-center` di
+`navigation-lever-strip` e lo `sr-only` di `form-fieldset`. *Togliendo quei nodi il censimento
+accuserebbe otto set: sta guardando esattamente dove si decide la pubblicazione.*
+
+**Fatto nello stesso giro: la fotografia dei nomi di set era stantia, ed è stata rigenerata.**
+`scratchpad/cc/nomi-set.txt` dichiarava 268 owner, il file ne ha 267. Il **join per ID** — non per
+nome: l'id è la chiave, il nome è la didascalia — spiega **ogni unità**:
+
+| | |
+|---|---|
+| **usciti 2** | i due set marcati `⛔ DEPRECATO`, cancellati dall'utente dall'interfaccia **come la fotografia stessa prevedeva**: `posteid-user-link` (Display) e il `popover` vecchio (Overlay) |
+| **entrato 1** | `business-account` (Image assets, `22628:38`) |
+| **cambiati page 2** | `.content-pattern` e `.content-pattern-reverse`, da `Layout` a `Content sections` |
+
+> **Un confronto dei soli CONTI avrebbe detto «−1», e si sarebbe letto come una perdita.** Sono
+> **cinque** movimenti che quasi si annullano, e a dire quali è solo il join. *Il conto dice che c'è
+> una differenza; i nomi dicono quale; l'id dice se è la stessa cosa.* Dopo la rigenerazione
+> `tools/check_template_names.mjs` resta verde — ma prima era verde **contro una fotografia che
+> conteneva due set cancellati**, che è il verde stantio già dichiarato in `CLAUDE.md`.
+
+#### 72z-α · CHIUSA il 18/09 — cancello identico 4/4 su due corse
+
+`textTruncation = 'ENDING'` + `maxLines = 1` su **25 TEXT `input-text`** — 13 su `text-field`
+(`8841:166211`) e 12 su `select` (`2019:4719`). Il discriminante fra le due popolazioni dentro
+`text-field` è il **sizing**, non il nome: i 16 `input-text` a `FIXED/HUG` sono i `cents`, ed
+erano **già** `ENDING`/`maxLines 1` — cioè il fratello che dà ragione al kit.
+
+**Il raggio d'azione è stato previsto PRIMA di scrivere**, ed è ciò che ha reso la correzione
+sicura: sulle 204 bande i **304 `input-text` erano tutti alti 24**, nessuno andava a capo. Quindi
+la correzione è a resa zero *per costruzione*, e infatti il cancello è identico — anche alla
+**seconda corsa**, quella dopo aver toccato due consumatori, che è l'unica che vale.
+
+**Prova funzionale, in chiamata pulita**: 155 caratteri nel valore di un campo largo 436 danno
+`input-text` **420×24** — una riga — campo **436×92 invariato**, inchiostro fuori **0**. Prima
+lo stesso nodo era **420×72** e dipingeva 12px fuori, sopra il label.
+
+Dichiarato nelle descrizioni dei due set, con l'ancora e l'**approssimazione**: sull'`<input>` il
+kit rende `text-overflow: clip`, cioè taglia **senza** ellissi, e Figma non ha «una riga sola
+senza ellissi». L'ellissi è il prezzo — ed è la stessa che il label paga già, ma là è esatta
+perché là il kit l'ellissi ce l'ha (`core.css:4849-4862`).
+
+#### 72z-β · CHIUSA il 18/09 — il difetto era della MAIN, e il carrier è un ASSE
+
+Tre misure nuove, e la prima rovescia la diagnosi del verbale:
+
+1. **Sulle 204 bande i 16 item inline HUGGANO** (larghi 96 e 129, non 232) — ma **perché ogni
+   consumatore sovrascrive le stesse quattro cose a mano**: `primaryAxisSizingMode`, `width`,
+   `height`, `textAutoResize`. **Sedici su sedici.** *Quando ogni consumatore sovrascrive la
+   stessa cosa, il difetto è della main* — e qui il costo non è la resa, è che comporre inline
+   non è plug&play.
+2. **Riprodotto da zero**: istanza vera di `toggle-single`, solo `HUG` sull'item, nessun altro
+   override, etichetta lunga → **232×172 col testo fermo a 196**. Il `text` è `FILL` dentro un
+   genitore che hugga, e Figma risolve la circolarità sulla larghezza **corrente** del figlio.
+   Un solo override non basta: ne servono quattro.
+3. **Sandbox a tre modelli** (contenitore 896 `HORIZONTAL` + `WRAP`, etichetta corta e lunga):
+
+   | modello | corta | lunga | |
+   |---|---|---|---|
+   | `text` FILL (oggi) | 40 · 48, stessa riga | item **1142**, sborda **246** | ✗ |
+   | `text` HUG | 40 · 48, stessa riga | item **1142**, sborda **246** | ✗ |
+   | **`text` HUG + `maxWidth`** | 40 · 48, stessa riga | item **896×38**, sbordo **0**, **IMPILATI** | ✓ |
+
+   Solo il terzo riproduce il kit (848×52 e impilati): è `inline-block; max-width: 100%` tradotto.
+
+⚠ **E un cap GLOBALE non si può mettere, perché la main serve anche ai 20 gruppi `stacked`** (52
+item): **51 hanno il testo su una riga e uno no** — «Accetto e sottoscrivo…» su `ui-elements-form
+xs`, testo 320×**48**. Con `HUG` + un cap più largo di 320 quell'item tornerebbe a una riga e
+sborderebbe: **il cancello si muoverebbe di −24 su quella banda**. *Il caso che vincola non è la
+popolazione, è l'unico che va a capo.*
+
+**Quindi il carrier è un asse sull'item**: `toggle-single` `width = fill | hug`, 16 → 32 varianti.
+La mossa sicura è quella già documentata in `CLAUDE.md`: **rinominare** le 16 varianti esistenti
+aggiungendo `width=fill` (rinominare NON cambia l'id, quindi le 68 istanze seguono e restano al
+comportamento di oggi), poi **clonare** per il valore `hug`. ⚠ `clone()` perde i
+`componentPropertyReferences` dei discendenti — qui `value` e `Focus Ring` — che vanno rimessi
+**per nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`. È un giro suo, col
+suo cancello.
+
+
+**Eseguita, cancello identico 4/4 su due corse.** Asse **`width = fill | hug`** su
+`toggle-single-checkbox-radio` (`2054:1303`), 16 → **32 varianti**, più la variabile per modo
+**`component/toggle-group/inline/item-max-width`** (354 · 634 · 854 · 860 = il contenitore meno i
+36 dell'item).
+
+⚠ **E il numero su cui avevo fondato il vincolo era sbagliato di sedici.** Avevo scritto «un solo
+item stacked va a capo»: il censimento completo su *tutte* le istanze di `toggle-single` delle 204
+bande dice **134 item, di cui 17 vanno a capo** — 16 su `form-privacy` (testi da 131 a 597
+caratteri, contenitori 354 · 634 · 854 · 860) e uno su `ui-elements-form xs`, in un contenitore da
+**320**. Il primo censimento guardava solo i `toggle-group` con `layout=stacked` e ne ha persi 16.
+*La conclusione non cambia — un cap unico resta impossibile — ma la ragione sì: non è «l'unico che
+va a capo», è che i contenitori vanno da 320 a 860 e un cap più largo del contenitore farebbe
+sbordare il testo dall'item.*
+
+| passo | esito |
+|---|---|
+| rinomina delle 16 varianti con `, width=fill` | asse aperto, **id invariati** (le 134 istanze seguono), chiavi `value#5154:0` e `Focus Ring#12064:5` intatte |
+| 16 cloni `width=hug` | ⚠ il ri-aggancio dei `componentPropertyReferences` **per nome** ha sollevato: dentro l'item ci sono **due** nodi chiamati `text` (il FRAME e il TEXT), e `characters` è finito sul frame. La chiave che regge è **tipo + nome**, e la transazione ha annullato tutto — il verso giusto in cui fallire |
+| cancello dopo l'asse | **identico 4/4**: le istanze esistenti sono rimaste `fill` |
+| 32 item inline portati a `width=hug` | resa **96×28 e 129×28 identica** su tutte e quattro le bande, altezze dei frame invariate |
+| cancello dopo i consumatori | **identico 4/4** — questa è la corsa che vale |
+
+**Prova funzionale**: due item `hug` in un contenitore 896 pinnato a lg, etichetta da 149
+caratteri → item **896×52**, **IMPILATI con dy 60**, sbordo **0**. Il kit dà 848×52 e **dy 60**:
+stesso meccanismo e **lo stesso stacco alla cifra**. Prima: 232×172, sette righe, affiancati.
+
+**Code Connect**: `width` **non si emette, di proposito** — nel kit la distinzione inline/stacked
+la porta il *contenitore* (`.form-inline`), non l'item, e `<div class="form-check">` è identico
+nei due casi. Dichiarato nel template (`cc-gate: property-non-letta-dichiarata`) e nella
+descrizione del set; riga di snapshot rigenerata **dal Plugin API**, non scritta a mano; `tsc`
+pulito e i due gate verdi.
+
+#### 72z-γ · Eseguita il 18/09 — lo slot è uno solo, ma la PREMESSA era falsa
+
+**Fatto**: `button-group` passa da **quattro** property slot a **una**, `Buttons`. La property dei
+**328 consumatori** è stata **rinominata** (`editComponentProperty` conserva l'id → non si sono
+svuotati); le altre nove varianti sono state convertite col metodo documentato **estrai → crea lo
+slot omonimo → riappendi**, che fonde il nuovo slot nella property viva (`quanteButtons: 1`). Le
+tre property rimaste orfane sono state cancellate: il set ha ora 4 property invece di 7.
+
+⚠⚠ **E la premessa che giustificava γ è FALSA, misurata su un'istanza usa-e-getta**: con **una
+sola** property, un bottone autorato **sparisce** passando da `inline` a `stacked` e **torna**
+rimettendo `inline`. *Figma parcheggia il contenuto degli slot **per variante**, e il nome dello
+slot non c'entra niente.* Quindi γ **non risolve** il problema per cui era stata decisa: chi cambia
+`layout` deve comunque rifare i bottoni.
+
+> **Il rimedio vero è un altro, e lo dice il kit**: `.btn-container` usa **float** con
+> `margin-top: 8px` (`core.css:9885-9930`) e **non ha nessun modo colonna** — l'impilamento è
+> *emergente dal wrap dei float*. Un solo layout `HORIZONTAL` + `WRAP` lo modellerebbe senza
+> varianti da scambiare, e allora non ci sarebbe nessun contenuto da parcheggiare. Togliere
+> l'asse `layout` (e forse `responsive`) è la correzione che γ avrebbe dovuto essere.
+
+⚠ **E la conversione ha avuto un costo misurato, che il cancello ha trovato**: p0 **−166** e p1
+**−2** su quattro schermate — `gamma` −52, `a03` −52, `b03` −52 a xs, `b01` −10 a xs e −2 a sm.
+Causa: nel passaggio il secondo bottone **ereditato** è rimasto spento. Riacceso su tutte le
+bande, il cancello è tornato **identico 4/4**.
+
+⚠⚠ **Il censimento dei consumatori aveva mancato quelle quattro schermate DUE VOLTE, per due
+ragioni diverse** — ed è la lezione del giro:
+
+| | perché non le vedeva |
+|---|---|
+| primo censimento | `findAllWithCriteria` **non attraversa gli SLOT** (già scritto in `CLAUDE.md`, e ci sono ricascato) |
+| secondo censimento | cercava `x.name === 'button-group'`, ma il layer si chiama **`btn-container`** — *il nome di un'istanza è il nome del LAYER, e il componente si risolve dalla main* |
+
+Il censimento «328 consumatori, tutti sulla stessa variante» era quindi **falso in modo
+rassicurante**: diceva che le nove varianti da convertire non avevano nessuno da perdere, e
+invece ne avevano sette. *Un censimento che assolve è quello da rifare con un predicato
+indipendente.*
+
+**Code Connect**: il template componeva il nome dello slot a runtime
+(`Buttons ${layout === 'stacked' ? …}`), che è una **lettura indiretta** — quindi nella lista dei
+sei template che `check_template_props` **salta**, e nessun gate avrebbe visto i nomi morti:
+`getSlot` avrebbe reso `undefined` e il gruppo sarebbe uscito vuoto. Ora legge `getSlot('Buttons')`,
+costante, e il gate lo vede. `tsc` pulito, i due gate verdi.
+
+#### 72z-sexies · Il censimento dei TESTI CHE NON POSSONO CRESCERE — 18/09
+
+**Perché esiste.** Sei dei sette difetti trovati dallo stress a mano sono la stessa cosa detta in
+modi diversi: **un testo che non può crescere** (α · λ · ι · κ), un contenitore che non va a capo
+(β), un carrier che risolve sulla banda sbagliata (δ). Lo stress serviva a *scoprire* il predicato;
+scoperto, si applica a tutta la libreria in una passata invece che componente per componente.
+
+**Il predicato ha DUE firme, non una**, ed è la prima cosa che il censimento ha insegnato:
+
+| | firma | chi l'ha prodotta |
+|---|---|---|
+| **A** | `layoutSizingHorizontal = FILL` **e** `textAutoResize ≠ HEIGHT` **e** non tronca → la larghezza gliela dà il genitore ma l'altezza non è derivata: il testo che va a capo viene **tagliato** | λ |
+| **B** | `textAutoResize = WIDTH_AND_HEIGHT` dentro un antenato che **impone** la larghezza → **sfonda** invece di andare a capo | ι · κ |
+
+**Perimetro e risultato: 267 owner, 1 616 TEXT, 17 page su 17.** La popolazione sana —
+`FILL · HEIGHT`, cioè larghezza data e altezza derivata — è **1 074, il 66%**. I candidati sono
+**11 firme, lo 0,7%**.
+
+⚠ **E la firma B, così com'era, accusava 122 nodi su Display soli: il 15%, cioè descriveva sé
+stessa.** Il termine che mancava è il **rapporto fra la larghezza del testo e quella del suo
+contenitore** — su ι il testo riempiva l'89%, su κ l'87%: il primo carattere in più sfonda. Su
+un'etichetta corta (`Currency`, `Cents`, `prezzo`) il rapporto è basso e `WIDTH_AND_HEIGHT` è il
+modello. Con la soglia allo **0,7** i 122 diventano **2**, e la distribuzione dice che la soglia non
+è arbitraria: sopra il 90% **nessuno**, fra 70 e 90 **due**, sotto **43**.
+
+**I candidati, verificati KIT-SIDE uno per uno** — perché `NONE` non è di per sé un difetto, e α lo
+aveva già dimostrato (dove il kit tronca, è la forma giusta):
+
+| candidato | il kit | verdetto |
+|---|---|---|
+| `card-default_call · label` | **va a capo e il contenitore CRESCE**: 44 → 212 a lg, 44 → 128 a xs | 🔴 difetto, **non corretto** — v. sotto |
+| `abstract-vol · Discount Info` | **va a capo**: 56 → 280 | ✅ **CORRETTO** |
+| `square-control · Label` | va a capo **dentro una scatola che NON cresce** (il parent resta 195,38: la card ha aspect-ratio) | ✅ **assolto** — è lo stesso comportamento di `FILL·NONE` |
+| `.button-group-chip-*` · label | **si allarga**, `white-space: nowrap` | ✅ **assolto** |
+| `list-item · label` | ⚠ **misurato sulla family sbagliata** → rifatto: v. §72z-nonies | ✅ chiusa |
+
+> **Il censimento propone, il kit decide — ed è questo che lo rende utile.** Due candidati su cinque
+> sono stati **assolti dal kit**, e uno dei due (la chip al 100% di riempimento, il rapporto più alto
+> di tutti) era il più sospetto della lista. *Un predicato che nessuna misura può smentire non sta
+> cercando difetti: li sta dichiarando.*
+
+**`abstract-vol` era un'incoerenza fra fratelli**: delle tre varianti con `Discount Info`, **due**
+erano già `FILL/HEIGHT` e **una sola** (`breakpoint=xs`) era `HUG/WIDTH_AND_HEIGHT`. Allineata alle
+sorelle, cancello identico.
+
+⚠⚠ **`list-item`: ho misurato `.list-file-pdf`, che in Figma è `family=file` — e quella è già
+`FILL/HEIGHT`.** Le due divergenti sono `family=inline` e `family=applfunction` (15 varianti su 17
+sono sane). *Un selettore che trova un nodo plausibile è peggio di uno che non trova niente*: il kit
+ha risposto «va a capo» su un elemento che **non è quello accusato**, e senza il controllo sulle
+sorelle avrei corretto due varianti su una misura presa altrove. Da rifare con l'ancora giusta di
+ognuna delle due family.
+
+#### 72z-septies · `card-default_call`: il 15 era il `leadingTrim` — ✅ 18/09
+
+Il difetto è vero e misurato: nel kit `a.callnumber-elem` **va a capo e fa crescere il contenitore**
+(44 → 212 a lg); in Figma il TEXT è `FILL/FILL` + `textAutoResize: NONE` su **otto nodi** e non
+cresce. Ma la correzione è stata **rimessa indietro**, e queste sono le tre cose che l'hanno fermata:
+
+1. ⚠ **La prima scrittura non è attecchita, e la mia guardia non poteva vederlo.** `textAutoResize =
+   'HEIGHT'` su un TEXT con `layoutSizingVertical: FILL` **torna a `NONE`**: o l'altezza la impone il
+   layout, o la deriva il testo — sono mutuamente esclusivi. Non solleva. *E io me ne sono accorto
+   solo alla rilettura in chiamata pulita, perché nel log avevo riletto `layoutSizingHorizontal` e
+   non il campo che avevo scritto.* **La guardia deve rileggere IL CAMPO SCRITTO**, non uno accanto.
+2. Con l'ordine giusto (`layoutSizingVertical = 'HUG'` prima, poi `ar`) la scrittura attecchisce —
+   e la scatola esce **15**, con `absoluteRenderBounds` **17,74**: *non contiene il proprio
+   inchiostro*. Non è geometria stantia: `absoluteBoundingBox` dice 15 anche dopo il ricalcolo fino
+   alle foglie.
+3. **Il 15 non si spiega.** I legami risolti nel contesto del nodo danno `fontSize 20`
+   (`component/card/call/number/font-size`), `lineHeight 28`
+   (`semantic/typography/body/line-height/large`), `weight 600`, e `getStyledTextSegments` conferma
+   `fs=20 lh=28` sull'unico segmento. Un TEXT con interlinea 28 e altezza derivata deve essere alto
+   28. **Non 15.**
+
+> **Il `FILL` verticale stava mascherando una tipografia che non torna.** A riposo il TEXT rendeva
+> 24 — il numero del kit — ma quel 24 non veniva dalla tipografia: veniva dallo **stiramento**
+> imposto dalla riga, che l'icona del telefono tiene a 24. È la classe «due errori che si annullano»
+> nella sua forma più difficile da vedere, perché *il valore giusto lo produceva il difetto*.
+
+**Perché ho annullato invece di andare avanti**: la regola di questo file dice che quando una
+correzione misurata peggiora — o qui, produce un numero che non so spiegare — il sospettato non è la
+correzione ma ciò che quel totale stava compensando. Lo stato ripristinato è **esattamente** quello
+di partenza (varianti 366 · 294 · 294 · 294, e il `36` della variante lg tornato al suo posto), e a
+riposo rende il valore del kit. *Lasciare il file in uno stato che non so spiegare è peggio che
+lasciarlo col difetto che so descrivere.*
+
+**CHIUSA il 18/09 — il 15 era il `leadingTrim`, e la terza sorgente che sospettavo non c'era.**
+Lo stile `.component/card/call/phone-number-link` porta **`leadingTrim: CAP_HEIGHT`**, ed è **l'unico
+dei 118 stili di testo del file** ad avere un trim: con l'interlinea tagliata l'altezza derivata è
+l'altezza delle maiuscole (≈15 per Inter Semi Bold a 20), non l'interlinea (28) — ed è anche il
+motivo per cui l'inchiostro misurava 17,74. *Il rilevatore che l'ha trovato non è stato un carrier
+in più: è l'incoerenza fra FRATELLI* — gli altri tre TEXT della stessa variante portano `NONE`, e
+ognuno di loro è alto **esattamente** la propria interlinea (36→36, 28→28, 24→48 su due righe).
+
+**E il numero del kit non è né 15 né 24: è 28.** `a.callnumber-elem` è un elemento **inline**, quindi
+la sua `getBoundingClientRect().height` è la scatola inline del contenuto, non l'altezza della riga in
+cui rende. L'altezza della riga la porta la **line box** del blocco, e si legge sul genitore:
+`.cards-content py-2` misura **44 = 8 + 28 + 8** a *tutte e cinque* le larghezze sondate
+(414 · 768 · 992 · 1200 · 1334). È lo stesso meccanismo già a verbale per il link di colonna del
+footer, applicato a un altro elemento — e la prima volta l'avevo letto sul fratello invece che sul
+bersaglio.
+
+**Fatto**: `leadingTrim` → `NONE` sullo stile, con la ragione e le misure nella sua descrizione.
+L'effetto è **esattamente uno**, e il censimento preventivo lo aveva predetto:
+
+| consumatori | forma | effetto |
+|---:|---|---|
+| **32** | `ar=NONE`, `sv=FILL` (Pages 24, Display 8) | scatola **congelata**: non si muove, e il raster prima/dopo del set è **identico bit a bit** |
+| **1** | Foundations, `WIDTH_AND_HEIGHT/HUG` | **15 → 28**, cioè la line box del kit |
+
+> ⚠ **Il trim era inerte sui 32 e visibile sull'unica tavola che INSEGNA quello stile.** Il campione
+> di Foundations mostrava da mesi il numero di telefono all'altezza delle maiuscole, 13px più corto
+> della riga che documenta — e nessun cancello poteva vederlo, perché Foundations non è nelle 204
+> bande. *Un difetto che vive solo dove il sistema si descrive non lo trova la misura di resa: lo
+> trova il censimento del carrier.* La catena su Foundations è tutta `HUG`, quindi ha assorbito i 13
+> senza sbordi; cancello **identico 4/4** dopo aver forzato il relayout su un consumatore.
+
+**Resta aperto il pezzo STRUTTURALE, che è un'altra voce** (v. §72z-octies): il TEXT è ancora
+`FILL/FILL` dentro una `row` `FIXED 40`, quindi un numero più lungo non manda a capo come nel kit
+(`word-break: break-all`). E la misura di oggi ne scopre la causa: nella catena Figma il `py-2` di
+`.cards-content` vale **2** (`col-fixed`, pad 2/0/2/0) e gli **8 mancanti** sono stati rimessi sul
+frame dell'`<a>` (pad 8/0/8/0) — due errori che si annullano, totale 44 esatto e distribuzione
+sbagliata. La forma fedele è padding **8/8 su `col-fixed`**, **0 sull'`<a>`**, label a `HUG` +
+`textAutoResize: HEIGHT` → 28: `8 + 28 + 8 = 44`, cioè a totale invariato. Da fare in un giro suo,
+perché tocca quattro varianti e va misurata sui consumatori.
+
+#### 72z-octies · `form-row` a xs: l'impilamento del kit NON è una soglia di larghezza — 🟡 18/09
+
+**Segnalato dall'utente su una resa**: nella banda tradotta a xs i campi restavano affiancati, con le
+etichette troncate e «Provincia di nascita» sovrapposta a «Comune di nascita».
+
+Il frame è `05.02 — E · TRADOTTA a xs` (`11144:2826`): le tre `form-row` erano rimaste
+`breakpoint=sm-md-lg`, due colonne da **131** in un pannello da 286. Commutate a `xs`, le tre righe
+passano a 184 · 204 · 214,19 e il frame a **1975,19** (+276), slot integri (2 figli prima, 2 dopo).
+
+⚠ **Prima di commutarle ho quasi tolto l'asse.** `CLAUDE.md` dice dall'08/08 che impilare cambiando
+`layoutMode` a `VERTICAL` è *«un trucco per banda, che si rompe al primo cambio di larghezza»*, e
+`breakpoint=xs` di `form-row` è **esattamente** un `layoutMode: VERTICAL`. La misura del kit dice che
+qui quel corollario **non si applica**, e lo dice con due numeri che stanno nel verso opposto a quello
+che serve a una soglia (`tools/gate/…`, `form-01.shtml`, `.main-pills .row > .col-sm-6`):
+
+| riga | `col-sm-6` | affiancate |
+|---:|---:|---|
+| 920 (lg 1334 · 1200) | 460 | sì |
+| 914 (md 992) | 457 | sì |
+| **694** (sm 768) | **347** | **sì** |
+| **767** | 767 | **no** |
+| 414 | 414 | no |
+
+**A 767 la riga è più LARGA che a sm e i campi si impilano lo stesso.** Nessun `minWidth` può
+riprodurlo: servirebbe una soglia che impila a 767 e non impila a 694, e l'intervallo è vuoto —
+perché nel kit l'impilamento non è una soglia, è la **classe di breakpoint** (`col-xs-12 col-sm-6`),
+che in Figma è la banda e la banda non si legge dalla larghezza del contenitore. *L'asse `breakpoint`
+di `form-row` è quindi il carrier giusto, e il corollario dell'08/08 vale per le righe il cui
+impilamento È una soglia — non per queste.* È la §4 letta bene: a decidere il carrier è chi porta
+già quella distinzione, e qui il kit la porta con una media query.
+
+**Due difetti trovati di passaggio dal censimento dei 38 consumatori** (`Column 2` in override `HUG`
+dove la main dice `FILL`): i tre della banda xs, e **due già sbagliati a lg** su `16.01.02`, dove la
+seconda colonna era **96** invece di 411 in una riga da 846. Corretti tutti e cinque, zero residui
+alla rilettura in chiamata pulita, nessuno sbordo.
+
+⚠⚠ **E il legame automatico NON si è potuto posare: il pin più VICINO vince.** §72z-δ aveva chiuso
+dichiarando che su `form-row` il legame della property alla STRING per modo *«funziona da subito, e
+va messo nelle ricomposizioni»*. Posandolo sui 38 consumatori, la guardia ha sollevato: il frame xs
+tornava da 1975,19 a **1699,19**, cioè le tre righe risolvevano `sm-md-lg` dentro un frame pinnato a
+`xs`. La causa sono **51 pin interni** nel file di stress — ogni istanza di `panel` porta un
+`explicitVariableModes` proprio, e nella banda tradotta quel pin è rimasto a `lg` perché il frame è
+stato clonato da un DP. *§72z-δ aveva scritto «un modo esplicito sulla MAIN pinna ogni sua istanza»;
+la regola generale è più larga e più semplice — **fra il frame e il nodo vince il pin più vicino**, e
+un'istanza pinnata è un pin come un altro.* La transazione ha annullato tutto, quindi il file resta
+nello stato buono (varianti `xs` scritte a mano). Per chiudere: ripulire i pin di `panel` nelle
+ricomposizioni, poi riposare il legame.
+
+⚠ E una curiosità da non prendere per un difetto: la **stessa** collection
+(key `bccb1bb1d19e65b9c7dd204e6a5a41c4f09bce69`) si legge **`Layout`** negli `explicitVariableModes`
+dei frame e **`Responsive`** risolvendola dalle variabili. Avevo concluso che fossero due librerie
+diverse e che il legame non potesse funzionare: falso, ed è la key ad averlo detto. *Due nomi per lo
+stesso oggetto sono una didascalia che diverge, non due oggetti.*
+
+#### 72z-decies · Il pannello a xs: `tone` sbagliato su 21 istanze, e un `:not()` letto a metà — ✅ 18/09
+
+**Segnalato dall'utente su una resa**: *«ma sbaglio o su xs non si dovrebbero vedere i bordi del
+pannello?»* — e aveva ragione, per una ragione che il file non aveva mai scritto.
+
+`core.css:13349` è scritta `.main-pills:not(.main-pills-basic, .main-pills-xs-basic)`, quindi a xs
+**ci sono due rese** e a sceglierle è la classe. Misurato sul DOM a 414 e a 1334:
+
+| classe | 414 | 1334 |
+|---|---|---|
+| `.main-pills` nuda | bianco, bordo **1px `#e2e2e6`**, ombra none, wrap 16 | bianco, `#f3f3f3`, ombra, wrap 24 |
+| `.main-pills-xs-basic` | **trasparente, bordo 0, ombra none**, wrap **`16/0/16/0`** | identica a sopra |
+| `.main-pills-basic` | trasparente, bordo 0, wrap 0 | **trasparente anche a lg** |
+
+Le popolazioni sul kit: **36 `basic`**, **6 `xs-basic`** — e quei sei sono *tutti e quattro* i form
+del funnel generico (`form-01`, `form-02`, `form-privacy`, `form-esito-01`), cioè esattamente le
+schermate che le ricomposizioni modellano.
+
+**Il componente ce l'aveva già**: `panel` ha `tone=xs-basic` coi propri token per modo —
+`component/panel/xs-basic/padding-x → 0`, `/border-width → 0`, `/surface → trasparente` a xs, e i
+valori di `default` da sm. Il difetto era nella **composizione**: 21 istanze su 24 portavano
+`tone=default` (le 3 `accent` sono `.main-pills-clear.bg-cyan` e restano). Commutate; a lg nessuna
+si muove, perché da sm i due tone rendono identici.
+
+⚠ **E c'era un secondo strato sotto**: **24 istanze su 24** portavano un `explicitVariableModes`
+proprio, e nel frame tradotto era rimasto a `lg` dentro un frame `xs` — cioè anche col tone giusto
+avrebbe dipinto la card. Tolti tutti: ora ogni pannello segue la banda del frame che lo ospita. È
+la stessa regola di §72z-octies vista dal lato della resa invece che del legame.
+
+Dopo, in chiamata pulita: i due pannelli xs rendono **fondo assente, spessore 0, `Content` largo
+quanto il pannello** (336 su 336), e i 21 a lg restano `#ffffff` / `#f3f3f3` / ombra / contenuto 896.
+
+> ⚠ **E la descrizione del set dichiarava il comportamento giusto senza eseguirlo**: diceva
+> *«tone=default → .main-pills … **più .main-pills-xs-basic a xs**»*, mentre i token di `default`
+> sono `component/card/default/panel-padding`, `stroke/default` e `color/display/surface/default`,
+> cioè costanti. È la §7 dal rovescio: *chi leggeva la descrizione trovava la ragione e non andava a
+> guardare il carrier* — ed è per questo che 21 istanze hanno tenuto il tone sbagliato senza che
+> nessun censimento lo dicesse. Riscritta con le due rese misurate.
+
+#### 72z-undecies · Stress «senza detach»: il campo di testo — 🟡 23/09
+
+**Direttiva dell'utente**: *«deve poter esser fatto di tutto senza dover detachare il componente»*.
+
+**Il rilevatore**: Figma marca ogni frame nato da uno stacco con `detachedInfo`. Nel file VOL le 17
+page dei colleghi hanno **zero istanze** e il **36-40%** dei frame staccati — le schermate originali
+sono interamente staccate. Le **22 ricomposizioni** dello stress test ne hanno **zero**, slot compresi.
+⚠ Il confronto «frame staccato contro main di oggi» **non dice perché** hanno staccato: dei 58 stacchi
+della tavola 05.01 solo 6 sono principali (gli altri sono istanze annidate che si staccano insieme),
+due chiavi non risolvono più, e le differenze che escono sono l'evoluzione della libreria dopo lo
+stacco. *Un diff contro la main di oggi misura la storia della libreria, non il bisogno di chi ha
+staccato.*
+
+**Il metodo che regge parte dal kit**: `tools/gate/sonda_varianza_form.mjs` censisce le forme che un
+`.form-group` assume sul DOM — **53 firme su 51 pagine**, zero saltate — e ogni forma è una cosa che
+chi compone deve ottenere dal pannello. Contro le property di `text-field`:
+
+| forma del kit | esempio | prima | ora |
+|---|---|---|---|
+| addon **prima**, testo | `+39` · `€` | `has-prefix`, ma il TIPO stava in un'istanza annidata non esposta | l'atom è **esposto**: `type` sul pannello |
+| addon **dopo**, testo | `€` di «Importo parziale 1» | **impossibile senza staccare** | **`has-suffix`** (stesso atom, `monetary`) |
+| prima + centesimi | «Importo parziale 2» | sì | sì |
+| addon dopo, icona / bottone | occhio, calendario, `005a-info-m` | `has-trailing-icon` + `Icon Type` | invariato |
+| stati, disabilitato, aiuto | | sì | sì |
+
+Misurato su istanze usa-e-getta a 533, **solo dal pannello**: `+39` 47 (kit 46,53), `€` dopo 27 (26,64),
+`€` prima 27 + campo 445 + centesimi 61 (kit 26,64 · 446,36 · 60). Tutti i residui sotto il pixel hanno
+la causa scritta (scatola del TEXT arrotondata all'intero).
+
+**Due difetti trovati di passaggio**:
+1. **incoerenza fra sorelle**: nelle due varianti `state=disabled` il prefisso restava `state=enabled`, cioè
+   dipinto attivo su un campo spento. Il kit (`input-group-addon-disabled`) dà `#909194` e filo tratteggiato
+   `#c6c6c9`: esattamente la variante disabilitata dell'atom. **8 consumatori** sulle Pages ora sono più fedeli;
+2. le tre varianti disabilitate dell'atom dipingevano **un filo loro** sotto quello del campo (`4,4` sopra
+   `6,4`): tolto, come le abilitate — **22 pixel cambiati, tutti sulla riga del tratteggio**, il resto identico.
+
+⚠ **Falso positivo della sonda, e va scritto**: «select con prefisso» era un campo di testo il cui addon è
+un **selettore di prefisso** (`.input-group-addon-prefix`) — la sonda prendeva il primo `<select>` del gruppo
+per il controllo. Lo copre già `type=phone-choice`.
+
+**Restano aperti, con la misura**:
+- **centesimi 61 contro 60** (1 px, precedente a oggi, causa non nominata);
+- **`phone-choice` 94 contro 91,59**: il frame `prefix` aggiunge `0 8` e il kit sulla variante-selettore ha
+  padding 0 (`.input-group-addon-prefix`);
+- **il colore dell'addon**: il kit rende `#555555` (default di Bootstrap mai ristilato, già fra i «fuori
+  palette»), l'atom `#1a1c1e`. È una decisione di palette, non di modello: all'utente.
+
+Template Code Connect allineato (`has-suffix`, suffisso dopo l'input, divergenza 4 chiusa); fotografia
+`scratchpad/component-props.json` aggiornata su tre voci che il 18/09 non conosceva. Cancello identico 4/4
+dopo relayout forzato.
+
+#### 72z-duodecies · Stress «senza detach»: la cardinalità fissa, e l'unico set che la sbagliava — 🟡 23/09
+
+**La domanda giusta non è «che cosa si può cambiare», è «che cosa NON si può».** Senza staccare, Figma lascia
+cambiare testi, varianti, property, istanze annidate (swap), e **nascondere** figli. Non lascia **aggiungere,
+togliere o riordinare** figli fuori da uno SLOT. Quindi l'unico bisogno di stacco che un componente crea da sé è
+la **cardinalità fissa**: un set con N figli ripetuti va bene solo se N è almeno il massimo che il kit rende —
+il resto si ottiene nascondendo.
+
+**Il censimento**, sui due lati:
+- **file**: 19 set pubblici su 207 hanno figli ripetuti non-slot;
+- **kit**: `tools/gate/sonda_cardinalita.mjs` (51 pagine a 1334, zero saltate, → `scratchpad/detach/cardinalita.json`)
+  misura il massimo per contenitore.
+
+| famiglia | massimo nel kit | Figma | |
+|---|---:|---:|---|
+| `social-bar` | 5 | 5 | ok |
+| `fedbar-nav` | 5 (4 testi + logo TG Poste) | 4 + logo | ok |
+| azioni della navbar | 3 | 3 | ok |
+| OTP | 8 | 8 | ok |
+| `list-check` nell'accordion, lista `bg-config` | 2 | ≥ 2 | ok |
+| `panel-cards-comparison` (offerte · lista) | 2 · 5 | ≥ | ok |
+| `steps` · paginazione | 4/6 · 5 | 6 · 7 | ok (si nasconde) |
+| **chip** (`.container-switch`) | **9** (cerca-mappa) | **5, in un FRAME** | **stacco obbligato** |
+
+**Il riscontro nelle Pages lo conferma**: le bande di `cerca-mappa` non usano `button-group-chip` ma **nove istanze
+sciolte** dell'atom `.button-group-chip-single`, e `cerca-mappa-risultati` tre di `-multiple`. Chi le ha composte
+non poteva fare altrimenti — e poteva farlo solo perché era un atom non pubblicato ma raggiungibile *dentro questo
+file*: da libreria non ci sarebbe riuscito.
+
+**Fatto**:
+1. `row` di `button-group-chip` (9187:14817) → **SLOT `Items#23236:1`** su entrambe le varianti, con la ricetta
+   «estrai, `createSlot` omonimo, riappendi» (una property sola, id delle varianti conservati, 529×51 invariato).
+   Provato su un'istanza usa-e-getta con le **9 chip** di cerca-mappa: entrano, nessuno stacco;
+2. la radice **ritaglia** (`clipsContent`): lo slot hugga 1222 dentro 529 e le chip uscivano dal bordo. Nel kit
+   la riga **scorre** — `.scroll-content-x > ul { overflow-x: auto; flex-wrap: nowrap }` (`core.css:632`) — quindi
+   il disegno a riposo è la parte che sta nella larghezza. Dichiarato nella descrizione del set (§7);
+3. le due chip passano da **atom a building block** (`button-group-chip-single`, `-multiple`, senza punto): sono
+   figli diretti di uno SLOT, quindi chi compone le usa — e da un'altra libreria un atom non si inserisce. Blocco,
+   pill, titolo e colori del cartiglio (`tier/atom/*` → `tier/internal/*`) riallineati; `// component=` e
+   `scratchpad/cc/nomi-set.txt` aggiornati, `check_template_names` a 0;
+4. template `button-group-chip.figma.ts`: emette **tutte** le chip (il tetto a quattro era la cardinalità fissa),
+   ognuna nel suo `<li class="mb-2">`, e il contenitore porta `scroll-content-x` perché ora il disegno ritaglia;
+   fotografia `component-props.json` con `Items`. `tsc` pulito, i cinque gate a zero.
+
+Cancello identico 4/4 dopo relayout forzato su un consumatore.
+
+**Resta aperto**:
+- **le bande di `cerca-mappa` e `cerca-mappa-risultati` sono ancora composte a mano** con le chip sciolte. Migrarle
+  a `button-group-chip` è ora possibile, ma nel kit la riga sta dentro `.slick-scroll-filter` con due sfumature
+  bianche ai lati (`cerca.css:33-62`, visibili solo se lo slider ha la freccia attiva) che il gruppo non modella:
+  si decide lì se le sfumature sono della fascia o del gruppo, con la misura;
+- **le tre forme del kit** (`scroll-content-x` con `ul`, senza — che va a capo —, e label dirette dentro slick)
+  non hanno una property che le distingua. Si differenziano solo quando le chip non stanno nella larghezza, e in
+  produzione la forma che va a capo ha sempre poche chip: nessun asse finché un consumatore non lo chiede.
+
+#### 72z-terdecies · Stress «senza detach»: le icone NON chiedono uno slot, chiedono di essere raggiungibili — ✅ 23/09
+
+**Domanda dell'utente**: *«mettere slot intorno alle icone: se non è in library, devi staccare»*.
+
+**Misurato in sandbox (text-field, `Icon Type`), riletto in chiamata pulita**: la property INSTANCE_SWAP accetta
+un componente **locale, fuori dai `preferredValues`**, e l'istanza resta istanza (`detachedInfo` assente). Con un
+componente 40×40 la scatola dell'icona resta **24×24 FIXED**. Quindi un'icona che manca in library **non obbliga a
+staccare**: la si fa componente nel file di chi compone (o si prende l'equivalente, regola del 16/08) e si scambia.
+
+**Perché uno slot sarebbe peggio**: perde la scatola del kit (lo slot hugga il contenuto, e vuoto rende 100×100),
+perde il legame Code Connect (`Icon Type` → nome dell'icona), e **invita a incollare SVG**, cioè esattamente ciò che
+la regola non negoziabile «icone dalla library come istanze remote» vieta. Lo slot resta il carrier giusto solo dove
+il kit mette in quel punto contenuti **eterogenei** (icona *o* illustrazione *o* immagine), come `panel › Media`.
+
+**Il difetto vero è un altro, e il censimento lo ha misurato** (13 page di libreria, 84 set pubblici con icone;
+conteggi per variante, non per posizione): **1275** icone remote, di cui **166** scambiabili dal pannello, **435**
+legate alla property di un'istanza annidata **non esposta**, **674** solo scendendo nei livelli. Non è uno stacco, è
+**reperibilità**. ⚠ E il numero non è una lista di lavoro (classe 1): dentro ci sono le icone che il kit **non
+cambia mai** — la freccia del `select`, il `+`/`−` dell'accordion, la X del `modal`, le frecce dei caroselli — per le
+quali non esporre nulla è la forma giusta.
+
+**Il lato kit** (`tools/gate/sonda_varianza_icone.mjs`, 51 pagine × 1334 e 414, zero saltate, →
+`scratchpad/detach/varianza-icone.json`): per ogni icona dello sprite o dell'iconset resa sul DOM, la **posizione**
+(prime tre classi significative degli antenati + ruolo bottone/link) e quante icone **diverse** ci compaiono.
+**1828 icone in 102 posizioni: 77 hanno sempre la stessa icona**, cioè sono arredo. ⚠ Perimetro dichiarato: le icone
+disegnate da CSS (`list-check`, `list-file`, frecce slick) non sono elementi e la sonda non le vede — le conosce
+`sonda_pseudo.mjs`, e sono tutte arredo di famiglia. ⚠ E `042a-panorama-m` **è il segnaposto del kit**: dove compare
+accanto a un'altra icona (`form-searchbar` su una pagina, il secondo bottone dell'IBAN su `conti`) non è una
+variazione vera.
+
+Le 25 posizioni variabili, raggruppate per famiglia e incrociate col file:
+
+| posizione nel kit | icone | Figma | esito |
+|---|---:|---|---|
+| `.panel-cards-service .panel-heading` (tonda gialla) | 6 | `card-service` · property `icon` | già scambiabile |
+| `.input-group-addon` | 4 | `text-field` · `Icon Type` + atom esposto (giro 394) | già scambiabile |
+| `.switch .lever` (chip con icona) | 4 | `button-group-chip-single` / `-multiple` | **fatto: `Icon Type`** (4 + 2 nodi) |
+| `.box-frame .picture-wrap` | 2 (info · calendario) | `box-message-frame` | **fatto: `Icon Type`** (8 nodi) |
+| `.box-yellow .picture-wrap` | 2 (volto · info) | `box-message-head-my-poste` | **fatto: `Icon Type`** (2 nodi) |
+| `.default-nav-tabs` | 2 | `tab-tab-item` · `Icon Type`, dentro lo slot `Items` | già scambiabile |
+| `.list-unstyled` nelle card | 3 | `list-item` · `Icon Type` | già scambiabile |
+| bottoni nei contenitori (`main-pills`, `tab-pane`, `content-wrap`, IBAN di `conti`) | 2-3 | bottoni **composti** negli slot o in banda | già scambiabili |
+| bottoni **dentro** un componente (footer di card e box, `abstract-advantage`, `tile`) | **1** | annidati | arredo: sempre `001b-arrow-forward` |
+| `social-bar`, `fedbar`, navbar | 1 per voce | liste fisse | arredo |
+
+**Risultato**: delle 1275 icone del censimento Figma, quelle che il kit fa variare e che il pannello non raggiungeva
+erano in **quattro set**, ora con `Icon Type` legata a ogni variante (merge dei riferimenti). ⚠ **Nessuno scambio
+perso**: gli 8 consumatori di `box-message-frame` che avevano già il calendario lo conservano, e la property ora lo
+riporta (72 istanze lette: 64 info + 8 calendario, zero divergenze; 12 + 184 + 125 sugli altri tre set, idem).
+Template `box-message-frame` e `box-message-head-my-poste` passati da `findConnectedInstance('icon-<nome fisso>')`
+a `getInstanceSwap('Icon Type')`: il primo sul `type=V` cercava un calendario che in Figma non c'è ed emetteva
+l'icona vuota. Fotografia delle property aggiornata, cinque gate a zero, cancello identico 4/4 dopo relayout forzato.
+
+**Preferiti (23/09, su richiesta dell'utente): FATTO.** Le 16 property di scambio d'icona hanno ora i
+`preferredValues` misurati sul kit — per ogni property le icone che il kit mette nelle posizioni che quella property
+modella, ordinate per numero di pagine e poi di occorrenze, senza il segnaposto `042a-panorama-m` e senza l'arredo di
+header, fedbar e social bar (liste in `scratchpad/detach/preferiti-icone.json`):
+
+| property | icone |
+|---|---|
+| `button-solid` · `button-default` · `button-icon` | 12: freccia avanti, cerca, più, scarica, inventario, occhio chiuso, condividi, chiudi, info, cestino, mappa, freccia indietro |
+| `link` · `title-link` · `link-icon` | 7: freccia avanti, telefono, spunta, occhio, orologio, mappa, cestino |
+| `link-lever` · le due chip | 4: redeem, spedizione, volto, salvadanaio |
+| `card-service` | 6: portafoglio, carta, persona, sim, salvadanaio, spedizione |
+| `text-field` | 6: occhio, info, cartella, calendario, occhio chiuso, posizione |
+| `navbar-object` | 6: cerca, menu, aiuto, chiudi, notifiche, freccia indietro |
+| `list-item` · `box-message-frame` · `box-message-head-my-poste` · `tab-tab-item` | 3 · 2 · 2 · 1 |
+
+I preferiti che c'erano (`button-icon` 2, `list-item` 1, `text-field` 1) sono **conservati in coda**. Chiavi delle
+property invariate (Code Connect e fotografia non si muovono), 32 key distinte tutte importabili. ⚠ Esclusi di
+proposito: le 8 property che scambiano **illustrazioni** (card, caroselli, logo della carta: è un altro vocabolario),
+`list-content-item` (il pallino, non un'icona del kit) e `box-message-rack-custom`, perché nel `box-rack` del kit
+l'icona del box compare solo come segnaposto.
+
+**Preferiti delle ILLUSTRAZIONI (24/09): FATTO.** Le 8 property che scambiano illustrazioni hanno i
+`preferredValues` misurati sul DOM con `tools/gate/sonda_varianza_illustrazioni.mjs` (gemella di quella delle icone,
+51 pagine × 2 larghezze, zero saltate, → `scratchpad/detach/varianza-illustrazioni.json`; liste in
+`preferiti-illustrazioni.json`). ⚠ **Due carrier nel kit, non uno**: `<img>` *e* `background-image` — l'illustrazione di
+`.panel-cards-default-icon` sta **inline sullo `.cards-wrap`** come sfondo, e la prima corsa, sulle sole `<img>`, non
+vedeva né quella famiglia né i `keybtn` del carosello servizi, cioè i due consumatori più numerosi. *Una sonda che non
+trova la famiglia più usata non dice che la famiglia non c'è: dice che il carrier è un altro.*
+
+| property | preferiti, in ordine d'uso |
+|---|---|
+| `card-default_icon` · `Icon Type` | document, chiamaci, scrivici, vieni in posta, chatta |
+| `carousel-services-item` · `Icon` | risparmio, document, sim, postepay (+1 già presente) |
+| `card-reactive_icon` · `Image Type` | lettera, raccomandata |
+| `card-default_call` · `Image Type` | assistenza-01, online |
+| `box-message-rack-payment-card` · `Logo` | mastercard, bancoposta, PagaPp, postepay evolution |
+| `card-bg-default` · `Flush Image Type` / `Image Type` | ico-flush-ufficio-postale / ico-cloud-scrivi |
+| `card-wizard` · `Image Type` | risparmia-tempo |
+
+Tutti componenti della page `Image assets` (secondo gradino della cascata), segnaposto esclusi. 20 key, tutte
+risolvibili.
+
+**Aperto, cascata al terzo gradino**: il kit rende anche `payments-visa`, `payments-visa-electron`, `payments-maestro`,
+`payments-vpay` (lista dei metodi di pagamento, una pagina) e `ico-generic-patrimonio` (`box-rack`, 4 pagine), che non
+stanno né in library né in `Image assets`. Per la cascata (19/08) vanno aggiunti alla page `Image assets`; i quattro
+loghi sono marchi di terzi, quindi prima va sentito chi governa la library illustrazioni (`SEGNALAZIONE-LIBRARY.md`).
+
+#### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
+
+La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`
+(`HUG/HUG` con il TEXT a `WIDTH_AND_HEIGHT`) contro le altre **15 su 17** (`FIXED/HUG` col Label a
+`FILL/HEIGHT`). Misurato sul DOM, non letto nel CSS:
+
+| family | ancora | allungando l'etichetta |
+|---|---|---|
+| `inline` | `.list-inline-basic li` — `white-space: nowrap` in un `ul` reso `display: flex` (`core.css:10788`) | **SI ALLARGA** 79,97 → 536,36, identico a 1334 e a 414 |
+| `applfunction` | `.list-applfunction li` — `float: left` con dentro un `.btn` (`core.css:10811-10819`) | il bottone **hugga** la propria etichetta |
+
+Le altre 15 modellano un `li` di blocco, che prende la riga e manda il testo a capo. **Non è un
+difetto: è la stessa famiglia con due ancore diverse**, ed è la gemella della regola «prima di fondere
+due set si confrontano le SCATOLE». Dichiarato nella descrizione del set, perché senza la riga il
+prossimo censimento dei sizing le uniforma alle sorelle — §7.
+
+#### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — 🟡 18/09
+
+**Fatto**: le quattro varianti avevano larghezze di vetrina **incoerenti coi fratelli**, e
+`breakpoint=lg` era largo **414** — la larghezza di *xs*. Il rilevatore è la coerenza fra fratelli,
+misurata su tutti i set con asse `breakpoint`:
+
+| set | xs | sm | md | lg |
+|---|---:|---:|---:|---:|
+| `abstract-login` · `abstract-logo` | 360 | 768 | 992 | 1200 |
+| `abstract-default` · `abstract_my-poste` | 360 | 768 | 998 | 1200 |
+| `modal` | 732 | 768 | 992 | 1200 |
+| **`abstract-registrazione-prelogin`** (prima) | **767** | **767** | **1199** | **414** |
+
+Cinque abstract su sei hanno la stessa forma: **non è «una scelta di design»** come su `modal`, è
+l'unico fuori. Allineato a `360 · 768 · 992 · 1200` con `resize()` — l'altezza di `xs` sale da 182 a
+**266** perché il testo riflue, che è la vetrina e non i consumatori (tutti `FILL`). Cancello
+identico 4/4, verificato dopo un relayout forzato.
+
+**Le anteprime per banda non servono** — era la voce aperta da δ, e il ri-censimento la chiude: quelle
+esistono per l'`header`, che è una famiglia **unica pilotata dai modi** e senza asse; qui l'asse
+`breakpoint` c'è, quindi le quattro bande sono già affiancate in vetrina.
+
+🟡 **Due voci nuove, misurate e NON toccate** (un morsetto si toglie solo se è inerte sulla main,
+inerte su ogni istanza viva **e** senza ancora — e il secondo termine qui costa un censimento che va
+in timeout):
+
+| # | misura |
+|---|---|
+| a | `breakpoint=sm` porta **`maxWidth: 767`**, cioè il tetto della banda **xs** su una variante sm: è il morsetto che ha impedito al `resize()` di arrivare a 768, e la variante è rimasta a 767. Il delta è 1px con la causa scritta, quindi chiuso come tolleranza — ma il *cap* è sbagliato di banda |
+| b | il `container` dentro tutte e quattro le varianti ha **`min 336, max 767`**: a md e lg resta quindi **767** dove il kit dà **964** e **1164**. ⚠ È un difetto di **sola larghezza**, quindi nessun cancello di altezza può vederlo — la classe dichiarata in `CLAUDE.md`. Da chiudere misurando i consumatori, non la main |
+
+#### 72z-γ-bis · L'asse `layout` HA un'ancora — γ CHIUSA come «non da fare», 18/09
+
+⚠⚠ **La proposta di γ era falsa in tutti e due i suoi pezzi, e la misura la chiude.** §72z-γ diceva:
+*«`.btn-container` usa float con `margin-top: 8` e non ha nessun modo colonna, quindi l'impilamento
+è emergente dal wrap dei float; un solo layout `HORIZONTAL + WRAP` lo modellerebbe senza varianti da
+scambiare»*. Misurato sul DOM il 18/09:
+
+1. **I bottoni non sono float.** Su `gamma`, `a03`, `b03` e `b01` sono `inline-flex` dentro **un
+   wrapper per bottone**: `<span class="block-xs">`. E `.block-xs` è
+   `display: block !important` dentro `@media (max-width: 767px)` (`core.css:2436-2451`), presente in
+   **17 file** del kit. L'impilamento a xs è **dichiarato**, non emergente.
+2. **La prova che discrimina**: su `gamma` a xs i due bottoni sommano **274,66** in un contenitore di
+   **390** — *ci starebbero in riga* — e il kit **li impila lo stesso**. Un modello a solo wrap li
+   avrebbe affiancati.
+
+> **Un «modo colonna» può esistere su un elemento che non è quello che stai guardando.** Cercavo la
+> colonna sul `.btn-container` e non c'era; stava su un `<span>` in mezzo, che il CSS del contenitore
+> non nomina. *Prima di dichiarare che un meccanismo non esiste, si guarda il markup reso — non la
+> regola della classe che dà il nome al componente.*
+
+**Il raggio d'azione, ri-misurato**: **436 consumatori** sulle 204 bande (non 328: quel numero veniva
+da un censimento già dichiarato falso due volte). Di questi, `layout=stacked` ne ha **cinque** —
+`gamma` xs, `a03` xs, `b03` xs, `b01` xs, `b01` sm — e **tre ci starebbero in riga**, cioè sono
+esattamente i casi che solo l'asse sa rendere. `align=center` e `align=right`: **zero** consumatori.
+
+⚠ **`b01` a sm è un caso a parte, e non è stato toccato**: a 768 la media query non si applica, quindi
+lì il kit impila **per wrap** (contenitore 193, servono 235,5) mentre Figma usa la colonna forzata. A
+riposo rende uguale, il meccanismo no.
+
+**Corretto invece quello che la misura ha trovato: i tre gap.** Fra due `.btn` adiacenti il kit rende
+**4,5** sul `.btn-container` nudo (sono inline-flex: è lo spazio del white-space) = `align=left`;
+**8** su `-left`/`-right` (float con `margin: 8`) e **8** su `-center` (`margin-left 4` +
+`margin-right 4`). Fra due **linee** del wrap rende **16**. In Figma erano `4,5` ovunque e
+`counterAxisSpacing` 8 o 0: corretti tutti e dodici, e i consumatori rendono ora lo stacco **16** del
+kit. Cancello identico 4/4, verificato **dopo** un relayout forzato.
+
+⚠ **E `itemSpacing` vuol dire due cose diverse a seconda del `layoutMode` dello slot**: sulle sei
+varianti `stacked` lo slot è `VERTICAL`, quindi `itemSpacing` **è** il gap verticale e vale 16.
+Scritto senza guardare il `layoutMode`, le accorcia di 11,5 ciascuna — successo, e ripristinato nella
+chiamata dopo.
+
+#### 72z-ter · CHIUSA il 18/09 — era un FALSO POSITIVO del mio censimento
+
+La voce diceva: *«in `action=delete, sm-md-lg` il frame `actions` è `HUG` a 24 di larghezza e contiene
+un TEXT da 51: 27px di testo stanno fuori»*. **Non è vero, e il numero era sbagliato due volte.**
+
+Il TEXT «elimina» ha **`visible: false`** su `sm-md-lg`, e a `xs` è **spenta l'icona**: il modello
+riproduce esattamente le due classi del kit — `<span class="icon hidden-xs">` e
+`<span class="visible-xs …">elimina</span>`. `actions` hugga a 24 perché 24 è il suo unico figlio
+acceso. **Sbordo reale: zero.**
+
+> **Il mio censimento sommava le larghezze dei figli senza chiedere se dipingono** — la classe di
+> errore che `CLAUDE.md` chiama *«il predicato che manca più spesso è: questo nodo DIPINGE?»*, qui
+> nella variante più economica da evitare, perché bastava leggere `visible`. E il numero riportato
+> (27) non coincideva nemmeno col mio stesso calcolo di oggi (55,5): *un numero che non si riproduce
+> è il primo segno che il predicato che lo ha prodotto non è quello che credi.*
+
+Tolto il `clipsContent` da `actions` su tutte e due le varianti — non nascondeva niente e nel kit non
+ha ancora — a delta zero.
+
+⚠ **Difetto del KIT trovato qui** (→ `CENSIMENTO.md`): le **due** righe di `.list-file` in
+`pills-light-genericform.html:719-760` sono **incoerenti fra loro**. La prima ha
+`<span class="visible-xs fs-small fw-semibold">elimina</span>`, la seconda lo stesso span **senza
+`visible-xs`** — quindi da sm la prima riga mostra la sola icona e la seconda mostra icona *e* testo.
+Figma modella la prima.
+
+#### 72z-quater · `outcome`: anche questo era un FALSO POSITIVO — CHIUSA il 18/09
+
+La voce diceva *«`outcome` ha `clipsContent = true` e 18px di inchiostro fuori già nel baseline;
+l'illustrazione `img` è un frame 161×141 con dentro un figlio 228,18×158,73»*. Sono due osservazioni
+vere e **due conclusioni sbagliate**:
+
+| | |
+|---|---|
+| i 18 px | sono **l'ombra**: `2 + 8 + 8` dello stile `elevation/responsive`. E a **xs sono zero**, perché a xs l'elevazione non c'è — il che è la firma che li identifica senza guardare altro |
+| l'illustrazione | è **scalata di proposito**, e la descrizione del set lo dichiara da tempo: l'asset di library ha margine trasparente (inchiostro `142,1×125,25` su canvas `202,69×141`), e il fattore **1,12575 = 141/125,25** porta l'inchiostro ai `161×141` del kit. È posata in assoluto perché l'inchiostro cada al centro. **Il residuo è persino nominato**: la larghezza dell'inchiostro esce 159,97 contro 161 |
+
+> **Tre voci aperte su quattro erano falsi positivi, e tutte e tre avevano la risposta GIÀ SCRITTA**:
+> nel markup del kit (γ), nel campo `visible` dei nodi (ter), nella descrizione del set (quater). *Il
+> costo di aprire una voce senza leggere ciò che il sistema dichiara di sé non è il lavoro di
+> chiuderla: è che per giorni quella voce fa da prova a chi la legge.* È la §7 letta dal rovescio —
+> la dichiarazione c'era, e a non guardarla sono stato io.
+
+#### 72z-δ · CHIUSA il 18/09 — la banda dal MODO, e il pin che la rendeva inerte
+
+**Fatto**: due STRING per modo — `component/abstract/registrazione-prelogin/breakpoint`
+(xs·sm·md·lg) e `component/form-row/breakpoint` (xs / sm-md-lg) — legate alla property **VARIANT**
+con `setProperties({ breakpoint: createVariableAlias(v) })` sui **16 consumatori** dell'abstract.
+È la forma già in uso su `component/header/cta/label`.
+
+⚠⚠ **E al primo colpo NON ha funzionato: il legame si posa, si rilegge `legato: true`, e non muove
+niente.** Ri-pinnando il frame a xs la variante restava `lg`, l'istanza 1334 dentro 360, **sbordo
+974** — cioè il difetto intatto. La causa l'ha isolata un **esperimento controllato**, una variabile
+alla volta: nello stesso frame pinnato a xs,
+
+| carrier | risolve | atteso |
+|---|---|---|
+| FLOAT su un frame semplice (`maxWidth`) | **354** | 354 ✓ |
+| VARIANT sull'istanza | **lg** | xs ✗ |
+
+Le quattro varianti dell'abstract erano **pinnate al proprio modo**, e *un modo esplicito sulla
+main pinna ogni sua istanza ovunque: il modo del frame perde*. `CLAUDE.md` lo dice già — «keep
+mains unpinned, pin the preview wrappers» — ma lo dice come regola di igiene, non come **la
+condizione perché un asse si lasci pilotare dal modo**, che è il fatto nuovo.
+
+**Tolti i quattro pin** (`clearExplicitVariableModeForCollection`): cancello **identico 4/4** —
+le 16 istanze non si muovono, perché ogni frame è già della banda della sua variante. E la prova
+rende:
+
+| | prima di δ | dopo |
+|---|---|---|
+| variante al cambio di modo lg→xs | resta `lg` | **passa a `xs`** |
+| istanza dentro un frame da 360 | **1334** | **360** |
+| sbordo | **974** | **0** |
+
+⚠ **Conseguenza dichiarata**: senza pin, le quattro varianti rendono sulla tela al modo di default
+della collection (xs). Per vederle alle altre bande servono le **anteprime per banda**, come le
+quattro colonne del set `header`. Dichiarato nella descrizione del set; le anteprime restano da
+costruire.
+
+`form-row` era **già** senza modo esplicito, quindi lì il legame funziona da subito — e non ha
+consumatori sulle 204 bande: vive nelle ricomposizioni dello stress test, ed è lì che va messo.
+
+#### 72z-bis · Il secondo giro: gli altri componenti di form — 🔴 tre difetti nuovi, 18/09
+
+Perimetro: `file-upload`, `list-file`/`list-file-item`, `box-message-rack-file`,
+`box-message-default-small`, `password-requirement`, `list`/`list-item`, `modal`, `outcome`,
+`text-field-otp`. Sezione Figma «🔬 STRESS CONTENUTI · 2» coi cloni di 10.02, 09.03, 04.01.02,
+16.01.02, 08.01.01 e la modale di 17. Verbale:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md).
+
+⚠⚠ **Tre difetti della SONDA, e vanno prima dei difetti del file, perché tre numeri erano
+sbagliati e uno era già a verbale.** (a) `textContent` su un elemento che contiene markup ne
+**cancella i figli** — quattro casi su quattro a **zero**, e uno zero si legge come un difetto
+del kit; (b) la prima foglia con del testo non è la foglia che **rende** — il predicato pescava
+un `sr-only` da 1×1 o il `<title>` di un SVG, che è la regola «`textContent` non è il testo
+reso» già scritta in `CLAUDE.md`; (c) **le stringhe non arrivavano nella pagina**, e la sonda
+appendeva `' ' + undefined`, cioè **dieci caratteri**.
+
+> **A trovare (c) non è stato un errore, è stato il CONTATORE DEI CARATTERI**: `11→21`,
+> `30→40`, `329→339`, `175→185` — sempre **+10**, su casi che non hanno niente in comune. *Una
+> regolarità che attraversa casi indipendenti è della sonda, non del soggetto.* Ne discende la
+> guardia: `scriviTesto` **solleva** se la stringa non è una stringa, e il conto dei caratteri
+> si stampa accanto a ogni misura.
+
+> **E la forma giusta per uno stress è AGGIUNGERE, non sostituire.** Sostituire può
+> *accorciare*: due misure hanno dato delta **negativo** o **nullo** perché la mia stringa era
+> più corta di quella che c'era — il `box-message` originale aveva **160** caratteri e la mia
+> «lunga» ne aveva 163. Un nodo di testo appeso in coda non tocca gli elementi figli e non può
+> che far crescere: è l'unica forma in cui il delta significa quello che dice.
+
+**Regge e rende come il kit** (4 su 7): `text-field-otp` (label 24→48, supporting 24→72, campo
+125→**197**); `box-message-default-small` (430 caratteri: 64→**104**, zero taglio);
+`list-item` visibile (174 caratteri: due righe, cresce); `outcome` (Title 36→**72**,
+Description 24→**72**, esito 649→**733**).
+
+| # | difetto | misura | stato |
+|---|---|---|---|
+| ι | **`password-requirement` si allarga invece di andare a capo** | kit: l'ancora vera è **`.box-rack.box-small`** — *non* esiste una classe col nome del componente, e la mia prima ricerca dell'ancora l'aveva cercata così, trovando zero. È un **blocco**: larghezza **costante 358** a qualunque lunghezza, altezza **44 → 141**, righe successive a rientro **38** (`.object-state` ha `padding-left: 24` e il badge è un `::after` assoluto). Figma: l'item era `HUG/HUG` e cresceva in **larghezza fino a 1275** dentro un pannello da **896**, con l'altezza ferma a 44 | ✅ **CHIUSA 18/09** |
+| κ | **`list-file-item` RITAGLIA, e non va a capo quando lo spazio finisce** | ⚠ il primo verbale confrontava **due forme diverse** e concludeva a rovescio: `core.css:11274` (`.box-wrap:has(.icon) a`) dà allo stesso selettore **due rese** — la forma semplice tiene la larghezza costante e va a capo, quella **in `.box-rack`** (che è quella modellata) **si allarga** fino al contenitore come fa Figma. Il difetto vero: radice e `box-body` avevano `clipsContent`, cioè Figma **tagliava** dove il kit ha `overflow: visible`; e il titolo `WIDTH_AND_HEIGHT` non andava a capo **nemmeno a spazio esaurito** | ✅ **CHIUSA 18/09** |
+| λ | **il titolo della modale non va a capo** | kit: `.modal-header .modal-title` non ha `nowrap` — a lg header **70,1406 → 144,4219** (tre righe); interlinea `37,1429`. Figma: il TEXT era `textAutoResize = NONE` e `FILL/FIXED`, l'header restava **70,14** e l'inchiostro dipingeva **15,18 fuori**. ⚠ E la descrizione del set **lo dichiarava dal 05/08** (*«con un titolo lungo l'header cresce»*): la ragione era scritta, il carrier no | ✅ **CHIUSA 18/09** |
+
+**Tutte e tre chiuse il 18/09**, cancello **identico 4/4** prima e dopo
+(`1451243761 · 3716707128 · 1553767267 · 3976820568`), con la seconda corsa fatta **dopo aver
+attraversato i 16 consumatori** di `list-file-item` — quindi non è il verde stantio già pagato.
+Verbale e misure dei due lati:
+[`scratchpad/stress-contenuto/README.md`](scratchpad/stress-contenuto/README.md) §terzo giro.
+
+Cosa è stato scritto, in una riga per difetto: **λ** un solo nodo (`11961:72`, il `Modal title`
+della main `.modal-header/kind=default`, più il gemello `kind` del `basic`) da `NONE` a `HEIGHT`
+— le sei varianti di `modal` sono riflessi e hanno assorbito da sé; **ι** radice `FIXED`, badge
+`ABSOLUTE` a `(0 , 5.6)` come il `::after` del kit, `box-heading` `FILL/HUG` con `minHeight: 24`
+(il 24 era un **tetto**, ora è un **pavimento**), testo `HEIGHT`+`FILL`; **κ** `document-title`
+`HEIGHT`+`FILL`, `box-body` `FILL` (quattro varianti su sei erano `HUG`), clip via da radice e
+`box-body`.
+
+**Le prove, sui numeri del kit**: λ 3 righe → header **145** contro 144,4219 (+0,58, che è
+l'arrotondamento a intero della scatola di un TEXT già dichiarato in `CLAUDE.md`: si paga 0,58
+per togliere 74); ι → larghezza costante **358**, altezza **120**, box-heading **330**, rientro
+**38** (i due numeri del kit alla cifra); κ a 1090 con 215 caratteri → **86 / 54 / 1034**, cioè
+i **tre** numeri del kit alla cifra.
+
+**E due correzioni di misura al verbale precedente**, tutte e due dal lato kit: λ era «70 → 144»
+e i valori veri sono **70,1406 → 144,4219**; ι era «44 → 164» ed è **44 → 141**. Erano state
+prese con `undefined` nella stringa, come i quattro casi già corretti nel giro 2.
+
+**Trovato mentre si correggeva λ, e corretto nello stesso giro**: il `paddingBottom` di
+`.modal-header` era **17**, cioè 16 più il `border-bottom: 1px #e5e5e5` di Bootstrap che il kit
+non toglie. Il totale tornava a 70,14 e **il filetto grigio sul giallo non si vedeva**: è la
+classe «il valore giusto sul carrier sbagliato», e il totale esatto è precisamente la ragione per
+cui nessun censimento poteva trovarlo. Ora è uno stroke bottom vero (`INSIDE` +
+`strokesIncludedInLayout`), padding 16/16, altezza invariata. Caduto anche il `clipsContent`, che
+nel kit non ha ancora (`overflow: visible`, misurato).
+
+#### 72z-ter (voce originale) · ⛔ ASSORBITA — non aprire due volte
+
+Questa voce diceva «27px di testo fuori sotto un clip» ed è stata **chiusa come falso positivo** lo
+stesso giorno: il TEXT è `visible: false`, e il modello riproduce `hidden-xs`/`visible-xs` del kit.
+La misura, il difetto del kit che ne è uscito e la lezione stanno in **§72z-ter (18/09)**, più sopra.
+*Lasciata qui come rimando e non cancellata, perché una voce che sparisce si riapre: quello che non
+deve restare è **una voce aperta e una chiusa sullo stesso difetto**, che è la firma dichiarata in
+testa a `CLAUDE.md`.*
+
 ### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — 🟡 misurata il 12/09
 
 Rilievo dell'utente: *«nella collection responsive ci sono un bel po' di variabili che sono

@@ -1,0 +1,132 @@
+{
+ "9175:59572": [
+  "001b-arrow-forward-m",
+  "025a-search-m",
+  "019a-plus-m",
+  "017a-file-download-m",
+  "047a-inventory-m",
+  "016a-visibility-off-m",
+  "077a-share-m",
+  "009a-close-m",
+  "005a-info-m",
+  "036a-delete-m",
+  "063a-map-m",
+  "001a-arrow-back-m"
+ ],
+ "9175:60198": [
+  "001b-arrow-forward-m",
+  "025a-search-m",
+  "019a-plus-m",
+  "017a-file-download-m",
+  "047a-inventory-m",
+  "016a-visibility-off-m",
+  "077a-share-m",
+  "009a-close-m",
+  "005a-info-m",
+  "036a-delete-m",
+  "063a-map-m",
+  "001a-arrow-back-m"
+ ],
+ "9175:59885": [
+  "001b-arrow-forward-m",
+  "025a-search-m",
+  "019a-plus-m",
+  "017a-file-download-m",
+  "047a-inventory-m",
+  "016a-visibility-off-m",
+  "077a-share-m",
+  "009a-close-m",
+  "005a-info-m",
+  "036a-delete-m",
+  "063a-map-m",
+  "001a-arrow-back-m"
+ ],
+ "9187:15713": [
+  "001b-arrow-forward-m",
+  "038a-call-m",
+  "010a-check-m",
+  "016b-visibility-on-m",
+  "026a-schedule-m",
+  "063a-map-m",
+  "036a-delete-m"
+ ],
+ "18625:592": [
+  "001b-arrow-forward-m",
+  "038a-call-m",
+  "010a-check-m",
+  "016b-visibility-on-m",
+  "026a-schedule-m",
+  "063a-map-m",
+  "036a-delete-m"
+ ],
+ "10757:251": [
+  "001b-arrow-forward-m",
+  "038a-call-m",
+  "010a-check-m",
+  "016b-visibility-on-m",
+  "026a-schedule-m",
+  "063a-map-m",
+  "036a-delete-m"
+ ],
+ "11696:282": [
+  "067a-redeem-m",
+  "070a-local-shipping-2-m",
+  "068a-face-m",
+  "048a-savings-m"
+ ],
+ "18462:10174": [
+  "067a-redeem-m",
+  "070a-local-shipping-2-m",
+  "068a-face-m",
+  "048a-savings-m"
+ ],
+ "9187:14846": [
+  "067a-redeem-m",
+  "070a-local-shipping-2-m",
+  "068a-face-m",
+  "048a-savings-m"
+ ],
+ "2240:6040": [
+  "012a-calendar-month-m",
+  "005a-info-m"
+ ],
+ "3447:67134": [
+  "005a-info-m",
+  "068a-face-m"
+ ],
+ "2242:7701": [
+  "036a-delete-m"
+ ],
+ "15239:116013": [
+  "015a-account-balance-wallet-m",
+  "066a-credit-card-m",
+  "080a-person-m",
+  "064a-sim-card-m",
+  "048a-savings-m",
+  "070a-local-shipping-2-m"
+ ],
+ "10725:95": [
+  "001b-arrow-forward-m",
+  "026a-schedule-m",
+  "063a-map-m"
+ ],
+ "8841:166211": [
+  "016b-visibility-on-m",
+  "005a-info-m",
+  "022a-folder-open-m",
+  "012a-calendar-month-m",
+  "016a-visibility-off-m",
+  "062a-my-location-m"
+ ],
+ "2442:24153": [
+  "005a-info-m"
+ ],
+ "9223:641": [
+  "025a-search-m",
+  "034a-menu-m",
+  "028a-help-m",
+  "009a-close-m",
+  "082a-notifications-m",
+  "001a-arrow-back-m"
+ ]
+}

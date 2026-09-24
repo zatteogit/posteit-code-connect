@@ -34,13 +34,16 @@ const detailsLayer = instance.findText('Details')
 const title = titleLayer && titleLayer.type === 'TEXT' ? titleLayer.textContent : ''
 const details = detailsLayer && detailsLayer.type === 'TEXT' ? detailsLayer.textContent : ''
 
-const infoIcon = instance.findConnectedInstance('icon-005a-info-m')
-const calendarIcon = instance.findConnectedInstance('icon-012a-calendar-month-m')
+// L'icona è la property INSTANCE_SWAP `Icon Type` (dal 23/09). Prima la cercavo
+// per id Code Connect e la legavo alla variante — info su `H`, calendario su `V` —
+// ma in Figma tutte e otto le varianti nascono con info e il calendario lo mette
+// chi compone: su `V` il template non trovava niente e l'icona usciva vuota. Nel
+// kit la stessa posizione (`.box-frame .picture-wrap`) porta info o calendario
+// indipendentemente dall'orientamento, quindi decide l'istanza, non la variante.
+const iconSwap = instance.getInstanceSwap('Icon Type')
 let iconCode
-if (type === 'H' && infoIcon && infoIcon.type === 'INSTANCE') {
-  iconCode = infoIcon.executeTemplate().example
-} else if (type === 'V' && calendarIcon && calendarIcon.type === 'INSTANCE') {
-  iconCode = calendarIcon.executeTemplate().example
+if (iconSwap && iconSwap.type === 'INSTANCE') {
+  iconCode = iconSwap.executeTemplate().example
 }
 
 const ctaBlock = figma.code`<div class="box-wrap flex${type === 'H' ? ' justify-content-sm-end' : ''}">${action}</div>`

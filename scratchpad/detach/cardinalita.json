@@ -1,0 +1,381 @@
+{
+ "pagine": 51,
+ "saltate": [],
+ "righe": [
+  {
+   "firma": "social-bar | 5",
+   "n": 50,
+   "pagine": [
+    "home",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "posteid",
+    "milano-cortina",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "social-bar pt-3 p-sm-0",
+    "social-bar p-0",
+    "social-bar"
+   ]
+  },
+  {
+   "firma": "navbar azioni | 1",
+   "n": 80,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "milano-cortina"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav navbar-nav"
+   ]
+  },
+  {
+   "firma": "fedbar | 5",
+   "n": 35,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "milano-cortina"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav fedbar-nav"
+   ]
+  },
+  {
+   "firma": "fedbar | 2",
+   "n": 34,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "milano-cortina"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav fedbar-nav"
+   ]
+  },
+  {
+   "firma": "accordion list-check | 2",
+   "n": 6,
+   "pagine": [
+    "scheda-default",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-chiamaci",
+    "landing",
+    "premium"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "list-check"
+   ]
+  },
+  {
+   "firma": "navbar azioni | 2",
+   "n": 6,
+   "pagine": [
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "login"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav navbar-nav text-right"
+   ]
+  },
+  {
+   "firma": "navbar azioni | 3",
+   "n": 6,
+   "pagine": [
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav navbar-nav"
+   ]
+  },
+  {
+   "firma": "chip | 3",
+   "n": 3,
+   "pagine": [
+    "conti",
+    "carte",
+    "cerca-mappa-risultati"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "container-switch",
+    "m-0 p-0 container-switch scroll-content-"
+   ]
+  },
+  {
+   "firma": "comparison offer-box | 2",
+   "n": 15,
+   "pagine": [
+    "scheda-default",
+    "a02"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "panel panel-cards panel-cards-picture pa"
+   ]
+  },
+  {
+   "firma": "comparison list | 5",
+   "n": 15,
+   "pagine": [
+    "scheda-default",
+    "a02"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "list-check mt-3"
+   ]
+  },
+  {
+   "firma": "chip | 4",
+   "n": 5,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "container-switch"
+   ]
+  },
+  {
+   "firma": "otp | 8",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "input-group input-group-otp",
+    "input-group"
+   ]
+  },
+  {
+   "firma": "card bg-config list | 2",
+   "n": 1,
+   "pagine": [
+    "home"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "list-arrow list-arrow-large fw-semibold"
+   ]
+  },
+  {
+   "firma": "chip | 9",
+   "n": 1,
+   "pagine": [
+    "cerca-mappa"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "m-0 p-0 container-switch slick-initializ"
+   ]
+  },
+  {
+   "firma": "fedbar | 3",
+   "n": 1,
+   "pagine": [
+    "appuntamenti-home"
+   ],
+   "larghezze": [
+    1334
+   ],
+   "esempi": [
+    "nav fedbar-nav"
+   ]
+  }
+ ]
+}

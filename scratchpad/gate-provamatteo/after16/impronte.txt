@@ -128,3 +128,172 @@ giro 389 · 18/09 · §110 chiusa (vocabolario di .box-message-default-small-ico
 giro 390 · 18/09 · §108 e §100 chiuse, 12-quater chiusa con rilevatore nuovo, coda dichiarata su Radius · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
 giro 391 · 18/09 · §97 chiusa (pavimento invece di morsetto sul mosaico), tag/line-clamp/gradiente eseguiti · 1451243761 3716707128 1553767267 3976820568 · identico 4/4
 giro 392 · 18/09 · 14-sexies §111 §109 chiuse; §97-bis (bordo doppio su card-picture_mosaic_stretch) · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame)
+giro 393 · 18/09 · §72z-α: il valore di text-field e select a UNA RIGA (textTruncation ENDING +
+maxLines 1 su 25 TEXT input-text, 13 + 12), piu' la dichiarazione nelle due descrizioni.
+Raggio d'azione previsto PRIMA di scrivere: sulle 204 bande i 304 `input-text` erano TUTTI alti
+24, quindi la correzione e' a resa zero per costruzione. Guardia per nodo sull'altezza di ogni
+variante: zero mosse. · 1451243761 3716707128 1553767267 3976820568 ·
+207469.8377 158823.5955 156673.8374 155964.4236 · identico 4/4 (204 frame, zero stantie)
+· SECONDA CORSA dopo aver toccato due consumatori (un campo di `ui-elements-form lg` scritto e
+ripristinato, un'istanza usa-e-getta creata e rimossa): identico 4/4, stesse somme.
+Prova funzionale in chiamata pulita: 155 caratteri in un campo largo 436 danno
+`input-text 420x24` (una riga), campo 436x92 invariato, inchiostro fuori 0 — dove prima lo
+stesso nodo era 420x72 e dipingeva 12px fuori, sopra il label.
+giro 394 · 18/09 · §72z-β CHIUSA: asse `width = fill | hug` su toggle-single-checkbox-radio
+(16 -> 32 varianti) piu' la variabile per modo `component/toggle-group/inline/item-max-width`
+(354 · 634 · 854 · 860) e lo scambio dei 32 item inline di form-privacy su `width=hug`.
+Cancello identico 4/4 DOPO l'asse (le 134 istanze restano fill) e identico 4/4 anche DOPO lo
+scambio dei consumatori — resa 96x28 e 129x28 su tutte e quattro le bande, come prima.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+Prova funzionale: due item `hug` in un contenitore 896 pinnato a lg, etichetta da 149 caratteri
+-> item 896x52, IMPILATI con dy 60, sbordo 0. Il kit da' 848x52 e dy 60: stesso meccanismo,
+stesso numero di stacco. Prima: 232x172, sette righe, affiancati.
+giro 395 · 18/09 · §72z-γ: button-group da QUATTRO property slot a UNA (`Buttons`).
+Rinominata quella dei 328 consumatori (editComponentProperty conserva l'id) e convertite le
+altre nove col metodo estrai-crea-riappendi, che fonde lo slot omonimo nella property viva.
+⚠ IL CANCELLO SI E' MOSSO: p0 −166 e p1 −2, su quattro schermate (gamma −52, a03 −52, b03 −52,
+b01 −10 a xs e −2 a sm). Causa: nella conversione il secondo bottone EREDITATO e' rimasto
+spento. Riacceso su tutte le bande → identico 4/4 in due corse:
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+⚠ E il censimento dei consumatori aveva mancato quelle quattro DUE VOLTE: la prima perche'
+`findAllWithCriteria` non attraversa gli SLOT, la seconda perche' cercava `x.name ===
+'button-group'` mentre il layer si chiama `btn-container` — il nome di un'istanza e' il nome
+del LAYER, e il componente si risolve dalla main.
+giro 396 · 18/09 · §72z-δ CHIUSA: la banda dal MODO invece che dalla variante.
+Due STRING per modo nuove (`component/abstract/registrazione-prelogin/breakpoint` xs·sm·md·lg,
+`component/form-row/breakpoint` xs / sm-md-lg), legate alla property VARIANT con
+createVariableAlias sui 16 consumatori dell'abstract. Cancello identico 4/4 dopo il legame.
+⚠ E il legame NON funzionava: le quattro varianti dell'abstract erano PINNATE al proprio modo, e
+un modo esplicito sulla main pinna ogni sua istanza ovunque. Esperimento controllato, stesso
+frame pinnato a xs: carrier FLOAT risolve 354 (giusto), property VARIANT risolve lg (sbagliato).
+Tolti i quattro pin → cancello identico 4/4 di nuovo, e la prova rende: cambiando il modo del
+frame da lg a xs la variante passa lg→xs, l'istanza 1334→360, lo sbordo 974→ZERO.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 397 · 18/09 · §72z-bis CHIUSE tutte e tre: iota, kappa, lambda — i testi che non potevano crescere.
+lambda: un SOLO nodo (11961:72, il `Modal title` della main `.modal-header/kind=default`, piu' il
+gemello `kind` del basic) da textAutoResize NONE a HEIGHT; le sei varianti di `modal` sono riflessi
+e hanno assorbito da se'. 3 righe -> header 145 contro 144,4219 del kit: +0,58, che e' l'arrotondamento
+a intero della scatola di un TEXT gia' dichiarato (interlinea 37,1429 = 26 x 1.42857143). Si paga 0,58
+per togliere 74, e l'inchiostro fuori passa da 15,18 a ZERO.
+⚠ La descrizione del set LO DICEVA DAL 05/08 — «con un titolo lungo l'header cresce (misurato
+70,14 -> 181,56)» — e l'header non cresceva: la ragione era scritta, il carrier no. *Una descrizione
+che dichiara il comportamento giusto non prova che il modello lo esegua, e siccome la ragione c'era
+nessuno e' andato a guardare il carrier.*
+⚠ E il bordo stava nel PADDING: paddingBottom 17 = 16 + il border-bottom 1px #e5e5e5 di Bootstrap che
+il kit non toglie. Il totale tornava a 70,14 e il filetto grigio sul giallo non si vedeva. Ora stroke
+bottom vero (INSIDE + strokesIncludedInLayout), padding 16/16, altezza invariata. Caduto anche il clip
+(nel kit `.modal-header` rende overflow: visible, misurato).
+iota: radice FIXED, badge ABSOLUTE a (0 , 5.6) come il ::after del kit, box-heading FILL/HUG con
+minHeight 24 — il 24 era un TETTO, ora e' un PAVIMENTO — testo HEIGHT+FILL. Prova a 358: larghezza
+COSTANTE, altezza 44 -> 120, box-heading 330 e rientro 38, i due numeri del kit alla cifra.
+kappa: document-title HEIGHT+FILL, box-body FILL (quattro varianti su sei erano HUG), clip via da
+radice e box-body. Prova a 1090 con 215 caratteri: 86 / 54 / 1034 — i TRE numeri del kit alla cifra.
+⚠⚠ E il verbale di kappa confrontava DUE FORME DIVERSE dello stesso selettore: core.css:11274
+(`.list-file .box-rack .box-wrap:has(.icon) a`) toglie background-image e rientro, quindi
+`.list-file li a` ha due rese — la semplice tiene la larghezza e va a capo, quella in box-rack si
+ALLARGA come fa Figma. Concludevo «il kit va a capo dove Figma si allarga»: falso. Il difetto vero
+era il RITAGLIO (kit overflow: visible) piu' il non-andare-a-capo a spazio esaurito.
+*Prima di applicare a un secondo caso il rimedio del primo si confrontano le ANCORE: su iota il badge
+andava reso assoluto, su kappa sarebbe stato sbagliato — e a separarli e' una riga con :has() che
+nessun grep sul nome della classe fa emergere.*
+RAGGIO D'AZIONE, misurato prima di ogni scrittura: `modal` ZERO consumatori sulle 204 bande (controllo
+positivo: 1496 istanze e 71 famiglie su 12 frame) e zero su Overlay/Feedback/Display/Content sections
+(2582 istanze viste); `password-requirement` ZERO ovunque (coerente con la sua ancora SOLO-VETRINA);
+`list-file-item` SEDICI, 4 per banda su ui-elements-form, tutte FILL/HUG — cioe' il cancello copre
+kappa e NON copre gli altri due. ⚠ Il primo censimento aveva risposto frameTotali: 0 — l'em dash che
+non sopravvive al trasporto verso use_figma, trappola gia' scritta e pagata un'altra volta.
+La seconda corsa del cancello e' quella DOPO aver attraversato i 16 consumatori: non e' il verde stantio.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 398 · 18/09 · Le quattro voci aperte, ri-censite prima di eseguire: TRE ERANO FALSI POSITIVI.
+gamma (togliere l'asse `layout` da button-group): CHIUSA COME NON DA FARE. La premessa era falsa in
+tutt'e due i pezzi — i bottoni non sono float ma `inline-flex` dentro UN WRAPPER PER BOTTONE,
+`span.block-xs`, che porta `display:block !important` sotto 768 (core.css:2436-2451, 17 file). Prova
+che discrimina: su `gamma` a xs i due bottoni sommano 274,66 in un contenitore di 390 — CI STAREBBERO
+in riga — e il kit li impila lo stesso. L'asse ha un'ancora e resta. Raggio d'azione ri-misurato: 436
+consumatori (non 328), di cui `stacked` CINQUE, e tre di quei cinque ci starebbero in riga: sono
+esattamente i casi che solo l'asse sa rendere. `align=center` e `align=right`: ZERO consumatori.
+Corretti invece i tre gap, misurati sul DOM: 4,5 sul container nudo (spazio del white-space fra
+inline-flex), 8 su -left/-right/-center, 16 fra due linee del wrap. ⚠ `itemSpacing` vuol dire due cose
+secondo il layoutMode dello slot: su VERTICAL E' il gap verticale — scritto senza guardarlo, accorcia
+le sei varianti stacked di 11,5 ciascuna (successo, ripristinato nella chiamata dopo).
+72z-ter (il testo «Elimina» tagliato): FALSO POSITIVO. Il TEXT e' `visible: false` su sm-md-lg e a xs
+e' spenta l'ICONA: il modello riproduce hidden-xs/visible-xs del kit, sbordo reale ZERO. Il mio
+censimento sommava le larghezze dei figli senza chiedere se dipingono, ed e' bastato leggere `visible`.
+⚠ E il numero riportato (27) non coincideva nemmeno col mio calcolo di oggi (55,5): *un numero che non
+si riproduce e' il primo segno che il predicato che lo ha prodotto non e' quello che credi.*
+Difetto del KIT uscito di qui (CENSIMENTO §48): le DUE righe di .list-file sono incoerenti fra loro —
+la prima ha `visible-xs` sul testo, la seconda no, quindi da sm una mostra la sola icona e l'altra
+icona e testo.
+outcome (18px di inchiostro fuori + illustrazione sovradimensionata): FALSO POSITIVO doppio. I 18 sono
+l'OMBRA (2+8+8), e a xs sono ZERO perche' li' l'elevazione non c'e' — firma che li identifica da sola.
+L'illustrazione e' scalata di proposito (1,12575 = 141/125,25, l'asset di library ha margine
+trasparente) e la descrizione del set lo dichiarava, RESIDUO COMPRESO (159,97 contro 161).
+*Tre voci su quattro avevano la risposta GIA' SCRITTA: nel markup del kit, nel campo `visible` dei nodi,
+nella descrizione del set. Il costo di aprire una voce senza leggere cio' che il sistema dichiara di se'
+non e' il lavoro di chiuderla: e' che per giorni quella voce fa da prova a chi la legge.*
+abstract-registrazione-prelogin: le larghezze di VETRINA erano incoerenti coi fratelli — `lg` largo 414,
+cioe' la larghezza di xs. Cinque abstract su sei fanno 360/768/992-998/1200: non e' «una scelta di
+design» come su `modal`, e' l'unico fuori. Allineato; xs 182 -> 266 perche' il testo riflue (vetrina,
+non consumatori, che sono FILL). Le anteprime per banda NON servono: esistono per l'header, che e' una
+famiglia unica pilotata dai modi e senza asse; qui l'asse c'e'.
+Aperte due voci nuove e NON toccate (un morsetto ha tre termini): `sm` porta maxWidth 767, il tetto di
+XS su una variante sm; e il `container` e' cappato a 767 su tutte e quattro le bande dove il kit da' 964
+e 1164 — difetto di SOLA LARGHEZZA, che nessun cancello di altezza puo' vedere.
+Cancello identico 4/4, e la corsa di verifica e' quella DOPO un relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 399 · 18/09 · CENSIMENTO «testi che non possono crescere» su tutta la libreria, al posto dello
+stress a mano: sei difetti su sette dello stress erano la stessa cosa, quindi il predicato si applica
+a tutti invece di stressare componente per componente.
+PERIMETRO: 267 owner, 1616 TEXT, 17 page su 17. Popolazione SANA (FILL·HEIGHT) 1074, il 66%.
+Candidati 11 firme, lo 0,7%.
+DUE FIRME, non una: A = FILL + ar!=HEIGHT + non tronca (la larghezza gliela danno, l'altezza no: TAGLIA,
+ed e' lambda); B = WIDTH_AND_HEIGHT dentro un antenato che impone la larghezza (SFONDA, ed e' iota e kappa).
+⚠ La B accusava 122 nodi su Display soli, il 15%: descriveva se' stessa. Il termine mancante e' il
+RAPPORTO fra larghezza del testo e del contenitore — su iota 89%, su kappa 87%: il primo carattere in
+piu' sfonda. Con la soglia a 0,7 i 122 diventano 2, e la distribuzione dice che non e' arbitraria:
+sopra il 90% NESSUNO, fra 70 e 90 due, sotto 43.
+VERIFICA KIT-SIDE dei candidati, uno per uno (NONE non e' di per se' un difetto: alpha lo aveva gia'
+dimostrato). Due assolti DAL KIT: `square-control` (va a capo dentro una card con aspect-ratio, il
+parent resta 195,38 — identico a FILL·NONE) e le chip (white-space: nowrap, il kit stesso non manda a
+capo — ed erano il rapporto piu' alto della lista, 100%). *Un predicato che nessuna misura puo'
+smentire non sta cercando difetti: li sta dichiarando.*
+CORRETTO: `abstract-vol · Discount Info`, che era un'incoerenza fra fratelli — due varianti su tre
+gia' FILL/HEIGHT, una sola HUG/WIDTH_AND_HEIGHT.
+⚠⚠ ANNULLATO: `card-default_call · label` (8 nodi). Il difetto e' vero e misurato (il kit va a capo e
+il contenitore cresce 44 -> 212), ma la correzione ha scoperto tre cose: (1) `textAutoResize=HEIGHT`
+NON attecchisce finche' `layoutSizingVertical` e' FILL — torna a NONE e non solleva, e la mia guardia
+rileggeva `layoutSizingHorizontal` invece del campo scritto; (2) con l'ordine giusto la scatola esce
+15 con inchiostro 17,74, cioe' non contiene il proprio inchiostro, e non e' stantia; (3) il 15 NON SI
+SPIEGA: i legami risolti nel contesto danno fs 20, lh 28, weight 600, e getStyledTextSegments conferma.
+Un TEXT con interlinea 28 e altezza derivata deve essere alto 28. Ripristinato allo stato esatto di
+partenza (366 · 294 · 294 · 294, col 36 della variante lg tornato al suo posto).
+*Il FILL verticale stava mascherando una tipografia che non torna: a riposo rendeva 24, il numero del
+kit, ma quel 24 non veniva dall'interlinea — veniva dallo stiramento che l'icona del telefono tiene a
+24. E' «due errori che si annullano» nella forma piu' difficile da vedere, perche' il valore giusto lo
+produceva il difetto.* Lasciare il file in uno stato che non so spiegare e' peggio che lasciarlo col
+difetto che so descrivere.
+⚠ E su `list-item` ho misurato la family SBAGLIATA: ho sondato `.list-file-pdf`, che in Figma e'
+`family=file` — gia' FILL/HEIGHT. Le due divergenti sono `inline` e `applfunction`, e 15 varianti su
+17 sono sane. Senza il controllo sulle sorelle avrei corretto due varianti su una misura presa altrove.
+Cancello identico 4/4.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 393 — leadingTrim dello stile phone-number-link a NONE (32 consumatori congelati fermi, 1 campione
+di Foundations 15 -> 28), dichiarazione delle due family di list-item, tre form-row commutate a
+breakpoint=xs nel file VOL e cinque Column 2 riportate da HUG a FILL (due gia' sbagliate a lg).
+Il cancello e' stato letto DOPO aver forzato il relayout su un consumatore, non subito dopo la
+scrittura sullo stile.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 394 — text-field: has-suffix (16 varianti), atom del prefisso esposto, prefisso disabilitato sulle
+varianti disabled (8 consumatori sulle Pages), filo ridondante tolto dall'atom disabilitato. Cancello
+letto dopo relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 395 — button-group-chip: row → SLOT Items (2 varianti), radice clipsContent, chip single/multiple
+da atom a building block. Cancello letto dopo relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 396 — Icon Type (INSTANCE_SWAP) su box-message-frame, box-message-head-my-poste, button-group-chip-single,
+-multiple. Cancello letto dopo relayout forzato su un consumatore.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

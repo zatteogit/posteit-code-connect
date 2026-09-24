@@ -1,0 +1,802 @@
+{
+ "pagine": 51,
+ "saltate": [],
+ "righe": [
+  {
+   "firma": "input:text | lab=0 | aiuto=0 | addon=- | icoInCampo=1 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 20,
+   "pagine": [
+    "home",
+    "documentale",
+    "glossario",
+    "bacheca",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    " ‹form-group form-searchbar mt-2 p-0›",
+    " ‹form-group form-searchbar m-0 p-0›",
+    " ‹form-group form-searchbar m-0›",
+    " ‹form-group form-searchbar pb-1 pb-sm-4›"
+   ]
+  },
+  {
+   "firma": "altro | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 164,
+   "pagine": [
+    "myposte-index",
+    "profilo",
+    "conti",
+    "carte",
+    "cerca-risultati-luoghi",
+    "posteid",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Saldo\n                         ‹form-group pb-0›",
+    "Spid ‹form-group pb-0›",
+    "E-mail ‹form-group›",
+    "Cellulare ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 24,
+   "pagine": [
+    "form-01",
+    "form-02",
+    "vol-01",
+    "login",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Nome ‹form-group form-group-abs›",
+    "Cognome ‹form-group form-group-abs›",
+    "Codice fiscale ‹form-group form-group-abs›",
+    "Nome\n                          ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "checkbox×1 | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 9,
+   "pagine": [
+    "form-privacy",
+    "bacheca",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Ho\n                            ‹form-group m-0›",
+    "Seleziona tutti ‹form-group›",
+    "seleziona il messaggio ‹form-group pb-0 mt-2›",
+    "Ricorda i miei dati di accesso ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=errore | dis=0 | abs=1",
+   "n": 6,
+   "pagine": [
+    "form-01",
+    "vol-01",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Errore - Cognome ‹form-group form-group-abs has-error›",
+    "Errore - Codice fiscale ‹form-group form-group-abs has-error›"
+   ]
+  },
+  {
+   "firma": "input:email | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 6,
+   "pagine": [
+    "form-01",
+    "vol-01",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Email ‹form-group form-group-abs›",
+    "Indirizzo Email ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 6,
+   "pagine": [
+    "cerca-spedizioni",
+    "landing",
+    "premium"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "E-mail ‹form-group›",
+    "Codice fiscale ‹form-group›"
+   ]
+  },
+  {
+   "firma": "radio×2 | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 18,
+   "pagine": [
+    "form-privacy",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Accetto ‹form-group›",
+    "Radio di esempio 1 ‹form-group›",
+    "Label relative 2 ‹form-group›",
+    "Label relative 3 ‹form-group›"
+   ]
+  },
+  {
+   "firma": "altro | lab=0 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 12,
+   "pagine": [
+    "bacheca",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    " ‹form-group›"
+   ]
+  },
+  {
+   "firma": "checkbox×2 | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 6,
+   "pagine": [
+    "form-privacy",
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Ho\n                            ‹form-group m-0›",
+    "Attivo il servizio gratuito\n   ‹form-group m-0›",
+    "Label relative 5 ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=1 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 4,
+   "pagine": [
+    "form-01",
+    "vol-01"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:email | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 4,
+   "pagine": [
+    "landing",
+    "premium"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Email ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=1 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 4,
+   "pagine": [
+    "landing",
+    "premium"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono ‹form-group›"
+   ]
+  },
+  {
+   "firma": "select | lab=0 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "brand",
+    "scheda-default"
+   ],
+   "larghezze": [
+    414
+   ],
+   "esempi": [
+    " ‹form-group mt-0›"
+   ]
+  },
+  {
+   "firma": "input:password | lab=1 | aiuto=0 | addon=dopo-icona | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 6,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Password ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=dopo-icona | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 6,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Localizzami ‹form-group form-group-abs›",
+    "Carica il documento ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "radio×3 | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Label relative 1 ‹form-group›",
+    "Paga ora Più rapido ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=0 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "assistenza-home"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    " ‹form-group form-searchbar›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "cerca-spedizioni"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:password | lab=1 | aiuto=0 | addon=dopo-bottone | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "login"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Password ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=avviso | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Avviso - N. Patente ‹form-group form-group-abs has-warning›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=valido | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Validato - N. Documento ‹form-group form-group-abs has-success›"
+   ]
+  },
+  {
+   "firma": "altro | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Sesso ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Città di residenza ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "input:tel | lab=1 | aiuto=1 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono fisso ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:tel | lab=1+ico | aiuto=1 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=valido | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Validato - Telefono fisso ‹form-group form-group-abs has-success›"
+   ]
+  },
+  {
+   "firma": "input:tel | lab=1 | aiuto=1 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono fisso certificato ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "select | lab=1 | aiuto=0 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Telefono fisso ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "select | lab=1+ico | aiuto=0 | addon=prima-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=avviso | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Avviso - Telefono ufficio ‹form-group form-group-abs has-warning›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=dopo-bottone | icoInCampo=0 | tooltip=1 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Dati extra ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1+ico | aiuto=0 | addon=dopo-bottone | icoInCampo=0 | tooltip=1 | cont=0 | stato=errore | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Errore - Dati extra 2 ‹form-group form-group-abs has-error›"
+   ]
+  },
+  {
+   "firma": "input:number | lab=1 | aiuto=0 | addon=dopo-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Importo parziale 1 ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:number | lab=1 | aiuto=0 | addon=dopo-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Importo totale 1 ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "input:number | lab=1 | aiuto=0 | addon=prima-testo,dopo-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Importo parziale 2 ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:number | lab=1 | aiuto=0 | addon=prima-testo,dopo-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Importo totale 2 ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=1 | addon=dopo-icona | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Data di conferma ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=1 | addon=dopo-icona | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Data di nascita ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=dopo-icona | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Localizzami ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "otp | lab=1 | aiuto=1 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "OTP ‹form-group›"
+   ]
+  },
+  {
+   "firma": "otp | lab=1+ico | aiuto=1 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=valido | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "OTP validato ‹form-group has-success›"
+   ]
+  },
+  {
+   "firma": "input:email | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Indirizzo Email ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "select | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Etichetta ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "select | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Etichetta ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "select | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=errore | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Etichetta ‹form-group form-group-abs has-error›"
+   ]
+  },
+  {
+   "firma": "checkbox×4+ | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Label relative 4 ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1 | aiuto=0 | addon=dopo-bottone | icoInCampo=0 | tooltip=1 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Campo con label molto lunga ‹form-group›"
+   ]
+  },
+  {
+   "firma": "input:text | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=errore | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Errore - Codice fiscale ‹form-group has-error›"
+   ]
+  },
+  {
+   "firma": "input:number | lab=1 | aiuto=0 | addon=prima-testo,dopo-testo | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Importo parziale 3 ‹form-group›"
+   ]
+  },
+  {
+   "firma": "textarea | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Note aggiuntive ‹form-group form-group-abs›"
+   ]
+  },
+  {
+   "firma": "textarea | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=errore | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Errore - Note aggiuntive ‹form-group form-group-abs has-error›"
+   ]
+  },
+  {
+   "firma": "textarea | lab=1+ico | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=valido | dis=0 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Validato - Note aggiuntive ‹form-group form-group-abs has-success›"
+   ]
+  },
+  {
+   "firma": "textarea | lab=1 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=1 | abs=1",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "larghezze": [
+    1334,
+    414
+   ],
+   "esempi": [
+    "Note aggiuntive ‹form-group form-group-abs disabled›"
+   ]
+  },
+  {
+   "firma": "checkbox×1 | lab=0 | aiuto=0 | addon=- | icoInCampo=0 | tooltip=0 | cont=0 | stato=- | dis=0 | abs=0",
+   "n": 1,
+   "pagine": [
+    "bacheca"
+   ],
+   "larghezze": [
+    414
+   ],
+   "esempi": [
+    " ‹form-group›"
+   ]
+  }
+ ]
+}

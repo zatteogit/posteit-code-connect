@@ -29,13 +29,15 @@ const breakpoint = instance.getEnum('breakpoint', {
   'md-xs': '',
 })
 
-// L'icona è un'istanza dello sprite già mappata: la risolvo per id Code Connect.
-// `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
-// `null`: per questo il controllo è su `type === 'INSTANCE'`.
-const icon = instance.findConnectedInstance('icon-068a-face-m')
+// L'icona è la property INSTANCE_SWAP `Icon Type` (dal 23/09): nel kit la stessa
+// posizione (`.box-yellow .picture-wrap`) porta il volto o l'info, e prima il
+// template la cercava per id fisso (`icon-068a-face-m`), cioè emetteva vuoto su
+// qualunque altra icona. `getInstanceSwap` torna un handle: il controllo è su
+// `type === 'INSTANCE'`.
+const iconSwap = instance.getInstanceSwap('Icon Type')
 let iconCode
-if (icon && icon.type === 'INSTANCE') {
-  iconCode = icon.executeTemplate().example
+if (iconSwap && iconSwap.type === 'INSTANCE') {
+  iconCode = iconSwap.executeTemplate().example
 }
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
@@ -50,7 +52,7 @@ const ctaBlock = hasCta
 // 1) NON È UN COMPONENTE DIVERSO DA `box-message-frame`. Stesso `.box-frame`,
 //    stessa tripletta picture-wrap / box-wrap / CTA: cambiano solo il colore
 //    (`box-yellow` invece di `box-cyan`) e l'icona. Se `box-message-frame`
-//    avesse le property `tone` e `icon` che oggi gli mancano, questo componente
+//    avesse la property `tone` che oggi gli manca (`Icon Type` c'è dal 23/09), questo componente
 //    sarebbe una sua istanza. Da valutare l'accorpamento.
 // 2) NESSUN TESTO HA UNA PROPERTY: né l'occhiello ("Il tuo consulente
 //    finanziario"), né il nome, né la label della CTA. Emetto segnaposto.

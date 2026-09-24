@@ -24071,3 +24071,159 @@ modello che quello stesso strumento ha permesso di costruire.
 > una **misura datata** no: il primo funziona, la seconda è una fotografia con la sua data scritta
 > sopra. *Prima di chiudere o mergiare un ramo fermo, il predicato non è «quanti commit è dietro»
 > ma «quali dei suoi file main non ha».*
+
+## Giro 393 (18/09) — le due code chiuse, e una resa segnalata dall'utente a metà giro
+
+**Coda 1 — l'interlinea di `card-default_call`.** Il 15 che il giro 392 non sapeva spiegare — e per
+cui aveva **annullato** la correzione — è il **`leadingTrim: CAP_HEIGHT`** dello stile
+`.component/card/call/phone-number-link`, **l'unico dei 118 stili di testo del file** ad avere un
+trim. Con l'interlinea tagliata l'altezza derivata è quella delle maiuscole, non l'interlinea: da qui
+il 15 e l'inchiostro a 17,74, due numeri che insieme non stavano in piedi.
+
+A trovarlo non è stato un carrier in più — che era il mio sospetto scritto a verbale — ma
+**l'incoerenza fra fratelli**: gli altri tre TEXT della stessa variante portano `NONE` e sono alti
+esattamente la propria interlinea (36→36, 28→28, 24→48 su due righe).
+
+E il numero del kit non era nemmeno il 24 che avevo in mano: `a.callnumber-elem` è **inline**, quindi
+la sua scatola non è l'altezza della riga. La line box si legge sul genitore — `.cards-content py-2`
+misura **44 = 8 + 28 + 8** a 414 · 768 · 992 · 1200 · 1334 — e il numero è **28**. È la stessa
+trappola già a verbale per il link di colonna del footer, e per la seconda volta l'avevo letta
+sull'elemento invece che sul blocco.
+
+Corretto lo stile. Il censimento preventivo dei 33 consumatori ha predetto l'effetto prima di
+scriverlo: **32 hanno la scatola congelata** (`ar=NONE`, `sv=FILL`) e non si muovono — il raster
+prima/dopo del set è **identico bit a bit** — e **uno solo** si muove, il campione di **Foundations**,
+da 15 a **28**. *Il trim era inerte ovunque e visibile solo sulla tavola che insegna quello stile*,
+cioè fuori dalle 204 bande e fuori da ogni cancello. Cancello identico 4/4 dopo aver forzato il
+relayout su un consumatore. Resta il pezzo strutturale (§72z-octies).
+
+**Coda 2 — le family di `list-item`.** `inline` e `applfunction` divergono dalle altre 15 varianti, e
+la misura dice che **hanno ragione loro**: `.list-inline-basic li` ha `white-space: nowrap` dentro un
+`ul` reso `display: flex` e allungando l'etichetta **si allarga** da 79,97 a 536,36 senza andare a
+capo, a 1334 come a 414; `.list-applfunction li` è `float: left` con dentro un `.btn`, che hugga.
+Le altre 15 modellano un `li` di blocco. Dichiarato nella descrizione del set — §7, o il prossimo
+censimento dei sizing le uniforma.
+
+**E a metà giro l'utente ha segnalato una resa**: nella banda tradotta a xs i campi non si
+impilavano, con le etichette troncate e due campi sovrapposti. Le tre `form-row` erano rimaste
+`breakpoint=sm-md-lg`.
+
+⚠ **Stavo per togliere l'asse invece di commutarlo.** `CLAUDE.md` dichiara dall'08/08 che impilare
+con `layoutMode: VERTICAL` è «un trucco per banda», e l'asse `xs` di `form-row` è esattamente quello.
+La misura del kit dice che lì il corollario non si applica, e lo dice con i due numeri nel verso
+opposto a quello che servirebbe: riga **694 → affiancate**, riga **767 → impilate**. A 767 la riga è
+più larga che a sm e i campi si impilano lo stesso, quindi nessun `minWidth` può riprodurlo —
+l'intervallo richiesto è vuoto. Nel kit l'impilamento è la **classe di breakpoint**, e la banda non si
+legge dalla larghezza del contenitore.
+
+Commutate: 92 → 184, 112 → 204, 122 → 214, frame +276, slot integri. Il censimento dei 38 consumatori
+ha poi trovato **cinque `Column 2` in override `HUG`** dove la main dice `FILL` — tre nella banda xs e
+**due già sbagliate a lg**, con la seconda colonna a **96** invece di 411 in una riga da 846.
+
+⚠ **Il legame automatico non si è potuto posare, e la ragione è una regola più larga di quella che
+avevo scritto.** §72z-δ aveva chiuso dicendo che su `form-row` il legame della property alla STRING
+per modo «funziona da subito». Posandolo, la guardia ha sollevato: il frame xs tornava indietro di
+276, cioè le tre righe risolvevano `sm-md-lg` dentro un frame pinnato a `xs`. In mezzo c'è
+un'istanza di `panel` col **proprio** `explicitVariableModes`, rimasto a `lg` perché quel frame era
+un clone di una banda lg — **51 pin interni** in tutto il file di stress. *Il file diceva «un modo
+esplicito sulla MAIN pinna ogni sua istanza»: la regola è che **vince il pin più vicino**, e
+un'istanza pinnata è un pin come un altro.* La transazione ha annullato tutto e il file è rimasto
+nello stato buono.
+
+⚠ E una mia conclusione intermedia era sbagliata: avevo letto `Layout` negli `explicitVariableModes`
+e `Responsive` fra le variabili, e ne avevo dedotto due librerie diverse e un legame impossibile.
+**Stessa key** (`bccb1bb1…`), stessa collection: a smentirmi è stato il valore risolto
+(`tech/viewport/min-width` → **1200** in un frame lg). *Due nomi per lo stesso oggetto sono una
+didascalia che diverge, non due oggetti.*
+
+**Infine l'utente ha chiesto se il disallineamento fra i due campi della riga fosse normale.** Lo è,
+e il kit fa lo stesso: in ogni riga mista il kit allinea alla cifra (controllo a **28** dalla cima
+della colonna, base a **68**, delta **0** su cinque righe su cinque) perché la label di
+`.form-group-abs` è in assoluto e non occupa flusso; l'unica eccezione sono i due OTP affiancati,
+dove l'icona nella `<legend>` accorcia la line box a **25,19** e alza il campo di **2,81**. È
+esattamente il numero che rende la nostra riga, quindi la libreria è fedele — e il 2,81 è un difetto
+del **kit**, ora a `CENSIMENTO.md` §49. Sul raster la differenza fra le due basi è di 3-4px: sembra
+molto di più perché la base dell'OTP è spessa 2 ed è colorata, quella del select è 1 e grigia, e il
+peso diverso si legge come posizione diversa.
+
+**E l'utente ha chiuso il giro con una terza segnalazione, la più produttiva**: *«su xs non si
+dovrebbero vedere i bordi del pannello?»*. Sì, e il fatto che mancava sta in un `:not()`:
+`core.css:13349` è `.main-pills:not(.main-pills-basic, .main-pills-xs-basic)`, quindi a xs il
+pannello ha **due rese**. La nuda tiene la card col bordo `#e2e2e6`; `.main-pills-xs-basic` a xs è
+**piatta** — fondo trasparente, bordo 0, ombra none, wrap `16/0/16/0` — e da sm torna identica. Sul
+kit sono **6 occorrenze**, e sono i quattro form del funnel generico, cioè le schermate che le
+ricomposizioni modellano.
+
+Il componente il ramo ce l'aveva già (`tone=xs-basic`, coi token per modo cablati bene): sbagliata
+era la **composizione**, 21 istanze su 24 a `tone=default`. Commutate — a lg non si muove niente,
+perché da sm i due tone rendono identici. ⚠ E sotto c'era un secondo strato: **24 su 24** portavano
+un pin proprio, e nel frame tradotto era `lg` dentro un frame `xs`, quindi anche col tone giusto
+avrebbe dipinto la card. Tolti tutti.
+
+> ⚠ La descrizione del set dichiarava *«tone=default → … più .main-pills-xs-basic a xs»* e i token
+> di `default` sono costanti: la ragione c'era scritta, quindi nessuno è andato a guardare il
+> carrier. *Un `:not()` in testa a una regola descrive due popolazioni, e leggerne metà dà un fatto
+> vero sulla maggioranza e falso proprio dove stai lavorando.* Descrizione riscritta con le due rese.
+
+## Giro 394 (23/09) — stress «senza detach», primo pezzo: il campo di testo
+
+Direttiva: *«deve poter esser fatto di tutto senza dover detachare il componente»*. Il rilevatore
+naturale è `detachedInfo`: le 17 page dei colleghi nel file VOL hanno **zero istanze** e il 36-40% dei
+frame nato da uno stacco; le 22 ricomposizioni **zero stacchi**, slot compresi. Ma il diff fra un frame
+staccato e la main di oggi misura la storia della libreria, non il bisogno: abbandonato.
+
+Il metodo che regge parte dal kit: le **53 forme** che un `.form-group` assume sul DOM (51 pagine), una
+per una contro le property. Ne escono due buchi veri — il tipo del prefisso sepolto in un'istanza non
+esposta, e **il suffisso che non esisteva** (`€` dopo il campo: si otteneva solo staccando) — e due
+difetti di passaggio: il prefisso dipinto **attivo** sui campi disabilitati (8 consumatori), e un secondo
+filo tratteggiato sotto l'addon disabilitato. Chiusi; tre casi del kit ricostruiti solo dal pannello,
+entro il mezzo pixel con la causa scritta. Dettaglio in RESIDUI §72z-undecies.
+
+⚠ Il `check_template_props` ha accusato `button-group`: era la **fotografia** del 18/09, che non conosceva
+la fusione dei quattro slot né l'asse `width` di `toggle-single`. La trappola è quella di sempre — *un gate
+su una fotografia vecchia accusa il lavoro appena fatto* — e la si scioglie aggiornando la fotografia, non
+il template.
+
+## Giro 395 (23/09) — stress «senza detach», secondo pezzo: la cardinalità fissa
+
+Rovesciata la domanda del giro prima. Senza staccare si cambia quasi tutto — testi, varianti, property,
+swap — e si **nasconde**; quello che non si può è **aggiungere** un figlio fuori da uno slot. Il bisogno di
+stacco che un componente crea da sé è quindi la cardinalità fissa, e si misura con un join: il massimo di
+item che il kit rende per famiglia (`sonda_cardinalita.mjs`, 51 pagine) contro i set che hanno figli
+ripetuti non-slot (19 su 207). Tutti coprono il massimo del kit tranne **uno**: `button-group-chip`, 5 chip
+in un frame contro le **9** di `cerca-mappa` — e infatti quelle bande sono composte a mano con le chip
+sciolte, cioè con un atom che da libreria non sarebbe nemmeno raggiungibile.
+
+Il `row` è diventato lo SLOT `Items` (ricetta dell'estrai-e-riappendi, una property sola), la radice ritaglia
+perché nel kit la riga scorre (`.scroll-content-x`), e le due chip sono passate a building block. Il template
+non ha più il tetto a quattro. Cancello identico 4/4. Dettaglio e residui in RESIDUI §72z-duodecies.
+
+> *Un censimento di «che cosa si può fare» è infinito; quello di «che cosa obbliga a staccare» è un join con
+> una colonna sola, e ha dato un solo colpevole su diciannove.*
+
+## Giro 396 (23/09) — stress «senza detach», terzo pezzo: le icone
+
+La proposta dell'utente era uno slot intorno alle icone, «se non è in library devi staccare». Misurato, non serve:
+la property di scambio accetta un componente **locale** fuori dai valori proposti, l'istanza resta istanza e la
+scatola resta 24×24 anche con un 40×40. Uno slot perderebbe proprio la scatola e il legame Code Connect.
+
+Il problema vero era la reperibilità, e il numero grezzo (1275 icone, 166 dal pannello) non era una lista di lavoro.
+L'ha ridotta il kit: `sonda_varianza_icone.mjs` conta per ogni posizione quante icone diverse ci compaiono — 77
+posizioni su 102 sono arredo, e delle 25 variabili solo **quattro set** non offrivano la property. Ora
+`box-message-frame`, `box-message-head-my-poste` e le due chip hanno `Icon Type`, senza perdere gli 8 calendari già
+scambiati a mano. RESIDUI §72z-terdecies.
+
+> *`042a-panorama-m` nel kit è il segnaposto: una posizione che «varia» fra una icona vera e panorama non varia.*
+
+Coda del giro 396, su richiesta dell'utente: i **preferiti** delle 16 property di scambio d'icona, misurati sul kit
+dalla stessa sonda (per property le icone delle sue posizioni, per pagine e occorrenze, senza segnaposto né arredo di
+testata). Le liste sono corte perché il kit è piccolo — 36 icone nel contenuto — e questa è la notizia: la library ne
+ha 115, e il pannello ora propone per prime quelle che il kit usa davvero. RESIDUI §72z-terdecies.
+
+## Giro 397 (24/09) — i preferiti delle illustrazioni
+
+Stesso metodo delle icone, e una lezione in più: la prima corsa della sonda delle illustrazioni (sole `<img>`) non
+vedeva `card-default_icon` né il carosello servizi, cioè i consumatori più numerosi in Figma. Il kit li disegna come
+`background-image` inline sullo `.cards-wrap` e sul `keybtn`. Con i due carrier le posizioni passano da 36 a 43, e le
+8 property di scambio d'illustrazione hanno ora i preferiti misurati. Restano cinque asset che il kit rende e il file
+non ha (quattro loghi di carte di terzi e `ico-generic-patrimonio`). RESIDUI §72z-terdecies.

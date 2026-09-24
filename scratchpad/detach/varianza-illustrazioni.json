@@ -1,0 +1,735 @@
+{
+ "pagine": 51,
+ "larghezze": [
+  1334,
+  414
+ ],
+ "saltate": [],
+ "righe": [
+  {
+   "posizione": "content-wrap > main-pills > main-pills-wrap · img",
+   "n": 29,
+   "pagine": [
+    "scheda-default",
+    "myposte-index",
+    "cerca-risultati",
+    "cerca-spedizioni",
+    "login"
+   ],
+   "icone": 9,
+   "ids": {
+    "ico-cloud-online": 12,
+    "ico-cloud-consulente": 4,
+    "ico-cloud-ufficio-postale": 2,
+    "ico-cloud-tracking-in-consegna": 2,
+    "ico-cloud-tracking-in-transito": 2,
+    "ico-cloud-tracking-presa-in-carico": 2,
+    "ico-cloud-tracking-consegnata": 2,
+    "ico-cloud-tracking-riconsegna": 2,
+    "qr-login": 1
+   }
+  },
+  {
+   "posizione": "content-multiwrap > content-wrap > panel-cards-default-icon · bg",
+   "n": 52,
+   "pagine": [
+    "assistenza-home",
+    "cerca-spedizioni",
+    "appuntamenti-home",
+    "landing",
+    "premium"
+   ],
+   "icone": 6,
+   "ids": {
+    "ico-generic-placeholder": 4,
+    "ico-generic-chiamaci": 4,
+    "ico-generic-scrivici": 4,
+    "ico-generic-vieniinposte": 2,
+    "ico-generic-chatta": 2,
+    "ico-generic-document": 36
+   }
+  },
+  {
+   "posizione": "box-body > form-check > list-unstyled · img",
+   "n": 12,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 6,
+   "ids": {
+    "payments-PagaPp": 2,
+    "payments-visa": 2,
+    "payments-visa-electron": 2,
+    "payments-maestro": 2,
+    "payments-mastercard": 2,
+    "payments-vpay": 2
+   }
+  },
+  {
+   "posizione": "content > content-wrap > panel-cards-default-icon · bg",
+   "n": 41,
+   "pagine": [
+    "brand",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "cerca-risultati"
+   ],
+   "icone": 5,
+   "ids": {
+    "ico-generic-document": 33,
+    "ico-generic-chiamaci": 2,
+    "ico-generic-chatta": 2,
+    "ico-generic-scrivici": 2,
+    "ico-generic-vieniinposte": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > draggable > keybtn-large · bg·link",
+   "n": 100,
+   "pagine": [
+    "home",
+    "brand",
+    "myposte-index",
+    "conti",
+    "carte"
+   ],
+   "icone": 4,
+   "ids": {
+    "ico-generic-sim": 20,
+    "ico-generic-risparmio": 30,
+    "ico-generic-document": 30,
+    "ico-generic-ppay": 20
+   }
+  },
+  {
+   "posizione": "separator > box-rack > box-wrap · img",
+   "n": 8,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 4,
+   "ids": {
+    "ico-generic-patrimonio": 2,
+    "payments-bp": 2,
+    "payments-ppevo": 2,
+    "payments-mastercard": 2
+   }
+  },
+  {
+   "posizione": "panel-cards-reactive > panel-wrap-pre > picture-wrap · img",
+   "n": 30,
+   "pagine": [
+    "scheda-default",
+    "assistenza-recupero-credenziali",
+    "landing",
+    "premium"
+   ],
+   "icone": 3,
+   "ids": {
+    "ico-generic-placeholder": 10,
+    "ico-cloud-lettera": 16,
+    "ico-cloud-raccomandata": 4
+   }
+  },
+  {
+   "posizione": "separator > form-group-abs > control-label · img",
+   "n": 12,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 3,
+   "ids": {
+    "input-state-error": 4,
+    "input-state-warning": 4,
+    "input-state-success": 4
+   }
+  },
+  {
+   "posizione": "content-wrap > box-rack > box-wrap · img",
+   "n": 10,
+   "pagine": [
+    "myposte-index",
+    "conti",
+    "carte"
+   ],
+   "icone": 3,
+   "ids": {
+    "ico-generic-patrimonio": 2,
+    "payments-bp": 4,
+    "payments-mastercard": 4
+   }
+  },
+  {
+   "posizione": "display-pop > content-wrap > list-inline · img",
+   "n": 10,
+   "pagine": [
+    "cerca-mappa"
+   ],
+   "icone": 3,
+   "ids": {
+    "ico-pin-pt": 2,
+    "ico-pin-puntoposte": 2,
+    "ico-pin-locker": 6
+   }
+  },
+  {
+   "posizione": "content-wrap > panel-cards-picture > picture-wrap-left · img",
+   "n": 18,
+   "pagine": [
+    "home",
+    "brand"
+   ],
+   "icone": 2,
+   "ids": {
+    "cards-picture-01a": 2,
+    "cards-picture-02a": 16
+   }
+  },
+  {
+   "posizione": "tile-row > tile-col > tile-wrap · img",
+   "n": 12,
+   "pagine": [
+    "bacheca",
+    "cerca-risultati-luoghi"
+   ],
+   "icone": 2,
+   "ids": {
+    "ico-generic-document": 4,
+    "ico-pin-pt": 8
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > form-group-abs > control-label · img",
+   "n": 6,
+   "pagine": [
+    "form-01",
+    "ui-elements-form"
+   ],
+   "icone": 2,
+   "ids": {
+    "input-state-error": 4,
+    "input-state-success": 2
+   }
+  },
+  {
+   "posizione": "content > content-wrap > bg-config-default · bg",
+   "n": 4,
+   "pagine": [
+    "home",
+    "scheda-default"
+   ],
+   "icone": 2,
+   "ids": {
+    "ico-flush-ufficio-postale": 2,
+    "ico-cloud-scrivi": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > panel-cards-default-call > cards-wrap · img",
+   "n": 4,
+   "pagine": [
+    "assistenza-chiamaci"
+   ],
+   "icone": 2,
+   "ids": {
+    "ico-cloud-assistenza-01": 2,
+    "ico-cloud-online": 2
+   }
+  },
+  {
+   "posizione": "main-pills > main-pills-wrap > box-editable-area · img·link",
+   "n": 2,
+   "pagine": [
+    "login"
+   ],
+   "icone": 2,
+   "ids": {
+    "bp": 1,
+    "pp": 1
+   }
+  },
+  {
+   "posizione": "navbar-header > navbar-wrap > navbar-brand · img·link",
+   "n": 102,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "posteid",
+    "milano-cortina",
+    "login",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-poste-italiane": 102
+   }
+  },
+  {
+   "posizione": "content-footer-extra > content-wrap · img·link",
+   "n": 102,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "landing",
+    "premium",
+    "posteid",
+    "milano-cortina",
+    "login",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "crescere-sostenibili": 102
+   }
+  },
+  {
+   "posizione": "content-footer-info > content-wrap > wrap-logo · img",
+   "n": 64,
+   "pagine": [
+    "home",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "premium"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-poste-italiane-medium": 64
+   }
+  },
+  {
+   "posizione": "content-fedbar-wrap > fedbar-wrap > fedbar-nav · img·link",
+   "n": 35,
+   "pagine": [
+    "home",
+    "banner",
+    "menu",
+    "gamma",
+    "brand",
+    "scheda-default",
+    "approfondimento",
+    "documentale",
+    "glossario",
+    "a01",
+    "a02",
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "serv-online-pagamenti",
+    "serv-online-spedizioni",
+    "assistenza-home",
+    "assistenza-chiamaci",
+    "assistenza-recupero-credenziali",
+    "cerca",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni",
+    "hub-indice",
+    "hub-scheda",
+    "appuntamenti-home",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-tg-poste": 35
+   }
+  },
+  {
+   "posizione": "content-footer-main > content-wrap > wrap-logo · img",
+   "n": 32,
+   "pagine": [
+    "form-01",
+    "form-privacy",
+    "form-02",
+    "form-esito-01",
+    "vol-01",
+    "myposte-index",
+    "profilo",
+    "bacheca",
+    "bacheca-messaggio",
+    "conti",
+    "carte",
+    "assistenza-recupero-credenziali",
+    "appuntamenti-home",
+    "landing",
+    "posteid",
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-poste-italiane-medium": 32
+   }
+  },
+  {
+   "posizione": "container-fluid > controls-wrap-top > hero-arrows · bg·btn",
+   "n": 20,
+   "pagine": [
+    "home",
+    "banner",
+    "landing",
+    "premium",
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-campaign-arrow": 20
+   }
+  },
+  {
+   "posizione": "main-pills-wrap > media > media-left · img",
+   "n": 4,
+   "pagine": [
+    "home",
+    "assistenza-chiamaci"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-generic-business": 4
+   }
+  },
+  {
+   "posizione": "dragging-upload > dragging-upload-percentage > dragging-upload-bordered · img",
+   "n": 4,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-upload": 4
+   }
+  },
+  {
+   "posizione": "content > content-wrap > keybtn · bg·link",
+   "n": 3,
+   "pagine": [
+    "brand"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-generic-risparmio": 3
+   }
+  },
+  {
+   "posizione": "content-wrap > abstract > abstract-heading · img",
+   "n": 2,
+   "pagine": [
+    "brand"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-postepay-brand": 2
+   }
+  },
+  {
+   "posizione": "main-pills > main-pills-wrap > box-editable-area · img",
+   "n": 2,
+   "pagine": [
+    "scheda-default"
+   ],
+   "icone": 1,
+   "ids": {
+    "pills-description-01": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > main-pills-xs-basic > main-pills-wrap · img",
+   "n": 2,
+   "pagine": [
+    "form-esito-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "form-esito-confirm": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > abstract-wrap > abstract-cart · img",
+   "n": 2,
+   "pagine": [
+    "vol-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "cart-promo": 2
+   }
+  },
+  {
+   "posizione": "panel-body > form-group-abs > control-label · img",
+   "n": 2,
+   "pagine": [
+    "vol-01"
+   ],
+   "icone": 1,
+   "ids": {
+    "input-state-error": 2
+   }
+  },
+  {
+   "posizione": "media-wizard > media-right > media-wrap-small · img",
+   "n": 2,
+   "pagine": [
+    "assistenza-recupero-credenziali"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-cloud-risparmia-tempo": 2
+   }
+  },
+  {
+   "posizione": "content-wrap > panel-cards-detailed-bg > picture-wrap-left · img",
+   "n": 2,
+   "pagine": [
+    "cerca-risultati"
+   ],
+   "icone": 1,
+   "ids": {
+    "cards-detailed-bg-01a": 2
+   }
+  },
+  {
+   "posizione": "panel-heading > panel-heading-subinfo > abs-right · img",
+   "n": 2,
+   "pagine": [
+    "appuntamenti-home"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-consulente": 2
+   }
+  },
+  {
+   "posizione": "content > content-wrap · img",
+   "n": 2,
+   "pagine": [
+    "posteid"
+   ],
+   "icone": 1,
+   "ids": {
+    "posteID": 2
+   }
+  },
+  {
+   "posizione": "abstract > abstract-heading > btn-default · img·btn",
+   "n": 2,
+   "pagine": [
+    "login"
+   ],
+   "icone": 1,
+   "ids": {
+    "business-account": 2
+   }
+  },
+  {
+   "posizione": "main-pills > extra-service-content > extra-service-content-logo · img",
+   "n": 2,
+   "pagine": [
+    "login"
+   ],
+   "icone": 1,
+   "ids": {
+    "posteID": 2
+   }
+  },
+  {
+   "posizione": "form-inline > has-success > control-label · img",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "input-state-success": 2
+   }
+  },
+  {
+   "posizione": "separator > form-group > control-label · img",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "input-state-error": 2
+   }
+  },
+  {
+   "posizione": "box-rack > box-wrap > tag-success · img",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "input-state-success": 2
+   }
+  },
+  {
+   "posizione": "main-pills > main-pills-wrap > bg-config-01 · bg",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "icone": 1,
+   "ids": {
+    "ico-pin": 2
+   }
+  },
+  {
+   "posizione": "draggable > panel-cards-picture > picture-wrap-left · img",
+   "n": 1,
+   "pagine": [
+    "myposte-index"
+   ],
+   "icone": 1,
+   "ids": {
+    "cards-picture-01a": 1
+   }
+  },
+  {
+   "posizione": "panel-heading-posteid > pills-wrap-accordion > spid-logo · img",
+   "n": 1,
+   "pagine": [
+    "posteid"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-spid": 1
+   }
+  },
+  {
+   "posizione": "content-footer-info > content-wrap > partnership-area · img·link",
+   "n": 1,
+   "pagine": [
+    "milano-cortina"
+   ],
+   "icone": 1,
+   "ids": {
+    "logo-milano-cortina-2026.png\n                        ": 1
+   }
+  }
+ ]
+}
