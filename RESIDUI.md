@@ -5073,6 +5073,10 @@ un'istanza pinnata è un pin come un altro.* La transazione ha annullato tutto, 
 nello stato buono (varianti `xs` scritte a mano). Per chiudere: ripulire i pin di `panel` nelle
 ricomposizioni, poi riposare il legame.
 
+**✅ CHIUSA il 24/09 (giro 413)**: con i pin di `panel` tolti (§72z-decies) il legame regge — posato sulle 38
+`form-row` del file di stress, tutte già sul valore che il token risolve nel loro frame; cancello per nodo
+verde, riletto in chiamata pulita.
+
 ⚠ E una curiosità da non prendere per un difetto: la **stessa** collection
 (key `bccb1bb1d19e65b9c7dd204e6a5a41c4f09bce69`) si legge **`Layout`** negli `explicitVariableModes`
 dei frame e **`Responsive`** risolvendola dalle variabili. Avevo concluso che fossero due librerie
@@ -9486,3 +9490,33 @@ per costruzione, ma sono il posto in cui guardare quando la famiglia si apre per
 letterali contro `semantic/elevation/responsive/border-color`), `text-field-search` (tratto 2 contro
 `stroke/default`), `.user` (traccia dell'anello contro `header/user/ring-track`), `abstract-funnel`
 (`maxWidth 1199` contro `tech/viewport/max-width`).
+
+**⟶ Lavorata il 24/09 (giro 413).** §115-a: cancellate le sei variabili e i due stili (conferma dell'utente).
+§115-b: chiusa con `.component/message/body` (`paragraphSpacing 0`, `core.css:11291`) su 28 testi; resta il
+grassetto dei quattro `Message text` di large senza stile, perché via API un intervallo sovrascritto lo perde
+(tutti i campi legati, peso compreso). §115-c: `header/search/padding-right` corretto a 9,98 e legato,
+`progress/divider-color` legato (era un difetto di resa: `#46474A` contro `#222427`), `form/fieldset-separator`
+cancellato (doppione), `form-row/breakpoint` legato sulle 38 `form-row` del file di stress; quattro marcate
+**`⛔ DEPRECATA` e in attesa del sì dell'utente**: `carousel/h-scroll/viewport-width`,
+`tech/container/rendered-width`, `card/wizard/content-width`, `button/group/responsive-margin`;
+`tile/field/gap` passa a §116; le altre dichiarate. §115-d: `drilldown-item` e la traccia di `.user` corretti,
+le altre quattro sono modello e il perché è in `DIARIO.md`, giro 413.
+
+## §116 — 🟡 `tile-field`: la main che 160 consumatori su 184 correggono (24/09)
+
+Misurato il 24/09 (giro 413, dettaglio in `DIARIO.md`). Kit (`conti`, 1334): `.tile-wrap` alto **69**, padding
+`8/0/8/0`, etichetta con line box 24, valore con `margin-top: 0.25rem` (`core.css:5761-5767`). Main di
+`tile-field`: **46**, padding 0, gap 2, etichetta `body/small/regular` 14/20. Consumatori sulle 204 bande:
+
+| firma (pT · pB · gap · stile etichetta · +1 sotto l'etichetta) | istanze | dove |
+|---|---:|---|
+| 8 · 8 · 4 · `.component/form/label` · 1 | **160** | `conti`, `carte`, tutte le bande |
+| 0 · 0 · 2 · `body/small/regular` · 0 | 8 | `bacheca` |
+| 0 · 0 · 4 · `body/medium/bold` · 0 | 8 | `bacheca` |
+| 16 · 0 · 2 · `body/small/regular` · 0 | 8 | `bacheca` |
+
+**Piano**: (1) misurare il kit su `bacheca` (`right-side-offcanvas-bacheca.html`, `tile-wrap pt-0` e
+`span.stable fw-bold`) per sapere se le 24 sono giuste o compensano; (2) portare la main alla ricetta dei 160
+— padding legato, gap su `component/tile/field/gap` riportato a 4, etichetta `.component/form/label`; (3) dare
+alle 24 di `bacheca` gli override che conservano la loro resa (o correggerle, secondo il punto 1); (4) cancello
+e riflessi prima e dopo. Chiude anche `component/tile/field/gap`, che oggi vale il 2 sbagliato della main.

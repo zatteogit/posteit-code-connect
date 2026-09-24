@@ -301,3 +301,7 @@ giro 410 — Icon Type (INSTANCE_SWAP) su box-message-frame, box-message-head-my
 giro 412 — pulizia: 7 variabili legate, 40 TEXT stilati, 8 letterali fra fratelli, 21 anelli di focus. Cancello letto dopo relayout
 forzato su otto consumatori, due corse.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+
+giro 413 — cancellazioni confermate, §115 lavorata (lente, divisore, traccia .user, message/body, form-row nel file di stress).
+Relayout forzato su venti consumatori.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

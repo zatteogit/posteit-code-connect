@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 412) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 413) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -17,6 +17,11 @@ Variabili senza consumatori censite sui quattro carrier (151 su 1084: quasi tutt
 stile), **8 letterali** legati al token che i fratelli del set usavano già, **21 anelli di focus** aggiunti
 alle varianti `enabled` (§114). Cancello identico 4/4. Aperto: le cinque variabili e i due stili da
 cancellare **se l'utente conferma** (RESIDUI §115-a), il resto in §115-b/c/d.
+
+**Giro 413**: cancellate le sei variabili e i due stili confermati; §115 lavorata (lente 9,98, divisore della
+barra `#222427`, traccia di `.user` `#E2E2E6`, `.component/message/body`, `form-row` legata). Aperte: quattro
+variabili `⛔ DEPRECATA` da cancellare col sì dell'utente, e **§116 `tile-field`** (la main che 160 istanze
+su 184 correggono).
 
 ## Due rami paralleli, uniti il 24/09
 
@@ -50,8 +55,8 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
 2. **`ico-generic-patrimonio`** (`box-rack`, 4 pagine) non è né nel file né identico in library: ci sono illustrazioni
    sul tema da confrontare (§72z-terdecies). ⚠ I quattro loghi di carte che avevo dato per mancanti stanno in
    library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
-3. **`form-row` legata alla banda**: i pin di `panel` sono tolti (§72z-decies), resta da riposare il legame della
-   variante `breakpoint` alla STRING per modo (§72z-octies).
+3. ~~**`form-row` legata alla banda**~~ — ✅ **fatta il 24/09 (giro 413)**: le 38 `form-row` del file di stress legano
+   `component/form-row/breakpoint` sulla property `breakpoint`.
 4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del
    frame `prefix` sulla variante selettore), colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette,
    dell'utente** (§72z-undecies).

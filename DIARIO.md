@@ -25375,3 +25375,70 @@ indice 1, −3/+6, `STRETCH`), `visible` legato con il merge alla property che e
 > **Una property che sulle varianti a riposo non accende niente è la classe «property dichiarata che
 > nessun nodo referenzia», vista per stato invece che per set.** Il pannello la mostra, chi la accende
 > non vede niente, e nessun censimento sui valori se ne accorge.
+
+## Giro 413 (24/09) — le cancellazioni confermate, e §115 lavorata voce per voce
+
+Richiesta dell'utente: *«cancellale e affronta i residui»*. Cancello identico 4/4 dopo un relayout forzato
+su venti consumatori (`home`, `bacheca`, `conti`, `form-01`, `vol-01` alle quattro bande).
+
+**Cancellate** (§115-a, conferma dell'utente): sei variabili — `effect/drop-shadow/blur/24`, i tre
+`tier/{padding/public,padding/internal,header/gap}`, `component/header/main/show-search`,
+`component/header/top/show-bar-from-sm` — e i due fondi `.demo/hero/concept-b/bg-03` e `bg-06`. Guardia
+rifatta al momento della scrittura (alias entranti e stili), nessuna tavola le nominava. 1084 → 1078
+variabili, 6 → 4 stili di colore. ⚠ Nel messaggio all'utente avevo scritto «5 variabili»: la tabella ne
+elencava sei, ed erano sei.
+
+### §115-b chiusa: `.component/message/body`
+
+Il kit dà ai paragrafi di un box messaggio `margin-bottom: 0` (`core.css:11291`), contro l'8 del `p`
+generico (`:7795`): `body/medium/regular` era quindi il carrier sbagliato per quei testi, e lo stile giusto
+non esisteva. Creato `.component/message/body` (stessi cinque legami, `paragraphSpacing 0`, `Kit: .box-messages
+.box-body p`) e applicato ai **28** testi dei box medium e large, che prima stavano in tre stati diversi
+(senza stile, stile con 8, stile con valore misto per intervallo).
+
+⚠ **Via API un intervallo sovrascritto perde lo stile, e il grassetto è una sovrascrittura.** Sui quattro
+testi di large il grassetto «Sospeso» è uscito senza stile; rimetterlo con lo stile e il peso legato a
+variabile solleva di nuovo il distacco (provato in transazione, annullata). La sottolineatura e il link
+invece lo stile lo tengono. Esito: quell'intervallo porta tutti e cinque i campi legati, peso compreso
+(`typography/weight/bold`), ma nessuno stile. ⚠ Lo stato «prima» di quell'intervallo non è certo: la
+lettura che lo dava stilato era la prima `getStyledTextSegments` su un TEXT annidato, che `CLAUDE.md` dà
+per instabile.
+
+### §115-c, le quindici una per una
+
+| variabile | esito |
+|---|---|
+| `header/search/padding-right` | **il token era sbagliato, il nodo giusto**: il kit rende **9,98** a 414 · 768 · 1024 · 1334 (6 di padding + 3,98 di spazio bianco fra due span, che dipende dal font). Token portato a 9,98 e legato sui due `search` di `header`; 172 riflessi tutti a 9,98 prima della scrittura |
+| `progress/divider-color` | **difetto di resa trovato**: il `::before` del segmento extra è `#222427` (`core.css:6576-6584`), il divisore Figma rendeva `color/neutral/30` `#46474A`. Legato al token sulla main di `progress-bar-item` (e il riflesso in `progress-bar` segue). Un pixel di larghezza: nessun cancello di altezza lo poteva vedere |
+| `form/fieldset-separator` | **doppione** di `form/fieldset/separator-color` (stesso `#F0F0F3`, stesso ruolo, quello vivo): cancellato |
+| `component/form-row/breakpoint` | **HANDOFF voce 3 chiusa**: legato sulla property `breakpoint` delle **38** `form-row` del file di stress (`ACiK7RvHunsoWjugIcG0Gu`), dove i pin di `panel` erano stati tolti il 18/09. Tutte e 38 avevano già il valore che il token risolve nel loro frame (35 `sm-md-lg`, 3 `xs`): guardia per nodo su scatola, padding e slot, riletto in chiamata pulita |
+| `component/box-message/margin-bottom` | **giusto e senza carrier**: il kit dà 16 · 24 · 32 · 32 (`:13094`, `:13642`, `:11280`), ed è lo spazio **fuori** dal box, che in Figma porta il gap della pagina |
+| `component/tile/field/gap` | vale 2 come la main di `tile-field`, ma il kit dà 4 — v. §116, che è il difetto vero |
+| `carousel/h-scroll/viewport-width`, `tech/container/rendered-width`, `card/wizard/content-width` | nessun nodo rende quelle larghezze (censito su tutte le bande): resti di ricette sostituite. **Marcate `⛔ DEPRECATA`**, la cancellazione è dell'utente |
+| `button/group/responsive-margin` | guidava l'asse `Margin`, diventato `Padding` il 09/09; il valore `default` non esiste più. **`⛔ DEPRECATA`** |
+| `header/cta/label`, `utility/display/hidden-xs`, `header/slim/show-action-back`, `size/icon/default`, `abstract/heading/margin-bottom` | dichiarate, restano: driver di stati o di elementi che nessuna schermata del ciclo rende (lo stato scrollato, la barra sottile), o misure già dichiarate senza nodo |
+
+### §115-d, le divergenze fra fratelli
+
+- **`drilldown-item`**: le due varianti `default` avevano il bianco scritto a mano, hover e active il token.
+  Legato a `color/display/surface/default`, zero pixel.
+- **`.user position=top`**: traccia dell'anello **`#E3E3E6`** scritta a mano contro il `#e2e2e6` del kit
+  (`core.css:8381`) — un livello di scarto, la firma di un colore incollato. Nato
+  `header/user/ring-track-fedbar` (Component, alias `color/neutral/90`, `STROKE_COLOR`), gemello di
+  `header/user/ring-track` della navbar, e legato. La resa cambia di un livello, verso il kit.
+- **Restano per scelta, e ora è scritto**: `abstract-funnel md` (1199 a mano perché la main rende a `xs` e
+  un legame la taglierebbe a 767 in vetrina), `box-message-default-medium` sm/md (il 24 è il gutter fra
+  `col-sm-8`/`col-md-9` e la CTA, e la banda è già una variante), `text-field-search` (il tratto 2 è lo stato
+  di focus), `panel tone=accent|lead` (tratto trasparente: non dipingono bordo).
+
+### §116 nuova: `tile-field`, la main che 160 consumatori su 184 correggono
+
+Scoperta cercando il consumatore di `tile/field/gap`. Nel kit fra la cima dell'etichetta e il valore di un
+campo di tile ci sono **28,5** px (line box 24 + `margin-top: 0.25rem`, `core.css:5761-5767`) e il `.tile-wrap`
+è alto **69** (8 + 53 + 8, misurato su `conti` a 1334). La main di `tile-field` è **46** — etichetta
+`body/small/regular` 14/20, gap 2, padding 0 — e le **160** istanze di `conti` e `carte` la correggono
+tutte con la stessa ricetta: padding `8/0/8/0`, gap 4, etichetta `.component/form/label` 14/24, un pixel
+sotto l'etichetta. Le altre **24** (`bacheca`, l'offcanvas con `tile-wrap pt-0`) usano i valori della main in
+tre combinazioni. È la firma «quando ogni consumatore sovrascrive la stessa cosa, il difetto è della
+main» — ma non ogni: la correzione è una migrazione di 184 istanze con la protezione delle 24 di
+`bacheca`, e prima va misurato il kit su `bacheca`. Non fatta di passaggio.
