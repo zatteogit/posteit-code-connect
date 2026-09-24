@@ -71,7 +71,7 @@ Content sections	.content-pattern-reverse	14014:5341
 Content sections	abstract-default	3155:74312
 Content sections	abstract-login	2958:18847
 Content sections	abstract-logo	2894:47135
-Content sections	abstract-registrazione-prelogin	2287:5937
+Content sections	abstract-funnel	2287:5937
 Content sections	abstract-vol	2935:57382
 Content sections	abstract_my-poste	3447:63563
 Content sections	content-campaign	22639:3292

@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 397) — stress test: contenuti, form, e «senza detach»
+# Stato al 24/09 (giri 384 → 411) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -9,6 +9,16 @@ giro, letto **dopo** un relayout forzato su un consumatore — `1451243761 · 37
 somme `207469.8377 · 158823.5955 · 156673.8374 · 155964.4236`. Storia in
 `scratchpad/gate-provamatteo/after16/impronte.txt`. Gate Code Connect (`check_template_{enums,variants,names,props}`)
 a zero, `tsc` pulito.
+
+## Due rami paralleli, uniti il 24/09
+
+- **PR #91** (giri 393-406, 18-19/09, altra sessione): la pagina **«Composizione»** (come si compone ogni tipo di
+  pagina, esempi in wireframe 1:4 col link alla pagina vera), `abstract-registrazione-prelogin` → **`abstract-funnel`**,
+  le **descrizioni** di tutti i 222 set e delle 1087 variabili (archivio in `docs/descrizioni-archivio/`), le voci
+  §112-§113 di RESIDUI. Cronaca in `DIARIO.md`, giri 393-406.
+- **PR #92** (altra sessione): la segnalazione degli asset del flusso MFA in `SEGNALAZIONE-LIBRARY.md`.
+- **PR #90** e il merge dei due (giri 384-392 e 407-411, questa sessione): la tabella qui sotto. ⚠ I giri 407-411
+  sono nati come 393-397 e sono stati rinumerati al merge: i messaggi di commit tengono i numeri vecchi.
 
 ## Che cosa è stato fatto (PR #90)
 
