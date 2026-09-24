@@ -25442,3 +25442,44 @@ sotto l'etichetta. Le altre **24** (`bacheca`, l'offcanvas con `tile-wrap pt-0`)
 tre combinazioni. È la firma «quando ogni consumatore sovrascrive la stessa cosa, il difetto è della
 main» — ma non ogni: la correzione è una migrazione di 184 istanze con la protezione delle 24 di
 `bacheca`, e prima va misurato il kit su `bacheca`. Non fatta di passaggio.
+
+## Giro 414 (24/09) — §116 chiusa: `tile-field` porta la ricetta del `.tile-wrap`
+
+Richiesta dell'utente: *«fallo»*, su §116. Cancello identico 4/4 dopo un relayout forzato sui sedici frame
+consumatori (`bacheca`, `conti`, `carte`, `home`).
+
+**Prima la misura su `bacheca`**, perché le sue 24 istanze erano l'unica popolazione che poteva cambiare
+il piano. Il kit (`bacheca`, 1334) dà ragione a tutte e 24: la data è `p.form-control-static.pt-3`, cioè
+padding 16 + `margin-top` 4 dentro un `tile-wrap` da 8, e parte a +12 alta 40; titolo e descrizione
+rendono 8 + 52 + 8 = 68. In Figma `bacheca` porta il padding del `.tile-wrap` su un **frame esterno**
+(`tile-wrap 8/8`, e `12/8` per la data), con l'istanza a padding 0: stessa resa, altro carrier. Non erano
+compensi: erano un'altra modellazione, giusta.
+
+**La main** (due varianti): padding `8/0/8/0` legato al nuovo `component/tile/field/padding-y`
+(Responsive, alias `spacing/padding/small`, ancora `.panel-tile .tile-row .tile-col .tile-wrap`); gap sul
+token che già esisteva, `component/tile/field/gap`, ri-aliasato da `2xsmall` (2) a `extrasmall` (**4**,
+`core.css:5761-5767`); slot `Label` con 1 px sotto (il mezzo pixel della baseline di un 14 in una line box
+da 24, arrotondato); etichetta di default su `.component/form/label` 14/24. **46 → 69**, la misura del kit.
+
+**La migrazione**, fotografia → scrittura → ripristino → confronto:
+- fotografate le **184** istanze sulle 12 schermate (padding, gap, slot, stile dell'etichetta, scatola);
+- dopo la scrittura sulla main le **160** di `conti` e `carte` sono risultate identiche da sole (i loro
+  override coincidevano con la nuova main) e le **24** di `bacheca` cambiate come previsto;
+- ripristinate con 88 scritture, una per giro di camminata (scrivere dentro un'istanza annidata
+  rigenera gli id dei fratelli);
+- riletto in chiamata pulita: **184 su 184 identiche alla fotografia**, valori e scatole.
+
+⚠ **E la vetrina ha rivelato un difetto che c'era già**: in `tile-content` il valore «BancoPosta MIX 3 -
+Classe A» invadeva la colonna accanto. Il sizing del testo diceva `FILL`, la larghezza 337: a essere
+`FIXED` era lo **slot `Value`** delle dieci istanze di default, rimasto alla larghezza della variante — la
+trappola già scritta («i figli ereditati dello slot nascono alla larghezza della variante»), qui sullo slot
+e non sul testo. Portati a `FILL`; nelle 184 istanze in pagina nessuno slot è più largo del campo.
+
+Di passaggio: la sezione `Card` di `Display` stava a `y = −108` contro la regola della tavola (tutte le
+sezioni a `y = 0`). Riportata a 0, zero sovrapposizioni.
+
+⚠ **Resta una scelta di modello, non un difetto**: in `bacheca` il padding del `.tile-wrap` lo porta un
+frame esterno e l'istanza sta a 0, in `conti`/`carte` lo porta l'istanza. Da oggi la main dichiara la
+seconda forma come default, e la descrizione del set dice che dove un contenitore lo porta già si azzera.
+Unificare `bacheca` (togliere i wrapper e portare 12/16 sull'istanza) è una pulizia di annidamento, non di
+resa.

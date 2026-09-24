@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 413) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 414) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -20,8 +20,9 @@ cancellare **se l'utente conferma** (RESIDUI §115-a), il resto in §115-b/c/d.
 
 **Giro 413**: cancellate le sei variabili e i due stili confermati; §115 lavorata (lente 9,98, divisore della
 barra `#222427`, traccia di `.user` `#E2E2E6`, `.component/message/body`, `form-row` legata). Aperte: quattro
-variabili `⛔ DEPRECATA` da cancellare col sì dell'utente, e **§116 `tile-field`** (la main che 160 istanze
-su 184 correggono).
+variabili `⛔ DEPRECATA` da cancellare col sì dell'utente.
+
+**Giro 414**: §116 chiusa — `tile-field` a 69 come il `.tile-wrap` del kit, 184 istanze su 184 invariate.
 
 ## Due rami paralleli, uniti il 24/09
 

@@ -9502,7 +9502,16 @@ cancellato (doppione), `form-row/breakpoint` legato sulle 38 `form-row` del file
 `tile/field/gap` passa a §116; le altre dichiarate. §115-d: `drilldown-item` e la traccia di `.user` corretti,
 le altre quattro sono modello e il perché è in `DIARIO.md`, giro 413.
 
-## §116 — 🟡 `tile-field`: la main che 160 consumatori su 184 correggono (24/09)
+## ~~§116~~ — ✅ CHIUSA il 24/09 (giro 414): la main porta la ricetta del `.tile-wrap`, 184 istanze su 184 invariate
+
+Misurato `bacheca` sul kit: le sue 24 istanze erano giuste, col padding su un wrapper esterno. Main a 69
+(padding legato a `component/tile/field/padding-y`, gap 4 su `component/tile/field/gap`, etichetta
+`.component/form/label`), le 24 di `bacheca` ripristinate, le 160 di `conti`/`carte` identiche da sole; e
+sistemato lo slot `Value` `FIXED` a 337 nelle istanze di default di `tile-content`, che sbordava in vetrina.
+Resta, dichiarata, la doppia modellazione del padding (wrapper in `bacheca`, istanza altrove). Cronaca in
+`DIARIO.md`, giro 414.
+
+### §116 — `tile-field`: la main che 160 consumatori su 184 correggono (24/09)
 
 Misurato il 24/09 (giro 413, dettaglio in `DIARIO.md`). Kit (`conti`, 1334): `.tile-wrap` alto **69**, padding
 `8/0/8/0`, etichetta con line box 24, valore con `margin-top: 0.25rem` (`core.css:5761-5767`). Main di
