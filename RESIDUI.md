@@ -9497,7 +9497,7 @@ grassetto dei quattro `Message text` di large senza stile, perché via API un in
 (tutti i campi legati, peso compreso). §115-c: `header/search/padding-right` corretto a 9,98 e legato,
 `progress/divider-color` legato (era un difetto di resa: `#46474A` contro `#222427`), `form/fieldset-separator`
 cancellato (doppione), `form-row/breakpoint` legato sulle 38 `form-row` del file di stress; quattro marcate
-**`⛔ DEPRECATA` e in attesa del sì dell'utente**: `carousel/h-scroll/viewport-width`,
+**`⛔ DEPRECATA` e poi cancellate il 24/09 (giro 414, conferma dell'utente)**: `carousel/h-scroll/viewport-width`,
 `tech/container/rendered-width`, `card/wizard/content-width`, `button/group/responsive-margin`;
 `tile/field/gap` passa a §116; le altre dichiarate. §115-d: `drilldown-item` e la traccia di `.user` corretti,
 le altre quattro sono modello e il perché è in `DIARIO.md`, giro 413.

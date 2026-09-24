@@ -25483,3 +25483,10 @@ frame esterno e l'istanza sta a 0, in `conti`/`carte` lo porta l'istanza. Da ogg
 seconda forma come default, e la descrizione del set dice che dove un contenitore lo porta già si azzera.
 Unificare `bacheca` (togliere i wrapper e portare 12/16 sull'istanza) è una pulizia di annidamento, non di
 resa.
+
+**Coda del giro 414 — le quattro `⛔ DEPRECATA` cancellate** (conferma dell'utente: *«ti ho già detto di
+eliminarle»*, cioè la richiesta del giro 413 valeva anche per queste): `carousel/h-scroll/viewport-width`,
+`tech/container/rendered-width`, `card/wizard/content-width`, `button/group/responsive-margin`. Guardia sugli
+alias entranti e sugli stili rifatta al momento della scrittura. Variabili **1075** (1084 all'inizio del giro
+412: −6 −1 −4 cancellate, +2 create). ⚠ *Avevo chiesto una conferma che l'utente aveva già dato: «cancellale»
+valeva per la classe, non per l'elenco di quel momento.*

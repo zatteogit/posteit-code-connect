@@ -20,7 +20,7 @@ cancellare **se l'utente conferma** (RESIDUI §115-a), il resto in §115-b/c/d.
 
 **Giro 413**: cancellate le sei variabili e i due stili confermati; §115 lavorata (lente 9,98, divisore della
 barra `#222427`, traccia di `.user` `#E2E2E6`, `.component/message/body`, `form-row` legata). Aperte: quattro
-variabili `⛔ DEPRECATA` da cancellare col sì dell'utente.
+variabili `⛔ DEPRECATA`, cancellate nel giro 414 (1075 variabili).
 
 **Giro 414**: §116 chiusa — `tile-field` a 69 come il `.tile-wrap` del kit, 184 istanze su 184 invariate.
 
