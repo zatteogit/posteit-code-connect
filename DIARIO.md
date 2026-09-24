@@ -25286,3 +25286,92 @@ Libreria **non toccata**.
 > stili per intervallo** e `textStyleId` risponde `mixed`. Il predicato che regge è
 > `getStyledTextSegments(['textStyleId']).every(s => s.textStyleId)`. Senza stile ne restano 8, tutti
 > sugli asset segnalati in `SEGNALAZIONE-LIBRARY.md` §19 e sul separatore «OPPURE».
+
+## Giro 412 (24/09) — pulizia generale: variabili senza consumatori, testi senza stile, letterali fra fratelli
+
+Richiesta dell'utente: *«sessione di pulizia generale — residui, valori letterali, variabili non usate»*.
+Tutto a **resa invariata**: cancello identico 4/4 due volte, l'ultima dopo un relayout forzato su otto
+consumatori (1451243761 · 3716707128 · 1553767267 · 3976820568, somme identiche alla cifra). Strumenti
+nuovi in `tools/gate/`: `consumi_variabili.js`, `testi_senza_stile.js`, `letterali_fratelli.js`,
+`riflessi.js`. Voci aperte in `RESIDUI.md` §115.
+
+### Le variabili: 151 senza consumatori su 1084, e le sette che avevano il nodo già pronto
+
+Censimento sui carrier di nodo su **tutte e 17 le page** (183 062 nodi, 142 709 su `Pages` in sei parti
+interlacciate, istanze comprese), più alias fra variabili (266 aliasate) e stili (162 legate), con la
+chiusura transitiva degli alias. Controllo positivo: `button/group/responsive-size`, che vive **solo**
+di alias su property, risulta viva. Le 151 si dividono così:
+
+| classe | n | che cosa se ne fa |
+|---|---:|---|
+| `motion/*` (TIMING, EASING) | 61 | scala dichiarata, §1.3; nessun keyframe legato nel file (§112-a) |
+| rampe `utility/spacing/*` | 29 | ancorate al kit, già decise il 04/09 (§7) |
+| tagli `tech/grid/width/*` | 13 | tabella, orfane per costruzione |
+| gradini primitivi (`typography/size/*`, `stroke/0`, …) | 8 | scala |
+| scale semantiche dei titoli (7), valori di prototipazione (4), metadati di documentazione (2) | 13 | dichiarate |
+| **di componente e di arredo** | 27 | una per una: 7 legate, 5 candidate alla cancellazione, 15 da misurare (RESIDUI §115) |
+
+> **Sette delle ventisette non erano orfane: erano letterali.** Il predicato «chi consuma questo token»
+> le dava morte; quello opposto — *il nodo che il token descrive, che valore porta?* — le ha trovate
+> scritte a mano, alla cifra, sul nodo nominato dalla descrizione. È la regola del 28/08 («la regola
+> del tier vale in due direzioni») e il secondo verso resta quello che nessun censimento guarda.
+
+Legate dopo aver fotografato i **riflessi** in tutte le istanze (per suffisso d'id: l'ultimo segmento
+di `I…;…;<id>` è il nodo della main), perché `setBoundVariable` su una main cancella l'override
+d'istanza sul campo: `footer/social/{gap,padding-x,gap-vertical}` sui tre `Items` di
+`.footer-social-bar` (sei campi), `component/list-icon/item-gap` su `list family=icon`,
+`component/main/multiwrap/{first-margin-top,last-margin-bottom}` sui `wraps` di `content-multiwrap`,
+`component/breadcrumbs/item/max-width` sul `label-clamp` di `.breadcrumbs-item`. Rilettura dei
+riflessi in chiamata pulita: 24 chiavi, **zero differenze**.
+
+- ⚠ **Un override ha fermato un legame**: il `paddingBottom` di `content-multiwrap pattern=02` vale 0
+  su due istanze e 32 sulla main — cablarlo le avrebbe riportate a 32. Resta letterale, ed è scritto.
+- Il clamp del breadcrumb (`9999 · 9999 · 60 · 9999`, il kit tronca solo a md) sta su **18 istanze,
+  tutte su frame `md`**: il legame non muove un pixel, e da oggi il troncamento non scatta più a lg
+  dove il kit non lo fa. La vetrina rende a `xs` e il campione è «Voce», più corto di 60: identica.
+
+### Gli stili: 127 su 132 hanno consumatori, e 40 testi avevano lo stile senza portarlo
+
+Il censimento dei consumatori di stili (stesso perimetro) lascia cinque stili a zero: `.component/price/
+value` e `.component/price/detail-word`, `.component/accordion/heading-checked`, e due fondi `.demo`
+di Concept B (`bg-03`, `bg-06`, classi mai usate da un markup). I primi due non erano orfani: i TEXT
+`Units` e `Subtitle` di `.advantage-detail-spec-container` e `-row` legavano **le stesse cinque
+variabili** dello stile, senza lo stile.
+
+Da lì il censimento generale: **TEXT senza stile la cui firma di legami coincide con uno stile**. 50
+sulle page di libreria. Applicato a **40** — 28 label di `button-solid`/`button-default`
+(`.component/button/label/md`), le 4 di `.user`, 8 prezzi — dopo aver verificato che le proprietà
+**non** legate (case, decorazione, leading trim, spaziature di paragrafo, font) coincidessero con lo
+stile. Riflessi fotografati prima e riletti dopo su 16 perimetri: **1 555 riflessi, zero differenze di
+corpo o altezza, zero override di stile persi** (i `.component/price/cart/value` di `abstract-vol`
+restano).
+
+⚠ **Dieci restano fuori, e la ragione è una proprietà che non si vede**: i `Message` di
+`box-message-default-medium` hanno la firma di `body/medium/regular`, che porta `paragraphSpacing 8`,
+e loro 0. Su un paragrafo solo non cambia niente; su un messaggio a due paragrafi sì. RESIDUI §115-b.
+
+### I letterali: il rilevatore dei fratelli, e un file più coerente del suo conteggio
+
+Nessuna campagna sui ~6000 letterali (decisione del 10/09: opportunistico). Il predicato usato è
+l'incoerenza fra fratelli: **dentro un set, stesso percorso e stesso campo, legato in alcune varianti
+e letterale con lo stesso valore in altre** — il token l'ha già scelto il set. Su 165 set i gruppi
+misti sono ~700 e i candidati **8**: il resto sono zeri per variante e valori diversi, cioè modello.
+Tre guardie (valore risolto uguale, una sola variabile fra i fratelli, variabile **non** per modo) e i
+riflessi fotografati: `list-item` (stroke), quattro `media_wizard` (`spacing/gap/small`), il gap 4,5 di
+`button-group responsive=true inline` (`measure/inline-space`), due ellissi di `hero-intro` concept b
+(`color/display/surface/default`).
+
+### §114 chiusa: l'anello di focus mancava su 21 varianti, non su 9
+
+La voce contava le nove `State=enabled` di `button-icon`. Il censimento sulle famiglie sorelle ne
+trova **21**: `button-solid` 8, `button-default` 3, `button-default_on-color` 1. E dentro
+`button-default` **sette `enabled` su dieci l'anello ce l'hanno già** — la domanda «buco o scelta?»
+la chiude l'incoerenza fra fratelli prima del kit, che comunque dà focus e hover come stati
+indipendenti (`:focus:not(.focus-mouse)`). Clonato l'anello della sorella `hover` (FRAME `ABSOLUTE`,
+indice 1, −3/+6, `STRETCH`), `visible` legato con il merge alla property che esisteva già, default
+`false` — quindi nessuna istanza cambia. Prova su un'istanza usa-e-getta: `Focus Ring = true` accende
+58×58 attorno al 52×52.
+
+> **Una property che sulle varianti a riposo non accende niente è la classe «property dichiarata che
+> nessun nodo referenzia», vista per stato invece che per set.** Il pannello la mostra, chi la accende
+> non vede niente, e nessun censimento sui valori se ne accorge.

@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 411) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 412) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -9,6 +9,14 @@ giro, letto **dopo** un relayout forzato su un consumatore — `1451243761 · 37
 somme `207469.8377 · 158823.5955 · 156673.8374 · 155964.4236`. Storia in
 `scratchpad/gate-provamatteo/after16/impronte.txt`. Gate Code Connect (`check_template_{enums,variants,names,props}`)
 a zero, `tsc` pulito.
+
+## Giro 412 (24/09) — pulizia generale, a resa invariata
+
+Variabili senza consumatori censite sui quattro carrier (151 su 1084: quasi tutte scale, tabelle e motion);
+**7 legate** ai nodi che le portavano a mano, **40 TEXT** stilati (la firma dei legami era già quella dello
+stile), **8 letterali** legati al token che i fratelli del set usavano già, **21 anelli di focus** aggiunti
+alle varianti `enabled` (§114). Cancello identico 4/4. Aperto: le cinque variabili e i due stili da
+cancellare **se l'utente conferma** (RESIDUI §115-a), il resto in §115-b/c/d.
 
 ## Due rami paralleli, uniti il 24/09
 

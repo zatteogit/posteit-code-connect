@@ -9429,3 +9429,60 @@ che però cambia anche fondo e filetto.
   dentro gli altri stati è più piccolo, e la regola §7 dice che una scelta deliberata va
   **dichiarata nella descrizione del set** — oggi non lo è, quindi non si distingue da una
   dimenticanza.
+
+**✅ CHIUSA il 24/09 (giro 412), e il perimetro era 21 varianti, non 9.** Mancava l'anello anche su
+`button-solid` (8 `enabled`), `button-default` (3 su 10 — le altre sette ce l'avevano, quindi era un
+buco e non una scelta) e `button-default_on-color` (1). Clonato dalla sorella `hover` con `visible`
+legato alla property esistente, default `false`: nessuna istanza cambia, cancello identico 4/4. ⚠ Sulla
+variante `button-default … Full Width At Xs=true, Padding=adjacent` l'anello è 132 dove la scatola +6
+darebbe 131,92: l'arrotondamento è della sorella `hover`, copiato identico.
+
+## §115 — 🟡 Quello che la pulizia del 24/09 lascia aperto (giro 412)
+
+Censimenti e strumenti in `DIARIO.md`, giro 412. Tutto ciò che si poteva chiudere a resa invariata è
+chiuso; qui restano le cose che chiedono una decisione o una misura di famiglia.
+
+### §115-a · Candidate alla cancellazione — ⛔ serve il sì dell'utente
+
+Zero consumatori sui quattro carrier (183 062 nodi, 17 page, istanze comprese; alias e stili; alias su
+property), nessun ruolo di scala, nessun lavoro in sospeso che le aspetti:
+
+| variabile | perché |
+|---|---|
+| `effect/drop-shadow/blur/24` | già `⛔ DEPRECATA` |
+| `tier/padding/public`, `tier/padding/internal`, `tier/header/gap` (`.Documentation`) | «carrier storico»: la ricetta del cartiglio sta in `tier/caption` |
+| `component/header/main/show-search` | `true` a tutte le bande: la lente c'è sempre, e il token esiste solo perché un tempo valeva `false` a xs |
+| `component/header/top/show-bar-from-sm` | l'unico consumatore era `banner`, ritirata dal ciclo |
+
+E due stili: `.demo/hero/concept-b/bg-03` e `bg-06` — le classi `bg-color-custom-03/06` hanno la regola
+(`core.css:8044`, `:8056`) e **nessun markup** le usa. ⚠ La direttiva del 28/08 chiede il censimento
+(fatto) e la conferma che il file non sia pubblicato (dichiarata il 19/09, da riconfermare).
+
+### §115-b · I `Message` di `box-message-default-medium` sono senza stile
+
+Dieci TEXT con la firma di `body/medium/regular` (la stessa di `.component/list/item-link` e
+`.component/abstract/advantage/body`: la scelta è di ruolo, e il fratello `-large` porta
+`body/medium/regular`). Lo stile ha `paragraphSpacing 8`, il nodo 0: applicarlo cambia la resa **solo**
+su un messaggio a più paragrafi. Da decidere col kit: `.box-messages p` ha il margine di paragrafo?
+
+### §115-c · Quindici variabili di componente senza consumatori, da misurare una per una
+
+Non sono candidate alla cancellazione finché non si sa se descrivono un nodo che porta il valore a mano
+(sette delle ventisette di oggi lo facevano): `box-message/margin-bottom`, `tile/field/gap`,
+`card/wizard/content-width`, `carousel/h-scroll/viewport-width`, `tech/container/rendered-width`,
+`utility/display/hidden-xs`, `button/group/responsive-margin`, `header/cta/label` (la STRING per modo
+che nessuna istanza con `sticky-cta` usa, perché nessuna pagina rende lo stato scrollato),
+`header/search/padding-right`, `abstract/heading/margin-bottom` (troppi 8 candidati per legarla senza
+la misura), `progress/divider-color`, `form/fieldset-separator`, `size/icon/default`,
+`header/slim/show-action-back`, `form-row/breakpoint` (è il lavoro di §72z-octies, non un'orfana).
+E lo stile `.component/accordion/heading-checked`, che dichiara di non avere ancora un'ancora.
+
+### §115-d · Divergenze fra fratelli che il rilevatore ha visto e non poteva decidere
+
+Stesso nodo e stesso campo, legato in alcune varianti e letterale **diverso** in altre: non si legano
+per costruzione, ma sono il posto in cui guardare quando la famiglia si apre per altro.
+`box-message-default-medium` (`itemSpacing` 24 letterale su sm/md contro `spacing/gap/large`),
+`drilldown-layer` (fondo delle voci letterale contro `color/display/surface/light`), `panel` (due tratti
+letterali contro `semantic/elevation/responsive/border-color`), `text-field-search` (tratto 2 contro
+`stroke/default`), `.user` (traccia dell'anello contro `header/user/ring-track`), `abstract-funnel`
+(`maxWidth 1199` contro `tech/viewport/max-width`).
