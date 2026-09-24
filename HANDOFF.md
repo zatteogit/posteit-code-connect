@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 419) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 420) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -46,6 +46,23 @@ dalle 204 bande, zero cambi di modo risolto. CLAUDE.md corretto (§4 della regol
 §117 in un giro dedicato). §118 chiusa: `content-showcase` e `content-campaign` hanno l'asse `breakpoint`, clonato
 dalle bande di `brand`. §120: 89 istanze di `panel` ripuntate dai ghost al set vivo. **Resta aperto**: §117 (griglia ai
 decimali, giro dedicato) e la pubblicazione, che è una decisione tua.
+
+**Giro 420**: i 23 thread aperti sono tutti di un'altra persona, e la REST non li spunta né li cancella: su ognuno
+c'è una risposta con **`CHIUDI2409`**, così si trovano con la ricerca del pannello commenti. PR #95 (giri 412-420)
+mergiata.
+
+### Per chi riparte
+
+- **Prossimo lavoro**: §117, la griglia `tech/grid/width/*` ai decimali del kit (48 token, consumatori su tutte le
+  bande). Prima si prevede l'effetto per chiusura transitiva degli alias, poi si scrive e si fa il cancello **dopo** un
+  relayout forzato su un consumatore.
+- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09) e la spunta dei
+  23 thread `CHIUDI2409` dall'interfaccia.
+- **Coda di modello, senza urgenza di resa**: §105 (stati d'interazione, costo misurato), §72 (stress test), §109
+  (unione dei `box-message`, metà raggiungibile), §13 (strutture ripetute), §100/§101/§104 (valori senza carrier), §60
+  (spaziature letterali: si legano quando la famiglia si riapre).
+- ⚠ Molti titoli vecchi di `RESIDUI.md` non dicono «chiusa» ma lo sono nel corpo (§87, per esempio): si ri-censisce
+  prima di eseguire.
 
 ## Due rami paralleli, uniti il 24/09
 
