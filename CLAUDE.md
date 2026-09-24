@@ -2859,12 +2859,26 @@ lo stop hook impone l'albero pulito.
 > risponde **0**. Su questa main convivono i due modi — **14 merge commit e 28 squash** su 42
 > PR merged — cioe' una prova scritta contro uno dei due sbaglia su un terzo del repo.
 >
-> Il predicato che regge tutti e due, e che non prende `#770` per `#77`:
+> ⚠⚠ **E i modi sono TRE, non due: la terza volta l'ha pagata il PR #91** (24/09). La riga qui
+> sopra diceva «il predicato che regge tutti e due», e su #91 — mergiato davvero — risponde
+> **zero**. Il merge e' scritto a mano: `Merge #91 (Composizione, abstract-funnel, descrizioni)
+> nel ramo, conflitti risolti`. Non ha le parentesi attorno al numero, quindi `\(#N\)` non
+> aggancia; non dice «pull request», quindi l'altro ramo nemmeno. Contate su questa main (689
+> commit): **25 squash, 24 `Merge pull request`, 8 scritti a mano** — la regex ne copre 49 su
+> 57, e gli otto che perde sono tutti della forma che nessuno aveva censito.
+>
+> Il predicato che regge tutti e tre, e che non prende `#770` per `#77`, non prova a leggere la
+> FRASE: guarda solo il numero col suo confine.
 > ```
-> git log origin/main --oneline | grep -E '\(#N\)|Merge pull request #N([^0-9]|$)'
+> git log origin/main --oneline | grep -E '#N([^0-9]|$)'
 > ```
-> oppure l'evento webhook `pull_request.closed` con `outcome: merged`, che non dipende dalla
-> strategia. *Una prova scritta contro un solo modo di mergiare vale finche' non cambia la
-> strategia di merge — e la correzione di una prova single-mode puo' essere un'altra prova
-> single-mode: il controllo che le separa e' contare la popolazione di ENTRAMBE le forme,
-> non verificare quella nuova sul caso che aveva rotto la vecchia.*
+> ⚠ E l'ancestry non e' il rimedio: `git merge-base --is-ancestor` regge i 32 merge commit
+> (standard e a mano, che l'SHA lo conservano) e cade sui 25 squash — cioe' i due controlli si
+> coprono a vicenda ma **nessuno dei due da solo**, e la loro unione (`ancestry OPPURE il grep
+> sul numero`) e' la sola forma completa. La prova che ha chiuso #91 era pero' la terza:
+> l'evento webhook `pull_request.closed` con `outcome: merged`, che non legge ne' SHA ne' testo
+> e **non dipende dalla strategia**. *Una prova scritta contro i modi che hai visto vale finche'
+> non ne compare un altro, e la correzione di una prova incompleta puo' essere un'altra prova
+> incompleta: il controllo che le separa non e' verificare la nuova sul caso che aveva rotto la
+> vecchia — e' contare la popolazione di OGNI forma, e accorgersi che la somma non torna.*
+> Qui 25 + 24 = 49 su 57 PR mergiati, e quel buco di otto era leggibile senza aspettare #91.
