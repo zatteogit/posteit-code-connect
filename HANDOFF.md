@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 417) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 418) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -35,6 +35,12 @@ Il censimento §72a-bis è verde. Nuova §117: la griglia `tech/grid/width/*` è
 **Giro 417**: i 12 thread azionabili lavorati (11 dell'utente cancellati dopo il lavoro, 1 di un'altra persona con la
 risposta); restano 23 thread altrui da spuntare dall'interfaccia. Nuove §118 (`content-showcase` e `content-campaign`
 non reggono sotto md) e §119 (focus a 2,98 sul fondo pagina, decisione di palette).
+
+**Giro 418**: chiuse §7 (doppione dello stepper), §46 (logo Mastercard all'inchiostro del kit), §50 (CTA secondarie di
+a03/b01/b03/menu: etichetta, padding `responsive`, famiglia e colore del kit; `button-default_on-color` ha ora
+`Padding=responsive`) e §115-b. **Pin di modo**: il pin della main si stampa sulle istanze nuove, quindi i pin di
+presentazione stanno sui contenitori (`panel`, `.modal-header`, `accordion-header-pills`); **513 pin ridondanti** tolti
+dalle 204 bande, zero cambi di modo risolto. CLAUDE.md corretto (§4 della regola sulle variabili).
 
 ## Due rami paralleli, uniti il 24/09
 

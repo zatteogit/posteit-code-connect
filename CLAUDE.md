@@ -2655,8 +2655,16 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > non era da nessuna parte e il collasso a variabile per modo era giusto; su `modal` la banda È
 > la variante, e ci si appoggia.*
 
-> ⚠ **Un'istanza NON eredita i modi espliciti della propria variante: una variabile per modo
-> risolve sulla banda del FRAME che ospita l'istanza.** Ne discende il predicato che dice se un
+> ⚠⚠ **Il pin della main SI STAMPA sull'istanza NUOVA, e quelle già vive non lo seguono** (misurato il
+> 24/09 con istanze usa-e-getta): la variante `md` di `abstract-default`, pinnata `md`, istanziata in una
+> cornice xs e in una lg risolve **md** in tutte e due; le 354 istanze di `panel` già sulle bande, con la
+> main pinnata `lg`, risolvono invece la banda del frame. Quindi un pin di **presentazione** sulla main
+> (quello che serve solo a far vedere la tavola) finisce addosso a chiunque componga da lì in poi: va sul
+> **contenitore padre** (`sample tray`, `campione`), direttiva dell'utente del 24/09. Il pin **coerente
+> con l'asse** della variante (`breakpoint=md` → `md`) invece resta: è ciò che rende la variante uguale a
+> sé stessa ovunque la si trascini. *La frase che stava qui — «un'istanza NON eredita i modi espliciti
+> della propria variante» — descriveva le istanze vecchie di `panel` ed era falsa come regola.* Da qui in
+> giù vale per le istanze **senza** pin: Ne discende il predicato che dice se un
 > asse `breakpoint` porta ancora qualcosa: si cercano le istanze la cui banda **discorda** dal
 > frame e si legge il valore **risolto** lì. Su `panel` erano otto, e rendevano tutte il valore
 > della banda giusta — l'asse portava la sola larghezza di anteprima, e venti varianti sono

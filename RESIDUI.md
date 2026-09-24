@@ -2836,7 +2836,18 @@ Nessuna scrittura in Figma, quindi nessun cancello da rieseguire.
 > `.btn.btn-cta`»* — due righe sopra la mappatura che stavo dichiarando priva di ancora.
 
 
-### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ⚪ misurata il 06/09
+### 50 · `menu` e `b01`: la stessa CTA cambia famiglia fra le bande — ✅ chiusa il 24/09 (giro 418)
+
+✅ **Chiusa nello stesso giro, anche la seconda metà.** (a) `menu` xs·sm: `btn-container` portato a `responsive=true,
+layout=stacked` come `b01`, secondaria accesa («Scopri di più», `Size=xs`, `Padding=responsive`), `paddingBottom`
+allineato a `b01` (8 · 0): gruppo 183×112 e 193×104, identico a `b01`. `a03`/`b03` sm la secondaria c'era ma col
+default `Button`: etichetta e padding del kit, 205×36 a 4,5 dal primario come il kit (x 175,09 − 24 − 146,59); e il
+`btn-container` di quelle due istanze portava una nota nel nome («· pt 24 = mt-3 a sm…»), riportato a `btn-container`.
+(b) `b03` → **`button-default_on-color`** alle quattro bande, neutro `#1A1C1E` come il kit, freccia remota rimessa e
+ricolorata su `text`; per farlo il set `_on-color` (9225:20778) ha ora **`Padding=responsive`** a `Size=xs` (tre
+varianti, `wrap` interno 8/8 su `spacing/padding/small`, set allargato a 796 perché la griglia non sovrapponga).
+(c) `b01`/`menu` md·lg → **`button-default`** come a xs·sm (`mode-dark` è il modo `dark` di Theme su
+`button-default`): 174×52, bianco. Cancello identico 4/4 dopo le scritture sulle istanze.
 
 🟡 **Ri-censita il 24/09 (giro 418), chiusa a metà.** La CTA secondaria vive nel contenuto di
 default di uno slot di `hero-intro` concept b (`abstract-advantage` › `btn-container`), e su quattro

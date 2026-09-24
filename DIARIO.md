@@ -25673,3 +25673,24 @@ Cancello: identico 4/4.
   §4 del 17/09). Sulle bande il primo quarto conta 44 pin «da main» e decine di ridondanti autorati; i pin `pop`
   e `mode-dark` sono voluti. Da fare nel prossimo giro.
 - Rimosso l'artefatto `__sonda_form_01.html` rimasto nel kit.
+
+### Giro 418, seconda parte — i pin di modo e la chiusura del §50
+
+- **Il pin della main si STAMPA sull'istanza nuova.** È stato misurato con istanze usa-e-getta: la variante `md` di
+  `abstract-default` risolve `md` sia in una cornice xs sia in una lg. Le 354 istanze vive di `panel`, con la main
+  pinnata `lg`, risolvono invece la banda del frame. CLAUDE.md §4 diceva il contrario come regola: corretto.
+- **Pin sulle main di libreria: 294.** 231 sono coerenti con l'asse `breakpoint`, altri 12 con `size`, `theme` o
+  `background-color`, e 11 con bande composte: tutti restano. Altri 32 sono decisioni della famiglia (`pop`, `dark`) e
+  restano anche loro. I pin di **presentazione** sono passati al contenitore, su direttiva dell'utente:
+  - `panel` (5 varianti) → `campione` lg;
+  - `accordion-header-pills` → `sample tray` lg;
+  - `.modal-header` (2) → `sample tray` md.
+  Il modo risolto delle varianti è identico. Inoltre `box-message-default-medium [breakpoint=md]` passa da `sm` a `md`
+  (inerte: i tre token valgono uguale), e il `Theme → light` isolato di una variante disabled di `button-default` è
+  tolto (inerte).
+- **513 pin ridondanti tolti** dalle 204 bande, col predicato «il genitore risolve già quel modo» e la rilettura del
+  modo risolto dopo ogni rimozione: **zero ripristini**. Restano 586 pin voluti: 442 `pop`, 76 isole `dark`/`light`,
+  12 `default` dentro `pop` e 56 in contesti che non risolvono quella collection (lasciati per prudenza).
+- **§50 chiusa**: `menu` xs·sm allineato a `b01`, `a03`/`b03` sm con etichetta e padding del kit, `b03` su
+  `_on-color` neutro (al set è stato aggiunto `Padding=responsive`), `b01`/`menu` md·lg su `button-default`.
+- Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
