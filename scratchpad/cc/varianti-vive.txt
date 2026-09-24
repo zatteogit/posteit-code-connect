@@ -22,7 +22,7 @@
 18462:10174=State:enabled,hover;Selected:false,true;Checked:false;shape:default,round
 9175:59572=Size:default,xs;Type:primary,secondary;State:enabled,hover,pressed,disabled;Full Width At Xs:false,true
 9175:60198=Size:default,xs;Padding:adjacent,none,responsive;State:enabled,hover,pressed,disabled;Icon Position:leading,trailing;Full Width At Xs:false,true
-9225:20778=Size:default,xs;Padding:adjacent,none;State:enabled,hover,pressed;Icon Position:leading,trailing
+9225:20778=Size:default,xs;Padding:adjacent,none,responsive;State:enabled,hover,pressed;Icon Position:leading,trailing
 9175:59885=Type:primary,secondary,tertiary;Size:default,xs,responsive;State:enabled,hover,pressed,disabled
 10712:139=presentation:standard,pills
 15564:5371=breakpoint:xs-sm,md-lg
