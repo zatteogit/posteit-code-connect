@@ -25717,3 +25717,7 @@ L'utente ha deciso le voci aperte che aspettavano una persona:
   Ripuntate sulle varianti vive con guardia di posa: zero ghost dopo, cancello identico 4/4 (1451243761 · 3716707128 ·
   1553767267 · 3976820568).
 - `Content sections`: tolta un'istanza vuota sciolta al primo livello, e la fila riparte da (0,0).
+
+### Giro 420 (24/09): un marcatore sui 23 thread da spuntare
+
+- I 23 thread aperti sono tutti di Marina: la REST non può spuntarli (404) né cancellarli (403). Ho risposto a ognuno con la parola **`CHIUDI2409`**, così si trovano con la ricerca del pannello commenti. Rilettura: 23 su 23 marcati. RESIDUI §96.

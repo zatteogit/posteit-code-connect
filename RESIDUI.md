@@ -8103,6 +8103,8 @@ famiglie (allora si ricostruisce col vocabolario del kit) o se resta una cattura
 
 ## ~~§96~~ — CHIUSA a metà il 18/09 (giro 385): 23 cancellati via REST, 22 **Figma non me li lascia toccare**
 
+> **24/09 (giro 420)**: i **23** thread aperti rimasti sono tutti di un'altra autrice, quindi la REST non li può né spuntare né cancellare. Su ognuno c'è ora una risposta che contiene **`CHIUDI2409`**: basta cercare quella parola nel pannello commenti di Figma per trovarli tutti e spuntarli a mano. Verificato con una rilettura: 23 su 23 marcati.
+
 **La REST non sa risolvere, ma sa cancellare** — e la voce diceva solo la prima metà. `POST /comments/:id/resolve` risponde **404** (nessun endpoint), ma `DELETE /v1/files/:key/comments/:id` **c'è**: la sonda non distruttiva su un id finto risponde **400** (*«comment_id must be a valid number»*), cioè l'endpoint esiste e il token ci arriva — un 403 avrebbe detto scope mancante, un 405 endpoint assente.
 
 Ri-censiti prima di eseguire: **50** thread aperti (non 51), **45 senza bersaglio** — 42 su id irrisolvibili, 3 su un ghost — e **5 vivi**, tutti del 17-18/09, cioè il lavoro corrente. Decisione dell'utente: cancellarli tutti e 45.
