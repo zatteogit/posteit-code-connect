@@ -1110,7 +1110,8 @@ rendering, non della tavolozza*, e qui il rendering è il default di un generato
 inline è un residuo da togliere. La decisione su che cosa fare in Figma nel frattempo — tenerlo
 (fedeltà) o sostituirlo con un fondo del sistema (igiene della tavolozza) — sta in `RESIDUI.md`
 §106: non la prende questo file, ma va presa, perché finché resta implicita il gradiente è nel
-design system senza che nessuno l'abbia scelto.
+design system senza che nessuno l'abbia scelto. **Presa il 24/09**: si tiene, dichiarato nel nome dei nodi, finché il
+kit non risponde.
 
 > **Un valore con troppe cifre è una firma.** `0.7819328414959734` non è una decisione di
 > nessuno: nessun designer scrive sedici decimali di alfa. Il numero stesso dice da dove viene il
@@ -1217,3 +1218,12 @@ Non è un difetto di Figma: `text-field-otp` con `feedback` riproduce lo stesso 
 libreria è fedele. Da segnalare al kit perché **due controlli gemelli in una riga non devono sfasarsi
 per la presenza di un'icona nell'etichetta** — il rimedio kit-side è dare alla legenda un'altezza di
 riga esplicita invece di lasciarla derivare dall'inline più alto.
+
+
+### §50 · L'anello di focus non arriva a 3:1 sul fondo della pagina (24/09)
+
+`outline: 3px solid #E47701` (`core.css:1367`) è il solo anello di focus del kit. Sul bianco di card e pannelli fa
+**3,03:1**, sul fondo pagina `#FDFDFD` **2,98:1**: sotto la soglia di WCAG 1.4.11 (componenti e stati grafici, 3:1)
+per due centesimi, e proprio sulla superficie su cui cade il focus dei link sciolti nel corpo della pagina. Figma
+resta fedele al kit (decisione dell'utente del 24/09, `RESIDUI.md` §119); **il rimedio è kit-side**: una tinta di
+poco più scura (intorno a `#DE7200`) regge 3:1 su entrambe le superfici senza cambiare la famiglia del colore.

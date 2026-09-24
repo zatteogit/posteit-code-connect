@@ -332,7 +332,8 @@
      "type": "VARIANT",
      "options": [
       "adjacent",
-      "none"
+      "none",
+      "responsive"
      ]
     },
     "State": {
@@ -2883,6 +2884,7 @@
      "type": "VARIANT",
      "options": [
       "enabled",
+      "feedback",
       "disabled"
      ]
     }

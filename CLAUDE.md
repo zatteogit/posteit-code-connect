@@ -114,8 +114,8 @@ lavora. Tutto il resto si apre su richiesta.
   143 marcatori su 9 set, quattro impronte identiche. ⚠ **Dal 12/09 sono 135 su 8**: `push-1` e i suoi otto carrier sono stati rimossi da `grid-column` (decisione dell'utente) perche' la centratura della riga ha sostituito il modello, e nessuna delle 72 istanze la accendeva. *Il censimento delle property senza nodo
   (`tools/gate/tier.js` non lo fa: predicato, perimetro e controllo positivo stanno in RESIDUI
   §72a-bis, **scritta il 18/09** — fino ad allora quel rimando non aveva un bersaglio) va rifatto
-  prima di ogni pubblicazione, perche' il dialogo lo dice solo a chi lo apre.* Ultima corsa 18/09:
-  **verde su 267 owner e 473 property non-VARIANT, 17 page su 17** — e il perimetro va contato
+  prima di ogni pubblicazione, perche' il dialogo lo dice solo a chi lo apre.* Ultima corsa 24/09:
+  **verde su 267 owner e 479 property non-VARIANT, 17 page su 17, 135 carrier nel controllo positivo** — e il perimetro va contato
   sulle page **tutte**, separatori `---` compresi, perche' un set finito li' dentro sarebbe
   invisibile proprio al censimento che deve autorizzare la pubblicazione.
 - **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
@@ -422,6 +422,10 @@ lavora. Tutto il resto si apre su richiesta.
   «no-op silenzioso» già annotato su `pill-showcase/xs/right`: non è che la chiamata non faccia
   niente, è che stacca invece di cancellare. Da cui: **una pulizia via script si verifica sui
   FIGLI della page, non ri-leggendo l'id**, e la cancellazione vera si fa dall'interfaccia.
+- ⚠ **Un collasso di varianti lascia i consumatori sui GHOST, e i censimenti per main vivo non li vedono** (24/09): il
+  passaggio di `panel` da 20 a 5 varianti aveva lasciato **89 istanze** su main cancellate, invisibili a ogni conto che
+  confronta `mainComponent.id` con le varianti vive. Dopo un collasso si censisce «main senza DOCUMENT fra gli antenati
+  e non remota» sulle bande, e si ripunta con `swapComponent` (slot e property si conservano; RESIDUI §120).
 - **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
   ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
   correttamente** oppure **ripuntare le istanze a un componente vivo**
@@ -1320,6 +1324,15 @@ scrittura non sia quella.*
   cambiato**, con la guardia per nodo sull'altezza che solleva: `use_figma` è transazionale,
   quindi il lotto si annulla e il file non vede mai il difetto. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
   della property **non sono l'icona giusta**.
+- ⚠ **Un'icona scambiata PERDE il colore della main e ricade su quello della library** (24/09): il vettore torna
+  legato a `Illu_Cross/Nero` (`#1a1a1a`), che è il default dell'icona remota. Il censimento che lo trova in una
+  chiamata è «vettore d'icona visibile legato a una variabile NON locale»: 92 casi sulle 204 bande e 32 nei drawer,
+  riparati ricopiando i fill del vettore corrispondente nella main dell'ospite (id dell'icona meno il prefisso
+  dell'ospite). Dove l'icona è autorata in uno slot non c'è main a cui rifarsi, e decide il kit.
+- ⚠ **Legare a una STRING per modo la VARIANT di un'istanza ANNIDATA dentro una main non regge** (24/09,
+  `content-showcase`): la variante cambia banda per banda, ma la sostituzione **scarta gli override della main** (testi
+  e slot) su ogni istanza, e le istanze create **prima** del legame non lo ricevono. Regge solo su istanze autorate in
+  pagina (`form-row`); dentro una main il carrier è un asse della main stessa.
 - **Quale dei due portatori dell'icona vince dipende dal caso**: a volte la property, a volte
   lo `swapComponent` sul nodo. Si scrivono **tutti e due** e si rilegge in chiamata pulita.
 - **`swapComponent` si porta dietro gli override del nodo che sostituisce** — tipicamente un
@@ -2646,8 +2659,16 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > non era da nessuna parte e il collasso a variabile per modo era giusto; su `modal` la banda È
 > la variante, e ci si appoggia.*
 
-> ⚠ **Un'istanza NON eredita i modi espliciti della propria variante: una variabile per modo
-> risolve sulla banda del FRAME che ospita l'istanza.** Ne discende il predicato che dice se un
+> ⚠⚠ **Il pin della main SI STAMPA sull'istanza NUOVA, e quelle già vive non lo seguono** (misurato il
+> 24/09 con istanze usa-e-getta): la variante `md` di `abstract-default`, pinnata `md`, istanziata in una
+> cornice xs e in una lg risolve **md** in tutte e due; le 354 istanze di `panel` già sulle bande, con la
+> main pinnata `lg`, risolvono invece la banda del frame. Quindi un pin di **presentazione** sulla main
+> (quello che serve solo a far vedere la tavola) finisce addosso a chiunque componga da lì in poi: va sul
+> **contenitore padre** (`sample tray`, `campione`), direttiva dell'utente del 24/09. Il pin **coerente
+> con l'asse** della variante (`breakpoint=md` → `md`) invece resta: è ciò che rende la variante uguale a
+> sé stessa ovunque la si trascini. *La frase che stava qui — «un'istanza NON eredita i modi espliciti
+> della propria variante» — descriveva le istanze vecchie di `panel` ed era falsa come regola.* Da qui in
+> giù vale per le istanze **senza** pin: Ne discende il predicato che dice se un
 > asse `breakpoint` porta ancora qualcosa: si cercano le istanze la cui banda **discorda** dal
 > frame e si legge il valore **risolto** lì. Su `panel` erano otto, e rendevano tutte il valore
 > della banda giusta — l'asse portava la sola larghezza di anteprima, e venti varianti sono

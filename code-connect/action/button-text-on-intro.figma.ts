@@ -7,7 +7,15 @@ const instance = figma.selectedInstance
 
 const label = instance.getString('Label Text')
 
-const sizeClass = instance.getEnum('Size', {
+// `Padding=responsive` (24/09, b03): `.btn-responsive` SOSTITUISCE `.btn-xs`, come in
+// button-text-default — `btn btn-responsive btn-default` dentro `concept-b mode-light`.
+const responsive = instance.getEnum('Padding', {
+  adjacent: false,
+  none: false,
+  responsive: true,
+})
+
+const sizeClass = responsive ? 'btn-responsive' : instance.getEnum('Size', {
   default: '',
   xs: 'btn-xs',
 })

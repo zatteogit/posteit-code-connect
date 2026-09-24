@@ -20,7 +20,7 @@ GREZZO = os.path.join(D, 'grezzo', 'figma.tsv')
 ALIAS = {'bpol/conti': 'conti', 'bpol/carte': 'carte', 'index': 'myposte-index'}
 BANDE = ['xs', 'sm', 'md', 'lg']
 
-# Schermate temporaneamente FUORI dalla page «Pagine di esempio» (decisione
+# Schermate temporaneamente FUORI dalla page «Pages» (id 11039:77203) (decisione
 # dell'utente, 14/08 per `menu`). Il dump non le trova, e senza questa deroga
 # il join col kit fallisce — giustamente, perche' una chiave che sparisce e'
 # esattamente il modo in cui una base invecchia. La deroga porta avanti i

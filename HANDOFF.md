@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 411) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 420) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -9,6 +9,60 @@ giro, letto **dopo** un relayout forzato su un consumatore — `1451243761 · 37
 somme `207469.8377 · 158823.5955 · 156673.8374 · 155964.4236`. Storia in
 `scratchpad/gate-provamatteo/after16/impronte.txt`. Gate Code Connect (`check_template_{enums,variants,names,props}`)
 a zero, `tsc` pulito.
+
+## Giro 412 (24/09) — pulizia generale, a resa invariata
+
+Variabili senza consumatori censite sui quattro carrier (151 su 1084: quasi tutte scale, tabelle e motion);
+**7 legate** ai nodi che le portavano a mano, **40 TEXT** stilati (la firma dei legami era già quella dello
+stile), **8 letterali** legati al token che i fratelli del set usavano già, **21 anelli di focus** aggiunti
+alle varianti `enabled` (§114). Cancello identico 4/4. Aperto: le cinque variabili e i due stili da
+cancellare **se l'utente conferma** (RESIDUI §115-a), il resto in §115-b/c/d.
+
+**Giro 413**: cancellate le sei variabili e i due stili confermati; §115 lavorata (lente 9,98, divisore della
+barra `#222427`, traccia di `.user` `#E2E2E6`, `.component/message/body`, `form-row` legata). Aperte: quattro
+variabili `⛔ DEPRECATA`, cancellate nel giro 414 (1075 variabili).
+
+**Giro 414**: §116 chiusa — `tile-field` a 69 come il `.tile-wrap` del kit, 184 istanze su 184 invariate.
+
+**Giro 415**: `bacheca` senza wrapper (le 24 `tile-field` portano il padding del `.tile-wrap` come in `conti` e
+`carte`); `text-field` alla misura del kit sul prefisso (`phone-choice` 91,59) e sui centesimi (60).
+
+**Giro 416**: chiuse tutte le voci dell'elenco qui sotto che non dipendono da una persona. L'addon di `text-field`
+ha i tre colori del kit (`state=feedback`); in `box-message-rack-custom` c'è la moneta di libreria al posto del PNG
+incollato; le chip di `cerca-mappa` sono su `button-group-chip`, e la fila è al box della colonna `p-0` (era +12).
+Il censimento §72a-bis è verde. Nuova §117: la griglia `tech/grid/width/*` è arrotondata all'intero.
+
+**Giro 417**: i 12 thread azionabili lavorati (11 dell'utente cancellati dopo il lavoro, 1 di un'altra persona con la
+risposta); restano 23 thread altrui da spuntare dall'interfaccia. Nuove §118 (`content-showcase` e `content-campaign`
+non reggono sotto md) e §119 (focus a 2,98 sul fondo pagina, decisione di palette).
+
+**Giro 418**: chiuse §7 (doppione dello stepper), §46 (logo Mastercard all'inchiostro del kit), §50 (CTA secondarie di
+a03/b01/b03/menu: etichetta, padding `responsive`, famiglia e colore del kit; `button-default_on-color` ha ora
+`Padding=responsive`) e §115-b. **Pin di modo**: il pin della main si stampa sulle istanze nuove, quindi i pin di
+presentazione stanno sui contenitori (`panel`, `.modal-header`, `accordion-header-pills`); **513 pin ridondanti** tolti
+dalle 204 bande, zero cambi di modo risolto. CLAUDE.md corretto (§4 della regola sulle variabili).
+
+**Giro 419**: prese le decisioni dell'utente (§119 al kit, gradiente dichiarato, DEM ripulita, sr-only non disegnati,
+§117 in un giro dedicato). §118 chiusa: `content-showcase` e `content-campaign` hanno l'asse `breakpoint`, clonato
+dalle bande di `brand`. §120: 89 istanze di `panel` ripuntate dai ghost al set vivo. **Resta aperto**: §117 (griglia ai
+decimali, giro dedicato) e la pubblicazione, che è una decisione tua.
+
+**Giro 420**: i 23 thread aperti sono tutti di un'altra persona, e la REST non li spunta né li cancella: su ognuno
+c'è una risposta con **`CHIUDI2409`**, così si trovano con la ricerca del pannello commenti. PR #95 (giri 412-420)
+mergiata.
+
+### Per chi riparte
+
+- **Prossimo lavoro**: §117, la griglia `tech/grid/width/*` ai decimali del kit (48 token, consumatori su tutte le
+  bande). Prima si prevede l'effetto per chiusura transitiva degli alias, poi si scrive e si fa il cancello **dopo** un
+  relayout forzato su un consumatore.
+- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09) e la spunta dei
+  23 thread `CHIUDI2409` dall'interfaccia.
+- **Coda di modello, senza urgenza di resa**: §105 (stati d'interazione, costo misurato), §72 (stress test), §109
+  (unione dei `box-message`, metà raggiungibile), §13 (strutture ripetute), §100/§101/§104 (valori senza carrier), §60
+  (spaziature letterali: si legano quando la famiglia si riapre).
+- ⚠ Molti titoli vecchi di `RESIDUI.md` non dicono «chiusa» ma lo sono nel corpo (§87, per esempio): si ri-censisce
+  prima di eseguire.
 
 ## Due rami paralleli, uniti il 24/09
 
@@ -36,19 +90,13 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
 
 ## Aperto, in ordine di utilità
 
-1. **`cerca-mappa` e `cerca-mappa-risultati` composte a mano** con chip sciolte: ora migrabili a `button-group-chip`,
-   ma prima si decide con la misura se le sfumature bianche di `.slick-scroll-filter` sono della fascia o del gruppo
-   (§72z-duodecies).
-2. **`ico-generic-patrimonio`** (`box-rack`, 4 pagine) non è né nel file né identico in library: ci sono illustrazioni
-   sul tema da confrontare (§72z-terdecies). ⚠ I quattro loghi di carte che avevo dato per mancanti stanno in
-   library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
-3. **`form-row` legata alla banda**: i pin di `panel` sono tolti (§72z-decies), resta da riposare il legame della
-   variante `breakpoint` alla STRING per modo (§72z-octies).
-4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del
-   frame `prefix` sulla variante selettore), colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette,
-   dell'utente** (§72z-undecies).
-5. I preferiti di `Image assets` si vedono da un altro file solo se quei componenti sono **pubblicati** con la
-   libreria. La pubblicazione resta una decisione umana — e prima va rifatto il censimento §72a-bis.
+1. ~~`cerca-mappa` composte a mano~~, ~~`ico-generic-patrimonio`~~, ~~`form-row` legata alla banda~~, ~~`text-field`~~:
+   ✅ **fatte (giri 413-416)**. `ico-generic-patrimonio` ha un'equivalente di libreria; l'asset vero resta chiesto in
+   `SEGNALAZIONE-LIBRARY.md` §20.
+2. **§117 — la griglia `tech/grid/width/*` arrotondata all'intero** (sotto il mezzo pixel, 48 token, tutte le bande):
+   la correzione è un giro a sé, con previsione e cancello.
+3. **La pubblicazione** è una decisione umana. Il censimento §72a-bis è verde al 24/09 (267 owner, 479 property, 0
+   senza nodo): va rifatto se prima della pubblicazione si toccano le property.
 
 ## Da sapere prima di ripartire
 
