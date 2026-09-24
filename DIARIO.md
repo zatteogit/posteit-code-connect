@@ -24219,3 +24219,11 @@ Coda del giro 396, su richiesta dell'utente: i **preferiti** delle 16 property d
 dalla stessa sonda (per property le icone delle sue posizioni, per pagine e occorrenze, senza segnaposto né arredo di
 testata). Le liste sono corte perché il kit è piccolo — 36 icone nel contenuto — e questa è la notizia: la library ne
 ha 115, e il pannello ora propone per prime quelle che il kit usa davvero. RESIDUI §72z-terdecies.
+
+## Giro 397 (24/09) — i preferiti delle illustrazioni
+
+Stesso metodo delle icone, e una lezione in più: la prima corsa della sonda delle illustrazioni (sole `<img>`) non
+vedeva `card-default_icon` né il carosello servizi, cioè i consumatori più numerosi in Figma. Il kit li disegna come
+`background-image` inline sullo `.cards-wrap` e sul `keybtn`. Con i due carrier le posizioni passano da 36 a 43, e le
+8 property di scambio d'illustrazione hanno ora i preferiti misurati. Restano cinque asset che il kit rende e il file
+non ha (quattro loghi di carte di terzi e `ico-generic-patrimonio`). RESIDUI §72z-terdecies.

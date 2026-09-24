@@ -1,0 +1,42 @@
+{
+ "card-default_icon": [
+  "ico-generic-document",
+  "ico-generic-chiamaci",
+  "ico-generic-scrivici",
+  "ico-generic-vieniinposte",
+  "ico-generic-chatta"
+ ],
+ "carousel-services-item": [
+  "ico-generic-risparmio",
+  "ico-generic-document",
+  "ico-generic-sim",
+  "ico-generic-ppay"
+ ],
+ "card-reactive_icon": [
+  "ico-cloud-lettera",
+  "ico-cloud-raccomandata"
+ ],
+ "card-default_call": [
+  "ico-cloud-assistenza-01",
+  "ico-cloud-online"
+ ],
+ "box-message-rack-payment-card": [
+  "payments-mastercard",
+  "payments-bp",
+  "ico-generic-patrimonio",
+  "payments-PagaPp",
+  "payments-visa",
+  "payments-visa-electron",
+  "payments-maestro",
+  "payments-vpay",
+  "payments-ppevo",
+  "input-state-success"
+ ],
+ "card-bg-default": [
+  "ico-flush-ufficio-postale",
+  "ico-cloud-scrivi"
+ ],
+ "card-wizard": [
+  "ico-cloud-risparmia-tempo"
+ ]
+}

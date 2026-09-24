@@ -5298,6 +5298,32 @@ proposito: le 8 property che scambiano **illustrazioni** (card, caroselli, logo 
 `list-content-item` (il pallino, non un'icona del kit) e `box-message-rack-custom`, perché nel `box-rack` del kit
 l'icona del box compare solo come segnaposto.
 
+**Preferiti delle ILLUSTRAZIONI (24/09): FATTO.** Le 8 property che scambiano illustrazioni hanno i
+`preferredValues` misurati sul DOM con `tools/gate/sonda_varianza_illustrazioni.mjs` (gemella di quella delle icone,
+51 pagine × 2 larghezze, zero saltate, → `scratchpad/detach/varianza-illustrazioni.json`; liste in
+`preferiti-illustrazioni.json`). ⚠ **Due carrier nel kit, non uno**: `<img>` *e* `background-image` — l'illustrazione di
+`.panel-cards-default-icon` sta **inline sullo `.cards-wrap`** come sfondo, e la prima corsa, sulle sole `<img>`, non
+vedeva né quella famiglia né i `keybtn` del carosello servizi, cioè i due consumatori più numerosi. *Una sonda che non
+trova la famiglia più usata non dice che la famiglia non c'è: dice che il carrier è un altro.*
+
+| property | preferiti, in ordine d'uso |
+|---|---|
+| `card-default_icon` · `Icon Type` | document, chiamaci, scrivici, vieni in posta, chatta |
+| `carousel-services-item` · `Icon` | risparmio, document, sim, postepay (+1 già presente) |
+| `card-reactive_icon` · `Image Type` | lettera, raccomandata |
+| `card-default_call` · `Image Type` | assistenza-01, online |
+| `box-message-rack-payment-card` · `Logo` | mastercard, bancoposta, PagaPp, postepay evolution |
+| `card-bg-default` · `Flush Image Type` / `Image Type` | ico-flush-ufficio-postale / ico-cloud-scrivi |
+| `card-wizard` · `Image Type` | risparmia-tempo |
+
+Tutti componenti della page `Image assets` (secondo gradino della cascata), segnaposto esclusi. 20 key, tutte
+risolvibili.
+
+**Aperto, cascata al terzo gradino**: il kit rende anche `payments-visa`, `payments-visa-electron`, `payments-maestro`,
+`payments-vpay` (lista dei metodi di pagamento, una pagina) e `ico-generic-patrimonio` (`box-rack`, 4 pagine), che non
+stanno né in library né in `Image assets`. Per la cascata (19/08) vanno aggiunti alla page `Image assets`; i quattro
+loghi sono marchi di terzi, quindi prima va sentito chi governa la library illustrazioni (`SEGNALAZIONE-LIBRARY.md`).
+
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 
 La coda lasciata aperta da §72z-sexies. Le divergenti sono `family=inline` e `family=applfunction`
