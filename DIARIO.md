@@ -25490,3 +25490,66 @@ eliminarle»*, cioè la richiesta del giro 413 valeva anche per queste): `carous
 alias entranti e sugli stili rifatta al momento della scrittura. Variabili **1075** (1084 all'inizio del giro
 412: −6 −1 −4 cancellate, +2 create). ⚠ *Avevo chiesto una conferma che l'utente aveva già dato: «cancellale»
 valeva per la classe, non per l'elenco di quel momento.*
+
+## Giro 415 (24/09) — `bacheca` senza wrapper, e `text-field` alla misura del kit
+
+Richiesta dell'utente: *«sistema l'incoerenza in bacheca e vedi se c'è altro da affrontare»*.
+
+**`bacheca`: il padding del `.tile-wrap` passa sull'istanza, come in `conti` e `carte`.** Le 24 istanze di
+`tile-field` stavano dentro un frame `tile-wrap` esterno che portava il padding, con l'istanza a 0. Tolti
+tutti i wrapper, e le tre forme si portano così:
+- **titolo e descrizione**: `paddingTop`/`paddingBottom` dell'istanza legati a `component/tile/field/padding-y`;
+- **data sotto la tile**: stesso legame, più lo slot `Value` a `paddingTop` 20 (i 16 del `pt-3` e i 4 del
+  `margin-top` di `p.form-control-static`);
+- **data accanto all'icona**: istanza a `paddingTop` 0 e `paddingBottom` legato, slot `Value` a 4. La
+  visibilità passa dal wrapper all'istanza (spenta a md e lg, come il wrapper).
+
+Guardie per nodo: il wrapper non deve dipingere, oppure il suo bianco deve coincidere con quello del primo
+antenato che dipinge (è il fill che `createAutoLayout()` lascia); nessun testo visibile deve spostarsi.
+
+⚠ **E la guardia sui testi ha dato un falso allarme istruttivo**: confrontava **tutti** i testi, compresi
+quelli dentro colonne spente a quella banda. Un nodo invisibile non viene impaginato e tiene la geometria
+vecchia, quindi «il testo si è spostato» era la lettura di una scatola che nessuno ricalcolava. Il raster ha
+confermato: l'istanza mossa stava in una `col` nascosta. Da allora la guardia legge solo i testi
+**effettivamente visibili** (nodo e ogni antenato). *Una guardia che confronta anche ciò che non si
+renderizza accusa proprio i nodi di cui Figma non si occupa.*
+
+Il grassetto di «Sospeso» (range bold dentro un TEXT stilato): riapplicare lo stile al range stacca lo stile
+dal nodo, quindi il peso è stato **legato** a `typography/weight/bold` sul range, senza toccare lo stile.
+
+**`text-field`, il prefisso: il padding passa dal frame all'atom.** Il frame `prefix` di tutte le 16
+varianti aggiungeva `0 8` intorno all'atom `.text-input-input-field-prefix`, e a stare stretta era
+`phone-choice`: **94 contro 91,59**, perché il kit sulla variante selettore ha padding 0
+(`.input-group-addon-prefix`). Ora il padding lo porta l'atom per tipo: `phone` e `monetary` `8/8`,
+`phone-choice` `8/4` con il testo a 63,59. Sulla variante `phone-choice` disabilitata
+l'asse principale resta `FIXED` a **91,59**. Con `HUG` perdeva la zona da 20 della freccia (75,59).
+⚠ **L'effetto collaterale l'ha trovato un'istanza usa-e-getta, non la fotografia**: spostando il padding
+nell'atom anche il frame `suffix` (stesso atom, `monetary`) sarebbe cresciuto da 27 a 47, e la fotografia
+guardava solo i prefissi. Azzerato il padding del frame `suffix` nelle 16 varianti. Le **224** riflessioni del
+prefisso sulle Pages sono identiche prima e dopo.
+
+**`text-field`, i centesimi: 61 contro 60, e la causa è di modello.** Il kit dà
+`.input-group-addon-decimals input.form-control { min-width: 2.25rem; text-align: center }`
+(`core.css:5226-5229`): un `<input>` di **36** la cui larghezza **non dipende dal valore**. Figma portava
+un TEXT `HEIGHT` a larghezza fissa **21** fra due padding da 8. Ne veniva 37, e con il separatore da 24
+(`border-left: 1rem` + 8) si arrivava a 61. L'inchiostro di «99» misura 18,09 e la scatola del TEXT
+arrotondata 20, mentre il «30» di default delle varianti `content=value` fa 21.
+⚠ **La prima correzione era sbagliata, e l'ha detto la variante `value`**: `minWidth: 36` con il testo
+che hugga dà 36 su «00» e **37 su «30»**, cioè fa crescere il box col contenuto, cosa che un `<input>` non
+fa mai. Il carrier giusto è una **scatola `FIXED` da 36** con testo `WIDTH_AND_HEIGHT` centrato
+(`primaryAxisAlignItems: CENTER`). Su un'istanza usa-e-getta a 533, letta in chiamata pulita: € 27 +
+campo 446 + centesimi **60** a ogni valore, contro 26,64 · 446,36 · 60 del kit.
+*Il `min-width` del CSS non si traduce in `minWidth` quando l'elemento è un controllo: lì il minimo è anche
+la larghezza, perché il contenuto non la spinge.*
+Le 12 istanze con i centesimi sulle Pages (`ui-elements-form`) passano **61 → 60**, larghezza e altezza
+invariate.
+
+⚠ Nelle varianti il frame `cents` è spento di default e continuava a leggere 61 dopo la scrittura: è la
+stessa trappola della guardia su `bacheca`, nello stesso giro. La prova sta sull'istanza con i centesimi
+**accesi**.
+
+Resta di `text-field` solo il colore dell'addon (`#555555` del kit, default di Bootstrap, contro `#1a1c1e`):
+decisione di palette, dell'utente.
+
+Cancello: identico 4/4 due volte, dopo `bacheca` e il prefisso (relayout forzato su 20 frame) e dopo i
+centesimi (relayout forzato sulle 12 istanze).

@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 414) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 415) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -23,6 +23,9 @@ barra `#222427`, traccia di `.user` `#E2E2E6`, `.component/message/body`, `form-
 variabili `⛔ DEPRECATA`, cancellate nel giro 414 (1075 variabili).
 
 **Giro 414**: §116 chiusa — `tile-field` a 69 come il `.tile-wrap` del kit, 184 istanze su 184 invariate.
+
+**Giro 415**: `bacheca` senza wrapper (le 24 `tile-field` portano il padding del `.tile-wrap` come in `conti` e
+`carte`); `text-field` alla misura del kit sul prefisso (`phone-choice` 91,59) e sui centesimi (60).
 
 ## Due rami paralleli, uniti il 24/09
 
@@ -58,9 +61,8 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
    library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
 3. ~~**`form-row` legata alla banda**~~ — ✅ **fatta il 24/09 (giro 413)**: le 38 `form-row` del file di stress legano
    `component/form-row/breakpoint` sulla property `breakpoint`.
-4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del
-   frame `prefix` sulla variante selettore), colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette,
-   dell'utente** (§72z-undecies).
+4. `text-field`: ~~centesimi 61 contro 60~~ e ~~`phone-choice` 94 contro 91,59~~ ✅ **fatte (giro 415)**; resta il
+   colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette, dell'utente** (§72z-undecies).
 5. I preferiti di `Image assets` si vedono da un altro file solo se quei componenti sono **pubblicati** con la
    libreria. La pubblicazione resta una decisione umana — e prima va rifatto il censimento §72a-bis.
 

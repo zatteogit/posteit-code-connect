@@ -5163,9 +5163,13 @@ un **selettore di prefisso** (`.input-group-addon-prefix`) — la sonda prendeva
 per il controllo. Lo copre già `type=phone-choice`.
 
 **Restano aperti, con la misura**:
-- **centesimi 61 contro 60** (1 px, precedente a oggi, causa non nominata);
-- **`phone-choice` 94 contro 91,59**: il frame `prefix` aggiunge `0 8` e il kit sulla variante-selettore ha
-  padding 0 (`.input-group-addon-prefix`);
+- ~~**centesimi 61 contro 60**~~ — ✅ **chiusa il 24/09 (giro 415)**: la causa era di modello. Il kit dà
+  `min-width: 2.25rem` + `text-align: center` su un `<input>` (`core.css:5226-5229`), cioè un box da 36 che
+  non dipende dal valore; Figma aveva un TEXT fisso da 21 fra due padding da 8. Ora il box è `FIXED` 36 col
+  testo centrato: 60 a ogni valore, 12 istanze sulle Pages 61 → 60;
+- ~~**`phone-choice` 94 contro 91,59**~~ — ✅ **chiusa il 24/09 (giro 415)**: il padding passa dal frame
+  `prefix` all'atom per tipo (`phone`/`monetary` 8/8, `phone-choice` 8/4), frame `suffix` azzerato di
+  conseguenza; 224 riflessioni del prefisso sulle Pages identiche;
 - **il colore dell'addon**: il kit rende `#555555` (default di Bootstrap mai ristilato, già fra i «fuori
   palette»), l'atom `#1a1c1e`. È una decisione di palette, non di modello: all'utente.
 
