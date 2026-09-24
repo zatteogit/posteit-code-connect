@@ -5319,10 +5319,16 @@ trova la famiglia più usata non dice che la famiglia non c'è: dice che il carr
 Tutti componenti della page `Image assets` (secondo gradino della cascata), segnaposto esclusi. 20 key, tutte
 risolvibili.
 
-**Aperto, cascata al terzo gradino**: il kit rende anche `payments-visa`, `payments-visa-electron`, `payments-maestro`,
-`payments-vpay` (lista dei metodi di pagamento, una pagina) e `ico-generic-patrimonio` (`box-rack`, 4 pagine), che non
-stanno né in library né in `Image assets`. Per la cascata (19/08) vanno aggiunti alla page `Image assets`; i quattro
-loghi sono marchi di terzi, quindi prima va sentito chi governa la library illustrazioni (`SEGNALAZIONE-LIBRARY.md`).
+**Corretto al merge del 24/09 — i loghi NON mancavano.** Questa voce diceva che `payments-visa`, `-visa-electron`,
+`-vpay` e `-maestro` non stavano «né in library né in `Image assets`»: stanno nella library illustrazioni come
+**`Carte/Circuiti`** (page `Illustrazioni APP`), e `SEGNALAZIONE-LIBRARY.md` §16 lo registrava dal 06/09. ⚠ La ricerca
+guardava i componenti **del file**, e una library che il file non ha ancora importato non ci compare: *un «non
+trovato» nel file non è un «non esiste» nella library.* Aggiunti in coda ai preferiti del `Logo` (8 in tutto);
+Mastercard resta la copia di `Image assets`, perché quella della library non scala col riquadro (§16).
+
+**Aperto, e ora è uno solo**: `ico-generic-patrimonio` (`box-rack`, 4 pagine). In library ci sono illustrazioni sul
+tema (`Patrimonio`, `Scopri il Patrimonio`, `Variant=ScopriPatrimonio`), da confrontare col disegno del kit prima di
+scegliere un'equivalente (direttiva 16/08) o di aggiungerlo a `Image assets`.
 
 #### 72z-nonies · Le due family divergenti di `list-item`: DICHIARATE, non uniformate — ✅ 18/09
 

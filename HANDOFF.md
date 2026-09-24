@@ -39,8 +39,9 @@ Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.
 1. **`cerca-mappa` e `cerca-mappa-risultati` composte a mano** con chip sciolte: ora migrabili a `button-group-chip`,
    ma prima si decide con la misura se le sfumature bianche di `.slick-scroll-filter` sono della fascia o del gruppo
    (§72z-duodecies).
-2. **Cinque asset che il kit rende e il file non ha**: `payments-visa`, `-visa-electron`, `-maestro`, `-vpay`
-   (marchi di terzi: prima sentire chi governa la library illustrazioni) e `ico-generic-patrimonio` (§72z-terdecies).
+2. **`ico-generic-patrimonio`** (`box-rack`, 4 pagine) non è né nel file né identico in library: ci sono illustrazioni
+   sul tema da confrontare (§72z-terdecies). ⚠ I quattro loghi di carte che avevo dato per mancanti stanno in
+   library (`Carte/Circuiti`, §16 di `SEGNALAZIONE-LIBRARY.md`) e sono ora fra i preferiti del `Logo`.
 3. **`form-row` legata alla banda**: i pin di `panel` sono tolti (§72z-decies), resta da riposare il legame della
    variante `breakpoint` alla STRING per modo (§72z-octies).
 4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del
