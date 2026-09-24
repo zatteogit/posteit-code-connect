@@ -9691,7 +9691,21 @@ ogni colonna di qualche decimo e può mandare a capo un testo che oggi sta al pi
 cancello oggi dà per identiche. Serve la previsione per chiusura transitiva degli alias (cfr. la ribasatura del
 01/08) e un cancello dopo relayout forzato. Si esegue come giro a sé.
 
-## §118 — 🟡 `content-showcase` e `content-campaign` non reggono sotto md (24/09, giro 417)
+## ~~§118~~ — `content-showcase` e `content-campaign` non reggevano sotto md: ✅ chiusa il 24/09 (giro 419)
+
+✅ Le due fasce sono ora **set con l'asse `breakpoint`** (xs · sm · md · lg), e ogni variante è la fascia che la
+pagina `brand` rende giusta a quella banda, clonata dalla banda stessa: vetrina 945 · 670 · 582 · 572 e campaign 567 ·
+435 · 451 · 451, **identiche alla cifra** alla pagina, con la variante interna giusta (`panel-showcase` xs · sm · sm ·
+lg, perché a md il kit tiene il pannello sm; `banner-campaign` xs · sm · md · lg). La variante lg è la main di prima
+(id conservato); ogni variante è pinnata al proprio valore d'asse, cioè il pin coerente. Il rimedio del legame STRING
+resta scartato per le ragioni sotto. Le otto anteprime del giro 417 sono tolte, perché ora le mostrano le varianti.
+**Consumatori sulle 204 bande: zero**, prima e dopo: le pagine compongono `panel-showcase` e `banner-campaign`
+direttamente. Nessun template Code Connect punta alle due fasce; `nomi-set.txt` aggiornato sugli id dei set.
+Sulla page `Content sections`, di passaggio: tolta un'istanza vuota di `content-panel` sciolta al primo livello, e
+fila riportata a (0,0).
+
+Il testo che segue è la diagnosi del 24/09 mattina.
+
 
 Trovato costruendo le **anteprime per breakpoint** chieste dal commento su `Content sections` (quattro frame per fascia,
 390 · 768 · 992 · 1200, col modo `Responsive` esplicito). Delle sette fasce guidate dai modi, cinque rendono giuste a
@@ -9723,3 +9737,15 @@ WCAG 1.4.11), che mancava. `color/accessibility/border/focus` (`#E47701`) fa **3
 È il colore del kit (`core.css:1367`), quindi non si corregge in Figma: **decisione di palette dell'utente**, e se la
 si prende va segnalata al kit. Il resto del gruppo regge: bordo del campo a riposo 3,15, avviso 3,16, focus, errore
 e valido fra 6,44 e 8,02; il disabilitato (1,70) è esente.
+
+
+## ~~§120~~ — 89 istanze di `panel` puntavano a main GHOST: ✅ chiusa il 24/09 (giro 419)
+
+Trovata costruendo il §118: a xs la fascia campaign di `brand` usava un pannello la cui main si chiama
+`panel/basic/xs`, con `parent: null`. Sono le 15 varianti xs · sm · md cancellate quando `panel` è passato da 20 a 5
+varianti: le istanze sulle pagine non erano state ripuntate. Rendevano, ma **nessuna correzione fatta sul set le
+raggiungeva**. Il censimento che le trova è «istanza raggiunta da uno slot la cui main non ha la DOCUMENT fra gli
+antenati e non è remota». Risultato: **89 su 11 932 istanze autorate**, tutte `panel/<tono>/<banda>`, su 20 pagine.
+Ripuntate con `swapComponent` sulla variante viva del tono (`tone=basic`, `default`, `accent`, `lead`), con guardia
+per nodo sulla posa. Il contenuto degli slot e le property si conservano (provato prima su una sola istanza, riletto in
+chiamata pulita). Dopo: **zero ghost** e cancello identico 4/4.

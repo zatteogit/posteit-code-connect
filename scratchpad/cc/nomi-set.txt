@@ -74,12 +74,12 @@ Content sections	abstract-logo	2894:47135
 Content sections	abstract-funnel	2287:5937
 Content sections	abstract-vol	2935:57382
 Content sections	abstract_my-poste	3447:63563
-Content sections	content-campaign	22639:3292
+Content sections	content-campaign	23325:141765
 Content sections	content-cards	21657:13590
 Content sections	content-outcome	21679:136207
 Content sections	content-panel	21834:5589
 Content sections	content-search	21679:136252
-Content sections	content-showcase	22639:137302
+Content sections	content-showcase	23325:141278
 Content sections	content-stepper	22168:122540
 Content sections	hero-content-double	15631:5930
 Content sections	hero-homepage	3657:96423

@@ -324,3 +324,5 @@ ricolorate dalla main o dal kit, panel ad auto-layout, anteprime Content section
 giro 418 — stepper sull utility, Mastercard, CTA secondarie (a03 b01 b03 menu), _on-color Padding=responsive, 513 pin ridondanti
 tolti dalle bande e pin di presentazione spostati sui contenitori.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 419 — ghost di panel ripuntati (89), fasce showcase e campaign ad asse breakpoint.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

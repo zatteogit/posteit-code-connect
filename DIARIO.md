@@ -25706,3 +25706,14 @@ L'utente ha deciso le voci aperte che aspettavano una persona:
 - **14-quinquies**: gli sr-only non si disegnano. Il file lo fa già: la «label disegnata» del censimento era il
   placeholder del campo, visibile anche nel kit.
 - **§117**: si farà in un giro dedicato. **§118**: si fa subito.
+
+## Giro 419 (24/09) — §118 e i ghost di `panel`
+
+- **§118**: `content-showcase` e `content-campaign` ora sono set con l'asse `breakpoint`. Ogni variante è clonata dalla
+  fascia che `brand` rende a quella banda, e combacia alla cifra: vetrina 945 · 670 · 582 · 572, campaign 567 · 435 ·
+  451 · 451. La main lg conserva l'id. Tolte le otto anteprime del giro 417, ora ridondanti. Zero consumatori sulle
+  bande.
+- **§120, trovata qui**: 89 istanze di `panel` su 20 pagine puntavano alle main ghost lasciate dal collasso 20 → 5.
+  Ripuntate sulle varianti vive con guardia di posa: zero ghost dopo, cancello identico 4/4 (1451243761 · 3716707128 ·
+  1553767267 · 3976820568).
+- `Content sections`: tolta un'istanza vuota sciolta al primo livello, e la fila riparte da (0,0).

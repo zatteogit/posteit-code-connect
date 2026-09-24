@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 418) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 24/09 (giri 384 → 419) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -41,6 +41,11 @@ a03/b01/b03/menu: etichetta, padding `responsive`, famiglia e colore del kit; `b
 `Padding=responsive`) e §115-b. **Pin di modo**: il pin della main si stampa sulle istanze nuove, quindi i pin di
 presentazione stanno sui contenitori (`panel`, `.modal-header`, `accordion-header-pills`); **513 pin ridondanti** tolti
 dalle 204 bande, zero cambi di modo risolto. CLAUDE.md corretto (§4 della regola sulle variabili).
+
+**Giro 419**: prese le decisioni dell'utente (§119 al kit, gradiente dichiarato, DEM ripulita, sr-only non disegnati,
+§117 in un giro dedicato). §118 chiusa: `content-showcase` e `content-campaign` hanno l'asse `breakpoint`, clonato
+dalle bande di `brand`. §120: 89 istanze di `panel` ripuntate dai ghost al set vivo. **Resta aperto**: §117 (griglia ai
+decimali, giro dedicato) e la pubblicazione, che è una decisione tua.
 
 ## Due rami paralleli, uniti il 24/09
 

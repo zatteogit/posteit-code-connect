@@ -422,6 +422,10 @@ lavora. Tutto il resto si apre su richiesta.
   «no-op silenzioso» già annotato su `pill-showcase/xs/right`: non è che la chiamata non faccia
   niente, è che stacca invece di cancellare. Da cui: **una pulizia via script si verifica sui
   FIGLI della page, non ri-leggendo l'id**, e la cancellazione vera si fa dall'interfaccia.
+- ⚠ **Un collasso di varianti lascia i consumatori sui GHOST, e i censimenti per main vivo non li vedono** (24/09): il
+  passaggio di `panel` da 20 a 5 varianti aveva lasciato **89 istanze** su main cancellate, invisibili a ogni conto che
+  confronta `mainComponent.id` con le varianti vive. Dopo un collasso si censisce «main senza DOCUMENT fra gli antenati
+  e non remota» sulle bande, e si ripunta con `swapComponent` (slot e property si conservano; RESIDUI §120).
 - **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
   ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
   correttamente** oppure **ripuntare le istanze a un componente vivo**
