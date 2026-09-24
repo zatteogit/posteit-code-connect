@@ -1,3 +1,55 @@
+# Stato al 24/09 (giri 384 → 397) — stress test: contenuti, form, e «senza detach»
+
+> ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
+> `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
+> sotto questa sono storia e **non descrivono lo stato di oggi**.
+
+**Cancello** (204 bande su `Pages` `11039:77203`, quattro parti interlacciate, FNV-1a): **identico 4/4** a fine di ogni
+giro, letto **dopo** un relayout forzato su un consumatore — `1451243761 · 3716707128 · 1553767267 · 3976820568`,
+somme `207469.8377 · 158823.5955 · 156673.8374 · 155964.4236`. Storia in
+`scratchpad/gate-provamatteo/after16/impronte.txt`. Gate Code Connect (`check_template_{enums,variants,names,props}`)
+a zero, `tsc` pulito.
+
+## Che cosa è stato fatto (PR #90)
+
+| filone | esito | dove |
+|---|---|---|
+| stress sui **contenuti** (stringhe lunghe, testi che non crescono) | 7 prove reggono, difetti chiusi; 1616 TEXT censiti, 11 candidati, 1 corretto | RESIDUI §72z (α·β·γ·δ), §72z-sexies |
+| stress sui **form** | `toggle-single` asse `width`, `button-group` slot unico (§72z-bis, §72z-γ), `form-row` a xs **per banda** (il kit non usa una soglia), pannello a xs `tone=xs-basic` + pin rimossi | §72z-octies, §72z-decies |
+| **senza detach**: il campo di testo | `text-field` ha il **suffisso** (`has-suffix`), prefisso **esposto**, prefisso disabilitato sulle varianti disabled | §72z-undecies |
+| **senza detach**: la cardinalità fissa | unico set sotto il massimo del kit: `button-group-chip` → **slot `Items`**, radice che ritaglia (`.scroll-content-x`), chip **pubblicate** (atom → building block) | §72z-duodecies |
+| **senza detach**: le icone | niente slot (lo swap verso un componente locale funziona, provato); `Icon Type` su 4 set dove il kit varia l'icona; **preferiti misurati** su 16 property d'icona e 8 d'illustrazione | §72z-terdecies |
+| property senza nodo (prerequisito della pubblicazione) | verde su 267 owner e 473 property, 17 page; §72a-bis **scritta** (prima era solo citata) | §72a-bis |
+
+Sonde nuove in `tools/gate/`: `sonda_varianza_form.mjs`, `sonda_varianza_toggle.mjs`, `sonda_cardinalita.mjs`,
+`sonda_varianza_icone.mjs`, `sonda_varianza_illustrazioni.mjs` (dati in `scratchpad/detach/`).
+
+## Aperto, in ordine di utilità
+
+1. **`cerca-mappa` e `cerca-mappa-risultati` composte a mano** con chip sciolte: ora migrabili a `button-group-chip`,
+   ma prima si decide con la misura se le sfumature bianche di `.slick-scroll-filter` sono della fascia o del gruppo
+   (§72z-duodecies).
+2. **Cinque asset che il kit rende e il file non ha**: `payments-visa`, `-visa-electron`, `-maestro`, `-vpay`
+   (marchi di terzi: prima sentire chi governa la library illustrazioni) e `ico-generic-patrimonio` (§72z-terdecies).
+3. **`form-row` legata alla banda**: i pin di `panel` sono tolti (§72z-decies), resta da riposare il legame della
+   variante `breakpoint` alla STRING per modo (§72z-octies).
+4. `text-field`: centesimi **61 contro 60** (causa non nominata), `phone-choice` **94 contro 91,59** (padding del
+   frame `prefix` sulla variante selettore), colore dell'addon `#555555` contro `#1a1c1e` — **decisione di palette,
+   dell'utente** (§72z-undecies).
+5. I preferiti di `Image assets` si vedono da un altro file solo se quei componenti sono **pubblicati** con la
+   libreria. La pubblicazione resta una decisione umana — e prima va rifatto il censimento §72a-bis.
+
+## Da sapere prima di ripartire
+
+- **Sandbox** (`6650:2723`): due componenti di prova rimossi via script (`PROVA icona locale`, `PROVA illustrazione 40`)
+  sono **ghost** senza istanze: `remove()` su un COMPONENT stacca, non cancella. Vanno eliminati dall'interfaccia.
+- **File VOL** (`ACiK7RvHunsoWjugIcG0Gu`): le 22 ricomposizioni hanno **zero stacchi**, slot compresi; le 17 page
+  originali dei colleghi sono al 36-40% di frame staccati. `detachedInfo` dice *dove*, non *perché*: il perché si
+  legge dal kit.
+- ⛔ Niente check-in periodici sui PR, niente pubblicazione in Figma, nessun token scritto nel repo.
+
+---
+
 # Stato al 04/09 (venticinquesimo giro) — i tre commenti dell'utente
 
 Tre rilievi, e il terzo ha corretto una mia risposta sbagliata. Cancello **identico riga per
