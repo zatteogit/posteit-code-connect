@@ -58,8 +58,8 @@ lg (+1, l'unico su 107). Tavola `Larghezza Contenuto` di Foundations rigenerata.
 ### Per chi riparte
 
 - **Prossimo lavoro**: nessuna voce di resa aperta. La coda di modello qui sotto, a scelta dell'utente.
-- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09), la spunta dei
-  23 thread `CHIUDI2409` dall'interfaccia, e il merge del PR #94 (pulito sul main del 25/09).
+- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09). I 23 thread
+  `CHIUDI2409` sono stati spuntati dall'utente il 25/09, e i PR #94 e #96 mergiati lo stesso giorno.
 - **Coda di modello, senza urgenza di resa**: §105 (stati d'interazione, costo misurato), §72 (stress test), §109
   (unione dei `box-message`, metà raggiungibile), §13 (strutture ripetute), §100/§101/§104 (valori senza carrier), §60
   (spaziature letterali: si legano quando la famiglia si riapre).
