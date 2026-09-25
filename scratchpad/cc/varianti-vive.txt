@@ -4,6 +4,7 @@
 # 25/09, giro 422: aggiunta la riga di summary-field (23398:8000), diventato set con l'asse `has-icon` (false|true). Nessun'altra riga toccata.
 # 25/09, giro 422: aggiunte le righe di content-campaign (23325:141765) e content-showcase (23325:141278), coperte dai template nuovi.
 # 25/09, giro 422: aggiunte le cinque righe di table-row_* (anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster), coperte dai template nuovi.
+# 25/09, giro 422: modal (2610:35267) — breakpoint xs|sm|md|lg → xs|sm-md-lg|md-lg (varianti fuse: differivano solo per la larghezza).
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -156,7 +157,7 @@
 14246:119148=state:closed,open
 18087:4936=layout:vertical,horizontal,horizontal-padded
 22645:162=placement:top,bottom,left,right
-2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm,md,lg
+2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm-md-lg,md-lg
 11964:70=kind:default,basic
 16361:111170=type:offcanvas,modal
 11765:3880=tone:default,accent,basic,xs-basic,lead

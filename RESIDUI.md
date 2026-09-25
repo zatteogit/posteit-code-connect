@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
+**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
 §24 (slide autorate), §29 (`navigation-lever-strip` su quattro pagine), §35 (carrier di altezza e gap di
 `.button-group`, L), §44 (`.box-messages-standing`), §64 (`myposte-index` xs, +100), §65-b (catene non standard),
 §66 (cartigli vecchi), §68-r1 (barra di controlli dell'hero), §72y-septies (`cerca-mappa` mappa e lista),
@@ -9990,3 +9990,33 @@ antenati e non è remota». Risultato: **89 su 11 932 istanze autorate**, tutte 
 Ripuntate con `swapComponent` sulla variante viva del tono (`tone=basic`, `default`, `accent`, `lead`), con guardia
 per nodo sulla posa. Il contenuto degli slot e le property si conservano (provato prima su una sola istanza, riletto in
 chiamata pulita). Dopo: **zero ghost** e cancello identico 4/4.
+
+## §121 — Varianti `breakpoint` che differiscono SOLO per la larghezza — 🟡 aperta il 25/09 (giro 422, rilievo dell'utente)
+
+Rilievo dell'utente: *«mi pare di aver visto altre cose diverse fra breakpoint solo perché bloccate in larghezza… forse il
+footer»*. Misurato il 25/09 su tutti i set con un asse `breakpoint`, confrontando le bande **adiacenti** (a parità degli
+altri assi) su tipo, visibilità, layout, gap, padding, allineamenti, sizing, testo e stile, main delle istanze annidate,
+fill: i campi legati si confrontano per **token**, non per valore, perché la stessa variabile risolve diversa su due
+varianti pinnate a due bande. Larghezze e altezze escluse, poi contate a parte.
+
+⚠ **Il primo censimento confrontava ogni banda con xs soltanto, e perdeva il caso che l'utente aveva visto**: sm = md = lg
+con xs diversa (`modal size=default`) risultava «diverso» perché diverso da xs. *Un confronto contro un riferimento fisso
+non vede le uguaglianze fra gli altri membri*: il predicato giusto confronta le coppie adiacenti.
+
+**Il `footer` NON è di questa classe**: fra xs, sm e md cambiano layout (colonna → riga), allineamenti (`SPACE_BETWEEN`) e
+la variante della social bar. Nemmeno `card-wizard` (immagine `col-xs-5` → `col-sm-4`: la colonna la decide la banda),
+`outcome` (fondo `xs-basic` e testo `col-sm-8 col-sm-push-2` da sm), `content-showcase`/`content-campaign` (scelgono
+varianti e immagini diverse dentro), `box-message-head-my-poste` (etichetta visibile solo in `lg-sm`). Lì la larghezza è
+bloccata perché Figma non sa esprimere una colonna in percentuale, non perché la variante sia un doppione.
+
+**Coppie identiche salvo la larghezza** (~50 in ~25 set), divise per costo:
+
+| classe | set | che cosa serve |
+|---|---|---|
+| solo la radice | `modal` ✅, `box-message-frame` V, `card-picture_stretch` stretch, `card-picture_mosaic`, `card-picture_mosaic_stretch`, `card-posteid-data`, `abstract-advantage` tabella/boxed, `panel-showcase` (sm = lg), `hero-homepage-slide` (sm = sm-wide, md = md-wide), `abstract-login`, `abstract-logo`, `abstract-default` (md = lg), `box-message-default-medium` (sm = md, stessa larghezza) | collasso + `swapComponent` dei consumatori, pin di anteprima sul set |
+| anche 1–7 larghezze interne `FIXED` | `card-bg-default` (`*-col-8` e sm = md), `card-bg-config-01_stretch`, `card-detailed-content`, `card-trendy-single`, `banner-campaign-slide`, `abstract-advantage` base/elenco/elenco-np, `outcome` (sm = md) | prima si scioglie il blocco (`FILL` o morsetto legato), poi si collassa |
+
+**Eseguito**: `modal` — sm, md e lg di `size=default` e md, lg di `size=lg` fusi (10 → 6 varianti, nomi `sm-md-lg` e
+`md-lg`, pin di anteprima spostato sul set), zero consumatori nel file, template Code Connect e fotografia degli assi
+aggiornati. **Resta**: le altre righe della tabella, set per set, col censimento dei consumatori e la guardia per nodo
+sulla posa; prima quelle a sola radice.
