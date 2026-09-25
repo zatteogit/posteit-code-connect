@@ -1227,3 +1227,9 @@ riga esplicita invece di lasciarla derivare dall'inline più alto.
 per due centesimi, e proprio sulla superficie su cui cade il focus dei link sciolti nel corpo della pagina. Figma
 resta fedele al kit (decisione dell'utente del 24/09, `RESIDUI.md` §119); **il rimedio è kit-side**: una tinta di
 poco più scura (intorno a `#DE7200`) regge 3:1 su entrambe le superfici senza cambiare la famiglia del colore.
+
+### §51 · «Vemduto» nell'intestazione della tabella Marte / Venere (25/09)
+
+`includes-da/object/pills-light-genericform-table.html:492`, quarta sottocolonna del secondo piano di
+intestazione: `Vemduto` dove le altre tre dicono `Prodotto` / `Venduto`. È un refuso di contenuto e
+non tocca la resa; il template Code Connect di `table-row_pianeti` emette «Venduto» e lo dichiara.

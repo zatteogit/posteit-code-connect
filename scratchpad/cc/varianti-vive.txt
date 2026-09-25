@@ -2,6 +2,8 @@
 # 18/09, giro 394: rigenerata dal Plugin API la riga di toggle-single-checkbox-radio (2054:1303),
 # che ha l'asse `width` nuovo (fill|hug). Nessun'altra riga toccata.
 # 25/09, giro 422: aggiunta la riga di summary-field (23398:8000), diventato set con l'asse `has-icon` (false|true). Nessun'altra riga toccata.
+# 25/09, giro 422: aggiunte le righe di content-campaign (23325:141765) e content-showcase (23325:141278), coperte dai template nuovi.
+# 25/09, giro 422: aggiunte le cinque righe di table-row_* (anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster), coperte dai template nuovi.
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -182,3 +184,10 @@
 17312:72=breakpoint:xs,sm-md-lg
 12890:116781=pattern:simple-01,full-01,bottom-02
 23398:8000=has-icon:false,true
+23325:141765=breakpoint:lg,xs,sm,md
+23325:141278=breakpoint:lg,xs,sm,md
+20359:715=type:header,data
+20366:676=type:row-header
+20368:676=type:header,row-header
+20371:679=type:colgroup-header,row-header,subheader,lead-cell
+20371:744=type:header,row-cont,lead-cell

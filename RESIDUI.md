@@ -2028,7 +2028,9 @@ da non perdere: **`_` come PRIMO carattere esclude dalla pubblicazione**, esatta
 `.` — ed e’ ora fra le eccezioni dichiarate della sezione Tassonomia di Foundations, al
 posto del `.layout/` che il 03/09 era stato sciolto.
 
-### 32 · Motion: le tre voci che la verifica del 05/09 ha aperto — ⚪
+### 32 · Motion: le tre voci che la verifica del 05/09 ha aperto — ⚪ dichiarata il 25/09
+
+> ⚪ **Dichiarata il 25/09 (giro 422), decisione conservativa dell'utente: si tiene la scelta attuale.** (1) i cursori e le annotazioni della tavola restano sui **primitivi** di easing, che sono il valore del kit, e i semantici restano vuoti finché un componente di prodotto non ne consuma uno: legarci un'annotazione sarebbe un'ancora falsa. (2) I delay restano **letterali** sulle tracce: otto su nove coincidono con una durata già in scala, e un ruolo `delay/*` senza consumatori di prodotto sarebbe una scala di sola tavola. (3) I 18 keyframe inerti delle `.ripple-ring` restano: non si scrivono sui sottolivelli e non rendono.
 
 Chiusa la verifica dei 61 token (`scratchpad/motion-verifica.md`): la scala e’ esatta nei due
 versi (24 durate del kit = 24 primitivi), `swing` e’ ritarato sul coseno, tutte e 61 le
@@ -2057,7 +2059,9 @@ dove il token gia’ rimanda.
 
 ---
 
-### 33 · L’opacità legata: le tre voci che restano — ⚪
+### 33 · L’opacità legata: le tre voci che restano — ⚪ dichiarata il 25/09
+
+> ⚪ **Dichiarata il 25/09 (giro 422), decisione conservativa dell'utente: si tiene la scelta attuale.** (1) L'alfa resta un numero dentro l'espressione `COMPOSE_COLOR`: il kit non ha una scala di opacità, e inventarla sarebbe un livello senza ancora. (2) `#394146` resta un letterale **dichiarato** sul modo light di `component/hero/bubble/fill`: è un colore di una regola sola (`core.css:977`), non un gradino di palette. (3) È una regola per gli strumenti, non un difetto: resta scritta qui.
 
 Chiuso il giro (`scratchpad/opacita-legata.md`): la capacità esiste come **espressione**
 `VARIABLE_EXPRESSION` / `COMPOSE_COLOR` sul valore di una variabile COLOR — base come ALIAS,
@@ -2436,7 +2440,9 @@ sulle page di libreria, poi il consolidamento su quella con piu' consumatori —
 la **firma strutturale** delle due: se e' identica lo swap non puo' muovere un pixel, e se non
 lo e' il conto va fatto nodo per nodo (regola del 04/09 sui nove ghost).
 
-### 37 · `.box-rack`: tre famiglie modellano specializzazioni e manca il contenitore — ⚪ aperta il 05/09
+### 37 · `.box-rack`: tre famiglie modellano specializzazioni e manca il contenitore — ⚪ dichiarata il 25/09
+
+> ⚪ **Dichiarata il 25/09 (giro 422), decisione conservativa dell'utente: si tiene la scelta attuale.** Le famiglie restano separate (`box-message-rack-file`, `box-message-rack-custom`, i rack di `Box-Rack`): ognuna ha contenuto e consumatori propri, e chi compone sceglie per contenuto, non per tinta. Una base `box-rack` con un asse `tone` resta un'opzione, da riaprire se nasce una quarta specializzazione.
 
 Nel kit `.box-rack` e' un contenitore generico (`core.css:11145+`) che porta fondo, raggio e
 padding, e che i modificatori (`box-cyan`, `bg-cyan`, `box-danger`, `box-warning`,
@@ -4321,7 +4327,7 @@ snapshot rigenerabile con `tools/dump_varianti.js`.
 
 ### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
 
-> 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (chiusa il 25/09 con §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (decisione dell'utente sui default degli slot), il residuo `xs-center` di t, e il `footer` md a 1199.
+> 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (chiusa il 25/09 con §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (dichiarata il 25/09: i default restano), il residuo `xs-center` di t, e il `footer` md a 1199.
 
 Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
 `scratchpad/stress-provamatteoVOL/README.md`, page «🧪 Stress test» del file
@@ -4402,7 +4408,7 @@ dichiarato; la library ha ora `panel` (ex main-pills) con intestazione a propert
 | # | voce | misura | per chiudere |
 |---|---|---|---|
 | p | **`content` + `content-wrap` in un componente solo?** | sui 54 assemblati 184 `.content` su 186 (esclusi i 64 `content-multiwrap`) hanno UN `.content-wrap`; il `.content` dipinge solo nelle 14 intestazioni, che hanno componente proprio | decisione dell'utente: fondere (fondo come property, slot = righe; −1 livello e −1 slot per fascia) o tenere i due livelli per fedeltà al DOM |
-| q | **slot con default da cancellare** (`toggle-group` 3 radio, `content-panel` un pannello) | chi inserisce deve prima togliere i default: 3 rimozioni per ogni gruppo di radio | ridurre i default a 1 dopo il censimento dei consumatori che li tengono (le bande di `form-privacy`), o `displayEmptyByDefault` |
+| q | ⚪ *dichiarata il 25/09, decisione conservativa: i default restano.* Mostrano che cosa va nello slot, `displayEmptyByDefault` non toglie l'altezza di uno slot vuoto (CLAUDE.md), e il censimento del 25/09 dice che **ogni** istanza di `content-panel` sulle 204 bande ha già sostituito il pannello di default. **slot con default da cancellare** (`toggle-group` 3 radio, `content-panel` un pannello) | chi inserisce deve prima togliere i default: 3 rimozioni per ogni gruppo di radio | ridurre i default a 1 dopo il censimento dei consumatori che li tengono (le bande di `form-privacy`), o `displayEmptyByDefault` |
 | r | **le ricomposizioni della page di stress vanno rifatte coi pezzi nuovi** (form-row, intestazione, button-group) | oggi 05.02-DP usa grid-row/grid-column con i morsetti sciolti a mano; le altre 12 hanno ancora righe grezze, contenitori bottoni grezzi e titoli a mano | dopo la ripubblicazione: rifare e contare i passi per schermata |
 | s | **`outcome` illustrazione fissa e `breakpoint` ereditato** (= j, k) | invariati | come j/k |
 
@@ -7412,7 +7418,7 @@ una rinomina non muove un pixel.
   `xs-12-sm-10`, `xs-12-sm-7`, `xs-12-sm-8`). `CLAUDE.md` dice già che gli **spaiati non sono un
   difetto** — a deciderlo è il layout del GENITORE — ma il conto non era mai stato scritto: 13
   ricette contro 8 soglie.
-- **§85-b.** `recipe=xs-6` lega **lo stesso** token (`content/col-6`) a `minWidth` e a `maxWidth`.
+- **§85-b** — ⚪ *dichiarata il 25/09, decisione conservativa: sinonimo legittimo.* A xs la soglia di wrap **è** `content/col-6` (CLAUDE.md, «la soglia a xs non dipende dalla ricetta»), quindi il pin su una sola variabile è esatto e `.grid-column` è un atom che nessuno compone. `recipe=xs-6` lega **lo stesso** token (`content/col-6`) a `minWidth` e a `maxWidth`.
   Per una colonna che è metà riga a ogni banda il pin è corretto; quello che stona è il
   **vocabolario**, perché la soglia di wrap ha la sua famiglia (`wrap/min-width/*`) e qui si usa
   quella delle larghezze. Da decidere se è un sinonimo legittimo o il carrier sbagliato.
@@ -7936,7 +7942,9 @@ Il commento `1920411137` («ricontrollare ed eventualmente aggiornare tutti i co
 prodotto quattro correzioni — timbro, guscio di Motion, filetti, testi di Tassonomia — e
 quattro voci aperte, tutte **con la misura**. Cronaca in `DIARIO.md`, giro 359.
 
-### §91-a — I quindici testi legati per PROSSIMITÀ, non per convenzione
+### §91-a — I quindici testi legati per PROSSIMITÀ, non per convenzione — ⚪ dichiarata il 25/09
+
+> ⚪ **Dichiarata il 25/09 (giro 422), decisione conservativa dell'utente: si tiene la scelta attuale.** I 15 testi restano su `text/strong`: la misura non decide fra `caption` ed `eyebrow`, e il difetto vero (un colore fuori palette) è chiuso.
 
 Su `Tassonomia`, 48 dei 63 testi neri hanno preso il token che le nove sezioni sane usano per
 quello stesso stile di testo (unanime su due stili, 40-contro-2 sul terzo). I **15 restanti**
