@@ -100,7 +100,7 @@
 3132:45865=type:1-row,2-row,price;color:default,accent
 18462:11905=type:stroke;value-emphasis:True,False
 631:4648=type:value,value small,word,word small,level;color:default,accent
-645:11491=breakpoint:lg,sm,xs;picture-position:left,right
+645:11491=breakpoint:sm-md-lg,xs;picture-position:left,right
 11777:62=asset:01,02;preview:desktop,mobile;focus:top,center,bottom
 2724:29160=breakpoint:lg,md,xs,sm
 11822:290=layout:single,overlap,overlap-extra

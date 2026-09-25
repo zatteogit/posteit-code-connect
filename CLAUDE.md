@@ -1299,7 +1299,10 @@ scrittura non sia quella.*
 - ⚠ **Rinominare una property slot col nome di un'altra NON le fonde: lascia DUE property
   omonime** (provato il 12/09 su nodi usa-e-getta). La fusione avviene al
   `combineAsVariants` **oppure riappendendo al set una variante estratta** (v. la voce «✓ Come si aggiunge uno
-  SLOT a un set multi-variante»): quello che non la produce è la **rinomina**. Quindi un set con slot per variante
+  SLOT a un set multi-variante»): quello che non la produce è la **rinomina** — ⚠ **nemmeno seguita dalla
+  riappensione** (25/09): la riappensione fonde solo uno slot **creato** sulla variante estratta, non due esistenti.
+  Per portare il contenuto da uno slot all'altro si fa lo swap e si spostano i figli **parcheggiati**, che restano
+  vivi per id nudo (`appendChild` nello slot nuovo via percorso, poi il default si toglie per posizione). Quindi un set con slot per variante
   (`Caption Top`/`Caption Bottom`) non si «unifica» a posteriori: o si ricostruisce col
   combine, o il ramo sta nel template, che legge la variante e sceglie lo slot.
 - ⚠ **Figma ACCETTA due property con lo stesso nome se sono di tipo diverso, e Code Connect

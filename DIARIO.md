@@ -25788,3 +25788,11 @@ dietro un override `NONE` sul testo, e `textAutoResize` non attecchisce finché 
 quattro asset): 266 su 266. Le sei decisioni minori dichiarate nelle loro voci.
 
 Cancello a fine di ogni blocco: **identico 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 422, coda — `panel-showcase` fuso (§121 chiusa)
+
+Ultima riga di §121. sm e lg differivano per larghezza, pin e property dello slot. La rinomina della property seguita
+dalla riappensione della variante **non fonde** due slot esistenti (sandbox); regge invece lo spostamento del contenuto
+parcheggiato dallo swap, per id nudo, nello slot SM. Quattro istanze migrate (una in `content-showcase`, tre sulle bande
+lg), ripristinato l'override `paddingBottom: 8` dello slot che lo swap perde, varianti lg e property `Body LG *`
+cancellate, `sm-md-lg` sbloccata col pin sul set. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).

@@ -9991,7 +9991,7 @@ Ripuntate con `swapComponent` sulla variante viva del tono (`tone=basic`, `defau
 per nodo sulla posa. Il contenuto degli slot e le property si conservano (provato prima su una sola istanza, riletto in
 chiamata pulita). Dopo: **zero ghost** e cancello identico 4/4.
 
-## §121 — Varianti `breakpoint` che differiscono SOLO per la larghezza — 🟡 aperta il 25/09 (giro 422, rilievo dell'utente)
+## §121 — Varianti `breakpoint` che differiscono SOLO per la larghezza — ✅ chiusa il 25/09 (giro 422, rilievo dell'utente)
 
 Rilievo dell'utente: *«mi pare di aver visto altre cose diverse fra breakpoint solo perché bloccate in larghezza… forse il
 footer»*. Misurato il 25/09 su tutti i set con un asse `breakpoint`, confrontando le bande **adiacenti** (a parità degli
@@ -10032,7 +10032,7 @@ crescita e raggi**. Il confronto completo contro le varianti cancellate (lette c
 | `card-picture_mosaic_stretch` | ✅ `xs-sm` fuso (resta la differenza di `clipsContent` sul `panel-wrap`, inerte sulle bande); lg **ripristinata** (pavimento 190, troncamento 54) |
 | `card-posteid-data` | **ripristinato** com'era: a md le colonne `rack` sono alte 167, il pavimento dell'equalizzazione dei due corpi affiancati |
 | `box-message-default-medium` | **ripristinato** com'era: con la CTA la colonna ha peso di crescita 3 a md e 2 a sm |
-| `panel-showcase` | ❌ non fuso: uno slot **diverso per variante** (`Body XS/SM/LG Left/Right`), lo swap parcheggia il contenuto; prima vanno unificati gli slot |
+| `panel-showcase` | ✅ fuso in `xs` · `sm-md-lg` (v. sotto): sm e lg differivano solo per larghezza, pin e slot |
 
 Le varianti ripristinate sono cloni della superstite con i campi della variante originale, confrontate campo per campo
 (identiche) e con le istanze delle bande md e lg riportate sopra. **Cancello identico 4/4** alla fine.
@@ -10051,8 +10051,18 @@ ed elenco-np differiscono), `card-bg-default` (solo `flush` in parte), `card-bg-
 (solo `light` md = lg), `box-message-frame` (solo `type=V`), `card-picture_stretch` (solo `layout=stretch`). Le altre
 coppie del primo censimento differiscono per altezze, pavimenti o troncamenti: sono varianti vere.
 
-**Resta**: `panel-showcase`, che fonderebbe sm e lg (md non c'è) ma ha **uno slot per variante**: prima vanno unificati
-gli slot (ricetta «estrai la variante, crea lo slot omonimo, riappendi»).
+✅ **`panel-showcase` fuso** (sm = lg, md non c'è). Il diff completo per posizione dava tre sole differenze: larghezza,
+pin e **property dello slot** (`Body SM *` contro `Body LG *`). La ricetta «rinomina la property col nome dell'altra, estrai
+e riappendi la variante» **non fonde** due slot esistenti (provato in sandbox: restano due `Body SM` omonime) — la fusione
+per riappensione vale solo per uno slot **creato** sulla variante estratta. Quello che regge è il **contenuto
+parcheggiato**: dopo lo swap a sm i figli autorati dello slot lg restano vivi, raggiungibili per **id nudo** (l'ultimo
+segmento del percorso), e si spostano con `appendChild` nello slot SM risolto via percorso; il default che l'append
+materializza si toglie per posizione in una chiamata successiva. Fatto sulle 4 istanze (1 in `content-showcase` lg, 3 sulle
+bande lg di `brand` e `scheda-default`, compreso un FRAME autorato): ⚠ lo swap **perde l'override `paddingBottom: 8`
+dello slot** (il margine dell'ultimo paragrafo, su 3 istanze su 4) — 540 → 532 finché non è stato riscritto. Firme
+identiche a prima, zero istanze residue sulle 204 bande (23 003 istanze percorse), varianti lg cancellate con le due
+property `Body LG *`, sm rinominate `sm-md-lg` e sbloccate, pin di anteprima `md` sul set, template e fotografia degli
+assi aggiornati. **Cancello identico 4/4.**
 
 **Eseguito**: `modal` — sm, md e lg di `size=default` e md, lg di `size=lg` fusi (10 → 6 varianti, nomi `sm-md-lg` e
 `md-lg`, pin di anteprima spostato sul set), zero consumatori nel file, template Code Connect e fotografia degli assi
