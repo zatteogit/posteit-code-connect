@@ -25803,3 +25803,10 @@ Ri-censite le righe a mano per classe (per banda: ~125 con un figlio solo, ~31 d
 righe di campi (`form-01`, `form-02`, `vol-01`) sono ora istanze di `form-row`, con i `text-field` spostati negli slot.
 Due trappole: i campi arrivano nello slot `FILL` in verticale e collassano a 40; una rimozione durante la camminata
 annulla la transazione. Cancello identico 4/4.
+
+### Giro 422, coda — involucri neutri: 46 tolti a sm, poi sospesa
+
+Pilota su `content-cards` → solo un cambio di nome, righe di card dichiarate come forma voluta. Scelta dell'utente: togliere
+gli involucri neutri. Fatti 46 a sm con cancello identico, ma lo spostamento fra slot annidati lascia la vista per percorso
+dell'API in alias sul `body` radice (camminate ricorsive che non terminano): 48 alias residui su 10 pagine, documento e resa
+integri. Sospesa in attesa di decidere se proseguire.

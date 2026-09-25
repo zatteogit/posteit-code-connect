@@ -7100,6 +7100,28 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   durante la camminata invalida il proxy successivo e la transazione annulla tutto). ⚠ Una posa letta **fra due
   migrazioni dello stesso frame** è stantia (campi ancora collassati più su): la verifica si fa a fine frame, contro la
   banda gemella. Zero righe di campi residue, 24 istanze, **cancello identico 4/4**.
+
+  ⚪ **Righe di card: dichiarate, non migrate** (decisione dell'utente, 25/09). `content-cards` tiene le card in righe-frame
+  dentro il suo slot, esattamente come fa `content`: portarci le fasce sarebbe solo un cambio di nome. Delle fasce con
+  righe di card, circa 10 per banda hanno la forma titolo + card; le altre (`glossario`, `cerca-mappa`, `bpol/*`, `index`,
+  `assistenza-home`, la fascia con la lever strip di `brand`) sono composizioni miste. La riga-frame di card nello slot
+  di una fascia **è** la forma voluta.
+
+  🟡 **Involucri neutri: avviata, sospesa per un difetto dell'API** (decisione dell'utente: toglierli). Predicato: `.grid-column
+  xs-12`, `.grid-row base` o frame `row`/`col` senza padding, fill, bordi, effetti, morsetti d'altezza, `FILL`×`HUG`, larga
+  quanto l'interno del genitore `VERTICAL`, figli non `ABSOLUTE` e non `FILL` in verticale; con più figli, stesso layout e
+  gap del genitore. A sm erano **126** (69 nella vetrina). Fatti **46** (il pilota `glossario` + 15 sulla vetrina + 30 sulle
+  altre pagine): cancello sm **identico** alla baseline, resa verificata a occhio (`ui-elements-form`, `form-02`).
+  ⚠ **Spostare nodi fra contenuti autorati di slot annidati guasta la VISTA PER PERCORSO dell'API**: i figli dei nodi
+  spostati (e quelli delle istanze spostate) si leggono con l'id e il `parent` del `body` radice, quindi una camminata
+  ricorsiva senza insieme dei visitati **non termina**. Il documento è integro (vista per id nudo corretta, resa e altezze
+  identiche). Su `ui-elements-form` un reinserimento allo stesso indice via id nudo ha risanato tutti i 21 alias; sulle
+  altre pagine ne restano **48** (in `brand` 2, `scheda-default` 14, `documentale` 4, `serv-online-*` 15, `form-*` 10,
+  `vol-01` 3), su contenitori che sono istanze il cui percorso termina con l'id di un nodo della main — lì la vista nuda
+  risolve alla main e il reinserimento non si può fare. Il censimento che li trova: camminata con confronto fra `parent`
+  dichiarato e genitore di camminata. ⚠ E dopo l'appiattimento il `body` del frame resta alla scatola vecchia (+100 su
+  `glossario`, +646 su `brand`) finché non si tocca un nodo autorato **dentro quel frame**. Restano 80 involucri a sm e
+  tutti quelli di xs, md e lg: da riprendere solo con una forma di spostamento che non produca alias.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

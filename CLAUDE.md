@@ -1221,6 +1221,11 @@ scrittura non sia quella.*
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
   distruttivo: si legge `instance.overrides` invece di provare.
 - ⚠ **Spostare nodi da un frame grezzo dentro uno SLOT, in un ciclo, invalida i proxy del frame SORGENTE** (11/09): dopo il primo `appendChild` la rilettura dei figli del frame grezzo — anche risolto di nuovo dal frame di pagina — solleva «node does not exist», e la transazione annulla tutto. Regge la forma **leggi tutto prima, costruisci nodi NUOVI (`createText`, `createInstance` + `setProperties`), rimuovi il grezzo alla fine**; i soli spostamenti sicuri sono quelli di ISTANZE, una per risoluzione dal frame di pagina. ⚠ E **`createInstance()` congela l'ALTEZZA** (una `grid-column` nasce `FIXED 100`): si scrive `layoutSizingVertical = 'HUG'` subito, o le colonne stanno a 100 col contenuto che sborda. ⚠ **`clone()` di una VARIANTE con uno SLOT degrada lo slot a FRAME**: un asse nuovo su un set con slot non si fa clonando le varianti (fallito su `button-group`: l'allineamento sta sulla radice, con lo slot a `HUG`).
+- ⚠⚠ **Spostare nodi dentro il contenuto autorato di slot ANNIDATI guasta la vista per percorso** (25/09, RESIDUI
+  §82-a): dopo `insertChild` i figli dei nodi spostati si leggono con id e `parent` del `body` radice, e una camminata
+  ricorsiva **non termina** (errore «API error trying to convert error message»). Il documento e la resa sono integri, la
+  vista per id nudo è giusta. Ogni camminata dopo uno spostamento va scritta con l'insieme dei visitati, e il rilevatore è
+  `x.parent.id !== genitoreDiCamminata.id`.
 - ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
 - ⚠ **`cornerRadius` su un VECTOR è un NO-OP silenzioso, e il legame si posa lo stesso** (18/09,
   la traccia dello slider): scritto 999, rilegge **0**, e `setBoundVariable('topLeftRadius', …)`
