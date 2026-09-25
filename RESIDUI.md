@@ -38,6 +38,33 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 `Responsive`), §81-bis (il token Figma del 12/09 è stato rigenerato?), §85-b (`recipe=xs-6`), §91-a (i 15 testi di
 `Tassonomia`).
 
+**Eseguite il 25/09 (giro 422)**:
+- §79-b ✅ igiene di `Content sections` verde (y=0, gutter 80, alfabetico, margini uniformi); rinominata la sezione
+  «Banner campagna» → `Banner campaign` (italianismo in un nome).
+- §72-f ✅ `abstract-funnel` ha `has breadcrumb`; il breadcrumb è uno slot `Items`. §72-l ⚪ dichiarata: tre property
+  fisse (Home/Sezione/Foglia) contraddirebbero lo slot, perché nel kit la profondità del breadcrumb varia, e un testo
+  dentro uno slot non si lega all'ospite (CLAUDE.md, trappole).
+- §72-j ✅ provata con un'istanza usa-e-getta: dentro una cornice lg l'`outcome` annidato in `content-outcome` risolve
+  **lg** e si allarga a 946; il nome di variante `xs` è inerte (l'asse porta solo la larghezza di anteprima).
+- §72 footer ✅ la variante md non ha `maxWidth`, quindi a lg riempie: il 1199 era della composizione del consumer.
+  ⚠ **Trovato cercandolo**: `footer area=pubblica, breakpoint=md` era pinnata md, e il pin si stampa sulle istanze
+  nuove — un footer trascinato in una pagina lg risolveva **md**. Censita la classe: **6 set, 19 varianti** in cui la
+  variante più alta, che serve anche le bande sopra, era pinnata alla propria (`abstract-vol`, `card-bg-stretch`,
+  `card-detailed-bg_stretch`, `card-wizard`, `media_wizard`, `box-message-default-medium`, più `footer`). Pin tolto
+  dalla variante e messo sul **set** per l'anteprima; verificato con istanze usa-e-getta in cornice lg: risolvono lg
+  **tutte**.
+- §106-b ✅ le quattro `color/gradient/bg-color-custom-0{3,6}/*` dicono ora che nessuna pagina usa la classe, con la
+  riga `Kit:`.
+- §12-bis ✅ la `x` di `b01 — sm` (272,5 contro 241) era un **difetto della main di `button-group`**: le due varianti
+  `layout=stacked, align=left` avevano lo slot `counterAxisAlignItems: CENTER`, cioè rendevano come `align=center`.
+  Nel kit tutti i casi stacked sono `text-xs-center text-sm-left`. Main corretta (`MIN`); i 5 gruppi stacked a xs
+  (`gamma`, `a03`, `b01`, `b03`, `menu`) tengono il centro con un override sullo slot, e la vetrina di
+  `abstract-advantage template=tabella xs` pure; `b01` e `menu` a sm ora a 241/241 come il kit. Su `gamma` xs i due
+  bottoni dell'abstract portavano i testi di default («Acquista online», «Button») e `Padding=adjacent`: ora «Spedisci
+  online» e «Scopri di più» con `Padding=responsive`, 145 e 130 come il kit.
+  ⚠ Lo scambio di variante `align=left → center` **perdeva il secondo bottone** (−52 px, fermato dalla guardia): gli
+  override dei figli dello slot sono chiavati sugli id della variante di partenza.
+
 **Lavoro in Figma, piccolo (S)** — §12-bis (`x` di `b01 — sm`), §14-quater (campioni che sbordano), §25 (12
 sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §36 (`list family=file` contro `list-file`), §38,
 §39 (tag 128 contro 133,69), §59 (CTA di `cerca-mappa-risultati`), §65-d (pin `pop` di `content-search`), §65-e

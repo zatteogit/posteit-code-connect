@@ -1323,7 +1323,10 @@ scrittura non sia quella.*
   compreso** (16/09: `login` 374 → 258, cioè un `paddingTop: 140` autorato tornato a 24). Non
   fallisce e non lo dichiara. La forma che regge è **cattura → scrivi → ri-scrivi ciò che è
   cambiato**, con la guardia per nodo sull'altezza che solleva: `use_figma` è transazionale,
-  quindi il lotto si annulla e il file non vede mai il difetto. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
+  quindi il lotto si annulla e il file non vede mai il difetto. ⚠ **E anche fra varianti con lo STESSO slot perde gli
+  override dei figli dello slot** (25/09, `button-group align=left → center`: il secondo bottone acceso a mano è tornato
+  spento, −52): sono chiavati sugli id dei figli della variante di partenza. Se la differenza è un allineamento, si
+  sovrascrive lo slot dell'istanza (`counterAxisAlignItems`) invece di cambiare variante. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
   della property **non sono l'icona giusta**.
 - ⚠ **Un'icona scambiata PERDE il colore della main e ricade su quello della library** (24/09): il vettore torna
   legato a `Illu_Cross/Nero` (`#1a1a1a`), che è il default dell'icona remota. Il censimento che lo trova in una
@@ -2669,7 +2672,10 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > main pinnata `lg`, risolvono invece la banda del frame. Quindi un pin di **presentazione** sulla main
 > (quello che serve solo a far vedere la tavola) finisce addosso a chiunque componga da lì in poi: va sul
 > **contenitore padre** (`sample tray`, `campione`), direttiva dell'utente del 24/09. Il pin **coerente
-> con l'asse** della variante (`breakpoint=md` → `md`) invece resta: è ciò che rende la variante uguale a
+> con l'asse** della variante (`breakpoint=md` → `md`) invece resta ⚠ **tranne sulla variante PIÙ ALTA quando il set non
+> ha tutte le bande** (25/09): `md` di un set senza `lg` serve anche lg, e il suo pin si stampava sulle istanze lg —
+> 19 varianti in 7 set; il pin di anteprima di quella variante va sul **set**, e le istanze nuove risolvono la cornice.
+> Negli altri casi il pin coerente resta, perché è ciò che rende la variante uguale a
 > sé stessa ovunque la si trascini. *La frase che stava qui — «un'istanza NON eredita i modi espliciti
 > della propria variante» — descriveva le istanze vecchie di `panel` ed era falsa come regola.* Da qui in
 > giù vale per le istanze **senza** pin: Ne discende il predicato che dice se un
