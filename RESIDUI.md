@@ -35,7 +35,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 **Decisioni dell'utente (prima del 25/09)** — §32 (easing e delay di Motion: token o letterali), §33 (scala `opacity/*`, `#394146`),
 §37 (`.box-rack`: base con asse o famiglie separate), §55 (`progress-profile-level`: ricostruire o deprecare),
 §65-a + §82-a (le righe e colonne a mano sulle 204 bande), §72-q (default degli slot), §73 (le costanti di
-`Responsive`), §81-bis (il token Figma del 12/09 è stato rigenerato?), §85-b (`recipe=xs-6`), §91-a (i 15 testi di
+`Responsive`, ✅ eseguita il 25/09), §81-bis (il token Figma del 12/09 è stato rigenerato?), §85-b (`recipe=xs-6`), §91-a (i 15 testi di
 `Tassonomia`).
 
 **Eseguite il 25/09 (giro 422)**:
@@ -99,7 +99,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 §66 (cartigli vecchi), §68-r1 (barra di controlli dell'hero), §72y-septies (`cerca-mappa` mappa e lista),
 §72z-septies (`py-2` di `card-default_call`).
 
-**Lavoro sul repo** — §65-c + §72y-octies (template Code Connect delle ricette `content-*` e dei set scoperti).
+**Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
 ---
 
@@ -4817,7 +4817,7 @@ e 93 su quello delle icone. I quattro gate hanno potuto girare per la prima volt
   dichiara nessuna property**. La leva è quella misurata l'11/09 in sandbox — *due slot omonimi
   su due varianti diventano UNA property sola* — quindi la correzione è unificare i nomi in
   Figma, non rinominare nei template. Da fare per famiglia, col cancello delle altezze.
-- **12 set scoperti** dal gate di copertura (`content-search`, `content-stepper`,
+- ✅ *(chiusa il 25/09, giro 422: i set scoperti erano diventati 16, e hanno tutti un template — 266 su 266)* **12 set scoperti** dal gate di copertura (`content-search`, `content-stepper`,
   `.carousel-b`, i cinque `table-row_*`, `progress-profile-level`, tre asset immagine) e i
   **5 orfani dichiarati** (`cc-gate: nodo-assente-dichiarato`), che restano tali.
 - ⚠ **`check_template_props_unread.mjs` non è un cancello ma un censimento**: 112 property
@@ -5837,7 +5837,15 @@ La misura, il difetto del kit che ne è uscito e la lezione stanno in **§72z-te
 deve restare è **una voce aperta e una chiusa sullo stesso difetto**, che è la firma dichiarata in
 testa a `CLAUDE.md`.*
 
-### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — 🟡 misurata il 12/09
+### 73 · `Responsive`: 70 variabili identiche ai quattro modi — e il numero che decide è 9, non 70 — ✅ chiusa il 25/09 (giro 422)
+
+> **Chiusa il 25/09 (giro 422), con la regola dell'utente**: restano solo le costanti con un fratello che cambia. Oggi
+> le costanti sul grezzo erano **71**: 40 hanno un fratello per modo e restano; delle 31 senza, **27** sono state
+> ricreate in `Component` (senza prefisso) o in `Semantic` (`spacing/padding/none`), ricollegate su stili, libreria e
+> bande (zero legami vecchi su 178 408 nodi) e cancellate: `Responsive` 384 → **357**, cancello identico 4/4 dopo un
+> relayout forzato. Le altre **4** restano, dichiarate: `panel/heading/{font-size,line-height}` aliasano variabili che
+> cambiano per modo (costanti solo sul grezzo, cioè la trappola «costante sul grezzo e sul risolto») e
+> `tech/grid/{margin,gutter-width}` stanno con la griglia. Dettaglio in `docs/descrizioni-archivio/variabili-responsive.md`.
 
 Rilievo dell'utente: *«nella collection responsive ci sono un bel po' di variabili che sono
 identiche ai 4 mode»*. È vero, e la collection ha un contratto preciso — «cambia col contesto»
