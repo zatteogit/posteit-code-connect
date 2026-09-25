@@ -2685,6 +2685,13 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > diventate cinque a cancello identico. *Affiancare le varianti fa vedere `16/24/24/24` e sembra
 > che a dirlo sia l'asse: a dirlo è il carrier, e la variante lo sta solo accompagnando.*
 
+> ⚠⚠ **«Identiche salvo la larghezza» va provato su TUTTI i campi di layout, altezze comprese** (25/09, RESIDUI §121):
+> un confronto su struttura, token, testi e allineamenti ha dato per gemelle coppie che differivano per un'altezza
+> `FIXED` (il pavimento dell'equalizzazione), un `minHeight`, un `maxHeight` di troncamento, un peso di crescita o un
+> `minWidth`/`maxWidth` legato — e fonderle ha mosso quattro bande. E lo `swapComponent` fra due varianti perde gli
+> override chiavati sugli id dei figli (testi) e **parcheggia** il contenuto degli slot se le property slot differiscono:
+> si trasferiscono property, testi e visibilità per posizione, e si verifica la firma in una chiamata pulita.
+
 > ⚠ **E una coppia di varianti identiche non autorizza un collasso: il collasso è
 > dell'ASSE, non della coppia.** Se `md == lg` in **tre gruppi su sei**, collassare dà cinque
 > valori d'asse dove il kit ha quattro bande — un modello peggiore di quello che stavi

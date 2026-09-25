@@ -21,11 +21,10 @@ const instance = figma.selectedInstance
 // `col-sm-7` / `col-sm-5` sulle colonne). TUTTI i valori mappati a stringa
 // vuota, così nessuno resta `undefined`. Vedi il punto 8 di
 // hero-homepage.figma.ts, che è la stessa osservazione sul contenitore.
+// 25/09 (RESIDUI §121): le varianti che differivano solo per la larghezza sono state fuse.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
-  'md-wide': '',
   md: '',
-  'sm-wide': '',
   sm: '',
   xs: '',
 })

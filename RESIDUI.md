@@ -10016,6 +10016,30 @@ bloccata perché Figma non sa esprimere una colonna in percentuale, non perché 
 | solo la radice | `modal` ✅, `box-message-frame` V, `card-picture_stretch` stretch, `card-picture_mosaic`, `card-picture_mosaic_stretch`, `card-posteid-data`, `abstract-advantage` tabella/boxed, `panel-showcase` (sm = lg), `hero-homepage-slide` (sm = sm-wide, md = md-wide), `abstract-login`, `abstract-logo`, `abstract-default` (md = lg), `box-message-default-medium` (sm = md, stessa larghezza) | collasso + `swapComponent` dei consumatori, pin di anteprima sul set |
 | anche 1–7 larghezze interne `FIXED` | `card-bg-default` (`*-col-8` e sm = md), `card-bg-config-01_stretch`, `card-detailed-content`, `card-trendy-single`, `banner-campaign-slide`, `abstract-advantage` base/elenco/elenco-np, `outcome` (sm = md) | prima si scioglie il blocco (`FILL` o morsetto legato), poi si collassa |
 
+**Giro del 25/09, primo gruppo — e il predicato era ancora incompleto.** Fuse e ripuntate con trasferimento degli
+override (property, testi e visibilità per posizione, poi verifica delle firme in chiamata pulita): il cancello ha
+trovato **4 regressioni** (`posteid` md −5,6, `home` lg +40, `documentale` lg +36, `ui-elements-form` lg +24), tutte su
+coppie che il confronto dava per identiche perché **non leggeva altezze fisse, `minHeight`/`maxHeight`, pesi di
+crescita e raggi**. Il confronto completo contro le varianti cancellate (lette come ghost) ha separato i casi:
+
+| set | esito |
+|---|---|
+| `hero-homepage-slide` (sm = sm-wide, md = md-wide) | ✅ fuso: xs · sm · md · lg |
+| `abstract-login` | ✅ fuso: `xs-sm` · `md-lg` |
+| `abstract-logo` | ✅ fuso: xs · sm · `md-lg` (il `maxWidth` di radice a lg vale 9999: inerte) |
+| `abstract-default` | ✅ fuso: xs · sm · `md-lg` — il `container` della variante lg aveva `minWidth`/`maxWidth` legati a `tech/container/*` (964 a md, 1164 a lg), la md era `FIXED` 964: legati i due token, la variante fusa è esatta alle due bande |
+| `card-picture_mosaic` | ✅ `xs-sm` fuso; lg **ripristinata** (immagine 216, `maxHeight` del testo 81, raggi in alto non legati) |
+| `card-picture_mosaic_stretch` | ✅ `xs-sm` fuso (resta la differenza di `clipsContent` sul `panel-wrap`, inerte sulle bande); lg **ripristinata** (pavimento 190, troncamento 54) |
+| `card-posteid-data` | **ripristinato** com'era: a md le colonne `rack` sono alte 167, il pavimento dell'equalizzazione dei due corpi affiancati |
+| `box-message-default-medium` | **ripristinato** com'era: con la CTA la colonna ha peso di crescita 3 a md e 2 a sm |
+| `panel-showcase` | ❌ non fuso: uno slot **diverso per variante** (`Body XS/SM/LG Left/Right`), lo swap parcheggia il contenuto; prima vanno unificati gli slot |
+
+Le varianti ripristinate sono cloni della superstite con i campi della variante originale, confrontate campo per campo
+(identiche) e con le istanze delle bande md e lg riportate sopra. **Cancello identico 4/4** alla fine.
+
+**Resta**: `panel-showcase` (unificare gli slot), il secondo gruppo (larghezze interne bloccate), e i tre set con
+coppie identiche solo in parte (`box-message-frame` V, `card-picture_stretch` stretch, `abstract-advantage`).
+
 **Eseguito**: `modal` — sm, md e lg di `size=default` e md, lg di `size=lg` fusi (10 → 6 varianti, nomi `sm-md-lg` e
 `md-lg`, pin di anteprima spostato sul set), zero consumatori nel file, template Code Connect e fotografia degli assi
 aggiornati. **Resta**: le altre righe della tabella, set per set, col censimento dei consumatori e la guardia per nodo

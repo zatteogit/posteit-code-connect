@@ -17,11 +17,11 @@ const paragraph = instance.getString('p')
 // descrive quale dei due stati stai guardando, non una scelta d'autore: tutti i
 // valori mappano quindi a stringa vuota — mappati TUTTI, così nessuno resta
 // `undefined` — e la property resta esposta in metadata.props.
+// 25/09 (RESIDUI §121): le varianti che differivano solo per la larghezza sono state fuse.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',
-  sm: '',
-  xs: '',
+  'xs-sm': '',
 })
 
 // L'immagine in Figma è un'istanza di `.card-picture/image`, che appartiene

@@ -15,11 +15,11 @@ const paragraph = instance.getString('p')
 // due `<source media>` del `<picture>` (righe 4-9), che è art direction fatta
 // dal browser. Il markup è lo stesso nei quattro breakpoint, quindi tutti i
 // valori mappano a stringa vuota — mappati TUTTI, così nessuno resta `undefined`.
+// 25/09 (RESIDUI §121): le varianti che differivano solo per la larghezza sono state fuse.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',
-  sm: '',
-  xs: '',
+  'xs-sm': '',
 })
 
 // L'immagine è un figlio già mappato (`building-block/media/picture/image`):

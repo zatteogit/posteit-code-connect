@@ -5,6 +5,7 @@
 # 25/09, giro 422: aggiunte le righe di content-campaign (23325:141765) e content-showcase (23325:141278), coperte dai template nuovi.
 # 25/09, giro 422: aggiunte le cinque righe di table-row_* (anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster), coperte dai template nuovi.
 # 25/09, giro 422: modal (2610:35267) — breakpoint xs|sm|md|lg → xs|sm-md-lg|md-lg (varianti fuse: differivano solo per la larghezza).
+# 25/09, giro 422 (§121): fusioni per larghezza — card-picture_mosaic e _stretch xs-sm, hero-homepage-slide senza -wide, abstract-login xs-sm/md-lg, abstract-logo e abstract-default md-lg.
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -46,8 +47,8 @@
 18462:10554=breakpoint:lg,sm,md,xs
 2:16846=mode:default,center
 417:4584=breakpoint:xs,sm,md,lg;layout:stretch,stacked
-417:4370=breakpoint:xs,md,lg,sm
-8820:28885=breakpoint:lg,md,sm,xs
+417:4370=breakpoint:xs-sm,md,lg
+8820:28885=breakpoint:xs-sm,md,lg
 8820:26685=format:estesa,verticale,orizzontale
 184:2583=mode:default,center;cta-on-heading:false,true
 8773:190534=mode:center,center basic
@@ -72,7 +73,7 @@
 14378:122149=state:current,other;hover:no,yes
 3416:10480=position:left,right;breakpoint:xs,sm,lg,md
 14381:122266=position:left,right;breakpoint:xs,sm,lg,md
-14384:5688=breakpoint:xs,sm,sm-wide,md,md-wide,lg
+14384:5688=breakpoint:xs,sm,md,lg
 10725:209=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large
 10725:95=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large,arrow-bordered;state:default,hover,first,rest;tone:neutral,primary;link:no,yes
 11301:80983=family:object
@@ -171,11 +172,11 @@
 15136:5866=pattern:01,02;bordo:top,bottom
 13803:5119=pattern:01,02
 22255:134527=columns:1,2,3;breakpoint:sm-md-lg,xs
-2958:18847=breakpoint:lg,md,sm,xs
+2958:18847=breakpoint:xs-sm,md-lg
 2287:5937=breakpoint:xs,sm,md,lg
-2894:47135=breakpoint:lg,md,sm,xs
+2894:47135=breakpoint:xs,sm,md-lg
 3447:63563=breakpoint:lg,md,sm,xs
-3155:74312=breakpoint:xs,sm,md,lg
+3155:74312=breakpoint:xs,sm,md-lg
 2935:57382=breakpoint:md,sm,xs;accordion:close,open
 12357:2958=breakpoint:xs,sm,lg,md;concept:a,a-promo,b,b-promo;columns:5+7,6+6,5+6
 3657:96423=breakpoint:lg,xs,sm,md,sm-wide,md-wide
