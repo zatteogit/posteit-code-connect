@@ -25752,3 +25752,39 @@ guardia sull'altezza attesa.
 
 Cancello dopo il relayout: **identico 4/4** alla base del 24/09 (1451243761 · 3716707128 · 1553767267 · 3976820568).
 Nessuna altezza si è mossa per §117: i 16 valori spostano le colonne di al più 0,67 px e nessun testo cambia riga.
+
+## Giro 422 (25/09) — «chiudi i residui»: triage, tutte le piccole, §40, §28, §73 e la copertura Code Connect
+
+Richiesta dell'utente: *«chiudi i residui»*, poi *«riprendi»*. Le quattro decisioni che servivano sono state chieste una
+volta sola e stanno in testa a `RESIDUI.md` (griglia a mano → ricette pubblicate; costanti di `Responsive` solo con un
+fratello che cambia; `progress-profile-level` cancellato; il resto col default conservativo).
+
+### Triage e piccole
+
+Il triage ha chiuso o dichiarato ~45 voci su misura, non su lettura. Poi le piccole, tutte con cancello identico 4/4:
+pin della variante più alta spostati sul set (7 set, e la regola in CLAUDE.md), `button-group` stacked a sinistra con i
+cinque xs centrati per override, etichette di `gamma` xs, `content-cards` legato al tema, morsetti di
+`abstract-funnel`, sottolineature a 1px, sei sezioni che sbordavano.
+
+### §40: `summary-field` ha l'icona
+
+Il set nuovo (23398:8000) ha l'asse `has-icon`; nella variante `true` il valore sta in una riga con gap 4,5 (lo spazio
+fra testo e `<a>`) e l'icona remota `016b-visibility-on-m` a 24 in un frame `a` con `paddingTop` 1,64 (la discesa
+dell'inline-block). Sulle bande: icona a **x 76,5 · y 29,64**, voce 53,64 + 24 = 77,64, cioè il kit alla cifra. Tolto il
+`paddingBottom: 1,64` dalle otto celle Password. ⚠ Due trappole già scritte, ripagate: il cambio di variante si porta
+dietro un override `NONE` sul testo, e `textAutoResize` non attecchisce finché il verticale è `FILL`.
+
+### Le altre di taglia S
+
+§28, le ultime 8 piste su `.carousel-track` (30 su 30, posa invariata). §72y-septies `home` xs, righe dei caroselli
+24/16 → 16/24: la card a y 24 come il kit, totale invariato. §75-l-bis: zero default ereditati fra le istanze di
+`panel` negli slot, verificato su un esempio prima di credere allo zero. §66-a: il giallo è del kit. §101-b: nessun
+`.btn-cta` con testo nel kit. §36 (due cascate, non un doppione), §38, §39 (tag 134 contro 133,69), §59.
+
+### §73 e la copertura Code Connect
+
+27 costanti senza fratello variabile ricreate in `Component`/`Semantic`, 1719 legami ricollegati, vecchie cancellate:
+`Responsive` 384 → 357. Sedici set scoperti coperti da template nuovi (sette fasce `content-*`, cinque `table-row_*`,
+quattro asset): 266 su 266. Le sei decisioni minori dichiarate nelle loro voci.
+
+Cancello a fine di ogni blocco: **identico 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568).
