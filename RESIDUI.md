@@ -24,7 +24,15 @@ Tutte le voci con il titolo non barrato sono state rilette e ri-cercate in `DIAR
 chiuse di fatto** e **22 erano limiti da dichiarare**: ora il loro titolo lo dice (`✅ chiusa` / `⚪ dichiarata (triage
 25/09)`), con la prova in una riga sotto. Quello che resta davvero aperto è qui, e solo qui:
 
-**Decisioni dell'utente** — §32 (easing e delay di Motion: token o letterali), §33 (scala `opacity/*`, `#394146`),
+**Decise dall'utente il 25/09**: §65-a + §82-a → *«la cosa che permette fedeltà al kit e facilità d'uso nella
+composizione»*: righe e colonne a mano si portano sulle ricette pubblicate (fasce `content-*`, `form-row` nei pannelli),
+e restano frame solo dove nessuna ricetta pubblicata le porta, dichiarato. §73 → in `Responsive` restano solo le
+costanti con un **fratello che cambia** (es. `padding-top` costante accanto a un `padding-bottom` per modo); le altre si
+spostano o si ricreano nella collection giusta. §55 → deprecato e cancellato. §81-bis → chiusa, e l'utente chiede di non
+riproporla. Le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a) prendono il default conservativo: **si dichiara
+la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
+
+**Decisioni dell'utente (prima del 25/09)** — §32 (easing e delay di Motion: token o letterali), §33 (scala `opacity/*`, `#394146`),
 §37 (`.box-rack`: base con asse o famiglie separate), §55 (`progress-profile-level`: ricostruire o deprecare),
 §65-a + §82-a (le righe e colonne a mano sulle 204 bande), §72-q (default degli slot), §73 (le costanti di
 `Responsive`), §81-bis (il token Figma del 12/09 è stato rigenerato?), §85-b (`recipe=xs-6`), §91-a (i 15 testi di
@@ -3010,7 +3018,11 @@ l'icona o importare l'SVG — le vieta la stessa regola. Scritto nella descrizio
 il prossimo censimento non lo riapre.
 
 
-### 55 · `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora — ⚪ aperta il 06/09
+### ~~55 · `progress-profile-level`~~ — ✅ cancellato il 25/09 (giro 422, decisione dell'utente)
+
+> ✅ Il set **non era un fantasma** come diceva il triage: era vivo su Feedback, con **6 istanze tutte dentro main fantasma** (`myposte/profilo/head`, `pattern/myposte/profilo/head`, a loro volta usati solo da `template-myposte-profilo/*`, fantasmi anche quelli), e la classe `progress-profile-level` **non esiste nel kit**. Cancellato il blocco di documentazione col componente (l'id non si risolve più), tolto il template Code Connect, fotografia dei set a 266, e corretto `profile-completion-ring`, che emetteva quella stessa classe inesistente: ora emette `.circle-progress` con `--p1/--p2`, come il kit. Gate Code Connect a zero, `tsc` pulito.
+
+Testo originale: `progress-profile-level`: la barra è 24 a xs e 48 da sm, e il numero non ha un'ancora
 
 **Che cosa si sa.** Il set ha l'asse `breakpoint` e le due varianti differiscono per l'altezza
 della `progress-bar`: **24 contro 48**. La differenza è strutturale, quindi l'asse è

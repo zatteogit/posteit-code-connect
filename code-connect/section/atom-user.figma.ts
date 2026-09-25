@@ -44,11 +44,8 @@ const avatar =
   circleCode || figma.code`<span class="icon icon-round icon-round-white"></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) È LO STESSO COMPONENTE DI `progress-profile-level`. Quello sta in
-//    "Feedback", questo in "Section", ma nel kit sono lo stesso `.navbar-object`
-//    con lo stesso cerchio e lo stesso nome utente. Uno dei due va eliminato: il
-//    candidato è `progress-profile-level`, che è per di più nella page
-//    sbagliata (vedi il suo punto 1).
+// 1) RISOLTO il 25/09: `progress-profile-level`, doppione di questo componente,
+//    è stato cancellato (RESIDUI §55). Nel kit la classe non esiste.
 // 2) `position` NON È UNA PROPERTY DI QUESTO COMPONENTE. Nel kit la posizione la
 //    decide il `.navbar-wrap` che lo contiene, con `justify-content-start` o
 //    `justify-content-end`: l'oggetto non sa dove si trova. La property va

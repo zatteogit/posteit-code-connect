@@ -12,8 +12,11 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 18 · Action 13 · Display 95 · Feedback 15 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 15 · Image assets 45 · Extra 2 · Foundations 0  =  267
+#   Content sections 18 · Action 13 · Display 95 · Feedback 14 · Input 21 · Navigation 39 ·
+#   Overlay 4 · Layout 15 · Image assets 45 · Extra 2 · Foundations 0  =  266
+#
+# ⚠ 25/09: `progress-profile-level` (Feedback) cancellato, senza ancora nel kit e con le sole istanze dentro
+# main fantasma (RESIDUI §55). Feedback passa da 15 a 14, il totale da 267 a 266.
 #
 # ⚠ 16/09 (quarto aggiornamento): `popover` e' stato RIFATTO. Il set vecchio (11830:83) resta in
 # fotografia col marcatore `⛔ DEPRECATO` finche' una persona non lo cancella, quello nuovo e'
@@ -204,7 +207,6 @@ Feedback	outcome	2438:28389
 Feedback	profile-completion-ring	15217:208
 Feedback	progress-bar	11822:290
 Feedback	progress-bar-item	11820:284
-Feedback	progress-profile-level	3966:106084
 Feedback	stepper	2354:8649
 Feedback	steps	11668:221
 Input	.input-otp	5111:88023
