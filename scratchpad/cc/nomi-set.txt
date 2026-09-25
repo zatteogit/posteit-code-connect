@@ -179,7 +179,7 @@ Display	media_wizard	11760:2736
 Display	object-related	11304:10483
 Display	panel-showcase	645:11491
 Display	password-requirement	11861:10755
-Display	summary-field	11305:10474
+Display	summary-field	23398:8000
 Display	table	10697:238
 Display	table-caption	11983:659
 Display	table-figcaption	10844:10938

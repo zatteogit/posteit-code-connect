@@ -1,6 +1,7 @@
 # Rigenerato il 12/09 dal Plugin API, una `use_figma` per PAGE (il tool si fermava a
 # 18/09, giro 394: rigenerata dal Plugin API la riga di toggle-single-checkbox-radio (2054:1303),
 # che ha l'asse `width` nuovo (fill|hug). Nessun'altra riga toccata.
+# 25/09, giro 422: aggiunta la riga di summary-field (23398:8000), diventato set con l'asse `has-icon` (false|true). Nessun'altra riga toccata.
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -180,3 +181,4 @@
 21834:5589=column:full,narrow
 17312:72=breakpoint:xs,sm-md-lg
 12890:116781=pattern:simple-01,full-01,bottom-02
+23398:8000=has-icon:false,true

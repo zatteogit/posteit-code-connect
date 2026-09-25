@@ -82,11 +82,15 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 - §14-quater ✅ ri-censita: **8 blocchi su 221**, non 32, e la causa era la **larghezza della sezione**, non il padding.
   Allargate sei sezioni quanto serviva (+1 … +66), `box-message-head-my-poste` (+382) portato a `body` verticale con la
   didascalia sotto (il precedente del 04/09), fila di Display e Input ricollocata: zero sbordi, gutter 80.
+- §40 = §72-e-bis ✅ `summary-field` ha l'asse `has-icon` con l'icona remota `016b-visibility-on-m`: le otto voci
+  Password di `ui-elements-form` rendono l'icona a x 76,5 · y 29,64 come il kit, e l'hack `paddingBottom: 1,64` è tolto.
+- §59 ✅ le CTA di `card-default` restano un frame (il `.pull-right` non ha carrier in `button-group`), in cima come nel
+  kit, con la ragione nella descrizione. §36 ✅ non è un doppione: due cascate della stessa classe, scelta scritta nella
+  descrizione di `list-file`. §38 ✅ misurata. §39 ✅ tag 128 → 134 contro 133,69 (scatola dell'icona a 24; 0,31 nominato).
 
 **Lavoro in Figma, piccolo (S)** — §12-bis (`x` di `b01 — sm`), §14-quater (campioni che sbordano), §25 (12
-sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §36 (`list family=file` contro `list-file`), §38,
-§39 (tag 128 contro 133,69), §59 (CTA di `cerca-mappa-risultati`), §65-d (pin `pop` di `content-search`), §65-e
-(fill del titolo di `content-cards`), §66-a residuo (`#EEDC00`), §72-e-bis = §40 (icona in `summary-field`), §72-f e
+sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §65-d (pin `pop` di `content-search`), §65-e
+(fill del titolo di `content-cards`), §66-a residuo (`#EEDC00`), §72-f e
 §72-j (verifiche), §72-l (breadcrumb come property), §72-t residuo (`xs-center`), §72 footer md, §72y-septies
 (`home` xs), §72z-quinquies-a/b (morsetti di `abstract-funnel`), §75-l-bis (le 57 istanze di `panel`), §79-b
 (igiene di `Content sections`), §101-b (padding 13 del `.btn-cta` con testo), §106-b (descrizioni dei gradienti
@@ -2419,7 +2423,9 @@ riga chiude alla cifra. *Un difetto di carrier che nessun consumatore aveva anco
 quantita' resta una nota finche' non arriva la schermata che lo usa 34 volte.*
 
 
-### 36 · `list family=file` e `list-file` modellano lo stesso `ul` — ⚪ aperta il 05/09
+### 36 · `list family=file` e `list-file` modellano lo stesso `ul` — ✅ chiusa il 25/09 (giro 422): non sono un doppione
+
+> **Chiusa il 25/09 (giro 422).** La premessa era falsa: le due famiglie hanno la stessa classe ma **due cascate**. Da solo, `.list-file li a` porta `padding-left: 35` e l'icona come `background-image` (il link tiene la larghezza e va a capo); dentro un `.box-rack` con un `.icon`, `core.css:11274` azzera rientro e sfondo e il link si allarga fino al box. `list family=file` modella la prima resa, `list-file` + `list-file-item` la seconda: nessuna fusione. La scelta fra le due è scritta nella descrizione di `list-file` (11867:10704), per chi compone.
 
 Due famiglie Figma con la **stessa ancora** (`ul.list-file`, `core.css:11062-11145`), tutte e
 due con `Items` come SLOT e gap 17,6, tutte e due usate. `list family=file` e' un valore
@@ -2446,7 +2452,9 @@ decisione fra un asse `tone` su una famiglia sola e le famiglie separate che ci 
 la convenzione del 04/09 dice che l'underscore separa la base dal contesto, e qui la base
 sarebbe `box-rack`.
 
-### 38 · `list-file-item action=delete, breakpoint=xs`: struttura sì, contenuto non misurato — ⚪ aperta il 05/09
+### 38 · `list-file-item action=delete, breakpoint=xs`: struttura sì, contenuto non misurato — ✅ chiusa il 25/09 (giro 422)
+
+> **Chiusa il 25/09 (giro 422).** Misurata a 414 su `pills-light-genericform-list.html` (l'unico include con `.box-rack.flex`): a xs l'azione è la parola `elimina` (`fs-small` semibold), perché l'icona è `hidden-xs`, ed è quello che la variante rende.
 
 L'asse `breakpoint = xs | sm-md-lg` e' stato aggiunto il 05/09 (`.box-rack.flex.flex-column
 .flex-sm-row`, `pills-light-genericform-list.html:86-122`) e le tre varianti `xs` sono state
@@ -2457,7 +2465,9 @@ xs non e' stato misurato contro il kit: nella pillola Liste quella combinazione 
 **Che cosa serve per chiuderla**: misurarla nel giro **[0] GenericForm**, che e' l'unica altra
 pillola in cui `.box-rack.flex` compare.
 
-### 39 · Il tag `status=downloaded` e' 128 dove il kit ne da' 133,69 — ⚪ aperta il 05/09
+### 39 · Il tag `status=downloaded` e' 128 dove il kit ne da' 133,69 — ✅ chiusa il 25/09 (giro 422)
+
+> **Chiusa il 25/09 (giro 422).** Il kit dà 133,69 = 10 + icona **24** + 4 + testo 85,69 + 10 (12/18, 600, spaziatura 0,6). In Figma la scatola dell'icona `input-state-success` era larga 18: portata a 24 col glifo ricentrato (+3) sulle due varianti `downloaded`, e il tag passa da 128 a **134**. Il residuo di **0,31** è l'avanzamento del testo (Figma arrotonda la scatola di un TEXT a intero): nominato, chiuso.
 
 `.tag.tag-success` rende **133,69×24** (padding 3/10, margine 8/16/8/8, fondo `#eff9ec`, raggio
 16, icona 24×24 con `margin-right: 4`); l'istanza in `list-file-item action=downloaded` e'
@@ -2468,7 +2478,9 @@ e tre i cancelli.
 un morsetto), e confrontare l'inchiostro dell'etichetta con quello del kit prima di scrivere un
 numero.
 
-### 40 · `.summary-field` non sa portare l'icona inline del campo Password — ⚪ aperta il 05/09
+### 40 · `.summary-field` non sa portare l'icona inline del campo Password — ✅ chiusa il 25/09 (giro 422)
+
+> **Chiusa il 25/09 (giro 422), e con lei §72-e-bis.** `summary-field` è diventato un set (23398:8000) con l'asse **`has-icon`** (`false|true`): la variante `true` mette il valore in una riga orizzontale con gap **4,5** (lo spazio fra testo e `<a>`) e un frame `a` con `paddingTop` **1,64** (la discesa dell'inline-block) attorno all'icona remota `016b-visibility-on-m` a 24, colore `color/interaction/default/icon/neutral` (`#1A1C1E`, misurato sul DOM). Il valore porta `textAutoResize: WIDTH_AND_HEIGHT` con l'altezza `HUG` (col `FILL` verticale la scrittura non attecchisce). Misura contro il kit a 1334: icona a **x 76,5 · y 29,64**, voce **53,64** + 24 di margine = **77,64**, identiche. Le otto istanze Password delle main di `ui-elements-form` e l'esempio su Display sono passate alla variante, e i `paddingBottom: 1,64` sulle celle sono tolti. Cancello identico 4/4, template Code Connect aggiornato (`has-icon` emette lo spazio e l'`<a>` del kit). ⚠ Il cambio di variante si era portato dietro sul `Value` un override `NONE` 71×25,64: va riscritto `WIDTH_AND_HEIGHT` su ogni istanza.
 
 **Dove**: `.summary-field` (`11305:10474`), usata 12 volte nella pillola [6] Summary di
 `ui-elements-form`.
@@ -3092,7 +3104,9 @@ nulla di questo.
 
 Misure del giro: `scratchpad/pulizia-token-06-09.md` §Passo 7.
 
-### 59 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ⚪ misurata il 07/09
+### 59 · `cerca-mappa-risultati`: le due CTA sono un FRAME grezzo, e allineate al contrario — ✅ chiusa il 25/09 (giro 422)
+
+> **Chiusa il 25/09 (giro 422).** Il frame non stava sulla pagina ma dentro la main `card-default` (8762:177038), quattro varianti. Ed è giusto che resti un frame: il secondo bottone flotta a destra (`.pull-right`) e `button-group` non sa esprimere «uno a sinistra, uno a destra». Rinominato (il `button-group/default` con lo slash era un nome stantio, non un'istanza staccata), bottoni **in cima** come nel kit, e la ragione scritta nella descrizione della famiglia.
 
 **Che cosa si sa.** Sui sedici `.btn-container` di quella pagina il kit allinea i due bottoni
 **in cima** (altezze 30 e 36), perche' il secondo porta `.pull-right` e quindi **flotta**: un
@@ -4306,7 +4320,7 @@ snapshot rigenerabile con `tools/dump_varianti.js`.
 
 ### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
 
-> 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (icona «visualizza» in `summary-field`, stessa di §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (decisione dell'utente sui default degli slot), il residuo `xs-center` di t, e il `footer` md a 1199.
+> 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (chiusa il 25/09 con §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (decisione dell'utente sui default degli slot), il residuo `xs-center` di t, e il `footer` md a 1199.
 
 Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
 `scratchpad/stress-provamatteoVOL/README.md`, page «🧪 Stress test» del file
