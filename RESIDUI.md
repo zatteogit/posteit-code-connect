@@ -8103,6 +8103,8 @@ famiglie (allora si ricostruisce col vocabolario del kit) o se resta una cattura
 
 ## ~~§96~~ — CHIUSA a metà il 18/09 (giro 385): 23 cancellati via REST, 22 **Figma non me li lascia toccare**
 
+> ✅ **25/09: chiusa del tutto.** L'utente ha spuntato dall'interfaccia i 23 thread marcati `CHIUDI2409`.
+
 > **24/09 (giro 420)**: i **23** thread aperti rimasti sono tutti di un'altra autrice, quindi la REST non li può né spuntare né cancellare. Su ognuno c'è ora una risposta che contiene **`CHIUDI2409`**: basta cercare quella parola nel pannello commenti di Figma per trovarli tutti e spuntarli a mano. Verificato con una rilettura: 23 su 23 marcati.
 
 **La REST non sa risolvere, ma sa cancellare** — e la voce diceva solo la prima metà. `POST /comments/:id/resolve` risponde **404** (nessun endpoint), ma `DELETE /v1/files/:key/comments/:id` **c'è**: la sonda non distruttiva su un id finto risponde **400** (*«comment_id must be a valid number»*), cioè l'endpoint esiste e il token ci arriva — un 403 avrebbe detto scope mancante, un 405 endpoint assente.
@@ -9674,7 +9676,23 @@ Misurato il 24/09 (giro 413, dettaglio in `DIARIO.md`). Kit (`conti`, 1334): `.t
 alle 24 di `bacheca` gli override che conservano la loro resa (o correggerle, secondo il punto 1); (4) cancello
 e riflessi prima e dopo. Chiude anche `component/tile/field/gap`, che oggi vale il 2 sbagliato della main.
 
-## §117 — 🟡 La famiglia `tech/grid/width/*` è arrotondata all'intero (24/09, giro 416)
+## ~~§117~~ — La famiglia `tech/grid/width/*` era arrotondata all'intero: ✅ chiusa il 25/09 (giro 421)
+
+✅ **Il perimetro vero era 16 valori, non 48.** A sm (744/12 = 62) e a lg (1164/12 = 97) ogni colonna è già intera ed
+esatta; a xs il container è fluido e nessun numero è fedele, quindi i valori xs restano la scelta dichiarata (e
+`content/col-6` = 360 è ciò che fa impilare le mezze colonne sotto il tetto di 743). Restava **md**, sulle colonne con N
+non multiplo di 3: `container/col-{1,2,4,5,7,8,10,11}` e le gemelle `content/`. Scritto il **valore usato** da Chrome,
+misurato sul DOM a 992 e 1024 (`col-md-N` in un `.container` coi fogli veri): la griglia di 1/64, cioè `80.328125 ·
+160.65625 · 321.328125 · 401.65625 · 562.328125 · 642.65625 · 803.328125 · 883.65625` (contenuto = −24). Sono
+**esatti in float32**, quindi tre `col-4` più due gutter sommano 939,98 e non 940,00002: nessun wrap può scattare per
+arrotondamento. Previsione per chiusura transitiva: 16 radici + 18 alias (ricette, soglie di wrap,
+`component/card/default/stretch-max-width`), **72 legami autorati su 33 bande md** e **91 nelle main** di `Content
+sections`, `Display`, `Navigation`, `Layout`. Relayout forzato rilegando tutti i 163, poi cancello **identico 4/4**.
+Riletto: 63 legami su 72 rendono il decimale (i 9 interi sono ricette che a md puntano a col-3/6/9); il pulsante filtri
+di `cerca-mappa` md sta a **110,336** contro 110,33 del kit. La tavola `Larghezza Contenuto` di Foundations è
+rigenerata dalle variabili: cambiate le 4 righe md attese (`56,33 · 136,66 · 297,33 · 618,66`), 24 identiche.
+
+Il testo che segue è la diagnosi del 24/09.
 
 **Decisione dell'utente (24/09): si corregge, in un giro dedicato** — decimali del kit, previsione per chiusura
 transitiva degli alias, cancello dopo relayout forzato.

@@ -326,3 +326,6 @@ tolti dalle bande e pin di presentazione spostati sui contenitori.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 giro 419 — ghost di panel ripuntati (89), fasce showcase e campaign ad asse breakpoint.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 421 (25/09) — prima di scrivere: p3 a 2890133657 / 155965.4236 (scheda-default lg +1, multiwrap FIXED 1093).
+Dopo HUG sul multiwrap e §117 (16 token md ai decimali 1/64, relayout forzato su 163 legami):
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
