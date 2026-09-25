@@ -7082,6 +7082,24 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
 
 - **§82-a.** Le 1016 righe e 1214 colonne a mano: è la voce §65 da ri-misurare e ri-decidere, non
   da citare come chiusa. È di gran lunga il numero più grosso di questo file.
+  🟡 **Ri-misurata e avviata il 25/09 (giro 422)**, dopo la decisione dell'utente (righe e colonne sulle ricette
+  pubblicate, frame solo dove nessuna ricetta le porta). Per banda (xs e sm contate, md e lg della stessa forma):
+  | classe | per banda | ricetta |
+  |---|---:|---|
+  | riga di **campi** (2-3 `text-field` affiancati) in `panel`/`form-fieldset` | 6 | `form-row` ✅ **fatto** |
+  | riga con **un figlio solo** (titolo, colonna, blocco) | ~125 | nessuna: è annidamento, non una ricetta |
+  | riga di **card** (figli tutti istanze di card/tile/box) | ~31 | da misurare contro `content-cards` |
+  | riga di colonne con **una card ciascuna** | 6 | come sopra |
+  | il resto (colonne miste, vetrina `ui-elements-form`, righe di testo) | ~100 | da classificare |
+
+  ✅ **`form-row`: 24 righe su 24** (`form-01` 3, `form-02` 1, `vol-01` 2, × 4 bande), `columns` = numero di campi,
+  `breakpoint` dalla banda, il `paddingTop: 16` della riga riportato sull'istanza. La procedura: istanza inserita
+  all'indice della riga, `text-field` spostati negli slot `Column N` (sono istanze: si spostano senza perdere nulla),
+  poi **in una chiamata successiva** `FILL`/`HUG` sui campi — ⚠ nello slot di una riga `HORIZONTAL` arrivano `FILL` in
+  verticale e **collassano a 40** — e rimozione della riga svuotata, raccogliendo prima e scrivendo dopo (rimuovere
+  durante la camminata invalida il proxy successivo e la transazione annulla tutto). ⚠ Una posa letta **fra due
+  migrazioni dello stesso frame** è stantia (campi ancora collassati più su): la verifica si fa a fine frame, contro la
+  banda gemella. Zero righe di campi residue, 24 istanze, **cancello identico 4/4**.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

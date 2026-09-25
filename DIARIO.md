@@ -25796,3 +25796,10 @@ dalla riappensione della variante **non fonde** due slot esistenti (sandbox); re
 parcheggiato dallo swap, per id nudo, nello slot SM. Quattro istanze migrate (una in `content-showcase`, tre sulle bande
 lg), ripristinato l'override `paddingBottom: 8` dello slot che lo swap perde, varianti lg e property `Body LG *`
 cancellate, `sm-md-lg` sbloccata col pin sul set. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 422, coda — §82-a: le righe di campi su `form-row`
+
+Ri-censite le righe a mano per classe (per banda: ~125 con un figlio solo, ~31 di card, 6 di campi, ~100 altre). Le 24
+righe di campi (`form-01`, `form-02`, `vol-01`) sono ora istanze di `form-row`, con i `text-field` spostati negli slot.
+Due trappole: i campi arrivano nello slot `FILL` in verticale e collassano a 40; una rimozione durante la camminata
+annulla la transazione. Cancello identico 4/4.
