@@ -18,6 +18,35 @@ che niente lo dicesse. Questo file è la lista; i diari restano la prova.
 l'ha confermata questa raccolta: *una voce di backlog con un numero dentro va ri-misurata prima
 di eseguirla* — sei volte su venticinque il numero era vecchio, e due volte cambiava la causa.
 
+## ⟶ Stato al 25/09 (triage del giro 422) — l'indice che vale adesso
+
+Tutte le voci con il titolo non barrato sono state rilette e ri-cercate in `DIARIO.md` e `HANDOFF.md`. **Circa 60 erano
+chiuse di fatto** e **22 erano limiti da dichiarare**: ora il loro titolo lo dice (`✅ chiusa` / `⚪ dichiarata (triage
+25/09)`), con la prova in una riga sotto. Quello che resta davvero aperto è qui, e solo qui:
+
+**Decisioni dell'utente** — §32 (easing e delay di Motion: token o letterali), §33 (scala `opacity/*`, `#394146`),
+§37 (`.box-rack`: base con asse o famiglie separate), §55 (`progress-profile-level`: ricostruire o deprecare),
+§65-a + §82-a (le righe e colonne a mano sulle 204 bande), §72-q (default degli slot), §73 (le costanti di
+`Responsive`), §81-bis (il token Figma del 12/09 è stato rigenerato?), §85-b (`recipe=xs-6`), §91-a (i 15 testi di
+`Tassonomia`).
+
+**Lavoro in Figma, piccolo (S)** — §12-bis (`x` di `b01 — sm`), §14-quater (campioni che sbordano), §25 (12
+sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §36 (`list family=file` contro `list-file`), §38,
+§39 (tag 128 contro 133,69), §59 (CTA di `cerca-mappa-risultati`), §65-d (pin `pop` di `content-search`), §65-e
+(fill del titolo di `content-cards`), §66-a residuo (`#EEDC00`), §72-e-bis = §40 (icona in `summary-field`), §72-f e
+§72-j (verifiche), §72-l (breadcrumb come property), §72-t residuo (`xs-center`), §72 footer md, §72y-septies
+(`home` xs), §72z-quinquies-a/b (morsetti di `abstract-funnel`), §75-l-bis (le 57 istanze di `panel`), §79-b
+(igiene di `Content sections`), §101-b (padding 13 del `.btn-cta` con testo), §106-b (descrizioni dei gradienti
+03/06).
+
+**Lavoro in Figma, medio o grande (M/L)** — §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
+§24 (slide autorate), §29 (`navigation-lever-strip` su quattro pagine), §35 (carrier di altezza e gap di
+`.button-group`, L), §44 (`.box-messages-standing`), §64 (`myposte-index` xs, +100), §65-b (catene non standard),
+§66 (cartigli vecchi), §68-r1 (barra di controlli dell'hero), §72y-septies (`cerca-mappa` mappa e lista),
+§72z-septies (`py-2` di `card-default_call`).
+
+**Lavoro sul repo** — §65-c + §72y-octies (template Code Connect delle ricette `content-*` e dei set scoperti).
+
 ---
 
 ## Ordine di esecuzione (05/09) — deciso qui, non per voce
@@ -556,7 +585,9 @@ dichiarava. E `component/main-pills/lead/paragraph` portava il nome di uno stile
 rigenera dallo stile che il campione indossa, mai dal nome del frame. Corretto anche il
 conteggio della sezione, fermo a 63 dove gli stili di componente sono **59**.
 
-### 60. Le spaziature senza precedente: 3622 letterali di prodotto
+### 60. Le spaziature senza precedente: 3622 letterali di prodotto — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: decisione dell'utente del 10/09: si legano quando la famiglia si riapre, nessuna campagna dedicata; la fetta automatica è chiusa.
 
 > ✅ **DECISA il 10/09 — opportunistico.** Nessuna campagna dedicata: si legano le spaziature di
 > una famiglia **quando quella famiglia si apre per altro**, con la misura kit-side già in mano.
@@ -579,7 +610,9 @@ campi che governano un'altezza; il residuo di larghezza va censito a parte.
 🔧 Passata rieseguibile: `tools/gate/lega_spaziature.js`
 📄 [`scratchpad/spaziature-legate.md`](scratchpad/spaziature-legate.md)
 
-### 7. Le rampe `utility/spacing/*`: 31 orfane si collegano tutte, e le 8 che mancavano ora ci sono
+### 7. Le rampe `utility/spacing/*`: 31 orfane si collegano tutte, e le 8 che mancavano ora ci sono — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: il corpo chiude («nessuno è un lavoro rimandato»); il doppione dello stepper è chiuso nel giro 418.
 
 Ri-censita il 04/09 sui quattro carrier (35 048 nodi delle page di libreria + alias + stili):
 le orfane sono **31, non 25** — e le 7 costanti sono tutte vive.
@@ -655,7 +688,9 @@ varianti di `panel` a variabile per modo).
 
 📄 [`scratchpad/pulizia-token-06-09.md`](scratchpad/pulizia-token-06-09.md) §passo 6
 
-### 8. Le `col-*` con la larghezza scritta a mano — ridotta il 04/09: **il numero era il predicato**
+### 8. Le `col-*` con la larghezza scritta a mano — ridotta il 04/09: **il numero era il predicato** — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: 15 numeri congelati su 16 combaciano al centesimo col kit: sono frazioni di righe annidate che nessun token di griglia può portare (limite del modello a una base sola). Il sedicesimo è 8-bis, chiusa.
 
 **Fatto**: 42 conversioni `FIXED -> FILL` neutre, gate identico alla cifra su tutte e quattro
 le parti (3722701944 / 3799039282 / 3548158092 / 3036692565, somma 556 345,4052), zero stantie
@@ -1509,7 +1544,9 @@ Sciolte tutte il 02/09 (222 → 2) e di nuovo il 04/09 sulle descrizioni toccate
 rigenera**, quindi il censimento va rifatto dopo ogni giro che tocca le descrizioni, e mentre
 si scrive si usano i caratteri tipografici (`«picture»`, `’`, `”`, `€`).
 
-### 21. Gli altri sei italianismi della prosa
+### 21. Gli altri sei italianismi della prosa — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: debito dichiarato dal ri-censimento del 07/09: i diari datati non si riscrivono, la regola vale per la prosa nuova.
 
 `campione`→`sample` (250 nodi), `cartiglio`→`caption` (9+11+3), `pista`→`track` (7+3),
 `corsia`→`lane`, `guscio`→`shell`, `binario`→`rail`. ~1200 occorrenze in diari **datati**: il
@@ -1542,12 +1579,16 @@ scambio meccanico.
 Da calibrare al loro tier di componente. ⚠ La calibrazione **si misura sul render**, non si
 deriva: non segue l'em ma dove cade la baseline del nodo.
 
-### 26. `hub-indice` resta a +2
+### 26. `hub-indice` resta a +2 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: §107: 204 bande su 204 entro 0,5 px, `hub-indice` compreso.
 
 Il suo contenitore dei lever non aveva la compensazione, e **il valore del kit non è stato
 misurato**.
 
-### 27. 28 rami remoti mergiati, che il proxy non lascia cancellare
+### 27. 28 rami remoti mergiati, che il proxy non lascia cancellare — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: il proxy risponde 403 sul delete e nessuno strumento lo espone: la pulizia dei rami si fa dall'interfaccia GitHub.
 
 Tutti e 28 i rami su `origin` (escluso `main`) hanno un **PR mergiato**: zero lavoro non
 mergiato. Non si cancellano da qui — `git push origin --delete` risponde **403** dal proxy su
@@ -1677,7 +1718,9 @@ invecchia con la fotografia.
 
 ---
 
-### 31. Il ripristino del 04/09, e le sei decisioni che aspettano — aperta il 04/09
+### 31. Il ripristino del 04/09, e le sei decisioni che aspettano — aperta il 04/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: i punti 1-6 sono ✅ nel corpo; restano solo scelte già dichiarate. Il rimando a «§3-bis» non ha mai avuto una voce: è un rinvio senza bersaglio, e non c'è niente da fare lì.
 
 ✅ **Ripristino ESEGUITO il 04/09.** L’utente ha ripristinato dalla cronologia versioni e le
 dieci scritture buone dello stesso giorno sono state rifatte con
@@ -2024,7 +2067,9 @@ ora **solo fasce** — 8 frame, fila unica a `y = 0`, gutter 76.
 
 📄 `CLAUDE.md`, §«Una famiglia trasversale non appartiene alla maggioranza dei suoi ospiti»
 
-### 67-bis. `cosa-ti-serve` ha zero consumatori e un'ancora che dichiara di non averne
+### 67-bis. `cosa-ti-serve` ha zero consumatori e un'ancora che dichiara di non averne — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: fatto nel giro 418: cartiglio EXAMPLE coi colori `tier/example/*`.
 
 > ✅ **DECISA il 10/09 — diventa un ESEMPIO (tier arancio).** Né ritirato né tenuto come
 > componente: 0 istanze e nessuna ancora nel kit lo rendono materiale di documentazione.
@@ -2050,7 +2095,9 @@ il censimento sui quattro carrier (§«deprecata = cancellata», 28/08).
 
 </details>
 
-### 68. Due fasce sono in bozza, e una nota le dava per fatte
+### 68. Due fasce sono in bozza, e una nota le dava per fatte — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: §118 (giro 419): `content-showcase` e `content-campaign` sono set con asse `breakpoint`, identiche alla pagina.
 
 > ✅ **DECISA il 10/09 — costruiscile.** `content-campaign` e `content-showcase` prendono il
 > proprio COMPONENT come le altre quattro, con la misura kit-side davanti.
@@ -2080,7 +2127,9 @@ ora dicono «Pages» con l'id, che è la chiave vera.
 `Data display` — `Display` le ha assorbite. Ogni censimento scritto sui nomi vecchi risponde
 «zero» senza fallire.
 
-### 70. `recipe/xs-12-sm-7` non ha un gemello di wrap, e le altre otto ce l'hanno
+### 70. `recipe/xs-12-sm-7` non ha un gemello di wrap, e le altre otto ce l'hanno — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: non creato di proposito: zero righe WRAP consumatrici, e i legami spaiati non sono un difetto (CLAUDE.md); `grid-column` è un atom che nessuno compone.
 
 ⚪ Dopo il consolidamento del 10/09 la famiglia wrap ha **otto** token con un vocabolario solo
 (`min-width/{md-4, md-6, md-8, sm-4, sm-6, sm-6-md-3, sm-6-md-4, sm-6-md-4-lg-3}`) e ognuno
@@ -3047,7 +3096,9 @@ Misure, join per coordinate e trappole in
 
 ---
 
-### 63 · ~~I due `.btn-link` del drilldown~~ → **`menu` modella uno stato che il kit non rende** — 🟡 ri-censita l'08/09
+### 63 · ~~I due `.btn-link` del drilldown~~ → **`menu` modella uno stato che il kit non rende** — 🟡 ri-censita l'08/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: decisa il 10/09: «congelata com'è»; la descrizione dichiara il WIP.
 
 > 🚧 **Dichiarata WIP il 24/09 (direttiva dell'utente: «sul menu specifichiamo che è WIP»)**: la descrizione di
 > `drilldown-menu` apre con `🚧 WIP` e dice che cosa manca rispetto al kit (sezioni dashboard, separatore, gruppi, card)
@@ -3133,6 +3184,8 @@ positivo.
 ---
 
 ### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
+
+> 🟡 **Triage del 25/09 (giro 422)**: la soglia di wrap a xs è dichiarata (vetrina e descrizione di `.grid-column`); 65-a aspetta la decisione dell'utente (con §82-a); 65-b, d, e e il residuo `#EEDC00` di 66-a sono lavoro Figma; 65-c è lavoro sui template (con 72y-octies).
 
 ⚠ **Il ramo che ha eseguito i quattro passi e quello che ha ri-misurato il residuo sono
 due sessioni diverse dello stesso giorno**, riunite qui. La seconda ha letto il file vivo
@@ -3624,7 +3677,9 @@ per lato, e il diario di giro che la sezione cita
 > `'nome' in def` e' sempre falsa) e un residuo dichiarato di 0,1875px. Un file di appunti non
 > ha bisogno di essere letto prima di cancellarlo; questo si'.
 
-### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09
+### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: eseguita (§71): la fascia è identica al kit.
 
 > 🔄 **AVANZATA il 10/09 — e la misura ha cambiato due volte il contenuto della decisione.**
 > Cancello a quattro impronte identiche riga per riga (1451243761 · 3716707128 · 1553767267 ·
@@ -3911,7 +3966,9 @@ Ri-misurata prima di eseguire, come vuole la regola, e il difetto non c'era più
 
 Testo originale della voce:
 
-### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — aperta il 10/09
+### 71 · La migrazione delle 8 card multiwrap ha scoperto una compensazione — aperta il 10/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: ~~71~~: chiusa il 18/09, fascia 2124 = kit, `landing` a Σ 0.
 
 **Eseguita** (§66-a): le 8 istanze `content-cards wrap=multiwrap` di `landing` e `premium` sono
 diventate `.content-multiwrap` › SLOT `wraps` › due `content-wrap`, come il lato pillola. La
@@ -3983,7 +4040,9 @@ esattamente dove doveva stare. Base rigenerata con `unisci_altezze.py` + `monta_
 impronte **ricalcolate dallo strumento python concordano alla cifra con quelle di Figma** — due
 implementazioni indipendenti della stessa FNV.
 
-### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09
+### 66-b · Il criterio del tier: i tre retier del 09/09 lo contraddicono in due casi su tre — 🟡 aperta il 09/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: il corpo dice «✅ CHIUSA il 10/09».
 
 > ✅ **CHIUSA il 10/09 — eseguita, e il cancello non si e' mosso di un pixel.** `.carousel-dot`
 > → **`carousel-dot`** e `.progress-bar-item` → **`progress-bar-item`**: nome senza punto (quindi
@@ -4037,7 +4096,9 @@ per esempio *«un pezzo che vive solo dentro il proprio contenitore e non ha sen
 atom anche se sta in uno slot»* — e allora va applicato a **tutta** la popolazione con quella
 firma, non ai tre che sono stati notati.
 
-### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09
+### 67 · `form-fieldset`: togliere `sr-only` cancellerebbe la variante che porta tutti i consumatori — 🟡 aperta il 09/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: variante rinominata `legend=hidden` + BOOLEAN `sr-only`; il difetto del kit è in CENSIMENTO §29.
 
 > ✅ **CHIUSA il 10/09 — eseguita, cancello identico riga per riga.** In Figma la variante
 > `legend=sr-only` e' stata **rinominata** `legend=hidden` (una rinomina non cambia l'id, quindi
@@ -4080,7 +4141,9 @@ rappresenta.
 
 ---
 
-### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09
+### 68 · Otto disaccordi Code Connect che il merge del 09/09 ha reso VISIBILI — 🔴 aperta il 09/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: i due gate sono verdi (corpo); `component-props.json` rigenerato il 12/09 e il 24/09.
 
 > ✅ **CHIUSA il 10/09 — e la decisione è cambiata mentre la si eseguiva.** I due gate sono
 > verdi: `check_template_variants` **PROBLEMI: 0** (6 nodi assenti dichiarati) e
@@ -4185,6 +4248,8 @@ non risolve più o se semplicemente non è un set.
 snapshot rigenerabile con `tools/dump_varianti.js`.
 
 ### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
+
+> 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (icona «visualizza» in `summary-field`, stessa di §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (decisione dell'utente sui default degli slot), il residuo `xs-center` di t, e il `footer` md a 1199.
 
 Misurate ricomponendo 8 schermate di `provamatteoVOL` con sole istanze (verbale:
 `scratchpad/stress-provamatteoVOL/README.md`, page «🧪 Stress test» del file
@@ -4308,7 +4373,9 @@ delle **property senza nodo** (§72a-bis, la causa dell'esclusione silenziosa di
 Overlay 4 · Feedback 15 · Extra 2 · Image assets 44 · Foundations 0 · Pages 0. *Il perimetro è stampato
 accanto al risultato apposta: uno zero su metà delle page si legge identico a uno zero su tutte.*
 
-### 72y-bis · La fusione `content` + `content-wrap`: lo SCHELETRO c'è, la migrazione è una decisione — 🟡 misurata il 12/09
+### 72y-bis · La fusione `content` + `content-wrap`: lo SCHELETRO c'è, la migrazione è una decisione — 🟡 misurata il 12/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: l'utente ha scelto la migrazione completa; eseguita e chiusa in 72y-quinquies.
 
 La voce §72y era decisa («Sì, fondi», 11/09) e non eseguita. Ri-censita prima di eseguirla, come vuole la
 regola, **due numeri cambiano il quadro** — e vanno letti prima di dire sì una seconda volta.
@@ -4355,7 +4422,9 @@ corsa del cancello non è una prova: la prova è una corsa dopo aver toccato un 
 Finché non decidi, il file sta in **B**, che è l'unico stato sicuro da lasciare: cancello identico, nessun
 pixel mosso, e ogni pezzo dichiarato dove il prossimo censimento va a leggere.
 
-### 72y-ter · La parte 0 è migrata, e la migrazione ingenua PERDE gli override dei due livelli — 🔴 misurata e riparata il 12/09
+### 72y-ter · La parte 0 è migrata, e la migrazione ingenua PERDE gli override dei due livelli — 🔴 misurata e riparata il 12/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: riparata alla cifra col kit; parti 1-3 fatte in 72y-quater.
 
 **Fatto**: 69 blocchi su 31 frame della parte 0 (banda xs), **impronta identica al baseline**
 (1451243761, delta 0, confermata in due corse). Decisione dell'utente: *«A — migro tutto»*.
@@ -4415,7 +4484,9 @@ il rilevatore migliore. A `xs` il fill sta sul **`content`**; a `sm`, `md` e `lg
 fondo **sul livello che il kit dipinge**, togliendolo dal `content` — che oggi lo stende anche
 sotto il margine.
 
-### 72y-quater · Migrazione completata su 273 blocchi, e la popolazione vera di `nested` — 🟡 12/09
+### 72y-quater · Migrazione completata su 273 blocchi, e la popolazione vera di `nested` — 🟡 12/09 — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: asse `wrap` in 72y-quinquies; `posteid` xs dichiarato in 72y-sexies.
 
 **Fatto**: parti 1, 2 e 3 migrate con la routine **che trasferisce gli override** (il difetto della
 parte 0): `paddingTop`/`paddingBottom` dello slot interno **sommati** a quelli dell'istanza
@@ -5857,7 +5928,9 @@ due pannelli di `vol-01`.
 > passata lo ri-sgancia comunque: *un invariante che dipende da un default non verificato non è
 > un invariante.*
 
-### 75-b · Le quattro anteprime per banda, che è ciò che le venti varianti facevano davvero
+### 75-b · Le quattro anteprime per banda, che è ciò che le venti varianti facevano davvero — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: lavoro fatto e misurato nel corpo, niente da eseguire.
 
 Il costo dichiarato del collasso era la vetrina: un componente pilotato dai modi è invisibile
 finché qualcuno non costruisce le anteprime. Ricomprato con **quattro colonne** dentro la
@@ -5866,7 +5939,9 @@ finché qualcuno non costruisce le anteprime. Ricomprato con **quattro colonne**
 rendono `16/16/16/16`, `xs-basic` `16/0/16/0` con spessore **0** e fondo ad alfa **0**; da sm
 `24` per tutte e `lead` `56/96`. È la stessa forma delle quattro colonne di `header`.
 
-### 75-c · Il separatore: due nodi clonati, e un limite dichiarato
+### 75-c · Il separatore: due nodi clonati, e un limite dichiarato — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: il limite (la property si accende a ogni banda, il kit la rende sotto 768) è scritto nella descrizione del set; il censimento §72a-bis del 24/09 è verde.
 
 `separator` + `banda` vivevano solo sulle varianti xs di `basic` e `xs-basic`, e §75-bis aveva
 stabilito che era **giusto** — il nodo sta dove il kit ammette la classe. Con una variante sola
@@ -5927,7 +6002,9 @@ decisione già presa in Foundations per lo `stroke/4`. Zero consumatori vivi, ca
 > questo file ha pagato sulla griglia `tech` (dove a mentire era la descrizione). *Fra i due, il
 > valore sbagliato con la descrizione giusta è il più fortunato: si trova rileggendo, e la
 > descrizione dice già che cosa scrivere.*
-### 75-f · Il thread di `panel` ha risposta: 1929205258.
+### 75-f · Il thread di `panel` ha risposta: 1929205258. — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: verbale della risposta pubblicata, niente da eseguire.
 
 ### ⚠ 75-g · `posteid-user-link` era un doppione di `link` — ✅ CHIUSA il 16/09
 
@@ -6078,7 +6155,9 @@ le sorelle hanno `sample tray`.
 ⚠ **Nessuna delle due ha un template Code Connect, ed è coerente**: nessuna delle nove sorelle ce
 l'ha. Sono composizioni, e i pezzi dentro portano il proprio template con `nestable: true`.
 
-### ⚠ 75-k-bis · Il secondo tempo NON si fa, e la ragione è che non è una migrazione — 🟡 dichiarata il 16/09
+### ⚠ 75-k-bis · Il secondo tempo NON si fa, e la ragione è che non è una migrazione — 🟡 dichiarata il 16/09 — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: limite di Figma: lo slot `container` non è esponibile dall'ospite, e ri-puntare sostituirebbe il contenuto invece di migrarlo.
 
 L'utente aveva scelto «due ricette dedicate **e ci ri-punto i 12 consumatori**». Le ricette sono
 fatte; **il ri-puntamento no, e non per costo: perché non sarebbe una migrazione.**
@@ -6471,7 +6550,9 @@ opzionale che il kit non esercita mai è un secondo carrier per una scelta che i
 Il nome prende l'underscore — `abstract_my-poste`, «stesso componente, altro contesto» — e il
 template Code Connect lo segue.
 
-### Aperte
+### Aperte (§79)
+
+> 🟡 **Triage del 25/09 (giro 422)**: a chiusa (i due set deprecati non sono più nel file, fotografia del 24/09); b chiusa con riserva (igiene verde il 16/09, da ricontrollare con una lettura); c dichiarata (condizionale, nessun bisogno oggi).
 
 - **a.** I due set `⛔ DEPRECATO` vanno **cancellati dall'interfaccia** alla prossima pubblicazione.
 - **b.** Il blocco di documentazione su `Content sections` contiene ancora i due set deprecati:
@@ -6909,6 +6990,8 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
 
 ### Aperte, in ordine di valore
 
+> 🟡 **Triage del 25/09 (giro 422)**: la coda di b è dichiarata (costo accettato su una popolazione vuota); a (le righe e colonne a mano) aspetta una decisione dell'utente, insieme a §65-a.
+
 - **§82-a.** Le 1016 righe e 1214 colonne a mano: è la voce §65 da ri-misurare e ri-decidere, non
   da citare come chiusa. È di gran lunga il numero più grosso di questo file.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
@@ -7186,6 +7269,8 @@ sufficiente** per §84-b, che è di sola posizione dentro un ritaglio: lì la pr
 
 ## §85 — `grid-column`: non due famiglie in concorrenza, ma costanti e rampe nello stesso cassetto (12/09)
 
+> 🟡 **Triage del 25/09 (giro 422)**: 85-a dichiarata (i legami spaiati non sono un difetto, e la colonna è un atom); 85-b aspetta una decisione dell'utente.
+
 §82-g diceva *«cinque ricette legano `content/recipe/xs-12-sm-*`, tre legano `content/col-sm-8`,
 `content/col-md-10`, `content/col-6`: due schemi per la stessa quantità»*. Risolvendo **tutti e 33**
 i token di `tech/grid/width/content/*` e `tech/grid/wrap/min-width/*` ai quattro modi, il quadro è
@@ -7333,7 +7418,9 @@ passa da 32 a 36 di altezza: invisibile e senza effetti, perché non dipinge e s
 > un'istanza usa-e-getta**: si crea, si legge, si rimuove. Senza quella prova le due ipotesi
 > portano a due lavori opposti — cambiare carrier, oppure ripulire override.
 
-### Resta aperto, dichiarato
+### Resta aperto, dichiarato — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: §86-a è nominata e chiusa (0,73 px con la causa scritta); §86-b è misurata e chiusa nella voce omonima qui sotto e nelle tre sotto-voci del giro 369.
 
 - **§86-a.** Sul `small` l'inchiostro sta a **14** dove il kit dà **13,27**: 0,73 px, sotto la
   tolleranza dichiarata, e lo scarto fra i centri è **0** contro il **−0,23** del kit. Nominato,
@@ -7396,7 +7483,7 @@ const ESCLUSO = '22542:125040';   // duplicato NON nella base in repo — dichia
 in testa alla camminata, e ognuna riporta `sottoalberiScartati: 1`. Con l'esclusione le impronte
 sono identiche al baseline 4/4.
 
-## §86-b — misurata: le cinque famiglie hanno TRE ricette, due combaciano, tre restano aperte
+## §86-b — misurata: le cinque famiglie hanno TRE ricette, due combaciano, tre restano aperte — ✅ chiusa (triage 25/09: le tre aperte sono §86-b-1/2/3, chiuse nel giro 369)
 
 La voce diceva «hanno un'icona, non è detto che abbiano la stessa ricetta, e nessuno le ha
 confrontate col DOM». Confrontate: **non ce l'hanno**, e le ricette sono tre.
@@ -7482,6 +7569,8 @@ Testo originale delle tre voci:
   è stata letta (la camminata sul frame è andata in timeout).
 
 ### E un difetto del kit, registrato dove va
+
+> ⚪ **Triage del 25/09 (giro 422)**: dichiarato, il refuso `flex--row` è in CENSIMENTO §41.
 
 `index.shtml` porta `class="box-frame box-yellow flex **flex--row** m-0"` — due trattini, e la
 classe non esiste nel CSS. Benigno solo perché `row` è il default di `flex-direction`.
@@ -7623,7 +7712,9 @@ invece di essere una costante — nel kit le due cose coincidono 2 su 2 e 4 su 4
 **Cancello identico 4/4**; igiene di `Overlay` verde (tre sezioni a `y=0`, gutter 80, zero
 sciolti).
 
-### §88-b — `drilldown-separator`: tre `MIN/MIN` e zero consumatori
+### §88-b — `drilldown-separator`: tre `MIN/MIN` e zero consumatori — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: zero consumatori: convertire calibrerebbe sul nulla. La scelta sta nella descrizione del set.
 
 Linea, fondo dell'etichetta e `Label` sono tutti e tre `MIN/MIN` in un frame 364×24, cioè
 appuntati in alto a sinistra. Oggi ha **zero istanze**, quindi non rende male da nessuna parte —
@@ -7690,7 +7781,9 @@ stato misurato sul DOM in questo giro — su `myposte/index` rende solo quello d
 prima di aggiungere una variante va stabilito **se e dove il kit renda davvero quel secondo
 caso**. Regola dell'ancora: si cerca la resa, non il selettore.
 
-### §90-c — L'allineamento delle didascalie nei cartigli
+### §90-c — L'allineamento delle didascalie nei cartigli — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: doppione della ~~§90-c~~ più sotto: 223 cartigli legati.
 
 Commento `1928513063`. Misurato: nel blocco il `body` è `SPACE_BETWEEN` col `sample tray` alto
 **58** e la colonna della didascalia alta **176**, col testo centrato dentro. Quando il campione
@@ -7699,7 +7792,9 @@ blocchi del commento**: riguarda ogni cartiglio con un campione basso, quindi pr
 un allineamento va contata la popolazione — quanti blocchi hanno il `sample tray` più corto
 della colonna — o si corregge il caso che si sta guardando e si lascia il resto incoerente.
 
-### §90-d — `table-responsive-viewport` come pubblico, `table` come suo figlio
+### §90-d — `table-responsive-viewport` come pubblico, `table` come suo figlio — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: doppione della ~~§90-d~~ più sotto: tier invertito.
 
 Commento `1928562779`: *«forse il contenitore (viewport) dovrebbe essere il public component, e
 table un suo figlio... anche nei casi in cui non scrolla»*. È un'inversione di modello, non una
@@ -7840,7 +7935,9 @@ i 306 paint di Motion e i 36 di Accessibility, ma "plausibilmente" è esattament
 questo file non accetta … Fino a quella misura, "è simulata" non è una dichiarazione: è un'ipotesi
 che copre 342 nodi.»*
 
-### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento
+### §91-c — Il conteggio dei timbri è una cache, e adesso ha un censimento — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: descrizione riscritta col censimento al posto del numero (DIARIO giro 359).
 
 I timbri `_Status` sono 75 su dieci page, e la descrizione della variabile ne dichiarava 67:
 il numero era vero quando è stato scritto. La descrizione riscritta **non porta più il
@@ -7852,7 +7949,9 @@ censimento scritto sul nome poteva vederlo — ed era l'unico del file a rendere
 POSTE.IT` **senza versione**. È la stessa firma del §83: un censimento per nome risponde
 «tutti a posto» sulla popolazione che riesce a vedere.
 
-### §91-d — Il contenuto: che cosa è stato verificato il 17/09 e che cosa resta
+### §91-d — Il contenuto: che cosa è stato verificato il 17/09 e che cosa resta — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: chiusa nel corpo; la riga su `Breakpoint, Grid & Layout` la copre §117 (giro 421): valori misurati sul DOM e tavola rigenerata.
 
 Aggiornata dopo il giro 361, che ha misurato invece di rimandare. **Verificato, con la
 popolazione dichiarata:**
@@ -8469,7 +8568,9 @@ gioco**, perché entrambi i token portano il valore che i loro consumatori rende
 > rilevatore che li mette in conflitto non è il valore ma la **domanda** — che è la stessa, e ha
 > due risposte.
 
-## §101 — 🟡 Spaziature: un gradino senza ancora e tre valori senza carrier (17/09)
+## §101 — 🟡 Spaziature: un gradino senza ancora e tre valori senza carrier (17/09) — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: a e c fatte (giro 382); b e d dichiarate sotto.
 
 Dal join del giro 373 (`tools/gate/sonda_spacing.mjs` + `scratchpad/spacing/confronta.py`, dati in
 `scratchpad/spacing/censimento-kit.json`). La scala **regge**: quattordici gradini più tre
@@ -8500,7 +8601,9 @@ misurare la distanza **RESA** fra le due scatole (non cercare l'11 nel CSS, che 
 risponde zero). Se la distanza resa è 11, il token è giusto e la descrizione deve dire *da dove*
 viene; se non lo è, è un valore inventato e cade sotto la direttiva del 26/08.
 
-### §101-b — Tre valori che il kit rende e nessuna delle 676 FLOAT porta
+### §101-b — Tre valori che il kit rende e nessuna delle 676 FLOAT porta — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: 7 (skip-link) e 92 (`keybtn-wrap`) non hanno un componente in Figma, quindi il token nasce con lui; il 13 lo porta già `button-icon` come 2+11.
 
 | valore | lati · pagine | portatore nel kit | |
 |---:|---|---|---|
@@ -8529,7 +8632,9 @@ voce **non chiedeva una cancellazione**: chiedeva che l'ancora fosse scritta nel
 
 **✅ FATTO il 18/09 (giro 382)**: le cinque descrizioni portano ora l'elemento che rende quel numero nel DOM — `.form-range` e i bottoni di due vetrine per il 48, `#content-outcome` e il `body` per il 64, `div.carousel-wrap` per l'**unico** lato da 80, il `padding` del `body` sulle pattern per il 96, `div.cards-wrap.panel-wrap` per i quattro lati da 112.
 
-### §101-d — ⚠ Il limite del predicato della centratura, dichiarato
+### §101-d — ⚠ Il limite del predicato della centratura, dichiarato — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: già dichiarato qui e in CLAUDE.md: la firma della centratura non può essere esatta.
 
 Un `margin: auto` esce da `getComputedStyle` **in pixel**, quindi va riconosciuto per firma:
 margini orizzontali simmetrici pari a metà dell'avanzo rispetto al genitore. La firma **non può
@@ -8680,7 +8785,9 @@ La voce diceva «non misurati», ed era la lettura giusta. Misurati adesso, uno 
 
 > **«Non misurato» non è un difetto, ed è la categoria che questo file dimentica più spesso.** Quattro stili su sei erano già giusti, e i due che sembravano divergere divergono **come deve fare un modello fedele**: uno perché il kit lo taglia dalla vetrina, l'altro perché una `line-height` su un elemento inline non è l'altezza della riga in cui rende. *La terza volta che questa lezione compare, vale la pena scriverla come predicato: prima di confrontare una `line-height` dichiarata con una scatola, chiedi se quell'elemento è inline.*
 
-## §103 — 🟡 Colori: due token su una classe che non esiste, e tre da misurare (17/09)
+## §103 — 🟡 Colori: due token su una classe che non esiste, e tre da misurare (17/09) — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: a chiusa il 24/09 (token cancellati), b/c/d chiuse nel corpo.
 
 Dal join del giro 375 (`tools/gate/sonda_colore.mjs`, dati in `scratchpad/colore/`). La palette
 **regge**: su 57 938 occorrenze in sei ruoli, **227 stanno fuori** — lo 0,39% — e si classificano
@@ -8753,7 +8860,9 @@ del 28/08 la fa l'utente dall'interfaccia. ⚠ Prima però va verificato che non
 KIT** da segnalare: una navbar premium disegnata e mai collegata è più probabilmente un pezzo che
 il kit ha perso che un token di troppo — e in quel caso la voce va in `CENSIMENTO.md`, non qui.
 
-### §103-b — Tre tinte dichiarate di cui il kit non porta traccia — **due su tre risolte il 18/09**
+### §103-b — Tre tinte dichiarate di cui il kit non porta traccia — **due su tre risolte il 18/09** — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: anche la terza riga è chiusa: `color/green/60` cancellato, campione tolto il 24/09.
 
 | token | valore | stato |
 |---|---|---|
@@ -8813,7 +8922,9 @@ Da cui due code, e sono in §106. Le 14 firme rese, invece, sono coperte: gli st
 
 > **Un censimento che chiude un perimetro può non trovare nessun difetto e valere lo stesso**: qui il dato non è una tinta fuori palette (zero), è che **una famiglia di token descrive una cosa diversa da quella che il suo nome promette**. Il join sui valori non poteva vederlo — cercava i colori dei token nel DOM e li trovava dentro un `<svg>`, dove nessuna sonda sugli elementi guarda.
 
-## §104 — ⚪ I sei pseudo-elementi che dipingono e non hanno una famiglia (17/09)
+## §104 — ⚪ I sei pseudo-elementi che dipingono e non hanno una famiglia (17/09) — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: il lavoro lo autorizza il componente, e cinque pseudo su sei non ne hanno uno; il line-clamp è deciso dall'utente il 18/09 (CENSIMENTO §46).
 
 Dal censimento del giro 376 (`tools/gate/sonda_pseudo.mjs`, 51 pagine × 4 larghezze, dati in
 `scratchpad/pseudo/`). Delle 24 famiglie che il kit disegna con `::before`/`::after`, diciotto le
@@ -8908,7 +9019,9 @@ segnalato kit-side prima di qualunque scelta qui, perché decide che cosa una ta
 documentare.
 
 
-## §106 — 🟡 I gradienti del kit sono di DUE specie, e i token ne descrivono una sola (18/09)
+## §106 — 🟡 I gradienti del kit sono di DUE specie, e i token ne descrivono una sola (18/09) — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: a rinominato il 18/09, c deciso il 24/09; b e d dichiarate.
 
 Dal censimento del giro 381 (`tools/gate/sonda_gradienti.mjs`, 51 pagine × 4 larghezze, zero
 saltate, dati in `scratchpad/gradienti/`). La riga che restava aperta di §103-d è misurata: **14
@@ -8939,7 +9052,9 @@ una classe `.bg-color-custom-07` inesistente. Rinominati in `color/gradient/hero
 > cosa che nessuna misura verifica* — la stessa riga di `CLAUDE.md` sugli undici `// component=`
 > stantii, vista sulle variabili.
 
-### §106-b — ⚪ Due classi vive che nessun markup usa, dichiarate
+### §106-b — ⚪ Due classi vive che nessun markup usa, dichiarate — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: difetto del kit, già in CENSIMENTO; gli stili demo 03/06 sono cancellati (giro 413).
 
 `.bg-color-custom-03` e `.bg-color-custom-06` hanno **regola CSS e asset**, e **zero occorrenze**
 nel markup. È la classe di difetto già registrata in `CENSIMENTO.md` (`segments-*`,
@@ -8971,7 +9086,9 @@ risponde, dichiarandolo nel nome del nodo perché il prossimo censimento non lo 
 §7); **(b)** sostituirlo con un fondo scuro del sistema e dichiarare la divergenza. Il costo è lo
 stesso — due istanze — e cambia solo quale dei due difetti resta nominato.
 
-### §106-d — ⚪ Il perimetro che resta, dichiarato
+### §106-d — ⚪ Il perimetro che resta, dichiarato — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: limite dello strumento, già dichiarato.
 
 Un censimento dei gradienti **non vede** i gradienti dentro un `<svg>`: i sei
 `bg-gradient-*.svg`, i `bg-poste-*.svg` (`#F4F8FF → #FFFFFF`) e lo sprite delle icone stanno fuori
@@ -9491,7 +9608,9 @@ non si fanno i due token restano dichiarati come da verificare.
   16×16 e legavano `radius/large`, mentre il kit lì dichiara **24** — un cerchio per saturazione.
   Ripuntati a `radius/full`, che è l'idioma di quella categoria. Zero pixel.
 
-## §113 — ⚪ `button-icon Size=responsive`: componente cablato, la vetrina resta per decisione dell'utente (19/09)
+## §113 — ⚪ `button-icon Size=responsive`: componente cablato, la vetrina resta per decisione dell'utente (19/09) — ⚪ dichiarata (triage 25/09)
+
+> ⚪ **Triage del 25/09 (giro 422)**: componente cablato (giri 404-406); la vetrina resta a `Size=default` per decisione dell'utente del 19/09.
 
 Trovato misurando la verifica §112 g. Il kit (`tools/gate/sonda_btn_icon.mjs`, `ui-elements-form`,
 quattro larghezze): `.btn.btn-responsive.btn-cta` rende **36×36 a 414 e 768** e **52×52 a 1024 e
@@ -9553,7 +9672,9 @@ esplicito; cancello identico 4/4. Cronaca e trappole in `DIARIO.md`, giro 406.
 mano a `Size=default`): la resa è giusta, a essere sbagliato è il nome della variante e il markup
 che Code Connect ne emette.
 
-## §114 — 🟡 Nessuna variante `State=enabled` di `button-icon` ha l'anello di focus (19/09)
+## §114 — 🟡 Nessuna variante `State=enabled` di `button-icon` ha l'anello di focus (19/09) — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: il corpo dice ✅ CHIUSA il 24/09 (giro 412), 21 varianti.
 
 Trovato chiudendo §113. Il set dichiara la property `Focus Ring`, e il nodo `focus-ring` esiste
 **solo** sulle varianti `hover`, `pressed` e `disabled`: sulle nove `State=enabled` (tre taglie ×
@@ -9581,12 +9702,16 @@ legato alla property esistente, default `false`: nessuna istanza cambia, cancell
 variante `button-default … Full Width At Xs=true, Padding=adjacent` l'anello è 132 dove la scatola +6
 darebbe 131,92: l'arrotondamento è della sorella `hover`, copiato identico.
 
-## §115 — 🟡 Quello che la pulizia del 24/09 lascia aperto (giro 412)
+## §115 — 🟡 Quello che la pulizia del 24/09 lascia aperto (giro 412) — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: lavorata nei giri 413-418 (a–d).
 
 Censimenti e strumenti in `DIARIO.md`, giro 412. Tutto ciò che si poteva chiudere a resa invariata è
 chiuso; qui restano le cose che chiedono una decisione o una misura di famiglia.
 
-### §115-a · Candidate alla cancellazione — ⛔ serve il sì dell'utente
+### §115-a · Candidate alla cancellazione — ⛔ serve il sì dell'utente — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: cancellate con la conferma dell'utente (giro 413).
 
 Zero consumatori sui quattro carrier (183 062 nodi, 17 page, istanze comprese; alias e stili; alias su
 property), nessun ruolo di scala, nessun lavoro in sospeso che le aspetti:
@@ -9615,7 +9740,9 @@ Dieci TEXT con la firma di `body/medium/regular` (la stessa di `.component/list/
 `body/medium/regular`). Lo stile ha `paragraphSpacing 8`, il nodo 0: applicarlo cambia la resa **solo**
 su un messaggio a più paragrafi. Da decidere col kit: `.box-messages p` ha il margine di paragrafo?
 
-### §115-c · Quindici variabili di componente senza consumatori, da misurare una per una
+### §115-c · Quindici variabili di componente senza consumatori, da misurare una per una — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: trattate una per una nel giro 413; le deprecate cancellate nel giro 414.
 
 Non sono candidate alla cancellazione finché non si sa se descrivono un nodo che porta il valore a mano
 (sette delle ventisette di oggi lo facevano): `box-message/margin-bottom`, `tile/field/gap`,
@@ -9627,7 +9754,9 @@ la misura), `progress/divider-color`, `form/fieldset-separator`, `size/icon/defa
 `header/slim/show-action-back`, `form-row/breakpoint` (è il lavoro di §72z-octies, non un'orfana).
 E lo stile `.component/accordion/heading-checked`, che dichiara di non avere ancora un'ancora.
 
-### §115-d · Divergenze fra fratelli che il rilevatore ha visto e non poteva decidere
+### §115-d · Divergenze fra fratelli che il rilevatore ha visto e non poteva decidere — ✅ chiusa (triage 25/09)
+
+> ✅ **Triage del 25/09 (giro 422)**: corrette o tenute per scelta con la ragione scritta (giro 413).
 
 Stesso nodo e stesso campo, legato in alcune varianti e letterale **diverso** in altre: non si legano
 per costruzione, ma sono il posto in cui guardare quando la famiglia si apre per altro.
