@@ -1500,6 +1500,9 @@ con `grep -n 'non ri-derivare' DIARIO.md`, che dà l'indice delle **145** misure
   `maxWidth` di Figma **comprende** il padding: sono due nodi, e fonderli è esatto solo
   quando la colonna è piena e il push è 0.
   ⚠ **E in Figma il push non ha piu' un carrier parametrico** (12/09): la BOOLEAN `push-1` di `grid-column` e' stata rimossa. Dove il push e' STRUTTURALE resta emesso come stringa letterale dai template che lo possiedono — `hero-intro` (le coppie `push-7`/`pull-5`), `outcome`, `card-detailed-bg` — e dove e' una centratura lo porta l'allineamento della riga. *Il perimetro che si perde e' solo la `grid-column` sciolta composta a mano, che nel kit non esiste.*
+- **A md i token `tech/grid/width/*` portano il valore USATO da Chrome, non la percentuale** (25/09, RESIDUI §117):
+  `col-md-N` rende sulla griglia di 1/64 (`80.328125`, `803.328125`…), che in float32 è esatta — così le somme di
+  riga non sforano per arrotondamento. sm e lg sono interi esatti; xs resta la scelta dichiarata (fluido).
 - **Una riga Bootstrap non deve chiudersi**: `5+6` su 12 lascia 97 px vuoti, e va bene.
 - ⚠ **A xs la riga è FLUIDA e la soglia di wrap è una COSTANTE: l'intervallo richiesto è
   VUOTO.** Per impilare al tetto della banda servirebbe `minWidth > 371,5`, per non sbordare

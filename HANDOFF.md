@@ -1,4 +1,4 @@
-# Stato al 24/09 (giri 384 → 420) — stress test, «Composizione», descrizioni, e «senza detach»
+# Stato al 25/09 (giri 384 → 421) — stress test, «Composizione», descrizioni, e «senza detach»
 
 > ⚠ **Questo cappello era fermo al 04/09.** Dal 10/09 la cronaca vive in `DIARIO.md` e le voci aperte in
 > `RESIDUI.md` (CLAUDE.md, tabella in testa): qui sta solo lo stato per chi riparte, con i puntatori. Le sezioni
@@ -51,13 +51,15 @@ decimali, giro dedicato) e la pubblicazione, che è una decisione tua.
 c'è una risposta con **`CHIUDI2409`**, così si trovano con la ricerca del pannello commenti. PR #95 (giri 412-420)
 mergiata.
 
+**Giro 421 (25/09)**: §117 chiusa — 16 token md ai decimali che Chrome rende (griglia di 1/64), cancello identico 4/4
+dopo relayout forzato su 163 legami. Trovato e sbloccato un `content-multiwrap` congelato `FIXED` su `scheda-default`
+lg (+1, l'unico su 107). Tavola `Larghezza Contenuto` di Foundations rigenerata.
+
 ### Per chi riparte
 
-- **Prossimo lavoro**: §117, la griglia `tech/grid/width/*` ai decimali del kit (48 token, consumatori su tutte le
-  bande). Prima si prevede l'effetto per chiusura transitiva degli alias, poi si scrive e si fa il cancello **dopo** un
-  relayout forzato su un consumatore.
-- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09) e la spunta dei
-  23 thread `CHIUDI2409` dall'interfaccia.
+- **Prossimo lavoro**: nessuna voce di resa aperta. La coda di modello qui sotto, a scelta dell'utente.
+- **Decisioni dell'utente**: la pubblicazione (prima si rifà il censimento §72a-bis, verde il 24/09), la spunta dei
+  23 thread `CHIUDI2409` dall'interfaccia, e il merge del PR #94 (pulito sul main del 25/09).
 - **Coda di modello, senza urgenza di resa**: §105 (stati d'interazione, costo misurato), §72 (stress test), §109
   (unione dei `box-message`, metà raggiungibile), §13 (strutture ripetute), §100/§101/§104 (valori senza carrier), §60
   (spaziature letterali: si legano quando la famiglia si riapre).

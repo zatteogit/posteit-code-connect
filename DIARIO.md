@@ -25721,3 +25721,34 @@ L'utente ha deciso le voci aperte che aspettavano una persona:
 ### Giro 420 (24/09): un marcatore sui 23 thread da spuntare
 
 - I 23 thread aperti sono tutti di Marina: la REST non può spuntarli (404) né cancellarli (403). Ho risposto a ognuno con la parola **`CHIUDI2409`**, così si trovano con la ricerca del pannello commenti. Rilettura: 23 su 23 marcati. RESIDUI §96.
+
+## Giro 421 (25/09) — §117: la griglia a md sui decimali del kit, e un multiwrap congelato su `scheda-default`
+
+Richiesta dell'utente: *«ok, fammi pure domande se serve»*, sulla proposta di portare il PR #94 e fare §117. Il #94 si
+mergia pulito sul main attuale (`git merge-tree`, nessun conflitto): non c'era niente da portare, resta il merge.
+
+### Il cancello di partenza non era quello del 24/09
+
+Prima di scrivere, cancello sulle 204 bande: parti 0-2 identiche, **parte 3 a +1** (`scheda-default` lg 10 558,60
+contro 10 557,60, e il kit dà 10 557,59). Localizzato per blocchi contro il DOM a 1334: tutti combaciano fino al
+secondo `content-multiwrap`, che occupa 1093 contro 1092. Il suo interno è identico al kit alla cifra (wrap 29/66 e
+95/932, slick 111/860, card 837, dots 979). A essere sbagliato era il guscio: l'istanza era **`FIXED` a 1093**, mentre la
+gemella sulla stessa pagina è `HUG` e il contenuto dà 1 + 1058 − 32 + 32 + 33 = 1092. È un contenitore congelato
+(CLAUDE.md, classe 6) che un relayout successivo al 24/09 ha fatto emergere: il verde del 24/09 era stantio su quella
+riga. Censiti tutti i `content-multiwrap` delle 204 bande: **107, uno solo `FIXED`**, questo. Portato a `HUG` con
+guardia sull'altezza attesa.
+
+### §117
+
+- **16 valori, non 48**: a sm (62 per colonna) e a lg (97) sono già interi esatti; a xs resta la scelta dichiarata.
+- **Il valore usato, non la percentuale**: Chrome a 992 e 1024 rende `col-md-N` sulla griglia di 1/64 (`80.328125`,
+  `160.65625`, …), misurato con una pagina minima coi due fogli veri. I multipli di 1/64 sono esatti in float32, quindi
+  le somme di riga non sforano il contenitore per arrotondamento.
+- Previsione per chiusura transitiva: 34 variabili, 72 legami autorati su 33 bande md, 91 nelle main di libreria.
+  Guardia sui valori vecchi prima della scrittura; relayout forzato rilegando i 163 legami; rilettura: 63 decimali, 9
+  interi giustificati; `cerca-mappa` md, pulsante a 110,336 contro 110,33 del kit.
+- La tavola `Larghezza Contenuto` di Foundations (solo testo) rigenerata dalle variabili: 4 righe cambiate, 24 già giuste,
+  nessuno sbordo nella sezione.
+
+Cancello dopo il relayout: **identico 4/4** alla base del 24/09 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+Nessuna altezza si è mossa per §117: i 16 valori spostano le colonne di al più 0,67 px e nessun testo cambia riga.
