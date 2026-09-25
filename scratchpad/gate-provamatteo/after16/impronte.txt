@@ -334,3 +334,5 @@ per override, etichette di gamma xs, progress-profile-level cancellato.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
 giro 422 (25/09) — summary-field set con asse has-icon (icona remota 016b), 8 Password di ui-elements-form + esempio Display, hack 1,64 tolto; tag list-file-item 128→134.
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 422 (25/09) — 8 piste a02/scheda-default su .carousel-track, home xs righe carosello 16/24.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

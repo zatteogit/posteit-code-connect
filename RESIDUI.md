@@ -87,14 +87,11 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 - §59 ✅ le CTA di `card-default` restano un frame (il `.pull-right` non ha carrier in `button-group`), in cima come nel
   kit, con la ragione nella descrizione. §36 ✅ non è un doppione: due cascate della stessa classe, scelta scritta nella
   descrizione di `list-file`. §38 ✅ misurata. §39 ✅ tag 128 → 134 contro 133,69 (scatola dell'icona a 24; 0,31 nominato).
+- §28 ✅ le ultime 8 piste (`a02`, `scheda-default`) sono istanze di `.carousel-track`: 30 su 30. §72y-septies (`home`
+  xs) ✅ card dei due caroselli a y 24 come il kit (riga 16/24). §75-l-bis ✅ zero default ereditati fra le istanze di
+  `panel` negli slot. §66-a ✅ il giallo è del kit (`form-esito-01`, `hub-scheda`). §101-b ✅ nessun `.btn-cta` con testo.
 
-**Lavoro in Figma, piccolo (S)** — §12-bis (`x` di `b01 — sm`), §14-quater (campioni che sbordano), §25 (12
-sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §65-d (pin `pop` di `content-search`), §65-e
-(fill del titolo di `content-cards`), §66-a residuo (`#EEDC00`), §72-f e
-§72-j (verifiche), §72-l (breadcrumb come property), §72-t residuo (`xs-center`), §72 footer md, §72y-septies
-(`home` xs), §72z-quinquies-a/b (morsetti di `abstract-funnel`), §75-l-bis (le 57 istanze di `panel`), §79-b
-(igiene di `Content sections`), §101-b (padding 13 del `.btn-cta` con testo), §106-b (descrizioni dei gradienti
-03/06).
+**Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
 **Lavoro in Figma, medio o grande (M/L)** — §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
 §24 (slide autorate), §29 (`navigation-lever-strip` su quattro pagine), §35 (carrier di altezza e gap di
@@ -1665,7 +1662,9 @@ pagina *branches* ha il filtro «merged».
 Il predicato non cambia e nemmeno l'ostacolo: il proxy risponde ancora 403. *Una voce che conta
 una popolazione che cresce da sé va riletta col conteggio, non con la data.*
 
-### 28. Le piste di carosello nelle altre ricette — **14 → 8** il 05/09
+### 28. Le piste di carosello nelle altre ricette — **14 → 8** il 05/09 — ✅ chiusa il 25/09 (giro 422): **8 → 0**
+
+> **Chiusa il 25/09 (giro 422).** Le otto piste di `a02` e `scheda-default` sono istanze di `.carousel-track` (19441:4986): istanza inserita al posto del frame, larghezza copiata (`FIXED` 426 · 756 · 976 · 1176), card spostate nello slot `slides` una per risoluzione dal frame di pagina (la prima da sola, poi le altre), frame vuoto rimosso. Posa riletta su tutte e otto: pista a **(−18, −8)**, alta la riga + 16, cioè la ricetta del 07/09 identica. Cancello identico 4/4. **30 piste su 30** sono ora il componente.
 
 Il 04/09 era nato **`carousel-track`** (COMPONENT su Section, SLOT `Slides`) e ne erano stati
 migrati **16**; il 05/09, nel giro di `brand` e `home`, ne sono stati migrati altri **sei** —
@@ -3748,7 +3747,9 @@ per lato, e il diario di giro che la sezione cita
 > `'nome' in def` e' sempre falsa) e un residuo dichiarato di 0,1875px. Un file di appunti non
 > ha bisogno di essere letto prima di cancellarlo; questo si'.
 
-### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09 — ✅ chiusa (triage 25/09)
+### 66-a · `content-cards title-layout=separate` modella il caso multiwrap che `content-pills` dichiara di NON modellare — 🟡 misurata il 09/09 — ✅ chiusa (triage 25/09), residuo `#EEDC00` chiuso il 25/09
+
+> **Il residuo `#EEDC00` (25/09, giro 422) non è un difetto.** Censite le fasce larghe quanto la banda con un fondo `#EEDC00` pieno, slot compresi: sono due, `content-outcome` su `form-esito-01` e `hero-content-double` su `hub-scheda`. Il kit a 414 dipinge **tutte e due** `rgb(238, 220, 0)`: `.content` su `form-esito-01` e `.item.active` su `hub-scheda`. Il giallo è del kit, e la fascia non è «fra le semplici»: è l'esito.
 
 > ✅ **Triage del 25/09 (giro 422)**: eseguita (§71): la fascia è identica al kit.
 
@@ -4750,7 +4751,7 @@ un'altezza: le quattro impronte restano `1451243761 · 3716707128 · 1553767267 
 **Restano aperte, e non sono della fusione**: le fasce di `cerca-mappa` fra 296 e 904 (la mappa
 e la lista dei risultati: è uno dei 16 frame grezzi di §65); su `home`, l'offset verticale di
 ~8px del contenuto dentro le card dei due caroselli a xs (il `margin: -8px` del vendor: la
-ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora passate); e il
+ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora passate — ✅ **chiuso il 25/09, giro 422**: le due righe erano 24/16 con la pista a 24 e la card a 32; nel kit la card sta in cima allo slider e la pista sborda 8 sopra. Portate a 16/24 (contenuto autorato, padding letterale): pista a 16, card a **24**, riga 452 e 485 invariate); e il
 `SEGNAPOSTO — Card Trendy soggetto 520×360`, che è **dichiarato** e sta in
 `SEGNALAZIONE-LIBRARY.md`, non qui. Il marchio grigio «Crescere sostenibili» compare come una
 regione da ~114 blocchi su **ogni** schermata: è la censura voluta del 26/08, e va saltata
@@ -6300,7 +6301,9 @@ thread.
 **Il predicato corretto**, che è ora anche in `CLAUDE.md`: si scende in **tutto**, e si conta solo
 ciò che è stato raggiunto **attraverso** uno SLOT dall'ultimo confine d'istanza.
 
-### ⚠ 75-l-bis · E il numero corretto risponde a un'ALTRA domanda — da tenere distinte
+### ⚠ 75-l-bis · E il numero corretto risponde a un'ALTRA domanda — da tenere distinte — ✅ misurata il 25/09 (giro 422)
+
+> **Misurata il 25/09 (giro 422): zero default ereditati.** Il predicato: un figlio di SLOT è *ereditato* se l'ultimo segmento del suo id coincide con un figlio dello slot omonimo nella main dell'ospite, altrimenti è *autorato*. Controllo sul primo esempio: la main `content-panel/column=narrow` ha come default il pannello `21834:5587`, l'istanza porta `…;21856:122587`, quindi autorato. Camminata a qualunque profondità sulle 204 bande: **110 · 111 · 111 · 111** istanze di `panel` raggiunte attraverso uno slot, **tutte autorate**. Con la camminata completa l'asimmetria «57 in più solo su md e lg» non si riproduce: era del predicato vecchio. Nessun ri-puntamento da fare.
 
 Con il predicato giusto `panel` ha **271** istanze sulle 204 bande, contro le **214** del
 predicato vecchio. Misurato di quei 57:
@@ -8689,6 +8692,8 @@ viene; se non lo è, è un valore inventato e cade sotto la direttiva del 26/08.
 | **7** | `a.skip-link.sr-only-focusable-abs`, e si vede solo da focus | **no** |
 | **13** | `.btn-cta { padding: 0.125rem 0.813rem }` (`core.css:10011-10013`): `0.813rem` è il rem arrotondato di **13px** (l'esatto sarebbe `0.8125`), quindi il kit dichiara 13 e rende 13 | **in parte**: `.btn.btn-cta` è l'ancora dichiarata di `button-icon`, che però è un quadrato 52×52 senza padding; il portatore del 13 nel DOM è `button.btn.btn-cta.btn-primary`, cioè un CTA **con testo** |
 | **92** | `.keybtn .keybtn-wrap { padding: 92px 8px 8px 8px }` con `background-size: 64px` a `center 0` (`core.css:12493-12500`): il 92 lascia posto all'icona da 64 più 28 di stacco — e la variante `extralarge` fa **122 con un'icona da 108**, cioè 14 di stacco, quindi non è una costante | **no**: nessun set nomina `keybtn` |
+
+> ✅ **Il 13 chiuso il 25/09 (giro 422): il «CTA con testo» non esiste.** Misurati tutti i `.btn-cta` di `ui-elements-form` a 414 e 1334: **zero** hanno testo, sono tutti di sola icona. Il `.btn-cta` nudo rende **52×52** (2 + 13 + 24 + 13 + ... col bordo: la scatola quadrata), `.btn-responsive` 36×36 a xs con padding 2/5, `-xs`/`-xxs` 30×30 con padding 2. Il 13 è quindi il padding che centra un'icona da 24 in un quadrato da 52, e quel quadrato lo porta già `button-icon`: nessun token da creare.
 
 **Che cosa resta**: per il 7 e per il 92, niente — il token nasce col componente, e i due componenti non ci sono (verificato sui nomi e sulle descrizioni di tutti i set delle page di libreria). Per il **13** resta una misura vera: dove sta il padding orizzontale nella famiglia dei bottoni, visto che la radice di `button-solid` e `button-default` ha `padding 0/0/0/0` e quindi lo porta un nodo interno. È un giro sulla famiglia bottoni, non una riga.
 
