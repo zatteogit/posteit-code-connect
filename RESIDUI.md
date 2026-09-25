@@ -65,6 +65,24 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
   ⚠ Lo scambio di variante `align=left → center` **perdeva il secondo bottone** (−52 px, fermato dalla guardia): gli
   override dei figli dello slot sono chiavati sugli id della variante di partenza.
 
+- §65-d ⚪ il pin `pop` di `content-search` descrive il kit: il blocco di ricerca è `display-pop` su tutte e tre le pagine
+  che lo usano (`cerca-risultati`, `-luoghi`, `cerca-spedizioni`), e le 12 istanze lo portano già.
+- §65-e ✅ il titolo di `content-cards wrap=standalone` era su `color/text/default`, quello di `multiwrap` su `text`
+  (`Theme`): ora tutti e due su `text`, che in light vale `#1a1c1e` come prima (zero pixel; nessuna delle 16 istanze
+  standalone risolve `dark`). Il pin `Theme=dark` della multiwrap resta: è la classe `mode-dark` del kit.
+- §72z-quinquies ✅ i «767» e «336» erano i **grezzi** al modo di default: sulle bande i `container` rendono 414 · 744 ·
+  964 · 1164. Legato il `maxWidth` letterale 1199 della radice md a `tech/viewport/max-width` (vale 1199 a md).
+- §72-t residuo ⚪ `btn-container-xs-center` non ha un carrier parametrico sicuro: legare `align` a una variabile per
+  modo cambia variante, e lo scambio perde gli override dei figli dello slot. Si porta con l'override sullo slot,
+  banda per banda (come i 5 casi di §12-bis).
+- §25 ✅ nessun `text-underline-offset` nel kit, quindi l'`auto` di Chromium: le calibrazioni misurate in questo file
+  danno **1 px** a 14, 16, 18 e 20 px. Portati a `1 PIXELS` 23 nodi nelle main, 5 + 39 fra `.breadcrumbs-item`,
+  `media_wizard` e i testi annidati di abstract e `hero-intro`, 21 override sulle bande. Restano solo le calibrazioni
+  puntuali già misurate (`card-default_call` 5% = 1 px, tre valori su `scheda-default`/`brand`). Nessuno stile staccato.
+- §14-quater ✅ ri-censita: **8 blocchi su 221**, non 32, e la causa era la **larghezza della sezione**, non il padding.
+  Allargate sei sezioni quanto serviva (+1 … +66), `box-message-head-my-poste` (+382) portato a `body` verticale con la
+  didascalia sotto (il precedente del 04/09), fila di Display e Input ricollocata: zero sbordi, gutter 80.
+
 **Lavoro in Figma, piccolo (S)** — §12-bis (`x` di `b01 — sm`), §14-quater (campioni che sbordano), §25 (12
 sottolineature `AUTO`), §28 (8 piste di carosello ancora FRAME), §36 (`list family=file` contro `list-file`), §38,
 §39 (tag 128 contro 133,69), §59 (CTA di `cerca-mappa-risultati`), §65-d (pin `pop` di `content-search`), §65-e
