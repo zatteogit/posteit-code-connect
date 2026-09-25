@@ -10037,8 +10037,22 @@ crescita e raggi**. Il confronto completo contro le varianti cancellate (lette c
 Le varianti ripristinate sono cloni della superstite con i campi della variante originale, confrontate campo per campo
 (identiche) e con le istanze delle bande md e lg riportate sopra. **Cancello identico 4/4** alla fine.
 
-**Resta**: `panel-showcase` (unificare gli slot), il secondo gruppo (larghezze interne bloccate), e i tre set con
-coppie identiche solo in parte (`box-message-frame` V, `card-picture_stretch` stretch, `abstract-advantage`).
+**Secondo gruppo, col predicato completo** (altezze fisse, `minHeight`/`maxHeight`, pesi, raggi, ritaglio, morsetti
+legati; solo le larghezze escluse). L'unico set in cui **tutti** i gruppi sono identici salvo la larghezza è
+`banner-campaign-slide` (sm = md = lg, tutte e due le posizioni), e la sola larghezza che cambia è quella del
+`picture-wrap`: 350 · 456 · 500, confermata sul DOM (`.campaign-alfa-element-wrap` a 768, 1024, 1334). ✅ Fuso in
+`xs` · `sm-md-lg` col token nuovo `component/banner-campaign-slide/picture-width` (Responsive, 350 · 350 · 456 · 500);
+ripuntate 4 istanze nelle main di `banner-campaign` e 30 slide autorate (28 sulle bande md e lg, 2 in
+`content-campaign`), immagine a 456 a md e 500 a lg, firme identiche, cancello identico 4/4.
+
+⚪ **Dichiarati, non fusi**: gli altri set hanno coppie identiche solo in parte, e fonderne una metà darebbe un asse con
+valori misti (il collasso è dell'asse, non della coppia): `abstract-advantage` (md = lg su tabella, boxed e base; elenco
+ed elenco-np differiscono), `card-bg-default` (solo `flush` in parte), `card-bg-config-01_stretch` (md = lg), `card-trendy-single`
+(solo `light` md = lg), `box-message-frame` (solo `type=V`), `card-picture_stretch` (solo `layout=stretch`). Le altre
+coppie del primo censimento differiscono per altezze, pavimenti o troncamenti: sono varianti vere.
+
+**Resta**: `panel-showcase`, che fonderebbe sm e lg (md non c'è) ma ha **uno slot per variante**: prima vanno unificati
+gli slot (ricetta «estrai la variante, crea lo slot omonimo, riappendi»).
 
 **Eseguito**: `modal` — sm, md e lg di `size=default` e md, lg di `size=lg` fusi (10 → 6 varianti, nomi `sm-md-lg` e
 `md-lg`, pin di anteprima spostato sul set), zero consumatori nel file, template Code Connect e fotografia degli assi

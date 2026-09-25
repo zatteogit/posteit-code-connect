@@ -6,6 +6,7 @@
 # 25/09, giro 422: aggiunte le cinque righe di table-row_* (anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster), coperte dai template nuovi.
 # 25/09, giro 422: modal (2610:35267) — breakpoint xs|sm|md|lg → xs|sm-md-lg|md-lg (varianti fuse: differivano solo per la larghezza).
 # 25/09, giro 422 (§121): fusioni per larghezza — card-picture_mosaic e _stretch xs-sm, hero-homepage-slide senza -wide, abstract-login xs-sm/md-lg, abstract-logo e abstract-default md-lg.
+# 25/09, giro 422 (§121): banner-campaign-slide — breakpoint xs|sm-md-lg (colonna immagine su token per modo).
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -72,7 +73,7 @@
 13465:5144=direction:previous,next;state:enabled,hover,disabled
 14378:122149=state:current,other;hover:no,yes
 3416:10480=position:left,right;breakpoint:xs,sm,lg,md
-14381:122266=position:left,right;breakpoint:xs,sm,lg,md
+14381:122266=position:left,right;breakpoint:xs,sm-md-lg
 14384:5688=breakpoint:xs,sm,md,lg
 10725:209=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large
 10725:95=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large,arrow-bordered;state:default,hover,first,rest;tone:neutral,primary;link:no,yes

@@ -40,11 +40,11 @@ const position = instance.getEnum('position', {
 
 // Stessa cosa per il breakpoint: sotto 768 il kit impila immagine e testo a
 // tutta larghezza (_campaign.scss 419-490), ed è CSS sullo stesso markup.
-// TUTTI i valori mappati.
+// TUTTI i valori mappati. Dal 25/09 (RESIDUI §121) i valori sono due: sm, md e lg
+// erano identici salvo la larghezza della colonna immagine, che ora porta il token
+// per modo `component/banner-campaign-slide/picture-width` (350 · 456 · 500).
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
-  sm: '',
+  'sm-md-lg': '',
   xs: '',
 })
 
