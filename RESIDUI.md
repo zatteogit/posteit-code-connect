@@ -10323,52 +10323,38 @@ non ha stacco sopra: il margine 17,6 dell'ultima voce in doppia colonna è già 
 gli item aperti (spedizioni, assistenza-chiamaci, scheda-default, landing, premium, gamma, cerca-risultati, glossario,
 bacheca, conti, carte, vol-01, serv-online-pagamenti) **restano come sono**: sono fedeli, solo più lunghe del necessario.
 
-⏸ **`cerca-spedizioni` aperta: xs FATTA, sm/md/lg a metà (28/09, fermata di nuovo sul limite del connettore).** Bande
-aperte `23629:178202` (xs) · `:178407` (sm) · `:178608` (md) · `:178810` (lg). Si apre **un** dettaglio
-(`#collapse-dettaglio-01`) e **un** item dell'accordion (`#collapse01`). Kit (`sonda_aperto.mjs … '--solo=#collapse-dettaglio-01,
-#collapse01'`): **Δ +1012 · +772 · +772 · +748** = accordion +360 · +192 · +192 · +168 + dettaglio +652 · +580 · +580 · +580.
-- ✅ **xs**: `main` **6805,65** contro **6805,64** del kit. Nel wrap del primo pannello, dopo il link (ora «Nascondi dettagli
-  spedizione», `020a-minus-m`), il frame `collapse`: istanza di `steps` (516: le due voci con l'indirizzo lungo a 102) e
-  `col-sm-12` (pt 16, lati 12, centrata a xs) con `p.text-italic` (stile nuovo **`body/medium/italic`**, gemello di
-  `body/medium/regular` coi suoi legami) e `list-applfunction` (pt 10, pb 6) con due `li` (2/4/2/4) e `button-default`
-  `Size=xs, Padding=none` «Scarica» `base/017a-file-download-m` e «Condividi» `base/077a-share-m` (remote). Bottoni 81 · 95
-  contro 80,55 · 94,13: l'arrotondamento a intero della larghezza del testo.
-- ✅ **accordion** su tutte e quattro: «Informativa» `state=open`, testo del kit, `Content` `paddingBottom 16` (kit 8/16):
-  sm/md/lg **+192 · +192 · +168** alla cifra.
-- ⏸ **Da fare**: il dettaglio su sm/md/lg (+580). Lo script è quello della banda xs con `XS=false` (nota e bottoni a
-  sinistra) e gli id: wrap sm `I23629:178408;12580:49;23629:178413;22321:38;23629:178424;11763:3100;23629:178441`, md
-  `I23629:178609;…;23629:178625;11763:3100;23629:178643`, lg `I23629:178811;…;23629:178827;11763:3100;23629:178845`; il
-  link è già «Nascondi dettagli spedizione». ⚠ Le istanze di `button-default` vanno create **ora**, dalla main corretta
-  (`9175:60319`): quelle create mentre la main era `md` portavano un override d'altezza a 52 che nessun ricalcolo scioglie.
-- **Due difetti di libreria trovati e corretti nel giro**:
-  - `.steps-item` (6 varianti) era `FIXED 78`: un dettaglio su tre righe usciva dalla voce. Ora `HUG` con `minHeight 78`
-    (il kit: `8 + 24 + dettaglio − 2`, pavimento 78).
-  - `button-default`: le 40 varianti avevano di nuovo `label/md` (anche xs e hover), quindi la correzione del 27/09
-    non era rimasta. Rifatta: xs → `label/xs`, hover → `…-hover`, e verificata **via REST** (14/30 su xs, 16/46 su
-    default). Le varianti xs rendono 36 dopo un giro sul testo della main. ⚠ **La lettura via connettore dava `md`
-    anche dopo scritture riuscite**, mentre REST dava `xs`: un censimento degli stili si verifica sul REST. Cancello
-    identico 4/4 (le istanze sulle bande hanno lo stile per override).
+✅ **Bande aperte ridotte a quelle che portano qualcosa** (direttiva dell'utente, 28/09: «togli le versioni aperte che
+non danno valore aggiunto, al limite apri solo il primo accordion»). **Tolte 40 bande**: `serv-online-pagamenti` (il
+pilota), `serv-online-spedizioni`, `assistenza-chiamaci`, `scheda-default`, `landing`, `premium` — tutte lo stesso
+`pills-light-accordion-more.html`, sette voci identiche in `lorem`, e la prima nel kit è **già aperta a pagina chiusa** (Δ 0
+col solo primo item) —, `gamma` e `cerca-risultati` (la card nascosta è la copia di una card che sta altrove), `glossario`
+(card-default con testo finto), `bpol/carte` (stesso pannello filtri di `conti`). `vol-01` l'ha tolta l'utente.
+**Restano** `documentale` (primo item), `bpol/conti` (pannello filtri), `bacheca` (filtri con date), `cerca-spedizioni`
+(il dettaglio con la timeline: «Informativa», testo finto, richiusa).
+- ✅ **`cerca-spedizioni`** alla cifra: Δ **+652 · +580 · +580 · +580** (`sonda_aperto.mjs … '--solo=#collapse-dettaglio-01'`).
+  Da sm il wrap del pannello ha stacco 4, quindi il `collapse` porta `paddingTop 12`. Timeline `steps`, nota
+  `body/medium/italic`, «Scarica»/«Condividi» `button-default` xs.
+- ✅ **Tavole sovrapposte**: page `Pages` reimpaginata in una chiamata — righe a 80 con stacco 80 e altezza = la banda più
+  alta, sezioni rifilate (+80), sezioni in fila con stacco 80 (sette si restringono a 4046). Zero sovrapposizioni, zero bande
+  fuori sezione (REST).
+- ✅ **Showcase centrata** (commento `brand` lg): lo slot `container` di **`content wrap=flat`** allinea al centro
+  (`counterAxisAlignItems: CENTER`), così le colonne `col-structure` morsettate (`col-md-10 col-md-push-1` e `col-lg-10
+  col-lg-push-1`) rendono 80 a md e 97 a lg come il kit, su `brand`, `scheda-default`, `form-01`, `form-02`, `form-privacy`,
+  `vol-01`. `glossario` md/lg ha l'override `MIN` sullo slot (il suo `col-md-10` non ha push). ⚠ La REST ha letto `x 0` fino a
+  che non ho toccato i consumatori: geometria stantia dopo la scrittura sulla main.
+- ✅ **Link dentro un `<p>`** (rilievo dell'utente): nel kit sono **tutti** `#0047BB` sottolineati peso 400 (43 su 19 pagine,
+  `tools/gate/__pa.mjs`). Riconosciuti per **contesto** (18 caratteri prima, 12 dopo, dal DOM), non per stringa: la stessa
+  frase compare anche fuori dal link. **168 link** portati a sottolineato + `VariableID:9037:24464`, **96 occorrenze non-link**
+  riportate allo stato della versione delle 20:36 (una prima passata per stringa ne aveva sottolineate di troppo). Verifica
+  REST: 168/168 e 96/96. Resta **«Visualizza il contenuto nascosto»** di `ui-elements-form`, che in Figma non si trova come
+  testo.
 
-⏸ **Tavole sovrapposte sulla page `Pages`** (rilievo dell'utente, 28/09). Censite via REST: nessuna sovrapposizione fra
-sezioni, **5 coppie di bande sovrapposte** dentro una sezione e **11 bande che escono dal fondo** della propria sezione.
-Tutte le bande «aperte» stanno sulla riga della propria pagina ma sono più alte, e invadono la riga sotto (`landing`/`premium`,
-`conti`/`carte`, `scheda-default`/`documentale`, `glossario`/`documentale`, `serv-online-pagamenti`/`-spedizioni`). La
-correzione, da fare **dopo** `cerca-spedizioni` (che allunga di nuovo tre bande): in ogni sezione le righe si raggruppano per
-`y`, si ricollocano dall'alto a 80 con stacco 80 e altezza di riga = la banda più alta; la sezione si rifila a fondo + 80. Le
-`x` non cambiano, e nemmeno le `x` delle sezioni (la fila è a una riga sola, stacco 80).
-
-⏸ **Commenti Figma aperti (5, tutti dell'utente, 26/09 sera), letti dal punto in cui sono appuntati e confrontati col kit**:
-1. **`menu` md e `menu-detail` md, «non si deve vedere»**: sotto il pannello del menu (914) si vede la pagina. Nel kit
-   `#content-menu` è **`position: fixed`, alto tutto il viewport** dal 108: colonne fino al fondo (bianche, la terza azzurra)
-   e a destra un **velo nero al 50%**. Da fare: il pannello e le colonne fino al fondo della tavola, col velo.
-2. **`menu-detail` md, «fix»** (terza colonna): in Figma le voci del terzo livello sono **riquadri bianchi**, nel kit sono
-   **link semplici** sull'azzurro, a passo 42.
-3. **`menu` xs, «non si deve vedere (fill)»**: sulla pillola dell'indirizzo di `safari-toolbar` il livello `Fill` del vetro
-   rende un riempimento scuro. Da fare: spegnere `Address Bar › BG › Fill` sulla main (le due varianti).
-4. **`brand` lg, «fix centratura»**: il `panel-showcase` è 97 px a sinistra rispetto al kit, che lo allinea alla card sopra
-   (colonna centrata). Da fare: centrare la riga. E nel kit il paragrafo ha un **link** («non consectetur nibh interdum»)
-   e un **grassetto** («Pellentesque quis») che in Figma mancano.
-Risoluzione: la REST non spunta i thread (404); a lavoro fatto si rispondono o si cancellano, perché sono dell'utente.
+⏸ **Commenti ancora da chiudere** (3 su 5; `brand` fatto):
+1. **`menu` md e `menu-detail` md, «non si deve vedere»**: nel kit `#content-menu` è `position: fixed` alto tutto il
+   viewport dal 108, colonne fino al fondo e **velo nero al 50%** a destra; in Figma il pannello si ferma a 914.
+2. **`menu-detail` md, «fix»**: le voci del terzo livello sono riquadri bianchi, nel kit link semplici sull'azzurro.
+3. **`menu` xs, «non si deve vedere (fill)»**: spegnere `Address Bar › BG › Fill` di `safari-toolbar` (due varianti).
+E su `brand` il paragrafo della showcase ha nel kit anche il **grassetto** «Pellentesque quis», che in Figma manca.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
