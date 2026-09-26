@@ -1235,6 +1235,8 @@ scrittura non sia quella.*
   default materializzato (il primo figlio). ⚠ Si perdono anche gli **override sullo slot** delle istanze (un
   `paddingBottom: 8` su due bande): li trova solo il cancello delle altezze. ⚠ E **il nome del layer SLOT È il nome della
   property**: rinominare i layer non unifica niente, crea property omonime (il «Conflicting property names»).
+  ⚠ E il contenuto parcheggiato che ha l'altezza **`FIXED`** torna **collassato** (le quattro slide di `hero-homepage` a
+  md: 470 → 25, −370/−445 per pagina): prima di spostarlo si legge `height`, dopo si riscrive.
 - ⚠ **Appiattire una riga `HORIZONTAL` trasforma il `FILL` in larghezza del figlio in `FILL` in ALTEZZA** (26/09): è
   `layoutGrow = 1`, che nel nuovo genitore `VERTICAL` vale sull'altro asse; in un genitore che hugga il figlio collassa a
   100 e il contenuto sborda. Dopo ogni spostamento fra assi diversi si riscrivono i due sizing.

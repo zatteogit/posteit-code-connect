@@ -7184,6 +7184,11 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   migrate col contenuto parcheggiato e rimesso, due override di slot ripristinati (`serv-online-*` sm, `paddingBottom 8`),
   template Code Connect semplificato (`getSlot('Advantage')`), cancello identico 4/4. Pagine: `a03`/`a04`/`a05`/`b03`/
   `b04`/`b05`/`gamma`/`serv-online-*` al **100%**, `a01`/`a06`/`b01`/`b02` al 71%.
+  ✅ Stessa procedura su `hero-homepage` (`Slide MD`, `Slide MD Wide` → `Slide`, 4 istanze md di `home`, `landing`,
+  `premium`, `milano-cortina`; template semplificato). ✅ `scheda-default`: `col-structure` (la `col-md-10`, token
+  `recipe/xs-12-md-10`) aggiunto anche a xs e sm nelle fasce 1, 2, 3, 6, dove vale la colonna piena. ✅ `documentale`:
+  `ul list-file list-black list-tailback` e `li list-file-pdf col-6` ridotti (la regola voleva un trattino in ogni
+  parola e il tag non ce l'ha).
   ⚠ **Aperti, e sono del componente, non della pagina**: (a, storico) `hero-intro` aveva lo slot dei vantaggi **per variante**
   (`Advantage Default`, `Advantage SM A`, `Advantage XS B`, …): su ogni scheda Concept A/B la banda che usa uno slot
   diverso non corrisponde alle altre, ed è il residuo più grande di `a0x`/`b0x`/`menu`; si chiude solo ricostruendo il
