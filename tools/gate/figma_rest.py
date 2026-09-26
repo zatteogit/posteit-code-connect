@@ -141,6 +141,48 @@ def cmd_percorsi(args):
             print('  %s  %s' % (b, r.replace('/body#1/main#1', '')))
 
 
+def sbordi_frame(doc, tol=0.5):
+    """Nodi VISIBILI che escono in orizzontale dal primo antenato che ritaglia (o dalla banda).
+    Un nodo spento e il suo sottoalbero non contano: non si vedono."""
+    out = []
+    def w(x, clip):
+        if x.get('visible', True) is False:
+            return
+        bb = x.get('absoluteBoundingBox')
+        if x['type'] == 'SLOT':
+            # ⚠ La REST riporta per uno SLOT dentro un'istanza la scatola della MAIN (lo slot `header` largo 1200
+            # su una banda da 414): non e' la resa. Lo slot si attraversa e si giudicano i figli.
+            for c in x.get('children', []):
+                w(c, clip)
+            return
+        if bb and clip and (bb['x'] < clip['x'] - tol or bb['x'] + bb['width'] > clip['x'] + clip['width'] + tol):
+            out.append((x['name'], x['type'], round(bb['x'] - clip['x'], 1), round(clip['x'] + clip['width'] - bb['x'] - bb['width'], 1), x.get('layoutSizingHorizontal')))
+            return
+        nclip = bb if (x.get('clipsContent') and bb) else clip
+        for c in x.get('children', []):
+            w(c, nclip)
+    bb = doc['absoluteBoundingBox']
+    for c in doc.get('children', []):
+        w(c, bb)
+    return out
+
+
+def cmd_sbordi(args):
+    banda = args[0]
+    fr = [(n, nome) for n, nome, b in bande() if b == banda]
+    tot = 0
+    for i in range(0, len(fr), 13):
+        N = nodi([n['id'] for n, _ in fr[i:i + 13]])
+        for fid, v in N.items():
+            d = v['document']
+            s = sbordi_frame(d)
+            tot += len(s)
+            print('%s\t%s\t%s\t%d' % (d['name'].split(' · ')[0].split(' ' + chr(8212))[0], num_js(d['absoluteBoundingBox']['width']), num_js(d['absoluteBoundingBox']['height']), len(s)))
+            for x in s[:6]:
+                print('    ', x)
+    print('sbordi totali', tot)
+
+
 def cmd_nodo(args):
     depth = int(args[args.index('--depth') + 1]) if '--depth' in args else None
     ids = [a for a in args if re.match(r'^[\w:;I-]+$', a) and ':' in a]
@@ -150,4 +192,4 @@ def cmd_nodo(args):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    {'altezze': cmd_altezze, 'percorsi': cmd_percorsi, 'nodo': cmd_nodo}[sys.argv[1]](sys.argv[2:])
+    {'altezze': cmd_altezze, 'percorsi': cmd_percorsi, 'nodo': cmd_nodo, 'sbordi': cmd_sbordi}[sys.argv[1]](sys.argv[2:])
