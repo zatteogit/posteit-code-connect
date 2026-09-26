@@ -10323,6 +10323,24 @@ non ha stacco sopra: il margine 17,6 dell'ultima voce in doppia colonna è già 
 gli item aperti (spedizioni, assistenza-chiamaci, scheda-default, landing, premium, gamma, cerca-risultati, glossario,
 bacheca, conti, carte, vol-01, serv-online-pagamenti) **restano come sono**: sono fedeli, solo più lunghe del necessario.
 
+⏸ **`cerca-spedizioni` aperta, a metà (27/09, fermata sul limite del connettore).** Bande aperte clonate:
+`23629:178202` (xs, x 4046) · `:178407` (sm) · `:178608` (md) · `:178810` (lg), nella sezione `Cerca` (⚠ va allungata alla
+fine: la xs aperta scende oltre il fondo). Si apre **un** dettaglio spedizione (`#collapse-dettaglio-01`) e **un** item
+dell'accordion (`#collapse01`, «Informativa» e «Legenda» hanno lo stesso testo). Kit, con
+`sonda_aperto.mjs /pages/posteit-area/cerca/cerca-spedizioni.shtml '--solo=#collapse-dettaglio-01, #collapse01'`:
+**Δ +1012 · +772 · +772 · +748**, di cui l'accordion +360 · +192 · +192 · +168 e il dettaglio +652 · +580 · +580 · +580.
+- **Fatto**: «Informativa» `state=open` sulle quattro bande, testo del kit nel `Body`. **Da fare subito**: `paddingBottom`
+  dello slot `Content` a **16** sulle quattro istanze (la main porta 32/40/48; il kit è 8 + testo + 16, testo 336/168/168/144,
+  quindi il Δ oggi è 376/216/224/200 contro 360/192/192/168).
+- **Da fare**: il dettaglio. Il link «Dettagli spedizione» del primo pannello → «Nascondi dettagli spedizione» con
+  `020a-minus-m` (`10528:15820`); sotto, un frame `collapse` (VERTICAL): `paddingTop 16`, istanza di **`steps`**
+  (`11668:221`, già con i sei stati e i testi del kit) `FILL`, stacco **16**, `p.text-italic` «Spedizione Poste Delivery
+  Standard International» (16/24 corsivo, 48 a xs · 24 da sm), stacco **6**, riga `list-applfunction` alta **50** (pt 4,
+  bottoni 40, pb 6) con «Scarica» (`017a-file-download-m`) e «Condividi» (`077a-share-m`), `btn-xs btn-default`, li
+  89 e 102 compreso il padding 5 del `list-inline`; nota e bottoni hanno 12 di rientro per lato (la colonna), **centrati a
+  xs** e a sinistra da sm. Somma: 16+516+16+48+6+50 = **652** · 16+468+16+24+6+50 = **580**. Sonda di dettaglio:
+  `tools/gate/__cs.mjs` (non tracciata).
+
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
 Richiesta dell'utente: vedere se esistono versioni aggiornate delle utility browser su macOS 27, iOS and iPadOS 27 e
