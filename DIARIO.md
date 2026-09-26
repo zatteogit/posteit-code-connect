@@ -25834,3 +25834,12 @@ Direttiva: «odio i nomi con le note». Nomi ripuliti dentro i componenti di lib
 2 514 istanze rinominate col set), documentazione e chiavi escluse, i layer letti da Code Connect protetti. Note
 archiviate in `docs/descrizioni-archivio/note-dai-nomi.md`. Zero residui; cancello identico 4/4 (1451243761 ·
 3716707128 · 1553767267 · 3976820568). Convergenza fra bande 35% → 47%.
+
+### Giro 423, coda — pagine armonizzate e `hero-intro` a slot unico
+
+`bpol/carte`, `bacheca-messaggio`, `posteid` al 100% dei percorsi comuni (fasce nominate dall'id del kit, elementi
+`hidden-*` tenuti spenti in tutte le bande, `nested` a un wrap convertite a `flat` con le spaziature misurate sul DOM);
+`col` mancanti a xs su schede B, `menu`, `cerca`; 603 nomi con nota negli interni d'istanza riportati alla main (e
+rimediati dove la main nominava l'asset sbagliato: icone per componente, foto per `imageHash`). `hero-intro` portato a
+uno slot solo con la procedura parcheggio → unificazione → reinserimento (trappola nuova in `CLAUDE.md`). Cancello
+identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).

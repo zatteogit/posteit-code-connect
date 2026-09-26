@@ -1226,6 +1226,15 @@ scrittura non sia quella.*
   ricorsiva **non termina** (errore «API error trying to convert error message»). Il documento e la resa sono integri, la
   vista per id nudo è giusta. Ogni camminata dopo uno spostamento va scritta con l'insieme dei visitati, e il rilevatore è
   `x.parent.id !== genitoreDiCamminata.id`.
+- ⚠⚠ **Togliere uno SLOT da una main DISTRUGGE il contenuto autorato che le istanze ci avevano messo** (26/09, provato in
+  sandbox): nessun parcheggio, l'id nudo non risolve più. Per unificare slot per variante (`hero-intro`, 5 slot → 1,
+  26 istanze): **prima** si porta il contenuto autorato fuori, in un frame di parcheggio sulla page (senza rileggere il
+  nodo nella stessa chiamata); poi si estrae la variante, le si crea uno slot con lo **stesso nome** di quello condiviso,
+  ci si spostano i figli di default del vecchio, si toglie il vecchio e si riappende (la property si fonde); si
+  cancellano le property orfane sul SET; si rimette il contenuto e, in una chiamata dopo, si toglie **per posizione** il
+  default materializzato (il primo figlio). ⚠ Si perdono anche gli **override sullo slot** delle istanze (un
+  `paddingBottom: 8` su due bande): li trova solo il cancello delle altezze. ⚠ E **il nome del layer SLOT È il nome della
+  property**: rinominare i layer non unifica niente, crea property omonime (il «Conflicting property names»).
 - ⚠ **Appiattire una riga `HORIZONTAL` trasforma il `FILL` in larghezza del figlio in `FILL` in ALTEZZA** (26/09): è
   `layoutGrow = 1`, che nel nuovo genitore `VERTICAL` vale sull'altro asse; in un genitore che hugga il figlio collassa a
   100 e il contenuto sborda. Dopo ogni spostamento fra assi diversi si riscrivono i due sizing.

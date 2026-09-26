@@ -7180,7 +7180,11 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   `recipe/xs-12-sm-10` o `xs-12-md-10`). **Convergenza complessiva 54%** (cancello identico 4/4). ⚠ Un censimento a
   `skipInvisibleInstanceChildren` di default **non vede i nodi spenti** e sottostima le pagine che li usano per i
   `hidden-*` (`bpol/carte`: 38% contro 97% contandoli, che è ciò che il multi-select di Figma fa).
-  ⚠ **Aperti, e sono del componente, non della pagina**: (a) `hero-intro` ha lo slot dei vantaggi **per variante**
+  ✅ **(a) chiusa il 26/09**: `hero-intro` ha ora **uno** slot `Advantage` su 18 varianti (erano 6 property), 26 istanze
+  migrate col contenuto parcheggiato e rimesso, due override di slot ripristinati (`serv-online-*` sm, `paddingBottom 8`),
+  template Code Connect semplificato (`getSlot('Advantage')`), cancello identico 4/4. Pagine: `a03`/`a04`/`a05`/`b03`/
+  `b04`/`b05`/`gamma`/`serv-online-*` al **100%**, `a01`/`a06`/`b01`/`b02` al 71%.
+  ⚠ **Aperti, e sono del componente, non della pagina**: (a, storico) `hero-intro` aveva lo slot dei vantaggi **per variante**
   (`Advantage Default`, `Advantage SM A`, `Advantage XS B`, …): su ogni scheda Concept A/B la banda che usa uno slot
   diverso non corrisponde alle altre, ed è il residuo più grande di `a0x`/`b0x`/`menu`; si chiude solo ricostruendo il
   set con uno slot unico (combine), con la migrazione di ~44 istanze. (b) `abstract-advantage` ha una `row` in più
