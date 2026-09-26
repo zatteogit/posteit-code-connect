@@ -10467,11 +10467,18 @@ riprodurlo vorrebbe dire documentare un difetto. Resta il fatto utile, costante 
 **centra sull'innesco** e sta a **10px** (la freccia) dal suo lato.
 ⚠ **Da eseguire sul componente `popover` (22645:162), quattro varianti** — la scrittura non è partita perché il
 connettore ha raggiunto il limite giornaliero:
-1. il riquadro `popover` ha il bordo `OUTSIDE`, quindi in layout conta **142×100** contro i **144×102** del kit
-   (padding 1 + bordo 1 per lato): `strokeAlign = 'INSIDE'`, `strokesIncludedInLayout = true` (la ricetta della
-   superficie);
+1. ~~bordo `OUTSIDE` → `INSIDE`~~ **RITIRATA dopo lo shot** (rilievo dell'utente: «se cambi il bordo ne modifichi
+   l'aspetto»). Misurato a ×4 (`scratchpad/popover-shot/`, `prima_*` da REST, `kit_*` dal DOM a 1440): fondo dipinto
+   **142 in tutti e due**, bordo semitrasparente **fuori** dal fondo in tutti e due. Il kit dichiara
+   `background-clip: padding-box`, cioè proprio il bordo che non si stende sul grigio: **`OUTSIDE` è la sua
+   traduzione**, e `INSIDE` avrebbe messo il nero al 20% sopra `#5D5E61`, cancellando il filo chiaro. Il 142×100 in
+   layout è solo l'ingombro, che su un overlay posizionato non decide niente. *La ricetta della superficie vale per i
+   pannelli OPACHI su fondo pagina; un bordo semitrasparente con `background-clip: padding-box` è l'altro caso.*
+   Resta un residuo nominato: la **freccia è 1px più corta** in Figma (108,75 contro 109,75 col `top`, 150,75 contro
+   151,75 col `right`);
 2. il `Title` è `FIXED 99` e va sempre a capo; nel kit `.popover-title` segue il testo e allarga il palloncino
    (168,94 con «Dismissible popover»), mentre `.popover-content` resta 140 (`core.css:9833`): `Title` in
    `WIDTH_AND_HEIGHT` con `maxWidth = 244` (276 del tetto − 2 di bordo − 2 di padding − 28 di padding del titolo).
 Prova dopo la scrittura: istanza usa-e-getta `placement=right`, `has-title`, titolo «Dismissible popover», testo di
-115 caratteri → **168,94 × 229** come il kit da sm (oggi 142×257). Poi il cancello, per i consumatori.
+115 caratteri → **168,94 × 229** come il kit da sm (oggi 142×257; in layout 166,94 × 227, perché il bordo resta
+fuori). Poi lo shot «dopo» dalla REST contro `prima_*` (senza titolo deve essere identico al pixel), e il cancello.
