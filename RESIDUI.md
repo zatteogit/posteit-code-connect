@@ -7189,6 +7189,12 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   `recipe/xs-12-md-10`) aggiunto anche a xs e sm nelle fasce 1, 2, 3, 6, dove vale la colonna piena. ✅ `documentale`:
   `ul list-file list-black list-tailback` e `li list-file-pdf col-6` ridotti (la regola voleva un trattino in ogni
   parola e il tag non ce l'ha).
+  **Stato a fine giro (26/09)**: convergenza complessiva **57%** (35% a inizio lavoro), **23 pagine su 51 al 100%**, cancello
+  identico 4/4. Le più basse e il perché: `ui-elements-form` 33% (la vetrina, da fare banda per banda), `documentale` 37%
+  (lista `list-tailback` a colonne CSS da sm, come `cerca`), `bpol/carte` 38% contando senza gli spenti (97% con),
+  `scheda-default` 47%, `home` 49% (varianti di `carousel-services` con alberi interni diversi: `services` a xs,
+  `slick-list` da sm), `cerca` 49%, `approfondimento` 50% (`figure-table` a xs è `table-responsive-viewport`: resa del
+  kit), `hub-indice` 55%, `menu-detail` 55%.
   ⚠ **Aperti, e sono del componente, non della pagina**: (a, storico) `hero-intro` aveva lo slot dei vantaggi **per variante**
   (`Advantage Default`, `Advantage SM A`, `Advantage XS B`, …): su ogni scheda Concept A/B la banda che usa uno slot
   diverso non corrisponde alle altre, ed è il residuo più grande di `a0x`/`b0x`/`menu`; si chiude solo ricostruendo il
