@@ -25810,3 +25810,12 @@ Pilota su `content-cards` → solo un cambio di nome, righe di card dichiarate c
 gli involucri neutri. Fatti 46 a sm con cancello identico, ma lo spostamento fra slot annidati lascia la vista per percorso
 dell'API in alias sul `body` radice (camminate ricorsive che non terminano): 48 alias residui su 10 pagine, documento e resa
 integri. Sospesa in attesa di decidere se proseguire.
+
+### Giro 423 (26/09) — bande a primo livello e involucri tolti, per il multi-edit fra bande
+
+Richiesta dell'utente: selezionando un elemento in una banda, «Select matching layers» deve prendere lo stesso elemento
+nelle altre tre. Causa principale trovata sul criterio di Figma: le bande erano antenate dei layer, e il loro nome
+differisce per banda. Portate a primo livello nelle sezioni (204, cancello identico). Involucri neutri tolti su xs, sm, md e
+lg (231 in tutto, vetrina esclusa), con un collasso a `index` dovuto al `layoutGrow` che cambia asse, corretto. Convergenza
+dei percorsi comuni: 35% (43% con nomi normalizzati); il resto sono bande costruite in modo diverso, da armonizzare pagina
+per pagina.

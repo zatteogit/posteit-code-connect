@@ -7122,6 +7122,26 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   dichiarato e genitore di camminata. ⚠ E dopo l'appiattimento il `body` del frame resta alla scatola vecchia (+100 su
   `glossario`, +646 su `brand`) finché non si tocca un nodo autorato **dentro quel frame**. Restano 80 involucri a sm e
   tutti quelli di xs, md e lg: da riprendere solo con una forma di spostamento che non produca alias.
+
+  🟡 **Ripresa il 26/09, con lo scopo dichiarato dall'utente: far funzionare «Select matching layers» fra le quattro
+  bande.** Il criterio di Figma (help center, *Identify matching objects*): stesso nome, stessa posizione, **tutti gli
+  antenati con lo stesso nome** eccetto i frame di primo livello, e solo dentro la stessa sezione. Le bande stavano in
+  `SECTION › Container › <pagina> › <pagina> — <banda>`: il frame di banda era un ANTENATO, col suffisso diverso per
+  costruzione, quindi **nessun layer poteva corrispondere**. ✅ **Le 204 bande sono ora a primo livello nella loro
+  sezione** (tolti `Container`, `pagine — …` e i 50 frame di pagina, puri involucri d'impaginazione; stesse coordinate,
+  stesso ordine, cancello identico 4/4). ⚠ Senza l'auto-layout del contenitore, una banda che cresce non spinge più giù
+  la fila sotto: l'ordine della tavola va ricontrollato quando un'altezza cambia.
+  ✅ **Involucri neutri tolti su tutte e quattro le bande, vetrina esclusa**: xs 83, sm 57, md 48, lg 43. ⚠ Trappola
+  pagata: appiattendo una riga `HORIZONTAL` il figlio `FILL` porta con sé `layoutGrow = 1`, che nel genitore `VERTICAL`
+  diventa `FILL` IN ALTEZZA — su `index` la colonna del nono blocco è collassata a 100 (−268 a xs, −148 a sm); riportata
+  a `HUG`, cancello identico 4/4. Gli alias della vista per percorso si sono riassorbiti da soli; la guardia che li salta
+  (`figlio.parent.id === involucro`) resta nello script.
+  **Misura della convergenza** (percorsi di nomi comuni a tutte e quattro le bande, vetrina esclusa): **35%**, 43% con i
+  nomi normalizzati (istanze = nome del set, frame senza nota fra parentesi). Le radici di divergenza residue NON sono
+  involucri: sono **bande costruite in modo diverso** per la stessa pagina (`assistenza-chiamaci` ha la riga del
+  pannello in quattro forme), fasce mancanti in una banda che spostano gli indici (`assistenza-home` xs), colonne strette
+  solo da md (`col-md-10`, che restano mentre a xs/sm sono sparite), nomi divergenti e slot con nome per variante
+  (`Slide` / `Slide Default`). Restano anche la vetrina (54 involucri a sm, tutti a xs/md/lg).
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

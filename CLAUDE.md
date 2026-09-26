@@ -1226,6 +1226,12 @@ scrittura non sia quella.*
   ricorsiva **non termina** (errore «API error trying to convert error message»). Il documento e la resa sono integri, la
   vista per id nudo è giusta. Ogni camminata dopo uno spostamento va scritta con l'insieme dei visitati, e il rilevatore è
   `x.parent.id !== genitoreDiCamminata.id`.
+- ⚠ **Appiattire una riga `HORIZONTAL` trasforma il `FILL` in larghezza del figlio in `FILL` in ALTEZZA** (26/09): è
+  `layoutGrow = 1`, che nel nuovo genitore `VERTICAL` vale sull'altro asse; in un genitore che hugga il figlio collassa a
+  100 e il contenuto sborda. Dopo ogni spostamento fra assi diversi si riscrivono i due sizing.
+- **«Select matching layers» richiede che TUTTI gli antenati abbiano lo stesso nome, esclusi i frame di primo livello, e
+  lavora solo dentro una sezione** (help center Figma). Per questo le 204 bande stanno a primo livello nella loro sezione
+  (26/09): il loro nome porta la banda e non deve essere un antenato.
 - ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
 - ⚠ **`cornerRadius` su un VECTOR è un NO-OP silenzioso, e il legame si posa lo stesso** (18/09,
   la traccia dello slider): scritto 999, rilegge **0**, e `setBoundVariable('topLeftRadius', …)`
