@@ -10262,11 +10262,19 @@ la banda aperta si fa **clonando la banda chiusa** (a destra della lg, x 4046 ·
 vecchio per posizione nella successiva). `scheda-default` ha lo stesso testo e altezze diverse (946 · 754 · 762 · 720:
 da misurare prima), `landing`/`premium` un altro contenuto.
 - `serv-online-spedizioni — xs aperto` (`23585:38`): ✅ pannello 970 → 4090 (+3120, lo stesso delta del pilota).
-- ⚠ **A METÀ** `— sm aperto` (`23585:144319`), `— md aperto` (`23585:145392`), `— lg aperto` (`23585:146454`): il
-  pannello aperto è inserito all'indice 4 dello slot `main`, e il **vecchio `content-panel` chiuso è ancora all'indice 5**
-  (770 · 770 · 728) — la rimozione si è fermata al limite giornaliero del connettore. Alla ripresa: togliere
-  `ms.children[5]` dopo aver controllato nome e altezza, poi verificare +1824 · +1824 · +1536 contro la banda chiusa.
-- Poi `assistenza-chiamaci` (sezione `Assistenza` da allargare a 8012 e le sezioni a destra da spostare di +3966).
+- ✅ `serv-online-spedizioni` sm/md/lg (`23585:144319` · `145392` · `146454`): +1824 · +1824 · +1536.
+- ✅ `assistenza-chiamaci` (`23587:731` · `2883` · `4728` · `6633`): +3120 · +1824 · +1824 · +1536; sezione `Assistenza`
+  allargata a 8012, le sezioni a destra spostate di +3966.
+- ✅ `scheda-default` (`23588:38` · `5159` · `9939` · `14681`): stesso pannello interno (930) ma `content-panel` con
+  `paddingBottom` di pagina (16 · 24 · 32 · 32 contro i 40 del pilota) — copiato dal pannello chiuso sul clone; +3120 ·
+  +1824 · +1824 · +1536. Sezione `Scheda prodotto e pagine di supporto` allargata.
+- ✅ `landing` (`23591:38` · `3648` · `6846` · `10043`) e `premium` (`23591:170370` · `172726` · `175014` · `177343`):
+  stessi delta. Sezione `Landing e Iniziative` allargata.
+Cancello a 414 identico dopo tutte e sei (2219740741 · 2106819070 · 922286886 · 2391667777).
+**Restano** i contenuti diversi dal pilota, da comporre voce per voce dal kit: `documentale` (3+1 accordion, tab da
+valutare), `vol-01` (1+1 accordion e un collapse), `cerca-spedizioni` (2 accordion + 5 collapse), i sei collapse singoli
+(`gamma`, `glossario`, `bacheca`, `conti`, `carte`, `cerca-risultati`), i tab di `brand` e `scheda-default`, e `posteid`
+per ultimo (chiede componenti che non esistono).
 - ⚠ **Il censimento conta per difetto dove i collapse sono ANNIDATI**: su `posteid` dentro l'accordion «Le tue credenziali
   SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
   vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.

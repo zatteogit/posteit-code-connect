@@ -25952,3 +25952,12 @@ un **`min-height`** del kit letto come interlinea (`.form-control-static` 40, e 
 per rack), e una colonna `FIXED` col contenuto centrato dove il kit la fa crescere dal padding. Tutte e tre invisibili a
 414: *un difetto che la larghezza di riferimento non esercita si trova solo stringendo*. Main a 360 alla cifra su tutte
 e tre le pagine. Il resize della board non raggiunge il contenuto dello slot `main` finché non si tocca un padding.
+
+### Giro 427 — bande aperte in serie, e il giro di pulizia comincia dalle variabili (27/09)
+
+Sei pagine su 14 di §123 hanno lo stesso accordion del pilota: la banda aperta si fa clonando la chiusa e sostituendo il
+`content-panel` con quello aperto del pilota, **copiando il padding del pannello chiuso** (è di pagina: 16 su
+`scheda-default`, 40 altrove). Delta identici al pilota su 24 bande, cancello a 414 identico. Per la pulizia (richiesta
+dell'utente): audit delle variabili via REST (`/variables/local` risponde; `/styles` dà solo i 21 pubblicati), e il
+primo fatto è che **tre variabili marcate `⛔ DEPRECATA` sono ancora i carrier vivi della main `header`** — la
+descrizione dichiarava la struttura a due rami, e il modello legava ancora i token vecchi. Classe §7, il rovescio.
