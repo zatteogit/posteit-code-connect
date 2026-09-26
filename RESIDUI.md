@@ -10271,6 +10271,18 @@ da misurare prima), `landing`/`premium` un altro contenuto.
 - ✅ `landing` (`23591:38` · `3648` · `6846` · `10043`) e `premium` (`23591:170370` · `172726` · `175014` · `177343`):
   stessi delta. Sezione `Landing e Iniziative` allargata.
 Cancello a 414 identico dopo tutte e sei (2219740741 · 2106819070 · 922286886 · 2391667777).
+**Collapse singoli** (delta misurati con `tools/gate/sonda_aperto.mjs`, controllo positivo sul pilota alla cifra):
+- ✅ `gamma` (`23593:1336` · `2509` · `3798` · `5091`): **+604 · +321 · +325 · +289** come il kit. La card nascosta era un
+  segnaposto con l'aspetto della sorella `mode-img-top`; ora è il clone della card di `brand` che rende
+  `cards-detailed-bg-02` (589 · 298 · 302 · 266, già alla cifra), anche nelle bande chiuse (nascosta), e la `col` porta
+  il `paddingBottom` delle sorelle. Link «Nascondi» con `020a-minus-m` (remota).
+- ✅ `cerca-risultati` (`23596:38` · `1907` · `3446` · `4850`): **+616 · +333 · +317 · +317**. La `col` del collapse era
+  vuota: ci va `cards-detailed-bg-stretched-00`, cioè il clone della prima card; bottone «Nascondi» + meno.
+- ✅ `glossario` (`23596:179435` · `180303` · `181123` · `181988`): **+552 · +672 · +528 · +480**. Le tre voci del
+  `#result-f` non esistevano: tre `card-default` coi testi del kit (nascoste nelle bande chiuse).
+- ✅ `bacheca` (`23598:179928` · `180765` · `181527` · `182273`): **+315 · +111 · +111 · +111**. Il collapse dei filtri
+  era una `col` vuota: tre `text-field` (Dal e Al con `012a-calendar-month-m` e nota `gg/mm/aaaa`, Codice Spedizione),
+  impilati a xs e in una GRID 12 con span 3 da sm; l'istanza rende già 112/92 come la `.form-group-abs` del kit.
 **Restano** i contenuti diversi dal pilota, da comporre voce per voce dal kit: `documentale` (3+1 accordion, tab da
 valutare), `vol-01` (1+1 accordion e un collapse), `cerca-spedizioni` (2 accordion + 5 collapse), i sei collapse singoli
 (`gamma`, `glossario`, `bacheca`, `conti`, `carte`, `cerca-risultati`), i tab di `brand` e `scheda-default`, e `posteid`
