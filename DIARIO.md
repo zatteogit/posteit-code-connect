@@ -25924,3 +25924,11 @@ RESIDUI §126.
 altro include, testi `FIXED 356` nella tab di brand. Stress 360: 37 pagine su 51 come il kit, sbordi 48. Dichiarati la
 nota legale in corsivo (rasterizzazione), il float di `scheda-default`, il menu. Aperta la sezione Popover/Modals che
 manca alla vetrina `ui-elements-form`. Cancello a 414 invariato (1622668577 · 2106819070 · 922286886 · 2391667777).
+
+### Giro 425 — Safari sulle bande xs
+
+Dalle due istanze del kit iOS 27 appoggiate dall'utente su `Extra`: `safari-status-bar` e `safari-toolbar` (86, campo
+`poste.it`, zona dell'home indicator). In testa e in coda alle 51 bande xs: +148 su 47, +54 su `form-esito-01`, menu
+con la toolbar ancorata al fondo. Sezioni di `Pages` ricollocate. Nuovo baseline: 2219740741 · 2106819070 ·
+922286886 · 2391667777. Prima, lo stesso giorno: il titolo del `popover` che segue il testo, con shot prima/dopo dalla
+REST identici al pixel.

@@ -10275,6 +10275,21 @@ xs crescono; il cancello va rifatto sul nuovo baseline, e la crescita dev'essere
 **tutte le bande xs**, eventualmente sm. ⏸ In attesa che il kit iOS 27 sia **collegato al file** (oggi risulta solo
 disponibile: da script non si collega e la ricerca non ne dà le chiavi).
 
+✅ **Eseguita il 27/09.** L'utente ha appoggiato sulla page `Extra` due istanze remote del kit iOS 27 — `Status bar -
+iPhone 17 Pro` (402×62) e `Accessory Bar - iPhone/URL` (402×48). Ne sono nati due componenti locali, costruiti su
+istanze remote (la regola degli asset è rispettata: niente è ricostruito):
+- **`safari-status-bar`** (`23553:120`): la barra di stato a tutta larghezza, fondo `color/display/surface/default`;
+- **`safari-toolbar`** (`23553:135`): la barra dell'indirizzo in basso — `Done`, cursore e «cancella» spenti, il campo
+  mostra `poste.it` centrato, 4 sopra e **34 sotto** per la zona dell'home indicator: **86** come la toolbar di Safari.
+  È più povera di quella vera (niente tasti laterali: il pezzo del kit non li ha) e l'home indicator non è disegnato
+  (il kit non l'ha fornito): due semplificazioni dichiarate.
+Applicati alle **51 bande xs**, in testa e in coda al flusso: **+148 su 47 bande**, **+54** su `form-esito-01` (pagina
+corta, prima tenuta a 896 dal `minHeight`), **0** su `menu` e `menu-detail`, che sono alte un viewport: lì la toolbar è
+`ABSOLUTE` ancorata al fondo (`MAX`) e il pannello `#content-menu` è sceso di 62 sotto l'header. Sezioni della page
+`Pages` ricollocate a righe (stacco 80, margini 80), zero sovrapposizioni. **Nuovo baseline del cancello**, parte 0:
+**2219740741** (somma 215 041,8493); le altre tre invariate (2106819070 · 922286886 · 2391667777). Non applicate: le
+bande sm (iPad) e i drawer.
+
 ## §125 — Larghezze delle bande (26/09)
 
 ✅ Decise e scritte in `CLAUDE.md` (xs 414, sm 768, md 1024, **lg 1440**). Eseguita la migrazione di lg: 51 bande + la banda
