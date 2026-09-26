@@ -10242,3 +10242,19 @@ breakpoint:
 `scheda-default` (7), `documentale` (2), `conti`/`carte` (2); **glossario escluso** per decisione dell'utente.
 Troncamenti (`line-clamp` che taglia): **zero**. I link «scopri di più» contati dalla sonda sono navigazione, non
 contenuto nascosto.
+
+**Pilota in corso — `serv-online-pagamenti`, interrotto il 26/09 dal limite di chiamate Figma del piano** (stato riletto
+prima dell'interruzione; ⚠ dopo un'interruzione si rilegge, non si ri-esegue):
+- kit: i sette pannelli sono identici a «Tempi» (stesso testo), `main` aperto **6503 · 4251 · 4185 · 3785** contro chiuso
+  3383 · 2427 · 2361 · 2249 (cioè +520 · +304 · +304 · +256 per pannello). ⚠ In Figma «Tempi» aperto vale chiusa **+517**
+  a xs e **+253** a lg: 3 px in meno per pannello, compensati altrove a riposo (la pagina chiusa torna col kit). Da misurare
+  sulla banda aperta finita: se esce −18, il difetto è della voce aperta.
+- fatto: frame `serv-online-pagamenti — xs aperto` (**23463:126284**), clone della xs, a x 4100 della sezione `Servizi
+  online` (⚠ **fuori dai bordi**: la sezione va allargata a 8080 e le sezioni a destra spostate di +4020); sette voci a
+  `state=open` con le etichette conservate; `box-editable-area` di «Tempi» clonato nelle voci **Prezzi** e **Formati**.
+- da fare sulla xs: clonare il contenuto nelle voci Rimborsi, Giacenze, Monitoraggio, Documenti (uno slot per chiamata);
+  togliere **per posizione** il `Body` di default (primo figlio) nelle sei voci; portare il padding dello slot a quello di
+  «Tempi» (8/24 invece di 8/32). Poi sm, md, lg allo stesso modo, e il confronto con `main` del kit aperto.
+- ⚠ **Il censimento conta per difetto dove i collapse sono ANNIDATI**: su `posteid` dentro l'accordion «Le tue credenziali
+  SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
+  vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.
