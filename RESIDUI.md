@@ -10278,11 +10278,15 @@ disponibile: da script non si collega e la ricerca non ne dà le chiavi).
 ✅ **Eseguita il 27/09.** L'utente ha appoggiato sulla page `Extra` due istanze remote del kit iOS 27 — `Status bar -
 iPhone 17 Pro` (402×62) e `Accessory Bar - iPhone/URL` (402×48). Ne sono nati due componenti locali, costruiti su
 istanze remote (la regola degli asset è rispettata: niente è ricostruito):
-- **`safari-status-bar`** (`23553:120`): la barra di stato a tutta larghezza, fondo `color/display/surface/default`;
-- **`safari-toolbar`** (`23553:135`): la barra dell'indirizzo in basso — `Done`, cursore e «cancella» spenti, il campo
-  mostra `poste.it` centrato, 4 sopra e **34 sotto** per la zona dell'home indicator: **86** come la toolbar di Safari.
-  È più povera di quella vera (niente tasti laterali: il pezzo del kit non li ha) e l'home indicator non è disegnato
-  (il kit non l'ha fornito): due semplificazioni dichiarate.
+- **`safari-status-bar`** (`23553:120`): `Status bar - iPhone`, senza fondo (la pagina si vede sotto, come nel kit);
+- **`safari-toolbar`** (`23553:135`, 86): `Toolbar - Bottom - Safari` (indietro · indirizzo `poste.it` con lettura e
+  ricarica · altro) con dietro `Scroll Edge Effect - Soft` (`Edge=Bottom`) e sopra `Home Indicator` ancorato al fondo.
+⚠ **La prima versione era sbagliata**, e l'ha detto l'utente appoggiando su `Extra` l'esempio `Safari` del kit
+(`23556:131919`): avevo usato `Accessory Bar - URL`, che è la barra della **tastiera** mentre si scrive l'indirizzo, e
+la `Status bar - iPhone 17 Pro` con la Dynamic Island disegnata dentro (nell'esempio la disegna la cornice). I pezzi
+giusti stanno **dentro** il componente `Safari`: rifatto il contenuto dei due main, le altezze restano 62 e 86 e il
+cancello è identico. *Un pezzo con la forma giusta e il nome plausibile non è il pezzo giusto: il riferimento è la
+composizione del kit, non l'elenco dei suoi componenti.*
 Applicati alle **51 bande xs**, in testa e in coda al flusso: **+148 su 47 bande**, **+54** su `form-esito-01` (pagina
 corta, prima tenuta a 896 dal `minHeight`), **0** su `menu` e `menu-detail`, che sono alte un viewport: lì la toolbar è
 `ABSOLUTE` ancorata al fondo (`MAX`) e il pannello `#content-menu` è sceso di 62 sotto l'header. Sezioni della page

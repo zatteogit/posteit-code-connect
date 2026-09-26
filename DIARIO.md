@@ -25932,3 +25932,6 @@ Dalle due istanze del kit iOS 27 appoggiate dall'utente su `Extra`: `safari-stat
 con la toolbar ancorata al fondo. Sezioni di `Pages` ricollocate. Nuovo baseline: 2219740741 · 2106819070 ·
 922286886 · 2391667777. Prima, lo stesso giorno: il titolo del `popover` che segue il testo, con shot prima/dopo dalla
 REST identici al pixel.
+Poi, sull'esempio dell'utente (il componente `Safari` del kit): i due main rifatti coi pezzi veri — `Status bar -
+iPhone` senza fondo, `Toolbar - Bottom - Safari` con `Scroll Edge Effect` e `Home Indicator`. Altezze invariate,
+cancello identico.
