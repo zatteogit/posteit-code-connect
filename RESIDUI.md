@@ -10458,3 +10458,20 @@ le vedevano perché chiamavano `ssi_inline.py` con `pages/…` invece di `/pages
 percorso con la barra: **corretto lo strumento** (percorso normalizzato). La causa vera del −48 è da ricercare con la
 sonda corretta; `landing`/`premium` −15,5 (nella coppia `content-multiwrap`, da isolare); `posteid` +5,7 (interlinea del
 valore 24 contro 22 e la colonna del logo). Cancello a 414 invariato: 1622668577 · 2106819070 · 922286886 · 2391667777.
+
+**27/09 — popover: decisione e correzione pronta.** L'utente: le modali in Figma **no**; il popover solo se sensato
+aperto. Valutato con la misura (`tools/gate/sonda_popover_pos.mjs`, `scratchpad/popover-pos.json`, un popover aperto
+per volta, 414/768/1024/1440): **la pillola aperta non si costruisce**. Nel kit si apre un palloncino per volta (sei
+stati × quattro bande) e 4 inneschi su 6 lo aprono **fuori dallo schermo** a xs (difetto del kit, CENSIMENTO §52):
+riprodurlo vorrebbe dire documentare un difetto. Resta il fatto utile, costante a tutte le bande: il palloncino si
+**centra sull'innesco** e sta a **10px** (la freccia) dal suo lato.
+⚠ **Da eseguire sul componente `popover` (22645:162), quattro varianti** — la scrittura non è partita perché il
+connettore ha raggiunto il limite giornaliero:
+1. il riquadro `popover` ha il bordo `OUTSIDE`, quindi in layout conta **142×100** contro i **144×102** del kit
+   (padding 1 + bordo 1 per lato): `strokeAlign = 'INSIDE'`, `strokesIncludedInLayout = true` (la ricetta della
+   superficie);
+2. il `Title` è `FIXED 99` e va sempre a capo; nel kit `.popover-title` segue il testo e allarga il palloncino
+   (168,94 con «Dismissible popover»), mentre `.popover-content` resta 140 (`core.css:9833`): `Title` in
+   `WIDTH_AND_HEIGHT` con `maxWidth = 244` (276 del tetto − 2 di bordo − 2 di padding − 28 di padding del titolo).
+Prova dopo la scrittura: istanza usa-e-getta `placement=right`, `has-title`, titolo «Dismissible popover», testo di
+115 caratteri → **168,94 × 229** come il kit da sm (oggi 142×257). Poi il cancello, per i consumatori.

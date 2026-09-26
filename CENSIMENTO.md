@@ -1233,3 +1233,20 @@ poco più scura (intorno a `#DE7200`) regge 3:1 su entrambe le superfici senza c
 `includes-da/object/pills-light-genericform-table.html:492`, quarta sottocolonna del secondo piano di
 intestazione: `Vemduto` dove le altre tre dicono `Prodotto` / `Venduto`. È un refuso di contenuto e
 non tocca la resa; il template Code Connect di `table-row_pianeti` emette «Venduto» e lo dichiara.
+
+### §52 · I popover della vetrina escono dallo schermo: Bootstrap 3 non ribalta il lato (27/09)
+
+`includes-da/object/pills-light-popover.html`: sei inneschi con `data-container="body"` e `data-placement` fisso
+(`left`, `top`, `bottom`, `right`) oppure assente, che in Bootstrap 3 vale `right`. Senza `auto` il lato non si
+ribalta quando manca spazio, e misurato sul DOM (`tools/gate/sonda_popover_pos.mjs`, dati in
+`scratchpad/popover-pos.json`, un popover aperto per volta):
+
+| innesco | 414 | 768 | 1024 | 1440 |
+|---|---|---|---|---|
+| `Popover left` | esce a sinistra | esce | esce | dentro |
+| `Popover right` | esce a destra | esce | dentro | dentro |
+| `eliminabile al click` (auto → right) | esce | dentro | dentro | dentro |
+| `eliminabile … custom template` | esce | esce | dentro | dentro |
+
+Dove esce, il palloncino viene anche **stretto** dallo spazio che resta (144 invece di 168,94) e il titolo va a capo.
+Rimedio nel kit: `data-placement="auto right"` (o `auto left`), che Bootstrap 3 supporta.
