@@ -25909,3 +25909,11 @@ col rapporto bloccato. Confronto foglia per foglia kit ⇄ Figma (sonda_delta su
 cause. Stress 360: sbordi 118 → 100, `ui-elements-form` +661 → −72. Cancello a 414 identico (2855453306 · 2106819070 ·
 922286886 · 2391667777).
 
+
+### Giro 424, quarta coda — le misure di un dispositivo dentro i componenti
+
+Card appuntamento in GRID 7/5 (lo span non si lega a variabili: md/lg dichiarati), `media` che va a capo, `outcome`,
+`hero-content-double`, `text-field-otp`, `card-bg-config-01` senza larghezze da 414; `cerca-mappa` a tutta larghezza;
+12 `.grid-row` spostate su `breakpoint=xs`; `box-rack` di posteid in `HUG`; tre immagini `img-responsive` con rapporto
+bloccato. Stress 360: sbordi 100 → 52. Cancello a 414: 1622668577 · 2106819070 · 922286886 · 2391667777. Dettaglio in
+RESIDUI §126.

@@ -10399,3 +10399,40 @@ della card), `assistenza-chiamaci` (`media-left`, h2 «Cliente Business»), `hub
 +96 contro kit), `b04` (le specifiche boxed), `bacheca-messaggio` (+39), `cerca-mappa` (25 sbordi di `col` `FIXED`),
 `home` (`circle-holder` dell'hero, 12 sbordi).
 
+
+**27/09, quarto passaggio.** Stress 360: sbordi nuovi 100 → **52**, pagine come il kit 31 → **32/51** (da rimisurare:
+l'ultimo giro di correzioni è posteriore alla corsa). Chiusi:
+- **card appuntamento** (`card-appointment-office`, `-consultant`): le righe `col-xs-7`/`col-xs-5` (indirizzo, etichetta
+  col tag/icona) erano `FIXED 197,67`, cioè la misura di 414. Ora sono **GRID 12 colonne** (gap legato a
+  `tech/grid/gutter-width`, span 7/5, traccia di riga `HUG`) e l'intestazione porta i 16 del `me-3` come `paddingRight`
+  (nel kit l'`h3` inline va a capo perché il suo margine destro sta sulla riga). ⚠ A md/lg il kit dice `col-md-8/4`: lo
+  span non si lega a una variabile (`setBoundVariable('gridColumnSpan')` → «Unknown field», provato), quindi resta 7/5 a
+  tutte le bande — a md/lg la card è pareggiata `FIXED 275` e il testo non muove niente, ma è una differenza di
+  larghezza **dichiarata**. ⚠ Convertendo a GRID il frame resta `FIXED` in altezza e la traccia nasce `FLEX`: vanno
+  portati a `HUG` tutti e due, o il contenuto cresce e la riga no;
+- **`media family=object`**: `media-body` `HUG` con testi `WIDTH_AND_HEIGHT` non andava mai a capo. Ora `FILL`, testi
+  `HEIGHT`, `ms-2` (8) a sinistra e il `margin-bottom` del `p` (8) in fondo: a 360 il blocco cresce 53 come il kit;
+- **`outcome` xs**: `Description` `FIXED 390` → `FILL` (kit `col-xs-12`);
+- **`hero-content-double` xs**: `FIXED 412` (la somma del contenuto a 414) → `HUG`;
+- **`cerca-mappa`/`-risultati`**: la barra filtri è `col-md-10 p-0` in una riga a margini negativi, cioè a tutta
+  larghezza: slot `container` a padding 0 su quelle due bande, `col` `FILL`, e `row-cards` col proprio padding legato a
+  `tech/grid/margin`;
+- **righe `.grid-row sm-md-lg` con figli `FIXED 356` sulle bande xs** (9 su `ui-elements-form`, 1 su `login`, 1 su
+  `bpol/conti`, 1 in `box-summary_account` di `bpol/carte`): `breakpoint=xs`, figli `FILL`;
+- **righe `gx-3` negli slot `Fields` di `bacheca`**: `FIXED 313` (slot + 16 dei margini negativi) → `FILL` con le colonne
+  a padding 0 (il −8 della riga annulla l'8 della cella);
+- **`text-field-otp`**: `label-container`/`supporting-text-container` `FIXED 321` → `FILL` sulle 6 varianti;
+- **`card-bg-config-01`** xs/sm: `heading` `FIXED 372` → `FILL`;
+- **`bpol/carte`**: intestazione e binario del carosello `FIXED 390` → `FILL` (le slide restano fisse);
+- **`bacheca-messaggio`**: il segnaposto `img-responsive` 1090×300 → `FILL` col rapporto bloccato;
+- **`posteid`**: i `box-rack` `FIXED` all'altezza del kit (97/119) → `HUG` col residuo nel `paddingBottom` (29, 27: i 2px
+  di differenza sono l'interlinea del valore, 24 in Figma contro 22 per riga nel kit — aperto, v. sotto); il logo SPID è
+  un `img-responsive` (`FILL`, tetto 172, rapporto bloccato): −4,49 come il kit.
+**Dichiarati, non difetti**: il cerchio dell'hero Concept A (`picture::before` 530px fissi, ritagliato da `<main>` anche
+nel kit, 12 sbordi); il bottone di `card-posteid-data` (309 fisso anche nel kit, sborda dalla card a 360); le tab di
+`documentale` (scorrono); i caroselli `slick` (a02, scheda-default, index, home, brand, bpol/carte).
+Restano aperti: `ui-elements-form` −48 (da cercare fra i blocchi: le foglie tornano), `bacheca-messaggio` +24, `b04`
+hero +20, `brand` (`content-panel` −24, `content` +20), `scheda-default` pannello +24, `menu` −198 (drilldown),
+l'interlinea del valore di `card-posteid-data` (24 contro 22). Cancello a 414: parte 0 **1622668577** (somma
+207883,8494: le 51 bande xs identiche alla base dello stress alla cifra; lo scarto di 0,0117 in somma sull'impronta di
+inizio giro è un relayout rinfrescato, non geometria) · 2106819070 · 922286886 · 2391667777.
