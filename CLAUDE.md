@@ -1402,6 +1402,9 @@ scrittura non sia quella.*
   giro successivo stava per rifare. Il rilevatore non è la memoria né il diario — è il **confine del
   piano**: il lotto escludeva 4 nodi su un token diverso, e quei 4 erano gli unici rimasti col vecchio
   modello. *Un censimento difettoso non riproduce il confine di un piano; un'esecuzione sì.*
+- ⚠⚠ **Anche un `use_figma` RIFIUTATO dall'utente può essere già stato applicato** (27/09): la rimozione delle barre
+  di Safari da 66 frame, fermata con «non voglio procedere», era scritta — l'ha rivelata uno screenshot alto 148 in meno.
+  Dopo un rifiuto si rilegge lo stato (REST) prima di andare avanti, come dopo un timeout.
 - ⚠ **Un `use_figma` andato in timeout, o che risponde «internal error», PUÒ aver applicato
   TUTTO** — successo **dieci volte** (la decima il 12/09: la rimozione di `push-1`, otto carrier e property, data per fallita e trovata gia' applicata alla rilettura). *Dopo un errore si rilegge lo stato, non si ri-esegue*:
   è la ragione per cui ogni passata va scritta **idempotente**.
@@ -1963,7 +1966,7 @@ kit). Le board a misura fissa (`menu`, drawer) portano l'altezza legata o portat
 `safari-toolbar` (86) in coda — cioè sono **148 più alte del documento del kit** (i menu no: toolbar
 ancorata al fondo). ⚠ **In vista prototipo le barre sono FISSE** (direttiva dell'utente, 27/09): nel flusso restano due aree vuote,
 `status-bar-safe-area` (62) e `toolbar-safe-area` (86), e le due istanze sono gli **ultimi due figli**, `ABSOLUTE`,
-`STRETCH/MIN` e `STRETCH/MAX`, con `numberOfFixedChildren = 2` sul frame. ⚠ **Restano nelle tavole** (decisione dell'utente, 27/09): valutato di toglierle per tenere la tavola uguale al documento del kit, e scartato — il costo (148 da togliere nei confronti xs, due percorsi divergenti in «Select matching layers») è accettato. La toolbar resta visibile di default. La toolbar ha `state=default` (86, pagina ferma) e `state=minimized` (50, la ridotta di Safari mentre si scorre): il prototipo non ha un trigger di scroll (`ON_SCROLL` rifiutato), quindi la ridotta si mostra, non si anima. In questo runtime `scrollBehavior` **non
+`STRETCH/MIN` e `STRETCH/MAX`, con `numberOfFixedChildren = 2` sul frame. ⚠ **Restano nelle tavole** (decisione dell'utente, 27/09): valutato di toglierle per tenere la tavola uguale al documento del kit, e scartato — il costo (148 da togliere nei confronti xs, due percorsi divergenti in «Select matching layers») è accettato. La toolbar resta visibile di default. Dietro la barra di stato c'è lo `Scroll Edge Effect - Soft` `Edge=Top` remoto (il vetro), gemello di quello `Edge=Bottom` della toolbar: a pagina ferma non si vede, si vede quando il contenuto ci scorre sotto. La toolbar ha `state=default` (86, pagina ferma) e `state=minimized` (50, la ridotta di Safari mentre si scorre): il prototipo non ha un trigger di scroll (`ON_SCROLL` rifiutato), quindi la ridotta si mostra, non si anima. In questo runtime `scrollBehavior` **non
 esiste** (solleva): il carrier è `numberOfFixedChildren`, che fissa i figli in cima alla pila dei layer. Una banda xs
 nuova si fa così, o la toolbar scorre via con la pagina. Un confronto d'altezza xs col kit toglie quei 148, o accusa ogni pagina; lo stress test non se ne
 accorge perché lavora sulla differenza fra due larghezze. **Larghezze di verifica**, non bande: **375** (prima in

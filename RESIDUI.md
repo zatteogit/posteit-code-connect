@@ -10390,6 +10390,11 @@ bordo stirato a 50, home indicator al fondo). Il prototipo non si anima allo scr
 ON_PRESS · ON_DRAG · ON_MEDIA_END · MOUSE_* · AFTER_TIMEOUT`, `ON_SCROLL` rifiutato (misurato). ⚠ Lo screenshot del set
 disegna lo `Scroll Edge Effect` a metà su fondo grigio: geometria giusta, sulle bande la resa è pulita.
 
+✅ **Vetro dietro la barra di stato** (27/09, rilievo dell'utente): `safari-status-bar` ha in fondo alla pila lo `Scroll Edge
+Effect - Soft` remoto con `Edge=Top`, `ABSOLUTE` `STRETCH/STRETCH` 414×62. ⚠ Nello stesso giro una rimozione delle barre,
+rifiutata dall'utente, risultava **applicata** (parte 0 tornata a 1622668577, l'impronta di prima delle barre): ripristinate
+su 66 frame (+148 su 63, +54 su `form-esito-01`, 0 sui due menu), cancello di nuovo **2219740741** alla cifra.
+
 ## §125 — Larghezze delle bande (26/09)
 
 ✅ Decise e scritte in `CLAUDE.md` (xs 414, sm 768, md 1024, **lg 1440**). Eseguita la migrazione di lg: 51 bande + la banda

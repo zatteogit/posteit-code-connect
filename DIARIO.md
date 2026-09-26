@@ -25979,3 +25979,4 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - **`documentale` sm/md/lg aperte** e ritorno a **un solo item aperto** anche a xs (direttiva dell'utente): RESIDUI §123.
 - **`safari-toolbar` state=minimized** (50): RESIDUI §124.
 - Barre di Safari: valutato di toglierle dalle tavole xs (o di nascondere la toolbar di default), **l'utente ha deciso di lasciarle** come sono.
+- Vetro (`Scroll Edge Effect` `Edge=Top`) dietro `safari-status-bar`; ripristino delle barre dopo una rimozione rifiutata ma applicata (RESIDUI §124).
