@@ -10266,4 +10266,11 @@ Safari (community Figma). Stato misurato: **nel file non c'è nessuna utility br
 REST su tutte le page, bande comprese: zero nodi e zero componenti remoti con safari/browser/status bar/window/mockup…),
 e il file è abbonato solo alle due library Poste. Fra le library disponibili all'organizzazione ci sono già **iOS and
 iPadOS 27** e **macOS 27** (oltre alle 26); **Safari** non è fra le library: è un file community da duplicare.
-In attesa di sapere dall'utente dove stanno le utility da aggiornare.
+Aggiornamento (26/09): le utility esistenti sono in **«UI Library - Corporate»** (`utility-safari-navigation-bar-iphone`,
+402×62, **solo la barra di stato**; `-ipad`, 1024×72, barra in alto del disegno pre-iOS 26), library non collegata a questo
+file. Il file **Safari (Community)** (`5tlGmjRtutrwrLpGYRPTM7`, non pubblicato) ha il disegno attuale: `Toolbar - Bottom -
+Safari` (86 · 50 ridotta · Loading, property URL), barra di stato 62, home indicator 34, set `Safari` iPhone 402×874.
+**Decisioni dell'utente**: fonte = kit **iOS and iPadOS 27** (istanze remote); le barre **spingono la pagina** (le bande
+xs crescono; il cancello va rifatto sul nuovo baseline, e la crescita dev'essere identica su ogni banda). Da applicare a
+**tutte le bande xs**, eventualmente sm. ⏸ In attesa che il kit iOS 27 sia **collegato al file** (oggi risulta solo
+disponibile: da script non si collega e la ricerca non ne dà le chiavi).
