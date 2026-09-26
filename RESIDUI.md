@@ -10258,3 +10258,12 @@ Da fare, nello stesso modo: `serv-online-spedizioni`, `assistenza-chiamaci`, `pr
 - ⚠ **Il censimento conta per difetto dove i collapse sono ANNIDATI**: su `posteid` dentro l'accordion «Le tue credenziali
   SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
   vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.
+
+## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
+
+Richiesta dell'utente: vedere se esistono versioni aggiornate delle utility browser su macOS 27, iOS and iPadOS 27 e
+Safari (community Figma). Stato misurato: **nel file non c'è nessuna utility browser** riconoscibile dal nome (ricerca
+REST su tutte le page, bande comprese: zero nodi e zero componenti remoti con safari/browser/status bar/window/mockup…),
+e il file è abbonato solo alle due library Poste. Fra le library disponibili all'organizzazione ci sono già **iOS and
+iPadOS 27** e **macOS 27** (oltre alle 26); **Safari** non è fra le library: è un file community da duplicare.
+In attesa di sapere dall'utente dove stanno le utility da aggiornare.
