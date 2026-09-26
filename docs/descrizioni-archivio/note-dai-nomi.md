@@ -161,3 +161,48 @@ e i nomi marcati (`→ … (equivalente di libreria)`, `SEGNAPOSTO`, `::before`/
 
 Seconda passata: `frecce → arrows`, `azioni → actions`, `riga con rowspan=N → row rowspan=N`, `Corpo → body`,
 `flex … → div` (liste di sole utility), `span#id… → span`, `btn Scarica Excel/Pdf → btn`, `x > .y → y`.
+
+## Interni d'istanza nelle bande (26/09, seconda passata)
+
+La prima passata non entrava negli interni delle istanze, e lì 603 sottolivelli portavano un nome con nota come
+**override d'istanza**. Riportati al nome del nodo corrispondente nella main; dove la main nomina l'asset di
+default e non quello mostrato, il nome è stato preso da ciò che il nodo mostra davvero: le icone scambiate col nome
+del loro componente (`ico-generic-sim`, `-risparmio`, `-document`, `-ppay`, 190 nodi), le foto per `imageHash` contro
+il catalogo della page Asset (`cards-picture-01`, `-01a`, `-01b`, `-02`, `-03`, `-04`, 108 nodi).
+
+| nome vecchio (override) | nome ora | n |
+|---|---|---:|
+| abstract-advantage · pt-3 (utility di pagina; nel kit .abstract-advantage non ha padding proprio) — NON rimuovere | abstract-advantage | 48 |
+| abstract-advantage · nessuna utility su questa pagina — NON rimuovere | abstract-advantage | 16 |
+| abstract-advantage · pt-2 pt-3 (utility di pagina; …) | abstract-advantage | 8 |
+| label-container · override dichiarato: qui il kit NON ha .form-group-abs — la label e’ in FLUSSO (…) | label-container | 32 |
+| button-group/default (.panel-cards.mode-center) · pt 16 = .btn margin-top 8 + mt-2 · pb = margin del … | button-group/default | 16 |
+| Heading 3 · pb 4 = h3 margin-bottom 8 + margin-top -4 di ul.list-check (core.css) | Heading 3 | 8 |
+| wrap (paddingTop 24 = il margin-top del .picture-wrap, che il .panel-wrap-pre lascia uscire) | wrap | 12 |
+| picture-wrap (64: l'icona del kit, col margin-top 24 che il .panel-wrap-pre lascia uscire) | picture-wrap | 12 |
+| Content (gap 8 = h2 margin-bottom · pb 20 = margin-bottom di .panel-group) / (itemSpacing 24 = il mt-4 della colonna dei tab) / (paddingBottom 20 = margin-bottom di .panel-group) | Content | 16 |
+| media-body (pl 8 = il .ms-2 del kit) / — ms-2 (il kit avvolge titolo e testo in un div.ms-2: margin-left 8) | media-body | 8 |
+| Box · paddingBottom 16 = il mb-3 delle celle a xs (mb-2 = 8 da sm) | Box | 3 |
+| btn-container (pt = 24 di mt-4 + 8 di margin-top del .btn) | btn-container | 2 |
+| tag · .mb-2 (8) + 2 di discesa della riga inline | tag | 20 |
+| panel-body.mt-3 · il 16 e' il margin-top | p | 20 |
+| supporting-text-container · 33 = 8 (mt-2) + 24 (small 13,6/24) + 1 | supporting-text-container | 8 |
+| Figcaption · pb 24 = il «margin-bottom» della figcaption, che resta DENTRO il figure perche’ e’ un f… | Figcaption Bottom | 4 |
+| txt · pt 8 = il pt-2 della col-12 col-8 col-9 | txt | 7 |
+| top (heading + empty panel-body padding 16) | top | 5 |
+| svg (glifo, da scambiare per card) | svg | 10 |
+| discount-info (my-1 mt-2: margin-top 4 a xs, 8 da sm) | discount-info | 2 |
+| content (border-left: stroke 1px INSIDE incluso nel layout SUL NODO CHE PORTA IL PADDING — …) | content | 2 |
+| title + subtitle (paddingTop = margin-top dell'h1: qui il breadcrumb non c'e' e si vede) | title + subtitle | 4 |
+| img-verticale (pills-showcase-01a 310×650 — pills-light-showcase-left.html, ‹source min-width 768›) | img-verticale | 3 |
+| photo (content-abstract-02.png, 526×526 — page Asset) / (content-abstract-03.png — page Asset) | photo | 8 |
+| link/default (.btn.btn.btn-default.btn-link — 24) | button-default | 4 |
+| box-wrap (img ico-generic-patrimonio 25x25) | icon | 4 |
+| cards-content (equalize-3) | cards-content | 8 |
+| ico-cloud-online (kit: ico-cloud-online@2x, img-responsive m-auto) | ico-cloud-online → Risparmia tempo Copy (equivalente di libreria) | 4 |
+| radial-gradient .login-content (35% 35%, #eedc00) | radial-gradient .login-content | 2 |
+
+E nella libreria: `title + subtitlexx` → `title + subtitle` (7 frame, refuso), `payments-mastercard (48x32,59, la misura
+resa dal kit)` → `payments-mastercard`, `payments-ppevo (42x28, la misura resa dal kit)` → `payments-ppevo`, e le sei
+istanze remote `Risparmia tempo Copy` → `ico-cloud-online → Risparmia tempo Copy (equivalente di libreria)`, nella
+forma che la direttiva del 16/08 chiede per un equivalente.

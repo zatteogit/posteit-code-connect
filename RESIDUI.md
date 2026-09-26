@@ -7175,6 +7175,18 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   wrap convenzionale; il margine di 8 della colonna collassa a xs come nel kit); `posteid` 21% → **100%** (sei fasce
   `nested` a un solo wrap convertite a `flat`, spaziature del kit rimesse sullo `container` — 32 · 24/56 a sm, 32 ·
   32/64 a md-lg, misurate sul DOM — e la `grid-column` di xs/sm sostituita da un frame `col` come a md/lg).
+  ✅ Poi: `a01` 25 → 57%, `b01`-`b05` 28-31 → 65-100%, `menu`/`menu-detail` 30 → 58/52%, `cerca` 28 → 49% (a xs il
+  pannello del secondo blocco senza la `col` che le altre bande hanno: aggiunta, legata allo stesso token
+  `recipe/xs-12-sm-10` o `xs-12-md-10`). **Convergenza complessiva 54%** (cancello identico 4/4). ⚠ Un censimento a
+  `skipInvisibleInstanceChildren` di default **non vede i nodi spenti** e sottostima le pagine che li usano per i
+  `hidden-*` (`bpol/carte`: 38% contro 97% contandoli, che è ciò che il multi-select di Figma fa).
+  ⚠ **Aperti, e sono del componente, non della pagina**: (a) `hero-intro` ha lo slot dei vantaggi **per variante**
+  (`Advantage Default`, `Advantage SM A`, `Advantage XS B`, …): su ogni scheda Concept A/B la banda che usa uno slot
+  diverso non corrisponde alle altre, ed è il residuo più grande di `a0x`/`b0x`/`menu`; si chiude solo ricostruendo il
+  set con uno slot unico (combine), con la migrazione di ~44 istanze. (b) `abstract-advantage` ha una `row` in più
+  nelle varianti md-lg. (c) `cerca`: la lista dei link utili nel kit è **una** `ul.list-tailback` che il CSS divide in
+  colonne da sm; Figma la modella con due `grid-column` da sm e piatta a xs. (d) il drilldown di `menu`
+  mostra più livelli a md/lg: resa del kit, non si tocca.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del
