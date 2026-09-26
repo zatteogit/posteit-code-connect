@@ -7142,6 +7142,19 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   pannello in quattro forme), fasce mancanti in una banda che spostano gli indici (`assistenza-home` xs), colonne strette
   solo da md (`col-md-10`, che restano mentre a xs/sm sono sparite), nomi divergenti e slot con nome per variante
   (`Slide` / `Slide Default`). Restano anche la vetrina (54 involucri a sm, tutti a xs/md/lg).
+  ✅ **I cinque form armonizzati (26/09): `form-01`, `form-privacy`, `form-02`, `vol-01` al 100% di percorsi comuni,
+  `form-esito-01` al 63%** — e lì la divergenza è del kit: `#content-abstract` è `hidden-sm hidden-xs`, quindi esiste solo
+  a md/lg, e l'indice non ne risente perché conta solo fra fratelli omonimi. Tre interventi: lo stepper avvolto in
+  `row (CENTER) › col` col `maxWidth` sulla ricetta (`xs-12-lg-10`), un `btn-group-left` a xs attorno a secondario e
+  default, e **166 nomi normalizzati** (istanze = nome del set; frame senza note fra parentesi, senza ` — `/` · `, per le
+  liste di classi la classe più lunga non-utility). ⚠ Su `form-esito-01` la colonna `col-sm-10 col-sm-push-1` stava **a
+  sinistra** (dx 12 a sm/md/lg) dove il kit la centra: ora `row (CENTER) › col › Content` a tutte e quattro le bande,
+  scostamenti 0 · 62 · 80,34 · 97 contro 0 · 62 · 80,33 · 97 del DOM, **senza push** (la centratura la porta la riga).
+  Cancello identico 4/4. ⚠ Aperto: il cancello segnala `troppoGrandi` sulle quattro bande di `form-esito-01` — è
+  l'alias §82-a (i figli di `col`/`outcome` si leggono col `body` come genitore), documento integro (69-89 nodi con
+  l'insieme dei visitati); da ricontrollare, finora si è riassorbito da solo.
+  **Prossimo**: la passata di pulizia dei nomi con nota su tutto il file (l'utente: «odio i nomi con le note»), poi
+  l'armonizzazione pagina per pagina delle altre schermate.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

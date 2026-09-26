@@ -25819,3 +25819,11 @@ differisce per banda. Portate a primo livello nelle sezioni (204, cancello ident
 lg (231 in tutto, vetrina esclusa), con un collasso a `index` dovuto al `layoutGrow` che cambia asse, corretto. Convergenza
 dei percorsi comuni: 35% (43% con nomi normalizzati); il resto sono bande costruite in modo diverso, da armonizzare pagina
 per pagina.
+
+### Giro 423, coda — i form armonizzati per il multi-edit
+
+Cinque form: stepper in `row › col` centrata, `btn-group-left` a xs, 166 nomi normalizzati (istanze col nome del set, niente
+note nei nomi dei frame). Percorsi comuni alle quattro bande: 100% su quattro form, 63% su `form-esito-01`, dove l'abstract
+manca a xs/sm anche nel kit (`hidden-sm hidden-xs`). Trovato di passaggio un difetto di resa: la colonna centrata di
+`form-esito-01` stava a sinistra; ora centrata dalla riga, senza push, a 0 · 62 · 80,34 · 97. Cancello identico 4/4
+(1451243761 · 3716707128 · 1553767267 · 3976820568); alias §82-a su `form-esito-01`, documento integro.
