@@ -10436,3 +10436,22 @@ hero +20, `brand` (`content-panel` −24, `content` +20), `scheda-default` panne
 l'interlinea del valore di `card-posteid-data` (24 contro 22). Cancello a 414: parte 0 **1622668577** (somma
 207883,8494: le 51 bande xs identiche alla base dello stress alla cifra; lo scarto di 0,0117 in somma sull'impronta di
 inizio giro è un relayout rinfrescato, non geometria) · 2106819070 · 922286886 · 2391667777.
+
+**27/09, quinto passaggio.** Stress 360: sbordi nuovi 52 → **48**, pagine come il kit **37/51**. Chiusi:
+- **`bacheca`** (−48 → 0): le 24 istanze di `tile-field` (6 per banda) portavano gli slot `Label`/`Value` in override
+  `HUG` contro la main `FILL`, quindi il valore restava largo 269 in un campo da 243 e non andava a capo. Riportati a
+  `FILL` sulle quattro bande; unico consumatore con quell'override in tutto il file (censimento REST sulle 204 bande);
+- **`b04`**: i testi dei tre box di `abstract-advantage` erano quelli di `content-hero-00` («150Gb in 4G+», «Costo
+  mensile», «€8,99 e SMS»), non quelli della pagina («50Gb in 4G+», «A partire da», «€6,99»). Allineati sulle quattro
+  bande: il +20 dell'hero a 360 era il terzo box che andava a capo su testi non del kit. *Un difetto di contenuto si
+  presentava come un difetto di riflusso*;
+- **`brand`**: tre testi della tab verticale e l'`option` della select `FIXED 356/272` → `FILL`;
+- **`card-bg-config-01_stretch`** xs/sm: `heading` `FIXED 372` → `FILL` (gemello di `card-bg-config-01`).
+**Dichiarati**: `bacheca-messaggio` +24 — la nota legale in corsivo 13,6/24 va a capo una riga in più in Figma a
+larghezza identica (302 contro 301,75 del kit): rasterizzazione, non modello; `scheda-default` +24 — il testo attorno
+al float dell'immagine è diviso a mano in due TEXT tarati su 414 (un float CSS non ha un equivalente in auto-layout);
+`menu` −198 — la board è alta un viewport per decisione, il contenuto scorre.
+Aperti: `ui-elements-form` −48 — nel kit la vetrina ha una sezione **«Popover»** (bottoni inline che a 360 vanno su una
+riga in più, +60) e una «Modals» che in Figma **non esistono**: è un buco di copertura della vetrina, non di
+adattamento; `landing`/`premium` −15,5 (nella coppia `content-multiwrap`, da isolare); `posteid` +5,7 (interlinea del
+valore 24 contro 22 e la colonna del logo). Cancello a 414 invariato: 1622668577 · 2106819070 · 922286886 · 2391667777.

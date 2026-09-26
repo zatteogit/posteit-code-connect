@@ -25917,3 +25917,10 @@ Card appuntamento in GRID 7/5 (lo span non si lega a variabili: md/lg dichiarati
 12 `.grid-row` spostate su `breakpoint=xs`; `box-rack` di posteid in `HUG`; tre immagini `img-responsive` con rapporto
 bloccato. Stress 360: sbordi 100 → 52. Cancello a 414: 1622668577 · 2106819070 · 922286886 · 2391667777. Dettaglio in
 RESIDUI §126.
+
+### Giro 424, quinta coda — override HUG, testi copiati, float
+
+`tile-field` di bacheca con gli slot in override `HUG` (24, unici nel file), i testi dei box di `b04` copiati da un
+altro include, testi `FIXED 356` nella tab di brand. Stress 360: 37 pagine su 51 come il kit, sbordi 48. Dichiarati la
+nota legale in corsivo (rasterizzazione), il float di `scheda-default`, il menu. Aperta la sezione Popover/Modals che
+manca alla vetrina `ui-elements-form`. Cancello a 414 invariato (1622668577 · 2106819070 · 922286886 · 2391667777).
