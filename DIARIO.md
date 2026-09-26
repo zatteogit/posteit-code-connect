@@ -25978,3 +25978,4 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - **Barre Safari fisse in prototipo** (richiesta dell'utente): RESIDUI §124, CLAUDE.md «Le larghezze delle bande».
 - **`documentale` sm/md/lg aperte** e ritorno a **un solo item aperto** anche a xs (direttiva dell'utente): RESIDUI §123.
 - **`safari-toolbar` state=minimized** (50): RESIDUI §124.
+- Barre di Safari: valutato di toglierle dalle tavole xs (o di nascondere la toolbar di default), **l'utente ha deciso di lasciarle** come sono.
