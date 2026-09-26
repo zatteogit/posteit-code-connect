@@ -1250,3 +1250,13 @@ ribalta quando manca spazio, e misurato sul DOM (`tools/gate/sonda_popover_pos.m
 
 Dove esce, il palloncino viene anche **stretto** dallo spazio che resta (144 invece di 168,94) e il titolo va a capo.
 Rimedio nel kit: `data-placement="auto right"` (o `auto left`), che Bootstrap 3 supporta.
+
+### §53 · A 991 px esatti i caroselli `slick` passano al layout md (27/09)
+
+`poste-it.js:327-338` configura `.slick-scroll-items-evidence` con `slidesToShow: 8` e `responsive: [{ breakpoint: 991,
+settings: { slidesToShow: 6 } }, …]`. Slick applica un breakpoint solo per larghezze **strettamente minori** del valore,
+mentre il CSS del kit chiude sm con `max-width: 991px` (incluso). Quindi a 991 esatti la pagina è sm per il CSS e md per
+il carosello: i `keybtn` passano da 122 a 91 di larghezza, il testo va a capo una volta di più e il `min-height` sale a
+164. Misurato (`tools/gate/sonda_blocchi.mjs`, blocchi di `main` a 768/990/991): **identico a 768 fino a 990**, e a 991 +20 su
+`home`, `brand`, `myposte/index`, `bpol/conti`, `bpol/carte`, più +226 sullo `slick-h-scroll` di `myposte/index`.
+Rimedio nel kit: `breakpoint: 992` (e lo stesso scarto di 1 sugli altri `responsive` scritti sui bordi CSS).

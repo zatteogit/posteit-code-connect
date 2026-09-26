@@ -10318,7 +10318,7 @@ gli slot si attraversano. Esiti:
 |---|---|---:|---:|
 | xs | 360 | 219 | 1 / 51 |
 | xs | 767 | 44 (caroselli: slide `FIXED` 321, `carousel-services-item`) | 16 / 51 |
-| sm | 991 | 0 | 45 / 51 (`index` −246; `home`, `conti`, `carte`, `brand` −20: causa comune da trovare) |
+| sm | 991 | 0 | 45 / 51 → **51 / 51 al netto di un difetto del kit** (27/09): `index` −246 e `home`, `conti`, `carte`, `brand` −20 sono i caroselli `slick`, che a 991 esatti passano al layout md (breakpoint esclusivo contro `max-width: 991` del CSS; a 990 il kit è identico a 768) — CENSIMENTO §53 |
 | md | 1199 · 992 | 0 · 5 (`hero-homepage`, `hero-content-double` `FIXED`) | 50 / 51 |
 | lg | 1920 · 1200 | 0 · 25 decorativi (`pic-holder`, bolle, rail di Concept B) | 50 / 51 |
 

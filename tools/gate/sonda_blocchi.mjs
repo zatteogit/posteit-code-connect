@@ -1,46 +1,21 @@
-// Altezze dei blocchi di primo livello (header, figli di <main>, footer) di una pagina a più larghezze.
-// Serve a localizzare uno scarto d'altezza fra due larghezze della stessa banda.
-//   node tools/gate/sonda_blocchi.mjs <percorso .shtml> [--larghezze=360,414]
-//   node tools/gate/sonda_blocchi.mjs --tutte [--larghezze=360,414]   → scratchpad/blocchi/<larghezze>.json
+// sonda_blocchi.mjs — altezze dei figli diretti di <main> su cinque pagine del kit, a larghezze date.
+//   node tools/gate/sonda_blocchi.mjs 768,990,991 out.json
+// Nata per il salto a 991 dei caroselli slick (CENSIMENTO §53).
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
-import { unlinkSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-import { preparaPagina, attendiImmagini } from './eager.mjs'
-import { trovaChromium } from './chromium.mjs'
-const ROOT = new URL('../..', import.meta.url).pathname
-const KIT = join(ROOT, 'kit_posteit_current'), slug = '__blocchi.html'
-const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
-const LARG = arg('larghezze', '360,414').split(',').map(Number)
-const TUTTE = process.argv.includes('--tutte')
-const pagine = TUTTE ? readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n').map(r => r.split('\t')) : [['una', process.argv[2]]]
+import { unlinkSync, writeFileSync } from 'node:fs'
+const ROOT='/home/user/posteit-code-connect/'
+const { preparaPagina, attendiImmagini } = await import(ROOT+'tools/gate/eager.mjs')
+const { trovaChromium } = await import(ROOT+'tools/gate/chromium.mjs')
 const { chromium } = await import('playwright-core')
-const srv = spawn('python3', ['-m', 'http.server', '8332'], { cwd: KIT, stdio: 'ignore' }); await new Promise(r => setTimeout(r, 800))
-const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
-const tutto = {}, saltate = []
-try {
- for (const [nomePag, percorso] of pagine) {
-  const ris = {}
-  try { execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), percorso, slug], { cwd: ROOT, stdio: 'ignore' }) } catch (e) { saltate.push(nomePag); continue }
-  for (const W of LARG) {
-    const pg = await b.newPage({ viewport: { width: W, height: 900 } })
-    await preparaPagina(pg); await pg.goto(`http://localhost:8332/${slug}`, { waitUntil: 'networkidle' }); await attendiImmagini(pg)
-    ris[W] = await pg.evaluate(() => {
-      const h = e => Math.round(e.getBoundingClientRect().height * 100) / 100
-      const nome = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')
-      const out = []
-      for (const e of document.body.children) {
-        if (getComputedStyle(e).display === 'none' || !h(e)) continue
-        if (e.querySelector('main') && e.tagName !== 'MAIN') { for (const c of e.children) if (h(c)) out.push([nome(c), h(c)]) } else out.push([nome(e), h(e)])
-        const m = e.tagName === 'MAIN' ? e : null
-        if (m) for (const c of m.children) if (h(c)) out.push(['  ' + nome(c), h(c)])
-      }
-      return out
-    })
-    await pg.close()
-  }
-  tutto[nomePag] = ris
- }
-} finally { await b.close(); srv.kill(); try { unlinkSync(join(KIT, slug)) } catch (e) {} }
-if (TUTTE) { const d = join(ROOT, 'scratchpad', 'blocchi'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, LARG.join('-') + '.json'), JSON.stringify({ LARG, saltate, tutto }, null, 1)); console.log('pagine', Object.keys(tutto).length, 'saltate', saltate.join(',') || 0); process.exit(0) }
-const ris = tutto.una, [a, c] = LARG
-ris[a].forEach((r, i) => { const o = ris[c][i]; console.log(r[0].padEnd(60), r[1], o ? o[1] : '-', o ? Math.round((r[1] - o[1]) * 100) / 100 : '') })
+const KIT=join(ROOT,'kit_posteit_current')
+const P={index:'/pages/posteit-area/private/myposte/index.shtml',conti:'/pages/posteit-area/private/myposte/bpol/conti.shtml',carte:'/pages/posteit-area/private/myposte/bpol/carte.shtml',brand:'/pages/posteit/brand.shtml',home:'/pages/posteit/home.shtml'}
+const W=process.argv[2].split(',').map(Number);const out={}
+const srv=spawn('python3',['-m','http.server','8278'],{cwd:KIT,stdio:'ignore'});await new Promise(r=>setTimeout(r,800))
+const b=await chromium.launch({executablePath:trovaChromium(),args:['--no-sandbox']})
+try{for(const [k,p] of Object.entries(P)){const slug='__bk_'+k+'.html';execFileSync('python3',[join(ROOT,'tools','ssi_inline.py'),p,slug],{cwd:ROOT});out[k]={}
+ for(const L of W){const pg=await b.newPage({viewport:{width:L,height:1000}});await preparaPagina(pg)
+ await pg.goto(`http://localhost:8278/${slug}`,{waitUntil:'networkidle',timeout:45000});await attendiImmagini(pg)
+ out[k][L]=await pg.evaluate(()=>{const m=document.querySelector('main');return [...m.children].filter(e=>getComputedStyle(e).display!=='none').map(e=>[(e.id||e.className).toString().slice(0,40),Math.round(e.getBoundingClientRect().height*100)/100])})
+ await pg.close()} try{unlinkSync(join(KIT,slug))}catch(e){}}}finally{await b.close();srv.kill()}
+writeFileSync(process.argv[3],JSON.stringify(out))
