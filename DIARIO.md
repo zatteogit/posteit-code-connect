@@ -25961,3 +25961,18 @@ Sei pagine su 14 di §123 hanno lo stesso accordion del pilota: la banda aperta 
 dell'utente): audit delle variabili via REST (`/variables/local` risponde; `/styles` dà solo i 21 pubblicati), e il
 primo fatto è che **tre variabili marcate `⛔ DEPRECATA` sono ancora i carrier vivi della main `header`** — la
 descrizione dichiarava la struttura a due rami, e il modello legava ancora i token vecchi. Classe §7, il rovescio.
+
+
+## Giro 428 (27/09) — documentale xs aperto, `list-item family=file`, barre Safari fisse
+
+- **`documentale — xs aperto`**: Δ **+1512,4** contro **+1512,34** del kit. Gli item tornano a 987,6 · 719,4 · 482,2
+  (kit 987,56 · 719,38 · 482,19). Tre correzioni, tutte e tre misurate sul kit:
+  1. la `box-editable-area` sta **prima** degli elenchi, com'è nel DOM;
+  2. il margine fra i due `list-file` sta sul secondo (`paddingTop 16`);
+  3. l'ultimo item, senza il link, non ha il `paddingBottom 8`.
+- **`list-item family=file`**: `.list-file li a` ha `padding 3/0/3/35` e l'icona come **sfondo** 24 a `left 2px`
+  (`core.css:11076`), quindi la voce a una riga in 14/20 misura **26** e non 30. Nel modello l'`Indicator` è ora alto
+  20, con l'icona che sborda di 1 in alto (`clipsContent: false`, y −1 → icona a 2 dal bordo, come nel kit). In 16/24
+  la voce resta 30. ⚠ Il primo tentativo era sui padding di riga: **non propagano** alle istanze (override nascosti), e
+  va provato su un consumatore; l'ho annullato. Cancello identico: nessuna banda chiusa ha voci file a una riga visibili.
+- **Barre Safari fisse in prototipo** (richiesta dell'utente): RESIDUI §124, CLAUDE.md «Le larghezze delle bande».

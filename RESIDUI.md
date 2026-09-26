@@ -10350,6 +10350,14 @@ corta, prima tenuta a 896 dal `minHeight`), **0** su `menu` e `menu-detail`, che
 **2219740741** (somma 215 041,8493); le altre tre invariate (2106819070 · 922286886 · 2391667777). Non applicate: le
 bande sm (iPad) e i drawer.
 
+✅ **Barre fisse in vista prototipo (27/09, richiesta dell'utente).** Nel flusso le barre spingevano la pagina ma
+scorrevano con lei: in prototipo la toolbar si vedeva solo in fondo. Ora su **65 frame xs** (le 51 bande, le 13 aperte e il
+pilota aperto, che le barre non le aveva e le ha ricevute: +148) nel flusso restano `status-bar-safe-area` 62 e
+`toolbar-safe-area` 86 (vuote, `FILL`), e le due istanze sono gli ultimi due figli, `ABSOLUTE`, `STRETCH/MIN` e
+`STRETCH/MAX`, con `numberOfFixedChildren = 2`. `scrollBehavior` in questo runtime **non esiste**. Guardia per frame
+sull'altezza, cancello identico 4/4, resa sulla tela identica (screenshot di `documentale — xs`). ⚠ Da verificare
+**nel prototipo** con il preset iPhone 11 Pro Max: il dispositivo del prototipo non si imposta da script.
+
 ## §125 — Larghezze delle bande (26/09)
 
 ✅ Decise e scritte in `CLAUDE.md` (xs 414, sm 768, md 1024, **lg 1440**). Eseguita la migrazione di lg: 51 bande + la banda

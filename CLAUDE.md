@@ -1960,8 +1960,12 @@ Le portano `tech/viewport/default-width` e `default-height`. **Ogni board ha `mi
 footer c'è il fondo — **il footer NON si ancora in basso e il body non riempie**, perché è la resa del sito (fedeltà al
 kit). Le board a misura fissa (`menu`, drawer) portano l'altezza legata o portata al viewport, perché su un frame
 `NONE` il `minHeight` non agisce. ⚠ **Le 51 bande xs portano le barre di Safari** (27/09, RESIDUI §124): `safari-status-bar` (62) in testa e
-`safari-toolbar` (86) in coda, in flusso — cioè sono **148 più alte del documento del kit** (i menu no: toolbar
-ancorata al fondo). Un confronto d'altezza xs col kit toglie quei 148, o accusa ogni pagina; lo stress test non se ne
+`safari-toolbar` (86) in coda — cioè sono **148 più alte del documento del kit** (i menu no: toolbar
+ancorata al fondo). ⚠ **In vista prototipo le barre sono FISSE** (direttiva dell'utente, 27/09): nel flusso restano due aree vuote,
+`status-bar-safe-area` (62) e `toolbar-safe-area` (86), e le due istanze sono gli **ultimi due figli**, `ABSOLUTE`,
+`STRETCH/MIN` e `STRETCH/MAX`, con `numberOfFixedChildren = 2` sul frame. In questo runtime `scrollBehavior` **non
+esiste** (solleva): il carrier è `numberOfFixedChildren`, che fissa i figli in cima alla pila dei layer. Una banda xs
+nuova si fa così, o la toolbar scorre via con la pagina. Un confronto d'altezza xs col kit toglie quei 148, o accusa ogni pagina; lo stress test non se ne
 accorge perché lavora sulla differenza fra due larghezze. **Larghezze di verifica**, non bande: **375** (prima in
 Italia, 15,1%) e **360** (pavimento Android) sotto xs, **1920** (primo desktop, 22,1%) sopra lg. ⚠ Da sm in su il
 container è fisso: allargare la board **non cambia nessuna altezza** (misurato su 51 pagine su 51 fra 1334 e 1440,
