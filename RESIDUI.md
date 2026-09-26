@@ -7155,6 +7155,17 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   l'insieme dei visitati); da ricontrollare, finora si è riassorbito da solo.
   **Prossimo**: la passata di pulizia dei nomi con nota su tutto il file (l'utente: «odio i nomi con le note»), poi
   l'armonizzazione pagina per pagina delle altre schermate.
+  ✅ **Pulizia dei nomi con nota su tutto il file (26/09).** Perimetro dichiarato: l'interno dei componenti
+  sulle page di libreria (212 layer) e le 204 bande (928 frame + 2 514 istanze, queste ultime col nome del set);
+  **fuori** le tavole di documentazione, dove un'etichetta come `anteprima — xs 375` distingue i campioni, e i nomi
+  che sono chiavi (frame di banda, SLOT, COMPONENT, set, cartigli `block — …`). Protetti i layer che Code Connect
+  cerca per nome (`icon`, `list/level/4/3`, `list/container`, `Default State`, `Active State`). Le note tolte sono
+  archiviate in `docs/descrizioni-archivio/note-dai-nomi.md`, perché alcune sono ragioni; l'unica proibizione
+  (`.input-state` spento su `select`) era già dichiarata nella descrizione del set. Residuo: **zero** nomi con
+  ` · `, ` — ` o parentesi, esclusi i marcati. Cancello identico 4/4. **Convergenza fra bande: 47%** (era 35%),
+  form 93-100%; le più basse sono `bpol/carte` 3%, `bacheca-messaggio` 16%, `posteid` 21%, `a01` 25%,
+  `b01`-`b04` 28-31%, `cerca` 28%, `menu`/`menu-detail` 30%, `ui-elements-form` 33%: bande costruite diversamente,
+  da armonizzare una per una.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

@@ -25827,3 +25827,10 @@ note nei nomi dei frame). Percorsi comuni alle quattro bande: 100% su quattro fo
 manca a xs/sm anche nel kit (`hidden-sm hidden-xs`). Trovato di passaggio un difetto di resa: la colonna centrata di
 `form-esito-01` stava a sinistra; ora centrata dalla riga, senza push, a 0 · 62 · 80,34 · 97. Cancello identico 4/4
 (1451243761 · 3716707128 · 1553767267 · 3976820568); alias §82-a su `form-esito-01`, documento integro.
+
+### Giro 423, coda — pulizia dei nomi con nota su tutto il file
+
+Direttiva: «odio i nomi con le note». Nomi ripuliti dentro i componenti di libreria (212) e sulle 204 bande (928 frame,
+2 514 istanze rinominate col set), documentazione e chiavi escluse, i layer letti da Code Connect protetti. Note
+archiviate in `docs/descrizioni-archivio/note-dai-nomi.md`. Zero residui; cancello identico 4/4 (1451243761 ·
+3716707128 · 1553767267 · 3976820568). Convergenza fra bande 35% → 47%.
