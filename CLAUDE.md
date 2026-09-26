@@ -1790,6 +1790,11 @@ dichiara questa riga.
   inline-flex) · **8** su `-left`/`-right` (float con `margin: 8`) e su `-center` (`4+4`) ·
   **16** fra due linee del wrap. ⚠ In Figma `itemSpacing` vuol dire due cose secondo il
   `layoutMode` dello slot: su `VERTICAL` **è** il gap verticale, e vale 16.
+- ⚠ **Una lista di `li.col-sm-6` FLOTTANTI non è un wrap quando una voce è più alta delle altre** (misurato il 26/09 su
+  `cerca`, `.list-tailback`): le `li` successive si agganciano sotto la voce alta e l'ordine non va più per righe — a 768
+  la terza voce finisce a destra sotto la seconda. Il carrier fedele sono **due colonne** con l'ordine del DOM, non un
+  `WRAP` (che pareggia per linea). Con voci della stessa riga alte uguali il float non si aggancia e il `WRAP` è giusto
+  (`documentale`). *Si decide misurando le `top` delle `li`, non leggendo la classe.*
 - **Il wrap**: `minWidth` è lo strumento, ma impila **solo** se il contenitore ha
   `layoutWrap: 'WRAP'`. ⚠ Impilare cambiando `layoutMode` a `VERTICAL` dà la stessa geometria
   e **si rompe al primo cambio di larghezza**. E a xs la soglia non dipende dalla ricetta:

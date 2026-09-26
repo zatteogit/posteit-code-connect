@@ -25857,3 +25857,9 @@ ricostruito come `row › col + col` a tutte le bande (7+5 a sm, 6+6 da md, impi
 Lista dei PDF portata al modello del kit (una `ul`, voci che vanno a capo da sm) a tutte le bande, con un token di soglia
 nuovo per la lista annidata nel pannello dell'accordion: a sm la riga sbordava di 2px. `col` attorno al campo di ricerca
 anche a xs. Convergenza 41% → 100%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `cerca` al 100%
+
+La lista dei link utili da sm è modellata con due `grid-column` perché nel kit le `li` flottanti si agganciano sotto la
+prima voce, che va su due righe: il DOM a 768 e 1024 dà esattamente l'ordine e le y di Figma, e un `WRAP` non le
+riprodurrebbe. Allineata xs con due colonne impilate. Convergenza 52% → 100%; cancello identico 4/4.

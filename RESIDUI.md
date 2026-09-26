@@ -7216,7 +7216,16 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   lato, due voci da 348 non stavano in 718 — **la riga sm sbordava di 2px**, ora voci 347 a x 0/371 e seconda riga a 115,6,
   identiche al DOM. Il campo di ricerca a xs ha la sua `col` come le altre bande (il centraggio della `col-xs-10 push-1`
   resta sul padding dello slot). Cancello identico 4/4. ⚠ `cerca` ha la stessa `list-tailback` modellata con due
-  `grid-column` (punto (c) qui sopra): la stessa ricetta la chiude.
+  `grid-column` (punto (c) qui sopra): ~~la stessa ricetta la chiude~~ — **falso, misurato**: v. sotto.
+  ✅ **`cerca` 52% → 100%** (26/09), e il punto (c) si chiude **al contrario** di quanto previsto. Il DOM a sm e md dice che
+  la `list-tailback` di `cerca` NON va per righe: la prima voce va su due righe (56) e le `li` flottanti restano agganciate
+  sotto di lei, quindi la terza finisce a destra sotto la seconda e la sinistra riparte a y 64 — colonne «Link · Modulo ·
+  Lorem · Simula · Trasparenza» e «Promozioni · Simula · Trasparenza · Promozioni · Modulo», alte 192. Le due `grid-column`
+  di Figma riproducevano **esattamente** questo (ordine, y, e i 12 di `paddingBottom` sulla prima voce); un `WRAP` avrebbe
+  dato righe da 56 + 4×32 = 184 e un altro ordine. Allineata quindi **xs** alle altre bande: due `grid-column` impilate
+  (voci 1-5 e 6-10, resa identica a una colonna sola), tolto il `minWidth` di wrap ormai inerte. Cancello identico 4/4.
+  *Su `documentale` il `WRAP` è giusto perché le voci della stessa riga sono alte uguali (98/98, 78/78): lì il float non
+  si aggancia.*
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del
