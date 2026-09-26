@@ -10283,17 +10283,14 @@ Cancello a 414 identico dopo tutte e sei (2219740741 · 2106819070 · 922286886 
 - ✅ `bacheca` (`23598:179928` · `180765` · `181527` · `182273`): **+315 · +111 · +111 · +111**. Il collapse dei filtri
   era una `col` vuota: tre `text-field` (Dal e Al con `012a-calendar-month-m` e nota `gg/mm/aaaa`, Codice Spedizione),
   impilati a xs e in una GRID 12 con span 3 da sm; l'istanza rende già 112/92 come la `.form-group-abs` del kit.
-- ⚠ **A METÀ — `bpol/conti` e `bpol/carte`** (delta del kit **+624 · +388 · +324 · +324**, identico sulle due pagine). Il
-  pannello filtri (`#collapseFilter`) in Figma **non esisteva**. Banda `bpol/conti · Conti — xs aperto` (`23601:38`)
-  creata: dopo la riga «Filtra» c'è il frame `collapseFilter` (padding 8/16 a xs e sm, 16/4 a md e lg) con un `panel tone=default`
-  e, **accanto al pannello e non ancora nel suo slot `Content`**, il frame `filters` (551 → 567 quando «Cancella filtri»
-  sarà a 52): riga 1 `text-field-search` + leve `button-group-chip-single` (Ultimi 3 mesi selezionata) in un frame
-  `container-switch` 12/16 di padding; riga 2 `select` Movimenti + due `text-field` con prefisso € e 540.00 (GRID span 4
-  da sm); riga 3 `button-solid` «Applica e cerca» + `button-default` «Cancella filtri». Da finire alla ripresa: (1)
-  etichetta di «Cancella filtri» su `.component/button/label/md` (l'istanza è nata con lo stile vecchio della main, v.
-  sotto); (2) spostare `filters` nello slot `Content` del pannello **in una chiamata da sola** e togliere per posizione
-  il contenuto di default; (3) verificare +624; (4) le altre tre bande e le quattro di `carte`, poi le bande chiuse con il
-  pannello nascosto.
+- ✅ **`bpol/conti`** (`23601:38` · `23608:1248` · `23608:2240` · `23608:3309`): **+624 · +388 · +324 · +324** come il kit
+  (pannello 601 · 365 · 305 · 305, identico). Il pannello filtri non esisteva: `collapseFilter` (margini 8/16 fino a sm,
+  16/4 da md) con `panel tone=default` e nello slot `Content` il frame `filters` — ricerca + leve `button-group-chip-single`
+  (impilate fino a sm, GRID 4+8 da md), `select` e due `text-field` con € (GRID span 4 da sm), `button-solid` +
+  `button-default` (pieni a xs). ⚠ Il pixel mancante: nel kit la `col-xs-12` del collapse è alta **1 anche da chiusa**,
+  e in Figma è il `paddingBottom: 1` della riga del filtro — nella banda aperta va a 0, o il delta esce 625.
+- ⚠ **Da fare — `bpol/carte`**: stesso markup, stesso delta del kit; stessa procedura (passo 1 con la riga che contiene
+  `btn-responsive`, posizioni GRID prima degli span; passo 2 lo spostamento nello slot, una banda per chiamata).
 - **Difetto trovato di passaggio e corretto — `button-default`**: **tutte le 40 varianti** portavano sull'etichetta
   `.component/button/label/xs-hover` (14/30 sottolineato), anche a riposo e in taglia `default`, quindi un'istanza nuova
   rendeva 36 sottolineata dove il kit dà `.btn.btn-default` a **52** (2/24, 16/46). Ora: `default` → `label/md` (hover →
