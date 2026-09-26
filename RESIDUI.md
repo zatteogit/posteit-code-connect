@@ -7202,6 +7202,13 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   nelle varianti md-lg. (c) `cerca`: la lista dei link utili nel kit è **una** `ul.list-tailback` che il CSS divide in
   colonne da sm; Figma la modella con due `grid-column` da sm e piatta a xs. (d) il drilldown di `menu`
   mostra più livelli a md/lg: resa del kit, non si tocca.
+  ✅ **`home` 49% → 83%** (26/09): il carosello servizi ha lo slot chiamato `services` a tutte le bande e **10 voci**
+  ovunque, nell'ordine del kit; a xs la slide dell'hero è un'istanza di `hero-homepage-slide` e non più un frame a mano,
+  e la `card-trendy-single` non ha più la `col` in più; il pannello «Cliente Business» è `row › col (media) + col (list)`
+  a tutte le bande — prima erano tre strutture (frame piatto a xs, `grid-row` con un frame e una `grid-column` a sm,
+  due `grid-column` a md-lg) — con le larghezze del kit: 7+5 a sm (380,83 · 265,17), 6+6 a md-lg, impilate a xs con
+  16 di stacco (`mt-3`). Cancello identico 4/4. Resta solo resa del kit: la fascia `content-multiwrap` è un carosello
+  a xs/sm (`row` + `arrows`) e una griglia da md (`row-cards`), e i pallini del carosello notizie sono 7 · 4 · 3 · 3.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

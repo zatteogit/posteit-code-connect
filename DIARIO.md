@@ -25843,3 +25843,11 @@ archiviate in `docs/descrizioni-archivio/note-dai-nomi.md`. Zero residui; cancel
 rimediati dove la main nominava l'asset sbagliato: icone per componente, foto per `imageHash`). `hero-intro` portato a
 uno slot solo con la procedura parcheggio → unificazione → reinserimento (trappola nuova in `CLAUDE.md`). Cancello
 identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `home`: carosello servizi, slide e pannello
+
+Richiesta: «fai il carosello servizi di home». Slot di `carousel-services` chiamato `services` a tutte le bande e 10 voci
+ovunque (il kit ne rende 10). Di passaggio, sulla stessa pagina: slide dell'hero a xs da frame a istanza di
+`hero-homepage-slide`, `col` in più attorno alla `card-trendy-single` a xs tolta, pannello «Cliente Business»
+ricostruito come `row › col + col` a tutte le bande (7+5 a sm, 6+6 da md, impilato a xs). Convergenza di `home`
+49% → 83%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
