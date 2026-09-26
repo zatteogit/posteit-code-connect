@@ -10255,6 +10255,18 @@ Di passaggio chiuso un difetto a riposo: la prima voce CHIUSA di `cerca-spedizio
 (il gruppo ora 87 = 42 + 45; la banda non si muove perché l'altezza la detta l'altra colonna). Cancello identico 4/4.
 Da fare, nello stesso modo: `serv-online-spedizioni`, `assistenza-chiamaci`, `premium`, `landing`, `scheda-default`,
 `documentale`, `vol-01`, `cerca-spedizioni`, i sei collapse singoli, e `posteid` per ultimo.
+**27/09 — metodo rapido e stato.** `serv-online-spedizioni` e `assistenza-chiamaci` includono lo stesso
+`pills-light-accordion-more.html` del pilota, e il loro `content-panel` è identico (stesso testo, 970 · 770 · 770 · 728):
+la banda aperta si fa **clonando la banda chiusa** (a destra della lg, x 4046 · 4540 · 5388 · 6492, stessa riga) e
+**sostituendo quel `content-panel` con un clone di quello aperto del pilota** (inserimento in una chiamata, rimozione del
+vecchio per posizione nella successiva). `scheda-default` ha lo stesso testo e altezze diverse (946 · 754 · 762 · 720:
+da misurare prima), `landing`/`premium` un altro contenuto.
+- `serv-online-spedizioni — xs aperto` (`23585:38`): ✅ pannello 970 → 4090 (+3120, lo stesso delta del pilota).
+- ⚠ **A METÀ** `— sm aperto` (`23585:144319`), `— md aperto` (`23585:145392`), `— lg aperto` (`23585:146454`): il
+  pannello aperto è inserito all'indice 4 dello slot `main`, e il **vecchio `content-panel` chiuso è ancora all'indice 5**
+  (770 · 770 · 728) — la rimozione si è fermata al limite giornaliero del connettore. Alla ripresa: togliere
+  `ms.children[5]` dopo aver controllato nome e altezza, poi verificare +1824 · +1824 · +1536 contro la banda chiusa.
+- Poi `assistenza-chiamaci` (sezione `Assistenza` da allargare a 8012 e le sezioni a destra da spostare di +3966).
 - ⚠ **Il censimento conta per difetto dove i collapse sono ANNIDATI**: su `posteid` dentro l'accordion «Le tue credenziali
   SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
   vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.
