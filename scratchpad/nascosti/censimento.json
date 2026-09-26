@@ -1,0 +1,2827 @@
+{
+ "larghezze": [
+  414,
+  1334
+ ],
+ "pagine": 51,
+ "saltate": [],
+ "ris": {
+  "home": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   }
+  },
+  "banner": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "menu": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     }
+    ]
+   }
+  },
+  "gamma": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   }
+  },
+  "brand": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "vtabs2"
+     },
+     {
+      "id": "vtabs3"
+     },
+     {
+      "id": "vtabs4"
+     },
+     {
+      "id": "vtabs5"
+     },
+     {
+      "id": "vtabs6"
+     },
+     {
+      "id": "vtabs7"
+     },
+     {
+      "id": "vtabs8"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "vtabs2"
+     },
+     {
+      "id": "vtabs3"
+     },
+     {
+      "id": "vtabs4"
+     },
+     {
+      "id": "vtabs5"
+     },
+     {
+      "id": "vtabs6"
+     },
+     {
+      "id": "vtabs7"
+     },
+     {
+      "id": "vtabs8"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   }
+  },
+  "scheda-default": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "vtabs2"
+     },
+     {
+      "id": "vtabs3"
+     },
+     {
+      "id": "vtabs4"
+     },
+     {
+      "id": "vtabs5"
+     },
+     {
+      "id": "vtabs6"
+     },
+     {
+      "id": "vtabs7"
+     },
+     {
+      "id": "vtabs8"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default btn-link"
+     },
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default btn-link"
+     },
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-xs btn-primary"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "vtabs2"
+     },
+     {
+      "id": "vtabs3"
+     },
+     {
+      "id": "vtabs4"
+     },
+     {
+      "id": "vtabs5"
+     },
+     {
+      "id": "vtabs6"
+     },
+     {
+      "id": "vtabs7"
+     },
+     {
+      "id": "vtabs8"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default btn-link"
+     },
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default btn-link"
+     },
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-xs btn-primary"
+     }
+    ]
+   }
+  },
+  "approfondimento": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "documentale": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Lorem Ipsum Sic"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Mostra altri risultati Mostra altri risultati Nasc"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Excepteur sint sunt"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "At vero eos et accusamus"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-x01"
+     },
+     {
+      "id": "tab-x02"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Mostra altri risultati Mostra altri risultati Nasc",
+      "cls": "btn btn-xs btn-default btn-link collapsed show-more"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Lorem Ipsum Sic"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Mostra altri risultati Mostra altri risultati Nasc"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Excepteur sint sunt"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "At vero eos et accusamus"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-x01"
+     },
+     {
+      "id": "tab-x02"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Mostra altri risultati Mostra altri risultati Nasc",
+      "cls": "btn btn-xs btn-default btn-link collapsed show-more"
+     }
+    ]
+   }
+  },
+  "glossario": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-a"
+     },
+     {
+      "id": "tab-b"
+     },
+     {
+      "id": "tab-c"
+     },
+     {
+      "id": "tab-d"
+     },
+     {
+      "id": "tab-e"
+     },
+     {
+      "id": "tab-g"
+     },
+     {
+      "id": "tab-h"
+     },
+     {
+      "id": "tab-i"
+     },
+     {
+      "id": "tab-j"
+     },
+     {
+      "id": "tab-k"
+     },
+     {
+      "id": "tab-l"
+     },
+     {
+      "id": "tab-m"
+     },
+     {
+      "id": "tab-n"
+     },
+     {
+      "id": "tab-o"
+     },
+     {
+      "id": "tab-p"
+     },
+     {
+      "id": "tab-q"
+     },
+     {
+      "id": "tab-r"
+     },
+     {
+      "id": "tab-s"
+     },
+     {
+      "id": "tab-t"
+     },
+     {
+      "id": "tab-u"
+     },
+     {
+      "id": "tab-v"
+     },
+     {
+      "id": "tab-w"
+     },
+     {
+      "id": "tab-x"
+     },
+     {
+      "id": "tab-y"
+     },
+     {
+      "id": "tab-z"
+     }
+    ],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-a"
+     },
+     {
+      "id": "tab-b"
+     },
+     {
+      "id": "tab-c"
+     },
+     {
+      "id": "tab-d"
+     },
+     {
+      "id": "tab-e"
+     },
+     {
+      "id": "tab-g"
+     },
+     {
+      "id": "tab-h"
+     },
+     {
+      "id": "tab-i"
+     },
+     {
+      "id": "tab-j"
+     },
+     {
+      "id": "tab-k"
+     },
+     {
+      "id": "tab-l"
+     },
+     {
+      "id": "tab-m"
+     },
+     {
+      "id": "tab-n"
+     },
+     {
+      "id": "tab-o"
+     },
+     {
+      "id": "tab-p"
+     },
+     {
+      "id": "tab-q"
+     },
+     {
+      "id": "tab-r"
+     },
+     {
+      "id": "tab-s"
+     },
+     {
+      "id": "tab-t"
+     },
+     {
+      "id": "tab-u"
+     },
+     {
+      "id": "tab-v"
+     },
+     {
+      "id": "tab-w"
+     },
+     {
+      "id": "tab-x"
+     },
+     {
+      "id": "tab-y"
+     },
+     {
+      "id": "tab-z"
+     }
+    ],
+    "leggi": []
+   }
+  },
+  "a01": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "a02": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "a03": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "a04": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "a05": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "a06": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "b01": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-responsive btn-default"
+     }
+    ]
+   }
+  },
+  "b02": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "b03": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "b04": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "b05": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "form-01": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "form-privacy": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "form-02": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "form-esito-01": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "vol-01": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Mostra dettaglio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Dati personali"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Il tuo preventivo"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Mostra dettaglio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Dati personali"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Il tuo preventivo"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "myposte-index": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     },
+     {
+      "testo": "Scopri di più Lorem ipsum",
+      "cls": "btn btn-xs btn-default btn-link stretched-link"
+     }
+    ]
+   }
+  },
+  "profilo": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "bacheca": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "bacheca-messaggio": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-responsive btn-primary"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più",
+      "cls": "btn btn-responsive btn-primary"
+     }
+    ]
+   }
+  },
+  "conti": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza/Nascondi filtri di ricerca"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-dettagli"
+     },
+     {
+      "id": "tab-impostazioni"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza/Nascondi filtri di ricerca"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-dettagli"
+     },
+     {
+      "id": "tab-impostazioni"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   }
+  },
+  "carte": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza/Nascondi filtri di ricerca"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-dettagli"
+     },
+     {
+      "id": "tab-impostazioni"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza/Nascondi filtri di ricerca"
+     }
+    ],
+    "clamp": [],
+    "tab": [
+     {
+      "id": "tab-dettagli"
+     },
+     {
+      "id": "tab-impostazioni"
+     }
+    ],
+    "leggi": [
+     {
+      "testo": "Vedi tutti",
+      "cls": "btn btn-xs btn-secondary m-0"
+     }
+    ]
+   }
+  },
+  "serv-online-pagamenti": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "serv-online-spedizioni": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "assistenza-home": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutto n_01",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_02",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_03",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_04",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_05",
+      "cls": "btn btn-xs btn-primary"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Vedi tutto n_01",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_02",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_03",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_04",
+      "cls": "btn btn-xs btn-primary"
+     },
+     {
+      "testo": "Vedi tutto n_05",
+      "cls": "btn btn-xs btn-primary"
+     }
+    ]
+   }
+  },
+  "assistenza-chiamaci": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "assistenza-recupero-credenziali": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "cerca": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "cerca-mappa": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "cerca-mappa-risultati": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "cerca-risultati": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Visualizza ulteriori dettagli Mostra altri Nascond"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": [
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     },
+     {
+      "testo": "Scopri di più Scopri di più",
+      "cls": "btn btn-xs btn-default"
+     }
+    ]
+   }
+  },
+  "cerca-risultati-luoghi": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "cerca-spedizioni": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA12345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA22345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA32345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA42345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA52345678"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Informativa sul cerca spedizioni"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Legenda degli stati di spedizione"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA12345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA22345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA32345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA42345678"
+     },
+     {
+      "tipo": "collapse",
+      "aperto": false,
+      "toggle": "Dettagli spedizione Dettagli spedizione ZA52345678"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Informativa sul cerca spedizioni"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Legenda degli stati di spedizione"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "hub-indice": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "hub-scheda": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "appuntamenti-home": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "landing": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "premium": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Lorem ipsum"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": true,
+      "toggle": "Tempi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Prezzi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Formati"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Rimborsi"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Giacenze"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Monitoraggio"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Documenti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "posteid": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Le tue credenziali SPID"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Le tue credenziali SPID"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "milano-cortina": {
+   "414": {
+    "collapse": [
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "L'azienda"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Area personale"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Assistenza"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Canali"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Accessibilità"
+     },
+     {
+      "tipo": "accordion",
+      "aperto": false,
+      "toggle": "Altri siti"
+     }
+    ],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "login": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  },
+  "ui-elements-form": {
+   "414": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   },
+   "1334": {
+    "collapse": [],
+    "clamp": [],
+    "tab": [],
+    "leggi": []
+   }
+  }
+ }
+}
