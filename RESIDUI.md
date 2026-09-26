@@ -10380,3 +10380,22 @@ come il kit **31/51**. Il confronto per blocchi (kit `tools/gate/sonda_blocchi.m
   `bacheca` −48; `hub-scheda` +30 ×2 e −24; `bacheca-messaggio` +39; `bpol/carte` `content-main` +34; `form-esito-01`
   −24; `posteid` −22; `b04` hero +20.
 
+**27/09, terzo passaggio.** Stress 360: sbordi nuovi 118 → **100**, pagine come il kit 31/51; `ui-elements-form` da +661 a
+**−72**. Chiusi:
+- **soglie a mano sotto i 336** (il censimento di prima guardava solo sopra): 11 righe `WRAP` — 5 impilate
+  (`cerca-mappa-risultati`, `cerca-risultati-luoghi`), 5 `.grid-row` su `breakpoint=xs` (landing, premium, profilo,
+  bacheca-messaggio), e la riga `col-xs-6` dei `square-control` di `ui-elements-form` su una **GRID 2 colonne** (a 360
+  i controlli 4:3 stavano uno per riga e crescevano di 99 ciascuno);
+- **i `Fields` di `tile` su bpol** (10): lo slot non accetta la GRID, un frame **dentro** lo slot sì — `row` in GRID 2
+  colonne col primo campo su due. bpol/conti ora cresce come il kit (68);
+- **`keybtn` di brand**: `FIXED` 114×144 → `FILL` in larghezza (tre terzi, come `col-xs-4`) e `HUG` in altezza con
+  l'avanzo come `paddingBottom`;
+- **`embed-video`**: rapporto 16:9 bloccato su main e istanze (`lockAspectRatio`), l'altezza segue la larghezza (a 360:
+  302 × 169,875 come il kit).
+**Dichiarati, non difetti**: i caroselli `slick` (home, brand, index, a02, `scheda-default` e le `slide` di carte:
+nel kit la slide è l'83% del contenitore, in Figma resta fissa per la decisione «FILL ovunque, tranne le slide»).
+Restano: `form-esito-01` (titolo che in Figma va a capo e descrizione che no), `appuntamenti-home` (h3 e indirizzo
+della card), `assistenza-chiamaci` (`media-left`, h2 «Cliente Business»), `hub-scheda` (`p` di `box-editable-area`
++96 contro kit), `b04` (le specifiche boxed), `bacheca-messaggio` (+39), `cerca-mappa` (25 sbordi di `col` `FIXED`),
+`home` (`circle-holder` dell'hero, 12 sbordi).
+

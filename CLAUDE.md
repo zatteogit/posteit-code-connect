@@ -323,7 +323,7 @@ lavora. Tutto il resto si apre su richiesta.
   > wrap valgono 0 a xs. ⚠ Convertendo, lo stacco fra le righe del `WRAP` era il **`counterAxisSpacing`** e in
   > `VERTICAL` diventa l'**`itemSpacing`**: va travasato col suo legame, o ogni riga cresce di `itemSpacing −
   > counterAxisSpacing` per stacco. E una riga che a xs è **davvero** a più colonne (`col-xs-6`) non si impila: si porta
-  > su una `GRID` — che però **non si applica a uno SLOT** (i `Fields` di `tile` su bpol, RESIDUI §126). ⚠ E il `layoutMode` di uno SLOT dentro un'istanza **non si scrive** (rilegge
+  > su una `GRID` — che però **non si applica a uno SLOT**: si mette la GRID su un frame `row` **dentro** lo slot (i `Fields` di `tile` su bpol, RESIDUI §126). Una proporzione del kit (`embed-responsive-16by9`, i controlli 4:3) si porta con `lockAspectRatio()`, non con un'altezza per banda. ⚠ E il `layoutMode` di uno SLOT dentro un'istanza **non si scrive** (rilegge
   `HORIZONTAL`, non solleva): dove la riga è un'istanza il carrier è un **asse della main** — `.grid-row` ha
   `breakpoint=xs` con lo slot `columns` verticale (27/09), e lo stesso slot fonde le due varianti, quindi il contenuto
   segue il cambio. ⚠ E il censimento delle soglie va fatto anche sui `minWidth` **letterali**: i legati erano già a 0,

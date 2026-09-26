@@ -25902,3 +25902,10 @@ aggiornati. Stress 360: sbordi 172 → 118, 31 pagine su 51 come il kit. Cancell
 2106819070 · 922286886 · 2391667777). Sonde nuove: `tools/gate/sonda_delta.mjs` (dentro un blocco, chi cambia altezza
 fra due larghezze) e `sonda_blocchi.mjs --tutte`.
 
+### Giro 424, terza coda — colonne vere a xs, video 16:9, pulsanti chiave
+
+Soglie a mano sotto i 336 (11 righe), `Fields` di bpol in GRID dentro lo slot, `keybtn` di brand relativi, `embed-video`
+col rapporto bloccato. Confronto foglia per foglia kit ⇄ Figma (sonda_delta sul kit, alberi REST in Figma) per trovare le
+cause. Stress 360: sbordi 118 → 100, `ui-elements-form` +661 → −72. Cancello a 414 identico (2855453306 · 2106819070 ·
+922286886 · 2391667777).
+
