@@ -10243,18 +10243,18 @@ breakpoint:
 Troncamenti (`line-clamp` che taglia): **zero**. I link «scopri di più» contati dalla sonda sono navigazione, non
 contenuto nascosto.
 
-**Pilota in corso — `serv-online-pagamenti`, interrotto il 26/09 dal limite di chiamate Figma del piano** (stato riletto
-prima dell'interruzione; ⚠ dopo un'interruzione si rilegge, non si ri-esegue):
-- kit: i sette pannelli sono identici a «Tempi» (stesso testo), `main` aperto **6503 · 4251 · 4185 · 3785** contro chiuso
-  3383 · 2427 · 2361 · 2249 (cioè +520 · +304 · +304 · +256 per pannello). ⚠ In Figma «Tempi» aperto vale chiusa **+517**
-  a xs e **+253** a lg: 3 px in meno per pannello, compensati altrove a riposo (la pagina chiusa torna col kit). Da misurare
-  sulla banda aperta finita: se esce −18, il difetto è della voce aperta.
-- fatto: frame `serv-online-pagamenti — xs aperto` (**23463:126284**), clone della xs, a x 4100 della sezione `Servizi
-  online` (⚠ **fuori dai bordi**: la sezione va allargata a 8080 e le sezioni a destra spostate di +4020); sette voci a
-  `state=open` con le etichette conservate; `box-editable-area` di «Tempi» clonato nelle voci **Prezzi** e **Formati**.
-- da fare sulla xs: clonare il contenuto nelle voci Rimborsi, Giacenze, Monitoraggio, Documenti (uno slot per chiamata);
-  togliere **per posizione** il `Body` di default (primo figlio) nelle sei voci; portare il padding dello slot a quello di
-  «Tempi» (8/24 invece di 8/32). Poi sm, md, lg allo stesso modo, e il confronto con `main` del kit aperto.
+✅ **Pilota chiuso — `serv-online-pagamenti`** (26/09): quattro bande `— xs aperto` … `— lg aperto` a destra della lg,
+sette voci aperte col contenuto del kit, e **Σ identica al kit aperto alla cifra** (7140,39 · 4802 · 4890 · 4490 = banda
+chiusa + 3120 · 1824 · 1824 · 1536). Sezione `Servizi online` allargata a 8080 e le sezioni a destra spostate di +4020.
+Per arrivarci è servita una correzione del componente, trovata solo perché la banda aperta non tornava di −3 per voce:
+`.panel-group-accordion .panel + .panel` (`core.css:10664`) dà **1 px sopra e 2 sotto a ogni voce che ne segue
+un'altra**, in qualunque stato — e `accordion-item` lo portava sulla variante `closed` e non sulla `open`, cioè era
+modellato sulla posizione tipica (prima aperta, le altre chiuse). Ora è la property **`after-panel`** (default vero, due
+distanziatori da 1 e 2), spenta sulle 36 prime voci (28 aperte, 4 chiuse di `cerca-spedizioni`, 4 delle bande aperte).
+Di passaggio chiuso un difetto a riposo: la prima voce CHIUSA di `cerca-spedizioni` rendeva 45 dove il kit dà **42**
+(il gruppo ora 87 = 42 + 45; la banda non si muove perché l'altezza la detta l'altra colonna). Cancello identico 4/4.
+Da fare, nello stesso modo: `serv-online-spedizioni`, `assistenza-chiamaci`, `premium`, `landing`, `scheda-default`,
+`documentale`, `vol-01`, `cerca-spedizioni`, i sei collapse singoli, e `posteid` per ultimo.
 - ⚠ **Il censimento conta per difetto dove i collapse sono ANNIDATI**: su `posteid` dentro l'accordion «Le tue credenziali
   SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
   vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.

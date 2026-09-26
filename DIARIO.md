@@ -25870,3 +25870,11 @@ Il template `elenco` raggruppava in modo diverso per banda (lista sopra e prezzo
 e bottone sotto a md/lg); nel kit è una `row` sola con tre colonne che riflussano. Portato a una griglia Figma a 12 colonne,
 che riproduce `col-N` alla cifra. `elenco-np` allineato con la `row` anche a xs/sm. Direttiva nuova dell'utente: versione
 chiusa e aperta dei contenuti nascosti per layout. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — letture via REST, prima banda aperta, `accordion-item` con `after-panel`
+
+Direttiva: letture Figma via REST (`tools/gate/figma_rest.py`), scritture accorpate. Il cancello delle 204 bande costa
+ora una chiamata REST con le stesse impronte (verificato alla cifra, compreso il mezzo arrotondato alla `Math.round`).
+Pilota delle bande aperte su `serv-online-pagamenti` chiuso a Σ del kit dopo aver portato il padding `.panel + .panel`
+su una property di posizione (`after-panel`) invece che sullo stato. Cancello identico 4/4 (1451243761 · 3716707128 ·
+1553767267 · 3976820568). Non ri-derivare: voce di accordion standard nel kit = 42 prima, 45 dopo, +256 aperta a lg.
