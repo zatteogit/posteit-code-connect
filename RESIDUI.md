@@ -10320,3 +10320,33 @@ gli slot si attraversano. Esiti:
    viewport scritte a mano).
 Legittimi e da non toccare: i limiti del breakpoint (`tech/viewport/min|max-width`, `tech/container/min|max-width`) e i
 tetti a 743 delle `tech/grid/width/content/*` a xs, che non mordono mai.
+
+**Eseguito il 26/09 (decisioni dell'utente: VERTICAL a xs, FILL tranne le slide, via il valore a xs, altezze di board
+al viewport).**
+- 28 righe di pagina e poi altre 20 portate a `VERTICAL` a xs coi figli `FILL`/`HUG`; lo stacco verticale travasato dal
+  `counterAxisSpacing` all'`itemSpacing` (col legame, dove c'era). Le variabili di wrap `tech/grid/wrap/min-width/*` e
+  `component/list-file/tailback-min-width` valgono 0 a xs; 4 legami `col-6` sciolti.
+- ⚠ **`FILL` su un figlio di una riga `HORIZONTAL` con fratelli** lo fa spartire (`layoutGrow`) e lo stringe: 61 nodi
+  crollati (390 → 35) al primo tentativo, ripristinati. Il `FILL` va solo dove il nodo sta da solo o dopo aver impilato.
+- `component/toggle-group/inline/item-max-width`, `component/card/detailed/heading-max-width`,
+  `component/abstract/advantage/specs-max-width`: a xs puntano a `tech/grid/width/content/col-12` (743, tetto che non
+  morde). `carousel-services` xs senza i morsetti a `tech/viewport/default-width`.
+- `minHeight` di **224** board legato a `tech/viewport/default-height`: 18 pagine corte portate al viewport (form,
+  esiti, login md, bacheca md/lg…). `menu`/`menu-detail`: altezza **legata** (erano 736 · 1194 · 1024 · 1334 a mano).
+  Drawer (frame `NONE`): altezza almeno il viewport, **lg portato a 1440** (era rimasto a 1200 dalla migrazione),
+  `page-shell` e `.scrim` a `STRETCH/STRETCH`, `offcanvas` a tutta altezza. Sezioni ricollocate, zero sovrapposizioni.
+- Trovato di passaggio: 19 `list-item` con `Content` **`FIXED 24`** in override (la main è `HUG`): su `brand` la prima
+  voce della lista va su due righe e usciva dalla scatola, nascosta da un'altezza `FIXED` della card che era il valore
+  del kit (589). Riportati a `HUG`; brand xs identico alla base.
+- Cancello a 414 identico alla base su tutte le bande, salvo le 18 portate al viewport e i menu:
+  **2855453306 · 2106819070 · 922286886 · 2391667777**.
+
+**Ri-corsa xs a 360**: sbordi nuovi **219 → 172**, altezze come il kit **1 → 2 / 51**. Aperto:
+- **uno scarto costante di −20** su una dozzina di pagine (assistenza-*, cerca-*, serv-online-*): causa comune da trovare;
+- `col` `FIXED` su `cerca-mappa` (42 sbordi), `text-field` nei pannelli di `cerca-spedizioni` e form (29),
+  `carousel-services-item` (15, slide: eccezione dichiarata), `circle-holder` dell'hero (12), `tile-field` (10);
+- bpol `conti`/`carte` crescono di 345/369 dove il kit dà 10/68: i `Fields` di `tile` a xs sono **due colonne**
+  (`col-xs-6`, 170+16+170), su uno SLOT non si può fare `GRID`, e restano `FIXED 356/170` — carrier da decidere
+  (righe a coppie `FILL` dentro lo slot, o un asse della main);
+- menu a 360: altezza legata al viewport, il contenuto sborda di 54 (`drilldown-layer`).
+

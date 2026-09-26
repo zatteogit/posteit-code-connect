@@ -317,6 +317,13 @@ lavora. Tutto il resto si apre su richiesta.
   > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
   > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
   > delta zero.
+  > ⚠ **Ma a xs il corollario si rovescia (decisione dell'utente, 26/09)**: con le board libere fra 360 e 767 una
+  > soglia di wrap a xs **non esiste** (per impilare a 767 servirebbe > 359,5, per non sbordare a 360 ≤ 336), e nel kit
+  > `col-xs-12` impila sempre. Quindi a xs le righe che impilano sono `VERTICAL` coi figli `FILL`, e le variabili di
+  > wrap valgono 0 a xs. ⚠ Convertendo, lo stacco fra le righe del `WRAP` era il **`counterAxisSpacing`** e in
+  > `VERTICAL` diventa l'**`itemSpacing`**: va travasato col suo legame, o ogni riga cresce di `itemSpacing −
+  > counterAxisSpacing` per stacco. E una riga che a xs è **davvero** a più colonne (`col-xs-6`) non si impila: si porta
+  > su una `GRID` — che però **non si applica a uno SLOT** (i `Fields` di `tile` su bpol, RESIDUI §126).
 
   > ⚠ **Ma il corollario vale solo dove l'impilamento È una soglia di larghezza, e su una riga
   > di FORM non lo è** (misurato il 18/09 su `form-01.shtml`, `.main-pills .row > .col-sm-6`):
@@ -485,7 +492,8 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 25/09 | **Righe e colonne a mano: fedeltà al kit E facilità di composizione** — si portano sulle ricette pubblicate (fasce `content-*`, `form-row`), frame solo dove nessuna ricetta le porta. **In `Responsive` restano solo le costanti con un fratello che cambia.** ⛔ **Il token Figma del 12/09 non va più nominato né chiesto** (§81-bis chiusa). |
 | 26/09 | **Se una schermata nasconde un contenuto per esigenze di layout, si fanno tutte e due le versioni, CHIUSA e APERTA** (accordion, collapse, «mostra di più», testo troncato). Non vale per ciò che è nascosto per banda (`hidden-*`): quello lo decide la banda, non un'interazione. **Forma decisa**: una banda «aperta» per pagina (`— xs aperto` …) solo sulle pagine col contenuto nascosto; il footer aperto una volta sola, sulla sua tavola; i **tab** si aprono solo se mostrano composizioni che non stanno altrove (il glossario no). Censimento: `tools/gate/sonda_nascosti.mjs`, RESIDUI §123. |
 | 26/09 | **Le LETTURE passano dalla REST, il connettore Figma resta per le SCRITTURE, accorpate** (il connettore ha un limite a finestra: 600 chiamate al giorno e 20 al minuto sul piano Enterprise). `tools/gate/figma_rest.py`: `altezze` è il cancello delle 204 bande in **una** chiamata REST con le stesse impronte del cancello JS (verificato alla cifra, compreso l'arrotondamento del mezzo alla `Math.round`), `percorsi <slug>` la convergenza per «Select matching layers», `nodo <id>` il dump. Token in `FIGMA_TOKEN`, mai su file tracciato. ⚠ La REST legge lo stato salvato: subito dopo una scrittura, se il numero non torna, si rilegge prima di concludere. |
-| 26/09 | ⛔ **Una variabile (o una larghezza `FIXED`) tarata sulla misura di un DISPOSITIVO è sbagliata.** Dentro un breakpoint la board può stare a qualunque larghezza fra `min` e `max`, e la schermata si deve adattare da sola (`FILL`, `HUG`, wrap). Sono legittimi solo i **limiti** del breakpoint e i **tetti** che a quella banda non mordono; non lo sono i valori ricavati dalla larghezza della board (414 − padding = 390, 356, 354…) né le soglie di wrap calibrate sul tetto di xs (360). Lo verifica lo **stress test** ai bordi della banda (RESIDUI §126). Ogni board ha `minWidth`/`maxWidth` legati a `tech/viewport/min-width`/`max-width`. |
+| 26/09 | ⛔ **Una variabile (o una larghezza `FIXED`) tarata sulla misura di un DISPOSITIVO è sbagliata.** Dentro un breakpoint la board può stare a qualunque larghezza fra `min` e `max`, e la schermata si deve adattare da sola (`FILL`, `HUG`, wrap). Sono legittimi solo i **limiti** del breakpoint e i **tetti** che a quella banda non mordono; non lo sono i valori ricavati dalla larghezza della board (414 − padding = 390, 356, 354…) né le soglie di wrap calibrate sul tetto di xs (360). Lo verifica lo **stress test** ai bordi della banda (RESIDUI §126). Ogni board ha `minWidth`/`maxWidth` legati a `tech/viewport/min-width`/`max-width`, e `minHeight` a `tech/viewport/default-height`. |
+| 26/09 | **Altezza minima della board = il viewport, ma il footer non si ancora**: fedeltà al kit (il sito lascia il fondo sotto il footer di una pagina corta), la board resta alta almeno uno schermo per comporre. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
@@ -1938,7 +1946,11 @@ col portatore giusto **12**.
 | **md** | **1024** × 1366 | iPad Pro 12.9" | iPad orizzontale e finestre strette: l'unica popolazione della banda |
 | **lg** | **1440** × 1024 | Desktop | fra 1366 e 1536, le misure desktop più usate; era 1334, che non ha né preset né uso |
 
-Le portano `tech/viewport/default-width` e `default-height`. **Larghezze di verifica**, non bande: **375** (prima in
+Le portano `tech/viewport/default-width` e `default-height`. **Ogni board ha `minHeight` legato a
+`tech/viewport/default-height`** (decisione dell'utente, 26/09): una pagina corta resta alta uno schermo, e sotto il
+footer c'è il fondo — **il footer NON si ancora in basso e il body non riempie**, perché è la resa del sito (fedeltà al
+kit). Le board a misura fissa (`menu`, drawer) portano l'altezza legata o portata al viewport, perché su un frame
+`NONE` il `minHeight` non agisce. **Larghezze di verifica**, non bande: **375** (prima in
 Italia, 15,1%) e **360** (pavimento Android) sotto xs, **1920** (primo desktop, 22,1%) sopra lg. ⚠ Da sm in su il
 container è fisso: allargare la board **non cambia nessuna altezza** (misurato su 51 pagine su 51 fra 1334 e 1440,
 `tools/gate/sonda_altezze_larghezze.mjs`) e sposta solo sfondi e pattern a tutta pagina — la verifica di una

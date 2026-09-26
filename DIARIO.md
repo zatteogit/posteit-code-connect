@@ -25878,3 +25878,12 @@ ora una chiamata REST con le stesse impronte (verificato alla cifra, compreso il
 Pilota delle bande aperte su `serv-online-pagamenti` chiuso a Σ del kit dopo aver portato il padding `.panel + .panel`
 su una property di posizione (`after-panel`) invece che sullo stato. Cancello identico 4/4 (1451243761 · 3716707128 ·
 1553767267 · 3976820568). Non ri-derivare: voce di accordion standard nel kit = 42 prima, 45 dopo, +256 aperta a lg.
+
+### Giro 423, coda — xs relativo, board alte un viewport
+
+Righe di pagina `VERTICAL` a xs (48), stacco travasato dal `counterAxisSpacing`; variabili di componente tarate su 414
+a col-12; `minHeight` delle 224 board al viewport (il footer resta dove lo mette il contenuto, come il sito); menu e
+drawer a misura di viewport, drawer lg a 1440; 19 `list-item` con `Content FIXED` in override riportati a `HUG`.
+Stress xs a 360: sbordi 219 → 172. Cancello 2855453306 · 2106819070 · 922286886 · 2391667777 (18 bande cresciute al
+viewport, il resto identico). Dettaglio e voci aperte in RESIDUI §126.
+
