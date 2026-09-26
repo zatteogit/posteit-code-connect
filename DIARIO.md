@@ -25851,3 +25851,9 @@ ovunque (il kit ne rende 10). Di passaggio, sulla stessa pagina: slide dell'hero
 `hero-homepage-slide`, `col` in più attorno alla `card-trendy-single` a xs tolta, pannello «Cliente Business»
 ricostruito come `row › col + col` a tutte le bande (7+5 a sm, 6+6 da md, impilato a xs). Convergenza di `home`
 49% → 83%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `documentale` al 100%
+
+Lista dei PDF portata al modello del kit (una `ul`, voci che vanno a capo da sm) a tutte le bande, con un token di soglia
+nuovo per la lista annidata nel pannello dell'accordion: a sm la riga sbordava di 2px. `col` attorno al campo di ricerca
+anche a xs. Convergenza 41% → 100%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).

@@ -7209,6 +7209,14 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   due `grid-column` a md-lg) — con le larghezze del kit: 7+5 a sm (380,83 · 265,17), 6+6 a md-lg, impilate a xs con
   16 di stacco (`mt-3`). Cancello identico 4/4. Resta solo resa del kit: la fascia `content-multiwrap` è un carosello
   a xs/sm (`row` + `arrows`) e una griglia da md (`row-cards`), e i pallini del carosello notizie sono 7 · 4 · 3 · 3.
+  ✅ **`documentale` 41% → 100%** (26/09): la lista dei PDF è una `list-tailback` `WRAP` con le quattro `list-file-pdf`
+  direttamente dentro a tutte le bande, come l'unica `ul` del kit (le `li.col-sm-6` galleggiano da sm) — prima da sm erano
+  due `grid-row`. La soglia di wrap è un token nuovo, `component/list-file/tailback-min-width` (col-6 a xs, 347 · 457 · 557
+  da sm): `col-6` è calibrato sul primo livello del `.container`, e dentro il pannello dell'accordion, che toglie 1px per
+  lato, due voci da 348 non stavano in 718 — **la riga sm sbordava di 2px**, ora voci 347 a x 0/371 e seconda riga a 115,6,
+  identiche al DOM. Il campo di ricerca a xs ha la sua `col` come le altre bande (il centraggio della `col-xs-10 push-1`
+  resta sul padding dello slot). Cancello identico 4/4. ⚠ `cerca` ha la stessa `list-tailback` modellata con due
+  `grid-column` (punto (c) qui sopra): la stessa ricetta la chiude.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del
