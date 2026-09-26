@@ -25894,3 +25894,11 @@ Figma tre testi in una riga senza wrap. `WRAP` sulle varianti xs; `area=funnel` 
 Stress 360: 30 pagine su 51 come il kit (erano 2). Cancello a 414 identico (2855453306 · 2106819070 · 922286886 ·
 2391667777). Sonda nuova `tools/gate/sonda_blocchi.mjs` (altezze dei blocchi di primo livello a più larghezze).
 
+### Giro 424, coda — le soglie a mano e `.grid-row breakpoint=xs`
+
+68 `minWidth` letterali in 21 righe `WRAP` a xs: 9 righe `VERTICAL`, 12 istanze di `.grid-row` spostate sulla variante
+nuova `breakpoint=xs` (slot `columns` verticale, fuso con quello delle altre ricette). Template e fotografie dei gate
+aggiornati. Stress 360: sbordi 172 → 118, 31 pagine su 51 come il kit. Cancello a 414 identico (2855453306 ·
+2106819070 · 922286886 · 2391667777). Sonde nuove: `tools/gate/sonda_delta.mjs` (dentro un blocco, chi cambia altezza
+fra due larghezze) e `sonda_blocchi.mjs --tutte`.
+

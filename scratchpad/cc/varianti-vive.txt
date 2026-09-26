@@ -19,6 +19,7 @@
 # `wrap:flat,nested`, la fusione content del giro dopo) e -2, verificati uno per uno —
 # 3988:100021 non risolve piu', 4028:131786 e' il ghost `⛔ DEPRECATO — abstract-myposte-conti`
 # staccato dalla page. Nessuno dei due e' citato da un template.
+# 27/09, giro 424: righe riallineate alla fotografia REST (tools/dump_component_props_rest.mjs); le righe che la REST non copre restano com'erano.
 9187:15713=State:enabled,hover,pressed;Icon Position:trailing,leading
 18625:592=State:enabled,hover,pressed;Icon Position:trailing,leading
 11696:282=State:enabled,hover,active
@@ -123,7 +124,7 @@
 8841:158115=state:default,disabled,focused;feedback:warning,valid,error,none;content:placeholder,value,none
 899:4973=state:error,warning,success
 5111:88023=status:default,active,disabled;feedback:error,none,valid,warning;content:value,placeholder
-8841:165767=type:phone-choice,phone,monetary;state:enabled,feedback,disabled
+8841:165767=type:phone-choice,phone,monetary;state:enabled,disabled,feedback
 2960:29375=breakpoint:responsive
 22183:764=layout:stacked,inline
 2076:4704=selected:false,true;type:default,recommended
@@ -165,7 +166,7 @@
 11765:3880=tone:default,accent,basic,xs-basic,lead
 18027:63=pattern:01,02,none
 22336:134722=wrap:flat,nested
-17982:72=recipe:base,spaced,fixed,spaced-fixed,card-group
+17982:72=recipe:base,spaced,fixed,spaced-fixed,card-group;breakpoint:sm-md-lg,xs
 17982:61=recipe:xs-12,xs-12-sm-4,xs-12-sm-6,xs-12-sm-6-md-4,xs-12-sm-7,xs-12-sm-8,xs-12-md-10,xs-6
 17988:112550=presentation:default,vertical
 17996:112733=level:none,0,1,2
@@ -175,12 +176,12 @@
 22255:134527=columns:1,2,3;breakpoint:sm-md-lg,xs
 2958:18847=breakpoint:xs-sm,md-lg
 2287:5937=breakpoint:xs,sm,md,lg
-2894:47135=breakpoint:xs,sm,md-lg
+2894:47135=breakpoint:md-lg,sm,xs
 3447:63563=breakpoint:lg,md,sm,xs
 3155:74312=breakpoint:xs,sm,md-lg
 2935:57382=breakpoint:md,sm,xs;accordion:close,open
 12357:2958=breakpoint:xs,sm,lg,md;concept:a,a-promo,b,b-promo;columns:5+7,6+6,5+6
-3657:96423=breakpoint:lg,xs,sm,md,sm-wide,md-wide
+3657:96423=breakpoint:lg,xs,sm,sm-wide,md,md-wide
 15631:5930=breakpoint:xs,sm,md,lg
 21657:13590=wrap:standalone,multiwrap
 21834:5589=column:full,narrow

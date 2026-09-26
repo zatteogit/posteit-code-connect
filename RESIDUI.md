@@ -10361,3 +10361,22 @@ Aperto dal conto per blocchi (`tools/gate/sonda_blocchi.mjs`): su `b04` l'hero c
 `scheda-default`, `menu`, `cerca-spedizioni`, `a02`, `index`, `home`, `appuntamenti-home`, `assistenza-chiamaci`,
 `bacheca` fra −48 e −266.
 
+**27/09, stesso giro — le soglie di wrap scritte a mano.** Il censimento dei `minWidth` oltre 336 sulle 51 bande xs
+(REST) dà 268 nodi: 200 sono il pavimento del breakpoint legato a `tech/viewport/min-width` (legittimi), **68 sono
+letterali** (356 · 348 · 360 · 390) in 21 righe `WRAP`. Nove righe portate a `VERTICAL` (distacco travasato, figli
+`FILL` senza `minWidth`). Le altre 12 sono lo slot `columns` di istanze di `.grid-row`, dove il `layoutMode` non si
+scrive: **`.grid-row` ha ora l'asse `breakpoint`** (`sm-md-lg` le cinque ricette di prima, `xs` = `base` con lo slot
+verticale), lo slot `columns#17982:9` è uno solo e il contenuto è rimasto su 12 istanze su 12. Template Code Connect
+aggiornato (l'asse non cambia il markup, si legge e si dichiara), fotografie dei gate rigenerate dalla REST: enum 195
+template senza deriva, varianti 0 problemi. Cancello a 414 identico. Stress 360: sbordi nuovi 172 → **118**, pagine
+come il kit **31/51**. Il confronto per blocchi (kit `tools/gate/sonda_blocchi.mjs --tutte` contro Figma via REST, con
+`header`/`footer` letti sull'istanza dentro lo slot) lascia, per causa da trovare:
+- `ui-elements-form` passa da −267 a **+661**: prima i campi sbordavano, ora vanno a capo più del kit — da misurare
+  campo per campo (`tools/gate/sonda_delta.mjs`);
+- `bpol/*` +321 (i `Fields` a due colonne, v. sopra);
+- `content-multiwrap` −72 su `a02` e su uno dei due di `scheda-default` (le tre `card-reactive` con `minWidth` 360:
+  quella rimasta sta dentro una main), `index` −36;
+- `slick-h-scroll` −54 su `home` e `brand`, −24 su `index`; `appuntamenti-home` −60; `assistenza-chiamaci` −53;
+  `bacheca` −48; `hub-scheda` +30 ×2 e −24; `bacheca-messaggio` +39; `bpol/carte` `content-main` +34; `form-esito-01`
+  −24; `posteid` −22; `b04` hero +20.
+

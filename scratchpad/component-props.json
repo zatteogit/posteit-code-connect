@@ -1,23 +1,23 @@
 {
- "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto da tools/dump_component_props_rest.mjs sui fileKey letti dalle intestazioni `// url=`. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. Gli id che non compaiono qui sono quelli che Figma non risolve piu', e li nomina check_template_props.mjs. · 23/09: aggiornata la voce 8841:166211 (text-field, +has-suffix); campioni di controllo identici al dump del 23/09. Aggiornate anche 9187:14807 (button-group: i quattro slot fusi in Buttons, giro gamma) e 2054:1303 (toggle-single: asse width, giro beta), che la fotografia del 18/09 non conosceva.",
+ "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto da tools/dump_component_props_rest.mjs sui fileKey letti dalle intestazioni `// url=`. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. Gli id che non compaiono qui sono quelli che Figma non risolve piu', e li nomina check_template_props.mjs.",
  "props": {
   "h5vaYJomRGgEPKXR1LsfYu": {
    "9187:14846": [
     "Has icon#2250:7",
     "Label#9091:0",
+    "Icon Type#23243:21",
     "State",
     "Selected",
-    "Checked",
-    "Icon Type#23243:21"
+    "Checked"
    ],
    "18462:10174": [
     "Has icon#2250:7",
     "Label#9173:231",
+    "Icon Type#23243:12",
     "State",
     "Selected",
     "Checked",
-    "shape",
-    "Icon Type#23243:12"
+    "shape"
    ],
    "9175:59572": [
     "Label Text#120:0",
@@ -31,8 +31,8 @@
     "Full Width At Xs"
    ],
    "9187:14817": [
-    "Selection",
-    "Items#23236:1"
+    "Items#23236:1",
+    "Selection"
    ],
    "9187:14807": [
     "Buttons#14575:0",
@@ -112,11 +112,16 @@
     "Items#10712:5",
     "presentation"
    ],
+   "2448:21952": [
+    "has check icon#3239:1",
+    "title#6234:1"
+   ],
    "10711:86": [
     "label#10711:10",
     "Content#10711:11",
     "Focus Ring#16319:47",
     "has check#19399:0",
+    "after-panel#23468:6",
     "presentation",
     "state",
     "disabled"
@@ -131,10 +136,6 @@
     "has regular price#2497:12",
     "type",
     "color"
-   ],
-   "2448:21952": [
-    "has check icon#3239:1",
-    "title#6234:1"
    ],
    "10711:50": [
     "state",
@@ -382,11 +383,12 @@
     "breakpoint"
    ],
    "18462:11807": [],
-   "11305:10474": [
-    "label#11305:0",
-    "value#11305:1",
-    "link#22206:0",
-    "has-link#22206:1"
+   "23398:8000": [
+    "label#23398:0",
+    "value#23398:1",
+    "link#23398:2",
+    "has-link#23398:3",
+    "has-icon"
    ],
    "10717:154": [
     "Leading#10717:9",
@@ -491,6 +493,21 @@
     "type",
     "state"
    ],
+   "20366:676": [
+    "type"
+   ],
+   "20359:715": [
+    "type"
+   ],
+   "20368:676": [
+    "type"
+   ],
+   "20371:679": [
+    "type"
+   ],
+   "20371:744": [
+    "type"
+   ],
    "17312:72": [
     "breakpoint"
    ],
@@ -510,14 +527,14 @@
    ],
    "2240:6040": [
     "Action#18088:9",
+    "Icon Type#23243:0",
     "type",
-    "breakpoint",
-    "Icon Type#23243:0"
+    "breakpoint"
    ],
    "3447:67134": [
     "has-CTA#2228:21",
-    "breakpoint",
-    "Icon Type#23243:9"
+    "Icon Type#23243:9",
+    "breakpoint"
    ],
    "2228:19467": [
     "Corpo Danger#20121:5",
@@ -566,11 +583,9 @@
     "Segments#11822:7",
     "layout"
    ],
-   "3969:30230": [
-    "breakpoint"
-   ],
    "2354:8649": [],
    "11668:221": [],
+   "22628:38": [],
    "17464:46": [],
    "15600:46": [],
    "14743:115444": [],
@@ -598,6 +613,7 @@
    "16881:108419": [],
    "16881:108413": [],
    "16881:108416": [],
+   "20492:128661": [],
    "16879:108412": [],
    "16879:108415": [],
    "15112:116438": [],
@@ -605,8 +621,10 @@
    "16683:46": [],
    "16683:49": [],
    "16683:52": [],
+   "20626:129971": [],
    "14447:124451": [],
    "14480:38": [],
+   "20332:123595": [],
    "16683:55": [],
    "16876:108411": [],
    "5111:88023": [
@@ -920,20 +938,20 @@
     "has-title#22399:0",
     "breakpoint"
    ],
-   "2958:18847": [
-    "has subtitle#2928:0",
-    "has cta#4505:0",
-    "breakpoint"
-   ],
-   "2894:47135": [
-    "breakpoint"
-   ],
    "2287:5937": [
     "has subtitle#2928:0",
     "h1#5495:0",
     "subtitle#5495:5",
     "content-pattern#13803:0",
     "has breadcrumb#22169:0",
+    "breakpoint"
+   ],
+   "2958:18847": [
+    "has subtitle#2928:0",
+    "has cta#4505:0",
+    "breakpoint"
+   ],
+   "2894:47135": [
     "breakpoint"
    ],
    "2960:29375": [
@@ -1091,21 +1109,14 @@
     "breakpoint"
    ],
    "3657:96423": [
-    "Slide Default#13093:5",
-    "Slide MD#13262:0",
-    "Slide MD Wide#13262:7",
+    "Slide#13093:5",
     "breakpoint"
    ],
    "12357:2958": [
     "Title#12420:0",
     "Subtitle#12420:10",
-    "Advantage Default#12461:26",
+    "Advantage#12461:26",
     "show-bubbles#13835:0",
-    "Advantage XS A-Promo#18523:2",
-    "Advantage XS B#18523:21",
-    "Advantage SM A#18523:40",
-    "Advantage SM A-Promo#18523:59",
-    "Advantage SM B#18523:78",
     "breakpoint",
     "concept",
     "columns"
@@ -1148,11 +1159,33 @@
     "Body XS Right#14697:7",
     "Body SM Left#14697:14",
     "Body SM Right#14697:21",
-    "Body LG Left#14697:28",
-    "Body LG Right#14697:35",
     "breakpoint",
     "picture-position"
    ],
+   "23325:141765": [
+    "breakpoint"
+   ],
+   "21657:13590": [
+    "has-title#21657:6",
+    "title#21657:7",
+    "cards#21657:8",
+    "wrap"
+   ],
+   "21679:136207": [
+    "wrap#21679:20"
+   ],
+   "21834:5589": [
+    "Panel Full#21834:2",
+    "Panel Narrow#21834:3",
+    "column"
+   ],
+   "21679:136252": [
+    "wrap#21679:25"
+   ],
+   "23325:141278": [
+    "breakpoint"
+   ],
+   "22168:122540": [],
    "18027:63": [
     "wraps#18027:2",
     "pattern"
@@ -1178,7 +1211,8 @@
    ],
    "17982:72": [
     "columns#17982:9",
-    "recipe"
+    "recipe",
+    "breakpoint"
    ],
    "12580:47": [
     "header#12580:2",
