@@ -290,6 +290,11 @@ lavora. Tutto il resto si apre su richiesta.
   `figma-code-sync` §2 e `references/api-traps.md`: è metodo Figma, non una decisione di
   questo file. Qui restano solo i **portatori** di questo progetto.
 
+  ⚠ **Vale per le superfici col bordo OPACO. Un bordo semitrasparente dichiarato con `background-clip: padding-box`
+  (il `popover`: nero al 20% fuori dal fondo `#5D5E61`) resta `OUTSIDE`**: `INSIDE` lo stende sopra il fondo e il filo
+  chiaro sparisce, con la geometria giusta e la resa sbagliata (misurato a ×4 il 27/09, rilievo dell'utente). Prima
+  di cambiare un `strokeAlign`: shot prima e dopo.
+
   Stato: applicata a **88 pannelli su Containment**, **41 su Section** e alle 4 varianti
   `tone=default` di `main-pills`. Esclusi finché non sono misurati i **controlli**
   (`text-field/*`): in CSS sono border-box anche loro, ma non è noto con quale convenzione
