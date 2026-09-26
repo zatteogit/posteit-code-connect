@@ -1928,6 +1928,23 @@ col portatore giusto **12**.
   di documento** (`#set`/`#echo` decidono se un titolo è `<h2>` o `<h3>`): la classe negata
   `[^>]*` non basta, perché il valore contiene `>` e `\"`.
 
+## Le larghezze delle bande (decisione del 26/09, dati StatCounter Italia agosto 2026)
+
+| banda | board | preset Figma per il prototipo | perché |
+|---|---:|---|---|
+| **xs** | **414** × 896 | iPhone 11 Pro Max (archivio) | seconda larghezza mobile in Italia (12,4%), a 2 px dall'Android Compact (412): copre anche il 65% Android |
+| **sm** | **768** × 1024 | iPad mini 5 (archivio) | la larghezza iPad più usata (8,9% dei tablet) ed è il bordo del breakpoint |
+| **md** | **1024** × 1366 | iPad Pro 12.9" | iPad orizzontale e finestre strette: l'unica popolazione della banda |
+| **lg** | **1440** × 1024 | Desktop | fra 1366 e 1536, le misure desktop più usate; era 1334, che non ha né preset né uso |
+
+Le portano `tech/viewport/default-width` e `default-height`. **Larghezze di verifica**, non bande: **375** (prima in
+Italia, 15,1%) e **360** (pavimento Android) sotto xs, **1920** (primo desktop, 22,1%) sopra lg. ⚠ Da sm in su il
+container è fisso: allargare la board **non cambia nessuna altezza** (misurato su 51 pagine su 51 fra 1334 e 1440,
+`tools/gate/sonda_altezze_larghezze.mjs`) e sposta solo sfondi e pattern a tutta pagina — la verifica di una
+migrazione di larghezza è «nessun nodo resta alla larghezza vecchia», non il cancello delle altezze. ⚠ E un nodo
+**spento** legge `FIXED` alla larghezza vecchia anche quando la main è `FILL` (`heading` di `content-cards`): prima di
+correggerlo si guarda la main.
+
 ## Fatti kit misurati (header, non ri-derivare)
 
 - Breakpoint: xs<768, sm 768, md 992, lg 1200/1334. Container 1164 centrato,

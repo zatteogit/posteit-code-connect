@@ -10274,3 +10274,14 @@ Safari` (86 · 50 ridotta · Loading, property URL), barra di stato 62, home ind
 xs crescono; il cancello va rifatto sul nuovo baseline, e la crescita dev'essere identica su ogni banda). Da applicare a
 **tutte le bande xs**, eventualmente sm. ⏸ In attesa che il kit iOS 27 sia **collegato al file** (oggi risulta solo
 disponibile: da script non si collega e la ricerca non ne dà le chiavi).
+
+## §125 — Larghezze delle bande (26/09)
+
+✅ Decise e scritte in `CLAUDE.md` (xs 414, sm 768, md 1024, **lg 1440**). Eseguita la migrazione di lg: 51 bande + la banda
+aperta a 1440, sezioni allargate e ricollocate con gli stacchi di prima (160 e 140: ⚠ non gli 80 della regola della
+tavola, già così prima), variabili `tech/viewport/default-width` lg 1440 e `default-height` 896 · 1024 · 1366 · 1024.
+Altezze identiche su tutte e quattro le parti (il kit non cambia altezza fra 1334 e 1440 su nessuna pagina); impronta
+della parte 3 nuova, **1060848150**, perché la riga porta la larghezza. Quattro larghezze `FIXED` 1334 portate a `FILL`
+(`hero-homepage` su `landing`/`premium`/`milano-cortina`, `hero-content-double` su `hub-scheda`) e il `heading` di
+`content-cards wrap=standalone` sulla main. Aperto: `tech/container/default-width` vale ancora **390** a xs, cioè la
+vecchia larghezza di prototipo; va portato a 414 dopo aver contato chi lo consuma.
