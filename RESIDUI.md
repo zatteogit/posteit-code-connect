@@ -10289,8 +10289,7 @@ Cancello a 414 identico dopo tutte e sei (2219740741 · 2106819070 · 922286886 
   (impilate fino a sm, GRID 4+8 da md), `select` e due `text-field` con € (GRID span 4 da sm), `button-solid` +
   `button-default` (pieni a xs). ⚠ Il pixel mancante: nel kit la `col-xs-12` del collapse è alta **1 anche da chiusa**,
   e in Figma è il `paddingBottom: 1` della riga del filtro — nella banda aperta va a 0, o il delta esce 625.
-- ⚠ **Da fare — `bpol/carte`**: stesso markup, stesso delta del kit; stessa procedura (passo 1 con la riga che contiene
-  `btn-responsive`, posizioni GRID prima degli span; passo 2 lo spostamento nello slot, una banda per chiamata).
+- ✅ **`bpol/carte`** (`23609:38` · `1896` · `3457` · `4997`): **+624 · +388 · +324 · +324**, stessa composizione di `conti`.
 - **Difetto trovato di passaggio e corretto — `button-default`**: **tutte le 40 varianti** portavano sull'etichetta
   `.component/button/label/xs-hover` (14/30 sottolineato), anche a riposo e in taglia `default`, quindi un'istanza nuova
   rendeva 36 sottolineata dove il kit dà `.btn.btn-default` a **52** (2/24, 16/46). Ora: `default` → `label/md` (hover →
