@@ -10465,8 +10465,11 @@ per volta, 414/768/1024/1440): **la pillola aperta non si costruisce**. Nel kit 
 stati × quattro bande) e 4 inneschi su 6 lo aprono **fuori dallo schermo** a xs (difetto del kit, CENSIMENTO §52):
 riprodurlo vorrebbe dire documentare un difetto. Resta il fatto utile, costante a tutte le bande: il palloncino si
 **centra sull'innesco** e sta a **10px** (la freccia) dal suo lato.
-⚠ **Da eseguire sul componente `popover` (22645:162), quattro varianti** — la scrittura non è partita perché il
-connettore ha raggiunto il limite giornaliero:
+✅ **Eseguito il 27/09 sera** (dopo il reset del limite del connettore): punto 2 sulle quattro varianti, punto 1
+ritirato. Prova: istanza usa-e-getta `placement=right`, titolo «Dismissible popover», 115 caratteri → **167×227** in
+layout, **169×229 dipinto** contro **168,94×229** del kit (lo 0,06 è la larghezza del testo del titolo: 137 in Figma,
+136,94 in Chrome); senza titolo resta 142×100. Shot «dopo» dalla REST contro `prima_*`: **identici al pixel** sulle
+quattro varianti. Il verbale di prima:
 1. ~~bordo `OUTSIDE` → `INSIDE`~~ **RITIRATA dopo lo shot** (rilievo dell'utente: «se cambi il bordo ne modifichi
    l'aspetto»). Misurato a ×4 (`scratchpad/popover-shot/`, `prima_*` da REST, `kit_*` dal DOM a 1440): fondo dipinto
    **142 in tutti e due**, bordo semitrasparente **fuori** dal fondo in tutti e due. Il kit dichiara
