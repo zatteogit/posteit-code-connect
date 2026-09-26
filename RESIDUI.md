@@ -10362,10 +10362,14 @@ col solo primo item) —, `gamma` e `cerca-risultati` (la card nascosta è la co
    `body/medium/bold` su `brand` e `scheda-default`, 8 bande (su `brand` sm/md/lg era regolare).
 Cancello identico 4/4, due corse.
 
-⏸ **`menu` sm e lg divergono dal kit** (trovato confrontando dopo la correzione md): a lg manca il velo a destra e il pannello
-non arriva in fondo; a sm il pannello copre tutta la larghezza, dove il kit lo tiene a ~500 e lascia la pagina a destra. E il
-contenuto delle tavole `menu` è una composizione dimostrativa, diversa dallo stato che `menu.shtml` rende (sezioni «Area
-personale», «Il mondo Poste», «Lorem ipsum»). Da decidere con l'utente se allinearlo.
+✅ **`menu` e `menu-detail` sm e lg allineati al kit** (28/09, richiesta dell'utente). Stessa ricetta di md, coi numeri del kit
+misurati sul DOM: `#content-menu` fisso da 108 al fondo della finestra (916 a sm e lg), fondo = solo il velo al 50%, pannello
+bianco `drilldown-panel` da 0 al bordo del container (**508** a sm, **994** a md, **1302** a lg), `drilldown-menu` a **14 · 494** (sm,
+una colonna) e **138 · 1164** (lg, tre colonne da 388), colonne a tutta altezza. Render REST contro kit alla stessa larghezza:
+bianco, azzurro della terza colonna e velo (126) negli stessi punti.
+⏸ **Resta il contenuto**: le tavole `menu` mostrano una composizione dimostrativa, non lo stato che `menu.shtml` rende
+(sezioni «Area personale», «Il mondo Poste», «Lorem ipsum»; a sm il livello di dettaglio ha in testa «← Tutti i prodotti e
+servizi», che `menu-detail` non ha). Non chiesto: l'utente ha fatto allineare solo la geometria.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
