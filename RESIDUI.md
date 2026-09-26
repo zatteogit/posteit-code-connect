@@ -10315,6 +10315,14 @@ per ultimo (chiede componenti che non esistono).
   SPID» ci sono i riquadri delle credenziali (tile affiancati da md, sotto-accordion a xs/sm) che a pagina chiusa non si
   vedono. Il contenuto aperto di `posteid` (+988,64 · +948,64 · +481 · +481) chiede componenti che in Figma non esistono.
 
+⚠ **Un accordion aperto per pagina, non tutti** (direttiva dell'utente, 27/09): «bastava aprirne uno solo». Da qui in
+avanti la banda aperta apre il **primo** item (e i «Mostra altri» che contiene). `documentale` fatto così: le quattro bande
+aperte hanno il primo item aperto e gli altri due chiusi, Δ **+400,8 · +231,2 · +231,2 · +191,2** contro **+400,78 ·
++231,19 · +231,19 · +191,19** del kit (`sonda_aperto.mjs … '--solo=#collapse01, #doc-01-result'`). Da sm il secondo elenco
+non ha stacco sopra: il margine 17,6 dell'ultima voce in doppia colonna è già nell'altezza. Le pagine fatte prima con tutti
+gli item aperti (spedizioni, assistenza-chiamaci, scheda-default, landing, premium, gamma, cerca-risultati, glossario,
+bacheca, conti, carte, vol-01, serv-online-pagamenti) **restano come sono**: sono fedeli, solo più lunghe del necessario.
+
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
 Richiesta dell'utente: vedere se esistono versioni aggiornate delle utility browser su macOS 27, iOS and iPadOS 27 e
@@ -10357,6 +10365,12 @@ pilota aperto, che le barre non le aveva e le ha ricevute: +148) nel flusso rest
 `STRETCH/MAX`, con `numberOfFixedChildren = 2`. `scrollBehavior` in questo runtime **non esiste**. Guardia per frame
 sull'altezza, cancello identico 4/4, resa sulla tela identica (screenshot di `documentale — xs`). ⚠ Da verificare
 **nel prototipo** con il preset iPhone 11 Pro Max: il dispositivo del prototipo non si imposta da script.
+
+✅ **`safari-toolbar` diventa un set** (27/09, richiesta dell'utente): `state=default` (86, stesso id `23553:135`, le 65
+istanze non si muovono) e `state=minimized` (50, `Toolbar - Bottom - Safari` `State=Minimized` del kit iOS 27, effetto di
+bordo stirato a 50, home indicator al fondo). Il prototipo non si anima allo scroll: trigger accettati `ON_CLICK · ON_HOVER ·
+ON_PRESS · ON_DRAG · ON_MEDIA_END · MOUSE_* · AFTER_TIMEOUT`, `ON_SCROLL` rifiutato (misurato). ⚠ Lo screenshot del set
+disegna lo `Scroll Edge Effect` a metà su fondo grigio: geometria giusta, sulle bande la resa è pulita.
 
 ## §125 — Larghezze delle bande (26/09)
 

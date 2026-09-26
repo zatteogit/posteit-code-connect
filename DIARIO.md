@@ -25976,3 +25976,5 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
   la voce resta 30. ⚠ Il primo tentativo era sui padding di riga: **non propagano** alle istanze (override nascosti), e
   va provato su un consumatore; l'ho annullato. Cancello identico: nessuna banda chiusa ha voci file a una riga visibili.
 - **Barre Safari fisse in prototipo** (richiesta dell'utente): RESIDUI §124, CLAUDE.md «Le larghezze delle bande».
+- **`documentale` sm/md/lg aperte** e ritorno a **un solo item aperto** anche a xs (direttiva dell'utente): RESIDUI §123.
+- **`safari-toolbar` state=minimized** (50): RESIDUI §124.
