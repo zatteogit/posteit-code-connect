@@ -7166,6 +7166,15 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   form 93-100%; le più basse sono `bpol/carte` 3%, `bacheca-messaggio` 16%, `posteid` 21%, `a01` 25%,
   `b01`-`b04` 28-31%, `cerca` 28%, `menu`/`menu-detail` 30%, `ui-elements-form` 33%: bande costruite diversamente,
   da armonizzare una per una.
+  ✅ **Armonizzate a mano (26/09), altezze identiche al riferimento**: `bpol/carte` 3% → **100%**
+  (fasce nominate dall'id del kit, `content-filter`/`content-main`: con tutte le fasce chiamate `content`, una fascia
+  assente in una banda sposta l'indice di tutte le successive; il carosello delle carte e la colonna della carta tenuti in
+  tutte le bande, **spenti** dove il kit li nasconde con `hidden-*`; le 10 voci di «Operazioni veloci» a tutte le bande,
+  come il DOM, invece di 4/6/8); `bacheca-messaggio` 16% → **100%** (xs ricostruita sulla forma di sm: `grid-row` +
+  due `col`, colonne impilate a xs con `minWidth` 336 letterale — la riga del pannello a xs è 356, sotto la soglia di
+  wrap convenzionale; il margine di 8 della colonna collassa a xs come nel kit); `posteid` 21% → **100%** (sei fasce
+  `nested` a un solo wrap convertite a `flat`, spaziature del kit rimesse sullo `container` — 32 · 24/56 a sm, 32 ·
+  32/64 a md-lg, misurate sul DOM — e la `grid-column` di xs/sm sostituita da un frame `col` come a md/lg).
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del
