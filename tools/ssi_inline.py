@@ -74,7 +74,9 @@ def inline(path, depth=0):
         return f"<!-- MISSING {path} -->"
     txt = open(full, encoding="utf-8", errors="replace").read()
     for pag, rx in TAGLI:
-        if path.rstrip("/") == pag:
+        # ⚠ Il confronto si fa sul percorso NORMALIZZATO: chiamato con `pages/…` invece di `/pages/…` il taglio
+        # veniva saltato in silenzio, e una sonda misurava blocchi che la pagina dichiara tagliati (27/09).
+        if "/" + path.strip("/") == pag:
             txt, n = rx.subn("", txt)
             if n == 0:
                 sys.exit(f"ssi_inline: il taglio dichiarato per {pag} non aggancia piu'. "

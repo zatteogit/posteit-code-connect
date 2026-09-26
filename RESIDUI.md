@@ -10451,7 +10451,10 @@ inizio giro è un relayout rinfrescato, non geometria) · 2106819070 · 92228688
 larghezza identica (302 contro 301,75 del kit): rasterizzazione, non modello; `scheda-default` +24 — il testo attorno
 al float dell'immagine è diviso a mano in due TEXT tarati su 414 (un float CSS non ha un equivalente in auto-layout);
 `menu` −198 — la board è alta un viewport per decisione, il contenuto scorre.
-Aperti: `ui-elements-form` −48 — nel kit la vetrina ha una sezione **«Popover»** (bottoni inline che a 360 vanno su una
-riga in più, +60) e una «Modals» che in Figma **non esistono**: è un buco di copertura della vetrina, non di
-adattamento; `landing`/`premium` −15,5 (nella coppia `content-multiwrap`, da isolare); `posteid` +5,7 (interlinea del
+Aperti: `ui-elements-form` −48 — ⚠ **la prima diagnosi era sbagliata**: attribuiva il −60 alle pillole «Popover» e
+«Modals», che la vetrina **esclude di proposito** (decisione dell'utente del 05/09, tagli dichiarati in
+`tools/ssi_inline.py`, ribadita il 27/09: le modali non vanno in Figma, il popover solo eventualmente aperto). Le sonde
+le vedevano perché chiamavano `ssi_inline.py` con `pages/…` invece di `/pages/…`, e il taglio si applicava solo al
+percorso con la barra: **corretto lo strumento** (percorso normalizzato). La causa vera del −48 è da ricercare con la
+sonda corretta; `landing`/`premium` −15,5 (nella coppia `content-multiwrap`, da isolare); `posteid` +5,7 (interlinea del
 valore 24 contro 22 e la colonna del logo). Cancello a 414 invariato: 1622668577 · 2106819070 · 922286886 · 2391667777.
