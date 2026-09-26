@@ -25980,3 +25980,4 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - **`safari-toolbar` state=minimized** (50): RESIDUI §124.
 - Barre di Safari: valutato di toglierle dalle tavole xs (o di nascondere la toolbar di default), **l'utente ha deciso di lasciarle** come sono.
 - Vetro (`Scroll Edge Effect` `Edge=Top`) dietro `safari-status-bar`; ripristino delle barre dopo una rimozione rifiutata ma applicata (RESIDUI §124).
+- 28/09: `cerca-spedizioni` xs aperta alla cifra; `.steps-item` HUG col pavimento 78; stili di `button-default` rifatti e verificati via REST; stile `body/medium/italic`; censimento delle tavole sovrapposte e dei 5 commenti (RESIDUI §123). Fermato sul limite del connettore.
