@@ -25887,3 +25887,10 @@ drawer a misura di viewport, drawer lg a 1440; 19 `list-item` con `Content FIXED
 Stress xs a 360: sbordi 219 → 172. Cancello 2855453306 · 2106819070 · 922286886 · 2391667777 (18 bande cresciute al
 viewport, il resto identico). Dettaglio e voci aperte in RESIDUI §126.
 
+### Giro 424 — il copyright del footer va a capo a 360
+
+Il −20 costante di una dozzina di pagine a 360 era la riga del copyright: nel kit un testo solo che a 336 si spezza, in
+Figma tre testi in una riga senza wrap. `WRAP` sulle varianti xs; `area=funnel` riallineata al kit (stile e testo).
+Stress 360: 30 pagine su 51 come il kit (erano 2). Cancello a 414 identico (2855453306 · 2106819070 · 922286886 ·
+2391667777). Sonda nuova `tools/gate/sonda_blocchi.mjs` (altezze dei blocchi di primo livello a più larghezze).
+

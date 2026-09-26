@@ -10350,3 +10350,14 @@ al viewport).**
   (righe a coppie `FILL` dentro lo slot, o un asse della main);
 - menu a 360: altezza legata al viewport, il contenuto sborda di 54 (`drilldown-layer`).
 
+**27/09 — il −20 costante era il copyright del footer.** Nel kit «© Poste Italiane 2025 - Partita iva : 01114601006» è
+un testo solo, largo **338,83** (14/ls 0,3), e a 336 va su due righe (244 + 91): +20. In Figma la riga `Copyright` è
+tre TEXT in una riga `HORIZONTAL` senza wrap. Portata a `WRAP` (stacco 0, centrata) sulle 4 varianti xs dei footer;
+la variante `area=funnel` **divergeva dal kit** (spaziatura 0 invece di 0,3, «2026», «iva:») ed è stata allineata allo
+stile e al testo di `area=pubblica` su tutte le bande (224 istanze coerenti, nessun override). Il punto in cui va a capo
+è diverso (Figma: dopo «2025», kit: dopo «iva :»), l'altezza no. Stress a 360: **altezze come il kit 2 → 30 / 51**.
+Aperto dal conto per blocchi (`tools/gate/sonda_blocchi.mjs`): su `b04` l'hero cresce 62 contro 42 del kit e il footer
+0 contro 20 (si compensano); `hub-scheda` e `bacheca-messaggio` +37/+39; `bpol/*` (i `Fields`), `ui-elements-form`,
+`scheda-default`, `menu`, `cerca-spedizioni`, `a02`, `index`, `home`, `appuntamenti-home`, `assistenza-chiamaci`,
+`bacheca` fra −48 e −266.
+
