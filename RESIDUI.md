@@ -10496,8 +10496,9 @@ quattro varianti. Il verbale di prima:
    traduzione**, e `INSIDE` avrebbe messo il nero al 20% sopra `#5D5E61`, cancellando il filo chiaro. Il 142×100 in
    layout è solo l'ingombro, che su un overlay posizionato non decide niente. *La ricetta della superficie vale per i
    pannelli OPACHI su fondo pagina; un bordo semitrasparente con `background-clip: padding-box` è l'altro caso.*
-   Resta un residuo nominato: la **freccia è 1px più corta** in Figma (108,75 contro 109,75 col `top`, 150,75 contro
-   151,75 col `right`);
+   Il residuo della **freccia 1px più corta** è chiuso il 27/09: i due vettori erano 22×10 e 20×9, portati a
+   **22×11 e 20×10** con la base ferma sul palloncino; punta grigia misurata a ×4 **9,75 contro 9,75** del kit sui
+   quattro lati (prima 8,75), shot in `scratchpad/popover-shot/freccia/` (`prima_*`, `dopo_*`);
 2. il `Title` è `FIXED 99` e va sempre a capo; nel kit `.popover-title` segue il testo e allarga il palloncino
    (168,94 con «Dismissible popover»), mentre `.popover-content` resta 140 (`core.css:9833`): `Title` in
    `WIDTH_AND_HEIGHT` con `maxWidth = 244` (276 del tetto − 2 di bordo − 2 di padding − 28 di padding del titolo).
@@ -10545,3 +10546,7 @@ riportata a 414):
   link centrato: nel kit è `py-3` col link a **17,64** (16 + la line box) e alta **57,64**. A 414 non si vedeva (domina
   il logo, 64,27), a 360 sì (logo 59,78). Ora `HUG` con padding 17,64/16 e allineamento in alto su 4 bande: a 360 la riga
   rende 59,79 come il kit, da sm in su 64,28 invariata e il link sale di 2,36 al posto del kit. Cancello 4/4 identico.
+- `brand` +20: i tre `keybtn` portavano `paddingBottom 20` al posto del `min-height: 144` del kit (`.keybtn`): a 360
+  «Vieni in Poste» va su due righe, il wrap passa da 120 a 140 e il kit resta 144 mentre Figma cresceva a 164. Ora
+  `paddingBottom 0` + `minHeight 144`, invariato a 414. Il −54 dello `slick-h-scroll` in coda resta il carosello
+  dichiarato.
