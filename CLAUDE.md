@@ -483,6 +483,7 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 19/09 | **La descrizione di una VARIABILE è scritta per chi la lega**: ruolo in una frase, il discriminante contro il token che le somiglia, la riga `Kit:` dove l'ancora esiste. **Non ripete il valore risolto, la catena di alias né l'elenco degli ambiti**, che il pannello mostra già ed erano le tre cache andate stantie. E la **destinazione d'uso è un campo**: gli ambiti si stringono al ruolo, decidendo con la misura di quali campi consumano il token — non col nome. Il tecnico esce in `docs/descrizioni-archivio/variabili-<collection>.md`. |
 | 12/09 | **La riga e la colonna tornano ATOM** (`.grid-row`, `.grid-column`): il tier lo decide «lo usa l'utente?», e la misura dice di no — l'86% delle righe e l'83% delle colonne delle 204 bande sono frame a mano, si usa **una** rampa su otto e **una** ricetta su cinque, e nei set di `Display`, `Content sections` e nello stress test VOL la griglia **non compare mai**. Chi compone prende fasce. |
 | 25/09 | **Righe e colonne a mano: fedeltà al kit E facilità di composizione** — si portano sulle ricette pubblicate (fasce `content-*`, `form-row`), frame solo dove nessuna ricetta le porta. **In `Responsive` restano solo le costanti con un fratello che cambia.** ⛔ **Il token Figma del 12/09 non va più nominato né chiesto** (§81-bis chiusa). |
+| 26/09 | **Se una schermata nasconde un contenuto per esigenze di layout, si fanno tutte e due le versioni, CHIUSA e APERTA** (accordion, collapse, «mostra di più», testo troncato). Non vale per ciò che è nascosto per banda (`hidden-*`): quello lo decide la banda, non un'interazione. |
 | 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
@@ -1237,6 +1238,11 @@ scrittura non sia quella.*
   property**: rinominare i layer non unifica niente, crea property omonime (il «Conflicting property names»).
   ⚠ E il contenuto parcheggiato che ha l'altezza **`FIXED`** torna **collassato** (le quattro slide di `hero-homepage` a
   md: 470 → 25, −370/−445 per pagina): prima di spostarlo si legge `height`, dopo si riscrive.
+- ✓ **Una riga Bootstrap con colonne che cambiano span per banda si porta con `layoutMode: 'GRID'`**, 12 colonne `FLEX` e
+  gap 24 (26/09, `abstract-advantage` template `elenco`): uno span di N colonne misura **esattamente** `col-N` (lo span 8 su
+  538,33 dà 350,89, come il kit), senza soglie di wrap, quindi anche a xs fluido. La struttura resta identica fra le bande
+  (conta per «Select matching layers») e cambiano solo posizione e span. Le posizioni si scrivono **prima** degli span, o lo
+  span solleva sui vicini; e i figli spostati in griglia vanno riportati a `HUG` verticale (il `layoutGrow` diventa `FILL`).
 - ⚠ **Appiattire una riga `HORIZONTAL` trasforma il `FILL` in larghezza del figlio in `FILL` in ALTEZZA** (26/09): è
   `layoutGrow = 1`, che nel nuovo genitore `VERTICAL` vale sull'altro asse; in un genitore che hugga il figlio collassa a
   100 e il contenuto sborda. Dopo ogni spostamento fra assi diversi si riscrivono i due sizing.

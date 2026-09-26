@@ -206,3 +206,5 @@ E nella libreria: `title + subtitlexx` → `title + subtitle` (7 frame, refuso),
 resa dal kit)` → `payments-mastercard`, `payments-ppevo (42x28, la misura resa dal kit)` → `payments-ppevo`, e le sei
 istanze remote `Risparmia tempo Copy` → `ico-cloud-online → Risparmia tempo Copy (equivalente di libreria)`, nella
 forma che la direttiva del 16/08 chiede per un equivalente.
+
+| `a02` sm, md | `atoms/carousel-arrows (slick le inietta a runtime: 36×36 gap 8, bordo destro a «fine contenuto − 12», prima slide attiva → prev disabilitata)` | `carousel-arrows` |

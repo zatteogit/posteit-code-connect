@@ -7226,6 +7226,12 @@ ne hanno uno o due, e sono **frame a mano**, non istanze.
   (voci 1-5 e 6-10, resa identica a una colonna sola), tolto il `minWidth` di wrap ormai inerte. Cancello identico 4/4.
   *Su `documentale` il `WRAP` è giusto perché le voci della stessa riga sono alte uguali (98/98, 78/78): lì il float non
   si aggancia.*
+  ✅ **(b) chiusa il 26/09**: `abstract-advantage`, template `elenco`, ha a tutte le bande una `row` in **griglia** a 12
+  colonne (lista 12/8, prezzo 6/4, bottone 6/12, come `col-xs-12 col-md-8` · `col-xs-6 col-md-4` · `col-xs-6 col-md-12` del
+  kit); `elenco-np` ha a xs e sm la stessa `row(Items, col)` di md-lg, col distanziatore spento. Varianti alle altezze di
+  prima, cancello identico 4/4 anche dopo il ricalcolo forzato dei consumatori. `a01`, `a06`, `b01`, `b02` al **100%**,
+  `a02` al 91% (i pallini del carosello, resa del kit). **Stato complessivo (26/09, contando i nodi spenti)**: media 82% →
+  su 51 pagine, 23 al 100%.
 - ~~**§82-b.**~~ **CHIUSA il 12/09, uscita (ii)** (decisione dell'utente: «ok con la 2»).
   `grid-row` e `grid-column` sono **atom**: `.grid-row` e `.grid-column`, fuori dalla libreria
   pubblicata. Il tier sta in tre carrier e sono stati scritti tutti e tre — nome del set, nome del

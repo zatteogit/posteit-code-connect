@@ -25863,3 +25863,10 @@ anche a xs. Convergenza 41% → 100%; cancello identico 4/4 (1451243761 · 37167
 La lista dei link utili da sm è modellata con due `grid-column` perché nel kit le `li` flottanti si agganciano sotto la
 prima voce, che va su due righe: il DOM a 768 e 1024 dà esattamente l'ordine e le y di Figma, e un `WRAP` non le
 riprodurrebbe. Allineata xs con due colonne impilate. Convergenza 52% → 100%; cancello identico 4/4.
+
+### Giro 423, coda — `abstract-advantage` in griglia, schede Concept al 100%
+
+Il template `elenco` raggruppava in modo diverso per banda (lista sopra e prezzo+bottone in riga a xs/sm, lista+prezzo in riga
+e bottone sotto a md/lg); nel kit è una `row` sola con tre colonne che riflussano. Portato a una griglia Figma a 12 colonne,
+che riproduce `col-N` alla cifra. `elenco-np` allineato con la `row` anche a xs/sm. Direttiva nuova dell'utente: versione
+chiusa e aperta dei contenuti nascosti per layout. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
