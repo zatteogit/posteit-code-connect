@@ -25935,3 +25935,12 @@ REST identici al pixel.
 Poi, sull'esempio dell'utente (il componente `Safari` del kit): i due main rifatti coi pezzi veri — `Status bar -
 iPhone` senza fondo, `Toolbar - Bottom - Safari` con `Scroll Edge Effect` e `Home Indicator`. Altezze invariate,
 cancello identico.
+
+### Giro 426 — `ui-elements-form` a 360 chiusa (27/09)
+
+Il −48 a 360 si scompone in tre difetti di modello e una soglia (RESIDUI §126): `file-upload` `FIXED` → `HUG`, titolo
+della `table-figcaption` top a 700 come `<strong>`, e un **override di stile** sulla `Note` di `box-summary receipt` che
+teneva le quattro istanze sullo stile vecchio anche dopo la correzione della main — *correggere la main non basta quando
+ogni consumatore la sovrascrive: il censimento si fa sui consumatori, via REST*. Il −18,9 del pannello 8 è una soglia di
+0,09 px del kit (218,09 in 218). Sette pannelli su dieci alla cifra. Cancello identico: 2219740741 · 2106819070 ·
+922286886 · 2391667777.

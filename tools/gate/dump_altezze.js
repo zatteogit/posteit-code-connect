@@ -130,8 +130,10 @@ const TAGLIATE = /^menu(-detail)? · /;
 const sbordi = [];
 for (const f of miei) {
   if (TAGLIATE.test(f.name)) continue;
-  const fig = (f.children && f.children[0] && f.children[0].absoluteBoundingBox)
-    ? f.children[0].absoluteBoundingBox.height : null;
+  // ⚠ Dal 27/09 le bande xs portano le barre di Safari in testa e in coda (RESIDUI §124): il contenuto non e' piu'
+  // il primo figlio, e' la SOMMA dei figli in flusso.
+  const inFlusso = (f.children || []).filter(c => c.layoutPositioning !== 'ABSOLUTE' && c.absoluteBoundingBox);
+  const fig = inFlusso.length ? inFlusso.reduce((s, c) => s + c.absoluteBoundingBox.height, 0) : null;
   const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
   if (fig !== null && Math.abs(fig - h) > 0.01)
     sbordi.push(f.name + ' Δ=' + (Math.round((fig - h) * 100) / 100) + ' (' + f.primaryAxisSizingMode + ')');

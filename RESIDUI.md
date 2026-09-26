@@ -10512,3 +10512,19 @@ a 360 uscivano. Main `11822:282`: slot alla larghezza della traccia (`STRETCH`, 
 `MAX` fuori dallo slot; le 16 istanze di `ui-elements-form` riportate alle percentuali del kit. Misurato: 414 →
 296 · 278,24 · 55@301 (kit 296 · 278,23 · 55@301), 768 → 610 · 573,4 · 55@615 (kit 610 · 573,39 · 55@615), 360 →
 242 · 227,48 · 55@247 (kit 242 · 227,47 · 55@247). Cancello invariato.
+
+**27/09 — `ui-elements-form` a 360 (✅ chiusa, un residuo nominato).** Il −48 era la somma di tre difetti di MODELLO e
+di una soglia. Misura pannello per pannello, kit contro Figma a 360 (board stretta e poi riportata a 414):
+`10176,03/10176,04 · 1189,75 · 5106,27/5104,76 · 312 · 2275,28/2293,28 · 1886,75/1886,8 · 5812 · 4442,23/4423,32 · 4956 ·
+5288` — sette pannelli su dieci alla cifra, il terzo con lo stesso −1,51 costante che ha a 414.
+- p1 `file-upload` era `FIXED`: ora `HUG` (+24 a 360, invariato a riposo);
+- p3 titolo della `table-figcaption placement=top` Semi Bold dove il kit dà `<strong>` 700: a 302 non andava a capo (+24);
+- p5 la `Note` di `box-summary family=receipt`: la main era già stata portata a `.component/note/regular` (12/18, ls 0,
+  come `.note`), ma **le quattro istanze di `ui-elements-form` portavano un override di stile** al vecchio
+  `body/extrasmall/regular` (ls 0,6) e a 360 andavano su 4 righe dove il kit ne fa 3 (+18). Censite via REST su 204
+  bande (4 su 4 con l'override), riallineate allo stile della main; altezze da 414 in su invariate;
+- p8 **−18,9, nominato**: nel kit «11 Settembre 2023, 10:40. Viale» misura **218,09** in una scatola da **218** e va a
+  capo per 0,09 px; Figma misura i glifi un filo più stretti e la parola ci sta. Stesso stile (14/20, ls 0,3): è la
+  soglia di rasterizzazione, non il modello.
+⚠ Il resize della board **non si propaga al contenuto autorato dello slot `main`** (body a 360, slot a 414, e la REST
+legge le altezze di 414): serve il nudge di un padding del contenuto, in due chiamate. Cancello 4/4 identico.
