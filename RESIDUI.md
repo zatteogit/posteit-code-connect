@@ -10218,3 +10218,27 @@ assi aggiornati. **Cancello identico 4/4.**
 `md-lg`, pin di anteprima spostato sul set), zero consumatori nel file, template Code Connect e fotografia degli assi
 aggiornati. **Resta**: le altre righe della tabella, set per set, col censimento dei consumatori e la guardia per nodo
 sulla posa; prima quelle a sola radice.
+
+## §123 — Versioni aperte dei contenuti nascosti (direttiva utente del 26/09)
+
+Censimento sul DOM (`tools/gate/sonda_nascosti.mjs`, 51 pagine su 51, a 414 e 1334, dati in
+`scratchpad/nascosti/censimento.json`). 41 pagine hanno qualcosa di chiuso, ma su 30 è **solo il footer a xs** (5 voci a
+fisarmonica, chiuse; da sm il footer è aperto per costruzione): quello si mostra una volta, sulla tavola del footer
+(`footer-accordion-item state=open` esiste già). Le pagine con **contenuto** nascosto, da fare con una banda aperta per
+breakpoint:
+
+| pagina | a 414 | a 1334 |
+|---|---|---|
+| `scheda-default` | 6 accordion chiusi + 1 aperto (+ footer) | 6 + 1 |
+| `documentale` | 3 + 1 | 3 + 1 |
+| `serv-online-pagamenti` · `serv-online-spedizioni` · `assistenza-chiamaci` · `premium` | 6 + 1 | 6 + 1 |
+| `landing` | 6 + 1 | 6 + 1 |
+| `vol-01` | 1 + 1 accordion, 1 collapse | uguale |
+| `posteid` | 1 accordion | 1 |
+| `cerca-spedizioni` | 2 accordion + 5 collapse | uguale |
+| `gamma` · `glossario` · `bacheca` · `conti` · `carte` · `cerca-risultati` | 1 collapse | 1 |
+
+**Tab**: si aprono solo se il pannello mostra una composizione che non sta altrove — da verificare su `brand` (7),
+`scheda-default` (7), `documentale` (2), `conti`/`carte` (2); **glossario escluso** per decisione dell'utente.
+Troncamenti (`line-clamp` che taglia): **zero**. I link «scopri di più» contati dalla sonda sono navigazione, non
+contenuto nascosto.
