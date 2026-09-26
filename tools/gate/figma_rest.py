@@ -142,45 +142,43 @@ def cmd_percorsi(args):
 
 
 def sbordi_frame(doc, tol=0.5):
-    """Nodi VISIBILI che escono in orizzontale dal primo antenato che ritaglia (o dalla banda).
-    Un nodo spento e il suo sottoalbero non contano: non si vedono."""
+    """Nodi VISIBILI che escono in orizzontale dal primo antenato che ritaglia (o dalla banda), col PERCORSO
+    `nome#indice` come lo conta «Select matching layers». Da solo accusa anche decorazioni volute (bolle, pattern
+    tagliati dal ritaglio): lo stress test usa la DIFFERENZA fra due larghezze, non la lista assoluta."""
     out = []
-    def w(x, clip):
-        if x.get('visible', True) is False:
-            return
-        bb = x.get('absoluteBoundingBox')
-        if x['type'] == 'SLOT':
-            # ⚠ La REST riporta per uno SLOT dentro un'istanza la scatola della MAIN (lo slot `header` largo 1200
-            # su una banda da 414): non e' la resa. Lo slot si attraversa e si giudicano i figli.
-            for c in x.get('children', []):
-                w(c, clip)
-            return
-        if bb and clip and (bb['x'] < clip['x'] - tol or bb['x'] + bb['width'] > clip['x'] + clip['width'] + tol):
-            out.append((x['name'], x['type'], round(bb['x'] - clip['x'], 1), round(clip['x'] + clip['width'] - bb['x'] - bb['width'], 1), x.get('layoutSizingHorizontal')))
-            return
-        nclip = bb if (x.get('clipsContent') and bb) else clip
+    def w(x, clip, path):
+        cnt = {}
         for c in x.get('children', []):
-            w(c, nclip)
-    bb = doc['absoluteBoundingBox']
-    for c in doc.get('children', []):
-        w(c, bb)
+            cnt[c['name']] = cnt.get(c['name'], 0) + 1
+            q = '%s/%s#%d' % (path, c['name'], cnt[c['name']])
+            if c.get('visible', True) is False:
+                continue
+            if c['type'] == 'SLOT':
+                # ⚠ La REST riporta per uno SLOT dentro un'istanza la scatola della MAIN (lo slot `header` largo
+                # 1200 su una banda da 414): non e' la resa. Si attraversa e si giudicano i figli.
+                w(c, clip, q)
+                continue
+            bb = c.get('absoluteBoundingBox')
+            if bb and clip and (bb['x'] < clip['x'] - tol or bb['x'] + bb['width'] > clip['x'] + clip['width'] + tol):
+                out.append((q, c['type'], round(bb['x'] - clip['x'], 1), round(clip['x'] + clip['width'] - bb['x'] - bb['width'], 1), c.get('layoutSizingHorizontal')))
+                continue
+            w(c, bb if (c.get('clipsContent') and bb) else clip, q)
+    w(doc, doc['absoluteBoundingBox'], '')
     return out
 
 
 def cmd_sbordi(args):
-    banda = args[0]
+    """sbordi <banda> <file.json>: tutti gli sbordi di tutte le bande di quella banda, con altezze, su file."""
+    banda, dest = args[0], args[1]
     fr = [(n, nome) for n, nome, b in bande() if b == banda]
-    tot = 0
+    ris = {}
     for i in range(0, len(fr), 13):
         N = nodi([n['id'] for n, _ in fr[i:i + 13]])
         for fid, v in N.items():
             d = v['document']
-            s = sbordi_frame(d)
-            tot += len(s)
-            print('%s\t%s\t%s\t%d' % (d['name'].split(' · ')[0].split(' ' + chr(8212))[0], num_js(d['absoluteBoundingBox']['width']), num_js(d['absoluteBoundingBox']['height']), len(s)))
-            for x in s[:6]:
-                print('    ', x)
-    print('sbordi totali', tot)
+            ris[d['name']] = {'w': d['absoluteBoundingBox']['width'], 'h': d['absoluteBoundingBox']['height'], 'sbordi': sbordi_frame(d)}
+    json.dump(ris, open(dest, 'w'), ensure_ascii=False)
+    print('%s: %d bande, %d sbordi' % (banda, len(ris), sum(len(r['sbordi']) for r in ris.values())))
 
 
 def cmd_nodo(args):

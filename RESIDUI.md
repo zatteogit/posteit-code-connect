@@ -10285,3 +10285,38 @@ della parte 3 nuova, **1060848150**, perché la riga porta la larghezza. Quattro
 (`hero-homepage` su `landing`/`premium`/`milano-cortina`, `hero-content-double` su `hub-scheda`) e il `heading` di
 `content-cards wrap=standalone` sulla main. Aperto: `tech/container/default-width` vale ancora **390** a xs, cioè la
 vecchia larghezza di prototipo; va portato a 414 dopo aver contato chi lo consuma.
+
+## §126 — Stress test di larghezza (26/09): xs non si adatta, sm/md/lg sì
+
+Metodo (`tools/gate/figma_rest.py sbordi`, `tools/gate/stress_confronto.py`, kit a 11 larghezze con
+`tools/gate/sonda_altezze_larghezze.mjs`): tutte le bande di una banda portate a un bordo del breakpoint in una scrittura,
+lettura REST, confronto con la base su **sbordi nuovi** (percorsi che escono dal ritaglio solo alla larghezza di stress)
+e su **crescita d'altezza** contro quella del documento del kit fra le stesse due larghezze; poi ripristino (cancello
+identico dopo il ripristino). ⚠ La REST dà per uno SLOT la scatola della main (lo slot `header` largo 1200 su 414):
+gli slot si attraversano. Esiti:
+
+| banda | bordo | sbordi nuovi | altezze come il kit |
+|---|---|---:|---:|
+| xs | 360 | 219 | 1 / 51 |
+| xs | 767 | 44 (caroselli: slide `FIXED` 321, `carousel-services-item`) | 16 / 51 |
+| sm | 991 | 0 | 45 / 51 (`index` −246; `home`, `conti`, `carte`, `brand` −20: causa comune da trovare) |
+| md | 1199 · 992 | 0 · 5 (`hero-homepage`, `hero-content-double` `FIXED`) | 50 / 51 |
+| lg | 1920 · 1200 | 0 · 25 decorativi (`pic-holder`, bolle, rail di Concept B) | 50 / 51 |
+
+**Cause a xs, dal censimento dei legami di larghezza sulle 51 bande** (dati in scratchpad `stress/censimento_xs.json`):
+1. **soglie di wrap a 360** (`tech/grid/wrap/min-width/*` 72 nodi, `tech/grid/width/content/col-6` 4,
+   `component/list-file/tailback-min-width` 4): a 360 di board il contenuto è 336 e il `minWidth` sborda. ⚠ È il limite
+   che questo file dichiarava «latente»: con le board libere nel breakpoint non lo è più. Una soglia a xs **non esiste**
+   (l'intervallo è vuoto: per impilare a 767 servirebbe > 359,5, per non sbordare a 360 ≤ 336): il carrier è la **banda**
+   — riga `VERTICAL` a xs sulle composizioni di pagina, variante `breakpoint` dove c'è — ed è una decisione da prendere
+   perché rovescia il corollario «VERTICAL per banda è un trucco».
+2. **misure di componente tarate su 414**: `component/toggle-group/inline/item-max-width` 354,
+   `component/card/detailed/heading-max-width` 356, `component/abstract/advantage/specs-max-width` 351,
+   `tech/viewport/default-width` usato come morsetto su 5 nodi.
+3. **`FIXED` non legati a misura di 414**: `col` 356/358/313/390, `card-service`/`card-default_icon`/
+   `card-picture_stretch`/`panel`/`slick-dots`/`carousel-dots` 390, `card-default_news`/`card-comparison` 321,
+   `bg` e `::before · pattern top` 414, `tile-field`/`toggle-group`/`viewport-frame` 356, celle di tabella.
+4. **board tagliate a un'altezza fissa** (`menu`, `menu-detail`: 736 · 1194 · 1024 · 1334, le vecchie altezze di
+   viewport scritte a mano).
+Legittimi e da non toccare: i limiti del breakpoint (`tech/viewport/min|max-width`, `tech/container/min|max-width`) e i
+tetti a 743 delle `tech/grid/width/content/*` a xs, che non mordono mai.
