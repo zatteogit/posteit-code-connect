@@ -10504,3 +10504,11 @@ quattro varianti. Il verbale di prima:
 Prova dopo la scrittura: istanza usa-e-getta `placement=right`, `has-title`, titolo «Dismissible popover», testo di
 115 caratteri → **168,94 × 229** come il kit da sm (oggi 142×257; in layout 166,94 × 227, perché il bordo resta
 fuori). Poi lo shot «dopo» dalla REST contro `prima_*` (senza titolo deve essere identico al pixel), e il cancello.
+
+**27/09 — progress bar `overlap-extra` (✅ chiusa).** Nel kit la traccia di `.progress-extra` è la colonna **−60** e i
+segmenti sono **percentuali della traccia** (100% e 94%), col segmento extra fisso a **55** a +5 dalla traccia. In Figma
+la traccia era già giusta, ma lo slot `Segments` era largo quanto la barra e i segmenti `LEFT` con le larghezze di 414:
+a 360 uscivano. Main `11822:282`: slot alla larghezza della traccia (`STRETCH`, −60 a destra), segmenti `SCALE`, extra
+`MAX` fuori dallo slot; le 16 istanze di `ui-elements-form` riportate alle percentuali del kit. Misurato: 414 →
+296 · 278,24 · 55@301 (kit 296 · 278,23 · 55@301), 768 → 610 · 573,4 · 55@615 (kit 610 · 573,39 · 55@615), 360 →
+242 · 227,48 · 55@247 (kit 242 · 227,47 · 55@247). Cancello invariato.
