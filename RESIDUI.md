@@ -10290,7 +10290,18 @@ Cancello a 414 identico dopo tutte e sei (2219740741 · 2106819070 · 922286886 
   `button-default` (pieni a xs). ⚠ Il pixel mancante: nel kit la `col-xs-12` del collapse è alta **1 anche da chiusa**,
   e in Figma è il `paddingBottom: 1` della riga del filtro — nella banda aperta va a 0, o il delta esce 625.
 - ✅ **`bpol/carte`** (`23609:38` · `1896` · `3457` · `4997`): **+624 · +388 · +324 · +324**, stessa composizione di `conti`.
-- **Difetto trovato di passaggio e corretto — `button-default`**: **tutte le 40 varianti** portavano sull'etichetta
+- ✅ **`vol-01`** (`23611:635` · `23614:38` · `23614:664` · `23614:1268`): **−716 · −368 · −345 · −345** come il kit. L'accordion
+  ha `data-parent`, quindi nel kit se ne apre uno per volta: la versione aperta è lo stato raggiungibile — riepilogo del
+  carrello aperto, «Il tuo preventivo» aperto, «Dati personali» chiuso (la banda chiusa mostra l'altro) — e la pagina
+  **si accorcia**. Pannelli 86 + 230 · 190 · 166 · 166, icone `+`/`−` scambiate, corpo nuovo col paragrafo del kit.
+  ⚠ **Le tre varianti `accordion=open` di `abstract-vol` erano sbagliate** (+212 · +160 · +195 contro +196 · +172 · +171):
+  impaginate come md (link dentro il blocco del titolo), titolo del collapse su `title-medium-h2` 24/36 con la
+  visibilità legata per errore a `has subtitle`, e la seconda voce della lista `FIXED` a 56 col `meta` acceso. Rifatte
+  come «variante chiusa + blocco del collapse» (i figli della chiusa clonati con i `componentPropertyReferences`
+  rimessi per camminata parallela, il blocco con 16 sopra, titolo `h5` 16/20, 8, lista in `HUG` senza meta): ora
+  aggiungono **+196 · +172 · +171**, alla cifra. A md il blocco prende il posto del segnaposto `cart-detail` da 1 px.
+  ⚠ Un corpo clonato dentro lo slot annidato si portava una larghezza di 1114 (la vista per percorso era guasta): il
+  corpo si crea nuovo, non si clona.- **Difetto trovato di passaggio e corretto — `button-default`**: **tutte le 40 varianti** portavano sull'etichetta
   `.component/button/label/xs-hover` (14/30 sottolineato), anche a riposo e in taglia `default`, quindi un'istanza nuova
   rendeva 36 sottolineata dove il kit dà `.btn.btn-default` a **52** (2/24, 16/46). Ora: `default` → `label/md` (hover →
   `label/md-hover`, stile nuovo = md sottolineato con gli stessi legami), `xs` → `label/xs` (hover → `xs-hover`). Le
