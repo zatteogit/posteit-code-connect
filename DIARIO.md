@@ -25984,3 +25984,4 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - 28/09: tolte 40 bande aperte senza valore; `cerca-spedizioni` aperta alla cifra; page `Pages` reimpaginata; `content` centra le colonne col push; 168 link nei paragrafi corretti per contesto (RESIDUI §123).
 - 28/09: chiusi i 5 commenti (menu md a tutta altezza col velo, drilldown-item trasparente e voci a tutta colonna, Fill della toolbar spento, grassetto su brand/scheda-default).
 - 28/09: menu e menu-detail sm/lg allineati al kit (pannello a tutta altezza, velo, larghezze del container).
+- 28/09: contenuto del menu allineato al kit a tutte le bande (xs: colonna 2/412, `drilldown-item` col rientro legato a `component/drilldown/inset`); tavola `menu` tolta; `drilldown-section` e `drilldown-section-obj` documentati; cancello a 200 bande (RESIDUI §123).

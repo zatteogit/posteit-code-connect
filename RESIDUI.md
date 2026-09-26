@@ -10367,9 +10367,18 @@ misurati sul DOM: `#content-menu` fisso da 108 al fondo della finestra (916 a sm
 bianco `drilldown-panel` da 0 al bordo del container (**508** a sm, **994** a md, **1302** a lg), `drilldown-menu` a **14 · 494** (sm,
 una colonna) e **138 · 1164** (lg, tre colonne da 388), colonne a tutta altezza. Render REST contro kit alla stessa larghezza:
 bianco, azzurro della terza colonna e velo (126) negli stessi punti.
-⏸ **Resta il contenuto**: le tavole `menu` mostrano una composizione dimostrativa, non lo stato che `menu.shtml` rende
-(sezioni «Area personale», «Il mondo Poste», «Lorem ipsum»; a sm il livello di dettaglio ha in testa «← Tutti i prodotti e
-servizi», che `menu-detail` non ha). Non chiesto: l'utente ha fatto allineare solo la geometria.
+✅ **Contenuto del menu allineato al kit** (28/09, richiesta dell'utente). La tavola `menu` (il primo livello da solo) è
+stata **tolta** (decisione dell'utente): nel kit quello stato non compare in nessuna pagina. `menu-detail` è ricomposto
+col contenuto di `menu.shtml` su due set nuovi, `drilldown-section` (`tone=default|dashboard|detail`, slot `Objects`,
+ancora `.drilldown-section-wrap`) e `drilldown-section-obj` (`heading=h3|h4|none`, slot `Content`, ancora
+`.drilldown-section-obj`), dentro la variante nuova `drilldown-layer content=sections` (slot `Sections`). Ci sono anche il
+separatore «Scopri l'offerta» rifatto in auto-layout con la label come property e la variabile `component/drilldown/inset`
+(16 a xs, 24 da sm), ora legata anche al `paddingLeft` di `drilldown-item`: a xs le voci stavano a 24 dal bordo e il kit dà 16.
+Altezze delle sezioni identiche al kit a md e lg. Rientro delle voci misurato sul render REST: **39 · 54 · 162**, identico al kit a
+sm, md e lg; a xs la colonna è a x 2 larga 412, come nel kit. I due set sono nei blocchi di Navigation, e il «WIP» di `drilldown-menu` è tolto:
+`state=root` resta, dichiarato «nel kit non compare», perché fa da default negli slot. Il cancello ora conta **200 bande**,
+con base **4249262311 · 1137460233 · 4133719857 · 540341935**; il confronto per banda con la versione delle 20:04 dà
+differenze solo sulle quattro `menu` tolte.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 

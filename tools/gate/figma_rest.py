@@ -6,7 +6,7 @@ minuto sul piano Enterprise), quindi LE LETTURE PASSANO DALLA REST e il connetto
 per le SCRITTURE, accorpate. Il token si passa in ambiente (`FIGMA_TOKEN`), mai su file
 tracciato.
 
-    FIGMA_TOKEN=... python3 tools/gate/figma_rest.py altezze            # cancello delle 204 bande
+    FIGMA_TOKEN=... python3 tools/gate/figma_rest.py altezze            # cancello delle 200 bande
     FIGMA_TOKEN=... python3 tools/gate/figma_rest.py altezze --pagina home
     FIGMA_TOKEN=... python3 tools/gate/figma_rest.py percorsi posteid    # convergenza fra bande
     FIGMA_TOKEN=... python3 tools/gate/figma_rest.py nodo 23463:126284 [--depth 3]
@@ -84,7 +84,7 @@ def cmd_altezze(args):
             if nome.split(' · ')[0] == solo:
                 print(nome, b, num_js(n['absoluteBoundingBox']['height']))
         return
-    print('frame %d (attesi 204)' % len(fr))
+    print('frame %d (attesi 200)' % len(fr))
     for parte in range(4):
         righe = []
         for i, (n, nome, b) in enumerate(fr):
