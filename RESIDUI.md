@@ -10349,12 +10349,23 @@ col solo primo item) —, `gamma` e `cerca-risultati` (la card nascosta è la co
   REST: 168/168 e 96/96. Resta **«Visualizza il contenuto nascosto»** di `ui-elements-form`, che in Figma non si trova come
   testo.
 
-⏸ **Commenti ancora da chiudere** (3 su 5; `brand` fatto):
-1. **`menu` md e `menu-detail` md, «non si deve vedere»**: nel kit `#content-menu` è `position: fixed` alto tutto il
-   viewport dal 108, colonne fino al fondo e **velo nero al 50%** a destra; in Figma il pannello si ferma a 914.
-2. **`menu-detail` md, «fix»**: le voci del terzo livello sono riquadri bianchi, nel kit link semplici sull'azzurro.
-3. **`menu` xs, «non si deve vedere (fill)»**: spegnere `Address Bar › BG › Fill` di `safari-toolbar` (due varianti).
-E su `brand` il paragrafo della showcase ha nel kit anche il **grassetto** «Pellentesque quis», che in Figma manca.
+✅ **I 5 commenti chiusi** (28/09, risposta scritta in ogni thread via REST; la spunta la fa l'utente, la REST non risolve):
+1. **`menu` md e `menu-detail` md**: `#content-menu` alto fino al fondo (1258), fondo = solo il velo nero al 50% (il bianco
+   pieno sopra lo nascondeva), rettangolo bianco `drilldown-panel` da 0 a 994 dietro le colonne, `drilldown-menu` largo 964 da
+   30 e colonne `FILL` in altezza: il render combacia col kit (bianco a 5·29, azzurro da 676, velo 126 a 995+).
+2. **`drilldown-item`** a riposo senza fondo (era un bianco legato a `9035:24442`); **`drilldown-layer`**: stacco delle voci
+   2 (kit `li` margin-bottom 2, passo 42), padding laterale 0 e slot `Items` `FILL` (le voci attraversano la colonna, come
+   l'evidenza `#F2F8FF` del kit), titolo avvolto in `drilldown-heading` con 24 di rientro. Istanze delle tavole menu
+   riallineate (lo slot delle istanze teneva 4).
+3. **`safari-toolbar`**: `Fill` del vetro spento nella pillola, sulle due varianti.
+4. **`brand`**: showcase centrata (vedi sopra) e **grassetto «Pellentesque quis»** (`<strong>` del kit) come range
+   `body/medium/bold` su `brand` e `scheda-default`, 8 bande (su `brand` sm/md/lg era regolare).
+Cancello identico 4/4, due corse.
+
+⏸ **`menu` sm e lg divergono dal kit** (trovato confrontando dopo la correzione md): a lg manca il velo a destra e il pannello
+non arriva in fondo; a sm il pannello copre tutta la larghezza, dove il kit lo tiene a ~500 e lascia la pagina a destra. E il
+contenuto delle tavole `menu` è una composizione dimostrativa, diversa dallo stato che `menu.shtml` rende (sezioni «Area
+personale», «Il mondo Poste», «Lorem ipsum»). Da decidere con l'utente se allinearlo.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
