@@ -10302,8 +10302,9 @@ tavola, già così prima), variabili `tech/viewport/default-width` lg 1440 e `de
 Altezze identiche su tutte e quattro le parti (il kit non cambia altezza fra 1334 e 1440 su nessuna pagina); impronta
 della parte 3 nuova, **1060848150**, perché la riga porta la larghezza. Quattro larghezze `FIXED` 1334 portate a `FILL`
 (`hero-homepage` su `landing`/`premium`/`milano-cortina`, `hero-content-double` su `hub-scheda`) e il `heading` di
-`content-cards wrap=standalone` sulla main. Aperto: `tech/container/default-width` vale ancora **390** a xs, cioè la
-vecchia larghezza di prototipo; va portato a 414 dopo aver contato chi lo consuma.
+`content-cards wrap=standalone` sulla main. ✅ `tech/container/default-width` a xs **390 → 414** (27/09): zero consumatori diretti su 141 949 nodi delle bande
+(REST) e sulle page di libreria, nessun alias entrante. Con la board di default a 414 il container fluido è largo 414,
+coerente con `744 · 964 · 1164`, che da sm sono la scatola col padding.
 
 ## §126 — Stress test di larghezza (26/09): xs non si adatta, sm/md/lg sì
 
