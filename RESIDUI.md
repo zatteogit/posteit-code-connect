@@ -10528,3 +10528,20 @@ di una soglia. Misura pannello per pannello, kit contro Figma a 360 (board stret
   soglia di rasterizzazione, non il modello.
 ⚠ Il resize della board **non si propaga al contenuto autorato dello slot `main`** (body a 360, slot a 414, e la REST
 legge le altezze di 414): serve il nudge di un padding del contenuto, in due chiamate. Cancello 4/4 identico.
+
+**27/09 — `landing`/`premium` e `posteid` a 360 (✅ chiuse).** Misurate con lo slot `main` a 360 (board stretta, nudge,
+riportata a 414):
+- `landing`/`premium` **11537,49 contro 11537,47** del kit. Il −16 era lo stacco fra le due righe dei bottoni del form
+  nella seconda `content-multiwrap`: `btn-container-left` in `WRAP` con `counterAxisSpacing: 0`, dove nel kit i bottoni
+  flottano con `margin: 8` e fra due linee ci sono **16** (i margini dei float non collassano). Portato a 16 sugli otto
+  nodi (4 bande × 2 pagine), altezze a 414 invariate. ⚠ **Latenti, dichiarati**: il censimento (REST, 204 bande) conta
+  **156 altri** `btn-container*` in `WRAP` con lo stesso 0 (`btn-container` 112, `-center` 40, `-right` 4, su 13
+  pagine); nessuno va a capo alle larghezze di verifica, e lo stacco verticale del kit per quelle varianti non è misurato;
+- `posteid`, due cause. (1) Il valore del `box-rack` non ha un'interlinea di 22: `.form-control-static` porta
+  `min-height: 2.5rem` (`core.css:4924`), quindi una riga rende **40** (38 → 40) e due **62**. Figma compensava col
+  `paddingBottom` 29/27 per rack, esatto solo a numero di righe fisso. Ora nella main di `card-posteid-data` il field ha
+  **`minHeight 54`** (24 + 4 + 26) a tutte le bande e i rack xs sono `HUG` con **`paddingBottom 27`**: esatto per ogni
+  numero di righe; override delle istanze riallineati a 27. (2) La colonna destra della riga del logo era `FIXED 64` col
+  link centrato: nel kit è `py-3` col link a **17,64** (16 + la line box) e alta **57,64**. A 414 non si vedeva (domina
+  il logo, 64,27), a 360 sì (logo 59,78). Ora `HUG` con padding 17,64/16 e allineamento in alto su 4 bande: a 360 la riga
+  rende 59,79 come il kit, da sm in su 64,28 invariata e il link sale di 2,36 al posto del kit. Cancello 4/4 identico.

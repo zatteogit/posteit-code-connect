@@ -25944,3 +25944,11 @@ teneva le quattro istanze sullo stile vecchio anche dopo la correzione della mai
 ogni consumatore la sovrascrive: il censimento si fa sui consumatori, via REST*. Il −18,9 del pannello 8 è una soglia di
 0,09 px del kit (218,09 in 218). Sette pannelli su dieci alla cifra. Cancello identico: 2219740741 · 2106819070 ·
 922286886 · 2391667777.
+
+### Giro 426, coda — `landing`, `premium`, `posteid` a 360 (27/09)
+
+Tre cause, nessuna delle quali un «valore sbagliato»: lo stacco fra le linee di un wrap (0 dove due float danno 8 + 8),
+un **`min-height`** del kit letto come interlinea (`.form-control-static` 40, e Figma lo imitava con un padding tarato
+per rack), e una colonna `FIXED` col contenuto centrato dove il kit la fa crescere dal padding. Tutte e tre invisibili a
+414: *un difetto che la larghezza di riferimento non esercita si trova solo stringendo*. Main a 360 alla cifra su tutte
+e tre le pagine. Il resize della board non raggiunge il contenuto dello slot `main` finché non si tocca un padding.
