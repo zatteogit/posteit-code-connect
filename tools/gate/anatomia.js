@@ -16,6 +16,9 @@ async function build(spec){
   const tpl=await figma.getNodeByIdAsync(TPL);let host=await figma.getNodeByIdAsync(spec.before);while(host&&!/^block — /.test(host.name))host=host.parent;const sec=host.parent
   const old=sec.children.find(c=>c.name==='block — DOCUMENTATION · '+spec.key+' anatomy');if(old)old.remove()
   const blk=tpl.clone();sec.insertChild(sec.children.indexOf(host),blk);blk.name='block — DOCUMENTATION · '+spec.key+' anatomy'
+  // 28/09 notte: nella colonna di famiglia il componente sta in una coppia `pair · …` con a sinistra la `note`;
+  // l'anatomia prende il posto della nota (il commento che la nota portava è superato dalla legenda)
+  if(sec.name.startsWith('pair · ')){const note=sec.children.find(c=>c.name==='note');if(note)note.remove();blk.layoutSizingHorizontal='HUG'}
   const title=blk.findOne(n=>n.type==='TEXT'&&n.name==='titolo');await load(title);title.characters=spec.key+' — anatomy'
   const desc=blk.findOne(n=>n.type==='TEXT'&&n.name==='desc');await load(desc);desc.characters=spec.desc
   const tray=blk.findOne(n=>n.name==='sample tray')

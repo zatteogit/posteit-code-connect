@@ -423,7 +423,7 @@ lavora. Tutto il resto si apre su richiesta.
      in page dal nome parlante, mai «other». Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`,
      poi `indice.js`. Foundations e Pages restano fuori, con le loro regole (Foundations in ordine di
      **lettura**; «Deprecati» in coda);
-  3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
+  3. **zero materiale sciolto** al primo livello — sulle page di libreria il contenitore è la **colonna di famiglia** (dal 28/09 notte, decisione dell'utente: la SECTION «Card» che avvolgeva tutto è stata tolta); nelle altre tavole, tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;
   5. **margine interno uniforme a 80** su tutti e quattro i lati (80 sta sulla

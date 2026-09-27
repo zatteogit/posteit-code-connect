@@ -13,6 +13,8 @@ if a and a[0] == '--page':
 else:
     sel = [r for r in T if r['id'] in a or r['key'] in a]
 ids = [r['id'] for r in sel]
+# un id che testi-nuovi.json non conosce (anatomia nuova) si rifila lo stesso, senza riscrivere testi
+ids += [x for x in a if ':' in x and x not in ids and not (a and a[0] == '--page')]
 testi = {r['id']: {'desc': r['desc'], 'parts': [{k: p[k] for k in ('tid', 'titolo', 'xid', 'testo')} for p in r['parts']]} for r in sel}
 c = open(os.path.join(R, 'tools/gate/anatomia_rifila.js')).read()
 c = '\n'.join(l for l in c.split('\n') if not l.startswith('//'))
