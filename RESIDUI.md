@@ -3253,7 +3253,13 @@ due).
 
 ---
 
-### 64 · `myposte-index — xs`: uno sfasamento di +100 dentro la griglia card — ⚪ misurata l'08/09
+### 64 · `myposte-index — xs`: uno sfasamento di +100 dentro la griglia card — ✅ chiusa il 28/09 (non descrive più niente)
+
+> ✅ **Ri-misurata il 28/09**: le dieci `card-service` di `myposte-index — xs` stanno alle `y` del kit al centesimo
+> (1738,64 · 1968,64 · 2198,64 · 2452,64 · 2682,64 · 2912,64 … contro le `y` del kit più i 62 della barra di Safari),
+> e la banda è alta 5559,64 contro 5412 + 148 del kit. Lo sfasamento è stato assorbito da un giro successivo; la voce
+> resta come traccia del metodo (il join per ordine, non per `y`).
+
 
 Trovato dal join per coordinate della §62. Su `myposte-index` a **xs** le sei card «Vedi
 dettaglio» stanno alle stesse `y` del kit fino alla quinta; fra la quinta e la sesta Figma
@@ -10691,6 +10697,25 @@ le vedevano perché chiamavano `ssi_inline.py` con `pages/…` invece di `/pages
 percorso con la barra: **corretto lo strumento** (percorso normalizzato). La causa vera del −48 è da ricercare con la
 sonda corretta; `landing`/`premium` −15,5 (nella coppia `content-multiwrap`, da isolare); `posteid` +5,7 (interlinea del
 valore 24 contro 22 e la colonna del logo). Cancello a 414 invariato: 1622668577 · 2106819070 · 922286886 · 2391667777.
+
+**28/09, sesto passaggio — i tre aperti ri-misurati a 360** (board ridimensionate e riportate a 414, altezze lette
+dal plugin dopo un relayout forzato: la prima lettura dopo il resize era la geometria a 414).
+- `landing` e `premium` **chiusi**: `main` 11537,49 contro 11537,47 del kit, footer 285 = 285. Il −15,5 è stato
+  assorbito dai giri del 27/09.
+- `posteid` **chiuso**: `main` 1511,99 contro 1511,97, blocchi 59,79 e 1298,2 contro 59,78 e 1298,19.
+- `ui-elements-form` da −48 a **−20,4**, tutto nel pannello «GenericForm - OtherElements» (gli altri nove tornano,
+  «Table» ha un −1,51 **costante** alle due larghezze, quindi non è dello stress). Le tre cause, per fieldset:
+  - **box-frame, −20 — dichiarato**: a 360 i due testi sono larghi 218 in tutti e due i lati, e «11 Settembre 2023,
+    10:40. Viale» misura **218** in Figma (Inter 14, `ls` 0,3): ci sta, mentre Chromium la manda a capo. Tre righe nel
+    kit, due in Figma. È rasterizzazione alla soglia, la stessa classe di `bacheca-messaggio`;
+  - **tag, +2,5 — corretto**: il `tag-wrap` usava 4,5 (lo spazio orizzontale fra due `inline-flex`) anche come stacco
+    verticale. Nel kit le righe di tag stanno a passo **26** (tag 24 nella line box di 24, più i 2 di fondo): stacco
+    verticale portato a **2** sulle quattro bande. A 414 i tag stanno su una riga, quindi il cancello non si muove;
+  - **fs-small, −1 — dichiarato**: nel kit la riga dei criteri password è alta **21 per riga**, perché la line box la
+    decide lo strut del blocco (`.object-state`, 16 con `line-height: normal`) e non lo `span` 14/20. In Figma la
+    riga è 20 più 1 di padding: esatta su una riga, un pixel corta per ogni riga in più. Portarla a 21 vorrebbe dire
+    staccare lo stile di testo per un pixel che morde solo sotto 414.
+  Cancello a 414 identico alla base (2416421249 · 1939563854 · 1220566705 · 760457131).
 
 **27/09 — popover: decisione e correzione pronta.** L'utente: le modali in Figma **no**; il popover solo se sensato
 aperto. Valutato con la misura (`tools/gate/sonda_popover_pos.mjs`, `scratchpad/popover-pos.json`, un popover aperto
