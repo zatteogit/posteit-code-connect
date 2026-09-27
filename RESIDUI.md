@@ -1710,7 +1710,24 @@ caroselli **fade** (`banner-campaign`), dove una slide sostituisce l'altra e la 
 scorre. Non sono in questa lista.
 
 
-### 29 · `navigation-lever-strip` ha un consumatore su cinque
+### 29 · ~~`navigation-lever-strip` ha un consumatore su cinque~~ — CHIUSA il 28/09
+
+> ✅ **Migrate tutte e quattro il 28/09**: `bacheca`, `conti`, `carte` e `hub-indice` (16 bande)
+> usano ora il componente, e la `ul` a mano è cancellata. Verifica per banda: pose dei lever
+> contro il piano catturato prima (`levcheck`), altezze delle 196 bande identiche alla versione
+> di prima, cancello alla base (2416421249 · 1939563854 · 1220566705 · 760457131).
+> - `conti` e `carte` portano `paddingTop: 0` sulla strip, come il loro contesto nel kit.
+> - `hub-indice` era **sbagliata** e la migrazione l'ha portata al kit: la `ul` a mano stava a
+>   padding 0 e gap 4, quindi i lever rendevano **8 px più in alto a xs e 16 da sm** (nel kit la
+>   `ul` ha `padding: 8 0 12` e, da sm dove la colonna galleggia, anche il `margin-top: 8`, che a
+>   xs collassa). Ora i lever stanno a **388 · 378 · 417 · 443**, cioè esattamente dove li rende il
+>   kit, con la strip a `paddingTop` 8 a xs e 16 da sm. La differenza la assorbe il `paddingTop`
+>   di `row-cards` (30,43 → 10,43 · 36 → 8 · 44 → 16 · 44 → 16), quindi le card non si muovono.
+> - ⚠ **Residuo nominato, a xs**: i 2,43 che restano nel `paddingTop` di `row-cards` (il kit
+>   vorrebbe 8) **compensano le card**: in Figma sono alte 315,72, nel kit 315,98 e 316,53. La
+>   somma chiude esatta sul fondo (2092,28 nei due lati), mentre la prima card sta 2,43 più in
+>   basso e l'ultima a +0,81. È l'arrotondamento della scatola TEXT (terza perdita della regola di
+>   tolleranza), non è una distribuzione da correggere.
 
 > ✅ **DECISA il 10/09 — migra tutte e quattro.** `bacheca`, `conti`, `carte` e `hub-indice`
 > passano al componente. Le prime tre sono schermate chiuse: **a geometria verificata** prima e
