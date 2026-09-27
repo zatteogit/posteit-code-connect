@@ -7,14 +7,14 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Social",
-  "intro": "La barra di condivisione in fondo a un contenuto editoriale: un invito e i canali per inviarlo. Non è la fila dei canali di Poste nel footer, che serve a seguire i profili.",
+  "intro": "La barra di condivisione chiude un contenuto editoriale con un invito e i canali per inviarlo. Non va confusa con i canali di Poste nel footer, che servono a seguire i profili.",
   "classi": ".social-bar-container · .social-bar-container-right · .social-bar · .icon-round-blue",
   "anatomia": {
     "blocco": "social-bar anatomy",
-    "intro": "Invito e canali su una riga."
+    "intro": "L’invito e i canali, su una riga."
   },
   "configurazioni": {
-    "intro": "La barra non ha varianti; cambia il canale di ogni icona.",
+    "intro": "La barra non ha varianti: in ogni icona si sceglie il canale con l’asse `social-media`.",
     "voci": [
       {
         "nome": "Barra di condivisione",
@@ -23,7 +23,7 @@
         "chip": [
           "social-bar"
         ],
-        "testo": "Invito e canali allineati a destra, sotto un filetto che la separa dal testo."
+        "testo": "Invito e canali allineati a destra, sotto un filetto che separa la barra dal testo."
       },
       {
         "nome": "Canale social",
@@ -34,7 +34,7 @@
         "chip": [
           "social-media=facebook"
         ],
-        "testo": "Un’icona tonda per canale. Il nome del canale è nel testo per screen reader."
+        "testo": "Un’icona tonda per canale. Il nome del canale sta in un testo per screen reader."
       },
       {
         "nome": "Mail",
@@ -45,7 +45,7 @@
         "chip": [
           "social-media=mail"
         ],
-        "testo": "L’unico canale che non è un social: condivide via e-mail e nel kit chiude la fila."
+        "testo": "È l’unico canale che non è un social: condivide via e-mail, e nel kit chiude la fila."
       }
     ]
   },
@@ -54,19 +54,19 @@
     "righe": [
       {
         "voce": "Barra di condivisione",
-        "pagine": "hub-scheda: 1 pagina",
+        "pagine": "Hub · Scheda: 1 pagina.",
         "perche": "Un articolo si condivide dopo averlo letto."
       },
       {
         "voce": "Canale social",
-        "pagine": "Nessuna tavola: vive dentro social-bar.",
+        "pagine": "Nessuna pagina da sola: vive dentro `social-bar`.",
         "perche": "È il pezzo che compone la barra."
       }
     ]
   },
   "bande": {
-    "xs": "L’invito si accorcia a «Condividi:».",
-    "sm": "Invito intero: «Condividi questo articolo:».",
+    "xs": "L’invito si accorcia in «Condividi:».",
+    "sm": "L’invito è intero: «Condividi questo articolo:».",
     "md": "Come sm.",
     "lg": "Come sm."
   },
@@ -83,14 +83,14 @@
           }
         },
         "evitare": {
-          "testo": "Usare i canali del footer per condividere: portano ai profili di Poste, non condividono la pagina.",
+          "testo": "Usare i canali del footer per condividere: portano ai profili di Poste e non condividono la pagina.",
           "fonte": "Dal kit",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "A xs accorcia l’invito a «Condividi:», come nel kit.",
+          "testo": "A xs accorcia l’invito in «Condividi:», come nel kit.",
           "fonte": "Dal kit",
           "esempio": null
         },
@@ -102,9 +102,9 @@
       }
     ],
     "buone_pratiche": [
-      "Canali nell’ordine del kit: Facebook, Twitter, LinkedIn, Mail.",
-      "Ogni icona ha un nome per screen reader: «via Facebook», «via Mail».",
-      "Una barra per contenuto, dopo il testo, mai in testa."
+      "Tieni i canali nell’ordine del kit: Facebook, Twitter, LinkedIn, Mail.",
+      "Dai a ogni icona un nome per screen reader: «via Facebook», «via Mail».",
+      "Metti una barra per contenuto, dopo il testo, mai in testa."
     ]
   }
 }

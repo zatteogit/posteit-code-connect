@@ -7,14 +7,14 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Tabs",
-  "intro": "Tab per mostrare un contenuto alla volta senza cambiare pagina. Due forme: la tab bar sopra il contenuto, per poche label brevi; tab-vertical accanto al contenuto, per voci numerose o lunghe. tab-vertical esiste solo da sm: a xs diventa una select.",
+  "intro": "I tab mostrano un contenuto alla volta senza cambiare pagina. Ci sono due forme: la tab bar sopra il contenuto, per poche label brevi, e `tab-vertical` accanto al contenuto, per voci numerose o lunghe. `tab-vertical` esiste solo da sm: a xs diventa una select.",
   "classi": ".default-nav-tabs-container · .default-nav-tabs · .vertical-nav-tabs · .scroll-content-x",
   "anatomia": {
     "blocco": "tab anatomy",
-    "intro": "Tab nello slot Items, indicatore blu sotto il selezionato, divisore grigio sotto la barra."
+    "intro": "I tab nello slot `Items`, l’indicatore blu sotto il tab selezionato e il divisore grigio sotto la barra."
   },
   "configurazioni": {
-    "intro": "La tab bar ha due allineamenti e il singolo tab può avere un’icona. tab-vertical non ha varianti: cambia solo la voce attiva.",
+    "intro": "La tab bar ha due allineamenti, e il singolo tab può avere un’icona. `tab-vertical` non ha varianti: cambia solo la voce attiva.",
     "voci": [
       {
         "nome": "Tab bar",
@@ -25,7 +25,7 @@
         "chip": [
           "align=default"
         ],
-        "testo": "Tab allineati a sinistra. Se non ci stanno la barra scorre in orizzontale, non va a capo."
+        "testo": "Con `align=default` i tab sono allineati a sinistra. Se non ci stanno, la barra scorre in orizzontale e non va a capo."
       },
       {
         "nome": "Tab bar distribuita",
@@ -36,7 +36,7 @@
         "chip": [
           "align=distributed"
         ],
-        "testo": "I tab si dividono tutta la larghezza. Per serie brevi e omogenee, come le lettere del glossario."
+        "testo": "Con `align=distributed` i tab si dividono tutta la larghezza. Si usa per serie brevi e omogenee, come le lettere del glossario."
       },
       {
         "nome": "Tab selezionato",
@@ -47,7 +47,7 @@
         "chip": [
           "tab state=selected"
         ],
-        "testo": "Semi Bold con filetto blu sotto: indica il contenuto aperto."
+        "testo": "Con `tab state=selected` la label è in Semibold con un filetto blu sotto: indica il contenuto aperto."
       },
       {
         "nome": "Tab con icona",
@@ -59,7 +59,7 @@
         "chip": [
           "Has Icon:on"
         ],
-        "testo": "L’icona precede la label e rende la sezione riconoscibile, come nei movimenti di conti e carte."
+        "testo": "Con `Has Icon` l’icona precede la label e rende la sezione riconoscibile, come nei movimenti di conti e carte."
       },
       {
         "nome": "Tab verticali",
@@ -68,7 +68,7 @@
         "chip": [
           "tab-vertical"
         ],
-        "testo": "Voci in colonna, in un terzo della riga accanto al contenuto."
+        "testo": "Le voci stanno in colonna, in un terzo della riga, accanto al contenuto."
       },
       {
         "nome": "Voce verticale attiva",
@@ -79,32 +79,32 @@
         "chip": [
           "state=active"
         ],
-        "testo": "Fondo azzurro e pallino blu prima della label."
+        "testo": "Con `state=active` la voce ha il fondo azzurro e un pallino blu prima della label."
       }
     ]
   },
   "uso": {
-    "intro": "I tab sono in 6 pagine del kit: la tab bar in 4, i tab verticali in 2.",
+    "intro": "I tab compaiono in 6 pagine del kit: la tab bar in 4, i tab verticali in 2.",
     "righe": [
       {
         "voce": "Tab bar",
-        "pagine": "conti, carte, documentale: 3 pagine",
+        "pagine": "Conti, Carte, Documentale: 3 pagine.",
         "perche": "Separa viste dello stesso oggetto, come movimenti e dettagli, senza cambiare pagina."
       },
       {
         "voce": "Tab bar distribuita",
-        "pagine": "glossario: 1 pagina",
-        "perche": "Le lettere sono tante, brevi e uguali: distribuite si leggono come un indice."
+        "pagine": "Glossario: 1 pagina.",
+        "perche": "Le lettere sono tante, brevi e uguali: distribuite sulla larghezza si leggono come un indice."
       },
       {
         "voce": "Tab con icona",
-        "pagine": "conti, carte: 2 pagine",
+        "pagine": "Conti, Carte: 2 pagine.",
         "perche": "Nell’area personale le sezioni del conto si riconoscono anche dall’icona."
       },
       {
         "voce": "Tab verticali",
-        "pagine": "brand, scheda-default: 2 pagine",
-        "perche": "Molte voci descrittive accanto a un contenuto lungo: in orizzontale non ci starebbero."
+        "pagine": "Pagina Brand, Scheda prodotto: 2 pagine.",
+        "perche": "Sono molte voci descrittive accanto a un contenuto lungo: in orizzontale non ci starebbero."
       }
     ]
   },
@@ -129,14 +129,14 @@
           }
         },
         "evitare": {
-          "testo": "Usare distributed con molte voci o label lunghe: quando la barra scorre, la distribuzione si perde.",
+          "testo": "Usare `align=distributed` con molte voci o label lunghe: appena la barra scorre, la distribuzione si perde.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "A xs sostituisci i tab verticali con una select delle stesse voci.",
+          "testo": "A xs sostituisci i tab verticali con una select che ha le stesse voci.",
           "fonte": "Dal kit",
           "esempio": null
         },
@@ -148,7 +148,7 @@
       },
       {
         "fare": {
-          "testo": "Icone su tutti i tab o su nessuno.",
+          "testo": "Metti l’icona su tutti i tab o su nessuno.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "tab-tab-item",
@@ -166,9 +166,9 @@
       }
     ],
     "buone_pratiche": [
-      "Un solo tab selezionato per barra.",
-      "Label di una o due parole: il tab non va a capo.",
-      "Target e Control ID legano il tab al suo pannello: tienili unici nella pagina.",
+      "Tieni un solo tab selezionato per barra.",
+      "Scrivi label di una o due parole: il tab non va a capo.",
+      "Tieni unici nella pagina i valori di `Target` e `Control ID`: legano il tab al suo pannello.",
       "I tab cambiano il contenuto, non la pagina: per portare altrove usa un link."
     ]
   }

@@ -8,14 +8,14 @@
   ],
   "occhiello": "CONTENT SECTIONS  ·  CONTENT",
   "titolo": "Hero",
-  "intro": "Il blocco d’apertura della pagina: prodotto o tema, con immagine e vantaggi. hero-intro apre le pagine prodotto e si configura con due assi, concept (fondo e tono) e columns (quanto spazio prende il testo). hero-homepage e hero-content-double sono caroselli, da usare solo dove li mette il kit.",
+  "intro": "Il blocco che apre la pagina e presenta un prodotto o un tema, con immagine e vantaggi. `hero-intro` apre le pagine prodotto e si configura con due assi: `concept`, che decide fondo e tono, e `columns`, che decide quanto spazio prende il testo. `hero-homepage` e `hero-content-double` sono caroselli, da usare solo dove li mette il kit.",
   "classi": "#content-abstract · .concept-a · .concept-b · .mode-promo · #content-abstract-hero · .display-pop",
   "anatomia": {
     "blocco": "hero-intro anatomy",
-    "intro": "Titolo e sottotitolo si scrivono dalle property; i vantaggi stanno nello slot Advantage."
+    "intro": "Titolo e sottotitolo si scrivono dalle property; i vantaggi stanno nello slot `Advantage`."
   },
   "configurazioni": {
-    "intro": "Il concept lo decide la pagina: A per le schede prodotto, B per le pagine con le forme animate, promo per un’offerta a tempo. columns agisce solo a lg.",
+    "intro": "Il `concept` lo decide la pagina: A per le schede prodotto, B per le pagine con le forme animate, promo per un’offerta a tempo. L’asse `columns` agisce solo a lg.",
     "voci": [
       {
         "nome": "Concept A",
@@ -30,7 +30,7 @@
           "concept=a",
           "columns=5+7"
         ],
-        "testo": "L’hero standard delle schede prodotto: immagine tonda a destra, testo su sette colonne a sinistra."
+        "testo": "L’hero standard delle schede prodotto: immagine tonda a destra e testo su sette colonne a sinistra."
       },
       {
         "nome": "Concept B",
@@ -45,7 +45,7 @@
           "concept=b",
           "show-bubbles:on"
         ],
-        "testo": "Fondo pieno e bolle animate. Le bolle si accendono con show-bubbles: il concept da solo dà solo il fondo."
+        "testo": "Fondo pieno e bolle animate. Le bolle si accendono con la property `show-bubbles`: il concept da solo dà soltanto il fondo."
       },
       {
         "nome": "Promo A",
@@ -58,7 +58,7 @@
         "chip": [
           "concept=a-promo"
         ],
-        "testo": "Il concept A per un’offerta: cambia la forma dell’immagine, non la struttura. Promo modifica i concept, non è un terzo concept."
+        "testo": "Il concept A applicato a un’offerta: cambia la forma dell’immagine, non la struttura. Promo è una modifica dei due concept, non un terzo concept."
       },
       {
         "nome": "Promo B",
@@ -72,7 +72,7 @@
           "concept=b-promo",
           "columns=6+6"
         ],
-        "testo": "Il concept B per un’offerta, senza bolle. A lg testo e immagine si dividono la riga a metà."
+        "testo": "Il concept B applicato a un’offerta, senza bolle. A lg testo e immagine si dividono la riga a metà."
       },
       {
         "nome": "Colonne 5+6",
@@ -85,7 +85,7 @@
         "chip": [
           "columns=5+6"
         ],
-        "testo": "A lg il testo passa da sette a sei colonne e lascia una colonna vuota verso l’immagine. Sotto lg rende come 5+7."
+        "testo": "A lg il testo passa da sette a sei colonne e lascia una colonna vuota verso l’immagine. Sotto lg rende come `5+7`."
       },
       {
         "nome": "Carosello homepage",
@@ -96,7 +96,7 @@
         "chip": [
           "breakpoint=lg"
         ],
-        "testo": "Una slide per istanza di hero-homepage-slide nello slot Slide; i dot li gestisce il componente."
+        "testo": "Ogni slide è un’istanza di `hero-homepage-slide` nello slot `Slide`; i dot li gestisce il componente."
       },
       {
         "nome": "Carosello editoriale",
@@ -107,55 +107,55 @@
         "chip": [
           "breakpoint=lg"
         ],
-        "testo": "Testo e immagine affiancati, controlli in basso: per raccontare un tema in più passi, non per presentare un prodotto."
+        "testo": "Testo e immagine affiancati, controlli in basso. Serve a raccontare un tema in più passi, non a presentare un prodotto."
       }
     ]
   },
   "uso": {
-    "intro": "La famiglia compare in 24 pagine del kit; hero-intro da solo in 19.",
+    "intro": "La famiglia compare in 23 pagine del kit, e `hero-intro` da solo in 18.",
     "righe": [
       {
         "voce": "Concept A",
-        "pagine": "schede a01–a05, scheda-default, gamma, assistenza, servizi online, ui-elements-form: 12 pagine",
-        "perche": "Schede prodotto e di servizio: l’hero presenta, il contenuto sotto spiega."
+        "pagine": "Le schede Concept A, Scheda prodotto, Gamma prodotto, Assistenza, Servizi online: 11 pagine",
+        "perche": "Nelle schede di prodotto e di servizio l’hero presenta, il contenuto sotto spiega."
       },
       {
         "voce": "Concept B",
-        "pagine": "b01–b04, menu-detail: 5 pagine",
-        "perche": "Le pagine del concept B, dove l’hero porta anche il movimento."
+        "pagine": "Concept B (Elenco), Concept B (Elenco, no prezzo), Concept B (Tabella), Concept B (Boxed), Menu (drilldown, livello 2): 5 pagine",
+        "perche": "Nelle pagine del concept B l’hero porta anche il movimento."
       },
       {
         "voce": "Promo A",
-        "pagine": "a06: 1 pagina",
-        "perche": "L’unica scheda A che vende un’offerta."
+        "pagine": "Concept A (Promo): 1 pagina",
+        "perche": "È l’unica scheda A che vende un’offerta."
       },
       {
         "voce": "Promo B",
-        "pagine": "b05: 1 pagina",
-        "perche": "L’unica scheda B che vende un’offerta."
+        "pagine": "Concept B (Base): 1 pagina",
+        "perche": "È l’unica scheda B che vende un’offerta."
       },
       {
         "voce": "Colonne 5+6",
-        "pagine": "a03, a04: 2 pagine, solo a lg (b03 usa 6+6 col concept B)",
-        "perche": "Due schede A che a lg staccano di più il testo dall’immagine: è una scelta di pagina, non di contenuto."
+        "pagine": "Concept A (Tabella), Concept A (Base): 2 pagine, solo a lg; Concept B (Tabella) usa `6+6`",
+        "perche": "Due schede A che a lg staccano di più il testo dall’immagine: è una scelta della pagina, non del contenuto."
       },
       {
         "voce": "Carosello homepage",
-        "pagine": "home, landing, premium, milano-cortina: 4 pagine",
-        "perche": "Pagine d’ingresso che presentano più cose insieme."
+        "pagine": "Homepage, Landing, Premium, Milano Cortina: 4 pagine",
+        "perche": "Sono pagine d’ingresso che presentano più cose insieme."
       },
       {
         "voce": "Carosello editoriale",
-        "pagine": "hub-scheda: 1 pagina",
-        "perche": "Una scheda di approfondimento organizzata per consigli."
+        "pagine": "Hub (scheda): 1 pagina",
+        "perche": "È una scheda di approfondimento organizzata per consigli."
       }
     ]
   },
   "bande": {
-    "xs": "Testo e immagine in colonna, affiancati solo da sm. Titolo 28/42, niente breadcrumb.",
-    "sm": "Testo e immagine affiancati, immagine a destra. Titolo 28/42, breadcrumb ancora nascosto.",
-    "md": "Compare il breadcrumb; titolo 36/44.",
-    "lg": "Titolo 48/56, sottotitolo 24/36. Solo qui columns cambia la divisione: 5+7, 5+6 o 6+6."
+    "xs": "Testo e immagine vanno in colonna. Il titolo è 28/42 e il breadcrumb non c’è.",
+    "sm": "Testo e immagine si affiancano, con l’immagine a destra. Il titolo resta 28/42 e il breadcrumb è ancora nascosto.",
+    "md": "Compare il breadcrumb e il titolo sale a 36/44.",
+    "lg": "Il titolo è 48/56 e il sottotitolo 24/36. Solo qui `columns` cambia la divisione della riga: `5+7`, `5+6` o `6+6`."
   },
   "da_fare": {
     "intro": null,
@@ -174,14 +174,14 @@
           }
         },
         "evitare": {
-          "testo": "Mescolare concept diversi nello stesso sito di prodotto: il tono cambia da una scheda all’altra e il confronto fra offerte si perde.",
+          "testo": "Mescolare concept diversi fra le schede dello stesso prodotto: il tono cambia da una scheda all’altra e il confronto fra le offerte si perde.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Metti i vantaggi nello slot Advantage con abstract-advantage: tre righe brevi, leggibili al volo.",
+          "testo": "Metti i vantaggi nello slot `Advantage` con `abstract-advantage`: tre righe brevi, che si leggono al volo.",
           "fonte": "Raccomandazione",
           "esempio": null
         },
@@ -193,7 +193,7 @@
       },
       {
         "fare": {
-          "testo": "Con concept B accendi show-bubbles: sono le bolle a distinguere B, non il fondo.",
+          "testo": "Con `concept=b` accendi `show-bubbles`: sono le bolle a distinguere il concept B, non il fondo.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "hero-intro",
@@ -205,7 +205,7 @@
           }
         },
         "evitare": {
-          "testo": "Accendere le bolle sui promo: su b05 il kit le esclude, e sopra un’offerta distraggono dal prezzo.",
+          "testo": "Accendere le bolle sui promo: su Concept B (Base) il kit le esclude, e sopra un’offerta distraggono dal prezzo.",
           "fonte": "Dal kit",
           "esempio": null
         }
@@ -214,8 +214,8 @@
     "buone_pratiche": [
       "Un hero per pagina, sempre in testa.",
       "Il titolo nomina il prodotto, il sottotitolo dice perché sceglierlo.",
-      "Verifica il testo a xs prima di approvarlo: è lì che l’hero si allunga.",
-      "Cambia breakpoint con l’asse breakpoint, non ridimensionando l’istanza: tipografia e colonne seguono la variante."
+      "Controlla il testo a xs prima di approvarlo: è lì che l’hero si allunga.",
+      "Cambia breakpoint con l’asse `breakpoint`, non ridimensionando l’istanza: tipografia e colonne seguono la variante."
     ]
   }
 }

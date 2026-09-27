@@ -6,14 +6,14 @@
   ],
   "occhiello": "INPUT  ·  COMPONENT",
   "titolo": "Selects",
-  "intro": "Menu a tendina per scegliere da un elenco chiuso. Ha la struttura di text-field — label, bordo inferiore, helper text, feedback — più il chevron. Si usa quando le opzioni sono note e troppe per un gruppo di radio.",
+  "intro": "La select è un menu a tendina per scegliere da un elenco chiuso. Ha la struttura di `text-field` (label, bordo inferiore, helper text, feedback) con in più il chevron. Si usa quando le opzioni sono note e troppe per un gruppo di radio.",
   "classi": ".select-wrapper · .control-label · .form-control",
   "anatomia": {
     "blocco": "select anatomy",
     "intro": "Label, campo con valore o placeholder, chevron e helper text."
   },
   "configurazioni": {
-    "intro": "Cinque configurazioni: content dice se la scelta è fatta, state e feedback funzionano come in text-field.",
+    "intro": "Cinque configurazioni. L’asse `content` dice se la scelta è fatta; gli assi `state` e `feedback` funzionano come in `text-field`.",
     "voci": [
       {
         "nome": "Placeholder",
@@ -37,7 +37,7 @@
         "chip": [
           "content=value"
         ],
-        "testo": "L’opzione scelta prende il posto del placeholder."
+        "testo": "Con `content=value` l’opzione scelta prende il posto del placeholder."
       },
       {
         "nome": "Errore",
@@ -49,7 +49,7 @@
         "chip": [
           "feedback=error"
         ],
-        "testo": "Campo obbligatorio lasciato vuoto. Stesso segnale di text-field."
+        "testo": "Con `feedback=error` segnala un campo obbligatorio lasciato vuoto, con lo stesso segnale di `text-field`."
       },
       {
         "nome": "Disabilitata",
@@ -60,7 +60,7 @@
         "chip": [
           "state=disabled"
         ],
-        "testo": "Dipende da una scelta non ancora fatta: si vede ma non si apre."
+        "testo": "Con `state=disabled` la select si vede ma non si apre: si usa quando dipende da una scelta non ancora fatta."
       },
       {
         "nome": "Con helper text",
@@ -71,37 +71,37 @@
         "chip": [
           "has-supporting-text:on"
         ],
-        "testo": "Dice perché si chiede o che cosa cambia con la scelta."
+        "testo": "Con `has-supporting-text` compare un helper text che spiega perché si chiede il dato o che cosa cambia con la scelta."
       }
     ]
   },
   "uso": {
-    "intro": "La select compare solo nella vetrina ui-elements-form, in tre configurazioni: placeholder, disabilitata, errore.",
+    "intro": "La select non compare in nessuna pagina del sito: il kit la mostra solo nella vetrina dei form, in tre configurazioni (placeholder, disabilitata, errore).",
     "righe": [
       {
         "voce": "Placeholder",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Nelle schermate le scelte chiuse usano radio e checkbox."
+        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+        "perche": "Nelle pagine le scelte da un elenco chiuso usano radio e checkbox."
       },
       {
         "voce": "Valore scelto",
-        "pagine": "Nessuna tavola.",
-        "perche": "La vetrina non mostra lo stato dopo la scelta."
+        "pagine": "Nessuna pagina.",
+        "perche": "Il kit non mostra lo stato dopo la scelta."
       },
       {
         "voce": "Errore",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Mostra il feedback di errore, identico a quello dei campi."
+        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+        "perche": "Mostra il feedback di errore, identico a quello dei campi di testo."
       },
       {
         "voce": "Disabilitata",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Serve nei form a cascata, che le schermate non hanno."
+        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+        "perche": "Serve nei form a cascata, che le pagine del kit non hanno."
       },
       {
         "voce": "Con helper text",
-        "pagine": "Nessuna tavola.",
-        "perche": "Nel kit non compare: accendilo solo se aiuta a scegliere."
+        "pagine": "Nessuna pagina.",
+        "perche": "Il kit non lo usa: accendilo solo se aiuta a scegliere."
       }
     ]
   },
@@ -133,16 +133,16 @@
           "esempio": null
         },
         "evitare": {
-          "testo": "Una select per Sì/No: un tap in più per una risposta che poteva stare in vista.",
+          "testo": "Una select per Sì/No: costa un tap in più per una risposta che poteva stare in vista.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Stessa altezza di text-field, 40: nei form le due si allineano.",
-      "Opzioni brevi, distinguibili dalla prima parola.",
-      "Spegni la label (show-label) solo se la domanda è già nella riga, mai per risparmiare spazio."
+      "La select è alta 40 px come `text-field`: nei form i due campi si allineano.",
+      "Scrivi opzioni brevi, che si distinguono dalla prima parola.",
+      "Spegni la label con `show-label` solo se la domanda è già scritta nella riga, mai per risparmiare spazio."
     ]
   }
 }

@@ -1,28 +1,34 @@
 {
   "page": "Dividers",
   "guida": "divider",
-  "set": ["divider-separator"],
+  "set": [
+    "divider-separator"
+  ],
   "occhiello": "DISPLAY  ·  COMPONENT",
   "titolo": "Dividers",
-  "intro": "Il divider separa due blocchi della stessa pagina con una barra grigia alta 8. Non è un filetto fra righe: divide il contenuto in parti distinte, quindi si usa poco.",
+  "intro": "Il divider separa due blocchi della stessa pagina con una barra grigia alta 8 px. Non è un filetto fra righe: divide il contenuto in parti distinte, e per questo si usa poco.",
   "classi": "hr.separator · fieldset.separator",
   "anatomia": null,
   "configurazioni": {
-    "intro": "Una sola forma, senza property: cambia solo dove lo metti.",
+    "intro": "C’è una sola forma, senza property: cambia solo il punto in cui la metti.",
     "voci": [
       {
         "nome": "Separatore",
         "set": "divider-separator",
         "valori": {},
         "chip": [],
-        "testo": "Barra grigia alta 8, larga quanto il contenitore. Va fra due blocchi e chiude quello sopra."
+        "testo": "Barra grigia alta 8 px, larga quanto il contenitore. Va fra due blocchi e chiude quello sopra."
       }
     ]
   },
   "uso": {
-    "intro": "Il divider compare in 2 pagine del kit.",
+    "intro": "Il divider compare in una pagina del kit.",
     "righe": [
-      { "voce": "Separatore", "pagine": "bacheca-messaggio, ui-elements-form: 2 pagine", "perche": "Nel messaggio separa l’intestazione (titolo, ora e comandi) dal testo; nella vetrina chiude i gruppi di campi." }
+      {
+        "voce": "Separatore",
+        "pagine": "Messaggio: 1 pagina",
+        "perche": "Separa l’intestazione del messaggio, con titolo, ora e comandi, dal testo."
+      }
     ]
   },
   "bande": null,
@@ -30,17 +36,36 @@
     "intro": null,
     "coppie": [
       {
-        "fare": { "testo": "Nei moduli usalo per chiudere un gruppo di campi, come fa il kit sotto ogni fieldset, con 8 di spazio sopra.", "fonte": "Dal kit", "esempio": { "set": "divider-separator", "valori": {} } },
-        "evitare": { "testo": "Metterlo fra due campi dello stesso gruppo: il modulo si spezza in blocchi che sembrano passi diversi.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Nei form usalo per chiudere un gruppo di campi, come fa il kit sotto ogni fieldset, con 8 px di spazio sopra.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "divider-separator",
+            "valori": {}
+          }
+        },
+        "evitare": {
+          "testo": "Metterlo fra due campi dello stesso gruppo: il form si spezza in blocchi che sembrano passi diversi.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       },
       {
-        "fare": { "testo": "Per separare le righe di una lista usa il filetto della lista stessa.", "fonte": "Raccomandazione", "esempio": null },
-        "evitare": { "testo": "Usare il divider come filetto fra righe: pesa più del contenuto e la lista non si legge più come un blocco unico.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Per separare le righe di una lista usa il filetto della lista stessa.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Usare il divider come filetto fra le righe: pesa più del contenuto e la lista non si legge più come un blocco unico.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       }
     ],
     "buone_pratiche": [
       "Prima di aggiungere un divider prova con la spaziatura fra i blocchi: spesso basta.",
-      "Non cambiarne colore o altezza: è un segnale di struttura e deve essere uguale ovunque.",
+      "Non cambiarne colore né altezza: è un segnale di struttura e deve essere uguale ovunque.",
       "Un divider non sostituisce un titolo: se le due parti hanno un nome, scrivilo."
     ]
   }

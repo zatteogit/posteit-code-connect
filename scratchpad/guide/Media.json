@@ -8,16 +8,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Embed video",
-    "intro": "Il player video in 16:9: prende la larghezza della colonna e ne ricava l’altezza. Vale per i video del sito e per YouTube; in tavola si sceglie solo lo stato, prima o durante la riproduzione.",
+    "intro": "Il player video in 16:9: prende la larghezza della colonna e ne ricava l’altezza. Vale per i video del sito e per quelli di YouTube; in tavola si sceglie solo lo stato, prima o durante la riproduzione.",
     "classi": ".embed-responsive · .embed-responsive-16by9 · .embed-responsive-item",
     "anatomia": {
       "blocchi": [
         "embed-video anatomy"
       ],
-      "intro": "Il play centrale e i controlli non compaiono mai insieme."
+      "intro": "Il play al centro e i controlli non compaiono mai insieme."
     },
     "configurazioni": {
-      "intro": "Due stati dello stesso video.",
+      "intro": "Due stati dello stesso video, che si scelgono con le property `show-play` e `show-controls`.",
       "voci": [
         {
           "nome": "Prima dell’avvio",
@@ -30,7 +30,7 @@
             "show-play:on",
             "show-controls:off"
           ],
-          "testo": "Il player col play al centro: segnala che lì c’è un video."
+          "testo": "Il player con il play al centro, che segnala che lì c’è un video."
         },
         {
           "nome": "In riproduzione",
@@ -43,17 +43,17 @@
             "show-play:off",
             "show-controls:on"
           ],
-          "testo": "Il play centrale sparisce e compaiono i controlli in basso."
+          "testo": "Il play al centro sparisce e compaiono i controlli in basso."
         }
       ]
     },
     "uso": {
-      "intro": "Il video compare in una sola pagina, la scheda editoriale degli hub.",
+      "intro": "Il video compare in una sola pagina, la scheda editoriale dell’hub.",
       "righe": [
         {
           "voce": "Prima dell’avvio · In riproduzione",
-          "pagine": "hub-scheda: 1 pagina",
-          "perche": "La scheda porta due video, uno da YouTube e uno del sito: un contenuto che si spiega meglio mostrandolo."
+          "pagine": "Hub (scheda): 1 pagina",
+          "perche": "La scheda porta due video, uno di YouTube e uno del sito, per un contenuto che si spiega meglio mostrandolo."
         }
       ]
     },
@@ -74,7 +74,7 @@
             }
           },
           "evitare": {
-            "testo": "Fissare l’altezza del player: a un’altra larghezza compaiono barre nere o il video viene tagliato.",
+            "testo": "Fissare l’altezza del player: a un’altra larghezza compaiono barre nere, oppure il video viene tagliato.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -93,7 +93,7 @@
         }
       ],
       "buone_pratiche": [
-        "Il video sta in un contenitore, come il resto del contenuto editoriale della scheda.",
+        "Metti il video in un contenitore, come il resto del contenuto editoriale della scheda.",
         "Prevedi i sottotitoli: nel kit il video del sito li carica in italiano, attivi di default.",
         "Il play al centro è un placeholder: il player vero lo disegnano il browser o YouTube."
       ]
@@ -109,17 +109,17 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Media",
-    "intro": "Un’illustrazione accanto a un messaggio breve. media è il blocco semplice, con l’illustrazione a sinistra; media_wizard è la versione per i contenitori dei percorsi guidati: a xs va in colonna e può avere un bottone.",
+    "intro": "Un’illustrazione accanto a un messaggio breve. `media` è il blocco semplice, con l’illustrazione a sinistra; `media_wizard` è la versione per i contenitori dei percorsi guidati, che a xs va in colonna e può avere un bottone.",
     "classi": ".media · .media-left · .media-right · .media-object · .media-wizard",
     "anatomia": {
       "blocchi": [
         "media anatomy",
         "media_wizard anatomy"
       ],
-      "intro": "Illustrazione e testo in tutti e due; media_wizard aggiunge il bottone e sceglie il layout."
+      "intro": "Illustrazione e testo ci sono in tutti e due; `media_wizard` aggiunge il bottone e la scelta del layout."
     },
     "configurazioni": {
-      "intro": "Quattro configurazioni: una per media, tre per media_wizard, dove si scelgono layout, misura dell’illustrazione e bottone.",
+      "intro": "Quattro configurazioni: una per `media` e tre per `media_wizard`, dove si scelgono layout, misura dell’illustrazione e bottone.",
       "voci": [
         {
           "nome": "Media base",
@@ -130,7 +130,7 @@
           "chip": [
             "family=object"
           ],
-          "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove: nel kit ha accanto la lista dei link."
+          "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove, e nel kit ha accanto la lista dei link."
         },
         {
           "nome": "Wizard senza bottone",
@@ -146,7 +146,7 @@
             "image-size=small",
             "has-button:off"
           ],
-          "testo": "Illustrazione piccola, link nel testo. Serve a dire «questa non è la strada giusta per te»."
+          "testo": "Illustrazione piccola e link nel testo, per dire all’utente che quella non è la strada giusta per lui."
         },
         {
           "nome": "Wizard in colonna",
@@ -162,7 +162,7 @@
             "image-size=large",
             "has-button:on"
           ],
-          "testo": "Illustrazione grande sopra, bottone sotto il testo: il blocco chiede di fare una cosa."
+          "testo": "Illustrazione grande sopra e bottone sotto il testo, quando il blocco chiede di fare una cosa."
         },
         {
           "nome": "Wizard affiancato con bottone",
@@ -178,38 +178,38 @@
             "image-size=large",
             "has-button:on"
           ],
-          "testo": "Testo e bottone accanto all’illustrazione grande: propone una scorciatoia dentro un percorso."
+          "testo": "Testo e bottone accanto all’illustrazione grande, per proporre una scorciatoia dentro un percorso."
         }
       ]
     },
     "uso": {
-      "intro": "Blocchi rari: ognuno compare in una o due pagine.",
+      "intro": "Sono blocchi rari: ognuno compare in una o due pagine.",
       "righe": [
         {
           "voce": "Media base",
-          "pagine": "assistenza-chiamaci, home: 2 pagine",
+          "pagine": "Assistenza · Chiamaci, Homepage: 2 pagine",
           "perche": "«Cliente business?»: rimanda all’assistenza dedicata."
         },
         {
           "voce": "Wizard senza bottone",
-          "pagine": "assistenza-recupero-credenziali: 1 pagina",
-          "perche": "«Sei un utente business?»: manda al sito giusto chi è nel recupero sbagliato."
+          "pagine": "Assistenza · Recupero credenziali: 1 pagina",
+          "perche": "«Sei un utente business?»: manda al sito giusto chi è entrato nel recupero sbagliato."
         },
         {
           "voce": "Wizard in colonna",
-          "pagine": "cerca-risultati: 1 pagina",
+          "pagine": "Cerca · Risultati: 1 pagina",
           "perche": "«Aiutaci a migliorare»: in fondo ai risultati propone il sondaggio."
         },
         {
           "voce": "Wizard affiancato con bottone",
-          "pagine": "Nessuna tavola: nel kit sta solo nella vetrina dei componenti applicativi.",
-          "perche": "Propone il login per non compilare i dati a mano."
+          "pagine": "Nessuna pagina del kit: compare solo nella vetrina dei componenti applicativi.",
+          "perche": "Propone il login, per non compilare i dati a mano."
         }
       ]
     },
     "bande": {
-      "xs": "media_wizard: illustrazione e testo in colonna, centrati. media resta affiancato.",
-      "sm": "Illustrazione accanto al testo in entrambi.",
+      "xs": "In `media_wizard` illustrazione e testo vanno in colonna, centrati; `media` resta affiancato.",
+      "sm": "In tutti e due l’illustrazione sta accanto al testo.",
       "md": "Come sm.",
       "lg": "Come sm."
     },
@@ -218,7 +218,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Nei percorsi guidati usa media_wizard dentro un contenitore: bordo, fondo e margini li dà il contenitore.",
+            "testo": "Nei percorsi guidati metti `media_wizard` dentro un contenitore: bordo, fondo e margini li dà il contenitore.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "media_wizard",
@@ -231,14 +231,14 @@
             }
           },
           "evitare": {
-            "testo": "Ricavarlo da media: a xs media non va in colonna e il testo resta schiacciato accanto all’illustrazione.",
+            "testo": "Ricavarlo da `media`: a xs `media` non va in colonna e il testo resta schiacciato accanto all’illustrazione.",
             "fonte": "Dal kit",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Con has-button porta a un’azione sola, come «Accedi» o «Partecipa».",
+            "testo": "Con `has-button` acceso, porta a un’azione sola, come «Accedi» o «Partecipa».",
             "fonte": "Dal kit",
             "esempio": {
               "set": "media_wizard",
@@ -258,10 +258,10 @@
         }
       ],
       "buone_pratiche": [
-        "L’illustrazione dà il tema, il testo il contenuto: non si ripetono.",
-        "Titolo breve, una domanda o un invito.",
-        "media occupa mezza riga: nel kit l’altra metà porta i link a cui rimanda.",
-        "Illustrazioni dalla library: se manca quella esatta, un’equivalente alla stessa misura."
+        "L’illustrazione dà il tema e il testo il contenuto: non ripetono la stessa cosa.",
+        "Scrivi un titolo breve, una domanda o un invito.",
+        "`media` occupa mezza riga: nel kit l’altra metà porta i link a cui rimanda.",
+        "Prendi le illustrazioni dalla library; se manca quella esatta, usa un’equivalente alla stessa misura."
       ]
     }
   }

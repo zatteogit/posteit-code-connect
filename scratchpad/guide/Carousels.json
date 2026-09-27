@@ -12,16 +12,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Banner campaign",
-    "intro": "La sezione delle campagne promozionali: un pannello con immagine da un lato e testo dall’altro. Ogni campagna è una banner-campaign-slide nello slot; con più campagne il pannello diventa un carosello, con frecce dentro e dot sotto.",
+    "intro": "La sezione delle campagne promozionali: un pannello con l’immagine da un lato e il testo dall’altro. Ogni campagna è una `banner-campaign-slide` nello slot del pannello; con più campagne il pannello diventa un carosello, con le frecce dentro e i dot sotto.",
     "classi": ".campaign-alfa · .campaign-alfa-left · .campaign-alfa-right · .campaign-scroll · .slick-dots",
     "anatomia": {
       "blocchi": [
         "banner-campaign anatomy"
       ],
-      "intro": "Slide e frecce stanno nel pannello, i dots sotto."
+      "intro": "La slide e le frecce stanno nel pannello, i dot sotto."
     },
     "configurazioni": {
-      "intro": "La scelta che conta è una: c’è più di una campagna? Il lato dell’immagine serve ad alternare con le sezioni vicine; frecce e dot arrivano col carosello.",
+      "intro": "La scelta che conta è una sola: c’è più di una campagna? Il lato dell’immagine serve ad alternare con le sezioni vicine, e frecce e dot arrivano con il carosello.",
       "voci": [
         {
           "nome": "Carosello di campagne",
@@ -35,7 +35,7 @@
             "has carousel:on",
             "position=left"
           ],
-          "testo": "Più campagne nello stesso spazio: frecce nel pannello e dot sotto, attivati insieme."
+          "testo": "Più campagne nello stesso spazio: la property `has carousel` accende insieme le frecce nel pannello e i dot sotto."
         },
         {
           "nome": "Campagna singola",
@@ -63,7 +63,7 @@
             "has carousel:off",
             "position=left"
           ],
-          "testo": "La stessa con l’immagine a sinistra, per alternare i lati quando più campagne si susseguono."
+          "testo": "La stessa campagna con l’immagine a sinistra, per alternare i lati quando più campagne si susseguono."
         },
         {
           "nome": "Slide",
@@ -76,7 +76,7 @@
           "chip": [
             "position=left"
           ],
-          "testo": "Il contenuto di una campagna: titolo, occhiello, testo, bottone e nota legale. Una per campagna, con il lato uguale a quello del pannello."
+          "testo": "Il contenuto di una campagna: titolo, occhiello, testo, bottone e nota legale. Se ne mette una per campagna, con l’asse `position` uguale a quello del pannello."
         },
         {
           "nome": "Frecce sulla prima slide",
@@ -87,7 +87,7 @@
           "chip": [
             "active=next"
           ],
-          "testo": "Sulla prima campagna la freccia indietro è disattivata: si può solo andare avanti."
+          "testo": "Sulla prima campagna la freccia indietro è disattivata, perché si può solo andare avanti."
         },
         {
           "nome": "Dot attivo",
@@ -104,47 +104,47 @@
       ]
     },
     "uso": {
-      "intro": "La sezione sta su 8 pagine, quasi tutte d’ingresso: nel carosello l’immagine è sempre a sinistra, la campagna singola usa entrambi i lati.",
+      "intro": "La sezione compare in 8 pagine, quasi tutte d’ingresso. Nel carosello l’immagine è sempre a sinistra; la campagna singola usa tutti e due i lati.",
       "righe": [
         {
           "voce": "Carosello di campagne",
-          "pagine": "brand, cerca, home, landing, premium, scheda-default, serv-online-pagamenti: 7 pagine",
+          "pagine": "Homepage, Pagina Brand, Cerca, Landing, Premium… 7 pagine",
           "perche": "Le pagine d’ingresso mostrano più promozioni nello stesso spazio."
         },
         {
           "voce": "Campagna singola",
-          "pagine": "landing, premium, scheda-default, serv-online-spedizioni: 4 pagine",
-          "perche": "Una promozione legata al prodotto della pagina."
+          "pagine": "Landing, Premium, Scheda prodotto, Servizi online · Spedizioni: 4 pagine",
+          "perche": "È una promozione legata al prodotto della pagina."
         },
         {
           "voce": "Singola, immagine a sinistra",
-          "pagine": "landing, premium, scheda-default: 3 pagine",
-          "perche": "Segue un’altra campagna nella pagina: il lato si alterna."
+          "pagine": "Landing, Premium, Scheda prodotto: 3 pagine",
+          "perche": "Segue un’altra campagna nella stessa pagina, e il lato si alterna."
         },
         {
           "voce": "Slide",
-          "pagine": "le stesse 8 pagine della sezione",
+          "pagine": "Le stesse 8 pagine della sezione",
           "perche": "Ogni sezione ne ha almeno una."
         },
         {
           "voce": "Frecce sulla prima slide · Dot attivo",
-          "pagine": "frecce su 6 pagine, puntini su 10, sempre sul primo contenuto",
-          "perche": "Frecce e dot sono gli stessi di tutti i caroselli del kit; la tavola mostra lo stato iniziale."
+          "pagine": "Le frecce in 6 pagine, i dot in 10, sempre sul primo contenuto",
+          "perche": "Frecce e dot sono gli stessi in tutti i caroselli del kit; la tavola mostra lo stato iniziale."
         }
       ]
     },
     "bande": {
-      "xs": "Immagine sopra il testo, full width; il testo si allunga quanto serve. Il pannello perde l’ombra.",
-      "sm": "Immagine e testo affiancati, alti 360; colonna immagine larga 350.",
-      "md": "Colonna immagine larga 456.",
-      "lg": "Colonna immagine larga 500."
+      "xs": "L’immagine sta sopra il testo, full width, e il testo si allunga quanto serve. Il pannello perde l’ombra.",
+      "sm": "Immagine e testo si affiancano, alti 360 px; la colonna dell’immagine è larga 350 px.",
+      "md": "La colonna dell’immagine è larga 456 px.",
+      "lg": "La colonna dell’immagine è larga 500 px."
     },
     "da_fare": {
       "intro": null,
       "coppie": [
         {
           "fare": {
-            "testo": "Con più campagne accendi has carousel: frecce e dot arrivano insieme, come nel kit.",
+            "testo": "Con più campagne accendi `has carousel`: frecce e dot arrivano insieme, come nel kit.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "banner-campaign",
@@ -163,7 +163,7 @@
         },
         {
           "fare": {
-            "testo": "Scrivi testi brevi: da sm la colonna del testo è alta 360 e ciò che non ci sta scorre dentro il pannello.",
+            "testo": "Scrivi testi brevi: da sm la colonna del testo è alta 360 px, e ciò che non ci sta scorre dentro il pannello.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "banner-campaign-slide",
@@ -175,16 +175,16 @@
             }
           },
           "evitare": {
-            "testo": "Un testo lungo: bottone e nota legale finiscono fuori vista e bisogna scorrere dentro il pannello per trovarli.",
+            "testo": "Un testo lungo: bottone e nota legale finiscono fuori vista, e per trovarli bisogna scorrere dentro il pannello.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "La prima campagna è quella che vedono quasi tutti: mettici la più importante.",
+        "Metti per prima la campagna più importante: è quella che vedono quasi tutti.",
         "Una campagna, un messaggio, un bottone; la nota legale sta nella slide, lontano dalle frecce.",
-        "Prepara due tagli dell’immagine: uno per xs, dove sta sopra il testo, e uno da sm.",
+        "Prepara due tagli dell’immagine: uno per xs, dove sta sopra il testo, e uno da sm in su.",
         "Alterna il lato dell’immagine fra campagne vicine: due con l’immagine dallo stesso lato sembrano una sola."
       ]
     }
@@ -199,16 +199,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Carousel services",
-    "intro": "Il carosello delle scorciatoie: illustrazioni tonde con label sotto, che scorrono in orizzontale con le frecce in alto a destra. Sulle pagine pubbliche si chiama «Servizi in evidenza», in My Poste «Operazioni veloci». Gli item vanno nello slot services; la variante decide quanti se ne vedono.",
+    "intro": "Il carosello delle scorciatoie: illustrazioni tonde con la label sotto, che scorrono in orizzontale con le frecce in alto a destra. Sulle pagine pubbliche si intitola «Servizi in evidenza», in MyPoste «Operazioni veloci». Gli item vanno nello slot `services`, e la variante decide quanti se ne vedono.",
     "classi": ".slick-scroll · .slick-scroll-items-evidence · .keybtn · .keybtn-large",
     "anatomia": {
       "blocchi": [
         "carousel-services anatomy"
       ],
-      "intro": "Item affiancati senza spazio fra loro, frecce sopra la riga."
+      "intro": "Gli item sono affiancati senza spazio fra loro, con le frecce sopra la riga."
     },
     "configurazioni": {
-      "intro": "Una variante per breakpoint, perché cambia il numero di item in vista, e due forme dell’item.",
+      "intro": "C’è una variante per breakpoint, perché cambia il numero di item in vista, e l’item ha due forme.",
       "voci": [
         {
           "nome": "Carosello xs",
@@ -219,7 +219,7 @@
           "chip": [
             "breakpoint=xs"
           ],
-          "testo": "Pochi item in vista, l’ultimo tagliato: indica che il carosello continua."
+          "testo": "Pochi item in vista, con l’ultimo tagliato per far capire che il carosello continua."
         },
         {
           "nome": "Carosello sm",
@@ -241,7 +241,7 @@
           "chip": [
             "breakpoint=md-lg"
           ],
-          "testo": "Otto item in vista, a md e lg."
+          "testo": "Otto item in vista, a md e a lg."
         },
         {
           "nome": "Item grande",
@@ -253,7 +253,7 @@
           "chip": [
             "size=large"
           ],
-          "testo": "Illustrazione da 80 con label: la forma di tutti gli item del carosello."
+          "testo": "Illustrazione di 80 px con la label: è la forma di tutti gli item del carosello."
         },
         {
           "nome": "Item piccolo",
@@ -265,34 +265,34 @@
           "chip": [
             "size=default"
           ],
-          "testo": "Illustrazione da 64, stessa altezza: nel kit si usa fuori dal carosello."
+          "testo": "Illustrazione di 64 px, con la stessa altezza complessiva; nel kit si usa fuori dal carosello."
         }
       ]
     },
     "uso": {
-      "intro": "Il carosello sta su 5 pagine, con gli stessi dieci item.",
+      "intro": "Il carosello compare in 5 pagine, sempre con gli stessi dieci item.",
       "righe": [
         {
           "voce": "Carosello xs · Carosello sm · Carosello md-lg",
-          "pagine": "bpol/carte, bpol/conti, brand, home, index: 5 pagine",
-          "perche": "Porta in un tap ai servizi più usati, senza passare dal menu."
+          "pagine": "Homepage, MyPoste (area clienti), Conti, Carte, Pagina Brand: 5 pagine",
+          "perche": "Porta con un tocco ai servizi più usati, senza passare dal menu."
         },
         {
           "voce": "Item grande",
-          "pagine": "le stesse 5 pagine",
+          "pagine": "Le stesse 5 pagine",
           "perche": "Tutti gli item del carosello sono nella forma grande."
         },
         {
           "voce": "Item piccolo",
-          "pagine": "Nessuna tavola la usa nel carosello.",
-          "perche": "Nel kit compare su brand a xs: tre item affiancati al posto delle card con icona."
+          "pagine": "Nessuna pagina lo usa nel carosello.",
+          "perche": "Nel kit compare su Pagina Brand a xs: tre item affiancati al posto delle card con icona."
         }
       ]
     },
     "bande": {
-      "xs": "Tre item e mezzo in vista; le frecce avanzano di tre.",
-      "sm": "Sei item, si avanza di tre.",
-      "md": "Otto item, si avanza di otto.",
+      "xs": "Si vedono tre item e mezzo, e le frecce avanzano di tre.",
+      "sm": "Si vedono sei item, e si avanza di tre.",
+      "md": "Si vedono otto item, e si avanza di otto.",
       "lg": "Come md."
     },
     "da_fare": {
@@ -317,7 +317,7 @@
         },
         {
           "fare": {
-            "testo": "Label su due righe al massimo: il kit le spezza a mano e allinea tutti gli item al più alto, anche a xs.",
+            "testo": "Tieni le label su due righe al massimo: il kit le spezza a mano e allinea tutti gli item al più alto, anche a xs.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "carousel-services-item",
@@ -335,7 +335,7 @@
         },
         {
           "fare": {
-            "testo": "Tutti gli item nella stessa forma, quella grande.",
+            "testo": "Usa per tutti gli item la stessa forma, `size=large`.",
             "fonte": "Dal kit",
             "esempio": null
           },
@@ -347,9 +347,9 @@
         }
       ],
       "buone_pratiche": [
-        "I primi item sono quelli che vedono tutti: mettici i servizi più usati.",
+        "Metti per primi i servizi più usati: sono gli item che vedono tutti.",
         "Un servizio per item, con un nome breve: «Invio pacchi», «Bollo auto».",
-        "Le frecce non si compongono: fanno parte del carosello."
+        "Non comporre le frecce a parte: fanno parte del carosello."
       ]
     }
   }

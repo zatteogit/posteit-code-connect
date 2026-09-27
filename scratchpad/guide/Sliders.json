@@ -6,11 +6,11 @@
   ],
   "occhiello": "INPUT  ·  COMPONENT",
   "titolo": "Sliders",
-  "intro": "Slider per scegliere un valore in un intervallo, quando conta la posizione più del numero esatto. La bolla sopra il thumb mostra il valore; value porta il componente su uno dei cinque punti da 0 a 100.",
+  "intro": "Lo slider serve a scegliere un valore in un intervallo, quando conta la posizione più del numero esatto. La bolla sopra il thumb mostra il valore; l’asse `value` porta il thumb su uno dei cinque punti fra 0 e 100.",
   "classi": ".container-range-slider · .form-range · .form-range-track · .form-range-rangeBubble · .form-range-disabled",
   "anatomia": {
     "blocco": "slider anatomy",
-    "intro": "Track, riempimento fino al thumb e thumb; sopra, il valore."
+    "intro": "Track, riempimento fino al thumb e thumb; sopra, la bolla con il valore."
   },
   "configurazioni": {
     "intro": "Tre configurazioni, quelle del kit: due slider attivi e uno disabilitato.",
@@ -26,7 +26,7 @@
           "state=enabled",
           "value=25"
         ],
-        "testo": "Nel kit il primo slider scatta di 25 in 25: i cinque valori del componente sono quegli step."
+        "testo": "Nel kit il primo slider scatta di 25 in 25: i cinque valori dell’asse `value` sono proprio quegli step."
       },
       {
         "nome": "Slider continuo",
@@ -39,7 +39,7 @@
           "state=enabled",
           "value=75"
         ],
-        "testo": "Il secondo scorre di un decimo alla volta. Il componente mostra la posizione più vicina, la bolla il numero esatto."
+        "testo": "Il secondo slider del kit scorre di un decimo alla volta. Il componente mostra la posizione più vicina, la bolla il numero esatto."
       },
       {
         "nome": "Disabilitato",
@@ -52,27 +52,27 @@
           "state=disabled",
           "value=50"
         ],
-        "testo": "Il valore resta leggibile ma non si sposta."
+        "testo": "Con `state=disabled` il valore resta leggibile, ma il thumb non si sposta."
       }
     ]
   },
   "uso": {
-    "intro": "Lo slider compare solo nella vetrina ui-elements-form, nelle tre forme del kit.",
+    "intro": "Lo slider non compare in nessuna pagina del sito: il kit lo mostra solo nella vetrina dei form, nelle sue tre forme.",
     "righe": [
       {
         "voce": "Slider a step",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Nessuna schermata chiede un valore in un intervallo."
+        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "perche": "Nessuna pagina chiede un valore in un intervallo."
       },
       {
         "voce": "Slider continuo",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Stesso componente, cambia solo lo step."
+        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "perche": "È lo stesso componente: cambia solo lo step."
       },
       {
         "voce": "Disabilitato",
-        "pagine": "ui-elements-form: 1 pagina.",
-        "perche": "Mostra un valore già deciso che l’utente non può cambiare."
+        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "perche": "Mostra un valore già deciso, che l’utente non può cambiare."
       }
     ]
   },
@@ -93,14 +93,14 @@
           }
         },
         "evitare": {
-          "testo": "Uno slider per un valore esatto, come un importo: trascinare fino alla cifra giusta è frustrante. Usa text-field.",
+          "testo": "Uno slider per un valore esatto, come un importo: trascinare fino alla cifra giusta è frustrante, e un `text-field` lo fa meglio.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Da disabilitato lascia visibile il valore nella bolla.",
+          "testo": "Su uno slider disabilitato lascia visibile il valore nella bolla.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "slider",
@@ -119,8 +119,8 @@
     ],
     "buone_pratiche": [
       "Indica minimo e massimo: una posizione senza estremi non dice niente.",
-      "La track occupa tutta la colonna: per uno slider più corto stringi la colonna.",
-      "Se il valore va a step, dichiaralo: il thumb che scatta sorprende."
+      "Il track occupa tutta la colonna: per uno slider più corto stringi la colonna.",
+      "Se il valore va a step, dichiaralo: un thumb che scatta senza preavviso sorprende."
     ]
   }
 }

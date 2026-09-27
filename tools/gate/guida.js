@@ -10,14 +10,34 @@ const SPECS = __SPECS__
 const MODELLO = '23869:4014'
 const g = await figma.getNodeByIdAsync(MODELLO)
 if (!g) throw new Error('manca la guida modello')
-const at = (...p) => p.reduce((n, k) => n.children[k], g)
+// i pezzi si trovano per NOME del capitolo, non per indice: il 28/09 notte il capitolo Anatomia è uscito dalla guida
+// modello e ogni indice è scalato di uno
+const cap = s => { const c = g.children.find(k => k.name === 'chapter · ' + s); if (!c) throw new Error('guida modello: manca ' + s); return c }
+const cCfg = cap('Configurazioni'), cUso = cap('Uso e breakpoint'), cDf = cap('Da fare, da evitare')
 const T = {
-  intro: at(0), chapter: at(2), cfg: at(2, 2),
-  bande: at(3, 2), usoTab: at(3, 3), pair: at(5, 2), bp: at(5, g.children[5].children.length - 1),
+  intro: g.children[0], chapter: cCfg, cfg: cCfg.children[2],
+  bande: cUso.children[2], usoTab: cUso.children[3], pair: cDf.children[2], bp: cDf.children[cDf.children.length - 1],
 }
 const DOCPROP = (await figma.getNodeByIdAsync('23872:150114'))
 const variante = t => DOCPROP.children.find(c => c.name === 'type=' + t)
-async function testo(t, s) { await figma.loadFontAsync(t.fontName); t.characters = s; t.name = s.slice(0, 40) }
+// i nomi del sistema si scrivono fra apici inversi nelle specifiche (COPY.md): sulla tavola gli apici spariscono e il
+// nome esce in semibold, nello stesso corpo del testo
+async function testo(t, s) {
+  const base = t.fontName === figma.mixed ? t.getRangeFontName(0, 1) : t.fontName
+  const stile = t.textStyleId === figma.mixed ? t.getRangeTextStyleId(0, 1) : t.textStyleId
+  await figma.loadFontAsync(base)
+  const pezzi = String(s).replace(/ px\b/g, '\u00a0px').split('`'), pulito = pezzi.join('')   // «16 px» non va a capo
+  t.characters = pulito; t.name = pulito.slice(0, 40)
+  // lo stile si riapplica a tutto il testo (i range in semibold di prima non devono sopravvivere), poi i nomi
+  if (!pulito.length) return
+  if (stile) await t.setRangeTextStyleIdAsync(0, pulito.length, stile); else t.setRangeFontName(0, pulito.length, base)
+  if (pezzi.length > 2) {
+    const forte = { family: base.family, style: 'Semi Bold' }
+    await figma.loadFontAsync(forte)
+    let i = 0
+    pezzi.forEach((p, k) => { if (k % 2 === 1 && p.length) t.setRangeFontName(i, i + p.length, forte); i += p.length })
+  }
+}
 function chipNode(s) {
   let tipo = 'variant', nome = s
   if (/:on$/.test(s)) { tipo = 'boolean-on'; nome = s.slice(0, -3) }
@@ -92,17 +112,17 @@ for (const S of SPECS) {
   const page = figma.root.children.find(p => p.name === S.page)
   if (!page) throw new Error('page inesistente: ' + S.page)
   const nome = 'guide · ' + S.guida
-  // rigenerazione: il blocco anatomia assorbito torna sulla page prima di buttare la guida vecchia
+  // rigenerazione: la guida vecchia può stare sulla page o DENTRO la colonna della famiglia (impagina.js, dal 28/09
+  // notte): la nuova prende il suo posto — stesso genitore, stesso indice
   let pos = null
-  for (const v of page.children.filter(c => c.name === nome)) {
-    pos = { x: v.x, y: v.y, i: page.children.indexOf(v) }
-    // una guida vecchia che contiene ancora un'anatomia non se la porta via: il blocco torna sulla page
+  for (const v of page.findAll(c => c.type === 'FRAME' && c.name === nome)) {
+    pos = { par: v.parent, x: v.x, y: v.y, i: v.parent.children.indexOf(v) }
     for (const b of v.findAll(n => /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) page.appendChild(b)
     v.remove()
   }
   const guida = g.clone(); page.appendChild(guida); guida.name = nome
   for (const k of [...guida.children]) k.remove()
-  if (pos) { guida.x = pos.x; guida.y = pos.y; page.insertChild(pos.i, guida) } else { guida.x = 0; guida.y = 0 }
+  if (pos) { pos.par.insertChild(pos.i, guida); if (pos.par.type === 'PAGE') { guida.x = pos.x; guida.y = pos.y } else { guida.layoutSizingHorizontal = 'FIXED'; guida.layoutSizingVertical = 'HUG' } } else { guida.x = 0; guida.y = 0 }
   // intro
   const intro = T.intro.clone(); guida.appendChild(intro)
   await testo(intro.children[0], S.occhiello); await testo(intro.children[1], S.titolo); await testo(intro.children[2], S.intro)

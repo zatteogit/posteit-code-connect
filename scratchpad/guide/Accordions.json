@@ -9,11 +9,11 @@
   ],
   "occhiello": "DISPLAY  ·  COMPONENT",
   "titolo": "Accordions",
-  "intro": "Una lista di item apribili: il titolo resta visibile, il contenuto si apre sotto. Si compone mettendo gli accordion-item nello slot Items. La scelta che conta è se il contenuto merita di stare chiuso: ciò che è chiuso molti non lo aprono.",
+  "intro": "Una lista di item apribili: il titolo resta visibile e il contenuto si apre sotto. Si compone mettendo gli `accordion-item` nello slot `Items`. La scelta che conta è se il contenuto merita di stare chiuso, perché ciò che è chiuso molti non lo aprono.",
   "classi": ".panel-group-accordion · .panel-group-pills · .accordion-toggle · .panel-body",
   "anatomia": {
     "blocco": "accordion anatomy",
-    "intro": "Ogni item chiude col proprio divisore; il contenuto si vede solo con state=open."
+    "intro": "Ogni item chiude con il proprio filetto; il contenuto si vede solo con `state=open`."
   },
   "configurazioni": {
     "intro": "Il kit usa tre forme: la lista nelle pagine di contenuto, l’header a pannello degli step di un flusso e quello delle credenziali PosteID.",
@@ -27,7 +27,7 @@
         "chip": [
           "presentation=standard"
         ],
-        "testo": "La forma delle pagine di contenuto: FAQ, condizioni, dettagli che non servono a tutti."
+        "testo": "È la forma delle pagine di contenuto: FAQ, condizioni, dettagli che non servono a tutti."
       },
       {
         "nome": "Item chiuso",
@@ -51,7 +51,7 @@
         "chip": [
           "state=open"
         ],
-        "testo": "Il contenuto va nello slot Content: testo, liste con check, link. L’icona passa da più a meno."
+        "testo": "Il contenuto va nello slot `Content`: testo, liste con spunte, link. L’icona passa da più a meno."
       },
       {
         "nome": "Header a pannello",
@@ -62,7 +62,7 @@
         "chip": [
           "has check icon:on"
         ],
-        "testo": "L’header degli step nei flussi dispositivi, con titolo grande e check quando lo step è completato. Va nello slot di un pannello, che gli dà bordo e ombra."
+        "testo": "L’header degli step nei flussi dispositivi, con il titolo grande e il check quando lo step è completato. Va nello slot di un pannello, che gli dà bordo e ombra."
       },
       {
         "nome": "Credenziali PosteID",
@@ -73,39 +73,39 @@
         "chip": [
           "breakpoint=md-lg"
         ],
-        "testo": "Header con un solo compito: dire se le credenziali sono attive. Non si riusa per altro."
+        "testo": "Un header con un solo compito, dire se le credenziali sono attive. Non si riusa per altro."
       }
     ]
   },
   "uso": {
-    "intro": "L’accordion compare su 7 pagine, sempre come lista; i due header a pannello su una pagina ciascuno.",
+    "intro": "L’accordion compare in 7 pagine, sempre come lista; i due header a pannello in una pagina ciascuno.",
     "righe": [
       {
         "voce": "Lista di item",
-        "pagine": "assistenza-chiamaci, documentale, landing, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni: 7 pagine",
+        "pagine": "Scheda prodotto, Landing, Premium, Documentale, Assistenza · Chiamaci… 7 pagine",
         "perche": "Accorcia le pagine di prodotto e di assistenza senza togliere i dettagli."
       },
       {
         "voce": "Item aperto",
-        "pagine": "le stesse 7 pagine, un item aperto per lista",
+        "pagine": "Le stesse 7 pagine, con un item aperto per lista",
         "perche": "Il primo item aperto mostra che la lista si apre e dà subito il contenuto più richiesto."
       },
       {
         "voce": "Header a pannello",
-        "pagine": "vol-01: 1 pagina",
-        "perche": "Nel flusso dispositivo ogni step è un pannello che si chiude quando è completato."
+        "pagine": "Vol Accordion: 1 pagina",
+        "perche": "Nel flusso dispositivo ogni step è un pannello, che si chiude quando è completato."
       },
       {
         "voce": "Credenziali PosteID",
-        "pagine": "posteid: 1 pagina",
+        "pagine": "PosteID: 1 pagina",
         "perche": "Lo stato delle credenziali si legge anche a pannello chiuso."
       }
     ]
   },
   "bande": {
-    "xs": "L’accordion non cambia. Nelle credenziali PosteID il logo SPID sparisce e il tag di stato va sotto il titolo.",
+    "xs": "La lista non cambia. Nelle credenziali PosteID il logo SPID sparisce e il tag di stato va sotto il titolo.",
     "sm": "Come xs.",
-    "md": "Credenziali PosteID: torna il logo SPID e il tag di stato va a destra, sulla riga del titolo.",
+    "md": "Nelle credenziali PosteID torna il logo SPID e il tag di stato va a destra, sulla riga del titolo.",
     "lg": "Come md."
   },
   "da_fare": {
@@ -113,7 +113,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Per gli step di un flusso usa accordion-header-pills dentro un pannello, come su vol-01.",
+          "testo": "Per gli step di un flusso usa `accordion-header-pills` dentro un pannello, come in Vol Accordion.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "accordion-header-pills",
@@ -123,7 +123,7 @@
           }
         },
         "evitare": {
-          "testo": "Usare presentation=pills sulla lista: ha le misure della lista, non del pannello, e il titolo resta piccolo.",
+          "testo": "Usare `presentation=pills` sulla lista: ha le misure della lista e non del pannello, e il titolo resta piccolo.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
@@ -148,21 +148,21 @@
       },
       {
         "fare": {
-          "testo": "Nel kit si apre un item alla volta: aprendone uno, l’altro si chiude.",
+          "testo": "Mostra un item aperto alla volta: nel kit, aprendone uno, l’altro si chiude.",
           "fonte": "Dal kit",
           "esempio": null
         },
         "evitare": {
-          "testo": "Mostrare due item aperti nella stessa lista: è uno stato che il sito non produce.",
+          "testo": "Due item aperti nella stessa lista: è uno stato che il sito non produce.",
           "fonte": "Dal kit",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Titoli brevi e specifici, come domanda o argomento.",
+      "Scrivi titoli brevi e specifici, in forma di domanda o di argomento.",
       "Non nascondere ciò che serve per completare un’azione: prezzo, requisiti e scadenze stanno fuori.",
-      "Almeno due item: con uno solo serve un «mostra di più», non un accordion.",
+      "Metti almeno due item: con uno solo serve un «mostra di più», non un accordion.",
       "Lo stato disabilitato non esiste: un item senza contenuto si toglie."
     ]
   }

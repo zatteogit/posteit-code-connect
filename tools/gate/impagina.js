@@ -120,6 +120,32 @@ function allinea(f) {
   }
   return n
 }
+// la guida sta IN TESTA alla sua colonna (sopra le coppie), o subito prima della coppia della sua famiglia quando la
+// colonna ne raccoglie più d'una; il blocco `Title` che ripeteva la famiglia sparisce (28/09 notte: su Buttons e
+// Button groups la guida era finita in mezzo alla colonna, dopo un'altra coppia)
+function capi(p) {
+  let n = 0
+  for (const g of p.findAll(x => x.type === 'FRAME' && x.name.startsWith('guide · ') && x.parent.type === 'FRAME')) {
+    const col = g.parent, key = g.name.slice(8)
+    col.appendChild(g)   // in coda: gli indici degli altri restano quelli di prima
+    const altri = col.children.filter(c => c !== g)
+    const mia = altri.find(c => c.name === 'pair · ' + key)
+    let i
+    if (mia) i = altri.indexOf(mia)
+    else { const t = altri.find(c => c.name === 'Title'); if (t) { i = altri.indexOf(t); t.remove() } else i = altri.filter(c => ['_Status', 'Divider'].includes(c.name)).length }
+    col.insertChild(i, g); n++
+  }
+  return n
+}
+// le colonne annidate (Abstract › Componenti, Body sections, Tag): coppie e due colonne anche lì
+function annidate(f) {
+  for (const c of f.children || []) {
+    if (c.type !== 'FRAME' || /^block — /.test(c.name) || c.name.startsWith('pair · ') || c.name.startsWith('guide · ')) continue
+    // anche dentro i frame orizzontali (Abstract › Componenti di apertura): si scende sempre, si appaia solo in verticale
+    if (c.layoutMode === 'VERTICAL' && c.children.some(k => /^block — /.test(k.name) || k.name.startsWith('pair · '))) { appaia(c); allinea(c) }
+    annidate(c)
+  }
+}
 // colonna in ordine: un rettangolo — tutti i figli alla larghezza del più largo, le coppie col componente FILL
 // (rilievo dell'utente, «è ancora un po' un casino»: testate a 1240 accanto a coppie da 2800, colonne sfrangiate)
 // misura naturale, ricorsiva: un frame FILL è stirato, quindi la sua larghezza non dice niente. ⚠ Tre errori
@@ -167,6 +193,7 @@ for (const p of figma.root.children) {
   let coppie = 0
   const fuse = fondi(p)
   const spezzate = spezza(p)
+  const spostate = capi(p)
   const di = g => g.getSharedPluginData('posteit', 'sezione')
   // una guida la cui famiglia è un frame DENTRO una SECTION entra nella SECTION, come prima colonna di quella
   // famiglia (rilievo dell'utente su Card: la guida di Default messa in testa sembrava riguardare tutte le card)
@@ -184,11 +211,11 @@ for (const p of figma.root.children) {
       const fam = [];
       // l'ordine è quello dei LAYER (di lettura), non la posizione: una posa precedente l'ha già rimescolata
       for (const f of s.children.filter(c => !c.name.startsWith('guide · '))) fam.push(...gs.filter(g => di(g) === f.name), f)
-      for (const f of fam) { coppie += appaia(f); allinea(f); squadra(f) }
+      for (const f of fam) { coppie += appaia(f); allinea(f); annidate(f); squadra(f) }
       const d = scaffale(fam, M, M, RIGA_SEZ)
       s.resizeWithoutConstraints(d.w + 2 * M, d.h + 2 * M)
       fam.forEach((f, k) => s.insertChild(k, f))   // la guida entra nei layer prima della sua famiglia
-    } else { coppie += appaia(s); allinea(s); squadra(s) }
+    } else { coppie += appaia(s); allinea(s); annidate(s); squadra(s) }
   }
   scaffale(ord, 0, Math.round(h.height) + GAP)
   ord.forEach((s, k) => p.insertChild(k + 1, s))   // anche l'ordine dei layer: il sommario della testata lo legge

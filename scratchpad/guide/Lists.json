@@ -7,14 +7,14 @@
   ],
   "occhiello": "DISPLAY  ·  COMPONENT",
   "titolo": "Lists",
-  "intro": "L’elenco del kit in tutte le sue forme. Un componente solo: family decide il segno davanti alle voci e lo spazio fra loro; le voci (list-item) vanno nello slot Items, con la stessa family della lista.",
+  "intro": "Gli elenchi del kit, in tutte le loro forme, stanno in un componente solo. L’asse `family` decide il segno davanti alle voci e lo spazio fra l’una e l’altra; le voci sono `list-item`, vanno nello slot `Items` e prendono la stessa `family` della lista.",
   "classi": ".list-check · .list-arrow · .list-arrow-large · .list-file · .list-bordered · .list-icon · .list-inline-basic · .list-applfunction",
   "anatomia": {
     "blocco": "list anatomy",
-    "intro": "Il segno non occupa spazio: il rientro lo fa l’item."
+    "intro": "Il segno davanti alla voce non occupa spazio: il rientro lo fa il `list-item`."
   },
   "configurazioni": {
-    "intro": "La family si sceglie in base a che cosa sono le voci: vantaggi, destinazioni, documenti. Sei forme coprono ciò che il kit rende.",
+    "intro": "La `family` si sceglie in base a che cosa sono le voci: vantaggi, destinazioni, documenti. Sei forme coprono tutto ciò che il kit rende.",
     "voci": [
       {
         "nome": "Elenco con spunte",
@@ -25,7 +25,7 @@
         "chip": [
           "family=check"
         ],
-        "testo": "Disco giallo con spunta: vantaggi, caratteristiche, cose incluse."
+        "testo": "Un disco giallo Poste con la spunta davanti a ogni voce: per vantaggi, caratteristiche, cose incluse."
       },
       {
         "nome": "Frecce grandi",
@@ -36,7 +36,7 @@
         "chip": [
           "family=arrow-large"
         ],
-        "testo": "Voci che portano altrove, in evidenza: ogni voce è un link."
+        "testo": "Ogni voce è un link in evidenza verso un’altra pagina."
       },
       {
         "nome": "Elenco documenti",
@@ -58,10 +58,10 @@
         "chip": [
           "family=icon"
         ],
-        "testo": "Un’icona diversa per ogni voce (Icon Type), quando il segno aggiunge significato."
+        "testo": "Un’icona diversa per ogni voce, scelta con `Icon Type`, quando il segno aggiunge significato."
       },
       {
-        "nome": "Frecce con divisore",
+        "nome": "Frecce con filetto",
         "set": "list-item",
         "valori": {
           "family": "arrow-bordered",
@@ -72,7 +72,7 @@
           "family=arrow-bordered",
           "state=first"
         ],
-        "testo": "Link separati da un divisore: la prima voce non ce l’ha sopra (state=first), le altre sì (rest)."
+        "testo": "Link separati da un filetto: la prima voce non ce l’ha sopra (`state=first`), le altre sì (`state=rest`)."
       },
       {
         "nome": "Elenco in riga",
@@ -83,42 +83,42 @@
         "chip": [
           "family=inline"
         ],
-        "testo": "Voci affiancate, senza segno: per label brevi."
+        "testo": "Voci affiancate e senza segno, per label brevi."
       }
     ]
   },
   "uso": {
-    "intro": "Fra i componenti più usati: la lista in 26 pagine, le voci in 29.",
+    "intro": "È fra i componenti più usati: la lista compare in 25 pagine del kit, le voci in 28.",
     "righe": [
       {
         "voce": "Elenco con spunte",
-        "pagine": "a01–a06, b01–b05, assistenza-chiamaci, gamma, landing, menu-detail, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni: 19 pagine",
-        "perche": "Le schede prodotto elencano i vantaggi: la spunta vuol dire «incluso»."
+        "pagine": "Schede prodotto (Concept A e B), Scheda prodotto, Gamma prodotto, Landing, Premium… 19 pagine",
+        "perche": "Le schede prodotto elencano i vantaggi, e la spunta vuol dire «incluso»."
       },
       {
         "voce": "Frecce grandi",
-        "pagine": "assistenza-chiamaci, assistenza-home, gamma, home, scheda-default: 5 pagine",
-        "perche": "Link in evidenza verso altre pagine."
+        "pagine": "Assistenza, Assistenza · Chiamaci, Gamma prodotto, Homepage, Scheda prodotto: 5 pagine",
+        "perche": "Sono link in evidenza verso altre pagine."
       },
       {
         "voce": "Elenco documenti",
-        "pagine": "bacheca, documentale, form-privacy, ui-elements-form: 4 pagine",
+        "pagine": "Bacheca, Documentale, Form Funnel (privacy): 3 pagine",
         "perche": "Contratti, informative e ricevute da scaricare."
       },
       {
-        "voce": "Frecce con divisore",
-        "pagine": "assistenza-home: 1 pagina",
-        "perche": "Un indice di argomenti di assistenza da scorrere."
+        "voce": "Frecce con filetto",
+        "pagine": "Assistenza: 1 pagina",
+        "perche": "È l’indice degli argomenti di assistenza, da scorrere."
       },
       {
         "voce": "Icona per voce",
-        "pagine": "form-01: 1 pagina",
-        "perche": "Nel modulo ogni voce ha il suo simbolo."
+        "pagine": "Form Funnel: 1 pagina",
+        "perche": "Nel form ogni voce ha il suo simbolo."
       },
       {
         "voce": "Elenco in riga",
-        "pagine": "Nessuna tavola fra le schermate censite.",
-        "perche": "—"
+        "pagine": "Nessuna pagina del kit.",
+        "perche": "Il kit la prevede, ma nessuna pagina la compone."
       }
     ]
   },
@@ -128,7 +128,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Lascia lo spazio fra le voci alla family: nessuno su spunte e frecce, più ampio su documenti e divisori.",
+          "testo": "Lascia che sia la `family` a decidere lo spazio fra le voci: nessuno su spunte e frecce, più ampio su documenti e filetti.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "list",
@@ -138,14 +138,14 @@
           }
         },
         "evitare": {
-          "testo": "Aggiungere spazio nello slot Items: le spunte perdono il ritmo del testo e la lista non somiglia più a quella del sito.",
+          "testo": "Aggiungere spazio nello slot `Items`: le spunte perdono il ritmo del testo e la lista non somiglia più a quella del sito.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Nell’elenco in riga usa label di una o due parole: nel kit non vanno a capo.",
+          "testo": "Nell’elenco in riga usa label di una o due parole: nel kit le voci non vanno a capo.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "list",
@@ -162,7 +162,7 @@
       },
       {
         "fare": {
-          "testo": "Spunte per ciò che è incluso, frecce per ciò che porta altrove.",
+          "testo": "Usa le spunte per ciò che è incluso e le frecce per ciò che porta altrove.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "list",
@@ -172,17 +172,17 @@
           }
         },
         "evitare": {
-          "testo": "Spunte su un elenco di link: l’utente legge un vantaggio e non capisce che è cliccabile.",
+          "testo": "Le spunte su un elenco di link: l’utente legge un vantaggio e non capisce che la voce è cliccabile.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Stessa family per la lista e per le sue voci: si scelgono insieme.",
-      "Voci parallele: stessa forma grammaticale, lunghezza simile.",
-      "Da tre a sei voci: oltre, un elenco di vantaggi non si legge più.",
-      "Il meta di una voce è una nota breve: se serve una frase, è un’altra voce."
+      "Dai la stessa `family` alla lista e alle sue voci: si scelgono insieme.",
+      "Scrivi voci parallele, con la stessa forma grammaticale e una lunghezza simile.",
+      "Tieni un elenco di vantaggi fra tre e sei voci: oltre, non si legge più.",
+      "Il meta di una voce, acceso con `show-meta`, è una nota breve: se serve una frase, è un’altra voce."
     ]
   }
 }

@@ -8,13 +8,13 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Box message frame",
-    "intro": "Il box bianco con la barra colorata a sinistra e l’icona grande: l’avviso che deve attirare l’attenzione dentro una pagina, come una scadenza o un passo da completare. Contiene testo e un solo comando. type decide il layout: in riga o in colonna.",
+    "intro": "Il box bianco con la barra colorata a sinistra e l’icona grande: è l’avviso che deve attirare l’attenzione dentro una pagina, come una scadenza o un passo da completare. Contiene un testo e un solo comando. L’asse `type` decide il layout, in riga o in colonna.",
     "classi": ".box-frame · .box-yellow · .box-cyan",
     "anatomia": {
       "blocchi": [
         "box-message-frame anatomy"
       ],
-      "intro": "La barra colorata porta il tono e l’icona; il box resta bianco."
+      "intro": "La barra colorata porta il colore e l’icona; il box resta bianco."
     },
     "configurazioni": {
       "intro": "Due configurazioni, da scegliere in base allo spazio disponibile.",
@@ -29,7 +29,7 @@
           "chip": [
             "type=H"
           ],
-          "testo": "Testo a sinistra, comando a destra: l’avviso a tutta riga, da leggere in un colpo d’occhio."
+          "testo": "Testo a sinistra e comando a destra: è l’avviso a tutta riga, da leggere con un colpo d’occhio."
         },
         {
           "nome": "In colonna",
@@ -41,29 +41,29 @@
           "chip": [
             "type=V"
           ],
-          "testo": "Titolo, testo e comando uno sotto l’altro: per box affiancati in mezza colonna."
+          "testo": "Titolo, testo e comando uno sotto l’altro, per i box affiancati in mezza colonna."
         }
       ]
     },
     "uso": {
-      "intro": "Su 2 pagine, sempre in entrambe le forme: la home di My Poste e la vetrina dei moduli.",
+      "intro": "Compare in una pagina, MyPoste (area clienti), in tutte e due le forme.",
       "righe": [
         {
           "voce": "In riga",
-          "pagine": "index, ui-elements-form: 2 pagine",
-          "perche": "Un avviso per tutti, a tutta riga: in My Poste è quello per i dipendenti."
+          "pagine": "MyPoste (area clienti): 1 pagina",
+          "perche": "È un avviso per tutti, a tutta riga: in MyPoste è quello per i dipendenti."
         },
         {
           "voce": "In colonna",
-          "pagine": "index, ui-elements-form: 2 pagine",
-          "perche": "Le attività da completare, due per riga da md e scorrevoli in orizzontale."
+          "pagine": "MyPoste (area clienti): 1 pagina",
+          "perche": "Sono le attività da completare, in una riga che scorre in orizzontale e che da md in su ne mostra due alla volta."
         }
       ]
     },
     "bande": {
-      "xs": "Anche in riga, titolo, testo e comando vanno in colonna; la barra colorata si stringe a 50.",
-      "sm": "La barra colorata torna a 66; in riga il comando va a destra del testo.",
-      "md": "In riga, titolo e testo stanno sulla stessa linea.",
+      "xs": "Anche con `type=H` titolo, testo e comando vanno in colonna; la barra colorata si stringe a 50 px.",
+      "sm": "La barra colorata torna a 66 px; con `type=H` il comando va a destra del testo.",
+      "md": "Con `type=H` titolo e testo stanno sulla stessa riga.",
       "lg": "Come md."
     },
     "da_fare": {
@@ -71,7 +71,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "type=H per l’avviso a tutta riga, type=V per i box affiancati in mezza colonna.",
+            "testo": "Scegli `type=H` per l’avviso a tutta riga e `type=V` per i box affiancati in mezza colonna.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "box-message-frame",
@@ -82,7 +82,7 @@
             }
           },
           "evitare": {
-            "testo": "Un type=H in una colonna stretta: testo e comando si contendono lo spazio e il titolo va a capo parola per parola.",
+            "testo": "Un `type=H` in una colonna stretta: testo e comando si contendono lo spazio e il titolo va a capo parola per parola.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -94,14 +94,14 @@
             "esempio": null
           },
           "evitare": {
-            "testo": "Usarlo per un’informazione di servizio o metterne tanti nella stessa schermata: nessuno attira più l’attenzione. Per le informazioni c’è box-rack.",
+            "testo": "Usarlo per un’informazione di servizio, o metterne tanti nella stessa schermata: nessuno attira più l’attenzione. Per le informazioni c’è `box-message-rack-custom`.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Un solo comando nello slot Action: un link con freccia che dice dove porta.",
+            "testo": "Metti un solo comando nello slot `Action`: un link con la freccia che dice dove porta.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "box-message-frame",
@@ -112,16 +112,16 @@
             }
           },
           "evitare": {
-            "testo": "Due bottoni nel box: l’avviso diventa un modulo e non si legge più a colpo d’occhio.",
+            "testo": "Due bottoni nel box: l’avviso diventa un form e non si legge più con un colpo d’occhio.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "L’icona si sceglie con Icon Type e indica il tema (un servizio, un documento), non il tono.",
-        "Titolo breve che nomina la cosa («Conto BancoPosta»); il testo dice che cosa fare.",
-        "I box in colonna affiancati sono alti uguali: usa testi di lunghezza simile per evitare vuoti."
+        "L’icona si sceglie con `Icon Type` e indica il tema (un servizio, un documento), non lo stato.",
+        "Il titolo è breve e nomina la cosa («Conto BancoPosta»); il testo dice che cosa fare.",
+        "I box in colonna affiancati sono alti uguali: usa testi di lunghezza simile, per non lasciare vuoti."
       ]
     }
   },
@@ -134,16 +134,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Box message head My Poste",
-    "intro": "Il box giallo del consulente in cima a My Poste: icona della persona, ruolo, nome e link per contattarla. Non è un avviso, presenta una persona di riferimento. L’unica scelta è se proporre il contatto.",
+    "intro": "Il box giallo del consulente in cima a MyPoste: l’icona della persona, il ruolo, il nome e il link per contattarla. Non è un avviso, ma presenta una persona di riferimento. L’unica scelta è se proporre il contatto.",
     "classi": ".box-frame · .box-yellow",
     "anatomia": {
       "blocchi": [
         "box-message-head-my-poste anatomy"
       ],
-      "intro": "Barra gialla con l’icona, due righe di testo e il link a destra."
+      "intro": "La barra gialla con l’icona, due righe di testo e il link a destra."
     },
     "configurazioni": {
-      "intro": "Tre configurazioni: con o senza contatto, più la forma compatta del link che si usa a xs e md.",
+      "intro": "Tre configurazioni: con o senza contatto, più la forma compatta del link che si usa a xs e a md.",
       "voci": [
         {
           "nome": "Con contatto",
@@ -155,7 +155,7 @@
           "chip": [
             "has-CTA:on"
           ],
-          "testo": "Link «Contatta» a destra: la forma di partenza."
+          "testo": "Il link «Contatta» sta a destra: è la forma di partenza."
         },
         {
           "nome": "Senza contatto",
@@ -179,32 +179,32 @@
           "chip": [
             "breakpoint=md-xs"
           ],
-          "testo": "Il link perde la label e resta la freccia: è la resa a xs e md."
+          "testo": "Il link perde la label e resta la freccia: è la resa a xs e a md, con `breakpoint=md-xs`."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola lo istanzia.",
+      "intro": "Nessuna tavola del file lo usa ancora.",
       "righe": [
         {
           "voce": "Con contatto",
-          "pagine": "Nessuna tavola.",
-          "perche": "Nel kit è il primo blocco della home dell’area personale (index)."
+          "pagine": "Nessuna tavola del file.",
+          "perche": "Nel kit è il primo blocco di MyPoste (area clienti)."
         }
       ]
     },
     "bande": {
       "xs": "Il link mostra solo la freccia.",
-      "sm": "Il link ha la label «Contatta».",
-      "md": "Di nuovo solo la freccia.",
-      "lg": "Label e freccia."
+      "sm": "Il link mostra la label «Contatta».",
+      "md": "Il link torna a mostrare solo la freccia.",
+      "lg": "Il link mostra label e freccia."
     },
     "da_fare": {
       "intro": null,
       "coppie": [
         {
           "fare": {
-            "testo": "Prima il ruolo in piccolo, poi il nome come titolo: si riconosce la persona, non la funzione.",
+            "testo": "Metti prima il ruolo, in piccolo, e poi il nome come titolo: si riconosce la persona, non la funzione.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "box-message-head-my-poste",
@@ -222,7 +222,7 @@
         },
         {
           "fare": {
-            "testo": "Spegni has-CTA quando non c’è un contatto da proporre.",
+            "testo": "Spegni `has-CTA` quando non c’è un contatto da proporre.",
             "fonte": "Raccomandazione",
             "esempio": {
               "set": "box-message-head-my-poste",
@@ -233,7 +233,7 @@
             }
           },
           "evitare": {
-            "testo": "Un link generico («Scopri») per riempire: l’utente lo segue aspettandosi di parlare con la persona.",
+            "testo": "Un link generico come «Scopri», messo per riempire: l’utente lo segue aspettandosi di parlare con la persona.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -241,8 +241,8 @@
       ],
       "buone_pratiche": [
         "Uno per pagina, in cima: è un riferimento, non un contenuto da ripetere.",
-        "A xs e md il link è solo una freccia: il testo per lo screen reader deve dire chi si contatta.",
-        "Per un avviso giallo che non presenta una persona si usa box-message-frame."
+        "A xs e a md il link è solo una freccia: il testo per lo screen reader deve dire chi si contatta.",
+        "Per un avviso che non presenta una persona si usa `box-message-frame`."
       ]
     }
   },
@@ -257,16 +257,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Box rack",
-    "intro": "Righe su fondo azzurro: un’informazione di servizio, una carta di pagamento, un allegato. Non attirano l’attenzione come box-message-frame: organizzano un contenuto accanto al resto della pagina. Hanno la stessa superficie e si scelgono in base a ciò che contengono.",
+    "intro": "Righe su fondo azzurro che contengono un’informazione di servizio, una carta di pagamento o un allegato. Non attirano l’attenzione come `box-message-frame`: organizzano un contenuto accanto al resto della pagina. Hanno la stessa superficie e si scelgono in base a ciò che contengono.",
     "classi": ".box-rack · .box-cyan · .box-body · .box-footer · .stretched-link",
     "anatomia": {
       "blocchi": [
         "box-message-rack-payment-card anatomy"
       ],
-      "intro": "Mostrata sulla carta: superficie, padding e spaziature valgono uguali per le altre righe."
+      "intro": "L’anatomia è mostrata sulla carta; superficie, padding e spaziature valgono uguali per le altre righe."
     },
     "configurazioni": {
-      "intro": "Tre componenti; sulla carta due scelte: mostrare le cifre e i due stati d’interazione.",
+      "intro": "Tre componenti. Sulla carta le scelte sono due: se mostrare le cifre e i due stati d’interazione.",
       "voci": [
         {
           "nome": "Informativo",
@@ -288,7 +288,7 @@
           "chip": [
             "show-row-2:on"
           ],
-          "testo": "Logo della carta, nome e ultime cifre. Tutta la riga porta al dettaglio."
+          "testo": "Logo della carta, nome e ultime cifre, che si mostrano con `show-row-2`. Tutta la riga porta al dettaglio."
         },
         {
           "nome": "Carta senza cifre",
@@ -310,50 +310,50 @@
           "chip": [
             "Focus Ring:on"
           ],
-          "testo": "Il focus ring arancione della navigazione da tastiera; Hover Border mostra l’hover. Sono stati da documentare, non da comporre."
+          "testo": "Con `Focus Ring` compare l’anello arancione della navigazione da tastiera; `Hover Border` mostra l’hover. Sono stati da documentare, non da comporre."
         },
         {
           "nome": "Allegato",
           "set": "box-message-rack-file",
           "valori": {},
           "chip": [],
-          "testo": "Un file, con icona del documento e nome: dentro un messaggio o accanto a un consenso."
+          "testo": "Un file con l’icona del documento e il nome, dentro un messaggio o accanto a un consenso."
         }
       ]
     },
     "uso": {
-      "intro": "Tutti e tre stanno su 3–4 pagine, quasi solo in My Poste.",
+      "intro": "Ognuno compare in 2 o 3 pagine, quasi sempre nell’area clienti.",
       "righe": [
         {
           "voce": "Informativo",
-          "pagine": "bpol/carte, bpol/conti, index, ui-elements-form: 4 pagine",
+          "pagine": "Carte, Conti, MyPoste (area clienti): 3 pagine",
           "perche": "Accompagna i dati del conto con un rimando: il patrimonio, la ricerca delle operazioni."
         },
         {
           "voce": "Carta",
-          "pagine": "bpol/carte, bpol/conti, ui-elements-form: 3 pagine",
-          "perche": "Le carte collegate al conto, una per box."
+          "pagine": "Carte, Conti: 2 pagine",
+          "perche": "Mostra le carte collegate al conto, una per box."
         },
         {
           "voce": "Carta senza cifre",
-          "pagine": "bpol/carte, bpol/conti: 2 pagine",
-          "perche": "La carta di credito accanto a quella di debito."
+          "pagine": "Carte, Conti: 2 pagine",
+          "perche": "È la carta di credito accanto a quella di debito."
         },
         {
           "voce": "Allegato",
-          "pagine": "bacheca, documentale, form-privacy, ui-elements-form: 4 pagine",
+          "pagine": "Bacheca, Documentale, Form Funnel (privacy): 3 pagine",
           "perche": "La ricevuta di un messaggio, le condizioni da leggere prima di un consenso."
         },
         {
           "voce": "Carta in focus",
-          "pagine": "Nessuna tavola.",
+          "pagine": "Nessuna pagina del kit.",
           "perche": "È uno stato d’interazione."
         }
       ]
     },
     "bande": {
-      "xs": "Nell’informativo testo e link vanno in colonna e l’illustrazione si allinea in alto. La carta ha padding verticale 16.",
-      "sm": "Nell’informativo testo e link tornano sulla stessa riga, centrati sull’illustrazione. La carta passa a padding verticale 24.",
+      "xs": "Nell’informativo testo e link vanno in colonna e l’illustrazione si allinea in alto. La carta ha un padding verticale di 16 px.",
+      "sm": "Nell’informativo testo e link tornano sulla stessa riga, centrati sull’illustrazione. Il padding verticale della carta passa a 24 px.",
       "md": "Come sm.",
       "lg": "Come sm."
     },
@@ -362,7 +362,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "La riga della carta è cliccabile per intero: la freccia a destra è solo un indicatore.",
+            "testo": "Lascia cliccabile tutta la riga della carta: la freccia a destra è solo un indicatore.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "box-message-rack-payment-card",
@@ -379,7 +379,7 @@
         },
         {
           "fare": {
-            "testo": "Lascia che la larghezza la decida la colonna: su conti le carte sono una per riga a xs, due a sm, tre da md.",
+            "testo": "Lascia che la larghezza la decida la colonna: in Conti le carte sono una per riga a xs, due a sm, tre da md in su.",
             "fonte": "Dal kit",
             "esempio": null
           },
@@ -391,7 +391,7 @@
         },
         {
           "fare": {
-            "testo": "Dentro un messaggio l’allegato è largo quanto il suo nome; accanto a un consenso occupa la colonna.",
+            "testo": "Dentro un messaggio l’allegato è largo quanto il suo nome; accanto a un consenso occupa tutta la colonna.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "box-message-rack-file",
@@ -406,9 +406,9 @@
         }
       ],
       "buone_pratiche": [
-        "Il fondo azzurro indica un’informazione, non un avviso: per gli avvisi c’è box-message-frame.",
-        "Il link dell’informativo dice dove porta («Vedi dettaglio»), non «clicca qui».",
-        "Per più documenti con un comando ciascuno usa list-file, non una serie di allegati."
+        "Il fondo azzurro indica un’informazione, non un avviso: per gli avvisi c’è `box-message-frame`.",
+        "Il link dell’informativo dice dove porta («Vedi dettaglio»), non «Clicca qui».",
+        "Per più documenti con un comando ciascuno usa `list-file`, non una serie di allegati."
       ]
     }
   },
@@ -421,7 +421,7 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Password requirement",
-    "intro": "La riga di un requisito della password: accompagna il campo mentre l’utente scrive e diventa verde quando il requisito è soddisfatto. Insieme le righe fanno da checklist: si vede cosa manca senza aspettare un errore.",
+    "intro": "La riga di un requisito della password: accompagna il campo mentre l’utente scrive e diventa verde quando il requisito è soddisfatto. Insieme, le righe fanno da checklist: si vede che cosa manca senza aspettare un errore.",
     "classi": ".box-rack · .box-small · .box-green · .box-grey · .object-state",
     "anatomia": {
       "blocchi": [
@@ -457,12 +457,12 @@
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola lo istanzia.",
+      "intro": "Il kit lo prevede, ma nessuna pagina lo usa.",
       "righe": [
         {
           "voce": "Soddisfatto · Da soddisfare",
-          "pagine": "Nessuna tavola.",
-          "perche": "Nel kit compare solo nella vetrina dei moduli."
+          "pagine": "Nessuna pagina del kit.",
+          "perche": "Serve in ogni schermata in cui si sceglie una password."
         }
       ]
     },
@@ -489,12 +489,12 @@
         },
         {
           "fare": {
-            "testo": "Il testo nomina il requisito («Lunghezza da 8 a 16 caratteri»), non l’errore.",
+            "testo": "Scrivi il testo come requisito («Lunghezza da 8 a 16 caratteri»), non come errore.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Scriverlo come errore («Password troppo corta»): quando diventa verde la riga dice il contrario di ciò che mostra.",
+            "testo": "Scriverlo come errore («Password troppo corta»): quando la riga diventa verde, dice il contrario di ciò che mostra.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -511,7 +511,7 @@
             }
           },
           "evitare": {
-            "testo": "Mostrare solo quelli da soddisfare: la lista si accorcia mentre si scrive e ciò che è fatto sparisce senza conferma.",
+            "testo": "Mostrare solo quelli da soddisfare: la lista si accorcia mentre si scrive, e ciò che è fatto sparisce senza conferma.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -520,7 +520,7 @@
       "buone_pratiche": [
         "Lo stato non è affidato solo al colore: c’è il check, e nel kit un testo nascosto lo annuncia allo screen reader.",
         "Un requisito lungo va a capo: la riga cresce in altezza, non in larghezza.",
-        "Stesso ordine dei requisiti in ogni schermata in cui si sceglie una password."
+        "Tieni lo stesso ordine dei requisiti in ogni schermata in cui si sceglie una password."
       ]
     }
   },
@@ -534,16 +534,16 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "List file",
-    "intro": "La lista dei documenti con un comando ciascuno: da scaricare, già scaricati, da eliminare dopo il caricamento. list-file è la lista, list-file-item il singolo item. Per un allegato singolo senza comando c’è box-message-rack-file.",
+    "intro": "La lista dei documenti con un comando ciascuno: da scaricare, già scaricati, da eliminare dopo il caricamento. `list-file` è la lista, `list-file-item` il singolo documento. Per un allegato singolo senza comando c’è `box-message-rack-file`.",
     "classi": ".list-file · .list-file-excel · .box-rack · .box-cyan",
     "anatomia": {
       "blocchi": [
         "list-file anatomy"
       ],
-      "intro": "La lista dà solo la spaziatura; ogni item porta icona, nome del file e azione."
+      "intro": "La lista dà solo la spaziatura; ogni item porta l’icona, il nome del file e l’azione."
     },
     "configurazioni": {
-      "intro": "Tre azioni sull’item, più la lista che li raccoglie. L’azione dipende da che cosa l’utente ha già fatto col file.",
+      "intro": "Tre azioni sull’item, più la lista che li raccoglie. L’azione dipende da che cosa l’utente ha già fatto con il file.",
       "voci": [
         {
           "nome": "Da scaricare",
@@ -555,7 +555,7 @@
           "chip": [
             "action=download"
           ],
-          "testo": "Bottone primario «Scarica»: il documento da leggere prima di proseguire."
+          "testo": "Il bottone primario «Scarica», per il documento da leggere prima di proseguire."
         },
         {
           "nome": "Già scaricato",
@@ -567,7 +567,7 @@
           "chip": [
             "action=downloaded"
           ],
-          "testo": "Tag «File scaricato» e bottone secondario «Scarica di nuovo»."
+          "testo": "Il tag «File scaricato» e il bottone secondario «Scarica di nuovo»."
         },
         {
           "nome": "Da eliminare",
@@ -579,35 +579,35 @@
           "chip": [
             "action=delete"
           ],
-          "testo": "Icona cestino a destra: il file appena caricato, che l’utente può togliere."
+          "testo": "L’icona del cestino a destra, per il file appena caricato che l’utente può togliere."
         },
         {
           "nome": "Elenco",
           "set": "list-file",
           "valori": {},
           "chip": [],
-          "testo": "Lo slot Items raccoglie gli item uno sotto l’altro, con spaziatura costante."
+          "testo": "Lo slot `Items` raccoglie gli item uno sotto l’altro, con una spaziatura costante."
         }
       ]
     },
     "uso": {
-      "intro": "Nelle tavole compare solo nella vetrina dei moduli, con tutte e tre le azioni.",
+      "intro": "Il kit prevede tutte e tre le azioni, ma nessuna pagina usa la lista.",
       "righe": [
         {
           "voce": "Da scaricare · Già scaricato",
-          "pagine": "ui-elements-form: 1 pagina",
-          "perche": "Le condizioni del servizio da scaricare, prima e dopo il download."
+          "pagine": "Nessuna pagina del kit.",
+          "perche": "Servono per le condizioni del servizio da scaricare, prima e dopo il download."
         },
         {
           "voce": "Da eliminare",
-          "pagine": "ui-elements-form: 1 pagina",
-          "perche": "I documenti appena caricati, sotto il campo di upload."
+          "pagine": "Nessuna pagina del kit.",
+          "perche": "Serve per i documenti appena caricati, sotto il campo di upload."
         }
       ]
     },
     "bande": {
-      "xs": "Nome e comando in colonna, con il comando a destra; nell’item da eliminare il cestino diventa la parola «elimina».",
-      "sm": "Nome e comando sulla stessa riga; il cestino torna icona.",
+      "xs": "Nome e comando vanno in colonna, con il comando a destra; nell’item da eliminare il cestino diventa la parola «elimina».",
+      "sm": "Nome e comando stanno sulla stessa riga, e il cestino torna icona.",
       "md": "Come sm.",
       "lg": "Come sm."
     },
@@ -616,7 +616,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Per un file appena caricato usa action=delete: l’item permette di toglierlo.",
+            "testo": "Per un file appena caricato usa `action=delete`: l’item permette di toglierlo.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "list-file-item",
@@ -627,14 +627,14 @@
             }
           },
           "evitare": {
-            "testo": "Usare download per quel file: si propone di scaricare ciò che l’utente ha appena caricato, invece di permettergli di correggere.",
+            "testo": "Usare `action=download` per quel file: si propone di scaricare ciò che l’utente ha appena caricato, invece di permettergli di correggere.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Dopo il download passa a downloaded: il tag lo conferma e il comando diventa secondario.",
+            "testo": "Dopo il download passa a `action=downloaded`: il tag lo conferma e il comando diventa secondario.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "list-file-item",
@@ -645,7 +645,7 @@
             }
           },
           "evitare": {
-            "testo": "Lasciare download dopo il download: il bottone primario continua a chiedere un’azione già fatta.",
+            "testo": "Lasciare `action=download` dopo il download: il bottone primario continua a chiedere un’azione già fatta.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -653,7 +653,7 @@
       ],
       "buone_pratiche": [
         "Usa il nome del file, con l’estensione se l’ha caricato l’utente («Tessera sanitaria - fronte.pdf»): è ciò che riconosce.",
-        "Il testo del comando per lo screen reader include il nome del documento: «Scarica le condizioni generali di servizio».",
+        "Nel testo del comando per lo screen reader includi il nome del documento: «Scarica le condizioni generali di servizio».",
         "Una lista per gruppo di documenti: quelli da leggere non si mescolano con quelli caricati."
       ]
     }

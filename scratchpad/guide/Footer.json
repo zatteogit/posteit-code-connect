@@ -7,14 +7,14 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Footer",
-  "intro": "Il footer del sito. Una famiglia sola per tutti gli ambiti: cambia area, non il componente. La parte azzurra con copyright e link legali è sempre uguale; la parte gialla sopra porta i link del sito nell’area pubblica, solo marchio e social in quella privata.",
+  "intro": "Il footer del sito. È una famiglia sola per tutti gli ambiti: cambia l’asse `area`, non il componente. La parte inferiore, azzurra, con il copyright e i link legali è sempre uguale; la parte superiore, gialla, porta i link del sito nell’area pubblica e solo marchio e social in quella privata.",
   "classi": "footer · .content-footer-info · .content-footer-main · .content-footer-extra · .footer-column · .social-bar",
   "anatomia": {
     "blocco": "footer anatomy",
     "intro": "La parte gialla cambia con l’ambito, quella azzurra resta uguale."
   },
   "configurazioni": {
-    "intro": "area decide che cosa porta la parte gialla; show-top-band la spegne quando la pagina non deve rimandare altrove. Sei configurazioni, una senza riscontro nel kit.",
+    "intro": "L’asse `area` decide che cosa porta la parte gialla; la property `show-top-band` la spegne quando la pagina non deve rimandare altrove. Le configurazioni sono sei, e una non ha riscontro nel kit.",
     "voci": [
       {
         "nome": "Pubblico",
@@ -26,7 +26,7 @@
         "chip": [
           "area=pubblica"
         ],
-        "testo": "Marchio, social e colonne di link del sito. Per chi arriva in fondo è la seconda via verso ogni sezione."
+        "testo": "Marchio, social e colonne di link del sito. Per chi arriva in fondo è la seconda strada verso ogni sezione."
       },
       {
         "nome": "Area privata",
@@ -52,7 +52,7 @@
           "area=privata",
           "show-top-band:off"
         ],
-        "testo": "Resta solo la parte azzurra. Per le pagine che devono tenere l’utente sul compito, come il login."
+        "testo": "Resta solo la parte azzurra. Serve alle pagine che devono tenere l’utente sul compito, come il login."
       },
       {
         "nome": "Colonne in accordion",
@@ -65,7 +65,7 @@
           "area=pubblica",
           "breakpoint=xs"
         ],
-        "testo": "A xs e sm le colonne diventano voci di accordion: stessi link, molta meno altezza."
+        "testo": "A xs e sm le colonne diventano voci di accordion: gli stessi link in molta meno altezza."
       },
       {
         "nome": "Funnel",
@@ -89,52 +89,52 @@
         "chip": [
           "footer_milano-cortina"
         ],
-        "testo": "Il footer pubblico con la partnership: link a sinistra, marchio, social e partner a destra. Solo sulle pagine dell’iniziativa."
+        "testo": "Il footer pubblico con la partnership: link a sinistra, marchio, social e partner a destra. Si usa solo sulle pagine dell’iniziativa."
       }
     ]
   },
   "uso": {
-    "intro": "Il footer chiude 48 schermate del kit, più la pagina Milano Cortina.",
+    "intro": "Il footer chiude 47 pagine del kit, più la pagina Milano Cortina con la sua variante.",
     "righe": [
       {
         "voce": "Pubblico",
-        "pagine": "home, schede prodotto, ricerca degli uffici, assistenza, hub, servizi online: 31 pagine",
+        "pagine": "Homepage, Scheda prodotto, Cerca, Assistenza, Hub (indice)… 31 pagine",
         "perche": "Chi arriva in fondo senza aver trovato ciò che cercava ha bisogno della mappa del sito."
       },
       {
         "voce": "Area privata",
-        "pagine": "bacheca, conti e carte, profilo, appuntamenti, form ed esiti, PosteID: 16 pagine",
+        "pagine": "Bacheca, Conti, Carte, Il tuo profilo, Appuntamenti… 15 pagine",
         "perche": "Nell’area personale chiude la pagina senza distrarre dal compito."
       },
       {
         "voce": "Senza parte gialla",
-        "pagine": "login: 1 pagina",
+        "pagine": "Login: 1 pagina",
         "perche": "Nel login l’unica uscita utile è entrare."
       },
       {
         "voce": "Funnel",
-        "pagine": "Nessuna tavola: nel kit ogni pagina chiude col marchio.",
+        "pagine": "Nessuna pagina del kit: tutte chiudono con il marchio.",
         "perche": "Esiste per le tavole dei funnel dispositivi."
       },
       {
         "voce": "Milano Cortina",
-        "pagine": "milano-cortina: 1 pagina",
+        "pagine": "Milano Cortina: 1 pagina",
         "perche": "La partnership chiede un blocco di marchi che il footer pubblico non ha."
       }
     ]
   },
   "bande": {
-    "xs": "Le colonne di link diventano accordion; marchio, social e copyright centrati.",
-    "sm": "Ancora accordion; marchio e social a sinistra, copyright a destra.",
-    "md": "Le colonne di link tornano affiancate, col marchio sopra i social.",
-    "lg": "Come md: il set non ha una variante lg, si usa breakpoint=md."
+    "xs": "Le colonne di link diventano accordion; marchio, social e copyright sono centrati.",
+    "sm": "Le colonne restano in accordion; marchio e social vanno a sinistra, il copyright a destra.",
+    "md": "Le colonne di link tornano affiancate, con il marchio sopra i social.",
+    "lg": "Come md: il set non ha una variante lg, e si usa `breakpoint=md`."
   },
   "da_fare": {
     "intro": null,
     "coppie": [
       {
         "fare": {
-          "testo": "Per togliere i link del sito cambia area: la parte azzurra resta identica in ogni ambito.",
+          "testo": "Per togliere i link del sito cambia `area`: la parte azzurra resta identica in ogni ambito.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "footer",
@@ -152,7 +152,7 @@
       },
       {
         "fare": {
-          "testo": "A xs e sm usa la variante del breakpoint: le colonne diventano accordion.",
+          "testo": "A xs e sm usa la variante del loro breakpoint: le colonne diventano accordion.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "footer",
@@ -163,14 +163,14 @@
           }
         },
         "evitare": {
-          "testo": "Usare breakpoint=md in una tavola xs: le colonne si schiacciano in una forma che il sito a quella larghezza non mostra.",
+          "testo": "Usare `breakpoint=md` in una tavola xs: le colonne si schiacciano in una forma che il sito a quella larghezza non mostra.",
           "fonte": "Dal kit",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Spegni show-top-band solo dove la pagina deve tenere l’utente sul compito, come il login.",
+          "testo": "Spegni `show-top-band` solo dove la pagina deve tenere l’utente sul compito, come il login.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "footer",
@@ -189,10 +189,10 @@
       }
     ],
     "buone_pratiche": [
-      "Il footer è la destinazione dello skip link: uno solo, sempre in fondo alla pagina.",
-      "Le voci dell’accordion partono chiuse; aprine una solo per documentarla.",
-      "I social del footer servono a seguire Poste, non a condividere la pagina: per quello c’è social-bar.",
-      "Ordine dei social fisso: Facebook, Twitter, LinkedIn, YouTube, Instagram."
+      "Il footer è la destinazione dello skip link: ce n’è uno solo, sempre in fondo alla pagina.",
+      "Lascia chiuse le voci dell’accordion; aprine una solo per documentarla.",
+      "I social del footer servono a seguire Poste, non a condividere la pagina: per quello c’è `social-bar`.",
+      "Tieni fisso l’ordine dei social: Facebook, Twitter, LinkedIn, YouTube, Instagram."
     ]
   }
 }

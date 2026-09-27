@@ -8,14 +8,14 @@
   ],
   "occhiello": "ACTION  ·  BUILDING BLOCK",
   "titolo": "Buttons",
-  "intro": "Tre famiglie di bottoni, divise per peso: button-solid per l’azione principale, button-default (solo label, senza fondo) per le azioni secondarie, button-icon quando basta l’icona. In ogni famiglia si sceglie Type e Size; lo State lo decide l’interazione, non chi compone.",
+  "intro": "Tre famiglie di bottoni, per peso. `button-solid` porta l’azione principale di un blocco, `button-default` le azioni secondarie, con la sola label e senza fondo, e `button-icon` i comandi che un’icona spiega da sola. In ogni famiglia si scelgono `Type` e `Size`; lo `State` lo decide l’interazione, non chi compone.",
   "classi": ".btn · .btn-primary · .btn-secondary · .btn-default · .btn-xs · .btn-responsive · .btn-cta · .btn-xs-expand",
   "anatomia": {
     "blocco": "button-solid anatomy",
-    "intro": "Size decide la misura, Label Text il testo, Has Icon e Icon Type l’icona."
+    "intro": "L’asse `Size` decide l’altezza, la property `Label Text` il testo, `Has Icon` e `Icon Type` l’icona."
   },
   "configurazioni": {
-    "intro": "Sette combinazioni coprono quasi tutti i bottoni del kit. Size segue il contesto: default quando il bottone è l’azione del blocco, xs dentro card e righe.",
+    "intro": "Sette combinazioni coprono quasi tutti i bottoni del kit. `Size=default` si usa quando il bottone è l’azione del blocco, `Size=xs` dentro card e righe.",
     "voci": [
       {
         "nome": "Primario",
@@ -30,7 +30,7 @@
           "Type=primary",
           "Size=default"
         ],
-        "testo": "L’azione che fa avanzare: conferma, prosegui, acquista. Uno per blocco."
+        "testo": "L’azione che fa avanzare: conferma, prosegui, acquista. Se ne mette uno per blocco."
       },
       {
         "nome": "Primario xs",
@@ -45,7 +45,7 @@
           "Type=primary",
           "Size=xs"
         ],
-        "testo": "Stesso peso, alto 36 invece di 52: per card, righe di tabella e intestazioni."
+        "testo": "Stesso peso del primario, ma alto 36 px invece di 52 px: è la misura per card, righe di tabella e intestazioni."
       },
       {
         "nome": "Secondario",
@@ -59,7 +59,7 @@
         "chip": [
           "Type=secondary"
         ],
-        "testo": "Bianco con bordo: l’alternativa al primario nello stesso gruppo, come Annulla accanto a Conferma."
+        "testo": "Bianco con bordo, è l’alternativa al primario nello stesso gruppo: «Annulla» accanto a «Conferma»."
       },
       {
         "nome": "Full width a xs",
@@ -72,7 +72,7 @@
         "chip": [
           "Full Width At Xs=true"
         ],
-        "testo": "A xs il bottone occupa tutta la riga, con la label centrata. È la forma dei moduli."
+        "testo": "A xs il bottone occupa tutta la riga e la label resta centrata. È la forma che usano i form."
       },
       {
         "nome": "Testuale",
@@ -86,7 +86,7 @@
         "chip": [
           "Padding=adjacent"
         ],
-        "testo": "Label e icona senza fondo, per le azioni che non devono competere col primario. adjacent aggiunge il rientro quando segue un altro bottone."
+        "testo": "Label e icona senza fondo, per le azioni che non devono competere con il primario. Il valore `adjacent` dell’asse `Padding` aggiunge un rientro a sinistra, per quando il bottone segue un altro bottone."
       },
       {
         "nome": "Testuale responsive",
@@ -99,7 +99,7 @@
         "chip": [
           "Padding=responsive"
         ],
-        "testo": "Piccolo a xs e sm, grande da md: quando lo stesso bottone sta sia in una card stretta sia in una riga larga."
+        "testo": "Con `Padding=responsive` il bottone è piccolo a xs e sm e grande da md in su. Serve quando lo stesso bottone sta sia in una card stretta sia in una riga larga."
       },
       {
         "nome": "Solo icona",
@@ -112,54 +112,54 @@
         "chip": [
           "Type=secondary"
         ],
-        "testo": "Bottone tondo con bordo, per comandi che l’icona spiega da sola. Icon Type è obbligatoria."
+        "testo": "Bottone tondo con bordo, per i comandi che l’icona spiega da sola. L’icona si sceglie con la property `Icon Type`, che va sempre impostata."
       }
     ]
   },
   "uso": {
-    "intro": "button-solid compare in 39 pagine del kit, button-default in 30, button-icon in 4.",
+    "intro": "`button-solid` compare in 38 pagine del kit, `button-default` in 29, `button-icon` in 3.",
     "righe": [
       {
         "voce": "Primario",
-        "pagine": "schede prodotto, home, landing, premium, moduli, login, vol-01…: 28 pagine",
+        "pagine": "Homepage, Scheda prodotto, Landing, Premium, Login… 27 pagine",
         "perche": "Ogni pagina che chiede di fare qualcosa ha un’azione principale."
       },
       {
         "voce": "Primario xs",
-        "pagine": "schede prodotto, home, index, cerca, landing, login…: 29 pagine",
+        "pagine": "Homepage, Scheda prodotto, MyPoste (area clienti), Cerca, Landing… 28 pagine",
         "perche": "Dentro card e intestazioni lo spazio è poco e le azioni sono tante."
       },
       {
         "voce": "Secondario",
-        "pagine": "assistenza-home, form-01, form-privacy, landing, login, premium, ui-elements-form: 7 pagine a default, 7 a xs",
-        "perche": "Solo dove c’è una vera alternativa al primario."
+        "pagine": "Assistenza, Form Funnel, Form Funnel (privacy), Landing, Login, Premium: 6 pagine; in `Size=xs` altre 6, fra cui Carte, Conti e Homepage",
+        "perche": "Si usa solo dove esiste una vera alternativa al primario."
       },
       {
         "voce": "Full width a xs",
-        "pagine": "form-01, form-02, form-privacy, vol-01: 4 pagine",
-        "perche": "Nei moduli a xs il bottone deve essere facile da toccare e impossibile da mancare."
+        "pagine": "Form Funnel, Form Base, Form Funnel (privacy), Vol Accordion: 4 pagine",
+        "perche": "Nei form, a xs, il bottone deve essere facile da toccare."
       },
       {
         "voce": "Testuale",
-        "pagine": "schede prodotto, home, landing, moduli, cerca, brand…: 26 pagine",
-        "perche": "Le azioni secondarie: scopri di più, indietro, scarica."
+        "pagine": "Homepage, Scheda prodotto, Landing, Cerca, Pagina Brand… 25 pagine",
+        "perche": "Sono le azioni secondarie: «Scopri di più», «Indietro», «Scarica»."
       },
       {
         "voce": "Testuale responsive",
-        "pagine": "a03, b01, gamma, ui-elements-form: 4 pagine",
-        "perche": "Card e confronti che compaiono sia stretti sia larghi."
+        "pagine": "Concept A (Tabella), Concept B (Elenco), Gamma prodotto: 3 pagine",
+        "perche": "Card e tabelle di confronto che compaiono sia strette sia larghe."
       },
       {
         "voce": "Solo icona",
-        "pagine": "bpol/carte, bpol/conti, ui-elements-form: 3 pagine (col primario anche bacheca-messaggio)",
-        "perche": "Le azioni ripetute accanto a una carta o a un conto."
+        "pagine": "Carte, Conti: 2 pagine; con `Type=primary` anche Messaggio",
+        "perche": "Sono le azioni che si ripetono accanto a ogni carta o conto."
       }
     ]
   },
   "bande": {
-    "xs": "Con Full Width At Xs=true il bottone occupa tutta la riga. I bottoni responsive sono piccoli: alti 36.",
+    "xs": "Con `Full Width At Xs=true` il bottone occupa tutta la riga. I bottoni responsive sono piccoli, alti 36 px.",
     "sm": "Il bottone torna alla sua larghezza; i responsive restano piccoli.",
-    "md": "I responsive diventano grandi: alti 52.",
+    "md": "I bottoni responsive diventano grandi, alti 52 px.",
     "lg": "Come md."
   },
   "da_fare": {
@@ -167,7 +167,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Un solo primario per gruppo, con accanto un secondario o un testuale per l’alternativa.",
+          "testo": "Metti un solo primario per gruppo, con un secondario o un testuale per l’alternativa.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "button-solid",
@@ -179,26 +179,26 @@
           }
         },
         "evitare": {
-          "testo": "Due primari affiancati: non si capisce quale sia l’azione principale e l’utente si blocca.",
+          "testo": "Due primari affiancati: nessuno dei due sembra l’azione principale e l’utente esita.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Su fondo scuro usa gli stessi bottoni con il contenitore in modalità scura: il primario diventa bianco, il secondario prende il bordo bianco.",
+          "testo": "Su fondo scuro usa gli stessi bottoni e metti il contenitore in modalità scura: il primario diventa bianco e il secondario prende il bordo bianco.",
           "fonte": "Dal kit",
           "esempio": null
         },
         "evitare": {
-          "testo": "Staccare il bottone e ricolorarlo a mano: non segue più il tema e al primo cambio di fondo sparisce.",
+          "testo": "Staccare il bottone e ricolorarlo a mano: non segue più il tema, e al primo cambio di fondo non si vede più.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Scegli l’altezza con Size: default 52, xs 36.",
+          "testo": "Scegli l’altezza con l’asse `Size`: 52 px con `default`, 36 px con `xs`.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "button-solid",
@@ -210,17 +210,17 @@
           }
         },
         "evitare": {
-          "testo": "Ridimensionare l’istanza: bordo, raggio e padding restano quelli della variante e la label esce dal centro.",
+          "testo": "Ridimensionare l’istanza a mano: bordo, raggio e padding restano quelli della variante e la label esce dal centro.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "La label è un verbo che dice che cosa succede: «Invia la richiesta», non «OK».",
-      "L’icona accompagna la label, non la sostituisce; l’eccezione è button-icon.",
-      "Lascia State=enabled: hover e pressed servono per documentare, non per comporre.",
-      "Is Link dice al codice se è un link o un bottone: acceso se porta a un’altra pagina, spento se esegue un’azione."
+      "Scrivi la label come un verbo che dice che cosa succede: «Invia la richiesta», non «OK».",
+      "L’icona accompagna la label e non la sostituisce; l’unica eccezione è `button-icon`.",
+      "Lascia `State=enabled`: gli stati hover e pressed servono a documentare, non a comporre.",
+      "Accendi `Is Link` se il bottone porta a un’altra pagina, spegnilo se esegue un’azione: lo legge il codice."
     ]
   }
 }

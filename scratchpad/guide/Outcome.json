@@ -6,14 +6,14 @@
   ],
   "occhiello": "FEEDBACK  ·  COMPONENT",
   "titolo": "Outcome",
-  "intro": "La schermata che chiude un flusso: dice com’è andata e dove andare adesso. Titolo, illustrazione, testo e azioni, in colonna e centrati; cambia col breakpoint ma resta un componente solo. La scelta che conta è l’uscita: un’azione, al massimo due.",
+  "intro": "La schermata che chiude un flusso: dice com’è andata e dove andare adesso. Titolo, illustrazione, testo e azioni stanno in colonna e centrati; la resa cambia con il breakpoint, ma il componente è uno solo. La scelta che conta è l’uscita: un’azione, al massimo due.",
   "classi": "#content-outcome · .text-xs-center · .btn-container-center",
   "anatomia": {
     "blocco": "outcome anatomy",
     "intro": "Quattro parti in colonna: prima l’esito, poi le azioni per proseguire."
   },
   "configurazioni": {
-    "intro": "Tre configurazioni, tutte da property: breakpoint sceglie il layout, azioni e slot il contenuto.",
+    "intro": "Tre configurazioni, tutte da property: l’asse `breakpoint` sceglie il layout, le property delle azioni e lo slot `Body` scelgono il contenuto.",
     "voci": [
       {
         "nome": "Un’azione",
@@ -26,7 +26,7 @@
         "chip": [
           "has-cta:on"
         ],
-        "testo": "La forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere."
+        "testo": "È la forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere."
       },
       {
         "nome": "Due azioni",
@@ -39,7 +39,7 @@
           "has-cta:on",
           "has-secondary-button:on"
         ],
-        "testo": "Quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. La seconda resta secondaria."
+        "testo": "Con `has-secondary-button` compare un secondo bottone, per quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. Il secondo resta secondario."
       },
       {
         "nome": "Con slot Body",
@@ -50,42 +50,42 @@
         "chip": [
           "has-body:on"
         ],
-        "testo": "Per un riepilogo o un codice da conservare, quando un paragrafo non basta. Il kit non lo usa: con misura."
+        "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit non lo usa: va usato con misura."
       }
     ]
   },
   "uso": {
-    "intro": "Un solo flusso del kit chiude con outcome: form-esito-01, a tutti e quattro i breakpoint.",
+    "intro": "Nel kit un solo flusso si chiude con `outcome`: Form Esito, a tutti e quattro i breakpoint.",
     "righe": [
       {
         "voce": "Un’azione",
-        "pagine": "form-esito-01: 1 pagina, a tutti i breakpoint.",
+        "pagine": "Form Esito: 1 pagina, a tutti i breakpoint.",
         "perche": "Chiude la creazione dell’account: dopo, l’unica cosa da fare è uscire dal flusso."
       },
       {
         "voce": "Due azioni",
-        "pagine": "Nessuna tavola: nel kit l’esito ha sempre un’azione sola.",
-        "perche": "Da accendere solo se la seconda strada è davvero frequente."
+        "pagine": "Nessuna pagina: nel kit l’esito ha sempre un’azione sola.",
+        "perche": "Va accesa solo se la seconda strada è davvero frequente."
       },
       {
         "voce": "Con slot Body",
-        "pagine": "Nessuna tavola: lo slot Body non ha un corrispettivo nel kit.",
-        "perche": "Un’estensione del componente, per esiti che devono consegnare un dato."
+        "pagine": "Nessuna pagina: lo slot `Body` non ha un corrispettivo nel kit.",
+        "perche": "È un’estensione del componente, per esiti che devono consegnare un dato."
       }
     ]
   },
   "bande": {
-    "xs": "Sezione gialla, 32 sopra e 40 sotto; il contenitore perde bordo e fondo e il contenuto va a filo.",
-    "sm": "Torna il contenitore bianco; testo su 8 colonne centrate, 64 sopra e sotto.",
-    "md": "Come sm, su container 964.",
-    "lg": "Come sm, su container 1164."
+    "xs": "La sezione è gialla, con 32 px sopra e 40 px sotto; il contenitore perde bordo e fondo e il contenuto va a filo.",
+    "sm": "Torna il contenitore bianco; il testo sta su 8 colonne centrate, con 64 px sopra e sotto.",
+    "md": "Come sm, su un container di 964 px.",
+    "lg": "Come sm, su un container di 1164 px."
   },
   "da_fare": {
     "intro": null,
     "coppie": [
       {
         "fare": {
-          "testo": "Una sola azione primaria, che porta fuori dal flusso.",
+          "testo": "Metti una sola azione primaria, che porta fuori dal flusso.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "outcome",
@@ -96,7 +96,7 @@
           }
         },
         "evitare": {
-          "testo": "Accendere il bottone secondario per alternative generiche: due azioni di peso simile rallentano chi voleva solo uscire.",
+          "testo": "Accendere il bottone secondario per un’alternativa generica: due azioni di peso simile rallentano chi voleva solo uscire.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "outcome",
@@ -109,7 +109,7 @@
       },
       {
         "fare": {
-          "testo": "Il titolo dice l’esito in concreto («Account creato con successo»), il testo che cosa si può fare adesso.",
+          "testo": "Scrivi nel titolo l’esito concreto («Account creato con successo») e nel testo che cosa si può fare adesso.",
           "fonte": "Dal kit",
           "esempio": null
         },
@@ -121,9 +121,9 @@
       }
     ],
     "buone_pratiche": [
-      "Niente stepper nell’esito: il flusso è finito.",
-      "L’illustrazione conferma il tono dell’esito: dalla library, alla misura del kit.",
-      "Tutto centrato a ogni breakpoint: lo sguardo scende dritto al bottone."
+      "Non mettere lo stepper nell’esito: il flusso è finito.",
+      "Prendi l’illustrazione dalla library, alla misura del kit, e sceglila in tono con l’esito.",
+      "Tieni tutto centrato a ogni breakpoint: lo sguardo scende dritto al bottone."
     ]
   }
 }

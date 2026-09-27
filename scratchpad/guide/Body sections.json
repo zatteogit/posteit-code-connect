@@ -8,43 +8,43 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Content outcome",
-    "intro": "La sezione che chiude un flusso e ne dà l’esito. Nello slot wrap porta il pannello outcome (titolo, illustrazione, messaggio e un’azione) ed è l’ultimo blocco prima del footer.",
+    "intro": "La sezione che chiude un flusso e ne dà l’esito. Nello slot `wrap` porta il pannello `outcome` (titolo, illustrazione, messaggio e un’azione), ed è l’ultimo blocco prima del footer.",
     "classi": "#content-outcome · .content · .main-pills-xs-basic",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Una sola configurazione: la sezione non ha varianti, e fondo e spaziatura seguono il breakpoint da soli.",
+      "intro": "C’è una sola configurazione: la sezione non ha varianti, e fondo e spaziatura seguono da soli il breakpoint.",
       "voci": [
         {
           "nome": "Esito",
           "set": "content-outcome",
           "valori": {},
           "chip": [],
-          "testo": "Nello slot wrap va il componente outcome. La sezione gestisce la colonna (dieci colonne centrate da sm) e la spaziatura sopra e sotto."
+          "testo": "Nello slot `wrap` va il componente `outcome`. La sezione gestisce la colonna, dieci colonne centrate da sm in su, e la spaziatura sopra e sotto."
         }
       ]
     },
     "uso": {
-      "intro": "content-outcome sta in 1 pagina del kit, l’unica schermata d’esito.",
+      "intro": "`content-outcome` compare in una pagina del kit, l’unica pagina d’esito.",
       "righe": [
         {
           "voce": "Esito",
-          "pagine": "form-esito-01: 1 pagina.",
-          "perche": "È l’ultima pagina del modulo generico: conferma la creazione dell’account e riporta alla home."
+          "pagine": "Form Esito: 1 pagina",
+          "perche": "È l’ultima pagina del form generico: conferma la creazione dell’account e riporta alla Homepage."
         }
       ]
     },
     "bande": {
-      "xs": "Sezione gialla, 32 sopra e 40 sotto. Il pannello perde fondo, bordo e padding laterale: l’esito sta direttamente sul giallo.",
-      "sm": "Fondo della pagina, 64 sopra e sotto. Il pannello torna una card bianca su dieci colonne centrate.",
-      "md": "Come sm, su container 964.",
-      "lg": "Come sm, su container 1164."
+      "xs": "La sezione è gialla, con 32 px sopra e 40 px sotto. Il pannello perde fondo, bordo e padding laterale, e l’esito sta direttamente sul giallo.",
+      "sm": "La sezione prende il fondo della pagina, con 64 px sopra e sotto. Il pannello torna una card bianca su dieci colonne centrate.",
+      "md": "Come sm, con il container a 964 px.",
+      "lg": "Come sm, con il container a 1164 px."
     },
     "da_fare": {
       "intro": null,
       "coppie": [
         {
           "fare": {
-            "testo": "A xs lascia l’esito sul giallo della sezione: il pannello a quel breakpoint perde la card e il messaggio va a filo del container.",
+            "testo": "A xs lascia l’esito sul giallo della sezione: a quel breakpoint il pannello perde la card e il messaggio va a filo del container.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "content-outcome",
@@ -64,14 +64,14 @@
             "esempio": null
           },
           "evitare": {
-            "testo": "Usarla per un messaggio a metà flusso: giallo e titolo grande sembrano la fine, e l’utente si ferma lì.",
+            "testo": "Usarla per un messaggio a metà flusso: il giallo e il titolo grande sembrano la fine, e l’utente si ferma lì.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Il titolo dell’esito è l’h1 della pagina: niente intestazione sopra la sezione.",
+        "Il titolo dell’esito è l’h1 della pagina: sopra la sezione non va nessuna intestazione.",
         "Una sola azione, che porta fuori dal flusso.",
         "L’illustrazione conferma l’esito: una per stato, la stessa per tutti i flussi che finiscono allo stesso modo."
       ]
@@ -86,14 +86,14 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Showcase",
-    "intro": "La sezione vetrina: un pannello con immagine e testo affiancati, per presentare un prodotto o un tema a metà pagina. Porta già la sua colonna (dieci colonne centrate da md). La scelta che conta è il breakpoint: a xs immagine e testo vanno in colonna.",
+    "intro": "La sezione vetrina: un pannello con immagine e testo affiancati, per presentare un prodotto o un tema a metà pagina. Porta già la sua colonna, dieci colonne centrate da md in su. La scelta che conta è il breakpoint, perché a xs immagine e testo vanno in colonna.",
     "classi": ".content · .main-pills-showcase · .mode-img-top · .mode-img-bottom",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Le varianti sono i breakpoint: si sceglie quello della tavola. Il layout cambia una volta sola, fra xs e sm.",
+      "intro": "Le varianti sono i breakpoint, e si sceglie quello della tavola. Il layout cambia una volta sola, fra xs e sm.",
       "voci": [
         {
-          "nome": "In colonna (xs)",
+          "nome": "In colonna a xs",
           "set": "content-showcase",
           "valori": {
             "breakpoint": "xs"
@@ -101,10 +101,10 @@
           "chip": [
             "breakpoint=xs"
           ],
-          "testo": "Immagine sopra, alta 275, testo centrato sotto. Per le tavole xs."
+          "testo": "L’immagine sta sopra, alta 275 px, e il testo è centrato sotto. È la variante per le tavole xs."
         },
         {
-          "nome": "Affiancata (sm)",
+          "nome": "Affiancata a sm",
           "set": "content-showcase",
           "valori": {
             "breakpoint": "sm"
@@ -112,10 +112,10 @@
           "chip": [
             "breakpoint=sm"
           ],
-          "testo": "Immagine larga 278 accanto al testo, su tutta la riga del container: a sm le dieci colonne non si applicano ancora."
+          "testo": "L’immagine, larga 278 px, sta accanto al testo su tutta la riga del container: a sm le dieci colonne non valgono ancora."
         },
         {
-          "nome": "Affiancata, 10 colonne",
+          "nome": "Affiancata su 10 colonne",
           "set": "content-showcase",
           "valori": {
             "breakpoint": "lg"
@@ -123,25 +123,25 @@
           "chip": [
             "breakpoint=lg"
           ],
-          "testo": "La stessa vetrina su dieci colonne centrate, da md: il testo ha più respiro, l’immagine non cambia misura."
+          "testo": "La stessa vetrina su dieci colonne centrate, da md in su: il testo ha più spazio e l’immagine non cambia misura."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola usa ancora questa sezione; la vetrina che contiene, panel-showcase, sta in 2 pagine.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; la vetrina che contiene, `panel-showcase`, compare in 2 pagine del kit.",
       "righe": [
         {
-          "voce": "Affiancata (sm)",
-          "pagine": "Nessuna tavola: panel-showcase sta su brand e scheda-default (2 pagine), composto senza questa sezione.",
-          "perche": "Schede prodotto e pagina brand alternano vetrine con l’immagine a destra e a sinistra per dare ritmo."
+          "voce": "Affiancata a sm",
+          "pagine": "Nessuna tavola del file. `panel-showcase` compare su Pagina Brand e Scheda prodotto, composto senza questa sezione.",
+          "perche": "Le schede prodotto e la Pagina Brand alternano vetrine con l’immagine a destra e a sinistra, per dare ritmo."
         }
       ]
     },
     "bande": {
-      "xs": "Immagine sopra, alta 275 e centrata; testo e bottoni centrati sotto.",
-      "sm": "Immagine accanto al testo, pannello alto almeno 270, su tutta la riga.",
-      "md": "Dieci colonne centrate.",
-      "lg": "Dieci colonne centrate, su container 1164."
+      "xs": "L’immagine sta sopra, alta 275 px e centrata; testo e bottoni sono centrati sotto.",
+      "sm": "L’immagine sta accanto al testo, su tutta la riga; il pannello è alto almeno 270 px.",
+      "md": "Il pannello occupa dieci colonne, centrato.",
+      "lg": "Come md, con il container a 1164 px."
     },
     "da_fare": {
       "intro": null,
@@ -165,7 +165,7 @@
         },
         {
           "fare": {
-            "testo": "Nelle tavole xs usa la variante xs: è lì che l’immagine passa sopra il testo.",
+            "testo": "Nelle tavole xs usa la variante `xs`: è lì che l’immagine passa sopra il testo.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "content-showcase",
@@ -175,15 +175,15 @@
             }
           },
           "evitare": {
-            "testo": "Stringere la variante affiancata a larghezza xs: il testo resta in una colonna strettissima accanto a una foto di 278.",
+            "testo": "Stringere la variante affiancata alla larghezza di xs: il testo resta in una colonna strettissima accanto a una foto di 278 px.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Scegli un’immagine che regga il crop: a xs se ne vede una porzione centrata, da sm una colonna stretta.",
-        "Testo breve (un titolo, due righe, un’azione): accanto all’immagine l’altezza è quella della foto.",
+        "Scegli un’immagine che regga il ritaglio: a xs se ne vede una porzione centrata, da sm una colonna stretta.",
+        "Scrivi un testo breve, con un titolo, due righe e un’azione: accanto all’immagine l’altezza è quella della foto.",
         "Una vetrina presenta, non spiega: condizioni e dettagli vanno in un pannello sotto."
       ]
     }
@@ -197,14 +197,14 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Banner campaign",
-    "intro": "La sezione della campagna promozionale: il banner su tutta la riga del container, dentro un contenitore trasparente senza card né ombra. La sezione dà al banner solo la colonna piena e la spaziatura dalle sezioni vicine.",
+    "intro": "La sezione della campagna promozionale: il banner su tutta la riga del container, dentro un contenitore trasparente senza card né ombra. Al banner la sezione dà solo la colonna piena e la spaziatura dalle sezioni vicine.",
     "classi": ".content · .main-pills-basic · .campaign-alfa · .campaign-scroll",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Le varianti sono i breakpoint, e il layout cambia fra xs e sm: da sm foto e testo sono affiancati.",
+      "intro": "Le varianti sono i breakpoint, e il layout cambia fra xs e sm: da sm in su foto e testo sono affiancati.",
       "voci": [
         {
-          "nome": "In colonna (xs)",
+          "nome": "In colonna a xs",
           "set": "content-campaign",
           "valori": {
             "breakpoint": "xs"
@@ -212,10 +212,10 @@
           "chip": [
             "breakpoint=xs"
           ],
-          "testo": "Foto full width sopra, testo sotto; il banner ha un bordo sottile e niente ombra."
+          "testo": "La foto sta sopra, full width, e il testo sotto; il banner ha un bordo sottile e nessuna ombra."
         },
         {
-          "nome": "Affiancata (sm+)",
+          "nome": "Affiancata da sm",
           "set": "content-campaign",
           "valori": {
             "breakpoint": "lg"
@@ -223,25 +223,25 @@
           "chip": [
             "breakpoint=lg"
           ],
-          "testo": "Foto larga 500 accanto al box di testo, alto 360 da sm in su: se il testo non ci sta, scorre dentro il box."
+          "testo": "La foto, larga 500 px, sta accanto al box di testo, alto 360 px da sm in su; se il testo non ci sta, scorre dentro il box."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola usa ancora questa sezione; il banner che contiene, banner-campaign, sta in 8 pagine.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; il banner che contiene, `banner-campaign`, compare in 8 pagine del kit.",
       "righe": [
         {
-          "voce": "In colonna (xs) · Affiancata (sm+)",
-          "pagine": "Nessuna tavola: banner-campaign sta su brand, cerca, home, landing, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni (8 pagine), composto senza questa sezione.",
-          "perche": "Pagine d’ingresso e schede prodotto mostrano una promozione in corso fra un contenuto e l’altro."
+          "voce": "In colonna a xs · Affiancata da sm",
+          "pagine": "Nessuna tavola del file. `banner-campaign` compare su Homepage, Pagina Brand, Cerca, Landing, Premium… 8 pagine, composto senza questa sezione.",
+          "perche": "Le pagine d’ingresso e le schede prodotto mostrano una promozione in corso fra un contenuto e l’altro."
         }
       ]
     },
     "bande": {
-      "xs": "Foto sopra full width, testo sotto con padding 16; bordo grigio chiaro, nessuna ombra.",
-      "sm": "Foto 500×360 accanto al testo; il box di testo è alto 360 e scorre se serve.",
-      "md": "Come sm, su container 964: il testo ha meno spazio che a lg.",
-      "lg": "Come sm, su container 1164."
+      "xs": "La foto sta sopra, full width, e il testo sotto con un padding di 16 px; il bordo è grigio chiaro, senza ombra.",
+      "sm": "La foto, di 500 × 360 px, sta accanto al testo; il box di testo è alto 360 px e scorre se serve.",
+      "md": "Come sm, con il container a 964 px: il testo ha meno spazio che a lg.",
+      "lg": "Come sm, con il container a 1164 px."
     },
     "da_fare": {
       "intro": null,
@@ -258,14 +258,14 @@
             }
           },
           "evitare": {
-            "testo": "Metterlo in un pannello stretto per allinearlo ai testi: la foto resta larga 500 e al testo resta una colonna sottile che scorre.",
+            "testo": "Metterlo in un pannello stretto per allinearlo ai testi: la foto resta larga 500 px e al testo resta una colonna sottile che scorre.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Scrivi il testo per i 360 del box: titolo, offerta, nota, azione e disclaimer.",
+            "testo": "Scrivi il testo per i 360 px del box: titolo, offerta, nota, azione e disclaimer.",
             "fonte": "Raccomandazione",
             "esempio": null
           },
@@ -277,9 +277,9 @@
         }
       ],
       "buone_pratiche": [
-        "Il contenitore è trasparente di proposito: la card la disegna il banner, una seconda la raddoppierebbe.",
+        "Il contenitore è trasparente di proposito: la card la disegna il banner, e una seconda la raddoppierebbe.",
         "Una campagna per sezione; più campagne insieme vanno nel carosello del banner, non in sezioni consecutive.",
-        "La foto cambia fra xs e sm: prepara due crop, orizzontale largo per xs e più alto da sm."
+        "La foto cambia fra xs e sm: prepara due ritagli, uno orizzontale largo per xs e uno più alto da sm."
       ]
     }
   },
@@ -292,11 +292,11 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Content cards",
-    "intro": "La sezione che presenta una raccolta di card, con o senza titolo. Le card vanno nello slot cards; la sezione gestisce titolo, spaziatura ed eventuale fondo. La scelta che conta è se la sezione sta da sola o fa parte di un gruppo su fondo.",
+    "intro": "La sezione che presenta una raccolta di card, con o senza titolo. Le card vanno nello slot `cards`, e la sezione gestisce titolo, spaziatura ed eventuale fondo. La scelta che conta è se la sezione sta da sola o fa parte di un gruppo su fondo.",
     "classi": ".content · .content-heading · .content-multiwrap · .content-bg",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Due scelte indipendenti: il titolo, e se la sezione è isolata o dentro un gruppo. Ecco le tre combinazioni utili.",
+      "intro": "Le scelte sono due e indipendenti: la property `has-title` e l’asse `wrap`, che dice se la sezione è isolata o dentro un gruppo. Le combinazioni utili sono tre.",
       "voci": [
         {
           "nome": "Con titolo",
@@ -309,7 +309,7 @@
             "wrap=standalone",
             "has-title:on"
           ],
-          "testo": "La forma di partenza: titolo sopra le card, nessun fondo."
+          "testo": "È la forma di partenza: il titolo sopra le card, senza fondo."
         },
         {
           "nome": "Senza titolo",
@@ -322,7 +322,7 @@
             "wrap=standalone",
             "has-title:off"
           ],
-          "testo": "Quando la sezione continua il discorso di quella sopra e un titolo in più lo interromperebbe."
+          "testo": "Quando la sezione continua il discorso di quella sopra, e un titolo in più lo interromperebbe."
         },
         {
           "nome": "In un multiwrap",
@@ -334,26 +334,26 @@
           "chip": [
             "wrap=multiwrap"
           ],
-          "testo": "Un blocco di un gruppo con fondo pieno: cambia la spaziatura, non la struttura. Sotto lascia 8, perché il blocco successivo continua lo stesso fondo."
+          "testo": "Un blocco di un gruppo con fondo pieno: cambia la spaziatura, non la struttura. Sotto lascia 8 px, perché il blocco successivo continua lo stesso fondo."
         }
       ]
     },
     "uso": {
-      "intro": "content-cards sta in 2 pagine del kit, entrambe d’ingresso, con e senza titolo.",
+      "intro": "`content-cards` compare in 2 pagine del kit, tutte e due d’ingresso, con e senza titolo.",
       "righe": [
         {
           "voce": "Con titolo",
-          "pagine": "landing, premium: 2 pagine.",
+          "pagine": "Landing, Premium: 2 pagine",
           "perche": "Le pagine d’ingresso presentano i servizi a gruppi, ognuno con il suo titolo."
         },
         {
           "voce": "Senza titolo",
-          "pagine": "landing, premium: 2 pagine.",
+          "pagine": "Landing, Premium: 2 pagine",
           "perche": "La prima raccolta segue l’apertura della pagina, che ha già detto di che cosa si parla."
         },
         {
           "voce": "In un multiwrap",
-          "pagine": "Nessuna tavola usa wrap=multiwrap.",
+          "pagine": "Nessuna tavola del file usa `wrap=multiwrap`.",
           "perche": "Nel kit questa forma sta dentro un multiwrap, ma le tavole compongono quei gruppi con il loro componente."
         }
       ]
@@ -364,7 +364,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Spegni has-title quando la raccolta continua il pannello sopra: nella landing le prime card seguono il testo d’apertura senza titolo.",
+            "testo": "Spegni `has-title` quando la raccolta continua il pannello sopra: in Landing le prime card seguono il testo d’apertura senza titolo.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "content-cards",
@@ -382,7 +382,7 @@
         },
         {
           "fare": {
-            "testo": "Usa wrap=multiwrap solo per un blocco dentro un gruppo su fondo.",
+            "testo": "Usa `wrap=multiwrap` solo per un blocco dentro un gruppo su fondo.",
             "fonte": "Raccomandazione",
             "esempio": {
               "set": "content-cards",
@@ -393,14 +393,14 @@
             }
           },
           "evitare": {
-            "testo": "Usarlo per una sezione isolata: dipinge un fondo che nessun blocco continua e lascia solo 8 prima della sezione successiva.",
+            "testo": "Usarlo per una sezione isolata: dipinge un fondo che nessun blocco continua e lascia solo 8 px prima della sezione successiva.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Card dello stesso tipo nella stessa sezione: una raccolta mista non si confronta a colpo d’occhio.",
+        "Metti card dello stesso tipo nella stessa sezione: una raccolta mista non si confronta con un colpo d’occhio.",
         "Il titolo nomina il gruppo, non ripete quello della pagina.",
         "Il numero di colonne lo decidono le card nello slot: non stringere la sezione per mostrarne meno."
       ]
@@ -415,7 +415,7 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Content panels",
-    "intro": "La sezione con un solo pannello, la più comune nel corpo pagina. Gestisce container, riga e colonna; il pannello va nello slot. La scelta che conta è la colonna, stretta o piena: decide lo spazio del contenuto e l’allineamento con le sezioni sopra e sotto.",
+    "intro": "La sezione con un solo pannello, la più comune nel corpo della pagina. Gestisce container, riga e colonna, e il pannello va nel suo slot. La scelta che conta è la colonna, stretta o piena: decide lo spazio del contenuto e l’allineamento con le sezioni sopra e sotto.",
     "classi": ".content · .content-wrap · .container · .main-pills · .col-md-10",
     "anatomia": null,
     "configurazioni": {
@@ -430,7 +430,7 @@
           "chip": [
             "column=narrow"
           ],
-          "testo": "Dieci colonne centrate da md: la larghezza giusta per testi e moduli. Il pannello va nello slot Panel Narrow."
+          "testo": "Dieci colonne centrate da md in su: la larghezza giusta per testi e form. Il pannello va nello slot `Panel Narrow`."
         },
         {
           "nome": "Colonna piena",
@@ -441,30 +441,30 @@
           "chip": [
             "column=full"
           ],
-          "testo": "Tutta la riga del container, nello slot Panel Full: per tabelle, confronti e contenuti larghi."
+          "testo": "Tutta la riga del container, con il pannello nello slot `Panel Full`: per tabelle, confronti e contenuti larghi."
         }
       ]
     },
     "uso": {
-      "intro": "content-panel sta in 30 pagine del kit ed è la sezione più usata. La colonna stretta è la regola, quella piena l’eccezione.",
+      "intro": "`content-panel` compare in 30 pagine del kit ed è la sezione più usata. La colonna stretta è la regola, quella piena l’eccezione.",
       "righe": [
         {
           "voce": "Colonna stretta",
-          "pagine": "schede prodotto A e B, home, landing, premium, cerca, assistenza, hub, servizi online: 29 pagine.",
+          "pagine": "Le schede Concept A e B, Homepage, Landing, Premium, Cerca… 29 pagine",
           "perche": "Oltre dieci colonne una riga di testo diventa troppo lunga da leggere."
         },
         {
           "voce": "Colonna piena",
-          "pagine": "brand, cerca, documentale, home, landing, premium, scheda-default, servizi online: 9 pagine.",
-          "perche": "Contenuti che su dieci colonne andrebbero a capo o scorrerebbero."
+          "pagine": "Pagina Brand, Cerca, Documentale, Homepage, Scheda prodotto… 9 pagine",
+          "perche": "Sono contenuti che su dieci colonne andrebbero a capo o scorrerebbero."
         }
       ]
     },
     "bande": {
-      "xs": "Container fluido: entrambe le colonne sono full width.",
-      "sm": "Container 744. La colonna stretta è larga quanto la piena: le dieci colonne valgono da md.",
-      "md": "Container 964; la colonna stretta prende dieci colonne, centrata.",
-      "lg": "Container 1164, come md."
+      "xs": "Il container è fluido, e tutte e due le colonne sono full width.",
+      "sm": "Il container è largo 744 px. La colonna stretta è larga quanto la piena, perché le dieci colonne valgono da md.",
+      "md": "Il container è largo 964 px, e la colonna stretta prende dieci colonne, centrata.",
+      "lg": "Come md, con il container a 1164 px."
     },
     "da_fare": {
       "intro": null,
@@ -488,7 +488,7 @@
         },
         {
           "fare": {
-            "testo": "A sm la colonna stretta è larga quanto la piena: è il comportamento del kit.",
+            "testo": "Accetta che a sm la colonna stretta sia larga quanto la piena: è il comportamento del kit.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "content-panel",
@@ -498,7 +498,7 @@
             }
           },
           "evitare": {
-            "testo": "Passare a column=full per allargare una pagina a sm: lì non cambia niente, e da md il pannello diventa troppo largo per leggere.",
+            "testo": "Passare a `column=full` per allargare una pagina a sm: lì non cambia niente, e da md il pannello diventa troppo largo per leggere.",
             "fonte": "Raccomandazione",
             "esempio": {
               "set": "content-panel",
@@ -512,7 +512,7 @@
       "buone_pratiche": [
         "Una sezione, un tema: se un pannello parla di due cose, servono due sezioni.",
         "Scegli la colonna in base all’elemento più largo del pannello, non al testo.",
-        "Più pannelli dello stesso modulo possono stare nello stesso slot: la spaziatura la gestisce la sezione, 16 a xs e fino a 32 da md.",
+        "Più pannelli dello stesso form possono stare nello stesso slot: la spaziatura la gestisce la sezione, 16 px a xs e fino a 32 px da md.",
         "Nei flussi il kit stringe la colonna solo da lg: con uno stepper sopra, controlla che i bordi coincidano a md."
       ]
     }
@@ -527,18 +527,18 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Content search",
-    "intro": "La sezione che apre le pagine di ricerca: titolo centrato e campo sotto, prima di ogni altro contenuto. content-search è il contenitore, con la tipografia d’apertura; abstract-search è il blocco interno con titolo e campo.",
+    "intro": "La sezione che apre le pagine di ricerca: titolo centrato e campo sotto, prima di ogni altro contenuto. `content-search` è il contenitore, con la tipografia d’apertura; `abstract-search` è il blocco interno con titolo e campo.",
     "classi": ".content.display-pop · .content-heading · .form-searchbar",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Due pezzi da usare insieme: la sezione e il blocco nel suo slot wrap.",
+      "intro": "Due pezzi da usare insieme: la sezione e il blocco nel suo slot `wrap`.",
       "voci": [
         {
           "nome": "Sezione di ricerca",
           "set": "content-search",
           "valori": {},
           "chip": [],
-          "testo": "Il contenitore: container, colonna di dieci da md e tipografia d’apertura. Nello slot wrap va abstract-search."
+          "testo": "Il contenitore, con container, colonna di dieci da md in su e tipografia d’apertura. Nello slot `wrap` va `abstract-search`."
         },
         {
           "nome": "Titolo e campo",
@@ -549,29 +549,29 @@
           "chip": [
             "breakpoint=responsive"
           ],
-          "testo": "La domanda in Title (nel kit «Cosa stai cercando?») e il campo con il bottone di ricerca. Una sola variante, si adatta al breakpoint da sola."
+          "testo": "La domanda nella property `Title` (nel kit «Cosa stai cercando?») e il campo con il bottone di ricerca. Ha una sola variante, che si adatta da sola al breakpoint."
         }
       ]
     },
     "uso": {
-      "intro": "abstract-search sta in 5 pagine del kit, tutte di ricerca; content-search lo contiene in 2.",
+      "intro": "`abstract-search` compare in 5 pagine del kit, tutte di ricerca; `content-search` lo contiene in 2.",
       "righe": [
         {
           "voce": "Sezione di ricerca",
-          "pagine": "cerca-risultati, cerca-risultati-luoghi: 2 pagine.",
+          "pagine": "Cerca · Risultati, Cerca · Risultati luoghi: 2 pagine",
           "perche": "Nelle pagine di risultati il campo resta in cima, pronto per una nuova ricerca."
         },
         {
           "voce": "Titolo e campo",
-          "pagine": "cerca, cerca-mappa, cerca-mappa-risultati, cerca-risultati, cerca-risultati-luoghi: 5 pagine (su tre senza la sezione).",
+          "pagine": "Cerca, Cerca · Mappa, Cerca · Risultati sulla mappa, Cerca · Risultati, Cerca · Risultati luoghi: 5 pagine, di cui 3 senza la sezione",
           "perche": "Chi arriva per cercare deve trovare il campo prima di tutto."
         }
       ]
     },
     "bande": {
-      "xs": "Campo full width sotto il titolo.",
+      "xs": "Il campo è full width, sotto il titolo.",
       "sm": "Il campo si stringe a dieci colonne, centrato sotto il titolo.",
-      "md": "Anche la sezione passa a dieci colonne, e il campo sta in dieci di quelle.",
+      "md": "Anche la sezione passa a dieci colonne, e il campo ne occupa dieci di quelle.",
       "lg": "Il titolo passa alla tipografia d’apertura, più grande."
     },
     "da_fare": {
@@ -589,7 +589,7 @@
             }
           },
           "evitare": {
-            "testo": "Un titolo che nomina la pagina («Ricerca»): ripete ciò che il campo dice già e non invita a scrivere.",
+            "testo": "Un titolo che nomina la pagina, come «Ricerca»: ripete ciò che il campo dice già e non invita a scrivere.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -612,7 +612,7 @@
       ],
       "buone_pratiche": [
         "Un solo campo di ricerca per pagina: con due non si capisce quale cerca che cosa.",
-        "Il titolo è un h2 con le misure dell’h1: nel kit il vero h1 c’è, ma è visibile solo agli screen reader.",
+        "Il titolo è un h2 con le misure dell’h1: nel kit l’h1 c’è, ma è visibile solo agli screen reader.",
         "Il placeholder dice dove si cerca («Cerca in Poste Italiane»), non ripete la domanda."
       ]
     }
@@ -626,43 +626,43 @@
     ],
     "occhiello": "CONTENT SECTIONS  ·  CONTENT",
     "titolo": "Content stepper",
-    "intro": "La sezione dello stepper, in testa a un flusso in più passi: sta fra l’intestazione della pagina e il pannello del modulo, nella stessa colonna del pannello. Non ha opzioni: colonna e spaziatura seguono il breakpoint.",
+    "intro": "La sezione dello stepper, in testa a un flusso in più passi: sta fra l’intestazione della pagina e il pannello del form, nella stessa colonna del pannello. Non ha opzioni: colonna e spaziatura seguono il breakpoint.",
     "classi": "#content-stepper · .content · .col-lg-10 · .col-lg-push-1",
     "anatomia": null,
     "configurazioni": {
-      "intro": "Una sola configurazione: lo stepper dei flussi nella sua colonna.",
+      "intro": "Una sola configurazione: lo stepper dei flussi, nella sua colonna.",
       "voci": [
         {
           "nome": "Stepper di flusso",
           "set": "content-stepper",
           "valori": {},
           "chip": [],
-          "testo": "Contiene lo stepper (label del passo e barra) nella colonna dei moduli: piena fino a md, dieci colonne centrate a lg."
+          "testo": "Contiene lo stepper, con la label del passo e la barra, nella colonna dei form: piena fino a md, su dieci colonne centrate a lg."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola usa ancora questa sezione; lo stepper che contiene sta in 3 pagine.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; lo stepper che contiene compare in 3 pagine del kit.",
       "righe": [
         {
           "voce": "Stepper di flusso",
-          "pagine": "Nessuna tavola: stepper sta su form-01, form-privacy e vol-01 (3 pagine), composto senza questa sezione.",
-          "perche": "Sono i flussi in più schermate del kit: chi compila deve sapere quanto manca."
+          "pagine": "Nessuna tavola del file. Lo stepper compare su Form Funnel, Form Funnel (privacy) e Vol Accordion, composto senza questa sezione.",
+          "perche": "Sono i flussi del kit in più schermate: chi compila deve sapere quanto manca."
         }
       ]
     },
     "bande": {
-      "xs": "Colonna piena, nessuno spazio sopra.",
-      "sm": "Colonna piena, 32 sopra lo stepper.",
-      "md": "Ancora colonna piena: nei flussi la colonna si stringe da lg.",
-      "lg": "Dieci colonne centrate, come il pannello del modulo sotto."
+      "xs": "La colonna è piena, senza spazio sopra.",
+      "sm": "La colonna è piena, con 32 px sopra lo stepper.",
+      "md": "La colonna è ancora piena: nei flussi si stringe solo da lg.",
+      "lg": "Dieci colonne centrate, come il pannello del form sotto."
     },
     "da_fare": {
       "intro": null,
       "coppie": [
         {
           "fare": {
-            "testo": "Mettila subito sopra il pannello del modulo, con la stessa colonna: i bordi sinistri di stepper e pannello coincidono.",
+            "testo": "Mettila subito sopra il pannello del form, con la stessa colonna: i bordi sinistri di stepper e pannello coincidono.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "content-stepper",
@@ -670,27 +670,27 @@
             }
           },
           "evitare": {
-            "testo": "Metterla sopra un content-panel column=narrow: quello si stringe da md, lo stepper da lg, e a md i bordi non coincidono.",
+            "testo": "Metterla sopra un `content-panel` con `column=narrow`: il pannello si stringe da md, lo stepper da lg, e a md i bordi non coincidono.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Toglila nella pagina d’esito: il flusso è finito e il kit lì non mette lo stepper.",
+            "testo": "Toglila nella pagina d’esito: il flusso è finito, e lì il kit non mette lo stepper.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Lasciarla al 100% sopra l’esito: aggiunge un passo che non esiste e allontana il messaggio che conta.",
+            "testo": "Lasciarla sopra l’esito, con la barra al 100%: aggiunge un passo che non esiste e allontana il messaggio che conta.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Uno stepper per pagina, sempre nello stesso punto: passando da un passo all’altro lo si ritrova dove era.",
-        "Da sm lo spazio sopra lo gestisce la sezione: non aggiungerlo a mano.",
+        "Uno stepper per pagina, sempre nello stesso punto: passando da un passo all’altro lo si ritrova dov’era.",
+        "Da sm in su lo spazio sopra lo gestisce la sezione: non aggiungerlo a mano.",
         "Tieni la stessa label del flusso in ogni passo, anche se cambiano i campi."
       ]
     }

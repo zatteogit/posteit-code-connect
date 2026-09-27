@@ -6,11 +6,11 @@
   ],
   "occhiello": "OVERLAY  ·  ATOM",
   "titolo": "Scrim",
-  "intro": "L’overlay scuro sotto un livello sovrapposto: toglie peso alla pagina e indica che per tornarci bisogna chiudere ciò che sta sopra. Non si usa da solo: lo porta il livello che si apre.",
+  "intro": "Lo scrim è l’overlay scuro che sta sotto un livello aperto sopra la pagina: toglie peso alla pagina e indica che per tornarci bisogna chiudere ciò che sta sopra. Non si usa da solo: lo porta il livello che si apre.",
   "classi": "#overlay · .overlay · .modal-backdrop",
   "anatomia": null,
   "configurazioni": {
-    "intro": "Due scrim, perché nel kit sono due elementi diversi: uno per l’offcanvas, uno per il modal.",
+    "intro": "Due configurazioni, perché nel kit sono due elementi diversi: una per l’offcanvas, una per il modal.",
     "voci": [
       {
         "nome": "Scrim offcanvas",
@@ -37,17 +37,17 @@
     ]
   },
   "uso": {
-    "intro": "Lo scrim non compare nelle schermate censite: esiste solo quando qualcosa si apre.",
+    "intro": "Nessuna delle schermate censite mostra lo scrim: esiste solo quando qualcosa si apre sopra la pagina.",
     "righe": [
       {
         "voce": "Scrim offcanvas",
-        "pagine": "Nessuna tavola: esiste solo a offcanvas aperto.",
-        "perche": "Sotto assistenza, profilo, bacheca e siti del gruppo."
+        "pagine": "Nessuna pagina: esiste solo quando un offcanvas è aperto.",
+        "perche": "Sta sotto i pannelli di assistenza, profilo, bacheca e siti del gruppo."
       },
       {
         "voce": "Scrim modal",
-        "pagine": "Nessuna tavola: esiste solo a modal aperto.",
-        "perche": "Sotto ogni modal."
+        "pagine": "Nessuna pagina: esiste solo quando un modal è aperto.",
+        "perche": "Sta sotto ogni modal."
       }
     ]
   },
@@ -57,7 +57,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Usa lo scrim del livello che apri: offcanvas sotto un pannello, modal sotto un modal.",
+          "testo": "Usa lo scrim del livello che apri: `type=offcanvas` sotto un pannello, `type=modal` sotto un modal.",
           "fonte": "Dal kit",
           "esempio": {
             "set": ".scrim",
@@ -67,7 +67,7 @@
           }
         },
         "evitare": {
-          "testo": "Scambiarli: i due scuri sono diversi, e passando da un pannello a un modal sulla stessa pagina la differenza si nota.",
+          "testo": "Scambiarli: i due scuri sono diversi, e se sulla stessa pagina si passa da un pannello a un modal la differenza si nota.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
@@ -84,16 +84,16 @@
           }
         },
         "evitare": {
-          "testo": "Lasciare scoperto l’header: sembra ancora cliccabile, e il livello sopra perde la precedenza.",
+          "testo": "Lasciare scoperto l’header: sembra ancora cliccabile, e il livello aperto perde la precedenza.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Uno scrim per volta, sotto il livello più alto.",
-      "Lo scrim non porta contenuto né colori di marca: l’opacità è quella del kit, 50%.",
-      "In tavola lo scrim sta fra la pagina e il livello aperto, mai sopra."
+      "Usa uno scrim per volta, sotto il livello più alto.",
+      "Non mettere contenuti né colori di marca nello scrim: l’opacità è quella del kit, 50%.",
+      "Nella tavola lo scrim sta fra la pagina e il livello aperto, mai sopra."
     ]
   }
 }

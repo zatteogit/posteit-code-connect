@@ -6,14 +6,14 @@
   ],
   "occhiello": "OVERLAY  ·  COMPONENT",
   "titolo": "Popovers",
-  "intro": "Il popover si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta serve un modal. Si sceglie il lato e se serve un titolo.",
+  "intro": "Il popover si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta, serve un modal. Si sceglie il lato con l’asse `placement` e, se serve, si accende il titolo con `has-title`.",
   "classi": ".popover · .popover-title · .popover-content · .arrow",
   "anatomia": {
     "blocco": "popover anatomy",
-    "intro": "Box, testo e freccia verso il comando."
+    "intro": "Il box con il testo e la freccia che punta al comando."
   },
   "configurazioni": {
-    "intro": "Quattro lati e un titolo facoltativo; il lato dipende dallo spazio intorno al comando.",
+    "intro": "Quattro lati e un titolo facoltativo. Il lato dipende dallo spazio libero intorno al comando.",
     "voci": [
       {
         "nome": "Popover sopra",
@@ -25,7 +25,7 @@
         "chip": [
           "placement=top"
         ],
-        "testo": "Il default, e nel kit il lato più usato."
+        "testo": "È il valore di default di `placement`, e nel kit il lato più usato."
       },
       {
         "nome": "Popover sotto",
@@ -37,7 +37,7 @@
         "chip": [
           "placement=bottom"
         ],
-        "testo": "Quando sopra non c’è spazio, per esempio a ridosso dell’header."
+        "testo": "Si usa quando sopra non c’è spazio, per esempio a ridosso dell’header."
       },
       {
         "nome": "Popover laterale",
@@ -49,7 +49,7 @@
         "chip": [
           "placement=right"
         ],
-        "testo": "Per un comando a bordo pagina: il popover si apre verso il centro."
+        "testo": "Si usa per un comando a bordo pagina: il popover si apre verso il centro."
       },
       {
         "nome": "Con titolo",
@@ -61,22 +61,22 @@
         "chip": [
           "has-title:on"
         ],
-        "testo": "Il titolo serve quando il testo da solo non basta a dire di che cosa parla."
+        "testo": "Il titolo serve quando il testo, da solo, non basta a dire di che cosa parla."
       }
     ]
   },
   "uso": {
-    "intro": "Il popover non compare nelle schermate censite.",
+    "intro": "Nessuna delle schermate censite mostra un popover.",
     "righe": [
       {
         "voce": "Popover sopra",
-        "pagine": "Nessuna tavola: nel kit il popover compare solo nella vetrina dei componenti.",
+        "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
         "perche": "Spiega un comando senza portare altrove."
       },
       {
         "voce": "Con titolo",
-        "pagine": "Nessuna tavola: nel kit il popover compare solo nella vetrina dei componenti.",
-        "perche": "Nel kit è la versione che si chiude al clic fuori."
+        "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
+        "perche": "Nel kit è la versione che si chiude con un clic fuori dal box."
       }
     ]
   },
@@ -86,7 +86,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Scrivi poco: nel kit il testo sta in una colonna di 140.",
+          "testo": "Scrivi poco: nel kit il testo sta in una colonna larga 140 px.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "popover",
@@ -97,7 +97,7 @@
           }
         },
         "evitare": {
-          "testo": "Un paragrafo nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
+          "testo": "Un paragrafo intero nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
@@ -115,16 +115,16 @@
           }
         },
         "evitare": {
-          "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima di poterlo usare.",
+          "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima che l’utente possa usarlo.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Titolo corto, testo in una o due frasi.",
-      "Un popover aperto per volta.",
-      "Il popover spiega, non avverte: per errori e avvisi ci sono i messaggi."
+      "Scrivi un titolo corto e un testo di una o due frasi.",
+      "Tieni aperto un popover per volta.",
+      "Il popover spiega e non avverte: per errori e avvisi ci sono i messaggi."
     ]
   }
 }
