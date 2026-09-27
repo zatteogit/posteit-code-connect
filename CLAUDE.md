@@ -412,16 +412,17 @@ lavora. Tutto il resto si apre su richiesta.
   page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
-  2. ⚠ **dal 28/09 la disposizione la fa `tools/gate/impagina.js`** (decisione dell'utente, con
-     screenshot: il metro è ciò che si vede **a zoom 100%**, 1150–1400 px di tela — *si sfrutta in
-     basso, non a destra*): testata `page-header` larga **1440**, a una colonna, in `(0,0)`; sotto,
-     **una colonna**: prima le guide, poi le sezioni, allineate a sinistra, gap **160**; dentro una
-     SECTION i gruppi impilati con margine 80. ⚠ Una prima lettura («l'orizzontale» come tela da 2880
-     a due colonne) lasciava fuori vista metà pagina: `unaColonna` disfa i frame `blocks` dove restano.
-     Le page di **categoria** (nome in MAIUSCOLO) non hanno componenti: solo testata con descrizione e
-     indice delle famiglie; le famiglie piccole stanno aggregate in page dal nome parlante, mai «other».
-     Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`, poi `indice.js`. Foundations e
-     Pages restano fuori, con le loro regole (Foundations in ordine di **lettura**; «Deprecati» in coda);
+  2. ⚠ **La disposizione la fa `tools/gate/impagina.js`** — terza forma, 28/09 notte (decisione dell'utente:
+     «colonne infinite non è la soluzione», poi «disponiamole comunque in orizzontale»). Testata
+     `page-header` larga **1440** in `(0,0)`; sotto, **una riga orizzontale di colonne** allineate in alto,
+     gap 160: ogni guida e ogni famiglia è una colonna, la guida subito a sinistra della sua sezione; dentro
+     una SECTION le famiglie in riga, margine 80. Nella famiglia l'anatomia sta **accanto** al suo
+     componente (frame `pair · <nome>`). ⚠ Scartate: la tela da 2880 a blocchi due per riga (metà fuori
+     vista) e la colonna unica (Card a 70 000 px). Le page di **categoria** (MAIUSCOLO) non hanno
+     componenti: solo testata con descrizione e indice delle famiglie; le famiglie piccole stanno aggregate
+     in page dal nome parlante, mai «other». Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`,
+     poi `indice.js`. Foundations e Pages restano fuori, con le loro regole (Foundations in ordine di
+     **lettura**; «Deprecati» in coda);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;
