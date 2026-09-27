@@ -3,6 +3,8 @@
 // component=drilldown-separator
 import figma from 'figma'
 
+const instance = figma.selectedInstance
+
 // Il separatore fra due sezioni del menu a livelli: una linea con una parola in
 // mezzo. Nel kit è
 //   <div class="drilldown-section-obj drilldown-section-separator">
@@ -23,9 +25,8 @@ import figma from 'figma'
 // superficie che non sia bianca.
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL TESTO NON HA PROPERTY. È l'unica cosa che il separatore comunica, e
-//    nel kit varia («Scopri l'offerta», …). Emetto un segnaposto: serve una
-//    property TEXT.
+// 1) ✅ [28/09] IL TESTO HA LA PROPERTY `Label` (TEXT): è l'unica cosa che il
+//    separatore comunica, e nel kit varia («Scopri l'offerta», …).
 // 2) `drilldown-section-obj` È LA CLASSE DI TUTTI I BLOCCHI della sezione, e
 //    il separatore la porta come tutti gli altri: non è un elemento a parte, è
 //    un blocco che invece di contenuto porta una linea. Emetto entrambe le
@@ -34,10 +35,12 @@ import figma from 'figma'
 //    è bianco davvero, quindi nel suo contesto è corretto; ma il componente
 //    non dichiara la dipendenza dal contesto, e fuori di lì si vede la linea
 //    passare sotto il testo.
+const label = instance.getString('Label')
+
 export default {
   example: figma.code`
     <div class="drilldown-section-obj drilldown-section-separator">
-      <span class="fs-small">Scopri l'offerta</span>
+      <span class="fs-small">${label}</span>
     </div>
   `,
   id: 'building-blocks-drilldown-separator',

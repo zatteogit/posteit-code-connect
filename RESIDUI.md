@@ -93,9 +93,9 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
+**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §13 (strutture ripetute),
 §24 (slide autorate), §35 (carrier di altezza e gap di
-`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §23, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -1614,7 +1614,28 @@ Le schede vestono ancora `heading/small` — **stile di prodotto** — sul titol
 Foundations); e la UI simulata usa **dieci grigi diversi**: unificarla vuol dire decidere se la
 simulazione debba usare i colori del kit o restare una scala di grigi neutra.
 
-### 23. `.btn-xs-expand` non ha un carrier
+### 23. ~~`.btn-xs-expand` non ha un carrier~~ — ✅ chiusa il 28/09
+
+> ✅ **Chiusa il 28/09**: il carrier c'è, ed è un valore d'asse. Le pagine con `.btn-xs-expand` usano tutte
+> `.btn-container-flow` (`form-01`, `form-privacy`, `form-02`, `vol-01`): il primario float a destra e gli altri a
+> sinistra da sm (`core.css:9921-9929`), tutti a tutta larghezza e impilati a xs. `button-group` ha ora **`align=flow`**,
+> due varianti (`layout=inline` da sm, `layout=stacked` a xs, `responsive=false`) con **due slot**, `Primary` e
+> `Secondary`, e il booleano `has-secondary` (form-02 ha il solo «Prosegui»: senza, lo slot vuoto renderebbe 100×100).
+> Due slot e non uno perché il gruppo dei secondari non si può fare con un `button-group` dentro lo slot di un altro
+> (ciclo di parentela). Lo stacco a xs è **8**, non il 16 del `block-xs`: `.btn-xs-expand` è `display: block` con
+> `margin: 8 0` che collassa, quindi la forma è sua e non si riusa `layout=stacked, align=left`.
+> - **Migrate le 16 bande**: i frame grezzi `btn-container-*` sono sostituiti da istanze, i bottoni spostati negli slot
+>   (etichette e override conservati). Posizioni contro il kit a 1440: secondari 247 · 365 (kit 247 · 364,69), primario
+>   991 (991,2); su `form-02` primario a 1074 (1074,81). Cancello identico alla base.
+> - ⚠ **La prima forma della variante inline era sbagliata e l'ha detto il layout, non il kit**: radice `WRAP` +
+>   `SPACE_BETWEEN` faceva **stringere il genitore** (`col-structure` da 946 a 743, e la colonna scivolava da x 247 a
+>   150 su tre pagine lg), e con un figlio solo metteva il primario a sinistra. La forma che regge: radice `NO_WRAP`
+>   allineata `MAX`, slot `Secondary` in `FILL` allineato a sinistra. *Nascondendo l'istanza la colonna tornava a 946:
+>   il rilevatore è stato togliere il sospettato, non rileggere.*
+> - Template `button-group-default` col ramo `flow` (il primario viene prima nel markup, come nel kit); fotografie
+>   `component-props*.json` e `varianti-vive.txt` aggiornate. Nello stesso giro allineati `drilldown-layer`
+>   (`content=sections` + slot `Sections`) e `drilldown-separator` (property `Label`), che il gate ha trovato scoperti.
+
 
 Chiusa la metà costruttiva (l'asse `Full Width At Xs`, 27/08). Resta che le quattro pagine
 consumatrici **non usano `button-group/default`**: il `.btn-container` è un FRAME grezzo, e

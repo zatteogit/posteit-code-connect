@@ -28,7 +28,13 @@ const content = instance.getEnum('content', {
   root: 'root',
   category: 'category',
   detail: 'detail',
+  // [28/09] `sections` = il layer la cui `.drilldown-section` contiene più blocchi
+  // `.drilldown-section-obj` (un separatore e poi gruppi con `<h4>`), come il terzo
+  // layer di drilldown-menu.html (righe 183-200). Non ha titolo né voci proprie: i
+  // blocchi stanno nello slot `Sections`.
+  sections: 'sections',
 })
+const sezioni = instance.getSlot('Sections')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Titolo e voci sono ora configurabili. L'`id` (`layer-01|02|03`) resta un
@@ -57,10 +63,10 @@ export default {
       <div class="drilldown-layer-wrap drilldown-layer-wrap-visible">
         <div class="drilldown-section-wrap">
           <div class="drilldown-section">
-            <div class="drilldown-section-obj">
+            ${content === 'sections' ? sezioni : figma.code`<div class="drilldown-section-obj">
               <h3>${heading}</h3>
               <ul>${items}</ul>
-            </div>
+            </div>`}
           </div>
         </div>
       </div>

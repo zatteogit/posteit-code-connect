@@ -166,6 +166,18 @@
      "type": "SLOT",
      "options": null
     },
+    "Secondary#23727:2": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Primary#23727:3": {
+     "type": "SLOT",
+     "options": null
+    },
+    "has-secondary#23727:32": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "responsive": {
      "type": "VARIANT",
      "options": [
@@ -185,7 +197,8 @@
      "options": [
       "center",
       "right",
-      "left"
+      "left",
+      "flow"
      ]
     }
    }
@@ -3306,6 +3319,14 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "has-link#23679:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "has-button#23683:17": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
@@ -3793,13 +3814,18 @@
      "type": "SLOT",
      "options": null
     },
+    "Sections#23663:2": {
+     "type": "SLOT",
+     "options": null
+    },
     "content": {
      "type": "VARIANT",
      "options": [
       "custom",
       "root",
       "category",
-      "detail"
+      "detail",
+      "sections"
      ]
     }
    }
@@ -3831,7 +3857,12 @@
   "11317:460": {
    "name": "drilldown-separator",
    "type": "COMPONENT",
-   "props": {}
+   "props": {
+    "Label#23663:0": {
+     "type": "TEXT",
+     "options": null
+    }
+   }
   },
   "11465:333": {
    "name": "header-cart-bar",

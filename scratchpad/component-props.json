@@ -36,6 +36,9 @@
    ],
    "9187:14807": [
     "Buttons#14575:0",
+    "Secondary#23727:2",
+    "Primary#23727:3",
+    "has-secondary#23727:32",
     "responsive",
     "layout",
     "align"
@@ -719,6 +722,8 @@
     "Icon Type#12025:0",
     "Focus Ring#12543:13",
     "has-suffix#23228:0",
+    "has-link#23679:0",
+    "has-button#23683:17",
     "state",
     "feedback",
     "content"
@@ -821,6 +826,7 @@
    "18118:2971": [
     "Heading#18118:0",
     "Items#18118:1",
+    "Sections#23663:2",
     "content"
    ],
    "14812:1547": [
@@ -828,7 +834,9 @@
     "breakpoint",
     "state"
    ],
-   "11317:460": [],
+   "11317:460": [
+    "Label#23663:0"
+   ],
    "11465:333": [
     "state"
    ],
