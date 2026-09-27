@@ -1,212 +1,356 @@
-{
-  "page": "Carousels",
-  "guida": "carousel",
-  "set": [
-    "banner-campaign",
-    "banner-campaign-slide",
-    "carousel-services",
-    "carousel-services-item",
-    "hero-homepage-slide"
-  ],
-  "occhiello": "DISPLAY  ·  COMPONENT",
-  "titolo": "Carousels",
-  "intro": "I contenuti che scorrono in orizzontale. Sono tre caroselli con tre compiti: la fascia delle campagne, le operazioni veloci dell’area personale e le slide grandi della homepage. Frecce e puntini non si compongono a mano: li porta il carosello, e si accendono quando i contenuti sono più d’uno.",
-  "classi": ".campaign-alfa · .campaign-scroll · .slick-scroll-items-evidence · .keybtn · .slick-dots · .slick-arrow",
-  "anatomia": {
-    "blocco": "banner-campaign anatomy",
-    "intro": "Pannello, slide, frecce e puntini: le frecce stanno dentro il pannello, i puntini fuori, sotto."
-  },
-  "configurazioni": {
-    "intro": "Sette configurazioni. Per la fascia delle campagne la domanda è una sola: le campagne sono più d’una? Il lato dell’immagine è una scelta di ritmo con le fasce vicine.",
-    "voci": [
-      {
-        "nome": "Campagne a scorrimento",
-        "set": "banner-campaign",
-        "valori": {
-          "has carousel": true,
-          "position": "left",
-          "breakpoint": "lg"
-        },
-        "chip": [
-          "has carousel:on",
-          "position=left"
-        ],
-        "testo": "Più campagne nello stesso spazio: frecce nel pannello e puntini sotto, accesi insieme."
-      },
-      {
-        "nome": "Campagna singola",
-        "set": "banner-campaign",
-        "valori": {
-          "has carousel": false,
-          "position": "right",
-          "breakpoint": "lg"
-        },
-        "chip": [
-          "has carousel:off",
-          "position=right"
-        ],
-        "testo": "Una campagna sola: niente frecce né puntini, il pannello resta fermo."
-      },
-      {
-        "nome": "Slide di campagna",
-        "set": "banner-campaign-slide",
-        "valori": {
-          "position": "left",
-          "breakpoint": "sm-md-lg",
-          "show-spec": false
-        },
-        "chip": [
-          "position=left"
-        ],
-        "testo": "Il contenuto di una campagna: titolo, frase d’apertura, testo e nota legale. Va nello slot della fascia, una per campagna."
-      },
-      {
-        "nome": "Operazioni veloci",
-        "set": "carousel-services",
-        "valori": {
-          "breakpoint": "md-lg"
-        },
-        "chip": [
-          "breakpoint=md-lg"
-        ],
-        "testo": "Le scorciatoie dell’area personale: icone con l’etichetta che scorrono, con le frecce in alto a destra."
-      },
-      {
-        "nome": "Voce operazione",
-        "set": "carousel-services-item",
-        "valori": {
-          "size": "large",
-          "State": "enabled"
-        },
-        "chip": [
-          "size=large"
-        ],
-        "testo": "Illustrazione tonda ed etichetta. Sulle 5 pagine che le usano le voci sono sempre nella forma grande."
-      },
-      {
-        "nome": "Slide dell’homepage",
-        "set": "hero-homepage-slide",
-        "valori": {
-          "breakpoint": "lg"
-        },
-        "chip": [
-          "breakpoint=lg"
-        ],
-        "testo": "Il carosello grande in apertura: titolo, dettagli, nota e bottone. L’avanzamento lo dicono le pillole che si riempiono."
-      },
-      {
-        "nome": "Puntino corrente",
-        "set": "carousel-dot",
-        "valori": {
-          "state": "current",
-          "hover": "no"
-        },
-        "chip": [
-          "state=current"
-        ],
-        "testo": "La pillola più lunga dice a che punto si è; le altre sono i contenuti che restano."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "I pezzi dei caroselli stanno su 15 pagine in tutto: la fascia delle campagne è il più diffuso (8 pagine), i puntini compaiono su 10.",
-    "righe": [
-      {
-        "voce": "Campagne a scorrimento",
-        "pagine": "brand, cerca, home, landing, premium, scheda-default, serv-online-pagamenti: 7 pagine",
-        "perche": "Le pagine di ingresso ospitano più promozioni nello stesso spazio."
-      },
-      {
-        "voce": "Campagna singola",
-        "pagine": "landing, premium, scheda-default, serv-online-spedizioni: 4 pagine",
-        "perche": "Una promozione legata al prodotto della pagina, da non confondere con le altre."
-      },
-      {
-        "voce": "Operazioni veloci",
-        "pagine": "bpol/carte, bpol/conti, brand, home, index: 5 pagine",
-        "perche": "Porta a un tocco le operazioni più frequenti, senza passare dal menu."
-      },
-      {
-        "voce": "Slide dell’homepage",
-        "pagine": "home, landing, milano-cortina, premium: 4 pagine",
-        "perche": "L’apertura delle pagine che presentano più di un messaggio principale."
-      },
-      {
-        "voce": "Puntino corrente",
-        "pagine": "a02, brand, cerca, home, index, landing, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni: 10 pagine",
-        "perche": "Ogni carosello a più contenuti dice dove si è e quanti ne restano."
-      }
-    ]
-  },
-  "bande": {
-    "xs": "Campagne: l’immagine va sopra il testo, a tutta larghezza. Operazioni veloci: quattro voci per volta.",
-    "sm": "Campagne: immagine e testo affiancati. Operazioni veloci: sei voci.",
-    "md": "La colonna dell’immagine si allarga (456). Operazioni veloci: otto voci.",
-    "lg": "Colonna dell’immagine a 500; operazioni veloci sempre otto, con le voci più larghe."
-  },
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Con più campagne accendi has carousel: frecce e puntini arrivano insieme, come nel kit.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "banner-campaign",
-            "valori": {
-              "has carousel": true,
-              "position": "left",
-              "breakpoint": "lg"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Tenere frecce o puntini su una campagna sola: promettono altri contenuti che non ci sono.",
-          "fonte": "Dal kit",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Nelle operazioni veloci lascia intravedere la voce successiva: è il segnale che la riga scorre.",
-          "fonte": "Raccomandazione",
-          "esempio": {
-            "set": "carousel-services",
-            "valori": {
-              "breakpoint": "xs"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Una fila con meno voci di quante ne stanno nella riga: resta un vuoto in fondo e le frecce non portano da nessuna parte.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Etichette di operazione brevi, al massimo su due righe: le voci vengono pareggiate sulla più alta.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "carousel-services-item",
-            "valori": {
-              "size": "large",
-              "State": "enabled"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Un’etichetta su tre righe: alza tutta la fila e spinge giù la pagina.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+[
+  {
+    "page": "Carousels",
+    "sezione": "Carousels",
+    "guida": "banner-campaign",
+    "set": [
+      "banner-campaign",
+      "banner-campaign-slide",
+      ".carousel-arrows",
+      ".carousel-dots",
+      "carousel-dot"
     ],
-    "buone_pratiche": [
-      "Il primo contenuto di un carosello è quello che quasi tutti vedranno: mettici il più importante.",
-      "Una campagna, un messaggio e un bottone: la nota legale sta nella slide, non fuori.",
-      "Alterna il lato dell’immagine fra fasce vicine: due campagne con l’immagine dallo stesso lato si leggono come una sola.",
-      "Nella tavola mostra il primo contenuto: lo stato di partenza è quello che l’utente trova."
-    ]
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Banner campaign",
+    "intro": "La fascia delle campagne promozionali: un pannello con l’immagine da un lato e il testo dall’altro. Ogni campagna è una banner-campaign-slide nello slot; con più campagne il pannello diventa un carosello, con le frecce dentro e i puntini sotto.",
+    "classi": ".campaign-alfa · .campaign-alfa-left · .campaign-alfa-right · .campaign-scroll · .slick-dots",
+    "anatomia": {
+      "blocchi": [
+        "banner-campaign anatomy"
+      ],
+      "intro": "Il pannello contiene la slide e le frecce; i puntini stanno fuori, sotto."
+    },
+    "configurazioni": {
+      "intro": "La domanda che decide è una sola: le campagne sono più d’una? Il lato dell’immagine è una scelta di ritmo con le fasce vicine; frecce e puntini arrivano col carosello.",
+      "voci": [
+        {
+          "nome": "Campagne a scorrimento",
+          "set": "banner-campaign",
+          "valori": {
+            "has carousel": true,
+            "position": "left",
+            "breakpoint": "lg"
+          },
+          "chip": [
+            "has carousel:on",
+            "position=left"
+          ],
+          "testo": "Più campagne nello stesso spazio: frecce nel pannello e puntini sotto, accesi insieme."
+        },
+        {
+          "nome": "Campagna singola",
+          "set": "banner-campaign",
+          "valori": {
+            "has carousel": false,
+            "position": "right",
+            "breakpoint": "lg"
+          },
+          "chip": [
+            "has carousel:off",
+            "position=right"
+          ],
+          "testo": "Una campagna sola, con l’immagine a destra: il pannello resta fermo."
+        },
+        {
+          "nome": "Campagna singola a sinistra",
+          "set": "banner-campaign",
+          "valori": {
+            "has carousel": false,
+            "position": "left",
+            "breakpoint": "lg"
+          },
+          "chip": [
+            "has carousel:off",
+            "position=left"
+          ],
+          "testo": "La stessa, con l’immagine a sinistra: serve ad alternare i lati quando le campagne si susseguono in pagina."
+        },
+        {
+          "nome": "Slide di campagna",
+          "set": "banner-campaign-slide",
+          "valori": {
+            "position": "left",
+            "breakpoint": "sm-md-lg",
+            "show-spec": false
+          },
+          "chip": [
+            "position=left"
+          ],
+          "testo": "Il contenuto di una campagna: titolo, frase d’apertura, testo, bottone e nota legale. Una per campagna, nello slot della fascia; il lato va d’accordo con quello del pannello."
+        },
+        {
+          "nome": "Frecce alla partenza",
+          "set": ".carousel-arrows",
+          "valori": {
+            "active": "next"
+          },
+          "chip": [
+            "active=next"
+          ],
+          "testo": "Sulla prima campagna la freccia indietro è spenta: si può solo andare avanti."
+        },
+        {
+          "nome": "Puntino corrente",
+          "set": "carousel-dot",
+          "valori": {
+            "state": "current",
+            "hover": "no"
+          },
+          "chip": [
+            "state=current"
+          ],
+          "testo": "La pillola più lunga dice a che punto si è; le altre sono le campagne che restano."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "La fascia sta su 8 pagine, quasi tutte d’ingresso: il carosello ha sempre l’immagine a sinistra, la campagna singola sta dai due lati.",
+      "righe": [
+        {
+          "voce": "Campagne a scorrimento",
+          "pagine": "brand, cerca, home, landing, premium, scheda-default, serv-online-pagamenti: 7 pagine",
+          "perche": "Le pagine d’ingresso ospitano più promozioni nello stesso spazio."
+        },
+        {
+          "voce": "Campagna singola",
+          "pagine": "landing, premium, scheda-default, serv-online-spedizioni: 4 pagine",
+          "perche": "Una promozione legata al prodotto della pagina."
+        },
+        {
+          "voce": "Campagna singola a sinistra",
+          "pagine": "landing, premium, scheda-default: 3 pagine",
+          "perche": "Segue un’altra campagna in pagina: il lato si alterna."
+        },
+        {
+          "voce": "Slide di campagna",
+          "pagine": "le stesse 8 pagine della fascia",
+          "perche": "Ogni fascia ne porta almeno una."
+        },
+        {
+          "voce": "Frecce alla partenza · Puntino corrente",
+          "pagine": "frecce su 6 pagine, puntini su 10, sempre sul primo contenuto",
+          "perche": "Frecce e puntini sono gli stessi di tutti i caroselli del kit, e la tavola mostra lo stato di partenza."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "L’immagine va sopra il testo, a tutta larghezza; il testo si allunga quanto serve. Il pannello perde l’ombra.",
+      "sm": "Immagine e testo affiancati, alti 360; la colonna dell’immagine è larga 350.",
+      "md": "Colonna dell’immagine a 456.",
+      "lg": "Colonna dell’immagine a 500."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Con più campagne accendi has carousel: frecce e puntini arrivano insieme, come nel kit.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "banner-campaign",
+              "valori": {
+                "has carousel": true,
+                "position": "left",
+                "breakpoint": "lg"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Frecce o puntini su una campagna sola: promettono altri contenuti che non ci sono. Nel kit le campagne singole non li hanno mai.",
+            "fonte": "Dal kit",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Scrivi testi brevi: da sm la colonna del testo è alta 360, e ciò che non ci sta scorre dentro il pannello.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "banner-campaign-slide",
+              "valori": {
+                "position": "left",
+                "breakpoint": "sm-md-lg",
+                "show-spec": false
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Un testo lungo: il bottone e la nota legale finiscono fuori vista, e bisogna scorrere dentro la fascia per trovarli.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "La prima campagna è quella che quasi tutti vedranno: mettici la più importante.",
+        "Una campagna, un messaggio e un bottone; la nota legale sta nella slide e lascia libero l’angolo delle frecce.",
+        "Prepara due tagli dell’immagine: il kit ne usa uno per il telefono, dove sta sopra il testo, e uno da sm in su.",
+        "Alterna il lato dell’immagine fra campagne vicine: due con l’immagine dallo stesso lato si leggono come una sola."
+      ]
+    }
+  },
+  {
+    "page": "Carousels",
+    "sezione": "Carousels",
+    "guida": "carousel-services",
+    "set": [
+      "carousel-services",
+      "carousel-services-item"
+    ],
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Carousel services",
+    "intro": "La fila delle scorciatoie: illustrazioni tonde con l’etichetta sotto, che scorrono in orizzontale con le frecce in alto a destra. Sulle pagine pubbliche si chiama «Servizi in evidenza», nell’area personale «Operazioni veloci». Le voci vanno nello slot services; la variante dice quante se ne vedono.",
+    "classi": ".slick-scroll · .slick-scroll-items-evidence · .keybtn · .keybtn-large",
+    "anatomia": {
+      "blocchi": [
+        "carousel-services anatomy"
+      ],
+      "intro": "Le voci affiancate senza spazio fra loro, e le frecce sopra la fila."
+    },
+    "configurazioni": {
+      "intro": "Una variante per banda, perché cambia quante voci stanno in vista; e due forme della voce.",
+      "voci": [
+        {
+          "nome": "Fila da telefono",
+          "set": "carousel-services",
+          "valori": {
+            "breakpoint": "xs"
+          },
+          "chip": [
+            "breakpoint=xs"
+          ],
+          "testo": "Poche voci in vista, l’ultima tagliata: dice che la fila continua."
+        },
+        {
+          "nome": "Fila da tablet",
+          "set": "carousel-services",
+          "valori": {
+            "breakpoint": "sm"
+          },
+          "chip": [
+            "breakpoint=sm"
+          ],
+          "testo": "Sei voci in vista."
+        },
+        {
+          "nome": "Fila da desktop",
+          "set": "carousel-services",
+          "valori": {
+            "breakpoint": "md-lg"
+          },
+          "chip": [
+            "breakpoint=md-lg"
+          ],
+          "testo": "Otto voci in vista, a md e a lg."
+        },
+        {
+          "nome": "Voce grande",
+          "set": "carousel-services-item",
+          "valori": {
+            "size": "large",
+            "State": "enabled"
+          },
+          "chip": [
+            "size=large"
+          ],
+          "testo": "Illustrazione a 80 ed etichetta: la forma di tutte le voci del carosello."
+        },
+        {
+          "nome": "Voce piccola",
+          "set": "carousel-services-item",
+          "valori": {
+            "size": "default",
+            "State": "enabled"
+          },
+          "chip": [
+            "size=default"
+          ],
+          "testo": "Illustrazione a 64, a parità di altezza: nel kit sta fuori dal carosello."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Il carosello sta su 5 pagine, con dieci voci che si ripetono identiche.",
+      "righe": [
+        {
+          "voce": "Fila da telefono · da tablet · da desktop",
+          "pagine": "bpol/carte, bpol/conti, brand, home, index: 5 pagine",
+          "perche": "Porta a un tocco i servizi più usati, senza passare dal menu."
+        },
+        {
+          "voce": "Voce grande",
+          "pagine": "le stesse 5 pagine",
+          "perche": "Tutte le voci del carosello sono nella forma grande."
+        },
+        {
+          "voce": "Voce piccola",
+          "pagine": "Nessuna tavola la usa nel carosello.",
+          "perche": "Nel kit compare su brand a xs, tre voci affiancate al posto delle card con icona."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Tre voci e mezza in vista; le frecce fanno avanzare di tre.",
+      "sm": "Sei voci, si avanza di tre.",
+      "md": "Otto voci, si avanza di otto.",
+      "lg": "Come md."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Lascia intravedere la voce successiva: sul telefono il kit ne mostra tre e mezza, e la mezza dice che la fila scorre.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "carousel-services",
+              "valori": {
+                "breakpoint": "xs"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Una fila che finisce a filo del bordo: sembra completa, e nessuno la fa scorrere.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Etichette al massimo su due righe: il kit le spezza a mano e pareggia tutte le voci sulla più alta, anche sul telefono.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "carousel-services-item",
+              "valori": {
+                "size": "large",
+                "State": "enabled"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Un’etichetta su tre righe: alza tutta la fila e spinge giù la pagina.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Tutte le voci nella stessa forma, quella grande.",
+            "fonte": "Dal kit",
+            "esempio": null
+          },
+          "evitare": {
+            "testo": "Mescolare le due forme nella fila: le illustrazioni cambiano misura e le etichette non stanno più in riga.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Le prime voci sono quelle che tutti vedono: mettici i servizi più usati.",
+        "Un servizio per voce, nominato con un oggetto o un’azione breve: «Invio pacchi», «Bollo auto».",
+        "Le frecce non si compongono: le porta il carosello."
+      ]
+    }
   }
-}
+]

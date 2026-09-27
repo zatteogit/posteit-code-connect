@@ -1,105 +1,698 @@
-{
-  "page": "Body sections",
-  "guida": "content",
-  "set": ["content-panel", "content-cards", "content-outcome", "content-search", "abstract-search", "content-stepper", "content-showcase", "content-campaign"],
-  "occhiello": "CONTENT SECTIONS  ·  CONTENT",
-  "titolo": "Body sections",
-  "intro": "Le fasce del corpo pagina: il guscio che porta il contenuto sulla griglia, con il suo container e il suo stacco verticale. Si compone mettendo una fascia dopo l’altra e riempiendone gli slot; la scelta che conta è la colonna — piena o stretta — perché decide quanto spazio ha il pannello e come si allinea a ciò che sta sopra e sotto.",
-  "classi": ".content · .content-wrap · .container · .content-heading · .content-multiwrap · #content-outcome",
-  "anatomia": null,
-  "configurazioni": {
-    "intro": "Sei fasce coprono le pagine del kit. Le prime due sono il corpo di quasi tutto; le altre aprono o chiudono un tipo di pagina preciso.",
-    "voci": [
-      {
-        "nome": "Pannello stretto",
-        "set": "content-panel",
-        "valori": { "column": "narrow" },
-        "chip": ["column=narrow"],
-        "testo": "Dieci colonne centrate: è la misura dei moduli e dei testi da leggere. Il pannello va nello slot Panel Narrow."
-      },
-      {
-        "nome": "Pannello pieno",
-        "set": "content-panel",
-        "valori": { "column": "full" },
-        "chip": ["column=full"],
-        "testo": "Tutta la riga del container, nello slot Panel Full: per tabelle, confronti e contenuti che hanno bisogno di larghezza."
-      },
-      {
-        "nome": "Raccolta di card con titolo",
-        "set": "content-cards",
-        "valori": { "wrap": "standalone", "has-title": true },
-        "chip": ["wrap=standalone", "has-title:on"],
-        "testo": "Il titolo della fascia sopra le card, che stanno nello slot cards. Spegni has-title quando la fascia continua quella precedente."
-      },
-      {
-        "nome": "Raccolta di card su fondo",
-        "set": "content-cards",
-        "valori": { "wrap": "multiwrap", "has-title": true },
-        "chip": ["wrap=multiwrap"],
-        "testo": "La stessa fascia dentro un gruppo che dipinge il fondo: cambia la classe del wrap, non la struttura."
-      },
-      {
-        "nome": "Apertura di ricerca",
-        "set": "abstract-search",
-        "valori": { "breakpoint": "responsive" },
-        "chip": ["breakpoint=responsive"],
-        "testo": "Il titolo centrato e la barra di ricerca larga quanto la colonna. Per i risultati sotto c’è content-search, che porta il campo col suo contesto."
-      },
-      {
-        "nome": "Esito",
-        "set": "content-outcome",
-        "valori": {},
-        "chip": [],
-        "testo": "La fascia che chiude un flusso e dice com’è andata. Il messaggio e l’illustrazione stanno nello slot wrap."
-      },
-      {
-        "nome": "Stepper",
-        "set": "content-stepper",
-        "valori": {},
-        "chip": [],
-        "testo": "La barra dei passi di un flusso, nella stessa colonna stretta del pannello che segue: così passi e modulo restano allineati."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "content-panel sta in 30 pagine del kit: è la fascia che si usa di più. Le altre sono legate a un tipo di pagina.",
-    "righe": [
-      { "voce": "Pannello stretto", "pagine": "schede prodotto A e B, home, landing, premium, ricerca, assistenza, hub, servizi online: 29 pagine", "perche": "La misura di lettura: un pannello più largo di dieci colonne diventa difficile da seguire." },
-      { "voce": "Pannello pieno", "pagine": "home, landing, premium, brand, cerca, documentale, scheda-default, servizi online: 9 pagine", "perche": "Contenuti larghi per natura, che su dieci colonne andrebbero a capo o scorrerebbero." },
-      { "voce": "Raccolta di card con titolo", "pagine": "landing, premium: 2 pagine (con e senza titolo)", "perche": "Le pagine d’ingresso presentano i servizi a gruppi." },
-      { "voce": "Raccolta di card su fondo", "pagine": "Nessuna tavola usa la variante multiwrap.", "perche": "Nel kit la forma esiste (.content-wrap.content-bg dentro una .content-multiwrap), ma le tavole non la compongono con questo set." },
-      { "voce": "Apertura di ricerca", "pagine": "cerca, cerca-mappa, cerca-mappa-risultati, cerca-risultati, cerca-risultati-luoghi: 5 pagine (content-search su cerca-risultati e cerca-risultati-luoghi)", "perche": "Chi cerca deve trovare il campo prima di ogni altra cosa." },
-      { "voce": "Esito", "pagine": "form-esito-01: 1 pagina", "perche": "L’ultima pagina di un modulo." },
-      { "voce": "Stepper", "pagine": "Nessuna tavola: nel kit la fascia c’è su form-01, form-privacy e vol-01.", "perche": "Serve ai flussi a più passi." }
-    ]
-  },
-  "bande": {
-    "xs": "Il container è fluido e ogni pannello va a tutta larghezza. La fascia d’esito diventa gialla, con 32 sopra e 40 sotto.",
-    "sm": "Container 744. Il pannello stretto rende come quello pieno: la colonna di dieci si applica solo da md.",
-    "md": "Container 964; il pannello stretto prende dieci colonne, centrato.",
-    "lg": "Container 1164, stessa ricetta di md."
-  },
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": { "testo": "Metti il contenuto nello slot della fascia: container, riga e colonna li porta lei, e il pannello si allinea da solo a quelli sopra e sotto.", "fonte": "Raccomandazione", "esempio": { "set": "content-panel", "valori": { "column": "narrow" } } },
-        "evitare": { "testo": "Costruire la fascia con frame a mano: a ogni cambio di banda il pannello perde la sua colonna e la pagina si disallinea.", "fonte": "Raccomandazione", "esempio": null }
-      },
-      {
-        "fare": { "testo": "Guarda il pannello stretto a sm prima di giudicarlo: lì è largo come quello pieno, ed è il kit.", "fonte": "Dal kit", "esempio": { "set": "content-panel", "valori": { "column": "narrow" } } },
-        "evitare": { "testo": "Passare a column=full per «allargare» una pagina a sm: non cambia niente lì, e da md il pannello esce dalla misura di lettura.", "fonte": "Raccomandazione", "esempio": null }
-      },
-      {
-        "fare": { "testo": "Fra due gruppi su fondo consecutivi lascia lavorare lo stacco del kit: il secondo risale di 32 verso il primo.", "fonte": "Dal kit", "esempio": null },
-        "evitare": { "testo": "Aggiungere spazio fra le fasce per separarle: il gruppo si spezza in blocchi che il kit non ha.", "fonte": "Raccomandazione", "esempio": null }
-      }
+[
+  {
+    "page": "Body sections",
+    "sezione": "Content outcome",
+    "guida": "content-outcome",
+    "set": [
+      "content-outcome"
     ],
-    "buone_pratiche": [
-      "Una fascia, un tema: se un pannello parla di due cose, sono due fasce.",
-      "Scegli la colonna guardando il contenuto più largo del pannello, non il testo.",
-      "Il titolo di fascia introduce ciò che segue; non ripete il titolo della pagina.",
-      "Tieni la stessa colonna nei passi di un flusso: stepper, pannello e bottoni devono stare nella stessa misura."
-    ]
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Content outcome",
+    "intro": "La fascia che chiude un flusso e dice com’è andata. Porta nello slot wrap il pannello d’esito — titolo, illustrazione, messaggio e un’azione — ed è l’ultima cosa della pagina prima del footer.",
+    "classi": "#content-outcome · .content · .main-pills-xs-basic",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Una configurazione sola: la fascia non ha varianti, e a cambiare con la banda sono il fondo e lo spazio, che segue da sé.",
+      "voci": [
+        {
+          "nome": "Esito",
+          "set": "content-outcome",
+          "valori": {},
+          "chip": [],
+          "testo": "Nello slot wrap va il componente outcome. La fascia porta la colonna — dieci colonne centrate da sm — e lo stacco sopra e sotto."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "content-outcome sta in 1 pagina del kit: la sola schermata d’esito del censimento.",
+      "righe": [
+        {
+          "voce": "Esito",
+          "pagine": "form-esito-01: 1 pagina.",
+          "perche": "È l’ultima pagina del modulo generico: conferma che l’account è stato creato e riporta alla home."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "La fascia diventa gialla, con 32 sopra e 40 sotto. Il pannello perde fondo, bordo e padding laterale: l’esito sta direttamente sul giallo.",
+      "sm": "Fondo della pagina, 64 sopra e sotto. Il pannello torna una card bianca, su dieci colonne centrate.",
+      "md": "Stessa ricetta di sm, su un container di 964.",
+      "lg": "Stessa ricetta di sm, su un container di 1164."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "A xs lascia che l’esito stia sul giallo della fascia: il pannello dentro è della forma che a quella banda sparisce, e il messaggio va a filo del container.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-outcome",
+              "valori": {}
+            }
+          },
+          "evitare": {
+            "testo": "Mettere nello slot un pannello che resta una card anche a xs: sul giallo compare un riquadro bianco che il kit non ha, e l’esito sembra un avviso dentro la pagina.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Usala come ultima pagina del flusso, senza stepper sopra: l’esito non è un passo, e il kit non lo conta.",
+            "fonte": "Dal kit",
+            "esempio": null
+          },
+          "evitare": {
+            "testo": "Usarla per un messaggio a metà percorso: il giallo e il titolo grande si leggono come la fine, e chi compila si ferma lì.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Il titolo dell’esito è il titolo della pagina: nel kit è l’h1, quindi niente intestazione sopra la fascia.",
+        "Un’azione sola, che porta fuori dal flusso: chi ha finito non deve scegliere fra due strade.",
+        "L’illustrazione conferma l’esito, non lo decora: una per stato, la stessa per tutti i flussi che finiscono allo stesso modo."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Showcase",
+    "guida": "content-showcase",
+    "set": [
+      "content-showcase"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Showcase",
+    "intro": "La fascia vetrina: un pannello con immagine e testo affiancati, per presentare un prodotto o un tema a metà pagina. Porta la vetrina già nella sua colonna — dieci colonne centrate da md — e la scelta che conta è la banda, perché a xs immagine e testo si impilano.",
+    "classi": ".content · .main-pills-showcase · .mode-img-top · .mode-img-bottom",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Le varianti sono le quattro bande. Si sceglie quella della tavola: la struttura cambia una volta sola, fra xs e sm.",
+      "voci": [
+        {
+          "nome": "Impilata",
+          "set": "content-showcase",
+          "valori": {
+            "breakpoint": "xs"
+          },
+          "chip": [
+            "breakpoint=xs"
+          ],
+          "testo": "L’immagine in una fascia alta 275 sopra, il testo centrato sotto. Per le tavole mobile."
+        },
+        {
+          "nome": "Affiancata",
+          "set": "content-showcase",
+          "valori": {
+            "breakpoint": "sm"
+          },
+          "chip": [
+            "breakpoint=sm"
+          ],
+          "testo": "Immagine larga 278 accanto al testo, su tutta la riga del container: a sm la colonna di dieci non si applica ancora."
+        },
+        {
+          "nome": "Affiancata, colonna stretta",
+          "set": "content-showcase",
+          "valori": {
+            "breakpoint": "lg"
+          },
+          "chip": [
+            "breakpoint=lg"
+          ],
+          "testo": "La stessa vetrina su dieci colonne centrate, come a md: il testo guadagna aria, l’immagine resta della sua misura."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Nessuna tavola del censimento usa ancora questa fascia: la vetrina che porta, panel-showcase, sta in 2 pagine.",
+      "righe": [
+        {
+          "voce": "Affiancata",
+          "pagine": "Nessuna tavola: panel-showcase sta su brand e scheda-default (2 pagine), composto senza questa fascia.",
+          "perche": "Le schede di prodotto e la pagina di marca alternano vetrine a destra e a sinistra per scandire il racconto."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Immagine sopra, alta 275 e centrata; testo e bottoni centrati sotto.",
+      "sm": "Immagine accanto al testo, pannello alto almeno 270, su tutta la riga.",
+      "md": "Dieci colonne centrate.",
+      "lg": "Dieci colonne centrate, su un container di 1164."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Alterna il lato dell’immagine fra una vetrina e la successiva: nel kit la scheda prodotto ne mette più d’una in fila, e il cambio di lato le separa.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-showcase",
+              "valori": {
+                "breakpoint": "lg"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Due vetrine consecutive con l’immagine dallo stesso lato: diventano una colonna di foto e una di testo, e si leggono come una tabella.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Sulle tavole mobile usa la variante xs: è lì che l’immagine passa sopra il testo.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-showcase",
+              "valori": {
+                "breakpoint": "xs"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Stringere la variante affiancata fino alla misura del telefono: il testo resta in una colonna di pochi caratteri accanto a una foto di 278.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Scegli un’immagine che regga il taglio: a xs se ne vede una fascia centrata, da sm una colonna stretta.",
+        "Il testo di una vetrina è breve — un titolo, due righe, un’azione — perché accanto all’immagine l’altezza è quella della foto.",
+        "Una vetrina presenta, non spiega: le condizioni e i dettagli stanno in un pannello sotto."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Banner campaign",
+    "guida": "content-campaign",
+    "set": [
+      "content-campaign"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Banner campaign",
+    "intro": "La fascia della campagna promozionale: il banner a tutta la riga del container, dentro un contenitore trasparente che non aggiunge né card né ombra. Il banner si vede da sé; la fascia gli dà solo la colonna piena e lo stacco dalle fasce vicine.",
+    "classi": ".content · .main-pills-basic · .campaign-alfa · .campaign-scroll",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Le varianti sono le bande, e la struttura cambia fra xs e sm: sopra, foto e testo stanno affiancati.",
+      "voci": [
+        {
+          "nome": "Impilata",
+          "set": "content-campaign",
+          "valori": {
+            "breakpoint": "xs"
+          },
+          "chip": [
+            "breakpoint=xs"
+          ],
+          "testo": "Foto a tutta larghezza sopra, testo sotto; il banner ha un filo sottile e niente ombra."
+        },
+        {
+          "nome": "Affiancata",
+          "set": "content-campaign",
+          "valori": {
+            "breakpoint": "lg"
+          },
+          "chip": [
+            "breakpoint=lg"
+          ],
+          "testo": "Foto di 500 accanto al riquadro di testo, alto 360 a tutte le bande da sm: se il testo non ci sta, scorre dentro il riquadro."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Nessuna tavola del censimento usa ancora questa fascia; il banner che porta, banner-campaign, sta in 8 pagine.",
+      "righe": [
+        {
+          "voce": "Affiancata e impilata",
+          "pagine": "Nessuna tavola: banner-campaign sta su brand, cerca, home, landing, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni (8 pagine), composto senza questa fascia.",
+          "perche": "Le pagine d’ingresso e le schede ospitano una promozione in corso fra un contenuto e l’altro."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Foto sopra a tutta larghezza, testo sotto con 16 di padding; filo #E2E2E6, nessuna ombra.",
+      "sm": "Foto 500×360 accanto al testo; il riquadro di testo è alto 360 e scorre se serve.",
+      "md": "Come sm, su un container di 964: al testo resta meno spazio che a lg.",
+      "lg": "Come sm, su un container di 1164."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Tieni il banner su tutta la riga: nel kit la campagna non sta mai in una colonna stretta.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-campaign",
+              "valori": {
+                "breakpoint": "lg"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Metterlo in un pannello stretto per allinearlo ai testi: la foto resta di 500 e al testo rimane una striscia che scorre.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Scrivi il testo per i 360 del riquadro: titolo, un’offerta, una nota, un’azione e il disclaimer.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          },
+          "evitare": {
+            "testo": "Allungare il testo contando sullo scorrimento: il disclaimer finisce sotto la piega del riquadro e nessuno lo legge.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Il contenitore è trasparente di proposito: la card la disegna il banner, e una seconda attorno la raddoppia.",
+        "Una campagna per fascia; più campagne insieme stanno nel carosello del banner, non in fasce consecutive.",
+        "La foto cambia fra xs e sm: prepara i due tagli, orizzontale largo per il telefono e più alto per il desktop."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Content cards",
+    "guida": "content-cards",
+    "set": [
+      "content-cards"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Content cards",
+    "intro": "La fascia che presenta una raccolta di card, con o senza titolo sopra. Le card stanno nello slot cards; la fascia porta il titolo, lo stacco e, se serve, il fondo. La scelta che conta è se la fascia sta da sola o è uno dei blocchi di un gruppo su fondo.",
+    "classi": ".content · .content-heading · .content-multiwrap · .content-bg",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Due scelte indipendenti: il titolo, e se la fascia sta da sola o dentro un gruppo. Qui le tre combinazioni che servono.",
+      "voci": [
+        {
+          "nome": "Con titolo",
+          "set": "content-cards",
+          "valori": {
+            "wrap": "standalone",
+            "has-title": true
+          },
+          "chip": [
+            "wrap=standalone",
+            "has-title:on"
+          ],
+          "testo": "La forma di partenza: il titolo della fascia sopra le card, nessun fondo."
+        },
+        {
+          "nome": "Senza titolo",
+          "set": "content-cards",
+          "valori": {
+            "wrap": "standalone",
+            "has-title": false
+          },
+          "chip": [
+            "wrap=standalone",
+            "has-title:off"
+          ],
+          "testo": "Quando la fascia prosegue il discorso di quella sopra e un titolo in più lo interromperebbe."
+        },
+        {
+          "nome": "Nel gruppo su fondo",
+          "set": "content-cards",
+          "valori": {
+            "wrap": "multiwrap",
+            "has-title": true
+          },
+          "chip": [
+            "wrap=multiwrap"
+          ],
+          "testo": "Uno dei blocchi di un gruppo che dipinge il fondo: cambia il ritmo, non la struttura. Sotto lascia 8, perché il blocco dopo continua lo stesso fondo."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "content-cards sta in 2 pagine del kit, entrambe d’ingresso, con e senza titolo.",
+      "righe": [
+        {
+          "voce": "Con titolo",
+          "pagine": "landing, premium: 2 pagine.",
+          "perche": "Le pagine d’ingresso presentano i servizi a gruppi, ognuno col suo nome."
+        },
+        {
+          "voce": "Senza titolo",
+          "pagine": "landing, premium: 2 pagine.",
+          "perche": "La prima raccolta segue l’apertura della pagina, che ha già detto di che cosa si parla."
+        },
+        {
+          "voce": "Nel gruppo su fondo",
+          "pagine": "Nessuna tavola usa wrap=multiwrap.",
+          "perche": "Nel kit la forma esiste dentro una .content-multiwrap, ma le tavole compongono quei gruppi con il loro componente."
+        }
+      ]
+    },
+    "bande": null,
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Spegni has-title quando la raccolta prosegue il pannello sopra: nella landing le prime card seguono il testo d’apertura, senza un titolo in mezzo.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-cards",
+              "valori": {
+                "wrap": "standalone",
+                "has-title": false
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Dare un titolo a ogni raccolta per abitudine: due titoli di fila, quello del pannello e quello della fascia, dicono due volte la stessa cosa.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Usa wrap=multiwrap solo per un blocco che sta dentro un gruppo su fondo.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "content-cards",
+              "valori": {
+                "wrap": "multiwrap",
+                "has-title": true
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Sceglierlo per una fascia isolata: dipinge un fondo che nessun altro blocco continua e lascia solo 8 sotto, attaccato alla fascia seguente.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Card dello stesso tipo nella stessa fascia: una raccolta mista non si confronta a colpo d’occhio.",
+        "Il titolo nomina il gruppo, non ripete quello della pagina.",
+        "Le colonne le decidono le card nello slot; la fascia non va stretta per farne stare meno."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Content panels",
+    "guida": "content-panel",
+    "set": [
+      "content-panel"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Content panels",
+    "intro": "La fascia con un pannello solo: la forma più comune del corpo pagina. Porta container, riga e colonna; il pannello si mette nello slot. La scelta che conta è la colonna — piena o stretta — perché decide quanto spazio ha il contenuto e come si allinea alle fasce sopra e sotto.",
+    "classi": ".content · .content-wrap · .container · .main-pills · .col-md-10",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Due configurazioni, una per colonna. Ognuna ha il suo slot: il pannello va in quello della colonna scelta.",
+      "voci": [
+        {
+          "nome": "Stretta",
+          "set": "content-panel",
+          "valori": {
+            "column": "narrow"
+          },
+          "chip": [
+            "column=narrow"
+          ],
+          "testo": "Dieci colonne centrate da md: la misura dei testi da leggere e dei moduli. Il pannello va nello slot Panel Narrow."
+        },
+        {
+          "nome": "Piena",
+          "set": "content-panel",
+          "valori": {
+            "column": "full"
+          },
+          "chip": [
+            "column=full"
+          ],
+          "testo": "Tutta la riga del container, nello slot Panel Full: per tabelle, confronti e contenuti larghi per natura."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "content-panel sta in 30 pagine del kit: è la fascia più usata. La colonna stretta è la regola, quella piena l’eccezione.",
+      "righe": [
+        {
+          "voce": "Stretta",
+          "pagine": "schede prodotto A e B, home, landing, premium, cerca, assistenza, hub, servizi online: 29 pagine.",
+          "perche": "La misura di lettura: oltre dieci colonne una riga di testo diventa difficile da seguire."
+        },
+        {
+          "voce": "Piena",
+          "pagine": "brand, cerca, documentale, home, landing, premium, scheda-default, servizi online: 9 pagine.",
+          "perche": "Contenuti che su dieci colonne andrebbero a capo o scorrerebbero."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Il container è fluido: tutte e due le colonne vanno a tutta larghezza.",
+      "sm": "Container 744. La colonna stretta rende come quella piena: la regola delle dieci colonne vale da md.",
+      "md": "Container 964; la stretta prende dieci colonne, centrata.",
+      "lg": "Container 1164, stessa ricetta di md."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Metti il pannello nello slot della fascia: container, riga e colonna li porta lei, e il pannello si allinea da solo a quelli sopra e sotto.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "content-panel",
+              "valori": {
+                "column": "narrow"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Ricostruire la fascia con frame a mano: al primo cambio di banda il pannello perde la colonna e la pagina si disallinea.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Guarda la colonna stretta a sm prima di giudicarla: lì è larga come la piena, ed è il kit.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-panel",
+              "valori": {
+                "column": "narrow"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Passare a column=full per allargare una pagina a sm: lì non cambia niente, e da md il pannello esce dalla misura di lettura.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "content-panel",
+              "valori": {
+                "column": "full"
+              }
+            }
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Una fascia, un tema: se un pannello parla di due cose, sono due fasce.",
+        "Scegli la colonna sul contenuto più largo del pannello, non sul testo.",
+        "Più pannelli dello stesso modulo possono stare nello stesso slot: lo stacco fra loro lo dà la fascia, 16 a xs e fino a 32 da md.",
+        "Nei flussi il kit restringe la colonna solo da lg: se la pagina ha uno stepper sopra, controlla che i due bordi coincidano a md."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Content search",
+    "guida": "content-search",
+    "set": [
+      "content-search",
+      "abstract-search"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Content search",
+    "intro": "La fascia che apre le pagine di ricerca: un titolo centrato e sotto il campo, prima di ogni altro contenuto. content-search è il guscio, con la tipografia d’apertura; abstract-search è il blocco che ci va dentro, titolo e barra.",
+    "classi": ".content.display-pop · .content-heading · .form-searchbar",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Due pezzi che si usano insieme: la fascia e il blocco nel suo slot wrap.",
+      "voci": [
+        {
+          "nome": "Fascia di ricerca",
+          "set": "content-search",
+          "valori": {},
+          "chip": [],
+          "testo": "Il guscio: container, colonna di dieci da md e la tipografia d’apertura. Nello slot wrap va abstract-search."
+        },
+        {
+          "nome": "Titolo e barra",
+          "set": "abstract-search",
+          "valori": {
+            "breakpoint": "responsive"
+          },
+          "chip": [
+            "breakpoint=responsive"
+          ],
+          "testo": "La domanda in Title — nel kit «Cosa stai cercando?» — e il campo con il bottone di ricerca. Una variante sola: si adatta alla banda da sé."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "abstract-search sta in 5 pagine del kit, tutte di ricerca; la fascia content-search lo porta in 2.",
+      "righe": [
+        {
+          "voce": "Fascia di ricerca",
+          "pagine": "cerca-risultati, cerca-risultati-luoghi: 2 pagine.",
+          "perche": "Nelle pagine di risultati il campo resta in testa, pronto per una nuova ricerca."
+        },
+        {
+          "voce": "Titolo e barra",
+          "pagine": "cerca, cerca-mappa, cerca-mappa-risultati, cerca-risultati, cerca-risultati-luoghi: 5 pagine (su tre, composto senza la fascia).",
+          "perche": "Chi arriva per cercare deve trovare il campo prima di ogni altra cosa."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Campo a tutta larghezza sotto il titolo.",
+      "sm": "Il campo si stringe a dieci colonne, centrato sotto il titolo.",
+      "md": "Anche la fascia prende dieci colonne: il campo sta in dieci di quelle dieci.",
+      "lg": "Il titolo passa alla tipografia d’apertura, più grande."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Formula il titolo come una domanda a chi cerca: nel kit è «Cosa stai cercando?», e il campo è la risposta.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "abstract-search",
+              "valori": {
+                "breakpoint": "responsive"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Un titolo che nomina la pagina («Ricerca»): ripete ciò che il campo dice già e non invita a scrivere.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Nelle pagine di risultati tieni la fascia in testa, col campo pronto: si corregge la ricerca senza tornare indietro.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-search",
+              "valori": {}
+            }
+          },
+          "evitare": {
+            "testo": "Spostare il campo sopra i risultati dentro un pannello: perde la tipografia d’apertura e diventa un filtro fra gli altri.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Un campo solo per pagina: due barre di ricerca non dicono quale cerca che cosa.",
+        "Il titolo è un h2 con la misura dell’h1: il titolo vero della pagina, nel kit, c’è ma è nascosto ai soli lettori di schermo.",
+        "Il segnaposto del campo dice dove si cerca («Cerca in Poste Italiane»), non ripete la domanda."
+      ]
+    }
+  },
+  {
+    "page": "Body sections",
+    "sezione": "Content stepper",
+    "guida": "content-stepper",
+    "set": [
+      "content-stepper"
+    ],
+    "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+    "titolo": "Content stepper",
+    "intro": "La fascia dello stepper, in testa a un flusso a più passi: sta fra l’intestazione della pagina e il pannello del modulo, nella stessa colonna del pannello. Non ha scelte: la colonna e lo stacco seguono la banda.",
+    "classi": "#content-stepper · .content · .col-lg-10 · .col-lg-push-1",
+    "anatomia": null,
+    "configurazioni": {
+      "intro": "Una configurazione sola: lo stepper dei flussi, nella sua colonna.",
+      "voci": [
+        {
+          "nome": "Stepper del flusso",
+          "set": "content-stepper",
+          "valori": {},
+          "chip": [],
+          "testo": "Porta lo stepper — etichetta del passo e barra — nella colonna dei moduli: piena fino a md, dieci colonne centrate a lg."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Nessuna tavola del censimento usa ancora questa fascia; lo stepper che porta sta in 3 pagine.",
+      "righe": [
+        {
+          "voce": "Stepper del flusso",
+          "pagine": "Nessuna tavola: stepper sta su form-01, form-privacy e vol-01 (3 pagine), composto senza questa fascia.",
+          "perche": "Sono i flussi a più schermate del kit: chi compila deve sapere quanto manca alla fine."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Colonna piena, nessuno stacco sopra.",
+      "sm": "Colonna piena, 32 sopra lo stepper.",
+      "md": "Ancora colonna piena: il restringimento dei flussi comincia a lg.",
+      "lg": "Dieci colonne centrate, come il pannello del modulo sotto."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Mettila subito sopra il pannello del modulo, con la stessa colonna: il bordo sinistro della barra e quello del pannello coincidono.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "content-stepper",
+              "valori": {}
+            }
+          },
+          "evitare": {
+            "testo": "Metterla sopra un content-panel column=narrow: quello si stringe da md, lo stepper da lg, e a md i due bordi non coincidono.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Toglila nella pagina d’esito: il flusso è finito, e il kit lì non mette lo stepper.",
+            "fonte": "Dal kit",
+            "esempio": null
+          },
+          "evitare": {
+            "testo": "Lasciarla al 100% sopra l’esito: aggiunge un passo che non c’è e ritarda il messaggio che conta.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Una fascia stepper per pagina, sempre nello stesso punto: chi passa da un passo all’altro la ritrova dove l’ha lasciata.",
+        "Lo stacco sopra lo porta la fascia da sm; non aggiungere spazio a mano.",
+        "Il flusso è lo stesso anche se cambiano i campi: tieni la stessa etichetta del flusso in ogni passo."
+      ]
+    }
   }
-}
+]

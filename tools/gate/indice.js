@@ -202,7 +202,7 @@ const read = F(body, 'chapter · Come si legge', 'VERTICAL', 40)
 await heading(read, 'COME SI LEGGE', 'Tre strati, tre colori', 'Ogni blocco del file porta in testa una pastiglia colorata: dice se quel pezzo si legge, si usa o vive dentro un altro. È la stessa pastiglia che trovi qui sotto.')
 const lanes = F(read, 'lanes', 'HORIZONTAL', GAP)
 const LANES = [
-  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, in cima alla sua page: anatomia, configurazioni, dove si usa nel kit, che cosa fare e che cosa evitare.']] },
+  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito prima della sua sezione: anatomia, configurazioni, dove si usa nel kit, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],
@@ -267,7 +267,7 @@ async function card(par, p) {
   rule(k)
   if (p.guides.length) {
     const s = F(k, 'section · Guide', 'VERTICAL', 10)
-    await T(s, 'Guida', '.documentation/label-strong', V['ink/strong'], 'hug')
+    await T(s, p.guides.length > 1 ? 'Guide' : 'Guida', '.documentation/label-strong', V['ink/strong'], 'hug')
     const w = F(s, 'items', 'HORIZONTAL', 6, { wrap: 6 })
     for (const gd of p.guides) await chip(w, gd.name, 'documentation', gd.id)
   }

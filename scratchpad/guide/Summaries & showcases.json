@@ -1,214 +1,631 @@
-{
-  "page": "Summaries & showcases",
-  "guida": "box-summary",
-  "set": [
-    "box-summary",
-    "summary-field",
-    "tile",
-    "tile-content",
-    "panel-showcase",
-    "object-related"
-  ],
-  "occhiello": "DISPLAY  ·  COMPONENT",
-  "titolo": "Summaries & showcases",
-  "intro": "I blocchi che mostrano dati già dati, e quelli che mettono in vetrina. Il riepilogo (box-summary) raccoglie le coppie etichetta-valore di un ordine o di un modulo; il riquadro con la riga di dati (tile) elenca conti, carte, messaggi; la vetrina (panel-showcase) accosta una fotografia grande a un testo; object-related rimanda a un contenuto vicino.",
-  "classi": ".box-summary · .box-rack · .box-receipt · .panel-tile · .tile-row · .main-pills-showcase · .object-related",
-  "anatomia": {
-    "blocco": "box-summary anatomy",
-    "intro": "Slot, campo e famiglia: la famiglia decide la cornice, i campi vanno nello slot in righe."
-  },
-  "configurazioni": {
-    "intro": "Otto configurazioni. Nel riepilogo la famiglia dice quanto il blocco si stacca dalla pagina; nella riga di dati il layout dice se la riga si seleziona.",
-    "voci": [
-      {
-        "nome": "Riepilogo",
-        "set": "box-summary",
-        "valori": {
-          "family": "default"
-        },
-        "chip": [
-          "family=default"
-        ],
-        "testo": "Le coppie etichetta-valore senza cornice: dentro un pannello che ne ha già una."
-      },
-      {
-        "nome": "Riepilogo in riquadro",
-        "set": "box-summary",
-        "valori": {
-          "family": "rack-grey"
-        },
-        "chip": [
-          "family=rack-grey"
-        ],
-        "testo": "Su fondo grigio, per staccare il riepilogo dal resto della pagina. rack-cyan fa lo stesso su azzurro, con l’illustrazione."
-      },
-      {
-        "nome": "Ricevuta",
-        "set": "box-summary",
-        "valori": {
-          "family": "receipt"
-        },
-        "chip": [
-          "family=receipt"
-        ],
-        "testo": "Il bordo tratteggiato e la nota in fondo: l’esito di un’operazione, da conservare."
-      },
-      {
-        "nome": "Campo",
-        "set": "summary-field",
-        "valori": {
-          "has-icon": "false",
-          "has-link": false
-        },
-        "chip": [
-          "has-icon=false",
-          "has-link:off"
-        ],
-        "testo": "Un dato che si legge e non si modifica. has-link aggiunge sotto una spiegazione («cosa significa?»)."
-      },
-      {
-        "nome": "Riga di dati",
-        "set": "tile-content",
-        "valori": {
-          "layout": "fluid"
-        },
-        "chip": [
-          "layout=fluid"
-        ],
-        "testo": "I campi di un conto o di una carta in riga, con la freccia a destra. Va nello slot Content di tile."
-      },
-      {
-        "nome": "Riga selezionabile",
-        "set": "tile-content",
-        "valori": {
-          "layout": "selectable"
-        },
-        "chip": [
-          "layout=selectable"
-        ],
-        "testo": "La casella a sinistra per scegliere più righe insieme, come nei messaggi."
-      },
-      {
-        "nome": "Vetrina",
-        "set": "panel-showcase",
-        "valori": {
-          "picture-position": "right",
-          "breakpoint": "sm-md-lg"
-        },
-        "chip": [
-          "picture-position=right"
-        ],
-        "testo": "Fotografia grande da un lato, testo dall’altro: per presentare un servizio o il marchio."
-      },
-      {
-        "nome": "Rimando correlato",
-        "set": "object-related",
-        "valori": {
-          "heading": "no"
-        },
-        "chip": [
-          "heading=no"
-        ],
-        "testo": "Una freccia e il testo del link. heading=yes aggiunge un titolo sopra."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Blocchi dell’area personale e delle pagine di marca: il più diffuso è il riquadro con la riga di dati, su 4 pagine.",
-    "righe": [
-      {
-        "voce": "Riga di dati",
-        "pagine": "bacheca, bpol/carte, bpol/conti, cerca-risultati-luoghi: 4 pagine (tile)",
-        "perche": "Conti, carte e messaggi si leggono in righe uguali da scorrere."
-      },
-      {
-        "voce": "Riga selezionabile",
-        "pagine": "bacheca: 1 pagina",
-        "perche": "Nei messaggi si agisce su più righe insieme."
-      },
-      {
-        "voce": "Campo",
-        "pagine": "profilo, ui-elements-form: 2 pagine",
-        "perche": "I dati del profilo si mostrano, si modificano altrove."
-      },
-      {
-        "voce": "Vetrina",
-        "pagine": "brand, scheda-default: 2 pagine",
-        "perche": "Una fascia di respiro fra i blocchi informativi, con una fotografia."
-      },
-      {
-        "voce": "Riepilogo · Riepilogo in riquadro · Ricevuta",
-        "pagine": "ui-elements-form: 1 pagina",
-        "perche": "Nel kit le quattro famiglie stanno nella vetrina dei moduli."
-      },
-      {
-        "voce": "Rimando correlato",
-        "pagine": "Nessuna tavola nel censimento delle schermate.",
-        "perche": "—"
-      }
-    ]
-  },
-  "bande": {
-    "xs": "Riepilogo in riquadro con 16 di margine interno. Nella riga di dati la freccia esce dal flusso e si appoggia in alto a destra. La vetrina mette la fotografia sopra, alta 275.",
-    "sm": "Il margine del riquadro sale a 24 e la vetrina affianca fotografia e testo.",
-    "md": "Nella riga di dati la freccia si centra in verticale.",
-    "lg": "Come md."
-  },
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Nella riga di dati lascia libero l’angolo in alto a destra: a xs la freccia esce dal flusso e ci si appoggia sopra.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "tile-content",
-            "valori": {
-              "layout": "fluid"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Riempire la riga fino al bordo destro: a xs l’ultimo campo finisce sotto la freccia.",
-          "fonte": "Dal kit",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Usa il riepilogo senza cornice dentro un pannello, il riquadro quando il riepilogo sta da solo nella pagina.",
-          "fonte": "Raccomandazione",
-          "esempio": {
-            "set": "box-summary",
-            "valori": {
-              "family": "default"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Un riquadro grigio dentro un pannello bianco: due cornici una dentro l’altra e il dato perde peso.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Per un dato da modificare usa un campo di input: summary-field dice all’utente che quel valore è già confermato.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        },
-        "evitare": {
-          "testo": "Presentare come riepilogo dati che l’utente deve ancora correggere: non trova dove farlo.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+[
+  {
+    "page": "Summaries & showcases",
+    "sezione": "Box summary",
+    "guida": "box-summary",
+    "set": [
+      "box-summary",
+      "summary-field"
     ],
-    "buone_pratiche": [
-      "Etichette brevi e uguali a quelle del modulo in cui il dato è stato inserito.",
-      "Nella ricevuta, prima l’esito e poi il dettaglio: è quello che l’utente cerca.",
-      "La vetrina alterna il lato della fotografia con le fasce vicine.",
-      "Un rimando correlato porta a un contenuto vicino, non a un’azione: per un’azione c’è il bottone."
-    ]
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Box summary",
+    "intro": "Il riepilogo dei dati già inseriti o già noti: coppie etichetta-valore che si leggono e non si modificano. Il riquadro (box-summary) decide quanto il blocco si stacca dalla pagina; i campi (summary-field) vanno nel suo slot, in righe. La scelta che conta è la famiglia: dove sta il riepilogo e che cosa deve comunicare.",
+    "classi": ".box-summary · .box-rack · .box-grey · .box-cyan · .box-receipt · .label-like · .form-control-static",
+    "anatomia": {
+      "blocchi": [
+        "box-summary anatomy"
+      ],
+      "intro": "Il riquadro porta la cornice, i campi portano il dato: si cambia family senza toccare le righe."
+    },
+    "configurazioni": {
+      "intro": "Quattro famiglie di riquadro e tre forme di campo. Ogni family ha il proprio slot, quindi i campi si mettono dopo aver scelto la famiglia.",
+      "voci": [
+        {
+          "nome": "Nel pannello",
+          "set": "box-summary",
+          "valori": {
+            "family": "default"
+          },
+          "chip": [
+            "family=default"
+          ],
+          "testo": "Nessuna cornice propria: il riepilogo sta dentro un pannello o un dettaglio che la cornice ce l’ha già."
+        },
+        {
+          "nome": "Riquadro grigio",
+          "set": "box-summary",
+          "valori": {
+            "family": "rack-grey"
+          },
+          "chip": [
+            "family=rack-grey"
+          ],
+          "testo": "Fondo grigio: il riepilogo sta da solo nella pagina e deve staccarsi dal testo intorno."
+        },
+        {
+          "nome": "Riquadro azzurro",
+          "set": "box-summary",
+          "valori": {
+            "family": "rack-cyan"
+          },
+          "chip": [
+            "family=rack-cyan"
+          ],
+          "testo": "Fondo azzurro con l’illustrazione a destra: le credenziali o i dati di un servizio, da riconoscere a colpo d’occhio."
+        },
+        {
+          "nome": "Ricevuta",
+          "set": "box-summary",
+          "valori": {
+            "family": "receipt"
+          },
+          "chip": [
+            "family=receipt"
+          ],
+          "testo": "Bordo e separatore tratteggiati, la nota in fondo: il dettaglio di un acquisto con il totale, da conservare."
+        },
+        {
+          "nome": "Campo",
+          "set": "summary-field",
+          "valori": {
+            "has-icon": "false",
+            "has-link": false
+          },
+          "chip": [
+            "has-icon=false",
+            "has-link:off"
+          ],
+          "testo": "Etichetta sopra, valore sotto. È la forma di quasi ogni riga."
+        },
+        {
+          "nome": "Campo nascosto",
+          "set": "summary-field",
+          "valori": {
+            "has-icon": "true"
+          },
+          "chip": [
+            "has-icon=true"
+          ],
+          "testo": "Il valore mascherato con l’occhio accanto per mostrarlo: la password, un codice."
+        },
+        {
+          "nome": "Campo con spiegazione",
+          "set": "summary-field",
+          "valori": {
+            "has-link": true
+          },
+          "chip": [
+            "has-link:on"
+          ],
+          "testo": "Un link sotto il valore («cosa significa?») quando il dato da solo non si capisce."
+        },
+        {
+          "nome": "Riepilogo del conto",
+          "set": "box-summary_account",
+          "valori": {},
+          "chip": [],
+          "testo": "La specializzazione per l’area personale: titolo, saldi e il comando per nasconderli, su fondo azzurro. Sta nella page Boxes."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Nelle tavole il riquadro compare solo nella vetrina dei moduli; i campi anche nel profilo, e la sua specializzazione su conti e carte.",
+      "righe": [
+        {
+          "voce": "Nel pannello · Riquadro grigio · Riquadro azzurro · Ricevuta",
+          "pagine": "ui-elements-form: 1 pagina",
+          "perche": "Le quattro famiglie stanno insieme nella vetrina dei moduli, una sotto l’altra."
+        },
+        {
+          "voce": "Campo",
+          "pagine": "profilo, ui-elements-form: 2 pagine",
+          "perche": "I dati personali si mostrano qui e si modificano altrove."
+        },
+        {
+          "voce": "Campo nascosto",
+          "pagine": "ui-elements-form: 1 pagina",
+          "perche": "La password nelle credenziali del riepilogo."
+        },
+        {
+          "voce": "Campo con spiegazione",
+          "pagine": "Nessuna tavola.",
+          "perche": "Per un dato che chiede una definizione: nessuna schermata lo usa ancora."
+        },
+        {
+          "voce": "Riepilogo del conto",
+          "pagine": "bpol/carte, bpol/conti: 2 pagine",
+          "perche": "In testa al dettaglio del conto e della carta, con i saldi."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Nei riquadri grigio e azzurro e nella ricevuta il margine interno è 16; i campi vanno uno per riga.",
+      "sm": "Il margine interno sale a 24 e i campi si affiancano secondo la griglia.",
+      "md": "Come sm.",
+      "lg": "Come sm."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Dentro un pannello usa family=default: la cornice c’è già, il riepilogo deve solo ordinare i dati.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "box-summary",
+              "valori": {
+                "family": "default"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Un riquadro grigio o azzurro dentro un pannello bianco: due cornici una dentro l’altra, e il dato perde peso invece di guadagnarne.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Per l’esito di un acquisto usa receipt: prima le voci, poi il separatore e il totale in evidenza.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "box-summary",
+              "valori": {
+                "family": "receipt"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Una ricevuta per dati che non sono una transazione: il tratteggio promette un documento da conservare e l’utente lo cerca invano.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Mostra nel riepilogo solo dati già confermati: per quelli da correggere c’è il campo del modulo.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "summary-field",
+              "valori": {
+                "has-icon": "false",
+                "has-link": false
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Presentare come riepilogo un dato che l’utente deve ancora cambiare: lo legge come definitivo e non trova dove modificarlo.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Le etichette sono le stesse del modulo in cui il dato è stato inserito: l’utente riconosce ciò che ha scritto.",
+        "Un valore lungo (un indirizzo, un’e-mail) va a capo: il campo cresce in altezza, non si tronca.",
+        "Nella ricevuta l’informazione che conta sta in fondo, dopo il separatore e in evidenza: il totale.",
+        "Il riepilogo del conto non si ricostruisce con box-summary: si usa box-summary_account."
+      ]
+    }
+  },
+  {
+    "page": "Summaries & showcases",
+    "sezione": "Tiles",
+    "guida": "tile",
+    "set": [
+      "tile",
+      "tile-content",
+      "tile-field"
+    ],
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Tiles",
+    "intro": "Il riquadro con una riga di dati: movimenti, conti, messaggi, uffici. Una riga per oggetto, le righe una sotto l’altra formano l’elenco. Si compone in tre livelli: tile è il riquadro (e il pannello dei dettagli che si apre sotto), tile-content la riga, tile-field ogni campo.",
+    "classi": ".panel-tile · .tile-row · .tile-col · .tile-col-addon · .tile-wrap",
+    "anatomia": {
+      "blocchi": [
+        "tile anatomy"
+      ],
+      "intro": "Riquadro, riga e campi sono tre componenti annidati: si sceglie il layout sulla riga, l’enfasi sul campo."
+    },
+    "configurazioni": {
+      "intro": "Il riquadro è aperto o chiuso; la riga ha tre layout; il campo due pesi. Nelle tavole se ne usano cinque su sette.",
+      "voci": [
+        {
+          "nome": "Riga di dati",
+          "set": "tile-content",
+          "valori": {
+            "layout": "fluid"
+          },
+          "chip": [
+            "layout=fluid"
+          ],
+          "testo": "I campi si dividono la riga secondo il contenuto. La forma di base, per movimenti, conti e carte."
+        },
+        {
+          "nome": "Riga a colonne fisse",
+          "set": "tile-content",
+          "valori": {
+            "layout": "fixed"
+          },
+          "chip": [
+            "layout=fixed"
+          ],
+          "testo": "Colonne a larghezza uniforme, allineate da una riga all’altra: quando l’occhio scorre in verticale lo stesso campo."
+        },
+        {
+          "nome": "Riga selezionabile",
+          "set": "tile-content",
+          "valori": {
+            "layout": "selectable"
+          },
+          "chip": [
+            "layout=selectable"
+          ],
+          "testo": "La casella a sinistra (slot Leading) per scegliere più righe e agire su tutte insieme."
+        },
+        {
+          "nome": "Riquadro chiuso",
+          "set": "tile",
+          "valori": {
+            "expanded": "false"
+          },
+          "chip": [
+            "expanded=false"
+          ],
+          "testo": "Solo la riga. È la forma di tutti gli elenchi delle tavole."
+        },
+        {
+          "nome": "Riquadro aperto",
+          "set": "tile",
+          "valori": {
+            "expanded": "true"
+          },
+          "chip": [
+            "expanded=true"
+          ],
+          "testo": "Sotto la riga si apre lo slot Details, su fondo azzurro: il resto dei dati di quell’oggetto."
+        },
+        {
+          "nome": "Campo",
+          "set": "tile-field",
+          "valori": {
+            "emphasis": "regular"
+          },
+          "chip": [
+            "emphasis=regular"
+          ],
+          "testo": "Etichetta sopra e valore sotto: date, codici, stati."
+        },
+        {
+          "nome": "Campo in evidenza",
+          "set": "tile-field",
+          "valori": {
+            "emphasis": "strong"
+          },
+          "chip": [
+            "emphasis=strong"
+          ],
+          "testo": "Il valore in grassetto: ciò che identifica la riga e ciò che la quantifica."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Il riquadro è su 4 pagine dell’area personale e della ricerca, sempre chiuso.",
+      "righe": [
+        {
+          "voce": "Riquadro chiuso",
+          "pagine": "bacheca, bpol/carte, bpol/conti, cerca-risultati-luoghi: 4 pagine",
+          "perche": "Elenchi lunghi da scorrere: una riga per oggetto, tutte uguali."
+        },
+        {
+          "voce": "Riga di dati",
+          "pagine": "bpol/carte, bpol/conti: 2 pagine",
+          "perche": "I movimenti: descrizione, date e importo."
+        },
+        {
+          "voce": "Riga selezionabile",
+          "pagine": "bacheca: 1 pagina",
+          "perche": "Nei messaggi si segnano come letti o si eliminano più righe insieme."
+        },
+        {
+          "voce": "Campo · Campo in evidenza",
+          "pagine": "bacheca, bpol/carte, bpol/conti: 3 pagine",
+          "perche": "Ogni riga ha i suoi campi normali e uno o due in evidenza."
+        },
+        {
+          "voce": "Riga a colonne fisse · Riquadro aperto",
+          "pagine": "Nessuna tavola.",
+          "perche": "Nel kit stanno nella vetrina dei componenti applicativi, con il pannello dei dettagli."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Il riquadro ha margine interno 8/16. Il comando a destra esce dal flusso e si appoggia nell’angolo in alto; i campi vanno a capo secondo la griglia del contenuto.",
+      "sm": "Margine interno 16/24; il comando rientra nella riga, ancora allineato in alto.",
+      "md": "Il comando a destra si centra in verticale sulla riga.",
+      "lg": "Come md."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Lascia libero l’angolo in alto a destra della riga: a xs il comando esce dal flusso e ci si appoggia sopra.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "tile-content",
+              "valori": {
+                "layout": "fluid"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Portare un campo fino al bordo destro: a xs finisce sotto la freccia e non si legge più.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Metti in evidenza al massimo due campi per riga: che cosa è e quanto vale, come descrizione e importo dei movimenti.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "tile-field",
+              "valori": {
+                "emphasis": "strong"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Tutti i valori in grassetto: nessuno risalta, e la riga non si scorre più con l’occhio.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Nel pannello dei dettagli metti un box-summary: il resto dei dati, con la stessa grammatica etichetta-valore.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "tile",
+              "valori": {
+                "expanded": "true"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Ripetere nei dettagli i campi già visibili nella riga: chi apre cerca il resto, e trova una copia.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Lo stato di un oggetto (attivo, estinto, bozza) è un tag nello slot Value del campo, non un colore del testo.",
+        "L’importo va nell’ultimo campo, allineato a destra da md: è il valore che si confronta fra le righe.",
+        "In una riga selezionabile la casella seleziona, non apre: per aprire resta il comando a destra.",
+        "Tutte le righe dello stesso elenco usano lo stesso layout, o le colonne non si allineano più."
+      ]
+    }
+  },
+  {
+    "page": "Summaries & showcases",
+    "sezione": "Object related",
+    "guida": "object-related",
+    "set": [
+      "object-related"
+    ],
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Object related",
+    "intro": "Il rimando a un contenuto correlato: una freccia e un testo che porta altrove, per chi vuole approfondire. Può avere un titolo sopra. Nel kit il markup esiste ma nessuna pagina lo usa: è un pezzo di riserva, non un’abitudine del sito.",
+    "classi": ".object-related · .object-related-wrap · .object-text-heading · .object-text-body",
+    "anatomia": {
+      "blocchi": [
+        "object-related anatomy"
+      ],
+      "intro": "La freccia sta fuori dal testo, alla sua sinistra: il testo va a capo allineato a sé stesso."
+    },
+    "configurazioni": {
+      "intro": "Due: con o senza titolo. Cambia dove sta il link.",
+      "voci": [
+        {
+          "nome": "Rimando",
+          "set": "object-related",
+          "valori": {
+            "heading": "no"
+          },
+          "chip": [
+            "heading=no"
+          ],
+          "testo": "Tutto il testo è il link. Per un rimando breve, che si capisce da solo."
+        },
+        {
+          "nome": "Rimando con titolo",
+          "set": "object-related",
+          "valori": {
+            "heading": "yes"
+          },
+          "chip": [
+            "heading=yes"
+          ],
+          "testo": "Il titolo è il link e il testo sotto lo descrive: quando serve spiegare che cosa si trova dall’altra parte."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Nessuna delle 51 schermate lo usa.",
+      "righe": [
+        {
+          "voce": "Rimando · Rimando con titolo",
+          "pagine": "Nessuna tavola.",
+          "perche": "Nel kit sta solo in tre frammenti che nessuna pagina include."
+        }
+      ]
+    },
+    "bande": null,
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Usalo per portare a un contenuto vicino: un approfondimento, un servizio affine.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "object-related",
+              "valori": {
+                "heading": "no"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Usarlo per un’azione (inviare, pagare): la freccia promette una lettura, e l’utente non si aspetta di avviare un’operazione. Per le azioni c’è il bottone.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Con il titolo, il link è solo il titolo: il testo sotto spiega, e non si clicca.",
+            "fonte": "Raccomandazione",
+            "esempio": {
+              "set": "object-related",
+              "valori": {
+                "heading": "yes"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Rendere link anche la descrizione: due link verso la stessa meta, e chi naviga da tastiera li incontra due volte.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Il testo dice dove si arriva, non «clicca qui»: è l’unica cosa che distingue un rimando dall’altro.",
+        "Più rimandi vanno in colonna, uno per riga, con la freccia allineata.",
+        "Se nessun contenuto vicino merita il rimando, non si mette: non è un riempitivo di fine pagina."
+      ]
+    }
+  },
+  {
+    "page": "Summaries & showcases",
+    "sezione": "Pill showcase",
+    "guida": "panel-showcase",
+    "set": [
+      "panel-showcase"
+    ],
+    "occhiello": "DISPLAY  ·  COMPONENT",
+    "titolo": "Panel showcase",
+    "intro": "La fascia vetrina: una fotografia grande accanto a un pannello con titolo, testo e un bottone. Presenta un servizio o il marchio e dà respiro fra i blocchi informativi. Si sceglie il lato della fotografia; la banda decide se foto e testo si affiancano o si impilano.",
+    "classi": ".main-pills-showcase · .picture-wrap · .main-pills-wrap-left · .main-pills-wrap-right",
+    "anatomia": {
+      "blocchi": [
+        "panel-showcase anatomy"
+      ],
+      "intro": "La fotografia e il pannello del testo sono due scatole: il pannello si sovrappone al bordo della foto."
+    },
+    "configurazioni": {
+      "intro": "Il lato della fotografia, più la forma impilata di xs. Il corpo è uno slot diverso per banda e per lato.",
+      "voci": [
+        {
+          "nome": "Foto a sinistra",
+          "set": "panel-showcase",
+          "valori": {
+            "picture-position": "left",
+            "breakpoint": "sm-md-lg"
+          },
+          "chip": [
+            "picture-position=left"
+          ],
+          "testo": "Il testo segue la fotografia: si apre con l’immagine."
+        },
+        {
+          "nome": "Foto a destra",
+          "set": "panel-showcase",
+          "valori": {
+            "picture-position": "right",
+            "breakpoint": "sm-md-lg"
+          },
+          "chip": [
+            "picture-position=right"
+          ],
+          "testo": "Si legge prima il testo. È la forma più usata."
+        },
+        {
+          "nome": "Impilata",
+          "set": "panel-showcase",
+          "valori": {
+            "picture-position": "left",
+            "breakpoint": "xs"
+          },
+          "chip": [
+            "breakpoint=xs"
+          ],
+          "testo": "A xs la fotografia va sopra a tutta larghezza, qualunque sia il lato, e il testo si centra sotto."
+        }
+      ]
+    },
+    "uso": {
+      "intro": "Su 2 pagine di marca e di prodotto.",
+      "righe": [
+        {
+          "voce": "Foto a destra",
+          "pagine": "brand, scheda-default: 2 pagine",
+          "perche": "Una pausa visiva fra i blocchi di testo della pagina."
+        },
+        {
+          "voce": "Foto a sinistra",
+          "pagine": "scheda-default: 1 pagina",
+          "perche": "Accanto a una vetrina con la foto a destra, per alternare i lati."
+        }
+      ]
+    },
+    "bande": {
+      "xs": "Fotografia sopra, a tutta larghezza e alta 275, tagliata al centro; testo e bottone centrati sotto.",
+      "sm": "Fotografia in una colonna di 278 sul lato scelto; il pannello del testo prende il resto, alto almeno 270, e si sovrappone di 10 alla foto.",
+      "md": "Come sm, con più spazio per il testo.",
+      "lg": "Come sm."
+    },
+    "da_fare": {
+      "intro": null,
+      "coppie": [
+        {
+          "fare": {
+            "testo": "Fra due vetrine vicine alterna il lato della fotografia.",
+            "fonte": "Dal kit",
+            "esempio": {
+              "set": "panel-showcase",
+              "valori": {
+                "picture-position": "left",
+                "breakpoint": "sm-md-lg"
+              }
+            }
+          },
+          "evitare": {
+            "testo": "Due vetrine con la foto dallo stesso lato: la pagina diventa una colonna di immagini e il ritmo si perde.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        },
+        {
+          "fare": {
+            "testo": "Scegli una fotografia col soggetto al centro: da sm si vede una striscia verticale larga 278, a xs un taglio orizzontale centrato.",
+            "fonte": "Dal kit",
+            "esempio": null
+          },
+          "evitare": {
+            "testo": "Un soggetto sul bordo dell’immagine: in una delle due bande esce dal taglio.",
+            "fonte": "Raccomandazione",
+            "esempio": null
+          }
+        }
+      ],
+      "buone_pratiche": [
+        "Il corpo è uno slot per banda e per lato (Body XS Left, Body SM Right…): il testo si scrive in quello della variante che si usa.",
+        "Titolo, due o tre righe e un bottone solo: la vetrina presenta, non spiega.",
+        "Il titolo si cambia dalla property Title, non dentro lo slot."
+      ]
+    }
   }
-}
+]

@@ -42,6 +42,7 @@ for (const p of figma.root.children) {
     }
     s.x = 0; s.y = y; y += s.height + GAP_V
   }
+  ord.forEach((s, k) => p.insertChild(k + 1, s))   // anche l'ordine dei layer: il sommario della testata lo legge
   p.setSharedPluginData('posteit', 'testata-offset', String(Math.round(h.height) + GAP_V))
   out.push(p.name + (disfatti ? ' (−' + disfatti + ' blocks)' : ''))
 }
