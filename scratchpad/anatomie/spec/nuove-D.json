@@ -1,0 +1,1483 @@
+{
+ ".content-multiwrap-pattern": {
+  "key": ".content-multiwrap-pattern",
+  "before": "15136:5866",
+  "desc": "Il bordo a pattern di content-multiwrap, mostrato a sm.",
+  "specimens": [
+   {
+    "set": "15136:5866",
+    "vname": "pattern=01, bordo=top",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Pattern",
+    "Bordo alto 28 col motivo del fondo della sezione. Il motivo si sceglie con pattern (01, 02)."
+   ],
+   [
+    "Lato",
+    "bordo=top chiude la sezione in alto, bordo=bottom in basso."
+   ]
+  ],
+  "areas": [
+   {
+    "t": null,
+    "label": "content-multiwrap-pattern",
+    "a": 0.04
+   }
+  ],
+  "id": "24036:164233"
+ },
+ ".content-editable-area": {
+  "key": ".content-editable-area",
+  "before": "17985:401",
+  "desc": "L’area editabile dal CMS, mostrata a sm.",
+  "specimens": [
+   {
+    "v": "17985:401"
+   }
+  ],
+  "areas": [
+   {
+    "t": "Content"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Content",
+    "dir": "right",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Slot Content",
+    "Il contenuto libero della redazione: testo e media inseriti dal CMS."
+   ]
+  ],
+  "id": "24036:164320"
+ },
+ ".grid-row": {
+  "key": ".grid-row",
+  "before": "17982:72",
+  "desc": "La riga della griglia, ricetta spaced, mostrata a sm.",
+  "specimens": [
+   {
+    "set": "17982:72",
+    "vname": "recipe=spaced, breakpoint=sm-md-lg",
+    "w": 900
+   }
+  ],
+  "areas": [
+   {
+    "t": null,
+    "label": "grid-row",
+    "a": 0.04
+   },
+   {
+    "t": "columns"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.07,
+    "fisso": true
+   },
+   {
+    "t": "columns",
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Riga",
+    "La riga della griglia. recipe sceglie la ricetta (base, spaced, fixed, card-group): spaced aggiunge 16 sopra."
+   ],
+   [
+    "Slot columns",
+    "Ospita le grid-column: in riga da sm, in colonna con breakpoint=xs."
+   ]
+  ],
+  "id": "24036:164401"
+ },
+ ".grid-column": {
+  "key": ".grid-column",
+  "before": "17982:61",
+  "desc": "La colonna della griglia, ricetta xs-12-sm-6, mostrata a sm.",
+  "specimens": [
+   {
+    "set": "17982:61",
+    "vname": "recipe=xs-12-sm-6"
+   }
+  ],
+  "areas": [
+   {
+    "t": "content"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "content",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot content",
+    "Il contenuto della colonna."
+   ],
+   [
+    "Ricetta",
+    "recipe dà la larghezza per breakpoint con il nome della classe: xs-12-sm-6 è piena a xs, metà da sm."
+   ]
+  ],
+  "id": "24036:164490"
+ },
+ ".tab-panel": {
+  "key": ".tab-panel",
+  "before": "17988:112550",
+  "desc": "Il pannello di una tab, mostrato a sm.",
+  "specimens": [
+   {
+    "set": "17988:112550",
+    "vname": "presentation=default"
+   }
+  ],
+  "areas": [
+   {
+    "t": "Content"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Content",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2,
+    "via": true
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Content",
+    "Il contenuto della tab."
+   ],
+   [
+    "Stato",
+    "active mostra il pannello. Panel ID e Labelled by lo legano alla sua tab."
+   ],
+   [
+    "Presentation",
+    "presentation=vertical per le tab verticali."
+   ]
+  ],
+  "id": "24036:164578"
+ },
+ ".tab-content": {
+  "key": ".tab-content",
+  "before": "17988:112551",
+  "desc": "Il contenitore dei pannelli delle tab, mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17988:112551"
+   }
+  ],
+  "areas": [
+   {
+    "t": "Panels"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Panels",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Panels",
+    "Ospita i .tab-panel, uno per tab: se ne vede uno alla volta."
+   ],
+   [
+    "Verticale",
+    "vertical per le tab verticali."
+   ]
+  ],
+  "id": "24036:168461"
+ },
+ ".offcanvas-panel": {
+  "key": ".offcanvas-panel",
+  "before": "17996:112733",
+  "desc": "Il pannello di un livello del menu offcanvas, mostrato a sm.",
+  "specimens": [
+   {
+    "set": "17996:112733",
+    "vname": "level=0"
+   }
+  ],
+  "areas": [
+   {
+    "t": "Items"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Items",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Items",
+    "Le .offcanvas-item del pannello, in colonna."
+   ],
+   [
+    "Livello",
+    "level dice il livello del menu (0, 1, 2), none per un pannello senza livelli. Menu name e Panel ID lo identificano."
+   ]
+  ],
+  "id": "24036:168550"
+ },
+ ".offcanvas-item": {
+  "key": ".offcanvas-item",
+  "before": "17996:2650",
+  "desc": "Una voce del pannello offcanvas, mostrata a sm.",
+  "specimens": [
+   {
+    "v": "17996:2650"
+   }
+  ],
+  "areas": [
+   {
+    "t": null,
+    "label": "offcanvas-item",
+    "a": 0.04
+   },
+   {
+    "t": "Content"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Content",
+    "dir": "right",
+    "n": 1,
+    "fisso": true
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "fy": 0.91,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Content",
+    "Il contenuto della voce: panel, card, elenco di link."
+   ],
+   [
+    "Stacco",
+    "24 sotto ogni voce."
+   ]
+  ],
+  "id": "24036:168640"
+ },
+ ".page-background": {
+  "key": ".page-background",
+  "before": "12890:116781",
+  "desc": "Il fondo decorativo della pagina nelle tre varianti, in scala ridotta.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "12890:116781",
+    "vname": "pattern=simple-01",
+    "scale": 0.12
+   },
+   {
+    "set": "12890:116781",
+    "vname": "pattern=full-01",
+    "scale": 0.12
+   },
+   {
+    "set": "12890:116781",
+    "vname": "pattern=bottom-02",
+    "scale": 0.12
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "bubble cx520 cy248 r375",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Bolle",
+    "Cerchi decorativi dietro il contenuto, ancorati in alto."
+   ],
+   [
+    "Pattern",
+    "pattern sceglie la disposizione: simple-01, full-01, bottom-02."
+   ]
+  ],
+  "id": "24036:168729"
+ },
+ ".modal-header": {
+  "key": ".modal-header",
+  "before": "11964:70",
+  "desc": "L’intestazione della modale nelle due varianti, mostrata a sm.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "11964:70",
+    "vname": "kind=default",
+    "props": {
+     "title": "Conferma l’invio"
+    },
+    "w": 480
+   },
+   {
+    "set": "11964:70",
+    "vname": "kind=basic",
+    "w": 480
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Modal title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "Close button",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "fx": 0.5
+   },
+   {
+    "s": 1,
+    "t": "kind",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 26, il testo sta in title. Se è lungo, l’header cresce."
+   ],
+   [
+    "Chiusura",
+    "Icona close 24, in alto a destra."
+   ],
+   [
+    "Header",
+    "kind=default: fondo giallo e filetto sotto, padding 16/24."
+   ],
+   [
+    "Testo di servizio",
+    "kind=basic: senza fondo, un testo 16/24 al posto del titolo."
+   ]
+  ],
+  "id": "24036:168832"
+ },
+ ".scrim": {
+  "key": ".scrim",
+  "before": "16361:111170",
+  "desc": "Il velo scuro sotto un livello sovrapposto, nelle due varianti.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "16361:111170",
+    "vname": "type=offcanvas"
+   },
+   {
+    "set": "16361:111170",
+    "vname": "type=modal"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Scrim offcanvas",
+    "type=offcanvas: il velo dietro il menu offcanvas."
+   ],
+   [
+    "Scrim modal",
+    "type=modal: il velo dietro la modale, che lo dipinge già. Qui è documentato, non si compone."
+   ]
+  ],
+  "id": "24036:168939"
+ },
+ ".cookie-banner": {
+  "key": ".cookie-banner",
+  "before": "17312:72",
+  "desc": "Il banner cookie del fornitore esterno, variante xs.",
+  "specimens": [
+   {
+    "set": "17312:72",
+    "vname": "breakpoint=xs"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "p.truste-title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "p (corpo, con link inline cookie policy)",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "a#truste-show-consent (Gestisci preferenze)",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "button#truste-consent-button",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "a#truste-consent-required",
+    "dir": "left",
+    "n": 5,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 18/24."
+   ],
+   [
+    "Testo",
+    "Informativa 15/24 con il link alla cookie policy."
+   ],
+   [
+    "Preferenze",
+    "Link che apre la gestione delle preferenze."
+   ],
+   [
+    "Bottoni",
+    "Accetto e Non accetto: in colonna full width a xs, in riga con breakpoint=sm-md-lg."
+   ],
+   [
+    "Chiusura",
+    "Icona close in alto a destra."
+   ]
+  ],
+  "id": "24036:169026"
+ },
+ ".menu-navigazione-item": {
+  "key": ".menu-navigazione-item",
+  "before": "14808:117170",
+  "desc": "La voce del menu «I nostri siti», a riposo e attiva, mostrata a sm.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "14808:117170",
+    "vname": "state=default, hover=no",
+    "w": 262
+   },
+   {
+    "set": "14808:117170",
+    "vname": "state=active, hover=no",
+    "w": 262,
+    "text": [
+     [
+      "Privati",
+      "Imprese"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Privati",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "Semi Bold 16/24, il testo della voce."
+   ],
+   [
+    "Voce attiva",
+    "state=active: il sito corrente, con fondo e raggio 8. hover=yes al passaggio del mouse."
+   ],
+   [
+    "Focus",
+    "Focus Ring accende l’anello di focus da tastiera."
+   ]
+  ],
+  "id": "24036:171031"
+ },
+ ".breadcrumbs-item": {
+  "key": ".breadcrumbs-item",
+  "before": "11805:1531",
+  "desc": "Le voci del breadcrumb: prima, intermedia e corrente, mostrate a sm.",
+  "gap": 48,
+  "specimens": [
+   {
+    "set": "11805:1531",
+    "vname": "current=false, first=true, trim=false",
+    "props": {
+     "label": "Home"
+    }
+   },
+   {
+    "set": "11805:1531",
+    "vname": "current=false, first=false, trim=false",
+    "props": {
+     "label": "Spedire"
+    }
+   },
+   {
+    "set": "11805:1531",
+    "vname": "current=true, first=false, trim=false",
+    "props": {
+     "label": "Pacco ordinario"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "wrap",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": "Label",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "Semi Bold 14/24, il testo sta in label. first=true per la prima voce, senza separatore."
+   ],
+   [
+    "Separatore",
+    "Il segno che separa la voce dalla precedente."
+   ],
+   [
+    "Voce corrente",
+    "current=true: la pagina aperta, preceduta dalla freccia."
+   ],
+   [
+    "Troncamento",
+    "trim=clamp tronca una voce lunga, trim=dots la sostituisce coi puntini."
+   ]
+  ],
+  "id": "24036:176381"
+ },
+ ".pagination-control": {
+  "key": ".pagination-control",
+  "before": "2250:10390",
+  "desc": "Le frecce della paginazione, attive e disabilitata, mostrate a sm.",
+  "gap": 48,
+  "specimens": [
+   {
+    "set": "2250:10390",
+    "vname": "versus=back, state=default"
+   },
+   {
+    "set": "2250:10390",
+    "vname": "versus=forwards, state=default"
+   },
+   {
+    "set": "2250:10390",
+    "vname": "versus=back, state=disabled"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Control Glyph",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "down",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Freccia",
+    "Il glifo della direzione: versus=back o forwards."
+   ],
+   [
+    "Box",
+    "33×35 con raggio 8, come i numeri di pagina."
+   ],
+   [
+    "Disabilitata",
+    "state=disabled sulla prima o sull’ultima pagina."
+   ]
+  ],
+  "id": "24036:171241"
+ },
+ ".pagination-item": {
+  "key": ".pagination-item",
+  "before": "2250:10234",
+  "desc": "Il numero di pagina nei quattro stati, mostrato a sm.",
+  "gap": 48,
+  "specimens": [
+   {
+    "set": "2250:10234",
+    "vname": "state=default",
+    "text": [
+     [
+      "Page Number",
+      "1"
+     ]
+    ]
+   },
+   {
+    "set": "2250:10234",
+    "vname": "state=hover",
+    "text": [
+     [
+      "Page Number",
+      "2"
+     ]
+    ]
+   },
+   {
+    "set": "2250:10234",
+    "vname": "state=active",
+    "text": [
+     [
+      "Page Number",
+      "3"
+     ]
+    ]
+   },
+   {
+    "set": "2250:10234",
+    "vname": "state=disabled",
+    "text": [
+     [
+      "Page Number",
+      "4"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Page Number",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 3,
+    "t": null,
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Numero",
+    "Regular 16, il numero della pagina."
+   ],
+   [
+    "Hover",
+    "state=hover al passaggio del mouse."
+   ],
+   [
+    "Pagina corrente",
+    "state=active: la pagina aperta."
+   ],
+   [
+    "Disabilitata",
+    "state=disabled."
+   ]
+  ],
+  "id": "24036:171345"
+ },
+ "list-content-item": {
+  "key": "list-content-item",
+  "before": "590:5096",
+  "desc": "La voce dell’indice dei contenuti, a riposo e selezionata, mostrata a sm.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "590:5096",
+    "vname": "state=default",
+    "props": {
+     "label": "Spedizioni"
+    }
+   },
+   {
+    "set": "590:5096",
+    "vname": "state=selected",
+    "props": {
+     "label": "Pagamenti"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 1,
+    "t": "icon",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "link",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "Pallino 24 che segna la voce selezionata, 4 dalla label. icon-variant cambia l’icona."
+   ],
+   [
+    "Label",
+    "Link Semi Bold 16/24, il testo sta in label."
+   ],
+   [
+    "Selezionata",
+    "state=selected: la sezione in vista, con fondo. state=hover al passaggio del mouse."
+   ]
+  ],
+  "id": "24036:176289"
+ },
+ ".social-icons": {
+  "key": ".social-icons",
+  "before": "2993:2104",
+  "desc": "Le icone social nelle sei varianti, mostrate a sm.",
+  "gap": 24,
+  "specimens": [
+   {
+    "set": "2993:2104",
+    "vname": "social-media=facebook"
+   },
+   {
+    "set": "2993:2104",
+    "vname": "social-media=twitter"
+   },
+   {
+    "set": "2993:2104",
+    "vname": "social-media=linkedin"
+   },
+   {
+    "set": "2993:2104",
+    "vname": "social-media=instagram"
+   },
+   {
+    "set": "2993:2104",
+    "vname": "social-media=youtube"
+   },
+   {
+    "set": "2993:2104",
+    "vname": "social-media=mail"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "sprite/facebook-c",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 5,
+    "t": null,
+    "dir": "left",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Logo",
+    "Icona 24 del social, scelta con social-media."
+   ],
+   [
+    "Disco",
+    "Cerchio 32 pieno, anche per la mail."
+   ]
+  ],
+  "id": "24036:171561"
+ },
+ "drilldown-item": {
+  "key": "drilldown-item",
+  "before": "11316:81026",
+  "desc": "La voce del menu drilldown, a riposo e aperta, mostrata a sm.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "11316:81026",
+    "vname": "state=default, chevron=yes",
+    "props": {
+     "label": "Conti e invio denaro"
+    }
+   },
+   {
+    "set": "11316:81026",
+    "vname": "state=active, chevron=yes",
+    "props": {
+     "label": "Carte e pagamenti"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "Semi Bold 16/24, il testo sta in label."
+   ],
+   [
+    "Chevron",
+    "Freccia 24 che apre il livello successivo. chevron=no la toglie."
+   ],
+   [
+    "Stato",
+    "state=active: la voce aperta, con fondo. state=hover al passaggio del mouse."
+   ]
+  ],
+  "id": "24036:176477"
+ },
+ "drilldown-section-obj": {
+  "key": "drilldown-section-obj",
+  "before": "23662:3445",
+  "desc": "Un gruppo di voci del drilldown con il suo titolo, mostrato a sm.",
+  "specimens": [
+   {
+    "set": "23662:3445",
+    "vname": "heading=h3",
+    "props": {
+     "Heading": "Il mondo Poste"
+    },
+    "text": [
+     [
+      "Label@1",
+      "Risparmio e investimenti"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Content",
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Heading",
+    "Bold 22/30, il testo sta in Heading. heading=h4 più piccolo, none lo toglie."
+   ],
+   [
+    "Slot Content",
+    "Le drilldown-item del gruppo, 2 fra una e l’altra, 16 sotto il gruppo."
+   ]
+  ],
+  "id": "24036:176567"
+ },
+ "drilldown-section": {
+  "key": "drilldown-section",
+  "before": "23662:3482",
+  "desc": "La sezione del drilldown, tone default e dashboard, mostrata a sm.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "23662:3482",
+    "vname": "tone=default",
+    "text": [
+     [
+      "Label@1",
+      "Risparmio e investimenti"
+     ]
+    ]
+   },
+   {
+    "set": "23662:3482",
+    "vname": "tone=dashboard",
+    "text": [
+     [
+      "Label@1",
+      "Risparmio e investimenti"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Objects",
+    "dir": "right",
+    "n": 1,
+    "fisso": true
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Objects",
+    "Le drilldown-section-obj, un gruppo di voci ciascuna."
+   ],
+   [
+    "Tone",
+    "tone sceglie la resa della sezione: default, dashboard, detail."
+   ]
+  ],
+  "id": "24036:176657"
+ },
+ "drilldown-layer": {
+  "key": "drilldown-layer",
+  "before": "18118:2971",
+  "desc": "Un livello del menu drilldown, content=custom, mostrato a sm.",
+  "specimens": [
+   {
+    "set": "18118:2971",
+    "vname": "content=custom",
+    "props": {
+     "Heading": "Il mondo Poste"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Heading",
+    "Bold 22/30, il testo sta in Heading."
+   ],
+   [
+    "Slot Items",
+    "Le drilldown-item del livello, 2 fra una e l’altra."
+   ],
+   [
+    "Contenuto",
+    "content sceglie il livello (root, category, detail); sections usa lo slot Sections, custom si compone."
+   ]
+  ],
+  "id": "24036:171970"
+ },
+ "navigation-lever-item": {
+  "key": "navigation-lever-item",
+  "before": "18130:2973",
+  "desc": "La leva della navigazione a leve, mostrata a sm.",
+  "gap": 16,
+  "specimens": [
+   {
+    "v": "18130:2973",
+    "text": [
+     [
+      "label",
+      "Conti"
+     ]
+    ]
+   },
+   {
+    "v": "18130:2973",
+    "text": [
+     [
+      "label",
+      "Carte"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "label",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "wrap",
+    "dir": "left",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "Semi Bold 14, il testo della leva."
+   ],
+   [
+    "Pill",
+    "Pill con bordo. Si mette dentro navigation-lever-strip, una per voce."
+   ]
+  ],
+  "id": "24036:178772"
+ },
+ "drilldown-separator": {
+  "key": "drilldown-separator",
+  "before": "11317:460",
+  "desc": "Il separatore con etichetta del menu drilldown, mostrato a sm.",
+  "specimens": [
+   {
+    "v": "11317:460",
+    "props": {
+     "Label": "Scopri l’offerta"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "line",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Label",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Filetto",
+    "Linea 1 a tutta larghezza, 16 ai lati."
+   ],
+   [
+    "Label",
+    "Regular 14/20 sopra il filetto, con il fondo del menu. Il testo sta in Label."
+   ]
+  ],
+  "id": "24036:178863"
+ },
+ ".floating-tgposte": {
+  "key": ".floating-tgposte",
+  "before": "17311:91",
+  "desc": "Il bottone flottante del TG Poste sulla home, mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17311:91"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "logo-tg-poste",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "play_circle",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": "span (Guarda)",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Logo",
+    "Il logo TG Poste."
+   ],
+   [
+    "Play",
+    "Icona play 30."
+   ],
+   [
+    "Label",
+    "Semi Bold 16, «Guarda»."
+   ],
+   [
+    "Bottone",
+    "Pill gialla alta 52, in basso a sinistra sopra la pagina. Non si compone."
+   ]
+  ],
+  "id": "24036:180517"
+ },
+ "offcanvas-sites-panel-0": {
+  "key": "offcanvas-sites-panel-0",
+  "before": "17343:115630",
+  "desc": "Il contenuto del pannello «I nostri siti», mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17343:115630"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "side-offcanvas-obj",
+    "dir": "left",
+    "n": 2,
+    "fisso": true,
+    "fy": 0.15
+   },
+   {
+    "t": ".menu-navigazione-item@2",
+    "dir": "right",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 28/42."
+   ],
+   [
+    "Voci",
+    "Una .offcanvas-item con le .menu-navigazione-item, 2 fra una e l’altra."
+   ],
+   [
+    "Sito corrente",
+    "La voce del sito aperto, con state=active."
+   ]
+  ],
+  "id": "24036:179036"
+ },
+ "offcanvas-assistenza-content": {
+  "key": "offcanvas-assistenza-content",
+  "before": "17323:1630",
+  "desc": "Il contenuto del pannello «Assistenza», mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17323:1630"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "h2.title-large",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "side-offcanvas-obj 1",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "side-offcanvas-obj@1",
+    "dir": "right",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 28/42."
+   ],
+   [
+    "Approfondimenti",
+    "Due .offcanvas-item con un panel basic: accordion e link."
+   ],
+   [
+    "Canali",
+    "Tre card-wizard basic, una per .offcanvas-item, 24 fra l’una e l’altra."
+   ]
+  ],
+  "id": "24036:180609"
+ },
+ "offcanvas-bacheca-content": {
+  "key": "offcanvas-bacheca-content",
+  "before": "17337:2631",
+  "desc": "Il contenuto del pannello «Bacheca», mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17337:2631"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "h2.title-large.mb-2.mb-sm-4",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "button-solid",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "content-heading-message-board",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "panel-tile",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 28/42."
+   ],
+   [
+    "CTA",
+    "button-solid primario Size=xs."
+   ],
+   [
+    "Azioni",
+    "Elimina e ordinamento: due button-default xs sopra i messaggi."
+   ],
+   [
+    "Messaggi",
+    "I messaggi come tile, uno sotto l’altro."
+   ]
+  ],
+  "id": "24036:181350"
+ },
+ "offcanvas-profilo-content": {
+  "key": "offcanvas-profilo-content",
+  "before": "17341:2698",
+  "desc": "Il contenuto del pannello «Profilo», mostrato a sm.",
+  "specimens": [
+   {
+    "v": "17341:2698"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Intro",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "link",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "box-summary",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "link@2",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Intro",
+    "Regular 16/24, il testo di apertura."
+   ],
+   [
+    "Link al profilo",
+    "link con icona a destra."
+   ],
+   [
+    "Consulente",
+    "box-summary con il consulente, i contatti e il link per l’appuntamento."
+   ],
+   [
+    "Esci",
+    "link con icona a sinistra, in fondo al pannello."
+   ]
+  ],
+  "id": "24036:181517"
+ }
+}

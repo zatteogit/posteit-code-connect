@@ -1,0 +1,2579 @@
+{
+ ".posteid-logo-spid": {
+  "key": ".posteid-logo-spid",
+  "before": "18462:11807",
+  "desc": "Il marchio SPID dell’intestazione delle credenziali PosteID, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "18462:11807"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Marchio",
+    "Il logo SPID, 72×35. Si usa solo dentro accordion_posteid-credentials, accanto al titolo."
+   ]
+  ],
+  "id": "24036:1224",
+  "ts": "2026-09-27T23:03:10.290878Z"
+ },
+ ".accordion-indicator": {
+  "key": ".accordion-indicator",
+  "before": "10711:50",
+  "desc": "Il segno più o meno a destra del titolo di un accordion, nei due stati, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "10711:50",
+    "vname": "state=closed, disabled=false"
+   },
+   {
+    "set": "10711:50",
+    "vname": "state=open, disabled=false"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Più",
+    "state=closed: la voce è chiusa. Icona 24×24 blu primario."
+   ],
+   [
+    "Meno",
+    "state=open: la voce è aperta."
+   ],
+   [
+    "Disabilitato",
+    "disabled=true spegne il segno in grigio. Si cambia da accordion-item, non a mano."
+   ]
+  ],
+  "id": "24036:1303",
+  "ts": "2026-09-27T23:03:10.290899Z"
+ },
+ "accordion-item": {
+  "key": "accordion-item",
+  "before": "10711:86",
+  "desc": "La voce di accordion, standard aperta e pills chiusa, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "10711:86",
+    "vname": "presentation=standard, state=open, disabled=false",
+    "props": {
+     "label": "Come si spedisce un pacco"
+    },
+    "w": 460,
+    "text": [
+     [
+      "Body",
+      "Il pacco arriva in 1–3 giorni lavorativi. Puoi seguirlo con il codice di spedizione."
+     ]
+    ]
+   },
+   {
+    "set": "10711:86",
+    "vname": "presentation=pills, state=closed, disabled=false",
+    "props": {
+     "label": "Tempi di consegna"
+    },
+    "w": 460
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.3
+   },
+   {
+    "s": 0,
+    "t": "Indicator",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "Content",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 4
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 5,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Semi Bold 16, nella property label. Tutta la riga apre e chiude la voce."
+   ],
+   [
+    "Indicatore",
+    "Più da chiusa, meno da aperta: segue state."
+   ],
+   [
+    "Slot Content",
+    "Il contenuto della voce aperta. Per testo con elenco c’è accordion-rich-body."
+   ],
+   [
+    "Pills",
+    "presentation=pills: la voce su card, per i flussi dispositivi."
+   ],
+   [
+    "after-panel",
+    "Acceso su tutte le voci tranne la prima: aggiunge lo stacco fra due voci."
+   ]
+  ],
+  "id": "24036:1405",
+  "ts": "2026-09-27T23:03:10.290901Z"
+ },
+ "accordion-rich-body": {
+  "key": "accordion-rich-body",
+  "before": "15595:5262",
+  "desc": "Il corpo di accordion con paragrafi ed elenco a spunte, mostrato a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "15595:5262",
+    "text": [
+     [
+      "Paragraph 1",
+      "Con la consegna a domicilio ricevi il pacco a casa, nella fascia oraria che preferisci. Il corriere ti avvisa via SMS il giorno prima."
+     ],
+     [
+      "Paragraph 2",
+      "Se non sei in casa, il pacco resta in giacenza nell’ufficio postale più vicino e puoi ritirarlo con l’avviso."
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Paragraph 1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "list-check",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "fy": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Paragrafo",
+    "Regular 16/24. Il testo si scrive direttamente nei nodi."
+   ],
+   [
+    "Elenco",
+    "Voci list-item family=check: disco giallo con la spunta."
+   ],
+   [
+    "Contenitore",
+    "Va nello slot Content di accordion-item, al posto del testo semplice."
+   ]
+  ],
+  "id": "24036:1538",
+  "ts": "2026-09-27T23:03:10.290902Z"
+ },
+ "accordion-header-pills": {
+  "key": "accordion-header-pills",
+  "before": "2448:21952",
+  "desc": "L’intestazione di un passo nei flussi dispositivi, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "2448:21952",
+    "props": {
+     "title": "Verifica i tuoi dati"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "dettaglio/010a-check-m",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Accordion header closed",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "dettaglio/019a-plus-m",
+    "dir": "down",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Spunta",
+    "Il passo già completato. Si toglie con has check icon."
+   ],
+   [
+    "Titolo",
+    "Bold 24/36, nella property title."
+   ],
+   [
+    "Indicatore",
+    "Più o meno a destra. Bordo, raggio e ombra li porta il panel che la ospita."
+   ]
+  ],
+  "id": "24036:1668",
+  "ts": "2026-09-27T23:03:10.290904Z"
+ },
+ "accordion_posteid-credentials": {
+  "key": "accordion_posteid-credentials",
+  "before": "15564:5371",
+  "desc": "L’intestazione dell’accordion delle credenziali PosteID, variante xs-sm mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "15564:5371",
+    "vname": "breakpoint=xs-sm",
+    "text": [
+     [
+      "title",
+      "Credenziali PosteID"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "title",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.15
+   },
+   {
+    "t": "indicator-plus",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "credential-count",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "credentials-label",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 24/36. Testo fisso della pagina PosteID."
+   ],
+   [
+    "Indicatore",
+    "Il più che apre l’elenco delle credenziali."
+   ],
+   [
+    "Contatore",
+    "Tag con il numero di credenziali attive."
+   ],
+   [
+    "Stato",
+    "A xs e sm sta sotto il titolo; da md in alto a destra (breakpoint=md-lg)."
+   ]
+  ],
+  "id": "24036:1768",
+  "ts": "2026-09-27T23:03:10.290907Z"
+ },
+ ".carousel-dots": {
+  "key": ".carousel-dots",
+  "before": "14378:122150",
+  "desc": "La fila di puntini sotto un carosello, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "14378:122150"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "carousel-dot",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "carousel-dot@1",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Dots",
+    "dir": "up",
+    "n": 3,
+    "tra": true
+   }
+  ],
+  "parts": [
+   [
+    "Puntino corrente",
+    "carousel-dot state=current: pill blu più larga."
+   ],
+   [
+    "Altri puntini",
+    "carousel-dot state=other, uno per slide."
+   ],
+   [
+    "Slot Dots",
+    "Si riempie di carousel-dot, 16 fra l’uno e l’altro. Sta in overlay sotto la pista, fuori dal flusso."
+   ]
+  ],
+  "id": "24036:165962",
+  "ts": "2026-09-27T23:03:10.290910Z"
+ },
+ ".carousel-arrows": {
+  "key": ".carousel-arrows",
+  "before": "6251:104558",
+  "desc": "La coppia di frecce del carosello, con active=both, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "6251:104558",
+    "vname": "active=both"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "button",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "button@1",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Indietro",
+    ".carousel-arrow direction=previous."
+   ],
+   [
+    "Avanti",
+    ".carousel-arrow direction=next, 8 dalla prima."
+   ],
+   [
+    "active",
+    "next all’inizio, previous alla fine, both in mezzo: la freccia che non serve è spenta."
+   ]
+  ],
+  "id": "24036:166060",
+  "ts": "2026-09-27T23:03:10.290915Z"
+ },
+ ".carousel-arrow": {
+  "key": ".carousel-arrow",
+  "before": "13465:5144",
+  "desc": "La singola freccia del carosello, a riposo e in hover, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "13465:5144",
+    "vname": "direction=previous, state=enabled"
+   },
+   {
+    "set": "13465:5144",
+    "vname": "direction=next, state=hover"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "ring",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "icon",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Cerchio",
+    "Area cliccabile 36×36 col cerchio del bottone."
+   ],
+   [
+    "Chevron",
+    "Icona 20, verso da direction."
+   ],
+   [
+    "Hover",
+    "state=hover; disabled spegne la freccia a inizio o fine corsa."
+   ]
+  ],
+  "id": "24036:166163",
+  "ts": "2026-09-27T23:03:10.290918Z"
+ },
+ ".carousel-b": {
+  "key": ".carousel-b",
+  "before": "6428:97579",
+  "desc": "La barra di avanzamento del carosello grande della homepage, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "6428:97579"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "pausa",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "01",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "02",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pausa",
+    "Ferma e riprende lo scorrimento automatico."
+   ],
+   [
+    "Slide corrente",
+    "carousel-b-item state=active: la pill si riempie di blu mentre la slide scorre."
+   ],
+   [
+    "Slot Dots",
+    "Un carousel-b-item per slide."
+   ]
+  ],
+  "id": "24036:166265",
+  "ts": "2026-09-27T23:03:10.290919Z"
+ },
+ "banner-campaign-slide": {
+  "key": "banner-campaign-slide",
+  "before": "14381:122266",
+  "desc": "Una campagna del banner promozionale, variante sm-md-lg mostrata a lg.",
+  "mode": "lg",
+  "specimens": [
+   {
+    "set": "14381:122266",
+    "vname": "position=left, breakpoint=sm-md-lg",
+    "w": 1040
+   }
+  ],
+  "callouts": [
+   {
+    "t": "picture-wrap",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Heading 2",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "p",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "button-group",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "Footer text",
+    "dir": "left",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "Colonna immagine. position=left o right la mette a sinistra o a destra."
+   ],
+   [
+    "Titolo",
+    "Bold 24/36, nella property title."
+   ],
+   [
+    "Testi",
+    "lead 20/28 e p 14/20, nelle property omonime."
+   ],
+   [
+    "Bottoni",
+    "Un button-group. Frecce e puntini non sono della slide: stanno su banner-campaign."
+   ],
+   [
+    "Nota",
+    "Il messaggio pubblicitario, 12/18, nella property note."
+   ]
+  ],
+  "id": "24036:170855",
+  "ts": "2026-09-27T23:03:10.290920Z"
+ },
+ "carousel-services-item": {
+  "key": "carousel-services-item",
+  "before": "16317:4312",
+  "desc": "La voce del carosello delle operazioni veloci, nelle due taglie, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "16317:4312",
+    "vname": "size=large, State=enabled",
+    "props": {
+     "Label": "Preventivo luce e gas"
+    }
+   },
+   {
+    "set": "16317:4312",
+    "vname": "size=default, State=enabled",
+    "props": {
+     "Label": "Paga un bollettino"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Badge-80x80/Prodotti",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "Item Label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "Badge-80x80/Prodotti",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Illustrazione",
+    "80×80 a size=large, scelta con Icon."
+   ],
+   [
+    "Label",
+    "Semi Bold 14/20, su due righe al massimo, nella property Label."
+   ],
+   [
+    "size=default",
+    "Illustrazione 64: stessa altezza, più aria sopra la label."
+   ]
+  ],
+  "id": "24036:166499",
+  "ts": "2026-09-27T23:03:10.290922Z"
+ },
+ "carousel-dot": {
+  "key": "carousel-dot",
+  "before": "14378:122149",
+  "desc": "Il puntino del carosello, corrente e non, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "14378:122149",
+    "vname": "state=current, hover=no"
+   },
+   {
+    "set": "14378:122149",
+    "vname": "state=other, hover=no"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Corrente",
+    "state=current: pill blu primario larga 28."
+   ],
+   [
+    "Altri",
+    "state=other: 16, bianco col bordo."
+   ],
+   [
+    "Hover",
+    "hover=yes col mouse sopra."
+   ]
+  ],
+  "id": "24036:166619",
+  "ts": "2026-09-27T23:03:10.290923Z"
+ },
+ "hero-homepage-slide": {
+  "key": "hero-homepage-slide",
+  "before": "14384:5688",
+  "desc": "Una slide del carosello grande della homepage, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "14384:5688",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "abstract-advantage",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "img",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Semi Bold 28/36."
+   ],
+   [
+    "Dettagli",
+    "Un abstract-advantage: righe di vantaggi, nota e bottone."
+   ],
+   [
+    "Immagine",
+    "Il soggetto sul pattern. Frecce, pausa e puntini stanno su hero-homepage."
+   ]
+  ],
+  "id": "24036:166715",
+  "ts": "2026-09-27T23:03:10.290924Z"
+ },
+ "carousel-b-item": {
+  "key": "carousel-b-item",
+  "before": "2885:36222",
+  "desc": "La pill di avanzamento del carosello della homepage, a riposo e corrente, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2885:36222",
+    "vname": "state=default, completion=none"
+   },
+   {
+    "set": "2885:36222",
+    "vname": "state=active, completion=partial"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "A riposo",
+    "state=default: 16, le slide non correnti."
+   ],
+   [
+    "Corrente",
+    "state=active: 28, si riempie di blu."
+   ],
+   [
+    "completion",
+    "empty, partial e full: tre fotogrammi del riempimento, non tre stati."
+   ]
+  ],
+  "id": "24036:166837",
+  "ts": "2026-09-27T23:03:10.290925Z"
+ },
+ ".carousel-track": {
+  "key": ".carousel-track",
+  "before": "19441:4986",
+  "desc": "La pista che ritaglia un carosello a scorrimento orizzontale, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "19441:4986",
+    "slot_fill": {
+     "slot": "slides",
+     "set": "16317:4312",
+     "vname": "size=large, State=enabled",
+     "labels": [
+      "Preventivo luce e gas",
+      "Paga un bollettino",
+      "Spedisci un pacco",
+      "Ricarica Postepay",
+      "Prenota in ufficio",
+      "Traccia una spedizione",
+      "Richiedi SPID"
+     ],
+     "note": "riempito a mano dopo build()"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "slides",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot slides",
+    "Le card del carosello, da tre a undici, 24 fra l’una e l’altra."
+   ],
+   [
+    "Ritaglio",
+    "La pista taglia le card e lascia intravedere la successiva."
+   ]
+  ],
+  "id": "24036:166932",
+  "ts": "2026-09-27T23:03:10.290926Z"
+ },
+ "abstract-advantage": {
+  "key": "abstract-advantage",
+  "before": "12415:18271",
+  "desc": "I vantaggi in apertura di una pagina prodotto, template elenco e tabella mostrati a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "12415:18271",
+    "vname": "template=elenco, breakpoint=sm",
+    "text": [
+     [
+      "Info",
+      "Solo online"
+     ],
+     [
+      "Subinfo",
+      "al mese, per sempre"
+     ]
+    ]
+   },
+   {
+    "set": "12415:18271",
+    "vname": "template=tabella, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Items",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": ".advantage-detail-spec-container",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "btn-container",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.2
+   },
+   {
+    "s": 1,
+    "t": "Rows",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "s": 1,
+    "t": "note",
+    "dir": "left",
+    "n": 5
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 6,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Items",
+    "L’elenco a spunte del template elenco."
+   ],
+   [
+    "Prezzo",
+    ".advantage-detail-spec-container, accanto all’elenco."
+   ],
+   [
+    "Bottone",
+    "button-group con la CTA, acceso da has-cta."
+   ],
+   [
+    "Slot Rows",
+    "Righe advantage-detail-spec-row del template tabella."
+   ],
+   [
+    "Nota",
+    "Riga piccola sotto le righe, accesa da note."
+   ],
+   [
+    "template",
+    "base, elenco, elenco-np, tabella, boxed: si scambia il template, non si compone a mano."
+   ]
+  ],
+  "id": "24036:173423",
+  "ts": "2026-09-27T23:03:10.290927Z"
+ },
+ "advantage-detail-spec-row": {
+  "key": "advantage-detail-spec-row",
+  "before": "3132:45865",
+  "desc": "La riga servizio-valore del template tabella, normale e del prezzo, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "3132:45865",
+    "vname": "type=1-row, color=default",
+    "w": 460
+   },
+   {
+    "set": "3132:45865",
+    "vname": "type=price, color=accent",
+    "w": 460
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "servizio",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.2
+   },
+   {
+    "s": 0,
+    "t": "prezzo",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "price-detail",
+    "dir": "down",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Servizio",
+    "Il nome del servizio, Regular 16/24, a sinistra."
+   ],
+   [
+    "Valore",
+    "A destra. type=1-row e 2-row hanno il filetto sotto."
+   ],
+   [
+    "Prezzo",
+    "type=price: prezzo pieno barrato e cifra grande, senza filetto. color=accent lo fa blu."
+   ]
+  ],
+  "id": "24036:173610",
+  "ts": "2026-09-27T23:03:10.290930Z"
+ },
+ "advantage-detail-spec-boxed": {
+  "key": "advantage-detail-spec-boxed",
+  "before": "18462:11905",
+  "desc": "Il box di un vantaggio del template boxed, valore blu e nero, mostrato a xs.",
+  "mode": "xs",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "18462:11905",
+    "vname": "type=stroke, value-emphasis=True"
+   },
+   {
+    "set": "18462:11905",
+    "vname": "type=stroke, value-emphasis=False"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "servizio",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "prezzo",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Box",
+    "Bordo e raggio 8, padding 4 a xs."
+   ],
+   [
+    "Servizio",
+    "Regular 14/20."
+   ],
+   [
+    "Valore",
+    "Bold 16/24. value-emphasis=True blu, False nero: lo decide il concept della pagina."
+   ]
+  ],
+  "id": "24036:176820",
+  "ts": "2026-09-27T23:03:10.290932Z"
+ },
+ ".advantage-detail-spec-container": {
+  "key": ".advantage-detail-spec-container",
+  "before": "631:4648",
+  "desc": "La colonna prezzo della card di prodotto, prezzo in cifre e scala di livello, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "631:4648",
+    "vname": "type=value, color=default",
+    "text": [
+     [
+      "Info",
+      "Solo online"
+     ],
+     [
+      "Subinfo",
+      "al mese, per sempre"
+     ]
+    ]
+   },
+   {
+    "set": "631:4648",
+    "vname": "type=level, color=default",
+    "text": [
+     [
+      "title (p.level-spec.fs-small.fw-semibold)",
+      "Protezione"
+     ],
+     [
+      "subtitle (p.level-info.fs-small)",
+      "Livello base"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "price-info",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "price-detail",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "discount-info",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "s": 0,
+    "t": "price-subinfo",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "s": 1,
+    "t": ".building-blocks/level-range",
+    "dir": "left",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Info",
+    "Riga sopra il prezzo, accesa da has info."
+   ],
+   [
+    "Prezzo",
+    "Unità Bold 36, centesimi e valuta Semi Bold 20. type=value small e word lo rimpiccioliscono o lo scrivono a parole."
+   ],
+   [
+    "Prezzo pieno",
+    "Barrato, acceso da has regular price."
+   ],
+   [
+    "Subinfo",
+    "Riga sotto, accesa da has subinfo."
+   ],
+   [
+    "Livello",
+    "type=level: la scala di livello al posto del prezzo."
+   ]
+  ],
+  "id": "24036:176906",
+  "ts": "2026-09-27T23:03:10.290933Z"
+ },
+ ".animation-objgroup-01": {
+  "key": ".animation-objgroup-01",
+  "before": "13834:5249",
+  "desc": "Il gruppo di forme animate della colonna immagine delle pagine di concept, fermo su un fotogramma, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "13834:5249"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "span 1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "span 4",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Bolle",
+    "Quadrati arrotondati di misure diverse, ognuno sul proprio rail."
+   ],
+   [
+    "Triangolo",
+    "L’unica forma non tonda del gruppo."
+   ],
+   [
+    "Rail",
+    "Posizioni in percentuale: il gruppo si adatta alla larghezza da solo."
+   ]
+  ],
+  "id": "24036:173895",
+  "ts": "2026-09-27T23:03:10.290934Z"
+ },
+ ".animation-objgroup-02": {
+  "key": ".animation-objgroup-02",
+  "before": "13835:5249",
+  "desc": "Il gruppo di particelle che salgono nella colonna immagine di una pagina di concept, fermo su un fotogramma, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "13835:5249"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "span 7",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "span 2",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Particelle grandi",
+    "Fino a 150, sui rail più lenti."
+   ],
+   [
+    "Particelle piccole",
+    "Da 15 a 25. Dieci forme, ognuna in una posizione distinta, nessun triangolo."
+   ],
+   [
+    "Colore",
+    "Lo decide il tema del contenitore, non una variante."
+   ]
+  ],
+  "id": "24036:173992",
+  "ts": "2026-09-27T23:03:10.290935Z"
+ },
+ ".panel-showcase-image": {
+  "key": ".panel-showcase-image",
+  "before": "11777:62",
+  "desc": "La foto della sezione vetrina nei due tagli, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "11777:62",
+    "vname": "asset=01, preview=desktop, focus=top"
+   },
+   {
+    "set": "11777:62",
+    "vname": "asset=01, preview=mobile, focus=top"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Taglio verticale",
+    "preview=desktop, raggio 8. asset=01 o 02 sceglie la foto."
+   ],
+   [
+    "Taglio largo",
+    "preview=mobile, per xs."
+   ],
+   [
+    "focus",
+    "top, center o bottom: la parte della foto che resta visibile. A xs resta sempre in alto."
+   ]
+  ],
+  "id": "24036:174093",
+  "ts": "2026-09-27T23:03:10.290936Z"
+ },
+ "summary-field": {
+  "key": "summary-field",
+  "before": "23398:8000",
+  "desc": "La coppia label-valore di un riepilogo, con link e con icona, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "23398:8000",
+    "vname": "has-icon=false",
+    "props": {
+     "label": "Codice fiscale",
+     "value": "RSSMRA80A01H501U",
+     "has-link": true
+    },
+    "w": 420
+   },
+   {
+    "set": "23398:8000",
+    "vname": "has-icon=true",
+    "props": {
+     "label": "Password",
+     "value": "••••••••"
+    },
+    "w": 420
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.15
+   },
+   {
+    "s": 0,
+    "t": "Value",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "link",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.15
+   },
+   {
+    "s": 1,
+    "t": "a",
+    "dir": "down",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "Regular 14/24, nella property label."
+   ],
+   [
+    "Valore",
+    "Regular 16/24, nella property value. Si legge, non si modifica."
+   ],
+   [
+    "Link",
+    "Riga di approfondimento, accesa da has-link; testo in link."
+   ],
+   [
+    "Icona",
+    "has-icon=true: mostra il contenuto nascosto, per i campi mascherati."
+   ]
+  ],
+  "id": "24036:174177",
+  "ts": "2026-09-27T23:03:10.290937Z"
+ },
+ "tile-content": {
+  "key": "tile-content",
+  "before": "10717:154",
+  "desc": "La riga di dati del tile, variante selectable mostrata a md.",
+  "mode": "md",
+  "specimens": [
+   {
+    "set": "10717:154",
+    "vname": "layout=selectable",
+    "w": 1040
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Leading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "tile-field",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Actions",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Leading",
+    "Il comando di selezione a sinistra."
+   ],
+   [
+    "Slot Fields",
+    "Le tile-field della riga, 16 fra l’una e l’altra."
+   ],
+   [
+    "Slot Actions",
+    "La freccia o l’azione a destra. A xs si ancora in alto a destra."
+   ],
+   [
+    "layout",
+    "fluid colonne sul contenuto, fixed in parti uguali, selectable con la selezione."
+   ]
+  ],
+  "id": "24036:174274",
+  "ts": "2026-09-27T23:03:10.290938Z"
+ },
+ "tile-field": {
+  "key": "tile-field",
+  "before": "10612:12945",
+  "desc": "La coppia label-valore dentro una riga di tile, regular e strong, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "10612:12945",
+    "vname": "emphasis=regular",
+    "text": [
+     [
+      "Label@1",
+      "Intestatario"
+     ],
+     [
+      "Value@1",
+      "Mario Rossi"
+     ]
+    ]
+   },
+   {
+    "set": "10612:12945",
+    "vname": "emphasis=strong",
+    "text": [
+     [
+      "Label@1",
+      "Saldo disponibile"
+     ],
+     [
+      "Value@1",
+      "1.250,00 €"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.2
+   },
+   {
+    "s": 0,
+    "t": "Value",
+    "dir": "up",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "s": 1,
+    "t": "Value",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Slot Label",
+    "Regular 14/24. 8 sopra e sotto la coppia."
+   ],
+   [
+    "Slot Value",
+    "Regular 16/24. Un tag si mette qui."
+   ],
+   [
+    "Valore strong",
+    "emphasis=strong per il dato principale della riga."
+   ]
+  ],
+  "id": "24036:174377",
+  "ts": "2026-09-27T23:03:10.290939Z"
+ },
+ "list-file-item": {
+  "key": "list-file-item",
+  "before": "2250:6299",
+  "desc": "La riga di un documento: download nella variante sm-md-lg e delete nella variante xs, mostrata a sm.",
+  "mode": "sm",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2250:6299",
+    "vname": "action=download, breakpoint=sm-md-lg",
+    "props": {
+     "Text": "Condizioni generali di servizio"
+    },
+    "w": 600
+   },
+   {
+    "set": "2250:6299",
+    "vname": "action=delete, breakpoint=xs",
+    "props": {
+     "Text": "Documento di identità.pdf"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "document-icon",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "document-title",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "s": 0,
+    "t": "actions",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "Il tipo di file, 24."
+   ],
+   [
+    "Nome",
+    "Regular 16/24, nella property Text. Un nome lungo va a capo."
+   ],
+   [
+    "Comando",
+    "Bottone a destra: action=download, downloaded o delete."
+   ],
+   [
+    "Variante xs",
+    "breakpoint=xs: il comando va sotto il nome; delete è scritto a parole."
+   ]
+  ],
+  "id": "24036:177029",
+  "ts": "2026-09-27T23:03:10.290942Z"
+ },
+ "box-message-rack-file": {
+  "key": "box-message-rack-file",
+  "before": "12377:10458",
+  "desc": "Il box azzurro con un allegato, mostrato a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "12377:10458",
+    "text": [
+     [
+      "Label",
+      "Modulo di adesione.pdf"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "list-item",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Box",
+    "Fondo azzurro, raggio 8."
+   ],
+   [
+    "Slot Content",
+    "Una list di file con l’allegato: icona del documento e nome."
+   ]
+  ],
+  "id": "24036:177136",
+  "ts": "2026-09-27T23:03:10.290943Z"
+ },
+ "box-message-rack-custom": {
+  "key": "box-message-rack-custom",
+  "before": "2242:7701",
+  "desc": "Il box informativo su fondo azzurro, variante sm-md-lg mostrata a md.",
+  "mode": "md",
+  "specimens": [
+   {
+    "set": "2242:7701",
+    "vname": "breakpoint=sm-md-lg",
+    "text": [
+     [
+      "Details",
+      "Controlla le operazioni degli ultimi 12 mesi e scarica la lista movimenti."
+     ]
+    ],
+    "w": 1040
+   }
+  ],
+  "callouts": [
+   {
+    "t": "icon",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Details",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "link",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Illustrazione",
+    "25×25, scelta con Icon Type."
+   ],
+   [
+    "Testo",
+    "Regular 16/24."
+   ],
+   [
+    "Link",
+    "Un link con freccia, a destra del testo."
+   ],
+   [
+    "Variante xs",
+    "breakpoint=xs: testo e link in colonna."
+   ]
+  ],
+  "id": "24036:177230",
+  "ts": "2026-09-27T23:03:10.290944Z"
+ },
+ "box-summary_account": {
+  "key": "box-summary_account",
+  "before": "14449:124501",
+  "desc": "Il riepilogo della carta nell’area personale, mostrato a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "14449:124501"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "h2.h3.mt-1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "button-default",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Campi",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "bg-conti",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Semi Bold 20/30: il nome della carta o del conto."
+   ],
+   [
+    "Nascondi saldi",
+    "Un button-default di sola icona."
+   ],
+   [
+    "Slot Campi",
+    "I summary-field dei saldi: due sulla carta, quattro sul conto."
+   ],
+   [
+    "Illustrazione",
+    "Fondo azzurro con pattern e illustrazione, fissi."
+   ]
+  ],
+  "id": "24036:177342",
+  "ts": "2026-09-27T23:03:10.290945Z"
+ },
+ "list-item": {
+  "key": "list-item",
+  "before": "10725:95",
+  "desc": "La voce di elenco nelle famiglie check, arrow e file, mostrata a sm.",
+  "mode": "sm",
+  "gap": 60,
+  "specimens": [
+   {
+    "set": "10725:95",
+    "vname": "family=check, state=default, tone=neutral, link=no",
+    "props": {
+     "label": "Giacenza gratuita di 15 giorni"
+    },
+    "w": 300
+   },
+   {
+    "set": "10725:95",
+    "vname": "family=arrow, state=default, tone=primary, link=no",
+    "props": {
+     "label": "Traccia una spedizione"
+    },
+    "w": 300
+   },
+   {
+    "set": "10725:95",
+    "vname": "family=file, state=default, tone=primary, link=no",
+    "props": {
+     "label": "Foglio informativo",
+     "meta": "PDF, 240 KB"
+    },
+    "w": 300
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Check",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "Label",
+    "dir": "up",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 4
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 5,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Marcatore",
+    "family=check: disco giallo con la spunta. Le altre famiglie usano Icon Type."
+   ],
+   [
+    "Label",
+    "Semi Bold 16/24, nella property label."
+   ],
+   [
+    "Arrow",
+    "family=arrow: voce link con freccia, tone=primary."
+   ],
+   [
+    "File",
+    "family=file: icona del file e meta sotto, con show-meta."
+   ],
+   [
+    "family",
+    "check, arrow, file, bordered, icon, inline, applfunction: la famiglia segue la list che la contiene."
+   ]
+  ],
+  "id": "24036:177455",
+  "ts": "2026-09-27T23:03:10.290946Z"
+ },
+ "divider-separator": {
+  "key": "divider-separator",
+  "before": "10700:13707",
+  "desc": "Il separatore fra due blocchi di pagina, uguale a tutti i breakpoint.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "v": "10700:13707"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Separator rule",
+    "dir": "down",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Filetto",
+    "Fascia grigia alta 8 e raggio 8, full width del blocco."
+   ]
+  ],
+  "id": "24036:177567",
+  "ts": "2026-09-27T23:03:10.291021Z"
+ },
+ "table": {
+  "key": "table",
+  "before": "10697:238",
+  "desc": "La tabella con didascalia sopra, style=default, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "10697:238",
+    "vname": "style=default, caption=top",
+    "text": [
+     [
+      "Text 1@0",
+      "Servizio"
+     ],
+     [
+      "Text 2@0",
+      "Tempi"
+     ],
+     [
+      "Text 3@0",
+      "Prezzo"
+     ],
+     [
+      "Text 4@0",
+      "Tracciatura"
+     ],
+     [
+      "Text 1@1",
+      "Posta1"
+     ],
+     [
+      "Text 2@1",
+      "1 giorno"
+     ],
+     [
+      "Text 3@1",
+      "2,80 €"
+     ],
+     [
+      "Text 4@1",
+      "No"
+     ],
+     [
+      "Text 1@2",
+      "Raccomandata"
+     ],
+     [
+      "Text 2@2",
+      "1–3 giorni"
+     ],
+     [
+      "Text 3@2",
+      "5,40 €"
+     ],
+     [
+      "Text 4@2",
+      "Sì"
+     ],
+     [
+      "Text 1@3",
+      "Pacco ordinario"
+     ],
+     [
+      "Text 2@3",
+      "3–4 giorni"
+     ],
+     [
+      "Text 3@3",
+      "9,00 €"
+     ],
+     [
+      "Text 4@3",
+      "Sì"
+     ]
+    ],
+    "caption_text": [
+     [
+      "Title",
+      "Tariffe di spedizione"
+     ],
+     [
+      "Description",
+      "Prezzi e tempi dei principali servizi"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Caption Top",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "table-row",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Rows With Top Caption",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Caption",
+    "La table-caption nativa: scorre con la tabella."
+   ],
+   [
+    "Riga",
+    "Una table-row per riga, qui l’intestazione."
+   ],
+   [
+    "Slot Rows",
+    "Le righe della tabella. Il nome dello slot cambia con caption."
+   ],
+   [
+    "style",
+    "default, bordered, striped, hover. Va sempre dentro table-responsive-viewport."
+   ]
+  ],
+  "id": "24041:38",
+  "ts": "2026-09-27T23:03:10.291023Z"
+ },
+ "figure-table": {
+  "key": "figure-table",
+  "before": "10698:192",
+  "desc": "La tabella dentro una figura, con didascalia sopra, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "10698:192",
+    "vname": "placement=top",
+    "text": [
+     [
+      "Text 1@0",
+      "Piano"
+     ],
+     [
+      "Text 2@0",
+      "Visite"
+     ],
+     [
+      "Text 3@0",
+      "Ricoveri"
+     ],
+     [
+      "Text 4@0",
+      "Massimale"
+     ],
+     [
+      "Text 1@1",
+      "Base"
+     ],
+     [
+      "Text 2@1",
+      "Sì"
+     ],
+     [
+      "Text 3@1",
+      "No"
+     ],
+     [
+      "Text 4@1",
+      "5.000 €"
+     ],
+     [
+      "Text 1@2",
+      "Integrativo"
+     ],
+     [
+      "Text 2@2",
+      "Sì"
+     ],
+     [
+      "Text 3@2",
+      "Sì"
+     ],
+     [
+      "Text 4@2",
+      "20.000 €"
+     ],
+     [
+      "Text 1@3",
+      "Completo"
+     ],
+     [
+      "Text 2@3",
+      "Sì"
+     ],
+     [
+      "Text 3@3",
+      "Sì"
+     ],
+     [
+      "Text 4@3",
+      "50.000 €"
+     ]
+    ],
+    "post": "slot Figcaption Top dell'istanza portato a FILL (nella main è FIXED 100 e taglia la didascalia)"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Figcaption Top",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Table With Top Caption",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Slot Figcaption",
+    "La table-figcaption: resta ferma quando la tabella scorre."
+   ],
+   [
+    "Slot Table",
+    "La tabella, già dentro table-responsive-viewport."
+   ],
+   [
+    "placement",
+    "top o bottom: didascalia sopra o sotto, 24 dalla tabella."
+   ]
+  ],
+  "id": "24036:181851",
+  "ts": "2026-09-27T23:03:10.291025Z"
+ },
+ "table-row": {
+  "key": "table-row",
+  "before": "10663:13760",
+  "desc": "La riga di tabella, intestazione e dati a tre colonne, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "10663:13760",
+    "vname": "type=header, state=default",
+    "props": {
+     "Cell 1": "Servizio",
+     "Cell 2": "Tempi",
+     "Cell 3": "Prezzo",
+     "show-cell-4": false,
+     "show-cell-5": false,
+     "show-cell-6": false
+    },
+    "w": 460
+   },
+   {
+    "set": "10663:13760",
+    "vname": "type=data, state=default",
+    "props": {
+     "Cell 1": "Posta1",
+     "Cell 2": "1–3 giorni",
+     "Cell 3": "5,40 €",
+     "show-cell-4": false,
+     "show-cell-5": false,
+     "show-cell-6": false
+    },
+    "w": 460
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "Cell 3",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Intestazione",
+    "type=header: Bold 16/24."
+   ],
+   [
+    "Cella",
+    "Padding 24, Regular 16/24. Testi in Cell 1…6."
+   ],
+   [
+    "Colonne",
+    "Cell 1–3 sempre; show-cell-4, -5, -6 accendono le altre e lo spazio si ridistribuisce."
+   ],
+   [
+    "type",
+    "header, data, row-header, striped, footer; state=hover al passaggio."
+   ]
+  ],
+  "id": "24036:181990",
+  "ts": "2026-09-27T23:03:10.291026Z"
+ },
+ "table-row_anagrafica": {
+  "key": "table-row_anagrafica",
+  "before": "20359:715",
+  "desc": "La riga della tabella Anagrafica clienti, intestazione, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "20359:715",
+    "vname": "type=header"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Cell 4",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Colonne",
+    "Quattro colonne con le larghezze della tabella Anagrafica clienti: ID stretta, Username larga."
+   ],
+   [
+    "type",
+    "header in Bold, data in Regular. Per le altre tabelle si usa table-row."
+   ]
+  ],
+  "id": "24036:182099",
+  "ts": "2026-09-27T23:03:10.291027Z"
+ },
+ "table-row_anagrafica-trasposta": {
+  "key": "table-row_anagrafica-trasposta",
+  "before": "20366:676",
+  "desc": "La riga della tabella Anagrafica clienti trasposta, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "20366:676",
+    "vname": "type=row-header"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Cell 2",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Intestazione a sinistra",
+    "Bold 16/24 nella prima cella: la tabella si legge per righe."
+   ],
+   [
+    "Valori",
+    "Regular 16/24, una colonna per cliente."
+   ]
+  ],
+  "id": "24036:182185",
+  "ts": "2026-09-27T23:03:10.291028Z"
+ },
+ "table-row_pacchetti": {
+  "key": "table-row_pacchetti",
+  "before": "20368:676",
+  "desc": "La riga della tabella Pacchetti assicurativi, intestazione, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "20368:676",
+    "vname": "type=header"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Cell 2",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Cella vuota",
+    "La prima cella dell’intestazione resta vuota."
+   ],
+   [
+    "Piani",
+    "Bold 16/24, uno per colonna."
+   ],
+   [
+    "row-header",
+    "Le righe di corpo portano il segno di incluso o non incluso. A sm il testo va a capo."
+   ]
+  ],
+  "id": "24036:182271",
+  "ts": "2026-09-27T23:03:10.291030Z"
+ },
+ "table-row_pianeti": {
+  "key": "table-row_pianeti",
+  "before": "20371:679",
+  "desc": "La riga della tabella Marte / Venere: gruppo di colonne e cella alta due righe, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "20371:679",
+    "vname": "type=colgroup-header"
+   },
+   {
+    "set": "20371:679",
+    "vname": "type=lead-cell"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Gruppo",
+    "colgroup-header: il piano superiore dell’intestazione, una cella per gruppo."
+   ],
+   [
+    "Cella lead",
+    "lead-cell: vuota, alta due righe, apre l’intestazione."
+   ],
+   [
+    "Altri piani",
+    "subheader per le sottocolonne, row-header per i dati."
+   ]
+  ],
+  "id": "24036:182360",
+  "ts": "2026-09-27T23:03:10.291031Z"
+ },
+ "table-row_poster": {
+  "key": "table-row_poster",
+  "before": "20371:744",
+  "desc": "La riga della tabella Disponibilità poster: intestazione e cella di gruppo, mostrata a sm.",
+  "mode": "sm",
+  "gap": 120,
+  "specimens": [
+   {
+    "set": "20371:744",
+    "vname": "type=header"
+   },
+   {
+    "set": "20371:744",
+    "vname": "type=lead-cell"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "Cell 3",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Cella su tre colonne",
+    "«Formati disponibili» copre le tre colonne dei formati."
+   ],
+   [
+    "Cella di gruppo",
+    "lead-cell: il gruppo, alto più righe."
+   ],
+   [
+    "row-cont",
+    "Le righe dentro il gruppo, senza la prima cella."
+   ]
+  ],
+  "id": "24036:182447",
+  "ts": "2026-09-27T23:03:10.291076Z"
+ },
+ "table-row-bordered": {
+  "key": "table-row-bordered",
+  "before": "10663:83375",
+  "desc": "La riga di tabella bordata, dati a tre colonne, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "10663:83375",
+    "vname": "columns=3, type=data, state=default",
+    "props": {
+     "Cell 1": "Raccomandata",
+     "Cell 2": "1–3 giorni",
+     "Cell 3": "5,40 €"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Cell 1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Cell 3",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Cella bordata",
+    "Filetto su tutti i lati di ogni cella: va in table style=bordered."
+   ],
+   [
+    "Testi",
+    "Cell 1…6, Regular 16/24; Bold con type=header."
+   ],
+   [
+    "columns",
+    "Da 2 a 6 colonne come variante, non con i booleani di table-row."
+   ]
+  ],
+  "id": "24036:182537",
+  "ts": "2026-09-27T23:03:10.291077Z"
+ },
+ "table-row-cap": {
+  "key": "table-row-cap",
+  "before": "13761:702",
+  "desc": "La riga della tabella dei CAP, intestazione, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "13761:702",
+    "vname": "columns=4, type=header, state=default",
+    "props": {
+     "Cell 1": "CAP",
+     "Cell 2": "Comune",
+     "Cell 3": "Provincia",
+     "Cell 4": "Frazioni servite"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Cell 3",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Cell 4",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Colonne calibrate",
+    "Come table-row a quattro colonne, con le larghezze sul contenuto della tabella CAP."
+   ],
+   [
+    "type",
+    "header, data o striped."
+   ]
+  ],
+  "id": "24036:182630",
+  "ts": "2026-09-27T23:03:10.291079Z"
+ },
+ "table-figcaption": {
+  "key": "table-figcaption",
+  "before": "10844:10938",
+  "desc": "La didascalia della figura sopra la tabella, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "10844:10938",
+    "vname": "placement=top, bordered=yes, surface=default"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.1
+   },
+   {
+    "t": "Description",
+    "dir": "up",
+    "n": 2,
+    "fx": 0.1
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 16/24, nella property Title."
+   ],
+   [
+    "Descrizione",
+    "Regular 16/24, in Description; si spegne con Show description."
+   ],
+   [
+    "Varianti",
+    "placement sopra o sotto, bordered col filetto, surface=light su fondo bianco."
+   ]
+  ],
+  "id": "24036:182720",
+  "ts": "2026-09-27T23:03:10.291080Z"
+ },
+ "table-caption": {
+  "key": "table-caption",
+  "before": "11983:659",
+  "desc": "La didascalia nativa della tabella, sopra, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "11983:659",
+    "vname": "placement=top, tone=default",
+    "w": 800
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.1
+   },
+   {
+    "t": "Description",
+    "dir": "up",
+    "n": 2,
+    "fx": 0.1
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Semi Bold 16/24, nella property Title."
+   ],
+   [
+    "Descrizione",
+    "Regular 16/24, in Description; si spegne con Show description."
+   ],
+   [
+    "Varianti",
+    "Scorre con la tabella, a differenza di table-figcaption. In bordered table adatta il filetto."
+   ]
+  ],
+  "id": "24036:182803",
+  "ts": "2026-09-27T23:03:10.291082Z"
+ }
+}

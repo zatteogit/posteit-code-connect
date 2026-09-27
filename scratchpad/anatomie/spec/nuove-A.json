@@ -408,7 +408,8 @@
     ".content-pattern-reverse: motivo bianco alto 28 che chiude la sezione in basso."
    ]
   ],
-  "id": "24036:165881"
+  "id": "24036:165881",
+  "nota": "dopo build: fill blu primario sull’istanza di .content-pattern-reverse per rendere visibile il motivo bianco"
  },
  "hero-content-double": {
   "key": "hero-content-double",
@@ -901,5 +902,1004 @@
   ],
   "mode": "md",
   "id": "24036:170631"
+ },
+ ".ripple": {
+  "key": ".ripple",
+  "before": "19417:23",
+  "desc": "L’effetto al tocco dei bottoni, isolato.",
+  "specimens": [
+   {
+    "v": "19417:23"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Anello",
+    "Anello 140×140 con tratto 20 blu chiaro: si espande dal punto rilasciato e svanisce. Qui a metà animazione; vive dentro i bottoni."
+   ]
+  ],
+  "nota": "dopo build: fills=[], clipsContent=false sull’istanza e opacity 0.6 su .ripple-ring (a riposo è 0)",
+  "id": "24036:177644"
+ },
+ "button-group-chip-multiple": {
+  "key": "button-group-chip-multiple",
+  "before": "9187:14846",
+  "desc": "La chip a scelta multipla, non selezionata e selezionata.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "9187:14846",
+    "vname": "State=enabled, Selected=false, Checked=false",
+    "props": {
+     "Label": "Uffici postali"
+    }
+   },
+   {
+    "set": "9187:14846",
+    "vname": "State=enabled, Selected=true, Checked=left",
+    "props": {
+     "Label": "Punti Poste"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "wrap",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "dettaglio/010a-check-m",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 0,
+    "t": null,
+    "dir": "left",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Chip",
+    "Pill alta 35 con raggio pieno e 20 ai lati. Bordo blu, piena blu con Selected=true."
+   ],
+   [
+    "Label",
+    "14/29 semibold, bianca da selezionata. Il testo sta in Label."
+   ],
+   [
+    "Spunta",
+    "Con Selected=true, 24, a sinistra o a destra secondo Checked."
+   ],
+   [
+    "Icona",
+    "Has icon aggiunge un’icona 24 prima della label, scelta con Icon Type."
+   ]
+  ],
+  "id": "24036:174687"
+ },
+ "button-group-chip-single": {
+  "key": "button-group-chip-single",
+  "before": "18462:10174",
+  "desc": "La chip a scelta singola, nelle forme default e round.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "18462:10174",
+    "vname": "State=enabled, Selected=true, Checked=false, shape=default",
+    "props": {
+     "Label": "Ultimi 30 giorni"
+    }
+   },
+   {
+    "set": "18462:10174",
+    "vname": "State=enabled, Selected=false, Checked=false, shape=round",
+    "props": {
+     "Label": "3"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "wrap",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 0,
+    "t": null,
+    "dir": "left",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Chip",
+    "Pill alta 35 con raggio pieno e 20 ai lati; piena blu con Selected=true."
+   ],
+   [
+    "Label",
+    "14/29 semibold. Il testo sta in Label."
+   ],
+   [
+    "Tonda",
+    "shape=round: 35×35, per un numero o un’icona sola."
+   ],
+   [
+    "Icona",
+    "Has icon aggiunge un’icona prima della label, scelta con Icon Type."
+   ]
+  ],
+  "id": "24036:174782"
+ },
+ "link-icon": {
+  "key": "link-icon",
+  "before": "10757:251",
+  "desc": "L’icona di un link, isolata.",
+  "specimens": [
+   {
+    "v": "10757:251"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Icon",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "Pittogramma 24×24 dalla library icone, scelto con Icon Type."
+   ],
+   [
+    "Area",
+    "24×24 senza padding: sta a filo della label del link che lo ospita."
+   ]
+  ],
+  "id": "24036:174875"
+ },
+ ".media-picture-image": {
+  "key": ".media-picture-image",
+  "before": "8820:26685",
+  "desc": "L’immagine delle card picture, nei formati verticale e orizzontale.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "8820:26685",
+    "vname": "format=verticale"
+   },
+   {
+    "set": "8820:26685",
+    "vname": "format=orizzontale"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Verticale",
+    "format=verticale, 150×254, raggio 8."
+   ],
+   [
+    "Orizzontale",
+    "format=orizzontale, 556×275; estesa 743×195."
+   ],
+   [
+    "Focus",
+    "show-spec mostra l’area dell’immagine che resta visibile."
+   ]
+  ],
+  "id": "24036:174956"
+ },
+ ".level-range": {
+  "key": ".level-range",
+  "before": "10593:23900",
+  "desc": "La scala dei livelli, con il livello corrente evidenziato.",
+  "specimens": [
+   {
+    "v": "10593:23900",
+    "w": 400
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".level-range-value@0",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "numbers",
+    "dir": "up",
+    "n": 2,
+    "tra": true
+   }
+  ],
+  "parts": [
+   [
+    "Valore",
+    ".level-range-value, uno per livello; il corrente con state=active."
+   ],
+   [
+    "Riga",
+    "Slot numbers: i valori in riga, a passo fisso."
+   ]
+  ],
+  "id": "24036:177720"
+ },
+ ".level-range-value": {
+  "key": ".level-range-value",
+  "before": "609:5107",
+  "desc": "Il singolo valore della scala dei livelli, attivo e no.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "609:5107",
+    "vname": "state=active",
+    "props": {
+     "value": "3"
+    }
+   },
+   {
+    "set": "609:5107",
+    "vname": "state=default",
+    "props": {
+     "value": "4"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "cerchio",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "Number",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Cerchio",
+    "Con state=active, cerchio 26 dietro il numero."
+   ],
+   [
+    "Numero",
+    "16/24. Il valore sta in value."
+   ]
+  ],
+  "id": "24036:175137"
+ },
+ ".media-detailed-image-vertical": {
+  "key": ".media-detailed-image-vertical",
+  "before": "8750:12957",
+  "desc": "L’immagine verticale delle card detailed, con e senza l’area di focus.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "8750:12957",
+    "vname": "focus=center-top, scala=1"
+   },
+   {
+    "set": "8750:12957",
+    "vname": "focus=center-top, scala=1",
+    "props": {
+     "show-spec": true
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "SPECIFICA FOCUS — 291×258",
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "298×264, raggio 8. focus sceglie l’ancoraggio, scala=stretch la adatta alla card."
+   ],
+   [
+    "Focus",
+    "show-spec mostra l’area che resta visibile a ogni breakpoint."
+   ]
+  ],
+  "id": "24036:175219"
+ },
+ ".media-detailed-image-wide": {
+  "key": ".media-detailed-image-wide",
+  "before": "18462:11487",
+  "desc": "L’immagine larga delle card detailed, con l’area di focus accesa.",
+  "specimens": [
+   {
+    "v": "18462:11487",
+    "props": {
+     "show-spec": true
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "down",
+    "n": 1,
+    "fx": 0.15
+   },
+   {
+    "t": null,
+    "dir": "down",
+    "n": 2,
+    "fx": 0.57
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "655×275, raggio 8, ritagliata sul centro."
+   ],
+   [
+    "Focus",
+    "show-spec mostra l’area che resta visibile a ogni breakpoint."
+   ]
+  ],
+  "id": "24036:175302"
+ },
+ ".offer-box": {
+  "key": ".offer-box",
+  "before": "8827:10724",
+  "desc": "Il box del prezzo, nelle forme offerta precedente e offerta.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "8827:10724",
+    "vname": "type=previous-offer",
+    "props": {
+     "discount-line-1": "12€",
+     "discount-line-2": "al mese"
+    }
+   },
+   {
+    "set": "8827:10724",
+    "vname": "type=offer",
+    "props": {
+     "offer": "9€",
+     "offer-detail": "al mese"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "discount@0",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "value",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "detail",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Prezzo precedente",
+    "type=previous-offer: 16/20 barrato; testi in discount-line-1 e discount-line-2."
+   ],
+   [
+    "Prezzo",
+    "type=offer: 24/30 semibold. Il testo sta in offer."
+   ],
+   [
+    "Dettaglio",
+    "16/20 sotto il prezzo. Il testo sta in offer-detail."
+   ],
+   [
+    "Box",
+    "Padding 8/16, raggio 8."
+   ]
+  ],
+  "id": "24036:175382"
+ },
+ "card-detailed-content": {
+  "key": "card-detailed-content",
+  "before": "647:17891",
+  "desc": "La card con i dettagli di un’offerta, mostrata a sm nella versione consigliata.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "647:17891",
+    "vname": "breakpoint=sm, recommended=yes",
+    "props": {
+     "heading": "Poste Delivery Web"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".tag",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "list",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": ".advantage-detail-spec-container",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 6,
+    "fy": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "24/36 semibold, 8 sotto. Il testo sta in heading."
+   ],
+   [
+    "Tag",
+    ".tag accanto al titolo, con has-tags."
+   ],
+   [
+    "Vantaggi",
+    "list con le voci dell’offerta, 32 per voce."
+   ],
+   [
+    "Prezzo",
+    ".advantage-detail-spec-container a destra, separato da un filetto."
+   ],
+   [
+    "Azioni",
+    "button-group, 16 sopra: button-solid e un link."
+   ],
+   [
+    "Container",
+    "Superficie bianca, raggio 8, padding 24, 16 a xs. recommended=yes aggiunge il bordo giallo."
+   ]
+  ],
+  "id": "24036:177814"
+ },
+ "card-bg-stretch": {
+  "key": "card-bg-stretch",
+  "before": "18462:10920",
+  "desc": "La card con illustrazione a tutta altezza, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "18462:10920",
+    "vname": "breakpoint=sm",
+    "props": {
+     "heading": "Spedisci con Poste"
+    },
+    "text": [
+     [
+      "label@0",
+      "Spedisci un pacco"
+     ],
+     [
+      "label@1",
+      "Calcola il costo"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "list",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "ico-cloud-scrivi",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 4,
+    "fy": 0.1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 5,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "24/36 semibold, 8 sotto. Il testo sta in heading."
+   ],
+   [
+    "Link",
+    "Due link in colonna, 8 fra loro."
+   ],
+   [
+    "Illustrazione",
+    "200×120 in basso a destra, nei 160 lasciati liberi sotto il testo."
+   ],
+   [
+    "Container",
+    "Superficie bianca, raggio 8, padding 24."
+   ],
+   [
+    "Slot Body",
+    "Contenuto libero sotto il titolo, spento nel componente."
+   ]
+  ],
+  "id": "24036:177977"
+ },
+ "card-bg-config-01_stretch": {
+  "key": "card-bg-config-01_stretch",
+  "before": "18462:10554",
+  "desc": "La card con motivo e immagine a destra, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "18462:10554",
+    "vname": "breakpoint=sm",
+    "props": {
+     "heading": "Buoni fruttiferi postali"
+    },
+    "text": [
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Investi i tuoi risparmi in modo semplice e sicuro, con la garanzia dello Stato."
+     ],
+     [
+      "label",
+      "Scopri i Buoni"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "link",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "img-wrap",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "bg-pattern-cards-service-02",
+    "dir": "left",
+    "n": 5,
+    "fy": 0.85
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 6,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "20/28 semibold, 16 sotto. Il testo sta in heading."
+   ],
+   [
+    "Testo",
+    "16/24, 8 sotto."
+   ],
+   [
+    "Link",
+    "Il rimando sotto il testo."
+   ],
+   [
+    "Immagine",
+    "Illustrazione 200×120 nella colonna di destra, larga 240."
+   ],
+   [
+    "Motivo",
+    "Pattern decorativo sul fondo, ritagliato dalla card."
+   ],
+   [
+    "Stati",
+    "Hover Border e Focus Ring accendono il bordo di hover e l’anello di focus."
+   ]
+  ],
+  "id": "24036:178092"
+ },
+ "card-picture_mosaic": {
+  "key": "card-picture_mosaic",
+  "before": "417:4370",
+  "desc": "La card picture del mosaico, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "417:4370",
+    "vname": "breakpoint=xs-sm",
+    "props": {
+     "heading": "Libretto Smart per i più piccoli",
+     "p": "Il libretto di risparmio pensato per i minori, con i vantaggi per tutta la famiglia."
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".media-picture-image",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Heading 3",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "text — .line-clamp: maxHeight = il clamp, textTruncation = l'ellissi (nativa)",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 5,
+    "fy": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    ".media-picture-image a tutta larghezza, alta 185, raggio 8 in alto."
+   ],
+   [
+    "Titolo",
+    "20/30 semibold, 8 sotto. Il testo sta in heading."
+   ],
+   [
+    "Testo",
+    "16/24, al massimo due righe con ellissi. Il testo sta in p."
+   ],
+   [
+    "Azioni",
+    "button-group, 8 sopra."
+   ],
+   [
+    "Container",
+    "Superficie bianca, raggio 8; padding 24 attorno al testo."
+   ]
+  ],
+  "id": "24036:178215"
+ },
+ "card-picture_mosaic_stretch": {
+  "key": "card-picture_mosaic_stretch",
+  "before": "8820:28885",
+  "desc": "La card picture larga del mosaico, mostrata a md.",
+  "mode": "md",
+  "specimens": [
+   {
+    "set": "8820:28885",
+    "vname": "breakpoint=md",
+    "props": {
+     "heading": "Buoni fruttiferi postali",
+     "p": "Investi i tuoi risparmi in modo semplice e sicuro, anche online."
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".media-picture-image",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Heading 3",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "text — .line-clamp: maxHeight = il clamp, textTruncation = l'ellissi (nativa)",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "button-group/default",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "panel-wrap",
+    "dir": "left",
+    "n": 5,
+    "fy": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "Da md a sinistra, larga 150; a xs e sm sopra il testo."
+   ],
+   [
+    "Titolo",
+    "20/30 semibold, 8 sotto. Il testo sta in heading."
+   ],
+   [
+    "Testo",
+    "16/24, al massimo due righe con ellissi. Il testo sta in p."
+   ],
+   [
+    "Azioni",
+    "button-group, 8 sopra."
+   ],
+   [
+    "Container",
+    "Padding 24 attorno al testo, raggio 8. breakpoint sceglie la resa."
+   ]
+  ],
+  "id": "24036:178328"
+ },
+ "card-trendy-stretch": {
+  "key": "card-trendy-stretch",
+  "before": "18462:11633",
+  "desc": "La card trendy larga, nel tema light, mostrata a sm.",
+  "specimens": [
+   {
+    "set": "18462:11633",
+    "vname": "theme=light",
+    "props": {
+     "heading": "Postepay Evolution",
+     "p": "La carta conto con IBAN per pagare, ricevere bonifici e lo stipendio."
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Heading Text",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Paragraph Text",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "button-group",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": ".media-trendy-subject",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 5,
+    "fy": 0.1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 6,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "24/36 semibold, 8 sotto. Il testo sta in heading."
+   ],
+   [
+    "Testo",
+    "20/28. Il testo sta in p."
+   ],
+   [
+    "Azioni",
+    "button-group con button-default_on-color."
+   ],
+   [
+    "Soggetto",
+    ".media-trendy-subject in primo piano, sotto il testo."
+   ],
+   [
+    "Sfondo",
+    ".media-trendy-background colora la card; theme sceglie light o dark."
+   ],
+   [
+    "Nota",
+    "show-note aggiunge la nota legale sotto le azioni."
+   ]
+  ],
+  "mode": "sm",
+  "id": "24036:178442"
+ },
+ "card-appointment-consultant": {
+  "key": "card-appointment-consultant",
+  "before": "18462:11732",
+  "desc": "La card dell’appuntamento con il consulente.",
+  "specimens": [
+   {
+    "v": "18462:11732"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "label@1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "ico-consulente",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "Heading 3",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "address-line-1",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 6,
+    "fy": 0.85
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "16/24. Il testo sta in label."
+   ],
+   [
+    "Illustrazione",
+    "ico-consulente 51×51 dalla library, a destra della label."
+   ],
+   [
+    "Nome",
+    "24/36 semibold, con filetto sotto. Il testo sta in heading."
+   ],
+   [
+    "Indirizzo",
+    "16/24, 24 sopra. Il testo sta in address."
+   ],
+   [
+    "Azioni",
+    "button-solid, 8 sopra."
+   ],
+   [
+    "Container",
+    "Superficie bianca, raggio 8, padding 24."
+   ]
+  ],
+  "id": "24036:178556"
  }
 }
