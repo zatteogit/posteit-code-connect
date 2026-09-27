@@ -10397,11 +10397,29 @@ Figma rendeva tutte a 12/7. Su `text-field` (16 varianti) il `Trailing Icon` è 
 `link line-box offset` alto 3,28 sta sopra l'icona, legato al booleano nuovo **`has-link`** (default acceso): acceso l'icona
 cade a 9,14, spento a 7,5. Spento su 32 istanze: info 12, cartella 8, euro 8 e l'occhio del login 4. Verificato nel plugin a xs e lg:
 link 11/9,14, cartella e info 11/7,5. Cancello identico 4/4.
-⏸ **Restano due voci con la misura**:
-- **info a 11 invece di 12** (1px): il `.btn-addon` ha una scatola sua. È un carrier diverso, e per 1px non l'ho aggiunto;
-- **gli «€» di «Importo parziale/totale» sono TESTO nell'addon** (`<div class="input-group-addon">&euro;</div>`, 5 nel kit),
-  e Figma ci mette l'icona `069a-euro-symbol-m` (8 istanze su `ui-elements-form`). Il carrier giusto è probabilmente
-  `has-suffix`, da misurare.
+✅ **Chiuse le due voci che restavano** (28/09, «chiudi i residui»). Misure del kit sul DOM (414 e 1440):
+- **pulsante info**: l'addon è `8 + 32 + 8`, il `.btn-addon` è 32×26 con un bordo trasparente da 1 e l'icona a +4, quindi
+  12 dal bordo destro e y 7,5 (**7** in errore, dove il bordo sotto è da 2). Nuovo booleano **`has-button`** (default spento)
+  su `text-field`: due fili da 1px, `border-left` e `border-right`, ai lati dell'icona dentro il frame `btn-addon`
+  (padding 3+3), che portano l'area a 32. Acceso sulle 12 info e sui 4 occhi del login, il cui `<butto` rende come un `.btn-addon`.
+- **«€» di «Importo 1»**: nel kit è testo (`&euro;`), `8 + 10,64 + 8`, Inter 16 `#555555` (`#909194` da disabilitato), col
+  centro del glifo a **19,5** (19 da disabilitato). Sugli 8 campi l'icona euro è spenta e acceso il **suffisso**, che il
+  componente aveva già col «€».
+- **Il `paddingBottom` degli addon è ora lo spessore del bordo inferiore** del campo: 1 nelle varianti `default/none`, 2
+  nelle altre. Vale per il `Trailing Icon` e per l'istanza interna di prefisso e suffisso, portata da 42 a 40 (il frame
+  esterno senza padding). Prima il testo stava 1,5 più in alto; 8 prefissi «€» portavano in più un override 2, riportato al valore della main.
+
+Verifica nel plugin a xs e lg, contro il kit:
+
+| addon | dal bordo | alto / centro |
+|---|---|---|
+| link | 11 | 9,14 (8,64 col bordo da 2) |
+| info | 12 | 7,5 e 7 in errore |
+| cartella | 11 | 7,5 |
+| suffisso «€» | 337 / 8 | centro 19,5 e 19 |
+| «+39» | 8 | centro 19,5 e 19 |
+
+Censimento REST sulle 200 bande: 56 prefissi e suffissi visibili, **56** coerenti col bordo. Cancello identico 4/4.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
