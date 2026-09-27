@@ -12,9 +12,10 @@ import json, os, sys
 
 R = os.path.join(os.path.dirname(__file__), '..', '..')
 fam = json.load(open(os.path.join(R, 'scratchpad/uso/famiglie.json')))
-SETS, BLOCCHI = {}, {}
+SETS, BLOCCHI, SEZIONI = {}, {}, {}
 for page, sezioni in fam.items():
     for s in sezioni:
+        SEZIONI.setdefault(page, set()).add(s['sezione'])
         for b in s['blocchi']:
             BLOCCHI.setdefault(page, set()).add(b['nome'])
             if b['set']:
@@ -42,22 +43,26 @@ def valori_ok(dove, nome, valori):
 
 specs = []
 for page in sys.argv[1:]:
-    S = json.load(open(os.path.join(R, 'scratchpad/guide/%s.json' % page)))
-    if S['page'] != page:
-        errori.append('%s: campo page = %r' % (page, S['page']))
-    for sn in S['set']:
-        valori_ok(page + ' set', sn, {})
-    a = S.get('anatomia') or {}
-    if a.get('blocco') and a['blocco'] not in BLOCCHI.get(page, set()):
-        errori.append('%s: blocco anatomia %r non è nella page' % (page, a['blocco']))
-    for v in S['configurazioni']['voci']:
-        valori_ok(page + ' · ' + v['nome'], v['set'], v.get('valori'))
-    for c in S['da_fare']['coppie']:
-        for lato in ('fare', 'evitare'):
-            e = c[lato].get('esempio')
-            if e:
-                valori_ok(page + ' · ' + lato, e['set'], e.get('valori'))
-    specs.append(S)
+  L = json.load(open(os.path.join(R, 'scratchpad/guide/%s.json' % page)))
+  for S in (L if isinstance(L, list) else [L]):
+      if S['page'] != page:
+          errori.append('%s: campo page = %r' % (page, S['page']))
+      for sn in S['set']:
+          valori_ok(page + ' set', sn, {})
+      a = S.get('anatomia') or {}
+      for bl in (a.get('blocchi') or ([a['blocco']] if a.get('blocco') else [])):
+          if bl not in BLOCCHI.get(page, set()):
+              errori.append('%s: blocco anatomia %r non è nella page' % (page, bl))
+      if S.get('sezione') and S['sezione'] not in SEZIONI.get(page, set()):
+          errori.append('%s: sezione %r non è nella page' % (page, S['sezione']))
+      for v in S['configurazioni']['voci']:
+          valori_ok(page + ' · ' + v['nome'], v['set'], v.get('valori'))
+      for c in S['da_fare']['coppie']:
+          for lato in ('fare', 'evitare'):
+              e = c[lato].get('esempio')
+              if e:
+                  valori_ok(page + ' · ' + lato, e['set'], e.get('valori'))
+      specs.append(S)
 
 if errori:
     print('\n'.join(errori), file=sys.stderr)

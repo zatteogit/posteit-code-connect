@@ -27,7 +27,11 @@ for (const p of figma.root.children) {
   if (!h) throw new Error('manca la testata: ' + p.name + ' (lancia prima testate.js)')
   let disfatti = 0
   const resto = p.children.filter(c => c !== h)
-  const ord = [...resto.filter(c => c.name.startsWith('guide · ')), ...resto.filter(c => !c.name.startsWith('guide · '))]
+  // guide di famiglia subito prima della loro sezione (posteit/sezione); le altre in testa
+  const guide = resto.filter(c => c.name.startsWith('guide · ')), sez = resto.filter(c => !c.name.startsWith('guide · '))
+  const di = g => g.getSharedPluginData('posteit', 'sezione')
+  const ord = [...guide.filter(g => !sez.some(s => s.name === di(g)))]
+  for (const s of sez) ord.push(...guide.filter(g => di(g) === s.name), s)
   let y = Math.round(h.height) + GAP_V
   for (const s of ord) {
     disfatti += unaColonna(s)

@@ -1,21 +1,27 @@
 # Specifica di una tavola guida (`guide · <famiglia>`)
 
-Una guida per ogni **page di famiglia** della library Figma (vedi `CLAUDE.md`, direttiva 28/09 «più page»).
+Una guida per ogni **famiglia** della library Figma — cioè per un gruppo di set che condividono anatomia e scopo
+(il set base, le sue specializzazioni con l'underscore e i pezzi che vanno nei suoi slot). **Mai una guida che mette
+insieme componenti diversi**: configurazioni e anatomia di briciole, paginazione e leve nella stessa tavola sono
+fuorvianti (rilievo dell'utente, 28/09). Una page con più famiglie ha più guide, e ognuna sta davanti alla sua sezione (vedi `CLAUDE.md`, direttiva 28/09 «più page»).
 La guida la costruisce `tools/gate/guida.js` a partire da un JSON in `scratchpad/guide/<Page>.json`.
 Il modello è la guida già fatta per `header` (testi in fondo a questo file).
 
 ## Il JSON
 
+Il file `<Page>.json` contiene **una lista** di guide, una per famiglia della page (un oggetto solo se la page ha una famiglia).
+
 ```json
 {
-  "page": "Buttons",                         // nome ESATTO della page di famiglia
+  "page": "Buttons",                         // nome ESATTO della page
+  "sezione": "Buttons",                      // nome ESATTO della sezione della famiglia: la guida si impagina subito prima
   "guida": "button",                         // la tavola si chiamerà «guide · button»
   "set": ["button-solid", "button-default"], // set principali (nomi ESATTI da famiglie.json): da qui l'intro elenca varianti e property
   "occhiello": "ACTION  ·  COMPONENT",
   "titolo": "Buttons",
   "intro": "2-3 frasi: che cos'è la famiglia, come è organizzata, la scelta che conta",
   "classi": ".btn · .btn-primary · .btn-default",   // classi del kit, separate da « · »
-  "anatomia": { "blocco": "button-solid anatomy", "intro": "una frase" },   // nome del blocco DOCUMENTATION «<x> anatomy» esistente (da famiglie.json), o null
+  "anatomia": { "blocchi": ["button-solid anatomy"], "intro": "una frase" },   // uno o più cartigli «<x> anatomy» DELLA FAMIGLIA   // nome del blocco DOCUMENTATION «<x> anatomy» esistente (da famiglie.json), o null
   "configurazioni": {
     "intro": "1-2 frasi: quante sono e perché",
     "voci": [

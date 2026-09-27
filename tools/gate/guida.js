@@ -110,13 +110,17 @@ for (const S of SPECS) {
   let n = 0
   const num = () => String(++n).padStart(2, '0')
   // 01 anatomia
-  if (S.anatomia && S.anatomia.blocco) {
-    const b = page.findOne(x => x.name === 'block — DOCUMENTATION · ' + S.anatomia.blocco)
-    if (!b) throw new Error('blocco anatomia inesistente: ' + S.anatomia.blocco)
+  const blocchi = S.anatomia ? (S.anatomia.blocchi || (S.anatomia.blocco ? [S.anatomia.blocco] : [])) : []
+  if (blocchi.length) {
     const c = await capitolo(guida, num(), 'Anatomia', S.anatomia.intro)
-    c.appendChild(b); try { b.layoutSizingHorizontal = 'HUG' } catch (e) {}
+    for (const nb of blocchi) {
+      const b = page.findOne(x => x.name === 'block — DOCUMENTATION · ' + nb)
+      if (!b) throw new Error('blocco anatomia inesistente: ' + nb)
+      c.appendChild(b); try { b.layoutSizingHorizontal = 'HUG' } catch (e) {}
+    }
   }
-  // configurazioni
+  // la sezione della famiglia: impagina.js mette la guida subito prima
+  if (S.sezione) guida.setSharedPluginData('posteit', 'sezione', S.sezione)
   const cf = S.configurazioni
   const cc = await capitolo(guida, num(), 'Configurazioni', cf.intro)
   for (const v of cf.voci) {
