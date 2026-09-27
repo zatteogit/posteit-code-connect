@@ -26,7 +26,19 @@ for (const b of blocchi) {
   const sp = b.findOne(n => n.name === 'specimen'); if (!sp) continue
   for (const k of sp.children.filter(k => k.name.startsWith('misura · '))) k.remove()
   const inst = sp.children.find(k => k.layoutPositioning !== 'ABSOLUTE'); if (!inst) continue
-  const s0 = superficie(inst); if (!s0) { out.push(b.name.slice(24, -8) + ' senza superficie'); continue }
+  const s0 = superficie(inst)
+  if (!s0) {
+    // senza auto-layout (immagini, dot, barre): niente padding da disegnare, ma il raggio sì
+    const r0 = typeof inst.cornerRadius === 'number' ? inst.cornerRadius : 0
+    if (r0 > 0) {
+      const sb = sp.absoluteBoundingBox, ib = inst.absoluteBoundingBox
+      const m = rad.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · raggio'
+      const k = Object.keys(m.componentProperties).find(k => k.startsWith('value')); m.setProperties({ [k]: 'r ' + (r0 >= ib.height / 2 ? 'pieno' : Math.round(r0 * 10) / 10) })
+      m.x = ib.x - sb.x - m.width / 2; m.y = ib.y - sb.y - m.height / 2
+      out.push(b.name.slice(24, -8) + ' solo raggio'); continue
+    }
+    out.push(b.name.slice(24, -8) + ' senza superficie'); continue
+  }
   // il padding sta spesso un livello sotto la superficie (card: `wrap` dipinge, `panel` ha il padding): si scende
   // finché il nodo non ha padding né gap e ha un solo figlio in auto-layout
   let s = s0
@@ -56,7 +68,7 @@ for (const b of blocchi) {
   const r = typeof s0.cornerRadius === 'number' ? s0.cornerRadius : s0.topLeftRadius
   if (r > 0) {
     const m = rad.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · raggio'
-    const k = Object.keys(m.componentProperties).find(k => k.startsWith('value')); m.setProperties({ [k]: 'r ' + (r >= 999 ? 'pieno' : Math.round(r)) })
+    const k = Object.keys(m.componentProperties).find(k => k.startsWith('value')); m.setProperties({ [k]: 'r ' + (r >= b0.height / 2 ? 'pieno' : Math.round(r)) })
     m.x = b0.x - sb.x - m.width / 2; m.y = b0.y - sb.y - m.height / 2; n++
   }
   out.push(b.name.slice(24, -8) + ' ' + n)

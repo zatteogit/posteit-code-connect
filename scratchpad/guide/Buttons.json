@@ -24,7 +24,8 @@
           "Type": "primary",
           "Size": "default",
           "Has Icon": false,
-          "State": "enabled"
+          "State": "enabled",
+          "Label Text": "Prosegui"
         },
         "chip": [
           "Type=primary",
@@ -39,7 +40,8 @@
           "Type": "primary",
           "Size": "xs",
           "Has Icon": false,
-          "State": "enabled"
+          "State": "enabled",
+          "Label Text": "Scopri"
         },
         "chip": [
           "Type=primary",
@@ -54,7 +56,8 @@
           "Type": "secondary",
           "Size": "default",
           "Has Icon": false,
-          "State": "enabled"
+          "State": "enabled",
+          "Label Text": "Annulla"
         },
         "chip": [
           "Type=secondary"
@@ -67,7 +70,9 @@
         "valori": {
           "Type": "primary",
           "Size": "default",
-          "Full Width At Xs": "true"
+          "Full Width At Xs": "true",
+          "Label Text": "Conferma i tuoi dati",
+          "State": "enabled"
         },
         "chip": [
           "Full Width At Xs=true"
@@ -81,7 +86,8 @@
           "Padding": "adjacent",
           "Size": "default",
           "Has Icon": true,
-          "Icon Position": "leading"
+          "Icon Position": "leading",
+          "Label Text": "Scarica il modulo"
         },
         "chip": [
           "Padding=adjacent"
@@ -94,7 +100,8 @@
         "valori": {
           "Padding": "responsive",
           "Size": "xs",
-          "Has Icon": true
+          "Has Icon": true,
+          "Label Text": "Vedi dettaglio"
         },
         "chip": [
           "Padding=responsive"
@@ -174,7 +181,9 @@
             "valori": {
               "Type": "primary",
               "Size": "default",
-              "Has Icon": false
+              "Has Icon": false,
+              "Label Text": "Prosegui",
+              "State": "enabled"
             }
           }
         },
@@ -205,7 +214,9 @@
             "valori": {
               "Type": "primary",
               "Size": "xs",
-              "Has Icon": false
+              "Has Icon": false,
+              "Label Text": "Prosegui",
+              "State": "enabled"
             }
           }
         },
