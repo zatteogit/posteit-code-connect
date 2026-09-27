@@ -10384,7 +10384,7 @@ differenze solo sulle quattro `menu` tolte.
 stringa è il `title` dei link a icona dentro `.input-group-addon` (mostra/nascondi password, e l'occhio del riepilogo dopo
 gli asterischi). Gli occhi c'erano già tutti in Figma, al posto giusto e col colore giusto (`#1A1C1E`, 24×24; il riepilogo a
 76,5 contro 77, y identica). A essere diversa era la **geometria dell'addon**, misurata sul DOM
-(`tools/gate/__eye.mjs`, 414 e 1440):
+(sonda temporanea sul DOM, 414 e 1440, non conservata):
 
 | addon nel kit | icone | dal bordo destro | dall'alto |
 |---|---|---:|---:|
