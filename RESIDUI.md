@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (2082 frame grezzi di riga e colonna, campagna per famiglia). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (1897 frame grezzi di riga e colonna dopo il primo lotto `form-fieldset` del 28/09, campagna per famiglia). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -3360,6 +3360,17 @@ positivo.
 > dice di portarli sulle ricette pubblicate dove esistono (`form-row` per le righe di campi nei `form-fieldset`, le fasce
 > `content-*`) e di lasciarli frame dove nessuna ricetta li porta. L'ordine sensato è per ricetta: prima i 435 dei
 > `form-fieldset` verso `form-row`, poi le fasce.
+ >
+ > 🟡 **28/09, primo lotto (`form-fieldset` → `form-row`)**: nel kit i fieldset di `ui-elements-form` sono in gran parte
+ > `.row > .col-sm-12` impilate, e in Figma erano `row`/`col` verticali col solo padding verticale (niente fill, bordo o
+ > padding orizzontale; il genitore `Content` ha gap 0 in tutti i 183 casi). Portate su **`form-row columns=1`**
+ > (`breakpoint` dalla banda) le tre forme pulite: riga di sole colonne (una `form-row` per colonna: padding della riga in
+ > testa e in coda, della colonna sullo slot `Column 1`, legami compresi), colonna sola, riga con contenuto diretto.
+ > **112 frame → 142 `form-row`** su 24 bande (`ui-elements-form`, `form-01`, `form-02`, `vol-01`, `landing`, `premium`);
+ > pose dei contenuti identiche **93 contenitori su 93** (hash di nome e scatola, prima e dopo, in chiamate pulite),
+ > cancello identico 4/4. Grezzi **2082 → 1897**, nei `form-fieldset` **435 → 219**. Restano nei fieldset 71 righe di primo
+ > livello: 20 di sole `.grid-column` e 51 miste (`col` + `.grid-column`, `container-switch`, `pagination-wrap`), più 31
+ > righe annidate finite dentro le `form-row` (le griglie `col-sm-6`/`col-sm-3` della vetrina).
 
 > 🟡 **Triage del 25/09 (giro 422)**: la soglia di wrap a xs è dichiarata (vetrina e descrizione di `.grid-column`); 65-a aspetta la decisione dell'utente (con §82-a); 65-b, d, e e il residuo `#EEDC00` di 66-a sono lavoro Figma; 65-c è lavoro sui template (con 72y-octies).
 
