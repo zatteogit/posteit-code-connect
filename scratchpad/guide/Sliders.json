@@ -1,0 +1,56 @@
+{
+  "page": "Sliders",
+  "guida": "slider",
+  "set": ["slider"],
+  "occhiello": "INPUT  ·  COMPONENT",
+  "titolo": "Sliders",
+  "intro": "Il cursore per scegliere un valore dentro un intervallo, quando conta la posizione più del numero esatto. La bolla sopra il pomello scrive il valore; value porta il componente su uno dei cinque punti che il file rappresenta, dallo 0 al 100.",
+  "classi": ".container-range-slider · .form-range · .form-range-track · .form-range-rangeBubble · .form-range-disabled",
+  "anatomia": {
+    "blocco": "slider anatomy",
+    "intro": "La pista, il riempimento fino al pomello e il pomello; sopra, la bolla del valore."
+  },
+  "configurazioni": {
+    "intro": "Tre configurazioni, le stesse che il kit mostra: due cursori attivi e uno disabilitato.",
+    "voci": [
+      { "nome": "A passi",
+        "set": "slider",
+        "valori": { "state": "enabled", "value": "25" },
+        "chip": ["state=enabled", "value=25"],
+        "testo": "Nel kit il primo cursore scatta di 25 in 25: i cinque valori del componente sono proprio quei passi." },
+      { "nome": "Continuo",
+        "set": "slider",
+        "valori": { "state": "enabled", "value": "75" },
+        "chip": ["state=enabled", "value=75"],
+        "testo": "Il secondo scorre di un decimo alla volta: il componente ne mostra la posizione più vicina, la bolla dice il numero preciso." },
+      { "nome": "Disabilitato",
+        "set": "slider",
+        "valori": { "state": "disabled", "value": "50" },
+        "chip": ["state=disabled", "value=50"],
+        "testo": "Il valore resta leggibile ma non si sposta: pista e pomello si spengono insieme." }
+    ]
+  },
+  "uso": {
+    "intro": "Il cursore compare solo nella vetrina dei moduli, nelle tre forme del kit.",
+    "righe": [
+      { "voce": "A passi", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessuna schermata censita chiede un valore su un intervallo." },
+      { "voce": "Continuo", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Stesso componente, cambia solo il passo del controllo." },
+      { "voce": "Disabilitato", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Documenta un valore già deciso che l’utente non può cambiare." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      { "fare": { "testo": "Metti sopra il cursore un’etichetta che dice che cosa si misura: la bolla dice solo quanto.", "fonte": "Dal kit", "esempio": { "set": "slider", "valori": { "state": "enabled", "value": "25" } } },
+        "evitare": { "testo": "Usare il cursore per un valore esatto, come un importo: trascinare fino alla cifra giusta è frustrante, serve un campo di testo.", "fonte": "Raccomandazione", "esempio": null } },
+      { "fare": { "testo": "Da disabilitato lascia visibile il valore nella bolla.", "fonte": "Dal kit", "esempio": { "set": "slider", "valori": { "state": "disabled", "value": "50" } } },
+        "evitare": { "testo": "Nascondere il valore di un cursore spento: l’utente non sa più che cosa è stato impostato.", "fonte": "Raccomandazione", "esempio": null } }
+    ],
+    "buone_pratiche": [
+      "Dì gli estremi dell’intervallo: una posizione senza minimo e massimo non significa niente.",
+      "La pista occupa tutta la colonna: per un cursore più corto si stringe la colonna.",
+      "Se il valore va a passi, dichiarali: il pomello che scatta sorprende chi si aspettava di scorrere."
+    ]
+  }
+}

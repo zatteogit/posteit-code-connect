@@ -1,0 +1,171 @@
+{
+  "page": "Tables & figures",
+  "guida": "table",
+  "set": [
+    "table-responsive-viewport",
+    "table",
+    "figure-table",
+    "table-row-bordered"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Tables & figures",
+  "intro": "La tabella del kit, per dati da confrontare in righe e colonne. Si parte sempre dal contenitore (table-responsive-viewport), che la fa scorrere quando non ci sta, e dentro si mette table con le sue righe. Se la tabella ha bisogno di un titolo o di una fonte che resti ferma, la si mette in una figura.",
+  "classi": ".table-responsive · .table · .table-bordered · .table-striped · .table-hover · .figure-table",
+  "anatomia": {
+    "blocco": "table-responsive-viewport anatomy",
+    "intro": "Didascalia, righe, stile e contenitore: è il contenitore a decidere se la tabella scorre."
+  },
+  "configurazioni": {
+    "intro": "Sei configurazioni: il contenitore, lo stile della tabella e la posizione della didascalia. Le righe si scelgono per ruolo: intestazione, dati, piede.",
+    "voci": [
+      {
+        "nome": "Contenitore",
+        "set": "table-responsive-viewport",
+        "valori": {
+          "position": "none"
+        },
+        "chip": [
+          "position=none"
+        ],
+        "testo": "Il punto di partenza, anche quando la tabella non deve scorrere."
+      },
+      {
+        "nome": "Tabella che scorre",
+        "set": "table-responsive-viewport",
+        "valori": {
+          "position": "start"
+        },
+        "chip": [
+          "position=start"
+        ],
+        "testo": "Il filetto arancione sul lato dice che c’è altro da vedere: start all’inizio, middle a metà, end in fondo."
+      },
+      {
+        "nome": "Con filetti",
+        "set": "table",
+        "valori": {
+          "style": "bordered",
+          "caption": "top"
+        },
+        "chip": [
+          "style=bordered",
+          "caption=top"
+        ],
+        "testo": "Tutte le celle incorniciate e la didascalia sopra: la forma che il kit usa nelle sue tabelle."
+      },
+      {
+        "nome": "Righe alternate",
+        "set": "table",
+        "valori": {
+          "style": "striped",
+          "caption": "none"
+        },
+        "chip": [
+          "style=striped"
+        ],
+        "testo": "Il fondo a righe alterne aiuta a seguire una riga lunga fino in fondo."
+      },
+      {
+        "nome": "Figura con didascalia",
+        "set": "figure-table",
+        "valori": {
+          "placement": "bottom"
+        },
+        "chip": [
+          "placement=bottom"
+        ],
+        "testo": "La didascalia sta fuori dalla tabella e non scorre con lei: per titolo, fonte o nota."
+      },
+      {
+        "nome": "Riga d’intestazione",
+        "set": "table-row-bordered",
+        "valori": {
+          "type": "header",
+          "columns": "2",
+          "state": "default"
+        },
+        "chip": [
+          "type=header",
+          "columns=2"
+        ],
+        "testo": "La prima riga, su fondo grigio. columns dice quante celle ha la riga."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Le tabelle stanno su 2 pagine: una pagina di approfondimento e la vetrina dei moduli.",
+    "righe": [
+      {
+        "voce": "Tabella che scorre",
+        "pagine": "approfondimento, ui-elements-form: 2 pagine",
+        "perche": "Le tabelle del kit sono più larghe di uno schermo di telefono."
+      },
+      {
+        "voce": "Con filetti",
+        "pagine": "approfondimento, ui-elements-form: 2 pagine",
+        "perche": "Dati da confrontare cella per cella: la cornice tiene le colonne distinte."
+      },
+      {
+        "voce": "Figura con didascalia",
+        "pagine": "approfondimento, ui-elements-form: 2 pagine",
+        "perche": "La nota resta leggibile mentre la tabella scorre."
+      },
+      {
+        "voce": "Righe alternate",
+        "pagine": "Nessuna tavola: nel kit lo stile è solo nella vetrina dei moduli.",
+        "perche": "—"
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Le celle non vanno più a capo: la tabella si allarga e scorre. La cornice passa dalla tabella al contenitore.",
+    "sm": "Le celle tornano ad andare a capo e la cornice torna sulla tabella; scorre solo se è ancora più larga della colonna.",
+    "md": "Come sm.",
+    "lg": "Come sm."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Metti sempre la tabella dentro table-responsive-viewport: nel kit non c’è una tabella senza il suo contenitore.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "table-responsive-viewport",
+            "valori": {
+              "position": "start"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Una tabella nuda nella colonna: a xs non scorre e taglia o sborda le ultime colonne.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Per una didascalia che resti ferma usa figure-table: la didascalia della figura non scorre.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "figure-table",
+            "valori": {
+              "placement": "bottom"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mettere la fonte nella didascalia di table: scorre con la tabella e su telefono esce dallo schermo.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Una tabella serve a confrontare: se c’è una colonna sola, è un elenco.",
+      "Intestazioni brevi: a xs le celle non vanno a capo e ogni parola in più allarga la colonna.",
+      "La prima colonna dice di che cosa parla la riga: tienila corta e riconoscibile.",
+      "Numeri allineati e con la stessa unità in tutta la colonna."
+    ]
+  }
+}

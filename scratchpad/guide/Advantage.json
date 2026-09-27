@@ -1,0 +1,219 @@
+{
+  "page": "Advantage",
+  "guida": "advantage",
+  "set": [
+    "abstract-advantage",
+    "advantage-detail-spec-row",
+    "advantage-detail-spec-boxed"
+  ],
+  "occhiello": "DISPLAY  ·  BUILDING BLOCK",
+  "titolo": "Advantage",
+  "intro": "Il blocco dei vantaggi in apertura di una scheda prodotto, sotto il titolo: dice in un colpo d’occhio che cosa si ottiene e porta al bottone. È un template: i cinque modi di presentare i vantaggi si scambiano con template, non si compongono a mano. La scelta dipende da che cosa il prodotto deve mostrare: un prezzo, un elenco, dei valori da confrontare.",
+  "classi": ".abstract-advantage · .abstract-advantage-list · .advantage-detail-spec · .advantage-detail-spec-boxed",
+  "anatomia": {
+    "blocco": null,
+    "intro": null
+  },
+  "configurazioni": {
+    "intro": "Cinque template, uno per ogni pagina di concept del kit, più le due righe e il riquadro che li riempiono.",
+    "voci": [
+      {
+        "nome": "Base",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "base",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=base"
+        ],
+        "testo": "Solo il bottone: quando i vantaggi li racconta già il resto della pagina."
+      },
+      {
+        "nome": "Elenco con prezzo",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "elenco",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=elenco"
+        ],
+        "testo": "I vantaggi con le spunte e il prezzo di partenza accanto, separato da un filetto."
+      },
+      {
+        "nome": "Elenco senza prezzo",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "elenco-np",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=elenco-np"
+        ],
+        "testo": "Le spunte a tutta larghezza: per un prodotto che non ha un prezzo da mostrare."
+      },
+      {
+        "nome": "Tabella",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "tabella",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=tabella"
+        ],
+        "testo": "Righe servizio-valore: per un prodotto che si sceglie confrontando poche voci."
+      },
+      {
+        "nome": "Riquadri",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "boxed",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=boxed"
+        ],
+        "testo": "Tre o quattro valori affiancati in riquadri: giga, minuti, prezzo."
+      },
+      {
+        "nome": "Riga col prezzo",
+        "set": "advantage-detail-spec-row",
+        "valori": {
+          "type": "price",
+          "color": "accent"
+        },
+        "chip": [
+          "type=price",
+          "color=accent"
+        ],
+        "testo": "L’ultima riga della tabella: il prezzo, in blu quando è l’argomento principale."
+      },
+      {
+        "nome": "Valore in evidenza",
+        "set": "advantage-detail-spec-boxed",
+        "valori": {
+          "type": "stroke",
+          "value-emphasis": "True"
+        },
+        "chip": [
+          "value-emphasis=True"
+        ],
+        "testo": "Il valore del riquadro in blu. Spento resta nero: è la forma delle pagine di Concept B."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il blocco apre 18 pagine: l’elenco con prezzo è il template più usato.",
+    "righe": [
+      {
+        "voce": "Elenco con prezzo",
+        "pagine": "a01, a06, assistenza-chiamaci, b01, menu-detail, scheda-default, ui-elements-form: 7 pagine",
+        "perche": "La forma più completa: vantaggi, prezzo e bottone insieme."
+      },
+      {
+        "voce": "Base",
+        "pagine": "a04, assistenza-home, gamma, serv-online-pagamenti, b05: 5 pagine",
+        "perche": "Pagine in cui l’apertura deve solo portare all’azione; su b05 con la nota sotto."
+      },
+      {
+        "voce": "Tabella",
+        "pagine": "a03, b03: 2 pagine",
+        "perche": "Prodotti che si scelgono per i valori, riga per riga."
+      },
+      {
+        "voce": "Riquadri",
+        "pagine": "a05, b04: 2 pagine",
+        "perche": "Offerte che si riassumono in tre numeri."
+      },
+      {
+        "voce": "Elenco senza prezzo",
+        "pagine": "a02, b02: 2 pagine",
+        "perche": "Il prezzo non è il punto, o dipende da una configurazione."
+      },
+      {
+        "voce": "Valore in evidenza",
+        "pagine": "a05: 1 pagina (spento su b04, gamma, home, landing, milano-cortina, premium: 6 pagine)",
+        "perche": "Il blu è la firma di Concept A; altrove il valore resta nero."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Elenco con prezzo: la lista a tutta larghezza, sotto il prezzo e il bottone affiancati a metà. Riquadri col margine interno ridotto a 4.",
+    "sm": "Come xs per l’elenco; i riquadri tornano a 16 di margine verticale.",
+    "md": "Elenco con prezzo: la lista su due terzi, il prezzo a destra col filetto, il bottone sotto a tutta riga.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Per cambiare forma cambia template: il blocco porta con sé le colonne giuste a ogni banda.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "abstract-advantage",
+            "valori": {
+              "template": "elenco",
+              "breakpoint": "lg",
+              "has-cta": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Ricomporre a mano lista, prezzo e bottone: a xs il prezzo non va più accanto al bottone e le schede smettono di somigliarsi.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Usa value-emphasis in base al concept della pagina: acceso in Concept A, spento in Concept B.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "advantage-detail-spec-boxed",
+            "valori": {
+              "type": "stroke",
+              "value-emphasis": "False"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mescolare riquadri blu e neri nella stessa fila: il blu smette di dire quale valore conta.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Nel template tabella metti il prezzo nell’ultima riga, senza filetto sotto.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "advantage-detail-spec-row",
+            "valori": {
+              "type": "price",
+              "color": "accent"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Il prezzo in mezzo alle righe: si legge come una caratteristica fra le altre.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Da tre a cinque vantaggi: sono la sintesi della pagina, non il suo indice.",
+      "Un solo bottone principale: il blocco porta all’azione che la pagina vende.",
+      "Il prezzo si scrive come nel kit: la cifra grande, i centesimi e la valuta piccoli, la condizione sotto.",
+      "Nei riquadri valori brevi, al massimo due parole: stanno in colonne strette."
+    ]
+  }
+}

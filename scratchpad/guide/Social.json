@@ -1,0 +1,110 @@
+{
+  "page": "Social",
+  "guida": "social-bar",
+  "set": [
+    "social-bar",
+    ".social-icons"
+  ],
+  "occhiello": "NAVIGATION  ·  COMPONENT",
+  "titolo": "Social",
+  "intro": "La barra di condivisione in fondo a un contenuto editoriale: un invito e i canali con cui mandarlo a qualcuno. Non è la fila dei canali di Poste nel piede: quella serve a seguire, questa a condividere.",
+  "classi": ".social-bar-container · .social-bar-container-right · .social-bar · .icon-round-blue",
+  "anatomia": {
+    "blocco": "social-bar anatomy",
+    "intro": "Invito e canali in una riga sola."
+  },
+  "configurazioni": {
+    "intro": "La barra non ha varianti; a cambiare è il canale di ogni disco.",
+    "voci": [
+      {
+        "nome": "Barra di condivisione",
+        "set": "social-bar",
+        "valori": {},
+        "chip": [
+          "social-bar"
+        ],
+        "testo": "Invito e canali allineati a destra, sotto un filetto che la stacca dal testo."
+      },
+      {
+        "nome": "Canale social",
+        "set": ".social-icons",
+        "valori": {
+          "social-media": "facebook"
+        },
+        "chip": [
+          "social-media=facebook"
+        ],
+        "testo": "Un disco per canale, glifo bianco su blu. Il nome del canale sta nel testo nascosto, per chi usa un lettore di schermo."
+      },
+      {
+        "nome": "Mail",
+        "set": ".social-icons",
+        "valori": {
+          "social-media": "mail"
+        },
+        "chip": [
+          "social-media=mail"
+        ],
+        "testo": "L’unico canale che non è un social: condivide per posta, e nel kit chiude la fila."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "La barra compare su una pagina del kit.",
+    "righe": [
+      {
+        "voce": "Barra di condivisione",
+        "pagine": "hub-scheda: 1 pagina",
+        "perche": "Un articolo si condivide a lettura finita."
+      },
+      {
+        "voce": "Canale social",
+        "pagine": "Nessuna tavola a sé: vive dentro social-bar.",
+        "perche": "È il pezzo che compone la barra."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "L’invito si accorcia a «Condividi:».",
+    "sm": "L’invito torna intero: «Condividi questo articolo:».",
+    "md": "Come sm.",
+    "lg": "Come sm."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Metti la barra in fondo al contenuto che si condivide, allineata a destra.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "social-bar",
+            "valori": {}
+          }
+        },
+        "evitare": {
+          "testo": "Usare i canali del piede per condividere: portano ai profili di Poste, non condividono la pagina.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Sul telefono accorcia l’invito a «Condividi:», come fa il kit.",
+          "fonte": "Dal kit",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Togliere l’invito: i dischi da soli non dicono se condividono la pagina o portano ai profili di Poste.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Canali nell’ordine del kit: Facebook, Twitter, LinkedIn, Mail.",
+      "Ogni disco porta un nome per chi non vede il glifo: «via Facebook», «via Mail».",
+      "Una barra per contenuto, dopo il testo: in testa chiede di condividere prima che ci sia qualcosa da condividere."
+    ]
+  }
+}

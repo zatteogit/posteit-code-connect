@@ -1,0 +1,95 @@
+{
+  "page": "Links",
+  "guida": "link",
+  "set": ["link", "link-lever", "link-icon"],
+  "occhiello": "ACTION  ·  BUILDING BLOCK",
+  "titolo": "Links",
+  "intro": "I rimandi testuali: portano altrove senza chiedere di decidere. link è il rimando dentro un blocco, con l’icona prima o dopo l’etichetta; link-lever è la pillola-filtro che si accende quando è la voce corrente; link-icon è il rimando di sola icona, per gli elenchi in linea.",
+  "classi": ".btn-link · .btn-default · .btn-xs · .link-lever",
+  "anatomia": {
+    "blocco": "link anatomy",
+    "intro": "Le parti del rimando: niente fondo né padding, l’etichetta sta in Label, l’icona la sceglie Icon Type."
+  },
+  "configurazioni": {
+    "intro": "Per il link la sola scelta vera è dove sta l’icona, e l’icona dice che cosa succede cliccando. Per la pillola è se è quella corrente.",
+    "voci": [
+      {
+        "nome": "Icona prima",
+        "set": "link",
+        "valori": { "Icon Position": "leading", "Has Icon": true, "State": "enabled" },
+        "chip": ["Icon Position=leading"],
+        "testo": "L’icona anticipa il tipo di destinazione: un documento, un telefono, un indirizzo."
+      },
+      {
+        "nome": "Icona dopo",
+        "set": "link",
+        "valori": { "Icon Position": "trailing", "Has Icon": true, "State": "enabled" },
+        "chip": ["Icon Position=trailing"],
+        "testo": "La freccia in coda dice «continua di là»: per i rimandi che portano a un’altra pagina."
+      },
+      {
+        "nome": "Senza icona",
+        "set": "link",
+        "valori": { "Has Icon": false, "State": "enabled" },
+        "chip": ["Has Icon:off"],
+        "testo": "Solo l’etichetta, quando il contesto dice già dove si va."
+      },
+      {
+        "nome": "Pillola a riposo",
+        "set": "link-lever",
+        "valori": { "State": "enabled", "Has icon": false },
+        "chip": ["State=enabled"],
+        "testo": "Bianca col bordo blu: una delle voci fra cui scegliere."
+      },
+      {
+        "nome": "Pillola corrente",
+        "set": "link-lever",
+        "valori": { "State": "active", "Has icon": false },
+        "chip": ["State=active"],
+        "testo": "Blu piena: la voce che si sta guardando. Una sola per riga."
+      },
+      {
+        "nome": "Sola icona",
+        "set": "link-icon",
+        "valori": {},
+        "chip": [],
+        "testo": "24×24, senza fondo: per una fila di rimandi che l’icona riconosce da sola."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "link compare in 14 pagine del kit; link-lever solo nella vetrina dei controlli, link-icon in nessuna tavola.",
+    "righe": [
+      { "voce": "Icona prima", "pagine": "documentale, gamma, glossario, index, login, menu-detail, posteid, scheda-default: 8 pagine", "perche": "Rimandi a documenti e servizi, dove conta sapere che cosa si apre." },
+      { "voce": "Icona dopo", "pagine": "assistenza-home, bacheca, index, profilo, ui-elements-form: 5 pagine", "perche": "Rimandi che portano avanti, a un’altra pagina." },
+      { "voce": "Senza icona", "pagine": "bpol/carte, bpol/conti: 2 pagine", "perche": "Link dentro righe già dense, dove un’icona in più affolla." },
+      { "voce": "Pillola a riposo", "pagine": "ui-elements-form: 1 pagina", "perche": "Nelle pagine vere la riga di pillole è navigation-lever-strip, sulla page Wayfinding." },
+      { "voce": "Pillola corrente", "pagine": "ui-elements-form: 1 pagina", "perche": "Documenta lo stato attivo accanto a quello a riposo." },
+      { "voce": "Sola icona", "pagine": "Nessuna tavola usa link-icon.", "perche": "Esiste per gli elenchi in linea di icone." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Mettilo a filo del testo che lo precede: il link non ha padding, è alto 24 e si allinea al blocco.", "fonte": "Dal kit", "esempio": { "set": "link", "valori": { "Icon Position": "leading", "Has Icon": true } } },
+        "evitare": { "testo": "Usare un bottone testuale al posto del link dentro un testo: porta con sé il suo rientro e la riga salta di lato.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Lascia la sottolineatura al passaggio del mouse: a riposo il link è blu e Semi Bold, ed è quello a farlo riconoscere.", "fonte": "Dal kit", "esempio": null },
+        "evitare": { "testo": "Sottolineare o ricolorare il link a riposo per farlo notare: si confonde con il testo evidenziato e perde il segnale dell’hover.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "In una riga di pillole tieni accesa una sola voce con State=active.", "fonte": "Raccomandazione", "esempio": { "set": "link-lever", "valori": { "State": "active", "Has icon": false } } },
+        "evitare": { "testo": "Usare le pillole per scelte multiple: per quelle ci sono le chip di button-group-chip, che hanno la spunta.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "L’etichetta nomina la destinazione: «Leggi il regolamento», non «Clicca qui».",
+      "Scegli l’icona per quello che succede, non per decorare.",
+      "Is Link acceso per i rimandi veri; spento solo se il comando esegue un’azione sul posto.",
+      "Per il titolo cliccabile di una card non ingrandire il link: il titolo ha la sua misura, 20/30."
+    ]
+  }
+}

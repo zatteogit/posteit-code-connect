@@ -1,0 +1,82 @@
+{
+  "page": "Messages",
+  "guida": "box-message",
+  "set": ["box-message-default-large", "box-message-default-medium", "box-message-default-small", "box-messages-standing"],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Messages",
+  "intro": "I messaggi di sistema dentro la pagina: avvisano, confermano, bloccano. Quattro misure per quattro pesi — grande, medio, piccolo e il riquadro d’avviso senza icona — e in tutte il tono (state) sceglie colore e icona. La scelta che conta è la misura: quanto il messaggio deve interrompere la lettura.",
+  "classi": ".box-messages · .box-messages-large · .box-messages-medium · .box-messages-small · .box-messages-standing · .box-danger · .box-warning · .box-success · .box-info · .box-messages-dismiss",
+  "anatomia": {
+    "blocco": "box-message-default-large anatomy",
+    "intro": "Il riquadro tinto dal tono, l’icona di stato, il titolo e il corpo nello slot del tono."
+  },
+  "configurazioni": {
+    "intro": "Sei configurazioni. Nel medio CTA e chiusura si escludono: un messaggio o chiede un’azione o si congeda.",
+    "voci": [
+      { "nome": "Errore da correggere",
+        "set": "box-message-default-medium",
+        "valori": { "state": "danger", "has-CTA": "true", "has-closing-btn": false },
+        "chip": ["state=danger", "has-CTA=true", "has-closing-btn:off"],
+        "testo": "Il caso dei moduli: qualcosa va sistemato prima di proseguire, e la CTA porta al campo da correggere. Non si chiude: un errore non si congeda." },
+      { "nome": "Avviso congedabile",
+        "set": "box-message-default-medium",
+        "valori": { "state": "danger", "has-CTA": "false", "has-closing-btn": true },
+        "chip": ["state=danger", "has-CTA=false", "has-closing-btn:on"],
+        "testo": "Un avviso che non chiede un’azione: si legge e si chiude, e la pagina resta utilizzabile." },
+      { "nome": "Conferma",
+        "set": "box-message-default-medium",
+        "valori": { "state": "success", "has-CTA": "false", "has-closing-btn": true },
+        "chip": ["state=success", "has-closing-btn:on"],
+        "testo": "L’esito positivo di un’azione fatta nella stessa pagina. Quando l’azione chiude un flusso, serve la schermata di esito, non un messaggio." },
+      { "nome": "Messaggio con titolo",
+        "set": "box-message-default-large",
+        "valori": { "state": "warning" },
+        "chip": ["state=warning"],
+        "testo": "Per un avviso che ha bisogno di un titolo e di più paragrafi. Il corpo va nello slot del proprio tono (Corpo Warning), gli altri tre restano spenti." },
+      { "nome": "Riga di contesto",
+        "set": "box-message-default-small",
+        "valori": { "state": "info" },
+        "chip": ["state=info"],
+        "testo": "Una riga su fondo bianco accanto a un contenuto: informa senza interrompere. Il testo sta in Message." },
+      { "nome": "Nota nel modulo",
+        "set": "box-messages-standing",
+        "valori": {},
+        "chip": [],
+        "testo": "Note lunghe dentro un modulo: titolo piccolo e corpo libero nello slot Body, senza icona né cornice. Non ha tono, perché non segnala un esito." }
+    ]
+  },
+  "uso": {
+    "intro": "Il messaggio medio è l’unico davvero diffuso: 4 pagine; gli altri stanno quasi solo nella vetrina dei moduli.",
+    "righe": [
+      { "voce": "Errore da correggere", "pagine": "form-01, vol-01 e la vetrina ui-elements-form: 3 pagine.", "perche": "Nei flussi sta sopra il modulo e il suo bottone porta dritto al campo sbagliato." },
+      { "voce": "Avviso congedabile", "pagine": "bpol/conti: 1 pagina.", "perche": "Nella pagina del conto l’avviso non blocca l’operatività: chi l’ha letto lo toglie di mezzo." },
+      { "voce": "Conferma", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessuna schermata censita conferma in pagina: gli esiti dei flussi passano dalla schermata di esito." },
+      { "voce": "Messaggio con titolo", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "È il formato per gli avvisi articolati, che nelle schermate del kit non compaiono." },
+      { "voce": "Riga di contesto", "pagine": "scheda-default e la vetrina ui-elements-form: 2 pagine.", "perche": "Nella scheda prodotto accompagna un contenuto senza distogliere dalla lettura." },
+      { "voce": "Nota nel modulo", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Serve dove un modulo deve spiegare condizioni lunghe prima dei campi." }
+    ]
+  },
+  "bande": {
+    "xs": "Messaggio medio: la CTA scende sotto il testo, allineata a sinistra; 16 di stacco dal blocco successivo.",
+    "sm": "Testo su 8 colonne e CTA a destra sulle altre 4; lo stacco sotto sale a 24.",
+    "md": "Testo su 9 colonne e CTA su 3: il testo guadagna una colonna; stacco 32.",
+    "lg": "Come md: la variante breakpoint=md vale anche da 1200 in su."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      { "fare": { "testo": "Dai al messaggio la CTA o la chiusura, non tutte e due: nel kit chi chiede un’azione non si chiude, chi si chiude non chiede niente.", "fonte": "Dal kit", "esempio": { "set": "box-message-default-medium", "valori": { "state": "danger", "has-CTA": "true", "has-closing-btn": false } } },
+        "evitare": { "testo": "CTA e chiusura insieme: l’utente non sa se deve agire o può ignorare, e quasi sempre chiude.", "fonte": "Raccomandazione", "esempio": { "set": "box-message-default-medium", "valori": { "state": "danger", "has-CTA": "true", "has-closing-btn": true } } } },
+      { "fare": { "testo": "In un modulo metti l’errore sopra i campi e fai puntare la CTA al campo da correggere.", "fonte": "Dal kit", "esempio": null },
+        "evitare": { "testo": "Lasciare l’errore accanto al bottone di invio: chi rilegge il modulo dall’alto lo scopre solo alla fine.", "fonte": "Raccomandazione", "esempio": null } },
+      { "fare": { "testo": "Per un testo con titolo e più paragrafi usa il messaggio grande, col corpo nello slot del suo tono.", "fonte": "Dal kit", "esempio": { "set": "box-message-default-large", "valori": { "state": "info" } } },
+        "evitare": { "testo": "Allungare il messaggio medio con più paragrafi: l’icona resta in alto e la CTA scivola lontano dal testo che la motiva.", "fonte": "Raccomandazione", "esempio": null } }
+    ],
+    "buone_pratiche": [
+      "Tono e icona dicono la stessa cosa, e il testo deve dirla anche da solo: il colore non arriva a tutti.",
+      "Un messaggio per zona: due avvisi impilati si leggono come uno, e passa solo il più vistoso.",
+      "Il riquadro d’avviso non è un errore: è una nota, e non si tinge con i toni.",
+      "Scegli la misura dal peso, non dalla lunghezza del testo: il piccolo informa, il medio chiede attenzione, il grande spiega."
+    ]
+  }
+}

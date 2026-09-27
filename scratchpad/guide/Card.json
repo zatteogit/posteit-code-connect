@@ -1,0 +1,116 @@
+{
+  "page": "Card",
+  "guida": "card",
+  "set": ["card-default", "card-picture", "card-reactive", "card-detailed-bg", "card-bg-default", "card-trendy-single", "card-service", "card-default_news"],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Card",
+  "intro": "Le card presentano un’offerta, un servizio o un contenuto in un riquadro che si può mettere accanto ad altri. Sono molte perché cambia il ruolo dell’immagine — assente, fotografia, illustrazione, fondo — e ogni forma ha la sua ricetta. Si sceglie la card dal contenuto che si ha, non dall’aspetto: la superficie, i margini e la risposta alla larghezza sono già decisi.",
+  "classi": ".panel · .panel-cards · .panel-cards-default · .mode-center · .panel-heading · .panel-body · .panel-footer · .stretched-link",
+  "anatomia": {
+    "blocco": "card-default anatomy",
+    "intro": "Le parti della card base, da sm in su: le parti facoltative si accendono con le property has."
+  },
+  "configurazioni": {
+    "intro": "Otto card coprono i casi che contano. La prima domanda è se c’è un’immagine e che cosa fa; la seconda, se tutta la card è un link.",
+    "voci": [
+      {
+        "nome": "Card base",
+        "set": "card-default",
+        "valori": { "content": "standard", "mode": "default", "has CTA": true, "has tag": false },
+        "chip": ["content=standard", "has CTA:on"],
+        "testo": "Titolo, testo e un bottone xs. È il mattone delle fasce di card: senza immagine, regge qualunque argomento."
+      },
+      {
+        "nome": "Con link correlati",
+        "set": "card-default",
+        "valori": { "content": "related-links", "mode": "default", "has CTA": true },
+        "chip": ["content=related-links"],
+        "testo": "Sotto il testo un elenco di rimandi. Sul telefono l’elenco non c’è: la card resta corta e il bottone porta alla pagina."
+      },
+      {
+        "nome": "Con tag",
+        "set": "card-default",
+        "valori": { "content": "standard", "mode": "default", "has tag": true, "has CTA": true },
+        "chip": ["has tag:on"],
+        "testo": "Il tag sotto il titolo dice lo stato di ciò che la card descrive, prima che si legga il testo."
+      },
+      {
+        "nome": "Con fotografia",
+        "set": "card-picture",
+        "valori": { "mode": "default" },
+        "chip": ["mode=default"],
+        "testo": "La fotografia in alto, alta 195, poi titolo, testo e bottoni. Per presentare un prodotto o un servizio che ha un’immagine sua."
+      },
+      {
+        "nome": "Reattiva",
+        "set": "card-reactive",
+        "valori": { "mode": "default", "cta-on-heading": "true", "has-ctas": true },
+        "chip": ["cta-on-heading=true"],
+        "testo": "La fotografia grande e il titolo che è anche il link. Spegni has-ctas quando il titolo basta come azione."
+      },
+      {
+        "nome": "Di prodotto",
+        "set": "card-detailed-bg",
+        "valori": { "breakpoint": "lg", "recommended": "no" },
+        "chip": ["recommended=no"],
+        "testo": "La fotografia verticale a fianco, e a destra titolo, vantaggi e prezzo. Con recommended=yes diventa l’offerta consigliata del confronto."
+      },
+      {
+        "nome": "Servizio della dashboard",
+        "set": "card-service",
+        "valori": { "tone": "accent", "has summary": true },
+        "chip": ["tone=accent", "has summary:on"],
+        "testo": "Tutta la card è cliccabile. Gialla con accent per il servizio in evidenza, bianca con default; has summary aggiunge il riquadro col saldo."
+      },
+      {
+        "nome": "Notizia",
+        "set": "card-default_news",
+        "valori": {},
+        "chip": [],
+        "testo": "Data, titolo, testo e il link per leggerla. Non ha superficie: sta sul fondo della fascia, in colonna con le altre notizie."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Le card della famiglia compaiono in 17 pagine del kit, e quasi ogni forma ha una o due pagine sue: la card base sta in 4.",
+    "righe": [
+      { "voce": "Card base", "pagine": "glossario (senza bottone), cerca-mappa-risultati: 2 pagine", "perche": "Voci da consultare, una accanto all’altra." },
+      { "voce": "Con link correlati", "pagine": "assistenza-home: 1 pagina", "perche": "Una card che rimanda a più pagine collegate, senza una fascia in più." },
+      { "voce": "Con tag", "pagine": "profilo, cerca-mappa-risultati: 2 pagine", "perche": "Lo stato si legge prima del testo, senza aprire niente." },
+      { "voce": "Con fotografia", "pagine": "index, landing, premium, scheda-default: 4 pagine", "perche": "Presentano prodotti e iniziative che hanno un’immagine." },
+      { "voce": "Reattiva", "pagine": "hub-indice: 1 pagina (con e senza bottoni)", "perche": "L’indice di un hub: si sceglie un tema cliccando il titolo." },
+      { "voce": "Di prodotto", "pagine": "brand, cerca-risultati, gamma: 3 pagine", "perche": "Confrontare offerte: il prezzo e i vantaggi devono stare accanto all’immagine." },
+      { "voce": "Servizio della dashboard", "pagine": "index: 1 pagina (accent con e senza saldo, default)", "perche": "La home dell’area clienti apre sui servizi dell’utente." },
+      { "voce": "Notizia", "pagine": "brand, home: 2 pagine", "perche": "Le notizie di Poste, una dopo l’altra." }
+    ]
+  },
+  "bande": {
+    "xs": "Bordo #E2E2E6, niente ombra, padding 16. I link correlati spariscono; la card di prodotto porta la fotografia larga sopra invece che a fianco.",
+    "sm": "Bordo #F3F3F3, ombra 2 2 8 8 al 5%, padding 24. I link correlati compaiono.",
+    "md": "Stessa superficie di sm. Le card con asse breakpoint cambiano composizione, non superficie.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Per mostrare o togliere una parte usa la sua property: has tag, has CTA, has second line. La spaziatura fra le parti si ricompone.", "fonte": "Raccomandazione", "esempio": { "set": "card-default", "valori": { "content": "standard", "has tag": true, "has CTA": true } } },
+        "evitare": { "testo": "Staccare la card per aggiungere un pezzo: da lì in poi non segue più la superficie del sistema, e a xs resta con l’ombra e il padding di sm.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Metti i link correlati con content=related-links e accetta che sul telefono non si vedano.", "fonte": "Dal kit", "esempio": { "set": "card-default", "valori": { "content": "related-links", "has CTA": true } } },
+        "evitare": { "testo": "Ricreare l’elenco a mano nel testo per averlo anche a xs: la card diventa lunga il doppio proprio dove lo spazio è poco.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Quando tutta la card porta in un posto, rendi cliccabile la card intera, come fa card-service.", "fonte": "Dal kit", "esempio": { "set": "card-service", "valori": { "tone": "default", "has summary": false } } },
+        "evitare": { "testo": "Aggiungere un bottone a una card già tutta cliccabile: due bersagli per la stessa destinazione, e chi usa lo screen reader li sente due volte.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "Card dello stesso tipo nella stessa fascia: mescolare forme diverse rompe la riga.",
+      "Il titolo della card dice che cosa c’è dentro, il bottone che cosa si fa.",
+      "Un solo bottone primario per card, e spesso nessuno: la card base usa il bottone xs.",
+      "Scegli la card con l’immagine solo se l’immagine c’è davvero: il segnaposto resta visibile finché qualcuno non lo sostituisce."
+    ]
+  }
+}

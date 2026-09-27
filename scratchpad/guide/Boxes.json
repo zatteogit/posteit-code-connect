@@ -1,0 +1,216 @@
+{
+  "page": "Boxes",
+  "guida": "box",
+  "set": [
+    "box-message-frame",
+    "box-message-rack-custom",
+    "box-message-rack-payment-card",
+    "box-message-rack-file",
+    "list-file"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Boxes",
+  "intro": "I riquadri che isolano un’informazione dentro una pagina. Sono due famiglie: il riquadro bianco con la fascia colorata, per l’avviso che deve fermare lo sguardo, e le righe su fondo azzurro, per un’informazione, una carta, un allegato. La scelta è fra richiamare l’attenzione e ordinare dei contenuti.",
+  "classi": ".box-frame · .box-yellow · .box-cyan · .box-rack · .list-file",
+  "anatomia": {
+    "blocco": "box-message-frame anatomy",
+    "intro": "Riquadro, fascia con l’icona, testo e azione: la fascia porta il colore, il riquadro resta bianco."
+  },
+  "configurazioni": {
+    "intro": "Otto forme, ognuna col suo compito. Non sono varianti di una stessa scatola: si sceglie per quello che il riquadro deve fare.",
+    "voci": [
+      {
+        "nome": "Avviso in riga",
+        "set": "box-message-frame",
+        "valori": {
+          "type": "H",
+          "breakpoint": "lg"
+        },
+        "chip": [
+          "type=H"
+        ],
+        "testo": "Testo e azione sulla stessa riga: per un avviso breve con un solo comando."
+      },
+      {
+        "nome": "Avviso in colonna",
+        "set": "box-message-frame",
+        "valori": {
+          "type": "V",
+          "breakpoint": "lg"
+        },
+        "chip": [
+          "type=V"
+        ],
+        "testo": "Il testo sopra, l’azione sotto: quando il messaggio ha bisogno di più righe."
+      },
+      {
+        "nome": "Consulente",
+        "set": "box-message-head-my-poste",
+        "valori": {
+          "has-CTA": true,
+          "breakpoint": "lg-sm"
+        },
+        "chip": [
+          "has-CTA:on"
+        ],
+        "testo": "Il riquadro giallo in cima all’area personale. Il link si toglie quando non c’è un’azione da proporre."
+      },
+      {
+        "nome": "Informativo",
+        "set": "box-message-rack-custom",
+        "valori": {
+          "breakpoint": "sm-md-lg"
+        },
+        "chip": [
+          "breakpoint=sm-md-lg"
+        ],
+        "testo": "Icona, testo e link su fondo azzurro: un’informazione di servizio, non un allarme."
+      },
+      {
+        "nome": "Carta di pagamento",
+        "set": "box-message-rack-payment-card",
+        "valori": {
+          "show-row-2": true
+        },
+        "chip": [
+          "show-row-2:on"
+        ],
+        "testo": "Il logo della carta, il nome e le ultime cifre. La seconda riga si spegne quando le cifre non servono."
+      },
+      {
+        "nome": "Allegato",
+        "set": "box-message-rack-file",
+        "valori": {},
+        "chip": [],
+        "testo": "Un file solo, dentro un messaggio: largo quanto il suo nome, non quanto la colonna."
+      },
+      {
+        "nome": "Elenco documenti",
+        "set": "list-file-item",
+        "valori": {
+          "action": "download",
+          "breakpoint": "sm-md-lg"
+        },
+        "chip": [
+          "action=download"
+        ],
+        "testo": "Una riga per documento, dentro list-file. action dice che cosa si fa col file: scaricarlo, vederlo già scaricato, eliminarlo."
+      },
+      {
+        "nome": "Requisito password",
+        "set": "password-requirement",
+        "valori": {
+          "state": "met"
+        },
+        "chip": [
+          "state=met"
+        ],
+        "testo": "Una riga per requisito: diventa verde quando la password lo soddisfa, mentre l’utente scrive."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Nessuna di queste forme è frequente: la più diffusa sta su 4 pagine, e molte compaiono solo nell’area personale.",
+    "righe": [
+      {
+        "voce": "Avviso in riga · Avviso in colonna",
+        "pagine": "index, ui-elements-form: 2 pagine",
+        "perche": "Nell’area personale richiama una scadenza o un’iniziativa senza interrompere la pagina."
+      },
+      {
+        "voce": "Informativo",
+        "pagine": "bpol/carte, bpol/conti, index, ui-elements-form: 4 pagine",
+        "perche": "Accompagna i movimenti e i dati del conto con un’informazione di servizio."
+      },
+      {
+        "voce": "Carta di pagamento",
+        "pagine": "bpol/carte, bpol/conti, ui-elements-form: 3 pagine",
+        "perche": "Mostra le carte collegate al conto; senza le ultime cifre su bpol/carte e bpol/conti."
+      },
+      {
+        "voce": "Allegato",
+        "pagine": "bacheca, documentale, form-privacy, ui-elements-form: 4 pagine",
+        "perche": "Il documento che accompagna un messaggio o un consenso."
+      },
+      {
+        "voce": "Elenco documenti",
+        "pagine": "ui-elements-form: 1 pagina",
+        "perche": "Nel kit solo nella vetrina dei moduli: download, già scaricato, eliminazione."
+      },
+      {
+        "voce": "Consulente · Requisito password",
+        "pagine": "Nessuna tavola nel censimento delle schermate.",
+        "perche": "Il consulente sta nell’area personale, i requisiti nella sola vetrina dei moduli."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Il riquadro con la fascia si impila anche in type=H e la fascia si stringe a 50. Nell’informativo testo e link vanno uno sotto l’altro; nell’elenco documenti «elimina» diventa una parola invece dell’icona.",
+    "sm": "La fascia torna a 66 e l’informativo mette testo e link sulla stessa riga. Righe della carta più alte (padding 24 invece di 16).",
+    "md": "Nel riquadro con la fascia in type=H titolo e testo si affiancano.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Metti la riga della carta a tutta colonna: nel kit la larghezza la decide la griglia (una colonna su tre su conti, una su due su carte).",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "box-message-rack-payment-card",
+            "valori": {
+              "show-row-2": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Fissarne la larghezza a mano: al primo cambio di colonna la riga resta stretta o sborda.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Per un file che l’utente ha appena caricato usa action=delete: la riga offre di toglierlo.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "list-file-item",
+            "valori": {
+              "action": "delete",
+              "breakpoint": "sm-md-lg"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Usare download per quel file: gli offri di scaricare ciò che ha appena inviato, e non di correggere l’errore.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Tieni la fascia colorata per ciò che l’utente non deve perdere; per il resto il fondo azzurro.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "box-message-rack-custom",
+            "valori": {
+              "breakpoint": "sm-md-lg"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Più riquadri con la fascia nella stessa schermata: si annullano a vicenda e nessuno richiama più l’attenzione.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Un riquadro, un messaggio: se servono due azioni, sono due riquadri o un pannello.",
+      "L’icona si sceglie da Icon Type e dice il tema, non il tono: il tono lo dà il colore della fascia.",
+      "Il nome del file è quello che l’utente riconosce, con l’estensione: il riquadro va a capo, non taglia.",
+      "Un requisito della password lungo va a capo: la riga cresce in altezza, non in larghezza."
+    ]
+  }
+}

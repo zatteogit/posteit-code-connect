@@ -61,9 +61,9 @@ function istanza(nomeSet, valori) {
   if (Object.keys(altre).length) i.setProperties(altre)
   return i
 }
-function metti(stage, inst, max) {
+function metti(stage, inst, max) {   // più larga dello stage: si riduce in scala, non si stira (una FILL rifà il layout della variante)
   stage.appendChild(inst)
-  if (inst.width > max) { inst.layoutSizingHorizontal = 'FILL' }
+  if (inst.width > max) inst.rescale(max / inst.width)
 }
 async function capitolo(guida, num, titolo, intro) {
   const c = T.chapter.clone(); guida.appendChild(c)
@@ -149,7 +149,7 @@ for (const S of SPECS) {
     riempiChip(row.children[0].children[1], voce ? voce.chip || [] : [])
     if (!row.children[0].children[1].children.length) row.children[0].children[1].visible = false
     await testo(row.children[1], rr.pagine); await testo(row.children[2], rr.perche)
-    w.itemSpacing = 0
+    w.itemSpacing = 0; w.paddingTop = 0; w.paddingBottom = 0
   }
   mod.remove()
   // da fare, da evitare
@@ -160,7 +160,7 @@ for (const S of SPECS) {
     for (const [i, lato] of [[0, cp.fare], [1, cp.evitare]]) {
       const card = p.children[i]
       const st = card.children[0]; for (const k of [...st.children]) k.remove()
-      if (lato.esempio) metti(st, istanza(lato.esempio.set, lato.esempio.valori), 544)
+      if (lato.esempio) { metti(st, istanza(lato.esempio.set, lato.esempio.valori), 544); st.layoutSizingVertical = 'HUG'; st.minHeight = 176 }
       else st.remove()
       await testo(card.children[card.children.length - 2].children[1], lato.fonte)
       await testo(card.children[card.children.length - 1], lato.testo)

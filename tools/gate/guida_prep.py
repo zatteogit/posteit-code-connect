@@ -63,4 +63,5 @@ if errori:
     print('\n'.join(errori), file=sys.stderr)
     sys.exit(1)
 codice = open(os.path.join(R, 'tools/gate/guida.js')).read()
-print(codice.replace('__SPECS__', json.dumps(specs, ensure_ascii=False)))
+codice = '\n'.join(r for r in codice.split('\n') if not r.startswith('//'))  # i commenti di testa non viaggiano
+print(codice.replace('const SPECS = __SPECS__', 'const SPECS = ' + json.dumps(specs, ensure_ascii=False)))

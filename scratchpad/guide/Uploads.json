@@ -1,0 +1,56 @@
+{
+  "page": "Uploads",
+  "guida": "file-upload",
+  "set": ["file-upload"],
+  "occhiello": "INPUT  ·  COMPONENT",
+  "titolo": "Uploads",
+  "intro": "L’area per caricare un documento: lo si trascina dentro o lo si sceglie col bottone. Lo stesso riquadro racconta anche il caricamento in corso, quindi l’attesa non chiede un altro componente. Singolo o multiplo non è una variante: cambia ciò che sta sotto, l’elenco dei file già caricati.",
+  "classi": ".dragging-upload · .dragging-upload-bordered · .dragging-upload-percentage · .input-upload",
+  "anatomia": {
+    "blocco": "file-upload anatomy",
+    "intro": "L’area, il bordo tratteggiato, l’illustrazione, l’invito e il bottone."
+  },
+  "configurazioni": {
+    "intro": "Tre configurazioni, una per stato: pronta, sotto il puntatore, in caricamento.",
+    "voci": [
+      { "nome": "Pronta",
+        "set": "file-upload",
+        "valori": { "state": "default" },
+        "chip": ["state=default"],
+        "testo": "L’area vuota: invita a trascinare e offre «Carica» per chi non può farlo." },
+      { "nome": "Sotto il puntatore",
+        "set": "file-upload",
+        "valori": { "state": "hover" },
+        "chip": ["state=hover"],
+        "testo": "L’area si tinge e il puntatore diventa una mano: tutta la superficie accoglie il file, non solo il bottone." },
+      { "nome": "In caricamento",
+        "set": "file-upload",
+        "valori": { "state": "uploading" },
+        "chip": ["state=uploading"],
+        "testo": "Il riempimento arriva alla percentuale, il testo diventa la percentuale e il nome del file, e il bottone diventa «Annulla»." }
+    ]
+  },
+  "uso": {
+    "intro": "Il caricamento compare solo nella vetrina dei moduli, a riposo e in caricamento.",
+    "righe": [
+      { "voce": "Pronta", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessuna schermata censita chiede un documento." },
+      { "voce": "Sotto il puntatore", "pagine": "Nessuna tavola.", "perche": "È uno stato di passaggio, che nessuna schermata ferma." },
+      { "voce": "In caricamento", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Documenta l’attesa, che su un file pesante dura." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      { "fare": { "testo": "Tieni il bottone «Carica» dentro l’area di trascinamento.", "fonte": "Dal kit", "esempio": { "set": "file-upload", "valori": { "state": "default" } } },
+        "evitare": { "testo": "Un’area solo da trascinare: da telefono e da tastiera il trascinamento non c’è, e il file non si carica.", "fonte": "Raccomandazione", "esempio": null } },
+      { "fare": { "testo": "Durante il caricamento offri «Annulla» al posto di «Carica».", "fonte": "Dal kit", "esempio": { "set": "file-upload", "valori": { "state": "uploading" } } },
+        "evitare": { "testo": "Bloccare la pagina finché il file non arriva: chi ha scelto il documento sbagliato resta fermo senza via d’uscita.", "fonte": "Raccomandazione", "esempio": null } }
+    ],
+    "buone_pratiche": [
+      "Formati e peso ammessi si dicono prima, vicino all’area: scoprirli dopo un caricamento lungo è la delusione peggiore.",
+      "Nel caricamento multiplo i file arrivati si elencano sotto l’area, con il loro conto: l’area resta pronta per il prossimo.",
+      "Il nome del file resta visibile mentre sale: conferma di aver scelto quello giusto."
+    ]
+  }
+}

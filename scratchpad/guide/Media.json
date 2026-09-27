@@ -1,0 +1,171 @@
+{
+  "page": "Media",
+  "guida": "media",
+  "set": [
+    "media",
+    "media_wizard",
+    "embed-video"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Media",
+  "intro": "I blocchi in cui un’immagine accompagna il testo, e il riquadro del video. Il blocco media affianca un’illustrazione a un messaggio breve; media_wizard fa lo stesso dentro un pannello dei passi guidati, col bottone; embed-video tiene il video in 16:9 a qualunque larghezza.",
+  "classi": ".media · .media-object · .media-wizard · .embed-responsive-16by9",
+  "anatomia": {
+    "blocco": "media anatomy",
+    "intro": "Illustrazione, titolo e testo: l’illustrazione sta a sinistra e il testo si legge accanto."
+  },
+  "configurazioni": {
+    "intro": "Cinque configurazioni. Per i passi guidati si sceglie la disposizione e la misura dell’illustrazione; per il video, se mostrare il comando di avvio o i controlli.",
+    "voci": [
+      {
+        "nome": "Messaggio illustrato",
+        "set": "media",
+        "valori": {
+          "family": "object"
+        },
+        "chip": [
+          "family=object"
+        ],
+        "testo": "Un titolo e una frase con l’illustrazione a sinistra: un messaggio che si capisce senza leggerlo tutto."
+      },
+      {
+        "nome": "Passo guidato",
+        "set": "media_wizard",
+        "valori": {
+          "layout": "media",
+          "image-size": "small",
+          "has-button": false,
+          "breakpoint": "sm"
+        },
+        "chip": [
+          "layout=media",
+          "image-size=small",
+          "has-button:off"
+        ],
+        "testo": "L’illustrazione piccola a fianco del testo, senza bottone: spiega un passaggio."
+      },
+      {
+        "nome": "Passo con azione",
+        "set": "media_wizard",
+        "valori": {
+          "layout": "grid",
+          "image-size": "large",
+          "has-button": true,
+          "breakpoint": "sm"
+        },
+        "chip": [
+          "layout=grid",
+          "image-size=large",
+          "has-button:on"
+        ],
+        "testo": "L’illustrazione grande e il bottone: quando il blocco deve portare a fare qualcosa."
+      },
+      {
+        "nome": "Video pronto",
+        "set": "embed-video",
+        "valori": {
+          "show-play": true,
+          "show-controls": false
+        },
+        "chip": [
+          "show-play:on",
+          "show-controls:off"
+        ],
+        "testo": "Il riquadro prima dell’avvio, col comando al centro."
+      },
+      {
+        "nome": "Video in riproduzione",
+        "set": "embed-video",
+        "valori": {
+          "show-play": false,
+          "show-controls": true
+        },
+        "chip": [
+          "show-play:off",
+          "show-controls:on"
+        ],
+        "testo": "I controlli a filo del fondo, il comando centrale sparisce."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Blocchi rari: ognuno compare su una o due pagine.",
+    "righe": [
+      {
+        "voce": "Messaggio illustrato",
+        "pagine": "assistenza-chiamaci, home: 2 pagine",
+        "perche": "Un vantaggio del servizio detto con un’immagine e una frase."
+      },
+      {
+        "voce": "Passo guidato",
+        "pagine": "assistenza-recupero-credenziali: 1 pagina",
+        "perche": "Accompagna l’utente in un recupero, un passaggio alla volta."
+      },
+      {
+        "voce": "Passo con azione",
+        "pagine": "cerca-risultati: 1 pagina",
+        "perche": "Un risultato vuoto che propone subito cosa fare."
+      },
+      {
+        "voce": "Video pronto · Video in riproduzione",
+        "pagine": "hub-scheda: 1 pagina",
+        "perche": "Il contenuto editoriale che si spiega meglio in video."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Passi guidati: illustrazione e testo si impilano e si centrano. Il video resta 16:9.",
+    "sm": "Illustrazione a fianco del testo.",
+    "md": "Come sm.",
+    "lg": "Come sm."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Metti il video a tutta colonna: l’altezza segue la larghezza e il rapporto resta 16:9.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "embed-video",
+            "valori": {
+              "show-play": true,
+              "show-controls": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Fissare un’altezza al riquadro: a un’altra larghezza compaiono bande nere o il video viene tagliato.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Per un blocco dei passi guidati usa media_wizard dentro un pannello: bordo, fondo e margini li dà il pannello.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "media_wizard",
+            "valori": {
+              "layout": "media",
+              "image-size": "small",
+              "has-button": false,
+              "breakpoint": "sm"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Ricavarlo da media: a xs non si impila e l’illustrazione schiaccia il testo in una colonna stretta.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "L’illustrazione dice il tema, il testo dice la cosa: non devono ripetersi.",
+      "Titolo breve, al massimo due righe: il blocco si legge in un colpo d’occhio.",
+      "Un video ha sempre il suo titolo e, se c’è, la trascrizione vicino.",
+      "Illustrazioni dalla library: quando manca quella esatta, un’equivalente alla stessa misura."
+    ]
+  }
+}

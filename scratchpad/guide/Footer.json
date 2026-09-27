@@ -1,0 +1,198 @@
+{
+  "page": "Footer",
+  "guida": "footer",
+  "set": [
+    "footer",
+    "footer_milano-cortina"
+  ],
+  "occhiello": "NAVIGATION  ·  COMPONENT",
+  "titolo": "Footer",
+  "intro": "Il piede del sito. Una famiglia sola: cambia l’ambito, non il componente. La banda azzurra con copyright e link legali resta sempre uguale; la banda gialla sopra dice dove si è — i link del sito nell’area pubblica, solo marchio e canali social in quella privata.",
+  "classi": "footer · .content-footer-info · .content-footer-main · .content-footer-extra · .footer-column · .social-bar",
+  "anatomia": {
+    "blocco": "footer anatomy",
+    "intro": "Due bande: quella gialla cambia con l’ambito, quella azzurra no."
+  },
+  "configurazioni": {
+    "intro": "L’ambito decide che cosa porta la banda gialla, e la banda si spegne quando la pagina non deve mandare altrove. Sei configurazioni, una senza ancora nel kit.",
+    "voci": [
+      {
+        "nome": "Pubblico",
+        "set": "footer",
+        "valori": {
+          "area": "pubblica",
+          "breakpoint": "md"
+        },
+        "chip": [
+          "area=pubblica"
+        ],
+        "testo": "Marchio, canali social e colonne dei link del sito. È la seconda strada verso ogni sezione per chi arriva in fondo alla pagina."
+      },
+      {
+        "nome": "Area privata",
+        "set": "footer",
+        "valori": {
+          "area": "privata",
+          "breakpoint": "md"
+        },
+        "chip": [
+          "area=privata"
+        ],
+        "testo": "Marchio e canali social, niente colonne: chi è dentro la propria area non va rimandato al catalogo del sito."
+      },
+      {
+        "nome": "Sola coda",
+        "set": "footer",
+        "valori": {
+          "area": "privata",
+          "breakpoint": "md",
+          "show-top-band": false
+        },
+        "chip": [
+          "area=privata",
+          "show-top-band:off"
+        ],
+        "testo": "Resta la sola banda azzurra. Per le pagine che devono trattenere l’utente sul compito, come l’accesso."
+      },
+      {
+        "nome": "Fisarmonica",
+        "set": "footer",
+        "valori": {
+          "area": "pubblica",
+          "breakpoint": "xs"
+        },
+        "chip": [
+          "area=pubblica",
+          "breakpoint=xs"
+        ],
+        "testo": "Sul telefono e sul tablet le colonne diventano voci apribili: stessi link, una frazione dell’altezza."
+      },
+      {
+        "nome": "Funnel",
+        "set": "footer",
+        "valori": {
+          "area": "funnel",
+          "breakpoint": "md"
+        },
+        "chip": [
+          "area=funnel"
+        ],
+        "testo": "La coda senza il marchio «Crescere sostenibili», per i flussi dispositivi. Il kit non la rende: sceglila solo dove il flusso lo chiede."
+      },
+      {
+        "nome": "Milano Cortina",
+        "set": "footer_milano-cortina",
+        "valori": {
+          "area": "pubblica",
+          "breakpoint": "md"
+        },
+        "chip": [
+          "footer_milano-cortina"
+        ],
+        "testo": "Il piede pubblico con la partnership, a specchio: link a sinistra, marchio, social e partner a destra. Solo sulle pagine dell’iniziativa."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il piede chiude 48 schermate del kit, più la pagina dell’iniziativa Milano Cortina.",
+    "righe": [
+      {
+        "voce": "Pubblico",
+        "pagine": "home, schede prodotto, ricerca degli uffici, assistenza, hub, servizi online: 31 pagine",
+        "perche": "Chi arriva in fondo senza aver trovato ciò che cercava ha bisogno di una mappa del sito."
+      },
+      {
+        "voce": "Area privata",
+        "pagine": "bacheca, conti e carte, profilo, appuntamenti, form ed esiti, PosteID: 16 pagine",
+        "perche": "Dentro l’area personale il piede chiude la pagina senza distrarre dal compito."
+      },
+      {
+        "voce": "Sola coda",
+        "pagine": "login: 1 pagina",
+        "perche": "Sulla pagina d’accesso l’unica uscita utile è entrare."
+      },
+      {
+        "voce": "Funnel",
+        "pagine": "Nessuna tavola: nel kit ogni pagina chiude col marchio.",
+        "perche": "Esiste per le tavole dei flussi dispositivi."
+      },
+      {
+        "voce": "Milano Cortina",
+        "pagine": "milano-cortina: 1 pagina",
+        "perche": "La partnership chiede un blocco di marchi che il piede pubblico non ha."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Le colonne dei link diventano una fisarmonica; marchio, social e copyright centrati.",
+    "sm": "Ancora la fisarmonica, ma marchio e social si affiancano a sinistra e il copyright va a destra.",
+    "md": "Le colonne dei link tornano affiancate, col marchio sopra i social.",
+    "lg": "Come md: il set non ha una variante lg, si usa breakpoint=md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Per togliere i link del sito cambia area: la banda azzurra resta identica in ogni ambito.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "footer",
+            "valori": {
+              "area": "privata",
+              "breakpoint": "md"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Staccare l’istanza per cancellare le colonne a mano: il piede smette di seguire le correzioni della libreria.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Sotto 992 usa la variante della banda: le colonne diventano voci apribili.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "footer",
+            "valori": {
+              "area": "pubblica",
+              "breakpoint": "xs"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mettere la variante md su una tavola da telefono: le colonne si schiacciano in una forma che il sito, a quella larghezza, non mostra mai.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Spegni show-top-band solo dove la pagina deve trattenere, come l’accesso.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "footer",
+            "valori": {
+              "area": "privata",
+              "breakpoint": "md",
+              "show-top-band": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Sostituire il marchio grigio «Crescere sostenibili» con quello a colori: è deprecato, e il grigio è la decisione, non un segnaposto.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Il piede è la destinazione dello skip link in cima alla pagina: uno solo, sempre per ultimo.",
+      "Le voci della fisarmonica partono chiuse; una voce aperta serve solo a documentarla.",
+      "I canali del piede servono a seguire Poste, non a condividere la pagina: per condividere c’è social-bar.",
+      "L’ordine dei canali è fisso: Facebook, Twitter, LinkedIn, YouTube, Instagram."
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "page": "Dividers",
+  "guida": "divider",
+  "set": ["divider-separator"],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Dividers",
+  "intro": "Il separatore stacca due blocchi della stessa pagina con una fascia grigia alta 8. Non è un filetto fra righe: divide il contenuto in parti che si leggono una alla volta, e per questo si usa poco.",
+  "classi": "hr.separator · fieldset.separator",
+  "anatomia": null,
+  "configurazioni": {
+    "intro": "Una forma sola, senza property: a cambiare è solo dove lo si mette.",
+    "voci": [
+      {
+        "nome": "Separatore",
+        "set": "divider-separator",
+        "valori": {},
+        "chip": [],
+        "testo": "La fascia #F0F0F3 alta 8 a tutta larghezza del contenitore. Si mette fra due blocchi, a chiudere quello sopra."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il separatore compare in 2 pagine del kit.",
+    "righe": [
+      { "voce": "Separatore", "pagine": "bacheca-messaggio, ui-elements-form: 2 pagine", "perche": "Nel messaggio stacca l’intestazione — titolo, ora e comandi — dal testo; nella vetrina chiude i gruppi di campi." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Nei moduli usa il separatore per chiudere un gruppo di campi: nel kit è il bordo inferiore del fieldset, 8 di grigio con 8 d’aria sopra.", "fonte": "Dal kit", "esempio": { "set": "divider-separator", "valori": {} } },
+        "evitare": { "testo": "Metterlo fra un campo e l’altro dello stesso gruppo: il modulo si spezza in blocchi che sembrano passi diversi.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Per distinguere le righe di un elenco lascia il filetto dell’elenco stesso.", "fonte": "Raccomandazione", "esempio": null },
+        "evitare": { "testo": "Usare il separatore come filetto fra righe: 8 di grigio pesano più del contenuto e l’elenco non si legge più come uno.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "Prima di aggiungere un separatore, prova con lo stacco fra i blocchi: spesso basta.",
+      "Non ricolorarlo né cambiarne l’altezza: è un segnale di struttura, deve essere uguale ovunque.",
+      "Un separatore non sostituisce un titolo: se le due parti hanno un nome, dallo."
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "page": "Tabs",
+  "guida": "tab",
+  "set": [
+    "tab",
+    "tab-vertical"
+  ],
+  "occhiello": "NAVIGATION  ·  COMPONENT",
+  "titolo": "Tabs",
+  "intro": "Linguette per mostrare un contenuto alla volta senza cambiare pagina. Due forme: la barra orizzontale, sopra il contenuto, per poche etichette brevi; la colonna verticale, accanto, quando le voci sono tante o lunghe. La colonna esiste solo da sm: sul telefono diventa una select.",
+  "classi": ".default-nav-tabs-container · .default-nav-tabs · .vertical-nav-tabs · .scroll-content-x",
+  "anatomia": {
+    "blocco": "tab anatomy",
+    "intro": "La barra: linguette nello slot Items, il filetto blu sotto la scelta, il filetto grigio sotto tutto."
+  },
+  "configurazioni": {
+    "intro": "La barra ha due allineamenti; la linguetta può portare un’icona. La colonna verticale non ha varianti: cambia solo la voce scelta.",
+    "voci": [
+      {
+        "nome": "Barra",
+        "set": "tab",
+        "valori": {
+          "align": "default"
+        },
+        "chip": [
+          "align=default"
+        ],
+        "testo": "Linguette da sinistra. Se non ci stanno la barra scorre di lato: non va mai a capo."
+      },
+      {
+        "nome": "Barra distribuita",
+        "set": "tab",
+        "valori": {
+          "align": "distributed"
+        },
+        "chip": [
+          "align=distributed"
+        ],
+        "testo": "Le linguette si spartiscono tutta la larghezza. Per una serie breve e omogenea che si legge come un insieme, come le lettere del glossario."
+      },
+      {
+        "nome": "Linguetta scelta",
+        "set": "tab-tab-item",
+        "valori": {
+          "tab state": "selected"
+        },
+        "chip": [
+          "tab state=selected"
+        ],
+        "testo": "Semi Bold col filetto blu sotto: dice quale contenuto si sta leggendo."
+      },
+      {
+        "nome": "Linguetta con icona",
+        "set": "tab-tab-item",
+        "valori": {
+          "Has Icon": true,
+          "tab state": "default"
+        },
+        "chip": [
+          "Has Icon:on"
+        ],
+        "testo": "L’icona precede l’etichetta e fa riconoscere la sezione a colpo d’occhio, come nei movimenti di conti e carte."
+      },
+      {
+        "nome": "Colonna verticale",
+        "set": "tab-vertical",
+        "valori": {},
+        "chip": [
+          "tab-vertical"
+        ],
+        "testo": "Le voci una sotto l’altra, in un terzo della riga accanto al contenuto."
+      },
+      {
+        "nome": "Voce verticale scelta",
+        "set": "tab-vertical-item",
+        "valori": {
+          "state": "active"
+        },
+        "chip": [
+          "state=active"
+        ],
+        "testo": "Fondo azzurro e pallino blu davanti all’etichetta."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Le linguette stanno su 6 pagine del kit: la barra su 4, la colonna verticale su 2.",
+    "righe": [
+      {
+        "voce": "Barra",
+        "pagine": "conti, carte, documentale: 3 pagine",
+        "perche": "Separa viste dello stesso oggetto — movimenti, dettagli — senza portare altrove."
+      },
+      {
+        "voce": "Barra distribuita",
+        "pagine": "glossario: 1 pagina",
+        "perche": "Le lettere dell’alfabeto sono tante, brevi e tutte uguali: distribuite si leggono come un indice."
+      },
+      {
+        "voce": "Linguetta con icona",
+        "pagine": "conti, carte: 2 pagine",
+        "perche": "Nell’area personale le sezioni di un conto si riconoscono anche dall’icona."
+      },
+      {
+        "voce": "Colonna verticale",
+        "pagine": "brand, scheda-default: 2 pagine",
+        "perche": "Molte voci descrittive accanto a un contenuto lungo: in orizzontale non ci starebbero."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "La barra scorre se le linguette non ci stanno; la colonna verticale non c’è: al suo posto una select con le stesse voci.",
+    "sm": "Torna la colonna verticale, un terzo della riga accanto al contenuto.",
+    "md": "Come sm.",
+    "lg": "Come sm."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Lascia scorrere la barra quando le linguette non ci stanno: nel kit non va mai a capo.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "tab",
+            "valori": {
+              "align": "default"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Usare distributed con molte voci o etichette lunghe: la spartizione regge finché ci stanno tutte, poi la barra scorre e l’allineamento si perde.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Sul telefono sostituisci la colonna verticale con una select delle stesse voci.",
+          "fonte": "Dal kit",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Portare la colonna verticale sotto 768: ruberebbe un terzo della larghezza al contenuto, e il kit a quella larghezza non la mostra.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Icone su tutte le linguette della barra, o su nessuna.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "tab-tab-item",
+            "valori": {
+              "Has Icon": true,
+              "tab state": "selected"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mescolare linguette con e senza icona: quella spoglia sembra un comando di un altro tipo.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Una sola linguetta scelta per barra.",
+      "Etichette di una o due parole: la linguetta non va a capo.",
+      "Target e Control ID non si vedono ma legano la linguetta al suo pannello: tienili unici nella pagina.",
+      "Le linguette cambiano il contenuto sotto, non la pagina: per portare altrove serve un link."
+    ]
+  }
+}

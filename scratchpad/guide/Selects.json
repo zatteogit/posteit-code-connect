@@ -1,0 +1,68 @@
+{
+  "page": "Selects",
+  "guida": "select",
+  "set": ["select"],
+  "occhiello": "INPUT  ·  COMPONENT",
+  "titolo": "Selects",
+  "intro": "La tendina per scegliere da un elenco chiuso. Parla la stessa lingua del campo di testo — etichetta sopra, bordo inferiore, nota sotto, esiti — e in più ha il chevron che dice «si apre». Si sceglie quando le opzioni sono note e troppe per stare in vista come pallini.",
+  "classi": ".select-wrapper · .control-label · .form-control",
+  "anatomia": {
+    "blocco": "select anatomy",
+    "intro": "Etichetta, campo col valore o il segnaposto, chevron a destra, nota sotto."
+  },
+  "configurazioni": {
+    "intro": "Cinque configurazioni: content dice se la scelta è fatta, state e feedback come per il campo di testo.",
+    "voci": [
+      { "nome": "Da scegliere",
+        "set": "select",
+        "valori": { "content": "placeholder", "state": "default", "feedback": "none" },
+        "chip": ["content=placeholder"],
+        "testo": "Nessuna voce ancora scelta: il segnaposto dice che cosa si sceglie, e non vale come risposta." },
+      { "nome": "Scelta fatta",
+        "set": "select",
+        "valori": { "content": "value" },
+        "chip": ["content=value"],
+        "testo": "La voce scelta prende il posto del segnaposto: è ciò che rilegge chi torna sul modulo." },
+      { "nome": "In errore",
+        "set": "select",
+        "valori": { "content": "placeholder", "feedback": "error" },
+        "chip": ["feedback=error"],
+        "testo": "Obbligatoria e lasciata vuota. Lo stesso segnale del campo di testo: chi compila impara un linguaggio solo." },
+      { "nome": "Disabilitata",
+        "set": "select",
+        "valori": { "state": "disabled" },
+        "chip": ["state=disabled"],
+        "testo": "Una scelta che dipende da un’altra non ancora fatta: si mostra, ma non si apre." },
+      { "nome": "Con nota",
+        "set": "select",
+        "valori": { "has-supporting-text": true },
+        "chip": ["has-supporting-text:on"],
+        "testo": "Per dire perché si chiede, o che cosa cambia scegliendo." }
+    ]
+  },
+  "uso": {
+    "intro": "La tendina compare solo nella vetrina dei moduli, in tre configurazioni: da scegliere, disabilitata, in errore.",
+    "righe": [
+      { "voce": "Da scegliere", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nelle schermate censite le scelte chiuse passano da pallini e caselle." },
+      { "voce": "Scelta fatta", "pagine": "Nessuna tavola.", "perche": "È lo stato dopo la scelta, che la vetrina non mostra." },
+      { "voce": "In errore", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Documenta l’esito sulla tendina, uguale a quello dei campi." },
+      { "voce": "Disabilitata", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Serve nei moduli a cascata, che le schermate censite non hanno." },
+      { "voce": "Con nota", "pagine": "Nessuna tavola.", "perche": "La nota sotto la tendina non compare nel kit: si accende solo se aiuta a scegliere." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      { "fare": { "testo": "Apri la tendina su un invito a scegliere: nel kit la prima voce è «Scegli un’opzione», senza valore.", "fonte": "Dal kit", "esempio": { "set": "select", "valori": { "content": "placeholder" } } },
+        "evitare": { "testo": "Preselezionare la prima opzione vera: chi non guarda la conferma senza averla scelta.", "fonte": "Raccomandazione", "esempio": null } },
+      { "fare": { "testo": "Con due o tre opzioni usa i pallini: si vedono tutte senza aprire niente.", "fonte": "Raccomandazione", "esempio": null },
+        "evitare": { "testo": "Una tendina per Sì/No: un tocco in più e una risposta nascosta che poteva stare in vista.", "fonte": "Raccomandazione", "esempio": null } }
+    ],
+    "buone_pratiche": [
+      "Stessa altezza del campo di testo, 40: in una riga di modulo le due forme si allineano senza aggiustamenti.",
+      "Voci brevi e distinguibili dalla prima parola: nella tendina aperta si scorre, non si legge.",
+      "L’etichetta si spegne (show-label) solo se la domanda la fa già la riga, mai per risparmiare spazio."
+    ]
+  }
+}

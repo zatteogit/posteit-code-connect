@@ -1,0 +1,77 @@
+{
+  "page": "Progress",
+  "guida": "progress",
+  "set": ["progress-bar", "stepper", "steps", "profile-completion-ring"],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Progress",
+  "intro": "Gli indicatori di avanzamento: dicono quanto manca, non che cosa fare. La barra misura una quantità, lo stepper il passo di un flusso, l’elenco degli stati la storia di una spedizione, l’anello la completezza del profilo. Si sceglie dal tipo di avanzamento, non dalla forma.",
+  "classi": ".progress · .progress-bar · .progress-multiple · .progress-rounded · .progress-extra-content · .progress-bar-extra · .stepper · .steps",
+  "anatomia": {
+    "blocco": "progress-bar anatomy",
+    "intro": "Un binario e i segmenti nello slot Segments: la lunghezza di un segmento è la sua percentuale."
+  },
+  "configurazioni": {
+    "intro": "Sei configurazioni: tre della barra, che differiscono per quanti valori confronta, e i tre indicatori specializzati, che non hanno varianti.",
+    "voci": [
+      { "nome": "Barra semplice",
+        "set": "progress-bar",
+        "valori": { "layout": "single" },
+        "chip": ["layout=single"],
+        "testo": "Un valore su un intervallo noto: un consumo, una soglia raggiunta. Il segmento sta nello slot Segments." },
+      { "nome": "Due valori a confronto",
+        "set": "progress-bar",
+        "valori": { "layout": "overlap" },
+        "chip": ["layout=overlap"],
+        "testo": "Stimato e reale sullo stesso binario. I segmenti partono tutti da sinistra e l’ultimo si disegna sopra: il più corto va per ultimo, o sparisce." },
+      { "nome": "Con eccedenza",
+        "set": "progress-bar",
+        "valori": { "layout": "overlap-extra" },
+        "chip": ["layout=overlap-extra"],
+        "testo": "Quando il valore supera il tutto: il binario si accorcia di 60 e lo sforamento sta a destra, oltre il separatore, invece di allungare la barra." },
+      { "nome": "Stepper",
+        "set": "stepper",
+        "valori": {},
+        "chip": [],
+        "testo": "Il passo di un flusso a più schermate: «Creazione account: 1 di 5» e sotto la barra. Sta in cima, sopra il contenitore del modulo." },
+      { "nome": "Stati di spedizione",
+        "set": "steps",
+        "valori": {},
+        "chip": [],
+        "testo": "La storia di una spedizione, dal più recente al più vecchio. Ogni voce è un .steps-item: lo stato attuale è pieno, quelli passati hanno solo il bordo blu." },
+      { "nome": "Completezza del profilo",
+        "set": "profile-completion-ring",
+        "valori": {},
+        "chip": [],
+        "testo": "L’anello della pagina profilo, con la percentuale in label. Non è quello della testata (.progress-bar-circle), che sta sul bollino utente." }
+    ]
+  },
+  "uso": {
+    "intro": "La barra arriva nelle schermate quasi sempre dentro lo stepper: il segmento standard sta in 4 pagine, il componente intero solo nella vetrina dei moduli.",
+    "righe": [
+      { "voce": "Barra semplice", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nei flussi la barra non viaggia da sola: arriva con l’etichetta dello stepper." },
+      { "voce": "Due valori a confronto", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessuna schermata confronta due consumi: è un caso da catalogo, da usare quando i due valori stanno sulla stessa scala." },
+      { "voce": "Con eccedenza", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Serve solo dove un valore può davvero superare il tetto, come un consumo oltre la soglia." },
+      { "voce": "Stepper", "pagine": "form-01, form-privacy, vol-01: 3 pagine.", "perche": "Sono i flussi a più passi del kit: chi compila deve sapere quanto manca alla fine." },
+      { "voce": "Stati di spedizione", "pagine": "Nessuna tavola del censimento.", "perche": "Nel kit lo rende la ricerca delle spedizioni, che sta fuori dalle schermate censite." },
+      { "voce": "Completezza del profilo", "pagine": "profilo: 1 pagina.", "perche": "Accanto al livello del profilo invita a completare i dati che mancano." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      { "fare": { "testo": "In un flusso a passi usa lo stepper: l’etichetta dice dove si è, la barra quanto manca.", "fonte": "Dal kit", "esempio": { "set": "stepper", "valori": {} } },
+        "evitare": { "testo": "Una barra senza etichetta in cima a un flusso: si capisce che si avanza, non quanti passi restano.", "fonte": "Raccomandazione", "esempio": { "set": "progress-bar", "valori": { "layout": "single" } } } },
+      { "fare": { "testo": "Sovrapponi due valori solo se si misurano sulla stessa scala, come consumo stimato e reale, e metti per ultimo il più corto.", "fonte": "Dal kit", "esempio": { "set": "progress-bar", "valori": { "layout": "overlap" } } },
+        "evitare": { "testo": "Usare overlap per due quantità diverse: il segmento davanti copre quello dietro e la lettura si rovescia.", "fonte": "Raccomandazione", "esempio": null } },
+      { "fare": { "testo": "Negli stati di spedizione il pallino pieno segna solo lo stato attuale; quelli già attraversati restano bianchi col bordo blu.", "fonte": "Dal kit", "esempio": null },
+        "evitare": { "testo": "Riempire tutti gli stati raggiunti: non si capisce più a che punto è la spedizione.", "fonte": "Raccomandazione", "esempio": null } }
+    ],
+    "buone_pratiche": [
+      "La percentuale si scrive anche in parole: nel kit il testo del segmento è trasparente ma resta per chi usa un lettore di schermo.",
+      "Anche lo zero si vede: il segmento non scende sotto 20 di larghezza, e il binario non resta mai vuoto.",
+      "Il binario occupa tutta la colonna: per una barra più corta si stringe la colonna, non il componente.",
+      "Alla fine del flusso lo stepper sparisce: la schermata di esito non è un passo, e non lo porta."
+    ]
+  }
+}

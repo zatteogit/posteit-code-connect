@@ -1,0 +1,188 @@
+{
+  "page": "Lists",
+  "guida": "list",
+  "set": [
+    "list",
+    "list-item"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Lists",
+  "intro": "L’elenco del kit, in tutte le sue forme. È un componente solo: la famiglia (family) decide il segno davanti a ogni voce e lo spazio fra le voci, e le voci (list-item) vanno nello slot Items con la stessa famiglia della lista.",
+  "classi": ".list-check · .list-arrow · .list-arrow-large · .list-file · .list-bordered · .list-icon · .list-inline-basic · .list-applfunction",
+  "anatomia": {
+    "blocco": "list anatomy",
+    "intro": "Voce, segno e famiglia: il segno non occupa spazio, il rientro lo fa la voce."
+  },
+  "configurazioni": {
+    "intro": "La famiglia si sceglie per quello che le voci sono: vantaggi, destinazioni, documenti. Sei forme coprono quello che il kit rende.",
+    "voci": [
+      {
+        "nome": "Spunte",
+        "set": "list",
+        "valori": {
+          "family": "check"
+        },
+        "chip": [
+          "family=check"
+        ],
+        "testo": "Il disco giallo con la spunta: vantaggi, caratteristiche, cose incluse."
+      },
+      {
+        "nome": "Frecce grandi",
+        "set": "list",
+        "valori": {
+          "family": "arrow-large"
+        },
+        "chip": [
+          "family=arrow-large"
+        ],
+        "testo": "Voci che portano altrove, in evidenza: ogni voce è un link."
+      },
+      {
+        "nome": "Documenti",
+        "set": "list",
+        "valori": {
+          "family": "file"
+        },
+        "chip": [
+          "family=file"
+        ],
+        "testo": "Un documento per voce, con l’icona del file: le voci sono più distanziate perché ognuna è un bersaglio."
+      },
+      {
+        "nome": "Con icona",
+        "set": "list",
+        "valori": {
+          "family": "icon"
+        },
+        "chip": [
+          "family=icon"
+        ],
+        "testo": "Un’icona diversa per voce (Icon Type): quando il segno aggiunge significato."
+      },
+      {
+        "nome": "Frecce col filetto",
+        "set": "list-item",
+        "valori": {
+          "family": "arrow-bordered",
+          "state": "first",
+          "tone": "primary"
+        },
+        "chip": [
+          "family=arrow-bordered",
+          "state=first"
+        ],
+        "testo": "Link separati da un filetto: la prima voce non lo ha sopra (state=first), le altre sì (rest)."
+      },
+      {
+        "nome": "In riga",
+        "set": "list",
+        "valori": {
+          "family": "inline"
+        },
+        "chip": [
+          "family=inline"
+        ],
+        "testo": "Le voci una accanto all’altra, senza segno: per etichette brevi."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "L’elenco è fra i componenti più usati: 26 pagine per la lista, 29 per le voci.",
+    "righe": [
+      {
+        "voce": "Spunte",
+        "pagine": "a01–a06, b01–b05, assistenza-chiamaci, gamma, landing, menu-detail, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni: 19 pagine",
+        "perche": "Le schede di prodotto elencano i vantaggi: la spunta dice «incluso»."
+      },
+      {
+        "voce": "Frecce grandi",
+        "pagine": "assistenza-chiamaci, assistenza-home, gamma, home, scheda-default: 5 pagine",
+        "perche": "Rimandi ad altre pagine in evidenza, in blu."
+      },
+      {
+        "voce": "Documenti",
+        "pagine": "bacheca, documentale, form-privacy, ui-elements-form: 4 pagine",
+        "perche": "Contratti, informative e ricevute da scaricare."
+      },
+      {
+        "voce": "Frecce col filetto",
+        "pagine": "assistenza-home: 1 pagina",
+        "perche": "Un indice di argomenti di assistenza, da scorrere voce per voce."
+      },
+      {
+        "voce": "Con icona",
+        "pagine": "form-01: 1 pagina",
+        "perche": "Nel modulo ogni voce ha il suo simbolo."
+      },
+      {
+        "voce": "In riga",
+        "pagine": "Nessuna tavola nel censimento delle schermate.",
+        "perche": "—"
+      }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Lascia che sia la famiglia a decidere lo spazio fra le voci: nessuno sulle spunte e sulle frecce, 17,6 sui documenti, 18,4 col filetto.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "list",
+            "valori": {
+              "family": "file"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Aggiungere spazio nello slot Items: le spunte si staccano dal ritmo del testo e la lista non somiglia più a quella del sito.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Nella lista in riga metti etichette di una o due parole: nel kit le voci non vanno a capo.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "list",
+            "valori": {
+              "family": "inline"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Frasi lunghe in una lista in riga: la voce si allarga invece di andare a capo, e la riga esce dalla colonna.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Usa le spunte per ciò che è incluso e le frecce per ciò che porta altrove.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "list",
+            "valori": {
+              "family": "check"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Le spunte su un elenco di link: l’utente legge un vantaggio e non capisce che può toccarlo.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Stessa famiglia per la lista e per le sue voci: i due valori vanno scelti insieme.",
+      "Voci parallele: stessa forma grammaticale, stessa lunghezza circa.",
+      "Da tre a sei voci: oltre, una lista di vantaggi smette di essere letta.",
+      "Il meta di una voce è una nota breve: se serve una frase, è un’altra voce."
+    ]
+  }
+}

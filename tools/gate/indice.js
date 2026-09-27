@@ -128,6 +128,7 @@ for (const p of pages) for (const s of p.secs) for (const i of s.items) {
 }
 
 // ---------- costruttori ----------
+if (!PILL.documentation) for (const p of pages) for (const gd of p.guides) { if (PILL.documentation) break; const b = await figma.getNodeByIdAsync(gd.id); const pl = b && b.findOne(n => n.name === 'pill'); if (pl) PILL.documentation = pl }
 async function T(par, chars, style, col, mode) {
   const t = figma.createText(); par.appendChild(t)
   await t.setTextStyleIdAsync(ST[style].id); await figma.loadFontAsync(t.fontName)
@@ -187,9 +188,10 @@ await T(hero, 'POSTE.IT  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V.g
 await T(hero, 'Indice', '.documentation/display', V['text/inverted'], 'hug')
 await T(hero, 'Dove sta ogni cosa, e che cosa si può usare. Ogni nome in questa pagina è un collegamento: portaci il cursore e segui il link.', '.documentation/title', V['text/inverted'], 880)
 const stats = F(hero, 'stats', 'HORIZONTAL', 64, { pad: [32, 0, 0, 0] })
-for (const [k, lab] of [['content', 'fasce pronte'], ['public', 'componenti'], ['internal', 'building block'], ['structure', 'strutture'], ['atom', 'pezzi interni']]) {
+const nGuide = pages.reduce((a, p) => a + p.guides.length, 0)
+for (const [k, lab] of [['guide', 'guide'], ['content', 'fasce pronte'], ['public', 'componenti'], ['internal', 'building block'], ['structure', 'strutture'], ['atom', 'pezzi interni']]) {
   const s = F(stats, 'stat · ' + lab, 'VERTICAL', 0, { hug: true })
-  await T(s, String(tot[k]), '.documentation/page-title', V['text/inverted'], 'hug')
+  await T(s, String(k === 'guide' ? nGuide : tot[k]), '.documentation/page-title', V['text/inverted'], 'hug')
   await T(s, lab, '.documentation/note', V.giallo, 'hug')
 }
 
@@ -200,7 +202,7 @@ const read = F(body, 'chapter · Come si legge', 'VERTICAL', 40)
 await heading(read, 'COME SI LEGGE', 'Tre strati, tre colori', 'Ogni blocco del file porta in testa una pastiglia colorata: dice se quel pezzo si legge, si usa o vive dentro un altro. È la stessa pastiglia che trovi qui sotto.')
 const lanes = F(read, 'lanes', 'HORIZONTAL', GAP)
 const LANES = [
-  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Tavole guida e anatomie: come è fatto un componente, come cambia per breakpoint, quando usarlo e quando no. Stanno in cima alla page o subito prima del componente.']] },
+  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, in cima alla sua page: anatomia, configurazioni, dove si usa nel kit, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],

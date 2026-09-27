@@ -1,0 +1,92 @@
+{
+  "page": "Tag",
+  "guida": "tag",
+  "set": [".tag"],
+  "occhiello": "FEEDBACK  ·  ATOM",
+  "titolo": "Tag",
+  "intro": "Il tag dice lo stato di qualcosa in una o due parole: attivo, in scadenza, sospeso. È un atomo — non si compone da solo, arriva dentro le card e i riepiloghi che lo prevedono — e l’unica scelta è il tono, che dice che tipo di stato è.",
+  "classi": ".tag · .tag-success · .tag-warning · .tag-danger · .tag-info · .tag-recommended · .tag-evidence",
+  "anatomia": null,
+  "configurazioni": {
+    "intro": "Sette toni. Quattro dicono com’è andata o come sta una cosa; base, recommended ed evidence mettono in rilievo senza giudicare.",
+    "voci": [
+      {
+        "nome": "Base",
+        "set": ".tag",
+        "valori": { "tone": "base" },
+        "chip": ["tone=base"],
+        "testo": "Il giallo del marchio: un’etichetta neutra, per una categoria o una novità."
+      },
+      {
+        "nome": "Esito positivo",
+        "set": ".tag",
+        "valori": { "tone": "success" },
+        "chip": ["tone=success"],
+        "testo": "Verde tenue: attivo, completato, confermato."
+      },
+      {
+        "nome": "Attenzione",
+        "set": ".tag",
+        "valori": { "tone": "warning" },
+        "chip": ["tone=warning"],
+        "testo": "Arancio tenue: qualcosa sta per scadere o chiede un’azione, ma non è un errore."
+      },
+      {
+        "nome": "Errore",
+        "set": ".tag",
+        "valori": { "tone": "danger" },
+        "chip": ["tone=danger"],
+        "testo": "Rosso tenue: bloccato, scaduto, rifiutato."
+      },
+      {
+        "nome": "Informazione",
+        "set": ".tag",
+        "valori": { "tone": "info" },
+        "chip": ["tone=info"],
+        "testo": "Azzurro: un dato di contesto, come una distanza o un orario, che non esprime un giudizio."
+      },
+      {
+        "nome": "Consigliato",
+        "set": ".tag",
+        "valori": { "tone": "recommended" },
+        "chip": ["tone=recommended"],
+        "testo": "Per l’offerta da suggerire in un confronto. Nel kit ha lo stesso colore di base: a distinguerli è la parola, non il fondo."
+      },
+      {
+        "nome": "In evidenza",
+        "set": ".tag",
+        "valori": { "tone": "evidence" },
+        "chip": ["tone=evidence"],
+        "testo": "Giallo chiaro: per richiamare l’occhio su un elemento senza dargli un esito."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il tag compare in 2 pagine del kit fra le tavole; il tono che si usa davvero è success.",
+    "righe": [
+      { "voce": "Esito positivo", "pagine": "profilo, ui-elements-form: 2 pagine", "perche": "Nel profilo dice che l’identità è verificata e quali passi sono completati." },
+      { "voce": "Base, Attenzione, Errore, Informazione", "pagine": "ui-elements-form: 1 pagina", "perche": "La vetrina dei controlli li mostra tutti." },
+      { "voce": "Consigliato, In evidenza", "pagine": "Nessuna tavola: nel kit le due classi esistono nel CSS ma nessuna pagina le usa.", "perche": "Restano per le offerte da mettere in rilievo." }
+    ]
+  },
+  "bande": null,
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Tieni l’etichetta a una o due parole: il tag non va mai a capo.", "fonte": "Dal kit", "esempio": { "set": ".tag", "valori": { "tone": "success" } } },
+        "evitare": { "testo": "Scriverci una frase: la pillola si allunga su una riga sola finché non esce dalla card.", "fonte": "Dal kit", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Scegli il tono dal significato dello stato, e usa sempre lo stesso tono per lo stesso stato in tutto il percorso.", "fonte": "Raccomandazione", "esempio": { "set": ".tag", "valori": { "tone": "warning" } } },
+        "evitare": { "testo": "Scegliere il tono per il colore: un «Nuovo» in verde si legge come «Completato», e l’utente crede di aver già fatto qualcosa.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "Il colore non basta: la parola deve dire lo stato anche a chi non distingue i toni.",
+      "Un tag per elemento; se ne servono due, uno dei due è probabilmente testo.",
+      "Accanto a un titolo il kit lo allinea alla prima riga: non spostarlo a mano.",
+      "Per un messaggio che spiega qualcosa usa un box di messaggio, non un tag."
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "page": "Wayfinding",
+  "guida": "wayfinding",
+  "set": [
+    "pagination",
+    "navigation-lever-strip",
+    ".breadcrumbs",
+    "list-content"
+  ],
+  "occhiello": "NAVIGATION  ·  COMPONENT",
+  "titolo": "Wayfinding",
+  "intro": "Gli strumenti che dicono dove si è e come muoversi fra contenuti vicini: il percorso sopra il titolo, la paginazione sotto un elenco lungo, la striscia di leve che filtra una raccolta, l’elenco dei siti nel pannello laterale. Nessuno porta a una sezione nuova: orientano dentro quella in cui si è.",
+  "classi": ".breadcrumb · .pagination-wrap · .pagination · .scroll-content-x · .list-inline-basic",
+  "anatomia": {
+    "blocco": ".breadcrumbs anatomy",
+    "intro": "Il percorso: voci col separatore, l’ultima è la pagina corrente."
+  },
+  "configurazioni": {
+    "intro": "Tre famiglie diverse sulla stessa page; le scelte che contano sono come si accorcia il percorso, quanti comandi porta la paginazione e se la striscia torna sulla leva scelta.",
+    "voci": [
+      {
+        "nome": "Voce corrente",
+        "set": ".breadcrumbs-item",
+        "valori": {
+          "current": "true",
+          "first": "false",
+          "trim": "false"
+        },
+        "chip": [
+          "current=true"
+        ],
+        "testo": "L’ultima voce è la pagina in cui si è: non è un link e chiude il percorso."
+      },
+      {
+        "nome": "Voce accorciata",
+        "set": ".breadcrumbs-item",
+        "valori": {
+          "current": "false",
+          "first": "false",
+          "trim": "clamp"
+        },
+        "chip": [
+          "trim=clamp"
+        ],
+        "testo": "Una voce di mezzo troppo lunga si tronca coi puntini; la prima e l’ultima restano intere."
+      },
+      {
+        "nome": "Voce a puntini",
+        "set": ".breadcrumbs-item",
+        "valori": {
+          "current": "false",
+          "first": "false",
+          "trim": "dots"
+        },
+        "chip": [
+          "trim=dots"
+        ],
+        "testo": "Sul telefono la voce di mezzo diventa «…» e si legge per intero al passaggio o al fuoco."
+      },
+      {
+        "nome": "Paginazione completa",
+        "set": "pagination",
+        "valori": {
+          "has-prima": true,
+          "has-dopo": true
+        },
+        "chip": [
+          "has-prima:on",
+          "has-dopo:on"
+        ],
+        "testo": "Numeri, frecce e i salti agli estremi: per elenchi lunghi, dove arrivare in fondo fa risparmiare molti clic."
+      },
+      {
+        "nome": "Paginazione essenziale",
+        "set": "pagination",
+        "valori": {
+          "has-prima": false,
+          "has-dopo": false
+        },
+        "chip": [
+          "has-prima:off",
+          "has-dopo:off"
+        ],
+        "testo": "Solo numeri e frecce, quando le pagine sono poche."
+      },
+      {
+        "nome": "Striscia di leve",
+        "set": "navigation-lever-strip",
+        "valori": {
+          "overflow": "auto",
+          "mode-center": false
+        },
+        "chip": [
+          "overflow=auto"
+        ],
+        "testo": "Le leve filtrano la raccolta sotto di loro e scorrono di lato quando non ci stanno."
+      },
+      {
+        "nome": "Striscia che segue la scelta",
+        "set": "navigation-lever-strip",
+        "valori": {
+          "overflow": "auto",
+          "mode-center": true
+        },
+        "chip": [
+          "mode-center:on"
+        ],
+        "testo": "Il disegno non cambia: allo sviluppo dice di far scorrere la striscia fino a portare al centro la leva scelta."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il percorso è su 37 pagine del kit; paginazione e leve su poche pagine dell’area personale e degli hub.",
+    "righe": [
+      {
+        "voce": "Voce corrente",
+        "pagine": "schede prodotto, assistenza, hub, form, area personale, glossario: 37 pagine",
+        "perche": "Ogni pagina sotto la home dice dove sta nel sito."
+      },
+      {
+        "voce": "Voce accorciata",
+        "pagine": "schede prodotto, approfondimento, glossario, form-02: 16 pagine",
+        "perche": "Sono i percorsi più profondi, con voci di mezzo lunghe."
+      },
+      {
+        "voce": "Voce a puntini",
+        "pagine": "bacheca-messaggio: 1 pagina",
+        "perche": "Il percorso di un messaggio è lungo e il titolo della pagina deve restare in vista."
+      },
+      {
+        "voce": "Paginazione completa",
+        "pagine": "bacheca: 1 pagina",
+        "perche": "I messaggi si accumulano: servono i salti agli estremi."
+      },
+      {
+        "voce": "Paginazione essenziale",
+        "pagine": "conti, carte: 2 pagine",
+        "perche": "I movimenti si sfogliano a poche pagine per volta."
+      },
+      {
+        "voce": "Striscia di leve",
+        "pagine": "bacheca, conti, carte, hub-indice: 4 pagine",
+        "perche": "Filtrano una raccolta per tipo senza cambiare pagina."
+      },
+      {
+        "voce": "Striscia che segue la scelta",
+        "pagine": "brand: 1 pagina",
+        "perche": "La striscia è lunga: la leva scelta va riportata in vista."
+      },
+      {
+        "voce": "Elenco dei siti (list-content)",
+        "pagine": "Nessuna tavola fra le schermate: vive nel pannello laterale.",
+        "perche": "Elenca i siti del gruppo nel menu «I nostri siti»."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Le voci di mezzo del percorso diventano «…» (trim=dots).",
+    "sm": "Come xs.",
+    "md": "Le voci di mezzo si troncano a 60 coi puntini (trim=clamp).",
+    "lg": "Il percorso si legge intero."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Nel percorso accorcia solo le voci di mezzo: la prima orienta, l’ultima dice dove si è.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": ".breadcrumbs-item",
+            "valori": {
+              "current": "false",
+              "first": "false",
+              "trim": "clamp"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Accorciare la voce corrente: chi legge perde proprio il nome della pagina in cui si trova. Il kit non lo fa mai.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Lascia scorrere la striscia di leve: non va mai a capo.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "navigation-lever-strip",
+            "valori": {
+              "overflow": "auto",
+              "mode-center": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mandare le leve su due righe per farle stare tutte: la striscia diventa un blocco di filtri e la leva scelta non si trova più a colpo d’occhio.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Accendi i salti agli estremi solo quando le pagine sono tante.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "pagination",
+            "valori": {
+              "has-prima": false,
+              "has-dopo": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Tutti i comandi su un elenco di due o tre pagine: gli estremi coincidono coi numeri accanto e raddoppiano i bersagli.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Il percorso sta sopra il titolo della pagina, mai sotto.",
+      "Il separatore lo porta la voce: first=true sulla prima toglie quello davanti.",
+      "La paginazione sta sotto l’elenco che pagina, al centro.",
+      "Le leve filtrano ciò che sta sotto; per cambiare pagina servono i link."
+    ]
+  }
+}

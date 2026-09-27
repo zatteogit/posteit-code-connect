@@ -1,0 +1,174 @@
+{
+  "page": "Modals",
+  "guida": "modal",
+  "set": [
+    "modal"
+  ],
+  "occhiello": "OVERLAY  ·  COMPONENT",
+  "titolo": "Modals",
+  "intro": "La finestra di dialogo: ferma la pagina per una domanda o un’informazione da leggere prima di andare avanti. Una famiglia sola; si sceglie la misura e se serve l’intestazione gialla. Il contenuto va negli slot Body e Actions.",
+  "classi": ".modal · .modal-dialog · .modal-lg · .modal-basic · .modal-header · .modal-body · .modal-footer",
+  "anatomia": {
+    "blocco": "modal anatomy",
+    "intro": "Intestazione, corpo, azioni, e sotto il velo che copre la pagina."
+  },
+  "configurazioni": {
+    "intro": "Due misure e due forme d’intestazione, più la finestra senza intestazione. La larga esiste solo da md: sotto, sarebbe identica alla base.",
+    "voci": [
+      {
+        "nome": "Base",
+        "set": "modal",
+        "valori": {
+          "size": "default",
+          "basic": "false",
+          "breakpoint": "sm-md-lg"
+        },
+        "chip": [
+          "size=default"
+        ],
+        "testo": "Intestazione gialla con titolo e chiusura, corpo, azioni in fondo. Larga 600 da sm."
+      },
+      {
+        "nome": "Larga",
+        "set": "modal",
+        "valori": {
+          "size": "lg",
+          "basic": "false",
+          "breakpoint": "md-lg"
+        },
+        "chip": [
+          "size=lg"
+        ],
+        "testo": "900 da md, per un contenuto che ha bisogno di spazio: un elenco, una tabella, una mappa."
+      },
+      {
+        "nome": "Essenziale",
+        "set": "modal",
+        "valori": {
+          "size": "lg",
+          "basic": "true",
+          "breakpoint": "md-lg"
+        },
+        "chip": [
+          "basic=true"
+        ],
+        "testo": "L’intestazione perde il fondo e si stringe sul corpo, e le azioni spariscono: la finestra informa, non chiede."
+      },
+      {
+        "nome": "Senza intestazione",
+        "set": "modal",
+        "valori": {
+          "size": "default",
+          "basic": "false",
+          "breakpoint": "sm-md-lg",
+          "show-header": false
+        },
+        "chip": [
+          "show-header:off"
+        ],
+        "testo": "Solo corpo e azioni, testo al centro: per un messaggio breve, come quello della pagina d’accesso."
+      },
+      {
+        "nome": "Telefono",
+        "set": "modal",
+        "valori": {
+          "size": "default",
+          "basic": "false",
+          "breakpoint": "xs"
+        },
+        "chip": [
+          "breakpoint=xs"
+        ],
+        "testo": "La finestra prende tutta la larghezza meno 10 per lato, e l’ombra si accorcia."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "La finestra non compare nelle schermate censite: si apre sopra la pagina.",
+    "righe": [
+      {
+        "voce": "Base",
+        "pagine": "Nessuna tavola fra le schermate: la finestra si apre sopra la pagina.",
+        "perche": "Nel kit è la finestra di esempio dei form."
+      },
+      {
+        "voce": "Essenziale",
+        "pagine": "Nessuna tavola fra le schermate: la finestra si apre sopra la pagina.",
+        "perche": "Nel kit, larga, si apre dalla ricerca delle spedizioni."
+      },
+      {
+        "voce": "Senza intestazione",
+        "pagine": "Nessuna tavola fra le schermate: la finestra si apre sopra la pagina.",
+        "perche": "Nel kit si apre dalla pagina d’accesso."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Tutta la larghezza meno 10 per lato; ombra 0 3 9.",
+    "sm": "600 al centro; ombra 0 5 15.",
+    "md": "600, o 900 con size=lg.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Scegli la larga solo quando il contenuto ne ha bisogno, e solo da md.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "modal",
+            "valori": {
+              "size": "lg",
+              "basic": "false",
+              "breakpoint": "md-lg"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Usare la larga per un messaggio di due righe: la finestra resta vuota ai lati e il testo si perde.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Metti i bottoni nello slot Actions, il principale per ultimo.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Mettere le azioni nel corpo: la finestra non ha più un fondo riconoscibile e l’uscita va cercata.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Per un messaggio breve spegni show-header e centra il testo, come nell’accesso.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "modal",
+            "valori": {
+              "size": "default",
+              "basic": "false",
+              "breakpoint": "sm-md-lg",
+              "show-header": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Spegnere l’intestazione su una finestra con un compito: senza titolo non si capisce che cosa si sta confermando.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "breakpoint segue la banda della tavola: xs sotto 768, sm-md-lg da 768, md-lg per la larga da 992.",
+      "Una finestra per volta, sopra il suo velo (.scrim, type=modal).",
+      "Il titolo dice che cosa si decide o si legge, non «Attenzione».",
+      "La chiusura in alto resta sempre: è l’uscita di chi ha aperto la finestra per sbaglio."
+    ]
+  }
+}

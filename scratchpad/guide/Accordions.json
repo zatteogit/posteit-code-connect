@@ -1,0 +1,169 @@
+{
+  "page": "Accordions",
+  "guida": "accordion",
+  "set": [
+    "accordion",
+    "accordion-item",
+    "accordion-header-pills",
+    "accordion_posteid-credentials"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Accordions",
+  "intro": "La lista di voci apribili: il titolo resta sempre visibile, il contenuto si apre sotto. Si compone mettendo le voci (accordion-item) nello slot Items; la scelta che conta è se il contenuto merita davvero di stare chiuso, perché ciò che è chiuso molti non lo apriranno.",
+  "classi": ".panel-group-accordion · .panel-group-pills · .accordion-toggle · .panel-body",
+  "anatomia": {
+    "blocco": "accordion anatomy",
+    "intro": "Voce, titolo, segno più o meno e contenuto: ogni voce si chiude col suo filetto, non con quello della successiva."
+  },
+  "configurazioni": {
+    "intro": "Le forme che il kit rende sono tre: la lista di voci nelle pagine di contenuto, l’intestazione a pannello dei passi di un flusso e quella delle credenziali PosteID.",
+    "voci": [
+      {
+        "nome": "Lista di voci",
+        "set": "accordion",
+        "valori": {
+          "presentation": "standard"
+        },
+        "chip": [
+          "presentation=standard"
+        ],
+        "testo": "La forma di tutte le pagine di contenuto: domande frequenti, condizioni, dettagli che non servono a tutti."
+      },
+      {
+        "nome": "Voce chiusa",
+        "set": "accordion-item",
+        "valori": {
+          "state": "closed",
+          "presentation": "standard"
+        },
+        "chip": [
+          "state=closed"
+        ],
+        "testo": "Il titolo è la promessa di ciò che c’è dentro: deve bastare da solo a far decidere se aprire."
+      },
+      {
+        "nome": "Voce aperta",
+        "set": "accordion-item",
+        "valori": {
+          "state": "open",
+          "presentation": "standard"
+        },
+        "chip": [
+          "state=open"
+        ],
+        "testo": "Il contenuto va nello slot Content: testo, elenchi con le spunte, link. Il segno passa da più a meno."
+      },
+      {
+        "nome": "Passo di un flusso",
+        "set": "accordion-header-pills",
+        "valori": {
+          "has check icon": true
+        },
+        "chip": [
+          "has check icon:on"
+        ],
+        "testo": "L’intestazione a pannello dei flussi dispositivi, col titolo grande: la spunta dice che il passo è già fatto. Va nello slot di un pannello, che le dà bordo e ombra."
+      },
+      {
+        "nome": "Credenziali PosteID",
+        "set": "accordion_posteid-credentials",
+        "valori": {
+          "breakpoint": "md-lg"
+        },
+        "chip": [
+          "breakpoint=md-lg"
+        ],
+        "testo": "Un’intestazione con un compito solo: dire se le credenziali sono attive. Non si riusa per altro."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "L’accordion compare su 7 pagine, sempre nella forma a lista; le due intestazioni a pannello su una pagina ciascuna.",
+    "righe": [
+      {
+        "voce": "Lista di voci",
+        "pagine": "assistenza-chiamaci, documentale, landing, premium, scheda-default, serv-online-pagamenti, serv-online-spedizioni: 7 pagine",
+        "perche": "Tiene corte le pagine di prodotto e di assistenza senza togliere le informazioni di dettaglio."
+      },
+      {
+        "voce": "Voce aperta",
+        "pagine": "le stesse 7 pagine, una voce aperta per lista",
+        "perche": "La prima voce aperta mostra che la lista si può aprire e dà subito il contenuto più richiesto."
+      },
+      {
+        "voce": "Passo di un flusso",
+        "pagine": "vol-01: 1 pagina",
+        "perche": "Nel flusso dispositivo ogni passo è un pannello che si chiude quando è fatto."
+      },
+      {
+        "voce": "Credenziali PosteID",
+        "pagine": "posteid: 1 pagina",
+        "perche": "Lo stato delle credenziali deve leggersi anche a pannello chiuso."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "L’accordion non cambia. Nelle credenziali PosteID il marchio SPID sparisce e l’etichetta di stato scende sotto il titolo.",
+    "sm": "Come xs.",
+    "md": "Credenziali PosteID: torna il marchio SPID e l’etichetta sale a destra, sulla riga del titolo.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Per i passi di un flusso usa accordion-header-pills dentro un pannello: è la forma che il kit rende su vol-01.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "accordion-header-pills",
+            "valori": {
+              "has check icon": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Ricavarla da presentation=pills sulla lista: ha la geometria della lista, non quella del pannello, e il titolo esce piccolo.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Lascia aperta la prima voce quando il suo contenuto è quello che quasi tutti cercano.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "accordion-item",
+            "valori": {
+              "state": "open",
+              "presentation": "standard"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Aprire tutte le voci: la lista perde il suo scopo e la pagina diventa più lunga di un testo scritto di seguito.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Nel kit si apre una voce alla volta: aprendone una, quella aperta si chiude.",
+          "fonte": "Dal kit",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Mostrare in una tavola due voci aperte nella stessa lista: descrive uno stato che il sito non produce mai.",
+          "fonte": "Dal kit",
+          "esempio": null
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Titoli brevi e specifici, in forma di domanda o di argomento: si leggono in colonna.",
+      "Non nascondere in una voce ciò che serve per completare un’azione: prezzo, requisiti, scadenze stanno fuori.",
+      "Da due voci in su: una voce sola non è una lista, è un «mostra di più».",
+      "La disabilitazione non esiste nel kit: se una voce non ha contenuto, toglila."
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "page": "Body sections",
+  "guida": "content",
+  "set": ["content-panel", "content-cards", "content-outcome", "content-search", "abstract-search", "content-stepper", "content-showcase", "content-campaign"],
+  "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+  "titolo": "Body sections",
+  "intro": "Le fasce del corpo pagina: il guscio che porta il contenuto sulla griglia, con il suo container e il suo stacco verticale. Si compone mettendo una fascia dopo l’altra e riempiendone gli slot; la scelta che conta è la colonna — piena o stretta — perché decide quanto spazio ha il pannello e come si allinea a ciò che sta sopra e sotto.",
+  "classi": ".content · .content-wrap · .container · .content-heading · .content-multiwrap · #content-outcome",
+  "anatomia": null,
+  "configurazioni": {
+    "intro": "Sei fasce coprono le pagine del kit. Le prime due sono il corpo di quasi tutto; le altre aprono o chiudono un tipo di pagina preciso.",
+    "voci": [
+      {
+        "nome": "Pannello stretto",
+        "set": "content-panel",
+        "valori": { "column": "narrow" },
+        "chip": ["column=narrow"],
+        "testo": "Dieci colonne centrate: è la misura dei moduli e dei testi da leggere. Il pannello va nello slot Panel Narrow."
+      },
+      {
+        "nome": "Pannello pieno",
+        "set": "content-panel",
+        "valori": { "column": "full" },
+        "chip": ["column=full"],
+        "testo": "Tutta la riga del container, nello slot Panel Full: per tabelle, confronti e contenuti che hanno bisogno di larghezza."
+      },
+      {
+        "nome": "Raccolta di card con titolo",
+        "set": "content-cards",
+        "valori": { "wrap": "standalone", "has-title": true },
+        "chip": ["wrap=standalone", "has-title:on"],
+        "testo": "Il titolo della fascia sopra le card, che stanno nello slot cards. Spegni has-title quando la fascia continua quella precedente."
+      },
+      {
+        "nome": "Raccolta di card su fondo",
+        "set": "content-cards",
+        "valori": { "wrap": "multiwrap", "has-title": true },
+        "chip": ["wrap=multiwrap"],
+        "testo": "La stessa fascia dentro un gruppo che dipinge il fondo: cambia la classe del wrap, non la struttura."
+      },
+      {
+        "nome": "Apertura di ricerca",
+        "set": "abstract-search",
+        "valori": { "breakpoint": "responsive" },
+        "chip": ["breakpoint=responsive"],
+        "testo": "Il titolo centrato e la barra di ricerca larga quanto la colonna. Per i risultati sotto c’è content-search, che porta il campo col suo contesto."
+      },
+      {
+        "nome": "Esito",
+        "set": "content-outcome",
+        "valori": {},
+        "chip": [],
+        "testo": "La fascia che chiude un flusso e dice com’è andata. Il messaggio e l’illustrazione stanno nello slot wrap."
+      },
+      {
+        "nome": "Stepper",
+        "set": "content-stepper",
+        "valori": {},
+        "chip": [],
+        "testo": "La barra dei passi di un flusso, nella stessa colonna stretta del pannello che segue: così passi e modulo restano allineati."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "content-panel sta in 30 pagine del kit: è la fascia che si usa di più. Le altre sono legate a un tipo di pagina.",
+    "righe": [
+      { "voce": "Pannello stretto", "pagine": "schede prodotto A e B, home, landing, premium, ricerca, assistenza, hub, servizi online: 29 pagine", "perche": "La misura di lettura: un pannello più largo di dieci colonne diventa difficile da seguire." },
+      { "voce": "Pannello pieno", "pagine": "home, landing, premium, brand, cerca, documentale, scheda-default, servizi online: 9 pagine", "perche": "Contenuti larghi per natura, che su dieci colonne andrebbero a capo o scorrerebbero." },
+      { "voce": "Raccolta di card con titolo", "pagine": "landing, premium: 2 pagine (con e senza titolo)", "perche": "Le pagine d’ingresso presentano i servizi a gruppi." },
+      { "voce": "Raccolta di card su fondo", "pagine": "Nessuna tavola usa la variante multiwrap.", "perche": "Nel kit la forma esiste (.content-wrap.content-bg dentro una .content-multiwrap), ma le tavole non la compongono con questo set." },
+      { "voce": "Apertura di ricerca", "pagine": "cerca, cerca-mappa, cerca-mappa-risultati, cerca-risultati, cerca-risultati-luoghi: 5 pagine (content-search su cerca-risultati e cerca-risultati-luoghi)", "perche": "Chi cerca deve trovare il campo prima di ogni altra cosa." },
+      { "voce": "Esito", "pagine": "form-esito-01: 1 pagina", "perche": "L’ultima pagina di un modulo." },
+      { "voce": "Stepper", "pagine": "Nessuna tavola: nel kit la fascia c’è su form-01, form-privacy e vol-01.", "perche": "Serve ai flussi a più passi." }
+    ]
+  },
+  "bande": {
+    "xs": "Il container è fluido e ogni pannello va a tutta larghezza. La fascia d’esito diventa gialla, con 32 sopra e 40 sotto.",
+    "sm": "Container 744. Il pannello stretto rende come quello pieno: la colonna di dieci si applica solo da md.",
+    "md": "Container 964; il pannello stretto prende dieci colonne, centrato.",
+    "lg": "Container 1164, stessa ricetta di md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Metti il contenuto nello slot della fascia: container, riga e colonna li porta lei, e il pannello si allinea da solo a quelli sopra e sotto.", "fonte": "Raccomandazione", "esempio": { "set": "content-panel", "valori": { "column": "narrow" } } },
+        "evitare": { "testo": "Costruire la fascia con frame a mano: a ogni cambio di banda il pannello perde la sua colonna e la pagina si disallinea.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Guarda il pannello stretto a sm prima di giudicarlo: lì è largo come quello pieno, ed è il kit.", "fonte": "Dal kit", "esempio": { "set": "content-panel", "valori": { "column": "narrow" } } },
+        "evitare": { "testo": "Passare a column=full per «allargare» una pagina a sm: non cambia niente lì, e da md il pannello esce dalla misura di lettura.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Fra due gruppi su fondo consecutivi lascia lavorare lo stacco del kit: il secondo risale di 32 verso il primo.", "fonte": "Dal kit", "esempio": null },
+        "evitare": { "testo": "Aggiungere spazio fra le fasce per separarle: il gruppo si spezza in blocchi che il kit non ha.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "Una fascia, un tema: se un pannello parla di due cose, sono due fasce.",
+      "Scegli la colonna guardando il contenuto più largo del pannello, non il testo.",
+      "Il titolo di fascia introduce ciò che segue; non ripete il titolo della pagina.",
+      "Tieni la stessa colonna nei passi di un flusso: stepper, pannello e bottoni devono stare nella stessa misura."
+    ]
+  }
+}

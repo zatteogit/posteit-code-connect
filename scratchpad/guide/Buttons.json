@@ -1,0 +1,108 @@
+{
+  "page": "Buttons",
+  "guida": "button",
+  "set": ["button-solid", "button-default", "button-icon"],
+  "occhiello": "ACTION  ·  BUILDING BLOCK",
+  "titolo": "Buttons",
+  "intro": "I bottoni del kit sono tre famiglie, divise per peso: button-solid per l’azione che conta, button-default — solo etichetta, senza fondo — per le azioni di contorno, button-icon quando basta l’icona. Dentro ogni famiglia si sceglie il tipo e la taglia; lo stato lo decide l’interazione, non chi compone.",
+  "classi": ".btn · .btn-primary · .btn-secondary · .btn-default · .btn-xs · .btn-responsive · .btn-cta · .btn-xs-expand",
+  "anatomia": {
+    "blocco": "button-solid anatomy",
+    "intro": "Le parti del bottone pieno: la misura la sceglie Size, l’etichetta Label Text, l’icona Has Icon e Icon Type."
+  },
+  "configurazioni": {
+    "intro": "Sette combinazioni coprono quasi tutti i bottoni del kit. Size segue il contesto: default dove il bottone è l’azione del blocco, xs dentro card e righe.",
+    "voci": [
+      {
+        "nome": "Primario",
+        "set": "button-solid",
+        "valori": { "Type": "primary", "Size": "default", "Has Icon": false, "State": "enabled" },
+        "chip": ["Type=primary", "Size=default"],
+        "testo": "L’azione che fa avanzare: conferma, prosegui, acquista. Uno per blocco."
+      },
+      {
+        "nome": "Primario compatto",
+        "set": "button-solid",
+        "valori": { "Type": "primary", "Size": "xs", "Has Icon": false, "State": "enabled" },
+        "chip": ["Type=primary", "Size=xs"],
+        "testo": "Lo stesso peso in 36 di altezza: per le card, le righe di tabella e le intestazioni, dove 52 schiaccerebbe il contenuto."
+      },
+      {
+        "nome": "Secondario",
+        "set": "button-solid",
+        "valori": { "Type": "secondary", "Size": "default", "Has Icon": false, "State": "enabled" },
+        "chip": ["Type=secondary"],
+        "testo": "Bianco col bordo: l’alternativa al primario nello stesso gruppo, come Annulla accanto a Conferma."
+      },
+      {
+        "nome": "A tutta larghezza sul telefono",
+        "set": "button-solid",
+        "valori": { "Type": "primary", "Size": "default", "Full Width At Xs": "true" },
+        "chip": ["Full Width At Xs=true"],
+        "testo": "Sotto 768 il bottone prende tutta la riga, con l’etichetta centrata. È la forma dei moduli."
+      },
+      {
+        "nome": "Testuale",
+        "set": "button-default",
+        "valori": { "Padding": "adjacent", "Size": "default", "Has Icon": true, "Icon Position": "leading" },
+        "chip": ["Padding=adjacent"],
+        "testo": "Solo etichetta e icona, senza fondo: per le azioni che non devono competere col primario. adjacent è il rientro di chi segue un altro bottone."
+      },
+      {
+        "nome": "Testuale che segue la banda",
+        "set": "button-default",
+        "valori": { "Padding": "responsive", "Size": "xs", "Has Icon": true },
+        "chip": ["Padding=responsive"],
+        "testo": "Piccolo su telefono e tablet, grande da desktop: si sceglie quando lo stesso bottone deve stare in una card stretta e in una riga larga."
+      },
+      {
+        "nome": "Sola icona",
+        "set": "button-icon",
+        "valori": { "Type": "secondary", "Size": "default", "State": "enabled" },
+        "chip": ["Type=secondary"],
+        "testo": "Il tondo col bordo, per comandi che l’icona dice da sola. Icon Type è obbligatoria."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "button-solid compare in 39 pagine del kit, button-default in 30, button-icon in 4.",
+    "righe": [
+      { "voce": "Primario", "pagine": "schede prodotto, home, landing, premium, moduli, login, vol-01…: 28 pagine", "perche": "Ogni pagina che chiede di fare qualcosa ha la sua azione principale." },
+      { "voce": "Primario compatto", "pagine": "schede prodotto, home, index, cerca, landing, login…: 29 pagine", "perche": "Dentro card e intestazioni lo spazio è poco, e le azioni sono tante." },
+      { "voce": "Secondario", "pagine": "assistenza-home, form-01, form-privacy, landing, login, premium, ui-elements-form: 7 pagine a default (7 anche in xs)", "perche": "Serve solo dove c’è una vera alternativa al primario." },
+      { "voce": "A tutta larghezza sul telefono", "pagine": "form-01, form-02, form-privacy, vol-01: 4 pagine", "perche": "Nei moduli sul telefono il bottone deve essere facile da toccare e impossibile da mancare." },
+      { "voce": "Testuale", "pagine": "schede prodotto, home, landing, moduli, cerca, brand…: 26 pagine", "perche": "Le azioni di contorno: scopri di più, indietro, scarica." },
+      { "voce": "Testuale che segue la banda", "pagine": "a03, b01, gamma, ui-elements-form: 4 pagine", "perche": "Card e confronti che si vedono sia stretti sia larghi." },
+      { "voce": "Sola icona", "pagine": "bpol/carte, bpol/conti, ui-elements-form: 3 pagine (col primario anche bacheca-messaggio)", "perche": "Le azioni ripetute accanto a una carta o a un conto." }
+    ]
+  },
+  "bande": {
+    "xs": "Full Width At Xs=true porta il bottone a tutta riga. I bottoni responsive sono piccoli: 36 di altezza, 14/30.",
+    "sm": "Il bottone torna alla sua larghezza; i responsive restano piccoli.",
+    "md": "I responsive diventano grandi: 52 di altezza, 16/46.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": { "testo": "Un solo primario per gruppo, e accanto un secondario o un testuale per l’alternativa.", "fonte": "Raccomandazione", "esempio": { "set": "button-solid", "valori": { "Type": "primary", "Size": "default", "Has Icon": false } } },
+        "evitare": { "testo": "Due primari affiancati: nessuno dei due dice quale sia la strada, e l’utente si ferma.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Su un fondo scuro usa gli stessi bottoni e metti il contenitore in modalità scura: il primario diventa bianco, il secondario prende il bordo bianco.", "fonte": "Dal kit", "esempio": null },
+        "evitare": { "testo": "Staccare il bottone e ricolorarlo a mano: il colore non segue più il tema, e al primo cambio di fondo il bottone sparisce.", "fonte": "Raccomandazione", "esempio": null }
+      },
+      {
+        "fare": { "testo": "Scegli la misura con Size: default 52, xs 36. L’altezza la danno il padding e la riga.", "fonte": "Dal kit", "esempio": { "set": "button-solid", "valori": { "Type": "primary", "Size": "xs", "Has Icon": false } } },
+        "evitare": { "testo": "Ridimensionare l’istanza: il bordo, il raggio e la riga restano quelli della variante e l’etichetta esce dal centro.", "fonte": "Raccomandazione", "esempio": null }
+      }
+    ],
+    "buone_pratiche": [
+      "L’etichetta è un verbo che dice che cosa succede: «Invia la richiesta», non «OK».",
+      "L’icona accompagna l’etichetta, non la sostituisce, tranne in button-icon.",
+      "Lascia State a enabled: hover e pressed servono a documentare, non a comporre.",
+      "Is Link dice se nel codice è un collegamento o un bottone: acceso se porta altrove, spento se esegue un’azione sul posto."
+    ]
+  }
+}
