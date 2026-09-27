@@ -13,8 +13,9 @@
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
 #   Content sections 19 · Action 13 · Display 95 · Feedback 15 · Input 20 · Navigation 41 ·
-#   Overlay 4 · Layout 15 · Image assets 46 · Extra 5 · Foundations 0  =  273
+#   Overlay 4 · Layout 15 · Image assets 46 · Extra 6 · Foundations 0  =  274
 #
+# ⚠ 28/09 sera: + `.doc-prop` (Extra, atom di documentazione per le tavole editoriali), 273 → 274.
 # ⚠ 28/09: RIGENERATA (join per id: 7 set nuovi, zero usciti, zero rinominati): `ico-pin`, `safari-status-bar`,
 # `safari-toolbar`, `drilldown-section`, `drilldown-section-obj`, `.doc-callout`, `box-messages-standing`.
 # ⚠ 28/09: `abstract-search` spostato da Input a Content sections (è il blocco interno della fascia
@@ -332,5 +333,6 @@ Image assets	.page-background	12890:116781
 Extra	.floating-tgposte	17311:91
 Extra	.cookie-banner	17312:72
 Extra	.doc-callout	23693:861
+Extra	.doc-prop	23872:150114
 Extra	safari-status-bar	23553:120
 Extra	safari-toolbar	23627:200
