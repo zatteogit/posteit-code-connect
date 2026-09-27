@@ -34,7 +34,7 @@
 // `COMPONENTE` e le page `Card`/`Containment`/`Section`/`Data display`, che non esistono piu'
 // dal 03/09: rispondeva ZERO cartigli su tutto il file, e zero si legge come verde. Le page si
 // leggono dal file (con una lista di ESCLUSIONE dichiarata), i tier sono sei — ATOM,
-// BUILDING BLOCK, COMPONENT, EXAMPLE, STRUCTURE, CONTENT — ognuno con la sua variabile
+// BUILDING BLOCK, COMPONENT, DOCUMENTATION (era EXAMPLE fino al 28/09), STRUCTURE, CONTENT — ognuno con la sua variabile
 // `tier/<x>/pill`, e il punto in testa al nome vale per DUE tier: atom e structure.
 // ⚠ Un nodo che si chiama `header` non e' per forza un cartiglio: le istanze del component
 // `header` nei sample tray di Navigation e lo SLOT `header` del campione di `body` si chiamano
@@ -42,9 +42,9 @@
 
 const SKIP_PAGES = /^(Cover|Foundations|Asset|Image assets|sandbox|Templates|Pages|Backup|\.backup|---|STATO.*|Deprecati)$/;
 const DA_PILL = { 'ATOM': 'atom', 'BUILDING BLOCK': 'bb', 'COMPONENT': 'comp',
-                  'EXAMPLE': 'doc', 'STRUCTURE': 'structure', 'CONTENT': 'content' };
+                  'DOCUMENTATION': 'doc', 'STRUCTURE': 'structure', 'CONTENT': 'content' };
 const DA_VAR  = { 'tier/atom/pill': 'atom', 'tier/internal/pill': 'bb',
-                  'tier/public/pill': 'comp', 'tier/example/pill': 'doc',
+                  'tier/public/pill': 'comp', 'tier/documentation/pill': 'doc',
                   'tier/structure/pill': 'structure', 'tier/content/pill': 'content' };
 // il punto in testa: si' per atom e structure, no per tutti gli altri
 const COL_PUNTO = { atom: true, structure: null, bb: false, comp: false, content: false, doc: false };   // null = non si verifica
@@ -105,7 +105,7 @@ for (const p of figma.root.children) {
           difetti.push(eti + ' — il prefisso e stato ritirato il 03/09: ' + set.name); sano = false;
         }
       }
-      // e il nome del blocco deve nominare un componente che esiste davvero (un EXAMPLE puo' non averne)
+      // e il nome del blocco deve nominare un componente che esiste davvero (un DOCUMENTATION puo' non averne)
       if (sano && m && sets.length && daBlocco !== 'doc' && !sets.some(s2 => s2.name === m[2]))
         difetti.push(eti + ' — il blocco nomina «' + m[2] + '», che non e fra i suoi set: ' + sets.map(s2 => s2.name).join(', '));
       else if (sano && daBlocco) conteggi[daBlocco]++;

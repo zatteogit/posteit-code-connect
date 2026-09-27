@@ -2083,7 +2083,9 @@ si’.
    censimenti del 05/09 la gestiscono; gli altri vanno rivisti quando si toccano.
 
 
-### 66. I blocchi spostati portano la struttura di cartiglio VECCHIA
+### 66. I blocchi spostati portano la struttura di cartiglio VECCHIA — ✅ chiusa il 28/09
+
+> ✅ **28/09**: ri-censita, la proporzione era rovesciata (160 blocchi `Frame 1 + Frame 2 › body` contro 67 `Frame 1 + body`). `Frame 2` era un involucro puro (niente padding, fill o legami), quindi tutti e 160 sono stati portati alla forma senza involucro, con la guardia per blocco su altezza e larghezza: **227 cartigli su 227 `Frame 1 + body`**.
 
 ⚪ **Coerenza, zero resa.** I sette blocchi migrati dalla page WIP il 09/09 —
 `media_wizard`, `box-message-head-my-poste`, `banner-campaign`, `banner-campaign-slide`,
@@ -10753,7 +10755,7 @@ componente (06 Card «Struttura della card», 07 Bottone e 09 Campo input «Anat
 richiami numerati (pallino da 20 e filetto tratteggiato da 21) e legenda «n · Nome» con la regola. È costruita a mano,
 con due legende diverse fra Bottone e Campo input, quindi la forma non è ancora fissata.
 
-✅ **Portata nel file Poste.it come cartigli EXAMPLE**, accanto al componente:
+✅ **Portata nel file Poste.it come cartigli DOCUMENTATION** (il tier EXAMPLE è stato rinominato il 28/09: 10 blocchi, 11 pill, 4 variabili `tier/documentation/*`, `tier.js`, Tassonomia), accanto al componente:
 - `.doc-callout` (atom di documentazione, page Action): asse `direction` (`down` · `up` · `right` · `left`) e testo
   `number`; pallino e filetto su `.Documentation accent/info`, numero su `.documentation/eyebrow`. È l'annotazione in blu
   della regola del 26/08;
@@ -10767,8 +10769,8 @@ con due legende diverse fra Bottone e Campo input, quindi la forma non è ancora
 Tutte le misure sono prese dal DOM del kit (`ui-elements-form`, `posteid`, `glossario`, 1440). Igiene di Action, Input e Display verde;
 la sezione `Card` aveva i margini a 111/97/317/63 e ora sono a 80. Cancello identico.
 ⏸ **Aperte**:
-- **Foundations**: nel file Poste.it non ci sono capitoli per componente, e la regola del 26/08 («ciò che non è nel kit
+- ~~**Foundations**~~ ✅ 28/09, decisione dell'utente: l'anatomia sta **solo nei cartigli**. Nel file Poste.it non ci sono capitoli per componente, e la regola del 26/08 («ciò che non è nel kit
   non va scritto in Foundations») esclude le linee guida d'uso che il Corporate ci mette (per esempio «massimo 3 parole»).
   Resta da decidere se l'anatomia vada anche lì, e in che forma.
 - **Altri specimen**: il Corporate ne sta aggiungendo. Vanno portati quando escono, con lo stesso `.doc-callout`.
-- **Casa di `.doc-callout`**: oggi sta sulla page Action senza cartiglio. Va messo in un blocco ATOM di documentazione.
+- ~~Casa di `.doc-callout`~~ ✅ 28/09: blocco ATOM nella sezione `Documentation` della page `Extra`; le barre di Safari, che stavano sciolte al primo livello, sono nella sezione `Safari`.
