@@ -10745,3 +10745,30 @@ riportata a 414):
   «Vieni in Poste» va su due righe, il wrap passa da 120 a 140 e il kit resta 144 mentre Figma cresceva a 164. Ora
   `paddingBottom 0` + `minHeight 144`, invariato a 414. Il −54 dello `slick-h-scroll` in coda resta il carosello
   dichiarato.
+
+## §127 — Anatomia dei componenti, sul modello del Corporate (28/09, richiesta dell'utente)
+
+Nel file **UI Library - Corporate** (`QWgXy1MfSjIrA8SHMT6Snk`) l'anatomia sta nelle Foundations, nei capitoli per
+componente (06 Card «Struttura della card», 07 Bottone e 09 Campo input «Anatomia»). La forma: lastra `Specimen` con istanze vere,
+richiami numerati (pallino da 20 e filetto tratteggiato da 21) e legenda «n · Nome» con la regola. È costruita a mano,
+con due legende diverse fra Bottone e Campo input, quindi la forma non è ancora fissata.
+
+✅ **Portata nel file Poste.it come cartigli EXAMPLE**, accanto al componente:
+- `.doc-callout` (atom di documentazione, page Action): asse `direction` (`down` · `up` · `right` · `left`) e testo
+  `number`; pallino e filetto su `.Documentation accent/info`, numero su `.documentation/eyebrow`. È l'annotazione in blu
+  della regola del 26/08;
+- `block — EXAMPLE · button-solid anatomy` (Action): Primary e Secondary con icona; 1 Container (52/36, bordo 1 + 2 +
+  riga 46/30, padding 24/20, raggio 30), 2 Label (Semi Bold 16/46 e 14/30), 3 Icon (24, `Has Icon`);
+- `block — EXAMPLE · text-field anatomy` (Input): 1 Label (16/24, 4 sopra il campo), 2 Prefix (addon, padding 0/8,
+  `#555555`), 3 Supporting text (italic 12/18, ls 0,6, `#5D5E61`, 2 sotto), 4 Trailing icon (46 col link e 48 col
+  pulsante, 11 e 12 dal bordo), 5 Bordo inferiore (1 `#909194`, 2 `#0047BB` a fuoco; campo alto 40, gruppo con 24 sotto);
+- `block — EXAMPLE · card-default anatomy` (Display, `sample tray` pinnata a sm): 1 Container (la ricetta della superficie),
+  2 Tag (sotto il titolo), 3 Titolo (Semi Bold 20/30, 8 sotto), 4 Testo (16/24, 8 sotto), 5 CTA (bottone xs).
+Tutte le misure sono prese dal DOM del kit (`ui-elements-form`, `posteid`, `glossario`, 1440). Igiene di Action, Input e Display verde;
+la sezione `Card` aveva i margini a 111/97/317/63 e ora sono a 80. Cancello identico.
+⏸ **Aperte**:
+- **Foundations**: nel file Poste.it non ci sono capitoli per componente, e la regola del 26/08 («ciò che non è nel kit
+  non va scritto in Foundations») esclude le linee guida d'uso che il Corporate ci mette (per esempio «massimo 3 parole»).
+  Resta da decidere se l'anatomia vada anche lì, e in che forma.
+- **Altri specimen**: il Corporate ne sta aggiungendo. Vanno portati quando escono, con lo stesso `.doc-callout`.
+- **Casa di `.doc-callout`**: oggi sta sulla page Action senza cartiglio. Va messo in un blocco ATOM di documentazione.
