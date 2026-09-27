@@ -51,23 +51,30 @@ for (const p of figma.root.children) {
   const h = p.children.find(c => c.name.startsWith('page-header · '))
   if (!h) throw new Error('manca la testata: ' + p.name + ' (lancia prima testate.js)')
   let coppie = 0
+  const di = g => g.getSharedPluginData('posteit', 'sezione')
+  // una guida la cui famiglia è un frame DENTRO una SECTION entra nella SECTION, come prima colonna di quella
+  // famiglia (rilievo dell'utente su Card: la guida di Default messa in testa sembrava riguardare tutte le card)
+  for (const g of p.children.filter(c => c.name.startsWith('guide · ')))
+    for (const s of p.children.filter(c => c.type === 'SECTION'))
+      if (s.children.some(f => f.name === di(g) && !f.name.startsWith('guide · '))) s.appendChild(g)
   const resto = p.children.filter(c => c !== h)
   // guide di famiglia subito prima della loro sezione (posteit/sezione); le altre in testa
   const guide = resto.filter(c => c.name.startsWith('guide · ')), sez = resto.filter(c => !c.name.startsWith('guide · '))
-  const di = g => g.getSharedPluginData('posteit', 'sezione')
   const ord = [...guide.filter(g => !sez.some(s => s.name === di(g)))]
   for (const s of sez) ord.push(...guide.filter(g => di(g) === s.name), s)
   for (const s of ord) {
-    if (s.type === 'SECTION') {   // le famiglie dentro la SECTION, a righe di colonne
-      const fam = [...s.children].sort((a, b) => (a.y - b.y) || (a.x - b.x))
+    if (s.type === 'SECTION') {   // le famiglie dentro la SECTION in riga, ciascuna preceduta dalla sua guida
+      const gs = s.children.filter(c => c.name.startsWith('guide · '))
+      const fam = [];
+      // l'ordine è quello dei LAYER (di lettura), non la posizione: una posa precedente l'ha già rimescolata
+      for (const f of s.children.filter(c => !c.name.startsWith('guide · '))) fam.push(...gs.filter(g => di(g) === f.name), f)
       for (const f of fam) coppie += appaia(f)
       const d = scaffale(fam, M, M, RIGA_SEZ)
       s.resizeWithoutConstraints(d.w + 2 * M, d.h + 2 * M)
+      fam.forEach((f, k) => s.insertChild(k, f))   // la guida entra nei layer prima della sua famiglia
     } else coppie += appaia(s)
   }
-  // una guida non va a capo lontano dalla sua sezione: la riga della page è larga almeno guida + sezione
-  const coppiaMax = Math.max(0, ...ord.map((s, k) => s.name.startsWith('guide · ') && ord[k + 1] ? s.width + GAP + ord[k + 1].width : s.width))
-  scaffale(ord, 0, Math.round(h.height) + GAP, Math.max(RIGA, coppiaMax))
+  scaffale(ord, 0, Math.round(h.height) + GAP)
   ord.forEach((s, k) => p.insertChild(k + 1, s))   // anche l'ordine dei layer: il sommario della testata lo legge
   p.setSharedPluginData('posteit', 'testata-offset', String(Math.round(h.height) + GAP))
   const bb = ord.reduce((a, s) => ({ w: Math.max(a.w, s.x + s.width), h: Math.max(a.h, s.y + s.height) }), { w: 0, h: 0 })

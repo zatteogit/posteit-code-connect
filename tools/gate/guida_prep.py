@@ -53,7 +53,8 @@ for page in sys.argv[1:]:
       for bl in (a.get('blocchi') or ([a['blocco']] if a.get('blocco') else [])):
           if bl not in BLOCCHI.get(page, set()):
               errori.append('%s: blocco anatomia %r non è nella page' % (page, bl))
-      if S.get('sezione') and S['sezione'] not in SEZIONI.get(page, set()):
+      # «famiglia»: la sezione è un frame di famiglia DENTRO una SECTION (Card › Default), che famiglie.json non elenca
+      if S.get('sezione') and not S.get('famiglia') and S['sezione'] not in SEZIONI.get(page, set()):
           errori.append('%s: sezione %r non è nella page' % (page, S['sezione']))
       for v in S['configurazioni']['voci']:
           valori_ok(page + ' · ' + v['nome'], v['set'], v.get('valori'))
