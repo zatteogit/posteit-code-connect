@@ -32,7 +32,7 @@ for (const [bid, calls] of Object.entries(SPEC)) {
   function inchiostro(n) {
     // una superficie (frame che dipinge e contiene: card, pill, casella) si tocca sul bordo
     if (n.type !== 'TEXT' && 'children' in n && n.children.length && dip(n)) return rel(n)
-    const fo = n.findAll ? n.findAll(k => (!('children' in k) || !k.children.length || k.type === 'TEXT') && vis(k) && dip(k)) : []
+    const fo = 'findAll' in n ? n.findAll(k => (!('children' in k) || !k.children.length || k.type === 'TEXT') && vis(k) && dip(k)) : []
     if (!fo.length && dip(n)) fo.push(n)
     const bs = fo.map(k => k.absoluteRenderBounds).filter(Boolean)
     return bs.length ? box(bs) : rel(n)

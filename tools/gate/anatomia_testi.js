@@ -10,15 +10,18 @@ const out = []
 const pagine = figma.root.children.filter(p => !p.isPageDivider)
 const blocchi = []
 for (const p of pagine) { await p.loadAsync(); for (const b of p.findAll(n => n.type === 'FRAME' && /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) blocchi.push(b) }
-for (const b of blocchi) {
-  const sp = b.findOne(n => n.name === 'specimen'); if (!sp) continue
+// scrivere i `characters` dentro un'istanza annidata rigenera gli id dei fratelli (CLAUDE.md, «Identità dei
+// nodi»): si pianifica per POSIZIONE nella camminata e si scrive un testo per camminata, ri-camminando ogni volta
+const testi = (sp) => {
   const vis = n => { for (let x = n; x && x !== sp; x = x.parent) if (x.visible === false) return false; return true }
-  const ts = sp.findAll(n => n.type === 'TEXT' && vis(n) && !(n.parent && n.parent.name === '.doc-callout') && !n.name.startsWith('number'))
-    .filter(n => { let x = n; while (x && x.parent !== sp) x = x.parent; return x && x.name !== '.doc-callout' })
+  return sp.findAll(n => n.type === 'TEXT' && vis(n)).filter(n => { let x = n; while (x && x.parent !== sp) x = x.parent; return x && x.name !== '.doc-callout' })
+}
+for (const b of blocchi) {
+  const spOf = () => b.findOne(n => n.name === 'specimen')
+  if (!spOf()) continue
   const coppie = (M[b.id] || []).concat(GEN)
-  const cont = {}
-  let k = 0
-  for (const t of ts) {
+  const cont = {}, piano = []
+  testi(spOf()).forEach((t, i) => {
     const s = t.characters
     let nuovo = null
     for (const [v, n] of coppie) {
@@ -29,11 +32,13 @@ for (const b of blocchi) {
       }
     }
     if (nuovo === null && /lorem|ipsum|vivamus/i.test(s)) nuovo = s.length < 50 ? CORTA : LUNGA
-    if (nuovo === null || nuovo === s) continue
-    const fonts = t.getRangeAllFontNames(0, s.length)
-    for (const f of fonts) await figma.loadFontAsync(f)
-    t.characters = nuovo; k++
+    if (nuovo !== null && nuovo !== s) piano.push([i, nuovo])
+  })
+  for (const [i, nuovo] of piano) {
+    const t = testi(spOf())[i]
+    for (const f of t.getRangeAllFontNames(0, t.characters.length)) await figma.loadFontAsync(f)
+    t.characters = nuovo
   }
-  if (k) out.push(b.name.slice(24, -8) + ' ' + k)
+  if (piano.length) out.push(b.name.slice(24, -8) + ' ' + piano.length)
 }
 return out
