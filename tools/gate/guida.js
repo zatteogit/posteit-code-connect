@@ -61,6 +61,8 @@ function istanza(nomeSet, valori) {
   if (Object.keys(altre).length) i.setProperties(altre)
   return i
 }
+const GAP_C = 32, PAD_S = 32
+const CARD = [(1280 - 2 * GAP_C) / 3, (1280 - GAP_C) / 2, 1280]   // tre, due o una card per riga
 function metti(stage, inst, max) {   // più larga dello stage: si riduce in scala, non si stira (una FILL rifà il layout della variante)
   stage.appendChild(inst)
   if (inst.width > max) inst.rescale(max / inst.width)
@@ -123,12 +125,32 @@ for (const S of SPECS) {
   if (S.sezione) guida.setSharedPluginData('posteit', 'sezione', S.sezione)
   const cf = S.configurazioni
   const cc = await capitolo(guida, num(), 'Configurazioni', cf.intro)
+  // a griglia dentro i 1280 della guida (rilievo dell'utente, 28/09: una riga intera per un bottone da
+  // 80 px allunga la tavola e non si legge): la card si sceglie sulla misura dell'istanza, 3, 2 o 1 per riga
+  const griglia = figma.createFrame(); cc.appendChild(griglia); griglia.name = 'configurazioni'
+  griglia.fills = []; griglia.clipsContent = false
+  griglia.layoutMode = 'HORIZONTAL'; griglia.layoutWrap = 'WRAP'; griglia.itemSpacing = GAP_C; griglia.counterAxisSpacing = 48
+  griglia.layoutSizingHorizontal = 'FILL'; griglia.layoutSizingVertical = 'HUG'
   for (const v of cf.voci) {
-    const r = T.cfg.clone(); cc.appendChild(r); r.name = 'config · ' + v.nome
-    const lab = r.children[0]
+    const r = T.cfg.clone(); griglia.appendChild(r); r.name = 'config · ' + v.nome
+    const lab = r.children[0], st = r.children[1]
     await testo(lab.children[0], v.nome); riempiChip(lab.children[1], v.chip || []); await testo(lab.children[2], v.testo)
-    const st = r.children[1]; for (const k of [...st.children]) k.remove()
-    metti(st, istanza(v.set, v.valori), 992)
+    for (const k of [...st.children]) k.remove()
+    const inst = istanza(v.set, v.valori)
+    const col = CARD.find(c => inst.width <= c - 2 * PAD_S) || CARD[CARD.length - 1]
+    r.layoutMode = 'VERTICAL'; r.itemSpacing = 16; r.paddingTop = 0; r.paddingBottom = 0; r.strokes = []
+    r.insertChild(0, st)
+    r.layoutSizingHorizontal = 'FIXED'; r.resize(col, r.height); r.layoutSizingVertical = 'HUG'
+    // il fondo dello stage è quello delle coppie; l'opacity del paint legato va riscritta, o torna a 1
+    const f0 = T.pair.children[0].children[0].fills[0]
+    st.fills = [Object.assign({}, f0)]; st.fills = [Object.assign({}, st.fills[0], { opacity: f0.opacity })]
+    st.cornerRadius = 8; st.paddingTop = st.paddingBottom = st.paddingLeft = st.paddingRight = PAD_S
+    st.primaryAxisAlignItems = 'CENTER'; st.counterAxisAlignItems = 'CENTER'
+    st.layoutSizingHorizontal = 'FILL'; st.layoutSizingVertical = 'HUG'; st.minHeight = 144
+    metti(st, inst, col - 2 * PAD_S)
+    lab.layoutSizingHorizontal = 'FILL'
+    for (const k of lab.children) { try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }
+    lab.children[1].layoutWrap = 'WRAP'; lab.children[1].counterAxisSpacing = 6
   }
   // uso (e breakpoint)
   const uso = S.uso
@@ -161,13 +183,20 @@ for (const S of SPECS) {
   const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || 'Gli esempi dicono che cosa succede se si sbaglia, non solo che cosa non fare. «Dal kit» vuol dire che il sito fa così; «Raccomandazione» è una scelta di progetto.')
   for (const cp of df.coppie) {
     const p = T.pair.clone(); cd.appendChild(p)
+    p.counterAxisAlignItems = 'MIN'
     for (const [i, lato] of [[0, cp.fare], [1, cp.evitare]]) {
+      // verdetto e testo in testa, esempio sotto: le due colonne partono alla stessa altezza anche
+      // quando un lato non ha esempio. Il filetto colorato passa dallo stage alla card.
       const card = p.children[i]
-      const st = card.children[0]; for (const k of [...st.children]) k.remove()
-      if (lato.esempio) { metti(st, istanza(lato.esempio.set, lato.esempio.valori), 544); st.layoutSizingVertical = 'HUG'; st.minHeight = 176 }
-      else st.remove()
+      const st = card.children[0]
+      card.strokes = st.strokes; card.strokeTopWeight = 4; card.strokeBottomWeight = 0; card.strokeLeftWeight = 0; card.strokeRightWeight = 0
+      card.strokeAlign = 'INSIDE'; card.paddingTop = 16
+      st.strokes = []
+      for (const k of [...st.children]) k.remove()
       await testo(card.children[card.children.length - 2].children[1], lato.fonte)
       await testo(card.children[card.children.length - 1], lato.testo)
+      if (lato.esempio) { card.appendChild(st); metti(st, istanza(lato.esempio.set, lato.esempio.valori), 544); st.layoutSizingVertical = 'HUG'; st.minHeight = 176 }
+      else st.remove()
     }
   }
   if (df.buone_pratiche && df.buone_pratiche.length) {
