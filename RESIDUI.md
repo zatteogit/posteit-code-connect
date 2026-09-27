@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — nessuna voce aperta. §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (2082 frame grezzi di riga e colonna, campagna per famiglia). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -3351,6 +3351,15 @@ positivo.
 ---
 
 ### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
+
+> 🟡 **Ri-censita il 28/09 (REST, 196 bande, si entra nelle istanze solo dagli SLOT)**: restano **2082** frame grezzi
+> `row`/`col*` (922 righe, 1160 colonne). **762 sono della vetrina `ui-elements-form`**; poi `scheda-default` 132,
+> `cerca-risultati-luoghi` 76, `bacheca` 75, `home` 72, `assistenza-home` 70, `landing`/`premium` 65. Per ospite:
+> `content` 603, `form-fieldset` 435, `content-wrap` 275, `panel` 259, `.grid-row` 199, `tile` 64, `content-cards` 64.
+> È l'unica voce aperta di questo file, ed è una **campagna per famiglia**, non una passata: la direttiva del 25/09
+> dice di portarli sulle ricette pubblicate dove esistono (`form-row` per le righe di campi nei `form-fieldset`, le fasce
+> `content-*`) e di lasciarli frame dove nessuna ricetta li porta. L'ordine sensato è per ricetta: prima i 435 dei
+> `form-fieldset` verso `form-row`, poi le fasce.
 
 > 🟡 **Triage del 25/09 (giro 422)**: la soglia di wrap a xs è dichiarata (vetrina e descrizione di `.grid-column`); 65-a aspetta la decisione dell'utente (con §82-a); 65-b, d, e e il residuo `#EEDC00` di 66-a sono lavoro Figma; 65-c è lavoro sui template (con 72y-octies).
 
