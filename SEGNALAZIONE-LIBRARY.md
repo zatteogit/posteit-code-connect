@@ -67,6 +67,7 @@ file.**
 | **Launcher BancoPosta** (quadrato giallo «BP») | `login` | i launcher pubblicati sono P · ID · TG · Postego · NoidiPoste · Poste Business · Postepay tandem · **BPIOL key** — che è un'altra cosa |
 | **Logo «Crescere sostenibili»** | footer di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
+| **`ico-campaign-arrow.png`** (sprite 72×36, due frecce 36×36 con ombra) | `hero-homepage`: `home`, `landing`, `premium`, `milano-cortina`, `banner` | in Figma sono due frame di vettori (`ombra` + `chevron`) dentro il set, cioè un'icona **ricostruita**: rende come il kit (confronto a scala 1, 28/09) ma va sostituita da un'istanza remota quando la library la avrà. Nessuna freccia della library porta l'ombra |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
 | **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **chiusa il 27/08 dalla page `Asset`** — v. §7 |
 | **`ico-cloud-online`** (200×120) | `cerca-spedizioni`, `myposte-index` | ✅ **nella page `Asset` dal 21/08** (200×120, «PNG del kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale`, `-scrivi`: la cascata degli asset è risolta al **secondo** gradino, non serve più l'equivalente. Resta aperta verso la library. — v. §7-bis e §9 |

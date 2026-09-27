@@ -94,10 +94,8 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
 **Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §13 (strutture ripetute), §23 (`.btn-xs-expand` sulle pagine di form),
-§24 (slide autorate), §29 (`navigation-lever-strip` su quattro pagine), §35 (carrier di altezza e gap di
-`.button-group`, L), §44 (`.box-messages-standing`), §64 (`myposte-index` xs, +100), §65-b (catene non standard),
-§66 (cartigli vecchi), §68-r1 (barra di controlli dell'hero), §72y-septies (`cerca-mappa` mappa e lista),
-§72z-septies (`py-2` di `card-default_call`).
+§24 (slide autorate), §35 (carrier di altezza e gap di
+`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -4282,7 +4280,12 @@ rappresenta.
 > sarebbe tornato verde su un modello sbagliato.
 
 ⚠ **Due residui nuovi, aperti da questo giro:**
-- **la barra di controlli dell'hero non ha più un componente Figma.** L'ancora nel kit è viva
+- ✅ **Chiusa il 28/09 (§68-r1)**: i controlli ci sono e rendono come il kit. `hero-homepage` porta `.carousel-b` (i
+  puntini, istanza) e le due frecce `ABSOLUTE`; il confronto a scala 1 di `landing` a 414 e 1440 li dà nella stessa
+  posizione (frecce, pausa, puntini). Il contenitore del kit `hero-h-scroll-controls` non dipinge: è struttura, e un set
+  suo sarebbe un annidamento senza resa. Le frecce del kit sono uno sprite PNG (`ico-campaign-arrow.png`), in Figma
+  vettori: resa uguale, e l'asset va chiesto in `SEGNALAZIONE-LIBRARY.md` se si vuole l'istanza remota.
+- ~~**la barra di controlli dell'hero non ha più un componente Figma.**~~ L'ancora nel kit è viva
   (`hero-h-scroll-controls`, `content-hero-00.html`), l'item pure: manca il contenitore. Era
   già il punto 5 delle DIVERGENZE di quel template, ora senza contenitore.
 - **`scratchpad/component-props.json` è vecchio.** Il gate delle property porta **11 findings
@@ -4780,7 +4783,16 @@ un'altezza: le quattro impronte restano `1451243761 · 3716707128 · 1553767267 
 > disegnato con un altro antialiasing».
 
 **Restano aperte, e non sono della fusione**: le fasce di `cerca-mappa` fra 296 e 904 (la mappa
-e la lista dei risultati: è uno dei 16 frame grezzi di §65); su `home`, l'offset verticale di
+e la lista dei risultati: è uno dei 16 frame grezzi di §65); ✅ **chiuse il 28/09**: altezze dei blocchi al kit su
+tutte e quattro le bande (`main` 850 · 1052 · 1070 · 1048 contro +0,02), e il confronto a scala 1 ha trovato due difetti
+di sola posizione. (1) A xs la mappa andava a filo della board: nel kit la `content-wrap` ha `px-3 px-sm-0`, quindi
+382 a x 16; portato con `paddingLeft/Right` legati a `spacing/padding/medium` sulla sola banda xs. (2) La legenda dei
+pin stava 5 px a destra a xs e ~14 da sm: nel kit la `ul.list-inline` ha `margin-left: -5`, ogni `li` `padding: 0 5`
+e `margin-right: 24`, e da sm la centratura **comprende** il margine di coda dell'ultima `li`. Portato con le `li` a
+padding `0/10` (stessa larghezza, icona dove la mette il kit) e `paddingRight: 19` (24 − 5) su `list-inline`: icone
+entro 1,4 px su tutte le bande (lo scarto sono le larghezze delle `li` arrotondate, 163 contro 162,92). Residuo nominato:
+il testo delle voci sta **1,64 px più in basso**, perché nel kit la riga la decide `vertical-align: middle`
+dell'immagine (asse sulla x-height) e in Figma il testo è centrato sulla scatola dell'icona; su `home`, l'offset verticale di
 ~8px del contenuto dentro le card dei due caroselli a xs (il `margin: -8px` del vendor: la
 ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora passate — ✅ **chiuso il 25/09, giro 422**: le due righe erano 24/16 con la pista a 24 e la card a 32; nel kit la card sta in cima allo slider e la pista sborda 8 sopra. Portate a 16/24 (contenuto autorato, padding letterale): pista a 16, card a **24**, riga 452 e 485 invariate); e il
 `SEGNAPOSTO — Card Trendy soggetto 520×360`, che è **dichiarato** e sta in
