@@ -10882,7 +10882,7 @@ riportata a 414):
   `paddingBottom 0` + `minHeight 144`, invariato a 414. Il −54 dello `slick-h-scroll` in coda resta il carosello
   dichiarato.
 
-## §127 — Anatomia dei componenti, sul modello del Corporate (28/09, richiesta dell'utente)
+## §127 — Anatomia dei componenti, sul modello del Corporate (28/09, richiesta dell'utente) — ✅ chiusa il 28/09
 
 Nel file **UI Library - Corporate** (`QWgXy1MfSjIrA8SHMT6Snk`) l'anatomia sta nelle Foundations, nei capitoli per
 componente (06 Card «Struttura della card», 07 Bottone e 09 Campo input «Anatomia»). La forma: lastra `Specimen` con istanze vere,
@@ -10890,21 +10890,31 @@ richiami numerati (pallino da 20 e filetto tratteggiato da 21) e legenda «n · 
 con due legende diverse fra Bottone e Campo input, quindi la forma non è ancora fissata.
 
 ✅ **Portata nel file Poste.it come cartigli DOCUMENTATION** (il tier EXAMPLE è stato rinominato il 28/09: 10 blocchi, 11 pill, 4 variabili `tier/documentation/*`, `tier.js`, Tassonomia), accanto al componente:
-- `.doc-callout` (atom di documentazione, page Action): asse `direction` (`down` · `up` · `right` · `left`) e testo
+- `.doc-callout` (atom di documentazione, page `Extra`, sezione `Documentation`): asse `direction` (`down` · `up` · `right` · `left`) e testo
   `number`; pallino e filetto su `.Documentation accent/info`, numero su `.documentation/eyebrow`. È l'annotazione in blu
   della regola del 26/08;
-- `block — EXAMPLE · button-solid anatomy` (Action): Primary e Secondary con icona; 1 Container (52/36, bordo 1 + 2 +
+- `block — DOCUMENTATION · button-solid anatomy` (Action): Primary e Secondary con icona; 1 Container (52/36, bordo 1 + 2 +
   riga 46/30, padding 24/20, raggio 30), 2 Label (Semi Bold 16/46 e 14/30), 3 Icon (24, `Has Icon`);
-- `block — EXAMPLE · text-field anatomy` (Input): 1 Label (16/24, 4 sopra il campo), 2 Prefix (addon, padding 0/8,
+- `block — DOCUMENTATION · text-field anatomy` (Input, sezione `Text inputs` — dal 28/09: stava per errore in `Uploads`): 1 Label (16/24, 4 sopra il campo), 2 Prefix (addon, padding 0/8,
   `#555555`), 3 Supporting text (italic 12/18, ls 0,6, `#5D5E61`, 2 sotto), 4 Trailing icon (46 col link e 48 col
   pulsante, 11 e 12 dal bordo), 5 Bordo inferiore (1 `#909194`, 2 `#0047BB` a fuoco; campo alto 40, gruppo con 24 sotto);
-- `block — EXAMPLE · card-default anatomy` (Display, `sample tray` pinnata a sm): 1 Container (la ricetta della superficie),
+- `block — DOCUMENTATION · card-default anatomy` (Display, `sample tray` pinnata a sm): 1 Container (la ricetta della superficie),
   2 Tag (sotto il titolo), 3 Titolo (Semi Bold 20/30, 8 sotto), 4 Testo (16/24, 8 sotto), 5 CTA (bottone xs).
 Tutte le misure sono prese dal DOM del kit (`ui-elements-form`, `posteid`, `glossario`, 1440). Igiene di Action, Input e Display verde;
 la sezione `Card` aveva i margini a 111/97/317/63 e ora sono a 80. Cancello identico.
 ⏸ **Aperte**:
 - ~~**Foundations**~~ ✅ 28/09, decisione dell'utente: l'anatomia sta **solo nei cartigli**. Nel file Poste.it non ci sono capitoli per componente, e la regola del 26/08 («ciò che non è nel kit
   non va scritto in Foundations») esclude le linee guida d'uso che il Corporate ci mette (per esempio «massimo 3 parole»).
-  Resta da decidere se l'anatomia vada anche lì, e in che forma.
-- **Altri specimen**: il Corporate ne sta aggiungendo. Vanno portati quando escono, con lo stesso `.doc-callout`.
+- ~~**Altri specimen**~~ ✅ 28/09: il Corporate ne ha aggiunti due, **10 · Text area** e **11 · Radio e checkbox**, portati
+  con le misure del kit Poste.it (non del Corporate, che misura il suo kit):
+  - `block — DOCUMENTATION · text-area anatomy` (Input, `Text inputs`): 1 Label (14/24, 4 sopra), 2 Campo (bordo intero
+    1 `#CCCCCC`, raggio 8, padding 6/12), 3 Testo (16/22,86 dall'alto a sinistra; 6 righe = 151). ⚠ **Preparandolo è uscito
+    un difetto della main**: il testo di `text-area` era centrato in verticale e 8 px a destra (`input-text` con
+    `counterAxisAlignItems: CENTER` e `paddingLeft: 8` sopra i 12 del campo). Una `<textarea>` scrive dall'alto dopo il
+    padding: corretto sulle 15 varianti (testo a 13/7 dal bordo, 14/8 col bordo da 2), altezze invariate. Nel kit le
+    textarea della vetrina sono vuote, quindi la resa delle bande non cambia: il difetto mordeva chi compone e scrive;
+  - `block — DOCUMENTATION · toggle-single-checkbox-radio anatomy` (Input, `Toggles`): 1 Controllo (18×18 a 5/8 dalla
+    voce, verificato al pixel sul kit), 2 Selezione (pallino da 6; fondo pieno e spunta 6,39×11,19 tratto 2),
+    3 Etichetta (16/24 a 36), 4 Gruppo (passo 38 impilate, 28,5 affiancate).
+  Gli specimen futuri del Corporate si portano allo stesso modo; non è una voce aperta finché non ne escono altri.
 - ~~Casa di `.doc-callout`~~ ✅ 28/09: blocco ATOM nella sezione `Documentation` della page `Extra`; le barre di Safari, che stavano sciolte al primo livello, sono nella sezione `Safari`.
