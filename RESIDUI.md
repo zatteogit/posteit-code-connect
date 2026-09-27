@@ -3350,7 +3350,7 @@ positivo.
 
 ---
 
-### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi
+### 65. Le pagine di esempio autorano righe e colonne a mano — 🟡 i QUATTRO passi CHIUSI il 09/09 (piu' il catalogo ripuntato), resta la coda dei 2470 grezzi — ✅ chiusa il 28/09 (1049 grezzi fuori ricetta, dichiarati)
 
 > 🟡 **Ri-censita il 28/09 (REST, 196 bande, si entra nelle istanze solo dagli SLOT)**: restano **2082** frame grezzi
 > `row`/`col*` (922 righe, 1160 colonne). **762 sono della vetrina `ui-elements-form`**; poi `scheda-default` 132,
@@ -7880,7 +7880,7 @@ impronte sono tornate identiche al baseline (1451243761 · 3716707128 · 1553767
 
 Testo originale della voce:
 
-### §87 — Il duplicato `22542:125040` su `MyPoste — pagine`: da cancellare dall'interfaccia
+### §87 — Il duplicato `22542:125040` su `MyPoste — pagine`: da cancellare dall'interfaccia — ✅ chiusa (l'utente ha cancellato l'originale, il duplicato è la banda viva)
 
 **Che cos'è.** Quattro frame di pagina in più su `Pages / MyPoste / MyPoste — pagine`: un
 duplicato delle quattro bande di `index · MyPoste (area clienti)`, nominato
@@ -8659,7 +8659,7 @@ Secondo tentativo sui 22: **22 × 403**, corpo identico e in chiaro — `{"messa
 
 Testo originale della voce:
 
-### §96 — I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09)
+### §96 — I 45 thread aperti senza bersaglio, da spuntare dall'interfaccia (17/09) — ✅ chiusa (28/09: zero thread di terzi aperti)
 
 Censimento del giro 368, dati in
 [`scratchpad/commenti-aperti-17-09.md`](scratchpad/commenti-aperti-17-09.md): risolvendo dentro
@@ -9802,7 +9802,7 @@ l'icona da soli, che è la seconda metà della nota del template. Aperto come §
 
 Testo originale della voce:
 
-### §110 — `.box-message-default-small-icon` porta `state` in un vocabolario diverso dai fratelli
+### §110 — `.box-message-default-small-icon` porta `state` in un vocabolario diverso dai fratelli — ✅ chiusa (vocabolario sanato; la taglia nel nome resta con §109)
 
 Estratta da §109, che è parcheggiata: questo invece resta aperto e non dipende da nessuna decisione
 sull'unione.
@@ -10223,7 +10223,7 @@ sistemato lo slot `Value` `FIXED` a 337 nelle istanze di default di `tile-conten
 Resta, dichiarata, la doppia modellazione del padding (wrapper in `bacheca`, istanza altrove). Cronaca in
 `DIARIO.md`, giro 414.
 
-### §116 — `tile-field`: la main che 160 consumatori su 184 correggono (24/09)
+### §116 — `tile-field`: la main che 160 consumatori su 184 correggono (24/09) — ✅ chiusa il 24/09 (giro 414)
 
 Misurato il 24/09 (giro 413, dettaglio in `DIARIO.md`). Kit (`conti`, 1334): `.tile-wrap` alto **69**, padding
 `8/0/8/0`, etichetta con line box 24, valore con `margin-top: 0.25rem` (`core.css:5761-5767`). Main di
@@ -10414,7 +10414,7 @@ assi aggiornati. **Cancello identico 4/4.**
 aggiornati. **Resta**: le altre righe della tabella, set per set, col censimento dei consumatori e la guardia per nodo
 sulla posa; prima quelle a sola radice.
 
-## §123 — Versioni aperte dei contenuti nascosti (direttiva utente del 26/09)
+## §123 — Versioni aperte dei contenuti nascosti (direttiva utente del 26/09) — ✅ chiusa il 28/09
 
 Censimento sul DOM (`tools/gate/sonda_nascosti.mjs`, 51 pagine su 51, a 414 e 1334, dati in
 `scratchpad/nascosti/censimento.json`). 41 pagine hanno qualcosa di chiuso, ma su 30 è **solo il footer a xs** (5 voci a
@@ -10629,7 +10629,7 @@ Censimento REST sulle 200 bande: 56 prefissi e suffissi visibili, **56** coerent
   aperta e «Legenda» chiusa (stesso testo segnaposto). Crescita **+360 · +192 · +192 · +168**, identica al kit
   (`sonda_aperto.mjs --solo=#collapse01`). `documentale` apre già il primo; `bacheca` e `bpol/conti` aprono un collapse di filtri.
 
-## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
+## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09) — ✅ chiusa il 27/09
 
 Richiesta dell'utente: vedere se esistono versioni aggiornate delle utility browser su macOS 27, iOS and iPadOS 27 e
 Safari (community Figma). Stato misurato: **nel file non c'è nessuna utility browser** riconoscibile dal nome (ricerca
@@ -10683,7 +10683,7 @@ Effect - Soft` remoto con `Edge=Top`, `ABSOLUTE` `STRETCH/STRETCH` 414×62. ⚠ 
 rifiutata dall'utente, risultava **applicata** (parte 0 tornata a 1622668577, l'impronta di prima delle barre): ripristinate
 su 66 frame (+148 su 63, +54 su `form-esito-01`, 0 sui due menu), cancello di nuovo **2219740741** alla cifra.
 
-## §125 — Larghezze delle bande (26/09)
+## §125 — Larghezze delle bande (26/09) — ✅ chiusa
 
 ✅ Decise e scritte in `CLAUDE.md` (xs 414, sm 768, md 1024, **lg 1440**). Eseguita la migrazione di lg: 51 bande + la banda
 aperta a 1440, sezioni allargate e ricollocate con gli stacchi di prima (160 e 140: ⚠ non gli 80 della regola della
@@ -10695,7 +10695,7 @@ della parte 3 nuova, **1060848150**, perché la riga porta la larghezza. Quattro
 (REST) e sulle page di libreria, nessun alias entrante. Con la board di default a 414 il container fluido è largo 414,
 coerente con `744 · 964 · 1164`, che da sm sono la scatola col padding.
 
-## §126 — Stress test di larghezza (26/09): xs non si adatta, sm/md/lg sì
+## §126 — Stress test di larghezza (26/09): xs non si adatta, sm/md/lg sì — ✅ chiusa il 28/09 (residui nominati e dichiarati)
 
 Metodo (`tools/gate/figma_rest.py sbordi`, `tools/gate/stress_confronto.py`, kit a 11 larghezze con
 `tools/gate/sonda_altezze_larghezze.mjs`): tutte le bande di una banda portate a un bordo del breakpoint in una scrittura,
