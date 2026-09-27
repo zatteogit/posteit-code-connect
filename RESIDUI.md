@@ -10346,8 +10346,8 @@ col solo primo item) —, `gamma` e `cerca-risultati` (la card nascosta è la co
   `tools/gate/__pa.mjs`). Riconosciuti per **contesto** (18 caratteri prima, 12 dopo, dal DOM), non per stringa: la stessa
   frase compare anche fuori dal link. **168 link** portati a sottolineato + `VariableID:9037:24464`, **96 occorrenze non-link**
   riportate allo stato della versione delle 20:36 (una prima passata per stringa ne aveva sottolineate di troppo). Verifica
-  REST: 168/168 e 96/96. Resta **«Visualizza il contenuto nascosto»** di `ui-elements-form`, che in Figma non si trova come
-  testo.
+  REST: 168/168 e 96/96. «Visualizza il contenuto nascosto» non era un link di testo: è il `title` (e il `<title>` dell'SVG) dei link a icona
+  «mostra password», e la sonda l'aveva letto come testo (`textContent` include i `<title>`). Chiusa il 28/09, v. sotto.
 
 ✅ **I 5 commenti chiusi** (28/09, risposta scritta in ogni thread via REST; la spunta la fa l'utente, la REST non risolve):
 1. **`menu` md e `menu-detail` md**: `#content-menu` alto fino al fondo (1258), fondo = solo il velo nero al 50% (il bianco
@@ -10379,6 +10379,29 @@ sm, md e lg; a xs la colonna è a x 2 larga 412, come nel kit. I due set sono ne
 `state=root` resta, dichiarato «nel kit non compare», perché fa da default negli slot. Il cancello ora conta **200 bande**,
 con base **4249262311 · 1137460233 · 4133719857 · 540341935**; il confronto per banda con la versione delle 20:04 dà
 differenze solo sulle quattro `menu` tolte.
+
+✅ **«Visualizza il contenuto nascosto» — le icone degli addon di `text-field`** (28/09, richiesta dell'utente). Nel kit la
+stringa è il `title` dei link a icona dentro `.input-group-addon` (mostra/nascondi password, e l'occhio del riepilogo dopo
+gli asterischi). Gli occhi c'erano già tutti in Figma, al posto giusto e col colore giusto (`#1A1C1E`, 24×24; il riepilogo a
+76,5 contro 77, y identica). A essere diversa era la **geometria dell'addon**, misurata sul DOM
+(`tools/gate/__eye.mjs`, 414 e 1440):
+
+| addon nel kit | icone | dal bordo destro | dall'alto |
+|---|---|---:|---:|
+| `<a>` (`inline-block`, interlinea 28, `.icon` larga 30) | calendario, occhio, posizione | 11 | **9,141** |
+| senza link | cartella (upload) | 11 | 7,5 |
+| `<button class="btn-addon">` | info; l'occhio del login | 12 | 7,5 |
+
+Figma rendeva tutte a 12/7. Su `text-field` (16 varianti) il `Trailing Icon` è ora largo **46** (`8 + 30 + 8`) con
+`paddingBottom` 1 (il bordo dell'addon). Il `container` è largo 30, hugga, e ha il raggio 4 del link. Dentro, un frame
+`link line-box offset` alto 3,28 sta sopra l'icona, legato al booleano nuovo **`has-link`** (default acceso): acceso l'icona
+cade a 9,14, spento a 7,5. Spento su 32 istanze: info 12, cartella 8, euro 8 e l'occhio del login 4. Verificato nel plugin a xs e lg:
+link 11/9,14, cartella e info 11/7,5. Cancello identico 4/4.
+⏸ **Restano due voci con la misura**:
+- **info a 11 invece di 12** (1px): il `.btn-addon` ha una scatola sua. È un carrier diverso, e per 1px non l'ho aggiunto;
+- **gli «€» di «Importo parziale/totale» sono TESTO nell'addon** (`<div class="input-group-addon">&euro;</div>`, 5 nel kit),
+  e Figma ci mette l'icona `069a-euro-symbol-m` (8 istanze su `ui-elements-form`). Il carrier giusto è probabilmente
+  `has-suffix`, da misurare.
 
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 

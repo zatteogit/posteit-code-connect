@@ -1260,3 +1260,9 @@ il carosello: i `keybtn` passano da 122 a 91 di larghezza, il testo va a capo un
 164. Misurato (`tools/gate/sonda_blocchi.mjs <pagina> --larghezze=768,990,991`): **identico a 768 fino a 990**, e a 991 +20 su
 `home`, `brand`, `myposte/index`, `bpol/conti`, `bpol/carte`, più +226 sullo `slick-h-scroll` di `myposte/index`.
 Rimedio nel kit: `breakpoint: 992` (e lo stesso scarto di 1 sugli altri `responsive` scritti sui bordi CSS).
+
+## §49 — Tag troncato `<butto` nel campo password di `login` (28/09)
+
+`pages/posteit-area/login/login.shtml:115` apre `<butto class="btn btn-addon" type="button" …>` e chiude con `</button>`. Il
+browser crea un elemento sconosciuto `butto` con le classi `btn btn-addon`: non è un pulsante, quindi niente tastiera né ruolo.
+Per fortuna rende come il `<button>` degli altri addon (occhio a 12 dal bordo, y 7,5). Rimedio: `<button`.
