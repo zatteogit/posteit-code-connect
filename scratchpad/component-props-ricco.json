@@ -2546,6 +2546,20 @@
     }
    }
   },
+  "23748:10960": {
+   "name": "box-messages-standing",
+   "type": "COMPONENT",
+   "props": {
+    "Heading#23748:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Body#23748:1": {
+     "type": "SLOT",
+     "options": null
+    }
+   }
+  },
   "2250:6299": {
    "name": "list-file-item",
    "type": "COMPONENT_SET",

@@ -93,8 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §35 (carrier di altezza e gap di
-`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §13, §23, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §65-b (catene non standard). ✅ Chiuse il 28/09: §13, §23, §35, §44, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -2416,7 +2415,24 @@ giunzioni**, margini `[70,40,40,40]`, zero sbordi.
 > un'istanza autorata dentro un COMPONENT: le tre larghezze vanno catturate prima e riscritte
 > dopo. E il paint si scrive col **grezzo risolto prima di legare** — è il grezzo che rende.
 
-### 35 · `.button-group`: l'altezza e il gap sono lo STESSO numero, e il carrier non c'è — ⚪ aperta il 05/09, **misurata il 05/09**
+### 35 · ~~`.button-group`: l'altezza e il gap sono lo STESSO numero, e il carrier non c'è~~ — ✅ chiusa il 28/09
+
+> ✅ **Chiusa il 28/09, ri-censita prima (REST, 196 bande) e rimisurata sul kit a 414 e 768.** Il carrier c'era già
+> — `button/margin-bottom` (8, il `margin-bottom` del `.btn`) — ma solo le 68 istanze per banda della vetrina lo
+> usavano, in override; la main portava `component/button/group/margin` (8 a xs, 0 da sm), che è il margine **del
+> contenitore** e vale per il gruppo solo **dentro una card**, dove il kit azzera quello del bottone.
+> - **Main**: `paddingBottom` delle 12 varianti non-flow legato a `button/margin-bottom`, cioè il caso normale del kit.
+> - **Il caso card resta un override esplicito**, fissato nella stessa chiamata su chi lo ereditava: 26 istanze dentro
+>   i componenti di libreria (`card-trendy-*`, `banner-campaign-slide`, esempi di documentazione); sulle bande le altre
+>   erano già legate a mano. Il BOOLEAN proposto dalla voce non si può fare: una property non sceglie **quale
+>   variabile** lega un campo, e un asse per un solo legame raddoppierebbe il set.
+> - **Il difetto vero erano tre istanze per banda**, i corpi di `box-message-default-large` nella vetrina: da sm
+>   rendevano il contenitore **44** dove il kit dà **52**, e il pagamento stava nello slot `Corpo`, in override a
+>   `paddingBottom: 8`. *Due errori che si annullano*: la somma tornava, la distribuzione no. Nel kit il
+>   `btn-container` chiude esattamente il `box-body` e l'unico 8 in più è il suo margine a xs: ora lo slot porta
+>   `component/button/group/margin` e il bottone il suo margine. Contenitori a 52 come il kit, cancello identico alla base.
+> - Descrizione di `component/button/group/margin` riscritta sul ruolo nuovo.
+
 
 Aperta componendo la pillola [3] Modals come **due difetti**; la sonda
 (`scratchpad/sonda-btn-container-regola.mjs`, 50 pagine × 4 larghezze, **1864 `.btn-container`
@@ -2668,7 +2684,15 @@ sotto, e la firma era la solita: un genitore `HUG` di 32 con dentro un figlio da
 Prove: `scratchpad/schermata-ui-elements-form.md` §«Il +44 di `Message` a lg»,
 `scratchpad/message-box2col-kit.json`.
 
-### 44 · `.box-messages-standing` non ha una famiglia Figma — ⚪ aperta il 05/09
+### 44 · ~~`.box-messages-standing` non ha una famiglia Figma~~ — ✅ chiusa il 28/09
+
+> ✅ **Chiusa il 28/09**: confrontate le strutture, lo standing **non** è un valore di `box-message-default-*` — non ha
+> icona, né cornice, né `box-advice`: è una testa (stile `.component/box-messages-standing/heading`, 14/24) e un corpo
+> libero. Quindi è una famiglia sua: componente **`box-messages-standing`** (page Feedback, sezione Messages, blocco
+> COMPONENT) con la property `Heading` e lo slot `Body` (default: l'elenco e il paragrafo del kit). Nato dal frame
+> grezzo, che era già costruito bene; le **8** occorrenze della vetrina (2 per banda) sono ora istanze, col contenuto
+> spostato nello slot. Cancello identico. Template Code Connect `feedback/box-messages-standing.figma.ts`.
+
 
 I due blocchi 4 e 5 della pillola Message sono la stessa `.box-messages-standing`, composta con
 **frame grezzi**: nel file non esiste nessun set che la modelli. Costruita bene — esce **498**

@@ -1,42 +1,12 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «scopertiDeprecati» = set marcati ⛔ nel nome, in attesa di cancellazione dall'interfaccia, esclusi dal verdetto e non dalla vista; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-16T03:37:22.574Z",
+ "quando": "2026-09-27T09:11:34.623Z",
  "pagine": 17,
- "vivi": 267,
- "citati": 258,
+ "vivi": 273,
+ "citati": 271,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
-  {
-   "id": "21679:136207",
-   "name": "content-outcome",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
-  {
-   "id": "21657:13590",
-   "name": "content-cards",
-   "type": "COMPONENT_SET",
-   "page": "Content sections"
-  },
-  {
-   "id": "21834:5589",
-   "name": "content-panel",
-   "type": "COMPONENT_SET",
-   "page": "Content sections"
-  },
-  {
-   "id": "21679:136252",
-   "name": "content-search",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
-  {
-   "id": "22168:122540",
-   "name": "content-stepper",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
   {
    "id": "6428:97579",
    "name": ".carousel-b",
@@ -44,160 +14,90 @@
    "page": "Display"
   },
   {
-   "id": "20359:715",
-   "name": "table-row_anagrafica",
+   "id": "23662:3482",
+   "name": "drilldown-section",
    "type": "COMPONENT_SET",
-   "page": "Display"
+   "page": "Navigation"
   },
   {
-   "id": "20366:676",
-   "name": "table-row_anagrafica-trasposta",
+   "id": "23662:3445",
+   "name": "drilldown-section-obj",
    "type": "COMPONENT_SET",
-   "page": "Display"
+   "page": "Navigation"
   },
   {
-   "id": "20368:676",
-   "name": "table-row_pacchetti",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "20371:679",
-   "name": "table-row_pianeti",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "20371:744",
-   "name": "table-row_poster",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "3966:106084",
-   "name": "progress-profile-level",
-   "type": "COMPONENT",
-   "page": "Feedback"
-  },
-  {
-   "id": "20332:123595",
-   "name": "payments-ppevo",
+   "id": "23304:162613",
+   "name": "ico-pin",
    "type": "COMPONENT",
    "page": "Image assets"
   },
   {
-   "id": "20492:128661",
-   "name": "ico-upload",
-   "type": "COMPONENT",
-   "page": "Image assets"
+   "id": "23693:861",
+   "name": ".doc-callout",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   },
   {
-   "id": "20626:129971",
-   "name": "payments-PagaPp",
+   "id": "23553:120",
+   "name": "safari-status-bar",
    "type": "COMPONENT",
-   "page": "Image assets"
+   "page": "Extra"
+  },
+  {
+   "id": "23627:200",
+   "name": "safari-toolbar",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   }
  ],
  "scopertiProduttivi": [
   {
-   "id": "21679:136207",
-   "name": "content-outcome",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
-  {
-   "id": "21657:13590",
-   "name": "content-cards",
-   "type": "COMPONENT_SET",
-   "page": "Content sections"
-  },
-  {
-   "id": "21834:5589",
-   "name": "content-panel",
-   "type": "COMPONENT_SET",
-   "page": "Content sections"
-  },
-  {
-   "id": "21679:136252",
-   "name": "content-search",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
-  {
-   "id": "22168:122540",
-   "name": "content-stepper",
-   "type": "COMPONENT",
-   "page": "Content sections"
-  },
-  {
    "id": "6428:97579",
    "name": ".carousel-b",
    "type": "COMPONENT",
    "page": "Display"
   },
   {
-   "id": "20359:715",
-   "name": "table-row_anagrafica",
+   "id": "23662:3482",
+   "name": "drilldown-section",
    "type": "COMPONENT_SET",
-   "page": "Display"
+   "page": "Navigation"
   },
   {
-   "id": "20366:676",
-   "name": "table-row_anagrafica-trasposta",
+   "id": "23662:3445",
+   "name": "drilldown-section-obj",
    "type": "COMPONENT_SET",
-   "page": "Display"
+   "page": "Navigation"
   },
   {
-   "id": "20368:676",
-   "name": "table-row_pacchetti",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "20371:679",
-   "name": "table-row_pianeti",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "20371:744",
-   "name": "table-row_poster",
-   "type": "COMPONENT_SET",
-   "page": "Display"
-  },
-  {
-   "id": "3966:106084",
-   "name": "progress-profile-level",
-   "type": "COMPONENT",
-   "page": "Feedback"
-  },
-  {
-   "id": "20332:123595",
-   "name": "payments-ppevo",
+   "id": "23304:162613",
+   "name": "ico-pin",
    "type": "COMPONENT",
    "page": "Image assets"
   },
   {
-   "id": "20492:128661",
-   "name": "ico-upload",
-   "type": "COMPONENT",
-   "page": "Image assets"
+   "id": "23693:861",
+   "name": ".doc-callout",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   },
   {
-   "id": "20626:129971",
-   "name": "payments-PagaPp",
+   "id": "23553:120",
+   "name": "safari-status-bar",
    "type": "COMPONENT",
-   "page": "Image assets"
+   "page": "Extra"
+  },
+  {
+   "id": "23627:200",
+   "name": "safari-toolbar",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   }
  ],
  "scopertiArchivio": [],
  "scopertiDeprecati": [],
  "orfani": [],
  "orfaniDichiarati": [
-  {
-   "id": "3969:30230",
-   "file": "code-connect/feedback/progress-profile-level.figma.ts"
-  },
   {
    "id": "2885:36225",
    "file": "code-connect/section/atoms-carousel-b.figma.ts"
