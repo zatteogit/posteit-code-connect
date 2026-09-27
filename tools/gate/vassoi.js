@@ -20,7 +20,9 @@ for (const p of figma.root.children) {
     const giu = n => {
       for (const c of n.children || []) {
         if (c.type === 'COMPONENT_SET' || c.type === 'COMPONENT') {
-          if (c.layoutMode === 'VERTICAL' || c.layoutMode === 'HORIZONTAL') { c.paddingTop = c.paddingBottom = c.paddingLeft = c.paddingRight = 40; c.itemSpacing = 40; if (c.layoutWrap === 'WRAP') c.counterAxisSpacing = 40 }
+          // ⚠ SOLO il COMPONENT_SET: un COMPONENT singolo è una main, e il suo margine è il componente (28/09 notte:
+          // la prima corsa lo ha scritto su 37 main — +3700 px sulle schermate, ripristinato dalla versione delle 21:52)
+          if (c.type === 'COMPONENT_SET' && (c.layoutMode === 'VERTICAL' || c.layoutMode === 'HORIZONTAL')) { c.paddingTop = c.paddingBottom = c.paddingLeft = c.paddingRight = 40; c.itemSpacing = 40; if (c.layoutWrap === 'WRAP') c.counterAxisSpacing = 40 }
           if (c.type === 'COMPONENT_SET' && neutro(c)) c.fills = []
           if (c.type === 'COMPONENT_SET' && c.parent.layoutMode && c.parent.layoutMode !== 'NONE' && (c.layoutMode === 'VERTICAL' || c.layoutMode === 'HORIZONTAL') && c.layoutWrap !== 'WRAP' && !c.children.some(v => v.layoutSizingHorizontal === 'FILL') && c.layoutSizingHorizontal !== 'HUG') { c.layoutSizingHorizontal = 'HUG'; cont.hug++ }
           cont.set++; continue

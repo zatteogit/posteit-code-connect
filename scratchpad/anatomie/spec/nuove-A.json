@@ -1,0 +1,905 @@
+{
+ "abstract-login": {
+  "key": "abstract-login",
+  "before": "2958:18847",
+  "desc": "L’intestazione della pagina di accesso, nella variante md-lg.",
+  "specimens": [
+   {
+    "set": "2958:18847",
+    "vname": "breakpoint=md-lg",
+    "text": [
+     [
+      "Subtitle",
+      "Entra con le credenziali Poste per gestire i tuoi prodotti"
+     ],
+     [
+      "label",
+      "Non sei registrato? Registrati"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Subtitle",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "link",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 4,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "36/44 semibold, 8 sopra il sottotitolo. Il testo si scrive nel layer Title."
+   ],
+   [
+    "Sottotitolo",
+    "20/28 da md, 16/24 a xs e sm. Si accende con has subtitle."
+   ],
+   [
+    "Link",
+    "Il rimando sotto il testo, 8 di stacco. Si accende con has cta."
+   ],
+   [
+    "Sezione",
+    "40 sopra e sotto, container con 12 ai lati. breakpoint sceglie xs-sm o md-lg."
+   ]
+  ],
+  "id": "24036:165503"
+ },
+ "abstract-logo": {
+  "key": "abstract-logo",
+  "before": "2894:47135",
+  "desc": "L’intestazione con il marchio del prodotto al posto del titolo, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "2894:47135",
+    "vname": "breakpoint=sm",
+    "text": [
+     [
+      "Subtitle",
+      "Semplicemente il futuro. La carta per pagare ovunque, anche online."
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "logo-postepay-brand",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Subtitle",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "fy": 0.15
+   }
+  ],
+  "parts": [
+   [
+    "Logo",
+    "Il marchio del prodotto, istanza dalla library Loghi. 8 sopra il sottotitolo."
+   ],
+   [
+    "Sottotitolo",
+    "20/28 a tutti i breakpoint. Il testo si scrive nel layer Subtitle."
+   ],
+   [
+    "Sezione",
+    "40 sopra e 32 sotto a sm, 24 e 16 a xs. breakpoint sceglie xs, sm o md-lg."
+   ]
+  ],
+  "id": "24036:1994"
+ },
+ "abstract_my-poste": {
+  "key": "abstract_my-poste",
+  "before": "3447:63563",
+  "desc": "L’intestazione dell’area riservata MyPoste, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "3447:63563",
+    "vname": "breakpoint=sm",
+    "text": [
+     [
+      "Greeting and Name",
+      "Ciao Maria"
+     ],
+     [
+      "Last Access Info",
+      "Ultimo accesso mercoledì 22 agosto alle 10:30"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Greeting and Name",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Last Access Info",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "box-message-head-my-poste",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "content-pattern ::after",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 5,
+    "fy": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Saluto",
+    "Saluto e nome 28/42 semibold; da md il saluto va su una riga sua, 20/30."
+   ],
+   [
+    "Ultimo accesso",
+    "14/20, 4 sotto il nome. Si accende con has subtitle."
+   ],
+   [
+    "Box consulente",
+    "box-message-head-my-poste, 40 sotto il titolo a sm, 24 agli altri breakpoint."
+   ],
+   [
+    "Motivo",
+    "content-pattern-reverse chiude la sezione in basso. Si accende con content-pattern."
+   ],
+   [
+    "Sezione",
+    "40 sopra e 64 sotto, 24 sopra a xs. Container con 12 ai lati."
+   ]
+  ],
+  "id": "24036:2090"
+ },
+ "abstract-funnel": {
+  "key": "abstract-funnel",
+  "before": "2287:5937",
+  "desc": "L’intestazione delle pagine di un funnel, mostrata a md con il breadcrumb.",
+  "specimens": [
+   {
+    "set": "2287:5937",
+    "vname": "breakpoint=md",
+    "props": {
+     "h1": "Richiedi il rimborso",
+     "subtitle": "Compila il modulo e invialo online: ti rispondiamo entro 30 giorni."
+    },
+    "text": [
+     [
+      "Label@0",
+      "Home privati"
+     ],
+     [
+      "Label@1",
+      "Assistenza"
+     ],
+     [
+      "Label@2",
+      "Rimborsi"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Breadcrumb",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Lorem ipsum",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Subtitle",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 4,
+    "fy": 0.1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 5,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Breadcrumb",
+    "Da md, sopra il titolo. Si accende con has breadcrumb."
+   ],
+   [
+    "Titolo",
+    "28/42 semibold, 8 sotto. Il testo sta in h1."
+   ],
+   [
+    "Sottotitolo",
+    "20/28. Il testo sta in subtitle; has subtitle lo toglie."
+   ],
+   [
+    "Sezione",
+    "24 sopra e 16 sotto, container con 12 ai lati."
+   ],
+   [
+    "Motivo",
+    "content-pattern accende il motivo decorativo dietro l’intestazione. Spento di default."
+   ]
+  ],
+  "id": "24036:165601"
+ },
+ "abstract-vol": {
+  "key": "abstract-vol",
+  "before": "2935:57382",
+  "desc": "L’intestazione delle pagine di acquisto online (VOL), mostrata a sm con il dettaglio aperto.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "2935:57382",
+    "vname": "breakpoint=sm, accordion=open",
+    "text": [
+     [
+      "Label@0",
+      "Minuti illimitati"
+     ],
+     [
+      "Label@1",
+      "SMS illimitati"
+     ],
+     [
+      "Label@2",
+      "100 Giga in 4G"
+     ],
+     [
+      "Label@3",
+      "Vedi tutti i dettagli dell’offerta"
+     ],
+     [
+      [
+       "cart-detail",
+       "label"
+      ],
+      "Dettaglio offerta"
+     ],
+     [
+      "Units",
+      "6"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Subtitle",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Info",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "cart-detail",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "Included Offer Title",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 6,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "28/42 semibold da sm, 20/28 a xs; 36/44 da md."
+   ],
+   [
+    "Sottotitolo",
+    "12/24, 8 sotto il titolo. Si accende con has subtitle."
+   ],
+   [
+    "Prezzo",
+    "advantage-detail-spec con importo e sconto, accanto all’immagine cart-promo 100×100."
+   ],
+   [
+    "Link",
+    "Apre e chiude il dettaglio dell’offerta. accordion sceglie close o open."
+   ],
+   [
+    "Dettaglio",
+    "Titolo 16/20 semibold e list di voci, 16 sopra. Solo con accordion=open."
+   ],
+   [
+    "Breadcrumb",
+    "Da md, sopra il titolo. Si accende con has breadcrumb."
+   ]
+  ],
+  "id": "24036:165718"
+ },
+ ".content-pattern": {
+  "key": ".content-pattern",
+  "before": "13803:5119",
+  "desc": "Il motivo decorativo delle intestazioni, nelle due forme: in cima e in chiusura.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "13803:5119",
+    "vname": "pattern=01",
+    "w": 480
+   },
+   {
+    "v": "14014:5341",
+    "w": 480
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": null,
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "down",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Motivo",
+    "Il pattern ritagliato, alto 120, dietro l’intestazione. pattern sceglie 01 o 02."
+   ],
+   [
+    "Chiusura",
+    ".content-pattern-reverse: motivo bianco alto 28 che chiude la sezione in basso."
+   ]
+  ],
+  "id": "24036:165881"
+ },
+ "hero-content-double": {
+  "key": "hero-content-double",
+  "before": "15631:5930",
+  "desc": "La sezione con testo e immagine a carosello, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "15631:5930",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Eyebrow",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Heading (pin default: il pop del blocco non tocca .carousel-text-heading)",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Body",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "Media panel",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "carousel-control-wrap",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 6,
+    "fy": 0.05
+   }
+  ],
+  "parts": [
+   [
+    "Eyebrow",
+    "14/20, 8 sotto. Il testo sta in Eyebrow."
+   ],
+   [
+    "Titolo",
+    "24/36 semibold, 24 sotto. Il testo sta in Heading."
+   ],
+   [
+    "Testo",
+    "16/24. Il testo sta in Body."
+   ],
+   [
+    "Media",
+    "Pannello con l’immagine, padding 30/20. Sotto il testo fino a sm, accanto da md."
+   ],
+   [
+    "Controlli",
+    "Frecce precedente e successiva, 30×30, 4 fra loro."
+   ],
+   [
+    "Sezione",
+    "32 sopra e 96 sotto a sm. breakpoint sceglie la resa."
+   ]
+  ],
+  "id": "24036:169362"
+ },
+ "content-outcome": {
+  "key": "content-outcome",
+  "before": "21679:136207",
+  "desc": "La sezione che ospita l’esito di un’operazione, mostrata a xs.",
+  "specimens": [
+   {
+    "v": "21679:136207",
+    "text": [
+     [
+      "Description",
+      "Ora puoi accedere con il tuo account a tutti i servizi online di Poste Italiane."
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "outcome",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Esito",
+    "outcome nello slot wrap: icona, titolo, testo e azioni dell’esito."
+   ],
+   [
+    "Sezione",
+    "content-wrap con container e 12 ai lati; 32 sopra e 40 sotto."
+   ]
+  ],
+  "mode": "xs",
+  "id": "24036:169467"
+ },
+ "content-showcase": {
+  "key": "content-showcase",
+  "before": "23325:141278",
+  "desc": "La sezione che ospita un panel-showcase, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "23325:141278",
+    "vname": "breakpoint=sm",
+    "text": [
+     [
+      "Title",
+      "Il conto che ti segue ovunque"
+     ],
+     [
+      "p@0",
+      "Con Conto BancoPosta gestisci i tuoi risparmi dall’app o in ufficio postale, quando vuoi."
+     ],
+     [
+      "p@1",
+      "Paghi con la carta di debito inclusa, invii bonifici e ricevi lo stipendio o la pensione."
+     ],
+     [
+      "p@2",
+      "Scegli l’offerta più adatta a te e attivala online in pochi minuti."
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "panel-showcase",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Showcase",
+    "panel-showcase nello slot container, largo quanto la colonna."
+   ],
+   [
+    "Sezione",
+    "content con container 744 a sm, 12 ai lati e 24 sotto. breakpoint sceglie la resa."
+   ]
+  ],
+  "id": "24036:169609"
+ },
+ "content-campaign": {
+  "key": "content-campaign",
+  "before": "23325:141765",
+  "desc": "La sezione con il banner di campagna, mostrata a sm.",
+  "mode": "sm",
+  "specimens": [
+   {
+    "set": "23325:141765",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "content-campaign-alfa",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Banner",
+    "Il banner di campagna dentro un content-panel, con immagine e testo."
+   ],
+   [
+    "Sezione",
+    "24 sotto. breakpoint sceglie la resa."
+   ]
+  ],
+  "id": "24036:169703"
+ },
+ "content-cards": {
+  "key": "content-cards",
+  "before": "21657:13590",
+  "desc": "La sezione di card con titolo, mostrata a md.",
+  "specimens": [
+   {
+    "set": "21657:13590",
+    "vname": "wrap=multiwrap",
+    "w": 1000,
+    "props": {
+     "title": "I prodotti per te"
+    },
+    "text": [
+     [
+      "title@0",
+      "Spedire un pacco"
+     ],
+     [
+      "title@1",
+      "Ritirare una raccomandata"
+     ],
+     [
+      "title@2",
+      "Pagare un bollettino"
+     ],
+     [
+      "title@3",
+      "Ricaricare Postepay"
+     ],
+     [
+      "title@4",
+      "Aprire un conto"
+     ],
+     [
+      "title@5",
+      "Richiedere SPID"
+     ],
+     [
+      "title@6",
+      "Prenotare in ufficio"
+     ],
+     [
+      "title@7",
+      "Cercare un ufficio"
+     ],
+     [
+      "title@8",
+      "Tracciare una spedizione"
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@0",
+      "Prepara la spedizione online e consegnala dove preferisci."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@1",
+      "Scegli dove e quando ritirarla."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@2",
+      "Paga online con carta o conto."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@3",
+      "Ricarica la tua carta in pochi secondi."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@4",
+      "Apri il conto online in pochi minuti."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@5",
+      "Richiedi la tua identità digitale."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@6",
+      "Scegli giorno e ora dell’appuntamento."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@7",
+      "Trova l’ufficio più vicino e i suoi orari."
+     ],
+     [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.@8",
+      "Segui il tuo pacco passo dopo passo."
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "content-heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "row-cards@1",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "28/42 semibold, 24 sopra e 8 sotto. Il testo sta in title, has-title lo toglie."
+   ],
+   [
+    "Righe di card",
+    "Slot cards con row-cards: 24 fra le card e fra le righe, card in FILL."
+   ],
+   [
+    "Sezione",
+    "32 in fondo. wrap=multiwrap la mette dentro un content-multiwrap."
+   ]
+  ],
+  "mode": "md",
+  "id": "24036:169841"
+ },
+ "content-panel": {
+  "key": "content-panel",
+  "before": "21834:5589",
+  "desc": "La sezione con un panel a tutta colonna, mostrata a md.",
+  "specimens": [
+   {
+    "set": "21834:5589",
+    "vname": "column=full",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": "panel",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Pannello",
+    "panel nello slot Panel Full o Panel Narrow, padding 24."
+   ],
+   [
+    "Colonna",
+    "column sceglie full, 12 colonne, o narrow, 10 colonne centrate da md."
+   ],
+   [
+    "Sezione",
+    "content-wrap e container con 12 ai lati, 32 sotto."
+   ]
+  ],
+  "mode": "md",
+  "id": "24036:170353"
+ },
+ "content-search": {
+  "key": "content-search",
+  "before": "21679:136252",
+  "desc": "La sezione con la ricerca in testa alla pagina, mostrata a md.",
+  "specimens": [
+   {
+    "v": "21679:136252",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": "abstract-search",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Ricerca",
+    "abstract-search nello slot wrap: titolo e campo di ricerca."
+   ],
+   [
+    "Sezione",
+    "16 sotto la ricerca e 32 in fondo."
+   ]
+  ],
+  "mode": "md",
+  "id": "24036:170441"
+ },
+ "abstract-search": {
+  "key": "abstract-search",
+  "before": "2960:29375",
+  "desc": "L’intestazione con il campo di ricerca, mostrata a xs.",
+  "specimens": [
+   {
+    "set": "2960:29375",
+    "vname": "breakpoint=responsive"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Search prompt",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "text-field-search",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "28/42 semibold, 8 sopra il campo. Il testo sta in Title."
+   ],
+   [
+    "Campo",
+    "text-field-search a tutta larghezza della colonna."
+   ],
+   [
+    "Sezione",
+    "24 sopra e sotto, container con 12 ai lati."
+   ]
+  ],
+  "mode": "xs",
+  "id": "24036:170536"
+ },
+ "content-stepper": {
+  "key": "content-stepper",
+  "before": "22168:122540",
+  "desc": "La sezione con lo stepper di un funnel, mostrata a md.",
+  "specimens": [
+   {
+    "v": "22168:122540",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": "stepper",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Stepper",
+    "stepper nello slot container, 32 sopra."
+   ],
+   [
+    "Sezione",
+    "content-wrap e container con 12 ai lati, 24 sotto."
+   ]
+  ],
+  "mode": "md",
+  "id": "24036:170631"
+ }
+}

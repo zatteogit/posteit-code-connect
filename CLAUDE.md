@@ -1091,6 +1091,16 @@ scrittura non attecchisce» e manda a cercare un no-op che non c'è. Si scrive
 riporta lo stesso numero due volte di fila, il sospettato non è il numero di giri: è che la
 scrittura non sia quella.*
 
+⚠⚠ **Una passata «di presentazione» sui vassoi dei blocchi che scrive layout su un COMPONENT singolo sta scrivendo
+sulla MAIN** (28/09 notte): margine e passo 40 pensati per i set sono finiti su 37 componenti singoli, e 111 schermate
+su 196 sono cresciute. Il ripristino ha chiesto quattro cose, nessuna ovvia: (1) i valori originali si leggono dalla
+**REST con `version=`** — e la versione più recente coincide con lo stato attuale, serve quella PRIMA della scrittura;
+(2) riscrivere un numero **stacca il legame di variabile**, quindi si ricollegano i `boundVariables` letti dalla stessa
+versione; (3) le istanze e i TEXT restano alla misura sbagliata anche a proprietà identiche, e si sbloccano spostando di
+1 il margine della main in una chiamata e rimettendolo nella successiva, più il round-trip dei `characters`; (4) un'istanza
+passata a `FIXED` durante lo stato sbagliato **tiene l'altezza sbagliata** (social-bar su hub-scheda, 80 invece di 53).
+Il cancello delle altezze, confrontato frame per frame con la versione di prima, è l'unica prova che la riparazione è finita.
+
 ### Letture che mentono
 
 - ⚠ **`boundVariables` letto scorrendo i proxy INTERNI DELLE ISTANZE può inventare legami, e non lo
