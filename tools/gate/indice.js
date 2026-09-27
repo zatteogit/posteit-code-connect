@@ -42,6 +42,21 @@ const DESC = {
   'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
+  'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
+  'Links': 'I link: testuali, a leva, con icona.',
+  'Media': 'Immagini, video incorporati e animazioni.',
+  'Summaries & showcases': 'Riepiloghi e vetrine: box di riepilogo, tile, oggetti correlati, vetrine a contenitori, «Cosa ti serve».',
+  'Dividers': 'Il separatore fra blocchi di contenuto.',
+  'Tag': 'Etichette brevi di stato o di categoria.',
+  'Outcome': 'L’esito di un’operazione, positivo o negativo, con i passi successivi.',
+  'Selects': 'La scelta da un elenco.',
+  'Sliders': 'La scelta di un valore o di un intervallo su una scala.',
+  'Uploads': 'Il caricamento di documenti.',
+  'Wayfinding': 'Per orientarsi: breadcrumb, paginazione, liste di contenuti e leve.',
+  'Social': 'I collegamenti ai canali social.',
+  'Modals': 'Le finestre modali.',
+  'Popovers': 'I suggerimenti che si aprono accanto a un elemento.',
+  'Scrim': 'Il velo che copre la pagina sotto un overlay.',
   'Layout': 'Il guscio di pagina e le strutture che reggono la composizione.',
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
@@ -209,7 +224,7 @@ for (const L of LANES) {
 
 // ---------- come si cerca ----------
 const find = F(body, 'chapter · Come si cerca', 'VERTICAL', 40)
-await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo dice già dove cercarlo. Con ⌘F Figma cerca fra i layer di tutto il file. Nell’elenco delle page, i nomi in maiuscolo sono le categorie: ospitano le famiglie piccole e rimandano alle altre, che seguono sotto.')
+await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo dice già dove cercarlo. Con ⌘F Figma cerca fra i layer di tutto il file. Nell’elenco delle page, i nomi in maiuscolo sono le categorie: la loro testata elenca le famiglie, che seguono sotto.')
 const rules = F(find, 'rules', 'HORIZONTAL', GAP)
 const RULES = [
   ['Cerca la classe del kit', 'Il nome del componente ricalca la classe CSS: chi parte dal markup cerca la classe. Dove il nome diverge, la classe sta nell’ultima riga della descrizione, «Kit: …».'],
@@ -246,7 +261,7 @@ async function card(par, p) {
   const na = p.secs.reduce((a, s) => a + s.items.filter(i => i.tier === 'atom').length, 0)
   const meta = n ? n + ' in libreria' + (na ? ' · ' + na + (na === 1 ? ' interno' : ' interni') : '') : p.secs.length + ' sezioni'
   await T(h, meta, '.documentation/meta', V['ink/faint'], 'hug')
-  await T(k, isCat(p.name) ? 'Categoria: qui le famiglie piccole, le altre hanno una page propria.' : DESC[p.name], '.documentation/body', V['ink/muted'], size(p) > WIDE ? 760 : undefined)
+  await T(k, isCat(p.name) ? 'Categoria: descrizione e indice delle sue famiglie, che seguono nell’elenco.' : DESC[p.name], '.documentation/body', V['ink/muted'], size(p) > WIDE ? 760 : undefined)
   rule(k)
   if (p.guides.length) {
     const s = F(k, 'section · Guide', 'VERTICAL', 10)
@@ -267,8 +282,11 @@ async function card(par, p) {
 }
 for (const [gi, G] of GROUPS.entries()) {
   const ch = F(body, 'chapter · ' + G.t, 'VERTICAL', 40)
-  await heading(ch, G.n, G.t, G.d)
-  const mine = pages.filter(p => p.g === gi)
+  const hd = await heading(ch, G.n, G.t, G.d)
+  // la categoria non ha componenti: non fa scheda, il titolo del capitolo porta alla sua testata
+  const catp = pages.find(p => p.g === gi && isCat(p.name))
+  if (catp && catp.head) link(hd.children[1], catp.head)
+  const mine = pages.filter(p => p.g === gi && !isCat(p.name))
   for (const p of mine.filter(p => size(p) > WIDE)) await card(ch, p)
   const grid = F(ch, 'grid', 'HORIZONTAL', GAP)
   const cols = []; for (let c = 0; c < COLS; c++) { const f = F(grid, 'column', 'VERTICAL', GAP); cols.push(f) }

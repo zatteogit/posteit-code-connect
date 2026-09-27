@@ -412,13 +412,16 @@ lavora. Tutto il resto si apre su richiesta.
   page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
-  2. ⚠ **dal 28/09 la disposizione la fa `tools/gate/impagina.js`** (decisione dell'utente: si
-     sfrutta l'orizzontale, col metro del viewport medio — 1440 a zoom 50% = **2880** di tela):
-     testata `page-header` a due colonne larga 2880 in `(0,0)`, sotto le sezioni su **due colonne
-     a mosaico** (gap 160), le guide a sinistra; nelle page di famiglia i blocchi vanno **due per
-     riga** dentro la sezione (frame `blocks`, se il blocco è ≤ 1620). Si rilancia dopo ogni
-     cambio di misura, **dopo** `testate.js`. Foundations e Pages restano fuori, con le loro
-     regole (Foundations in ordine di **lettura**; «Deprecati» in coda);
+  2. ⚠ **dal 28/09 la disposizione la fa `tools/gate/impagina.js`** (decisione dell'utente, con
+     screenshot: il metro è ciò che si vede **a zoom 100%**, 1150–1400 px di tela — *si sfrutta in
+     basso, non a destra*): testata `page-header` larga **1440**, a una colonna, in `(0,0)`; sotto,
+     **una colonna**: prima le guide, poi le sezioni, allineate a sinistra, gap **160**; dentro una
+     SECTION i gruppi impilati con margine 80. ⚠ Una prima lettura («l'orizzontale» come tela da 2880
+     a due colonne) lasciava fuori vista metà pagina: `unaColonna` disfa i frame `blocks` dove restano.
+     Le page di **categoria** (nome in MAIUSCOLO) non hanno componenti: solo testata con descrizione e
+     indice delle famiglie; le famiglie piccole stanno aggregate in page dal nome parlante, mai «other».
+     Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`, poi `indice.js`. Foundations e
+     Pages restano fuori, con le loro regole (Foundations in ordine di **lettura**; «Deprecati» in coda);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;

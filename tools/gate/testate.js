@@ -1,12 +1,14 @@
 // Genera la testata di ogni page di libreria: `page-header · <page>` in (0,0), 1440 di larghezza,
 // bianca come le tavole guida (la versione blu era troppo pesante: rilievo dell'utente, 28/09).
 // Struttura delle page (decisione dell'utente, 28/09): i DIVISORI separano le categorie; la prima
-// page di un gruppo, in MAIUSCOLO, è la page di CATEGORIA (ospita le famiglie piccole e rimanda alle
-// altre); le page seguenti sono le FAMIGLIE grandi. La testata di categoria elenca le sue famiglie,
+// page di un gruppo, in MAIUSCOLO, è la page di CATEGORIA: SENZA componenti, solo descrizione e indice
+// delle famiglie (decisione dell'utente, 28/09); le page seguenti sono le famiglie, e le piccole stanno
+// raggruppate in page dal nome parlante (Body sections, Media, Wayfinding…). La testata di categoria elenca le sue famiglie,
 // quella di famiglia rimanda alla categoria. Come l'Indice è una cache dei nomi: si RIGENERA.
 // Idempotente: toglie la testata vecchia e sposta il resto della page della differenza d'altezza
 // (l'offset applicato sta in sharedPluginData 'posteit/testata-offset' della page).
-const W = 2880, GAP_SOTTO = 160 // 2880 = la tela che uno schermo da 1440 mostra a zoom 50% (rilievo dell'utente, 28/09)
+const W = 1440, GAP_SOTTO = 160 // il metro è la vista di Figma a zoom 100% (1150-1400 px di tela): ciò che sta
+// più a destra non si vede, quindi si va IN BASSO, non a destra (rilievo dell'utente con screenshot, 28/09)
 const SALTA = ['Cover', 'Indice', 'Foundations', 'Pages']
 const DESC = {
   'CONTENT SECTIONS': 'Fasce di pagina già composte: per comporre una pagina si parte da qui.',
@@ -36,6 +38,21 @@ const DESC = {
   'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
+  'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
+  'Links': 'I link: testuali, a leva, con icona.',
+  'Media': 'Immagini, video incorporati e animazioni.',
+  'Summaries & showcases': 'Riepiloghi e vetrine: box di riepilogo, tile, oggetti correlati, vetrine a contenitori, «Cosa ti serve».',
+  'Dividers': 'Il separatore fra blocchi di contenuto.',
+  'Tag': 'Etichette brevi di stato o di categoria.',
+  'Outcome': 'L’esito di un’operazione, positivo o negativo, con i passi successivi.',
+  'Selects': 'La scelta da un elenco.',
+  'Sliders': 'La scelta di un valore o di un intervallo su una scala.',
+  'Uploads': 'Il caricamento di documenti.',
+  'Wayfinding': 'Per orientarsi: breadcrumb, paginazione, liste di contenuti e leve.',
+  'Social': 'I collegamenti ai canali social.',
+  'Modals': 'Le finestre modali.',
+  'Popovers': 'I suggerimenti che si aprono accanto a un elemento.',
+  'Scrim': 'Il velo che copre la pagina sotto un overlay.',
   'Layout': 'Il guscio di pagina e le strutture che reggono la composizione.',
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
@@ -113,7 +130,7 @@ async function testata(p, catPage) {
   const eb = await T(top, (catPage ? catPage.name : isCat(p.name) ? 'CATEGORIA' : 'RISORSE') + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V['accent/info'], 'hug')
   if (catPage && HEAD[catPage.id]) eb.setRangeHyperlink(0, catPage.name.length, { type: 'NODE', value: HEAD[catPage.id] })
   if (indiceRoot) { const t = await T(top, '← Torna all’Indice', '.documentation/label-strong', V['accent/info'], 'hug'); link(t, indiceRoot.id) }
-  const cols = F(h, 'cols', 'HORIZONTAL', 120)
+  const cols = F(h, 'cols', 'VERTICAL', 40)
   const L = F(cols, 'left', 'VERTICAL', 28), R = F(cols, 'right', 'VERTICAL', 28)
   const head = F(L, 'head', 'VERTICAL', 12)
   await T(head, isCat(p.name) ? p.name[0] + p.name.slice(1).toLowerCase() : p.name, '.documentation/display', V['ink/strong'], 'hug')
@@ -126,10 +143,12 @@ async function testata(p, catPage) {
     const r = F(c, 'pills', 'HORIZONTAL', 6, { hug: true })
     for (const k of tiers) if (PILL[k]) { const pl = PILL[k].clone(); r.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
   }
-  const toc = F(R, 'toc', 'VERTICAL', 10)
-  await T(toc, 'IN QUESTA PAGE', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
-  const w = F(toc, 'items', 'HORIZONTAL', 6, { wrap: 6 })
-  for (const c of p.children) {
+  // le categorie non hanno componenti (decisione dell'utente, 28/09): niente sommario vuoto
+  const figli = p.children.filter(c => c !== h)
+  const toc = figli.length ? F(R, 'toc', 'VERTICAL', 10) : null
+  if (toc) await T(toc, 'IN QUESTA PAGE', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
+  const w = toc ? F(toc, 'items', 'HORIZONTAL', 6, { wrap: 6 }) : null
+  for (const c of figli) {
     if (c === h) continue
     if (c.name.startsWith('guide · ')) await chip(w, 'Guida · ' + c.name.slice(8), c.id, V['tier/documentation/surface'], V['tier/documentation/border'])
     else await chip(w, c.name, c.id, V['tier/lane/surface'], V['tier/lane/border'])
@@ -155,7 +174,7 @@ for (const x of pagine.filter(x => x.isCat)) {
   if (!fam.length) continue
   const R = await figma.getNodeByIdAsync(x.h.getSharedPluginData('posteit', 'right'))
   const box = F(R, 'families', 'VERTICAL', 12); R.insertChild(0, box)
-  await T(box, 'LE FAMIGLIE CON UNA PAGE PROPRIA', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
+  await T(box, 'LE FAMIGLIE DI QUESTA CATEGORIA', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
   const grid = F(box, 'grid', 'HORIZONTAL', 16, { wrap: 16 })
   for (const y of fam) {
     const k = F(grid, 'family · ' + y.p.name, 'VERTICAL', 8, { pad: [20, 20, 20, 20] })

@@ -12,14 +12,17 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   CONTENT SECTIONS 8 · Abstract 8 · Hero 3 · ACTION 4 · Buttons 5 · Button groups 4
-#    DISPLAY 15 · Card 33 · Accordions 7 · Boxes 9 · Carousels 12 · Tables & figures 13
-#    Lists 2 · Advantage 4 · FEEDBACK 2 · Progress 8 · Messages 5 · INPUT 6 · Text inputs 7
-#    Toggles 7 · NAVIGATION 11 · Headers 6 · Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 6
-#    OVERLAY 4 · Layout 15 · Image assets 46 · Extra 6  =  274
+#   Abstract 8 · Hero 3 · Body sections 8 · Buttons 5 · Button groups 4 · Links 4 · Card 33
+#    Accordions 7 · Boxes 9 · Carousels 12 · Tables & figures 13 · Lists 2 · Advantage 4
+#    Media 5 · Summaries & showcases 9 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
+#    Outcome 1 · Text inputs 7 · Toggles 7 · Selects 1 · Sliders 4 · Uploads 1 · Headers 6
+#    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 6 · Wayfinding 9 · Social 2 · Modals 2
+#    Popovers 1 · Scrim 1 · Layout 15 · Image assets 46 · Extra 6  =  274
 #
 # ⚠ 28/09 notte: le page sono state riorganizzate (categorie in MAIUSCOLO con le famiglie piccole, una page per ogni
 # famiglia grande, divisori fra i gruppi): colonna page RIGENERATA per id via REST, nessun set entrato né uscito.
+# ⚠ 28/09 notte (2): le categorie restano SENZA componenti; le famiglie piccole passano in page proprie o
+# raggruppate con un nome parlante (Body sections, Media, Summaries & showcases, Wayfinding): rigenerata di nuovo.
 #
 # ⚠ 28/09 sera: + `.doc-prop` (Extra, atom di documentazione per le tavole editoriali), 273 → 274.
 # ⚠ 28/09: RIGENERATA (join per id: 7 set nuovi, zero usciti, zero rinominati): `ico-pin`, `safari-status-bar`,
@@ -76,21 +79,21 @@ Abstract	abstract-funnel	2287:5937
 Abstract	abstract-vol	2935:57382
 Abstract	.content-pattern	13803:5119
 Abstract	.content-pattern-reverse	14014:5341
-CONTENT SECTIONS	content-outcome	21679:136207
-CONTENT SECTIONS	content-showcase	23325:141278
+Body sections	content-outcome	21679:136207
+Body sections	content-showcase	23325:141278
 Hero	hero-intro	12357:2958
 Hero	hero-homepage	3657:96423
 Hero	hero-content-double	15631:5930
-CONTENT SECTIONS	content-campaign	23325:141765
-CONTENT SECTIONS	content-cards	21657:13590
-CONTENT SECTIONS	content-panel	21834:5589
-CONTENT SECTIONS	content-search	21679:136252
-CONTENT SECTIONS	abstract-search	2960:29375
-CONTENT SECTIONS	content-stepper	22168:122540
-ACTION	link	9187:15713
-ACTION	title-link	18625:592
-ACTION	link-lever	11696:282
-ACTION	link-icon	10757:251
+Body sections	content-campaign	23325:141765
+Body sections	content-cards	21657:13590
+Body sections	content-panel	21834:5589
+Body sections	content-search	21679:136252
+Body sections	abstract-search	2960:29375
+Body sections	content-stepper	22168:122540
+Links	link	9187:15713
+Links	title-link	18625:592
+Links	link-lever	11696:282
+Links	link-icon	10757:251
 Button groups	button-group-chip	9187:14817
 Button groups	button-group	9187:14807
 Button groups	button-group-chip-multiple	9187:14846
@@ -107,8 +110,8 @@ Accordions	accordion-item	10711:86
 Accordions	accordion-rich-body	15595:5262
 Accordions	accordion-header-pills	2448:21952
 Accordions	.accordion-indicator	10711:50
-DISPLAY	box-summary	11305:81027
-DISPLAY	summary-field	23398:8000
+Summaries & showcases	box-summary	11305:81027
+Summaries & showcases	summary-field	23398:8000
 Boxes	box-message-frame	2240:6040
 Boxes	box-message-head-my-poste	3447:67134
 Boxes	box-message-rack-file	12377:10458
@@ -163,13 +166,13 @@ Carousels	.carousel-track	19441:4986
 Carousels	hero-homepage-slide	14384:5688
 Carousels	carousel-b-item	2885:36222
 Carousels	.carousel-b	6428:97579
-DISPLAY	divider-separator	10700:13707
-DISPLAY	embed-video	11302:10471
+Dividers	divider-separator	10700:13707
+Media	embed-video	11302:10471
 Lists	list	10725:209
 Lists	list-item	10725:95
-DISPLAY	media	11301:80983
-DISPLAY	media_wizard	11760:2736
-DISPLAY	object-related	11304:10483
+Media	media	11301:80983
+Media	media_wizard	11760:2736
+Summaries & showcases	object-related	11304:10483
 Tables & figures	table-responsive-viewport	10695:83531
 Tables & figures	table	10697:238
 Tables & figures	figure-table	10698:192
@@ -183,18 +186,18 @@ Tables & figures	table-row-bordered	10663:83375
 Tables & figures	table-row-cap	13761:702
 Tables & figures	table-figcaption	10844:10938
 Tables & figures	table-caption	11983:659
-DISPLAY	tile	10718:165
-DISPLAY	tile-content	10717:154
-DISPLAY	tile-field	10612:12945
+Summaries & showcases	tile	10718:165
+Summaries & showcases	tile-content	10717:154
+Summaries & showcases	tile-field	10612:12945
 Advantage	abstract-advantage	12415:18271
 Advantage	advantage-detail-spec-row	3132:45865
 Advantage	advantage-detail-spec-boxed	18462:11905
 Advantage	.advantage-detail-spec-container	631:4648
-DISPLAY	panel-showcase	645:11491
-DISPLAY	.panel-showcase-image	11777:62
-DISPLAY	cosa-ti-serve	2724:29160
-DISPLAY	.animation-objgroup-01	13834:5249
-DISPLAY	.animation-objgroup-02	13835:5249
+Summaries & showcases	panel-showcase	645:11491
+Summaries & showcases	.panel-showcase-image	11777:62
+Summaries & showcases	cosa-ti-serve	2724:29160
+Media	.animation-objgroup-01	13834:5249
+Media	.animation-objgroup-02	13835:5249
 Progress	progress-bar	11822:290
 Progress	stepper	2354:8649
 Progress	steps	11668:221
@@ -203,18 +206,18 @@ Progress	progress-bar-item	11820:284
 Progress	.progress-bar-divider	2141:4988
 Progress	.steps-item	11666:3035
 Progress	.progress-bar-circle	2480:27177
-FEEDBACK	.tag	10706:52
+Tag	.tag	10706:52
 Messages	box-message-default-large	2228:19467
 Messages	box-message-default-medium	2228:20499
 Messages	box-message-default-small	2230:23164
 Messages	box-messages-standing	23748:10960
 Messages	.box-message-default-small-icon	2228:16829
-FEEDBACK	outcome	2438:28389
-INPUT	select	2019:4719
-INPUT	slider	2276:11142
-INPUT	.slider-item-label-container	2276:10896
-INPUT	.slider-item-track	2276:11091
-INPUT	.slider-item	2276:11097
+Outcome	outcome	2438:28389
+Selects	select	2019:4719
+Sliders	slider	2276:11142
+Sliders	.slider-item-label-container	2276:10896
+Sliders	.slider-item-track	2276:11091
+Sliders	.slider-item	2276:11097
 Text inputs	text-field	8841:166211
 Text inputs	text-field-otp	5105:87947
 Text inputs	text-field-search	3993:6893
@@ -229,14 +232,14 @@ Toggles	toggle-single-checkbox-radio	2054:1303
 Toggles	toggle-element-switch	2054:1249
 Toggles	toggle-element-checkbox-radio	2030:5760
 Toggles	square-control	11753:16908
-INPUT	file-upload	3665:27860
-NAVIGATION	.breadcrumbs	6255:190657
-NAVIGATION	.breadcrumbs-item	11805:1531
-NAVIGATION	list-content	587:4441
-NAVIGATION	list-content-item	590:5096
-NAVIGATION	pagination	2250:10427
-NAVIGATION	.pagination-control	2250:10390
-NAVIGATION	.pagination-item	2250:10234
+Uploads	file-upload	3665:27860
+Wayfinding	.breadcrumbs	6255:190657
+Wayfinding	.breadcrumbs-item	11805:1531
+Wayfinding	list-content	587:4441
+Wayfinding	list-content-item	590:5096
+Wayfinding	pagination	2250:10427
+Wayfinding	.pagination-control	2250:10390
+Wayfinding	.pagination-item	2250:10234
 Tabs	tab	11796:1734
 Tabs	tab-vertical	11314:461
 Tabs	tab-tab-item	2442:24153
@@ -256,14 +259,14 @@ Offcanvas	offcanvas-profilo-content	17341:2698
 Offcanvas	.menu-navigazione-item	14808:117170
 Drilldown menu	drilldown-menu	14812:1547
 Drilldown menu	drilldown-layer	18118:2971
-NAVIGATION	navigation-lever-strip	18103:7446
-NAVIGATION	navigation-lever-item	18130:2973
+Wayfinding	navigation-lever-strip	18103:7446
+Wayfinding	navigation-lever-item	18130:2973
 Drilldown menu	drilldown-item	11316:81026
 Drilldown menu	drilldown-separator	11317:460
 Drilldown menu	drilldown-section	23662:3482
 Drilldown menu	drilldown-section-obj	23662:3445
-NAVIGATION	social-bar	11303:80965
-NAVIGATION	.social-icons	2993:2104
+Social	social-bar	11303:80965
+Social	.social-icons	2993:2104
 Footer	footer	2930:20443
 Footer	footer_milano-cortina	7153:133065
 Footer	footer-link	18086:4848
@@ -271,10 +274,10 @@ Footer	footer-social-link	18087:4869
 Footer	footer-accordion-item	14246:119148
 Footer	.footer-social-bar	18087:4936
 Footer	.footer-accordion	18174:432
-OVERLAY	popover	22645:162
-OVERLAY	modal	2610:35267
-OVERLAY	.modal-header	11964:70
-OVERLAY	.scrim	16361:111170
+Popovers	popover	22645:162
+Modals	modal	2610:35267
+Modals	.modal-header	11964:70
+Scrim	.scrim	16361:111170
 Layout	body	12580:47
 Layout	panel	11765:3880
 Layout	content-wrap	12580:40
