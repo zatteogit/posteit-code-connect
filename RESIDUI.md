@@ -93,9 +93,8 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §13 (strutture ripetute),
-§24 (slide autorate), §35 (carrier di altezza e gap di
-`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §23, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §35 (carrier di altezza e gap di
+`.button-group`, L), §44 (`.box-messages-standing`), §65-b (catene non standard). ✅ Chiuse il 28/09: §13, §23, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -964,7 +963,27 @@ un artefatto che sopravvive a una corsa fallita resta li’ per giorni.
 Rimossi. *La pulizia non chiude questa voce: si accumulano da sessioni diverse, e la voce resta
 aperta finché ogni sonda non ha il proprio `finally`.*
 
-### 13. Firme condivise ancora da componentizzare
+### 13. ~~Firme condivise ancora da componentizzare~~ — ✅ chiusa il 28/09
+
+> ✅ **Ri-censita il 28/09, firma per firma.**
+> - **`title + subtitle` di `abstract-default-12col`/`-6col`**: i due set non esistono più, sono confluiti in
+>   `abstract-default` (12/09). Niente da condividere.
+> - **`label-container` di `text-field`, `select`, `text-area`**: è un frame con un testo solo, e lo stile è lo stesso
+>   (`.component/form/label`) in tutte e tre le famiglie. La firma condivisa la porta già lo stile; un componente in più
+>   sarebbe un annidamento senza resa. L'apparente eccezione — tre varianti di `text-area` su `body/medium/regular` — è
+>   l'etichetta **flottante dentro il campo vuoto** (`content=none`), cioè un altro ruolo.
+> - **`Copyright` fra `footer` e `footer_milano-cortina`**: identico nei 12 punti, ma sbagliato in tutti e 12 allo stesso
+>   modo. Nel kit è **un testo solo** (`footer-content-extra.html`, `span.block.fs-small`), in Figma erano tre TEXT in un
+>   frame `WRAP`, che andava a capo solo fra un pezzo e l'altro. Ridotto a un TEXT (`FILL`, centrato, altezza derivata a
+>   xs; `HUG` a destra da sm). A 414 e da sm la resa non cambia (cancello identico, x 38 · largo 339 come il kit); a 360
+>   ora va a capo dove va a capo il kit. Il componente condiviso non serve: la struttura è diventata un nodo.
+> - **Corpo di `card-trendy-single`/`-stretch`**: identico sulle 10 varianti, e il confronto fra fratelli ha trovato due
+>   difetti. (1) Su `single` md dark il `button-group` stava **dentro** `Copy` invece che accanto (nel kit `panel-body` ha
+>   due `row` sorelle, uguali in chiaro e in scuro): spostato. (2) I bottoni stavano in un frame grezzo
+>   `button-group/default › Bottoni`: sostituito su tutte e 10 le varianti da un'istanza di `button-group` (`inline`,
+>   `left`, stessi legami di padding), col bottone spostato nello slot. Etichette delle 12 istanze di `home` intatte,
+>   cancello identico.
+
 
 Il `label-container` delle tre famiglie di input; `Copyright`/`List` fra `footer` e
 `footer-milano-cortina`; il corpo di `card-trendy-single`/`-stretch`; `title + subtitlexx` fra
@@ -1641,7 +1660,11 @@ Chiusa la metà costruttiva (l'asse `Full Width At Xs`, 27/08). Resta che le qua
 consumatrici **non usano `button-group/default`**: il `.btn-container` è un FRAME grezzo, e
 ogni bottone è avvolto in un altro FRAME grezzo **che porta il nome del componente**.
 
-### 24. Le slide autorate in pagina restano frame sciolti
+### 24. ~~Le slide autorate in pagina restano frame sciolti~~ — ✅ chiusa il 28/09
+
+> ✅ **Ri-censita il 28/09 (REST, 196 bande)**: gli slot `Slide` di `hero-homepage` contengono **solo istanze** di
+> `hero-homepage-slide` su tutte le 16 bande che lo usano (`home`, `landing`, `premium`, `milano-cortina`). Nessun frame
+> sciolto resta; la conversione di `home` è stata fatta da un giro successivo.
 
 `home` mette la propria `slide-current` nello slot dell'hero: è contenuto editoriale diverso dal
 default, quindi convertirla in istanza del building block è un lavoro **per schermata**, non uno
