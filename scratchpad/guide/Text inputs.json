@@ -1,89 +1,239 @@
 {
   "page": "Text inputs",
   "guida": "text-field",
-  "set": ["text-field", "text-field-otp", "text-field-search", "text-area"],
+  "set": [
+    "text-field",
+    "text-field-otp",
+    "text-field-search",
+    "text-area"
+  ],
   "occhiello": "INPUT  ·  COMPONENT",
   "titolo": "Text inputs",
-  "intro": "I campi in cui si scrive. Il campo di testo è la base e si arricchisce con le property — prefisso, suffisso, icona o bottone in coda, nota sotto — invece di moltiplicarsi; accanto stanno il codice usa e getta, la ricerca e l’area a più righe. state dice che cosa sta facendo l’utente, feedback che cosa ha risposto la verifica: sono due domande distinte.",
+  "intro": "I campi in cui si scrive. text-field è la base e si estende con le property — prefisso, suffisso, icona o bottone in coda, helper text — invece di moltiplicarsi; accanto ci sono OTP, ricerca e text-area. state è ciò che fa l’utente, feedback l’esito della validazione: due assi distinti.",
   "classi": ".form-group · .control-label · .form-control · .input-group-addon · .input-group-addon-decimals · .note · .has-error · .has-warning · .has-success · .form-otp · .form-searchbar",
   "anatomia": {
     "blocco": "text-field anatomy",
-    "intro": "Etichetta sopra, campo col solo bordo inferiore, gli addon ai lati e la nota sotto."
+    "intro": "Label sopra, campo col solo bordo inferiore, addon ai lati, helper text sotto."
   },
   "configurazioni": {
-    "intro": "Otto configurazioni: le cinque del campo di testo che le schermate usano davvero, e i tre campi specializzati.",
+    "intro": "Otto configurazioni: le cinque di text-field usate nelle schermate e i tre campi specializzati.",
     "voci": [
-      { "nome": "Vuoto",
+      {
+        "nome": "Campo vuoto",
         "set": "text-field",
-        "valori": { "content": "none", "feedback": "none", "state": "default" },
-        "chip": ["content=none"],
-        "testo": "Il campo come lo trova chi compila: etichetta e linea. È la forma più frequente nei moduli." },
-      { "nome": "Con prefisso e nota",
+        "valori": {
+          "content": "none",
+          "feedback": "none",
+          "state": "default"
+        },
+        "chip": [
+          "content=none"
+        ],
+        "testo": "Label e linea, come lo trova chi compila. La forma più frequente nei form."
+      },
+      {
+        "nome": "Prefisso e helper text",
         "set": "text-field",
-        "valori": { "content": "placeholder", "has-prefix": true, "has-supporting-text": true },
-        "chip": ["content=placeholder", "has-prefix:on", "has-supporting-text:on"],
-        "testo": "Il numero di telefono dei moduli: «+39» fisso a sinistra, la nota sotto dice il formato prima che l’utente sbagli." },
-      { "nome": "In errore",
+        "valori": {
+          "content": "placeholder",
+          "has-prefix": true,
+          "has-supporting-text": true
+        },
+        "chip": [
+          "content=placeholder",
+          "has-prefix:on",
+          "has-supporting-text:on"
+        ],
+        "testo": "Il telefono nei form: «+39» fisso a sinistra e l’helper text che indica il formato prima dell’errore."
+      },
+      {
+        "nome": "Errore",
         "set": "text-field",
-        "valori": { "content": "value", "feedback": "error" },
-        "chip": ["content=value", "feedback=error"],
-        "testo": "Il valore c’è ma non passa la verifica: il campo lo tiene, e l’icona d’esito entra nell’etichetta." },
-      { "nome": "Password",
+        "valori": {
+          "content": "value",
+          "feedback": "error"
+        },
+        "chip": [
+          "content=value",
+          "feedback=error"
+        ],
+        "testo": "Il valore non supera la validazione: resta nel campo e l’icona di esito entra nella label."
+      },
+      {
+        "nome": "Password",
         "set": "text-field",
-        "valori": { "content": "value", "has-trailing-icon": true, "has-button": true, "has-link": false },
-        "chip": ["has-trailing-icon:on", "has-button:on", "has-link:off"],
-        "testo": "Il campo del login: in coda un bottone con l’occhio che mostra o nasconde ciò che si è scritto." },
-      { "nome": "Disabilitato",
+        "valori": {
+          "content": "value",
+          "has-trailing-icon": true,
+          "has-button": true,
+          "has-link": false
+        },
+        "chip": [
+          "has-trailing-icon:on",
+          "has-button:on",
+          "has-link:off"
+        ],
+        "testo": "Il campo del login: in coda il bottone con l’occhio mostra o nasconde il testo."
+      },
+      {
+        "nome": "Disabilitato",
         "set": "text-field",
-        "valori": { "state": "disabled", "content": "value" },
-        "chip": ["state=disabled"],
-        "testo": "Un dato che si mostra ma non si cambia qui, come un valore già certificato." },
-      { "nome": "Codice usa e getta",
+        "valori": {
+          "state": "disabled",
+          "content": "value"
+        },
+        "chip": [
+          "state=disabled"
+        ],
+        "testo": "Un dato mostrato ma non modificabile qui, come un valore già certificato."
+      },
+      {
+        "nome": "Codice OTP",
         "set": "text-field-otp",
-        "valori": { "status": "default", "feedback": "none", "has-supporting-text": true },
-        "chip": ["has-supporting-text:on"],
-        "testo": "Otto caselle, una cifra ciascuna; la nota sotto conta i tentativi. Si sceglie solo per i codici ricevuti via SMS o app." },
-      { "nome": "Ricerca",
+        "valori": {
+          "status": "default",
+          "feedback": "none",
+          "has-supporting-text": true
+        },
+        "chip": [
+          "has-supporting-text:on"
+        ],
+        "testo": "Otto caselle, una cifra ciascuna; l’helper text conta i tentativi. Solo per codici ricevuti via SMS o app."
+      },
+      {
+        "nome": "Barra di ricerca",
         "set": "text-field-search",
-        "valori": { "state": "default" },
-        "chip": ["state=default"],
-        "testo": "La barra in testa alle pagine d’indice: alta 60, a pillola, col bottone della lente. Non è un campo di testo con un’icona." },
-      { "nome": "Risposta lunga",
+        "valori": {
+          "state": "default"
+        },
+        "chip": [
+          "state=default"
+        ],
+        "testo": "In testa alle pagine indice: alta 60, a pill, col bottone della lente. Non è un text-field con un’icona."
+      },
+      {
+        "nome": "Text area",
         "set": "text-area",
-        "valori": { "content": "placeholder", "state": "default" },
-        "chip": ["content=placeholder"],
-        "testo": "Per i testi liberi: cornice intera e sei righe visibili, così chi scrive capisce quanto spazio ha." }
+        "valori": {
+          "content": "placeholder",
+          "state": "default"
+        },
+        "chip": [
+          "content=placeholder"
+        ],
+        "testo": "Per testo libero: bordo completo e sei righe visibili, così si capisce quanto spazio c’è."
+      }
     ]
   },
   "uso": {
-    "intro": "Il campo di testo sta in 8 pagine e la ricerca in 5; il codice e l’area a più righe solo nella vetrina dei moduli.",
+    "intro": "text-field è in 8 pagine e la ricerca in 5; OTP e text-area solo nella vetrina ui-elements-form.",
     "righe": [
-      { "voce": "Vuoto", "pagine": "bacheca, form-01, form-02, vol-01 e la vetrina ui-elements-form: 5 pagine.", "perche": "È lo stato di partenza di ogni modulo." },
-      { "voce": "Con prefisso e nota", "pagine": "form-01, landing, premium, vol-01: 4 pagine.", "perche": "Moduli e landing chiedono il telefono, e il formato va detto prima." },
-      { "voce": "In errore", "pagine": "form-01, vol-01: 2 pagine.", "perche": "Nei flussi l’errore arriva dopo l’invio, sul valore già scritto." },
-      { "voce": "Password", "pagine": "login: 1 pagina.", "perche": "Mostrare la password evita di riscriverla alla cieca." },
-      { "voce": "Disabilitato", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessuna schermata censita blocca un campo: si usa solo per dati che l’utente non può toccare." },
-      { "voce": "Codice usa e getta", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Serve nei passaggi di verifica, che le schermate censite non mostrano." },
-      { "voce": "Ricerca", "pagine": "home, assistenza-home, bacheca, documentale, glossario: 5 pagine.", "perche": "Dove l’utente cerca prima di navigare: la home, l’assistenza, gli archivi." },
-      { "voce": "Risposta lunga", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nessun modulo censito chiede un testo libero." }
+      {
+        "voce": "Campo vuoto",
+        "pagine": "bacheca, form-01, form-02, vol-01, ui-elements-form: 5 pagine.",
+        "perche": "Lo stato di partenza di ogni form."
+      },
+      {
+        "voce": "Prefisso e helper text",
+        "pagine": "form-01, landing, premium, vol-01: 4 pagine.",
+        "perche": "Form e landing chiedono il telefono, e il formato va detto prima."
+      },
+      {
+        "voce": "Errore",
+        "pagine": "form-01, vol-01: 2 pagine.",
+        "perche": "Nei flussi l’errore arriva dopo l’invio, sul valore già scritto."
+      },
+      {
+        "voce": "Password",
+        "pagine": "login: 1 pagina.",
+        "perche": "Mostrare la password evita di riscriverla alla cieca."
+      },
+      {
+        "voce": "Disabilitato",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Nessuna schermata blocca un campo: solo per dati che l’utente non può modificare."
+      },
+      {
+        "voce": "Codice OTP",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Serve nei passaggi di verifica, assenti nelle schermate."
+      },
+      {
+        "voce": "Barra di ricerca",
+        "pagine": "home, assistenza-home, bacheca, documentale, glossario: 5 pagine.",
+        "perche": "Dove l’utente cerca prima di navigare: home, assistenza, archivi."
+      },
+      {
+        "voce": "Text area",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Nessun form delle schermate chiede testo libero."
+      }
     ]
   },
   "bande": null,
   "da_fare": {
     "intro": null,
     "coppie": [
-      { "fare": { "testo": "Il formato atteso si dice nella nota sotto il campo, prima che l’utente scriva.", "fonte": "Dal kit", "esempio": { "set": "text-field", "valori": { "content": "placeholder", "has-supporting-text": true } } },
-        "evitare": { "testo": "Affidare il formato al solo placeholder: sparisce alla prima cifra, proprio quando servirebbe.", "fonte": "Raccomandazione", "esempio": null } },
-      { "fare": { "testo": "In errore il campo tiene il valore scritto: si corregge, non si ricomincia.", "fonte": "Dal kit", "esempio": { "set": "text-field", "valori": { "content": "value", "feedback": "error" } } },
-        "evitare": { "testo": "Svuotare il campo in errore: si perde anche la parte giusta e non si vede più che cosa correggere.", "fonte": "Raccomandazione", "esempio": null } },
-      { "fare": { "testo": "Prefissi, valute e unità stanno negli addon (has-prefix, has-suffix), fuori dal testo che l’utente scrive.", "fonte": "Dal kit", "esempio": { "set": "text-field", "valori": { "content": "placeholder", "has-suffix": true } } },
-        "evitare": { "testo": "Chiedere di scrivere «€» o «+39» dentro il campo: il valore arriva sporco e ognuno lo scrive a modo suo.", "fonte": "Raccomandazione", "esempio": null } }
+      {
+        "fare": {
+          "testo": "Indica il formato atteso nell’helper text, prima che l’utente scriva.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "text-field",
+            "valori": {
+              "content": "placeholder",
+              "has-supporting-text": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Affidare il formato al solo placeholder: sparisce alla prima cifra, quando servirebbe.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "In errore il campo mantiene il valore: si corregge, non si ricomincia.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "text-field",
+            "valori": {
+              "content": "value",
+              "feedback": "error"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Svuotare il campo in errore: si perde anche la parte giusta e non si vede che cosa correggere.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Prefissi, valute e unità vanno negli addon (has-prefix, has-suffix), fuori dal testo inserito.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "text-field",
+            "valori": {
+              "content": "placeholder",
+              "has-suffix": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Far scrivere «€» o «+39» nel campo: il valore arriva sporco e ognuno lo scrive a modo suo.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
     ],
     "buone_pratiche": [
-      "L’etichetta sta sopra ed è sempre visibile: il placeholder è un esempio, non un nome.",
-      "A fuoco il bordo inferiore passa da 1 a 2 px blu: basta questo. L’anello arancione (Focus Ring) si vede solo navigando da tastiera.",
-      "Per cercare usa text-field-search: altezza, forma e bottone cambiano insieme, e un campo di testo con la lente non li imita.",
-      "Nel codice usa e getta le caselle stanno a 4 l’una dall’altra fino a sm e a 8 da md: le otto caselle devono entrare anche nella colonna più stretta."
+      "La label sta sopra ed è sempre visibile: il placeholder è un esempio, non un nome.",
+      "In focus il bordo inferiore passa a 2 px blu. Il focus ring arancione compare solo navigando da tastiera.",
+      "Per cercare usa text-field-search: altezza, forma e bottone cambiano insieme.",
+      "Nell’OTP le caselle sono distanziate 4 fino a sm e 8 da md, così entrano anche nella colonna più stretta."
     ]
   }
 }

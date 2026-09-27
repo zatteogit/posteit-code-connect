@@ -8,19 +8,19 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Embed video",
-    "intro": "Il riquadro del video in 16:9: prende la larghezza della colonna e ne ricava l’altezza. Serve sia al video caricato sul sito sia a quello di YouTube; in tavola si sceglie solo che cosa mostra il riquadro, prima o durante la riproduzione.",
+    "intro": "Il player video in 16:9: prende la larghezza della colonna e ne ricava l’altezza. Vale per i video del sito e per YouTube; in tavola si sceglie solo lo stato, prima o durante la riproduzione.",
     "classi": ".embed-responsive · .embed-responsive-16by9 · .embed-responsive-item",
     "anatomia": {
       "blocchi": [
         "embed-video anatomy"
       ],
-      "intro": "Il riquadro, il comando al centro e i controlli a filo del fondo: gli ultimi due non compaiono mai insieme."
+      "intro": "Il play centrale e i controlli non compaiono mai insieme."
     },
     "configurazioni": {
-      "intro": "Due momenti dello stesso video.",
+      "intro": "Due stati dello stesso video.",
       "voci": [
         {
-          "nome": "Video da avviare",
+          "nome": "Prima dell’avvio",
           "set": "embed-video",
           "valori": {
             "show-play": true,
@@ -30,10 +30,10 @@
             "show-play:on",
             "show-controls:off"
           ],
-          "testo": "Il riquadro prima dell’avvio, col comando al centro: dice che lì c’è un video."
+          "testo": "Il player col play al centro: segnala che lì c’è un video."
         },
         {
-          "nome": "Video in riproduzione",
+          "nome": "In riproduzione",
           "set": "embed-video",
           "valori": {
             "show-play": false,
@@ -43,17 +43,17 @@
             "show-play:off",
             "show-controls:on"
           ],
-          "testo": "Il comando centrale sparisce e compaiono i controlli in fondo."
+          "testo": "Il play centrale sparisce e compaiono i controlli in basso."
         }
       ]
     },
     "uso": {
-      "intro": "Il video compare su una pagina sola, nella scheda editoriale degli hub.",
+      "intro": "Il video compare in una sola pagina, la scheda editoriale degli hub.",
       "righe": [
         {
-          "voce": "Video da avviare · Video in riproduzione",
+          "voce": "Prima dell’avvio · In riproduzione",
           "pagine": "hub-scheda: 1 pagina",
-          "perche": "La scheda porta due video, uno di YouTube e uno del sito: un contenuto che si spiega meglio mostrandolo."
+          "perche": "La scheda porta due video, uno da YouTube e uno del sito: un contenuto che si spiega meglio mostrandolo."
         }
       ]
     },
@@ -74,14 +74,14 @@
             }
           },
           "evitare": {
-            "testo": "Fissare un’altezza al riquadro: a un’altra larghezza compaiono bande nere o il video viene tagliato.",
+            "testo": "Fissare l’altezza del player: a un’altra larghezza compaiono barre nere o il video viene tagliato.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Dai al video un titolo sopra e, per il video del sito, il link alla trascrizione sotto.",
+            "testo": "Metti un titolo sopra il video e, per i video del sito, il link alla trascrizione sotto.",
             "fonte": "Dal kit",
             "esempio": null
           },
@@ -95,7 +95,7 @@
       "buone_pratiche": [
         "Il video sta in un contenitore, come il resto del contenuto editoriale della scheda.",
         "Prevedi i sottotitoli: nel kit il video del sito li carica in italiano, attivi di default.",
-        "Il comando al centro è un segnaposto: il player vero lo disegnano il browser o YouTube."
+        "Il play al centro è un placeholder: il player vero lo disegnano il browser o YouTube."
       ]
     }
   },
@@ -109,20 +109,20 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Media",
-    "intro": "Un’illustrazione accanto a un messaggio breve. media è il blocco semplice, con l’illustrazione a sinistra; media_wizard è la sua versione per i contenitori dei percorsi guidati, che sul telefono si impila e può portare un bottone.",
+    "intro": "Un’illustrazione accanto a un messaggio breve. media è il blocco semplice, con l’illustrazione a sinistra; media_wizard è la versione per i contenitori dei percorsi guidati: a xs va in colonna e può avere un bottone.",
     "classi": ".media · .media-left · .media-right · .media-object · .media-wizard",
     "anatomia": {
       "blocchi": [
         "media anatomy",
         "media_wizard anatomy"
       ],
-      "intro": "In tutti e due un’illustrazione e un testo; media_wizard aggiunge il bottone e sceglie come disporli."
+      "intro": "Illustrazione e testo in tutti e due; media_wizard aggiunge il bottone e sceglie il layout."
     },
     "configurazioni": {
-      "intro": "Quattro configurazioni: una per media, tre per media_wizard, dove si sceglie la disposizione, la misura dell’illustrazione e se c’è un’azione.",
+      "intro": "Quattro configurazioni: una per media, tre per media_wizard, dove si scelgono layout, misura dell’illustrazione e bottone.",
       "voci": [
         {
-          "nome": "Messaggio illustrato",
+          "nome": "Media base",
           "set": "media",
           "valori": {
             "family": "object"
@@ -130,10 +130,10 @@
           "chip": [
             "family=object"
           ],
-          "testo": "Titolo e frase con l’illustrazione a sinistra: rimanda altrove, e nel kit ha accanto la lista dei link a cui porta."
+          "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove: nel kit ha accanto la lista dei link."
         },
         {
-          "nome": "Rinvio",
+          "nome": "Wizard senza bottone",
           "set": "media_wizard",
           "valori": {
             "layout": "media",
@@ -146,10 +146,10 @@
             "image-size=small",
             "has-button:off"
           ],
-          "testo": "Illustrazione piccola e nessun bottone: il link sta nel testo. Serve a dire «questa non è la strada giusta per te»."
+          "testo": "Illustrazione piccola, link nel testo. Serve a dire «questa non è la strada giusta per te»."
         },
         {
-          "nome": "Invito con azione",
+          "nome": "Wizard in colonna",
           "set": "media_wizard",
           "valori": {
             "layout": "grid",
@@ -162,10 +162,10 @@
             "image-size=large",
             "has-button:on"
           ],
-          "testo": "Illustrazione grande in colonna e un bottone sotto il testo: il blocco chiede di fare una cosa."
+          "testo": "Illustrazione grande sopra, bottone sotto il testo: il blocco chiede di fare una cosa."
         },
         {
-          "nome": "Invito all’accesso",
+          "nome": "Wizard affiancato con bottone",
           "set": "media_wizard",
           "valori": {
             "layout": "media",
@@ -183,33 +183,33 @@
       ]
     },
     "uso": {
-      "intro": "Blocchi rari: ognuno compare su una o due pagine.",
+      "intro": "Blocchi rari: ognuno compare in una o due pagine.",
       "righe": [
         {
-          "voce": "Messaggio illustrato",
+          "voce": "Media base",
           "pagine": "assistenza-chiamaci, home: 2 pagine",
-          "perche": "«Cliente business?»: rimanda l’utente all’assistenza dedicata."
+          "perche": "«Cliente business?»: rimanda all’assistenza dedicata."
         },
         {
-          "voce": "Rinvio",
+          "voce": "Wizard senza bottone",
           "pagine": "assistenza-recupero-credenziali: 1 pagina",
-          "perche": "«Sei un utente business?»: chi è nel recupero sbagliato viene mandato al sito giusto."
+          "perche": "«Sei un utente business?»: manda al sito giusto chi è nel recupero sbagliato."
         },
         {
-          "voce": "Invito con azione",
+          "voce": "Wizard in colonna",
           "pagine": "cerca-risultati: 1 pagina",
           "perche": "«Aiutaci a migliorare»: in fondo ai risultati propone il sondaggio."
         },
         {
-          "voce": "Invito all’accesso",
+          "voce": "Wizard affiancato con bottone",
           "pagine": "Nessuna tavola: nel kit sta solo nella vetrina dei componenti applicativi.",
-          "perche": "Propone di accedere per non compilare i dati a mano."
+          "perche": "Propone il login per non compilare i dati a mano."
         }
       ]
     },
     "bande": {
-      "xs": "media_wizard: illustrazione e testo si impilano e si centrano. media resta affiancato.",
-      "sm": "Illustrazione accanto al testo in tutti e due.",
+      "xs": "media_wizard: illustrazione e testo in colonna, centrati. media resta affiancato.",
+      "sm": "Illustrazione accanto al testo in entrambi.",
       "md": "Come sm.",
       "lg": "Come sm."
     },
@@ -231,7 +231,7 @@
             }
           },
           "evitare": {
-            "testo": "Ricavarlo da media: sul telefono media non si impila, e il testo resta schiacciato accanto all’illustrazione.",
+            "testo": "Ricavarlo da media: a xs media non va in colonna e il testo resta schiacciato accanto all’illustrazione.",
             "fonte": "Dal kit",
             "esempio": null
           }
@@ -258,10 +258,10 @@
         }
       ],
       "buone_pratiche": [
-        "L’illustrazione dice il tema, il testo dice la cosa: non devono ripetersi.",
-        "Titolo breve, una domanda o un invito: il blocco si legge in un colpo d’occhio.",
+        "L’illustrazione dà il tema, il testo il contenuto: non si ripetono.",
+        "Titolo breve, una domanda o un invito.",
         "media occupa mezza riga: nel kit l’altra metà porta i link a cui rimanda.",
-        "Illustrazioni dalla library: quando manca quella esatta, un’equivalente alla stessa misura."
+        "Illustrazioni dalla library: se manca quella esatta, un’equivalente alla stessa misura."
       ]
     }
   }

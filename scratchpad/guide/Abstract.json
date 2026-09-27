@@ -1,116 +1,247 @@
 {
   "page": "Abstract",
   "guida": "abstract",
-  "set": ["abstract-default", "abstract-funnel", "abstract_my-poste", "abstract-vol", "abstract-login", "abstract-logo"],
+  "set": [
+    "abstract-default",
+    "abstract-funnel",
+    "abstract_my-poste",
+    "abstract-vol",
+    "abstract-login",
+    "abstract-logo"
+  ],
   "occhiello": "CONTENT SECTIONS  ·  CONTENT",
   "titolo": "Abstract",
-  "intro": "L’intestazione di pagina: dice dove si è e che cosa si fa qui, prima del contenuto. C’è una forma generica, abstract-default, che copre quasi tutte le pagine accendendo e spegnendo le sue parti; le altre esistono solo dove la pagina chiede qualcosa che la generica non ha — il passo di un flusso, il saluto dell’area clienti, il riepilogo VOL, l’accesso, il logo di brand.",
+  "intro": "L’intestazione di pagina, sopra il contenuto: breadcrumb, titolo e sottotitolo. abstract-default copre quasi tutte le pagine accendendo e spegnendo le sue parti. Gli altri set servono solo dove la pagina chiede qualcosa in più: il passo di un funnel, il saluto di My Poste, il riepilogo VOL, il login, il logo di brand.",
   "classi": "#content-abstract · .abstract · .abstract-heading · .abstract-subtitle · .content-pattern · .display-pop",
   "anatomia": {
     "blocco": "abstract-default anatomy",
-    "intro": "Le parti dell’intestazione generica, da sm in su: ognuna si toglie con la sua property, nessuna si cancella a mano."
+    "intro": "Ogni parte si accende o si spegne con la sua property, non si cancella a mano."
   },
   "configurazioni": {
-    "intro": "Prima si sceglie il set dal tipo di pagina, poi si spengono le parti che la pagina non usa. Queste sono le otto combinazioni che il kit rende davvero.",
+    "intro": "Prima scegli il set in base al tipo di pagina, poi spegni le parti che non servono. Le combinazioni che il kit usa sono otto.",
     "voci": [
       {
         "nome": "Pagina informativa",
         "set": "abstract-default",
-        "valori": { "breakpoint": "md-lg", "has breadcrumb": true, "has subtitle": true, "has body text": false, "has button": false },
-        "chip": ["has breadcrumb:on", "has subtitle:on", "has button:off"],
-        "testo": "Titolo e sottotitolo, senza bottoni. È il caso di gran lunga più frequente: la pagina si spiega da sola, l’azione sta più giù."
+        "valori": {
+          "breakpoint": "md-lg",
+          "has breadcrumb": true,
+          "has subtitle": true,
+          "has body text": false,
+          "has button": false
+        },
+        "chip": [
+          "has breadcrumb:on",
+          "has subtitle:on",
+          "has button:off"
+        ],
+        "testo": "Titolo e sottotitolo, senza bottoni. È il caso più frequente: l’azione sta nel contenuto."
       },
       {
-        "nome": "Area personale con colonna",
+        "nome": "Con slot Side",
         "set": "abstract-default",
-        "valori": { "breakpoint": "md-lg", "has-side": true, "has subtitle": false },
-        "chip": ["has-side:on", "has subtitle:off"],
-        "testo": "Accanto al titolo una seconda colonna, nello slot Side: nel kit il canale e la data dell’ultimo accesso. Se il contenuto non ci sta, la riga va a capo da sola."
+        "valori": {
+          "breakpoint": "md-lg",
+          "has-side": true,
+          "has subtitle": false
+        },
+        "chip": [
+          "has-side:on",
+          "has subtitle:off"
+        ],
+        "testo": "Una seconda colonna accanto al titolo, nello slot Side: nel kit canale e data dell’ultimo accesso. Se non c’è spazio va a capo."
       },
       {
         "nome": "Solo breadcrumb",
         "set": "abstract-default",
-        "valori": { "breakpoint": "md-lg", "has-title": false, "has subtitle": false },
-        "chip": ["has-title:off"],
-        "testo": "Per le pagine di dettaglio che hanno già un titolo nel contenuto, come il messaggio aperto in bacheca. Spegne l’intera riga del titolo, non solo il testo."
+        "valori": {
+          "breakpoint": "md-lg",
+          "has-title": false,
+          "has subtitle": false
+        },
+        "chip": [
+          "has-title:off"
+        ],
+        "testo": "Per le pagine di dettaglio che hanno già il titolo nel contenuto, come il messaggio aperto in bacheca. Spegne tutta la riga del titolo."
       },
       {
-        "nome": "Con l’onda",
+        "nome": "Con onda",
         "set": "abstract-default",
-        "valori": { "breakpoint": "md-lg", "content-pattern": true },
-        "chip": ["content-pattern:on"],
-        "testo": "L’onda azzurra che sporge sotto l’intestazione. Non occupa spazio: il blocco che segue non si sposta."
+        "valori": {
+          "breakpoint": "md-lg",
+          "content-pattern": true
+        },
+        "chip": [
+          "content-pattern:on"
+        ],
+        "testo": "L’onda azzurra che sporge sotto l’intestazione. È fuori dal flusso: il blocco successivo non si sposta."
       },
       {
-        "nome": "Passo di un flusso",
+        "nome": "Passo di funnel",
         "set": "abstract-funnel",
-        "valori": { "breakpoint": "md", "has breadcrumb": true, "has subtitle": false },
-        "chip": ["has subtitle:off"],
-        "testo": "Titolo e sottotitolo si scrivono dalle property h1 e subtitle, così ogni passo cambia testo senza entrare nell’istanza."
+        "valori": {
+          "breakpoint": "md",
+          "has breadcrumb": true,
+          "has subtitle": false
+        },
+        "chip": [
+          "has subtitle:off"
+        ],
+        "testo": "Titolo e sottotitolo si scrivono dalle property h1 e subtitle: ogni passo cambia testo senza entrare nell’istanza."
       },
       {
-        "nome": "Home dell’area clienti",
+        "nome": "Home My Poste",
         "set": "abstract_my-poste",
-        "valori": { "breakpoint": "lg", "content-pattern": true },
-        "chip": ["breakpoint=lg"],
-        "testo": "Il saluto a sinistra e il box del consulente a destra. Ha un’altra impaginazione, per questo è un set suo e non un’opzione della generica."
+        "valori": {
+          "breakpoint": "lg",
+          "content-pattern": true
+        },
+        "chip": [
+          "breakpoint=lg"
+        ],
+        "testo": "Saluto a sinistra, box del consulente a destra. Ha un layout diverso, per questo è un set a parte."
       },
       {
         "nome": "Flusso VOL",
         "set": "abstract-vol",
-        "valori": { "breakpoint": "md", "accordion": "close" },
-        "chip": ["accordion=close"],
-        "testo": "Porta il riepilogo dell’offerta — nome, validità, prezzo — e il dettaglio che si apre. accordion=open serve a mostrare il dettaglio aperto, non a un’altra pagina."
+        "valori": {
+          "breakpoint": "md",
+          "accordion": "close"
+        },
+        "chip": [
+          "accordion=close"
+        ],
+        "testo": "Riepilogo dell’offerta (nome, validità, prezzo) con il dettaglio apribile. accordion=open serve a mostrare il dettaglio aperto."
       },
       {
-        "nome": "Accesso",
+        "nome": "Login",
         "set": "abstract-login",
-        "valori": { "breakpoint": "md-lg", "has subtitle": true, "has cta": true },
-        "chip": ["has cta:on"],
-        "testo": "Tutto centrato, col link al mondo business sotto il sottotitolo. Per le pagine di brand, dove al posto del titolo c’è il logo, c’è abstract-logo."
+        "valori": {
+          "breakpoint": "md-lg",
+          "has subtitle": true,
+          "has cta": true
+        },
+        "chip": [
+          "has cta:on"
+        ],
+        "testo": "Tutto centrato, con il link all’area business sotto il sottotitolo. Per le pagine di brand, con il logo al posto del titolo, c’è abstract-logo."
       }
     ]
   },
   "uso": {
-    "intro": "Le intestazioni della famiglia compaiono in 21 pagine del kit; abstract-default da sola in 13.",
+    "intro": "La famiglia compare in 21 pagine del kit; abstract-default da sola in 13.",
     "righe": [
-      { "voce": "Pagina informativa", "pagine": "approfondimento, documentale, glossario, hub, PosteID, appuntamenti, recupero credenziali: 8 pagine", "perche": "Pagine di contenuto e di servizio: il titolo orienta, l’azione vive nel corpo." },
-      { "voce": "Area personale con colonna", "pagine": "bpol/conti, bpol/carte: 2 pagine", "perche": "Chi entra nel conto deve vedere subito da dove e quando ha fatto l’ultimo accesso." },
-      { "voce": "Solo breadcrumb", "pagine": "bacheca-messaggio: 1 pagina", "perche": "Il titolo è l’oggetto del messaggio, che sta nel contenuto." },
-      { "voce": "Con l’onda", "pagine": "assistenza-recupero-credenziali (con abstract-default), form-02 (con abstract-funnel), index (con abstract_my-poste); profilo la usa rovesciata: 4 pagine", "perche": "Stacca un’intestazione su fondo pieno dal pannello che segue." },
-      { "voce": "Passo di un flusso", "pagine": "form-01, form-02, form-privacy, form-esito-01: 4 pagine", "perche": "Nei moduli il titolo cambia a ogni passo e il breadcrumb riporta indietro." },
-      { "voce": "Home dell’area clienti", "pagine": "index: 1 pagina", "perche": "È l’unica pagina che accoglie l’utente per nome." },
-      { "voce": "Flusso VOL", "pagine": "vol-01: 1 pagina", "perche": "Chi compra deve avere sempre sotto gli occhi che cosa sta comprando e a che prezzo." },
-      { "voce": "Accesso", "pagine": "login: 1 pagina (abstract-logo: brand, 1 pagina)", "perche": "Una pagina senza contesto da mostrare: conta solo l’invito ad accedere." }
+      {
+        "voce": "Pagina informativa",
+        "pagine": "approfondimento, documentale, glossario, hub, PosteID, appuntamenti, recupero credenziali: 8 pagine",
+        "perche": "Pagine di contenuto e di servizio: il titolo orienta, l’azione sta nel contenuto."
+      },
+      {
+        "voce": "Con slot Side",
+        "pagine": "bpol/conti, bpol/carte: 2 pagine",
+        "perche": "Entrando nel conto si vede subito da dove e quando è stato fatto l’ultimo accesso."
+      },
+      {
+        "voce": "Solo breadcrumb",
+        "pagine": "bacheca-messaggio: 1 pagina",
+        "perche": "Il titolo è l’oggetto del messaggio, che sta nel contenuto."
+      },
+      {
+        "voce": "Con onda",
+        "pagine": "assistenza-recupero-credenziali (con abstract-default), form-02 (con abstract-funnel), index (con abstract_my-poste); profilo la usa rovesciata: 4 pagine",
+        "perche": "Separa un’intestazione su fondo pieno dal pannello che segue."
+      },
+      {
+        "voce": "Passo di funnel",
+        "pagine": "form-01, form-02, form-privacy, form-esito-01: 4 pagine",
+        "perche": "Nei moduli il titolo cambia a ogni passo e il breadcrumb riporta indietro."
+      },
+      {
+        "voce": "Home My Poste",
+        "pagine": "index: 1 pagina",
+        "perche": "È l’unica pagina che saluta l’utente per nome."
+      },
+      {
+        "voce": "Flusso VOL",
+        "pagine": "vol-01: 1 pagina",
+        "perche": "Durante l’acquisto l’offerta e il prezzo restano sempre in vista."
+      },
+      {
+        "voce": "Login",
+        "pagine": "login: 1 pagina (abstract-logo: brand, 1 pagina)",
+        "perche": "Non c’è contesto da mostrare: conta solo l’invito ad accedere."
+      }
     ]
   },
   "bande": {
-    "xs": "Titolo 28/42. Il breadcrumb non c’è: nel kit sta in una colonna hidden-xs.",
-    "sm": "Titolo 28/42, breadcrumb ancora nascosto (hidden-sm).",
+    "xs": "Titolo 28/42. Niente breadcrumb.",
+    "sm": "Titolo 28/42, breadcrumb ancora nascosto.",
     "md": "Compare il breadcrumb; titolo 36/44.",
-    "lg": "Titolo 48/56. In abstract-default md e lg sono la stessa variante (md-lg): cambia la tipografia, non la struttura."
+    "lg": "Titolo 48/56. In abstract-default md e lg sono la stessa variante (md-lg): cambia solo la tipografia."
   },
   "da_fare": {
     "intro": null,
     "coppie": [
       {
-        "fare": { "testo": "Per togliere una parte spegni la sua property (has breadcrumb, has subtitle, has button): la spaziatura si ricompone da sola.", "fonte": "Raccomandazione", "esempio": { "set": "abstract-default", "valori": { "breakpoint": "md-lg", "has button": false } } },
-        "evitare": { "testo": "Svuotare il testo o nascondere il layer a mano: la riga resta alta quanto il contenuto nascosto e sotto l’intestazione compare un vuoto.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Per togliere una parte spegni la sua property (has breadcrumb, has subtitle, has button): la spaziatura si ricompone.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "abstract-default",
+            "valori": {
+              "breakpoint": "md-lg",
+              "has button": false
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Svuotare il testo o nascondere il layer a mano: la riga resta alta e sotto l’intestazione compare un vuoto.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       },
       {
-        "fare": { "testo": "Metti il breadcrumb anche se sul telefono non si vede: da md in su è la via di ritorno.", "fonte": "Dal kit", "esempio": { "set": "abstract-default", "valori": { "breakpoint": "md-lg", "has breadcrumb": true } } },
-        "evitare": { "testo": "Ricostruire il percorso nel sottotitolo per compensare: sul telefono lo si legge due volte appena il breadcrumb torna.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Metti sempre il breadcrumb, anche se a xs non si vede: da md è la via di ritorno.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "abstract-default",
+            "valori": {
+              "breakpoint": "md-lg",
+              "has breadcrumb": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Ripetere il percorso nel sottotitolo per compensare: da md si legge due volte.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       },
       {
-        "fare": { "testo": "Accendi l’onda e lascia il blocco successivo dov’è: l’onda sporge 120 sotto l’intestazione, fuori dal flusso, senza spingere niente.", "fonte": "Dal kit", "esempio": { "set": "abstract-default", "valori": { "breakpoint": "md-lg", "content-pattern": true } } },
-        "evitare": { "testo": "Aggiungere spazio sotto l’intestazione per «fare posto» all’onda: l’onda è decorativa e fuori dal flusso, lo spazio in più resta vuoto quando la si spegne.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Accendi l’onda e lascia il blocco successivo dov’è: sporge 120 sotto l’intestazione senza spingere niente.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "abstract-default",
+            "valori": {
+              "breakpoint": "md-lg",
+              "content-pattern": true
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Aggiungere spazio sotto l’intestazione per fare posto all’onda: quando la spegni, resta un vuoto.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       }
     ],
     "buone_pratiche": [
-      "Un titolo per pagina, e lo porta l’intestazione: il contenuto sotto parte dai titoli di sezione.",
-      "Il sottotitolo spiega che cosa si può fare qui, non ripete il titolo.",
-      "I bottoni nell’intestazione solo quando l’azione è la ragione della pagina; altrimenti stanno nel corpo.",
-      "Prima di staccare un’istanza per un caso nuovo, controlla se un set della famiglia lo copre già."
+      "Un solo titolo per pagina, nell’intestazione: sotto partono i titoli di sezione.",
+      "Il sottotitolo dice che cosa si può fare nella pagina, non ripete il titolo.",
+      "Bottoni nell’intestazione solo se l’azione è lo scopo della pagina; altrimenti vanno nel contenuto.",
+      "Prima di staccare un’istanza, controlla se un altro set della famiglia copre già il caso."
     ]
   }
 }

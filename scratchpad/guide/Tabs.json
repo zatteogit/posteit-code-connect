@@ -7,17 +7,17 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Tabs",
-  "intro": "Linguette per mostrare un contenuto alla volta senza cambiare pagina. Due forme: la barra orizzontale, sopra il contenuto, per poche etichette brevi; la colonna verticale, accanto, quando le voci sono tante o lunghe. La colonna esiste solo da sm: sul telefono diventa una select.",
+  "intro": "Tab per mostrare un contenuto alla volta senza cambiare pagina. Due forme: la tab bar sopra il contenuto, per poche label brevi; tab-vertical accanto al contenuto, per voci numerose o lunghe. tab-vertical esiste solo da sm: a xs diventa una select.",
   "classi": ".default-nav-tabs-container · .default-nav-tabs · .vertical-nav-tabs · .scroll-content-x",
   "anatomia": {
     "blocco": "tab anatomy",
-    "intro": "La barra: linguette nello slot Items, il filetto blu sotto la scelta, il filetto grigio sotto tutto."
+    "intro": "Tab nello slot Items, indicatore blu sotto il selezionato, divisore grigio sotto la barra."
   },
   "configurazioni": {
-    "intro": "La barra ha due allineamenti; la linguetta può portare un’icona. La colonna verticale non ha varianti: cambia solo la voce scelta.",
+    "intro": "La tab bar ha due allineamenti e il singolo tab può avere un’icona. tab-vertical non ha varianti: cambia solo la voce attiva.",
     "voci": [
       {
-        "nome": "Barra",
+        "nome": "Tab bar",
         "set": "tab",
         "valori": {
           "align": "default"
@@ -25,10 +25,10 @@
         "chip": [
           "align=default"
         ],
-        "testo": "Linguette da sinistra. Se non ci stanno la barra scorre di lato: non va mai a capo."
+        "testo": "Tab allineati a sinistra. Se non ci stanno la barra scorre in orizzontale, non va a capo."
       },
       {
-        "nome": "Barra distribuita",
+        "nome": "Tab bar distribuita",
         "set": "tab",
         "valori": {
           "align": "distributed"
@@ -36,10 +36,10 @@
         "chip": [
           "align=distributed"
         ],
-        "testo": "Le linguette si spartiscono tutta la larghezza. Per una serie breve e omogenea che si legge come un insieme, come le lettere del glossario."
+        "testo": "I tab si dividono tutta la larghezza. Per serie brevi e omogenee, come le lettere del glossario."
       },
       {
-        "nome": "Linguetta scelta",
+        "nome": "Tab selezionato",
         "set": "tab-tab-item",
         "valori": {
           "tab state": "selected"
@@ -47,10 +47,10 @@
         "chip": [
           "tab state=selected"
         ],
-        "testo": "Semi Bold col filetto blu sotto: dice quale contenuto si sta leggendo."
+        "testo": "Semi Bold con filetto blu sotto: indica il contenuto aperto."
       },
       {
-        "nome": "Linguetta con icona",
+        "nome": "Tab con icona",
         "set": "tab-tab-item",
         "valori": {
           "Has Icon": true,
@@ -59,19 +59,19 @@
         "chip": [
           "Has Icon:on"
         ],
-        "testo": "L’icona precede l’etichetta e fa riconoscere la sezione a colpo d’occhio, come nei movimenti di conti e carte."
+        "testo": "L’icona precede la label e rende la sezione riconoscibile, come nei movimenti di conti e carte."
       },
       {
-        "nome": "Colonna verticale",
+        "nome": "Tab verticali",
         "set": "tab-vertical",
         "valori": {},
         "chip": [
           "tab-vertical"
         ],
-        "testo": "Le voci una sotto l’altra, in un terzo della riga accanto al contenuto."
+        "testo": "Voci in colonna, in un terzo della riga accanto al contenuto."
       },
       {
-        "nome": "Voce verticale scelta",
+        "nome": "Voce verticale attiva",
         "set": "tab-vertical-item",
         "valori": {
           "state": "active"
@@ -79,38 +79,38 @@
         "chip": [
           "state=active"
         ],
-        "testo": "Fondo azzurro e pallino blu davanti all’etichetta."
+        "testo": "Fondo azzurro e pallino blu prima della label."
       }
     ]
   },
   "uso": {
-    "intro": "Le linguette stanno su 6 pagine del kit: la barra su 4, la colonna verticale su 2.",
+    "intro": "I tab sono in 6 pagine del kit: la tab bar in 4, i tab verticali in 2.",
     "righe": [
       {
-        "voce": "Barra",
+        "voce": "Tab bar",
         "pagine": "conti, carte, documentale: 3 pagine",
-        "perche": "Separa viste dello stesso oggetto — movimenti, dettagli — senza portare altrove."
+        "perche": "Separa viste dello stesso oggetto, come movimenti e dettagli, senza cambiare pagina."
       },
       {
-        "voce": "Barra distribuita",
+        "voce": "Tab bar distribuita",
         "pagine": "glossario: 1 pagina",
-        "perche": "Le lettere dell’alfabeto sono tante, brevi e tutte uguali: distribuite si leggono come un indice."
+        "perche": "Le lettere sono tante, brevi e uguali: distribuite si leggono come un indice."
       },
       {
-        "voce": "Linguetta con icona",
+        "voce": "Tab con icona",
         "pagine": "conti, carte: 2 pagine",
-        "perche": "Nell’area personale le sezioni di un conto si riconoscono anche dall’icona."
+        "perche": "Nell’area personale le sezioni del conto si riconoscono anche dall’icona."
       },
       {
-        "voce": "Colonna verticale",
+        "voce": "Tab verticali",
         "pagine": "brand, scheda-default: 2 pagine",
         "perche": "Molte voci descrittive accanto a un contenuto lungo: in orizzontale non ci starebbero."
       }
     ]
   },
   "bande": {
-    "xs": "La barra scorre se le linguette non ci stanno; la colonna verticale non c’è: al suo posto una select con le stesse voci.",
-    "sm": "Torna la colonna verticale, un terzo della riga accanto al contenuto.",
+    "xs": "La tab bar scorre se i tab non ci stanno; i tab verticali diventano una select con le stesse voci.",
+    "sm": "Tornano i tab verticali, in un terzo della riga accanto al contenuto.",
     "md": "Come sm.",
     "lg": "Come sm."
   },
@@ -119,7 +119,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Lascia scorrere la barra quando le linguette non ci stanno: nel kit non va mai a capo.",
+          "testo": "Lascia scorrere la tab bar quando i tab non ci stanno: nel kit non va a capo.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "tab",
@@ -129,26 +129,26 @@
           }
         },
         "evitare": {
-          "testo": "Usare distributed con molte voci o etichette lunghe: la spartizione regge finché ci stanno tutte, poi la barra scorre e l’allineamento si perde.",
+          "testo": "Usare distributed con molte voci o label lunghe: quando la barra scorre, la distribuzione si perde.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Sul telefono sostituisci la colonna verticale con una select delle stesse voci.",
+          "testo": "A xs sostituisci i tab verticali con una select delle stesse voci.",
           "fonte": "Dal kit",
           "esempio": null
         },
         "evitare": {
-          "testo": "Portare la colonna verticale sotto 768: ruberebbe un terzo della larghezza al contenuto, e il kit a quella larghezza non la mostra.",
+          "testo": "Tenere i tab verticali a xs: tolgono un terzo della larghezza al contenuto, e il kit non li mostra.",
           "fonte": "Dal kit",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Icone su tutte le linguette della barra, o su nessuna.",
+          "testo": "Icone su tutti i tab o su nessuno.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "tab-tab-item",
@@ -159,17 +159,17 @@
           }
         },
         "evitare": {
-          "testo": "Mescolare linguette con e senza icona: quella spoglia sembra un comando di un altro tipo.",
+          "testo": "Mescolare tab con e senza icona: quello senza sembra un comando diverso.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Una sola linguetta scelta per barra.",
-      "Etichette di una o due parole: la linguetta non va a capo.",
-      "Target e Control ID non si vedono ma legano la linguetta al suo pannello: tienili unici nella pagina.",
-      "Le linguette cambiano il contenuto sotto, non la pagina: per portare altrove serve un link."
+      "Un solo tab selezionato per barra.",
+      "Label di una o due parole: il tab non va a capo.",
+      "Target e Control ID legano il tab al suo pannello: tienili unici nella pagina.",
+      "I tab cambiano il contenuto, non la pagina: per portare altrove usa un link."
     ]
   }
 }

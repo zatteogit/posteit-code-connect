@@ -1,0 +1,2752 @@
+[
+ {
+  "id": "23851:548",
+  "page": "Abstract",
+  "key": "abstract-default",
+  "desc": {
+   "id": "23851:558",
+   "t": "L’intestazione generica di pagina, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:701",
+    "titolo": "1 · Breadcrumb",
+    "xid": "23851:702",
+    "testo": "Il percorso sopra il titolo, con has breadcrumb. 8 di stacco sotto."
+   },
+   {
+    "tid": "23851:704",
+    "titolo": "2 · Titolo",
+    "xid": "23851:705",
+    "testo": "Titolo 28/42 semibold, cresce con il breakpoint. Si controlla con has-title."
+   },
+   {
+    "tid": "23851:707",
+    "titolo": "3 · Sottotitolo",
+    "xid": "23851:708",
+    "testo": "20/28, 8 sotto il titolo. Si accende con has subtitle."
+   },
+   {
+    "tid": "23851:710",
+    "titolo": "4 · Testo",
+    "xid": "23851:711",
+    "testo": "Testo 16/24 in grigio scuro, con has body text."
+   },
+   {
+    "tid": "23851:713",
+    "titolo": "5 · Bottoni",
+    "xid": "23851:714",
+    "testo": "button-solid e un secondo bottone, 32 fra loro. Si accendono con has button e has second button."
+   },
+   {
+    "tid": "23851:716",
+    "titolo": "6 · Sezione",
+    "xid": "23851:717",
+    "testo": "Container 744 da sm, 40 sopra e 32 sotto. content-pattern accende il motivo, has-side lo slot Side."
+   }
+  ]
+ },
+ {
+  "id": "23851:38",
+  "page": "Hero",
+  "key": "hero-intro",
+  "desc": {
+   "id": "23851:48",
+   "t": "L’apertura di una pagina prodotto, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:305",
+    "titolo": "1 · Sezione",
+    "xid": "23851:306",
+    "testo": "Container 744 da sm, 40 sopra e sotto. concept sceglie il fondo: a, a-promo o b."
+   },
+   {
+    "tid": "23851:308",
+    "titolo": "2 · Immagine",
+    "xid": "23851:309",
+    "testo": "Figura tonda 375×375 a fianco del testo. columns sceglie 5+7 o 4+8."
+   },
+   {
+    "tid": "23851:311",
+    "titolo": "3 · Titolo",
+    "xid": "23851:312",
+    "testo": "h1 semibold in Title: cresce da 28/42 a xs fino a 48/56 a lg."
+   },
+   {
+    "tid": "23851:314",
+    "titolo": "4 · Sottotitolo",
+    "xid": "23851:315",
+    "testo": "20/28 in Subtitle, 8 sotto il titolo; 24/36 a lg."
+   },
+   {
+    "tid": "23851:317",
+    "titolo": "5 · Vantaggi",
+    "xid": "23851:318",
+    "testo": "Slot Advantage con abstract-advantage. show-bubbles accende le bolle di Concept B."
+   }
+  ]
+ },
+ {
+  "id": "23851:319",
+  "page": "Hero",
+  "key": "hero-homepage",
+  "desc": {
+   "id": "23851:329",
+   "t": "Il carosello della homepage, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:534",
+    "titolo": "1 · Slide",
+    "xid": "23851:535",
+    "testo": "hero-homepage-slide nello slot Slide: fondo full width e container centrato."
+   },
+   {
+    "tid": "23851:537",
+    "titolo": "2 · Titolo",
+    "xid": "23851:538",
+    "testo": "Titolo 28/36 semibold, bianco."
+   },
+   {
+    "tid": "23851:540",
+    "titolo": "3 · Vantaggi",
+    "xid": "23851:541",
+    "testo": "abstract-advantage, 16 sopra."
+   },
+   {
+    "tid": "23851:543",
+    "titolo": "4 · Immagine",
+    "xid": "23851:544",
+    "testo": "Soggetto e pattern a destra del testo, 24 di stacco."
+   },
+   {
+    "tid": "23851:546",
+    "titolo": "5 · Dots",
+    "xid": "23851:547",
+    "testo": "Gli indicatori del carosello, 53 sotto la slide."
+   }
+  ]
+ },
+ {
+  "id": "23693:862",
+  "page": "Buttons",
+  "key": "button-solid",
+  "desc": {
+   "id": "23693:873",
+   "t": "Il bottone pieno."
+  },
+  "parts": [
+   {
+    "tid": "23693:145495",
+    "titolo": "1 · Container",
+    "xid": "23693:145496",
+    "testo": "Pill alta 52 con Size=default, 36 con Size=xs. La misura si sceglie con Size, non a mano."
+   },
+   {
+    "tid": "23693:145498",
+    "titolo": "2 · Label",
+    "xid": "23693:145499",
+    "testo": "16 semibold a default, 14 a xs. Il testo sta in Label Text."
+   },
+   {
+    "tid": "23693:145501",
+    "titolo": "3 · Icona",
+    "xid": "23693:145502",
+    "testo": "Facoltativa, con Has Icon: 24×24 dalla library, scelta con Icon Type. Sta prima della label."
+   }
+  ]
+ },
+ {
+  "id": "23834:38",
+  "page": "Buttons",
+  "key": "button-default",
+  "desc": {
+   "id": "23834:48",
+   "t": "Il bottone testuale."
+  },
+  "parts": [
+   {
+    "tid": "23834:152",
+    "titolo": "1 · Padding",
+    "xid": "23834:153",
+    "testo": "adjacent e responsive mettono 8 attorno al contenuto, none porta la label a filo. adjacent va dopo un altro bottone."
+   },
+   {
+    "tid": "23834:155",
+    "titolo": "2 · Label",
+    "xid": "23834:156",
+    "testo": "Blu primario, 16 semibold a default e 14 a xs. Il testo sta in Label Text."
+   },
+   {
+    "tid": "23834:158",
+    "titolo": "3 · Icona",
+    "xid": "23834:159",
+    "testo": "24×24, 4 dalla label, prima o dopo con Icon Position. Has Icon la toglie."
+   },
+   {
+    "tid": "23834:161",
+    "titolo": "4 · Container",
+    "xid": "23834:162",
+    "testo": "Senza fondo né bordo: alto 52 a default, 36 a xs. È l’area del focus."
+   }
+  ]
+ },
+ {
+  "id": "23834:163",
+  "page": "Buttons",
+  "key": "button-icon",
+  "desc": {
+   "id": "23834:173",
+   "t": "Il bottone di sola icona."
+  },
+  "parts": [
+   {
+    "tid": "23834:270",
+    "titolo": "1 · Container",
+    "xid": "23834:271",
+    "testo": "Tondo con bordo blu primario: 52 a default, 30 a xs. responsive è 36 fino a sm, 52 da md."
+   },
+   {
+    "tid": "23834:273",
+    "titolo": "2 · Icona",
+    "xid": "23834:274",
+    "testo": "24×24 al centro. Icon Type è obbligatoria."
+   },
+   {
+    "tid": "23834:276",
+    "titolo": "3 · Tipo",
+    "xid": "23834:277",
+    "testo": "primary pieno blu con icona bianca, secondary bianco col bordo, tertiary senza fondo né bordo."
+   }
+  ]
+ },
+ {
+  "id": "23835:168",
+  "page": "Button groups",
+  "key": "button-group",
+  "desc": {
+   "id": "23835:178",
+   "t": "Il contenitore dei bottoni."
+  },
+  "parts": [
+   {
+    "tid": "23835:339",
+    "titolo": "1 · Slot Buttons",
+    "xid": "23835:340",
+    "testo": "I bottoni in riga, 8 fra loro con align=center o right."
+   },
+   {
+    "tid": "23835:342",
+    "titolo": "2 · Spaziatura",
+    "xid": "23835:343",
+    "testo": "8 sopra e sotto. Con layout=stacked a xs i bottoni vanno in colonna, 16 fra loro."
+   },
+   {
+    "tid": "23835:345",
+    "titolo": "3 · Primary",
+    "xid": "23835:346",
+    "testo": "Con align=flow è il bottone che conferma, a destra. A xs va in cima, full width."
+   },
+   {
+    "tid": "23835:348",
+    "titolo": "4 · Secondary",
+    "xid": "23835:349",
+    "testo": "Con align=flow: indietro o annulla, a sinistra. has-secondary lo spegne."
+   }
+  ]
+ },
+ {
+  "id": "23834:697",
+  "page": "Button groups",
+  "key": "button-group-chip",
+  "desc": {
+   "id": "23834:707",
+   "t": "Il gruppo di chip."
+  },
+  "parts": [
+   {
+    "tid": "23834:843",
+    "titolo": "1 · Chip",
+    "xid": "23834:844",
+    "testo": "Pill alta 35, bianca col bordo blu primario; piena blu da selezionata."
+   },
+   {
+    "tid": "23834:846",
+    "titolo": "2 · Label",
+    "xid": "23834:847",
+    "testo": "14 semibold, bianca da selezionata. Il testo sta in Label."
+   },
+   {
+    "tid": "23834:849",
+    "titolo": "3 · Spunta",
+    "xid": "23834:850",
+    "testo": "Solo a scelta multipla, da selezionata: 24, a sinistra o a destra con Checked. Sostituisce l’icona guida."
+   },
+   {
+    "tid": "23834:852",
+    "titolo": "4 · Slot Items",
+    "xid": "23834:853",
+    "testo": "8 fra le chip. Non va a capo: scorre in orizzontale."
+   }
+  ]
+ },
+ {
+  "id": "23834:278",
+  "page": "Links",
+  "key": "link",
+  "desc": {
+   "id": "23834:288",
+   "t": "Il rimando testuale."
+  },
+  "parts": [
+   {
+    "tid": "23834:386",
+    "titolo": "1 · Icona",
+    "xid": "23834:387",
+    "testo": "24×24, 4 dalla label, prima o dopo con Icon Position. Icon Type la sceglie, Has Icon la toglie."
+   },
+   {
+    "tid": "23834:389",
+    "titolo": "2 · Label",
+    "xid": "23834:390",
+    "testo": "16/24 semibold, blu primario; in hover sottolineata, pressed blu scuro. Il testo sta in Label."
+   },
+   {
+    "tid": "23834:392",
+    "titolo": "3 · Container",
+    "xid": "23834:393",
+    "testo": "Alto 24, senza fondo, bordo né padding: sta a filo del blocco. Per il titolo di una card c’è title-link."
+   }
+  ]
+ },
+ {
+  "id": "23835:38",
+  "page": "Links",
+  "key": "link-lever",
+  "desc": {
+   "id": "23835:48",
+   "t": "La pill filtro."
+  },
+  "parts": [
+   {
+    "tid": "23835:160",
+    "titolo": "1 · Pill",
+    "xid": "23835:161",
+    "testo": "Bordo blu primario, raggio pieno, 20 ai lati. Bianca a riposo, piena blu da attiva."
+   },
+   {
+    "tid": "23835:163",
+    "titolo": "2 · Label",
+    "xid": "23835:164",
+    "testo": "14 semibold, blu a riposo e bianca da attiva. Il testo sta in Label Text."
+   },
+   {
+    "tid": "23835:166",
+    "titolo": "3 · Icona",
+    "xid": "23835:167",
+    "testo": "Facoltativa, con Has icon: 24, prima della label."
+   }
+  ]
+ },
+ {
+  "id": "23696:8031",
+  "page": "Card",
+  "key": "card-default",
+  "desc": {
+   "id": "23696:8042",
+   "t": "La card base, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "23696:8055",
+    "titolo": "1 · Container",
+    "xid": "23696:8056",
+    "testo": "Superficie bianca con bordo, raggio 8 e ombra leggera da sm. Padding 24, 16 a xs."
+   },
+   {
+    "tid": "23696:8058",
+    "titolo": "2 · Tag",
+    "xid": "23696:8059",
+    "testo": "Facoltativo, con has tag. Sta fra titolo e testo."
+   },
+   {
+    "tid": "23696:8061",
+    "titolo": "3 · Titolo",
+    "xid": "23696:8062",
+    "testo": "20/30 semibold, 8 sotto. Il testo sta in heading."
+   },
+   {
+    "tid": "23696:8140",
+    "titolo": "4 · Testo",
+    "xid": "23696:8141",
+    "testo": "16/24, 8 sotto. Il testo sta in p; has second line aggiunge p2."
+   },
+   {
+    "tid": "23696:8143",
+    "titolo": "5 · CTA",
+    "xid": "23696:8144",
+    "testo": "Bottone xs con has CTA, 8 sopra. has icon CTA aggiunge l’icona."
+   }
+  ]
+ },
+ {
+  "id": "23843:38",
+  "page": "Card",
+  "key": "card-bg-default",
+  "desc": {
+   "id": "23843:48",
+   "t": "La card con l’immagine decorativa, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:686",
+    "titolo": "1 · Container",
+    "xid": "23843:687",
+    "testo": "Superficie bianca con bordo, raggio 8 e ombra da sm. Padding 24, 16 a xs."
+   },
+   {
+    "tid": "23843:689",
+    "titolo": "2 · Titolo",
+    "xid": "23843:690",
+    "testo": "20/30 semibold, 8 sotto. has-p aggiunge il testo 16/24."
+   },
+   {
+    "tid": "23843:692",
+    "titolo": "3 · Link",
+    "xid": "23843:693",
+    "testo": "La riga dei link, 16 fra l’uno e l’altro."
+   },
+   {
+    "tid": "23843:695",
+    "titolo": "4 · Immagine",
+    "xid": "23843:696",
+    "testo": "200×120 in basso a destra, con Image Type. img-position la porta a filo del bordo (Flush Image Type)."
+   }
+  ]
+ },
+ {
+  "id": "23843:697",
+  "page": "Card",
+  "key": "card-bg-config-01",
+  "desc": {
+   "id": "23843:707",
+   "t": "La card con l’immagine sul fianco, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:815",
+    "titolo": "1 · Container",
+    "xid": "23843:816",
+    "testo": "Superficie bianca con bordo e ombra da sm. A destra niente padding: l’immagine va a filo. Sotto c’è un pattern."
+   },
+   {
+    "tid": "23843:818",
+    "titolo": "2 · Titolo",
+    "xid": "23843:819",
+    "testo": "20/30 semibold, 8 sotto."
+   },
+   {
+    "tid": "23843:821",
+    "titolo": "3 · Corpo",
+    "xid": "23843:822",
+    "testo": "Paragrafo 16/24 e link sotto, 16 fra loro."
+   },
+   {
+    "tid": "23843:824",
+    "titolo": "4 · Immagine",
+    "xid": "23843:825",
+    "testo": "Colonna da 240 con la figura 200×120."
+   }
+  ]
+ },
+ {
+  "id": "23843:826",
+  "page": "Card",
+  "key": "card-picture",
+  "desc": {
+   "id": "23843:836",
+   "t": "La card con la foto, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:946",
+    "titolo": "1 · Immagine",
+    "xid": "23843:947",
+    "testo": "Foto full width alta 195, raggio 8 in alto."
+   },
+   {
+    "tid": "23843:949",
+    "titolo": "2 · Titolo",
+    "xid": "23843:950",
+    "testo": "20/30 semibold, 8 sotto."
+   },
+   {
+    "tid": "23843:952",
+    "titolo": "3 · Testo",
+    "xid": "23843:953",
+    "testo": "16/24, 8 sotto. Il testo sta in p."
+   },
+   {
+    "tid": "23843:955",
+    "titolo": "4 · Azioni",
+    "xid": "23843:956",
+    "testo": "button-group, 16 sopra."
+   },
+   {
+    "tid": "23843:958",
+    "titolo": "5 · Container",
+    "xid": "23843:959",
+    "testo": "Superficie bianca con bordo e ombra da sm. Il testo ha padding 16."
+   }
+  ]
+ },
+ {
+  "id": "23843:960",
+  "page": "Card",
+  "key": "card-reactive",
+  "desc": {
+   "id": "23843:970",
+   "t": "La card reattiva, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1071",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1072",
+    "testo": "Foto grande in alto, alta 252, raggio 8."
+   },
+   {
+    "tid": "23843:1074",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1075",
+    "testo": "20/30 semibold, 8 sotto. Con cta-on-heading il titolo è il link."
+   },
+   {
+    "tid": "23843:1077",
+    "titolo": "3 · Testo",
+    "xid": "23843:1078",
+    "testo": "16/24, 8 sotto."
+   },
+   {
+    "tid": "23843:1080",
+    "titolo": "4 · Pannello",
+    "xid": "23843:1081",
+    "testo": "Bianco, raggio 8, padding 16. has-ctas aggiunge i bottoni."
+   }
+  ]
+ },
+ {
+  "id": "23843:1082",
+  "page": "Card",
+  "key": "card-detailed-bg",
+  "desc": {
+   "id": "23843:1092",
+   "t": "La card di prodotto, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1307",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1308",
+    "testo": "Verticale, 291×410 a sm, raggio 8."
+   },
+   {
+    "tid": "23843:1310",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1311",
+    "testo": "24/36 bold, 8 sotto. Il pannello ha padding 24."
+   },
+   {
+    "tid": "23843:1313",
+    "titolo": "3 · Elenco",
+    "xid": "23843:1314",
+    "testo": "list family=check, 8 sopra. Il corpo è uno slot per breakpoint: Body XS, SM, MD, LG."
+   },
+   {
+    "tid": "23843:1316",
+    "titolo": "4 · Vantaggi",
+    "xid": "23843:1317",
+    "testo": "Prezzo o specifica in evidenza, con .advantage-detail-spec-container."
+   },
+   {
+    "tid": "23843:1319",
+    "titolo": "5 · Azioni",
+    "xid": "23843:1320",
+    "testo": "I bottoni, 16 sopra. recommended=yes usa i corpi Recommended."
+   }
+  ]
+ },
+ {
+  "id": "23843:1321",
+  "page": "Card",
+  "key": "card-trendy-single",
+  "desc": {
+   "id": "23843:1331",
+   "t": "La card grande con l’illustrazione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1448",
+    "titolo": "1 · Card",
+    "xid": "23843:1449",
+    "testo": "Raggio 8, padding 24. Il fondo è l’illustrazione, gialla con background-color=light."
+   },
+   {
+    "tid": "23843:1451",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1452",
+    "testo": "Il titolo, 8 sotto."
+   },
+   {
+    "tid": "23843:1454",
+    "titolo": "3 · Corpo",
+    "xid": "23843:1455",
+    "testo": "Testo e nota; show-note accende la nota."
+   },
+   {
+    "tid": "23843:1457",
+    "titolo": "4 · Soggetto",
+    "xid": "23843:1458",
+    "testo": "L’illustrazione in primo piano, 390×270 in basso a destra."
+   }
+  ]
+ },
+ {
+  "id": "23843:1459",
+  "page": "Card",
+  "key": "card-default_call",
+  "desc": {
+   "id": "23843:1469",
+   "t": "La card del numero verde, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1580",
+    "titolo": "1 · Container",
+    "xid": "23843:1581",
+    "testo": "Superficie bianca con bordo e ombra da sm. Padding 24."
+   },
+   {
+    "tid": "23843:1583",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1584",
+    "testo": "24/36 bold, 8 sotto."
+   },
+   {
+    "tid": "23843:1586",
+    "titolo": "3 · Contatto",
+    "xid": "23843:1587",
+    "testo": "Testo del contatto e orari, largo 440."
+   },
+   {
+    "tid": "23843:1589",
+    "titolo": "4 · Numero",
+    "xid": "23843:1590",
+    "testo": "Colonna da 218 col numero, bordo sinistro da sm. has second contact aggiunge la seconda riga."
+   }
+  ]
+ },
+ {
+  "id": "23843:1591",
+  "page": "Card",
+  "key": "card-comparison",
+  "desc": {
+   "id": "23843:1601",
+   "t": "La card di confronto, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1825",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1826",
+    "testo": "Alta 195, raggio 8 in alto."
+   },
+   {
+    "tid": "23843:1828",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1829",
+    "testo": "Titolo 20/30 semibold e testo 16/24 sotto, padding 16."
+   },
+   {
+    "tid": "23843:1831",
+    "titolo": "3 · Prezzi",
+    "xid": "23843:1832",
+    "testo": "Prezzo vecchio e nuovo, 4 fra loro."
+   },
+   {
+    "tid": "23843:1834",
+    "titolo": "4 · Elenco",
+    "xid": "23843:1835",
+    "testo": "Le spunte, 16 sopra. show-spec le accende."
+   },
+   {
+    "tid": "23843:1837",
+    "titolo": "5 · Azioni",
+    "xid": "23843:1838",
+    "testo": "I due bottoni, 8 sopra."
+   },
+   {
+    "tid": "23843:1840",
+    "titolo": "6 · Nota",
+    "xid": "23843:1841",
+    "testo": "Nota 14/20 in fondo."
+   }
+  ]
+ },
+ {
+  "id": "23843:1842",
+  "page": "Card",
+  "key": "card-service",
+  "desc": {
+   "id": "23843:1852",
+   "t": "La card della dashboard, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1967",
+    "titolo": "1 · Card",
+    "xid": "23843:1968",
+    "testo": "Raggio 12, padding 16: gialla Poste con tone=accent, bianca con default."
+   },
+   {
+    "tid": "23843:1970",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1971",
+    "testo": "16/30 semibold."
+   },
+   {
+    "tid": "23843:1973",
+    "titolo": "3 · Icona",
+    "xid": "23843:1974",
+    "testo": "Nel tondo da 32 a destra del titolo, scelta con icon."
+   },
+   {
+    "tid": "23843:1976",
+    "titolo": "4 · Saldo",
+    "xid": "23843:1977",
+    "testo": "Box del saldo, con has summary. I campi stanno negli slot Campi Accent e Campi Default."
+   },
+   {
+    "tid": "23843:1979",
+    "titolo": "5 · Link",
+    "xid": "23843:1980",
+    "testo": "Stretched link: tutta la card è cliccabile. 8 sopra."
+   }
+  ]
+ },
+ {
+  "id": "23843:1981",
+  "page": "Card",
+  "key": "card-posteid-data",
+  "desc": {
+   "id": "23843:1991",
+   "t": "Il pannello dei dati PosteID, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2138",
+    "titolo": "1 · Container",
+    "xid": "23843:2139",
+    "testo": "Superficie bianca con bordo e ombra da sm. Padding 24, 8 fra le righe."
+   },
+   {
+    "tid": "23843:2141",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2142",
+    "testo": "kind sceglie organizzazione oppure operatore."
+   },
+   {
+    "tid": "23843:2144",
+    "titolo": "3 · Stato",
+    "xid": "23843:2145",
+    "testo": "box-message-default-small con lo stato."
+   },
+   {
+    "tid": "23843:2147",
+    "titolo": "4 · Campi",
+    "xid": "23843:2148",
+    "testo": "Tre box azzurri, raggio 8, 24 fra loro, con i summary-field."
+   },
+   {
+    "tid": "23843:2150",
+    "titolo": "5 · Footer",
+    "xid": "23843:2151",
+    "testo": "I comandi del pannello, 8 sopra."
+   }
+  ]
+ },
+ {
+  "id": "23843:2152",
+  "page": "Card",
+  "key": "card-wizard",
+  "desc": {
+   "id": "23843:2162",
+   "t": "La card con l’illustrazione a fianco, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2786",
+    "titolo": "1 · Container",
+    "xid": "23843:2787",
+    "testo": "Superficie bianca con bordo e ombra da sm. Padding 24."
+   },
+   {
+    "tid": "23843:2789",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2790",
+    "testo": "20/30 semibold, 8 sotto."
+   },
+   {
+    "tid": "23843:2792",
+    "titolo": "3 · Testo",
+    "xid": "23843:2793",
+    "testo": "Il testo; has-CTAs aggiunge i bottoni."
+   },
+   {
+    "tid": "23843:2795",
+    "titolo": "4 · Illustrazione",
+    "xid": "23843:2796",
+    "testo": "107×64 a destra, 24 dal testo. Si sceglie con Image Type."
+   }
+  ]
+ },
+ {
+  "id": "23843:2797",
+  "page": "Card",
+  "key": "card-default_news",
+  "desc": {
+   "id": "23843:2807",
+   "t": "La card di una notizia, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2912",
+    "titolo": "1 · Data",
+    "xid": "23843:2913",
+    "testo": "La data, 24 sopra il titolo."
+   },
+   {
+    "tid": "23843:2915",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2916",
+    "testo": "20/30 semibold."
+   },
+   {
+    "tid": "23843:2918",
+    "titolo": "3 · Testo",
+    "xid": "23843:2919",
+    "testo": "16/24, 8 sotto il titolo."
+   },
+   {
+    "tid": "23843:2921",
+    "titolo": "4 · Link",
+    "xid": "23843:2922",
+    "testo": "Il link alla notizia, 8 sopra. La card non ha superficie: sta sul fondo della sezione."
+   }
+  ]
+ },
+ {
+  "id": "23843:2923",
+  "page": "Card",
+  "key": "card-appointment-office",
+  "desc": {
+   "id": "23843:2933",
+   "t": "La card dell’appuntamento, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:3083",
+    "titolo": "1 · Container",
+    "xid": "23843:3084",
+    "testo": "Superficie bianca con bordo e ombra da sm. Padding 16."
+   },
+   {
+    "tid": "23843:3086",
+    "titolo": "2 · Label",
+    "xid": "23843:3087",
+    "testo": "Dove e quando, 16/24 in grigio."
+   },
+   {
+    "tid": "23843:3089",
+    "titolo": "3 · Tag",
+    "xid": "23843:3090",
+    "testo": "Il tag accanto alla label."
+   },
+   {
+    "tid": "23843:3092",
+    "titolo": "4 · Intestazione",
+    "xid": "23843:3093",
+    "testo": "Il titolo col filetto sotto, 8 di stacco."
+   },
+   {
+    "tid": "23843:3095",
+    "titolo": "5 · Indirizzo",
+    "xid": "23843:3096",
+    "testo": "24 sopra, 8 sotto."
+   },
+   {
+    "tid": "23843:3098",
+    "titolo": "6 · Azioni",
+    "xid": "23843:3099",
+    "testo": "I comandi per gestire l’appuntamento, 8 sopra e sotto."
+   }
+  ]
+ },
+ {
+  "id": "23846:38",
+  "page": "Accordions",
+  "key": "accordion",
+  "desc": {
+   "id": "23846:48",
+   "t": "L’elenco di voci apribili, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:221",
+    "titolo": "1 · Voce",
+    "xid": "23846:222",
+    "testo": "accordion-item nello slot Items. Un filetto grigio chiude ogni voce."
+   },
+   {
+    "tid": "23846:224",
+    "titolo": "2 · Titolo",
+    "xid": "23846:225",
+    "testo": "16/20 semibold, in una riga alta 40."
+   },
+   {
+    "tid": "23846:227",
+    "titolo": "3 · Indicatore",
+    "xid": "23846:228",
+    "testo": ".accordion-indicator 24: più da chiusa, meno da aperta."
+   },
+   {
+    "tid": "23846:230",
+    "titolo": "4 · Slot Content",
+    "xid": "23846:231",
+    "testo": "Visibile con state=open: testo 16/24, 8 sopra e 32 sotto."
+   },
+   {
+    "tid": "23846:233",
+    "titolo": "5 · Presentazione",
+    "xid": "23846:234",
+    "testo": "presentation=pills porta l’intestazione in un panel alto 84, col titolo 24/36."
+   }
+  ]
+ },
+ {
+  "id": "23846:351",
+  "page": "Boxes",
+  "key": "box-message-frame",
+  "desc": {
+   "id": "23846:361",
+   "t": "Il box con la barra colorata, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:469",
+    "titolo": "1 · Box",
+    "xid": "23846:470",
+    "testo": "Bianco, raggio 8, bordo 1."
+   },
+   {
+    "tid": "23846:472",
+    "titolo": "2 · Barra colorata",
+    "xid": "23846:473",
+    "testo": "Sul fianco sinistro, alta quanto il box. Larga 66, 50 a xs."
+   },
+   {
+    "tid": "23846:475",
+    "titolo": "3 · Icona",
+    "xid": "23846:476",
+    "testo": "30×30 nella barra, scelta con Icon Type."
+   },
+   {
+    "tid": "23846:478",
+    "titolo": "4 · Testo",
+    "xid": "23846:479",
+    "testo": "Titolo e testo, 4 fra loro."
+   },
+   {
+    "tid": "23846:481",
+    "titolo": "5 · Slot Action",
+    "xid": "23846:482",
+    "testo": "A destra, 16 dal testo."
+   }
+  ]
+ },
+ {
+  "id": "23846:483",
+  "page": "Boxes",
+  "key": "box-message-head-my-poste",
+  "desc": {
+   "id": "23846:493",
+   "t": "Il box del consulente, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:598",
+    "titolo": "1 · Barra gialla",
+    "xid": "23846:599",
+    "testo": "Giallo Poste, larga 66, sul fianco sinistro."
+   },
+   {
+    "tid": "23846:601",
+    "titolo": "2 · Icona",
+    "xid": "23846:602",
+    "testo": "30×30 al centro della barra, scelta con Icon Type."
+   },
+   {
+    "tid": "23846:604",
+    "titolo": "3 · Testo",
+    "xid": "23846:605",
+    "testo": "Le righe di testo, 8 fra loro."
+   },
+   {
+    "tid": "23846:607",
+    "titolo": "4 · Link",
+    "xid": "23846:608",
+    "testo": "button-default con has-CTA, 24 dal testo."
+   }
+  ]
+ },
+ {
+  "id": "23846:609",
+  "page": "Boxes",
+  "key": "box-message-rack-payment-card",
+  "desc": {
+   "id": "23846:619",
+   "t": "La riga su fondo azzurro (vale anche per rack-file e rack-custom), nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:723",
+    "titolo": "1 · Box",
+    "xid": "23846:724",
+    "testo": "Fondo azzurro, raggio 8, padding 16. Stessa riga di rack-file e rack-custom."
+   },
+   {
+    "tid": "23846:726",
+    "titolo": "2 · Logo",
+    "xid": "23846:727",
+    "testo": "La carta, 48, scelta con Logo."
+   },
+   {
+    "tid": "23846:729",
+    "titolo": "3 · Testo",
+    "xid": "23846:730",
+    "testo": "row-1 e row-2; show-row-2 accende la seconda."
+   },
+   {
+    "tid": "23846:732",
+    "titolo": "4 · Freccia",
+    "xid": "23846:733",
+    "testo": "A destra: tutta la riga è cliccabile. Hover Border e Focus Ring ne mostrano gli stati."
+   }
+  ]
+ },
+ {
+  "id": "23846:734",
+  "page": "Boxes",
+  "key": "password-requirement",
+  "desc": {
+   "id": "23846:744",
+   "t": "La riga di un requisito della password, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:825",
+    "titolo": "1 · Riga",
+    "xid": "23846:826",
+    "testo": "Raggio 8: verde a requisito soddisfatto, grigia altrimenti. Lo decide state."
+   },
+   {
+    "tid": "23846:828",
+    "titolo": "2 · Icona",
+    "xid": "23846:829",
+    "testo": "16×16 a sinistra, 8 dal testo."
+   },
+   {
+    "tid": "23846:831",
+    "titolo": "3 · Testo",
+    "xid": "23846:832",
+    "testo": "14/20, in Text."
+   }
+  ]
+ },
+ {
+  "id": "23846:833",
+  "page": "Boxes",
+  "key": "list-file",
+  "desc": {
+   "id": "23846:843",
+   "t": "L’elenco dei documenti, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:997",
+    "titolo": "1 · Voce",
+    "xid": "23846:998",
+    "testo": "list-file-item su fondo azzurro, raggio 8: icona, nome del documento e azione (action)."
+   },
+   {
+    "tid": "23846:1000",
+    "titolo": "2 · Slot Items",
+    "xid": "23846:1001",
+    "testo": "Le voci in colonna."
+   }
+  ]
+ },
+ {
+  "id": "23846:2179",
+  "page": "Carousels",
+  "key": "banner-campaign",
+  "desc": {
+   "id": "23846:2189",
+   "t": "Il banner della campagna, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2378",
+    "titolo": "1 · Pannello",
+    "xid": "23846:2379",
+    "testo": "Fondo azzurro, raggio 8, bordo 1."
+   },
+   {
+    "tid": "23846:2381",
+    "titolo": "2 · Slide",
+    "xid": "23846:2382",
+    "testo": "Uno slot per breakpoint e per lato (Slide Left SM…). position sceglie il lato dell’immagine."
+   },
+   {
+    "tid": "23846:2384",
+    "titolo": "3 · Frecce",
+    "xid": "23846:2385",
+    "testo": "Le frecce del carosello, 80×36."
+   },
+   {
+    "tid": "23846:2387",
+    "titolo": "4 · Dots",
+    "xid": "23846:2388",
+    "testo": "32 sotto il pannello; has carousel li accende."
+   }
+  ]
+ },
+ {
+  "id": "23846:2389",
+  "page": "Carousels",
+  "key": "carousel-services",
+  "desc": {
+   "id": "23846:2399",
+   "t": "Il carosello delle operazioni, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2785",
+    "titolo": "1 · Voce",
+    "xid": "23846:2786",
+    "testo": "carousel-services-item, 122×144: icona nel tondo e label."
+   },
+   {
+    "tid": "23846:2788",
+    "titolo": "2 · Slot services",
+    "xid": "23846:2789",
+    "testo": "Le voci scorrono in orizzontale."
+   },
+   {
+    "tid": "23846:2791",
+    "titolo": "3 · Frecce",
+    "xid": "23846:2792",
+    "testo": "Le frecce del carosello."
+   }
+  ]
+ },
+ {
+  "id": "23846:1657",
+  "page": "Tables & figures",
+  "key": "table-responsive-viewport",
+  "desc": {
+   "id": "23846:1667",
+   "t": "La tabella, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1892",
+    "titolo": "1 · Didascalia",
+    "xid": "23846:1893",
+    "testo": "table-caption; caption la mette sopra, sotto o la toglie."
+   },
+   {
+    "tid": "23846:1895",
+    "titolo": "2 · Riga",
+    "xid": "23846:1896",
+    "testo": "table-row, con un filetto grigio fra le righe."
+   },
+   {
+    "tid": "23846:1898",
+    "titolo": "3 · Stile",
+    "xid": "23846:1899",
+    "testo": "Tabella nello slot Table; style sceglie default, bordered, striped o hover."
+   },
+   {
+    "tid": "23846:1901",
+    "titolo": "4 · Viewport",
+    "xid": "23846:1902",
+    "testo": "Scorre in orizzontale quando la tabella è più larga della colonna (position)."
+   }
+  ]
+ },
+ {
+  "id": "23846:1002",
+  "page": "Lists",
+  "key": "list",
+  "desc": {
+   "id": "23846:1012",
+   "t": "L’elenco, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1188",
+    "titolo": "1 · Voce",
+    "xid": "23846:1189",
+    "testo": "list-item nello slot Items, alta 32. 8 fra segno e testo."
+   },
+   {
+    "tid": "23846:1191",
+    "titolo": "2 · Segno",
+    "xid": "23846:1192",
+    "testo": "Disco giallo con spunta per check, freccia per arrow, icona del file per file."
+   },
+   {
+    "tid": "23846:1194",
+    "titolo": "3 · Famiglia",
+    "xid": "23846:1195",
+    "testo": "family sceglie il tipo di elenco e lo spazio fra le voci: check, arrow, bordered, inline…"
+   }
+  ]
+ },
+ {
+  "id": "23846:2793",
+  "page": "Media",
+  "key": "embed-video",
+  "desc": {
+   "id": "23846:2803",
+   "t": "Il box video, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2881",
+    "titolo": "1 · Box",
+    "xid": "23846:2882",
+    "testo": "16:9, nero: l’altezza segue la larghezza."
+   },
+   {
+    "tid": "23846:2884",
+    "titolo": "2 · Play",
+    "xid": "23846:2885",
+    "testo": "Tondo bianco da 64 con l’icona al centro; show-play lo accende."
+   },
+   {
+    "tid": "23846:2887",
+    "titolo": "3 · Controlli",
+    "xid": "23846:2888",
+    "testo": "Barra dei comandi a filo del fondo; show-controls la accende."
+   }
+  ]
+ },
+ {
+  "id": "23846:1196",
+  "page": "Media",
+  "key": "media",
+  "desc": {
+   "id": "23846:1206",
+   "t": "Il blocco illustrazione e testo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1286",
+    "titolo": "1 · Illustrazione",
+    "xid": "23846:1287",
+    "testo": "A sinistra, 16 dal testo."
+   },
+   {
+    "tid": "23846:1289",
+    "titolo": "2 · Titolo",
+    "xid": "23846:1290",
+    "testo": "24/36 bold, in title."
+   },
+   {
+    "tid": "23846:1292",
+    "titolo": "3 · Testo",
+    "xid": "23846:1293",
+    "testo": "16/24 in body, 8 sotto il titolo."
+   }
+  ]
+ },
+ {
+  "id": "23846:1294",
+  "page": "Media",
+  "key": "media_wizard",
+  "desc": {
+   "id": "23846:1304",
+   "t": "Il blocco illustrazione dei passi guidati, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1561",
+    "titolo": "1 · Testo",
+    "xid": "23846:1562",
+    "testo": "Testo e, con has-button, il bottone; 16 fra loro."
+   },
+   {
+    "tid": "23846:1564",
+    "titolo": "2 · Illustrazione",
+    "xid": "23846:1565",
+    "testo": "200×140 con image-size=large, più piccola con small. layout la mette a fianco o sopra."
+   }
+  ]
+ },
+ {
+  "id": "23846:235",
+  "page": "Summaries & showcases",
+  "key": "box-summary",
+  "desc": {
+   "id": "23846:245",
+   "t": "Il box di riepilogo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:343",
+    "titolo": "1 · Slot",
+    "xid": "23846:344",
+    "testo": "Uno per famiglia (Content Default, Rack Grey, Rack Cyan, Receipt): coppie in riga, 24 fra loro."
+   },
+   {
+    "tid": "23846:346",
+    "titolo": "2 · Campo",
+    "xid": "23846:347",
+    "testo": "summary-field: label sopra il valore. has-icon aggiunge l’occhio della password, has-link il link."
+   },
+   {
+    "tid": "23846:349",
+    "titolo": "3 · Famiglia",
+    "xid": "23846:350",
+    "testo": "family: default senza box, rack-grey e rack-cyan su fondo grigio o azzurro, receipt con la nota in fondo."
+   }
+  ]
+ },
+ {
+  "id": "23846:1903",
+  "page": "Summaries & showcases",
+  "key": "tile",
+  "desc": {
+   "id": "23846:1913",
+   "t": "Il box con la riga di dati, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2066",
+    "titolo": "1 · Box",
+    "xid": "23846:2067",
+    "testo": "Bianco col bordo; lo slot Content ha 16 ai lati."
+   },
+   {
+    "tid": "23846:2069",
+    "titolo": "2 · Campo",
+    "xid": "23846:2070",
+    "testo": "tile-field: label e valore, 4 fra loro."
+   },
+   {
+    "tid": "23846:2072",
+    "titolo": "3 · Riga",
+    "xid": "23846:2073",
+    "testo": "tile-content, 16 fra i campi. layout sceglie fluid, fixed o selectable."
+   },
+   {
+    "tid": "23846:2075",
+    "titolo": "4 · Dettagli",
+    "xid": "23846:2076",
+    "testo": "expanded=true apre sotto lo slot Details."
+   }
+  ]
+ },
+ {
+  "id": "23846:1566",
+  "page": "Summaries & showcases",
+  "key": "object-related",
+  "desc": {
+   "id": "23846:1576",
+   "t": "Il rimando correlato, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1652",
+    "titolo": "1 · Freccia",
+    "xid": "23846:1653",
+    "testo": "20×20, 4 dal testo."
+   },
+   {
+    "tid": "23846:1655",
+    "titolo": "2 · Testo",
+    "xid": "23846:1656",
+    "testo": "16/24 blu primario. heading=yes aggiunge il titolo sopra."
+   }
+  ]
+ },
+ {
+  "id": "23846:2077",
+  "page": "Summaries & showcases",
+  "key": "panel-showcase",
+  "desc": {
+   "id": "23846:2087",
+   "t": "La sezione vetrina, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2171",
+    "titolo": "1 · Immagine",
+    "xid": "23846:2172",
+    "testo": "Raggio 8; picture-position la mette a sinistra o a destra."
+   },
+   {
+    "tid": "23846:2174",
+    "titolo": "2 · Titolo",
+    "xid": "23846:2175",
+    "testo": "Il titolo del panel, in Title."
+   },
+   {
+    "tid": "23846:2177",
+    "titolo": "3 · Testo",
+    "xid": "23846:2178",
+    "testo": "Panel bianco con padding 24. Il corpo è uno slot per breakpoint e lato."
+   }
+  ]
+ },
+ {
+  "id": "23840:38",
+  "page": "Progress",
+  "key": "progress-bar",
+  "desc": {
+   "id": "23840:48",
+   "t": "La barra di avanzamento."
+  },
+  "parts": [
+   {
+    "tid": "23840:139",
+    "titolo": "1 · Track",
+    "xid": "23840:140",
+    "testo": "Alta 12, raggio pieno, full width sulla colonna. Fondo azzurro chiaro."
+   },
+   {
+    "tid": "23840:142",
+    "titolo": "2 · Segmento",
+    "xid": "23840:143",
+    "testo": "progress-bar-item nello slot Segments: giallo Poste, lungo quanto la percentuale."
+   },
+   {
+    "tid": "23840:145",
+    "titolo": "3 · Layout",
+    "xid": "23840:146",
+    "testo": "single un segmento, overlap più segmenti sovrapposti, overlap-extra con una colonna extra a destra."
+   }
+  ]
+ },
+ {
+  "id": "23840:147",
+  "page": "Progress",
+  "key": "stepper",
+  "desc": {
+   "id": "23840:157",
+   "t": "Lo stepper dei flussi."
+  },
+  "parts": [
+   {
+    "tid": "23840:244",
+    "titolo": "1 · Label",
+    "xid": "23840:245",
+    "testo": "14/20: il nome del flusso, poi «di 5»."
+   },
+   {
+    "tid": "23840:247",
+    "titolo": "2 · Passo",
+    "xid": "23840:248",
+    "testo": "Il numero del passo, 20/28 bold."
+   },
+   {
+    "tid": "23840:250",
+    "titolo": "3 · Barra",
+    "xid": "23840:251",
+    "testo": "progress-bar alta 12, 8 sotto la label."
+   }
+  ]
+ },
+ {
+  "id": "23840:252",
+  "page": "Progress",
+  "key": "steps",
+  "desc": {
+   "id": "23840:262",
+   "t": "L’elenco degli stati."
+  },
+  "parts": [
+   {
+    "tid": "23840:407",
+    "titolo": "1 · Pallino",
+    "xid": "23840:408",
+    "testo": "Tondo 20×20, bianco col bordo grigio a riposo; state=active e passed lo colorano."
+   },
+   {
+    "tid": "23840:410",
+    "titolo": "2 · Tratto",
+    "xid": "23840:411",
+    "testo": "Largo 4, grigio, unisce un pallino al successivo. ultimo=true lo toglie."
+   },
+   {
+    "tid": "23840:413",
+    "titolo": "3 · Stato",
+    "xid": "23840:414",
+    "testo": "16/24 bold, 40 dal bordo sinistro."
+   },
+   {
+    "tid": "23840:416",
+    "titolo": "4 · Dettaglio",
+    "xid": "23840:417",
+    "testo": "16/24 sotto lo stato: luogo e data. 8 sotto ogni voce."
+   }
+  ]
+ },
+ {
+  "id": "23840:418",
+  "page": "Progress",
+  "key": "profile-completion-ring",
+  "desc": {
+   "id": "23840:428",
+   "t": "L’anello di completamento del profilo."
+  },
+  "parts": [
+   {
+    "tid": "23840:501",
+    "titolo": "1 · Anello",
+    "xid": "23840:502",
+    "testo": "Cerchio da 50: la parte piena è la percentuale completata."
+   },
+   {
+    "tid": "23840:504",
+    "titolo": "2 · Percentuale",
+    "xid": "23840:505",
+    "testo": "14 bold al centro. Il testo sta in label."
+   }
+  ]
+ },
+ {
+  "id": "23840:506",
+  "page": "Messages",
+  "key": "box-message-default-large",
+  "desc": {
+   "id": "23840:516",
+   "t": "Il messaggio grande."
+  },
+  "parts": [
+   {
+    "tid": "23840:611",
+    "titolo": "1 · Box",
+    "xid": "23840:612",
+    "testo": "Raggio 8, bordo e fondo tenue del tono (per danger, rosso su rosa). Padding 24/56."
+   },
+   {
+    "tid": "23840:614",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:615",
+    "testo": "24 in un box da 32, a sinistra del titolo."
+   },
+   {
+    "tid": "23840:617",
+    "titolo": "3 · Titolo",
+    "xid": "23840:618",
+    "testo": "20/30 semibold, 20 sopra il corpo."
+   },
+   {
+    "tid": "23840:620",
+    "titolo": "4 · Corpo",
+    "xid": "23840:621",
+    "testo": "Uno slot per tono (Corpo Danger…), testo 16/24."
+   },
+   {
+    "tid": "23840:623",
+    "titolo": "5 · Chiusura",
+    "xid": "23840:624",
+    "testo": "Icona close in alto a destra."
+   }
+  ]
+ },
+ {
+  "id": "23840:625",
+  "page": "Messages",
+  "key": "box-message-default-medium",
+  "desc": {
+   "id": "23840:635",
+   "t": "Il messaggio medio."
+  },
+  "parts": [
+   {
+    "tid": "23840:738",
+    "titolo": "1 · Box",
+    "xid": "23840:739",
+    "testo": "Raggio 8, bordo e fondo tenue del tono. Padding 24/44."
+   },
+   {
+    "tid": "23840:741",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:742",
+    "testo": "24, a sinistra del testo."
+   },
+   {
+    "tid": "23840:744",
+    "titolo": "3 · Testo",
+    "xid": "23840:745",
+    "testo": "16/24, 12 dall’icona."
+   },
+   {
+    "tid": "23840:747",
+    "titolo": "4 · CTA",
+    "xid": "23840:748",
+    "testo": "button-solid xs con has-CTA, 16 sotto il testo. has-closing-btn aggiunge la chiusura."
+   }
+  ]
+ },
+ {
+  "id": "23840:749",
+  "page": "Messages",
+  "key": "box-message-default-small",
+  "desc": {
+   "id": "23840:759",
+   "t": "Il messaggio piccolo."
+  },
+  "parts": [
+   {
+    "tid": "23840:844",
+    "titolo": "1 · Riga",
+    "xid": "23840:845",
+    "testo": "Fondo bianco, raggio 8, padding 8."
+   },
+   {
+    "tid": "23840:847",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:848",
+    "testo": "Box 32×32 nel fondo tenue del tono, con l’icona 24."
+   },
+   {
+    "tid": "23840:850",
+    "titolo": "3 · Testo",
+    "xid": "23840:851",
+    "testo": "14/20 in Message, 8 dall’icona."
+   }
+  ]
+ },
+ {
+  "id": "23840:852",
+  "page": "Messages",
+  "key": "box-messages-standing",
+  "desc": {
+   "id": "23840:862",
+   "t": "Il box d’avviso."
+  },
+  "parts": [
+   {
+    "tid": "23840:957",
+    "titolo": "1 · Titolo",
+    "xid": "23840:958",
+    "testo": "14/30 semibold, in Heading."
+   },
+   {
+    "tid": "23840:960",
+    "titolo": "2 · Slot Body",
+    "xid": "23840:961",
+    "testo": "Elenchi e paragrafi 14/20, 8 sotto il titolo. Niente icona né bordo."
+   }
+  ]
+ },
+ {
+  "id": "23840:962",
+  "page": "Outcome",
+  "key": "outcome",
+  "desc": {
+   "id": "23840:972",
+   "t": "La schermata di esito."
+  },
+  "parts": [
+   {
+    "tid": "23840:1155",
+    "titolo": "1 · Titolo",
+    "xid": "23840:1156",
+    "testo": "24/36 bold, in Title."
+   },
+   {
+    "tid": "23840:1158",
+    "titolo": "2 · Illustrazione",
+    "xid": "23840:1159",
+    "testo": "Centrata, 32 sotto."
+   },
+   {
+    "tid": "23840:1161",
+    "titolo": "3 · Testo",
+    "xid": "23840:1162",
+    "testo": "16/24 in Description. has-body accende lo slot Body per un contenuto più ricco."
+   },
+   {
+    "tid": "23840:1164",
+    "titolo": "4 · Azioni",
+    "xid": "23840:1165",
+    "testo": "Bottoni in riga, 16 fra loro. Si accendono con has-cta e has-secondary-button."
+   }
+  ]
+ },
+ {
+  "id": "23694:779",
+  "page": "Text inputs",
+  "key": "text-field",
+  "desc": {
+   "id": "23694:790",
+   "t": "Il campo di testo."
+  },
+  "parts": [
+   {
+    "tid": "23694:1192",
+    "titolo": "1 · Label",
+    "xid": "23694:1193",
+    "testo": "16/24 in label, 4 sopra il campo."
+   },
+   {
+    "tid": "23694:1195",
+    "titolo": "2 · Prefix",
+    "xid": "23694:1196",
+    "testo": "Addon di testo prima del campo, con has-prefix. has-suffix lo mette dopo, come il «€»."
+   },
+   {
+    "tid": "23694:1198",
+    "titolo": "3 · Supporting text",
+    "xid": "23694:1199",
+    "testo": "12/18 corsivo sotto il campo, con has-supporting-text."
+   },
+   {
+    "tid": "23694:1201",
+    "titolo": "4 · Trailing icon",
+    "xid": "23694:1202",
+    "testo": "Icona 24×24 a destra, con has-trailing-icon e Icon Type. has-link o has-button ne decidono il ruolo."
+   },
+   {
+    "tid": "23694:1204",
+    "titolo": "5 · Bordo inferiore",
+    "xid": "23694:1205",
+    "testo": "1 px grigio a riposo, 2 px blu primario a focus e negli esiti. Il campo è alto 40."
+   }
+  ]
+ },
+ {
+  "id": "23838:38",
+  "page": "Text inputs",
+  "key": "text-field-otp",
+  "desc": {
+   "id": "23838:48",
+   "t": "Il campo del codice."
+  },
+  "parts": [
+   {
+    "tid": "23838:180",
+    "titolo": "1 · Label",
+    "xid": "23838:181",
+    "testo": "14/24, 4 sopra le caselle."
+   },
+   {
+    "tid": "23838:183",
+    "titolo": "2 · Casella",
+    "xid": "23838:184",
+    "testo": "32×40, una cifra per casella. Bordo grigio, blu a focus, del colore dell’esito con feedback."
+   },
+   {
+    "tid": "23838:186",
+    "titolo": "3 · Riga",
+    "xid": "23838:187",
+    "testo": "Otto caselle, 4 fra l’una e l’altra."
+   },
+   {
+    "tid": "23838:189",
+    "titolo": "4 · Supporting text",
+    "xid": "23838:190",
+    "testo": "8 sotto le caselle: il conto dei tentativi o l’esito."
+   }
+  ]
+ },
+ {
+  "id": "23837:408",
+  "page": "Text inputs",
+  "key": "text-field-search",
+  "desc": {
+   "id": "23837:418",
+   "t": "La barra di ricerca."
+  },
+  "parts": [
+   {
+    "tid": "23837:509",
+    "titolo": "1 · Container",
+    "xid": "23837:510",
+    "testo": "Pill alta 60, fondo bianco, bordo grigio."
+   },
+   {
+    "tid": "23837:512",
+    "titolo": "2 · Testo",
+    "xid": "23837:513",
+    "testo": "16/24: placeholder grigio, valore scuro. 32 di rientro a sinistra."
+   },
+   {
+    "tid": "23837:515",
+    "titolo": "3 · Bottone",
+    "xid": "23837:516",
+    "testo": "button-icon primary 52 con la lente, a filo del bordo destro."
+   }
+  ]
+ },
+ {
+  "id": "23761:828",
+  "page": "Text inputs",
+  "key": "text-area",
+  "desc": {
+   "id": "23761:838",
+   "t": "Il campo a più righe."
+  },
+  "parts": [
+   {
+    "tid": "23761:851",
+    "titolo": "1 · Label",
+    "xid": "23761:852",
+    "testo": "14/24 in label, 4 sopra il campo."
+   },
+   {
+    "tid": "23761:854",
+    "titolo": "2 · Campo",
+    "xid": "23761:855",
+    "testo": "Bordo grigio su tutti i lati e raggio 8; text-field ha solo il bordo sotto."
+   },
+   {
+    "tid": "23761:857",
+    "titolo": "3 · Testo",
+    "xid": "23761:858",
+    "testo": "16 regular, in alto a sinistra. Con sei righe il campo è alto 151."
+   }
+  ]
+ },
+ {
+  "id": "23761:865",
+  "page": "Toggles",
+  "key": "toggle-single-checkbox-radio",
+  "desc": {
+   "id": "23761:875",
+   "t": "Radio e checkbox."
+  },
+  "parts": [
+   {
+    "tid": "23761:888",
+    "titolo": "1 · Controllo",
+    "xid": "23761:889",
+    "testo": "18×18 con bordo blu primario: cerchio per il radio, quadrato con raggio 4 per la checkbox."
+   },
+   {
+    "tid": "23761:891",
+    "titolo": "2 · Selezione",
+    "xid": "23761:892",
+    "testo": "Radio: pallino pieno al centro. Checkbox: fondo blu primario e spunta bianca."
+   },
+   {
+    "tid": "23761:894",
+    "titolo": "3 · Label",
+    "xid": "23761:895",
+    "testo": "16/24, 36 dal bordo della voce. La voce è alta 28."
+   },
+   {
+    "tid": "23761:897",
+    "titolo": "4 · Gruppo",
+    "xid": "23761:898",
+    "testo": "Le voci in colonna, a passo 38, oppure in riga."
+   }
+  ]
+ },
+ {
+  "id": "23838:191",
+  "page": "Toggles",
+  "key": "toggle-group",
+  "desc": {
+   "id": "23838:201",
+   "t": "Il gruppo di scelte."
+  },
+  "parts": [
+   {
+    "tid": "23838:315",
+    "titolo": "1 · Label",
+    "xid": "23838:316",
+    "testo": "14/24, 4 sopra le opzioni. show-label la spegne."
+   },
+   {
+    "tid": "23838:318",
+    "titolo": "2 · Slot Items",
+    "xid": "23838:319",
+    "testo": "Le opzioni: in colonna a 10 con layout=stacked, in riga con layout=inline."
+   },
+   {
+    "tid": "23838:321",
+    "titolo": "3 · Opzione",
+    "xid": "23838:322",
+    "testo": "Un toggle-single-checkbox-radio, con la sua anatomia."
+   }
+  ]
+ },
+ {
+  "id": "23837:649",
+  "page": "Toggles",
+  "key": "toggle-boxed-group",
+  "desc": {
+   "id": "23837:659",
+   "t": "La scelta in box."
+  },
+  "parts": [
+   {
+    "tid": "23837:901",
+    "titolo": "1 · Box",
+    "xid": "23837:902",
+    "testo": "Card cliccabile per intero, raggio 8, padding 16. Da selezionata ha il bordo 2 blu primario."
+   },
+   {
+    "tid": "23837:904",
+    "titolo": "2 · Radio",
+    "xid": "23837:905",
+    "testo": "Il radio con la label: toggle-single-checkbox-radio."
+   },
+   {
+    "tid": "23837:907",
+    "titolo": "3 · Tag",
+    "xid": "23837:908",
+    "testo": "Solo con type=recommended: il tag giallo accanto alla label."
+   },
+   {
+    "tid": "23837:910",
+    "titolo": "4 · Descrizione",
+    "xid": "23837:911",
+    "testo": "16/24 sotto la label, rientrata di 36. has-subtitle la accende."
+   },
+   {
+    "tid": "23837:913",
+    "titolo": "5 · Marchi",
+    "xid": "23837:914",
+    "testo": "Facoltativi, con has-acceptance-marks: i circuiti accettati, 53×36."
+   }
+  ]
+ },
+ {
+  "id": "23838:323",
+  "page": "Toggles",
+  "key": "toggle-single-switch",
+  "desc": {
+   "id": "23838:333",
+   "t": "Lo switch."
+  },
+  "parts": [
+   {
+    "tid": "23838:441",
+    "titolo": "1 · Track",
+    "xid": "23838:442",
+    "testo": "36×16, raggio pieno: azzurro da acceso, grigio da spento."
+   },
+   {
+    "tid": "23838:444",
+    "titolo": "2 · Thumb",
+    "xid": "23838:445",
+    "testo": "Tondo 20×20 col bordo blu: pieno con la spunta da acceso, bianco col meno da spento."
+   },
+   {
+    "tid": "23838:447",
+    "titolo": "3 · Label",
+    "xid": "23838:448",
+    "testo": "16/24 in value. toggle-position la mette a sinistra o a destra."
+   }
+  ]
+ },
+ {
+  "id": "23837:1041",
+  "page": "Toggles",
+  "key": "square-control",
+  "desc": {
+   "id": "23837:1051",
+   "t": "Il controllo a tile."
+  },
+  "parts": [
+   {
+    "tid": "23837:1141",
+    "titolo": "1 · Tile",
+    "xid": "23837:1142",
+    "testo": "168×126 con ratio=4-3, 2:1 con l’altra. Fondo azzurro, bordo grigio, raggio 8."
+   },
+   {
+    "tid": "23837:1144",
+    "titolo": "2 · Icona",
+    "xid": "23837:1145",
+    "testo": "22×22 in alto a sinistra."
+   },
+   {
+    "tid": "23837:1147",
+    "titolo": "3 · Label",
+    "xid": "23837:1148",
+    "testo": "16/24 bold in basso, in Label."
+   },
+   {
+    "tid": "23837:1150",
+    "titolo": "4 · Selezione",
+    "xid": "23837:1151",
+    "testo": "state=selected porta il bordo blu. selection sceglie fra scelta singola e multipla."
+   }
+  ]
+ },
+ {
+  "id": "23837:38",
+  "page": "Selects",
+  "key": "select",
+  "desc": {
+   "id": "23837:48",
+   "t": "La tendina."
+  },
+  "parts": [
+   {
+    "tid": "23837:146",
+    "titolo": "1 · Label",
+    "xid": "23837:147",
+    "testo": "14/24 in una riga da 28. show-label la spegne."
+   },
+   {
+    "tid": "23837:149",
+    "titolo": "2 · Campo",
+    "xid": "23837:150",
+    "testo": "Alto 40, bordo inferiore grigio, blu da aperto e negli esiti. content sceglie fra value e placeholder."
+   },
+   {
+    "tid": "23837:152",
+    "titolo": "3 · Chevron",
+    "xid": "23837:153",
+    "testo": "Icona expand-more 20×20, a destra del campo."
+   },
+   {
+    "tid": "23837:155",
+    "titolo": "4 · Supporting text",
+    "xid": "23837:156",
+    "testo": "12/18 corsivo sotto il campo, con has-supporting-text."
+   }
+  ]
+ },
+ {
+  "id": "23837:157",
+  "page": "Sliders",
+  "key": "slider",
+  "desc": {
+   "id": "23837:167",
+   "t": "Il cursore."
+  },
+  "parts": [
+   {
+    "tid": "23837:255",
+    "titolo": "1 · Track",
+    "xid": "23837:256",
+    "testo": "L’intervallo intero: spesso 4, raggio pieno, full width sulla colonna."
+   },
+   {
+    "tid": "23837:258",
+    "titolo": "2 · Riempimento",
+    "xid": "23837:259",
+    "testo": "Dal minimo al thumb, spesso 6. value lo porta a 0, 25, 50, 75 o 100."
+   },
+   {
+    "tid": "23837:261",
+    "titolo": "3 · Thumb",
+    "xid": "23837:262",
+    "testo": "Tondo 24×24 blu primario, sulla fine del riempimento. Da disabilitato (state) si spegne col track."
+   }
+  ]
+ },
+ {
+  "id": "23837:1152",
+  "page": "Uploads",
+  "key": "file-upload",
+  "desc": {
+   "id": "23837:1162",
+   "t": "L’area di caricamento."
+  },
+  "parts": [
+   {
+    "tid": "23837:1267",
+    "titolo": "1 · Area",
+    "xid": "23837:1268",
+    "testo": "Fondo grigio chiaro, padding 16. Con state=uploading si riempie d’azzurro fino alla percentuale."
+   },
+   {
+    "tid": "23837:1270",
+    "titolo": "2 · Bordo",
+    "xid": "23837:1271",
+    "testo": "Tratteggio 2 blu primario."
+   },
+   {
+    "tid": "23837:1273",
+    "titolo": "3 · Illustrazione",
+    "xid": "23837:1274",
+    "testo": "ico-upload 62×48, centrata in alto."
+   },
+   {
+    "tid": "23837:1276",
+    "titolo": "4 · Testo",
+    "xid": "23837:1277",
+    "testo": "16/24 centrato: «Trascina qui il documento oppure». In caricamento mostra percentuale e nome del file."
+   },
+   {
+    "tid": "23837:1279",
+    "titolo": "5 · Bottone",
+    "xid": "23837:1280",
+    "testo": "button-solid xs «Carica», 24 sopra; «Annulla» durante il caricamento."
+   }
+  ]
+ },
+ {
+  "id": "23848:1042",
+  "page": "Headers",
+  "key": "navbar-object",
+  "desc": {
+   "id": "23848:1052",
+   "t": "Il comando della navbar, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1139",
+    "titolo": "1 · Tondo",
+    "xid": "23848:1140",
+    "testo": "32 con icon=round: giallo chiaro da sm, trasparente a xs."
+   },
+   {
+    "tid": "23848:1142",
+    "titolo": "2 · Icona",
+    "xid": "23848:1143",
+    "testo": "24×24, scelta con Icon Type."
+   },
+   {
+    "tid": "23848:1145",
+    "titolo": "3 · Label",
+    "xid": "23848:1146",
+    "testo": "16/32 semibold, 8 dall’icona. Has Label la accende."
+   },
+   {
+    "tid": "23848:1148",
+    "titolo": "4 · Sottolineatura",
+    "xid": "23848:1149",
+    "testo": "2 px scura, in hover."
+   }
+  ]
+ },
+ {
+  "id": "23848:1685",
+  "page": "Footer",
+  "key": "footer",
+  "desc": {
+   "id": "23848:1695",
+   "t": "Il footer del sito, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1977",
+    "titolo": "1 · Top band",
+    "xid": "23848:1978",
+    "testo": "Giallo Poste, 24 sopra e sotto. show-top-band la accende."
+   },
+   {
+    "tid": "23848:1980",
+    "titolo": "2 · Logo",
+    "xid": "23848:1981",
+    "testo": "8 sopra e sotto."
+   },
+   {
+    "tid": "23848:1983",
+    "titolo": "3 · Social",
+    "xid": "23848:1984",
+    "testo": "La barra social, 32 dal logo."
+   },
+   {
+    "tid": "23848:1986",
+    "titolo": "4 · Colonne link",
+    "xid": "23848:1987",
+    "testo": "Le sezioni di link, ognuna col suo titolo. A xs diventano accordion."
+   },
+   {
+    "tid": "23848:1989",
+    "titolo": "5 · Sezione azzurra",
+    "xid": "23848:1990",
+    "testo": "Fondo azzurro, 24 sopra e sotto. C’è sempre."
+   },
+   {
+    "tid": "23848:1992",
+    "titolo": "6 · Marchio",
+    "xid": "23848:1993",
+    "testo": "«Crescere sostenibili»: grigio di proposito, è deprecato."
+   },
+   {
+    "tid": "23848:1995",
+    "titolo": "7 · Note legali",
+    "xid": "23848:1996",
+    "testo": "Copyright e link legali, 8 fra le righe."
+   }
+  ]
+ },
+ {
+  "id": "23848:443",
+  "page": "Tabs",
+  "key": "tab",
+  "desc": {
+   "id": "23848:453",
+   "t": "La barra dei tab, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:664",
+    "titolo": "1 · Tab item",
+    "xid": "23848:665",
+    "testo": "tab-tab-item nello slot Items, padding 12/20."
+   },
+   {
+    "tid": "23848:667",
+    "titolo": "2 · Label",
+    "xid": "23848:668",
+    "testo": "16 regular, blu primario. La selezionata ha sotto un filetto blu da 3."
+   },
+   {
+    "tid": "23848:670",
+    "titolo": "3 · Filetto di base",
+    "xid": "23848:671",
+    "testo": "1 px grigio sotto tutta la barra. align cambia l’allineamento dei tab."
+   }
+  ]
+ },
+ {
+  "id": "23848:672",
+  "page": "Tabs",
+  "key": "tab-vertical",
+  "desc": {
+   "id": "23848:682",
+   "t": "La colonna dei tab verticali, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:830",
+    "titolo": "1 · Selezionata",
+    "xid": "23848:831",
+    "testo": "Fondo azzurro, raggio 8."
+   },
+   {
+    "tid": "23848:833",
+    "titolo": "2 · Voce",
+    "xid": "23848:834",
+    "testo": "tab-vertical-item, alta 40."
+   },
+   {
+    "tid": "23848:836",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:837",
+    "testo": "Le voci in colonna, 8 fra loro."
+   }
+  ]
+ },
+ {
+  "id": "23848:1264",
+  "page": "Drilldown menu",
+  "key": "drilldown-menu",
+  "desc": {
+   "id": "23848:1274",
+   "t": "Il menu a scomparsa (un livello), nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1394",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1395",
+    "testo": "22/30 bold, 24 ai lati."
+   },
+   {
+    "tid": "23848:1397",
+    "titolo": "2 · Voce",
+    "xid": "23848:1398",
+    "testo": "drilldown-item alta 40; la selezionata su fondo azzurro."
+   },
+   {
+    "tid": "23848:1400",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:1401",
+    "testo": "Le voci, 2 fra l’una e l’altra."
+   },
+   {
+    "tid": "23848:1403",
+    "titolo": "4 · Livello",
+    "xid": "23848:1404",
+    "testo": "drilldown-layer: bianco, 16 fra titolo e voci. Il menu li mette in fila nello slot Layers."
+   }
+  ]
+ },
+ {
+  "id": "23848:1150",
+  "page": "Offcanvas",
+  "key": "offcanvas",
+  "desc": {
+   "id": "23848:1160",
+   "t": "Il pannello laterale, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1253",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1254",
+    "testo": "28/42 bold. show-intro lo accende."
+   },
+   {
+    "tid": "23848:1256",
+    "titolo": "2 · Blocco",
+    "xid": "23848:1257",
+    "testo": "side-offcanvas-obj su fondo grigio chiaro, raggio 8, negli slot Primary items e Secondary items."
+   },
+   {
+    "tid": "23848:1259",
+    "titolo": "3 · Chiusura",
+    "xid": "23848:1260",
+    "testo": "Icona 24 con close-icon; close-disc la mette in un disco."
+   },
+   {
+    "tid": "23848:1262",
+    "titolo": "4 · Pannello",
+    "xid": "23848:1263",
+    "testo": "Bianco, largo 414."
+   }
+  ]
+ },
+ {
+  "id": "23848:38",
+  "page": "Wayfinding",
+  "key": ".breadcrumbs",
+  "desc": {
+   "id": "23848:48",
+   "t": "Il percorso di navigazione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:155",
+    "titolo": "1 · Voce",
+    "xid": "23848:156",
+    "testo": ".breadcrumbs-item: 14/24 semibold, con « / » dopo. first toglie il separatore davanti."
+   },
+   {
+    "tid": "23848:158",
+    "titolo": "2 · Voce corrente",
+    "xid": "23848:159",
+    "testo": "current=true: la pagina in cui si è, non è un link."
+   },
+   {
+    "tid": "23848:161",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:162",
+    "testo": "Le voci in riga, 8 sotto. trim=clamp tronca la voce lunga."
+   }
+  ]
+ },
+ {
+  "id": "23848:294",
+  "page": "Wayfinding",
+  "key": "pagination",
+  "desc": {
+   "id": "23848:304",
+   "t": "La paginazione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:432",
+    "titolo": "1 · Numero",
+    "xid": "23848:433",
+    "testo": ".pagination-item 33×35, raggio 8, 4 fra le voci."
+   },
+   {
+    "tid": "23848:435",
+    "titolo": "2 · Pagina corrente",
+    "xid": "23848:436",
+    "testo": "state=active: fondo blu primario, numero bianco."
+   },
+   {
+    "tid": "23848:438",
+    "titolo": "3 · Freccia",
+    "xid": "23848:439",
+    "testo": ".pagination-control: avanti e indietro."
+   },
+   {
+    "tid": "23848:441",
+    "titolo": "4 · Estremi",
+    "xid": "23848:442",
+    "testo": "has-prima e has-dopo accendono «prima» e «dopo» in testa e in coda."
+   }
+  ]
+ },
+ {
+  "id": "23848:163",
+  "page": "Wayfinding",
+  "key": "list-content",
+  "desc": {
+   "id": "23848:173",
+   "t": "L’elenco «I nostri siti», nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:283",
+    "titolo": "1 · Voce",
+    "xid": "23848:284",
+    "testo": "list-content-item, padding 8; la selezionata su fondo azzurro."
+   },
+   {
+    "tid": "23848:286",
+    "titolo": "2 · Icona",
+    "xid": "23848:287",
+    "testo": "24×24, scelta con icon-variant."
+   },
+   {
+    "tid": "23848:289",
+    "titolo": "3 · Testo",
+    "xid": "23848:290",
+    "testo": "16/24 semibold blu primario, in label."
+   },
+   {
+    "tid": "23848:292",
+    "titolo": "4 · Slot items",
+    "xid": "23848:293",
+    "testo": "Le voci, 8 fra l’una e l’altra."
+   }
+  ]
+ },
+ {
+  "id": "23848:1405",
+  "page": "Wayfinding",
+  "key": "navigation-lever-strip",
+  "desc": {
+   "id": "23848:1415",
+   "t": "La riga di pill filtro, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1562",
+    "titolo": "1 · Lever",
+    "xid": "23848:1563",
+    "testo": "navigation-lever-item: la pill di link-lever."
+   },
+   {
+    "tid": "23848:1565",
+    "titolo": "2 · Slot Items",
+    "xid": "23848:1566",
+    "testo": "Le lever in riga, 8 fra loro."
+   },
+   {
+    "tid": "23848:1568",
+    "titolo": "3 · Scorrimento",
+    "xid": "23848:1569",
+    "testo": "overflow=auto scorre in orizzontale; mode-center centra la riga."
+   }
+  ]
+ },
+ {
+  "id": "23848:1570",
+  "page": "Social",
+  "key": "social-bar",
+  "desc": {
+   "id": "23848:1580",
+   "t": "La barra di condivisione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1677",
+    "titolo": "1 · Invito",
+    "xid": "23848:1678",
+    "testo": "Il testo che invita a condividere, 16/24."
+   },
+   {
+    "tid": "23848:1680",
+    "titolo": "2 · Canale",
+    "xid": "23848:1681",
+    "testo": "Disco 32 blu primario con l’icona bianca."
+   },
+   {
+    "tid": "23848:1683",
+    "titolo": "3 · Riga",
+    "xid": "23848:1684",
+    "testo": "6 fra le parti, 10 sopra e sotto."
+   }
+  ]
+ },
+ {
+  "id": "23840:1272",
+  "page": "Modals",
+  "key": "modal",
+  "desc": {
+   "id": "23840:1282",
+   "t": "La modal."
+  },
+  "parts": [
+   {
+    "tid": "23840:1413",
+    "titolo": "1 · Header",
+    "xid": "23840:1414",
+    "testo": "Fondo giallo Poste con titolo e chiusura. show-header lo spegne."
+   },
+   {
+    "tid": "23840:1416",
+    "titolo": "2 · Slot Body",
+    "xid": "23840:1417",
+    "testo": "Il contenuto, 40 sopra."
+   },
+   {
+    "tid": "23840:1419",
+    "titolo": "3 · Slot Actions",
+    "xid": "23840:1420",
+    "testo": "I bottoni della modal."
+   },
+   {
+    "tid": "23840:1422",
+    "titolo": "4 · Finestra",
+    "xid": "23840:1423",
+    "testo": "Bianca, raggio 6. L’ombra è più corta a xs e più ampia da sm."
+   },
+   {
+    "tid": "23840:1425",
+    "titolo": "5 · Overlay",
+    "xid": "23840:1426",
+    "testo": "Nero al 50% su tutta la pagina."
+   }
+  ]
+ },
+ {
+  "id": "23840:1166",
+  "page": "Popovers",
+  "key": "popover",
+  "desc": {
+   "id": "23840:1176",
+   "t": "Il popover."
+  },
+  "parts": [
+   {
+    "tid": "23840:1264",
+    "titolo": "1 · Box",
+    "xid": "23840:1265",
+    "testo": "Fondo grigio scuro, raggio 6, bordo nero al 20% fuori dal fondo."
+   },
+   {
+    "tid": "23840:1267",
+    "titolo": "2 · Testo",
+    "xid": "23840:1268",
+    "testo": "14/20 bianco. has-title accende il titolo sopra."
+   },
+   {
+    "tid": "23840:1270",
+    "titolo": "3 · Freccia",
+    "xid": "23840:1271",
+    "testo": "20×10 sul lato scelto con placement: top, bottom, left, right."
+   }
+  ]
+ },
+ {
+  "id": "23851:1185",
+  "page": "Layout",
+  "key": "body",
+  "desc": {
+   "id": "23851:1195",
+   "t": "Lo scheletro della pagina, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1274",
+    "titolo": "1 · Slot header",
+    "xid": "23851:1275",
+    "testo": "L’header della pagina."
+   },
+   {
+    "tid": "23851:1277",
+    "titolo": "2 · Slot main",
+    "xid": "23851:1278",
+    "testo": "Il corpo: una colonna di content, uno per sezione."
+   },
+   {
+    "tid": "23851:1280",
+    "titolo": "3 · Slot footer",
+    "xid": "23851:1281",
+    "testo": "Il footer. show-bg accende lo sfondo di pagina."
+   }
+  ]
+ },
+ {
+  "id": "23851:1282",
+  "page": "Layout",
+  "key": "panel",
+  "desc": {
+   "id": "23851:1292",
+   "t": "Il pannello, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1377",
+    "titolo": "1 · Superficie",
+    "xid": "23851:1378",
+    "testo": "Bianca con bordo, raggio 8 e ombra da sm. Padding 24, 16 a xs."
+   },
+   {
+    "tid": "23851:1380",
+    "titolo": "2 · Intestazione",
+    "xid": "23851:1381",
+    "testo": "has-title con Title, has-description con Description, e lo slot Media."
+   },
+   {
+    "tid": "23851:1383",
+    "titolo": "3 · Slot Content",
+    "xid": "23851:1384",
+    "testo": "Testo, form-row, tabelle."
+   },
+   {
+    "tid": "23851:1386",
+    "titolo": "4 · Tono",
+    "xid": "23851:1387",
+    "testo": "tone: default, accent, lead; basic è trasparente sempre, xs-basic solo a xs."
+   }
+  ]
+ },
+ {
+  "id": "23851:1475",
+  "page": "Layout",
+  "key": "content-wrap",
+  "desc": {
+   "id": "23851:1485",
+   "t": "La sezione full width, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1557",
+    "titolo": "1 · Sezione",
+    "xid": "23851:1558",
+    "testo": "Full width, porta lo sfondo."
+   },
+   {
+    "tid": "23851:1560",
+    "titolo": "2 · Container",
+    "xid": "23851:1561",
+    "testo": "Slot container centrato, 12 ai lati."
+   }
+  ]
+ },
+ {
+  "id": "23851:1562",
+  "page": "Layout",
+  "key": "content-multiwrap",
+  "desc": {
+   "id": "23851:1572",
+   "t": "Più sezioni sullo stesso sfondo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1655",
+    "titolo": "1 · Pattern sopra",
+    "xid": "23851:1656",
+    "testo": "Il motivo in testa, alto 28."
+   },
+   {
+    "tid": "23851:1658",
+    "titolo": "2 · Slot wraps",
+    "xid": "23851:1659",
+    "testo": "Le sezioni sullo stesso sfondo, 28 sopra e 32 sotto."
+   },
+   {
+    "tid": "23851:1661",
+    "titolo": "3 · Pattern sotto",
+    "xid": "23851:1662",
+    "testo": "Il motivo in coda, sovrapposto di 32 all’ultima sezione. pattern sceglie 01, 02 o nessuno."
+   }
+  ]
+ },
+ {
+  "id": "23851:1388",
+  "page": "Layout",
+  "key": "content",
+  "desc": {
+   "id": "23851:1398",
+   "t": "Il blocco di primo livello, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1470",
+    "titolo": "1 · Container",
+    "xid": "23851:1471",
+    "testo": "Slot container: 744 a sm, 964 a md, 1164 a lg, fluido a xs."
+   },
+   {
+    "tid": "23851:1473",
+    "titolo": "2 · Blocco",
+    "xid": "23851:1474",
+    "testo": "16 sotto. wrap=nested mette il container in un content-wrap che porta lo sfondo."
+   }
+  ]
+ },
+ {
+  "id": "23851:1758",
+  "page": "Layout",
+  "key": "form-fieldset",
+  "desc": {
+   "id": "23851:1768",
+   "t": "Il gruppo di campi, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1847",
+    "titolo": "1 · Legend",
+    "xid": "23851:1848",
+    "testo": "legend=label-like la mostra come una label; hidden la lascia solo allo screen reader."
+   },
+   {
+    "tid": "23851:1850",
+    "titolo": "2 · Slot Content",
+    "xid": "23851:1851",
+    "testo": "I campi, di solito in form-row."
+   },
+   {
+    "tid": "23851:1853",
+    "titolo": "3 · Separatore",
+    "xid": "23851:1854",
+    "testo": "separator: il filetto grigio sotto il gruppo."
+   }
+  ]
+ },
+ {
+  "id": "23851:1663",
+  "page": "Layout",
+  "key": "form-row",
+  "desc": {
+   "id": "23851:1673",
+   "t": "La riga Bootstrap dei campi, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1750",
+    "titolo": "1 · Colonna",
+    "xid": "23851:1751",
+    "testo": "Slot Column 1, 2, 3: metà o un terzo della riga."
+   },
+   {
+    "tid": "23851:1753",
+    "titolo": "2 · Gutter",
+    "xid": "23851:1754",
+    "testo": "24 fra le colonne."
+   },
+   {
+    "tid": "23851:1756",
+    "titolo": "3 · Breakpoint",
+    "xid": "23851:1757",
+    "testo": "breakpoint=xs mette le colonne una sotto l’altra; columns=1 è la riga full width."
+   }
+  ]
+ }
+]

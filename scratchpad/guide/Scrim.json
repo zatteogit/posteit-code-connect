@@ -6,14 +6,14 @@
   ],
   "occhiello": "OVERLAY  ·  ATOM",
   "titolo": "Scrim",
-  "intro": "Il velo scuro sotto un livello sovrapposto: toglie peso alla pagina e dice che per tornarci bisogna chiudere ciò che sta sopra. Non si compone da solo: lo porta il livello che si apre.",
+  "intro": "L’overlay scuro sotto un livello sovrapposto: toglie peso alla pagina e indica che per tornarci bisogna chiudere ciò che sta sopra. Non si usa da solo: lo porta il livello che si apre.",
   "classi": "#overlay · .overlay · .modal-backdrop",
   "anatomia": null,
   "configurazioni": {
-    "intro": "Due veli, perché nel kit sono due elementi diversi: uno per il pannello laterale, uno per la finestra di dialogo.",
+    "intro": "Due scrim, perché nel kit sono due elementi diversi: uno per l’offcanvas, uno per il modal.",
     "voci": [
       {
-        "nome": "Pannello",
+        "nome": "Scrim offcanvas",
         "set": ".scrim",
         "valori": {
           "type": "offcanvas"
@@ -21,10 +21,10 @@
         "chip": [
           "type=offcanvas"
         ],
-        "testo": "Grigio antracite al 50%: il velo del pannello laterale."
+        "testo": "Antracite al 50%, sotto il pannello laterale."
       },
       {
-        "nome": "Finestra",
+        "nome": "Scrim modal",
         "set": ".scrim",
         "valori": {
           "type": "modal"
@@ -32,22 +32,22 @@
         "chip": [
           "type=modal"
         ],
-        "testo": "Nero al 50%: il velo della finestra di dialogo."
+        "testo": "Nero al 50%, sotto il modal."
       }
     ]
   },
   "uso": {
-    "intro": "Il velo non compare nelle schermate censite: esiste solo quando qualcosa si apre.",
+    "intro": "Lo scrim non compare nelle schermate censite: esiste solo quando qualcosa si apre.",
     "righe": [
       {
-        "voce": "Pannello",
-        "pagine": "Nessuna tavola: il velo esiste solo a pannello aperto.",
-        "perche": "Si stende sotto l’assistenza, il profilo, la bacheca, i siti del gruppo."
+        "voce": "Scrim offcanvas",
+        "pagine": "Nessuna tavola: esiste solo a offcanvas aperto.",
+        "perche": "Sotto assistenza, profilo, bacheca e siti del gruppo."
       },
       {
-        "voce": "Finestra",
-        "pagine": "Nessuna tavola: il velo esiste solo a finestra aperta.",
-        "perche": "Si stende sotto ogni finestra di dialogo."
+        "voce": "Scrim modal",
+        "pagine": "Nessuna tavola: esiste solo a modal aperto.",
+        "perche": "Sotto ogni modal."
       }
     ]
   },
@@ -57,7 +57,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Usa il velo del livello che apri: offcanvas sotto un pannello, modal sotto una finestra.",
+          "testo": "Usa lo scrim del livello che apri: offcanvas sotto un pannello, modal sotto un modal.",
           "fonte": "Dal kit",
           "esempio": {
             "set": ".scrim",
@@ -67,14 +67,14 @@
           }
         },
         "evitare": {
-          "testo": "Scambiarli: i due scuri sono diversi, e il passaggio fra un pannello e una finestra sulla stessa pagina si nota.",
+          "testo": "Scambiarli: i due scuri sono diversi, e passando da un pannello a un modal sulla stessa pagina la differenza si nota.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Stendi il velo su tutta la tavola, testata compresa.",
+          "testo": "Stendi lo scrim su tutta la tavola, header compreso.",
           "fonte": "Dal kit",
           "esempio": {
             "set": ".scrim",
@@ -84,16 +84,16 @@
           }
         },
         "evitare": {
-          "testo": "Lasciare scoperta la testata: sembra ancora cliccabile, e il livello sopra perde la precedenza.",
+          "testo": "Lasciare scoperto l’header: sembra ancora cliccabile, e il livello sopra perde la precedenza.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Un velo solo per volta, sotto il livello più alto.",
-      "Il velo non porta contenuto né colore di marca: la sua opacità è quella del kit, il 50%.",
-      "Nelle tavole il velo va fra la pagina e il livello aperto, mai sopra il livello."
+      "Uno scrim per volta, sotto il livello più alto.",
+      "Lo scrim non porta contenuto né colori di marca: l’opacità è quella del kit, 50%.",
+      "In tavola lo scrim sta fra la pagina e il livello aperto, mai sopra."
     ]
   }
 }

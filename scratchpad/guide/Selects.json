@@ -1,68 +1,148 @@
 {
   "page": "Selects",
   "guida": "select",
-  "set": ["select"],
+  "set": [
+    "select"
+  ],
   "occhiello": "INPUT  ·  COMPONENT",
   "titolo": "Selects",
-  "intro": "La tendina per scegliere da un elenco chiuso. Parla la stessa lingua del campo di testo — etichetta sopra, bordo inferiore, nota sotto, esiti — e in più ha il chevron che dice «si apre». Si sceglie quando le opzioni sono note e troppe per stare in vista come pallini.",
+  "intro": "Menu a tendina per scegliere da un elenco chiuso. Ha la struttura di text-field — label, bordo inferiore, helper text, feedback — più il chevron. Si usa quando le opzioni sono note e troppe per un gruppo di radio.",
   "classi": ".select-wrapper · .control-label · .form-control",
   "anatomia": {
     "blocco": "select anatomy",
-    "intro": "Etichetta, campo col valore o il segnaposto, chevron a destra, nota sotto."
+    "intro": "Label, campo con valore o placeholder, chevron e helper text."
   },
   "configurazioni": {
-    "intro": "Cinque configurazioni: content dice se la scelta è fatta, state e feedback come per il campo di testo.",
+    "intro": "Cinque configurazioni: content dice se la scelta è fatta, state e feedback funzionano come in text-field.",
     "voci": [
-      { "nome": "Da scegliere",
+      {
+        "nome": "Placeholder",
         "set": "select",
-        "valori": { "content": "placeholder", "state": "default", "feedback": "none" },
-        "chip": ["content=placeholder"],
-        "testo": "Nessuna voce ancora scelta: il segnaposto dice che cosa si sceglie, e non vale come risposta." },
-      { "nome": "Scelta fatta",
+        "valori": {
+          "content": "placeholder",
+          "state": "default",
+          "feedback": "none"
+        },
+        "chip": [
+          "content=placeholder"
+        ],
+        "testo": "Nessuna opzione scelta. Il placeholder dice che cosa si sceglie e non vale come risposta."
+      },
+      {
+        "nome": "Valore scelto",
         "set": "select",
-        "valori": { "content": "value" },
-        "chip": ["content=value"],
-        "testo": "La voce scelta prende il posto del segnaposto: è ciò che rilegge chi torna sul modulo." },
-      { "nome": "In errore",
+        "valori": {
+          "content": "value"
+        },
+        "chip": [
+          "content=value"
+        ],
+        "testo": "L’opzione scelta prende il posto del placeholder."
+      },
+      {
+        "nome": "Errore",
         "set": "select",
-        "valori": { "content": "placeholder", "feedback": "error" },
-        "chip": ["feedback=error"],
-        "testo": "Obbligatoria e lasciata vuota. Lo stesso segnale del campo di testo: chi compila impara un linguaggio solo." },
-      { "nome": "Disabilitata",
+        "valori": {
+          "content": "placeholder",
+          "feedback": "error"
+        },
+        "chip": [
+          "feedback=error"
+        ],
+        "testo": "Campo obbligatorio lasciato vuoto. Stesso segnale di text-field."
+      },
+      {
+        "nome": "Disabilitata",
         "set": "select",
-        "valori": { "state": "disabled" },
-        "chip": ["state=disabled"],
-        "testo": "Una scelta che dipende da un’altra non ancora fatta: si mostra, ma non si apre." },
-      { "nome": "Con nota",
+        "valori": {
+          "state": "disabled"
+        },
+        "chip": [
+          "state=disabled"
+        ],
+        "testo": "Dipende da una scelta non ancora fatta: si vede ma non si apre."
+      },
+      {
+        "nome": "Con helper text",
         "set": "select",
-        "valori": { "has-supporting-text": true },
-        "chip": ["has-supporting-text:on"],
-        "testo": "Per dire perché si chiede, o che cosa cambia scegliendo." }
+        "valori": {
+          "has-supporting-text": true
+        },
+        "chip": [
+          "has-supporting-text:on"
+        ],
+        "testo": "Dice perché si chiede o che cosa cambia con la scelta."
+      }
     ]
   },
   "uso": {
-    "intro": "La tendina compare solo nella vetrina dei moduli, in tre configurazioni: da scegliere, disabilitata, in errore.",
+    "intro": "La select compare solo nella vetrina ui-elements-form, in tre configurazioni: placeholder, disabilitata, errore.",
     "righe": [
-      { "voce": "Da scegliere", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Nelle schermate censite le scelte chiuse passano da pallini e caselle." },
-      { "voce": "Scelta fatta", "pagine": "Nessuna tavola.", "perche": "È lo stato dopo la scelta, che la vetrina non mostra." },
-      { "voce": "In errore", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Documenta l’esito sulla tendina, uguale a quello dei campi." },
-      { "voce": "Disabilitata", "pagine": "Solo la vetrina ui-elements-form: 1 pagina.", "perche": "Serve nei moduli a cascata, che le schermate censite non hanno." },
-      { "voce": "Con nota", "pagine": "Nessuna tavola.", "perche": "La nota sotto la tendina non compare nel kit: si accende solo se aiuta a scegliere." }
+      {
+        "voce": "Placeholder",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Nelle schermate le scelte chiuse usano radio e checkbox."
+      },
+      {
+        "voce": "Valore scelto",
+        "pagine": "Nessuna tavola.",
+        "perche": "La vetrina non mostra lo stato dopo la scelta."
+      },
+      {
+        "voce": "Errore",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Mostra il feedback di errore, identico a quello dei campi."
+      },
+      {
+        "voce": "Disabilitata",
+        "pagine": "ui-elements-form: 1 pagina.",
+        "perche": "Serve nei form a cascata, che le schermate non hanno."
+      },
+      {
+        "voce": "Con helper text",
+        "pagine": "Nessuna tavola.",
+        "perche": "Nel kit non compare: accendilo solo se aiuta a scegliere."
+      }
     ]
   },
   "bande": null,
   "da_fare": {
     "intro": null,
     "coppie": [
-      { "fare": { "testo": "Apri la tendina su un invito a scegliere: nel kit la prima voce è «Scegli un’opzione», senza valore.", "fonte": "Dal kit", "esempio": { "set": "select", "valori": { "content": "placeholder" } } },
-        "evitare": { "testo": "Preselezionare la prima opzione vera: chi non guarda la conferma senza averla scelta.", "fonte": "Raccomandazione", "esempio": null } },
-      { "fare": { "testo": "Con due o tre opzioni usa i pallini: si vedono tutte senza aprire niente.", "fonte": "Raccomandazione", "esempio": null },
-        "evitare": { "testo": "Una tendina per Sì/No: un tocco in più e una risposta nascosta che poteva stare in vista.", "fonte": "Raccomandazione", "esempio": null } }
+      {
+        "fare": {
+          "testo": "Parti dal placeholder: nel kit la prima opzione è «Scegli un’opzione», senza valore.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "select",
+            "valori": {
+              "content": "placeholder"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Preselezionare la prima opzione vera: chi non la guarda la conferma senza averla scelta.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      },
+      {
+        "fare": {
+          "testo": "Con due o tre opzioni usa i radio: si vedono tutte senza aprire niente.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        },
+        "evitare": {
+          "testo": "Una select per Sì/No: un tap in più per una risposta che poteva stare in vista.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
+      }
     ],
     "buone_pratiche": [
-      "Stessa altezza del campo di testo, 40: in una riga di modulo le due forme si allineano senza aggiustamenti.",
-      "Voci brevi e distinguibili dalla prima parola: nella tendina aperta si scorre, non si legge.",
-      "L’etichetta si spegne (show-label) solo se la domanda la fa già la riga, mai per risparmiare spazio."
+      "Stessa altezza di text-field, 40: nei form le due si allineano.",
+      "Opzioni brevi, distinguibili dalla prima parola.",
+      "Spegni la label (show-label) solo se la domanda è già nella riga, mai per risparmiare spazio."
     ]
   }
 }

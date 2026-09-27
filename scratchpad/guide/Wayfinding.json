@@ -9,16 +9,16 @@
     ],
     "occhiello": "NAVIGATION  ·  ATOM",
     "titolo": "Breadcrumbs",
-    "intro": "Il percorso dalla home alla pagina in cui si è, sopra il titolo. Non si posa da solo: lo portano gli abstract e l’hero-intro, e in tavola si cambiano solo le voci nello slot Items. Nel kit va da due a quattro voci, e la scelta che conta è come si accorciano quelle di mezzo.",
+    "intro": "Il percorso dalla home alla pagina corrente, sopra il titolo. Non si inserisce da solo: lo portano abstract e hero-intro, e si modificano solo le voci nello slot Items. Nel kit ha da due a quattro voci; la scelta che conta è come si accorciano quelle intermedie.",
     "classi": ".breadcrumb · .breadcrumb-xs-trim-a · .breadcrumb-sm-trim-a · .breadcrumb-md-trim-b",
     "anatomia": {
       "blocchi": [
         ".breadcrumbs anatomy"
       ],
-      "intro": "Voci in fila, ognuna col suo separatore: la prima orienta, l’ultima dice dove si è."
+      "intro": "Item in riga, ognuno col suo separatore: il primo orienta, l’ultimo è la pagina corrente."
     },
     "configurazioni": {
-      "intro": "Cinque configurazioni della voce: la posizione nel percorso decide le prime tre, la larghezza disponibile le altre due.",
+      "intro": "Cinque configurazioni della voce: la posizione nel percorso decide le prime tre, lo spazio disponibile le altre due.",
       "voci": [
         {
           "nome": "Prima voce",
@@ -31,7 +31,7 @@
           "chip": [
             "first=true"
           ],
-          "testo": "La radice del percorso: l’unica senza separatore davanti."
+          "testo": "La radice del percorso, l’unica senza separatore."
         },
         {
           "nome": "Voce intermedia",
@@ -44,7 +44,7 @@
           "chip": [
             "first=false"
           ],
-          "testo": "Un livello fra la radice e la pagina: è un link e porta il separatore davanti."
+          "testo": "Un livello fra radice e pagina corrente: è un link, preceduto dal separatore."
         },
         {
           "nome": "Voce corrente",
@@ -60,7 +60,7 @@
           "testo": "La pagina in cui si è: chiude il percorso e non è un link."
         },
         {
-          "nome": "Voce accorciata",
+          "nome": "Voce troncata",
           "set": ".breadcrumbs-item",
           "valori": {
             "first": "false",
@@ -70,7 +70,7 @@
           "chip": [
             "trim=clamp"
           ],
-          "testo": "La voce di mezzo si tronca a 60 px coi puntini; al passaggio del mouse o al fuoco torna intera."
+          "testo": "Voce intermedia troncata a 60 px con i puntini; in hover o in focus torna intera."
         },
         {
           "nome": "Voce a puntini",
@@ -83,47 +83,47 @@
           "chip": [
             "trim=dots"
           ],
-          "testo": "La voce di mezzo prende i tre puntini: è la forma del telefono, e al passaggio o al fuoco li perde."
+          "testo": "La voce intermedia diventa «…»: è la forma di xs, e in hover o in focus torna intera."
         }
       ]
     },
     "uso": {
-      "intro": "Il percorso è su 37 pagine del kit: tutte hanno la prima voce e la corrente, 28 anche un livello in mezzo.",
+      "intro": "Il breadcrumb è in 37 pagine del kit: tutte hanno prima voce e voce corrente, 28 anche un livello intermedio.",
       "righe": [
         {
           "voce": "Prima voce · Voce corrente",
           "pagine": "schede prodotto, assistenza, hub, form, area personale, glossario: 37 pagine",
-          "perche": "Ogni pagina sotto la home dice dove sta nel sito."
+          "perche": "Ogni pagina sotto la home indica dove si trova nel sito."
         },
         {
           "voce": "Voce intermedia",
           "pagine": "concept, approfondimento, form, hub, posteid, scheda-default: 28 pagine",
-          "perche": "Sono le pagine a tre o quattro livelli di profondità."
+          "perche": "Pagine a tre o quattro livelli di profondità."
         },
         {
-          "voce": "Voce accorciata",
+          "voce": "Voce troncata",
           "pagine": "concept a01–a06 e b01–b05, approfondimento, glossario, form-02, menu-detail, scheda-default: 16 pagine",
-          "perche": "Percorsi profondi con voci di mezzo lunghe, che a md non ci starebbero."
+          "perche": "Percorsi profondi con voci intermedie lunghe, che a md non ci starebbero."
         },
         {
           "voce": "Voce a puntini",
           "pagine": "bacheca-messaggio: 1 pagina",
-          "perche": "È l’unico percorso a tre voci che si vede anche sul telefono."
+          "perche": "L’unico percorso a tre voci visibile anche a xs."
         }
       ]
     },
     "bande": {
-      "xs": "Sulla maggior parte delle pagine il percorso non si vede: lo nasconde la colonna che lo contiene. Resta nell’area personale, dove le voci di mezzo prendono i puntini (trim=dots).",
+      "xs": "Nella maggior parte delle pagine il breadcrumb è nascosto. Resta nell’area personale, con le voci intermedie a puntini (trim=dots).",
       "sm": "Come xs.",
-      "md": "Le voci di mezzo si troncano a 60 px (trim=clamp).",
-      "lg": "Nessun troncamento: il percorso si legge intero."
+      "md": "Voci intermedie troncate a 60 px (trim=clamp).",
+      "lg": "Nessun troncamento: il percorso è intero."
     },
     "da_fare": {
       "intro": null,
       "coppie": [
         {
           "fare": {
-            "testo": "Accorcia solo le voci di mezzo: la prima orienta, l’ultima dice dove si è.",
+            "testo": "Accorcia solo le voci intermedie: la prima orienta, l’ultima dice dove si è.",
             "fonte": "Dal kit",
             "esempio": {
               "set": ".breadcrumbs-item",
@@ -135,26 +135,26 @@
             }
           },
           "evitare": {
-            "testo": "Accorciare la voce corrente: chi legge perde proprio il nome della pagina in cui si trova. Le regole di troncamento del kit la escludono sempre.",
+            "testo": "Troncare la voce corrente: si perde il nome della pagina. Nel kit non viene mai troncata.",
             "fonte": "Dal kit",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Tieni il percorso corto: nel kit non supera mai le quattro voci.",
+            "testo": "Tieni il percorso corto: nel kit non supera le quattro voci.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Un percorso che ripete tutto il menu: va a capo, spinge giù il titolo e sul telefono diventa una fila di puntini.",
+            "testo": "Un percorso che ripete tutto il menu: va a capo, spinge giù il titolo e a xs diventa una fila di puntini.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Dai alla voce corrente lo stesso testo del titolo della pagina.",
+            "testo": "Usa per la voce corrente lo stesso testo del titolo della pagina.",
             "fonte": "Raccomandazione",
             "esempio": {
               "set": ".breadcrumbs-item",
@@ -166,16 +166,16 @@
             }
           },
           "evitare": {
-            "testo": "Un nome diverso dal titolo: chi arriva da un link non riconosce la pagina in cui è atterrato.",
+            "testo": "Un nome diverso dal titolo: chi arriva da un link non riconosce la pagina.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Il percorso sta sopra il titolo, dentro l’abstract o l’hero-intro: non si posa in pagina da solo.",
-        "Una voce per livello nello slot Items; first=true solo sulla prima, che non ha separatore davanti.",
-        "Il troncamento si decide per banda, non per contenuto: sulla stessa pagina la voce è intera a lg e accorciata a md."
+        "Il breadcrumb sta sopra il titolo, dentro abstract o hero-intro: non si inserisce da solo.",
+        "Una voce per livello nello slot Items; first=true solo sulla prima.",
+        "Il troncamento dipende dal breakpoint, non dal contenuto: la stessa voce è intera a lg e troncata a md."
       ]
     }
   },
@@ -190,16 +190,16 @@
     ],
     "occhiello": "NAVIGATION  ·  COMPONENT",
     "titolo": "Pagination",
-    "intro": "La paginazione di un elenco lungo: frecce, numeri e, se servono, i salti a «Prima» e «Ultima». Numeri e frecce sono pezzi interni: in tavola si decide solo se accendere gli estremi.",
+    "intro": "La paginazione di un elenco lungo: frecce, numeri e, se servono, i salti a «Prima» e «Ultima». Numeri e frecce sono pezzi interni: si decide solo se accendere gli estremi.",
     "classi": ".pagination-wrap · .pagination · .pagination-first · .pagination-prev · .pagination-next · .pagination-last",
     "anatomia": {
       "blocchi": [
         "pagination anatomy"
       ],
-      "intro": "Gli estremi in testa e in coda, le frecce subito dentro, i numeri al centro con la pagina corrente piena."
+      "intro": "Estremi in testa e in coda, frecce all’interno, numeri al centro con la pagina corrente piena."
     },
     "configurazioni": {
-      "intro": "Due forme della paginazione, più gli stati dei suoi pezzi che cambiano mentre si sfoglia.",
+      "intro": "Due forme della paginazione, più gli stati dei suoi elementi.",
       "voci": [
         {
           "nome": "Completa",
@@ -212,7 +212,7 @@
             "has-prima:on",
             "has-dopo:on"
           ],
-          "testo": "Numeri, frecce e i salti agli estremi: per elenchi lunghi, dove arrivare in fondo fa risparmiare molti clic."
+          "testo": "Numeri, frecce e salti agli estremi: per elenchi lunghi, dove saltare in fondo risparmia molti clic."
         },
         {
           "nome": "Essenziale",
@@ -236,10 +236,10 @@
           "chip": [
             "state=active"
           ],
-          "testo": "Il numero su fondo pieno: una sola per volta."
+          "testo": "Il numero su fondo pieno, uno solo per volta."
         },
         {
-          "nome": "Numero non disponibile",
+          "nome": "Numero disabilitato",
           "set": ".pagination-item",
           "valori": {
             "state": "disabled"
@@ -250,7 +250,7 @@
           "testo": "Grigio e non cliccabile: la pagina esiste ma non si può aprire."
         },
         {
-          "nome": "Freccia spenta",
+          "nome": "Freccia disabilitata",
           "set": ".pagination-control",
           "valori": {
             "versus": "back",
@@ -260,32 +260,32 @@
             "versus=back",
             "state=disabled"
           ],
-          "testo": "Sulla prima pagina la freccia indietro resta al suo posto, spenta: la fila non si sposta."
+          "testo": "Sulla prima pagina la freccia indietro resta al suo posto, disabilitata, così i numeri non si spostano."
         }
       ]
     },
     "uso": {
-      "intro": "La paginazione sta su 3 pagine dell’area personale; i pezzi sciolti compaiono solo nella vetrina dei form.",
+      "intro": "La paginazione è in 3 pagine dell’area personale; gli elementi singoli solo in ui-elements-form.",
       "righe": [
         {
           "voce": "Completa",
           "pagine": "bacheca: 1 pagina",
-          "perche": "I messaggi si accumulano: servono i salti agli estremi. Sul telefono il kit la toglie."
+          "perche": "I messaggi si accumulano: servono i salti agli estremi. A xs il kit la nasconde."
         },
         {
           "voce": "Essenziale",
           "pagine": "bpol/conti, bpol/carte: 2 pagine",
-          "perche": "I movimenti si sfogliano poche pagine per volta: nel markup Prima e Ultima ci sono, ma nascosti."
+          "perche": "I movimenti si sfogliano poche pagine per volta: Prima e Ultima sono nel markup, ma nascosti."
         },
         {
-          "voce": "Pagina corrente · Numero non disponibile",
+          "voce": "Pagina corrente · Numero disabilitato",
           "pagine": "ui-elements-form: 1 pagina",
-          "perche": "La vetrina dei componenti di form mostra gli stati del numero."
+          "perche": "La vetrina mostra gli stati del numero."
         },
         {
-          "voce": "Freccia spenta",
+          "voce": "Freccia disabilitata",
           "pagine": "Nessuna tavola: nelle schermate la pagina corrente non è mai la prima.",
-          "perche": "Serve quando si disegna l’inizio o la fine di un elenco."
+          "perche": "Serve per disegnare l’inizio o la fine di un elenco."
         }
       ]
     },
@@ -306,14 +306,14 @@
             }
           },
           "evitare": {
-            "testo": "Tutti i comandi su un elenco di due o tre pagine: gli estremi coincidono coi numeri accanto e raddoppiano i bersagli.",
+            "testo": "Tutti i comandi su due o tre pagine: gli estremi coincidono coi numeri vicini e raddoppiano i target.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Metti la paginazione sotto l’elenco che sfoglia, centrata nella colonna come nei movimenti di conti e carte.",
+            "testo": "Metti la paginazione sotto l’elenco, centrata nella colonna, come nei movimenti di conti e carte.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "pagination",
@@ -324,16 +324,16 @@
             }
           },
           "evitare": {
-            "testo": "Metterla sopra l’elenco: si arriva ai numeri prima di aver visto che cosa c’è da sfogliare.",
+            "testo": "Metterla sopra l’elenco: si arriva ai numeri prima di vedere il contenuto.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Pochi numeri in vista: il kit ne mostra cinque, con la pagina corrente fra questi.",
+        "Pochi numeri visibili: il kit ne mostra cinque, compresa la pagina corrente.",
         "Una sola pagina corrente, sempre fra i numeri visibili.",
-        "Sul telefono chiediti se serve: in bacheca il kit la toglie sotto 768."
+        "A xs valuta se serve: in bacheca il kit la nasconde."
       ]
     }
   },
@@ -347,16 +347,16 @@
     ],
     "occhiello": "NAVIGATION  ·  COMPONENT",
     "titolo": "Content lists",
-    "intro": "L’elenco dei siti del gruppo nel pannello «I nostri siti»: Privati, Premium, Business, Chi siamo, TG Poste. Una voce per sito, e quella del sito in cui si è resta evidenziata.",
+    "intro": "L’elenco dei siti del gruppo nel pannello «I nostri siti»: Privati, Premium, Business, Chi siamo, TG Poste. Una voce per sito; quella del sito corrente è evidenziata.",
     "classi": ".menu-navigazione · .menu-section · .menu-item-active",
     "anatomia": {
       "blocchi": [
         "list-content anatomy"
       ],
-      "intro": "Voci in colonna, ognuna con icona e nome del sito; la selezionata ha il fondo chiaro."
+      "intro": "Item in colonna con icona e nome del sito; il selezionato ha il fondo azzurro."
     },
     "configurazioni": {
-      "intro": "Una lista, tre stati della voce: quello che conta è quale sito è il corrente.",
+      "intro": "Una lista, tre stati della voce. Quello che conta è quale sito è il corrente.",
       "voci": [
         {
           "nome": "Voce",
@@ -378,10 +378,10 @@
           "chip": [
             "state=selected"
           ],
-          "testo": "Il sito in cui si è, sul fondo chiaro: una voce sola per elenco."
+          "testo": "Il sito in cui si è, su fondo chiaro. Una sola voce per elenco."
         },
         {
-          "nome": "Voce al passaggio",
+          "nome": "Voce in hover",
           "set": "list-content-item",
           "valori": {
             "state": "hover"
@@ -389,17 +389,17 @@
           "chip": [
             "state=hover"
           ],
-          "testo": "Il nome passa al blu più chiaro e si sottolinea: dice che la voce porta altrove."
+          "testo": "Il nome passa a un blu più chiaro e si sottolinea."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna delle schermate usa questo elenco: vive nel pannello laterale dei siti, che si apre dal menu.",
+      "intro": "Nessuna schermata usa questo elenco: vive nel pannello laterale dei siti, aperto dal menu.",
       "righe": [
         {
-          "voce": "Voce · Sito corrente · Voce al passaggio",
-          "pagine": "Nessuna tavola fra le schermate.",
-          "perche": "Serve a disegnare il pannello «I nostri siti» aperto."
+          "voce": "Voce · Sito corrente · Voce in hover",
+          "pagine": "Nessuna tavola.",
+          "perche": "Serve per disegnare il pannello «I nostri siti» aperto."
         }
       ]
     },
@@ -409,7 +409,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Evidenzia il sito in cui si è, e uno solo.",
+            "testo": "Evidenzia il sito corrente, e uno solo.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "list-content-item",
@@ -431,7 +431,7 @@
             "esempio": null
           },
           "evitare": {
-            "testo": "Metterci le sezioni del sito: quelle stanno nel menu di navigazione, e chi legge non distingue più fra cambiare sito e cambiare pagina.",
+            "testo": "Inserire le sezioni del sito: stanno nel menu di navigazione, e si confonde cambiare sito con cambiare pagina.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -440,7 +440,7 @@
       "buone_pratiche": [
         "Un sito per voce, nell’ordine del kit: Privati, Premium, Business, Chi siamo, TG Poste.",
         "Il sito corrente resta cliccabile solo se apre un sottolivello: nel kit Business apre professionisti, medie e grandi imprese, pubblica amministrazione.",
-        "Nomi dei siti come li conosce l’utente, senza descrizioni: la voce sta su una riga."
+        "Nomi dei siti come li conosce l’utente, senza descrizioni: una riga per voce."
       ]
     }
   },
@@ -454,19 +454,19 @@
     ],
     "occhiello": "NAVIGATION  ·  COMPONENT",
     "titolo": "Lever strips",
-    "intro": "La striscia di leve vicino a un titolo: sceglie che cosa mostra il blocco sotto — i messaggi per tipo in bacheca, il conto o la carta nell’area personale, i servizi per categoria su brand e sugli hub. Non cambia pagina e non va mai a capo: scorre.",
+    "intro": "Una fila di leve vicino a un titolo, per scegliere che cosa mostra il blocco sotto: i messaggi per tipo in bacheca, conto o carta nell’area personale, i servizi per categoria su brand e hub. Non cambia pagina e non va a capo: scorre in orizzontale.",
     "classi": ".scroll-content-x · .list-inline-basic · .link-lever · .mode-center",
     "anatomia": {
       "blocchi": [
         "navigation-lever-strip anatomy"
       ],
-      "intro": "Le leve in fila nello slot Items; la riga scorre di lato quando non ci stanno."
+      "intro": "Le lever in riga nello slot Items; la riga scorre quando non ci stanno."
     },
     "configurazioni": {
-      "intro": "Il disegno è uno solo; cambia che cosa fa la striscia quando si sceglie una leva lontana.",
+      "intro": "Il disegno è uno solo; cambia il comportamento quando si sceglie una leva fuori vista.",
       "voci": [
         {
-          "nome": "Striscia di leve",
+          "nome": "Lever strip",
           "set": "navigation-lever-strip",
           "valori": {
             "overflow": "auto",
@@ -476,10 +476,10 @@
             "overflow=auto",
             "mode-center:off"
           ],
-          "testo": "Le leve partono dal bordo sinistro e scorrono di lato quando non ci stanno."
+          "testo": "Le leve partono dal bordo sinistro e scorrono in orizzontale quando non ci stanno."
         },
         {
-          "nome": "Striscia che segue la scelta",
+          "nome": "Lever strip centrata",
           "set": "navigation-lever-strip",
           "valori": {
             "overflow": "auto",
@@ -488,22 +488,22 @@
           "chip": [
             "mode-center:on"
           ],
-          "testo": "Il disegno non cambia: allo sviluppo dice di far scorrere la striscia fino a portare al centro la leva scelta."
+          "testo": "Stesso disegno: indica allo sviluppo di scorrere fino a portare al centro la leva scelta."
         }
       ]
     },
     "uso": {
-      "intro": "Le leve stanno su 5 pagine, fra area personale, hub e brand.",
+      "intro": "Le leve sono in 5 pagine, fra area personale, hub e brand.",
       "righe": [
         {
-          "voce": "Striscia di leve",
+          "voce": "Lever strip",
           "pagine": "bacheca, bpol/conti, bpol/carte, hub-indice: 4 pagine",
           "perche": "Filtrano i messaggi per tipo o passano da un conto, o da una carta, all’altro senza cambiare pagina."
         },
         {
-          "voce": "Striscia che segue la scelta",
+          "voce": "Lever strip centrata",
           "pagine": "brand: 1 pagina",
-          "perche": "Cinque categorie di servizi e la scelta sta in mezzo: va riportata in vista."
+          "perche": "Cinque categorie di servizi con la scelta in mezzo: va riportata in vista."
         }
       ]
     },
@@ -513,7 +513,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Lascia scorrere la striscia: nel kit non va mai a capo.",
+            "testo": "Lascia scorrere la lever strip: nel kit non va mai a capo.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "navigation-lever-strip",
@@ -524,14 +524,14 @@
             }
           },
           "evitare": {
-            "testo": "Mandare le leve su due righe per farle stare tutte: la striscia diventa un blocco di filtri e la leva scelta non si trova più a colpo d’occhio.",
+            "testo": "Mandare le leve su due righe: diventa un blocco di filtri e la leva scelta non si trova a colpo d’occhio.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Accendi mode-center quando la striscia sborda e la leva scelta può finire fuori vista.",
+            "testo": "Accendi mode-center quando la lever strip sborda e la leva scelta può finire fuori vista.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "navigation-lever-strip",
@@ -542,28 +542,28 @@
             }
           },
           "evitare": {
-            "testo": "Usarlo per centrare le leve nella riga: non sposta niente, a riposo la prima leva resta al bordo sinistro.",
+            "testo": "Usarlo per centrare le leve: non sposta niente, a riposo la prima leva resta sul bordo sinistro.",
             "fonte": "Dal kit",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Tieni sempre una leva scelta: in bacheca e sugli hub è «Tutti», in testa.",
+            "testo": "Tieni sempre una leva selezionata: in bacheca e sugli hub è «Tutti», la prima.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Nessuna leva scelta: il blocco sotto non dice più che cosa sta mostrando.",
+            "testo": "Nessuna leva selezionata: il blocco sotto non dice più che cosa mostra.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "La striscia sta vicino al titolo del blocco che filtra, non in un’altra fascia.",
-        "L’etichetta dice il contenuto che si ottiene, non l’azione: «Da fare», non «Mostra da fare».",
-        "Per andare in un’altra pagina servono i link: le leve cambiano solo ciò che si vede sotto."
+        "La lever strip sta vicino al titolo del blocco che filtra, non in un’altra sezione.",
+        "La label dice il contenuto, non l’azione: «Da fare», non «Mostra da fare».",
+        "Per cambiare pagina usa un link: le leve cambiano solo ciò che si vede sotto."
       ]
     }
   }

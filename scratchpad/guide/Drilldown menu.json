@@ -8,14 +8,14 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Drilldown menu",
-  "intro": "Il menu a scomparsa che si apre dal comando Menu: copre la pagina e si esplora per livelli, dal mondo Poste alla singola operazione. Si compone a strati — il menu mette in fila le colonne (drilldown-layer), ogni colonna le sue sezioni, ogni sezione i gruppi di voci.",
+  "intro": "Il menu overlay che si apre dal comando Menu: copre la pagina e si esplora per livelli, dall’area di Poste alla singola operazione. È composto a strati: il menu affianca le colonne (drilldown-layer), ogni colonna contiene sezioni, ogni sezione gruppi di voci.",
   "classi": ".drilldown-menu · .drilldown-menu-content · .drilldown-layer-wrap · .drilldown-section · .drilldown-section-dashboard · .drilldown-section-obj",
   "anatomia": {
     "blocco": "drilldown-menu anatomy",
-    "intro": "Un livello del menu: titolo, voci, e la colonna che li contiene."
+    "intro": "Un livello del menu: titolo, item e contenitore."
   },
   "configurazioni": {
-    "intro": "La banda decide quante colonne si vedono; dentro, le sezioni si distinguono per fondo e le voci per ciò che fanno.",
+    "intro": "Il breakpoint decide quante colonne si vedono; dentro, le sezioni si distinguono per fondo e le voci per quello che fanno.",
     "voci": [
       {
         "nome": "Tre colonne",
@@ -28,7 +28,7 @@
           "breakpoint=md-lg",
           "state=detail"
         ],
-        "testo": "Da 992 i livelli si affiancano: si vede da dove si arriva mentre si sceglie."
+        "testo": "Da md i livelli sono affiancati: mentre scegli vedi da dove arrivi."
       },
       {
         "nome": "Una colonna",
@@ -41,7 +41,7 @@
           "breakpoint=xs-sm",
           "state=detail"
         ],
-        "testo": "Sotto 992 resta visibile solo il livello aperto."
+        "testo": "A xs e sm si vede solo il livello aperto."
       },
       {
         "nome": "Primo livello",
@@ -75,10 +75,10 @@
         "chip": [
           "tone=dashboard"
         ],
-        "testo": "Fondo azzurro chiaro: raccoglie in cima alla colonna ciò che serve subito, staccato dal catalogo."
+        "testo": "Fondo azzurro chiaro, in cima alla colonna: raccoglie ciò che serve subito, separato dal catalogo."
       },
       {
-        "nome": "Voce che apre un livello",
+        "nome": "Voce con sottolivello",
         "set": "drilldown-item",
         "valori": {
           "chevron": "yes",
@@ -87,32 +87,32 @@
         "chip": [
           "chevron=yes"
         ],
-        "testo": "La freccia dice che la voce apre la colonna successiva; senza freccia la voce porta a una pagina."
+        "testo": "La freccia indica che la voce apre la colonna successiva; senza freccia la voce porta a una pagina."
       }
     ]
   },
   "uso": {
-    "intro": "Il menu compare su una schermata del kit, aperta su un dettaglio, alle due bande.",
+    "intro": "Il menu compare su una schermata del kit, aperto su un dettaglio, a tutti i breakpoint.",
     "righe": [
       {
         "voce": "Tre colonne",
         "pagine": "menu-detail: 1 pagina",
-        "perche": "È la vista che mostra insieme categoria, sottocategoria e operazioni."
+        "perche": "Mostra insieme categoria, sottocategoria e operazioni."
       },
       {
         "voce": "Una colonna",
         "pagine": "menu-detail: 1 pagina",
-        "perche": "Stesso menu sul telefono e sul tablet: un livello per volta."
+        "perche": "Lo stesso menu a xs e sm: un livello alla volta."
       },
       {
         "voce": "Primo livello",
-        "pagine": "Nessuna tavola: il censimento mostra il menu già aperto su un dettaglio.",
+        "pagine": "Nessuna tavola: il kit mostra il menu già aperto su un dettaglio.",
         "perche": "Serve per disegnare il primo passo della navigazione."
       },
       {
         "voce": "Scorciatoie",
         "pagine": "menu-detail: 1 pagina",
-        "perche": "In ogni colonna, l’area personale e le operazioni più frequenti vengono prima del catalogo."
+        "perche": "In ogni colonna l’area personale e le operazioni più frequenti vengono prima del catalogo."
       }
     ]
   },
@@ -138,14 +138,14 @@
           }
         },
         "evitare": {
-          "testo": "La freccia su una voce che porta a una pagina: chi sceglie si aspetta un livello e si ritrova altrove.",
+          "testo": "La freccia su una voce che porta a una pagina: l’utente si aspetta un livello e si ritrova altrove.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Componi le colonne con content=sections: è la forma del kit, e ritmo e fondi coincidono fra colonne.",
+          "testo": "Componi le colonne con content=sections: è la forma del kit e spaziature e fondi coincidono fra colonne.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "drilldown-layer",
@@ -155,14 +155,14 @@
           }
         },
         "evitare": {
-          "testo": "Partire da custom e costruire la colonna a mano: spaziature e fondi smettono di coincidere con le colonne vicine.",
+          "testo": "Partire da custom e costruire la colonna a mano: spaziature e fondi non coincidono più con le colonne vicine.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Tieni evidenziata la voce scelta in ogni livello aperto.",
+          "testo": "Tieni selezionata la voce scelta in ogni livello aperto.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "drilldown-item",
@@ -173,17 +173,17 @@
           }
         },
         "evitare": {
-          "testo": "Spegnere lo stato scelto nei livelli precedenti: con tre colonne aperte non si capisce più da dove si è arrivati.",
+          "testo": "Togliere la selezione nei livelli precedenti: con tre colonne aperte non si capisce più il percorso.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "breakpoint segue la banda della tavola: xs-sm fino a 991, md-lg da 992.",
-      "Le scorciatoie (tone=dashboard) stanno in cima alla colonna, prima del catalogo.",
-      "Titolo di gruppo h3, sottogruppo h4; heading=none solo per voci che non hanno bisogno di un nome.",
-      "Il separatore (drilldown-separator) cambia argomento dentro una colonna: non serve fra un gruppo e l’altro."
+      "breakpoint segue quello della tavola: xs-sm a xs e sm, md-lg da md.",
+      "Le scorciatoie (tone=dashboard) vanno in cima alla colonna, prima del catalogo.",
+      "Titolo di gruppo h3, sottogruppo h4; heading=none solo per voci che non hanno bisogno di un titolo.",
+      "Il drilldown-separator segna un cambio di argomento dentro una colonna, non serve fra un gruppo e l’altro."
     ]
   }
 }

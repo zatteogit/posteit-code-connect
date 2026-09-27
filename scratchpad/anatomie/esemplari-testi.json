@@ -1,0 +1,523 @@
+{
+ "_nota": "Testi reali per gli esemplari delle anatomie (revisione-visiva-2.md, R5). Per blocco: coppie [vecchio, nuovo]; il vecchio è la stringa intera del TEXT, oppure '~' + sottostringa da sostituire dentro il TEXT. Applicato da tools/gate/anatomia_testi.js. Un nuovo in forma di lista si assegna in ordine alle occorrenze. Dopo le coppie del blocco: '_generici', poi ogni TEXT che contiene 'lorem' (maiuscole comprese) diventa una frase reale corta (<50 caratteri) o lunga.",
+ "23851:548": [
+  [
+   "~Lorem ipsium dolor sit amet",
+   "Confronta le soluzioni e scegli quella giusta per te"
+  ],
+  [
+   "~Lorem ipsum dolor sit amet",
+   "Confronta le soluzioni e scegli quella giusta per te"
+  ],
+  [
+   "Lorem ipsum",
+   "Spedire un pacco"
+  ],
+  [
+   "Button",
+   "Scopri di più"
+  ]
+ ],
+ "23851:38": [
+  [
+   "~5, 10, 20, 30, 40, 50 30, 40, 50 e 100",
+   "5, 10, 20, 50 e 100"
+  ],
+  [
+   "Lorem ipsum dolet",
+   "IVA inclusa"
+  ]
+ ],
+ "23693:862": [
+  [
+   "Button label",
+   [
+    "Conferma",
+    "Annulla"
+   ]
+  ]
+ ],
+ "23835:168": [
+  [
+   "Button",
+   [
+    "Continua",
+    "Indietro",
+    "Annulla",
+    "Salva bozza",
+    "Conferma"
+   ]
+  ]
+ ],
+ "23834:697": [
+  [
+   "Chip",
+   [
+    "Uffici postali",
+    "Punti Poste",
+    "Locker",
+    "Tabaccherie"
+   ]
+  ],
+  [
+   "Selected",
+   "Tutti"
+  ]
+ ],
+ "23696:8031": [
+  [
+   "Tag label",
+   "Novità"
+  ],
+  [
+   "Button",
+   "Scopri di più"
+  ]
+ ],
+ "23843:38": [
+  [
+   "Card Bg config default",
+   "Spedisci con Poste"
+  ],
+  [
+   "Voce elenco",
+   [
+    "Spedizioni nazionali",
+    "Spedizioni internazionali"
+   ]
+  ]
+ ],
+ "23843:697": [
+  [
+   "Card Bg config 01",
+   "Buoni fruttiferi postali"
+  ],
+  [
+   "Link",
+   "Scopri i Buoni"
+  ]
+ ],
+ "23843:826": [
+  [
+   "Card Picture",
+   "Libretto Smart per i più piccoli"
+  ],
+  [
+   "Button label",
+   "Scopri di più"
+  ]
+ ],
+ "23843:960": [
+  [
+   "Card Reactive",
+   "Poste Guidare Sicuri"
+  ]
+ ],
+ "23843:1082": [
+  [
+   "Card Detailed",
+   "Conto BancoPosta"
+  ],
+  [
+   "Lorem ipsum dolet sicut amet sint simplicitur",
+   [
+    "Carta di debito inclusa",
+    "App BancoPosta",
+    "Bonifici online gratuiti"
+   ]
+  ],
+  [
+   "Lorem ipsum dolet",
+   "al mese"
+  ]
+ ],
+ "23843:1321": [
+  [
+   "Card Trendy singola",
+   "Postepay Evolution"
+  ]
+ ],
+ "23843:1459": [
+  [
+   "Card call",
+   "Contattaci"
+  ],
+  [
+   "Lorem ipsum dolet",
+   [
+    "Numero verde",
+    "Dall’estero"
+   ]
+  ]
+ ],
+ "23843:1591": [
+  [
+   "Poste Delivery Standard",
+   "Conto BancoPosta Standard"
+  ],
+  [
+   "Button label",
+   "Richiedi"
+  ],
+  [
+   "lorem ipsum dolor sit amet",
+   "Offerta valida fino al 31/12"
+  ]
+ ],
+ "23843:1842": [
+  [
+   "Titolo",
+   "Conto BancoPosta"
+  ]
+ ],
+ "23843:1981": [
+  [
+   "~dell'dell'",
+   "dell'"
+  ],
+  [
+   "~dell’dell’",
+   "dell’"
+  ]
+ ],
+ "23843:2152": [
+  [
+   "Card wizard",
+   "Prenota un appuntamento"
+  ],
+  [
+   "Link",
+   "Prenota ora"
+  ]
+ ],
+ "23843:2797": [
+  [
+   "~Mercoledi",
+   "Mercoledì"
+  ]
+ ],
+ "23846:38": [
+  [
+   "Accordion standard 1",
+   "Come attivo il conto?"
+  ],
+  [
+   "Accordion standard 2",
+   "Quanto costa?"
+  ],
+  [
+   "Accordion standard 3",
+   "Come chiudo il conto?"
+  ],
+  [
+   "Contenuto espandibile dell'accordion.",
+   "Il canone è di 6 euro al mese, gratuito fino a 35 anni."
+  ],
+  [
+   "Contenuto espandibile dell’accordion.",
+   "Il canone è di 6 euro al mese, gratuito fino a 35 anni."
+  ]
+ ],
+ "23846:2179": [
+  [
+   "~nuovi clienti che attivano una linea di investimento",
+   "nuovi clienti che sottoscrivono una polizza entro il 30 ottobre"
+  ]
+ ],
+ "23846:1657": [
+  [
+   "Etichetta",
+   [
+    "Servizio",
+    "Canone",
+    "Attivazione",
+    "Durata",
+    "Recesso"
+   ]
+  ],
+  [
+   "Valore",
+   [
+    "Conto BancoPosta",
+    "6 € al mese",
+    "Gratuita",
+    "12 mesi",
+    "Senza costi"
+   ]
+  ],
+  [
+   "Elenco dei clienti registrati nel sistema",
+   "Confronto delle offerte"
+  ]
+ ],
+ "23846:1002": [
+  [
+   "Voce elenco",
+   [
+    "Spedizione tracciata in tutta Italia",
+    "Ritiro in ufficio o a domicilio",
+    "Assicurazione inclusa",
+    "Consegna in 1-2 giorni lavorativi",
+    "Avviso via SMS",
+    "Reso gratuito entro 14 giorni"
+   ]
+  ]
+ ],
+ "23846:1903": [
+  [
+   "+0.12%",
+   "+0,12%"
+  ]
+ ],
+ "23846:1566": [
+  [
+   "~Lorem ipsum dolor sit amet conse adipisicing elit.",
+   "Scopri come aprire un Libretto Smart"
+  ]
+ ],
+ "23846:2077": [
+  [
+   "Pill showcase - Vetrina",
+   "PosteID abilitato a SPID"
+  ]
+ ],
+ "23840:506": [
+  [
+   "Danger",
+   "Credenziali sospese"
+  ]
+ ],
+ "23840:625": [
+  [
+   "Messaggio, con bottone, utilizzando col-xs-12, col-sm-8, col-md-9 in questa porzione.",
+   "Completa il profilo per usare tutti i servizi."
+  ],
+  [
+   "primary button",
+   "Completa"
+  ]
+ ],
+ "23840:749": [
+  [
+   "Messaggio, con bottone, utilizzando col-xs-12, col-sm-8, col-md-9 in questa porzione.",
+   "La richiesta è stata inviata."
+  ]
+ ],
+ "23840:852": [
+  [
+   "Box messages standing - Small",
+   "Avviso"
+  ]
+ ],
+ "23840:962": [
+  [
+   "Lorem ipsum",
+   "Pagamento completato"
+  ],
+  [
+   "Button",
+   "Torna alla home"
+  ]
+ ],
+ "23694:779": [
+  [
+   "Field label",
+   "Numero di cellulare"
+  ],
+  [
+   "placeholder text",
+   "333 1234567"
+  ],
+  [
+   "Supporting text",
+   "Ti invieremo un codice via SMS"
+  ],
+  [
+   "value text",
+   "333 1234567"
+  ]
+ ],
+ "23838:38": [
+  [
+   "Field label",
+   "Codice di verifica"
+  ],
+  [
+   "Supporting text",
+   "Inserisci il codice ricevuto via SMS"
+  ]
+ ],
+ "23837:38": [
+  [
+   "Field label",
+   "Provincia"
+  ],
+  [
+   "Supporting text",
+   "Scegli la provincia di residenza"
+  ]
+ ],
+ "23761:828": [
+  [
+   "Field label",
+   "Messaggio"
+  ],
+  [
+   "placeholder text",
+   "Scrivi qui la tua richiesta"
+  ],
+  [
+   "value text",
+   "Vorrei sapere quando arriva il mio pacco."
+  ]
+ ],
+ "23761:865": [
+  [
+   "Field label",
+   "Tipo di spedizione"
+  ],
+  [
+   "Value",
+   [
+    "Standard",
+    "Express",
+    "Ritiro in ufficio"
+   ]
+  ],
+  [
+   "value text",
+   "Accetto le condizioni"
+  ]
+ ],
+ "23838:191": [
+  [
+   "Value",
+   [
+    "Email",
+    "SMS",
+    "Telefono"
+   ]
+  ]
+ ],
+ "23837:649": [
+  [
+   "Value",
+   "Carta di pagamento"
+  ],
+  [
+   "Lorem ipsum dolet sicut",
+   "Credito, debito o prepagata"
+  ]
+ ],
+ "23848:1685": [
+  [
+   "Lorem ipsum",
+   "Prodotti"
+  ]
+ ],
+ "23848:443": [
+  [
+   "Lorem",
+   "Conti"
+  ],
+  [
+   "Etichetta",
+   [
+    "Carte",
+    "Risparmio",
+    "Assicurazioni",
+    "Spedizioni",
+    "Pagamenti",
+    "Telefonia",
+    "Energia",
+    "Servizi"
+   ]
+  ]
+ ],
+ "23848:672": [
+  [
+   "~ufficiopostale",
+   "ufficio postale"
+  ]
+ ],
+ "23848:38": [
+  [
+   "Livello",
+   "Conti e carte"
+  ],
+  [
+   "Foglia",
+   "Conto BancoPosta"
+  ]
+ ],
+ "23848:163": [
+  [
+   "List item",
+   [
+    "Poste.it",
+    "PosteMobile",
+    "Postepay"
+   ]
+  ]
+ ],
+ "23840:1272": [
+  [
+   "Titolo modale",
+   "Conferma l’operazione"
+  ],
+  [
+   "Lorem ipsum",
+   "Vuoi annullare il pagamento?"
+  ],
+  [
+   "Close",
+   "Annulla"
+  ],
+  [
+   "Save changes",
+   "Conferma"
+  ]
+ ],
+ "23840:1166": [
+  [
+   "Vivamus sagittis lacus vel augue laoreet rutrum faucibus.",
+   "Il codice CVV è sul retro della carta."
+  ]
+ ],
+ "23851:1758": [
+  [
+   "Titolo della sezione",
+   "Dati di spedizione"
+  ]
+ ],
+ "_generici": [
+  [
+   "Button label",
+   "Scopri di più"
+  ],
+  [
+   "Button",
+   "Scopri di più"
+  ],
+  [
+   "Link",
+   "Scopri di più"
+  ],
+  [
+   "Voce elenco",
+   "Voce di esempio"
+  ],
+  [
+   "Etichetta",
+   "Servizio"
+  ],
+  [
+   "Value",
+   "Opzione"
+  ],
+  [
+   "Field label",
+   "Etichetta del campo"
+  ]
+ ]
+}

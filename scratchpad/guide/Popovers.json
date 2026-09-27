@@ -6,17 +6,17 @@
   ],
   "occhiello": "OVERLAY  ·  COMPONENT",
   "titolo": "Popovers",
-  "intro": "Il fumetto che si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta, serve una finestra di dialogo. Si sceglie il lato, e se serve un titolo.",
+  "intro": "Il popover si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta serve un modal. Si sceglie il lato e se serve un titolo.",
   "classi": ".popover · .popover-title · .popover-content · .arrow",
   "anatomia": {
     "blocco": "popover anatomy",
-    "intro": "Fumetto, testo e la freccia che punta al comando."
+    "intro": "Box, testo e freccia verso il comando."
   },
   "configurazioni": {
-    "intro": "Il fumetto ha quattro lati e un titolo facoltativo; il lato si sceglie dallo spazio intorno al comando.",
+    "intro": "Quattro lati e un titolo facoltativo; il lato dipende dallo spazio intorno al comando.",
     "voci": [
       {
-        "nome": "Sopra",
+        "nome": "Popover sopra",
         "set": "popover",
         "valori": {
           "placement": "top",
@@ -25,10 +25,10 @@
         "chip": [
           "placement=top"
         ],
-        "testo": "Il posto di partenza: nel kit è il lato più usato."
+        "testo": "Il default, e nel kit il lato più usato."
       },
       {
-        "nome": "Sotto",
+        "nome": "Popover sotto",
         "set": "popover",
         "valori": {
           "placement": "bottom",
@@ -37,10 +37,10 @@
         "chip": [
           "placement=bottom"
         ],
-        "testo": "Quando sopra non c’è spazio, per esempio a ridosso della testata."
+        "testo": "Quando sopra non c’è spazio, per esempio a ridosso dell’header."
       },
       {
-        "nome": "A lato",
+        "nome": "Popover laterale",
         "set": "popover",
         "valori": {
           "placement": "right",
@@ -49,7 +49,7 @@
         "chip": [
           "placement=right"
         ],
-        "testo": "Per un comando a bordo pagina: il fumetto si apre verso il centro, non fuori."
+        "testo": "Per un comando a bordo pagina: il popover si apre verso il centro."
       },
       {
         "nome": "Con titolo",
@@ -61,22 +61,22 @@
         "chip": [
           "has-title:on"
         ],
-        "testo": "Il titolo nomina la spiegazione quando il testo da solo non basta a dire di che cosa parla."
+        "testo": "Il titolo serve quando il testo da solo non basta a dire di che cosa parla."
       }
     ]
   },
   "uso": {
-    "intro": "Il fumetto non compare nelle schermate censite.",
+    "intro": "Il popover non compare nelle schermate censite.",
     "righe": [
       {
-        "voce": "Sopra",
-        "pagine": "Nessuna tavola: nel kit il fumetto compare solo nella vetrina dei componenti.",
+        "voce": "Popover sopra",
+        "pagine": "Nessuna tavola: nel kit il popover compare solo nella vetrina dei componenti.",
         "perche": "Spiega un comando senza portare altrove."
       },
       {
         "voce": "Con titolo",
-        "pagine": "Nessuna tavola: nel kit il fumetto compare solo nella vetrina dei componenti.",
-        "perche": "Nel kit è la forma che si chiude al clic fuori."
+        "pagine": "Nessuna tavola: nel kit il popover compare solo nella vetrina dei componenti.",
+        "perche": "Nel kit è la versione che si chiude al clic fuori."
       }
     ]
   },
@@ -97,7 +97,7 @@
           }
         },
         "evitare": {
-          "testo": "Mettere un paragrafo nel fumetto: diventa una colonna stretta e alta che copre ciò che spiega.",
+          "testo": "Un paragrafo nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
@@ -115,7 +115,7 @@
           }
         },
         "evitare": {
-          "testo": "Mettere link o bottoni nel fumetto: si chiude appena il fuoco si sposta, e il comando sparisce prima di poterlo usare.",
+          "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima di poterlo usare.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
@@ -123,8 +123,8 @@
     ],
     "buone_pratiche": [
       "Titolo corto, testo in una o due frasi.",
-      "Un solo fumetto aperto per volta.",
-      "Il fumetto spiega, non avverte: per un errore o un avviso servono i messaggi."
+      "Un popover aperto per volta.",
+      "Il popover spiega, non avverte: per errori e avvisi ci sono i messaggi."
     ]
   }
 }

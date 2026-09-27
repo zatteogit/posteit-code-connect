@@ -63,6 +63,17 @@ function istanza(nomeSet, valori) {
 }
 const GAP_C = 32, PAD_S = 32
 const CARD = [(1280 - 2 * GAP_C) / 3, (1280 - GAP_C) / 2, 1280]   // tre, due o una card per riga
+const LAB_MIN = 320   // una card a tutta riga con l'esempio stretto mette il testo accanto, non sotto
+function affianca(r) {
+  const st = r.children[0], lab = r.children[1], inst = st.children[0]
+  if (r.width < 1280 || !inst || inst.width + 2 * PAD_S + GAP_C + LAB_MIN > 1280) return
+  r.layoutMode = 'HORIZONTAL'; r.itemSpacing = GAP_C; r.counterAxisAlignItems = 'MIN'
+  st.layoutSizingHorizontal = 'HUG'; st.layoutSizingVertical = 'HUG'
+  r.layoutSizingHorizontal = 'FIXED'; r.resize(1280, r.height); r.layoutSizingVertical = 'HUG'
+  lab.layoutSizingHorizontal = 'FILL'; lab.layoutSizingVertical = 'HUG'; lab.paddingTop = 16
+  // i TEXT nati WIDTH_AND_HEIGHT allargherebbero la card invece di andare a capo
+  for (const k of lab.children) { if (k.type === 'TEXT') k.textAutoResize = 'HEIGHT'; k.layoutSizingHorizontal = 'FILL' }
+}
 function metti(stage, inst, max) {   // più larga dello stage: si riduce in scala, non si stira (una FILL rifà il layout della variante)
   stage.appendChild(inst)
   if (inst.width > max) inst.rescale(max / inst.width)
@@ -82,13 +93,15 @@ for (const S of SPECS) {
   if (!page) throw new Error('page inesistente: ' + S.page)
   const nome = 'guide · ' + S.guida
   // rigenerazione: il blocco anatomia assorbito torna sulla page prima di buttare la guida vecchia
+  let pos = null
   for (const v of page.children.filter(c => c.name === nome)) {
+    pos = { x: v.x, y: v.y, i: page.children.indexOf(v) }
     for (const b of v.findAll(n => /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) page.appendChild(b)
     v.remove()
   }
   const guida = g.clone(); page.appendChild(guida); guida.name = nome
   for (const k of [...guida.children]) k.remove()
-  guida.x = 0; guida.y = 0
+  if (pos) { guida.x = pos.x; guida.y = pos.y; page.insertChild(pos.i, guida) } else { guida.x = 0; guida.y = 0 }
   // intro
   const intro = T.intro.clone(); guida.appendChild(intro)
   await testo(intro.children[0], S.occhiello); await testo(intro.children[1], S.titolo); await testo(intro.children[2], S.intro)
@@ -151,6 +164,7 @@ for (const S of SPECS) {
     lab.layoutSizingHorizontal = 'FILL'
     for (const k of lab.children) { try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }
     lab.children[1].layoutWrap = 'WRAP'; lab.children[1].counterAxisSpacing = 6
+    affianca(r)
   }
   // uso (e breakpoint)
   const uso = S.uso
@@ -180,7 +194,7 @@ for (const S of SPECS) {
   mod.remove()
   // da fare, da evitare
   const df = S.da_fare
-  const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || 'Gli esempi dicono che cosa succede se si sbaglia, non solo che cosa non fare. «Dal kit» vuol dire che il sito fa così; «Raccomandazione» è una scelta di progetto.')
+  const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || '«Dal kit»: il sito fa così. «Raccomandazione»: è una scelta di progetto.')
   for (const cp of df.coppie) {
     const p = T.pair.clone(); cd.appendChild(p)
     p.counterAxisAlignItems = 'MIN'

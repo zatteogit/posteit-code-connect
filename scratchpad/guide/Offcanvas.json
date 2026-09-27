@@ -6,14 +6,14 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Offcanvas",
-  "intro": "Il pannello laterale: entra da un lato sopra la pagina e porta un compito accessorio senza farla lasciare — l’assistenza, i siti del gruppo, il profilo, la bacheca. Il pannello è uno solo; a cambiare è il contenuto che metti negli slot.",
+  "intro": "Il pannello laterale: entra da un lato sopra la pagina e ospita un compito accessorio senza farla lasciare — assistenza, siti del gruppo, profilo, bacheca. Il pannello è uno solo; cambia il contenuto negli slot.",
   "classi": ".side-offcanvas · .right-side-offcanvas · .left-side-offcanvas · .side-offcanvas-content · .side-offcanvas-obj · .close-side-offcanvas",
   "anatomia": {
     "blocco": "offcanvas anatomy",
-    "intro": "Titolo, blocchi di contenuto, chiusura: il pannello non ha altro."
+    "intro": "Titolo, blocchi di contenuto e chiusura."
   },
   "configurazioni": {
-    "intro": "Quattro pannelli nel kit, tutti la stessa scatola: cambiano l’intestazione, la forma della chiusura e la presenza di un secondo livello.",
+    "intro": "Quattro pannelli nel kit, stessa struttura: cambiano l’header, la forma della chiusura e la presenza di un secondo livello.",
     "voci": [
       {
         "nome": "Assistenza",
@@ -26,7 +26,7 @@
         "chip": [
           "close-icon:on"
         ],
-        "testo": "La X nuda in alto a destra; il contenuto (offcanvas-assistenza-content) va nello slot Primary items."
+        "testo": "Chiusura con X semplice in alto a destra; il contenuto (offcanvas-assistenza-content) va nello slot Primary items."
       },
       {
         "nome": "Profilo",
@@ -40,7 +40,7 @@
           "show-intro:on",
           "close-disc:on"
         ],
-        "testo": "Una banda azzurra in testa col nome e il livello del profilo, poi le azioni. La chiusura sta in un disco bianco."
+        "testo": "Header azzurro con nome e livello del profilo, poi le azioni. La chiusura sta in un cerchio bianco."
       },
       {
         "nome": "Bacheca",
@@ -53,7 +53,7 @@
         "chip": [
           "close-disc:on"
         ],
-        "testo": "Senza intestazione, ma col disco: nel kit lo portano i due pannelli dell’area personale."
+        "testo": "Senza header, con la chiusura nel cerchio: nel kit la usano i due pannelli dell’area personale."
       },
       {
         "nome": "Secondo livello",
@@ -66,38 +66,38 @@
           "show-panel-1:on",
           "show-back:on"
         ],
-        "testo": "Il pannello dei siti apre un livello più profondo e mostra Indietro: il primo resta a un passo."
+        "testo": "Il pannello dei siti apre un livello più profondo e mostra Indietro per tornare al primo."
       }
     ]
   },
   "uso": {
-    "intro": "Il pannello non compare nelle schermate censite: si apre sopra la pagina, e il censimento guarda le pagine a riposo.",
+    "intro": "L’offcanvas non compare nelle schermate censite: si apre sopra la pagina, e il censimento guarda le pagine a riposo.",
     "righe": [
       {
         "voce": "Assistenza",
-        "pagine": "Nessuna tavola fra le schermate: il pannello vive sopra la pagina.",
-        "perche": "Si apre dal comando Assistenza della testata, da qualunque pagina."
+        "pagine": "Nessuna tavola fra le schermate: il pannello si apre sopra la pagina.",
+        "perche": "Si apre dal comando Assistenza dell’header, da qualunque pagina."
       },
       {
         "voce": "Profilo",
-        "pagine": "Nessuna tavola fra le schermate: il pannello vive sopra la pagina.",
-        "perche": "Si apre dal bollino dell’utente, nell’area personale."
+        "pagine": "Nessuna tavola fra le schermate: il pannello si apre sopra la pagina.",
+        "perche": "Si apre dall’avatar utente, nell’area personale."
       },
       {
         "voce": "Bacheca",
-        "pagine": "Nessuna tavola fra le schermate: il pannello vive sopra la pagina.",
+        "pagine": "Nessuna tavola fra le schermate: il pannello si apre sopra la pagina.",
         "perche": "Si apre dalla campanella, per leggere i messaggi senza lasciare la pagina."
       },
       {
         "voce": "Secondo livello",
-        "pagine": "Nessuna tavola fra le schermate: il pannello vive sopra la pagina.",
+        "pagine": "Nessuna tavola fra le schermate: il pannello si apre sopra la pagina.",
         "perche": "Il menu «I nostri siti» scende di un livello per le aree del gruppo."
       }
     ]
   },
   "bande": {
-    "xs": "Il pannello prende tutta la larghezza; il contenuto parte 60 dall’alto e 24 dal bordo, 24 fra i blocchi.",
-    "sm": "Il pannello si stacca: largo 548 sul suo lato, contenuto 84 dall’alto e 48 dal bordo, 32 fra i blocchi.",
+    "xs": "Full width; contenuto a 60 dall’alto e 24 dal bordo, 24 fra i blocchi.",
+    "sm": "Largo 548 sul suo lato; contenuto a 84 dall’alto e 48 dal bordo, 32 fra i blocchi.",
     "md": "Come sm.",
     "lg": "Come sm."
   },
@@ -106,7 +106,7 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Cambia il contenuto, non il pannello: assistenza, siti, profilo e bacheca sono lo stesso offcanvas con altro negli slot.",
+          "testo": "Cambia il contenuto, non il pannello: assistenza, siti, profilo e bacheca sono lo stesso offcanvas con slot diversi.",
           "fonte": "Dal kit",
           "esempio": {
             "set": "offcanvas",
@@ -118,19 +118,19 @@
           }
         },
         "evitare": {
-          "testo": "Disegnare un pannello nuovo per ogni caso: larghezza, margini e chiusura smettono di coincidere al primo ritocco.",
+          "testo": "Disegnare un pannello nuovo per ogni caso: larghezza, margini e chiusura divergono al primo ritocco.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "Tieni sempre una chiusura, la X nuda o quella nel disco.",
+          "testo": "Tieni sempre una chiusura: la X semplice o quella nel cerchio.",
           "fonte": "Dal kit",
           "esempio": null
         },
         "evitare": {
-          "testo": "Spegnere close-icon senza accendere close-disc: il pannello resta senza un’uscita visibile.",
+          "testo": "Spegnere close-icon senza accendere close-disc: il pannello resta senza uscita visibile.",
           "fonte": "Raccomandazione",
           "esempio": {
             "set": "offcanvas",
@@ -143,22 +143,22 @@
       },
       {
         "fare": {
-          "testo": "Lascia il ritmo verticale alle voci del pannello: ognuna porta il suo spazio sotto, anche l’ultima.",
+          "testo": "Lascia la spaziatura verticale alle voci del pannello: ognuna porta il suo margine sotto, anche l’ultima.",
           "fonte": "Dal kit",
           "esempio": null
         },
         "evitare": {
-          "testo": "Aggiungere spazio al contenitore: appena le voci cambiano di numero il ritmo si rompe.",
+          "testo": "Aggiungere spazio al contenitore: appena cambia il numero di voci il ritmo si rompe.",
           "fonte": "Raccomandazione",
           "esempio": null
         }
       }
     ],
     "buone_pratiche": [
-      "Il lato non è una property: a destra i pannelli dell’aiuto e dell’utente, a sinistra i siti del gruppo, come nel kit.",
+      "Il lato non è una property: a destra aiuto e utente, a sinistra i siti del gruppo, come nel kit.",
       "Il titolo dice il compito in una parola: Assistenza, Bacheca, I nostri siti.",
       "Nome e livello del profilo si cambiano da Profile name e Profile level, non staccando il testo.",
-      "Sotto il pannello va il velo del suo tipo (.scrim, type=offcanvas)."
+      "Sotto il pannello va lo scrim del suo tipo (type=offcanvas)."
     ]
   }
 }

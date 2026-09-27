@@ -9,19 +9,19 @@
     ],
     "occhiello": "FEEDBACK  ·  COMPONENT",
     "titolo": "Progress bar",
-    "intro": "La barra di avanzamento: misura una quantità su un intervallo noto, non il passo di un flusso. È un binario con dentro uno o più segmenti, messi nello slot Segments; la scelta che conta è quanti valori confronta e se uno può superare il tutto.",
+    "intro": "La barra di avanzamento misura una quantità su un intervallo noto, non il passo di un flusso. È una traccia con uno o più segmenti nello slot Segments; la scelta che conta è quanti valori confronta e se uno può superare il totale.",
     "classi": ".progress · .progress-bar · .progress-rounded · .progress-multiple · .progress-extra-content · .progress-bar-extra",
     "anatomia": {
       "blocchi": [
         "progress-bar anatomy"
       ],
-      "intro": "Il binario dà l’intervallo, il segmento la quantità: la sua lunghezza è la percentuale."
+      "intro": "Il track è l’intervallo, il segmento la quantità."
     },
     "configurazioni": {
       "intro": "Tre forme della barra, secondo quanti valori porta, e i due segmenti con cui si riempie.",
       "voci": [
         {
-          "nome": "Un valore",
+          "nome": "Valore singolo",
           "set": "progress-bar",
           "valori": {
             "layout": "single"
@@ -32,7 +32,7 @@
           "testo": "Un segmento solo nello slot Segments: una soglia raggiunta, un consumo sul totale."
         },
         {
-          "nome": "Due valori a confronto",
+          "nome": "Due valori sovrapposti",
           "set": "progress-bar",
           "valori": {
             "layout": "overlap"
@@ -40,7 +40,7 @@
           "chip": [
             "layout=overlap"
           ],
-          "testo": "Stimato e reale sullo stesso binario. I segmenti partono tutti da sinistra e l’ultimo si disegna sopra: il più lungo va per primo."
+          "testo": "Stimato e reale sulla stessa traccia. I segmenti partono tutti da sinistra e l’ultimo sta sopra: il più lungo va per primo."
         },
         {
           "nome": "Con eccedenza",
@@ -51,7 +51,7 @@
           "chip": [
             "layout=overlap-extra"
           ],
-          "testo": "Quando un valore supera il tutto: il binario si accorcia di 60 e lo sforamento sta a destra, oltre il separatore, invece di allungare la barra."
+          "testo": "Quando un valore supera il totale: la traccia si accorcia di 60 e l’eccedenza sta a destra del separatore, senza allungare la barra."
         },
         {
           "nome": "Segmento",
@@ -62,7 +62,7 @@
           "chip": [
             "kind=standard"
           ],
-          "testo": "Il segmento da mettere nello slot. Non scende sotto 20 di larghezza: anche lo zero si vede."
+          "testo": "Il segmento da mettere nello slot. Minimo 20 di larghezza: anche lo zero si vede."
         },
         {
           "nome": "Segmento extra",
@@ -73,32 +73,32 @@
           "chip": [
             "kind=extra"
           ],
-          "testo": "La parte oltre il tutto, solo in overlap-extra: arrotondato a sinistra e sfumato a destra, perché l’eccedenza non ha una fine."
+          "testo": "La parte oltre il totale, solo in overlap-extra: arrotondata a sinistra e sfumata a destra."
         }
       ]
     },
     "uso": {
-      "intro": "La barra intera sta in 1 pagina del kit, la vetrina dei moduli; il segmento standard arriva in 4 pagine, quasi sempre dentro lo stepper.",
+      "intro": "La barra completa sta in 1 pagina del kit, la vetrina dei form; il segmento arriva in 4 pagine, quasi sempre dentro lo stepper.",
       "righe": [
         {
-          "voce": "Un valore",
+          "voce": "Valore singolo",
           "pagine": "Solo la vetrina ui-elements-form: 1 pagina.",
-          "perche": "Nelle schermate il segmento singolo viaggia dentro lo stepper, con l’etichetta del passo."
+          "perche": "Nelle schermate il segmento singolo sta dentro lo stepper, con la label del passo."
         },
         {
-          "voce": "Due valori a confronto",
+          "voce": "Due valori sovrapposti",
           "pagine": "Solo la vetrina ui-elements-form: 1 pagina.",
           "perche": "Nessuna schermata confronta due consumi: è il caso di catalogo per stimato e reale."
         },
         {
           "voce": "Con eccedenza",
           "pagine": "Solo la vetrina ui-elements-form: 1 pagina.",
-          "perche": "Serve solo dove un valore può davvero superare il tetto, come un consumo oltre la soglia."
+          "perche": "Solo dove un valore può davvero superare il tetto, come un consumo oltre soglia."
         },
         {
           "voce": "Segmento",
           "pagine": "form-01, form-privacy, vol-01, ui-elements-form: 4 pagine.",
-          "perche": "Tre sono i flussi a passi, dove il segmento è la barra dello stepper."
+          "perche": "Tre sono flussi a passi, dove il segmento è la barra dello stepper."
         },
         {
           "voce": "Segmento extra",
@@ -113,7 +113,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "In overlap metti prima il valore più lungo e dagli la tinta più chiara: nel kit lo stimato è chiaro e sotto, il reale scuro e sopra.",
+            "testo": "In overlap metti prima il valore più lungo, con la tinta più chiara: nel kit lo stimato è chiaro e sotto, il reale scuro e sopra.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "progress-bar",
@@ -123,14 +123,14 @@
             }
           },
           "evitare": {
-            "testo": "Mettere per ultimo il segmento più lungo: si disegna sopra e copre l’altro, e il confronto sparisce.",
+            "testo": "Il segmento più lungo per ultimo: sta sopra e copre l’altro, e il confronto sparisce.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Per un valore oltre il tutto usa overlap-extra: la barra resta nella colonna e l’eccedenza si legge oltre il separatore.",
+            "testo": "Per un valore oltre il totale usa overlap-extra: la barra resta nella colonna e l’eccedenza si legge oltre il separatore.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "progress-bar",
@@ -140,7 +140,7 @@
             }
           },
           "evitare": {
-            "testo": "Allungare il segmento fino al bordo e oltre: il 100% smette di essere un punto preciso e non si capisce di quanto si è sforato.",
+            "testo": "Allungare il segmento oltre il bordo: il 100% non è più un punto preciso e non si capisce di quanto si è sforato.",
             "fonte": "Raccomandazione",
             "esempio": {
               "set": "progress-bar",
@@ -152,21 +152,21 @@
         },
         {
           "fare": {
-            "testo": "In un flusso a passi usa lo stepper, che porta la barra con l’etichetta.",
+            "testo": "In un flusso a passi usa stepper, che porta la barra con la label.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Una barra nuda in cima a un modulo: si capisce che si avanza, non quanti passi mancano.",
+            "testo": "Una barra sola in cima a un form: si capisce che si avanza, non quanti passi mancano.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Il valore si scrive anche in parole: nel kit il testo del segmento è trasparente, ma resta per chi usa un lettore di schermo.",
-        "Il binario occupa tutta la colonna: per una barra più corta si stringe la colonna, non il componente.",
-        "Accanto alla barra scrivi il numero che misura: la lunghezza dà l’ordine di grandezza, non il dato."
+        "Scrivi il valore anche in testo: nel kit la label del segmento è invisibile, ma lo screen reader la legge.",
+        "La traccia occupa tutta la colonna: per una barra più corta si stringe la colonna, non il componente.",
+        "Accanto alla barra scrivi il numero: la lunghezza dà l’ordine di grandezza, non il dato."
       ]
     }
   },
@@ -179,13 +179,13 @@
     ],
     "occhiello": "FEEDBACK  ·  COMPONENT",
     "titolo": "Stepper",
-    "intro": "Lo stepper dei flussi a più schermate: l’etichetta dice dove si è — «Creazione account: 1 di 5» — e la barra sotto quanto manca. Sta in testa al flusso, sopra il pannello del modulo, e non ha varianti.",
+    "intro": "Lo stepper dei flussi a più schermate: la label dice dove si è («Creazione account: 1 di 5»), la barra sotto quanto manca. Sta in testa al flusso, sopra il contenitore del form, e non ha varianti.",
     "classi": ".stepper · .progress · .progress-multiple · .progress-rounded",
     "anatomia": {
       "blocchi": [
         "stepper anatomy"
       ],
-      "intro": "Tre parti: il nome del flusso, il numero del passo in evidenza e la barra che lo traduce in lunghezza."
+      "intro": "Nome del flusso, numero del passo e barra."
     },
     "configurazioni": {
       "intro": "Una configurazione sola: si cambiano i testi, non la forma.",
@@ -195,17 +195,17 @@
           "set": "stepper",
           "valori": {},
           "chip": [],
-          "testo": "Nome del flusso, passo in grassetto, totale; sotto la barra, lunga passo su totale — 1 di 5 è il 20%."
+          "testo": "Nome del flusso, passo in grassetto e totale; sotto, la barra proporzionale al passo: 1 di 5 è il 20%."
         }
       ]
     },
     "uso": {
-      "intro": "stepper sta in 3 pagine del kit: i tre flussi a passi.",
+      "intro": "stepper sta in 3 pagine del kit, i tre flussi a passi.",
       "righe": [
         {
           "voce": "Passo del flusso",
           "pagine": "form-01, form-privacy, vol-01: 3 pagine.",
-          "perche": "Registrazione, consenso e acquisto: flussi lunghi, dove chi compila vuole sapere quanto manca alla fine."
+          "perche": "Registrazione, consenso e acquisto: flussi lunghi, dove chi compila vuole sapere quanto manca."
         }
       ]
     },
@@ -215,7 +215,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Allinea la barra al passo: con 1 di 5 è lunga il 20%, e cresce di un quinto a ogni schermata.",
+            "testo": "Allinea la barra al passo: con 1 di 5 è al 20%, e cresce di un quinto a ogni schermata.",
             "fonte": "Dal kit",
             "esempio": {
               "set": "stepper",
@@ -223,19 +223,19 @@
             }
           },
           "evitare": {
-            "testo": "Riempire la barra secondo il tempo stimato o i campi compilati: il numero dice un passo e la barra un altro, e chi legge non si fida di nessuno dei due.",
+            "testo": "Riempire la barra secondo il tempo stimato o i campi compilati: numero e barra dicono due cose diverse, e l’utente non si fida di nessuno dei due.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         },
         {
           "fare": {
-            "testo": "Mettilo nella sua fascia, sopra il pannello del modulo e nella stessa colonna.",
+            "testo": "Mettilo nella sua sezione, sopra il contenitore del form e nella stessa colonna.",
             "fonte": "Dal kit",
             "esempio": null
           },
           "evitare": {
-            "testo": "Metterlo dentro il pannello, sopra i campi: diventa parte del modulo e si scambia per un campo da compilare.",
+            "testo": "Metterlo dentro il contenitore, sopra i campi: sembra parte del form, quasi un campo da compilare.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -243,8 +243,8 @@
       ],
       "buone_pratiche": [
         "Il nome del flusso resta uguale in tutti i passi; cambia solo il numero.",
-        "Alla pagina d’esito lo stepper sparisce: l’esito non è un passo.",
-        "Se i passi dipendono dalle risposte, il totale lo dice solo quando è certo: un «di 5» che diventa «di 7» toglie fiducia."
+        "Nella pagina di esito lo stepper sparisce: l’esito non è un passo.",
+        "Se i passi dipendono dalle risposte, mostra il totale solo quando è certo: un «di 5» che diventa «di 7» toglie fiducia."
       ]
     }
   },
@@ -258,23 +258,23 @@
     ],
     "occhiello": "FEEDBACK  ·  COMPONENT",
     "titolo": "Steps",
-    "intro": "L’elenco degli stati di una spedizione: pallini uniti da un tratto verticale, con lo stato e il luogo accanto. Si legge dall’alto verso il basso come una storia al contrario — in cima gli stati che mancano, poi lo stato attuale, sotto quelli già attraversati.",
+    "intro": "La timeline di una spedizione: pallini uniti da una linea verticale, con stato e luogo accanto. Si legge in ordine temporale inverso: in cima gli stati che mancano, poi lo stato attuale, sotto quelli già passati.",
     "classi": ".steps · .steps-vertical · .step-number · .step-desc · .step-detail",
     "anatomia": {
       "blocchi": [
         "steps anatomy"
       ],
-      "intro": "Ogni voce è un .steps-item: il pallino dice lo stato, il tratto lo collega al successivo, il testo dice che cosa e dove."
+      "intro": "Ogni item ha un pallino per lo stato, un tratto verso il successivo e il testo."
     },
     "configurazioni": {
-      "intro": "L’elenco intero e le forme della sua voce: tre stati del pallino e la voce che chiude.",
+      "intro": "L’elenco completo e le forme della voce: tre stati del pallino e la voce finale.",
       "voci": [
         {
-          "nome": "Elenco",
+          "nome": "Elenco completo",
           "set": "steps",
           "valori": {},
           "chip": [],
-          "testo": "La storia completa, dal primo stato all’ultimo previsto. Le voci stanno in ordine temporale inverso."
+          "testo": "La storia intera, dal primo stato all’ultimo previsto, in ordine temporale inverso."
         },
         {
           "nome": "Stato attuale",
@@ -285,10 +285,10 @@
           "chip": [
             "state=active"
           ],
-          "testo": "Pallino pieno blu: dove si trova la spedizione adesso. Uno solo per elenco."
+          "testo": "Pallino blu pieno: dove si trova la spedizione adesso. Uno solo per elenco."
         },
         {
-          "nome": "Stato attraversato",
+          "nome": "Stato superato",
           "set": ".steps-item",
           "valori": {
             "state": "passed"
@@ -296,10 +296,10 @@
           "chip": [
             "state=passed"
           ],
-          "testo": "Pallino bianco col bordo blu e tratto blu: uno stato già superato, con luogo, data e ora."
+          "testo": "Pallino bianco con bordo blu e linea blu: uno stato già passato, con luogo, data e ora."
         },
         {
-          "nome": "Stato da raggiungere",
+          "nome": "Stato previsto",
           "set": ".steps-item",
           "valori": {
             "state": "default"
@@ -307,10 +307,10 @@
           "chip": [
             "state=default"
           ],
-          "testo": "Pallino e tratto grigi: gli stati previsti che non sono ancora arrivati, senza data."
+          "testo": "Pallino e linea grigi: stati previsti non ancora raggiunti, senza data."
         },
         {
-          "nome": "Prima voce",
+          "nome": "Stato iniziale",
           "set": ".steps-item",
           "valori": {
             "ultimo": "true"
@@ -318,15 +318,15 @@
           "chip": [
             "ultimo=true"
           ],
-          "testo": "L’ultima voce dell’elenco, cioè il primo stato della spedizione: senza tratto, perché sotto non c’è niente."
+          "testo": "L’ultima voce dell’elenco, cioè il primo stato della spedizione: senza linea sotto."
         }
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola del censimento usa steps: nel kit lo rende la ricerca delle spedizioni, che sta fuori dalle schermate censite.",
+      "intro": "Nessuna schermata censita usa steps: nel kit lo usa la ricerca delle spedizioni, fuori dal censimento.",
       "righe": [
         {
-          "voce": "Elenco",
+          "voce": "Elenco completo",
           "pagine": "Nessuna tavola: nel kit sta su cerca-spedizioni, fuori dal censimento.",
           "perche": "Chi segue una spedizione vuole sapere dov’è adesso e da dove è passata."
         }
@@ -338,7 +338,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Un solo stato attuale; quelli già superati restano bianchi col bordo blu, e il tratto blu scende da lì verso l’origine.",
+            "testo": "Un solo stato attuale; quelli superati restano bianchi con bordo blu, e la linea blu scende da lì verso l’origine.",
             "fonte": "Dal kit",
             "esempio": {
               "set": ".steps-item",
@@ -355,7 +355,7 @@
         },
         {
           "fare": {
-            "testo": "Metti in cima gli stati che mancano, grigi: chi legge vede subito quanti passaggi restano prima della consegna.",
+            "testo": "Metti in cima gli stati mancanti, in grigio: si vede subito quanti passaggi restano prima della consegna.",
             "fonte": "Dal kit",
             "esempio": {
               "set": ".steps-item",
@@ -372,10 +372,10 @@
         }
       ],
       "buone_pratiche": [
-        "Nel kit l’elenco sta dietro «Dettagli spedizione», sotto una barra che riassume lo stato: la sintesi viene prima, la storia a richiesta.",
-        "Lo stato attuale pulsa finché la spedizione non è consegnata; quando lo stato attuale è la prima voce, la consegna, il pallino sta fermo.",
-        "Il dettaglio dice luogo, data e ora nello stesso ordine in ogni voce: si confrontano a colpo d’occhio.",
-        "L’ordine dell’elenco va detto anche a chi non vede i pallini: nel kit una frase nascosta avvisa che gli stati sono in ordine temporale inverso."
+        "Nel kit l’elenco sta dietro «Dettagli spedizione», sotto una barra di sintesi: prima il riepilogo, la storia a richiesta.",
+        "Lo stato attuale pulsa fino alla consegna; a spedizione consegnata il pallino è fermo.",
+        "Luogo, data e ora nello stesso ordine in ogni voce.",
+        "Dichiara l’ordine anche a chi non vede i pallini: nel kit un testo per screen reader avvisa che l’ordine è inverso."
       ]
     }
   },
@@ -388,23 +388,23 @@
     ],
     "occhiello": "FEEDBACK  ·  COMPONENT",
     "titolo": "Profile completion ring",
-    "intro": "L’anello di completamento del profilo, nella pagina del profilo: dice a colpo d’occhio quanto dei dati personali è stato inserito. Accanto ha sempre il livello scritto e un’azione per completare ciò che manca.",
+    "intro": "L’anello di completamento del profilo: dice a colpo d’occhio quanti dati personali sono stati inseriti. Accanto ha sempre il livello in testo e un’azione per completare ciò che manca.",
     "classi": "svg inline · .picture-wrap",
     "anatomia": {
       "blocchi": [
         "profile-completion-ring anatomy"
       ],
-      "intro": "Due parti: l’anello e la percentuale al centro, che sta nella property label."
+      "intro": "L’anello e la percentuale al centro, nella property label."
     },
     "configurazioni": {
       "intro": "Una configurazione sola: si cambia la percentuale in label.",
       "voci": [
         {
-          "nome": "Completamento",
+          "nome": "Anello con percentuale",
           "set": "profile-completion-ring",
           "valori": {},
           "chip": [],
-          "testo": "Cerchio da 50 con la percentuale in Bold 14 al centro. Nel kit compare al 100%."
+          "testo": "Cerchio da 50 con la percentuale al centro. Nel kit compare al 100%."
         }
       ]
     },
@@ -412,9 +412,9 @@
       "intro": "profile-completion-ring sta in 1 pagina del kit.",
       "righe": [
         {
-          "voce": "Completamento",
+          "voce": "Anello con percentuale",
           "pagine": "profilo: 1 pagina.",
-          "perche": "In testa al profilo, accanto al livello raggiunto: invita a completare i dati che mancano."
+          "perche": "In testa al profilo, accanto al livello raggiunto: invita a completare i dati mancanti."
         }
       ]
     },
@@ -424,7 +424,7 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Accompagna l’anello con il livello scritto e la stessa percentuale: nel kit accanto c’è il nome del livello con «(100%)».",
+            "testo": "Affianca all’anello il livello in testo e la stessa percentuale: nel kit c’è il nome del livello con «(100%)».",
             "fonte": "Dal kit",
             "esempio": {
               "set": "profile-completion-ring",
@@ -439,21 +439,21 @@
         },
         {
           "fare": {
-            "testo": "Usalo nella pagina del profilo: il bollino utente della testata ha il suo anello, l’atom .progress-bar-circle, da 64.",
+            "testo": "Usalo nella pagina del profilo: l’avatar utente nell’header ha il suo anello da 64, .progress-bar-circle.",
             "fonte": "Raccomandazione",
             "esempio": null
           },
           "evitare": {
-            "testo": "Scambiare i due anelli: hanno misure e contesti diversi, e nella testata quello del profilo non si allinea al bollino.",
+            "testo": "Scambiare i due anelli: misure e contesti diversi, e nell’header quello del profilo non si allinea all’avatar.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
         }
       ],
       "buone_pratiche": [
-        "Metti vicino all’anello l’azione che lo fa crescere: il dato serve solo se si sa come migliorarlo.",
-        "La percentuale al centro è un numero intero: i decimali su un cerchio da 50 non si leggono.",
-        "Il kit rende solo il profilo completo: per i valori intermedi verifica la resa dell’anello prima di comporre."
+        "Metti vicino all’anello l’azione che lo fa crescere.",
+        "La percentuale al centro è un intero: su un cerchio da 50 i decimali non si leggono.",
+        "Il kit rende solo il profilo completo: per valori intermedi verifica la resa prima di comporre."
       ]
     }
   }

@@ -1,116 +1,246 @@
 {
   "page": "Button groups",
   "guida": "button-group",
-  "set": ["button-group", "button-group-chip"],
+  "set": [
+    "button-group",
+    "button-group-chip"
+  ],
   "occhiello": "ACTION  ·  BUILDING BLOCK",
   "titolo": "Button groups",
-  "intro": "Due modi di mettere insieme più comandi. button-group è il contenitore dei bottoni in fondo a un blocco o a un modulo: tiene allineamento, stacco e ordine, e sul telefono decide se impilarli. button-group-chip è una riga di scelte, a scelta unica o multipla, fatta di chip singole che vanno nel suo slot.",
+  "intro": "Due modi di raggruppare più comandi. button-group contiene i bottoni in fondo a un blocco o a un modulo: gestisce allineamento, spaziatura e ordine, e decide se a xs vanno in colonna. button-group-chip è una riga di chip a scelta singola o multipla, da mettere nel suo slot.",
   "classi": ".btn-container · .btn-container-center · .btn-container-right · .btn-container-flow · .btn-container-xs-center · .block-xs · .container-switch · .scroll-content-x",
   "anatomia": {
     "blocco": "button-group anatomy",
-    "intro": "Le parti del contenitore: con align=flow i bottoni vanno negli slot Primary e Secondary, con gli altri allineamenti nello slot Buttons."
+    "intro": "Con align=flow i bottoni vanno negli slot Primary e Secondary; con gli altri allineamenti nello slot Buttons."
   },
   "configurazioni": {
-    "intro": "Per i bottoni la scelta è l’allineamento, e flow è quella dei moduli. Per le chip la scelta è se se ne può tenere una sola o più di una.",
+    "intro": "Per i bottoni si sceglie l’allineamento; nei moduli si usa flow. Per le chip si sceglie se ne può restare attiva una sola o più d’una.",
     "voci": [
       {
         "nome": "Avanti e indietro",
         "set": "button-group",
-        "valori": { "align": "flow", "has-secondary": true, "layout": "inline", "responsive": "false" },
-        "chip": ["align=flow", "has-secondary:on"],
-        "testo": "Il primario a destra, il ritorno a sinistra: è la chiusura di ogni passo di un modulo."
+        "valori": {
+          "align": "flow",
+          "has-secondary": true,
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=flow",
+          "has-secondary:on"
+        ],
+        "testo": "Primario a destra, secondario a sinistra: la chiusura di ogni passo di un modulo."
       },
       {
-        "nome": "Impilati sul telefono",
+        "nome": "In colonna a xs",
         "set": "button-group",
-        "valori": { "align": "flow", "has-secondary": true, "layout": "stacked", "responsive": "false" },
-        "chip": ["layout=stacked"],
-        "testo": "Lo stesso gruppo sotto 768: i bottoni uno sotto l’altro a tutta riga, il primario in cima, 16 fra loro."
+        "valori": {
+          "align": "flow",
+          "has-secondary": true,
+          "layout": "stacked",
+          "responsive": "false"
+        },
+        "chip": [
+          "layout=stacked"
+        ],
+        "testo": "Lo stesso gruppo a xs: bottoni full width uno sotto l’altro, primario in cima, 16 di distanza."
       },
       {
         "nome": "Solo avanti",
         "set": "button-group",
-        "valori": { "align": "flow", "has-secondary": false, "layout": "inline", "responsive": "false" },
-        "chip": ["align=flow", "has-secondary:off"],
-        "testo": "Il primo passo di un flusso, dove non c’è niente a cui tornare. has-secondary toglie lo slot, e il primario resta a destra."
+        "valori": {
+          "align": "flow",
+          "has-secondary": false,
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=flow",
+          "has-secondary:off"
+        ],
+        "testo": "Il primo passo di un flusso, dove non si torna indietro. has-secondary toglie lo slot e il primario resta a destra."
       },
       {
         "nome": "Allineati a sinistra",
         "set": "button-group",
-        "valori": { "align": "left", "layout": "inline", "responsive": "false" },
-        "chip": ["align=left"],
-        "testo": "I bottoni in riga, a filo del testo che sta sopra: per le azioni in fondo a un blocco di contenuto."
+        "valori": {
+          "align": "left",
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=left"
+        ],
+        "testo": "Bottoni in riga, allineati al testo sopra: per le azioni in fondo a un blocco di contenuto."
       },
       {
         "nome": "Centrati",
         "set": "button-group",
-        "valori": { "align": "center", "layout": "inline", "responsive": "false" },
-        "chip": ["align=center"],
+        "valori": {
+          "align": "center",
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=center"
+        ],
         "testo": "Sotto un contenuto centrato, come un esito o una card in mode=center."
       },
       {
         "nome": "Chip a scelta unica",
         "set": "button-group-chip",
-        "valori": { "Selection": "single" },
-        "chip": ["Selection=single"],
-        "testo": "Una sola chip accesa per volta: per filtri che si escludono."
+        "valori": {
+          "Selection": "single"
+        },
+        "chip": [
+          "Selection=single"
+        ],
+        "testo": "Una sola chip attiva per volta, per filtri che si escludono."
       },
       {
         "nome": "Chip a scelta multipla",
         "set": "button-group-chip",
-        "valori": { "Selection": "multiple" },
-        "chip": ["Selection=multiple"],
-        "testo": "Più chip accese insieme, ognuna con la sua spunta: per filtri che si sommano."
+        "valori": {
+          "Selection": "multiple"
+        },
+        "chip": [
+          "Selection=multiple"
+        ],
+        "testo": "Più chip attive insieme, ognuna con il suo check, per filtri che si sommano."
       },
       {
         "nome": "Chip tonde",
         "set": "button-group-chip-single",
-        "valori": { "shape": "round", "Selected": "true", "State": "enabled" },
-        "chip": ["shape=round", "Selected=true"],
-        "testo": "La chip a scelta unica in forma tonda: per scegliere fra carte o conti, dove l’etichetta è corta."
+        "valori": {
+          "shape": "round",
+          "Selected": "true",
+          "State": "enabled"
+        },
+        "chip": [
+          "shape=round",
+          "Selected=true"
+        ],
+        "testo": "Chip a scelta singola in forma tonda, per scegliere fra carte o conti con label corte."
       }
     ]
   },
   "uso": {
-    "intro": "button-group compare in 5 pagine del kit, i gruppi di chip in 5: sono pezzi da flusso e da ricerca.",
+    "intro": "button-group compare in 5 pagine del kit, i gruppi di chip in 5: servono nei flussi e nella ricerca.",
     "righe": [
-      { "voce": "Avanti e indietro", "pagine": "form-01, form-privacy, vol-01: 3 pagine", "perche": "Nei moduli chi compila deve poter tornare al passo prima senza perdere i dati." },
-      { "voce": "Impilati sul telefono", "pagine": "form-01, form-privacy, vol-01 (e form-02 senza ritorno): 4 pagine", "perche": "Sul telefono due bottoni affiancati sono piccoli da toccare." },
-      { "voce": "Solo avanti", "pagine": "form-02: 1 pagina", "perche": "Un passo che si può solo confermare." },
-      { "voce": "Allineati a sinistra", "pagine": "ui-elements-form: 1 pagina", "perche": "È la vetrina dei controlli del modulo." },
-      { "voce": "Centrati", "pagine": "Nessuna tavola usa align=center.", "perche": "Nel kit la classe c’è (.btn-container-center, 17 file), ma le tavole non la compongono con questo set." },
-      { "voce": "Chip a scelta unica", "pagine": "cerca-mappa: 1 pagina", "perche": "Il filtro della ricerca sulla mappa: una scelta esclude le altre." },
-      { "voce": "Chip a scelta multipla", "pagine": "cerca-mappa-risultati: 1 pagina", "perche": "I filtri dei risultati sulla mappa, che si possono combinare." },
-      { "voce": "Chip tonde", "pagine": "bpol/carte, bpol/conti: 2 pagine", "perche": "Il selettore della carta o del conto." }
+      {
+        "voce": "Avanti e indietro",
+        "pagine": "form-01, form-privacy, vol-01: 3 pagine",
+        "perche": "Nei moduli si deve poter tornare al passo precedente senza perdere i dati."
+      },
+      {
+        "voce": "In colonna a xs",
+        "pagine": "form-01, form-privacy, vol-01 (e form-02 senza ritorno): 4 pagine",
+        "perche": "A xs due bottoni affiancati sono troppo piccoli da toccare."
+      },
+      {
+        "voce": "Solo avanti",
+        "pagine": "form-02: 1 pagina",
+        "perche": "Un passo che si può solo confermare."
+      },
+      {
+        "voce": "Allineati a sinistra",
+        "pagine": "ui-elements-form: 1 pagina",
+        "perche": "È la vetrina dei controlli dei moduli."
+      },
+      {
+        "voce": "Centrati",
+        "pagine": "Nessuna tavola usa align=center.",
+        "perche": "Il kit prevede l’allineamento centrato, ma le tavole non lo compongono con questo set."
+      },
+      {
+        "voce": "Chip a scelta unica",
+        "pagine": "cerca-mappa: 1 pagina",
+        "perche": "Il filtro della ricerca su mappa: una scelta esclude le altre."
+      },
+      {
+        "voce": "Chip a scelta multipla",
+        "pagine": "cerca-mappa-risultati: 1 pagina",
+        "perche": "I filtri dei risultati su mappa, che si possono combinare."
+      },
+      {
+        "voce": "Chip tonde",
+        "pagine": "bpol/carte, bpol/conti: 2 pagine",
+        "perche": "Il selettore di carta o conto."
+      }
     ]
   },
   "bande": {
-    "xs": "Con layout=stacked i bottoni si impilano a tutta riga, 16 fra loro. Con responsive=true sono in taglia xs. Le chip non vanno a capo: la riga scorre in orizzontale.",
-    "sm": "I bottoni tornano in riga; con responsive=true restano in taglia xs.",
-    "md": "Con responsive=true i bottoni passano alla taglia default.",
+    "xs": "Con layout=stacked i bottoni vanno in colonna, full width, 16 di distanza. Con responsive=true sono in Size=xs. Le chip non vanno a capo: la riga scorre in orizzontale.",
+    "sm": "I bottoni tornano in riga; con responsive=true restano in Size=xs.",
+    "md": "Con responsive=true i bottoni passano a Size=default.",
     "lg": "Come md."
   },
   "da_fare": {
     "intro": null,
     "coppie": [
       {
-        "fare": { "testo": "Nei moduli usa align=flow: il primario va a destra da solo, e sul telefono passa in cima.", "fonte": "Dal kit", "esempio": { "set": "button-group", "valori": { "align": "flow", "has-secondary": true, "layout": "inline", "responsive": "false" } } },
-        "evitare": { "testo": "Mettere il primario a sinistra per ordine di lettura: in un flusso l’utente cerca l’avanti sempre nello stesso punto, e ogni passo che lo sposta lo rallenta.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Nei moduli usa align=flow: il primario va a destra e a xs passa in cima.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "button-group",
+            "valori": {
+              "align": "flow",
+              "has-secondary": true,
+              "layout": "inline",
+              "responsive": "false"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mettere il primario a sinistra: in un flusso l’utente lo cerca sempre nello stesso punto, e ogni spostamento lo rallenta.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       },
       {
-        "fare": { "testo": "Per impilare sul telefono scegli layout=stacked: nel kit i bottoni vanno a capo anche quando in riga ci starebbero.", "fonte": "Dal kit", "esempio": { "set": "button-group", "valori": { "align": "flow", "has-secondary": true, "layout": "stacked", "responsive": "false" } } },
-        "evitare": { "testo": "Contare sul restringimento del contenitore per mandarli a capo: sul telefono largo restano affiancati e la tavola non somiglia più al sito.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Per avere i bottoni in colonna a xs scegli layout=stacked: nel kit vanno a capo anche quando in riga ci starebbero.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "button-group",
+            "valori": {
+              "align": "flow",
+              "has-secondary": true,
+              "layout": "stacked",
+              "responsive": "false"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Affidarsi alla larghezza del contenitore per mandarli a capo: sugli schermi xs più larghi restano affiancati e la tavola non corrisponde al sito.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       },
       {
-        "fare": { "testo": "Lascia scorrere le chip in orizzontale quando non stanno in riga.", "fonte": "Dal kit", "esempio": { "set": "button-group-chip", "valori": { "Selection": "single" } } },
-        "evitare": { "testo": "Mandarle a capo su due righe: il gruppo sembra due filtri diversi e la scelta corrente si perde.", "fonte": "Raccomandazione", "esempio": null }
+        "fare": {
+          "testo": "Se le chip non stanno in una riga, lasciale scorrere in orizzontale.",
+          "fonte": "Dal kit",
+          "esempio": {
+            "set": "button-group-chip",
+            "valori": {
+              "Selection": "single"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Mandarle a capo su due righe: sembrano due filtri diversi e la scelta attiva si perde.",
+          "fonte": "Raccomandazione",
+          "esempio": null
+        }
       }
     ],
     "buone_pratiche": [
-      "Metti i bottoni nel gruppo, non in un frame: lo stacco sopra e sotto, 8 e 8, lo porta lui.",
+      "Metti i bottoni nel gruppo, non in un frame: la spaziatura sopra e sotto (8 e 8) la gestisce lui.",
       "Al massimo un primario per gruppo.",
-      "Nelle chip tieni etichette di una o due parole: la riga scorre, ma chi la guarda legge solo quelle che vede.",
-      "Una chip spuntata dice che il filtro è attivo: non usarla per stati che non si possono togliere."
+      "Label delle chip di una o due parole: chi guarda legge solo quelle in vista.",
+      "Il check su una chip indica un filtro attivo: non usarlo per stati che non si possono togliere."
     ]
   }
 }
