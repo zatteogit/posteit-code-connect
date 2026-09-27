@@ -4433,7 +4433,15 @@ non risolve più o se semplicemente non è un set.
 📄 gate: `node tools/check_template_variants.mjs` e `node tools/check_template_enums.mjs`;
 snapshot rigenerabile con `tools/dump_varianti.js`.
 
-### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — 🟡 aperta il 10/09
+### 72 · Lo stress test sul funnel «Libretto Minori»: sei cose che la library non dà a chi compone — ✅ chiusa il 28/09
+
+> ✅ **Chiusa il 28/09, i cinque punti rimasti.** **f**: `abstract-funnel` (ex `abstract-registrazione-prelogin`) ha
+> `has breadcrumb` e il breadcrumb nascosto dove il kit lo nasconde; completa. **j**: `content-outcome` oggi ha lo slot
+> `wrap`, quindi l'`outcome` dentro è contenuto autorato e la sua variante `breakpoint` si cambia direttamente, senza
+> entrare in un'istanza annidata. **l**: l'istanza `.breadcrumbs` è **esposta** (`isExposedInstance`) sulle quattro
+> varianti di `abstract-funnel`, quindi slot e voci del breadcrumb si modificano dal pannello dell'abstract; le tre
+> property di testo proposte avrebbero duplicato uno slot che c'è già. **t `xs-center`**: dichiarato (§72-t). **footer
+> md a lg**: sulle bande lg il footer è largo 1440 come la board, il 1199 non c'è più.
 
 > 🟡 **Triage del 25/09 (giro 422)**: chiuse a, a-bis, b, c, d, e, g, g-bis, h, i, m, o, p, r, t, u, v, w, x, x-bis, x-ter, y, z; dichiarate k (il kit rende un'illustrazione sola) e n (senza ancora: zero `<a>` nei `.form-check`). **Restano**: e-bis (chiusa il 25/09 con §40), f e j (da verificare: breadcrumb di `abstract-funnel`, `outcome` annidato in `content-outcome`), l (voci del breadcrumb come property), q (dichiarata il 25/09: i default restano), il residuo `xs-center` di t, e il `footer` md a 1199.
 
@@ -4880,7 +4888,7 @@ ricetta canonica è in §«piste slick», e quelle due righe non ci sono ancora 
 regione da ~114 blocchi su **ogni** schermata: è la censura voluta del 26/08, e va saltata
 leggendo qualunque rapporto di questo cancello.
 
-### 72y-octies · Lo snapshot Code Connect rigenerato: due drift veri, una collisione mia, e 11 voci che nessuno poteva leggere — 🟡 12/09
+### 72y-octies · Lo snapshot Code Connect rigenerato: due drift veri, una collisione mia, e 11 voci che nessuno poteva leggere — ✅ chiusa (le 11 voci in §72y-nonies, i set scoperti il 25/09, `progress-profile-level` cancellato il 25/09)
 
 Con un token REST fornito dall'utente lo snapshot (`scratchpad/component-props.json` +
 `-ricco.json`) è stato rigenerato — **348 bersagli risolti su 353**, 255 sul file di libreria
@@ -5372,7 +5380,7 @@ sbagliata. La forma fedele è padding **8/8 su `col-fixed`**, **0 sull'`<a>`**, 
 `textAutoResize: HEIGHT` → 28: `8 + 28 + 8 = 44`, cioè a totale invariato. Da fare in un giro suo,
 perché tocca quattro varianti e va misurata sui consumatori.
 
-#### 72z-octies · `form-row` a xs: l'impilamento del kit NON è una soglia di larghezza — 🟡 18/09
+#### 72z-octies · `form-row` a xs: l'impilamento del kit NON è una soglia di larghezza — ✅ chiusa (le 38 `form-row` del file di stress legate dopo la pulizia dei pin di `panel`: DIARIO, tabella dei token)
 
 **Segnalato dall'utente su una resa**: nella banda tradotta a xs i campi restavano affiancati, con le
 etichette troncate e «Provincia di nascita» sovrapposta a «Comune di nascita».
@@ -5531,7 +5539,7 @@ Template Code Connect allineato (`has-suffix`, suffisso dopo l'input, divergenza
 `scratchpad/component-props.json` aggiornata su tre voci che il 18/09 non conosceva. Cancello identico 4/4
 dopo relayout forzato.
 
-#### 72z-duodecies · Stress «senza detach»: la cardinalità fissa, e l'unico set che la sbagliava — 🟡 23/09
+#### 72z-duodecies · Stress «senza detach»: la cardinalità fissa, e l'unico set che la sbagliava — ✅ chiusa (bande di cerca-mappa il 24/09; le tre forme dichiarate)
 
 **La domanda giusta non è «che cosa si può cambiare», è «che cosa NON si può».** Senza staccare, Figma lascia
 cambiare testi, varianti, property, istanze annidate (swap), e **nascondere** figli. Non lascia **aggiungere,
@@ -5720,7 +5728,13 @@ difetto: è la stessa famiglia con due ancore diverse**, ed è la gemella della 
 due set si confrontano le SCATOLE». Dichiarato nella descrizione del set, perché senza la riga il
 prossimo censimento dei sizing le uniforma alle sorelle — §7.
 
-#### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — 🟡 18/09
+#### 72z-quinquies · `abstract-registrazione-prelogin`: le larghezze di vetrina, e due morsetti da guardare — ✅ chiusa il 28/09
+
+> ✅ **Ri-misurata il 28/09 sui consumatori (REST, 16 bande)**: i due morsetti sono **legati** — `maxWidth` della
+> variante a `tech/viewport/max-width`, `min`/`maxWidth` del `container` a `tech/container/*` — e il «767» era la loro
+> lettura al modo di default della main (xs). Sulle bande il `container` rende **744 · 964 · 1164** a x 12 · 30 · 138,
+> come il kit. L'unica istanza fuori posto (`form-esito-01` sm, container a x 0) è **nascosta**, come l'abstract del kit
+> (`hidden-sm hidden-xs`): non rende. Di passaggio riportata a `FILL` e al nome di oggi (`abstract-funnel`).
 
 **Fatto**: le quattro varianti avevano larghezze di vetrina **incoerenti coi fratelli**, e
 `breakpoint=lg` era largo **414** — la larghezza di *xs*. Il rilevatore è la coerenza fra fratelli,
@@ -8709,7 +8723,14 @@ md fermo a 5569,6924.
 
 Testo delle due stesure precedenti:
 
-### §97 — RIAPERTA il 18/09 (giro 387): la chiusura misurava lo sbordo A RIPOSO, e il difetto è LATENTE
+### ~~§97 — RIAPERTA il 18/09 (giro 387): la chiusura misurava lo sbordo A RIPOSO, e il difetto è LATENTE~~ — ✅ chiusa il 28/09
+
+> ✅ **Ri-misurata il 28/09 muovendo il contenuto** (titolo della card destra del mosaico di `home` md allungato in una
+> chiamata che solleva alla fine, quindi annullata): il titolo passa da 30 a 60, la card da **212 a 218**, la colonna
+> da 472 a 478, la riga da 504 a 510, la banda da 5570 a 5576. La card è ora `HUG` con il **pavimento**
+> dell'equalizzazione: cresce appena il contenuto supera il pavimento, e i 24 px assorbiti sono il pavimento stesso,
+> cioè il `min-height` del kit. È la scelta (a) di questa voce, eseguita da un giro successivo. Resta il limite già
+> dichiarato: il pavimento è un numero per istanza, non «il massimo dei fratelli».
 
 Riaperta dall'utente su commento Figma (`1930716084`), con tre parole: *«no, quando il TITOLO si
 allunga in questo caso la card non si alza!!»*. Il pin cade su `12602:23425` a `(2350, 1376)`, e
