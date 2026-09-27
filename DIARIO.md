@@ -26011,3 +26011,4 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - 28/09 sera · tavola header: property e breakpoint citati dentro le frasi (chip in linea, tipo `mode` nuovo), legenda su due righe, do/don't con filetto e pastiglia, `accent/danger` nuovo, grigi alleggeriti. RESIDUI §128.
 - 28/09 · page `Indice` dopo la Cover (RESIDUI §129): legenda dei tre strati con le pastiglie vere, tre regole dei nomi, page raggruppate dai divisori con un chip-link per ogni pezzo (219 cartigli + 47 set fuori cartiglio). Generatore `tools/gate/indice.js`, si rigenera dopo ogni rinomina.
 - 28/09 · testate di page (`tools/gate/testate.js`) su 10 page di libreria: legenda dei tre strati, sommario a link, ritorno all'Indice; l'Indice rimanda alle testate (RESIDUI §129).
+- 28/09 · testate chiare (non più blu); `guide · header`: Breakpoint e Uso fusi in «03 Uso e breakpoint», una riga per configurazione con la resa alle quattro bande (RESIDUI §129).

@@ -1,4 +1,5 @@
-// Genera la testata di ogni page di libreria: `page-header · <page>` in (0,0), 1440 di larghezza.
+// Genera la testata di ogni page di libreria: `page-header · <page>` in (0,0), 1440 di larghezza,
+// bianca come le tavole guida (la versione blu era troppo pesante: rilievo dell'utente, 28/09).
 // Dice in che page sei, a che cosa serve, come si leggono i colori dei cartigli, e porta a ogni
 // sezione e all'Indice con un link. Come l'Indice e' una cache dei nomi: si RIGENERA.
 // Idempotente: toglie la testata vecchia e sposta il resto della page della differenza d'altezza
@@ -86,35 +87,35 @@ for (const { p, g } of pagine) {
 
   const h = figma.createFrame(); p.appendChild(h); h.name = 'page-header · ' + p.name
   h.layoutMode = 'VERTICAL'; h.resize(W, 100); h.counterAxisSizingMode = 'FIXED'; h.primaryAxisSizingMode = 'AUTO'
-  h.itemSpacing = 32; [h.paddingTop, h.paddingRight, h.paddingBottom, h.paddingLeft] = [64, 80, 64, 80]
-  h.fills = [paint(V.blu)]; h.clipsContent = false; h.cornerRadius = 24
+  h.itemSpacing = 28; [h.paddingTop, h.paddingRight, h.paddingBottom, h.paddingLeft] = [64, 80, 56, 80]
+  h.fills = [paint(V['section/color/surface/default'])]; h.clipsContent = false
 
   const top = F(h, 'top', 'HORIZONTAL', 24); top.primaryAxisAlignItems = 'SPACE_BETWEEN'
-  await T(top, GROUPS[g] + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V.giallo, 'hug')
-  if (indiceRoot) { const t = await T(top, '← Torna all’Indice', '.documentation/label-strong', V['text/inverted'], 'hug'); link(t, indiceRoot.id) }
+  await T(top, GROUPS[g] + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V['accent/info'], 'hug')
+  if (indiceRoot) { const t = await T(top, '← Torna all’Indice', '.documentation/label-strong', V['accent/info'], 'hug'); link(t, indiceRoot.id) }
 
   const head = F(h, 'head', 'VERTICAL', 12)
-  await T(head, p.name, '.documentation/display', V['text/inverted'], 'hug')
-  await T(head, DESC[p.name], '.documentation/title', V['text/inverted'], 880)
+  await T(head, p.name, '.documentation/display', V['ink/strong'], 'hug')
+  await T(head, DESC[p.name], '.documentation/title', V['ink/muted'], 880)
 
   // come si leggono i cartigli: tre strati
   const leg = F(h, 'legend', 'HORIZONTAL', 48, { pad: [24, 0, 0, 0] })
-  leg.strokes = [paint(V['text/inverted'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
+  leg.strokes = [paint(V['divider/color/rule'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
   for (const [lab, tiers] of [['SI LEGGE', ['documentation']], ['SI TRASCINA IN PAGINA', ['content', 'public', 'internal', 'structure']], ['INTERNO, NON SI USA DA SOLO', ['atom']]]) {
     const c = F(leg, 'layer · ' + lab, 'VERTICAL', 10, { hug: true })
-    await T(c, lab, '.documentation/eyebrow-wide', V.giallo, 'hug')
+    await T(c, lab, '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
     const r = F(c, 'pills', 'HORIZONTAL', 6, { hug: true })
     for (const k of tiers) if (PILL[k]) { const pl = PILL[k].clone(); r.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
   }
 
   // in questa page: guide e sezioni, ciascuna un link
   const toc = F(h, 'toc', 'VERTICAL', 10)
-  await T(toc, 'IN QUESTA PAGE', '.documentation/eyebrow-wide', V.giallo, 'hug')
+  await T(toc, 'IN QUESTA PAGE', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
   const w = F(toc, 'items', 'HORIZONTAL', 6, { wrap: 6 })
   for (const c of p.children) {
     if (c === h) continue
     if (c.name.startsWith('guide · ')) await chip(w, 'Guida · ' + c.name.slice(8), c.id, V['tier/documentation/surface'], V['tier/documentation/border'])
-    else await chip(w, c.name, c.id, V['section/color/surface/default'])
+    else await chip(w, c.name, c.id, V['tier/lane/surface'], V['tier/lane/border'])
   }
 
   const dopo = Math.round(h.height) + GAP_SOTTO
