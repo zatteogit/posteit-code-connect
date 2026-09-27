@@ -65,7 +65,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
   ⚠ Lo scambio di variante `align=left → center` **perdeva il secondo bottone** (−52 px, fermato dalla guardia): gli
   override dei figli dello slot sono chiavati sugli id della variante di partenza.
 
-- §65-d ⚪ il pin `pop` di `content-search` descrive il kit: il blocco di ricerca è `display-pop` su tutte e tre le pagine
+- §65-d ✅ (dichiarata, niente da fare) il pin `pop` di `content-search` descrive il kit: il blocco di ricerca è `display-pop` su tutte e tre le pagine
   che lo usano (`cerca-risultati`, `-luoghi`, `cerca-spedizioni`), e le 12 istanze lo portano già.
 - §65-e ✅ il titolo di `content-cards wrap=standalone` era su `color/text/default`, quello di `multiwrap` su `text`
   (`Theme`): ora tutti e due su `text`, che in light vale `#1a1c1e` come prima (zero pixel; nessuna delle 16 istanze
@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — §121 (varianti `breakpoint` identiche salvo la larghezza, ~25 set; `modal` fatto), §65-b (catene non standard). ✅ Chiuse il 28/09: §13, §23, §35, §44, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — nessuna voce aperta. §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -3742,6 +3742,18 @@ componentizzato**.
   xs, md e lg la catena e' `content-wrap[I] > container[S] > col > pill` — senza `row` — quindi
   il classificatore la scarta correttamente; a sm ha la forma canonica. Da uniformare nel giro
   che chiude le catene «senza `row`».
+- ✅ **65-b, le catene non standard: chiusa il 28/09** (ri-censita via REST sulle 196 bande: catena di ogni `panel`
+  che non sta in un `content-panel`, e nel kit la catena DOM a 414 · 768 · 1440).
+  - **Migrate su `content-panel column=narrow`** le tre pagine che nel kit sono esattamente quella ricetta (pannello
+    solo, `row` presente, stretto da md): `cerca` (seconda fascia), `cerca-risultati` e `index`, 12 bande. Su
+    `cerca-risultati` sparisce anche l'incoerenza fra bande (a sm era già `content-panel`, ma `full`). Pose dei pannelli
+    al kit (12/390 · 24/720 · 122/779 · 247/946), testi intatti, cancello identico. `index` perde la `.grid-column`
+    composta a mano.
+  - **Restano fuori, con la ragione misurata**: `form-02` (nel kit piena a md e stretta solo a lg: una rampa che la
+    ricetta non ha); `cerca-risultati-luoghi` (la fascia porta anche un `p.fs-large`) e `profilo` (card e tag accanto
+    al pannello): non sono fasce a pannello solo. `bacheca-messaggio` sta in una `content-multiwrap`, che ha la sua
+    ricetta. Le catene multi-pannello (`ui-elements-form`, `form-01`, `form-privacy`, `login`, `vol-01`) e le multiwrap
+    (`a01`–`b05`, `landing`, `premium`, `menu-detail`) erano già fuori per definizione.
 - **I 2470 grezzi di riga/colonna del passo 2**, classificati per ragione di esclusione: il
   grosso e' il padding, e chiedono un override per istanza, cioe' un giro per famiglia.
 - ✅ **ESEGUITO il 09/09 — le quattro voci a pill del catalogo `Fasce pronte` sono ripuntate
