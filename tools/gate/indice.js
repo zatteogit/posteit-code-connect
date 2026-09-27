@@ -38,9 +38,10 @@ for (const p of figma.root.children) {
   if (!DESC[p.name]) throw new Error('page senza descrizione: ' + p.name)
   await p.loadAsync()
   const guides = p.children.filter(c => c.name.startsWith('guide · ')).map(c => ({ name: c.name.slice(8), id: c.id }))
+  const testata = p.children.find(c => c.name.startsWith('page-header · ')) // tools/gate/testate.js
   const secs = []
   for (const s of p.children) {
-    if (s.name.startsWith('guide · ')) continue
+    if (s.name.startsWith('guide · ') || s.name.startsWith('page-header · ')) continue
     const items = []
     const w = (n, d) => {
       if (d > 8) return
@@ -55,7 +56,7 @@ for (const p of figma.root.children) {
     w(s, 0)
     secs.push({ name: s.name, id: s.id, items })
   }
-  pages.push({ g, name: p.name, id: p.id, guides, secs })
+  pages.push({ g, name: p.name, id: p.id, head: testata && testata.id, guides, secs })
 }
 const tot = { content: 0, public: 0, internal: 0, structure: 0, atom: 0 }
 for (const p of pages) for (const s of p.secs) for (const i of s.items) if (i.tier in tot) tot[i.tier]++
@@ -214,7 +215,7 @@ async function card(par, p) {
   const k = F(par, 'page · ' + p.name, 'VERTICAL', 24, { pad: [32, 32, 32, 32] })
   surf(k, V['section/color/surface/default'], V['section/color/border/card'], 16)
   const h = F(k, 'head', 'VERTICAL', 4)
-  const first = (p.guides[0] || p.secs[0] || { id: p.id }).id
+  const first = p.head || (p.guides[0] || p.secs[0] || { id: p.id }).id
   const tt = await T(h, p.name, '.documentation/section-title', V['ink/strong'], 'hug'); link(tt, first)
   const n = p.secs.reduce((a, s) => a + s.items.filter(i => i.tier !== 'atom' && i.tier !== 'documentation').length, 0)
   const na = p.secs.reduce((a, s) => a + s.items.filter(i => i.tier === 'atom').length, 0)
