@@ -12,9 +12,13 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Content sections 18 · Action 13 · Display 95 · Feedback 14 · Input 21 · Navigation 39 ·
-#   Overlay 4 · Layout 15 · Image assets 45 · Extra 2 · Foundations 0  =  266
+#   Content sections 19 · Action 13 · Display 95 · Feedback 15 · Input 20 · Navigation 41 ·
+#   Overlay 4 · Layout 15 · Image assets 46 · Extra 5 · Foundations 0  =  273
 #
+# ⚠ 28/09: RIGENERATA (join per id: 7 set nuovi, zero usciti, zero rinominati): `ico-pin`, `safari-status-bar`,
+# `safari-toolbar`, `drilldown-section`, `drilldown-section-obj`, `.doc-callout`, `box-messages-standing`.
+# ⚠ 28/09: `abstract-search` spostato da Input a Content sections (è il blocco interno della fascia
+# `content-search`, come gli altri `abstract-*`): 18 → 19 e 21 → 20, totale invariato.
 # ⚠ 25/09: `progress-profile-level` (Feedback) cancellato, senza ancora nel kit e con le sole istanze dentro
 # main fantasma (RESIDUI §55). Feedback passa da 15 a 14, il totale da 267 a 266.
 #
@@ -57,281 +61,276 @@
 # quindi un `// component=base/001a-arrow-back-m` o `dettaglio/010a-check-m` non puo' comparire in
 # questa lista: il gate li salta per prefisso, ed e' una dichiarazione, non una deroga.
 #
-# page	nome	id
-
-# ⚠ 18/09 (quinto aggiornamento): rigenerata durante il censimento delle property senza nodo. Il
-# join per ID fra questa fotografia e gli owner vivi spiega OGNI unita' dei 268 -> 267:
-#   USCITI 2 — i due set marcati «⛔ DEPRECATO», che l'utente ha cancellato dall'interfaccia come
-#     la fotografia stessa prevedeva: `posteid-user-link` (Display) e il `popover` vecchio (Overlay).
-#   ENTRATO 1 — `business-account` (Image assets, 22628:38).
-#   CAMBIATI PAGE 2 — `.content-pattern` e `.content-pattern-reverse`, da Layout a Content sections.
-# *Il join si fa per ID e non per nome: l'id e' la chiave, il nome e' la didascalia.* Un confronto
-# dei soli CONTI avrebbe detto «-1» e sarebbe stato leggibile come una perdita; sono cinque
-# movimenti che si annullano quasi tutti, e solo il join dice quali.
-
-Content sections	.content-pattern	13803:5119
-Content sections	.content-pattern-reverse	14014:5341
-Content sections	abstract-default	3155:74312
 Content sections	abstract-login	2958:18847
 Content sections	abstract-logo	2894:47135
+Content sections	abstract-default	3155:74312
+Content sections	abstract_my-poste	3447:63563
 Content sections	abstract-funnel	2287:5937
 Content sections	abstract-vol	2935:57382
-Content sections	abstract_my-poste	3447:63563
+Content sections	.content-pattern	13803:5119
+Content sections	.content-pattern-reverse	14014:5341
+Content sections	content-outcome	21679:136207
+Content sections	content-showcase	23325:141278
+Content sections	hero-intro	12357:2958
+Content sections	hero-homepage	3657:96423
+Content sections	hero-content-double	15631:5930
 Content sections	content-campaign	23325:141765
 Content sections	content-cards	21657:13590
-Content sections	content-outcome	21679:136207
 Content sections	content-panel	21834:5589
 Content sections	content-search	21679:136252
-Content sections	content-showcase	23325:141278
+Content sections	abstract-search	2960:29375
 Content sections	content-stepper	22168:122540
-Content sections	hero-content-double	15631:5930
-Content sections	hero-homepage	3657:96423
-Content sections	hero-intro	12357:2958
+Action	link	9187:15713
+Action	title-link	18625:592
+Action	link-lever	11696:282
+Action	link-icon	10757:251
+Action	button-group-chip	9187:14817
+Action	button-group	9187:14807
 Action	button-group-chip-multiple	9187:14846
 Action	button-group-chip-single	18462:10174
-Action	.ripple	19417:23
+Action	button-solid	9175:59572
 Action	button-default	9175:60198
 Action	button-default_on-color	9225:20778
-Action	button-group	9187:14807
-Action	button-group-chip	9187:14817
 Action	button-icon	9175:59885
-Action	button-solid	9175:59572
-Action	link	9187:15713
-Action	link-icon	10757:251
-Action	link-lever	11696:282
-Action	title-link	18625:592
+Action	.ripple	19417:23
+Display	accordion	10712:139
+Display	accordion_posteid-credentials	15564:5371
+Display	.posteid-logo-spid	18462:11807
+Display	accordion-item	10711:86
+Display	accordion-rich-body	15595:5262
+Display	accordion-header-pills	2448:21952
 Display	.accordion-indicator	10711:50
-Display	.advantage-detail-spec-container	631:4648
-Display	.animation-objgroup-01	13834:5249
-Display	.animation-objgroup-02	13835:5249
-Display	.carousel-arrow	13465:5144
-Display	.carousel-arrows	6251:104558
-Display	.carousel-b	6428:97579
-Display	.carousel-dots	14378:122150
-Display	.carousel-track	19441:4986
+Display	box-summary	11305:81027
+Display	summary-field	23398:8000
+Display	box-message-frame	2240:6040
+Display	box-message-head-my-poste	3447:67134
+Display	box-message-rack-file	12377:10458
+Display	box-message-rack-payment-card	14447:124455
+Display	box-message-rack-custom	2242:7701
+Display	box-summary_account	14449:124501
+Display	password-requirement	11861:10755
+Display	list-file	11867:10704
+Display	list-file-item	2250:6299
+Display	card-default	8762:177038
+Display	card-default_icon	250:3377
+Display	card-bg-default	8775:191216
+Display	card-bg-config-01	18462:11274
+Display	card-bg-stretch	18462:10920
+Display	card-bg-config-01_stretch	18462:10554
+Display	card-picture	2:16846
+Display	card-picture_stretch	417:4584
+Display	card-picture_mosaic	417:4370
+Display	card-picture_mosaic_stretch	8820:28885
+Display	.media-picture-image	8820:26685
+Display	card-reactive	184:2583
+Display	card-reactive_icon	8773:190534
+Display	card-detailed-bg	9187:19182
+Display	card-detailed-bg_stretch	8752:19308
+Display	card-detailed-content	647:17891
 Display	.level-range	10593:23900
 Display	.level-range-value	609:5107
 Display	.media-detailed-image-vertical	8750:12957
 Display	.media-detailed-image-wide	18462:11487
-Display	.media-picture-image	8820:26685
-Display	.media-trendy-background	18462:11680
-Display	.media-trendy-subject	8847:24224
-Display	.offer-box	8827:10724
-Display	.panel-showcase-image	11777:62
-Display	.posteid-logo-spid	18462:11807
-Display	abstract-advantage	12415:18271
-Display	accordion	10712:139
-Display	accordion-header-pills	2448:21952
-Display	accordion-item	10711:86
-Display	accordion-rich-body	15595:5262
-Display	accordion_posteid-credentials	15564:5371
-Display	advantage-detail-spec-boxed	18462:11905
-Display	advantage-detail-spec-row	3132:45865
-Display	banner-campaign	3416:10480
-Display	banner-campaign-slide	14381:122266
-Display	box-message-frame	2240:6040
-Display	box-message-head-my-poste	3447:67134
-Display	box-message-rack-custom	2242:7701
-Display	box-message-rack-file	12377:10458
-Display	box-message-rack-payment-card	14447:124455
-Display	box-summary	11305:81027
-Display	box-summary_account	14449:124501
-Display	card-appointment-consultant	18462:11732
-Display	card-appointment-office	8775:196883
-Display	card-bg-config-01	18462:11274
-Display	card-bg-config-01_stretch	18462:10554
-Display	card-bg-default	8775:191216
-Display	card-bg-stretch	18462:10920
-Display	card-comparison	389:2257
-Display	card-default	8762:177038
-Display	card-default_call	633:9270
-Display	card-default_icon	250:3377
-Display	card-default_news	8847:27602
-Display	card-detailed-bg	9187:19182
-Display	card-detailed-bg_stretch	8752:19308
-Display	card-detailed-content	647:17891
-Display	card-picture	2:16846
-Display	card-picture_mosaic	417:4370
-Display	card-picture_mosaic_stretch	8820:28885
-Display	card-picture_stretch	417:4584
-Display	card-posteid-data	15560:5337
-Display	card-reactive	184:2583
-Display	card-reactive_icon	8773:190534
-Display	card-service	15239:116013
 Display	card-trendy-single	454:4286
 Display	card-trendy-stretch	18462:11633
+Display	.media-trendy-subject	8847:24224
+Display	.media-trendy-background	18462:11680
+Display	card-default_call	633:9270
+Display	card-comparison	389:2257
+Display	.offer-box	8827:10724
+Display	card-service	15239:116013
+Display	card-posteid-data	15560:5337
 Display	card-wizard	6283:102526
-Display	carousel-b-item	2885:36222
-Display	carousel-dot	14378:122149
+Display	card-default_news	8847:27602
+Display	card-appointment-office	8775:196883
+Display	card-appointment-consultant	18462:11732
+Display	banner-campaign	3416:10480
+Display	banner-campaign-slide	14381:122266
 Display	carousel-services	3514:50248
 Display	carousel-services-item	16317:4312
-Display	cosa-ti-serve	2724:29160
+Display	carousel-dot	14378:122149
+Display	.carousel-dots	14378:122150
+Display	.carousel-arrows	6251:104558
+Display	.carousel-arrow	13465:5144
+Display	.carousel-track	19441:4986
+Display	hero-homepage-slide	14384:5688
+Display	carousel-b-item	2885:36222
+Display	.carousel-b	6428:97579
 Display	divider-separator	10700:13707
 Display	embed-video	11302:10471
-Display	figure-table	10698:192
-Display	hero-homepage-slide	14384:5688
 Display	list	10725:209
-Display	list-file	11867:10704
-Display	list-file-item	2250:6299
 Display	list-item	10725:95
 Display	media	11301:80983
 Display	media_wizard	11760:2736
 Display	object-related	11304:10483
-Display	panel-showcase	645:11491
-Display	password-requirement	11861:10755
-Display	summary-field	23398:8000
-Display	table	10697:238
-Display	table-caption	11983:659
-Display	table-figcaption	10844:10938
 Display	table-responsive-viewport	10695:83531
+Display	table	10697:238
+Display	figure-table	10698:192
 Display	table-row	10663:13760
-Display	table-row-bordered	10663:83375
-Display	table-row-cap	13761:702
 Display	table-row_anagrafica	20359:715
 Display	table-row_anagrafica-trasposta	20366:676
 Display	table-row_pacchetti	20368:676
 Display	table-row_pianeti	20371:679
 Display	table-row_poster	20371:744
+Display	table-row-bordered	10663:83375
+Display	table-row-cap	13761:702
+Display	table-figcaption	10844:10938
+Display	table-caption	11983:659
 Display	tile	10718:165
 Display	tile-content	10717:154
 Display	tile-field	10612:12945
-Feedback	.box-message-default-small-icon	2228:16829
-Feedback	.progress-bar-circle	2480:27177
+Display	abstract-advantage	12415:18271
+Display	advantage-detail-spec-row	3132:45865
+Display	advantage-detail-spec-boxed	18462:11905
+Display	.advantage-detail-spec-container	631:4648
+Display	panel-showcase	645:11491
+Display	.panel-showcase-image	11777:62
+Display	cosa-ti-serve	2724:29160
+Display	.animation-objgroup-01	13834:5249
+Display	.animation-objgroup-02	13835:5249
+Feedback	progress-bar	11822:290
+Feedback	stepper	2354:8649
+Feedback	steps	11668:221
+Feedback	profile-completion-ring	15217:208
+Feedback	progress-bar-item	11820:284
 Feedback	.progress-bar-divider	2141:4988
 Feedback	.steps-item	11666:3035
+Feedback	.progress-bar-circle	2480:27177
 Feedback	.tag	10706:52
 Feedback	box-message-default-large	2228:19467
 Feedback	box-message-default-medium	2228:20499
 Feedback	box-message-default-small	2230:23164
+Feedback	box-messages-standing	23748:10960
+Feedback	.box-message-default-small-icon	2228:16829
 Feedback	outcome	2438:28389
-Feedback	profile-completion-ring	15217:208
-Feedback	progress-bar	11822:290
-Feedback	progress-bar-item	11820:284
-Feedback	stepper	2354:8649
-Feedback	steps	11668:221
-Input	.input-otp	5111:88023
-Input	.input-state	899:4973
-Input	.slider-item	2276:11097
-Input	.slider-item-label-container	2276:10896
-Input	.slider-item-track	2276:11091
-Input	.text-input-input-field-prefix	8841:165767
-Input	abstract-search	2960:29375
-Input	file-upload	3665:27860
 Input	select	2019:4719
 Input	slider	2276:11142
-Input	square-control	11753:16908
-Input	text-area	8841:158115
+Input	.slider-item-label-container	2276:10896
+Input	.slider-item-track	2276:11091
+Input	.slider-item	2276:11097
 Input	text-field	8841:166211
 Input	text-field-otp	5105:87947
 Input	text-field-search	3993:6893
-Input	toggle-boxed-group	2076:4704
-Input	toggle-element-checkbox-radio	2030:5760
-Input	toggle-element-switch	2054:1249
+Input	text-area	8841:158115
+Input	.input-state	899:4973
+Input	.input-otp	5111:88023
+Input	.text-input-input-field-prefix	8841:165767
 Input	toggle-group	22183:764
-Input	toggle-single-checkbox-radio	2054:1303
+Input	toggle-boxed-group	2076:4704
 Input	toggle-single-switch	2054:1600
+Input	toggle-single-checkbox-radio	2054:1303
+Input	toggle-element-switch	2054:1249
+Input	toggle-element-checkbox-radio	2030:5760
+Input	square-control	11753:16908
+Input	file-upload	3665:27860
 Navigation	.breadcrumbs	6255:190657
 Navigation	.breadcrumbs-item	11805:1531
-Navigation	.footer-accordion	18174:432
-Navigation	.footer-social-bar	18087:4936
-Navigation	.menu-navigazione-item	14808:117170
-Navigation	.pagination-control	2250:10390
-Navigation	.pagination-item	2250:10234
-Navigation	.social-icons	2993:2104
-Navigation	.tab-line	2442:24159
-Navigation	.top-menu-action	13279:1441
-Navigation	.top-menu-item	2904:6468
-Navigation	.user	3018:16861
-Navigation	drilldown-item	11316:81026
-Navigation	drilldown-layer	18118:2971
-Navigation	drilldown-menu	14812:1547
-Navigation	drilldown-separator	11317:460
-Navigation	footer	2930:20443
-Navigation	footer-accordion-item	14246:119148
-Navigation	footer-link	18086:4848
-Navigation	footer-social-link	18087:4869
-Navigation	footer_milano-cortina	7153:133065
-Navigation	header	2889:15493
-Navigation	header-cart-bar	11465:333
 Navigation	list-content	587:4441
 Navigation	list-content-item	590:5096
+Navigation	pagination	2250:10427
+Navigation	.pagination-control	2250:10390
+Navigation	.pagination-item	2250:10234
+Navigation	tab	11796:1734
+Navigation	tab-vertical	11314:461
+Navigation	tab-tab-item	2442:24153
+Navigation	tab-vertical-item	11314:454
+Navigation	.tab-line	2442:24159
+Navigation	header	2889:15493
+Navigation	header-cart-bar	11465:333
 Navigation	navbar-object	9223:641
-Navigation	navigation-lever-item	18130:2973
-Navigation	navigation-lever-strip	18103:7446
+Navigation	.top-menu-item	2904:6468
+Navigation	.user	3018:16861
+Navigation	.top-menu-action	13279:1441
 Navigation	offcanvas	11315:454
 Navigation	offcanvas-assistenza-content	17323:1630
+Navigation	offcanvas-sites-panel-0	17343:115630
 Navigation	offcanvas-bacheca-content	17337:2631
 Navigation	offcanvas-profilo-content	17341:2698
-Navigation	offcanvas-sites-panel-0	17343:115630
-Navigation	pagination	2250:10427
+Navigation	.menu-navigazione-item	14808:117170
+Navigation	drilldown-menu	14812:1547
+Navigation	drilldown-layer	18118:2971
+Navigation	navigation-lever-strip	18103:7446
+Navigation	navigation-lever-item	18130:2973
+Navigation	drilldown-item	11316:81026
+Navigation	drilldown-separator	11317:460
+Navigation	drilldown-section	23662:3482
+Navigation	drilldown-section-obj	23662:3445
 Navigation	social-bar	11303:80965
-Navigation	tab	11796:1734
-Navigation	tab-tab-item	2442:24153
-Navigation	tab-vertical	11314:461
-Navigation	tab-vertical-item	11314:454
+Navigation	.social-icons	2993:2104
+Navigation	footer	2930:20443
+Navigation	footer_milano-cortina	7153:133065
+Navigation	footer-link	18086:4848
+Navigation	footer-social-link	18087:4869
+Navigation	footer-accordion-item	14246:119148
+Navigation	.footer-social-bar	18087:4936
+Navigation	.footer-accordion	18174:432
+Overlay	popover	22645:162
+Overlay	modal	2610:35267
 Overlay	.modal-header	11964:70
 Overlay	.scrim	16361:111170
-Overlay	modal	2610:35267
-Overlay	popover	22645:162
-Layout	.content-editable-area	17985:401
-Layout	.content-multiwrap-pattern	15136:5866
-Layout	.grid-column	17982:61
-Layout	.grid-row	17982:72
-Layout	.offcanvas-item	17996:2650
-Layout	.offcanvas-panel	17996:112733
-Layout	.tab-content	17988:112551
-Layout	.tab-panel	17988:112550
 Layout	body	12580:47
-Layout	content	22336:134722
-Layout	content-multiwrap	18027:63
+Layout	panel	11765:3880
 Layout	content-wrap	12580:40
+Layout	content-multiwrap	18027:63
+Layout	.content-multiwrap-pattern	15136:5866
+Layout	content	22336:134722
+Layout	.content-editable-area	17985:401
+Layout	.grid-row	17982:72
+Layout	.grid-column	17982:61
+Layout	.tab-panel	17988:112550
+Layout	.tab-content	17988:112551
+Layout	.offcanvas-panel	17996:112733
+Layout	.offcanvas-item	17996:2650
 Layout	form-fieldset	17985:1257
 Layout	form-row	22255:134527
-Layout	panel	11765:3880
-Image assets	.page-background	12890:116781
-Image assets	business-account	22628:38
-Image assets	cart-promo	17464:46
-Image assets	ico-cloud-assistenza-01	15600:46
-Image assets	ico-cloud-consulente	14743:115444
 Image assets	ico-cloud-lettera	14344:1971
-Image assets	ico-cloud-online	14743:115287
 Image assets	ico-cloud-raccomandata	14344:2127
-Image assets	ico-cloud-risparmia-tempo	15877:373
+Image assets	payments-bp	14447:124451
+Image assets	payments-ppevo	20332:123595
+Image assets	payments-mastercard	14480:38
+Image assets	ico-cloud-online	14743:115287
+Image assets	ico-cloud-consulente	14743:115444
+Image assets	ico-cloud-ufficio-postale	14743:115601
+Image assets	ico-flush-ufficio-postale	15065:118102
+Image assets	ico-generic-business	15073:116999
+Image assets	ico-generic-placeholder	14772:116894
 Image assets	ico-cloud-scrivi	14865:46
-Image assets	ico-cloud-tracking-consegnata	16571:37985
+Image assets	ico-generic-document	14935:117859
+Image assets	ico-generic-chatta	15103:46
+Image assets	ico-generic-scrivici	15103:49
+Image assets	ico-generic-risparmio	15110:116489
+Image assets	ico-generic-sim	16813:108778
+Image assets	ico-generic-ppay	16813:108781
+Image assets	logo-postepay-brand	15112:116438
 Image assets	ico-cloud-tracking-in-consegna	16571:37976
 Image assets	ico-cloud-tracking-in-transito	16571:37979
 Image assets	ico-cloud-tracking-presa-in-carico	16571:37982
+Image assets	ico-cloud-tracking-consegnata	16571:37985
 Image assets	ico-cloud-tracking-riconsegna	16571:37988
-Image assets	ico-cloud-ufficio-postale	14743:115601
-Image assets	ico-consulente	17501:46
-Image assets	ico-flush-ufficio-postale	15065:118102
-Image assets	ico-generic-business	15073:116999
-Image assets	ico-generic-chatta	15103:46
 Image assets	ico-generic-chiamaci	16571:37991
-Image assets	ico-generic-document	14935:117859
-Image assets	ico-generic-placeholder	14772:116894
-Image assets	ico-generic-ppay	16813:108781
-Image assets	ico-generic-risparmio	15110:116489
-Image assets	ico-generic-scrivici	15103:49
-Image assets	ico-generic-sim	16813:108778
 Image assets	ico-generic-vieniinposte	16571:37994
-Image assets	ico-pin-locker	16881:108419
-Image assets	ico-pin-pt	16881:108413
-Image assets	ico-pin-puntoposte	16881:108416
-Image assets	ico-upload	20492:128661
-Image assets	login-bp	16879:108412
-Image assets	login-pp	16879:108415
-Image assets	logo-postepay-brand	15112:116438
-Image assets	logo-tg-poste	17308:130094
 Image assets	myposte/cards-picture-02	16683:46
 Image assets	myposte/cards-picture-03	16683:49
 Image assets	myposte/cards-picture-04	16683:52
-Image assets	payments-PagaPp	20626:129971
-Image assets	payments-bp	14447:124451
-Image assets	payments-mastercard	14480:38
-Image assets	payments-ppevo	20332:123595
 Image assets	postepay/cards-picture-01	16683:55
 Image assets	qr-login	16876:108411
-Extra	.cookie-banner	17312:72
+Image assets	login-bp	16879:108412
+Image assets	login-pp	16879:108415
+Image assets	ico-pin-pt	16881:108413
+Image assets	ico-pin	23304:162613
+Image assets	ico-pin-puntoposte	16881:108416
+Image assets	ico-pin-locker	16881:108419
+Image assets	logo-tg-poste	17308:130094
+Image assets	ico-cloud-assistenza-01	15600:46
+Image assets	ico-cloud-risparmia-tempo	15877:373
+Image assets	cart-promo	17464:46
+Image assets	ico-consulente	17501:46
+Image assets	ico-upload	20492:128661
+Image assets	payments-PagaPp	20626:129971
+Image assets	business-account	22628:38
+Image assets	.page-background	12890:116781
 Extra	.floating-tgposte	17311:91
+Extra	.cookie-banner	17312:72
+Extra	.doc-callout	23693:861
+Extra	safari-status-bar	23553:120
+Extra	safari-toolbar	23627:200
