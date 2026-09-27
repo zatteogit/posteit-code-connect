@@ -10421,6 +10421,19 @@ Verifica nel plugin a xs e lg, contro il kit:
 
 Censimento REST sulle 200 bande: 56 prefissi e suffissi visibili, **56** coerenti col bordo. Cancello identico 4/4.
 
+✅ **28/09 — commenti Figma «lunga», «troppo lunga», «tagliata» e regola del primo accordion.**
+- **`minHeight` solo sulle bande xs** (direttiva dell'utente): tolto da 53 bande sm, 53 md e 53 lg. Le `menu-detail`
+  restano `FIXED` al viewport (sono una finestra, non una pagina). Si accorciano le pagine corte: `assistenza-recupero-credenziali`,
+  `bacheca`, `form-02`, `form-esito-01`, `login`, `posteid`, `appuntamenti-home`.
+- **«tagliata» (`brand` lg) non era un taglio**: la board rendeva 1024 perché il `body` era fermo a **759** e il `minHeight`
+  lo copriva. Stessa cosa su `scheda-default` lg (`body` a 665, i figli ne sommavano 10 922). Sbloccati: **5087,25** e
+  **10 557,6**. Controllo su tutte le bande «`body` contro la somma dei figli in flusso»: nessun'altra incoerente.
+- **`cerca-spedizioni`**: le quattro bande chiuse le ha tolte l'utente («non servivano»), quindi il cancello scende a
+  **196 bande** (conta i nomi senza «aperto»). Base: **2416421249 · 1939563854 · 1220566705 · 760457131**.
+- **Primo accordion aperto** (direttiva ribadita): su `cerca-spedizioni — * aperto` «Informativa sul cerca spedizioni» ora è
+  aperta e «Legenda» chiusa (stesso testo segnaposto). Crescita **+360 · +192 · +192 · +168**, identica al kit
+  (`sonda_aperto.mjs --solo=#collapse01`). `documentale` apre già il primo; `bacheca` e `bpol/conti` aprono un collapse di filtri.
+
 ## §124 — Utility browser: versioni aggiornate dai kit Apple (in coda, 26/09)
 
 Richiesta dell'utente: vedere se esistono versioni aggiornate delle utility browser su macOS 27, iOS and iPadOS 27 e
