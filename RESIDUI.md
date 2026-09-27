@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (1897 frame grezzi di riga e colonna dopo il primo lotto `form-fieldset` del 28/09, campagna per famiglia). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (1712 frame grezzi di riga e colonna; i `form-fieldset` chiusi il 28/09 salvo 13 righe fuori ricetta dichiarate; prossimi host `content` 603, `content-wrap` 275, `panel` 259, `.grid-row` 199). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -3371,6 +3371,20 @@ positivo.
  > cancello identico 4/4. Grezzi **2082 → 1897**, nei `form-fieldset` **435 → 219**. Restano nei fieldset 71 righe di primo
  > livello: 20 di sole `.grid-column` e 51 miste (`col` + `.grid-column`, `container-switch`, `pagination-wrap`), più 31
  > righe annidate finite dentro le `form-row` (le griglie `col-sm-6`/`col-sm-3` della vetrina).
+ >
+ > 🟡 **28/09, secondo lotto**: le `.grid-column` delle righe restanti sono tutte `recipe=xs-12` con padding 0, cioè
+ > colonne piene: lo script le tratta come le `col` (lo slot `content` passa su `Column 1` coi suoi padding), e ogni
+ > contenuto diretto della riga diventa una `form-row` sua; il gap della riga, dove non è legato, va nel `paddingBottom`
+ > delle `form-row` non ultime. Guardia per riga: salta se trova una colonna non verticale, una colonna più stretta della
+ > riga o un gap legato. **68 righe migrate, 6 saltate**; pose identiche **52 contenitori su 52**, cancello identico 4/4.
+ > Grezzi **1897 → 1712**, nei `form-fieldset` **219 → 33**.
+ > **Fuori ricetta, dichiarati (13 righe di primo livello, tutte su `ui-elements-form`)**: le tre righe `.form-inline`
+ > (sm, md, lg: colonne `HORIZONTAL` con gli spaziatori dell'allineamento inline-block; a xs il kit impila e la riga è
+ > migrata), le tre col `col-md-10` del `box-summary` (904 su 1090: `form-row` non ha colonne strette; a xs è piena ed è
+ > migrata), le griglie di `box-small` `col-sm-6 col-lg-4` (riga `WRAP` con `minWidth`, la forma che il file prescrive per
+ > una soglia di colonne che cambia con la banda; `form-row` ha il numero di colonne fisso), e le `col` orizzontali dei
+ > `box-messages` (il testo con `U+200B` e il bottone a destra). ⚠ Il xs di `form-inline` e `box-summary` è quindi
+ > strutturato diverso dalle altre tre bande: è la resa del kit (a xs le colonne sono piene), non una svista.
 
 > 🟡 **Triage del 25/09 (giro 422)**: la soglia di wrap a xs è dichiarata (vetrina e descrizione di `.grid-column`); 65-a aspetta la decisione dell'utente (con §82-a); 65-b, d, e e il residuo `#EEDC00` di 66-a sono lavoro Figma; 65-c è lavoro sui template (con 72y-octies).
 
