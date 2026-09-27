@@ -1,13 +1,11 @@
 // Impagina le page di libreria (terza forma, 28/09 notte). Storia delle due forme scartate dall'utente:
 // 1) tela da 2880 con blocchi due per riga — a zoom 100% metà pagina restava fuori vista;
 // 2) tutto in una colonna, gap 160 — «colonne infinite»: Card arrivava a 70 000 px.
-// Forma di adesso: l'unità di lettura è la COLONNA — una guida, oppure una famiglia (il frame verticale dei
-// suoi blocchi). Le colonne si affiancano in orizzontale, allineate in alto, come un tabellone: a zoom 100%
-// si legge una colonna per volta, a zoom ridotto si vede la page intera. Dentro la famiglia l'anatomia sta
-// ACCANTO al suo componente (frame `pair · <nome>`), non sopra: la colonna si accorcia della sua altezza.
-// Si lancia DOPO tools/gate/testate.js, poi indice.js. Idempotente.
-// dal 28/09 notte (decisione dell'utente, «disponiamole comunque in orizzontale») le colonne stanno su una
-// riga sola, senza andare a capo: RIGA infinita, alla page e dentro le SECTION
+// Forma di adesso (28/09 notte, «disponiamole in orizzontale», «fai ordine», «ce ne vuole una sola»): l'unità
+// è la COLONNA DI FAMIGLIA — la sua guida in cima (al posto del blocco `Title`), poi anatomia e componente
+// affiancati (`pair · <nome>`), poi i pezzi. Una colonna che raccoglieva più famiglie si spezza, una per
+// guida. Le colonne stanno su una riga orizzontale, allineate in alto, tutte rettangoli (blocchi alla larghezza
+// della colonna, la guida a 1440). Si lancia DOPO tools/gate/testate.js, poi indice.js. Idempotente.
 const GAP = 160, M = 80, RIGA = Infinity, RIGA_SEZ = Infinity, GAP_PAIR = 48
 const SALTA = ['Cover', 'Indice', 'Foundations', 'Pages']
 const RX_ANAT = /^block — DOCUMENTATION · (.+) anatomy$/
@@ -36,6 +34,66 @@ function appaia(f) {
   }
   return n
 }
+// la guida NON è una colonna sua: entra nella colonna della sua famiglia, subito sopra il suo componente
+// (rilievo dell'utente su Card: «c'è un doppio card default, ce ne vuole una sola»). Se la guida va in testa alla
+// colonna prende il posto del blocco `Title`, che ripeteva nome e descrizione della famiglia.
+function fondi(p) {
+  const di = g => g.getSharedPluginData('posteit', 'sezione')
+  const out = []
+  for (const g of p.children.filter(c => c.name.startsWith('guide · '))) {
+    const key = g.name.slice(8)
+    const tgt = di(g) ? p.findOne(n => (n.type === 'FRAME' || n.type === 'SECTION') && n.name === di(g) && !n.name.startsWith('guide · ')) : null
+    const fondo = tgt || p
+    const anc = fondo.findOne(n => (n.name === 'pair · ' + key || (/^block — (COMPONENT|BUILDING BLOCK|CONTENT|STRUCTURE|ATOM) · /.test(n.name) && n.name.endsWith(' · ' + key))) && n.parent.type === 'FRAME' && n.parent.layoutMode === 'VERTICAL')
+      || fondo.findOne(n => n.type === 'FRAME' && /^block — (COMPONENT|BUILDING BLOCK|CONTENT|STRUCTURE|ATOM) · /.test(n.name) && n.parent.type === 'FRAME' && n.parent.layoutMode === 'VERTICAL' && !n.parent.name.startsWith('pair · '))
+    if (!anc) { out.push(key + ' resta colonna'); continue }
+    let col = anc.parent, a = anc
+    while (col.name.startsWith('group · ') && col.parent.type === 'FRAME' && col.parent.layoutMode === 'VERTICAL') { a = col; col = col.parent }
+    let i = col.children.indexOf(a)
+    const prima = col.children.slice(0, i).filter(c => /^block — |^pair · |^guide · /.test(c.name))
+    const title = col.children.find(c => c.name === 'Title')
+    if (!prima.length && title) { i = col.children.indexOf(title); title.remove() }
+    col.insertChild(i, g); g.layoutSizingHorizontal = 'FIXED'; g.layoutSizingVertical = 'HUG'
+    out.push(key)
+  }
+  return out
+}
+// una colonna con più guide raccoglie più famiglie: si spezza, una colonna per famiglia (la guida e ciò che la
+// segue fino alla guida successiva). Testata, filetto e titolo restano nella prima.
+function spezza(p) {
+  const nuove = []
+  const cols = p.findAll(n => n.type === 'FRAME' && n.layoutMode === 'VERTICAL' && n.children.filter(c => c.name.startsWith('guide · ')).length >= 2)
+  for (const col of cols) {
+    const gs = col.children.filter(c => c.name.startsWith('guide · '))
+    let dopo = col
+    for (const g of gs.slice(1)) {
+      const i = col.children.indexOf(g), fino = col.children.slice(i)
+      const j = fino.findIndex((c, k) => k > 0 && c.name.startsWith('guide · '))
+      const pezzi = j === -1 ? fino : fino.slice(0, j)
+      const n = figma.createFrame(); dopo.parent.insertChild(dopo.parent.children.indexOf(dopo) + 1, n)
+      n.name = col.name + ' · ' + g.name.slice(8)
+      for (const k of ['layoutMode', 'itemSpacing', 'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight', 'fills', 'strokes', 'strokeWeight', 'strokeAlign', 'cornerRadius', 'effects', 'counterAxisAlignItems', 'clipsContent']) { try { n[k] = col[k] } catch (e) {} }
+      for (const c of pezzi) n.appendChild(c)
+      n.layoutSizingHorizontal = 'HUG'; n.layoutSizingVertical = 'HUG'
+      nuove.push(n.name); dopo = n
+    }
+  }
+  return nuove
+}
+// colonna in ordine: un rettangolo — tutti i figli alla larghezza del più largo, le coppie col componente FILL
+// (rilievo dell'utente, «è ancora un po' un casino»: testate a 1240 accanto a coppie da 2800, colonne sfrangiate)
+function squadra(f) {
+  if (!f.children || f.layoutMode !== 'VERTICAL' || f.name.startsWith('guide · ')) return
+  const nat = c => c.name.startsWith('pair · ') ? c.children[0].width + GAP_PAIR + (c.children[1].layoutSizingHorizontal === 'FILL' ? c.children[1].minWidth || c.children[1].width : c.children[1].width) : c.width
+  for (const c of f.children) if (c.name.startsWith('pair · ') && c.children[1].layoutSizingHorizontal !== 'FILL') c.children[1].minWidth = c.children[1].width
+  const W = Math.max(...f.children.filter(c => c.visible).map(nat))
+  f.layoutSizingHorizontal = 'FIXED'; f.resize(W + f.paddingLeft + f.paddingRight, f.height); f.layoutSizingVertical = 'HUG'
+  for (const c of f.children) {
+    if (c.name.startsWith('guide · ')) continue   // la guida resta larga 1440
+    try { c.layoutSizingHorizontal = 'FILL' } catch (e) {}
+    if (c.name.startsWith('pair · ')) { c.children[1].layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'HUG' }
+  }
+}
 // righe di colonne: da sinistra a destra finché la riga non supera RIGA, poi a capo; y della riga = max altezze
 function scaffale(nodi, x0, y0, riga = RIGA) {
   let x = x0, y = y0, hRiga = 0, wMax = 0
@@ -51,6 +109,8 @@ for (const p of figma.root.children) {
   const h = p.children.find(c => c.name.startsWith('page-header · '))
   if (!h) throw new Error('manca la testata: ' + p.name + ' (lancia prima testate.js)')
   let coppie = 0
+  const fuse = fondi(p)
+  const spezzate = spezza(p)
   const di = g => g.getSharedPluginData('posteit', 'sezione')
   // una guida la cui famiglia è un frame DENTRO una SECTION entra nella SECTION, come prima colonna di quella
   // famiglia (rilievo dell'utente su Card: la guida di Default messa in testa sembrava riguardare tutte le card)
@@ -68,16 +128,16 @@ for (const p of figma.root.children) {
       const fam = [];
       // l'ordine è quello dei LAYER (di lettura), non la posizione: una posa precedente l'ha già rimescolata
       for (const f of s.children.filter(c => !c.name.startsWith('guide · '))) fam.push(...gs.filter(g => di(g) === f.name), f)
-      for (const f of fam) coppie += appaia(f)
+      for (const f of fam) { coppie += appaia(f); squadra(f) }
       const d = scaffale(fam, M, M, RIGA_SEZ)
       s.resizeWithoutConstraints(d.w + 2 * M, d.h + 2 * M)
       fam.forEach((f, k) => s.insertChild(k, f))   // la guida entra nei layer prima della sua famiglia
-    } else coppie += appaia(s)
+    } else { coppie += appaia(s); squadra(s) }
   }
   scaffale(ord, 0, Math.round(h.height) + GAP)
   ord.forEach((s, k) => p.insertChild(k + 1, s))   // anche l'ordine dei layer: il sommario della testata lo legge
   p.setSharedPluginData('posteit', 'testata-offset', String(Math.round(h.height) + GAP))
   const bb = ord.reduce((a, s) => ({ w: Math.max(a.w, s.x + s.width), h: Math.max(a.h, s.y + s.height) }), { w: 0, h: 0 })
-  out.push(p.name + ' ' + Math.round(bb.w) + '×' + Math.round(bb.h) + (coppie ? ' (' + coppie + ' coppie)' : ''))
+  out.push(p.name + ' ' + Math.round(bb.w) + '×' + Math.round(bb.h) + (fuse.length ? ' [' + fuse.join(', ') + ']' : ''))
 }
 return out

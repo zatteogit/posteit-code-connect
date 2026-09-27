@@ -96,6 +96,7 @@ for (const S of SPECS) {
   let pos = null
   for (const v of page.children.filter(c => c.name === nome)) {
     pos = { x: v.x, y: v.y, i: page.children.indexOf(v) }
+    // una guida vecchia che contiene ancora un'anatomia non se la porta via: il blocco torna sulla page
     for (const b of v.findAll(n => /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) page.appendChild(b)
     v.remove()
   }
@@ -124,16 +125,11 @@ for (const S of SPECS) {
   if (!P.length) meta.children[meta.children.length - 1].remove()
   let n = 0
   const num = () => String(++n).padStart(2, '0')
-  // 01 anatomia
+  // l'anatomia NON sta nella guida (28/09 notte, «fai ordine»): sta nella colonna della famiglia, accanto al suo
+  // componente (`pair · <nome>`, impagina.js). Il campo `anatomia` della specifica resta come controllo: il
+  // blocco deve esistere nella page.
   const blocchi = S.anatomia ? (S.anatomia.blocchi || (S.anatomia.blocco ? [S.anatomia.blocco] : [])) : []
-  if (blocchi.length) {
-    const c = await capitolo(guida, num(), 'Anatomia', S.anatomia.intro)
-    for (const nb of blocchi) {
-      const b = page.findOne(x => x.name === 'block — DOCUMENTATION · ' + nb)
-      if (!b) throw new Error('blocco anatomia inesistente: ' + nb)
-      c.appendChild(b); try { b.layoutSizingHorizontal = 'HUG' } catch (e) {}
-    }
-  }
+  for (const nb of blocchi) if (!page.findOne(x => x.name === 'block — DOCUMENTATION · ' + nb)) throw new Error('blocco anatomia inesistente: ' + nb)
   // la sezione della famiglia: impagina.js mette la guida subito prima
   if (S.sezione) guida.setSharedPluginData('posteit', 'sezione', S.sezione)
   const cf = S.configurazioni
