@@ -1,0 +1,6464 @@
+{
+ ".breadcrumbs-item": {
+  "pagine": 37,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · current=false · first=true · trim=false",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "posteid",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · current=true · first=false · trim=false",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "posteid",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · current=false · first=false · trim=false",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "glossario",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "posteid",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · current=false · first=false · trim=clamp",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "form-02",
+     "glossario",
+     "menu-detail",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · current=false · first=false · trim=dots",
+    "pagine": [
+     "bacheca-messaggio"
+    ]
+   }
+  ]
+ },
+ ".carousel-arrow": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · direction=previous · state=disabled",
+    "pagine": [
+     "cerca-mappa",
+     "cerca-mappa-risultati"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · direction=next · state=enabled",
+    "pagine": [
+     "cerca-mappa",
+     "cerca-mappa-risultati"
+    ]
+   }
+  ]
+ },
+ ".carousel-arrows": {
+  "pagine": 6,
+  "combinazioni": [
+   {
+    "props": "active=next",
+    "pagine": [
+     "a02",
+     "bpol/carte",
+     "brand",
+     "home",
+     "index",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ ".carousel-dots": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "a02",
+     "brand",
+     "home",
+     "index",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ ".carousel-track": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "a02",
+     "brand",
+     "home",
+     "index",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ ".grid-column": {
+  "pagine": 6,
+  "combinazioni": [
+   {
+    "props": "recipe=xs-12",
+    "pagine": [
+     "assistenza-chiamaci",
+     "brand",
+     "cerca",
+     "hub-indice",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ ".grid-row": {
+  "pagine": 9,
+  "combinazioni": [
+   {
+    "props": "breakpoint=sm-md-lg · recipe=base",
+    "pagine": [
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "landing",
+     "login",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · recipe=base",
+    "pagine": [
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "landing",
+     "login",
+     "premium",
+     "profilo",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ ".input-state": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ ".level-range-value": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "state=default",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "state=active",
+    "pagine": [
+     "gamma"
+    ]
+   }
+  ]
+ },
+ ".pagination-control": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · state=default · versus=back",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · state=default · versus=forwards",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ ".pagination-item": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · state=active",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ ".tag": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "tone=success",
+    "pagine": [
+     "profilo",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "tone=base",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "tone=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "tone=danger",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "tone=info",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "abstract-advantage": {
+  "pagine": 18,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=False · template=elenco",
+    "pagine": [
+     "a01",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "menu-detail",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=False · template=elenco",
+    "pagine": [
+     "a01",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "menu-detail",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=False · template=elenco",
+    "pagine": [
+     "a01",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "menu-detail",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=False · template=elenco",
+    "pagine": [
+     "a01",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "menu-detail",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=False · template=base",
+    "pagine": [
+     "a04",
+     "assistenza-home",
+     "gamma",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=False · template=base",
+    "pagine": [
+     "a04",
+     "assistenza-home",
+     "gamma",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=False · template=base",
+    "pagine": [
+     "a04",
+     "assistenza-home",
+     "gamma",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=False · template=base",
+    "pagine": [
+     "a04",
+     "assistenza-home",
+     "gamma",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=False · template=tabella",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=False · template=tabella",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=False · template=tabella",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=False · template=tabella",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=False · template=boxed",
+    "pagine": [
+     "a05",
+     "b04"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=False · template=boxed",
+    "pagine": [
+     "a05",
+     "b04"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=False · template=boxed",
+    "pagine": [
+     "a05",
+     "b04"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=False · template=boxed",
+    "pagine": [
+     "a05",
+     "b04"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=False · template=elenco-np",
+    "pagine": [
+     "a02"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=False · template=elenco-np",
+    "pagine": [
+     "a02"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=False · template=elenco-np",
+    "pagine": [
+     "a02"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=False · template=elenco-np",
+    "pagine": [
+     "a02"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=True · note=False · template=elenco-np",
+    "pagine": [
+     "b02"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=True · note=False · template=elenco-np",
+    "pagine": [
+     "b02"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=True · note=False · template=elenco-np",
+    "pagine": [
+     "b02"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=True · note=False · template=elenco-np",
+    "pagine": [
+     "b02"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-cta=True · list-col-md-8=False · note=True · template=base",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-cta=True · list-col-md-8=False · note=True · template=base",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-cta=True · list-col-md-8=False · note=True · template=base",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-cta=True · list-col-md-8=False · note=True · template=base",
+    "pagine": [
+     "b05"
+    ]
+   }
+  ]
+ },
+ "abstract-default": {
+  "pagine": 13,
+  "combinazioni": [
+   {
+    "props": "bg-profilo=False · breakpoint=xs · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=False · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-recupero-credenziali",
+     "documentale",
+     "glossario",
+     "hub-indice",
+     "hub-scheda",
+     "posteid"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=sm · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=False · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "approfondimento",
+     "appuntamenti-home",
+     "documentale",
+     "glossario",
+     "hub-indice",
+     "hub-scheda",
+     "posteid"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "approfondimento",
+     "documentale",
+     "glossario",
+     "hub-indice",
+     "hub-scheda"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=False · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "appuntamenti-home",
+     "posteid"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=xs · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=True",
+    "pagine": [
+     "bacheca",
+     "profilo"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=xs · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=True · has-title=True",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=sm · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=True · has-title=True",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=True · has-title=True",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=sm · content-pattern=True · content-pattern-reverse=False · has body text=False · has breadcrumb=False · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "assistenza-recupero-credenziali"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=True · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=True · has-side=False · has-title=True",
+    "pagine": [
+     "assistenza-recupero-credenziali"
+    ]
+   },
+   {
+    "props": "bg-profilo=True · breakpoint=sm · content-pattern=False · content-pattern-reverse=True · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=True",
+    "pagine": [
+     "profilo"
+    ]
+   },
+   {
+    "props": "bg-profilo=True · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=True · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=True",
+    "pagine": [
+     "profilo"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=sm · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=True",
+    "pagine": [
+     "bacheca"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=True",
+    "pagine": [
+     "bacheca"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=xs · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=False",
+    "pagine": [
+     "bacheca-messaggio"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=sm · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=False",
+    "pagine": [
+     "bacheca-messaggio"
+    ]
+   },
+   {
+    "props": "bg-profilo=False · breakpoint=md-lg · content-pattern=False · content-pattern-reverse=False · has body text=False · has breadcrumb=True · has button=False · has second button=False · has subtitle=False · has-side=False · has-title=False",
+    "pagine": [
+     "bacheca-messaggio"
+    ]
+   }
+  ]
+ },
+ "abstract-funnel": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · content-pattern=False · has breadcrumb=True · has subtitle=False",
+    "pagine": [
+     "form-01",
+     "form-esito-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · content-pattern=False · has breadcrumb=True · has subtitle=False",
+    "pagine": [
+     "form-01",
+     "form-esito-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "breakpoint=md · content-pattern=False · has breadcrumb=True · has subtitle=False",
+    "pagine": [
+     "form-01",
+     "form-esito-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · content-pattern=False · has breadcrumb=True · has subtitle=False",
+    "pagine": [
+     "form-01",
+     "form-esito-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · content-pattern=False · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · content-pattern=True · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "breakpoint=md · content-pattern=True · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · content-pattern=True · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "form-02"
+    ]
+   }
+  ]
+ },
+ "abstract-login": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs-sm · has cta=True · has subtitle=True",
+    "pagine": [
+     "login"
+    ]
+   },
+   {
+    "props": "breakpoint=md-lg · has cta=True · has subtitle=True",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "abstract-logo": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "brand"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "brand"
+    ]
+   },
+   {
+    "props": "breakpoint=md-lg",
+    "pagine": [
+     "brand"
+    ]
+   }
+  ]
+ },
+ "abstract-search": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "breakpoint=responsive",
+    "pagine": [
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi"
+    ]
+   }
+  ]
+ },
+ "abstract-vol": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "accordion=close · breakpoint=xs · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "vol-01"
+    ]
+   },
+   {
+    "props": "accordion=close · breakpoint=sm · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "vol-01"
+    ]
+   },
+   {
+    "props": "accordion=close · breakpoint=md · has breadcrumb=True · has subtitle=True",
+    "pagine": [
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "abstract_my-poste": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · content-pattern=True · has subtitle=True",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · content-pattern=True · has subtitle=True",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=md · content-pattern=True · has subtitle=True",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · content-pattern=True · has subtitle=True",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "accordion": {
+  "pagine": 7,
+  "combinazioni": [
+   {
+    "props": "presentation=standard",
+    "pagine": [
+     "assistenza-chiamaci",
+     "documentale",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "accordion-header-pills": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "has check icon=True",
+    "pagine": [
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "accordion-item": {
+  "pagine": 7,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · after-panel=False · disabled=false · has check=False · presentation=standard · state=open",
+    "pagine": [
+     "assistenza-chiamaci",
+     "documentale",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · after-panel=True · disabled=false · has check=False · presentation=standard · state=closed",
+    "pagine": [
+     "assistenza-chiamaci",
+     "documentale",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "accordion-rich-body": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   }
+  ]
+ },
+ "accordion_posteid-credentials": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs-sm",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=md-lg",
+    "pagine": [
+     "posteid"
+    ]
+   }
+  ]
+ },
+ "advantage-detail-spec-boxed": {
+  "pagine": 7,
+  "combinazioni": [
+   {
+    "props": "type=stroke · value-emphasis=False",
+    "pagine": [
+     "b04",
+     "gamma",
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "type=stroke · value-emphasis=True",
+    "pagine": [
+     "a05"
+    ]
+   }
+  ]
+ },
+ "advantage-detail-spec-row": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "color=default · type=1-row",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "color=default · type=2-row",
+    "pagine": [
+     "a03",
+     "b03"
+    ]
+   },
+   {
+    "props": "color=accent · type=price",
+    "pagine": [
+     "a03"
+    ]
+   },
+   {
+    "props": "color=default · type=price",
+    "pagine": [
+     "b03"
+    ]
+   }
+  ]
+ },
+ "banner-campaign": {
+  "pagine": 8,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has carousel=True · position=left",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has carousel=True · position=left",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has carousel=True · position=left",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has carousel=True · position=left",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has carousel=False · position=right",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has carousel=False · position=right",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has carousel=False · position=right",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has carousel=False · position=right",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has carousel=False · position=left",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has carousel=False · position=left",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has carousel=False · position=left",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has carousel=False · position=left",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "banner-campaign-slide": {
+  "pagine": 8,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · position=left · show-spec=False",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · position=left · show-spec=False",
+    "pagine": [
+     "brand",
+     "cerca",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · position=right · show-spec=False",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · position=right · show-spec=False",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "body": {
+  "pagine": 49,
+  "combinazioni": [
+   {
+    "props": "show-bg=False",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "appuntamenti-home",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "index",
+     "landing",
+     "menu-detail",
+     "posteid",
+     "premium",
+     "profilo",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "show-bg=True",
+    "pagine": [
+     "approfondimento",
+     "assistenza-chiamaci",
+     "brand",
+     "cerca",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "login",
+     "milano-cortina",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "box-message-default-large": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "state=danger",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=info",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-default-medium": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-CTA=true · has-closing-btn=False · state=danger",
+    "pagine": [
+     "form-01",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-CTA=true · has-closing-btn=False · state=danger",
+    "pagine": [
+     "form-01",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-CTA=true · has-closing-btn=False · state=danger",
+    "pagine": [
+     "form-01",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-CTA=false · has-closing-btn=True · state=danger",
+    "pagine": [
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-CTA=false · has-closing-btn=True · state=danger",
+    "pagine": [
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-CTA=false · has-closing-btn=True · state=danger",
+    "pagine": [
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-CTA=true · has-closing-btn=False · state=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-CTA=false · has-closing-btn=True · state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-CTA=false · has-closing-btn=True · state=info",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-CTA=true · has-closing-btn=False · state=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-CTA=false · has-closing-btn=True · state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-CTA=false · has-closing-btn=True · state=info",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-CTA=true · has-closing-btn=False · state=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-CTA=false · has-closing-btn=True · state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-CTA=false · has-closing-btn=True · state=info",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-default-small": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "state=info",
+    "pagine": [
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=danger",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=warning",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=success",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-frame": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · type=V",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · type=H",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · type=V",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · type=H",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · type=V",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · type=H",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · type=V",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · type=H",
+    "pagine": [
+     "index",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-rack-custom": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "index",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "index",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-rack-file": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "bacheca",
+     "documentale",
+     "form-privacy",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-message-rack-payment-card": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Hover Border=False · show-row-2=True",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · show-row-2=False",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   }
+  ]
+ },
+ "box-messages-standing": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-summary": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "family=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "family=receipt",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "family=rack-grey",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "family=rack-cyan",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "box-summary_account": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   }
+  ]
+ },
+ "building-block-advantage-detail-spec-boxed": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=stroke · value-emphasis=False",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "button-default": {
+  "pagine": 30,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "a01",
+     "a02",
+     "a04",
+     "a05",
+     "a06",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "home",
+     "landing",
+     "menu-detail",
+     "milano-cortina",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=xs · State=enabled",
+    "pagine": [
+     "a03",
+     "b01",
+     "gamma",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=true · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=default · State=enabled",
+    "pagine": [
+     "a03",
+     "b01",
+     "gamma"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=xs · State=enabled",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=none · Size=xs · State=enabled",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=trailing · Is Link=True · Padding=none · Size=xs · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=default · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=False · Padding=responsive · Size=xs · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=False · Padding=responsive · Size=xs · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=xs · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Has Label=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=xs · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=default · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=xs · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=xs · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=False · Padding=adjacent · Size=xs · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Has Label=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=xs · State=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "button-default_on-color": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=leading · Is Link=True · Padding=adjacent · Size=default · State=enabled",
+    "pagine": [
+     "b03",
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=leading · Is Link=True · Padding=none · Size=xs · State=enabled",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=leading · Is Link=True · Padding=responsive · Size=xs · State=enabled",
+    "pagine": [
+     "b03"
+    ]
+   }
+  ]
+ },
+ "button-group": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "align=flow · has-secondary=True · layout=stacked · responsive=false",
+    "pagine": [
+     "form-01",
+     "form-privacy",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "align=flow · has-secondary=True · layout=inline · responsive=false",
+    "pagine": [
+     "form-01",
+     "form-privacy",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "align=flow · has-secondary=False · layout=stacked · responsive=false",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "align=flow · has-secondary=False · layout=inline · responsive=false",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "align=left · has-secondary=True · layout=inline · responsive=false",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "button-group-chip": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "Selection=single",
+    "pagine": [
+     "cerca-mappa"
+    ]
+   },
+   {
+    "props": "Selection=multiple",
+    "pagine": [
+     "cerca-mappa-risultati"
+    ]
+   }
+  ]
+ },
+ "button-group-chip-multiple": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "Checked=false · Has icon=False · Selected=false · State=enabled",
+    "pagine": [
+     "cerca-mappa-risultati",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=right · Has icon=False · Selected=true · State=enabled",
+    "pagine": [
+     "cerca-mappa-risultati",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=left · Has icon=False · Selected=true · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=left · Has icon=True · Selected=true · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=True · Selected=false · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "button-group-chip-single": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "Checked=false · Has icon=False · Selected=false · State=enabled · shape=default",
+    "pagine": [
+     "cerca-mappa",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=False · Selected=false · State=enabled · shape=round",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=False · Selected=true · State=enabled · shape=round",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=False · Selected=true · State=enabled · shape=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=True · Selected=true · State=enabled · shape=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Checked=false · Has icon=True · Selected=false · State=enabled · shape=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "button-icon": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "bacheca-messaggio",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=enabled · Type=tertiary",
+    "pagine": [
+     "bpol/conti",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=enabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=default · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=enabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=responsive · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=True · Size=xs · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=enabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=default · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=enabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=responsive · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=enabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Is Link=False · Size=xs · State=disabled · Type=tertiary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "button-solid": {
+  "pagine": 39,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "brand",
+     "cerca",
+     "cerca-risultati-luoghi",
+     "gamma",
+     "home",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "gamma",
+     "home",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "assistenza-home",
+     "form-01",
+     "form-privacy",
+     "landing",
+     "login",
+     "premium",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "home",
+     "index",
+     "login",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "menu-detail",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "bacheca",
+     "cerca-risultati",
+     "menu-detail",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=true · Has Icon=False · Is Link=True · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "bacheca",
+     "cerca-risultati",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=true · Has Icon=False · Is Link=True · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "form-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "form-02",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=true · Has Icon=True · Is Link=True · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "form-02"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=False · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=False · Is Link=True · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=default · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=default · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=default · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=default · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=True · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=xs · State=enabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=xs · State=enabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=xs · State=disabled · Type=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Full Width At Xs=false · Has Icon=True · Is Link=False · Size=xs · State=disabled · Type=secondary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "card-appointment-consultant": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "appuntamenti-home"
+    ]
+   }
+  ]
+ },
+ "card-appointment-office": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "appuntamenti-home"
+    ]
+   }
+  ]
+ },
+ "card-bg-config-01": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "card-bg-config-01_stretch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Hover Border=False · breakpoint=xs",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · breakpoint=sm",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · breakpoint=md",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · breakpoint=lg",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "card-bg-default": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-p=False · img-position=flush",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-p=False · img-position=flush",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=md-col-8 · has-p=False · img-position=flush",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=lg-col-8 · has-p=False · img-position=flush",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "card-bg-stretch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "card-comparison": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "show-spec=False",
+    "pagine": [
+     "a02",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "card-default": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "content=related-links · has CTA=True · has icon CTA=False · has second line=False · has tag=False · mode=default",
+    "pagine": [
+     "assistenza-home"
+    ]
+   },
+   {
+    "props": "content=standard · has CTA=True · has icon CTA=True · has second line=True · has tag=True · mode=default",
+    "pagine": [
+     "cerca-mappa-risultati"
+    ]
+   },
+   {
+    "props": "content=standard · has CTA=True · has icon CTA=True · has second line=True · has tag=False · mode=default",
+    "pagine": [
+     "cerca-mappa-risultati"
+    ]
+   },
+   {
+    "props": "content=standard · has CTA=True · has icon CTA=False · has second line=False · has tag=True · mode=default",
+    "pagine": [
+     "profilo"
+    ]
+   },
+   {
+    "props": "content=standard · has CTA=False · has icon CTA=False · has second line=False · has tag=False · mode=default",
+    "pagine": [
+     "glossario"
+    ]
+   }
+  ]
+ },
+ "card-default_call": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has second contact=False",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has second contact=True",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has second contact=False",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has second contact=True",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has second contact=False",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has second contact=True",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has second contact=False",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has second contact=True",
+    "pagine": [
+     "assistenza-chiamaci"
+    ]
+   }
+  ]
+ },
+ "card-default_icon": {
+  "pagine": 7,
+  "combinazioni": [
+   {
+    "props": "CTA-on-title=true · Focus Ring=False · Hover Border=False · Icon size=default · mode=icon",
+    "pagine": [
+     "brand",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "CTA-on-title=true · Focus Ring=False · Hover Border=False · Icon size=default · mode=icon center",
+    "pagine": [
+     "appuntamenti-home",
+     "brand"
+    ]
+   },
+   {
+    "props": "CTA-on-title=false · Focus Ring=False · Hover Border=False · Icon size=default · mode=icon center",
+    "pagine": [
+     "landing",
+     "premium"
+    ]
+   },
+   {
+    "props": "CTA-on-title=false · Focus Ring=False · Hover Border=False · Icon size=large · mode=icon right",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "CTA-on-title=false · Focus Ring=False · Hover Border=False · Icon size=default · mode=icon",
+    "pagine": [
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "card-default_news": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "brand",
+     "home"
+    ]
+   }
+  ]
+ },
+ "card-detailed-bg": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · recommended=no",
+    "pagine": [
+     "brand",
+     "cerca-risultati",
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · recommended=no",
+    "pagine": [
+     "brand",
+     "cerca-risultati",
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=md · recommended=no",
+    "pagine": [
+     "brand",
+     "cerca-risultati",
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · recommended=no",
+    "pagine": [
+     "brand",
+     "cerca-risultati",
+     "gamma"
+    ]
+   }
+  ]
+ },
+ "card-detailed-bg_stretch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "body=list · breakpoint=xs · show-image=True · show-spacer=False",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "body=paragraph · breakpoint=xs · show-image=True · show-spacer=False",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "body=paragraph · breakpoint=xs · show-image=False · show-spacer=False",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "body=list · breakpoint=sm · show-image=True · show-spacer=False",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "body=paragraph · breakpoint=sm · show-image=True · show-spacer=False",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "body=paragraph · breakpoint=sm · show-image=False · show-spacer=True",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   }
+  ]
+ },
+ "card-detailed-content": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-tags=True · recommended=yes",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-tags=False · recommended=no",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-tags=True · recommended=yes",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-tags=False · recommended=no",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-tags=True · recommended=yes",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-tags=False · recommended=no",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-tags=True · recommended=yes",
+    "pagine": [
+     "gamma"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-tags=False · recommended=no",
+    "pagine": [
+     "gamma"
+    ]
+   }
+  ]
+ },
+ "card-picture": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "mode=default",
+    "pagine": [
+     "index",
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "card-picture_mosaic": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs-sm",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "card-picture_mosaic_stretch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs-sm",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "card-picture_stretch": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "breakpoint=lg · layout=stretch",
+    "pagine": [
+     "brand",
+     "home",
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · layout=stretch",
+    "pagine": [
+     "brand",
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · layout=stacked",
+    "pagine": [
+     "brand",
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=md · layout=stacked",
+    "pagine": [
+     "brand",
+     "home"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · layout=stacked",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · layout=stretch",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=md · layout=stretch",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "card-posteid-data": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · kind=organization",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · kind=operator",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · kind=organization",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · kind=operator",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=md · kind=organization",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=md · kind=operator",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · kind=organization",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · kind=operator",
+    "pagine": [
+     "posteid"
+    ]
+   }
+  ]
+ },
+ "card-reactive": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "cta-on-heading=false · has-ctas=False · mode=default",
+    "pagine": [
+     "hub-indice"
+    ]
+   },
+   {
+    "props": "cta-on-heading=true · has-ctas=True · mode=default",
+    "pagine": [
+     "hub-indice"
+    ]
+   }
+  ]
+ },
+ "card-reactive_icon": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "has-CTAs=True · mode=center basic",
+    "pagine": [
+     "landing",
+     "premium",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "has-CTAs=True · mode=center",
+    "pagine": [
+     "assistenza-recupero-credenziali",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "card-service": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Hover Border=False · has summary=True · tone=accent",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · has summary=False · tone=accent",
+    "pagine": [
+     "index"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Hover Border=False · has summary=False · tone=default",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "card-trendy-single": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "background-color=dark · breakpoint=xs · show-note=False",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "background-color=dark · breakpoint=sm · show-note=False",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "background-color=dark · breakpoint=md · show-note=False",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "background-color=dark · breakpoint=lg · show-note=False",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "card-trendy-stretch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "show-note=False · theme=light",
+    "pagine": [
+     "home"
+    ]
+   },
+   {
+    "props": "show-note=False · theme=dark",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "carousel-b-item": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "completion=partial · state=active",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "completion=none · state=default",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   }
+  ]
+ },
+ "carousel-dot": {
+  "pagine": 10,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · hover=no · state=current",
+    "pagine": [
+     "a02",
+     "brand",
+     "cerca",
+     "home",
+     "index",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · hover=no · state=other",
+    "pagine": [
+     "a02",
+     "brand",
+     "cerca",
+     "home",
+     "index",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "carousel-services": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "home",
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "home",
+     "index"
+    ]
+   },
+   {
+    "props": "breakpoint=md-lg",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "home",
+     "index"
+    ]
+   }
+  ]
+ },
+ "carousel-services-item": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · State=enabled · size=large",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "home",
+     "index"
+    ]
+   }
+  ]
+ },
+ "content": {
+  "pagine": 31,
+  "combinazioni": [
+   {
+    "props": "wrap=flat",
+    "pagine": [
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca-mappa",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "index",
+     "login",
+     "posteid",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "wrap=nested",
+    "pagine": [
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "hub-scheda",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "content-cards": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "has-title=False · wrap=standalone",
+    "pagine": [
+     "landing",
+     "premium"
+    ]
+   },
+   {
+    "props": "has-title=True · wrap=standalone",
+    "pagine": [
+     "landing",
+     "premium"
+    ]
+   }
+  ]
+ },
+ "content-multiwrap": {
+  "pagine": 21,
+  "combinazioni": [
+   {
+    "props": "pattern=none",
+    "pagine": [
+     "appuntamenti-home",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "cerca-risultati",
+     "landing",
+     "menu-detail",
+     "premium"
+    ]
+   },
+   {
+    "props": "pattern=01",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "bacheca-messaggio",
+     "index",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "pattern=02",
+    "pagine": [
+     "home"
+    ]
+   }
+  ]
+ },
+ "content-outcome": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "form-esito-01"
+    ]
+   }
+  ]
+ },
+ "content-panel": {
+  "pagine": 30,
+  "combinazioni": [
+   {
+    "props": "column=narrow",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-risultati",
+     "gamma",
+     "home",
+     "hub-scheda",
+     "index",
+     "landing",
+     "menu-detail",
+     "milano-cortina",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "column=full",
+    "pagine": [
+     "brand",
+     "cerca",
+     "documentale",
+     "home",
+     "landing",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "content-search": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "cerca-risultati",
+     "cerca-risultati-luoghi"
+    ]
+   }
+  ]
+ },
+ "content-wrap": {
+  "pagine": 24,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "appuntamenti-home",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "form-esito-01",
+     "home",
+     "index",
+     "landing",
+     "menu-detail",
+     "premium",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "divider-separator": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "bacheca-messaggio",
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "drilldown-item": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · chevron=no · state=default",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · chevron=yes · state=default",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · chevron=yes · state=active",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · chevron=no · state=active",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "drilldown-layer": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "content=sections",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "drilldown-menu": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs-sm · state=detail",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "breakpoint=md-lg · state=detail",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "drilldown-section": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "tone=default",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "tone=dashboard",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "tone=detail",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "drilldown-section-obj": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "heading=none",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "heading=h3",
+    "pagine": [
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "heading=h4",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "drilldown-separator": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "menu-detail"
+    ]
+   }
+  ]
+ },
+ "embed-video": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "show-controls=False · show-play=True",
+    "pagine": [
+     "hub-scheda"
+    ]
+   },
+   {
+    "props": "show-controls=True · show-play=False",
+    "pagine": [
+     "hub-scheda"
+    ]
+   }
+  ]
+ },
+ "figure-table": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "placement=bottom",
+    "pagine": [
+     "approfondimento",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "placement=top",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "file-upload": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=uploading",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "footer": {
+  "pagine": 48,
+  "combinazioni": [
+   {
+    "props": "area=pubblica · breakpoint=xs · show-top-band=True",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "area=pubblica · breakpoint=sm · show-top-band=True",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "area=pubblica · breakpoint=md · show-top-band=True",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=xs · show-top-band=True",
+    "pagine": [
+     "appuntamenti-home",
+     "assistenza-recupero-credenziali",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "index",
+     "landing",
+     "posteid",
+     "profilo",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=sm · show-top-band=True",
+    "pagine": [
+     "appuntamenti-home",
+     "assistenza-recupero-credenziali",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "index",
+     "landing",
+     "posteid",
+     "profilo",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=md · show-top-band=True",
+    "pagine": [
+     "appuntamenti-home",
+     "assistenza-recupero-credenziali",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "index",
+     "landing",
+     "posteid",
+     "profilo",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=xs · show-top-band=False",
+    "pagine": [
+     "login"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=sm · show-top-band=False",
+    "pagine": [
+     "login"
+    ]
+   },
+   {
+    "props": "area=privata · breakpoint=md · show-top-band=False",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "footer-accordion-item": {
+  "pagine": 31,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · state=closed",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   }
+  ]
+ },
+ "footer-social-link": {
+  "pagine": 49,
+  "combinazioni": [
+   {
+    "props": "network=facebook",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "network=twitter",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "network=linkedin",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "network=youtube",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "network=instagram",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "footer_milano-cortina": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "area=pubblica · breakpoint=xs",
+    "pagine": [
+     "milano-cortina"
+    ]
+   },
+   {
+    "props": "area=pubblica · breakpoint=sm",
+    "pagine": [
+     "milano-cortina"
+    ]
+   },
+   {
+    "props": "area=pubblica · breakpoint=md",
+    "pagine": [
+     "milano-cortina"
+    ]
+   }
+  ]
+ },
+ "form-fieldset": {
+  "pagine": 7,
+  "combinazioni": [
+   {
+    "props": "legend=hidden · separator=False · sr-only=True",
+    "pagine": [
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "landing",
+     "premium",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "legend=hidden · separator=True · sr-only=True",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "form-row": {
+  "pagine": 43,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · columns=1",
+    "pagine": [
+     "a01",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · columns=1",
+    "pagine": [
+     "a01",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · columns=2",
+    "pagine": [
+     "bacheca",
+     "form-01",
+     "form-02",
+     "home",
+     "posteid",
+     "scheda-default",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · columns=2",
+    "pagine": [
+     "form-01",
+     "form-02",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · columns=3",
+    "pagine": [
+     "form-01",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · columns=3",
+    "pagine": [
+     "form-01",
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "header": {
+  "pagine": 49,
+  "combinazioni": [
+   {
+    "props": "area=public · logged-user=no · show-assistance=True · show-menu=True · show-search=True · show-top-bar=True · sticky-cta=no",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "menu-detail",
+     "milano-cortina",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "area=my · logged-user=yes · show-assistance=True · show-menu=True · show-search=True · show-top-bar=False · sticky-cta=no",
+    "pagine": [
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "index",
+     "profilo"
+    ]
+   },
+   {
+    "props": "area=vol · logged-user=no · show-assistance=True · show-menu=True · show-search=True · show-top-bar=False · sticky-cta=no",
+    "pagine": [
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "login",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "area=public · logged-user=no · show-assistance=True · show-menu=True · show-search=True · show-top-bar=False · sticky-cta=no",
+    "pagine": [
+     "landing",
+     "premium"
+    ]
+   },
+   {
+    "props": "area=public · logged-user=yes · show-assistance=True · show-menu=True · show-search=True · show-top-bar=True · sticky-cta=no",
+    "pagine": [
+     "appuntamenti-home"
+    ]
+   },
+   {
+    "props": "area=public · logged-user=no · show-assistance=False · show-menu=False · show-search=False · show-top-bar=False · sticky-cta=no",
+    "pagine": [
+     "posteid"
+    ]
+   },
+   {
+    "props": "area=vol · logged-user=no · show-assistance=False · show-menu=False · show-search=False · show-top-bar=False · sticky-cta=no",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "hero-content-double": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "hub-scheda"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "hub-scheda"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "hub-scheda"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "hub-scheda"
+    ]
+   }
+  ]
+ },
+ "hero-homepage": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   }
+  ]
+ },
+ "hero-homepage-slide": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=sm",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=md",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   },
+   {
+    "props": "breakpoint=lg",
+    "pagine": [
+     "home",
+     "landing",
+     "milano-cortina",
+     "premium"
+    ]
+   }
+  ]
+ },
+ "hero-intro": {
+  "pagine": 19,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · columns=5+7 · concept=a · show-bubbles=False",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "gamma",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · columns=5+7 · concept=a · show-bubbles=False",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "gamma",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=md · columns=5+7 · concept=a · show-bubbles=False",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "gamma",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=5+7 · concept=a · show-bubbles=False",
+    "pagine": [
+     "a01",
+     "a02",
+     "a05",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "gamma",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · columns=5+7 · concept=b · show-bubbles=True",
+    "pagine": [
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · columns=5+7 · concept=b · show-bubbles=True",
+    "pagine": [
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "breakpoint=md · columns=5+7 · concept=b · show-bubbles=True",
+    "pagine": [
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=5+7 · concept=b · show-bubbles=True",
+    "pagine": [
+     "b01",
+     "b02",
+     "b04",
+     "menu-detail"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=5+6 · concept=a · show-bubbles=False",
+    "pagine": [
+     "a03",
+     "a04"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · columns=5+7 · concept=a-promo · show-bubbles=False",
+    "pagine": [
+     "a06"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · columns=5+7 · concept=a-promo · show-bubbles=False",
+    "pagine": [
+     "a06"
+    ]
+   },
+   {
+    "props": "breakpoint=md · columns=5+7 · concept=a-promo · show-bubbles=False",
+    "pagine": [
+     "a06"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=5+7 · concept=a-promo · show-bubbles=False",
+    "pagine": [
+     "a06"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=6+6 · concept=b · show-bubbles=True",
+    "pagine": [
+     "b03"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · columns=5+7 · concept=b-promo · show-bubbles=False",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · columns=5+7 · concept=b-promo · show-bubbles=False",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=md · columns=5+7 · concept=b-promo · show-bubbles=False",
+    "pagine": [
+     "b05"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · columns=6+6 · concept=b-promo · show-bubbles=False",
+    "pagine": [
+     "b05"
+    ]
+   }
+  ]
+ },
+ "ico-cloud-online": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "index"
+    ]
+   }
+  ]
+ },
+ "ico-generic-chatta": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "ico-generic-chiamaci": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "ico-generic-placeholder": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "ico-generic-risparmio": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "brand"
+    ]
+   }
+  ]
+ },
+ "ico-generic-scrivici": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "ico-generic-vieniinposte": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "ico-pin-locker": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "cerca-mappa"
+    ]
+   }
+  ]
+ },
+ "ico-pin-pt": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "cerca-mappa",
+     "cerca-risultati-luoghi"
+    ]
+   }
+  ]
+ },
+ "ico-pin-puntoposte": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "cerca-mappa"
+    ]
+   }
+  ]
+ },
+ "link": {
+  "pagine": 14,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=leading · Is Link=True · State=enabled",
+    "pagine": [
+     "documentale",
+     "gamma",
+     "glossario",
+     "index",
+     "login",
+     "menu-detail",
+     "posteid",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=trailing · Is Link=True · State=enabled",
+    "pagine": [
+     "assistenza-home",
+     "bacheca",
+     "index",
+     "profilo",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=False · Icon Position=leading · Is Link=True · State=enabled",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   }
+  ]
+ },
+ "link-lever": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Has icon=False · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has icon=False · State=active",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has icon=True · State=enabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has icon=True · State=active",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "list": {
+  "pagine": 26,
+  "combinazioni": [
+   {
+    "props": "family=check",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "gamma",
+     "landing",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "family=arrow-large",
+    "pagine": [
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "gamma",
+     "home",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "family=file",
+    "pagine": [
+     "bacheca",
+     "documentale",
+     "form-privacy",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "family=icon",
+    "pagine": [
+     "form-01"
+    ]
+   }
+  ]
+ },
+ "list-file": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "list-file-item": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "action=delete · breakpoint=xs",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "action=download · breakpoint=xs",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "action=downloaded · breakpoint=xs",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "action=delete · breakpoint=sm-md-lg",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "action=download · breakpoint=sm-md-lg",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "action=downloaded · breakpoint=sm-md-lg",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "list-item": {
+  "pagine": 29,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · family=check · link=no · show-meta=True · state=default · tone=neutral",
+    "pagine": [
+     "a01",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "cerca-risultati",
+     "gamma",
+     "menu-detail",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=check · link=no · show-meta=False · state=default · tone=neutral",
+    "pagine": [
+     "a01",
+     "a02",
+     "a06",
+     "assistenza-chiamaci",
+     "b01",
+     "b02",
+     "brand",
+     "gamma",
+     "landing",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=arrow-large · link=no · show-meta=True · state=default · tone=primary",
+    "pagine": [
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "cerca",
+     "gamma"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=file · link=no · show-meta=False · state=default · tone=neutral",
+    "pagine": [
+     "documentale",
+     "form-privacy",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=arrow-large · link=no · show-meta=False · state=default · tone=primary",
+    "pagine": [
+     "home",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=file · link=no · show-meta=False · state=default · tone=primary",
+    "pagine": [
+     "bacheca",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=arrow-bordered · link=no · show-meta=True · state=first · tone=primary",
+    "pagine": [
+     "assistenza-home"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=arrow-bordered · link=no · show-meta=True · state=rest · tone=primary",
+    "pagine": [
+     "assistenza-home"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=arrow-bordered · link=no · show-meta=False · state=rest · tone=primary",
+    "pagine": [
+     "assistenza-home"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=icon · link=no · show-meta=True · state=default · tone=neutral",
+    "pagine": [
+     "form-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=file · link=no · show-meta=True · state=default · tone=primary",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · family=file · link=no · show-meta=True · state=default · tone=neutral",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "login-bp": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "login-pp": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "media": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "family=object",
+    "pagine": [
+     "assistenza-chiamaci",
+     "home"
+    ]
+   }
+  ]
+ },
+ "media_wizard": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-button=False · image-size=small · layout=media",
+    "pagine": [
+     "assistenza-recupero-credenziali"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-button=False · image-size=small · layout=media",
+    "pagine": [
+     "assistenza-recupero-credenziali"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · has-button=True · image-size=large · layout=grid",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-button=True · image-size=large · layout=grid",
+    "pagine": [
+     "cerca-risultati"
+    ]
+   }
+  ]
+ },
+ "navigation-lever-item": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "hub-indice"
+    ]
+   }
+  ]
+ },
+ "navigation-lever-strip": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "mode-center=False · overflow=auto",
+    "pagine": [
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti",
+     "hub-indice"
+    ]
+   },
+   {
+    "props": "mode-center=True · overflow=auto",
+    "pagine": [
+     "brand"
+    ]
+   }
+  ]
+ },
+ "outcome": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · has-body=False · has-cta=True · has-secondary-button=False",
+    "pagine": [
+     "form-esito-01"
+    ]
+   },
+   {
+    "props": "breakpoint=sm · has-body=False · has-cta=True · has-secondary-button=False",
+    "pagine": [
+     "form-esito-01"
+    ]
+   },
+   {
+    "props": "breakpoint=md · has-body=False · has-cta=True · has-secondary-button=False",
+    "pagine": [
+     "form-esito-01"
+    ]
+   },
+   {
+    "props": "breakpoint=lg · has-body=False · has-cta=True · has-secondary-button=False",
+    "pagine": [
+     "form-esito-01"
+    ]
+   }
+  ]
+ },
+ "pagination": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "has-dopo=False · has-prima=False",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "has-dopo=True · has-prima=True",
+    "pagine": [
+     "bacheca"
+    ]
+   }
+  ]
+ },
+ "panel": {
+  "pagine": 39,
+  "combinazioni": [
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False · tone=default",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca-messaggio",
+     "brand",
+     "cerca",
+     "cerca-risultati",
+     "form-02",
+     "gamma",
+     "home",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False · tone=basic",
+    "pagine": [
+     "a01",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "brand",
+     "cerca",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-02",
+     "home",
+     "landing",
+     "menu-detail",
+     "premium",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni"
+    ]
+   },
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False · tone=accent",
+    "pagine": [
+     "assistenza-chiamaci",
+     "assistenza-recupero-credenziali",
+     "home"
+    ]
+   },
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False · tone=lead",
+    "pagine": [
+     "landing",
+     "premium"
+    ]
+   },
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=True · tone=xs-basic",
+    "pagine": [
+     "form-01",
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False · tone=xs-basic",
+    "pagine": [
+     "form-01",
+     "form-privacy"
+    ]
+   }
+  ]
+ },
+ "panel-showcase": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "breakpoint=xs · picture-position=right",
+    "pagine": [
+     "brand",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · picture-position=right",
+    "pagine": [
+     "brand",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=xs · picture-position=left",
+    "pagine": [
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "breakpoint=sm-md-lg · picture-position=left",
+    "pagine": [
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "panel/default/xs": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "has-content=True · has-description=False · has-media=False · has-title=False · separator=False",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "profile-completion-ring": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "profilo"
+    ]
+   }
+  ]
+ },
+ "progress-bar": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "layout=single",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "layout=overlap",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "layout=overlap-extra",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "progress-bar-item": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "kind=standard",
+    "pagine": [
+     "form-01",
+     "form-privacy",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "kind=extra",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "qr-login": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "login"
+    ]
+   }
+  ]
+ },
+ "safari-status-bar": {
+  "pagine": 49,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "safari-toolbar": {
+  "pagine": 49,
+  "combinazioni": [
+   {
+    "props": "state=default",
+    "pagine": [
+     "a01",
+     "a02",
+     "a03",
+     "a04",
+     "a05",
+     "a06",
+     "approfondimento",
+     "appuntamenti-home",
+     "assistenza-chiamaci",
+     "assistenza-home",
+     "assistenza-recupero-credenziali",
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "bacheca",
+     "bacheca-messaggio",
+     "bpol/carte",
+     "bpol/conti",
+     "brand",
+     "cerca",
+     "cerca-mappa",
+     "cerca-mappa-risultati",
+     "cerca-risultati",
+     "cerca-risultati-luoghi",
+     "documentale",
+     "form-01",
+     "form-02",
+     "form-esito-01",
+     "form-privacy",
+     "gamma",
+     "glossario",
+     "home",
+     "hub-indice",
+     "hub-scheda",
+     "index",
+     "landing",
+     "login",
+     "menu-detail",
+     "milano-cortina",
+     "posteid",
+     "premium",
+     "profilo",
+     "scheda-default",
+     "serv-online-pagamenti",
+     "serv-online-spedizioni",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "select": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-supporting-text=False · show-label=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-supporting-text=False · show-label=True · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=error · has-supporting-text=False · show-label=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "slider": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "state=enabled · value=25",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=enabled · value=75",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "state=disabled · value=50",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "social-bar": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "hub-scheda"
+    ]
+   }
+  ]
+ },
+ "square-control": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · ratio=4-3 · selection=single · state=selected",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · ratio=4-3 · selection=single · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · ratio=2-1 · selection=multiple · state=selected",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · ratio=2-1 · selection=multiple · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "stepper": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "form-01",
+     "form-privacy",
+     "vol-01"
+    ]
+   }
+  ]
+ },
+ "summary-field": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "has-icon=false · has-link=False",
+    "pagine": [
+     "profilo",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "has-icon=true · has-link=False",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "tab": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "align=default",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti",
+     "documentale"
+    ]
+   },
+   {
+    "props": "align=distributed",
+    "pagine": [
+     "glossario"
+    ]
+   }
+  ]
+ },
+ "tab-tab-item": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Has Icon=True · tab state=selected",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=True · tab state=default",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=False · tab state=default",
+    "pagine": [
+     "documentale",
+     "glossario"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · Has Icon=False · tab state=selected",
+    "pagine": [
+     "documentale",
+     "glossario"
+    ]
+   }
+  ]
+ },
+ "tab-vertical": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "",
+    "pagine": [
+     "brand",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "tab-vertical-item": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · state=active",
+    "pagine": [
+     "brand",
+     "scheda-default"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · state=default",
+    "pagine": [
+     "brand",
+     "scheda-default"
+    ]
+   }
+  ]
+ },
+ "table": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "caption=top · style=bordered",
+    "pagine": [
+     "approfondimento",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "caption=bottom · style=bordered",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "caption=none · style=bordered",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-caption": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "In bordered table=False · Show description=True · placement=top · tone=default",
+    "pagine": [
+     "approfondimento"
+    ]
+   },
+   {
+    "props": "In bordered table=True · Show description=False · placement=bottom · tone=light",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "In bordered table=True · Show description=True · placement=top · tone=light",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "In bordered table=True · Show description=False · placement=bottom · tone=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "In bordered table=True · Show description=True · placement=bottom · tone=light",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-figcaption": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "Show description=False · bordered=no · placement=bottom · surface=light",
+    "pagine": [
+     "approfondimento",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Show description=False · bordered=yes · placement=bottom · surface=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Show description=True · bordered=yes · placement=top · surface=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Show description=False · bordered=yes · placement=bottom · surface=light",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-responsive-viewport": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "position=start",
+    "pagine": [
+     "approfondimento",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "position=none",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-row-bordered": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "columns=2 · state=default · type=header",
+    "pagine": [
+     "approfondimento"
+    ]
+   },
+   {
+    "props": "columns=2 · state=default · type=data",
+    "pagine": [
+     "approfondimento"
+    ]
+   }
+  ]
+ },
+ "table-row-cap": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "columns=4 · state=default · type=header",
+    "pagine": [
+     "cerca-risultati-luoghi"
+    ]
+   },
+   {
+    "props": "columns=4 · state=default · type=striped",
+    "pagine": [
+     "cerca-risultati-luoghi"
+    ]
+   },
+   {
+    "props": "columns=4 · state=default · type=data",
+    "pagine": [
+     "cerca-risultati-luoghi"
+    ]
+   }
+  ]
+ },
+ "table-row_anagrafica": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=data",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-row_anagrafica-trasposta": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=row-header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-row_pacchetti": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=row-header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-row_pianeti": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=lead-cell",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=colgroup-header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=subheader",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=row-header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "table-row_poster": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "type=header",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=lead-cell",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "type=row-cont",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "text-area": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=error · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=valid · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "text-field": {
+  "pagine": 8,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · content=none · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "bacheca",
+     "form-01",
+     "form-02",
+     "ui-elements-form",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=True · has-trailing-icon=False · state=default",
+    "pagine": [
+     "form-01",
+     "landing",
+     "premium",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "landing",
+     "premium",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=none · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=True · has-trailing-icon=True · state=default",
+    "pagine": [
+     "bacheca",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=error · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "form-01",
+     "vol-01"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "login"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=True · has-cents-field=False · has-link=False · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=default",
+    "pagine": [
+     "login"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=none · feedback=error · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=none · feedback=warning · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=valid · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=none · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=True · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=valid · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=True · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=True · has-trailing-icon=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=none · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=warning · has-button=False · has-cents-field=False · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=True · has-cents-field=False · has-link=False · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=error · has-button=True · has-cents-field=False · has-link=False · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=True · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=True · has-supporting-text=False · has-trailing-icon=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=True · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=True · has-link=True · has-prefix=True · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=value · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=True · has-trailing-icon=True · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=disabled",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=none · has-button=False · has-cents-field=False · has-link=False · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=True · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · content=placeholder · feedback=error · has-button=False · has-cents-field=False · has-link=True · has-prefix=False · has-suffix=False · has-supporting-text=False · has-trailing-icon=False · state=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "text-field-otp": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "feedback=none · has-supporting-text=True · status=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "feedback=valid · has-supporting-text=True · status=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "text-field-search": {
+  "pagine": 5,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · state=default",
+    "pagine": [
+     "assistenza-home",
+     "bacheca",
+     "documentale",
+     "glossario",
+     "home"
+    ]
+   }
+  ]
+ },
+ "tile": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "expanded=false",
+    "pagine": [
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti",
+     "cerca-risultati-luoghi"
+    ]
+   }
+  ]
+ },
+ "tile-content": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "layout=fluid",
+    "pagine": [
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "layout=selectable",
+    "pagine": [
+     "bacheca"
+    ]
+   }
+  ]
+ },
+ "tile-field": {
+  "pagine": 3,
+  "combinazioni": [
+   {
+    "props": "emphasis=regular",
+    "pagine": [
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   },
+   {
+    "props": "emphasis=strong",
+    "pagine": [
+     "bacheca",
+     "bpol/carte",
+     "bpol/conti"
+    ]
+   }
+  ]
+ },
+ "title-link": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · Has Icon=True · Icon Position=trailing · Is Link=True · State=enabled",
+    "pagine": [
+     "assistenza-home"
+    ]
+   }
+  ]
+ },
+ "toggle-boxed-group": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · has-acceptance-marks=True · has-subtitle=False · selected=true · type=recommended",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · has-acceptance-marks=False · has-subtitle=True · selected=false · type=default",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "toggle-element-checkbox-radio": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "error=false · selected=false · state=enabled · type=checkbox",
+    "pagine": [
+     "bacheca"
+    ]
+   }
+  ]
+ },
+ "toggle-group": {
+  "pagine": 2,
+  "combinazioni": [
+   {
+    "props": "layout=inline · show-label=False",
+    "pagine": [
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "layout=stacked · show-label=True",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "layout=stacked · show-label=False",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "toggle-single-checkbox-radio": {
+  "pagine": 4,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · error=false · selected=true · state=enabled · type=checkbox · width=fill",
+    "pagine": [
+     "bacheca",
+     "form-privacy",
+     "login",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=false · state=enabled · type=checkbox · width=fill",
+    "pagine": [
+     "form-privacy",
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=true · state=enabled · type=radio · width=hug",
+    "pagine": [
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=false · state=enabled · type=radio · width=hug",
+    "pagine": [
+     "form-privacy"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=true · state=enabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=false · state=enabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=false · state=disabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=true · state=disabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=true · selected=true · state=enabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=true · selected=false · state=enabled · type=radio · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=true · selected=true · state=enabled · type=checkbox · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=false · state=disabled · type=checkbox · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · error=false · selected=true · state=disabled · type=checkbox · width=fill",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ },
+ "toggle-single-switch": {
+  "pagine": 1,
+  "combinazioni": [
+   {
+    "props": "Focus Ring=False · selected=true · state=enabled · toggle-position=left",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · selected=false · state=enabled · toggle-position=right",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   },
+   {
+    "props": "Focus Ring=False · selected=true · state=disabled · toggle-position=left",
+    "pagine": [
+     "ui-elements-form"
+    ]
+   }
+  ]
+ }
+}

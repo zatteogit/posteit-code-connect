@@ -1,27 +1,47 @@
 // Genera la testata di ogni page di libreria: `page-header · <page>` in (0,0), 1440 di larghezza,
 // bianca come le tavole guida (la versione blu era troppo pesante: rilievo dell'utente, 28/09).
-// Dice in che page sei, a che cosa serve, come si leggono i colori dei cartigli, e porta a ogni
-// sezione e all'Indice con un link. Come l'Indice e' una cache dei nomi: si RIGENERA.
+// Struttura delle page (decisione dell'utente, 28/09): i DIVISORI separano le categorie; la prima
+// page di un gruppo, in MAIUSCOLO, è la page di CATEGORIA (ospita le famiglie piccole e rimanda alle
+// altre); le page seguenti sono le FAMIGLIE grandi. La testata di categoria elenca le sue famiglie,
+// quella di famiglia rimanda alla categoria. Come l'Indice è una cache dei nomi: si RIGENERA.
 // Idempotente: toglie la testata vecchia e sposta il resto della page della differenza d'altezza
 // (l'offset applicato sta in sharedPluginData 'posteit/testata-offset' della page).
-const W = 1440, GAP_SOTTO = 160
-const BLU = 'VariableID:f24decb0165c2f2672651ccb55f9f477f9d75ab5/9484:1'
-const GIALLO = 'VariableID:84c96223e3bdb2e9c4dd17949c04f7e68f38a2c9/9484:0'
-const SALTA = ['Foundations', 'Pages'] // hanno una struttura loro: niente cartigli
-const GROUPS = ['01 · FONDAMENTA E PAGINE', '02 · COMPONENTI', '03 · RISORSE']
+const W = 2880, GAP_SOTTO = 160 // 2880 = la tela che uno schermo da 1440 mostra a zoom 50% (rilievo dell'utente, 28/09)
+const SALTA = ['Cover', 'Indice', 'Foundations', 'Pages']
 const DESC = {
-  'Content sections': 'Fasce di pagina già composte: hero, abstract, card, pannelli, ricerca. Per comporre una pagina si parte da qui.',
-  'Action': 'Bottoni, gruppi di bottoni e link.',
-  'Display': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
-  'Feedback': 'Lo stato e la risposta del sistema: progress, messaggi, esiti, tag.',
-  'Input': 'I campi dei form: testo, select, toggle, slider, upload.',
-  'Navigation': 'Header e footer, menu, tab, breadcrumb, paginazione.',
-  'Overlay': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
+  'CONTENT SECTIONS': 'Fasce di pagina già composte: per comporre una pagina si parte da qui.',
+  'Abstract': 'L’apertura della pagina: titolo, sottotitolo e percorso, nelle versioni per sito pubblico, area personale, accesso e funnel.',
+  'Hero': 'L’apertura con immagine: la promozione della home e le schede prodotto.',
+  'ACTION': 'Bottoni, gruppi di bottoni e link.',
+  'Buttons': 'I bottoni: pieni, di default, su fondo colorato, di sola icona.',
+  'Button groups': 'Bottoni e chip in gruppo: allineamento, impilamento a xs, selezione singola o multipla.',
+  'DISPLAY': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
+  'Card': 'Le card del sito: di default, con fondo, con immagine, reattive, dettagliate, a mosaico.',
+  'Accordions': 'Contenuti che si aprono e si chiudono, dalle domande frequenti alle credenziali di PosteID.',
+  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti.',
+  'Carousels': 'Caroselli di card e di banner, con puntini e frecce.',
+  'Tables & figures': 'Tabelle, righe specializzate e didascalie.',
+  'Lists': 'Liste puntate, con spunta e con freccia.',
+  'Advantage': 'I vantaggi di un prodotto, in elenco o in tabella.',
+  'FEEDBACK': 'Lo stato e la risposta del sistema: progress, messaggi, esiti, tag.',
+  'Progress': 'L’avanzamento: barre, stepper, passi e anello di completamento del profilo.',
+  'Messages': 'I messaggi di sistema in tre misure, con l’icona di stato.',
+  'INPUT': 'I campi dei form: testo, select, toggle, slider, upload.',
+  'Text inputs': 'Campi di testo, codice OTP, ricerca e area di testo, con i loro stati.',
+  'Toggles': 'Checkbox, radio e interruttori, singoli o in gruppo.',
+  'NAVIGATION': 'Header e footer, menu, tab, breadcrumb, paginazione.',
+  'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
+  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
+  'Tabs': 'Schede orizzontali e verticali.',
+  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
+  'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
+  'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Layout': 'Il guscio di pagina e le strutture che reggono la composizione.',
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
 }
 const TIER = { COMPONENT: 'public', 'BUILDING BLOCK': 'internal', ATOM: 'atom', STRUCTURE: 'structure', CONTENT: 'content', DOCUMENTATION: 'documentation' }
+const isCat = n => n === n.toUpperCase() && /[A-Z]/.test(n)
 
 const ST = {}; for (const s of await figma.getLocalTextStylesAsync()) ST[s.name] = s
 const V = {}
@@ -29,10 +49,8 @@ for (const c of await figma.variables.getLocalVariableCollectionsAsync()) {
   if (c.name !== '.Documentation') continue
   for (const id of c.variableIds) { const v = await figma.variables.getVariableByIdAsync(id); V[v.name] = v }
 }
-V.blu = await figma.variables.getVariableByIdAsync(BLU); V.giallo = await figma.variables.getVariableByIdAsync(GIALLO)
 const paint = v => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', v)
 const indice = figma.root.children.find(p => p.name === 'Indice')
-if (!indice) throw new Error('manca la page Indice')
 await indice.loadAsync()
 const indiceRoot = indice.children.find(c => c.name === 'indice')
 
@@ -61,45 +79,46 @@ async function chip(par, label, id, fill, border) {
   const t = await T(c, label, '.documentation/token-name', V['ink/strong'], 'hug'); link(t, id)
 }
 
-// pastiglie vere, clonate dai cartigli
-const PILL = {}
-const out = []
-let g = -1
+// gruppi dai divisori: categoria = prima page MAIUSCOLA del gruppo
 const pagine = []
+let cat = null
 for (const p of figma.root.children) {
-  if (p.isPageDivider) { g++; continue }
-  if (g < 0 || p.name[0] === '.' || SALTA.includes(p.name)) continue
+  if (p.isPageDivider) { cat = null; continue }
+  if (p.name[0] === '.' || SALTA.includes(p.name)) continue
+  if (isCat(p.name)) cat = p
   if (!DESC[p.name]) throw new Error('page senza descrizione: ' + p.name)
-  await p.loadAsync(); pagine.push({ p, g })
+  await p.loadAsync()
+  pagine.push({ p, cat: cat && cat !== p ? cat : null, isCat: cat === p })
+}
+const PILL = {}
+for (const { p } of pagine) {
   const cerca = (n, d) => {
     if (d > 8 || n.type === 'INSTANCE' || n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') return
     const m = n.name.match(/^block — ([A-Z ]+) · /)
     if (m) { const k = TIER[m[1]]; if (k && !PILL[k]) { const pl = n.findOne(x => x.name === 'pill'); if (pl) PILL[k] = pl } return }
     if (n.children) for (const c of n.children) cerca(c, d + 1)
   }
-  for (const c of p.children) cerca(c, 0)
+  for (const c of p.children) if (!c.name.startsWith('page-header · ')) cerca(c, 0)
 }
 
-for (const { p, g } of pagine) {
+const HEAD = {}
+async function testata(p, catPage) {
   const old = p.children.find(c => c.name.startsWith('page-header · '))
   if (old) old.remove()
-  const prima = +(p.getSharedPluginData('posteit', 'testata-offset') || 0)
-
   const h = figma.createFrame(); p.appendChild(h); h.name = 'page-header · ' + p.name
   h.layoutMode = 'VERTICAL'; h.resize(W, 100); h.counterAxisSizingMode = 'FIXED'; h.primaryAxisSizingMode = 'AUTO'
   h.itemSpacing = 28; [h.paddingTop, h.paddingRight, h.paddingBottom, h.paddingLeft] = [64, 80, 56, 80]
   h.fills = [paint(V['section/color/surface/default'])]; h.clipsContent = false
-
   const top = F(h, 'top', 'HORIZONTAL', 24); top.primaryAxisAlignItems = 'SPACE_BETWEEN'
-  await T(top, GROUPS[g] + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V['accent/info'], 'hug')
+  const eb = await T(top, (catPage ? catPage.name : isCat(p.name) ? 'CATEGORIA' : 'RISORSE') + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V['accent/info'], 'hug')
+  if (catPage && HEAD[catPage.id]) eb.setRangeHyperlink(0, catPage.name.length, { type: 'NODE', value: HEAD[catPage.id] })
   if (indiceRoot) { const t = await T(top, '← Torna all’Indice', '.documentation/label-strong', V['accent/info'], 'hug'); link(t, indiceRoot.id) }
-
-  const head = F(h, 'head', 'VERTICAL', 12)
-  await T(head, p.name, '.documentation/display', V['ink/strong'], 'hug')
+  const cols = F(h, 'cols', 'HORIZONTAL', 120)
+  const L = F(cols, 'left', 'VERTICAL', 28), R = F(cols, 'right', 'VERTICAL', 28)
+  const head = F(L, 'head', 'VERTICAL', 12)
+  await T(head, isCat(p.name) ? p.name[0] + p.name.slice(1).toLowerCase() : p.name, '.documentation/display', V['ink/strong'], 'hug')
   await T(head, DESC[p.name], '.documentation/title', V['ink/muted'], 880)
-
-  // come si leggono i cartigli: tre strati
-  const leg = F(h, 'legend', 'HORIZONTAL', 48, { pad: [24, 0, 0, 0] })
+  const leg = F(L, 'legend', 'HORIZONTAL', 48, { pad: [24, 0, 0, 0] })
   leg.strokes = [paint(V['divider/color/rule'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
   for (const [lab, tiers] of [['SI LEGGE', ['documentation']], ['SI TRASCINA IN PAGINA', ['content', 'public', 'internal', 'structure']], ['INTERNO, NON SI USA DA SOLO', ['atom']]]) {
     const c = F(leg, 'layer · ' + lab, 'VERTICAL', 10, { hug: true })
@@ -107,9 +126,7 @@ for (const { p, g } of pagine) {
     const r = F(c, 'pills', 'HORIZONTAL', 6, { hug: true })
     for (const k of tiers) if (PILL[k]) { const pl = PILL[k].clone(); r.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
   }
-
-  // in questa page: guide e sezioni, ciascuna un link
-  const toc = F(h, 'toc', 'VERTICAL', 10)
+  const toc = F(R, 'toc', 'VERTICAL', 10)
   await T(toc, 'IN QUESTA PAGE', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
   const w = F(toc, 'items', 'HORIZONTAL', 6, { wrap: 6 })
   for (const c of p.children) {
@@ -117,13 +134,40 @@ for (const { p, g } of pagine) {
     if (c.name.startsWith('guide · ')) await chip(w, 'Guida · ' + c.name.slice(8), c.id, V['tier/documentation/surface'], V['tier/documentation/border'])
     else await chip(w, c.name, c.id, V['tier/lane/surface'], V['tier/lane/border'])
   }
-
-  const dopo = Math.round(h.height) + GAP_SOTTO
-  const d = dopo - prima
-  if (d) for (const c of p.children) if (c !== h) c.y += d
-  h.x = 0; h.y = 0
-  p.insertChild(0, h)
-  p.setSharedPluginData('posteit', 'testata-offset', String(dopo))
-  out.push(p.name + ' h' + Math.round(h.height) + ' Δ' + d)
+  HEAD[p.id] = h.id; h.setSharedPluginData('posteit', 'right', R.id)
+  return h
 }
-return { out, pill: Object.keys(PILL), indice: indiceRoot && indiceRoot.id }
+function posa(p, h) {
+  const prima = +(p.getSharedPluginData('posteit', 'testata-offset') || 0)
+  const dopo = Math.round(h.height) + GAP_SOTTO, d = dopo - prima
+  if (d) for (const c of p.children) if (c !== h) c.y += d
+  h.x = 0; h.y = 0; p.insertChild(0, h)
+  p.setSharedPluginData('posteit', 'testata-offset', String(dopo))
+  return d
+}
+const out = []
+// 1. categorie, 2. famiglie (rimandano alla categoria), 3. le categorie elencano le famiglie
+for (const x of pagine.filter(x => x.isCat)) x.h = await testata(x.p, null)
+for (const x of pagine.filter(x => !x.isCat)) x.h = await testata(x.p, x.cat)
+const TIER_NOMI = (p, rx) => { const r = []; const cam = (n, d) => { if (d > 9 || n.type === 'INSTANCE' || n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') return; const m = n.name.match(rx); if (m) { r.push({ n: m[2], id: n.id }); return } if (n.children) for (const c of n.children) cam(c, d + 1) }; for (const c of p.children) if (!c.name.startsWith('page-header')) cam(c, 0); return r }
+for (const x of pagine.filter(x => x.isCat)) {
+  const fam = pagine.filter(y => y.cat === x.p)
+  if (!fam.length) continue
+  const R = await figma.getNodeByIdAsync(x.h.getSharedPluginData('posteit', 'right'))
+  const box = F(R, 'families', 'VERTICAL', 12); R.insertChild(0, box)
+  await T(box, 'LE FAMIGLIE CON UNA PAGE PROPRIA', '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
+  const grid = F(box, 'grid', 'HORIZONTAL', 16, { wrap: 16 })
+  for (const y of fam) {
+    const k = F(grid, 'family · ' + y.p.name, 'VERTICAL', 8, { pad: [20, 20, 20, 20] })
+    k.layoutSizingHorizontal = 'FIXED'; k.resize(632, k.height); k.layoutSizingVertical = 'HUG'
+    k.cornerRadius = 12; k.fills = [paint(V['section/color/surface/default'])]; k.strokes = [paint(V['section/color/border/card'])]; k.strokeWeight = 1; k.strokeAlign = 'INSIDE'; k.strokesIncludedInLayout = true
+    const t = await T(k, y.p.name + ' →', '.documentation/title', V['ink/strong'], 'hug'); link(t, HEAD[y.p.id])
+    await T(k, DESC[y.p.name], '.documentation/note', V['ink/muted'], 592)
+    // i componenti; se la famiglia non ne ha (Advantage), i suoi building block e strutture
+    let nomi = TIER_NOMI(y.p, /^block — (COMPONENT|CONTENT) · (.+)$/)
+    if (!nomi.length) nomi = TIER_NOMI(y.p, /^block — (BUILDING BLOCK|STRUCTURE) · (.+)$/)
+    if (nomi.length) { const w = F(k, 'items', 'HORIZONTAL', 6, { wrap: 6 }); for (const c of nomi.slice(0, 10)) await chip(w, c.n, c.id, V['tier/public/surface'], V['tier/public/border']) }
+  }
+}
+for (const x of pagine) out.push(x.p.name + ' Δ' + posa(x.p, x.h))
+return { out, pill: Object.keys(PILL).length }

@@ -3,25 +3,45 @@
 // Uso: incollare in use_figma con DATA aggiornata. Idempotente: svuota la page e la ricostruisce.
 // Legge: i separatori `---` (gruppi), i frame `guide · <x>` (tavole guida), i blocchi
 // `block — <TIER> · <nome>` fino a profondita' 8, fermandosi su INSTANCE/COMPONENT/SET.
-const DATA = '27/09/2026'
+const DATA = '28/09/2026'
 const W = 1920, PADX = 120, COLS = 3, GAP = 32
 const BLU = 'VariableID:f24decb0165c2f2672651ccb55f9f477f9d75ab5/9484:1'
 const GIALLO = 'VariableID:84c96223e3bdb2e9c4dd17949c04f7e68f38a2c9/9484:0'
-const GROUPS = [
-  { n: '01', t: 'Fondamenta e pagine', d: 'I token, le schermate composte con la libreria e le fasce già pronte: da qui si parte.' },
-  { n: '02', t: 'Componenti', d: 'I pezzi della libreria, famiglia per famiglia.' },
-  { n: '03', t: 'Risorse', d: 'Il guscio di pagina, le immagini di esempio e ciò che sta fuori dal sistema principale.' },
-]
+// i gruppi sono i DIVISORI di page; il titolo del gruppo è la page di CATEGORIA (in maiuscolo)
+const GTIT = { 0: ['Fondamenta e pagine', 'I token, le schermate composte con la libreria e le fasce già pronte: da qui si parte.'] }
+const RISORSE = ['Risorse', 'Il guscio di pagina, le immagini di esempio e ciò che sta fuori dal sistema principale.']
+const isCat = n => n === n.toUpperCase() && /[A-Z]/.test(n)
+const titolo = n => isCat(n) ? n[0] + n.slice(1).toLowerCase() : n
 const DESC = {
   'Foundations': 'Colori, tipografia, griglia, spaziature, raggi, spessori, ombre e motion: i token, e come si sceglie fra l’uno e l’altro.',
   'Pages': 'Le schermate del sito ricomposte con la libreria, a quattro breakpoint. È il posto dove vedere i pezzi in contesto.',
-  'Content sections': 'Fasce di pagina già composte: hero, abstract, card, pannelli, ricerca. Per comporre una pagina si parte da qui.',
-  'Action': 'Bottoni, gruppi di bottoni e link.',
-  'Display': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
-  'Feedback': 'Lo stato e la risposta del sistema: progress, messaggi, esiti, tag.',
-  'Input': 'I campi dei form: testo, select, toggle, slider, upload.',
-  'Navigation': 'Header e footer, menu, tab, breadcrumb, paginazione.',
-  'Overlay': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
+  'CONTENT SECTIONS': 'Fasce di pagina già composte: per comporre una pagina si parte da qui.',
+  'Abstract': 'L’apertura della pagina: titolo, sottotitolo e percorso, nelle versioni per sito pubblico, area personale, accesso e funnel.',
+  'Hero': 'L’apertura con immagine: la promozione della home e le schede prodotto.',
+  'ACTION': 'Bottoni, gruppi di bottoni e link.',
+  'Buttons': 'I bottoni: pieni, di default, su fondo colorato, di sola icona.',
+  'Button groups': 'Bottoni e chip in gruppo: allineamento, impilamento a xs, selezione singola o multipla.',
+  'DISPLAY': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
+  'Card': 'Le card del sito: di default, con fondo, con immagine, reattive, dettagliate, a mosaico.',
+  'Accordions': 'Contenuti che si aprono e si chiudono, dalle domande frequenti alle credenziali di PosteID.',
+  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti.',
+  'Carousels': 'Caroselli di card e di banner, con puntini e frecce.',
+  'Tables & figures': 'Tabelle, righe specializzate e didascalie.',
+  'Lists': 'Liste puntate, con spunta e con freccia.',
+  'Advantage': 'I vantaggi di un prodotto, in elenco o in tabella.',
+  'FEEDBACK': 'Lo stato e la risposta del sistema: progress, messaggi, esiti, tag.',
+  'Progress': 'L’avanzamento: barre, stepper, passi e anello di completamento del profilo.',
+  'Messages': 'I messaggi di sistema in tre misure, con l’icona di stato.',
+  'INPUT': 'I campi dei form: testo, select, toggle, slider, upload.',
+  'Text inputs': 'Campi di testo, codice OTP, ricerca e area di testo, con i loro stati.',
+  'Toggles': 'Checkbox, radio e interruttori, singoli o in gruppo.',
+  'NAVIGATION': 'Header e footer, menu, tab, breadcrumb, paginazione.',
+  'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
+  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
+  'Tabs': 'Schede orizzontali e verticali.',
+  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
+  'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
+  'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Layout': 'Il guscio di pagina e le strutture che reggono la composizione.',
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
@@ -34,7 +54,6 @@ const pages = []; let g = -1
 for (const p of figma.root.children) {
   if (p.isPageDivider) { g++; continue }
   if (g < 0 || p.name[0] === '.' || p.name[0] === '_') continue
-  if (!GROUPS[g]) throw new Error('page fuori gruppo: ' + p.name)
   if (!DESC[p.name]) throw new Error('page senza descrizione: ' + p.name)
   await p.loadAsync()
   const guides = p.children.filter(c => c.name.startsWith('guide · ')).map(c => ({ name: c.name.slice(8), id: c.id }))
@@ -44,7 +63,7 @@ for (const p of figma.root.children) {
     if (s.name.startsWith('guide · ') || s.name.startsWith('page-header · ')) continue
     const items = []
     const w = (n, d) => {
-      if (d > 8) return
+      if (d > 9) return // +1: i blocchi a due colonne stanno in un frame `blocks`
       const m = n.name.match(/^block — ([A-Z ]+) · (.+)$/)
       if (m) { if (!/ anatomy$/.test(m[2]) && TIER[m[1]]) items.push({ tier: TIER[m[1]], name: m[2], id: n.id }); return }
       // un set fuori dai cartigli (gli asset, le barre di Safari) entra come chip neutro
@@ -58,6 +77,9 @@ for (const p of figma.root.children) {
   }
   pages.push({ g, name: p.name, id: p.id, head: testata && testata.id, guides, secs })
 }
+const GROUPS = []
+for (const p of pages) if (!GROUPS[p.g]) { const c = pages.find(q => q.g === p.g && isCat(q.name)); GROUPS[p.g] = c ? { t: titolo(c.name), d: DESC[c.name] } : GTIT[p.g] ? { t: GTIT[p.g][0], d: GTIT[p.g][1] } : { t: RISORSE[0], d: RISORSE[1] } }
+GROUPS.forEach((G, i) => { G.n = String(i + 1).padStart(2, '0') })
 const tot = { content: 0, public: 0, internal: 0, structure: 0, atom: 0 }
 for (const p of pages) for (const s of p.secs) for (const i of s.items) if (i.tier in tot) tot[i.tier]++
 
@@ -134,8 +156,11 @@ async function heading(par, eyebrow, title, desc) {
 let page = figma.root.children.find(p => p.name === 'Indice')
 if (!page) { page = figma.createPage(); page.name = 'Indice'; figma.root.insertChild(1, page) }
 await page.loadAsync()
-for (const c of [...page.children]) c.remove()
-const root = figma.createFrame(); page.appendChild(root); root.name = 'indice'
+// la radice si CONSERVA (le testate di page linkano il suo id): si svuota e si riempie
+let root = page.children.find(c => c.name === 'indice')
+for (const c of [...page.children]) if (c !== root) c.remove()
+if (root) for (const c of [...root.children]) c.remove()
+else { root = figma.createFrame(); page.appendChild(root); root.name = 'indice' }
 root.layoutMode = 'VERTICAL'; root.resize(W, 100); root.counterAxisSizingMode = 'FIXED'; root.primaryAxisSizingMode = 'AUTO'
 root.itemSpacing = 0; root.clipsContent = false; root.fills = [paint(V['section/color/surface/default'])]
 root.x = 0; root.y = 0
@@ -184,7 +209,7 @@ for (const L of LANES) {
 
 // ---------- come si cerca ----------
 const find = F(body, 'chapter · Come si cerca', 'VERTICAL', 40)
-await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo dice già dove cercarlo. Con ⌘F Figma cerca fra i layer di tutto il file.')
+await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo dice già dove cercarlo. Con ⌘F Figma cerca fra i layer di tutto il file. Nell’elenco delle page, i nomi in maiuscolo sono le categorie: ospitano le famiglie piccole e rimandano alle altre, che seguono sotto.')
 const rules = F(find, 'rules', 'HORIZONTAL', GAP)
 const RULES = [
   ['Cerca la classe del kit', 'Il nome del componente ricalca la classe CSS: chi parte dal markup cerca la classe. Dove il nome diverge, la classe sta nell’ultima riga della descrizione, «Kit: …».'],
@@ -216,12 +241,12 @@ async function card(par, p) {
   surf(k, V['section/color/surface/default'], V['section/color/border/card'], 16)
   const h = F(k, 'head', 'VERTICAL', 4)
   const first = p.head || (p.guides[0] || p.secs[0] || { id: p.id }).id
-  const tt = await T(h, p.name, '.documentation/section-title', V['ink/strong'], 'hug'); link(tt, first)
+  const tt = await T(h, titolo(p.name), '.documentation/section-title', V['ink/strong'], 'hug'); link(tt, first)
   const n = p.secs.reduce((a, s) => a + s.items.filter(i => i.tier !== 'atom' && i.tier !== 'documentation').length, 0)
   const na = p.secs.reduce((a, s) => a + s.items.filter(i => i.tier === 'atom').length, 0)
   const meta = n ? n + ' in libreria' + (na ? ' · ' + na + (na === 1 ? ' interno' : ' interni') : '') : p.secs.length + ' sezioni'
   await T(h, meta, '.documentation/meta', V['ink/faint'], 'hug')
-  await T(k, DESC[p.name], '.documentation/body', V['ink/muted'], size(p) > WIDE ? 760 : undefined)
+  await T(k, isCat(p.name) ? 'Categoria: qui le famiglie piccole, le altre hanno una page propria.' : DESC[p.name], '.documentation/body', V['ink/muted'], size(p) > WIDE ? 760 : undefined)
   rule(k)
   if (p.guides.length) {
     const s = F(k, 'section · Guide', 'VERTICAL', 10)
