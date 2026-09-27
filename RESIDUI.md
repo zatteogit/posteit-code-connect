@@ -93,7 +93,7 @@ la scelta attuale** nella descrizione o nella voce, senza cambiare il modello.
 
 **Lavoro in Figma, piccolo (S)** — ✅ **tutto eseguito il 25/09 (giro 422)**: le voci stanno nei blocchi «Eseguite» qui sopra.
 
-**Lavoro in Figma, medio o grande (M/L)** — resta solo la coda di §65 (1712 frame grezzi di riga e colonna; i `form-fieldset` chiusi il 28/09 salvo 13 righe fuori ricetta dichiarate; prossimi host `content` 603, `content-wrap` 275, `panel` 259, `.grid-row` 199). §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
+**Lavoro in Figma, medio o grande (M/L)** — ✅ §65 chiusa il 28/09: 2082 → **1049** frame grezzi, tutti fuori ricetta per costruzione (categorie dichiarate nella voce); le righe migrate su `form-row` o sciolte, cancello identico 196/196. §121 era già chiusa il 25/09 (l'indice la teneva aperta). ✅ Chiuse il 28/09: §13, §23, §35, §44, §65-b, §24, §29, §64, §66, §68-r1, §72y-septies; §72z-septies era già chiusa il 18/09.
 
 **Lavoro sul repo** — ✅ §65-c + §72y-octies chiuse il 25/09 (giro 422): template per le sette fasce `content-*`, i cinque `table-row_*` e i quattro asset scoperti; join fra `nomi-set.txt` e i template: **266 set, 0 scoperti**. Dichiarate anche le sei decisioni minori (§32, §33, §37, §72-q, §85-b, §91-a).
 
@@ -3385,6 +3385,29 @@ positivo.
  > una soglia di colonne che cambia con la banda; `form-row` ha il numero di colonne fisso), e le `col` orizzontali dei
  > `box-messages` (il testo con `U+200B` e il bottone a destra). ⚠ Il xs di `form-inline` e `box-summary` è quindi
  > strutturato diverso dalle altre tre bande: è la resa del kit (a xs le colonne sono piene), non una svista.
+ >
+ > ✅ **28/09, passata universale su tutti gli ospiti (chiusa)**: decisione dell'utente — *sciogliere* i wrapper inerti
+ > (niente padding, niente fondo, allineamento e gap uguali al genitore: i figli salgono al genitore col loro sizing) e
+ > portare su **`form-row columns=1`** quelli col padding (padding, gap e allineamento sullo slot, legami compresi); le righe
+ > `HORIZONTAL` di 2–3 colonne grezze uguali, gap 24, allineate in alto e senza padding orizzontale su **`columns=2|3`**
+ > (solo da sm). La descrizione di `form-row` è allargata a *riga Bootstrap* (`Kit: .row › .col-*`), nome invariato.
+ > Tre passate: grezzi **1712 → 1145 → 1049**, la terza trova 31 candidati annidati e li salta tutti — punto fermo.
+ > Cancello delle altezze identico **196/196** dopo ogni passata (verificato ricommutando le bande e le `form-row`
+ > annidate: le letture accusatrici erano stantie, tutte rientrate).
+ > **Restano 1049 grezzi (363 righe, 686 colonne), fuori ricetta per costruzione** — il nome resta frame e la ragione è
+ > la forma: `row-cards` e le altre righe `WRAP` col `minWidth` (la soglia che cambia con la banda); righe con genitore
+ > `HORIZONTAL` (colonne vere affiancate); colonne coi morsetti `col-md-*`; righe con figli `ABSOLUTE` (decorazioni);
+ > righe che dipingono (`tile-content`); righe multi-colonna a xs (`col-xs-6`); colonne di larghezza diversa o equalizzate
+ > (`FILL` in altezza); righe `GRID`; le colonne `FIXED 1` con dentro contenuto nascosto (bpol, `gamma`, `bacheca`).
+ > Per ospite: `content` 277, `form-row` 202 (righe annidate delle vetrine), `.grid-row` 177, `panel` 102, `content-wrap`
+ > 69, `tile` 64, `tile-content` 50; per pagina `ui-elements-form` 254, `scheda-default` 93.
+ > **Lezioni della passata** (costate una correzione ciascuna, già nello script): (1) sciogliendo una riga `HORIZONTAL` il
+ > `FILL` in larghezza dei figli diventa `FILL` in altezza nel genitore `VERTICAL` (−1184,5 su `ui-elements-form` xs) —
+ > il sizing si salva prima e si riscrive dopo; (2) spezzare una riga in N `form-row` somma N−1 volte il gap del
+ > genitore (+96 su `profilo` xs) — lo split solo con gap genitore 0, altrimenti un solo slot; (3) una colonna `FIXED 1`
+ > col contenuto nascosto non è un wrapper: portata su una `form-row` visibile, cresce — guardia `HUG` in altezza e
+ > visibilità copiata; (4) il «nudge» di un campo legato lo slega (8 `content-heading` su `assistenza-*`, rilegati): per
+ > forzare il ricalcolo si commuta il sizing, mai un valore.
 
 > 🟡 **Triage del 25/09 (giro 422)**: la soglia di wrap a xs è dichiarata (vetrina e descrizione di `.grid-column`); 65-a aspetta la decisione dell'utente (con §82-a); 65-b, d, e e il residuo `#EEDC00` di 66-a sono lavoro Figma; 65-c è lavoro sui template (con 72y-octies).
 
