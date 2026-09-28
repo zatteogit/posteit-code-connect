@@ -11163,7 +11163,7 @@ Corretto durante il test, cancello identico 4/4:
 Restano aperti:
 - **rowspan**: si compone (vetrina di `ui-elements-form`: frame `row rowspan=N` con una `table-row` alta N righe
   accanto a un frame verticale con le N righe), ma chiede un **frame grezzo**: non è plug&play. Proposta: nessun
-  componente nuovo finché una pagina vera non lo chiede — su poste.it non l'ho trovato in nessuna delle tre fonti.
+  componente nuovo finché una pagina vera non lo chiede (nel kit HTML sta solo nella vetrina `ui-elements-form`).
 - **larghezza delle colonne**: si decide cella per cella (`FIXED` o `FILL`), e una colonna raggruppata deve valere a
   mano la somma delle sue sottocolonne. Una `GRID` sulla tabella lo risolverebbe, ma non si applica a uno slot
   (RESIDUI §126): da valutare con l'utente.
