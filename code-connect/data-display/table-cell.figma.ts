@@ -14,10 +14,18 @@ const align = instance.getEnum('align', { left: '', center: ' class="text-center
 const text = instance.getString('text')
 const hasText = instance.getBoolean('has-text')
 const hasIcon = instance.getBoolean('has-icon')
-const icon = hasIcon ? instance.getInstanceSwap('icon') : undefined
+// icon-tone è la classe del kit (`icon-success`, `icon-error`). Su `error` l'icona è la croce e non segue la property `icon` (il nodo non
+// è legato), quindi il template la emette da sé; `success` e `default` leggono lo scambio.
+const tone = instance.getEnum('icon-tone', { default: 'default', success: 'success', error: 'error' })
+const icon = hasIcon && tone !== 'error' ? instance.getInstanceSwap('icon') : undefined
+const glyph = tone === 'error'
+  ? figma.code`<span class="icon icon-error"></span>`
+  : tone === 'success'
+    ? figma.code`<span class="icon icon-success">${icon}</span>`
+    : figma.code`<span class="icon">${icon}</span>`
 
 const body = hasIcon
-  ? figma.code`<span class="icon">${icon}</span>`
+  ? (hasText ? figma.code`${glyph} ${text}` : glyph)
   : hasText
     ? text
     : figma.code`&nbsp;`

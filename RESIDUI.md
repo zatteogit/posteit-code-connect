@@ -11144,3 +11144,28 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 - «Raffigura le casistiche» fatto su Buttons (`raffigura` in `guida.js`): da estendere alle altre guide con bande.
 - Proprietà ambigue fra BOOLEAN e asse sì/no: `has-CTA`, `active` (coda §28).
 - In attesa dell'utente: token nominati nella legenda delle anatomie (proposta sul thread di Messages); Tag in FEEDBACK o DISPLAY.
+
+## §131 — Stress test di composizione delle tabelle (28/09, richiesta dell'utente)
+
+Tavola `STRESS TEST · tabelle di poste.it` sulla page `.backup` (24312:179880): tre tabelle vere di poste.it rifatte
+solo con `table` + `table-row` (slot `Cells`) + `.table-cell` — Posta ordinaria formati (due righe d'intestazione,
+colonne raggruppate, nota su tutta la riga), Posta ordinaria tariffe (intestazione di riga, celle «—»), Conto
+BancoPosta (angolo vuoto, spunte/croci, icona con testo). Esito: **si costruiscono tutte senza staccare niente**.
+Corretto durante il test, cancello identico 4/4:
+- `table`: gli slot delle righe erano `FIXED` (top), `FILL` (bottom) e `HUG` (none) — con `HUG` la tabella non si
+  allargava oltre 800. Ora `FILL` su tutte le varianti (nel kit HTML la tabella è `width: 100%`).
+- `.table-cell`: la property `icon` ha un default solo per tutte le varianti, e lo scambio sulle `error` l'aveva
+  cambiato per tutte (spunte rese come croci). Default riportato alla spunta; sulle `error` l'icona non è più legata
+  alla property ed è la croce fissa. Template allineato alle classi del kit (`icon-success`, `icon-error`).
+- `.table-cell`: la line box dell'icona è 24 + discendente 1,64 (l'icona inline siede sulla linea di base): portata
+  sul `paddingBottom` della line box. Senza, `ui-elements-form` perdeva 1,64 per tabella (−14,76 a xs/md/lg).
+
+Restano aperti:
+- **rowspan**: si compone (vetrina di `ui-elements-form`: frame `row rowspan=N` con una `table-row` alta N righe
+  accanto a un frame verticale con le N righe), ma chiede un **frame grezzo**: non è plug&play. Proposta: nessun
+  componente nuovo finché una pagina vera non lo chiede — su poste.it non l'ho trovato in nessuna delle tre fonti.
+- **larghezza delle colonne**: si decide cella per cella (`FIXED` o `FILL`), e una colonna raggruppata deve valere a
+  mano la somma delle sue sottocolonne. Una `GRID` sulla tabella lo risolverebbe, ma non si applica a uno slot
+  (RESIDUI §126): da valutare con l'utente.
+- **migrazione dei tre generici** (`table-row-legacy`, `table-row-bordered`, `table-row-cap`) al modello a slot, anche
+  sulle bande Scheda prodotto e Cerca.

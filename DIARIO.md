@@ -26095,3 +26095,14 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
   `block — DOCUMENTATION · focus ring anatomy` su Buttons, quattro bottoni con l'anello e quattro parti (anello, solo da
   tastiera, accessibilità coi contrasti calcolati, difetto `.btn:active:focus`); il ripple torna a mostrare solo il ripple.
   Contrasto insufficiente dell'arancione registrato in `CENSIMENTO.md` §50.
+
+### 28/09 sera — stress test delle tabelle (RESIDUI §131)
+
+- Tre tabelle di poste.it (posta-ordinaria ×2, conto-corrente-bancoposta) rifatte su `.backup` con `table-row` a slot e
+  `.table-cell`: colspan, doppia intestazione, intestazione di riga, spunte/croci con testo — tutto senza stacchi.
+- Trovati e corretti: slot delle righe di `table` in tre sizing diversi (ora `FILL`); default della property `icon`
+  cambiato dallo scambio sulle varianti `error`; line box dell'icona senza discendente (−1,64 per tabella su
+  `ui-elements-form`, trovata col confronto frame per frame contro la versione delle 08:42).
+- `tools/gate/figma_rest.py`: `FIGMA_VERSION` legge una versione passata, `FIGMA_RIGHE` scrive le righe del cancello —
+  il diff frame per frame fra due versioni costa due corse.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.

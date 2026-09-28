@@ -32,6 +32,9 @@ def get(path):
     tok = os.environ.get('FIGMA_TOKEN')
     if not tok:
         sys.exit('FIGMA_TOKEN mancante (passalo in ambiente, non su file)')
+    ver = os.environ.get('FIGMA_VERSION')  # legge una versione passata del file (confronto frame per frame)
+    if ver and path.startswith('/files/'):
+        path += ('&' if '?' in path else '?') + 'version=' + ver
     req = urllib.request.Request('https://api.figma.com/v1' + path, headers={'X-Figma-Token': tok})
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.load(r)
@@ -92,6 +95,9 @@ def cmd_altezze(args):
                 continue
             bb = n['absoluteBoundingBox']
             righe.append('%s\t%s\t%s\t%s' % (nome, b, num_js(bb['width']), num_js(bb['height'])))
+        if os.environ.get('FIGMA_RIGHE'):
+            with open(os.environ['FIGMA_RIGHE'], 'a') as f:
+                f.write('\n'.join(righe) + '\n')
         somma = sum(float(r.split('\t')[3]) for r in righe)
         print('parte %d  n %d  impronta %d  somma %s' % (parte, len(righe), fnv('\n'.join(sorted(righe))), num_js(somma)))
 
