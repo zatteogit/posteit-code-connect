@@ -3,8 +3,8 @@
 // 2) tutto in una colonna, gap 160 — «colonne infinite»: Card arrivava a 70 000 px.
 // Forma di adesso (28/09 notte, «disponiamole in orizzontale», «fai ordine», «ce ne vuole una sola», e poi «quando
 // finisce la guida spezzerei e andrei a destra»): l'unità è la COLONNA DI FAMIGLIA — testata, `Title` quando la
-// sezione non si chiama come la page, poi anatomia e componente affiancati (`pair · <nome>`), poi i pezzi — con la
-// sua GUIDA come colonna a sé subito a sinistra. Una colonna che raccoglieva più famiglie si spezza, una per
+// sezione non si chiama come la page, poi una riga con la GUIDA a sinistra e, a destra, anatomia e componente
+// affiancati (`pair · <nome>`) e i pezzi. Una colonna che raccoglieva più famiglie si spezza, una per
 // guida. Le colonne stanno su una riga orizzontale, allineate in alto, tutte rettangoli (blocchi alla larghezza
 // della colonna, la guida a 1440). Si lancia DOPO tools/gate/testate.js, poi indice.js. Idempotente.
 const GAP = 160, M = 80, RIGA = Infinity, RIGA_SEZ = Infinity, GAP_PAIR = 48
@@ -181,23 +181,62 @@ function impacchetta(f, W) {
   for (const c of kids) { if (c.name.startsWith('pair · ') && c.visible && natF(c) <= (W - GAP_RIGA) / 2) run.push(c); else chiudi() }
   chiudi()
 }
-// quando finisce la guida si va a destra (commento dell'utente, 28/09 notte: «quando finisce la guida all'uso,
-// spezzerei e andrei a destra»): la guida esce dalla colonna della sua famiglia e diventa una colonna a sé, subito
-// a sinistra; `posteit/sezione` la tiene attaccata alla colonna. Sostituisce fondi() e capi(), che la mettevano
-// in testa alla colonna (e togliendo il `Title` perdevano il nome della sezione).
-function stacca(p) {
+// la famiglia è un blocco solo (commenti dell'utente, 28/09 notte: «quando finisce la guida all'uso, spezzerei e andrei
+// a destra», poi «no, non ci siamo… ora guida all'uso ed embed sono separati»): in testa `_Status`, `Divider` e `Title`,
+// sotto una riga con la GUIDA a sinistra e i blocchi della famiglia a destra (`group · <famiglia>`). Idempotente: una
+// guida già dentro la sua riga resta dov'è. `posteit/sezione` dice a quale colonna appartiene una guida sciolta.
+const TESTE = ['_Status', 'Divider', 'Title']
+function incorpora(p) {
   const out = []
-  for (const g of p.findAll(x => x.type === 'FRAME' && x.name.startsWith('guide · ') && x.parent.type === 'FRAME')) {
-    let col = g.parent
-    while (col.parent && col.parent.type === 'FRAME') col = col.parent
-    const dove = col.parent
-    dove.insertChild(dove.children.indexOf(col), g)
+  for (const g of p.findAll(x => x.type === 'FRAME' && x.name.startsWith('guide · '))) {
+    if (g.parent.name === 'row · guida') continue
+    let col = null
+    if (g.parent.type === 'FRAME') { col = g.parent; while (col.parent && col.parent.type === 'FRAME') col = col.parent }
+    else { const nome = g.getSharedPluginData('posteit', 'sezione'); col = p.children.find(c => c.type === 'FRAME' && c.name === nome && !c.name.startsWith('guide · ')) }
+    if (!col || col.layoutMode !== 'VERTICAL') continue
+    const row = figma.createAutoLayout('HORIZONTAL'); row.name = 'row · guida'; row.fills = []; row.clipsContent = false
+    row.itemSpacing = GAP_PAIR * 2; row.counterAxisAlignItems = 'MIN'
+    const corpo = figma.createAutoLayout('VERTICAL'); corpo.name = 'group · ' + g.name.slice(8); corpo.fills = []; corpo.clipsContent = false
+    corpo.itemSpacing = col.itemSpacing
+    const resto = col.children.filter(c => !TESTE.includes(c.name) && c !== g)
+    col.insertChild(col.children.filter(c => TESTE.includes(c.name)).length, row)
+    row.appendChild(g); row.appendChild(corpo)
+    for (const c of resto) corpo.appendChild(c)
+    g.layoutSizingHorizontal = 'FIXED'; g.layoutSizingVertical = 'HUG'
+    corpo.layoutSizingHorizontal = 'HUG'; corpo.layoutSizingVertical = 'HUG'
+    row.layoutSizingHorizontal = 'HUG'; row.layoutSizingVertical = 'HUG'
     g.setSharedPluginData('posteit', 'sezione', col.name)
     out.push(g.name.slice(8))
   }
   return out
 }
 // righe di colonne: da sinistra a destra finché la riga non supera RIGA, poi a capo; y della riga = max altezze
+// il titolo di sezione quando la famiglia non si chiama come la page (commenti dell'utente, 28/09 notte: «se diverso dal
+// titolo di pagina ci va il titolo di sezione (Box message frame)… vale per tutto»). Il nome è quello della FAMIGLIA,
+// cioè la chiave della guida resa leggibile, non quello della colonna; la descrizione è la prima frase della guida.
+// Un `Title` già presente resta.
+const leggibile = k => { const s = k.replace(/^\./, '').replace(/[-_]+/g, ' '); return s[0].toUpperCase() + s.slice(1) }
+const norma = s => s.toLowerCase().replace(/[^a-z]/g, '').replace(/s$/, '')
+async function titola(p) {
+  const ST = {}; for (const s of await figma.getLocalTextStylesAsync()) ST[s.name] = s
+  for (const col of p.children.filter(c => c.type === 'FRAME' && c.layoutMode === 'VERTICAL')) {
+    if (col.children.some(c => c.name === 'Title')) continue
+    const row = col.children.find(c => c.name === 'row · guida'); if (!row) continue
+    const g = row.children[0], nome = leggibile(g.name.slice(8))
+    if (norma(nome) === norma(p.name)) continue
+    const intro = g.findAll(n => n.type === 'TEXT' && n.characters.length > 60)[0]
+    const frase = intro ? intro.characters.split(/(?<=[.:;])\s/)[0] : ''
+    const t = figma.createFrame(); t.name = 'Title'; t.layoutMode = 'VERTICAL'; t.itemSpacing = 8; t.fills = []; t.clipsContent = false
+    col.insertChild(col.children.indexOf(row), t); t.layoutSizingHorizontal = 'FILL'; t.layoutSizingVertical = 'HUG'
+    for (const [k, txt] of [['.documentation/page-title', nome], ['.documentation/body', frase]]) {
+      if (!txt) continue
+      const x = figma.createText(); t.appendChild(x); await x.setTextStyleIdAsync(ST[k].id); await figma.loadFontAsync(x.fontName)
+      x.characters = txt; x.name = txt.slice(0, 40); x.layoutSizingHorizontal = 'FILL'; x.textAutoResize = 'HEIGHT'
+      const ref = p.findOne(n => n.name === 'Title' && n.children && n.children.length > 1)
+      if (ref) x.fills = JSON.parse(JSON.stringify(ref.children[k.endsWith('body') ? 1 : 0].fills))
+    }
+  }
+}
 function scaffale(nodi, x0, y0, riga = RIGA) {
   let x = x0, y = y0, hRiga = 0, wMax = 0
   for (const s of nodi) {
@@ -213,7 +252,8 @@ for (const p of figma.root.children) {
   if (!h) throw new Error('manca la testata: ' + p.name + ' (lancia prima testate.js)')
   let coppie = 0
   const spezzate = spezza(p)
-  const fuse = stacca(p)
+  const fuse = incorpora(p)
+  await titola(p)
   const di = g => g.getSharedPluginData('posteit', 'sezione')
   // una guida la cui famiglia è un frame DENTRO una SECTION entra nella SECTION, come prima colonna di quella
   // famiglia (rilievo dell'utente su Card: la guida di Default messa in testa sembrava riguardare tutte le card)

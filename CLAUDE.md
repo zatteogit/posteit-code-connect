@@ -417,8 +417,10 @@ lavora. Tutto il resto si apre su richiesta.
      `page-header` larga **1440** in `(0,0)`; sotto, **una riga orizzontale di colonne** allineate in alto,
      gap 160: ogni guida e ogni famiglia è una colonna, la guida subito a sinistra della sua sezione; dentro
      una SECTION le famiglie in riga, margine 80. Nella famiglia l'anatomia sta **accanto** al suo
-     componente (frame `pair · <nome>`); la colonna ha il suo `Title` (nome e descrizione) **solo se la sezione non si
-     chiama come la page**. ⚠ Scartate: la tela da 2880 a blocchi due per riga (metà fuori
+     componente (frame `pair · <nome>`). ⚠ **La famiglia è un blocco solo** (28/09 notte, «guida all’uso ed embed sono
+     separati»): in testa `_Status`, `Divider`, `Title`, sotto la riga `row · guida` con la guida a sinistra e i blocchi
+     (`group · <famiglia>`) a destra. Il `Title` porta il nome della **famiglia** (non della colonna) e c’è **sempre quando
+     è diverso dal titolo della page**. ⚠ Scartate: la tela da 2880 a blocchi due per riga (metà fuori
      vista) e la colonna unica (Card a 70 000 px). Le page di **categoria** (MAIUSCOLO) non hanno
      componenti: solo testata con descrizione e indice delle famiglie; le famiglie piccole stanno aggregate
      in page dal nome parlante, mai «other». Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`,

@@ -698,7 +698,7 @@ della mappa (`ico-pin-pt`, `-puntoposte`, `-locker`), ma hanno tutti un logo den
 **Che cosa è stato fatto**: aggiunto a `Image assets` come componente 70×86 col PNG del kit, terzo gradino della
 cascata degli asset. **Richiesta**: pubblicarlo in `Illustrazioni Web` insieme agli altri pin; quando c'è, si scambia.
 
-## §22 — `cards-picture-mosaic-04a`, la foto grande del mosaico (28/09)
+## §22 — `cards-picture-mosaic-04a`, la foto grande del mosaico (28/09) — ✅ CHIUSA
 
 **Che cosa manca**: la fotografia della card grande di `card-picture_mosaic` (470×195 nell'anatomia), che nel kit HTML è
 un'immagine di contenuto del mosaico delle offerte.
@@ -709,3 +709,6 @@ dall'utente («non abbiamo mamma/figlia giusta per il mosaico qui»).
 **Che cosa è stato fatto**: nell'anatomia l'immagine è un **segnaposto dichiarato** grigio `#E6E6EA`, nodo
 `SEGNAPOSTO — cards-picture-mosaic-04a (manca in library)`. **Richiesta**: una foto di contenuto adatta al mosaico; quando
 c'è, si mette al posto del segnaposto.
+
+✅ **Chiusa il 28/09 notte** (commento dell'utente, «usa quella del paesaggio»): l'anatomia usa la foto del paesaggio che il
+componente ha già nella sua main (`cards-picture-mosaic-04a`), schiarita come le altre foto delle anatomie. Il segnaposto è tolto.

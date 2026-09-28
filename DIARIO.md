@@ -26183,3 +26183,19 @@ corsa del censimento ha risposto **0 su 235**: contava il pin dello stage, che h
 popolazione intera è il predicato, non il file.* Esito: **162 su 235** diventano card di solo testo in coda al capitolo
 (`posteit/ripete` sul nodo), 73 tengono l'esemplare. `guida.js` fa lo stesso (`ripete()`); il corpo salvato in Figma è
 più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricarica con `--carica`.
+
+## 28/09 notte — terzo giro di commenti: la famiglia è un blocco solo
+
+- **Guida e sezione separate** (rilievo dell'utente: «ora guida all'uso ed embed sono separati»): la guida come colonna
+  a sé staccava anche il titolo di sezione dalla sua guida. Forma nuova (`impagina.js`, `incorpora()` al posto di
+  `stacca()`): la colonna tiene `_Status`, `Divider`, `Title` e sotto una riga `row · guida` = guida + `group · <famiglia>`.
+- **Titolo di sezione della FAMIGLIA** (`titola()`): «se diverso dal titolo di pagina ci va il titolo di sezione… vale
+  per tutto». La regola precedente guardava il nome della *colonna* (`Boxes` su Boxes → niente titolo) e mancava le
+  famiglie; ora il nome è la chiave della guida resa leggibile e la descrizione la prima frase della guida. 16 titoli
+  nuovi; dove coincide con la page (Buttons, Toggles…) no. ⚠ Prima corsa con la frase tagliata ai due punti: descrizioni
+  che finivano con «:» — si taglia al punto.
+- **Arco del raggio**: il cerchio intero col fondo bianco copriva l'angolo; ora è un quarto d'arco tratteggiato sopra lo
+  smusso (56 anatomie + script).
+- **Etichette**: sui padding interni uguali un'etichetta sola (33 doppie tolte + script). TG Poste: richiamo 4 e due
+  etichette sciolti a mano.
+- **Mosaico**: il paesaggio della main al posto del segnaposto; SEGNALAZIONE §22 chiusa.

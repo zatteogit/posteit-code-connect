@@ -6,7 +6,7 @@
 // - gap: una fascia `kind=gap` (blu, overlay/margin/*) fra OGNI coppia di figli consecutivi, nella superficie e nei
 //   suoi frame in auto-layout fino a quattro livelli (una volta per contenitore), e il padding dei frame interni (il margin del kit) (titolo → tag → testo); non si entra nelle istanze annidate
 //   (bottoni, icone), che hanno la loro anatomia;
-// - raggio: un CERCHIO di diametro 2r tangente all'angolo in alto a sinistra (overlay/box/border) e l'etichetta
+// - raggio: un QUARTO D'ARCO di raggio r sopra lo smusso dell'angolo in alto a sinistra (overlay/box/border) e l'etichetta
 //   `kind=radius`; anche sugli esemplari senza auto-layout (immagini, dot, barre).
 // - valori RESPONSIVE: se il campo è legato a una variabile che cambia per banda (catena di alias risolta modo per
 //   modo sulla collection Responsive), l'etichetta li dice tutti: `16 · sm 24`. Il disegno è quello del modo
@@ -181,9 +181,11 @@ for (const b of blocchi) {
     if (r0 >= Math.min(bb.height, bb.width) / 2 - 0.5) return 0
     const r = r0, x0 = bb.x - sb.x, y0 = bb.y - sb.y
     const tinta = ARC ? [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', ARC)] : []
-    const a = figma.createEllipse(); sp.appendChild(a); a.layoutPositioning = 'ABSOLUTE'; a.name = 'misura · cerchio del raggio'
-    a.resize(2 * r, 2 * r); a.x = x0; a.y = y0; a.fills = []
-    a.strokes = tinta; a.strokeWeight = 1; a.strokeAlign = 'CENTER'; a.dashPattern = [2, 2]; a.opacity = 0.7
+    // solo il QUARTO d'arco, esattamente sopra lo smusso: il cerchio intero copriva l'angolo e non si leggeva sovrapposto
+    // (commento dell'utente, 28/09 notte: «non è ancora sovrapposto correttamente»)
+    const K = 0.5523, a = figma.createVector(); sp.appendChild(a); a.layoutPositioning = 'ABSOLUTE'; a.name = 'misura · arco del raggio'
+    a.vectorPaths = [{ windingRule: 'NONE', data: `M 0 ${r} C 0 ${r * (1 - K)} ${r * (1 - K)} 0 ${r} 0` }]
+    a.x = x0; a.y = y0; a.fills = []; a.strokes = tinta; a.strokeWeight = 1.5; a.dashPattern = [2, 2]
     const m = V_RAD.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · raggio'
     const k = Object.keys(m.componentProperties).find(k => k.startsWith('value'))
     m.setProperties({ [k]: 'r ' + await etichetta(nodo, 'topLeftRadius', r0) })
@@ -236,10 +238,15 @@ for (const b of blocchi) {
     if (d > 0) {
       const b = c.absoluteBoundingBox, x = b.x - sb.x, y = b.y - sb.y
       const VP = dip(c) ? V_BAND : V_GAP
+      const da = fatte.length
       if (c.paddingTop > 0) n += fascia(VP, 'padding interno', x, y, b.width, c.paddingTop, await etichetta(c, 'paddingTop', c.paddingTop))
       if (c.paddingBottom > 0) n += fascia(VP, 'padding interno', x, y + b.height - c.paddingBottom, b.width, c.paddingBottom, await etichetta(c, 'paddingBottom', c.paddingBottom))
       if (c.paddingLeft > 0) n += fascia(VP, 'padding interno', x, y + c.paddingTop, c.paddingLeft, b.height - c.paddingTop - c.paddingBottom, await etichetta(c, 'paddingLeft', c.paddingLeft))
       if (c.paddingRight > 0) n += fascia(VP, 'padding interno', x + b.width - c.paddingRight, y + c.paddingTop, c.paddingRight, b.height - c.paddingTop - c.paddingBottom, await etichetta(c, 'paddingRight', c.paddingRight))
+      // anche dentro: lo stesso padding sui lati si scrive una volta, sulla fascia in alto (commento dell'utente,
+      // 28/09 notte: tre «16» accavallati agli angoli delle celle di card-posteid-data)
+      const mie = fatte.slice(da)
+      if (mie.length > 1) for (const f of mie.slice(1)) if (f.val === mie[0].val) { const bg = f.m.findOne(k => k.name === 'badge'); if (bg) bg.visible = false }
     }
     if (d < 4) for (const k of f) if (k.type !== 'INSTANCE') await gaps(k, d + 1)
   }

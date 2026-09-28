@@ -71,7 +71,8 @@ for (const p of figma.root.children) {
   if (g < 0 || p.name[0] === '.' || p.name[0] === '_') continue
   if (!DESC[p.name]) throw new Error('page senza descrizione: ' + p.name)
   await p.loadAsync()
-  const guides = p.children.filter(c => c.name.startsWith('guide · ')).map(c => ({ name: c.name.slice(8), id: c.id }))
+  // le guide stanno DENTRO la colonna della famiglia (riga `row · guida`, impagina.js), non al primo livello
+  const guides = p.findAll(c => c.type === 'FRAME' && c.name.startsWith('guide · ')).map(c => ({ name: c.name.slice(8), id: c.id }))
   const testata = p.children.find(c => c.name.startsWith('page-header · ')) // tools/gate/testate.js
   const secs = []
   for (const s of p.children) {
@@ -83,7 +84,7 @@ for (const p of figma.root.children) {
       if (m) { if (!/ anatomy$/.test(m[2]) && TIER[m[1]]) items.push({ tier: TIER[m[1]], name: m[2], id: n.id }); return }
       // un set fuori dai cartigli (gli asset, le barre di Safari) entra come chip neutro
       if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && n.parent.type !== 'COMPONENT_SET')) { items.push({ tier: 'lane', name: n.name, id: n.id }); return }
-      if (n.type === 'INSTANCE' || n.type === 'COMPONENT') return
+      if (n.type === 'INSTANCE' || n.type === 'COMPONENT' || n.name.startsWith('guide · ')) return
       if (/ — (xs|sm|md|lg)\b/.test(n.name)) return // le bande delle schermate: niente cartigli dentro
       if (n.children) for (const c of n.children) w(c, d + 1)
     }
@@ -207,7 +208,7 @@ const read = F(body, 'chapter · Come si legge', 'VERTICAL', 40)
 await heading(read, 'COME SI LEGGE', 'Tre strati, tre colori', 'Ogni blocco del file porta in testa una pastiglia colorata: dice se quel pezzo si legge, si usa o vive dentro un altro. È la stessa pastiglia che trovi qui sotto.')
 const lanes = F(read, 'lanes', 'HORIZONTAL', GAP)
 const LANES = [
-  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito a sinistra della sua sezione: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
+  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, in testa alla sua sezione, a sinistra dei blocchi: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],
