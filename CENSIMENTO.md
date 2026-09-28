@@ -1266,3 +1266,12 @@ Rimedio nel kit: `breakpoint: 992` (e lo stesso scarto di 1 sugli altri `respons
 `pages/posteit-area/login/login.shtml:115` apre `<butto class="btn btn-addon" type="button" …>` e chiude con `</button>`. Il
 browser crea un elemento sconosciuto `butto` con le classi `btn btn-addon`: non è un pulsante, quindi niente tastiera né ruolo.
 Per fortuna rende come il `<button>` degli altri addon (occhio a 12 dal bordo, y 7,5). Rimedio: `<button`.
+
+## §50 — L'anello di focus arancione non raggiunge 3:1 su quasi nessun fondo del sito (28/09)
+
+`core.css:1363-1391`: `outline: 3px solid #E47701` su tutti i controlli, solo da tastiera (`:focus-visible`). Il
+contrasto dell'arancione contro i colori adiacenti, calcolato con la formula WCAG: **3,03:1 sul bianco**, 2,98 sul fondo
+pagina `#FDFDFD`, 2,83 sull'azzurro della fedbar `#F2F8FF`, **2,65 sul blu dei bottoni `#0047BB`**, **2,14 sul giallo
+della navbar `#EEDC00`**; supera la soglia solo su antracite (5,65) e blu scuro (4,34). Il criterio 1.4.11 (contrasto
+dei componenti non testuali) chiede 3:1: l'anello lo raggiunge per un soffio sul bianco e lo manca altrove. Lo spessore
+(3 px) è a posto. Proposta da discutere: un arancione più scuro, o un doppio anello (arancione + bianco interno).

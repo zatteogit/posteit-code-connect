@@ -26091,3 +26091,7 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - Card trendy stretch, banner-campaign, panel-showcase: descrizioni con la fascia a cui corrispondono e il non-cambio
   col breakpoint; header-cart-bar con le bande di misura bordate di bianco sul blu; tag con le etichette fuori dalla pill.
 - Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+- Commento sul ripple («va aggiunta una sezione col focus ring, a parte! Magari con info a11y»): blocco
+  `block — DOCUMENTATION · focus ring anatomy` su Buttons, quattro bottoni con l'anello e quattro parti (anello, solo da
+  tastiera, accessibilità coi contrasti calcolati, difetto `.btn:active:focus`); il ripple torna a mostrare solo il ripple.
+  Contrasto insufficiente dell'arancione registrato in `CENSIMENTO.md` §50.
