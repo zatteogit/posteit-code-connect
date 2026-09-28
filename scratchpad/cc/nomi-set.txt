@@ -13,15 +13,18 @@
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
 #   Abstract 8 · Hero 3 · Body sections 8 · Buttons 5 · Button groups 4 · Links 4 · Card 33
-#    Accordions 7 · Boxes 9 · Carousels 12 · Tables 13 · Lists 2 · Advantage 4
+#    Accordions 7 · Boxes 9 · Carousels 12 · Tables 10 · Lists 2 · Advantage 4
 #    Media 5 · Summaries 5 · Showcases 4 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
 #    Outcome 1 · Text inputs 7 · Toggles 7 · Selects 1 · Sliders 4 · Uploads 1 · Headers 6
 #    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 7 · Wayfinding 9 · Social 2 · Modals 3
-#    Popovers 1 · Layout 15 · Image assets 46 · Extra 6  =  275
+#    Popovers 1 · Layout 15 · Image assets 46 · Extra 6  =  272
 #
 # ⚠ 28/09 (decisioni dell'utente): `Summaries & showcases` divisa in `Summaries` e `Showcases`; il set `.scrim` diviso
 # in due atom, `.scrim_offcanvas` (Offcanvas) e `.scrim_modal` (Modals), che sono le due varianti di prima con lo
 # stesso id; la page Scrim non c'e' piu'. 274 → 275.
+# 28/09 (pomeriggio): i cinque `table-row_*` costruiti su una tabella sola (anagrafica, anagrafica
+# trasposta, pacchetti, pianeti, poster) sono sostituiti da `table-row` a slot + l'atom `.table-cell`;
+# il vecchio `table-row` a sei celle diventa `table-row-legacy`, da migrare. Tables 13 → 10, 275 → 272.
 # ⚠ 28/09 notte: le page sono state riorganizzate (categorie in MAIUSCOLO con le famiglie piccole, una page per ogni
 # famiglia grande, divisori fra i gruppi): colonna page RIGENERATA per id via REST, nessun set entrato né uscito.
 # ⚠ 28/09 notte (2): le categorie restano SENZA componenti; le famiglie piccole passano in page proprie o
@@ -179,12 +182,9 @@ Showcases	object-related	11304:10483
 Tables	table-responsive-viewport	10695:83531
 Tables	table	10697:238
 Tables	figure-table	10698:192
-Tables	table-row	10663:13760
-Tables	table-row_anagrafica	20359:715
-Tables	table-row_anagrafica-trasposta	20366:676
-Tables	table-row_pacchetti	20368:676
-Tables	table-row_pianeti	20371:679
-Tables	table-row_poster	20371:744
+Tables	table-row	24299:177505
+Tables	.table-cell	24299:177504
+Tables	table-row-legacy	10663:13760
 Tables	table-row-bordered	10663:83375
 Tables	table-row-cap	13761:702
 Tables	table-figcaption	10844:10938
