@@ -24,7 +24,7 @@ const DESC = {
   'DISPLAY': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
   'Card': 'Le card del sito: di default, con fondo, con immagine, reattive, dettagliate, a mosaico.',
   'Accordions': 'Contenuti che si aprono e si chiudono, dalle domande frequenti alle credenziali di PosteID.',
-  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti.',
+  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti, e i media object: illustrazione e testo affiancati, come «Cosa ti serve».',
   'Carousels': 'Caroselli di card e di banner, con puntini e frecce.',
   'Tables': 'Tabelle, righe specializzate e tabelle con didascalia (figure-table).',
   'Lists': 'Liste puntate, con spunta e con freccia.',
@@ -44,7 +44,7 @@ const DESC = {
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
   'Links': 'I link: testuali, a leva, con icona, e il rimando a un contenuto correlato.',
-  'Media': 'Immagini, video incorporati, animazioni e l’elenco a media object «Cosa ti serve».',
+  'Media': 'Video incorporati e animazioni.',
   'Summaries': 'Riepiloghi di dati: il box di riepilogo con i suoi campi e i tile.',
   'Showcases': 'Vetrine di contenuto a contenitori.',
   'Dividers': 'Il separatore fra blocchi di contenuto.',
@@ -207,7 +207,7 @@ const read = F(body, 'chapter · Come si legge', 'VERTICAL', 40)
 await heading(read, 'COME SI LEGGE', 'Tre strati, tre colori', 'Ogni blocco del file porta in testa una pastiglia colorata: dice se quel pezzo si legge, si usa o vive dentro un altro. È la stessa pastiglia che trovi qui sotto.')
 const lanes = F(read, 'lanes', 'HORIZONTAL', GAP)
 const LANES = [
-  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito prima della sua sezione: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
+  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito a sinistra della sua sezione: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],

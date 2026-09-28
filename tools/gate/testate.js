@@ -20,7 +20,7 @@ const DESC = {
   'DISPLAY': 'Tutto ciò che mostra contenuto: card, box, accordion, liste, tabelle, caroselli, media.',
   'Card': 'Le card del sito: di default, con fondo, con immagine, reattive, dettagliate, a mosaico.',
   'Accordions': 'Contenuti che si aprono e si chiudono, dalle domande frequenti alle credenziali di PosteID.',
-  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti.',
+  'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti, e i media object: illustrazione e testo affiancati, come «Cosa ti serve».',
   'Carousels': 'Caroselli di card e di banner, con puntini e frecce.',
   'Tables': 'Tabelle, righe specializzate e tabelle con didascalia (figure-table).',
   'Lists': 'Liste puntate, con spunta e con freccia.',
@@ -40,7 +40,7 @@ const DESC = {
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
   'Links': 'I link: testuali, a leva, con icona, e il rimando a un contenuto correlato.',
-  'Media': 'Immagini, video incorporati, animazioni e l’elenco a media object «Cosa ti serve».',
+  'Media': 'Video incorporati e animazioni.',
   'Summaries': 'Riepiloghi di dati: il box di riepilogo con i suoi campi e i tile.',
   'Showcases': 'Vetrine di contenuto a contenitori.',
   'Dividers': 'Il separatore fra blocchi di contenuto.',
@@ -114,7 +114,7 @@ for (const { p } of pagine) {
   const cerca = (n, d) => {
     if (d > 8 || n.type === 'INSTANCE' || n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') return
     const m = n.name.match(/^block — ([A-Z ]+) · /)
-    if (m) { const k = TIER[m[1]]; if (k && !PILL[k]) { const pl = n.findOne(x => x.name === 'pill'); if (pl) PILL[k] = pl } return }
+    if (m) { const k = TIER[m[1]]; if (k && !PILL[k] && !/ anatomy$/.test(n.name)) { const pl = n.findOne(x => x.name === 'pill'); if (pl) PILL[k] = pl } return }
     if (n.children) for (const c of n.children) cerca(c, d + 1)
   }
   for (const c of p.children) if (!c.name.startsWith('page-header · ')) cerca(c, 0)

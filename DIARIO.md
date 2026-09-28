@@ -26152,3 +26152,23 @@ Rilievo dell'utente: rosa e blu con le righe nello stesso verso, e lo «scalino�
 - **Outcome**: il Body facoltativo ha il suo richiamo (5) e la sua didascalia.
 - **Focus ring**: il blocco a parte c'era già (`focus ring — accessibilità`, fondo di Buttons); l'anatomia resta senza anello.
 - Cancello identico a ogni passo (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+## 28/09 notte — secondo giro di commenti (15 thread)
+
+- **Impaginazione**: la guida non sta più in testa alla colonna della famiglia ma è una **colonna a sé, subito a sinistra**
+  (`impagina.js`: `stacca()` sostituisce `fondi()` e `capi()`, tolti). Su Messages la guida finiva centrata in una
+  colonna di 2354: sparito il caso. Le colonne tornano ad avere il **`Title`** dove la sezione non si chiama come la page:
+  38 sezioni, testi ripresi dalla versione del 27/09 via REST (`version=`) e ripuliti dove erano stantii.
+- **Tassonomia**: `media` e «Cosa ti serve» in **Boxes** (sono `.media`, illustrazione e testo affiancati); Media resta
+  con Embed e Animazioni.
+- **Pill ANATOMY** su 209 anatomie; il nome del blocco non cambia.
+- **Fasce di misura con un filo di 1 px** (colore della campitura al 60%): i «doppi padding» adiacenti si separano.
+- **Cerchio del raggio**: su 6 anatomie misurava la radice dell'istanza e non la superficie dipinta (1–1,3 px di
+  scarto); allineati, e `anatomia_misure.js` cerca la superficie che dipinge con quel raggio.
+- **Vetrine di Card che ritagliavano**: 14 frame con `clipsContent` tagliavano ombra e bordo chiaro sugli angoli
+  (consulente). Spenti dove i figli stavano già dentro.
+- **Banner campaign**: contenuti della slide schiariti; descrizione e parte 2 dicono che il banner fa scorrere le slide.
+- **«area focus dello sfondo»** sulle 7 etichette di card-trendy-single e card-detailed-bg.
+- **Aperti**: «allinea a dx» su table-row (chiesto a cosa si riferisce); configurazioni delle guide ripetute dalle
+  varianti (proposta all'utente, in attesa).
+- Cancello identico.

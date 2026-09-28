@@ -1,9 +1,10 @@
 // Impagina le page di libreria (terza forma, 28/09 notte). Storia delle due forme scartate dall'utente:
 // 1) tela da 2880 con blocchi due per riga — a zoom 100% metà pagina restava fuori vista;
 // 2) tutto in una colonna, gap 160 — «colonne infinite»: Card arrivava a 70 000 px.
-// Forma di adesso (28/09 notte, «disponiamole in orizzontale», «fai ordine», «ce ne vuole una sola»): l'unità
-// è la COLONNA DI FAMIGLIA — la sua guida in cima (al posto del blocco `Title`), poi anatomia e componente
-// affiancati (`pair · <nome>`), poi i pezzi. Una colonna che raccoglieva più famiglie si spezza, una per
+// Forma di adesso (28/09 notte, «disponiamole in orizzontale», «fai ordine», «ce ne vuole una sola», e poi «quando
+// finisce la guida spezzerei e andrei a destra»): l'unità è la COLONNA DI FAMIGLIA — testata, `Title` quando la
+// sezione non si chiama come la page, poi anatomia e componente affiancati (`pair · <nome>`), poi i pezzi — con la
+// sua GUIDA come colonna a sé subito a sinistra. Una colonna che raccoglieva più famiglie si spezza, una per
 // guida. Le colonne stanno su una riga orizzontale, allineate in alto, tutte rettangoli (blocchi alla larghezza
 // della colonna, la guida a 1440). Si lancia DOPO tools/gate/testate.js, poi indice.js. Idempotente.
 const GAP = 160, M = 80, RIGA = Infinity, RIGA_SEZ = Infinity, GAP_PAIR = 48
@@ -34,30 +35,6 @@ function appaia(f) {
     f.layoutSizingHorizontal = 'HUG'
   }
   return n
-}
-// la guida NON è una colonna sua: entra nella colonna della sua famiglia, subito sopra il suo componente
-// (rilievo dell'utente su Card: «c'è un doppio card default, ce ne vuole una sola»). Se la guida va in testa alla
-// colonna prende il posto del blocco `Title`, che ripeteva nome e descrizione della famiglia.
-function fondi(p) {
-  const di = g => g.getSharedPluginData('posteit', 'sezione')
-  const out = []
-  for (const g of p.children.filter(c => c.name.startsWith('guide · '))) {
-    const key = g.name.slice(8)
-    const tgt = di(g) ? p.findOne(n => (n.type === 'FRAME' || n.type === 'SECTION') && n.name === di(g) && !n.name.startsWith('guide · ')) : null
-    const fondo = tgt || p
-    const anc = fondo.findOne(n => (n.name === 'pair · ' + key || (/^block — (COMPONENT|BUILDING BLOCK|CONTENT|STRUCTURE|ATOM) · /.test(n.name) && n.name.endsWith(' · ' + key))) && n.parent.type === 'FRAME' && n.parent.layoutMode === 'VERTICAL')
-      || fondo.findOne(n => n.type === 'FRAME' && /^block — (COMPONENT|BUILDING BLOCK|CONTENT|STRUCTURE|ATOM) · /.test(n.name) && n.parent.type === 'FRAME' && n.parent.layoutMode === 'VERTICAL' && !n.parent.name.startsWith('pair · '))
-    if (!anc) { out.push(key + ' resta colonna'); continue }
-    let col = anc.parent, a = anc
-    while (col.name.startsWith('group · ') && col.parent.type === 'FRAME' && col.parent.layoutMode === 'VERTICAL') { a = col; col = col.parent }
-    let i = col.children.indexOf(a)
-    const prima = col.children.slice(0, i).filter(c => /^block — |^pair · |^guide · /.test(c.name))
-    const title = col.children.find(c => c.name === 'Title')
-    if (!prima.length && title) { i = col.children.indexOf(title); title.remove() }
-    col.insertChild(i, g); g.layoutSizingHorizontal = 'FIXED'; g.layoutSizingVertical = 'HUG'
-    out.push(key)
-  }
-  return out
 }
 // una colonna con più guide raccoglie più famiglie: si spezza, una colonna per famiglia (la guida e ciò che la
 // segue fino alla guida successiva). Testata, filetto e titolo restano nella prima.
@@ -136,23 +113,6 @@ function nota(cell, L) {
   cell.counterAxisAlignItems = 'MAX'
   for (const k of cell.children) { k.layoutSizingHorizontal = 'FIXED'; k.resize(Math.min(NOTA, L), k.height); try { k.layoutSizingVertical = 'HUG' } catch (e) {} }
 }
-// la guida sta IN TESTA alla sua colonna (sopra le coppie), o subito prima della coppia della sua famiglia quando la
-// colonna ne raccoglie più d'una; il blocco `Title` che ripeteva la famiglia sparisce (28/09 notte: su Buttons e
-// Button groups la guida era finita in mezzo alla colonna, dopo un'altra coppia)
-function capi(p) {
-  let n = 0
-  for (const g of p.findAll(x => x.type === 'FRAME' && x.name.startsWith('guide · ') && x.parent.type === 'FRAME')) {
-    const col = g.parent, key = g.name.slice(8)
-    col.appendChild(g)   // in coda: gli indici degli altri restano quelli di prima
-    const altri = col.children.filter(c => c !== g)
-    const mia = altri.find(c => c.name === 'pair · ' + key)
-    let i
-    if (mia) i = altri.indexOf(mia)
-    else { const t = altri.find(c => c.name === 'Title'); if (t) { i = altri.indexOf(t); t.remove() } else i = altri.filter(c => ['_Status', 'Divider'].includes(c.name)).length }
-    col.insertChild(i, g); n++
-  }
-  return n
-}
 // le colonne annidate (Abstract › Componenti, Body sections, Tag): coppie e due colonne anche lì
 function annidate(f) {
   for (const c of f.children || []) {
@@ -221,6 +181,22 @@ function impacchetta(f, W) {
   for (const c of kids) { if (c.name.startsWith('pair · ') && c.visible && natF(c) <= (W - GAP_RIGA) / 2) run.push(c); else chiudi() }
   chiudi()
 }
+// quando finisce la guida si va a destra (commento dell'utente, 28/09 notte: «quando finisce la guida all'uso,
+// spezzerei e andrei a destra»): la guida esce dalla colonna della sua famiglia e diventa una colonna a sé, subito
+// a sinistra; `posteit/sezione` la tiene attaccata alla colonna. Sostituisce fondi() e capi(), che la mettevano
+// in testa alla colonna (e togliendo il `Title` perdevano il nome della sezione).
+function stacca(p) {
+  const out = []
+  for (const g of p.findAll(x => x.type === 'FRAME' && x.name.startsWith('guide · ') && x.parent.type === 'FRAME')) {
+    let col = g.parent
+    while (col.parent && col.parent.type === 'FRAME') col = col.parent
+    const dove = col.parent
+    dove.insertChild(dove.children.indexOf(col), g)
+    g.setSharedPluginData('posteit', 'sezione', col.name)
+    out.push(g.name.slice(8))
+  }
+  return out
+}
 // righe di colonne: da sinistra a destra finché la riga non supera RIGA, poi a capo; y della riga = max altezze
 function scaffale(nodi, x0, y0, riga = RIGA) {
   let x = x0, y = y0, hRiga = 0, wMax = 0
@@ -236,9 +212,8 @@ for (const p of figma.root.children) {
   const h = p.children.find(c => c.name.startsWith('page-header · '))
   if (!h) throw new Error('manca la testata: ' + p.name + ' (lancia prima testate.js)')
   let coppie = 0
-  const fuse = fondi(p)
   const spezzate = spezza(p)
-  const spostate = capi(p)
+  const fuse = stacca(p)
   const di = g => g.getSharedPluginData('posteit', 'sezione')
   // una guida la cui famiglia è un frame DENTRO una SECTION entra nella SECTION, come prima colonna di quella
   // famiglia (rilievo dell'utente su Card: la guida di Default messa in testa sembrava riguardare tutte le card)

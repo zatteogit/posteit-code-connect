@@ -170,7 +170,14 @@ for (const b of blocchi) {
   const raggio = async (nodo) => {
     const r0 = typeof nodo.cornerRadius === 'number' ? nodo.cornerRadius : nodo.topLeftRadius
     if (!(r0 > 0)) return 0
-    const bb = nodo.absoluteBoundingBox
+    // l'angolo è quello della superficie che DIPINGE con quel raggio, non la radice dell'istanza: sui wrap rientrati di
+    // un pixel il cerchio restava sfasato e non seguiva lo smusso (commento dell'utente, 28/09: «il bordo del cerchio
+    // dovrebbe sovrapporsi con lo smusso dell'elemento sottostante»)
+    const pinge = x => (Array.isArray(x.fills) && x.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0)) || (Array.isArray(x.strokes) && x.strokes.length > 0)
+    const rr = x => typeof x.cornerRadius === 'number' ? x.cornerRadius : x.topLeftRadius
+    const sup = [nodo, ...(nodo.findAll ? nodo.findAll(x => x.visible !== false && ['FRAME', 'INSTANCE', 'RECTANGLE'].includes(x.type)) : [])].filter(x => Math.abs(rr(x) - r0) < 0.01 && pinge(x))
+      .sort((u, v) => (u.absoluteBoundingBox.x + u.absoluteBoundingBox.y) - (v.absoluteBoundingBox.x + v.absoluteBoundingBox.y))[0] || nodo
+    const bb = sup.absoluteBoundingBox
     if (r0 >= Math.min(bb.height, bb.width) / 2 - 0.5) return 0
     const r = r0, x0 = bb.x - sb.x, y0 = bb.y - sb.y
     const tinta = ARC ? [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', ARC)] : []
