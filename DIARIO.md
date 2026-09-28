@@ -26199,3 +26199,11 @@ più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricaric
 - **Etichette**: sui padding interni uguali un'etichetta sola (33 doppie tolte + script). TG Poste: richiamo 4 e due
   etichette sciolti a mano.
 - **Mosaico**: il paesaggio della main al posto del segnaposto; SEGNALAZIONE §22 chiusa.
+
+## 28/09 notte — ultimi due commenti
+
+- **Fasce accoppiate** («se è 8+8 perché non lo vedo separato?»): un filo `misura · divisione` al confine fra le parti,
+  su 42 fasce `gap + margin`; per le parti responsive si sceglie il valore la cui somma torna con la misura disegnata.
+  4 fasce le cui parti non sommano alla misura restano senza filo. `anatomia_misure.js` lo disegna alla fusione.
+- **card-trendy-single**: l'area focus dello sfondo dietro il riquadro del soggetto intero (il soggetto vero è dentro
+  l'istanza e sotto di lui un riquadro non può andare).

@@ -266,6 +266,11 @@ for (const b of blocchi) {
       const m = V_GAP.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · gap + margin'
       m.resize(w, h); m.x = x; m.y = y
       const k = Object.keys(m.componentProperties).find(k => k.startsWith('value')); m.setProperties({ [k]: val })
+      // il confine fra le due parti resta visibile: un filo di 1 px (commento dell'utente, 28/09 notte: «se è 8+8 perché
+      // non lo vedo separato?»); il filo è un nodo a sé, quindi sopravvive a una fusione successiva
+      const d = figma.createRectangle(); sp.appendChild(d); d.layoutPositioning = 'ABSOLUTE'; d.name = 'misura · divisione'
+      d.fills = [{ type: 'SOLID', color: { r: 0.42, g: 0.643, b: 0.91 }, opacity: 0.9 }]
+      if (vert) { d.resize(w, 1); d.x = x; d.y = y + a.h - 0.5 } else { d.resize(1, h); d.x = x + a.w - 0.5; d.y = y }
       fatte.push({ m, V: V_GAP, x, y, w, h, val }); fuse = true; break
     } if (fuse) break }
   }
