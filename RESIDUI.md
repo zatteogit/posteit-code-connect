@@ -11190,3 +11190,29 @@ assoluta** del kit e risultavano 8 px troppo vicini alla card: ora sono aggancia
 lista, 27,81 dalla card, 35,81 sul carosello notizie a xs), che è ciò che si vede. ⏸ Da trovare: il +8 sopra il carosello
 e il −8 che lo compensa sotto. ⏸ `index`: il kit HTML non ha il carosello su quella pagina, e le quattro istanze di
 pallini lì (xs/sm sotto le frecce, md/lg sopra la lista) non hanno un riferimento: da capire da dove viene quel blocco.
+
+## §133 — Quello che la notte del 28/09 lascia aperto (page al singolare, Code Connect, impaginazione)
+
+- ⏸ **Cancellare il vecchio `.doc-prop`** (23872:150114), marcato `⛔ DEPRECATO — .doc-prop`: lo fa l'utente
+  dall'interfaccia. Il vivo è 24093:327.
+- ⏸ **Copia di `guida.js` salvata in Figma stantia** (hash bd4b8dbed77d): prima di rigenerare una guida si ricarica
+  con `tools/gate/guida_prep.py --carica`, o il generatore gira sulla versione vecchia (senza `ripete()` e senza le
+  configurazioni solo-testo).
+- ⏸ **Verifica visiva di guide e anatomie** su tutte le page, dopo il passaggio a «famiglia = un blocco solo»
+  (`incorpora()`/`titola()` di `impagina.js`) e al singolare: finora guardate a campione, sulle page dei commenti.
+- ⏸ **Passata finale** nell'ordine `testate.js` → `impagina.js` → `indice.js` dopo le ultime correzioni; le schede
+  dell'indice nella testata elencano ancora le guide come voci separate dalle famiglie.
+- ⚪ **Layout «griglie dentro 1440»**: superato dalla decisione del 28/09 notte (una riga orizzontale di colonne,
+  CLAUDE.md regola 2 dell'ordine della tavola). Dichiarata, nessun lavoro.
+- ⚪ **Code Connect, scoperti dichiarati**: `.doc-callout`, `.doc-measure`, `.doc-prop` (documentazione) e le due barre
+  Safari (`safari-status-bar`, `safari-toolbar`: chrome del prototipo) non hanno markup nel kit HTML, quindi niente
+  template. Copertura 266/271.
+- ⏸ **`.carousel-b`**: il template elenca cinque divergenze Figma/codice ancora vere (icona di pausa dallo sprite invece
+  del carattere di slick, posizione del bottone nel DOM, puntini generati da slick, nome opaco, contenitore
+  `.hero-h-scroll` non modellato). Nessuna muove la resa; da decidere con l'utente se allineare.
+- ⏸ **`drilldown-section tone=detail`**: nel kit HTML non è una classe ma la stessa `drilldown-section-dashboard`
+  dentro `#layer-03`. Il valore d'asse è una comodità di Figma, dichiarata nel template; il carrier fedele sarebbe la
+  posizione nel `drilldown-layer`, da valutare se il menu viene rimodellato.
+- ⏸ **`drilldown-section-pinned`** (10 occorrenze nel kit, `core.css:12185` e `:12229`) non ha un valore d'asse su
+  `drilldown-section`: toglie il margine sopra e il padding sotto degli oggetti. Da aggiungere se una composizione lo
+  chiede.
