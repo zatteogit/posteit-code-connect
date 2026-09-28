@@ -11326,3 +11326,30 @@ Cancello alle 196 bande identico alla base dopo ogni lotto (2416421249 · 193956
   pillole, e sono giusti. ⚠ Le scritture stanno sulle **istanze delle guide**, non nelle specifiche: una
   rigenerazione di quelle guide le perde finché i testi non passano nei `testi` di `scratchpad/guide/*.json`.
   Restano anche i lorem in forme diverse dal default (`Lorem ipsium dolor sit amet`, `Quisque ut massa…`).
+
+### §134-quater — I tre commenti aperti del 28/09 (sera): lavorati e con risposta
+
+Radici aperte al momento del giro: **3**, tutte dell'utente, tutte del 28/09. Risposte scritte sui thread (la spunta
+resta all'utente). Cancello identico alla base dopo ogni scrittura.
+
+- ✅ `1944096906` «deformate!» su `card-picture_stretch` md: **difetto vero**. La variante `format=estesa` dell'atom
+  `.media-picture-image` (8820:26692) aveva l'immagine in `CROP` con trasformazione identità, cioè **stirata**: alla main
+  larga 743 non si vedeva, ma ogni istanza a 556 o 470 (le quattro `layout=stacked`) schiacciava l'asset 743×195 di un
+  quarto. Nel kit `.panel-cards-picture .picture-wrap` è alta 195, ritaglia, e la `picture` sta centrata alla misura
+  naturale (`core.css:9332-9348`): in Figma è `FILL`. Corretta la main, render verificato.
+  ⚠ **La REST chiama `STRETCH` quello che il Plugin API chiama `CROP`**: un censimento scritto su un lato non trova
+  l'altro.
+- ✅ `1944096826` sul Comportamento di `card-picture`: immagine sostituita con quella a nuvole e razzo (stesso formato,
+  `6e6bd066…`) nei cinque nodi del blocco. ⚠ È una sostituzione **sulla tavola**: se `comportamento.js` rigenera il
+  blocco, torna l'immagine dell'esemplare. Per renderla stabile va scambiata l'immagine dell'esemplare dell'anatomia.
+- ✅ `1944203434` su `panel-showcase` (casi più rappresentativi e focus top/center/bottom): costruito il Comportamento
+  (`scratchpad/comportamento/panel-showcase.json`) — asset verticale 310×650 con focus 278×270 in alto, al centro, in
+  basso (ASSET-GRAFICI p.50), e tre vetrine vere a sm. ⚠ **Difetto trovato facendolo**: il `Title` di tutte e quattro le
+  varianti era `WIDTH_AND_HEIGHT`, quindi non andava mai a capo e `panel-wrap` lo ritagliava («…risparmi, pagan»). Ora
+  `FILL` + `HEIGHT`: con testo lungo la vetrina cresce **270 → 310** e la cornice scopre più immagine, come fa il kit
+  con `min-height: 270` sulle due colonne più `equalize-wrap`. Nessuna banda cambia (i titoli veri stanno su una riga).
+- `comportamento.js`: due chiavi nuove per un caso `istanza` — `annidati` (property di un'istanza annidata, per nome di
+  layer) e `layer` (un testo per nome di layer, anche dentro uno slot); e titolo/corpo della parte si prendono **per
+  tipo**, non per posizione, perché `pillole.js` ha messo la riga `props` in mezzo (la corsa cadeva su un FRAME).
+  ⚠ Le sovrapposizioni lette nella **stessa chiamata** che cambia i testi usano la scatola vecchia: sono state
+  ricalcolate in una chiamata separata.

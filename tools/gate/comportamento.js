@@ -5,7 +5,7 @@
 // un caso è
 //   { tipo: 'asset', nodo: '<prefisso del nome del nodo immagine>', larghezza, focus: [x,y,w,h] | null, etichetta, didascalia }
 //     → l'immagine INTERA, alla sua proporzione vera (getSizeAsync), con l'area focus tratteggiata sopra;
-//   { tipo: 'istanza', valori: {prop: val}, testi: {prop: val}, larghezza, modo: 'xs'|'sm'|'md'|'lg', etichetta, didascalia,
+//   { tipo: 'istanza', valori: {prop: val}, testi: {prop: val}, annidati: {layer: {prop: val}}, layer: {layer: testo}, larghezza, modo: 'xs'|'sm'|'md'|'lg', etichetta, didascalia,
 //     sovrapposizioni: [{ tipo: 'intera', nodo }, { tipo: 'focus', nodo, focus: [x,y,w,h] }, { tipo: 'contorno', nodo, testo }] }
 //     → un'istanza della stessa main dell'anatomia, alla larghezza data, con le sovrapposizioni.
 // L'area focus è in pixel dell'asset a @1x (`base: [w, h]` dice la misura @1x; l'immagine può essere @2x) e si proietta sul nodo con la geometria del suo fill (FILL copre e centra, FIT
@@ -98,7 +98,8 @@ for (const spec of SPEC) {
   const inst = sp.children.find(k => k.type === 'INSTANCE' && !k.name.startsWith('.doc'))
   const main = await inst.getMainComponentAsync()
   for (const k of col.children.filter(k => k.name === 'behaviour')) k.remove()
-  const part = parts.children[0], tTit = part.children[0], tBody = part.children[1]
+  // titolo e corpo per TIPO, non per posizione: pillole.js mette la riga `props` fra i due (28/09)
+  const part = parts.children[0], tx = part.children.filter(k => k.type === 'TEXT'), tTit = tx[0], tBody = tx[tx.length - 1]
   const beh = figma.createAutoLayout('VERTICAL'); col.appendChild(beh); beh.name = 'behaviour'; beh.fills = []; beh.clipsContent = false
   beh.itemSpacing = 16; beh.layoutSizingHorizontal = 'FILL'
   const tt = tTit.clone(); beh.appendChild(tt); tt.name = 'Comportamento'; await testo(tt, 'Comportamento')
@@ -132,6 +133,18 @@ for (const spec of SPEC) {
       try { i.setProperties(tutti) } catch (e) { out.push('!combinazione ' + spec.block + ' ' + JSON.stringify(c.valori)); i.remove(); cs.remove(); continue }
       if (c.valori) for (const [k, v] of Object.entries(inst.componentProperties)) if (v.type === 'TEXT' && i.componentProperties[k]) i.setProperties({ [k]: v.value })
       for (const [p, v] of Object.entries(c.testi || {})) metti(p, v)
+      // `annidati`: property di un'istanza ANNIDATA, per nome di layer (il focus di `.panel-showcase-image`); `layer`: un
+      // testo per nome di layer, anche dentro uno slot (il corpo della vetrina) — 28/09, commento dell'utente su panel-showcase
+      for (const [nome, props] of Object.entries(c.annidati || {})) {
+        const n = i.findOne(x => x.type === 'INSTANCE' && x.name === nome); if (!n) { out.push('!annidato ' + nome); continue }
+        const w = {}; for (const [a, v] of Object.entries(props)) { const k = Object.keys(n.componentProperties).find(k => k === a || k.split('#')[0] === a); if (k) w[k] = v; else out.push('!prop ' + nome + '.' + a) }
+        n.setProperties(w)
+      }
+      for (const [nome, v] of Object.entries(c.layer || {})) {
+        const n = i.findOne(x => x.type === 'TEXT' && x.name === nome); if (!n) { out.push('!layer ' + nome); continue }
+        for (const sg of n.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(sg.fontName)
+        n.characters = v
+      }
       if (c.larghezza) { i.layoutSizingHorizontal = 'FIXED'; i.resize(c.larghezza, i.height); i.layoutSizingVertical = 'HUG' }
       largo = i.width
       const sb = stage.absoluteBoundingBox

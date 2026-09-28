@@ -1,0 +1,150 @@
+{
+ "block": "23846:2077",
+ "intro": "Nella vetrina l’immagine `non scala`: sta accanto al contenuto e ne prende l’altezza, quindi più testo scopre più immagine. Ciò che conta sta nell’`area focus`, ancorata in alto per default, al centro o in basso se la consegna lo dice. Sul telefono l’immagine è quella larga ed è sempre ancorata in alto.",
+ "casi": [
+  {
+   "tipo": "asset",
+   "nodo": "img-verticale",
+   "larghezza": 155,
+   "base": [
+    310,
+    650
+   ],
+   "focus": [
+    16,
+    0,
+    278,
+    270
+   ],
+   "etichetta": "focus in alto (default)",
+   "didascalia": "L’asset verticale è 310×650; l’area focus, 278×270, sta in alto: è l’ancoraggio di default."
+  },
+  {
+   "tipo": "asset",
+   "nodo": "img-verticale",
+   "larghezza": 155,
+   "base": [
+    310,
+    650
+   ],
+   "focus": [
+    16,
+    190,
+    278,
+    270
+   ],
+   "etichetta": "focus al centro",
+   "didascalia": "Se la consegna lo chiede, l’area focus sta al centro dell’asset (`mode-img-middle` nel kit HTML)."
+  },
+  {
+   "tipo": "asset",
+   "nodo": "img-verticale",
+   "larghezza": 155,
+   "base": [
+    310,
+    650
+   ],
+   "focus": [
+    16,
+    380,
+    278,
+    270
+   ],
+   "etichetta": "focus in basso",
+   "didascalia": "Oppure in basso (`mode-img-bottom`): sopra resta sfondo, e la cornice scopre il soggetto dal fondo."
+  },
+  {
+   "tipo": "istanza",
+   "modo": "sm",
+   "etichetta": "testo breve · focus in alto",
+   "annidati": {
+    ".panel-showcase-image": {
+     "focus": "top"
+    }
+   },
+   "sovrapposizioni": [
+    {
+     "tipo": "focus",
+     "nodo": "img-verticale",
+     "base": [
+      310,
+      650
+     ],
+     "focus": [
+      16,
+      0,
+      278,
+      270
+     ]
+    }
+   ],
+   "didascalia": "Con poco testo la vetrina è bassa: la cornice mostra solo l’area focus, in alto."
+  },
+  {
+   "tipo": "istanza",
+   "modo": "sm",
+   "etichetta": "testo lungo · focus in alto",
+   "annidati": {
+    ".panel-showcase-image": {
+     "focus": "top"
+    }
+   },
+   "sovrapposizioni": [
+    {
+     "tipo": "focus",
+     "nodo": "img-verticale",
+     "base": [
+      310,
+      650
+     ],
+     "focus": [
+      16,
+      0,
+      278,
+      270
+     ]
+    }
+   ],
+   "didascalia": "Con più testo la vetrina cresce e la cornice scopre l’immagine sotto l’area focus: il soggetto resta in cima.",
+   "testi": {
+    "Title": "Conto BancoPosta: risparmi, pagamenti e bonifici in un’unica app"
+   },
+   "layer": {
+    "p": "Con l’app BancoPosta controlli saldo e movimenti, paghi bollettini e F24, invii bonifici istantanei e ricarichi la tua carta Postepay. Puoi anche chiedere un prestito, attivare un piano di risparmio e ricevere una notifica per ogni operazione. Il servizio è disponibile online, in app e in tutti gli uffici postali."
+   }
+  },
+  {
+   "tipo": "istanza",
+   "modo": "sm",
+   "etichetta": "testo lungo · focus in basso",
+   "annidati": {
+    ".panel-showcase-image": {
+     "focus": "bottom"
+    }
+   },
+   "sovrapposizioni": [
+    {
+     "tipo": "focus",
+     "nodo": "img-verticale",
+     "base": [
+      310,
+      650
+     ],
+     "focus": [
+      16,
+      380,
+      278,
+      270
+     ]
+    }
+   ],
+   "didascalia": "Con il focus in basso la cornice cresce verso l’alto: il soggetto resta a filo del fondo, sopra si scopre lo sfondo.",
+   "testi": {
+    "Title": "Conto BancoPosta: risparmi, pagamenti e bonifici in un’unica app"
+   },
+   "layer": {
+    "p": "Con l’app BancoPosta controlli saldo e movimenti, paghi bollettini e F24, invii bonifici istantanei e ricarichi la tua carta Postepay. Puoi anche chiedere un prestito, attivare un piano di risparmio e ricevere una notifica per ogni operazione. Il servizio è disponibile online, in app e in tutti gli uffici postali."
+   }
+  }
+ ]
+}
