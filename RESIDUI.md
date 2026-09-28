@@ -11285,3 +11285,44 @@ Cancello alla base prima e dopo: **2416421249 · 1939563854 · 1220566705 · 760
 - `footer_co-branding`: layer `Mi-Co` e `logo-milano-cortina-2026`, contro la regola del 28/09 sul nome del partner;
 - `hero-content-double`: raggio del pannello 24 in Figma contro `border-radius: 30px` nel kit (da misurare sul DOM:
   su un pannello basso potrebbe saturare).
+
+### §134-ter — I residui di §134/§134-bis eseguiti (28/09 sera)
+
+Cancello alle 196 bande identico alla base dopo ogni lotto (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+- ✅ **`offcanvas` a xs**: `component/offcanvas/width` a xs ora **aliasa `tech/viewport/default-width`** (il pannello è
+  il viewport, non un 414 scritto a mano); `side-offcanvas-content-fixed` da FIXED a **FILL** nella main; sulle quattro
+  tavole drawer xs l'istanza ha la larghezza **slegata** e il constraint **STRETCH**. Stress test (board portata a 360 e
+  a 767 e riportata indietro in una transazione annullata): pannello, testata fissa, contenuto e `close-wrap` seguono la
+  board **360/360/360/360** e **767/767/767/767**. Da sm resta 548. ⚠ Il `side-offcanvas-content-fixed` letto a 414 su
+  una tavola sm era un nodo **nascosto** (assistenza, bacheca, siti): dove si vede (profilo) era già 548.
+- ✅ **`.progress-bar-circle`**: ⛔ **DEPRECATO** (descrizione del set). Era un secondo modello dell'anello
+  dell'avatar (`.circle-progress`, 32 px con l'iniziale), a 64 px e con una percentuale che il kit non ha; `.user` lo
+  disegna già da sé e non lo istanzia. Tre istanze, tutte di documentazione: la guida `profile-completion-ring`
+  («da fare/da evitare» rigenerato: ora cita `.user` da 32 px) e l'anatomia. Template: `atom-user` emette l'anello del
+  kit direttamente invece di cercare un figlio che non c'è mai stato; `progress-bar-circle.figma.ts` porta la marcatura.
+  **La cancellazione del set resta all'utente dall'interfaccia**, e il template va tolto insieme.
+- ✅ `text-field-otp`: il raggio 4/4/0/0 della radice (non dipinge, non ritaglia: inerte) a 0 su sei varianti, tolto il
+  badge «r 4» dall'anatomia. Il kit ha `border-radius: 0 !important`.
+- ✅ Layer rinominati: `prop · has-prima/has-dopo` → `has-first/has-last` (anatomia pagination); `Mi-Co` →
+  `partnership-area` (la classe del kit) e `logo-milano-cortina-2026` → `partner-logo` nelle tre main del footer.
+- ✅ `hero-content-double`: il `Media panel` è dipinto (fondo bianco) e il kit rende **30** a sm, md e lg
+  (`.carousel-obj-sublayer`, `core.css:8883`, misurato sul DOM di `hub-scheda`: 596×372,75 · 458×295,125 ·
+  558×351,375, lontano dalla saturazione). Figma aveva 24: portato a 30 letterale, fuori scala e di un pannello solo
+  (§«quando serve una variabile», punto 2). Altezze identiche al kit alla cifra.
+- ✅ **Quattro blocchi d'esempio con la pill sbagliata** (`offcanvas · esempio`, `card-default · esempio`,
+  `file-upload · esempio` in COMPONENT, `button-group · esempio` in BUILDING BLOCK) portati a **DOCUMENTATION**
+  (nome, pill, superficie), come dice la decisione del 28/09. Era questo a far comparire l'esempio offcanvas fra i
+  componenti della testata NAVIGATION.
+- ✅ **Passata finale** `testate.js` → `impagina.js` → `indice.js`: testate Δ0 salvo NAVIGATION −36 (la voce
+  d'esempio uscita), impaginazione idempotente. ⚠ **`indice.js` non conosceva il tier COMPOSITION**: i quattro
+  contenuti pronti del drawer non comparivano nell'Indice. Aggiunto (mappa dei tier, contatore, legenda «Da usare»):
+  ora l'Indice conta 55 guide, 17 fasce, **4 composizioni**, 85 componenti, 43 building block, 17 strutture, 48 interni.
+  ⚠ La chiamata è andata in timeout **ed era applicata**: riletta via REST prima di rilanciare.
+- ✅ **Segnaposto nelle guide**: contati sulla **visibilità effettiva** (nodo e antenati) sono **43**, non 193 — il
+  censimento di §134 guardava solo il `visible` del nodo, e 150 stavano in rami spenti. Sostituiti 41 con testi del kit
+  o plausibili (`(iva inclusa)` del `price-subinfo`, «Assistenza», «Contattaci», «Operazione completata», «Torna alla
+  home», «Posta · Pacchi · Telegrammi»…); i 2 restanti sono i nomi delle property `Label` e `Value` di `tile` nelle
+  pillole, e sono giusti. ⚠ Le scritture stanno sulle **istanze delle guide**, non nelle specifiche: una
+  rigenerazione di quelle guide le perde finché i testi non passano nei `testi` di `scratchpad/guide/*.json`.
+  Restano anche i lorem in forme diverse dal default (`Lorem ipsium dolor sit amet`, `Quisque ut massa…`).

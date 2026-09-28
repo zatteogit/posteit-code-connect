@@ -3,6 +3,10 @@
 // component=.progress-bar-circle
 import figma from 'figma'
 
+// ⛔ DEPRECATO il 28/09 (RESIDUI §134-ter): nel kit l'anello esiste solo nell'avatar, a 32 px e con
+// l'iniziale, e `.user` lo disegna da sé. Questo set (64 px, con la percentuale) non ha un'ancora e va
+// cancellato dall'interfaccia; il template resta finché il set esiste, poi si toglie insieme.
+
 const instance = figma.selectedInstance
 
 // L'indicatore circolare di avanzamento. Nel kit è
