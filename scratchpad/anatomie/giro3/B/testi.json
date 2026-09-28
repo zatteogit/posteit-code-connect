@@ -209,7 +209,7 @@
  },
  {
   "xid": "24036:177964",
-  "testo": "Il tag «Consigliato da Poste» segue il titolo sulla stessa riga e si accende con `has-tags`. Nel kit accompagna `recommended=yes`."
+  "testo": "Il tag «Consigliato da Poste» segue il titolo sulla stessa riga e si accende con `has-tags`. Nel kit HTML accompagna `recommended=yes`."
  },
  {
   "xid": "24036:177967",
@@ -241,7 +241,7 @@
  },
  {
   "xid": "24036:175218",
-  "testo": "Il numero si scrive in `value`; nel kit la scala va da 1 a 7."
+  "testo": "Il numero si scrive in `value`; nel kit HTML la scala va da 1 a 7."
  },
  {
   "xid": "24036:175298",
@@ -529,7 +529,7 @@
  },
  {
   "xid": "24036:1537",
-  "testo": "La property `after-panel` aggiunge lo stacco fra due voci: va accesa su tutte tranne la prima. Lo stato `disabled=true` non compare nelle pagine del kit."
+  "testo": "La property `after-panel` aggiunge lo stacco fra due voci: va accesa su tutte tranne la prima. Lo stato `disabled=true` non compare nelle pagine del kit HTML."
  },
  {
   "xid": "24036:1661",
@@ -561,7 +561,7 @@
  },
  {
   "xid": "24036:1404",
-  "testo": "Con `disabled=true` il segno diventa grigio; si imposta da accordion-item, non a mano. Nelle pagine del kit non ci sono voci disabilitate."
+  "testo": "Con `disabled=true` il segno diventa grigio; si imposta da accordion-item, non a mano. Nelle pagine del kit HTML non ci sono voci disabilitate."
  },
  {
   "xid": "24036:178225",

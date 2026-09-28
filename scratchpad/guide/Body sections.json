@@ -24,7 +24,7 @@
       ]
     },
     "uso": {
-      "intro": "`content-outcome` compare in una pagina del kit, l’unica pagina d’esito.",
+      "intro": "`content-outcome` compare in una pagina del kit HTML, l’unica pagina d’esito.",
       "righe": [
         {
           "voce": "Esito",
@@ -45,14 +45,14 @@
         {
           "fare": {
             "testo": "A xs lascia l’esito sul giallo della sezione: a quel breakpoint il pannello perde la card e il messaggio va a filo del container.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-outcome",
               "valori": {}
             }
           },
           "evitare": {
-            "testo": "Mettere nello slot un pannello che resta card anche a xs: sul giallo compare un box bianco che il kit non ha, e l’esito sembra un avviso.",
+            "testo": "Mettere nello slot un pannello che resta card anche a xs: sul giallo compare un box bianco che il kit HTML non ha, e l’esito sembra un avviso.",
             "fonte": "Raccomandazione",
             "esempio": null
           }
@@ -60,7 +60,7 @@
         {
           "fare": {
             "testo": "Usala come ultima pagina del flusso, senza stepper sopra: l’esito non è un passo.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {
@@ -128,7 +128,7 @@
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola del file usa ancora questa sezione; la vetrina che contiene, `panel-showcase`, compare in 2 pagine del kit.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; la vetrina che contiene, `panel-showcase`, compare in 2 pagine del kit HTML.",
       "righe": [
         {
           "voce": "Affiancata a sm",
@@ -148,8 +148,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Alterna il lato dell’immagine fra una vetrina e l’altra: nelle schede prodotto il kit ne mette più d’una di seguito.",
-            "fonte": "Dal kit",
+            "testo": "Alterna il lato dell’immagine fra una vetrina e l’altra: nelle schede prodotto il kit HTML ne mette più d’una di seguito.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-showcase",
               "valori": {
@@ -166,7 +166,7 @@
         {
           "fare": {
             "testo": "Nelle tavole xs usa la variante `xs`: è lì che l’immagine passa sopra il testo.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-showcase",
               "valori": {
@@ -228,7 +228,7 @@
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola del file usa ancora questa sezione; il banner che contiene, `banner-campaign`, compare in 8 pagine del kit.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; il banner che contiene, `banner-campaign`, compare in 8 pagine del kit HTML.",
       "righe": [
         {
           "voce": "In colonna a xs · Affiancata da sm",
@@ -248,8 +248,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Tieni il banner su tutta la riga: nel kit la campagna non sta mai in una colonna stretta.",
-            "fonte": "Dal kit",
+            "testo": "Tieni il banner su tutta la riga: nel kit HTML la campagna non sta mai in una colonna stretta.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-campaign",
               "valori": {
@@ -339,7 +339,7 @@
       ]
     },
     "uso": {
-      "intro": "`content-cards` compare in 2 pagine del kit, tutte e due d’ingresso, con e senza titolo.",
+      "intro": "`content-cards` compare in 2 pagine del kit HTML, tutte e due d’ingresso, con e senza titolo.",
       "righe": [
         {
           "voce": "Con titolo",
@@ -354,7 +354,7 @@
         {
           "voce": "In un multiwrap",
           "pagine": "Nessuna tavola del file usa `wrap=multiwrap`.",
-          "perche": "Nel kit questa forma sta dentro un multiwrap, ma le tavole compongono quei gruppi con il loro componente."
+          "perche": "Nel kit HTML questa forma sta dentro un multiwrap, ma le tavole compongono quei gruppi con il loro componente."
         }
       ]
     },
@@ -365,7 +365,7 @@
         {
           "fare": {
             "testo": "Spegni `has-title` quando la raccolta continua il pannello sopra: in Landing le prime card seguono il testo d’apertura senza titolo.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-cards",
               "valori": {
@@ -446,7 +446,7 @@
       ]
     },
     "uso": {
-      "intro": "`content-panel` compare in 30 pagine del kit ed è la sezione più usata. La colonna stretta è la regola, quella piena l’eccezione.",
+      "intro": "`content-panel` compare in 30 pagine del kit HTML ed è la sezione più usata. La colonna stretta è la regola, quella piena l’eccezione.",
       "righe": [
         {
           "voce": "Colonna stretta",
@@ -488,8 +488,8 @@
         },
         {
           "fare": {
-            "testo": "Accetta che a sm la colonna stretta sia larga quanto la piena: è il comportamento del kit.",
-            "fonte": "Dal kit",
+            "testo": "Accetta che a sm la colonna stretta sia larga quanto la piena: è il comportamento del kit HTML.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-panel",
               "valori": {
@@ -513,7 +513,7 @@
         "Una sezione, un tema: se un pannello parla di due cose, servono due sezioni.",
         "Scegli la colonna in base all’elemento più largo del pannello, non al testo.",
         "Più pannelli dello stesso form possono stare nello stesso slot: la spaziatura la gestisce la sezione, 16 px a xs e fino a 32 px da md.",
-        "Nei flussi il kit stringe la colonna solo da lg: con uno stepper sopra, controlla che i bordi coincidano a md."
+        "Nei flussi il kit HTML stringe la colonna solo da lg: con uno stepper sopra, controlla che i bordi coincidano a md."
       ]
     }
   },
@@ -549,12 +549,12 @@
           "chip": [
             "breakpoint=responsive"
           ],
-          "testo": "La domanda nella property `Title` (nel kit «Cosa stai cercando?») e il campo con il bottone di ricerca. Ha una sola variante, che si adatta da sola al breakpoint."
+          "testo": "La domanda nella property `Title` (nel kit HTML «Cosa stai cercando?») e il campo con il bottone di ricerca. Ha una sola variante, che si adatta da sola al breakpoint."
         }
       ]
     },
     "uso": {
-      "intro": "`abstract-search` compare in 5 pagine del kit, tutte di ricerca; `content-search` lo contiene in 2.",
+      "intro": "`abstract-search` compare in 5 pagine del kit HTML, tutte di ricerca; `content-search` lo contiene in 2.",
       "righe": [
         {
           "voce": "Sezione di ricerca",
@@ -579,8 +579,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Formula il titolo come una domanda: nel kit è «Cosa stai cercando?», e il campo è la risposta.",
-            "fonte": "Dal kit",
+            "testo": "Formula il titolo come una domanda: nel kit HTML è «Cosa stai cercando?», e il campo è la risposta.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "abstract-search",
               "valori": {
@@ -597,7 +597,7 @@
         {
           "fare": {
             "testo": "Nelle pagine di risultati tieni la sezione in cima: si corregge la ricerca senza tornare indietro.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-search",
               "valori": {}
@@ -612,7 +612,7 @@
       ],
       "buone_pratiche": [
         "Un solo campo di ricerca per pagina: con due non si capisce quale cerca che cosa.",
-        "Il titolo è un h2 con le misure dell’h1: nel kit l’h1 c’è, ma è visibile solo agli screen reader.",
+        "Il titolo è un h2 con le misure dell’h1: nel kit HTML l’h1 c’è, ma è visibile solo agli screen reader.",
         "Il placeholder dice dove si cerca («Cerca in Poste Italiane»), non ripete la domanda."
       ]
     }
@@ -642,12 +642,12 @@
       ]
     },
     "uso": {
-      "intro": "Nessuna tavola del file usa ancora questa sezione; lo stepper che contiene compare in 3 pagine del kit.",
+      "intro": "Nessuna tavola del file usa ancora questa sezione; lo stepper che contiene compare in 3 pagine del kit HTML.",
       "righe": [
         {
           "voce": "Stepper di flusso",
           "pagine": "Nessuna tavola del file. Lo stepper compare su Form Funnel, Form Funnel (privacy) e Vol Accordion, composto senza questa sezione.",
-          "perche": "Sono i flussi del kit in più schermate: chi compila deve sapere quanto manca."
+          "perche": "Sono i flussi del kit HTML in più schermate: chi compila deve sapere quanto manca."
         }
       ]
     },
@@ -663,7 +663,7 @@
         {
           "fare": {
             "testo": "Mettila subito sopra il pannello del form, con la stessa colonna: i bordi sinistri di stepper e pannello coincidono.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "content-stepper",
               "valori": {}
@@ -677,8 +677,8 @@
         },
         {
           "fare": {
-            "testo": "Toglila nella pagina d’esito: il flusso è finito, e lì il kit non mette lo stepper.",
-            "fonte": "Dal kit",
+            "testo": "Toglila nella pagina d’esito: il flusso è finito, e lì il kit HTML non mette lo stepper.",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {

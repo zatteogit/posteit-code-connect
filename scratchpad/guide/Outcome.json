@@ -50,12 +50,12 @@
         "chip": [
           "has-body:on"
         ],
-        "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit non lo usa: va usato con misura."
+        "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit HTML non lo usa: va usato con misura."
       }
     ]
   },
   "uso": {
-    "intro": "Nel kit un solo flusso si chiude con `outcome`: Form Esito, a tutti e quattro i breakpoint.",
+    "intro": "Nel kit HTML un solo flusso si chiude con `outcome`: Form Esito, a tutti e quattro i breakpoint.",
     "righe": [
       {
         "voce": "Un’azione",
@@ -64,12 +64,12 @@
       },
       {
         "voce": "Due azioni",
-        "pagine": "Nessuna pagina: nel kit l’esito ha sempre un’azione sola.",
+        "pagine": "Nessuna pagina: nel kit HTML l’esito ha sempre un’azione sola.",
         "perche": "Va accesa solo se la seconda strada è davvero frequente."
       },
       {
         "voce": "Con slot Body",
-        "pagine": "Nessuna pagina: lo slot `Body` non ha un corrispettivo nel kit.",
+        "pagine": "Nessuna pagina: lo slot `Body` non ha un corrispettivo nel kit HTML.",
         "perche": "È un’estensione del componente, per esiti che devono consegnare un dato."
       }
     ]
@@ -86,7 +86,7 @@
       {
         "fare": {
           "testo": "Metti una sola azione primaria, che porta fuori dal flusso.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "outcome",
             "valori": {
@@ -110,7 +110,7 @@
       {
         "fare": {
           "testo": "Scrivi nel titolo l’esito concreto («Account creato con successo») e nel testo che cosa si può fare adesso.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
@@ -122,7 +122,7 @@
     ],
     "buone_pratiche": [
       "Non mettere lo stepper nell’esito: il flusso è finito.",
-      "Prendi l’illustrazione dalla library, alla misura del kit, e sceglila in tono con l’esito.",
+      "Prendi l’illustrazione dalla library, alla misura del kit HTML, e sceglila in tono con l’esito.",
       "Tieni tutto centrato a ogni breakpoint: lo sguardo scende dritto al bottone."
     ]
   }

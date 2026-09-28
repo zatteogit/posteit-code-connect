@@ -15,7 +15,7 @@
     "intro": "L’asse `Size` decide l’altezza, la property `Label Text` il testo, `Has Icon` e `Icon Type` l’icona."
   },
   "configurazioni": {
-    "intro": "Sette combinazioni coprono quasi tutti i bottoni del kit. `Size=default` si usa quando il bottone è l’azione del blocco, `Size=xs` dentro card e righe.",
+    "intro": "Sette combinazioni coprono quasi tutti i bottoni del kit HTML. `Size=default` si usa quando il bottone è l’azione del blocco, `Size=xs` dentro card e righe.",
     "voci": [
       {
         "nome": "Primario",
@@ -124,7 +124,7 @@
     ]
   },
   "uso": {
-    "intro": "`button-solid` compare in 38 pagine del kit, `button-default` in 29, `button-icon` in 3.",
+    "intro": "`button-solid` compare in 38 pagine del kit HTML, `button-default` in 29, `button-icon` in 3.",
     "righe": [
       {
         "voce": "Primario",
@@ -196,7 +196,7 @@
       {
         "fare": {
           "testo": "Su fondo scuro usa gli stessi bottoni e metti il contenitore in modalità scura: il primario diventa bianco e il secondario prende il bordo bianco.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
@@ -208,7 +208,7 @@
       {
         "fare": {
           "testo": "Scegli l’altezza con l’asse `Size`: 52 px con `default`, 36 px con `xs`.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "button-solid",
             "valori": {

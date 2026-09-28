@@ -78,21 +78,21 @@
       ]
     },
     "uso": {
-      "intro": "La barra completa non compare in nessuna pagina del sito: il kit la mostra solo nella vetrina dei form. Il segmento compare in 3 pagine, sempre dentro lo `stepper`.",
+      "intro": "La barra completa non compare in nessuna pagina del sito: il kit HTML la mostra solo nella vetrina dei form. Il segmento compare in 3 pagine, sempre dentro lo `stepper`.",
       "righe": [
         {
           "voce": "Valore singolo",
-          "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
           "perche": "Nelle pagine il segmento singolo sta dentro lo `stepper`, insieme alla label del passo."
         },
         {
           "voce": "Due valori sovrapposti",
-          "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
           "perche": "Nessuna pagina confronta due consumi: è il caso di catalogo per stimato e reale."
         },
         {
           "voce": "Con eccedenza",
-          "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
           "perche": "Va usata solo dove un valore può davvero superare il tetto, come un consumo oltre soglia."
         },
         {
@@ -102,7 +102,7 @@
         },
         {
           "voce": "Segmento extra",
-          "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
           "perche": "Esiste solo con `layout=overlap-extra`."
         }
       ]
@@ -113,8 +113,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Con `layout=overlap` metti per primo il valore più lungo, nella tinta più chiara: nel kit lo stimato è chiaro e sta sotto, il reale è scuro e sta sopra.",
-            "fonte": "Dal kit",
+            "testo": "Con `layout=overlap` metti per primo il valore più lungo, nella tinta più chiara: nel kit HTML lo stimato è chiaro e sta sotto, il reale è scuro e sta sopra.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "progress-bar",
               "valori": {
@@ -131,7 +131,7 @@
         {
           "fare": {
             "testo": "Per un valore oltre il totale usa `layout=overlap-extra`: la barra resta nella colonna e l’eccedenza si legge oltre il separatore.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "progress-bar",
               "valori": {
@@ -153,7 +153,7 @@
         {
           "fare": {
             "testo": "In un flusso a passi usa lo `stepper`, che porta la barra insieme alla label.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {
@@ -164,7 +164,7 @@
         }
       ],
       "buone_pratiche": [
-        "Scrivi il valore anche in testo: nel kit la label del segmento non si vede, ma lo screen reader la legge.",
+        "Scrivi il valore anche in testo: nel kit HTML la label del segmento non si vede, ma lo screen reader la legge.",
         "Il track occupa tutta la colonna: per una barra più corta stringi la colonna, non il componente.",
         "Scrivi il numero accanto alla barra: la lunghezza dà l’ordine di grandezza, non il dato."
       ]
@@ -200,7 +200,7 @@
       ]
     },
     "uso": {
-      "intro": "Lo `stepper` compare in 3 pagine del kit, cioè nei tre flussi a passi.",
+      "intro": "Lo `stepper` compare in 3 pagine del kit HTML, cioè nei tre flussi a passi.",
       "righe": [
         {
           "voce": "Passo del flusso",
@@ -216,7 +216,7 @@
         {
           "fare": {
             "testo": "Riempi la barra in base al passo: con 1 di 5 è al 20%, e cresce di un quinto a ogni schermata.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "stepper",
               "valori": {}
@@ -231,7 +231,7 @@
         {
           "fare": {
             "testo": "Metti lo `stepper` nella sua sezione, sopra il contenitore del form e nella stessa colonna.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {
@@ -323,11 +323,11 @@
       ]
     },
     "uso": {
-      "intro": "Nessuna delle schermate censite usa `steps`: nel kit lo usa la ricerca delle spedizioni, che il censimento non comprende.",
+      "intro": "Nessuna delle schermate censite usa `steps`: nel kit HTML lo usa la ricerca delle spedizioni, che il censimento non comprende.",
       "righe": [
         {
           "voce": "Elenco completo",
-          "pagine": "Nessuna pagina censita: nel kit sta in Cerca spedizioni, fuori dal censimento.",
+          "pagine": "Nessuna pagina censita: nel kit HTML sta in Cerca spedizioni, fuori dal censimento.",
           "perche": "Chi segue una spedizione vuole sapere dov’è adesso e da dove è passata."
         }
       ]
@@ -339,7 +339,7 @@
         {
           "fare": {
             "testo": "Segna un solo stato attuale; quelli superati restano bianchi con bordo blu, e la linea blu scende da lì verso l’origine.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": ".steps-item",
               "valori": {
@@ -356,7 +356,7 @@
         {
           "fare": {
             "testo": "Metti in cima gli stati mancanti, in grigio: si vede subito quanti passaggi restano prima della consegna.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": ".steps-item",
               "valori": {
@@ -372,10 +372,10 @@
         }
       ],
       "buone_pratiche": [
-        "Nel kit l’elenco sta dietro «Dettagli spedizione», sotto una barra di sintesi: prima il riepilogo, poi la storia a richiesta.",
+        "Nel kit HTML l’elenco sta dietro «Dettagli spedizione», sotto una barra di sintesi: prima il riepilogo, poi la storia a richiesta.",
         "Lo stato attuale pulsa fino alla consegna; a spedizione consegnata il pallino è fermo.",
         "Scrivi luogo, data e ora nello stesso ordine in ogni item.",
-        "Dichiara l’ordine anche a chi non vede i pallini: nel kit un testo per screen reader avvisa che l’ordine è inverso."
+        "Dichiara l’ordine anche a chi non vede i pallini: nel kit HTML un testo per screen reader avvisa che l’ordine è inverso."
       ]
     }
   },
@@ -404,12 +404,12 @@
           "set": "profile-completion-ring",
           "valori": {},
           "chip": [],
-          "testo": "Un cerchio di 50 px con la percentuale al centro. Nel kit compare al 100%."
+          "testo": "Un cerchio di 50 px con la percentuale al centro. Nel kit HTML compare al 100%."
         }
       ]
     },
     "uso": {
-      "intro": "Il `profile-completion-ring` compare in 1 pagina del kit.",
+      "intro": "Il `profile-completion-ring` compare in 1 pagina del kit HTML.",
       "righe": [
         {
           "voce": "Anello con percentuale",
@@ -424,8 +424,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Affianca all’anello il livello in testo e la stessa percentuale: nel kit c’è il nome del livello seguito da «(100%)».",
-            "fonte": "Dal kit",
+            "testo": "Affianca all’anello il livello in testo e la stessa percentuale: nel kit HTML c’è il nome del livello seguito da «(100%)».",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "profile-completion-ring",
               "valori": {}
@@ -453,7 +453,7 @@
       "buone_pratiche": [
         "Metti vicino all’anello l’azione che lo fa crescere.",
         "Scrivi la percentuale come numero intero: su un cerchio di 50 px i decimali non si leggono.",
-        "Il kit mostra solo il profilo completo: per valori intermedi verifica la resa prima di comporre."
+        "Il kit HTML mostra solo il profilo completo: per valori intermedi verifica la resa prima di comporre."
       ]
     }
   }

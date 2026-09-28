@@ -76,32 +76,32 @@
     ]
   },
   "uso": {
-    "intro": "La select non compare in nessuna pagina del sito: il kit la mostra solo nella vetrina dei form, in tre configurazioni (placeholder, disabilitata, errore).",
+    "intro": "La select non compare in nessuna pagina del sito: il kit HTML la mostra solo nella vetrina dei form, in tre configurazioni (placeholder, disabilitata, errore).",
     "righe": [
       {
         "voce": "Placeholder",
-        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
         "perche": "Nelle pagine le scelte da un elenco chiuso usano radio e checkbox."
       },
       {
         "voce": "Valore scelto",
         "pagine": "Nessuna pagina.",
-        "perche": "Il kit non mostra lo stato dopo la scelta."
+        "perche": "Il kit HTML non mostra lo stato dopo la scelta."
       },
       {
         "voce": "Errore",
-        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
         "perche": "Mostra il feedback di errore, identico a quello dei campi di testo."
       },
       {
         "voce": "Disabilitata",
-        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
-        "perche": "Serve nei form a cascata, che le pagine del kit non hanno."
+        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+        "perche": "Serve nei form a cascata, che le pagine del kit HTML non hanno."
       },
       {
         "voce": "Con helper text",
         "pagine": "Nessuna pagina.",
-        "perche": "Il kit non lo usa: accendilo solo se aiuta a scegliere."
+        "perche": "Il kit HTML non lo usa: accendilo solo se aiuta a scegliere."
       }
     ]
   },
@@ -111,8 +111,8 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Parti dal placeholder: nel kit la prima opzione è «Scegli un’opzione», senza valore.",
-          "fonte": "Dal kit",
+          "testo": "Parti dal placeholder: nel kit HTML la prima opzione è «Scegli un’opzione», senza valore.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "select",
             "valori": {

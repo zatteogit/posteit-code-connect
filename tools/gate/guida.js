@@ -50,7 +50,7 @@ function chipNode(s) {
   else if (/:off$/.test(s)) { tipo = 'boolean-off'; nome = s.slice(0, -4) }
   else if (/^slot:/.test(s)) { tipo = 'slot'; nome = s.slice(5) }
   else if (/^text:/.test(s)) { tipo = 'text'; nome = s.slice(5) }
-  else if (/^mode:/.test(s)) { tipo = 'mode'; nome = s.slice(5) }
+  else if (/^mode:/.test(s)) { tipo = 'mode'; nome = 'Responsive'; val = s.slice(5) }   // collection · modo
   else if (s.includes('=')) {
     const [a, b] = s.split('='); nome = a
     if (b.toLowerCase() in BOOL) tipo = BOOL[b.toLowerCase()] ? 'variant-on' : 'variant-off'; else val = b
@@ -69,7 +69,14 @@ function nomeVero(v) {
   const n = [...assi, ...on, ...off].join(' · ')
   return n || v.set   // senza pillole: il nome del set
 }
-function riempiChip(frame, chips) { for (const c of [...frame.children]) c.remove(); for (const s of chips) frame.appendChild(chipNode(s)) }
+// stesso asse o stessa collection: una pillola sola coi valori uniti (rilievo dell'utente, 28/09)
+function riempiChip(frame, chips) {
+  for (const c of [...frame.children]) c.remove()
+  const g = {}, ord = []
+  for (const s of chips) { const m = s.match(/^(mode):(.+)$/) || s.match(/^([^:=]+)=(.+)$/)
+    if (m && !(m[2].toLowerCase() in BOOL)) { const k = m[1]; if (!g[k]) { g[k] = []; ord.push({ k }) } g[k].push(m[2]) } else ord.push({ s }) }
+  for (const o of ord) frame.appendChild(chipNode(o.s || (o.k === 'mode' ? 'mode:' : o.k + '=') + g[o.k].join(' · ')))
+}
 // i set si cercano su tutte le page: chiave = nome del set (o del componente senza set)
 const SETS = {}
 for (const p of figma.root.children) {
@@ -232,7 +239,7 @@ for (const S of SPECS) {
   mod.remove()
   // da fare, da evitare
   const df = S.da_fare
-  const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || '«Dal kit»: il sito fa così. «Raccomandazione»: è una scelta di progetto.')
+  const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || '«Dal kit HTML»: il sito fa così. «Raccomandazione»: è una scelta di progetto.')
   for (const cp of df.coppie) {
     const p = T.pair.clone(); cd.appendChild(p)
     p.counterAxisAlignItems = 'MIN'

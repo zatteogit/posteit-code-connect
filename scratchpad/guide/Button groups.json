@@ -120,12 +120,12 @@
      "shape=round",
      "Selected=true"
     ],
-    "testo": "Nel kit sono il filtro del periodo nei movimenti di carte e conti («Ultimi 7 giorni», «Ultimo mese», «Ultimi 3 mesi»): una sola attiva, e a xs la fila scorre in orizzontale invece di andare a capo."
+    "testo": "Nel kit HTML sono il filtro del periodo nei movimenti di carte e conti («Ultimi 7 giorni», «Ultimo mese», «Ultimi 3 mesi»): una sola attiva, e a xs la fila scorre in orizzontale invece di andare a capo."
    }
   ]
  },
  "uso": {
-  "intro": "`button-group` compare in 4 pagine del kit e i gruppi di chip in altre 4: servono nei flussi e nella ricerca.",
+  "intro": "`button-group` compare in 4 pagine del kit HTML e i gruppi di chip in altre 4: servono nei flussi e nella ricerca.",
   "righe": [
    {
     "voce": "Avanti e indietro",
@@ -144,13 +144,13 @@
    },
    {
     "voce": "Allineati a sinistra",
-    "pagine": "Nessuna pagina del kit.",
+    "pagine": "Nessuna pagina del kit HTML.",
     "perche": "Serve per le azioni in fondo a un blocco di contenuto allineato a sinistra."
    },
    {
     "voce": "Centrati",
-    "pagine": "Nessuna pagina del kit.",
-    "perche": "Il kit prevede l’allineamento centrato, ma nessuna pagina lo compone con questo set."
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Il kit HTML prevede l’allineamento centrato, ma nessuna pagina lo compone con questo set."
    },
    {
     "voce": "Chip a scelta unica",
@@ -181,7 +181,7 @@
    {
     "fare": {
      "testo": "Nei form usa `align=flow`: il primario sta a destra e a xs passa in cima.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "button-group",
       "valori": {
@@ -200,8 +200,8 @@
    },
    {
     "fare": {
-     "testo": "Per avere i bottoni in colonna a xs scegli `layout=stacked`: nel kit vanno in colonna anche quando in riga ci starebbero.",
-     "fonte": "Dal kit",
+     "testo": "Per avere i bottoni in colonna a xs scegli `layout=stacked`: nel kit HTML vanno in colonna anche quando in riga ci starebbero.",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "button-group",
       "valori": {
@@ -221,7 +221,7 @@
    {
     "fare": {
      "testo": "Se le chip non stanno in una riga, lasciale scorrere in orizzontale.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "button-group-chip",
       "valori": {

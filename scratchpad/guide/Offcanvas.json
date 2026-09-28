@@ -13,7 +13,7 @@
     "intro": "Il pannello con titolo, blocchi di contenuto e chiusura."
   },
   "configurazioni": {
-    "intro": "Il kit usa quattro pannelli con la stessa struttura. Cambiano l’header, la forma della chiusura e la presenza di un secondo livello.",
+    "intro": "Il kit HTML usa quattro pannelli con la stessa struttura. Cambiano l’header, la forma della chiusura e la presenza di un secondo livello.",
     "voci": [
       {
         "nome": "Assistenza",
@@ -53,7 +53,7 @@
         "chip": [
           "close-disc:on"
         ],
-        "testo": "Senza header e con la chiusura nel cerchio bianco. Nel kit è la forma dei due pannelli dell’area personale."
+        "testo": "Senza header e con la chiusura nel cerchio bianco. Nel kit HTML è la forma dei due pannelli dell’area personale."
       },
       {
         "nome": "Secondo livello",
@@ -107,7 +107,7 @@
       {
         "fare": {
           "testo": "Cambia il contenuto, non il pannello: assistenza, siti, profilo e bacheca sono lo stesso `offcanvas` con slot diversi.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "offcanvas",
             "valori": {
@@ -126,7 +126,7 @@
       {
         "fare": {
           "testo": "Tieni sempre una chiusura visibile: la X semplice o quella nel cerchio.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
@@ -144,7 +144,7 @@
       {
         "fare": {
           "testo": "Lascia la spaziatura verticale alle voci del pannello: ognuna porta il suo margine inferiore, anche l’ultima.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
@@ -155,7 +155,7 @@
       }
     ],
     "buone_pratiche": [
-      "Il lato non è una property: aiuto e utente entrano da destra, i siti del gruppo da sinistra, come nel kit.",
+      "Il lato non è una property: aiuto e utente entrano da destra, i siti del gruppo da sinistra, come nel kit HTML.",
       "Scrivi nel titolo il compito in una parola: Assistenza, Bacheca, I nostri siti.",
       "Cambia nome e livello del profilo dalle property `Profile name` e `Profile level`, senza staccare il testo.",
       "Metti sotto il pannello lo scrim con `type=offcanvas`."

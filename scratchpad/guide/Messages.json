@@ -108,13 +108,13 @@
       },
       {
         "voce": "Conferma in pagina",
-        "pagine": "Nessuna pagina del kit.",
+        "pagine": "Nessuna pagina del kit HTML.",
         "perche": "Nessuna pagina conferma un’azione in pagina: gli esiti dei flussi passano da `outcome`."
       },
       {
         "voce": "Grande con titolo",
-        "pagine": "Nessuna pagina del kit.",
-        "perche": "È il formato degli avvisi articolati, che nelle pagine del kit non compaiono."
+        "pagine": "Nessuna pagina del kit HTML.",
+        "perche": "È il formato degli avvisi articolati, che nelle pagine del kit HTML non compaiono."
       },
       {
         "voce": "Piccolo informativo",
@@ -123,7 +123,7 @@
       },
       {
         "voce": "Nota nel form",
-        "pagine": "Nessuna pagina del kit.",
+        "pagine": "Nessuna pagina del kit HTML.",
         "perche": "Serve dove un form deve spiegare condizioni lunghe prima dei campi."
       }
     ]
@@ -139,8 +139,8 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Dai al messaggio la CTA oppure la chiusura, non tutte e due: nel kit chi chiede un’azione non si chiude, e viceversa.",
-          "fonte": "Dal kit",
+          "testo": "Dai al messaggio la CTA oppure la chiusura, non tutte e due: nel kit HTML chi chiede un’azione non si chiude, e viceversa.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "box-message-default-medium",
             "valori": {
@@ -166,7 +166,7 @@
       {
         "fare": {
           "testo": "In un form metti l’errore sopra i campi e fai puntare la CTA al campo da correggere.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
@@ -178,7 +178,7 @@
       {
         "fare": {
           "testo": "Per un testo con titolo e più paragrafi usa il grande, con il testo nello slot del suo stato.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "box-message-default-large",
             "valori": {

@@ -92,7 +92,7 @@
     ]
   },
   "uso": {
-    "intro": "Il tag compare in 1 pagina del sito, Il tuo profilo, con il tono `success`; il kit mostra gli altri toni nella vetrina dei form.",
+    "intro": "Il tag compare in 1 pagina del sito, Il tuo profilo, con il tono `success`; il kit HTML mostra gli altri toni nella vetrina dei form.",
     "righe": [
       {
         "voce": "Esito positivo",
@@ -101,22 +101,22 @@
       },
       {
         "voce": "Base",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "La vetrina mostra tutti i toni."
       },
       {
         "voce": "Attenzione",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "La vetrina mostra tutti i toni."
       },
       {
         "voce": "Errore",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "La vetrina mostra tutti i toni."
       },
       {
         "voce": "Informativo",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "La vetrina mostra tutti i toni."
       },
       {
@@ -138,7 +138,7 @@
       {
         "fare": {
           "testo": "Tieni la label a una o due parole: il tag non va a capo.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": ".tag",
             "valori": {
@@ -148,7 +148,7 @@
         },
         "evitare": {
           "testo": "Scriverci una frase: il tag si allunga su una riga sola fino a uscire dalla card.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       },
@@ -173,7 +173,7 @@
     "buone_pratiche": [
       "Scrivi lo stato nella label: il colore da solo non basta a chi non distingue i toni.",
       "Metti un tag per elemento: se ne servono due, uno dei due è probabilmente testo.",
-      "Accanto a un titolo il kit allinea il tag alla prima riga: non spostarlo a mano.",
+      "Accanto a un titolo il kit HTML allinea il tag alla prima riga: non spostarlo a mano.",
       "Per spiegare qualcosa usa un `box-message`, non un tag."
     ]
   }

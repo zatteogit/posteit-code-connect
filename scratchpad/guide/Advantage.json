@@ -15,7 +15,7 @@
     "intro": null
   },
   "configurazioni": {
-    "intro": "Cinque template, uno per ogni pagina concept del kit, più la riga e il box che li riempiono.",
+    "intro": "Cinque template, uno per ogni pagina concept del kit HTML, più la riga e il box che li riempiono.",
     "voci": [
       {
         "nome": "Base",
@@ -175,7 +175,7 @@
       {
         "fare": {
           "testo": "Imposta `value-emphasis` in base al concept della pagina: acceso in Concept A, spento in Concept B.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "advantage-detail-spec-boxed",
             "valori": {
@@ -193,7 +193,7 @@
       {
         "fare": {
           "testo": "Nel template `tabella` metti il prezzo nell’ultima riga, senza filetto sotto.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "advantage-detail-spec-row",
             "valori": {

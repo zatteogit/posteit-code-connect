@@ -22,7 +22,7 @@
     ]
   },
   "uso": {
-    "intro": "Il divider compare in una pagina del kit.",
+    "intro": "Il divider compare in una pagina del kit HTML.",
     "righe": [
       {
         "voce": "Separatore",
@@ -37,8 +37,8 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Nei form usalo per chiudere un gruppo di campi, come fa il kit sotto ogni fieldset, con 8 px di spazio sopra.",
-          "fonte": "Dal kit",
+          "testo": "Nei form usalo per chiudere un gruppo di campi, come fa il kit HTML sotto ogni fieldset, con 8 px di spazio sopra.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "divider-separator",
             "valori": {}

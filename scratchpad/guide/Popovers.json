@@ -25,7 +25,7 @@
     "chip": [
      "placement=top"
     ],
-    "testo": "È il valore di default di `placement`, e nel kit il lato più usato."
+    "testo": "È il valore di default di `placement`, e nel kit HTML il lato più usato."
    },
    {
     "nome": "Popover sotto",
@@ -61,7 +61,7 @@
     "chip": [
      "has-title:on"
     ],
-    "testo": "Il titolo sta sopra il testo, separato da un filetto chiaro da bordo a bordo. Nel kit il CSS c’è ma nessuna pagina lo usa: tutti i popover sono di solo testo."
+    "testo": "Il titolo sta sopra il testo, separato da un filetto chiaro da bordo a bordo. Nel kit HTML il CSS c’è ma nessuna pagina lo usa: tutti i popover sono di solo testo."
    }
   ]
  },
@@ -70,13 +70,13 @@
   "righe": [
    {
     "voce": "Popover sopra",
-    "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
+    "pagine": "Nessuna pagina: nel kit HTML il popover compare solo nella vetrina dei componenti.",
     "perche": "Spiega un comando senza portare altrove."
    },
    {
     "voce": "Con titolo",
-    "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
-    "perche": "Nel kit è la versione che si chiude con un clic fuori dal box."
+    "pagine": "Nessuna pagina: nel kit HTML il popover compare solo nella vetrina dei componenti.",
+    "perche": "Nel kit HTML è la versione che si chiude con un clic fuori dal box."
    }
   ]
  },
@@ -86,8 +86,8 @@
   "coppie": [
    {
     "fare": {
-     "testo": "Scrivi poco: nel kit il testo sta in una colonna larga 140 px.",
-     "fonte": "Dal kit",
+     "testo": "Scrivi poco: nel kit HTML il testo sta in una colonna larga 140 px.",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "popover",
       "valori": {

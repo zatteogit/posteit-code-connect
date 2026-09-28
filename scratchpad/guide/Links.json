@@ -89,7 +89,7 @@
     ]
   },
   "uso": {
-    "intro": "`link` compare in 13 pagine del kit; `link-lever` e `link-icon` in nessuna.",
+    "intro": "`link` compare in 13 pagine del kit HTML; `link-lever` e `link-icon` in nessuna.",
     "righe": [
       {
         "voce": "Icona prima",
@@ -108,17 +108,17 @@
       },
       {
         "voce": "Lever a riposo",
-        "pagine": "Nessuna pagina del kit.",
+        "pagine": "Nessuna pagina del kit HTML.",
         "perche": "Nelle pagine la riga di lever è `navigation-lever-strip`, sulla page Wayfinding."
       },
       {
         "voce": "Lever attivo",
-        "pagine": "Nessuna pagina del kit.",
+        "pagine": "Nessuna pagina del kit HTML.",
         "perche": "Anche lo stato attivo, nelle pagine, arriva da `navigation-lever-strip`."
       },
       {
         "voce": "Link di sola icona",
-        "pagine": "Nessuna pagina del kit.",
+        "pagine": "Nessuna pagina del kit HTML.",
         "perche": "Esiste per gli elenchi di icone in riga."
       }
     ]
@@ -130,7 +130,7 @@
       {
         "fare": {
           "testo": "Allinea il link a filo del testo che lo precede: non ha padding ed è alto 24 px.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "link",
             "valori": {
@@ -148,7 +148,7 @@
       {
         "fare": {
           "testo": "Lascia la sottolineatura all’hover: a riposo il link si riconosce dal blu e dal semibold.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {

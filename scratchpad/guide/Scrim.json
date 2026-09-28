@@ -10,7 +10,7 @@
   "classi": "#overlay · .overlay · .modal-backdrop",
   "anatomia": null,
   "configurazioni": {
-    "intro": "Due configurazioni, perché nel kit sono due elementi diversi: una per l’offcanvas, una per il modal.",
+    "intro": "Due configurazioni, perché nel kit HTML sono due elementi diversi: una per l’offcanvas, una per il modal.",
     "voci": [
       {
         "nome": "Scrim offcanvas",
@@ -58,7 +58,7 @@
       {
         "fare": {
           "testo": "Usa lo scrim del livello che apri: `type=offcanvas` sotto un pannello, `type=modal` sotto un modal.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": ".scrim",
             "valori": {
@@ -75,7 +75,7 @@
       {
         "fare": {
           "testo": "Stendi lo scrim su tutta la tavola, header compreso.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": ".scrim",
             "valori": {
@@ -92,7 +92,7 @@
     ],
     "buone_pratiche": [
       "Usa uno scrim per volta, sotto il livello più alto.",
-      "Non mettere contenuti né colori di marca nello scrim: l’opacità è quella del kit, 50%.",
+      "Non mettere contenuti né colori di marca nello scrim: l’opacità è quella del kit HTML, 50%.",
       "Nella tavola lo scrim sta fra la pagina e il livello aperto, mai sopra."
     ]
   }

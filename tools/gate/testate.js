@@ -35,7 +35,7 @@ const DESC = {
   'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
   'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
   'Tabs': 'Schede orizzontali e verticali.',
-  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
+  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori. Lavori in corso (WIP): la famiglia non è ancora completa né verificata sul kit HTML, e può cambiare.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',

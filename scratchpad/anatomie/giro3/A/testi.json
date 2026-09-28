@@ -25,11 +25,11 @@
  },
  {
   "xid": "24036:2086",
-  "testo": "Va a capo senza limite di righe e a xs si centra con il logo. Nel kit a lg cresce di corpo, come nelle altre intestazioni."
+  "testo": "Va a capo senza limite di righe e a xs si centra con il logo. Nel kit HTML a lg cresce di corpo, come nelle altre intestazioni."
  },
  {
   "xid": "24036:2089",
-  "testo": "L’asse `breakpoint` sceglie fra `breakpoint=xs`, `breakpoint=sm` e `breakpoint=md-lg`: cambiano allineamento e altezza del logo, il markup no. Nel kit c’è su una pagina sola, Brand."
+  "testo": "L’asse `breakpoint` sceglie fra `breakpoint=xs`, `breakpoint=sm` e `breakpoint=md-lg`: cambiano allineamento e altezza del logo, il markup no. Nel kit HTML c’è su una pagina sola, Brand."
  },
  {
   "xid": "23851:702",
@@ -85,7 +85,7 @@
  },
  {
   "xid": "24036:165711",
-  "testo": "Va a capo liberamente e a lg cresce di corpo. Si scrive in `subtitle`; la property `has subtitle` lo toglie, come nei passi di registrazione del kit."
+  "testo": "Va a capo liberamente e a lg cresce di corpo. Si scrive in `subtitle`; la property `has subtitle` lo toglie, come nei passi di registrazione del kit HTML."
  },
  {
   "xid": "24036:165714",
@@ -93,7 +93,7 @@
  },
  {
   "xid": "24036:165717",
-  "testo": "`content-pattern` accende l’onda azzurra che sporge sotto la sezione, su cui si appoggia il pannello che segue. A xs il kit non la disegna. Di default è spenta."
+  "testo": "`content-pattern` accende l’onda azzurra che sporge sotto la sezione, su cui si appoggia il pannello che segue. A xs il kit HTML non la disegna. Di default è spenta."
  },
  {
   "xid": "24036:165865",
@@ -349,7 +349,7 @@
  },
  {
   "xid": "23834:853",
-  "testo": "Lo slot `Items` tiene le chip in fila, quante ne servono. Nel kit la fila scorre in orizzontale quando non ci stanno; in Figma il gruppo taglia ciò che esce."
+  "testo": "Lo slot `Items` tiene le chip in fila, quante ne servono. Nel kit HTML la fila scorre in orizzontale quando non ci stanno; in Figma il gruppo taglia ciò che esce."
  },
  {
   "xid": "23835:178",
@@ -509,7 +509,7 @@
  },
  {
   "xid": "23851:1662",
-  "testo": "Il bordo ondulato in coda chiude lo sfondo sotto l’ultima sezione. L’asse `pattern` sceglie `pattern=01`, `pattern=02` o `pattern=none`, senza bordi, come nella maggior parte del kit."
+  "testo": "Il bordo ondulato in coda chiude lo sfondo sotto l’ultima sezione. L’asse `pattern` sceglie `pattern=01`, `pattern=02` o `pattern=none`, senza bordi, come nella maggior parte del kit HTML."
  },
  {
   "xid": "24036:164243",
@@ -545,7 +545,7 @@
  },
  {
   "xid": "24036:164487",
-  "testo": "Lo slot `columns` accoglie le colonne: in riga con `breakpoint=sm-md-lg`, in colonna con `breakpoint=xs`, come le colonne piene del kit a xs."
+  "testo": "Lo slot `columns` accoglie le colonne: in riga con `breakpoint=sm-md-lg`, in colonna con `breakpoint=xs`, come le colonne piene del kit HTML a xs."
  },
  {
   "xid": "24036:164573",
@@ -597,7 +597,7 @@
  },
  {
   "xid": "23851:1848",
-  "testo": "Con `legend=label-like` la legend si vede come una label sopra i campi; con `legend=hidden` la legge solo lo screen reader, come nella maggior parte dei form del kit. Si scrive in `Legend`."
+  "testo": "Con `legend=label-like` la legend si vede come una label sopra i campi; con `legend=hidden` la legge solo lo screen reader, come nella maggior parte dei form del kit HTML. Si scrive in `Legend`."
  },
  {
   "xid": "23851:1851",
@@ -621,7 +621,7 @@
  },
  {
   "xid": "23851:1757",
-  "testo": "Con `breakpoint=xs` i campi vanno in colonna, uno per riga, come nel kit sotto sm; con `breakpoint=sm-md-lg` stanno affiancati."
+  "testo": "Con `breakpoint=xs` i campi vanno in colonna, uno per riga, come nel kit HTML sotto sm; con `breakpoint=sm-md-lg` stanno affiancati."
  },
  {
   "xid": "24036:168828",

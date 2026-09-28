@@ -8,7 +8,7 @@
   ],
   "occhiello": "CONTENT SECTIONS  ·  CONTENT",
   "titolo": "Hero",
-  "intro": "Il blocco che apre la pagina e presenta un prodotto o un tema, con immagine e vantaggi. `hero-intro` apre le pagine prodotto e si configura con due assi: `concept`, che decide fondo e tono, e `columns`, che decide quanto spazio prende il testo. `hero-homepage` e `hero-content-double` sono caroselli, da usare solo dove li mette il kit.",
+  "intro": "Il blocco che apre la pagina e presenta un prodotto o un tema, con immagine e vantaggi. `hero-intro` apre le pagine prodotto e si configura con due assi: `concept`, che decide fondo e tono, e `columns`, che decide quanto spazio prende il testo. `hero-homepage` e `hero-content-double` sono caroselli, da usare solo dove li mette il kit HTML.",
   "classi": "#content-abstract · .concept-a · .concept-b · .mode-promo · #content-abstract-hero · .display-pop",
   "anatomia": {
     "blocco": "hero-intro anatomy",
@@ -112,7 +112,7 @@
     ]
   },
   "uso": {
-    "intro": "La famiglia compare in 23 pagine del kit, e `hero-intro` da solo in 18.",
+    "intro": "La famiglia compare in 23 pagine del kit HTML, e `hero-intro` da solo in 18.",
     "righe": [
       {
         "voce": "Concept A",
@@ -162,8 +162,8 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Scegli il concept in base alla pagina e mantienilo: nel kit il concept non tocca i blocchi sotto, quindi si vede solo nell’hero.",
-          "fonte": "Dal kit",
+          "testo": "Scegli il concept in base alla pagina e mantienilo: nel kit HTML il concept non tocca i blocchi sotto, quindi si vede solo nell’hero.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "hero-intro",
             "valori": {
@@ -194,7 +194,7 @@
       {
         "fare": {
           "testo": "Con `concept=b` accendi `show-bubbles`: sono le bolle a distinguere il concept B, non il fondo.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "hero-intro",
             "valori": {
@@ -205,8 +205,8 @@
           }
         },
         "evitare": {
-          "testo": "Accendere le bolle sui promo: su Concept B (Base) il kit le esclude, e sopra un’offerta distraggono dal prezzo.",
-          "fonte": "Dal kit",
+          "testo": "Accendere le bolle sui promo: su Concept B (Base) il kit HTML le esclude, e sopra un’offerta distraggono dal prezzo.",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       }

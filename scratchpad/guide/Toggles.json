@@ -116,7 +116,7 @@
     ]
   },
   "uso": {
-    "intro": "Checkbox e radio compaiono in 3 pagine, il gruppo in 1; switch, box di scelta e `square-control` non compaiono in nessuna pagina, e il kit li mostra solo nella vetrina dei form.",
+    "intro": "Checkbox e radio compaiono in 3 pagine, il gruppo in 1; switch, box di scelta e `square-control` non compaiono in nessuna pagina, e il kit HTML li mostra solo nella vetrina dei form.",
     "righe": [
       {
         "voce": "Checkbox",
@@ -130,27 +130,27 @@
       },
       {
         "voce": "Gruppo in colonna",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "Le pagine del kit non hanno domande con più di due risposte."
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+        "perche": "Le pagine del kit HTML non hanno domande con più di due risposte."
       },
       {
         "voce": "Radio in errore",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "È lo stato dopo un invio incompleto, che le pagine del kit non mostrano."
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+        "perche": "È lo stato dopo un invio incompleto, che le pagine del kit HTML non mostrano."
       },
       {
         "voce": "Switch",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "Nessuna pagina ha impostazioni con effetto immediato."
       },
       {
         "voce": "Box di scelta",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "Serve alla scelta del metodo di pagamento, che le pagine del kit non hanno."
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+        "perche": "Serve alla scelta del metodo di pagamento, che le pagine del kit HTML non hanno."
       },
       {
         "voce": "Square control",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "Serve per scelte visive brevi, che nessuna pagina propone."
       }
     ]
@@ -162,7 +162,7 @@
       {
         "fare": {
           "testo": "Per una scelta Sì/No affianca i due radio con `layout=inline`.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "toggle-group",
             "valori": {
@@ -180,7 +180,7 @@
       {
         "fare": {
           "testo": "Nel box di scelta rendi cliccabile tutta la card: quella selezionata ha il bordo blu di 2 px e il fondo chiaro.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "toggle-boxed-group",
             "valori": {

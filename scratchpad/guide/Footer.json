@@ -14,7 +14,7 @@
     "intro": "La parte gialla cambia con l’ambito, quella azzurra resta uguale."
   },
   "configurazioni": {
-    "intro": "L’asse `area` decide che cosa porta la parte gialla; la property `show-top-band` la spegne quando la pagina non deve rimandare altrove. Le configurazioni sono sei, e una non ha riscontro nel kit.",
+    "intro": "L’asse `area` decide che cosa porta la parte gialla; la property `show-top-band` la spegne quando la pagina non deve rimandare altrove. Le configurazioni sono sei, e una non ha riscontro nel kit HTML.",
     "voci": [
       {
         "nome": "Pubblico",
@@ -77,7 +77,7 @@
         "chip": [
           "area=funnel"
         ],
-        "testo": "Il footer senza il marchio «Crescere sostenibili», per i funnel dispositivi. Il kit non lo rende: usalo solo dove il flusso lo chiede."
+        "testo": "Il footer senza il marchio «Crescere sostenibili», per i funnel dispositivi. Il kit HTML non lo rende: usalo solo dove il flusso lo chiede."
       },
       {
         "nome": "Milano Cortina",
@@ -94,7 +94,7 @@
     ]
   },
   "uso": {
-    "intro": "Il footer chiude 47 pagine del kit, più la pagina Milano Cortina con la sua variante.",
+    "intro": "Il footer chiude 47 pagine del kit HTML, più la pagina Milano Cortina con la sua variante.",
     "righe": [
       {
         "voce": "Pubblico",
@@ -135,7 +135,7 @@
       {
         "fare": {
           "testo": "Per togliere i link del sito cambia `area`: la parte azzurra resta identica in ogni ambito.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "footer",
             "valori": {
@@ -153,7 +153,7 @@
       {
         "fare": {
           "testo": "A xs e sm usa la variante del loro breakpoint: le colonne diventano accordion.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "footer",
             "valori": {
@@ -164,14 +164,14 @@
         },
         "evitare": {
           "testo": "Usare `breakpoint=md` in una tavola xs: le colonne si schiacciano in una forma che il sito a quella larghezza non mostra.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       },
       {
         "fare": {
           "testo": "Spegni `show-top-band` solo dove la pagina deve tenere l’utente sul compito, come il login.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "footer",
             "valori": {

@@ -51,7 +51,7 @@
      "style=bordered",
      "caption=top"
     ],
-    "testo": "Con `style=bordered` ogni cella ha il bordo e la caption sta sopra: è la forma delle tabelle del kit."
+    "testo": "Con `style=bordered` ogni cella ha il bordo e la caption sta sopra: è la forma delle tabelle del kit HTML."
    },
    {
     "nome": "Tabella striped",
@@ -93,12 +93,12 @@
   ]
  },
  "uso": {
-  "intro": "Le tabelle compaiono in 1 pagina del sito, Approfondimento; il kit le mostra anche nella vetrina dei form.",
+  "intro": "Le tabelle compaiono in 1 pagina del sito, Approfondimento; il kit HTML le mostra anche nella vetrina dei form.",
   "righe": [
    {
     "voce": "Contenitore con scroll",
     "pagine": "Approfondimento: 1 pagina.",
-    "perche": "A xs le tabelle del kit sono più larghe della colonna."
+    "perche": "A xs le tabelle del kit HTML sono più larghe della colonna."
    },
    {
     "voce": "Tabella bordered",
@@ -112,8 +112,8 @@
    },
    {
     "voce": "Tabella striped",
-    "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-    "perche": "Nessuna pagina del kit la usa: resta disponibile per le tabelle con righe lunghe."
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Nessuna pagina del kit HTML la usa: resta disponibile per le tabelle con righe lunghe."
    }
   ]
  },
@@ -128,8 +128,8 @@
   "coppie": [
    {
     "fare": {
-     "testo": "Metti sempre la tabella dentro `table-responsive-viewport`: nel kit non esiste una tabella senza contenitore.",
-     "fonte": "Dal kit",
+     "testo": "Metti sempre la tabella dentro `table-responsive-viewport`: nel kit HTML non esiste una tabella senza contenitore.",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "table-responsive-viewport",
       "valori": {
@@ -152,7 +152,7 @@
    {
     "fare": {
      "testo": "Per una caption che resti ferma usa `figure-table`.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "figure-table",
       "valori": {
@@ -162,7 +162,7 @@
     },
     "evitare": {
      "testo": "Mettere la fonte nella caption di `table`: scorre con la tabella e a xs esce dallo schermo.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "table",
       "valori": {

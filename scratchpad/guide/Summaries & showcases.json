@@ -109,26 +109,26 @@
       ]
     },
     "uso": {
-      "intro": "Il box non compare in nessuna pagina del sito: il kit lo mostra solo nella vetrina dei form. Il campo compare anche nel profilo, la specializzazione nelle pagine Conti e Carte.",
+      "intro": "Il box non compare in nessuna pagina del sito: il kit HTML lo mostra solo nella vetrina dei form. Il campo compare anche nel profilo, la specializzazione nelle pagine Conti e Carte.",
       "righe": [
         {
           "voce": "Dentro un panel",
-          "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
           "perche": "Le quattro `family` sono nella vetrina, una sotto l’altra."
         },
         {
           "voce": "Box grigio",
-          "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
           "perche": "Le quattro `family` sono nella vetrina, una sotto l’altra."
         },
         {
           "voce": "Box azzurro",
-          "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
           "perche": "Le quattro `family` sono nella vetrina, una sotto l’altra."
         },
         {
           "voce": "Ricevuta",
-          "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
           "perche": "Le quattro `family` sono nella vetrina, una sotto l’altra."
         },
         {
@@ -138,7 +138,7 @@
         },
         {
           "voce": "Campo mascherato",
-          "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+          "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
           "perche": "È la password nel riepilogo delle credenziali."
         },
         {
@@ -165,7 +165,7 @@
         {
           "fare": {
             "testo": "Dentro un panel usa `family=default`: il bordo c’è già, e il riepilogo deve solo ordinare i dati.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "box-summary",
               "valori": {
@@ -182,7 +182,7 @@
         {
           "fare": {
             "testo": "Per l’esito di un acquisto usa `family=receipt`: voci, separatore e totale in evidenza.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "box-summary",
               "valori": {
@@ -243,7 +243,7 @@
       "intro": "Box, riga e campi sono tre componenti annidati: il layout si sceglie sulla riga, l’enfasi sul campo."
     },
     "configurazioni": {
-      "intro": "Il `tile` è aperto o chiuso, la riga ha tre layout, il campo due pesi. Le pagine del kit ne usano cinque su sette.",
+      "intro": "Il `tile` è aperto o chiuso, la riga ha tre layout, il campo due pesi. Le pagine del kit HTML ne usano cinque su sette.",
       "voci": [
         {
           "nome": "Riga fluid",
@@ -287,7 +287,7 @@
           "chip": [
             "expanded=false"
           ],
-          "testo": "Con `expanded=false` si vede solo la riga. È la forma di tutti gli elenchi del kit."
+          "testo": "Con `expanded=false` si vede solo la riga. È la forma di tutti gli elenchi del kit HTML."
         },
         {
           "nome": "Tile aperto",
@@ -355,12 +355,12 @@
         {
           "voce": "Riga fixed",
           "pagine": "Nessuna pagina.",
-          "perche": "Nel kit compare nella vetrina dei componenti applicativi."
+          "perche": "Nel kit HTML compare nella vetrina dei componenti applicativi."
         },
         {
           "voce": "Tile aperto",
           "pagine": "Nessuna pagina.",
-          "perche": "Nel kit compare nella vetrina dei componenti applicativi, con il pannello dei dettagli."
+          "perche": "Nel kit HTML compare nella vetrina dei componenti applicativi, con il pannello dei dettagli."
         }
       ]
     },
@@ -376,7 +376,7 @@
         {
           "fare": {
             "testo": "Lascia libero l’angolo in alto a destra: a xs il comando esce dalla riga e si posiziona lì.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "tile-content",
               "valori": {
@@ -393,7 +393,7 @@
         {
           "fare": {
             "testo": "Metti al massimo due campi in evidenza per riga, che cos’è e quanto vale, come descrizione e importo nei movimenti.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "tile-field",
               "valori": {
@@ -410,7 +410,7 @@
         {
           "fare": {
             "testo": "Nel pannello dei dettagli metti un `box-summary`, con la stessa struttura label-valore.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "tile",
               "valori": {
@@ -442,7 +442,7 @@
     ],
     "occhiello": "DISPLAY  ·  COMPONENT",
     "titolo": "Object related",
-    "intro": "Il rimando a un contenuto correlato: una freccia e un testo che porta altrove, per approfondire. Può avere un titolo, con l’asse `heading`. Nel kit il markup esiste, ma nessuna pagina lo usa.",
+    "intro": "Il rimando a un contenuto correlato: una freccia e un testo che porta altrove, per approfondire. Può avere un titolo, con l’asse `heading`. Nel kit HTML il markup esiste, ma nessuna pagina lo usa.",
     "classi": ".object-related · .object-related-wrap · .object-text-heading · .object-text-body",
     "anatomia": {
       "blocchi": [
@@ -483,12 +483,12 @@
         {
           "voce": "Rimando",
           "pagine": "Nessuna pagina.",
-          "perche": "Nel kit compare solo in tre frammenti che nessuna pagina include."
+          "perche": "Nel kit HTML compare solo in tre frammenti che nessuna pagina include."
         },
         {
           "voce": "Rimando con titolo",
           "pagine": "Nessuna pagina.",
-          "perche": "Nel kit compare solo in tre frammenti che nessuna pagina include."
+          "perche": "Nel kit HTML compare solo in tre frammenti che nessuna pagina include."
         }
       ]
     },
@@ -623,7 +623,7 @@
         {
           "fare": {
             "testo": "Fra due vetrine vicine alterna il lato della foto.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "panel-showcase",
               "valori": {
@@ -641,7 +641,7 @@
         {
           "fare": {
             "testo": "Scegli una foto con il soggetto al centro: da sm si vede un taglio verticale largo 278 px, a xs un taglio orizzontale centrato.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {

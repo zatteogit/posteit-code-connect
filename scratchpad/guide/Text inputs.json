@@ -16,7 +16,7 @@
   "intro": "Label sopra, campo con il solo bordo inferiore, addon ai lati e helper text sotto."
  },
  "configurazioni": {
-  "intro": "Otto configurazioni: le cinque di `text-field` usate nelle pagine e i tre campi specializzati. Nel kit la label si comporta in due modi, e la sceglie il form, non il campo. Di solito resta fissa fuori dal campo, e dentro, sotto la label, c’è il placeholder con l’esempio (`content=placeholder`). In alcuni form (quattro pagine del kit, classe .form-group-abs) è invece flottante: sta dentro il campo come un placeholder e, al focus o quando il campo è pieno, sale sopra e rimpicciolisce. In Figma oggi c’è solo la label fissa.",
+  "intro": "Otto configurazioni: le cinque di `text-field` usate nelle pagine e i tre campi specializzati. Nel kit HTML la label si comporta in due modi, e la sceglie il form, non il campo. Di solito resta fissa fuori dal campo, e dentro, sotto la label, c’è il placeholder con l’esempio (`content=placeholder`). In alcuni form (quattro pagine del kit HTML, classe .form-group-abs) è invece flottante: sta dentro il campo come un placeholder e, al focus o quando il campo è pieno, sale sopra e rimpicciolisce. In Figma oggi c’è solo la label fissa.",
   "voci": [
    {
     "nome": "Campo vuoto",
@@ -126,7 +126,7 @@
   ]
  },
  "uso": {
-  "intro": "`text-field` compare in 7 pagine e la barra di ricerca in 5; il campo OTP e la text area non compaiono in nessuna pagina, e il kit li mostra solo nella vetrina dei form.",
+  "intro": "`text-field` compare in 7 pagine e la barra di ricerca in 5; il campo OTP e la text area non compaiono in nessuna pagina, e il kit HTML li mostra solo nella vetrina dei form.",
   "righe": [
    {
     "voce": "Campo vuoto",
@@ -150,13 +150,13 @@
    },
    {
     "voce": "Disabilitato",
-    "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
     "perche": "Nessuna pagina blocca un campo: serve solo per dati che l’utente non può modificare."
    },
    {
     "voce": "Codice OTP",
-    "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-    "perche": "Serve nei passaggi di verifica, che le pagine del kit non hanno."
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Serve nei passaggi di verifica, che le pagine del kit HTML non hanno."
    },
    {
     "voce": "Barra di ricerca",
@@ -165,8 +165,8 @@
    },
    {
     "voce": "Text area",
-    "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
-    "perche": "Nessun form del kit chiede testo libero."
+    "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+    "perche": "Nessun form del kit HTML chiede testo libero."
    }
   ]
  },
@@ -177,7 +177,7 @@
    {
     "fare": {
      "testo": "Indica il formato atteso nell’helper text, prima che l’utente scriva.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "text-field",
       "valori": {
@@ -195,7 +195,7 @@
    {
     "fare": {
      "testo": "In errore lascia il valore nel campo: l’utente corregge, non ricomincia.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "text-field",
       "valori": {
@@ -213,7 +213,7 @@
    {
     "fare": {
      "testo": "Metti prefissi, valute e unità negli addon, con `has-prefix` e `has-suffix`, fuori dal testo inserito.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "text-field",
       "valori": {

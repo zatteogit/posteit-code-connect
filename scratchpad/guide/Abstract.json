@@ -18,7 +18,7 @@
     "intro": "Ogni parte si accende o si spegne con la sua property; non si cancella a mano."
   },
   "configurazioni": {
-    "intro": "Prima si sceglie il set in base al tipo di pagina, poi si spengono le parti che non servono. Le combinazioni che il kit usa sono otto.",
+    "intro": "Prima si sceglie il set in base al tipo di pagina, poi si spengono le parti che non servono. Le combinazioni che il kit HTML usa sono otto.",
     "voci": [
       {
         "nome": "Pagina informativa",
@@ -49,7 +49,7 @@
           "has-side:on",
           "has subtitle:off"
         ],
-        "testo": "Una seconda colonna accanto al titolo, nello slot `Side`: nel kit porta canale e data dell’ultimo accesso. Se non c’è spazio, va a capo."
+        "testo": "Una seconda colonna accanto al titolo, nello slot `Side`: nel kit HTML porta canale e data dell’ultimo accesso. Se non c’è spazio, va a capo."
       },
       {
         "nome": "Solo breadcrumb",
@@ -129,7 +129,7 @@
     ]
   },
   "uso": {
-    "intro": "La famiglia compare in 21 pagine del kit, e `abstract-default` da sola in 13.",
+    "intro": "La famiglia compare in 21 pagine del kit HTML, e `abstract-default` da sola in 13.",
     "righe": [
       {
         "voce": "Pagina informativa",
@@ -203,7 +203,7 @@
       {
         "fare": {
           "testo": "Metti sempre il breadcrumb, anche se a xs non si vede: da md in su è la strada per tornare indietro.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "abstract-default",
             "valori": {
@@ -221,7 +221,7 @@
       {
         "fare": {
           "testo": "Accendi l’onda e lascia il blocco successivo dov’è: sporge di 120 px sotto l’intestazione senza spingere niente.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "abstract-default",
             "valori": {

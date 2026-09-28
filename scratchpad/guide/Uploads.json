@@ -51,12 +51,12 @@
     ]
   },
   "uso": {
-    "intro": "Il `file-upload` non compare in nessuna pagina del sito: il kit lo mostra solo nella vetrina dei form, vuoto e in caricamento.",
+    "intro": "Il `file-upload` non compare in nessuna pagina del sito: il kit HTML lo mostra solo nella vetrina dei form, vuoto e in caricamento.",
     "righe": [
       {
         "voce": "Area vuota",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "Nessuna pagina del kit chiede un documento."
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+        "perche": "Nessuna pagina del kit HTML chiede un documento."
       },
       {
         "voce": "Hover",
@@ -65,7 +65,7 @@
       },
       {
         "voce": "Caricamento in corso",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
         "perche": "Mostra l’attesa, che con un file pesante è lunga."
       }
     ]
@@ -77,7 +77,7 @@
       {
         "fare": {
           "testo": "Tieni il bottone «Carica» dentro l’area.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "file-upload",
             "valori": {
@@ -94,7 +94,7 @@
       {
         "fare": {
           "testo": "Durante il caricamento sostituisci «Carica» con «Annulla».",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "file-upload",
             "valori": {

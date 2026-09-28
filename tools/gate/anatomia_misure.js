@@ -70,9 +70,12 @@ async function legenda(sp) {
     t.characters = nome; if (INK) t.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', INK)]
   }
   const quadro = (V) => v => { const r = figma.createRectangle(); v.appendChild(r); r.resize(14, 14); r.cornerRadius = 2; r.fills = tintaDi(V); r.strokes = bordoDi(V); r.strokeWeight = 1; r.strokeAlign = 'INSIDE' }
-  await voce('padding', quadro(V_BAND))
-  await voce('gap e margini', quadro(V_GAP))
-  await voce('raggio', v => { const e = figma.createEllipse(); v.appendChild(e); e.resize(14, 14); e.fills = []; e.strokes = bordoDi(V_RAD); e.strokeWeight = 1; e.dashPattern = [2, 2] })
+  // solo le voci che l'anatomia disegna davvero (rilievo dell'utente, 28/09: «non metterlo se il raggio non c'è»)
+  const ms = sp.children.filter(k => k.name.startsWith('misura · '))
+  const ha = V => ms.some(k => k.type === 'INSTANCE' && k.mainComponent && k.mainComponent.id === V.id)
+  if (ha(V_BAND)) await voce('padding', quadro(V_BAND))
+  if (ha(V_GAP)) await voce('gap e margini', quadro(V_GAP))
+  if (ms.some(k => k.name === 'misura · raggio')) await voce('raggio', v => { const e = figma.createEllipse(); v.appendChild(e); e.resize(14, 14); e.fills = []; e.strokes = bordoDi(V_RAD); e.strokeWeight = 1; e.dashPattern = [2, 2] })
   L.layoutSizingHorizontal = 'HUG'; L.layoutSizingVertical = 'HUG'
 }
 const blocchi = []
@@ -123,6 +126,10 @@ for (const b of blocchi) {
   // le foto si schiariscono: sopra un'immagine piena le misure non si leggono
   const cammina = (n, f) => { f(n); for (const c of (n.children || [])) cammina(c, f) }
   cammina(inst, n => { if (n.fills && n.fills !== figma.mixed && n.fills.some && n.fills.some(p => p.type === 'IMAGE')) n.fills = n.fills.map(p => p.type === 'IMAGE' ? Object.assign({}, p, { opacity: 0.35 }) : p) })
+  // e le illustrazioni, come le foto (rilievo dell'utente, 28/09): istanze grandi di asset remoti o della page Image assets
+  const pagDi = x => { let a = x; while (a && a.type !== 'PAGE') a = a.parent; return a ? a.name : '' }
+  const illu = x => { if (x.type === 'INSTANCE' && x !== inst && x.mainComponent && Math.min(x.width, x.height) >= 40 && (x.mainComponent.remote || /asset/i.test(pagDi(x.mainComponent)))) { x.opacity = 0.35; return } if (x.children) x.children.forEach(illu) }
+  illu(inst)
   const s0 = superficie(inst)
   if (!s0) { const n = await raggio(inst); if (n) await legenda(sp); conta[n ? 'solo raggio' : 'niente'] = (conta[n ? 'solo raggio' : 'niente'] || 0) + 1; continue }
   let s = s0

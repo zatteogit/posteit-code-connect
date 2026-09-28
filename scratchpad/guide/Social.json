@@ -45,12 +45,12 @@
         "chip": [
           "social-media=mail"
         ],
-        "testo": "È l’unico canale che non è un social: condivide via e-mail, e nel kit chiude la fila."
+        "testo": "È l’unico canale che non è un social: condivide via e-mail, e nel kit HTML chiude la fila."
       }
     ]
   },
   "uso": {
-    "intro": "La barra compare in una pagina del kit.",
+    "intro": "La barra compare in una pagina del kit HTML.",
     "righe": [
       {
         "voce": "Barra di condivisione",
@@ -76,7 +76,7 @@
       {
         "fare": {
           "testo": "Metti la barra in fondo al contenuto da condividere, allineata a destra.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "social-bar",
             "valori": {}
@@ -84,14 +84,14 @@
         },
         "evitare": {
           "testo": "Usare i canali del footer per condividere: portano ai profili di Poste e non condividono la pagina.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       },
       {
         "fare": {
-          "testo": "A xs accorcia l’invito in «Condividi:», come nel kit.",
-          "fonte": "Dal kit",
+          "testo": "A xs accorcia l’invito in «Condividi:», come nel kit HTML.",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {

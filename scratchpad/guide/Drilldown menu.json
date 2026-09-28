@@ -92,7 +92,7 @@
     ]
   },
   "uso": {
-    "intro": "Il menu compare in una pagina del kit, Menu (drilldown, livello 2), aperto su un dettaglio e a tutti i breakpoint.",
+    "intro": "Il menu compare in una pagina del kit HTML, Menu (drilldown, livello 2), aperto su un dettaglio e a tutti i breakpoint.",
     "righe": [
       {
         "voce": "Tre colonne",
@@ -106,7 +106,7 @@
       },
       {
         "voce": "Primo livello",
-        "pagine": "Nessuna pagina del kit: il kit mostra il menu già aperto su un dettaglio.",
+        "pagine": "Nessuna pagina del kit: il kit HTML mostra il menu già aperto su un dettaglio.",
         "perche": "Serve per disegnare il primo passo della navigazione."
       },
       {
@@ -128,7 +128,7 @@
       {
         "fare": {
           "testo": "Metti la freccia solo sulle voci che aprono un altro livello.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "drilldown-item",
             "valori": {
@@ -145,8 +145,8 @@
       },
       {
         "fare": {
-          "testo": "Componi le colonne con `content=sections`: è la forma del kit, e spaziature e fondi coincidono fra una colonna e l’altra.",
-          "fonte": "Dal kit",
+          "testo": "Componi le colonne con `content=sections`: è la forma del kit HTML, e spaziature e fondi coincidono fra una colonna e l’altra.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "drilldown-layer",
             "valori": {
@@ -163,7 +163,7 @@
       {
         "fare": {
           "testo": "In ogni livello aperto tieni selezionata la voce scelta.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "drilldown-item",
             "valori": {

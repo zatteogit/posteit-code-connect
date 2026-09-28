@@ -1,11 +1,11 @@
 [
  {
   "xid": "23846:470",
-  "testo": "Box bianco con il bordo grigio. Non si chiude: nel kit non ha il comando di chiusura."
+  "testo": "Box bianco con il bordo grigio. Non si chiude: nel kit HTML non ha il comando di chiusura."
  },
  {
   "xid": "23846:473",
-  "testo": "La barra resta alta quanto il box anche quando il testo va su più righe, ed è più stretta a xs. Nel kit il colore è giallo, azzurro o grigio."
+  "testo": "La barra resta alta quanto il box anche quando il testo va su più righe, ed è più stretta a xs. Nel kit HTML il colore è giallo, azzurro o grigio."
  },
  {
   "xid": "23846:476",
@@ -17,7 +17,7 @@
  },
  {
   "xid": "23846:482",
-  "testo": "Con `type=H` lo slot `Action` sta a destra del testo, con `type=V` va sotto. Nel kit un box può stare in colonna a xs e in riga da sm."
+  "testo": "Con `type=H` lo slot `Action` sta a destra del testo, con `type=V` va sotto. Nel kit HTML un box può stare in colonna a xs e in riga da sm."
  },
  {
   "xid": "23846:599",
@@ -81,7 +81,7 @@
  },
  {
   "xid": "24036:177448",
-  "testo": "Il bottone nasconde i saldi. Nel kit da sm mostra l’icona e l’etichetta «Nascondi saldi», a xs solo l’icona."
+  "testo": "Il bottone nasconde i saldi. Nel kit HTML da sm mostra l’icona e l’etichetta «Nascondi saldi», a xs solo l’icona."
  },
  {
   "xid": "24036:177451",
@@ -97,11 +97,11 @@
  },
  {
   "xid": "23846:829",
-  "testo": "Nel kit la spunta compare solo a requisito soddisfatto; a requisito mancante la riga non ha icona e il testo parte dal bordo."
+  "testo": "Nel kit HTML la spunta compare solo a requisito soddisfatto; a requisito mancante la riga non ha icona e il testo parte dal bordo."
  },
  {
   "xid": "23846:832",
-  "testo": "Il requisito si scrive in `Text` e va a capo se non ci sta. Nel kit i requisiti stanno in griglia: uno per riga a xs, due da sm, tre da lg."
+  "testo": "Il requisito si scrive in `Text` e va a capo se non ci sta. Nel kit HTML i requisiti stanno in griglia: uno per riga a xs, due da sm, tre da lg."
  },
  {
   "xid": "23846:998",
@@ -177,7 +177,7 @@
  },
  {
   "xid": "24036:166615",
-  "testo": "La label si scrive in `Label`, centrata, e va a capo. Nel kit le label lunghe sono spezzate a mano su due righe."
+  "testo": "La label si scrive in `Label`, centrata, e va a capo. Nel kit HTML le label lunghe sono spezzate a mano su due righe."
  },
  {
   "xid": "24036:166618",
@@ -257,7 +257,7 @@
  },
  {
   "xid": "24036:166928",
-  "testo": "Con `state=active` la pill si riempie di blu da sinistra in otto secondi, il tempo prima del cambio automatico. Nel kit è più larga delle altre solo a xs."
+  "testo": "Con `state=active` la pill si riempie di blu da sinistra in otto secondi, il tempo prima del cambio automatico. Nel kit HTML è più larga delle altre solo a xs."
  },
  {
   "xid": "24036:166931",
@@ -517,7 +517,7 @@
  },
  {
   "xid": "23846:2888",
-  "testo": "La barra dei comandi si accende con `show-controls`. Nel kit è quella del player del browser o di YouTube, quindi l’aspetto dipende dal browser."
+  "testo": "La barra dei comandi si accende con `show-controls`. Nel kit HTML è quella del player del browser o di YouTube, quindi l’aspetto dipende dal browser."
  },
  {
   "xid": "23846:1287",
@@ -649,7 +649,7 @@
  },
  {
   "xid": "24036:174176",
-  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit il ritaglio parte sempre dall’alto."
+  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML il ritaglio parte sempre dall’alto."
  },
  {
   "xid": "24036:177643",
@@ -721,7 +721,7 @@
  },
  {
   "xid": "24035:162533",
-  "testo": "`state=default` è bianco con il bordo grigio, `state=active` blu pieno, `state=passed` bianco con il bordo blu. Nel kit il pallino attivo lampeggia, tranne sulla prima voce."
+  "testo": "`state=default` è bianco con il bordo grigio, `state=active` blu pieno, `state=passed` bianco con il bordo blu. Nel kit HTML il pallino attivo lampeggia, tranne sulla prima voce."
  },
  {
   "xid": "24035:162536",
@@ -765,7 +765,7 @@
  },
  {
   "xid": "23840:624",
-  "testo": "Il comando di chiusura sta in alto a destra. Nel kit il bottone c’è ma non chiude: nessuno script lo gestisce."
+  "testo": "Il comando di chiusura sta in alto a destra. Nel kit HTML il bottone c’è ma non chiude: nessuno script lo gestisce."
  },
  {
   "xid": "23840:739",
@@ -781,7 +781,7 @@
  },
  {
   "xid": "23840:748",
-  "testo": "La CTA si accende con `has-CTA`: nel kit va sotto il testo a xs e sta a destra da sm. `has-closing-btn` aggiunge la chiusura."
+  "testo": "La CTA si accende con `has-CTA`: nel kit HTML va sotto il testo a xs e sta a destra da sm. `has-closing-btn` aggiunge la chiusura."
  },
  {
   "xid": "23840:845",
@@ -833,7 +833,7 @@
  },
  {
   "xid": "23840:1165",
-  "testo": "I bottoni sono centrati e si accendono con `has-cta` e `has-secondary-button`. Nel kit c’è un solo bottone, primario."
+  "testo": "I bottoni sono centrati e si accendono con `has-cta` e `has-secondary-button`. Nel kit HTML c’è un solo bottone, primario."
  },
  {
   "xid": "24036:166847",

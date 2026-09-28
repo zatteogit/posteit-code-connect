@@ -52,7 +52,7 @@
     "chip": [
      "basic=true"
     ],
-    "testo": "Con `basic=true` l’header perde il fondo giallo e tiene solo una riga di categoria in grigio (nel kit «Ufficio Postale»); il titolo vero è un titolo di sezione, in cima al body. È il modal della ricerca uffici."
+    "testo": "Con `basic=true` l’header perde il fondo giallo e tiene solo una riga di categoria in grigio (nel kit HTML «Ufficio Postale»); il titolo vero è un titolo di sezione, in cima al body. È il modal della ricerca uffici."
    },
    {
     "nome": "Senza header",
@@ -89,17 +89,17 @@
    {
     "voce": "Base",
     "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-    "perche": "Il kit lo usa come modal d’esempio dei form."
+    "perche": "Il kit HTML lo usa come modal d’esempio dei form."
    },
    {
     "voce": "Header essenziale",
     "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-    "perche": "Nel kit si apre, nella misura larga, dalla ricerca delle spedizioni."
+    "perche": "Nel kit HTML si apre, nella misura larga, dalla ricerca delle spedizioni."
    },
    {
     "voce": "Senza header",
     "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-    "perche": "Nel kit si apre dalla pagina di login."
+    "perche": "Nel kit HTML si apre dalla pagina di login."
    }
   ]
  },
@@ -115,7 +115,7 @@
    {
     "fare": {
      "testo": "Scegli `size=lg` solo quando il contenuto chiede spazio, e solo da md.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "modal",
       "valori": {
@@ -146,7 +146,7 @@
    {
     "fare": {
      "testo": "Per un messaggio breve spegni `show-header` e centra il testo, come nel login.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "modal",
       "valori": {

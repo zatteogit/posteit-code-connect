@@ -19,7 +19,18 @@ function pillola(tipo, nome, valore) {
   p.setProperties({ [KN]: nome, [KV]: valore == null ? '' : String(valore), [KH]: valore != null && valore !== '' })
   return p
 }
+// stesso asse o stessa collection nella stessa riga: una pillola sola coi valori uniti (rilievo dell'utente, 28/09:
+// «quando possibile, raggruppiamo properties e modes») — `type azione · login`, `Responsive xs · sm · lg`
+function raggruppa(pills) {
+  const g = {}, fuori = []
+  for (const p of pills) { const t = p.mainComponent.name, v = p.componentProperties[KV].value, n = p.componentProperties[KN].value
+    if (!v || !/type=(variant|mode|text)$/.test(t)) { fuori.push(p); continue }
+    const k = t + '|' + n; if (!g[k]) { g[k] = { p, vs: [] }; fuori.push(p) } else p.remove(); if (!g[k].vs.includes(v)) g[k].vs.push(v) }
+  for (const x of Object.values(g)) if (x.vs.length > 1) x.p.setProperties({ [KV]: x.vs.join(' · '), [KH]: true })
+  return fuori
+}
 function riga(dopo, pills) {
+  pills = raggruppa(pills)
   const r = figma.createAutoLayout('HORIZONTAL'); r.name = 'props'; r.fills = []; r.clipsContent = false
   r.layoutWrap = 'WRAP'; r.itemSpacing = 4; r.counterAxisSpacing = 4
   dopo.parent.insertChild(dopo.parent.children.indexOf(dopo) + 1, r); r.layoutSizingHorizontal = 'FILL'
@@ -38,7 +49,7 @@ for (const b of blocchi) {
   const parts = b.findOne(n => n.name === 'parts')
   for (const part of (parts ? parts.children : [])) {
     for (const k of part.children.filter(k => k.name === 'props')) k.remove()
-    const body = part.children[1]; if (!body || body.type !== 'TEXT') continue
+    const body = part.children.find((k, i) => i > 0 && k.type === 'TEXT'); if (!body) continue
     const visti = new Set(), pills = []
     for (const seg of body.getStyledTextSegments(['fontName'])) {
       if (!/Semi Bold|Bold/.test(seg.fontName.style)) continue
@@ -51,7 +62,13 @@ for (const b of blocchi) {
         else pills.push(pillola(TIPO[hit.d.type], hit.nome, hit.d.type === 'VARIANT' ? (val || null) : null))
       }
     }
-    if (pills.length) { riga(body, pills); out.parti++; out.pillole += pills.length }
+    // le bande nominate nel testo diventano pillole di modo (rilievo dell'utente, 28/09: «inserire i tagghettini quando
+    // parliamo di breakpoint»), in ordine di banda e una volta sola
+    const bande = new Set((body.characters.match(/\b(xs|sm|md|lg)\b/g) || []))
+    for (const b of ['xs', 'sm', 'md', 'lg']) if (bande.has(b)) pills.push(pillola('mode', 'Responsive', b))   // collection · modo (rilievo dell'utente, 28/09)
+    // la riga sta SOTTO IL TITOLO della parte, prima del testo: dice che cosa la governa, e il testo lo spiega
+    // (rilievo dell'utente, 28/09: «ripetizione dei tagghettini sotto… troviamo un modo ordinato»)
+    if (pills.length) { const r = riga(body, pills); part.insertChild(1, r); out.parti++; out.pillole += pills.length }
   }
   // il comportamento della stessa famiglia
   const casi = CASI[b.id]; if (!casi) continue

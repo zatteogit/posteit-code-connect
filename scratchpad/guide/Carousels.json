@@ -129,7 +129,7 @@
         {
           "voce": "Frecce sulla prima slide · Dot attivo",
           "pagine": "Le frecce in 6 pagine, i dot in 10, sempre sul primo contenuto",
-          "perche": "Frecce e dot sono gli stessi in tutti i caroselli del kit; la tavola mostra lo stato iniziale."
+          "perche": "Frecce e dot sono gli stessi in tutti i caroselli del kit HTML; la tavola mostra lo stato iniziale."
         }
       ]
     },
@@ -144,8 +144,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Con più campagne accendi `has carousel`: frecce e dot arrivano insieme, come nel kit.",
-            "fonte": "Dal kit",
+            "testo": "Con più campagne accendi `has carousel`: frecce e dot arrivano insieme, come nel kit HTML.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "banner-campaign",
               "valori": {
@@ -156,15 +156,15 @@
             }
           },
           "evitare": {
-            "testo": "Frecce o dot su una campagna sola: promettono contenuti che non ci sono. Nel kit le campagne singole non li hanno mai.",
-            "fonte": "Dal kit",
+            "testo": "Frecce o dot su una campagna sola: promettono contenuti che non ci sono. Nel kit HTML le campagne singole non li hanno mai.",
+            "fonte": "Dal kit HTML",
             "esempio": null
           }
         },
         {
           "fare": {
             "testo": "Scrivi testi brevi: da sm la colonna del testo è alta 360 px, e ciò che non ci sta scorre dentro il pannello.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "banner-campaign-slide",
               "valori": {
@@ -265,7 +265,7 @@
           "chip": [
             "size=default"
           ],
-          "testo": "Illustrazione di 64 px, con la stessa altezza complessiva; nel kit si usa fuori dal carosello."
+          "testo": "Illustrazione di 64 px, con la stessa altezza complessiva; nel kit HTML si usa fuori dal carosello."
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "voce": "Item piccolo",
           "pagine": "Nessuna pagina lo usa nel carosello.",
-          "perche": "Nel kit compare su Pagina Brand a xs: tre item affiancati al posto delle card con icona."
+          "perche": "Nel kit HTML compare su Pagina Brand a xs: tre item affiancati al posto delle card con icona."
         }
       ]
     },
@@ -300,8 +300,8 @@
       "coppie": [
         {
           "fare": {
-            "testo": "Lascia intravedere l’item successivo: a xs il kit ne mostra tre e mezzo, e il mezzo fa capire che il carosello scorre.",
-            "fonte": "Dal kit",
+            "testo": "Lascia intravedere l’item successivo: a xs il kit HTML ne mostra tre e mezzo, e il mezzo fa capire che il carosello scorre.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "carousel-services",
               "valori": {
@@ -317,8 +317,8 @@
         },
         {
           "fare": {
-            "testo": "Tieni le label su due righe al massimo: il kit le spezza a mano e allinea tutti gli item al più alto, anche a xs.",
-            "fonte": "Dal kit",
+            "testo": "Tieni le label su due righe al massimo: il kit HTML le spezza a mano e allinea tutti gli item al più alto, anche a xs.",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "carousel-services-item",
               "valori": {
@@ -336,7 +336,7 @@
         {
           "fare": {
             "testo": "Usa per tutti gli item la stessa forma, `size=large`.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {

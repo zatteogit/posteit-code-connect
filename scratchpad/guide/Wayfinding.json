@@ -9,7 +9,7 @@
   ],
   "occhiello": "NAVIGATION  ·  ATOM",
   "titolo": "Breadcrumbs",
-  "intro": "Il breadcrumb mostra il percorso dalla home alla pagina corrente, sopra il titolo. Non si inserisce da solo: lo portano `abstract` e `hero-intro`, e si modificano solo gli item nello slot `Items`. Nel kit ha da due a quattro item; la scelta che conta è come si accorciano quelli intermedi.",
+  "intro": "Il breadcrumb mostra il percorso dalla home alla pagina corrente, sopra il titolo. Non si inserisce da solo: lo portano `abstract` e `hero-intro`, e si modificano solo gli item nello slot `Items`. Nel kit HTML ha da due a quattro item; la scelta che conta è come si accorciano quelli intermedi.",
   "classi": ".breadcrumb · .breadcrumb-xs-trim-a · .breadcrumb-sm-trim-a · .breadcrumb-md-trim-b",
   "anatomia": {
    "blocchi": [
@@ -129,7 +129,7 @@
     {
      "fare": {
       "testo": "Accorcia solo le voci intermedie: la prima orienta, l’ultima dice dove si è.",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": {
        "set": ".breadcrumbs-item",
        "valori": {
@@ -140,15 +140,15 @@
       }
      },
      "evitare": {
-      "testo": "Troncare la voce corrente: si perde il nome della pagina. Nel kit non viene mai troncata.",
-      "fonte": "Dal kit",
+      "testo": "Troncare la voce corrente: si perde il nome della pagina. Nel kit HTML non viene mai troncata.",
+      "fonte": "Dal kit HTML",
       "esempio": null
      }
     },
     {
      "fare": {
-      "testo": "Tieni il percorso corto: nel kit non supera le quattro voci.",
-      "fonte": "Dal kit",
+      "testo": "Tieni il percorso corto: nel kit HTML non supera le quattro voci.",
+      "fonte": "Dal kit HTML",
       "esempio": null
      },
      "evitare": {
@@ -270,12 +270,12 @@
    ]
   },
   "uso": {
-   "intro": "La paginazione compare in 3 pagine dell’area personale; il kit mostra gli stati dei singoli elementi solo nella vetrina dei form.",
+   "intro": "La paginazione compare in 3 pagine dell’area personale; il kit HTML mostra gli stati dei singoli elementi solo nella vetrina dei form.",
    "righe": [
     {
      "voce": "Completa",
      "pagine": "Bacheca: 1 pagina.",
-     "perche": "I messaggi si accumulano e servono i salti agli estremi. A xs il kit la nasconde."
+     "perche": "I messaggi si accumulano e servono i salti agli estremi. A xs il kit HTML la nasconde."
     },
     {
      "voce": "Essenziale",
@@ -284,17 +284,17 @@
     },
     {
      "voce": "Pagina corrente",
-     "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+     "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
      "perche": "La vetrina mostra gli stati del numero."
     },
     {
      "voce": "Numero disabilitato",
-     "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+     "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
      "perche": "La vetrina mostra gli stati del numero."
     },
     {
      "voce": "Freccia disabilitata",
-     "pagine": "Nessuna pagina: negli elenchi del kit la pagina corrente non è mai la prima.",
+     "pagine": "Nessuna pagina: negli elenchi del kit HTML la pagina corrente non è mai la prima.",
      "perche": "Serve per disegnare l’inizio o la fine di un elenco."
     }
    ]
@@ -324,7 +324,7 @@
     {
      "fare": {
       "testo": "Metti la paginazione sotto l’elenco, centrata nella colonna, come nei movimenti di conti e carte.",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": {
        "set": "pagination",
        "valori": {
@@ -341,9 +341,9 @@
     }
    ],
    "buone_pratiche": [
-    "Mostra pochi numeri: il kit ne mostra cinque, compresa la pagina corrente.",
+    "Mostra pochi numeri: il kit HTML ne mostra cinque, compresa la pagina corrente.",
     "Tieni una sola pagina corrente, sempre fra i numeri visibili.",
-    "A xs valuta se la paginazione serve: in bacheca il kit la nasconde."
+    "A xs valuta se la paginazione serve: in bacheca il kit HTML la nasconde."
    ]
   }
  },
@@ -430,7 +430,7 @@
     {
      "fare": {
       "testo": "Evidenzia il sito corrente, e uno solo.",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": {
        "set": "list-content-item",
        "valori": {
@@ -459,7 +459,7 @@
    ],
    "buone_pratiche": [
     "Metti un sito per item, nell’ordine del kit: Privati, Premium, Business, Chi siamo, TG Poste.",
-    "Lascia cliccabile il sito corrente solo se apre un sottolivello: nel kit Business apre professionisti, medie e grandi imprese, pubblica amministrazione.",
+    "Lascia cliccabile il sito corrente solo se apre un sottolivello: nel kit HTML Business apre professionisti, medie e grandi imprese, pubblica amministrazione.",
     "Scrivi i nomi dei siti come li conosce l’utente, senza descrizioni: una riga per item."
    ]
   }
@@ -521,8 +521,8 @@
    "coppie": [
     {
      "fare": {
-      "testo": "Lascia scorrere la lever strip: nel kit non va mai a capo.",
-      "fonte": "Dal kit",
+      "testo": "Lascia scorrere la lever strip: nel kit HTML non va mai a capo.",
+      "fonte": "Dal kit HTML",
       "esempio": {
        "set": "navigation-lever-strip",
        "valori": {
@@ -540,7 +540,7 @@
     {
      "fare": {
       "testo": "Accendi `mode-center` quando la fila esce dalla colonna e la lever scelta può finire fuori vista.",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": {
        "set": "navigation-lever-strip",
        "valori": {
@@ -551,14 +551,14 @@
      },
      "evitare": {
       "testo": "Usare `mode-center` per centrare le lever: non sposta niente, e a riposo la prima lever resta sul bordo sinistro.",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": null
      }
     },
     {
      "fare": {
       "testo": "Tieni sempre una lever selezionata: in bacheca e negli hub è la prima, «Tutti».",
-      "fonte": "Dal kit",
+      "fonte": "Dal kit HTML",
       "esempio": null
      },
      "evitare": {

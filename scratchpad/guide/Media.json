@@ -64,7 +64,7 @@
         {
           "fare": {
             "testo": "Metti il video a tutta colonna: l’altezza segue la larghezza e il rapporto resta 16:9.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "embed-video",
               "valori": {
@@ -82,7 +82,7 @@
         {
           "fare": {
             "testo": "Metti un titolo sopra il video e, per i video del sito, il link alla trascrizione sotto.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           },
           "evitare": {
@@ -94,7 +94,7 @@
       ],
       "buone_pratiche": [
         "Metti il video in un contenitore, come il resto del contenuto editoriale della scheda.",
-        "Prevedi i sottotitoli: nel kit il video del sito li carica in italiano, attivi di default.",
+        "Prevedi i sottotitoli: nel kit HTML il video del sito li carica in italiano, attivi di default.",
         "Il play al centro è un placeholder: il player vero lo disegnano il browser o YouTube."
       ]
     }
@@ -130,7 +130,7 @@
           "chip": [
             "family=object"
           ],
-          "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove, e nel kit ha accanto la lista dei link."
+          "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove, e nel kit HTML ha accanto la lista dei link."
         },
         {
           "nome": "Wizard senza bottone",
@@ -219,7 +219,7 @@
         {
           "fare": {
             "testo": "Nei percorsi guidati metti `media_wizard` dentro un contenitore: bordo, fondo e margini li dà il contenitore.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "media_wizard",
               "valori": {
@@ -232,14 +232,14 @@
           },
           "evitare": {
             "testo": "Ricavarlo da `media`: a xs `media` non va in colonna e il testo resta schiacciato accanto all’illustrazione.",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": null
           }
         },
         {
           "fare": {
             "testo": "Con `has-button` acceso, porta a un’azione sola, come «Accedi» o «Partecipa».",
-            "fonte": "Dal kit",
+            "fonte": "Dal kit HTML",
             "esempio": {
               "set": "media_wizard",
               "valori": {
@@ -260,7 +260,7 @@
       "buone_pratiche": [
         "L’illustrazione dà il tema e il testo il contenuto: non ripetono la stessa cosa.",
         "Scrivi un titolo breve, una domanda o un invito.",
-        "`media` occupa mezza riga: nel kit l’altra metà porta i link a cui rimanda.",
+        "`media` occupa mezza riga: nel kit HTML l’altra metà porta i link a cui rimanda.",
         "Prendi le illustrazioni dalla library; se manca quella esatta, usa un’equivalente alla stessa misura."
       ]
     }

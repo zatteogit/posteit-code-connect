@@ -119,8 +119,8 @@
     "coppie": [
       {
         "fare": {
-          "testo": "Lascia scorrere la tab bar quando i tab non ci stanno: nel kit non va a capo.",
-          "fonte": "Dal kit",
+          "testo": "Lascia scorrere la tab bar quando i tab non ci stanno: nel kit HTML non va a capo.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "tab",
             "valori": {
@@ -137,12 +137,12 @@
       {
         "fare": {
           "testo": "A xs sostituisci i tab verticali con una select che ha le stesse voci.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         },
         "evitare": {
-          "testo": "Tenere i tab verticali a xs: tolgono un terzo della larghezza al contenuto, e il kit non li mostra.",
-          "fonte": "Dal kit",
+          "testo": "Tenere i tab verticali a xs: tolgono un terzo della larghezza al contenuto, e il kit HTML non li mostra.",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       },

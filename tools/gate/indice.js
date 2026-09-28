@@ -39,7 +39,7 @@ const DESC = {
   'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
   'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
   'Tabs': 'Schede orizzontali e verticali.',
-  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori.',
+  'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori. Lavori in corso (WIP): la famiglia non è ancora completa né verificata sul kit HTML, e può cambiare.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
@@ -202,7 +202,7 @@ const read = F(body, 'chapter · Come si legge', 'VERTICAL', 40)
 await heading(read, 'COME SI LEGGE', 'Tre strati, tre colori', 'Ogni blocco del file porta in testa una pastiglia colorata: dice se quel pezzo si legge, si usa o vive dentro un altro. È la stessa pastiglia che trovi qui sotto.')
 const lanes = F(read, 'lanes', 'HORIZONTAL', GAP)
 const LANES = [
-  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito prima della sua sezione: anatomia, configurazioni, dove si usa nel kit, che cosa fare e che cosa evitare.']] },
+  { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, subito prima della sua sezione: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],
@@ -229,7 +229,7 @@ const find = F(body, 'chapter · Come si cerca', 'VERTICAL', 40)
 await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo dice già dove cercarlo. Con ⌘F Figma cerca fra i layer di tutto il file. Nell’elenco delle page, i nomi in maiuscolo sono le categorie: la loro testata elenca le famiglie, che seguono sotto.')
 const rules = F(find, 'rules', 'HORIZONTAL', GAP)
 const RULES = [
-  ['Cerca la classe del kit', 'Il nome del componente ricalca la classe CSS: chi parte dal markup cerca la classe. Dove il nome diverge, la classe sta nell’ultima riga della descrizione, «Kit: …».'],
+  ['Cerca la classe del kit HTML', 'Il nome del componente ricalca la classe CSS: chi parte dal markup cerca la classe. Dove il nome diverge, la classe sta nell’ultima riga della descrizione, «Kit: …».'],
   ['L’underscore è un contesto', 'footer_milano-cortina è il footer nella versione per Milano Cortina: stessa famiglia, un’altra occasione. Prima dell’underscore c’è sempre il componente base.'],
   ['Il punto vuol dire interno', '.tab-line vive dentro tab e non si usa da solo. Se in libreria non lo trovi è voluto: il punto iniziale lo esclude dalla pubblicazione.'],
 ]

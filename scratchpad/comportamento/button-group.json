@@ -1,6 +1,6 @@
 {
  "block": "23835:168",
- "intro": "I bottoni stanno in riga da sm; a xs `si impilano` uno sotto l'altro anche quando ci starebbero, perché nel kit ognuno è avvolto in `.block-xs`.",
+ "intro": "I bottoni stanno in riga da sm; a xs `si impilano` uno sotto l'altro anche quando ci starebbero, perché nel kit HTML ognuno è avvolto in `.block-xs`.",
  "casi": [
   {
    "tipo": "istanza",

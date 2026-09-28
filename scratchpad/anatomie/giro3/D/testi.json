@@ -1,7 +1,7 @@
 [
  {
   "xid": "23694:1193",
-  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit c’è anche la label flottante (.form-group-abs), che sta nel campo e sale al focus: in Figma manca."
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit HTML c’è anche la label flottante (.form-group-abs), che sta nel campo e sale al focus: in Figma manca."
  },
  {
   "xid": "23694:1196",
@@ -21,7 +21,7 @@
  },
  {
   "xid": "23838:181",
-  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit, con un esito, la label porta davanti l’icona di esito."
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit HTML, con un esito, la label porta davanti l’icona di esito."
  },
  {
   "xid": "23838:184",
@@ -49,7 +49,7 @@
  },
  {
   "xid": "23761:852",
-  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Come in `text-field`, nel kit può anche essere flottante (classe .form-group-abs); in Figma c’è solo la fissa."
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Come in `text-field`, nel kit HTML può anche essere flottante (classe .form-group-abs); in Figma c’è solo la fissa."
  },
  {
   "xid": "23761:855",
@@ -69,7 +69,7 @@
  },
  {
   "xid": "24036:164769",
-  "testo": "Nel kit sta davanti al testo della label, non dentro il campo, e compare solo quando il campo ha un esito."
+  "testo": "Nel kit HTML sta davanti al testo della label, non dentro il campo, e compare solo quando il campo ha un esito."
  },
  {
   "xid": "24036:164864",
@@ -157,7 +157,7 @@
  },
  {
   "xid": "24036:167181",
-  "testo": "Il track è azzurro con `selected=true` e grigio con `false`, con un passaggio animato. Nel kit `state=disabled` non cambia il track: si schiarisce solo il thumb acceso."
+  "testo": "Il track è azzurro con `selected=true` e grigio con `false`, con un passaggio animato. Nel kit HTML `state=disabled` non cambia il track: si schiarisce solo il thumb acceso."
  },
  {
   "xid": "24036:167184",
@@ -197,7 +197,7 @@
  },
  {
   "xid": "23837:147",
-  "testo": "Si scrive in `label` e si spegne con `show-label`. Come nei campi di testo, nel kit può anche essere flottante (classe .form-group-abs); in Figma c’è la fissa."
+  "testo": "Si scrive in `label` e si spegne con `show-label`. Come nei campi di testo, nel kit HTML può anche essere flottante (classe .form-group-abs); in Figma c’è la fissa."
  },
  {
   "xid": "23837:150",
@@ -265,7 +265,7 @@
  },
  {
   "xid": "23837:1280",
-  "testo": "A riposo il bottone «Carica» apre la scelta del file; durante il caricamento diventa «Annulla», che nel kit è un bottone secondario."
+  "testo": "A riposo il bottone «Carica» apre la scelta del file; durante il caricamento diventa «Annulla», che nel kit HTML è un bottone secondario."
  },
  {
   "xid": "24036:172254",
@@ -341,7 +341,7 @@
  },
  {
   "xid": "23848:1140",
-  "testo": "Con `icon=round` l’icona sta in un cerchio giallo chiaro, con `icon=plain` senza. Nel kit il cerchio sparisce a xs solo sul menu (`icon=round-menu`)."
+  "testo": "Con `icon=round` l’icona sta in un cerchio giallo chiaro, con `icon=plain` senza. Nel kit HTML il cerchio sparisce a xs solo sul menu (`icon=round-menu`)."
  },
  {
   "xid": "23848:1143",
@@ -349,7 +349,7 @@
  },
  {
   "xid": "23848:1146",
-  "testo": "Si accende con `Has Label`. Nel kit la label del menu si nasconde a xs, quella di Assistenza compare solo da lg."
+  "testo": "Si accende con `Has Label`. Nel kit HTML la label del menu si nasconde a xs, quella di Assistenza compare solo da lg."
  },
  {
   "xid": "23848:1149",
@@ -505,7 +505,7 @@
  },
  {
   "xid": "23848:837",
-  "testo": "Lo slot `Items` tiene le voci in colonna, accanto ai contenuti. A xs il kit la sostituisce con una select con le stesse voci, che in Figma non c’è."
+  "testo": "Lo slot `Items` tiene le voci in colonna, accanto ai contenuti. A xs il kit HTML la sostituisce con una select con le stesse voci, che in Figma non c’è."
  },
  {
   "xid": "24036:167579",
@@ -677,7 +677,7 @@
  },
  {
   "xid": "24036:176476",
-  "testo": "Con `trim=clamp` la voce si tronca con i puntini (nel kit a md), con `trim=dots` diventa «...» (a xs e sm); in hover o al focus torna intera."
+  "testo": "Con `trim=clamp` la voce si tronca con i puntini (nel kit HTML a md), con `trim=dots` diventa «...» (a xs e sm); in hover o al focus torna intera."
  },
  {
   "xid": "23848:433",
@@ -733,7 +733,7 @@
  },
  {
   "xid": "23848:293",
-  "testo": "Lo slot `items` tiene le voci in colonna. A xs l’elenco non c’è: nel kit al suo posto compare una select con le stesse voci."
+  "testo": "Lo slot `items` tiene le voci in colonna. A xs l’elenco non c’è: nel kit HTML al suo posto compare una select con le stesse voci."
  },
  {
   "xid": "24036:176374",

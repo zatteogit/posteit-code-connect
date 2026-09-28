@@ -16,7 +16,7 @@
   "intro": "Ogni item chiude con il proprio filetto; il contenuto si vede solo con `state=open`."
  },
  "configurazioni": {
-  "intro": "Il kit usa tre forme: la lista nelle pagine di contenuto, l’header a pannello degli step di un flusso e quello delle credenziali PosteID.",
+  "intro": "Il kit HTML usa tre forme: la lista nelle pagine di contenuto, l’header a pannello degli step di un flusso e quello delle credenziali PosteID.",
   "voci": [
    {
     "nome": "Lista di item",
@@ -85,7 +85,7 @@
    {
     "fare": {
      "testo": "Per gli step di un flusso usa `accordion-header-pills` dentro un pannello, come in Vol Accordion.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": {
       "set": "accordion-header-pills",
       "valori": {
@@ -119,13 +119,13 @@
    },
    {
     "fare": {
-     "testo": "Mostra un item aperto alla volta: nel kit, aprendone uno, l’altro si chiude.",
-     "fonte": "Dal kit",
+     "testo": "Mostra un item aperto alla volta: nel kit HTML, aprendone uno, l’altro si chiude.",
+     "fonte": "Dal kit HTML",
      "esempio": null
     },
     "evitare": {
      "testo": "Due item aperti nella stessa lista: è uno stato che il sito non produce.",
-     "fonte": "Dal kit",
+     "fonte": "Dal kit HTML",
      "esempio": null
     }
    }

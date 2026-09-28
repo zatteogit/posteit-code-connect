@@ -7,14 +7,14 @@
   ],
   "occhiello": "DISPLAY  ·  COMPONENT",
   "titolo": "Lists",
-  "intro": "Gli elenchi del kit, in tutte le loro forme, stanno in un componente solo. L’asse `family` decide il segno davanti alle voci e lo spazio fra l’una e l’altra; le voci sono `list-item`, vanno nello slot `Items` e prendono la stessa `family` della lista.",
+  "intro": "Gli elenchi del kit HTML, in tutte le loro forme, stanno in un componente solo. L’asse `family` decide il segno davanti alle voci e lo spazio fra l’una e l’altra; le voci sono `list-item`, vanno nello slot `Items` e prendono la stessa `family` della lista.",
   "classi": ".list-check · .list-arrow · .list-arrow-large · .list-file · .list-bordered · .list-icon · .list-inline-basic · .list-applfunction",
   "anatomia": {
     "blocco": "list anatomy",
     "intro": "Il segno davanti alla voce non occupa spazio: il rientro lo fa il `list-item`."
   },
   "configurazioni": {
-    "intro": "La `family` si sceglie in base a che cosa sono le voci: vantaggi, destinazioni, documenti. Sei forme coprono tutto ciò che il kit rende.",
+    "intro": "La `family` si sceglie in base a che cosa sono le voci: vantaggi, destinazioni, documenti. Sei forme coprono tutto ciò che il kit HTML rende.",
     "voci": [
       {
         "nome": "Elenco con spunte",
@@ -88,7 +88,7 @@
     ]
   },
   "uso": {
-    "intro": "È fra i componenti più usati: la lista compare in 25 pagine del kit, le voci in 28.",
+    "intro": "È fra i componenti più usati: la lista compare in 25 pagine del kit HTML, le voci in 28.",
     "righe": [
       {
         "voce": "Elenco con spunte",
@@ -117,8 +117,8 @@
       },
       {
         "voce": "Elenco in riga",
-        "pagine": "Nessuna pagina del kit.",
-        "perche": "Il kit la prevede, ma nessuna pagina la compone."
+        "pagine": "Nessuna pagina del kit HTML.",
+        "perche": "Il kit HTML la prevede, ma nessuna pagina la compone."
       }
     ]
   },
@@ -129,7 +129,7 @@
       {
         "fare": {
           "testo": "Lascia che sia la `family` a decidere lo spazio fra le voci: nessuno su spunte e frecce, più ampio su documenti e filetti.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "list",
             "valori": {
@@ -145,8 +145,8 @@
       },
       {
         "fare": {
-          "testo": "Nell’elenco in riga usa label di una o due parole: nel kit le voci non vanno a capo.",
-          "fonte": "Dal kit",
+          "testo": "Nell’elenco in riga usa label di una o due parole: nel kit HTML le voci non vanno a capo.",
+          "fonte": "Dal kit HTML",
           "esempio": {
             "set": "list",
             "valori": {
@@ -156,7 +156,7 @@
         },
         "evitare": {
           "testo": "Frasi lunghe in un elenco in riga: la voce si allarga invece di andare a capo e la riga esce dalla colonna.",
-          "fonte": "Dal kit",
+          "fonte": "Dal kit HTML",
           "esempio": null
         }
       },
