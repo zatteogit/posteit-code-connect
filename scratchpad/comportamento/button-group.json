@@ -1,24 +1,30 @@
 {
  "block": "23835:168",
- "intro": "I bottoni stanno in riga da sm; a xs `si impilano` uno sotto l'altro anche quando ci starebbero, perché nel kit HTML ognuno è avvolto in `.block-xs`.",
+ "intro": "In un form i bottoni stanno in riga da sm, col primario a destra; a xs si impilano a tutta larghezza, il primario in cima. Fuori dai form (`align=left`, `center`, `right`) a xs si impilano ma tengono la loro larghezza.",
  "casi": [
   {
    "tipo": "istanza",
    "valori": {
     "has-secondary": true,
-    "layout": "inline"
+    "layout": "inline",
+    "align": "flow"
    },
    "etichetta": "da sm",
-   "didascalia": "In riga, affiancati con 8 px fra l'uno e l'altro."
+   "didascalia": "In riga: il secondario a sinistra, il primario a destra, ai due capi del form.",
+   "testi": {
+    "Primary": "Continua",
+    "Secondary": "Indietro"
+   }
   },
   {
    "tipo": "istanza",
    "valori": {
     "has-secondary": true,
-    "layout": "stacked"
+    "layout": "stacked",
+    "align": "flow"
    },
    "etichetta": "a xs",
-   "didascalia": "Impilati, ognuno su una riga, con 16 px fra le righe."
+   "didascalia": "Impilati e a tutta larghezza, il primario in cima, con 16 px fra le righe: nel kit HTML è la chiusura dei passi di un form."
   }
  ]
 }

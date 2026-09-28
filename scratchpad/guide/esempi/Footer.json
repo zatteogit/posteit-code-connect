@@ -1,0 +1,29 @@
+[
+  {
+    "guida": "footer",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "L'istanza staccata non è più un'istanza: nessuna property la mostra."
+  },
+  {
+    "guida": "footer",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "footer",
+      "valori": {
+        "area": "pubblica",
+        "breakpoint": "md"
+      }
+    },
+    "nota": "La variante md, quella da non usare nelle tavole xs: la guida la riduce in scala e non la schiaccia."
+  },
+  {
+    "guida": "footer",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il marchio a colori al posto del grigio è uno scambio d'asset, non una property."
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "guida": "scrim",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Lo scambio si vede solo sotto il livello aperto: un'istanza di .scrim da sola è identica a quella giusta."
+  },
+  {
+    "guida": "scrim",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La copertura della tavola è una questione di dimensione e posizione, non di property."
+  }
+]

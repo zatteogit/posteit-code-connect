@@ -1,0 +1,30 @@
+[
+  {
+    "guida": "box-message",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "box-message-default-medium",
+      "valori": {
+        "state": "danger",
+        "has-CTA": "true",
+        "has-closing-btn": false
+      }
+    },
+    "nota": "La posizione sopra i campi non si rende da property: si mostra il messaggio d'errore con la CTA, che è la parte che punta al campo."
+  },
+  {
+    "guida": "box-message",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il difetto è la posizione nel form (accanto al bottone di invio): il messaggio in sé è identico a quello giusto."
+  },
+  {
+    "guida": "box-message",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il medio non ha property di testo né slot: non si può allungare con più paragrafi da property."
+  }
+]

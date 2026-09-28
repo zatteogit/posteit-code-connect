@@ -1,129 +1,145 @@
 {
-  "page": "Outcome",
-  "guida": "outcome",
-  "set": [
-    "outcome"
-  ],
-  "occhiello": "FEEDBACK  ·  COMPONENT",
-  "titolo": "Outcome",
-  "intro": "La schermata che chiude un flusso: dice com’è andata e dove andare adesso. Titolo, illustrazione, testo e azioni stanno in colonna e centrati; la resa cambia con il breakpoint, ma il componente è uno solo. La scelta che conta è l’uscita: un’azione, al massimo due.",
-  "classi": "#content-outcome · .text-xs-center · .btn-container-center",
-  "anatomia": {
-    "blocco": "outcome anatomy",
-    "intro": "Quattro parti in colonna: prima l’esito, poi le azioni per proseguire."
-  },
-  "configurazioni": {
-    "intro": "Tre configurazioni, tutte da property: l’asse `breakpoint` sceglie il layout, le property delle azioni e lo slot `Body` scelgono il contenuto.",
-    "voci": [
-      {
-        "nome": "Un’azione",
-        "set": "outcome",
-        "valori": {
-          "has-cta": true,
-          "has-secondary-button": false,
-          "has-body": false
-        },
-        "chip": [
-          "has-cta:on"
-        ],
-        "testo": "È la forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere."
-      },
-      {
-        "nome": "Due azioni",
-        "set": "outcome",
-        "valori": {
-          "has-cta": true,
-          "has-secondary-button": true
-        },
-        "chip": [
-          "has-cta:on",
-          "has-secondary-button:on"
-        ],
-        "testo": "Con `has-secondary-button` compare un secondo bottone, per quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. Il secondo resta secondario."
-      },
-      {
-        "nome": "Con slot Body",
-        "set": "outcome",
-        "valori": {
-          "has-body": true
-        },
-        "chip": [
-          "has-body:on"
-        ],
-        "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit HTML non lo usa: va usato con misura."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Nel kit HTML un solo flusso si chiude con `outcome`: Form Esito, a tutti e quattro i breakpoint.",
-    "righe": [
-      {
-        "voce": "Un’azione",
-        "pagine": "Form Esito: 1 pagina, a tutti i breakpoint.",
-        "perche": "Chiude la creazione dell’account: dopo, l’unica cosa da fare è uscire dal flusso."
-      },
-      {
-        "voce": "Due azioni",
-        "pagine": "Nessuna pagina: nel kit HTML l’esito ha sempre un’azione sola.",
-        "perche": "Va accesa solo se la seconda strada è davvero frequente."
-      },
-      {
-        "voce": "Con slot Body",
-        "pagine": "Nessuna pagina: lo slot `Body` non ha un corrispettivo nel kit HTML.",
-        "perche": "È un’estensione del componente, per esiti che devono consegnare un dato."
-      }
-    ]
-  },
-  "bande": {
-    "xs": "La sezione è gialla, con 32 px sopra e 40 px sotto; il contenitore perde bordo e fondo e il contenuto va a filo.",
-    "sm": "Torna il contenitore bianco; il testo sta su 8 colonne centrate, con 64 px sopra e sotto.",
-    "md": "Come sm, su un container di 964 px.",
-    "lg": "Come sm, su un container di 1164 px."
-  },
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Metti una sola azione primaria, che porta fuori dal flusso.",
-          "fonte": "Dal kit HTML",
-          "esempio": {
-            "set": "outcome",
-            "valori": {
-              "has-cta": true,
-              "has-secondary-button": false
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Accendere il bottone secondario per un’alternativa generica: due azioni di peso simile rallentano chi voleva solo uscire.",
-          "fonte": "Raccomandazione",
-          "esempio": {
-            "set": "outcome",
-            "valori": {
-              "has-cta": true,
-              "has-secondary-button": true
-            }
-          }
-        }
-      },
-      {
-        "fare": {
-          "testo": "Scrivi nel titolo l’esito concreto («Account creato con successo») e nel testo che cosa si può fare adesso.",
-          "fonte": "Dal kit HTML",
-          "esempio": null
-        },
-        "evitare": {
-          "testo": "Un titolo generico come «Operazione completata»: non conferma che cosa è andato a buon fine, e l’utente ricontrolla.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Outcome",
+ "guida": "outcome",
+ "set": [
+  "outcome"
+ ],
+ "occhiello": "FEEDBACK  ·  COMPONENT",
+ "titolo": "Outcome",
+ "intro": "La schermata che chiude un flusso: dice com’è andata e dove andare adesso. Titolo, illustrazione, testo e azioni stanno in colonna e centrati; la resa cambia con il breakpoint, ma il componente è uno solo. La scelta che conta è l’uscita: un’azione, al massimo due.",
+ "classi": "#content-outcome · .text-xs-center · .btn-container-center",
+ "anatomia": {
+  "blocco": "outcome anatomy",
+  "intro": "Quattro parti in colonna: prima l’esito, poi le azioni per proseguire."
+ },
+ "configurazioni": {
+  "intro": "Tre configurazioni, tutte da property: l’asse `breakpoint` sceglie il layout, le property delle azioni e lo slot `Body` scelgono il contenuto.",
+  "voci": [
+   {
+    "nome": "Un’azione",
+    "set": "outcome",
+    "valori": {
+     "has-cta": true,
+     "has-secondary-button": false,
+     "has-body": false
+    },
+    "chip": [
+     "has-cta:on"
     ],
-    "buone_pratiche": [
-      "Non mettere lo stepper nell’esito: il flusso è finito.",
-      "Prendi l’illustrazione dalla library, alla misura del kit HTML, e sceglila in tono con l’esito.",
-      "Tieni tutto centrato a ogni breakpoint: lo sguardo scende dritto al bottone."
-    ]
-  }
+    "testo": "È la forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere."
+   },
+   {
+    "nome": "Due azioni",
+    "set": "outcome",
+    "valori": {
+     "has-cta": true,
+     "has-secondary-button": true
+    },
+    "chip": [
+     "has-cta:on",
+     "has-secondary-button:on"
+    ],
+    "testo": "Con `has-secondary-button` compare un secondo bottone, per quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. Il secondo resta secondario."
+   },
+   {
+    "nome": "Con slot Body",
+    "set": "outcome",
+    "valori": {
+     "has-body": true
+    },
+    "chip": [
+     "has-body:on"
+    ],
+    "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit HTML non lo usa: va usato con misura."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nel kit HTML un solo flusso si chiude con `outcome`: Form Esito, a tutti e quattro i breakpoint.",
+  "righe": [
+   {
+    "voce": "Un’azione",
+    "pagine": "Form Esito: 1 pagina, a tutti i breakpoint.",
+    "perche": "Chiude la creazione dell’account: dopo, l’unica cosa da fare è uscire dal flusso."
+   },
+   {
+    "voce": "Due azioni",
+    "pagine": "Nessuna pagina: nel kit HTML l’esito ha sempre un’azione sola.",
+    "perche": "Va accesa solo se la seconda strada è davvero frequente."
+   },
+   {
+    "voce": "Con slot Body",
+    "pagine": "Nessuna pagina: lo slot `Body` non ha un corrispettivo nel kit HTML.",
+    "perche": "È un’estensione del componente, per esiti che devono consegnare un dato."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "La sezione è gialla, con 32 px sopra e 40 px sotto; il contenitore perde bordo e fondo e il contenuto va a filo.",
+  "sm": "Torna il contenitore bianco; il testo sta su 8 colonne centrate, con 64 px sopra e sotto.",
+  "md": "Come sm, su un container di 964 px.",
+  "lg": "Come sm, su un container di 1164 px."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Metti una sola azione primaria, che porta fuori dal flusso.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "outcome",
+      "valori": {
+       "has-cta": true,
+       "has-secondary-button": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Accendere il bottone secondario per un’alternativa generica: due azioni di peso simile rallentano chi voleva solo uscire.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "outcome",
+      "valori": {
+       "has-cta": true,
+       "has-secondary-button": true
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Scrivi nel titolo l’esito concreto («Account creato con successo») e nel testo che cosa si può fare adesso.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "outcome",
+      "valori": {
+       "Title": "Account creato con successo",
+       "Description": "Da adesso puoi accedere ai servizi online con le tue credenziali Poste.it.",
+       "has-cta": true,
+       "has-secondary-button": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Un titolo generico come «Operazione completata»: non conferma che cosa è andato a buon fine, e l’utente ricontrolla.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "outcome",
+      "valori": {
+       "Title": "Operazione completata",
+       "Description": "La richiesta è stata elaborata.",
+       "has-cta": true,
+       "has-secondary-button": false
+      }
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Non mettere lo stepper nell’esito: il flusso è finito.",
+   "Prendi l’illustrazione dalla library, alla misura del kit HTML, e sceglila in tono con l’esito.",
+   "Tieni tutto centrato a ogni breakpoint: lo sguardo scende dritto al bottone."
+  ]
+ }
 }

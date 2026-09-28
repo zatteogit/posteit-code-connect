@@ -1,148 +1,171 @@
 {
-  "page": "Selects",
-  "guida": "select",
-  "set": [
-    "select"
-  ],
-  "occhiello": "INPUT  ·  COMPONENT",
-  "titolo": "Selects",
-  "intro": "La select è un menu a tendina per scegliere da un elenco chiuso. Ha la struttura di `text-field` (label, bordo inferiore, helper text, feedback) con in più il chevron. Si usa quando le opzioni sono note e troppe per un gruppo di radio.",
-  "classi": ".select-wrapper · .control-label · .form-control",
-  "anatomia": {
-    "blocco": "select anatomy",
-    "intro": "Label, campo con valore o placeholder, chevron e helper text."
-  },
-  "configurazioni": {
-    "intro": "Cinque configurazioni. L’asse `content` dice se la scelta è fatta; gli assi `state` e `feedback` funzionano come in `text-field`.",
-    "voci": [
-      {
-        "nome": "Placeholder",
-        "set": "select",
-        "valori": {
-          "content": "placeholder",
-          "state": "default",
-          "feedback": "none"
-        },
-        "chip": [
-          "content=placeholder"
-        ],
-        "testo": "Nessuna opzione scelta. Il placeholder dice che cosa si sceglie e non vale come risposta."
-      },
-      {
-        "nome": "Valore scelto",
-        "set": "select",
-        "valori": {
-          "content": "value"
-        },
-        "chip": [
-          "content=value"
-        ],
-        "testo": "Con `content=value` l’opzione scelta prende il posto del placeholder."
-      },
-      {
-        "nome": "Errore",
-        "set": "select",
-        "valori": {
-          "content": "placeholder",
-          "feedback": "error"
-        },
-        "chip": [
-          "feedback=error"
-        ],
-        "testo": "Con `feedback=error` segnala un campo obbligatorio lasciato vuoto, con lo stesso segnale di `text-field`."
-      },
-      {
-        "nome": "Disabilitata",
-        "set": "select",
-        "valori": {
-          "state": "disabled"
-        },
-        "chip": [
-          "state=disabled"
-        ],
-        "testo": "Con `state=disabled` la select si vede ma non si apre: si usa quando dipende da una scelta non ancora fatta."
-      },
-      {
-        "nome": "Con helper text",
-        "set": "select",
-        "valori": {
-          "has-supporting-text": true
-        },
-        "chip": [
-          "has-supporting-text:on"
-        ],
-        "testo": "Con `has-supporting-text` compare un helper text che spiega perché si chiede il dato o che cosa cambia con la scelta."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "La select non compare in nessuna pagina del sito: il kit HTML la mostra solo nella vetrina dei form, in tre configurazioni (placeholder, disabilitata, errore).",
-    "righe": [
-      {
-        "voce": "Placeholder",
-        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
-        "perche": "Nelle pagine le scelte da un elenco chiuso usano radio e checkbox."
-      },
-      {
-        "voce": "Valore scelto",
-        "pagine": "Nessuna pagina.",
-        "perche": "Il kit HTML non mostra lo stato dopo la scelta."
-      },
-      {
-        "voce": "Errore",
-        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
-        "perche": "Mostra il feedback di errore, identico a quello dei campi di testo."
-      },
-      {
-        "voce": "Disabilitata",
-        "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
-        "perche": "Serve nei form a cascata, che le pagine del kit HTML non hanno."
-      },
-      {
-        "voce": "Con helper text",
-        "pagine": "Nessuna pagina.",
-        "perche": "Il kit HTML non lo usa: accendilo solo se aiuta a scegliere."
-      }
-    ]
-  },
-  "bande": null,
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Parti dal placeholder: nel kit HTML la prima opzione è «Scegli un’opzione», senza valore.",
-          "fonte": "Dal kit HTML",
-          "esempio": {
-            "set": "select",
-            "valori": {
-              "content": "placeholder"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Preselezionare la prima opzione vera: chi non la guarda la conferma senza averla scelta.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Con due o tre opzioni usa i radio: si vedono tutte senza aprire niente.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        },
-        "evitare": {
-          "testo": "Una select per Sì/No: costa un tap in più per una risposta che poteva stare in vista.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Selects",
+ "guida": "select",
+ "set": [
+  "select"
+ ],
+ "occhiello": "INPUT  ·  COMPONENT",
+ "titolo": "Selects",
+ "intro": "La select è un menu a tendina per scegliere da un elenco chiuso. Ha la struttura di `text-field` (label, bordo inferiore, helper text, feedback) con in più il chevron. Si usa quando le opzioni sono note e troppe per un gruppo di radio.",
+ "classi": ".select-wrapper · .control-label · .form-control",
+ "anatomia": {
+  "blocco": "select anatomy",
+  "intro": "Label, campo con valore o placeholder, chevron e helper text."
+ },
+ "configurazioni": {
+  "intro": "Cinque configurazioni. L’asse `content` dice se la scelta è fatta; gli assi `state` e `feedback` funzionano come in `text-field`.",
+  "voci": [
+   {
+    "nome": "Placeholder",
+    "set": "select",
+    "valori": {
+     "content": "placeholder",
+     "state": "default",
+     "feedback": "none"
+    },
+    "chip": [
+     "content=placeholder"
     ],
-    "buone_pratiche": [
-      "La select è alta 40 px come `text-field`: nei form i due campi si allineano.",
-      "Scrivi opzioni brevi, che si distinguono dalla prima parola.",
-      "Spegni la label con `show-label` solo se la domanda è già scritta nella riga, mai per risparmiare spazio."
-    ]
-  }
+    "testo": "Nessuna opzione scelta. Il placeholder dice che cosa si sceglie e non vale come risposta."
+   },
+   {
+    "nome": "Valore scelto",
+    "set": "select",
+    "valori": {
+     "content": "value"
+    },
+    "chip": [
+     "content=value"
+    ],
+    "testo": "Con `content=value` l’opzione scelta prende il posto del placeholder."
+   },
+   {
+    "nome": "Errore",
+    "set": "select",
+    "valori": {
+     "content": "placeholder",
+     "feedback": "error"
+    },
+    "chip": [
+     "feedback=error"
+    ],
+    "testo": "Con `feedback=error` segnala un campo obbligatorio lasciato vuoto, con lo stesso segnale di `text-field`."
+   },
+   {
+    "nome": "Disabilitata",
+    "set": "select",
+    "valori": {
+     "state": "disabled"
+    },
+    "chip": [
+     "state=disabled"
+    ],
+    "testo": "Con `state=disabled` la select si vede ma non si apre: si usa quando dipende da una scelta non ancora fatta."
+   },
+   {
+    "nome": "Con helper text",
+    "set": "select",
+    "valori": {
+     "has-supporting-text": true
+    },
+    "chip": [
+     "has-supporting-text:on"
+    ],
+    "testo": "Con `has-supporting-text` compare un helper text che spiega perché si chiede il dato o che cosa cambia con la scelta."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "La select non compare in nessuna pagina del sito: il kit HTML la mostra solo nella vetrina dei form, in tre configurazioni (placeholder, disabilitata, errore).",
+  "righe": [
+   {
+    "voce": "Placeholder",
+    "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+    "perche": "Nelle pagine le scelte da un elenco chiuso usano radio e checkbox."
+   },
+   {
+    "voce": "Valore scelto",
+    "pagine": "Nessuna pagina.",
+    "perche": "Il kit HTML non mostra lo stato dopo la scelta."
+   },
+   {
+    "voce": "Errore",
+    "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+    "perche": "Mostra il feedback di errore, identico a quello dei campi di testo."
+   },
+   {
+    "voce": "Disabilitata",
+    "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+    "perche": "Serve nei form a cascata, che le pagine del kit HTML non hanno."
+   },
+   {
+    "voce": "Con helper text",
+    "pagine": "Nessuna pagina.",
+    "perche": "Il kit HTML non lo usa: accendilo solo se aiuta a scegliere."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Parti dal placeholder: nel kit HTML la prima opzione è «Scegli un’opzione», senza valore.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "select",
+      "valori": {
+       "content": "placeholder",
+       "label": "Provincia",
+       "placeholder": "Scegli un’opzione"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Preselezionare la prima opzione vera: chi non la guarda la conferma senza averla scelta.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "select",
+      "valori": {
+       "content": "value",
+       "label": "Provincia",
+       "value": "Agrigento"
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Con due o tre opzioni usa i radio: si vedono tutte senza aprire niente.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "toggle-group",
+      "valori": {
+       "layout": "inline",
+       "label": "Hai già un conto BancoPosta?",
+       "show-label": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Una select per Sì/No: costa un tap in più per una risposta che poteva stare in vista.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "select",
+      "valori": {
+       "content": "placeholder",
+       "label": "Hai già un conto BancoPosta?",
+       "placeholder": "Scegli un’opzione"
+      }
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "La select è alta 40 px come `text-field`: nei form i due campi si allineano.",
+   "Scrivi opzioni brevi, che si distinguono dalla prima parola.",
+   "Spegni la label con `show-label` solo se la domanda è già scritta nella riga, mai per risparmiare spazio."
+  ]
+ }
 }

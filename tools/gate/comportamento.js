@@ -79,7 +79,10 @@ async function stacca(b) {
   if (dt) { if (intro) { const k = intro.clone(); desc.insertChild(0, k); k.layoutSizingHorizontal = 'FILL'; dt.remove() } }
   const trayCol = nb.findOne(n => n.name === 'col' && n.parent.name === 'sample tray')
   for (const k of [...trayCol.children]) k.remove()
-  const cases = beh.findOne(n => n.name === 'cases'); trayCol.appendChild(cases); cases.layoutSizingHorizontal = 'FILL'
+  const cases = beh.findOne(n => n.name === 'cases'); trayCol.appendChild(cases)
+  // i casi in UNA riga, affiancati (rilievo dell'utente, 28/09: «il comportamento può essere espresso meglio
+  // visivamente»): la riga non va a capo e la colonna si allarga con lei
+  cases.layoutWrap = 'NO_WRAP'; cases.itemSpacing = 48; cases.layoutSizingHorizontal = 'HUG'; trayCol.layoutSizingHorizontal = 'HUG'
   for (const m of nb.findAll(n => n.name.startsWith('misura · '))) m.remove()
   beh.remove()
   try { nb.layoutSizingHorizontal = 'FILL' } catch (e) {}

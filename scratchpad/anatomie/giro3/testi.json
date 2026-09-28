@@ -7092,12 +7092,12 @@
     "tid": "23848:441",
     "titolo": "4 · Estremi",
     "xid": "23848:442",
-    "testo": "Le property `has-prima` e `has-dopo` accendono «prima» in testa e «dopo» in coda."
+    "testo": "Le property `has-first` e `has-last` accendono «prima» in testa e «dopo» in coda."
    }
   ],
   "props": [
-   "has-prima : BOOLEAN",
-   "has-dopo : BOOLEAN"
+   "has-first : BOOLEAN",
+   "has-last : BOOLEAN"
   ]
  },
  {

@@ -1,0 +1,157 @@
+[
+  {
+    "guida": "box-message-frame",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La colonna stretta è il contenitore: type=H a una larghezza di breakpoint è la resa giusta, e la guida riduce in scala senza stringere."
+  },
+  {
+    "guida": "box-message-frame",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "box-message-frame",
+      "valori": {
+        "type": "H",
+        "breakpoint": "lg"
+      }
+    },
+    "nota": "L'avviso a tutta riga: che cosa è urgente è contenuto, non property."
+  },
+  {
+    "guida": "box-message-frame",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Un'informazione di servizio o tanti box nella stessa schermata non si mostrano con un'istanza sola."
+  },
+  {
+    "guida": "box-message-frame",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "I due bottoni andrebbero nello slot Action: le property non ne compongono il contenuto."
+  },
+  {
+    "guida": "box-message-head-my-poste",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Ruolo e nome non sono property TEXT: l'inversione non si scrive nell'istanza."
+  },
+  {
+    "guida": "box-message-head-my-poste",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La label del link non è una property TEXT del box."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "box-message-rack-payment-card non ha un secondo comando da accendere."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "box-message-rack-payment-card",
+      "valori": {
+        "show-row-2": true
+      }
+    },
+    "nota": "La riga della carta: la larghezza la dà la colonna in cui sta, non si vede in un'istanza sola."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La larghezza fissata a mano è un override di dimensione, non una property."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "list-file-item",
+      "valori": {
+        "action": "download",
+        "breakpoint": "sm-md-lg",
+        "Text": "Condizioni generali di servizio Ban…"
+      }
+    },
+    "nota": "box-message-rack-file ha solo lo slot Content: il nome troncato si mostra sull'item della lista allegati, che ha la property Text."
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Le righe di altezza diversa sono una griglia di più istanze."
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "password-requirement",
+      "valori": {
+        "state": "met",
+        "Text": "Lunghezza da 8 a 16 caratteri"
+      }
+    },
+    "nota": ""
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "password-requirement",
+      "valori": {
+        "state": "met",
+        "Text": "Password troppo corta"
+      }
+    },
+    "nota": "Il requisito scritto come errore, già verde: dice il contrario di ciò che mostra."
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La lista che si accorcia è un comportamento nel tempo, fatto di più istanze."
+  },
+  {
+    "guida": "list-file",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "list-file-item",
+      "valori": {
+        "action": "download",
+        "breakpoint": "sm-md-lg",
+        "Text": "Documento d’identità.pdf"
+      }
+    },
+    "nota": "Il file appena caricato proposto con action=download."
+  },
+  {
+    "guida": "list-file",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "list-file-item",
+      "valori": {
+        "action": "download",
+        "breakpoint": "sm-md-lg"
+      }
+    },
+    "nota": "action=download su un file già scaricato: l'istanza è quella di partenza, il «dopo il download» è contesto."
+  }
+]

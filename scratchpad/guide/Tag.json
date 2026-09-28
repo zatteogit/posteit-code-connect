@@ -1,180 +1,192 @@
 {
-  "page": "Tag",
-  "guida": "tag",
-  "set": [
-    ".tag"
-  ],
-  "occhiello": "FEEDBACK  ·  ATOM",
-  "titolo": "Tag",
-  "intro": "Il tag dice lo stato di qualcosa in una o due parole: attivo, in scadenza, sospeso. È un atom: arriva dentro le card e i riepiloghi che lo prevedono. L’unica scelta è l’asse `tone`.",
-  "classi": ".tag · .tag-success · .tag-warning · .tag-danger · .tag-info · .tag-recommended · .tag-evidence",
-  "anatomia": null,
-  "configurazioni": {
-    "intro": "Sette toni. Quattro indicano un esito o uno stato; `base`, `recommended` ed `evidence` danno rilievo senza giudicare.",
-    "voci": [
-      {
-        "nome": "Base",
-        "set": ".tag",
-        "valori": {
-          "tone": "base"
-        },
-        "chip": [
-          "tone=base"
-        ],
-        "testo": "Giallo Poste: un’etichetta neutra, per una categoria o una novità."
-      },
-      {
-        "nome": "Esito positivo",
-        "set": ".tag",
-        "valori": {
-          "tone": "success"
-        },
-        "chip": [
-          "tone=success"
-        ],
-        "testo": "Verde tenue: attivo, completato, confermato."
-      },
-      {
-        "nome": "Attenzione",
-        "set": ".tag",
-        "valori": {
-          "tone": "warning"
-        },
-        "chip": [
-          "tone=warning"
-        ],
-        "testo": "Arancio tenue: qualcosa sta per scadere o chiede un’azione, ma non è un errore."
-      },
-      {
-        "nome": "Errore",
-        "set": ".tag",
-        "valori": {
-          "tone": "danger"
-        },
-        "chip": [
-          "tone=danger"
-        ],
-        "testo": "Rosso tenue: bloccato, scaduto, rifiutato."
-      },
-      {
-        "nome": "Informativo",
-        "set": ".tag",
-        "valori": {
-          "tone": "info"
-        },
-        "chip": [
-          "tone=info"
-        ],
-        "testo": "Azzurro: un dato di contesto senza giudizio, come una distanza o un orario."
-      },
-      {
-        "nome": "Consigliato",
-        "set": ".tag",
-        "valori": {
-          "tone": "recommended"
-        },
-        "chip": [
-          "tone=recommended"
-        ],
-        "testo": "Segnala l’offerta da suggerire in un confronto. Ha lo stesso colore di `base`: a distinguerli è la label."
-      },
-      {
-        "nome": "In evidenza",
-        "set": ".tag",
-        "valori": {
-          "tone": "evidence"
-        },
-        "chip": [
-          "tone=evidence"
-        ],
-        "testo": "Giallo chiaro: attira l’attenzione senza esprimere un esito."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Il tag compare in 1 pagina del sito, Il tuo profilo, con il tono `success`; il kit HTML mostra gli altri toni nella vetrina dei form.",
-    "righe": [
-      {
-        "voce": "Esito positivo",
-        "pagine": "Il tuo profilo: 1 pagina.",
-        "perche": "Nel profilo dice che l’identità è verificata e quali passaggi sono completati."
-      },
-      {
-        "voce": "Base",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "La vetrina mostra tutti i toni."
-      },
-      {
-        "voce": "Attenzione",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "La vetrina mostra tutti i toni."
-      },
-      {
-        "voce": "Errore",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "La vetrina mostra tutti i toni."
-      },
-      {
-        "voce": "Informativo",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "La vetrina mostra tutti i toni."
-      },
-      {
-        "voce": "Consigliato",
-        "pagine": "Nessuna pagina: la classe è nel CSS, ma nessuna pagina la usa.",
-        "perche": "Resta disponibile per le offerte da mettere in evidenza."
-      },
-      {
-        "voce": "In evidenza",
-        "pagine": "Nessuna pagina: la classe è nel CSS, ma nessuna pagina la usa.",
-        "perche": "Resta disponibile per le offerte da mettere in evidenza."
-      }
-    ]
-  },
-  "bande": null,
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Tieni la label a una o due parole: il tag non va a capo.",
-          "fonte": "Dal kit HTML",
-          "esempio": {
-            "set": ".tag",
-            "valori": {
-              "tone": "success"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Scriverci una frase: il tag si allunga su una riga sola fino a uscire dalla card.",
-          "fonte": "Dal kit HTML",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Scegli il tono in base al significato, e usa lo stesso tono per lo stesso stato in tutto il flusso.",
-          "fonte": "Raccomandazione",
-          "esempio": {
-            "set": ".tag",
-            "valori": {
-              "tone": "warning"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Scegliere il tono per il colore: un «Nuovo» in verde si legge come «Completato».",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Tag",
+ "guida": "tag",
+ "set": [
+  ".tag"
+ ],
+ "occhiello": "FEEDBACK  ·  ATOM",
+ "titolo": "Tag",
+ "intro": "Il tag dice lo stato di qualcosa in una o due parole: attivo, in scadenza, sospeso. È un atom: arriva dentro le card e i riepiloghi che lo prevedono. L’unica scelta è l’asse `tone`.",
+ "classi": ".tag · .tag-success · .tag-warning · .tag-danger · .tag-info · .tag-recommended · .tag-evidence",
+ "anatomia": null,
+ "configurazioni": {
+  "intro": "Sette toni. Quattro indicano un esito o uno stato; `base`, `recommended` ed `evidence` danno rilievo senza giudicare.",
+  "voci": [
+   {
+    "nome": "Base",
+    "set": ".tag",
+    "valori": {
+     "tone": "base"
+    },
+    "chip": [
+     "tone=base"
     ],
-    "buone_pratiche": [
-      "Scrivi lo stato nella label: il colore da solo non basta a chi non distingue i toni.",
-      "Metti un tag per elemento: se ne servono due, uno dei due è probabilmente testo.",
-      "Accanto a un titolo il kit HTML allinea il tag alla prima riga: non spostarlo a mano.",
-      "Per spiegare qualcosa usa un `box-message`, non un tag."
-    ]
-  }
+    "testo": "Giallo Poste: un’etichetta neutra, per una categoria o una novità."
+   },
+   {
+    "nome": "Esito positivo",
+    "set": ".tag",
+    "valori": {
+     "tone": "success"
+    },
+    "chip": [
+     "tone=success"
+    ],
+    "testo": "Verde tenue: attivo, completato, confermato."
+   },
+   {
+    "nome": "Attenzione",
+    "set": ".tag",
+    "valori": {
+     "tone": "warning"
+    },
+    "chip": [
+     "tone=warning"
+    ],
+    "testo": "Arancio tenue: qualcosa sta per scadere o chiede un’azione, ma non è un errore."
+   },
+   {
+    "nome": "Errore",
+    "set": ".tag",
+    "valori": {
+     "tone": "danger"
+    },
+    "chip": [
+     "tone=danger"
+    ],
+    "testo": "Rosso tenue: bloccato, scaduto, rifiutato."
+   },
+   {
+    "nome": "Informativo",
+    "set": ".tag",
+    "valori": {
+     "tone": "info"
+    },
+    "chip": [
+     "tone=info"
+    ],
+    "testo": "Azzurro: un dato di contesto senza giudizio, come una distanza o un orario."
+   },
+   {
+    "nome": "Consigliato",
+    "set": ".tag",
+    "valori": {
+     "tone": "recommended"
+    },
+    "chip": [
+     "tone=recommended"
+    ],
+    "testo": "Segnala l’offerta da suggerire in un confronto. Ha lo stesso colore di `base`: a distinguerli è la label."
+   },
+   {
+    "nome": "In evidenza",
+    "set": ".tag",
+    "valori": {
+     "tone": "evidence"
+    },
+    "chip": [
+     "tone=evidence"
+    ],
+    "testo": "Giallo chiaro: attira l’attenzione senza esprimere un esito."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Il tag compare in 1 pagina del sito, Il tuo profilo, con il tono `success`; il kit HTML mostra gli altri toni nella vetrina dei form.",
+  "righe": [
+   {
+    "voce": "Esito positivo",
+    "pagine": "Il tuo profilo: 1 pagina.",
+    "perche": "Nel profilo dice che l’identità è verificata e quali passaggi sono completati."
+   },
+   {
+    "voce": "Base",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "La vetrina mostra tutti i toni."
+   },
+   {
+    "voce": "Attenzione",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "La vetrina mostra tutti i toni."
+   },
+   {
+    "voce": "Errore",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "La vetrina mostra tutti i toni."
+   },
+   {
+    "voce": "Informativo",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "La vetrina mostra tutti i toni."
+   },
+   {
+    "voce": "Consigliato",
+    "pagine": "Nessuna pagina: la classe è nel CSS, ma nessuna pagina la usa.",
+    "perche": "Resta disponibile per le offerte da mettere in evidenza."
+   },
+   {
+    "voce": "In evidenza",
+    "pagine": "Nessuna pagina: la classe è nel CSS, ma nessuna pagina la usa.",
+    "perche": "Resta disponibile per le offerte da mettere in evidenza."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Tieni la label a una o due parole: il tag non va a capo.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": ".tag",
+      "valori": {
+       "tone": "success"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Scriverci una frase: il tag si allunga su una riga sola fino a uscire dalla card.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": ".tag",
+      "valori": {
+       "tone": "success",
+       "tag-label": "Il pagamento è stato completato correttamente"
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Scegli il tono in base al significato, e usa lo stesso tono per lo stesso stato in tutto il flusso.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": ".tag",
+      "valori": {
+       "tone": "warning"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Scegliere il tono per il colore: un «Nuovo» in verde si legge come «Completato».",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": ".tag",
+      "valori": {
+       "tone": "success",
+       "tag-label": "Nuovo"
+      }
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Scrivi lo stato nella label: il colore da solo non basta a chi non distingue i toni.",
+   "Metti un tag per elemento: se ne servono due, uno dei due è probabilmente testo.",
+   "Accanto a un titolo il kit HTML allinea il tag alla prima riga: non spostarlo a mano.",
+   "Per spiegare qualcosa usa un `box-message`, non un tag."
+  ]
+ }
 }

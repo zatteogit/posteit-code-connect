@@ -1,0 +1,43 @@
+[
+  {
+    "guida": "list",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Lo spazio in più starebbe nello slot Items: nessuna property di list o list-item lo rende, e qualunque istanza mostrerebbe il ritmo giusto."
+  },
+  {
+    "guida": "list",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "list-item",
+      "valori": {
+        "family": "inline",
+        "state": "default",
+        "tone": "neutral",
+        "link": "no",
+        "show-meta": false,
+        "label": "Consulta le condizioni generali del servizio prima di firmare"
+      }
+    },
+    "nota": "Una sola voce in riga con una frase lunga: si vede la voce che si allarga invece di andare a capo; la riga intera che esce dalla colonna non si può comporre da property."
+  },
+  {
+    "guida": "list",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "list-item",
+      "valori": {
+        "family": "check",
+        "state": "default",
+        "tone": "neutral",
+        "link": "yes",
+        "show-meta": false,
+        "label": "Vai alle tariffe"
+      }
+    },
+    "nota": "La voce con la spunta e il link acceso (combinazione che esiste nel set): il segno dice «incluso» su una voce che porta altrove."
+  }
+]

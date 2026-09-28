@@ -1,0 +1,51 @@
+[
+  {
+    "guida": "link",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "button-default",
+      "valori": {
+        "Label Text": "Scopri di più",
+        "Has Icon": false,
+        "Padding": "adjacent"
+      }
+    },
+    "nota": "Il bottone testuale col suo padding laterale; il testo intorno non si può rendere, ma la card mostra il bottone che porta il rientro."
+  },
+  {
+    "guida": "link",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "link",
+      "valori": {
+        "Label": "Scopri di più",
+        "Has Icon": false,
+        "State": "enabled"
+      }
+    },
+    "nota": "Il link a riposo: blu, semibold, senza sottolineatura."
+  },
+  {
+    "guida": "link",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "link",
+      "valori": {
+        "Label": "Scopri di più",
+        "Has Icon": false,
+        "State": "hover"
+      }
+    },
+    "nota": "La variante hover è quella sottolineata: mostrata qui come se fosse lo stato di riposo. Nessuna property ricolora il link."
+  },
+  {
+    "guida": "link",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Una scelta multipla chiede più lever accesi insieme: il set rende una voce sola, e una riga di lever non ha un set con le voci configurabili da property. Mostrare una voce active sarebbe identico al «da fare»."
+  }
+]

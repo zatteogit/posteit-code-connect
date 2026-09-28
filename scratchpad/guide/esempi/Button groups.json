@@ -1,0 +1,39 @@
+[
+  {
+    "guida": "button-group",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "button-group",
+      "valori": {
+        "align": "left",
+        "has-secondary": true,
+        "layout": "inline",
+        "responsive": "false"
+      }
+    },
+    "nota": "align=left: nel kit HTML (.btn-container-left) il primario viene per primo, a sinistra. Da verificare in render che lo slot Buttons di default abbia il primario in testa."
+  },
+  {
+    "guida": "button-group",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "button-group",
+      "valori": {
+        "align": "flow",
+        "has-secondary": true,
+        "layout": "inline",
+        "responsive": "false"
+      }
+    },
+    "nota": "layout=inline: i bottoni restano affiancati finché il contenitore li tiene."
+  },
+  {
+    "guida": "button-group",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Le chip su due righe chiedono un contenitore stretto e più chip nello slot Items: le property non lo producono."
+  }
+]

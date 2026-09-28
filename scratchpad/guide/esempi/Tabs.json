@@ -1,0 +1,45 @@
+[
+ {
+  "guida": "tab",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "tab",
+   "valori": {
+    "align": "distributed"
+   }
+  },
+  "nota": "align=distributed con le voci di default dello slot Items: il numero e la lunghezza delle voci non si impostano da property."
+ },
+ {
+  "guida": "tab",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "select",
+   "valori": {
+    "content": "value",
+    "value": "Presso gli ATM",
+    "show-label": false
+   }
+  },
+  "nota": "La select che nel kit sostituisce i tab verticali a xs (pills-light-infotabs.html, label sr-only): prima voce «Presso gli ATM», come tab-vertical-item."
+ },
+ {
+  "guida": "tab",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "tab-vertical",
+   "valori": {}
+  },
+  "nota": "I tab verticali: la banda xs non si rende (il set non ha asse breakpoint), l’istanza mostra ciò che non va tenuto a xs."
+ },
+ {
+  "guida": "tab",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Il mescolamento sta fra più voci dello slot Items; una sola voce senza icona non mostra niente di sbagliato."
+ }
+]

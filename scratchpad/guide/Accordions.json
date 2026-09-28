@@ -96,7 +96,12 @@
     "evitare": {
      "testo": "Usare `presentation=pills` sulla lista: ha le misure della lista e non del pannello, e il titolo resta piccolo.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "accordion",
+      "valori": {
+       "presentation": "pills"
+      }
+     }
     }
    },
    {
@@ -121,7 +126,13 @@
     "fare": {
      "testo": "Mostra un item aperto alla volta: nel kit HTML, aprendone uno, l’altro si chiude.",
      "fonte": "Dal kit HTML",
-     "esempio": null
+     "esempio": {
+      "set": "accordion-item",
+      "valori": {
+       "state": "open",
+       "presentation": "standard"
+      }
+     }
     },
     "evitare": {
      "testo": "Due item aperti nella stessa lista: è uno stato che il sito non produce.",

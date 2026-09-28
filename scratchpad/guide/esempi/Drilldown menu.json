@@ -1,0 +1,41 @@
+[
+  {
+    "guida": "drilldown-menu",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "drilldown-item",
+      "valori": {
+        "chevron": "yes",
+        "state": "default",
+        "label": "Trova l’Ufficio Postale"
+      }
+    },
+    "nota": "Una voce che porta a una pagina, con la freccia accesa."
+  },
+  {
+    "guida": "drilldown-menu",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "drilldown-layer",
+      "valori": {
+        "content": "custom"
+      }
+    },
+    "nota": ""
+  },
+  {
+    "guida": "drilldown-menu",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "drilldown-item",
+      "valori": {
+        "chevron": "yes",
+        "state": "default"
+      }
+    },
+    "nota": "La voce scelta senza selezione: i livelli aperti accanto non stanno in un'istanza sola."
+  }
+]

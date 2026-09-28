@@ -5208,14 +5208,14 @@
   "pagine": 3,
   "combinazioni": [
    {
-    "props": "has-dopo=False · has-prima=False",
+    "props": "has-last=False · has-first=False",
     "pagine": [
      "bpol/carte",
      "bpol/conti"
     ]
    },
    {
-    "props": "has-dopo=True · has-prima=True",
+    "props": "has-last=True · has-first=True",
     "pagine": [
      "bacheca"
     ]

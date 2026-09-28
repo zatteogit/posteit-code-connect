@@ -182,14 +182,25 @@
       "set": "text-field",
       "valori": {
        "content": "placeholder",
-       "has-supporting-text": true
+       "has-supporting-text": true,
+       "label": "Data di nascita",
+       "placeholder": "gg/mm/aaaa",
+       "supporting-text": "Nel formato gg/mm/aaaa, per esempio 05/03/1980"
       }
      }
     },
     "evitare": {
      "testo": "Affidare il formato al solo placeholder: sparisce alla prima cifra, proprio quando servirebbe.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "placeholder",
+       "has-supporting-text": false,
+       "label": "Data di nascita",
+       "placeholder": "gg/mm/aaaa"
+      }
+     }
     }
    },
    {
@@ -200,14 +211,24 @@
       "set": "text-field",
       "valori": {
        "content": "value",
-       "feedback": "error"
+       "feedback": "error",
+       "label": "Codice fiscale",
+       "value": "RSSMRA80A01H501"
       }
      }
     },
     "evitare": {
      "testo": "Svuotare il campo in errore: si perde anche la parte giusta, e non si vede più che cosa correggere.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "placeholder",
+       "feedback": "error",
+       "label": "Codice fiscale",
+       "placeholder": "Inserisci il codice fiscale"
+      }
+     }
     }
    },
    {
@@ -225,7 +246,16 @@
     "evitare": {
      "testo": "Far scrivere «€» o «+39» nel campo: il valore arriva sporco, e ognuno lo scrive a modo suo.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "value",
+       "has-prefix": false,
+       "has-suffix": false,
+       "label": "Importo",
+       "value": "€ 150,00"
+      }
+     }
     }
    }
   ],

@@ -1,0 +1,41 @@
+[
+  {
+    "guida": "accordion",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "accordion",
+      "valori": {
+        "presentation": "pills"
+      }
+    },
+    "nota": "La lista con presentation=pills: è proprio la configurazione sconsigliata."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Più item aperti chiedono di comporre il contenuto dello slot Items: un'istanza sola con le property non lo rende."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "set": "accordion-item",
+      "valori": {
+        "state": "open",
+        "presentation": "standard"
+      }
+    },
+    "nota": "Un item aperto: la lista con uno aperto e gli altri chiusi passa dallo slot Items, che le property non compongono."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Due item aperti nella stessa lista chiedono di comporre lo slot Items."
+  }
+]

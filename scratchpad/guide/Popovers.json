@@ -92,14 +92,22 @@
       "set": "popover",
       "valori": {
        "placement": "top",
-       "has-title": false
+       "has-title": false,
+       "Content": "Il codice è sul retro della carta."
       }
      }
     },
     "evitare": {
      "testo": "Un paragrafo intero nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "popover",
+      "valori": {
+       "placement": "top",
+       "has-title": false,
+       "Content": "Il codice di sicurezza è il numero di tre cifre stampato sul retro della carta, accanto alla firma. Serve a confermare che la carta è in tuo possesso quando paghi online, e non va mai comunicato a nessuno, nemmeno a chi dice di chiamare per conto di Poste Italiane."
+      }
+     }
     }
    },
    {

@@ -78,6 +78,53 @@ async function legenda(sp) {
   if (ms.some(k => k.name === 'misura · raggio')) await voce('raggio', v => { const e = figma.createEllipse(); v.appendChild(e); e.resize(14, 14); e.fills = []; e.strokes = bordoDi(V_RAD); e.strokeWeight = 1; e.dashPattern = [2, 2] })
   L.layoutSizingHorizontal = 'HUG'; L.layoutSizingVertical = 'HUG'
 }
+// gli elementi che non dipingono niente di proprio (senza entrare in istanze e slot) — track, contenitori, righe:
+// un contorno tratteggiato e una nota, o sulla tavola non si vedono (rilievo dell'utente, 28/09: «quando ci sono
+// questi elementi invisibili, facciamo qualcosa… vale per tutti gli elementi strutturali»)
+const TAGST = (await figma.getLocalTextStylesAsync()).find(s => s.name === '.documentation/tag-bold')
+const DOCV = {}; for (const c of await figma.variables.getLocalVariableCollectionsAsync()) if (c.name === '.Documentation') for (const id of c.variableIds) { const v = await figma.variables.getVariableByIdAsync(id); DOCV[v.name] = v }
+const dpaint = n => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', DOCV[n])
+const dipinge = n => (Array.isArray(n.fills) && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0)) || (Array.isArray(n.strokes) && n.strokes.length > 0 && (n.strokeWeight === figma.mixed || n.strokeWeight > 0)) || (Array.isArray(n.effects) && n.effects.some(e => e.visible !== false))
+const proprio = (n, root) => { if (n !== root && (n.type === 'INSTANCE' || n.type === 'SLOT' || n.type === 'TEXT')) return false; if (n.visible === false) return false; if (dipinge(n)) return true; return (n.children || []).some(c => proprio(c, root)) }
+// una fascia più sottile del suo badge: il badge esce e si posa sopra (fascia verticale) o a destra (orizzontale),
+// o copre il contenuto (rilievo dell'utente, 28/09: il «4» fra «Prima» e ««» della paginazione)
+function strette(sp) {
+  for (const k of sp.children.filter(k => k.name === 'misura · etichetta')) k.remove()
+  for (const m of sp.children.filter(k => k.type === 'INSTANCE' && k.name.startsWith('misura · ') && k.mainComponent && (k.mainComponent.id === V_GAP.id || k.mainComponent.id === V_BAND.id))) {
+    const bg = m.findOne(x => x.name === 'badge'); if (!bg || !bg.visible) continue
+    const verticale = m.width < m.height
+    if (!(verticale ? m.width < bg.width + 2 : m.height < bg.height + 2)) continue
+    const val = Object.values(m.componentProperties).find(v => v.type === 'TEXT').value
+    bg.visible = false
+    const e = m.mainComponent.createInstance(); sp.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.name = 'misura · etichetta'
+    const kv = Object.keys(e.componentProperties).find(k => k.startsWith('value')); e.setProperties({ [kv]: val })
+    const eb = e.findOne(x => x.name === 'badge'); const f = e.findOne(x => x.name === 'fondo'); if (f) f.visible = false
+    e.resize(eb.width, eb.height)
+    if (verticale) { e.x = m.x + m.width / 2 - e.width / 2; e.y = m.y - e.height - 2 } else { e.x = m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
+  }
+}
+async function contorno(sp, inst) {
+  for (const k of sp.children.filter(k => k.name === 'misura · contorno')) k.remove()
+  const testoProprio = inst.findAll(n => n.type === 'TEXT' && n.visible).some(t => { let a = t.parent; while (a && a !== inst) { if (a.type === 'INSTANCE' || a.type === 'SLOT') return false; a = a.parent } return true })
+  if (proprio(inst, inst) || testoProprio) return
+  await figma.loadFontAsync({ family: 'Inter', style: 'Bold' })
+  // righe diagonali, come Figma per ciò che non si vede (rilievo dell'utente, 28/09: meglio del tratteggio), dietro al
+  // contenuto; la nota sta fuori, sopra a destra
+  for (const k of sp.children.filter(k => k.name === 'misura · contorno nota')) k.remove()
+  const r = figma.createFrame(); sp.insertChild(0, r); r.layoutPositioning = 'ABSOLUTE'; r.name = 'misura · contorno'
+  r.fills = []; r.strokes = []; r.clipsContent = true
+  r.resize(inst.width, inst.height); r.x = inst.x; r.y = inst.y
+  const W = r.width, H = r.height, segs = []
+  for (let d = -H; d < W; d += 8) segs.push('M ' + d + ' ' + H + ' L ' + (d + H) + ' 0')
+  const v = figma.createVector(); r.appendChild(v); v.name = 'righe'
+  v.vectorPaths = [{ windingRule: 'NONE', data: segs.join(' ') }]
+  v.strokes = [dpaint('overlay/box/border')]; v.strokeWeight = 1; v.opacity = 0.35; v.fills = []; v.x = -H; v.y = 0
+  const t = figma.createAutoLayout('HORIZONTAL'); sp.appendChild(t); t.layoutPositioning = 'ABSOLUTE'; t.name = 'misura · contorno nota'; t.fills = [dpaint('overlay/box/badge')]; t.cornerRadius = 999
+  t.paddingLeft = t.paddingRight = 6; t.paddingTop = t.paddingBottom = 2
+  const tx = figma.createText(); t.appendChild(tx); tx.textStyleId = TAGST.id; tx.fills = [dpaint('overlay/badge/label')]
+  tx.characters = inst.clipsContent ? 'non dipinge: ritaglia ciò che contiene' : 'non dipinge: contiene e impagina'
+  t.x = r.x + W - t.width; t.y = r.y - t.height - 4
+}
 const blocchi = []
 if (BLOCCHI) for (const id of BLOCCHI) blocchi.push(await figma.getNodeByIdAsync(id))
 else for (const p of figma.root.children) { if (p.isPageDivider || ['Cover', 'Indice', 'Foundations', 'Pages'].includes(p.name)) continue; await p.loadAsync(); blocchi.push(...p.findAll(n => n.type === 'FRAME' && /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) }
@@ -193,7 +240,9 @@ for (const b of blocchi) {
     } if (fuse) break }
   }
   n += await raggio(s0)
+  strette(sp)
   if (n) await legenda(sp)
+  await contorno(sp, inst)
   conta[n ? 'con misure' : 'niente'] = (conta[n ? 'con misure' : 'niente'] || 0) + 1
 }
 return { blocchi: blocchi.length, conta }

@@ -142,7 +142,15 @@
      "evitare": {
       "testo": "Troncare la voce corrente: si perde il nome della pagina. Nel kit HTML non viene mai troncata.",
       "fonte": "Dal kit HTML",
-      "esempio": null
+      "esempio": {
+       "set": ".breadcrumbs-item",
+       "valori": {
+        "first": "false",
+        "current": "true",
+        "trim": "clamp",
+        "label": "Richiedi il rimborso di una raccomandata non consegnata"
+       }
+      }
      }
     },
     {
@@ -195,7 +203,7 @@
   ],
   "occhiello": "NAVIGATION  ·  COMPONENT",
   "titolo": "Pagination",
-  "intro": "La paginazione di un elenco lungo: frecce, numeri e, se servono, i salti a «Prima» e «Ultima». Numeri e frecce sono pezzi interni: chi compone decide solo se accendere i salti agli estremi, con `has-prima` e `has-dopo`.",
+  "intro": "La paginazione di un elenco lungo: frecce, numeri e, se servono, i salti a «Prima» e «Ultima». Numeri e frecce sono pezzi interni: chi compone decide solo se accendere i salti agli estremi, con `has-first` e `has-last`.",
   "classi": ".pagination-wrap · .pagination · .pagination-first · .pagination-prev · .pagination-next · .pagination-last",
   "anatomia": {
    "blocchi": [
@@ -210,12 +218,12 @@
      "nome": "Completa",
      "set": "pagination",
      "valori": {
-      "has-prima": true,
-      "has-dopo": true
+      "has-first": true,
+      "has-last": true
      },
      "chip": [
-      "has-prima:on",
-      "has-dopo:on"
+      "has-first:on",
+      "has-last:on"
      ],
      "testo": "Numeri, frecce e salti agli estremi: per elenchi lunghi, dove saltare in fondo risparmia molti clic."
     },
@@ -223,14 +231,14 @@
      "nome": "Essenziale",
      "set": "pagination",
      "valori": {
-      "has-prima": false,
-      "has-dopo": false
+      "has-first": false,
+      "has-last": false
      },
      "chip": [
-      "has-prima:off",
-      "has-dopo:off"
+      "has-first:off",
+      "has-last:off"
      ],
-     "testo": "Con `has-prima` e `has-dopo` spenti restano frecce e numeri, per quando le pagine sono poche."
+     "testo": "Con `has-first` e `has-last` spenti restano frecce e numeri, per quando le pagine sono poche."
     },
     {
      "nome": "Pagina corrente",
@@ -310,15 +318,21 @@
       "esempio": {
        "set": "pagination",
        "valori": {
-        "has-prima": false,
-        "has-dopo": false
+        "has-first": true,
+        "has-last": true
        }
       }
      },
      "evitare": {
       "testo": "Tutti i comandi su un elenco di due o tre pagine: i salti agli estremi coincidono con i numeri vicini e raddoppiano i target.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "pagination",
+       "valori": {
+        "has-first": true,
+        "has-last": true
+       }
+      }
      }
     },
     {
@@ -328,8 +342,8 @@
       "esempio": {
        "set": "pagination",
        "valori": {
-        "has-prima": true,
-        "has-dopo": true
+        "has-first": false,
+        "has-last": false
        }
       }
      },
@@ -552,14 +566,26 @@
      "evitare": {
       "testo": "Usare `mode-center` per centrare le lever: non sposta niente, e a riposo la prima lever resta sul bordo sinistro.",
       "fonte": "Dal kit HTML",
-      "esempio": null
+      "esempio": {
+       "set": "navigation-lever-strip",
+       "valori": {
+        "overflow": "auto",
+        "mode-center": true
+       }
+      }
      }
     },
     {
      "fare": {
       "testo": "Tieni sempre una lever selezionata: in bacheca e negli hub è la prima, «Tutti».",
       "fonte": "Dal kit HTML",
-      "esempio": null
+      "esempio": {
+       "set": "navigation-lever-strip",
+       "valori": {
+        "overflow": "auto",
+        "mode-center": false
+       }
+      }
      },
      "evitare": {
       "testo": "Nessuna lever selezionata: il blocco sotto non dice più che cosa mostra.",

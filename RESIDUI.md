@@ -11136,3 +11136,11 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 - varianti Figma senza riscontro nel kit: `list-file-item action=download|downloaded`, `media_wizard layout=grid`, `.panel-showcase-image focus=center|bottom`, raggio del divisore, anelli da 50 e 64 px;
 - intestazioni: `.concept-app` tiene il titolo a sinistra a xs e toglie il fondo; `abstract-vol` ha «Mostra dettaglio» anche sotto il prezzo a xs e sm; a lg il titolo cresce ancora (l'asse si ferma a `md`);
 - bottoni: la label non va mai a capo e con `Full Width At Xs` si tronca; `Padding=adjacent` è 4 px per lato; `.btn-responsive` non è un valore di `Size` su `button-solid`.
+
+**Commenti del 29/09 ancora aperti** (dettaglio in `scratchpad/commenti-28-09.md`):
+- «Da evitare» ancora senza esempio: 76 lati, perché parlano di posizione nella pagina, contenuto degli slot o contesto (le ragioni per lato sono nelle `nota` di `scratchpad/guide/esempi/*.json`).
+- «Uso e breakpoint › larghezza: raffigura le casistiche»: le righe di banda sono ancora solo testo.
+- «Quando c'è spazio a destra, sfruttiamolo»: `squadra()` stira tutto alla colonna più larga; serve un impacchettamento dei blocchi stretti.
+- Atom specifici accanto al loro componente (Progress), Sliders da semplificare, animazioni «in loco» (carousel-b), note Motion su Media.
+- Decisioni chieste all'utente: Lists (intro vs tipologie), Offcanvas (composizioni), Summaries & showcases (mele e pere), Scrim come atom, homepage sm, «rappresentarli» sulle pillole del meta, comportamento separato o dentro l'anatomia (card-reactive).
+- Proprietà ambigue fra BOOLEAN e asse sì/no: `has-CTA`, `active` (coda §28).

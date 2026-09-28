@@ -1,0 +1,22 @@
+[
+  {
+    "guida": "slider",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "slider",
+      "valori": {
+        "state": "enabled",
+        "value": "75"
+      }
+    },
+    "nota": "Lo slider in sé è giusto: l'errore è usarlo per un importo esatto, che nessuna property rende. Si mostra lo slider con un valore qualunque."
+  },
+  {
+    "guida": "slider",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Non c'è una combinazione verificata di slider disabilitato senza bolla: state=default potrebbe esserlo, ma senza la misura dei varianti è un'ipotesi."
+  }
+]

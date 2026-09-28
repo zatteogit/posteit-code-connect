@@ -1,0 +1,28 @@
+[
+  {
+    "guida": "divider",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il divider fra due campi è una posizione nel form: da solo il divider è identico al «da fare»."
+  },
+  {
+    "guida": "divider",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "list",
+      "valori": {
+        "family": "bordered"
+      }
+    },
+    "nota": "La lista con il filetto proprio fra le righe."
+  },
+  {
+    "guida": "divider",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "I divider fra le righe sono una composizione di più istanze."
+  }
+]

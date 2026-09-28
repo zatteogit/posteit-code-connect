@@ -145,6 +145,9 @@ function annidate(f) {
     // anche dentro i frame orizzontali (Abstract › Componenti di apertura): si scende sempre, si appaia solo in verticale
     if (c.layoutMode === 'VERTICAL' && c.children.some(k => /^block — /.test(k.name) || k.name.startsWith('pair · '))) { appaia(c); allinea(c) }
     annidate(c)
+    // anche il gruppo annidato si squadra sul suo pezzo più largo, o una coppia cresciuta ne esce (28/09: `group ·
+    // footer` +435, `group · header` +514 dopo le anatomie a due casi)
+    if (c.layoutMode === 'VERTICAL' && c.name.startsWith('group · ')) squadra(c)
   }
 }
 // colonna in ordine: un rettangolo — tutti i figli alla larghezza del più largo, le coppie col componente FILL

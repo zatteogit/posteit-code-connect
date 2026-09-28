@@ -14,10 +14,10 @@ const instance = figma.selectedInstance
 // (conti.shtml righe 1135-1170). Il `<nav>` con `aria-label` è ciò che permette
 // a uno screen reader di saltare al blocco di paginazione.
 //
-// `has-prima` e `has-dopo` governano i controlli "vai alla prima pagina" e "vai
+// `has-first` e `has-last` governano i controlli "vai alla prima pagina" e "vai
 // all'ultima" — vedi DIVERGENZE punto 1.
-const hasPrima = instance.getBoolean('has-prima')
-const hasDopo = instance.getBoolean('has-dopo')
+const hasPrima = instance.getBoolean('has-first')
+const hasDopo = instance.getBoolean('has-last')
 
 // I numeri e le frecce sono istanze figlie già mappate: le risolvo per id Code
 // Connect — condividono il nome del layer, quindi `findConnectedInstance`
@@ -70,10 +70,8 @@ const lastControl = hasDopo
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) I NOMI DELLE PROPERTY SONO OPACHI. `has-prima` e `has-dopo` sono in italiano
-//    e non corrispondono a ciò che governano: nel kit le due classi sono
-//    `pagination-first` e `pagination-last`, cioè "prima" e "ULTIMA" — non
-//    "dopo". Vanno rinominate `has-first` e `has-last`.
+// 1) (risolto il 28/09) `has-prima` e `has-dopo` sono diventate `has-first` e `has-last`,
+//    come le classi del kit `pagination-first` e `pagination-last`.
 // 2) IL NUMERO DI PAGINE È FISSO NEL DISEGNO. Non essendoci uno slot, risolvo
 //    fino a cinque numeri, quanti ne mostra il kit. Una paginazione reale ne ha
 //    un numero variabile e di solito un'ellissi per i salti, che qui non è

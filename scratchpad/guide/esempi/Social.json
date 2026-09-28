@@ -1,0 +1,33 @@
+[
+ {
+  "guida": "social-bar",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": ".footer-social-bar",
+   "valori": {
+    "layout": "horizontal"
+   }
+  },
+  "nota": "Mostra i canali del footer, cioè la cosa da non usare per condividere: sono i profili di Poste. È un atom, ma è l’unico modo onesto di far vedere quali sono."
+ },
+ {
+  "guida": "social-bar",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": null,
+  "nota": "social-bar non ha property: l’invito non si cambia da property e il set non ha asse breakpoint, quindi «Condividi:» a xs non si può mostrare."
+ },
+ {
+  "guida": "social-bar",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": ".social-icons",
+   "valori": {
+    "social-media": "facebook"
+   }
+  },
+  "nota": "Un canale senza invito: social-bar non ha un booleano per togliere l’invito, quindi mostro il disco da solo, che è quello che resta."
+ }
+]

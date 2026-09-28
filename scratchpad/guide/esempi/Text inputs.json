@@ -1,0 +1,79 @@
+[
+ {
+  "guida": "text-field",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "placeholder",
+    "has-supporting-text": true,
+    "label": "Data di nascita",
+    "placeholder": "gg/mm/aaaa",
+    "supporting-text": "Nel formato gg/mm/aaaa, per esempio 05/03/1980"
+   }
+  },
+  "nota": "Testi resi fedeli al testo della card: il formato sta nell’helper text."
+ },
+ {
+  "guida": "text-field",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "placeholder",
+    "has-supporting-text": false,
+    "label": "Data di nascita",
+    "placeholder": "gg/mm/aaaa"
+   }
+  },
+  "nota": "Il formato solo nel placeholder, senza helper text."
+ },
+ {
+  "guida": "text-field",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "value",
+    "feedback": "error",
+    "label": "Codice fiscale",
+    "value": "RSSMRA80A01H501"
+   }
+  },
+  "nota": "Valore sbagliato lasciato nel campo (15 caratteri invece di 16)."
+ },
+ {
+  "guida": "text-field",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "placeholder",
+    "feedback": "error",
+    "label": "Codice fiscale",
+    "placeholder": "Inserisci il codice fiscale"
+   }
+  },
+  "nota": "Il campo in errore svuotato: resta solo il placeholder."
+ },
+ {
+  "guida": "text-field",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "value",
+    "has-prefix": false,
+    "has-suffix": false,
+    "label": "Importo",
+    "value": "€ 150,00"
+   }
+  },
+  "nota": "La valuta scritta dall’utente nel testo, senza addon."
+ }
+]

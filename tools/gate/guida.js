@@ -156,7 +156,9 @@ for (const S of SPECS) {
   // groups"? vale ovunque»): la guida dice di QUALE famiglia parla, col suo nome vero
   await testo(intro.children[0], 'GUIDA'); await testo(intro.children[1], S.guida); await testo(intro.children[2], S.intro)
   const meta = intro.children[3]
-  await testo(meta.children[0].children[1], S.classi || '—')
+  // le classi del kit HTML restano in Code Connect, non sulla tavola (rilievo dell'utente, 28/09)
+  const mCl = meta.children.find(k => /^meta · Classi/.test(k.name)); if (mCl) mCl.remove()
+  const mVar = meta.children.find(k => k.name === 'meta · Varianti'), mProp = meta.children.find(k => k.name === 'meta · Property')
   const V = [], P = []
   for (const sn of S.set) {
     const s = SETS[sn]; if (!s) throw new Error('set inesistente: ' + sn)
@@ -168,10 +170,10 @@ for (const S of SPECS) {
       else if (d.type === 'TEXT' && !P.includes('text:' + n)) P.push('text:' + n)
     }
   }
-  riempiChip(meta.children[1].children[1], V.slice(0, 12))
-  riempiChip(meta.children[2].children[1], P.slice(0, 16))
-  if (!V.length) meta.children[1].remove()
-  if (!P.length) meta.children[meta.children.length - 1].remove()
+  riempiChip(mVar.children[1], V.slice(0, 12))
+  riempiChip(mProp.children[1], P.slice(0, 16))
+  if (!V.length) mVar.remove()
+  if (!P.length) mProp.remove()
   let n = 0
   const num = () => String(++n).padStart(2, '0')
   // l'anatomia NON sta nella guida (28/09 notte, «fai ordine»): sta nella colonna della famiglia, accanto al suo

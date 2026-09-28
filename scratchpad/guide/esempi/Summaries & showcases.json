@@ -1,0 +1,99 @@
+[
+ {
+  "guida": "box-summary",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "box-summary",
+   "valori": {
+    "family": "rack-grey"
+   }
+  },
+  "nota": "Il box grigio: il panel bianco intorno non si può rendere, ma rack-grey è esattamente il contenitore di troppo."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "L’errore sta nel contenuto (dati che non sono una transazione): la variante receipt renderebbe identica al «da fare» accanto."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "set": "summary-field",
+   "valori": {
+    "has-icon": "false",
+    "has-link": false,
+    "label": "Indirizzo di consegna",
+    "value": "Da completare"
+   }
+  },
+  "nota": "Un dato non ancora confermato scritto come riepilogo: il campo per correggerlo non c’è."
+ },
+ {
+  "guida": "tile",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Dipende dalla larghezza dei campi nello slot Fields e dalla banda xs: nessuna property lo produce."
+ },
+ {
+  "guida": "tile",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "emphasis vale per un solo tile-field; una riga con tutti i campi in grassetto chiede di comporre lo slot Fields, e un campo solo renderebbe come il «da fare»."
+ },
+ {
+  "guida": "tile",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "L’errore è nel contenuto dello slot Details, che non si imposta con una property."
+ },
+ {
+  "guida": "object-related",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "object-related non ha una property di testo: il link verso un’azione non si può scrivere, e l’istanza sembrerebbe corretta."
+ },
+ {
+  "guida": "object-related",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Nessuna property rende cliccabile la descrizione."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Servono due vetrine affiancate; un’istanza sola con la foto a sinistra renderebbe come il «da fare»."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": ".panel-showcase-image",
+   "valori": {
+    "asset": "01",
+    "preview": "mobile",
+    "focus": "center"
+   }
+  },
+  "nota": "Il taglio orizzontale di xs ancorato al centro (focus=center, cioè mode-img-center): la foto resta quella dell’asset, focus sposta solo l’ancora del taglio."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Il soggetto dipende dalla fotografia, non da una property: focus=top o bottom sposta il taglio ma non mette un soggetto sul bordo."
+ }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "guida": "progress-bar",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "L'ordine dei segmenti sta nello slot Segments: nessuna property lo inverte."
+  },
+  {
+    "guida": "progress-bar",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "set": "stepper",
+      "valori": {}
+    },
+    "nota": "Lo stepper, con label del passo e barra."
+  },
+  {
+    "guida": "progress-bar",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "progress-bar",
+      "valori": {
+        "layout": "single"
+      }
+    },
+    "nota": "La barra da sola, senza label del passo; la posizione in cima al form non si rende."
+  },
+  {
+    "guida": "stepper",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Lo stepper non ha property: il riempimento non si configura, e ogni istanza mostra il rapporto giusto."
+  },
+  {
+    "guida": "stepper",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": null,
+    "nota": "La posizione nella pagina (sezione propria sopra il contenitore) non si rende con un'istanza; lo stepper da solo ripeterebbe la prima coppia."
+  },
+  {
+    "guida": "stepper",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "La posizione dentro il contenitore non si rende con un'istanza."
+  },
+  {
+    "guida": "steps",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Un solo .steps-item non mostra una sequenza con tutti gli stati riempiti, e steps non ha property per ricolorare gli stati superati."
+  },
+  {
+    "guida": "steps",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Gli stati elencati stanno nel contenuto di steps, che non ha property: non si può togliere quelli mancanti."
+  },
+  {
+    "guida": "profile-completion-ring",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "profile-completion-ring",
+      "valori": {
+        "label": "75%"
+      }
+    },
+    "nota": "L'anello del profilo, con un valore diverso da quello della prima coppia."
+  },
+  {
+    "guida": "profile-completion-ring",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": ".progress-bar-circle",
+      "valori": {
+        "state": "100%"
+      }
+    },
+    "nota": "L'anello dell'header, quello che non va usato nella pagina del profilo: la card mostra il pezzo scambiato."
+  }
+]

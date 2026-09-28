@@ -1,0 +1,30 @@
+[
+ {
+  "guida": "toggle",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "toggle-single-checkbox-radio",
+   "valori": {
+    "type": "checkbox",
+    "selected": "false",
+    "value": "Acconsento al trattamento dei dati per finalità di marketing"
+   }
+  },
+  "nota": "La checkbox sola, non spuntata, per un consenso che chiede un sì o un no."
+ },
+ {
+  "guida": "toggle",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "toggle-boxed-group non ha una property per un link o un bottone dentro la card: si potrebbe solo fingerlo nel sottotitolo."
+ },
+ {
+  "guida": "toggle",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "L’errore è il contesto (un form con un bottone di invio); lo switch da solo renderebbe come il «da fare»."
+ }
+]

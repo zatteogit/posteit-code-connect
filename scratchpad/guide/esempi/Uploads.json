@@ -1,0 +1,16 @@
+[
+ {
+  "guida": "file-upload",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Nessuna property toglie il bottone «Carica»: l’area col solo trascinamento non si può rendere."
+ },
+ {
+  "guida": "file-upload",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Il blocco della pagina è un comportamento, non una configurazione del componente."
+ }
+]

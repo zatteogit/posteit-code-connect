@@ -693,7 +693,7 @@
  },
  {
   "xid": "23848:442",
-  "testo": "`has-prima` e `has-dopo` accendono i link alla prima e all’ultima pagina, in testa e in coda."
+  "testo": "`has-first` e `has-last` accendono i link alla prima e all’ultima pagina, in testa e in coda."
  },
  {
   "xid": "24036:171341",

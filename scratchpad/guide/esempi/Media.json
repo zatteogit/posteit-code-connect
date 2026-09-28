@@ -1,0 +1,53 @@
+[
+  {
+    "guida": "embed-video",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "L'altezza fissata è un override di dimensione, non una property: l'istanza rende sempre il 16:9 corretto."
+  },
+  {
+    "guida": "embed-video",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "link",
+      "valori": {
+        "Label": "Trascrizione del video",
+        "Has Icon": false,
+        "State": "enabled"
+      }
+    },
+    "nota": "Il titolo sta fuori dal componente; si mostra il link alla trascrizione, con l'etichetta del kit (pills-light-content-video-basic.html)."
+  },
+  {
+    "guida": "embed-video",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "embed-video",
+      "valori": {
+        "show-play": true,
+        "show-controls": false
+      }
+    },
+    "nota": "Il player da solo, senza titolo né link alla trascrizione: è proprio ciò che il testo descrive."
+  },
+  {
+    "guida": "media",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "media",
+      "valori": {}
+    },
+    "nota": "Il blocco media, con illustrazione e testo affiancati: il set non ha una banda xs, quindi la card mostra la disposizione che a xs resta affiancata."
+  },
+  {
+    "guida": "media",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "media_wizard ha un solo booleano has-button: nessuna property rende due bottoni."
+  }
+]

@@ -9695,7 +9695,7 @@
       "3 · Freccia",
       ".pagination-control: avanti e indietro.",
       "4 · Estremi",
-      "has-prima e has-dopo accendono «prima» e «dopo» in testa e in coda."
+      "has-first e has-last accendono «prima» e «dopo» in testa e in coda."
      ]
     },
     {
@@ -9708,12 +9708,12 @@
       "descrizione": "",
       "varianti": 1,
       "property": {
-       "has-prima": {
+       "has-first": {
         "tipo": "BOOLEAN",
         "default": true,
         "valori": null
        },
-       "has-dopo": {
+       "has-last": {
         "tipo": "BOOLEAN",
         "default": true,
         "valori": null

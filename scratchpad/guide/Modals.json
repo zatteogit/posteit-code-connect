@@ -128,14 +128,28 @@
     "evitare": {
      "testo": "Un modal largo per un messaggio di due righe: i lati restano vuoti e il testo si perde al centro.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "modal",
+      "valori": {
+       "size": "lg",
+       "basic": "false",
+       "breakpoint": "md-lg"
+      }
+     }
     }
    },
    {
     "fare": {
      "testo": "Metti i bottoni nello slot `Actions`, con l’azione principale per ultima.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "modal",
+      "valori": {
+       "size": "default",
+       "basic": "false",
+       "breakpoint": "sm-md-lg"
+      }
+     }
     },
     "evitare": {
      "testo": "Bottoni dentro il body: il modal perde il footer delle azioni e l’utente deve cercare come uscire.",

@@ -1,0 +1,41 @@
+[
+  {
+    "guida": "offcanvas",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Un pannello ridisegnato a mano non è un'istanza del set: non c'è niente di onesto da mostrare."
+  },
+  {
+    "guida": "offcanvas",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "offcanvas",
+      "valori": {
+        "close-icon": false,
+        "close-disc": true
+      }
+    },
+    "nota": "La chiusura nel cerchio: l'alternativa alla X semplice, già mostrata nella prima coppia."
+  },
+  {
+    "guida": "offcanvas",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "set": "offcanvas",
+      "valori": {
+        "show-intro": false
+      }
+    },
+    "nota": "Il pannello con le voci di default, ognuna col proprio margine inferiore; la spaziatura non è una property, quindi la card mostra la resa giusta."
+  },
+  {
+    "guida": "offcanvas",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Lo spazio aggiunto al contenitore è un override di padding, non una property."
+  }
+]

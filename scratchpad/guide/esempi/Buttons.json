@@ -1,0 +1,30 @@
+[
+  {
+    "guida": "button",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": null,
+    "nota": "Il tema scuro lo dà il modo del contenitore, non una property del bottone: un'istanza sola renderebbe il primario blu su bianco, cioè il contrario del testo."
+  },
+  {
+    "guida": "button",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Due primari affiancati sono due istanze: l'esempio è un'istanza sola."
+  },
+  {
+    "guida": "button",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il bottone staccato e ricolorato è un nodo fuori dal componente."
+  },
+  {
+    "guida": "button",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "L'istanza ridimensionata a mano è un override di dimensione, non una property."
+  }
+]

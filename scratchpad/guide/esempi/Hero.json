@@ -1,0 +1,52 @@
+[
+  {
+    "guida": "hero",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Il mescolamento avviene fra pagine diverse: un'istanza sola mostra un concept solo."
+  },
+  {
+    "guida": "hero",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "hero-intro",
+      "valori": {
+        "breakpoint": "lg",
+        "concept": "a",
+        "columns": "5+7"
+      }
+    },
+    "nota": "I vantaggi stanno nello slot Advantage con il contenuto di default: se in render lo slot è vuoto, meglio null."
+  },
+  {
+    "guida": "hero",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "hero-intro",
+      "valori": {
+        "breakpoint": "xs",
+        "concept": "a",
+        "columns": "5+7",
+        "Subtitle": "Scegli l’opzione rata fissa e paghi ogni mese la stessa cifra in bolletta. In più: prezzo bloccato per 24 mesi, energia da fonti rinnovabili, nessun costo di attivazione, assistenza dedicata 7 giorni su 7 e tutto gestibile dall’app."
+      }
+    },
+    "nota": "A xs il sottotitolo che elenca i vantaggi."
+  },
+  {
+    "guida": "hero",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "hero-intro",
+      "valori": {
+        "breakpoint": "lg",
+        "concept": "b-promo",
+        "show-bubbles": true
+      }
+    },
+    "nota": "Le bolle accese su un promo."
+  }
+]

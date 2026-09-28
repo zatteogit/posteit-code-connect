@@ -1,0 +1,44 @@
+[
+  {
+    "guida": "modal",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "modal",
+      "valori": {
+        "size": "lg",
+        "basic": "false",
+        "breakpoint": "md-lg"
+      }
+    },
+    "nota": "La larghezza lg col corpo di default dello slot Body; il messaggio di due righe andrebbe scritto nello slot, che da property non si riempie."
+  },
+  {
+    "guida": "modal",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "modal",
+      "valori": {
+        "size": "default",
+        "basic": "false",
+        "breakpoint": "sm-md-lg"
+      }
+    },
+    "nota": "Il modal col contenuto di default dello slot Actions (da verificare in tavola che mostri i bottoni in fondo)."
+  },
+  {
+    "guida": "modal",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "Spostare i bottoni nel Body vuol dire cambiare il contenuto degli slot: nessuna property lo rende."
+  },
+  {
+    "guida": "modal",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": null,
+    "nota": "L'istanza sarebbe identica al «da fare» (show-header spento): la differenza è il contenuto, una decisione invece di un messaggio breve, che da property non si rende."
+  }
+]

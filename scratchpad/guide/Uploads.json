@@ -1,118 +1,118 @@
 {
-  "page": "Uploads",
-  "guida": "file-upload",
-  "set": [
-    "file-upload"
-  ],
-  "occhiello": "INPUT  ·  COMPONENT",
-  "titolo": "Uploads",
-  "intro": "L’area per caricare un documento, trascinandolo o scegliendolo con il bottone. Lo stesso componente mostra anche il caricamento in corso. Singolo o multiplo non è una variante: cambia solo l’elenco dei file caricati, sotto l’area.",
-  "classi": ".dragging-upload · .dragging-upload-bordered · .dragging-upload-percentage · .input-upload",
-  "anatomia": {
-    "blocco": "file-upload anatomy",
-    "intro": "L’area con il bordo tratteggiato, l’illustrazione, il testo e il bottone."
-  },
-  "configurazioni": {
-    "intro": "Tre configurazioni, una per valore dell’asse `state`: vuota, hover, caricamento.",
-    "voci": [
-      {
-        "nome": "Area vuota",
-        "set": "file-upload",
-        "valori": {
-          "state": "default"
-        },
-        "chip": [
-          "state=default"
-        ],
-        "testo": "Invita a trascinare il file e offre il bottone «Carica» a chi non può farlo."
-      },
-      {
-        "nome": "Hover",
-        "set": "file-upload",
-        "valori": {
-          "state": "hover"
-        },
-        "chip": [
-          "state=hover"
-        ],
-        "testo": "L’area si colora e il cursore diventa una mano: tutta l’area accetta il file, non solo il bottone."
-      },
-      {
-        "nome": "Caricamento in corso",
-        "set": "file-upload",
-        "valori": {
-          "state": "uploading"
-        },
-        "chip": [
-          "state=uploading"
-        ],
-        "testo": "L’area si riempie fino alla percentuale raggiunta, il testo mostra percentuale e nome del file, e il bottone diventa «Annulla»."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Il `file-upload` non compare in nessuna pagina del sito: il kit HTML lo mostra solo nella vetrina dei form, vuoto e in caricamento.",
-    "righe": [
-      {
-        "voce": "Area vuota",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "Nessuna pagina del kit HTML chiede un documento."
-      },
-      {
-        "voce": "Hover",
-        "pagine": "Nessuna pagina.",
-        "perche": "È uno stato transitorio, che nessuna pagina mostra."
-      },
-      {
-        "voce": "Caricamento in corso",
-        "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
-        "perche": "Mostra l’attesa, che con un file pesante è lunga."
-      }
-    ]
-  },
-  "bande": null,
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Tieni il bottone «Carica» dentro l’area.",
-          "fonte": "Dal kit HTML",
-          "esempio": {
-            "set": "file-upload",
-            "valori": {
-              "state": "default"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Un’area che accetta solo il trascinamento: su touch e da tastiera il drag and drop non funziona, e il file non si carica.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Durante il caricamento sostituisci «Carica» con «Annulla».",
-          "fonte": "Dal kit HTML",
-          "esempio": {
-            "set": "file-upload",
-            "valori": {
-              "state": "uploading"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Bloccare la pagina fino alla fine del caricamento: chi ha scelto il file sbagliato non ha via d’uscita.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Uploads",
+ "guida": "file-upload",
+ "set": [
+  "file-upload"
+ ],
+ "occhiello": "INPUT  ·  COMPONENT",
+ "titolo": "Uploads",
+ "intro": "L’area per caricare un documento, trascinandolo o scegliendolo con il bottone. Lo stesso componente mostra anche il caricamento in corso. Singolo o multiplo non è una variante: cambia solo l’elenco dei file caricati, sotto l’area.",
+ "classi": ".dragging-upload · .dragging-upload-bordered · .dragging-upload-percentage · .input-upload",
+ "anatomia": {
+  "blocco": "file-upload anatomy",
+  "intro": "L’area con il bordo tratteggiato, l’illustrazione, il testo e il bottone."
+ },
+ "configurazioni": {
+  "intro": "Tre configurazioni, una per valore dell’asse `state`: vuota, hover, caricamento.",
+  "voci": [
+   {
+    "nome": "Area vuota",
+    "set": "file-upload",
+    "valori": {
+     "state": "default"
+    },
+    "chip": [
+     "state=default"
     ],
-    "buone_pratiche": [
-      "Indica formati e peso ammessi prima, vicino all’area, non dopo un caricamento lungo.",
-      "Nel caricamento multiplo elenca i file caricati sotto l’area, con il conteggio: l’area resta pronta per il file successivo.",
-      "Lascia visibile il nome del file durante il caricamento: conferma la scelta."
-    ]
-  }
+    "testo": "Invita a trascinare il file e offre il bottone «Carica» a chi non può farlo."
+   },
+   {
+    "nome": "Hover",
+    "set": "file-upload",
+    "valori": {
+     "state": "hover"
+    },
+    "chip": [
+     "state=hover"
+    ],
+    "testo": "L’area si colora e il cursore diventa una mano: tutta l’area accetta il file, non solo il bottone."
+   },
+   {
+    "nome": "Caricamento in corso",
+    "set": "file-upload",
+    "valori": {
+     "state": "uploading"
+    },
+    "chip": [
+     "state=uploading"
+    ],
+    "testo": "L’area si riempie fino alla percentuale raggiunta, il testo mostra percentuale e nome del file, e il bottone diventa «Annulla»."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Il `file-upload` non compare in nessuna pagina del sito: il kit HTML lo mostra solo nella vetrina dei form, vuoto e in caricamento.",
+  "righe": [
+   {
+    "voce": "Area vuota",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Nessuna pagina del kit HTML chiede un documento."
+   },
+   {
+    "voce": "Hover",
+    "pagine": "Nessuna pagina.",
+    "perche": "È uno stato transitorio, che nessuna pagina mostra."
+   },
+   {
+    "voce": "Caricamento in corso",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Mostra l’attesa, che con un file pesante è lunga."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Tieni il bottone «Carica» dentro l’area.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "file-upload",
+      "valori": {
+       "state": "default"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Un’area che accetta solo il trascinamento: su touch e da tastiera il drag and drop non funziona, e il file non si carica.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Durante il caricamento sostituisci «Carica» con «Annulla».",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "file-upload",
+      "valori": {
+       "state": "uploading"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Bloccare la pagina fino alla fine del caricamento: chi ha scelto il file sbagliato non ha via d’uscita.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Indica formati e peso ammessi prima, vicino all’area, non dopo un caricamento lungo.",
+   "Nel caricamento multiplo elenca i file caricati sotto l’area, con il conteggio: l’area resta pronta per il file successivo.",
+   "Lascia visibile il nome del file durante il caricamento: conferma la scelta."
+  ]
+ }
 }

@@ -195,7 +195,15 @@
     "evitare": {
      "testo": "Mettere il primario a sinistra: in un flusso l’utente lo cerca sempre nello stesso punto, e ogni spostamento lo rallenta.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "button-group",
+      "valori": {
+       "align": "left",
+       "has-secondary": true,
+       "layout": "inline",
+       "responsive": "false"
+      }
+     }
     }
    },
    {
@@ -215,7 +223,15 @@
     "evitare": {
      "testo": "Affidarsi alla larghezza del contenitore per mandarli a capo: sugli schermi xs più larghi restano affiancati e la tavola non corrisponde al sito.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "button-group",
+      "valori": {
+       "align": "flow",
+       "has-secondary": true,
+       "layout": "inline",
+       "responsive": "false"
+      }
+     }
     }
    },
    {

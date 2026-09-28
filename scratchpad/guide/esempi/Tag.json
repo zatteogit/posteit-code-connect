@@ -1,0 +1,28 @@
+[
+ {
+  "guida": "tag",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": ".tag",
+   "valori": {
+    "tone": "success",
+    "tag-label": "Il pagamento è stato completato correttamente"
+   }
+  },
+  "nota": "Una frase nel tag: si allunga su una riga sola."
+ },
+ {
+  "guida": "tag",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": ".tag",
+   "valori": {
+    "tone": "success",
+    "tag-label": "Nuovo"
+   }
+  },
+  "nota": "«Nuovo» in verde, che si legge come «Completato»."
+ }
+]
