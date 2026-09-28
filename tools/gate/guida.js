@@ -87,7 +87,7 @@ for (const p of figma.root.children) {
     if (!SETS[n.name]) SETS[n.name] = n
   }
 }
-function istanza(nomeSet, valori) {
+function istanza(nomeSet, valori, modo) {
   const s = SETS[nomeSet]
   if (!s) throw new Error('set inesistente: ' + nomeSet)
   valori = valori || {}
@@ -103,11 +103,14 @@ function istanza(nomeSet, valori) {
     comp = s.children.find(v => Object.entries(v.variantProperties || {}).every(([a, b]) => !(a in valori) || String(valori[a]) === b)) || s.defaultVariant
   }
   const i = comp.createInstance()
+  // «modo»: la banda di Responsive in cui l'esempio si mostra (il clamp dei breadcrumbs morde solo a md)
+  if (modo) { const c = RESP; i.setExplicitVariableModeForCollection(c, c.modes.find(m => m.name === modo).modeId) }
   const altre = {}
   for (const n of Object.keys(valori)) { const k = chiave(n); if (defs[k].type !== 'VARIANT') altre[k] = valori[n] }
   if (Object.keys(altre).length) i.setProperties(altre)
   return i
 }
+const RESP = (await figma.variables.getLocalVariableCollectionsAsync()).find(c => c.name === 'Responsive')
 const GAP_C = 32, PAD_S = 32
 const CARD = [(1280 - 2 * GAP_C) / 3, (1280 - GAP_C) / 2, 1280]   // tre, due o una card per riga
 const LAB_MIN = 320   // una card a tutta riga con l'esempio stretto mette il testo accanto, non sotto
@@ -196,7 +199,7 @@ for (const S of SPECS) {
     const lab = r.children[0], st = r.children[1]
     await testo(lab.children[0], nomeVero(v)); riempiChip(lab.children[1], v.chip || []); await testo(lab.children[2], v.testo)
     for (const k of [...st.children]) k.remove()
-    const inst = istanza(v.set, v.valori)
+    const inst = istanza(v.set, v.valori, v.modo)
     const col = CARD.find(c => inst.width <= c - 2 * PAD_S) || CARD[CARD.length - 1]
     r.layoutMode = 'VERTICAL'; r.itemSpacing = 16; r.paddingTop = 0; r.paddingBottom = 0; r.strokes = []
     r.insertChild(0, st)
@@ -208,6 +211,8 @@ for (const S of SPECS) {
     st.primaryAxisAlignItems = 'CENTER'; st.counterAxisAlignItems = 'CENTER'
     st.layoutSizingHorizontal = 'FILL'; st.layoutSizingVertical = 'HUG'; st.minHeight = 144
     metti(st, inst, col - 2 * PAD_S)
+    // «riempi»: l'esempio di un full width occupa lo stage, invece di restare congelato alla larghezza della variante (commento dell'utente, 29/09: «tagliato»)
+    if (v.riempi) inst.layoutSizingHorizontal = 'FILL'
     lab.layoutSizingHorizontal = 'FILL'
     for (const k of lab.children) { try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }
     lab.children[1].layoutWrap = 'WRAP'; lab.children[1].counterAxisSpacing = 6

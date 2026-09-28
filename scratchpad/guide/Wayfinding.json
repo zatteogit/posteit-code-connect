@@ -65,12 +65,15 @@
      "valori": {
       "first": "false",
       "current": "false",
-      "trim": "clamp"
+      "trim": "clamp",
+      "label": "Conti e carte"
      },
      "chip": [
-      "trim=clamp"
+      "trim=clamp",
+      "mode:md"
      ],
-     "testo": "Con `trim=clamp` l’item intermedio si tronca a 60 px con i puntini, e torna intero in hover o in focus."
+     "testo": "Con `trim=clamp`, da md, l’item intermedio si tronca a 60 px con i puntini, e torna intero in hover o in focus.",
+     "modo": "md"
     },
     {
      "nome": "Voce a puntini",

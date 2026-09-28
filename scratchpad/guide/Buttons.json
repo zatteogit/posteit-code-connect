@@ -72,12 +72,14 @@
      "Size": "default",
      "Full Width At Xs": "true",
      "Label Text": "Conferma i tuoi dati",
-     "State": "enabled"
+     "State": "enabled",
+     "Has Icon": false
     },
     "chip": [
      "Full Width At Xs=true"
     ],
-    "testo": "A xs il bottone occupa tutta la riga e la label resta centrata. È la forma che usano i form."
+    "testo": "A xs il bottone occupa tutta la riga e la label resta centrata. È la forma che usano i form.",
+    "riempi": true
    },
    {
     "nome": "Testuale",
@@ -229,7 +231,7 @@
   ],
   "buone_pratiche": [
    "Scrivi la label come un verbo che dice che cosa succede: «Invia la richiesta», non «OK».",
-   "L’icona accompagna la label e non la sostituisce; l’unica eccezione è `button-icon`.",
+   "L’icona accompagna la label e non la sostituisce; l’unica eccezione è `button-icon`. Sul primario l’icona va messa solo se precisa l’azione (scarica, aggiungi): niente freccia di default.",
    "Lascia `State=enabled`: gli stati hover e pressed servono a documentare, non a comporre.",
    "Accendi `Is Link` se il bottone porta a un’altra pagina, spegnilo se esegue un’azione: lo legge il codice."
   ]

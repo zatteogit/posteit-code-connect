@@ -107,6 +107,8 @@ async function contorno(sp, inst) {
   for (const k of sp.children.filter(k => k.name === 'misura · contorno')) k.remove()
   const testoProprio = inst.findAll(n => n.type === 'TEXT' && n.visible).some(t => { let a = t.parent; while (a && a !== inst) { if (a.type === 'INSTANCE' || a.type === 'SLOT') return false; a = a.parent } return true })
   if (proprio(inst, inst) || testoProprio) return
+  // e solo dove nell'esemplare non si vede NIENTE (rilievo dell'utente, 28/09: «lasciamola solo dove non si vede nulla»)
+  if (inst.findAll(n => n.visible && (n.type === 'TEXT' || dipinge(n))).length) return
   await figma.loadFontAsync({ family: 'Inter', style: 'Bold' })
   // righe diagonali, come Figma per ciò che non si vede (rilievo dell'utente, 28/09: meglio del tratteggio), dietro al
   // contenuto; la nota sta fuori, sopra a destra
