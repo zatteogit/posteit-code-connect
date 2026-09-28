@@ -3,7 +3,7 @@
  "guida": "footer",
  "set": [
   "footer",
-  "footer_milano-cortina"
+  "footer_co-branding"
  ],
  "occhiello": "NAVIGATION  ·  COMPONENT",
  "titolo": "Footer",
@@ -77,24 +77,24 @@
     "chip": [
      "area=funnel"
     ],
-    "testo": "Il footer senza il marchio «Crescere sostenibili», per i funnel dispositivi. Il kit HTML non lo rende: usalo solo dove il flusso lo chiede."
+    "testo": "Il footer senza l’eventuale marchio, per i funnel dispositivi. Il kit HTML non lo rende: usalo solo dove il flusso lo chiede."
    },
    {
-    "nome": "Milano Cortina",
-    "set": "footer_milano-cortina",
+    "nome": "Co-branding",
+    "set": "footer_co-branding",
     "valori": {
      "area": "pubblica",
      "breakpoint": "md"
     },
     "chip": [
-     "footer_milano-cortina"
+     "footer_co-branding"
     ],
     "testo": "Il footer pubblico con la partnership: link a sinistra, marchio, social e partner a destra. Si usa solo sulle pagine dell’iniziativa."
    }
   ]
  },
  "uso": {
-  "intro": "Il footer chiude 47 pagine del kit HTML, più la pagina Milano Cortina con la sua variante.",
+  "intro": "Il footer chiude 47 pagine del kit HTML, più una pagina in co-branding con la sua variante.",
   "righe": [
    {
     "voce": "Pubblico",
@@ -117,8 +117,8 @@
     "perche": "Esiste per le tavole dei funnel dispositivi."
    },
    {
-    "voce": "Milano Cortina",
-    "pagine": "Milano Cortina: 1 pagina",
+    "voce": "Co-branding",
+    "pagine": "Co-branding: 1 pagina",
     "perche": "La partnership chiede un blocco di marchi che il footer pubblico non ha."
    }
   ]
@@ -188,7 +188,7 @@
      }
     },
     "evitare": {
-     "testo": "Sostituire il marchio grigio «Crescere sostenibili» con quello a colori: è deprecato, e il grigio è voluto.",
+     "testo": "Ricolorare il segnaposto grigio dell’eventuale marchio: il grigio è voluto.",
      "fonte": "Raccomandazione",
      "esempio": null
     }

@@ -30,7 +30,7 @@ const area = instance.getEnum('area', {
   pubblica: 'pubblica',
   privata: 'privata',
   // `funnel` (11/09): il footer dei funnel dispositivi — la SOLA coda, senza il
-  // marchio «Crescere sostenibili». Spostato qui da footer_milano-cortina.
+  // marchio «Crescere sostenibili». Spostato qui da footer_co-branding.
   // ⚠ Senza ancora nel kit: le 54 pagine includono footer-content-extra.html col
   // marchio; il valore esiste per le tavole dei colleghi (provamatteoVOL).
   funnel: 'funnel',

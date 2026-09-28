@@ -33,7 +33,7 @@ const DESC = {
   'Toggles': 'Checkbox, radio e interruttori, singoli o in gruppo.',
   'NAVIGATION': 'Header e footer, menu, tab, breadcrumb, paginazione.',
   'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
-  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
+  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e co-branding, coi suoi pezzi.',
   'Tabs': 'Schede orizzontali e verticali.',
   'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori. Lavori in corso (WIP): la famiglia non è ancora completa né verificata sul kit HTML, e può cambiare.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',

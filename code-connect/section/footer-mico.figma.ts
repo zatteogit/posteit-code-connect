@@ -1,11 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=7153-133065
 // source=kit_posteit_current/includes-da/footer/footer-content-info-milano-cortina.html
-// component=footer_milano-cortina
+// component=footer_co-branding
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Il footer nella versione con la partnership Milano Cortina 2026. Rispetto al
+// Il footer in co-branding (in Figma `footer_co-branding`, neutro rispetto al partner; il kit HTML
+// lo rende per la partnership Milano Cortina 2026). Rispetto al
 // `Footer` standard cambia l'IMPAGINAZIONE della prima riga: le colonne di link
 // occupano `col-sm-6 col-md-9` a SINISTRA e il blocco social + partnership sta a
 // destra (footer-content-info-milano-cortina.html righe 4-5 e 178-238), mentre

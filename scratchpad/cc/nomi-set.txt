@@ -268,7 +268,7 @@ Drilldown menu	drilldown-section-obj	23662:3445
 Social	social-bar	11303:80965
 Social	.social-icons	2993:2104
 Footer	footer	2930:20443
-Footer	footer_milano-cortina	7153:133065
+Footer	footer_co-branding	7153:133065
 Footer	footer-link	18086:4848
 Footer	footer-social-link	18087:4869
 Footer	footer-accordion-item	14246:119148

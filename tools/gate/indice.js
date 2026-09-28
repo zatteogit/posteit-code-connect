@@ -37,7 +37,7 @@ const DESC = {
   'Toggles': 'Checkbox, radio e interruttori, singoli o in gruppo.',
   'NAVIGATION': 'Header e footer, menu, tab, breadcrumb, paginazione.',
   'Headers': 'La testata del sito: una famiglia sola per sito pubblico, area personale e flussi operativi, più la barra del carrello.',
-  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e Milano Cortina, coi suoi pezzi.',
+  'Footer': 'Il piede del sito, nelle versioni per sito pubblico, funnel e co-branding, coi suoi pezzi.',
   'Tabs': 'Schede orizzontali e verticali.',
   'Drilldown menu': 'Il menu a livelli: voci, sezioni e separatori. Lavori in corso (WIP): la famiglia non è ancora completa né verificata sul kit HTML, e può cambiare.',
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
@@ -230,7 +230,7 @@ await heading(find, 'COME SI CERCA', 'Tre regole sui nomi', 'Il nome di un pezzo
 const rules = F(find, 'rules', 'HORIZONTAL', GAP)
 const RULES = [
   ['Cerca la classe del kit HTML', 'Il nome del componente ricalca la classe CSS: chi parte dal markup cerca la classe. Dove il nome diverge, la classe sta nell’ultima riga della descrizione, «Kit: …».'],
-  ['L’underscore è un contesto', 'footer_milano-cortina è il footer nella versione per Milano Cortina: stessa famiglia, un’altra occasione. Prima dell’underscore c’è sempre il componente base.'],
+  ['L’underscore è un contesto', 'footer_co-branding è il footer in co-branding con un partner: stessa famiglia, un’altra occasione. Prima dell’underscore c’è sempre il componente base.'],
   ['Il punto vuol dire interno', '.tab-line vive dentro tab e non si usa da solo. Se in libreria non lo trovi è voluto: il punto iniziale lo esclude dalla pubblicazione.'],
 ]
 for (const [i, [t, d]] of RULES.entries()) {
