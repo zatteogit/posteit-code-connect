@@ -26106,3 +26106,14 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - `tools/gate/figma_rest.py`: `FIGMA_VERSION` legge una versione passata, `FIGMA_RIGHE` scrive le righe del cancello —
   il diff frame per frame fra due versioni costa due corse.
 - Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+
+### 28/09 sera — commenti del pomeriggio (44 thread)
+
+- **Pallini dei caroselli di card**: 22 istanze autorate in 6 pagine (`home`, `brand`, `index`, `a02`, `scheda-default`) stirate a 80 invece di 24, quindi lo slot centrato portava i pallini 27,4 px sopra il kit HTML (misurato: `btnTop − cardBottom` = 27,8 sul kit, ~0 in Figma). Riportate a 24 e posate sul kit; `scheda-default` lg allineata alla card (lì le card stanno 46 px più in basso che nel kit, compensati sotto). La forma 16×13,19 è quella del kit HTML (vendor `accessible-slick-theme.css`), non un difetto.
+  ⚠ Il vincolo `MAX` di un'istanza in una `row` VERTICAL ha sommato lo spostamento: tre pagine su cinque hanno chiesto una seconda correzione. E la REST, subito dopo, ha letto quattro frame col `body` stantio (759, 665, 2271, 64): sbloccati spostando di 1 il padding della main `body` in una chiamata e rimettendolo nella successiva.
+- **`content-outcome`**: la colonna `col-10` stava a sinistra; nel kit HTML è `col-sm-push-1`, centrata. `counterAxisAlignItems: CENTER` sulla main e sulle tre istanze che portavano l'override.
+- **Spunta del checkbox** (`toggle-element-checkbox-radio`): ridisegnata come la L del kit HTML (tratto 2, rotazione 40°), tarata sull'inchiostro a ×4 del browser: estremi entro 0,25 px. Resta l'estremo del braccio lungo, tagliato in orizzontale nel kit HTML dal bordo trasparente.
+- Anatomie: frase d'apertura senza il nome ripetuto (19), etichette del padding laterale di lato (`anatomia_misure.js` e sulle anatomie esistenti), cerchio del raggio con fondo bianco sopra le fasce (56), righe diagonali di `.doc-measure` vettoriali (erano una tessera PNG), anello di focus visibile nell'anatomia di `button-icon`, elenco del body di `outcome` centrato, mosaico di `card-picture` con la mamma/figlia.
+- Guide: segnaposto con righe diagonali (43 esistenti e nel generatore), occhiello = famiglia e titolo «Guida d’uso» portati in `guida.js` (libreria ricaricata, hash `bd4b8dbed77d`), chip tonde col selettore «Risultati per pagina» di carte e conti, esempi di lever strip, pagination, breadcrumbs, list-content e table rifatti perché mostrino il loro testo (agente).
+- Tabelle: stress test su `.backup` con la forma in griglia (`table-grid` nello slot delle righe), descritta nel set `table`.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.

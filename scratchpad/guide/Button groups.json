@@ -114,13 +114,14 @@
         "valori": {
           "shape": "round",
           "Selected": "true",
-          "State": "enabled"
+          "State": "enabled",
+          "Label": "10"
         },
         "chip": [
           "shape=round",
           "Selected=true"
         ],
-        "testo": "Nel kit HTML sono il filtro del periodo nei movimenti di carte e conti («Ultimi 7 giorni», «Ultimo mese», «Ultimi 3 mesi»): una sola attiva, e a xs la fila scorre in orizzontale invece di andare a capo."
+        "testo": "Nel kit HTML sono il selettore «Risultati per pagina» nei movimenti di carte e conti: 30, 20, 10, uno solo attivo. Sono tonde perché l’etichetta è un numero."
       }
     ]
   },

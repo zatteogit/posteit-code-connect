@@ -100,7 +100,11 @@ function strette(sp) {
     const kv = Object.keys(e.componentProperties).find(k => k.startsWith('value')); e.setProperties({ [kv]: val })
     const eb = e.findOne(x => x.name === 'badge'); const f = e.findOne(x => x.name === 'fondo'); if (f) f.visible = false
     e.resize(eb.width, eb.height)
-    if (verticale) { e.x = m.x + m.width / 2 - e.width / 2; e.y = m.y - e.height - 2 } else { e.x = m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
+    // il padding laterale ha il badge DI LATO, fuori dalla fascia: sopra, nell'angolo, si leggeva come il padding in
+    // alto (rilievo dell'utente, 28/09: «il 6 andrebbe messo fuori dal padding laterale»)
+    const lato = /padding (left|right)$/.exec(m.name)
+    if (lato) { e.x = lato[1] === 'left' ? m.x - e.width - 4 : m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
+    else if (verticale) { e.x = m.x + m.width / 2 - e.width / 2; e.y = m.y - e.height - 2 } else { e.x = m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
   }
 }
 async function contorno(sp, inst) {

@@ -164,6 +164,12 @@ async function componi(e) {
     f.fills = [{ type: 'SOLID', color: hex('#E6E6EA') }]; f.cornerRadius = 8; f.clipsContent = false
     f.primaryAxisAlignItems = 'CENTER'; f.counterAxisAlignItems = 'CENTER'
     f.resize(e.larghezza || 320, e.altezza || 72); f.layoutSizingHorizontal = 'FIXED'; f.layoutSizingVertical = 'FIXED'
+    // righe diagonali vettoriali, come Figma per ciò che non è il componente (rilievo dell'utente, 28/09)
+    const r = figma.createFrame(); f.appendChild(r); r.name = 'righe'; r.layoutPositioning = 'ABSOLUTE'; r.fills = []; r.clipsContent = true
+    r.resize(f.width, f.height); r.x = 0; r.y = 0; r.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' }
+    const S = 1600, segs = []; for (let d = -S; d < S; d += 8) segs.push('M ' + d + ' ' + S + ' L ' + (d + S) + ' 0')
+    const v = figma.createVector(); r.appendChild(v); v.name = 'diagonali'; v.vectorPaths = [{ windingRule: 'NONE', data: segs.join(' ') }]
+    v.strokeWeight = 1; v.strokes = [{ type: 'SOLID', color: hex('#CACAD0') }]; v.fills = []; v.x = -S; v.y = 0
     f.appendChild(await scritta(e.segnaposto, '.documentation/note', '#5D5E61'))
     return f
   }
@@ -274,7 +280,7 @@ for (const S of SPECS) {
   const intro = T.intro.clone(); guida.appendChild(intro)
   // occhiello e titolo non ripetono la testata della page (rilievo dell'utente, 28/09: «perché ripetiamo "Button
   // groups"? vale ovunque»): la guida dice di QUALE famiglia parla, col suo nome vero
-  await testo(intro.children[0], 'GUIDA'); await testo(intro.children[1], S.guida); await testo(intro.children[2], S.intro)
+  await testo(intro.children[0], S.guida); await testo(intro.children[1], 'Guida d’uso'); await testo(intro.children[2], S.intro)
   const meta = intro.children[3]
   // le classi del kit HTML restano in Code Connect, non sulla tavola (rilievo dell'utente, 28/09)
   const mCl = meta.children.find(k => /^meta · Classi/.test(k.name)); if (mCl) mCl.remove()

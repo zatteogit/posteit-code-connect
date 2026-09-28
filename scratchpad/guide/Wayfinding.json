@@ -134,28 +134,85 @@
             "testo": "Accorcia solo le voci intermedie: la prima orienta, l’ultima dice dove si è.",
             "fonte": "Dal kit HTML",
             "esempio": {
-              "set": ".breadcrumbs-item",
-              "valori": {
-                "first": "false",
-                "current": "false",
-                "trim": "clamp",
-                "label": "Conti e carte"
-              },
-              "modo": "md"
+              "pezzi": [
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "true",
+                    "current": "false",
+                    "trim": "false",
+                    "label": "Home"
+                  },
+                  "modo": "md"
+                },
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "false",
+                    "current": "false",
+                    "trim": "clamp",
+                    "label": "Spedizioni e raccomandate"
+                  },
+                  "modo": "md"
+                },
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "false",
+                    "current": "true",
+                    "trim": "false",
+                    "label": "Rimborso della raccomandata"
+                  },
+                  "modo": "md"
+                }
+              ],
+              "direzione": "HORIZONTAL",
+              "gap": 0,
+              "allinea": "centro"
             }
           },
           "evitare": {
             "testo": "Troncare la voce corrente: si perde il nome della pagina. Nel kit HTML non viene mai troncata.",
             "fonte": "Dal kit HTML",
             "esempio": {
-              "set": ".breadcrumbs-item",
-              "valori": {
-                "first": "false",
-                "current": "true",
-                "trim": "clamp",
-                "label": "Richiedi il rimborso di una raccomandata non consegnata"
-              },
-              "modo": "md"
+              "pezzi": [
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "true",
+                    "current": "false",
+                    "trim": "false",
+                    "label": "Home"
+                  },
+                  "modo": "md"
+                },
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "false",
+                    "current": "false",
+                    "trim": "clamp",
+                    "label": "Spedizioni e raccomandate"
+                  },
+                  "modo": "md"
+                },
+                {
+                  "set": ".breadcrumbs-item",
+                  "valori": {
+                    "first": "false",
+                    "current": "false",
+                    "trim": "clamp",
+                    "label": "Rimborso della raccomandata"
+                  },
+                  "modo": "md",
+                  "testi": {
+                    "Separator": "→"
+                  }
+                }
+              ],
+              "direzione": "HORIZONTAL",
+              "gap": 0,
+              "allinea": "centro"
             }
           }
         },
@@ -515,6 +572,13 @@
               "valori": {
                 "has-first": true,
                 "has-last": true
+              },
+              "testi": {
+                "1": "11",
+                "2": "12",
+                "3": "13",
+                "4": "14",
+                "5": "15"
               }
             }
           },
@@ -522,11 +586,70 @@
             "testo": "Tutti i comandi su un elenco di due o tre pagine: i salti agli estremi coincidono con i numeri vicini e raddoppiano i target.",
             "fonte": "Raccomandazione",
             "esempio": {
-              "set": "pagination",
-              "valori": {
-                "has-first": true,
-                "has-last": true
-              }
+              "pezzi": [
+                {
+                  "set": ".pagination-item",
+                  "valori": {
+                    "state": "default"
+                  },
+                  "testi": {
+                    "Page Number": "Prima"
+                  }
+                },
+                {
+                  "set": ".pagination-control",
+                  "valori": {
+                    "versus": "back",
+                    "state": "default"
+                  }
+                },
+                {
+                  "set": ".pagination-item",
+                  "valori": {
+                    "state": "default"
+                  },
+                  "testi": {
+                    "Page Number": "1"
+                  }
+                },
+                {
+                  "set": ".pagination-item",
+                  "valori": {
+                    "state": "active"
+                  },
+                  "testi": {
+                    "Page Number": "2"
+                  }
+                },
+                {
+                  "set": ".pagination-item",
+                  "valori": {
+                    "state": "default"
+                  },
+                  "testi": {
+                    "Page Number": "3"
+                  }
+                },
+                {
+                  "set": ".pagination-control",
+                  "valori": {
+                    "versus": "forwards",
+                    "state": "default"
+                  }
+                },
+                {
+                  "set": ".pagination-item",
+                  "valori": {
+                    "state": "default"
+                  },
+                  "testi": {
+                    "Page Number": "Ultima"
+                  }
+                }
+              ],
+              "direzione": "HORIZONTAL",
+              "gap": 4,
+              "allinea": "centro"
             }
           }
         },
@@ -673,22 +796,36 @@
                 {
                   "set": "list-content-item",
                   "valori": {
+                    "state": "default",
+                    "label": "Privati"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "default",
+                    "label": "Premium"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
                     "state": "selected",
-                    "label": "Poste.it"
+                    "label": "Business"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "PosteMobile"
+                    "label": "Chi siamo"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "Postepay"
+                    "label": "TG Poste"
                   }
                 }
               ],
@@ -704,21 +841,35 @@
                   "set": "list-content-item",
                   "valori": {
                     "state": "selected",
-                    "label": "Poste.it"
-                  }
-                },
-                {
-                  "set": "list-content-item",
-                  "valori": {
-                    "state": "selected",
-                    "label": "PosteMobile"
+                    "label": "Privati"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "Postepay"
+                    "label": "Premium"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "selected",
+                    "label": "Business"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "default",
+                    "label": "Chi siamo"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "default",
+                    "label": "TG Poste"
                   }
                 }
               ],
@@ -736,28 +887,35 @@
                   "set": "list-content-item",
                   "valori": {
                     "state": "selected",
-                    "label": "Poste.it"
+                    "label": "Privati"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "PosteMobile"
+                    "label": "Premium"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "Postepay"
+                    "label": "Business"
                   }
                 },
                 {
                   "set": "list-content-item",
                   "valori": {
                     "state": "default",
-                    "label": "BancoPosta"
+                    "label": "Chi siamo"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "default",
+                    "label": "TG Poste"
                   }
                 }
               ],
@@ -773,7 +931,7 @@
                   "set": "list-content-item",
                   "valori": {
                     "state": "selected",
-                    "label": "Poste.it"
+                    "label": "Privati"
                   }
                 },
                 {
@@ -781,6 +939,13 @@
                   "valori": {
                     "state": "default",
                     "label": "Conti e carte"
+                  }
+                },
+                {
+                  "set": "list-content-item",
+                  "valori": {
+                    "state": "default",
+                    "label": "Spedizioni"
                   }
                 },
                 {
@@ -1050,31 +1215,40 @@
             "esempio": {
               "pezzi": [
                 {
-                  "set": "link-lever",
-                  "valori": {
-                    "Label Text": "Tutti",
-                    "State": "active"
-                  }
+                  "pezzi": [
+                    {
+                      "set": "link-lever",
+                      "valori": {
+                        "Label Text": "Tutti",
+                        "State": "active"
+                      }
+                    },
+                    {
+                      "set": "link-lever",
+                      "valori": {
+                        "Label Text": "Carte",
+                        "State": "enabled"
+                      }
+                    },
+                    {
+                      "set": "link-lever",
+                      "valori": {
+                        "Label Text": "Conti",
+                        "State": "enabled"
+                      }
+                    }
+                  ],
+                  "direzione": "HORIZONTAL",
+                  "gap": 8,
+                  "larghezza": 480
                 },
                 {
-                  "set": "link-lever",
-                  "valori": {
-                    "Label Text": "Carte",
-                    "State": "enabled"
-                  }
-                },
-                {
-                  "set": "link-lever",
-                  "valori": {
-                    "Label Text": "Conti",
-                    "State": "enabled"
-                  }
+                  "segnaposto": "Blocco filtrato dalle lever · colonna di 480 px",
+                  "larghezza": 480,
+                  "altezza": 96
                 }
               ],
-              "direzione": "HORIZONTAL",
-              "gap": 8,
-              "larghezza": 480,
-              "centra": true
+              "gap": 16
             }
           }
         },
