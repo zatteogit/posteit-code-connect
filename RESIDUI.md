@@ -11119,3 +11119,20 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 - atom **`.doc-prop`** (Extra › Documentation): interruttore acceso/spento, rombo, T, slot, ⇄ + nome + valore. `tools/gate/pillole.js`: 526 pillole in 409 parti (le property in grassetto nel testo) e la configurazione di 23 casi di comportamento.
 ⏸ **text-field: label flottante** (`.form-group-abs`, ~52 campi nel kit, `core.css:4851-4915`): dentro il campo come placeholder, sale sopra al focus o a campo pieno e passa 16 → 14. Figma modella solo la label fissa.
 ⏸ **In coda (decisione dell'utente)**: valori booleani coerenti (on/off, yes/no, true/false) nell'oggetto, nella famiglia e nel file; nomi di property coerenti in tutto il file.
+
+✅ **Anatomie, testi del terzo giro** (rilievo dell'utente: «mettiamo le info che davvero contano… il comportamento al focus, che può essere diverso a seconda delle casistiche; alcune misure sono responsive»): 737 testi riscritti da quattro agenti sul brief `scratchpad/anatomie/giro3/BRIEF.md`, ogni comportamento verificato sul kit (CSS, JS, markup). Le misure le disegnano i badge, il testo dice che cosa succede, quando e con quale property. Pillole rigenerate: 781 in 468 parti.
+⏸ **Differenze kit ⇄ Figma trovate dal giro** — l'elenco completo, con `file:riga`, sta in `scratchpad/anatomie/giro3/{A,B,C,D}/note.md`. Le più pesanti per la fedeltà:
+- `text-field`/`text-area`/`select`: manca la **label flottante** (`.form-group-abs`, la maggioranza sui campi di testo); la label fissa di `text-field` è dichiarata 16/24 dove il kit rende 14/24; con un esito il kit mette l'**icona di esito davanti alla label** e lascia grigio il testo di aiuto;
+- `text-field-otp`: stacco 4 px a xs e sm, 8 px da md (Figma: costante);
+- `.slider-item-label-container`: il valore nel kit è semibold blu primario (Figma: Regular);
+- `toggle-element-switch`: da disabilitato cambia solo il thumb acceso (le regole del track sono commentate);
+- `file-upload`: «Annulla» è un bottone secondario;
+- `header`: a xs e sm le voci della top bar si riducono a «Privati ▾»; allo scroll esce tutto l'header e risalendo torna la sola navbar — nessuna variante lo mostra;
+- `offcanvas`: 548 px da sm e 100% a xs;
+- `pagination`: le etichette sono «Prima» e «Ultima» (la property si chiama `has-dopo`);
+- card: `card-picture_mosaic` tronca a tre righe (non due); `card-default_call` mostra l'illustrazione solo da md; `card-default content=related-links` nasconde i link a xs; `.posteid-logo-spid` sta su una linguetta blu solo da md; `card-detailed-bg` ha il filetto solo da md;
+- messaggi: il bottone di chiusura di `box-message-default-large`/`-medium` **non chiude** (nessuno script) — difetto del kit da portare in `CENSIMENTO.md`; la CTA del medio va a destra da sm;
+- `carousel-b-item`: la pill corrente è più larga solo a xs;
+- varianti Figma senza riscontro nel kit: `list-file-item action=download|downloaded`, `media_wizard layout=grid`, `.panel-showcase-image focus=center|bottom`, raggio del divisore, anelli da 50 e 64 px;
+- intestazioni: `.concept-app` tiene il titolo a sinistra a xs e toglie il fondo; `abstract-vol` ha «Mostra dettaglio» anche sotto il prezzo a xs e sm; a lg il titolo cresce ancora (l'asse si ferma a `md`);
+- bottoni: la label non va mai a capo e con `Full Width At Xs` si tronca; `Padding=adjacent` è 4 px per lato; `.btn-responsive` non è un valore di `Size` su `button-solid`.

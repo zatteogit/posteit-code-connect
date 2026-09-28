@@ -1,0 +1,674 @@
+[
+ {
+  "xid": "24036:165513",
+  "testo": "L’intestazione della pagina di accesso, nella variante `breakpoint=md-lg`, cioè da md in su."
+ },
+ {
+  "xid": "24036:165591",
+  "testo": "Il titolo è centrato a ogni breakpoint e va a capo senza limite di righe. A differenza delle altre intestazioni non cresce a lg: resta al corpo di md."
+ },
+ {
+  "xid": "24036:165594",
+  "testo": "Centrato sotto il titolo, va a capo liberamente. Si accende con la property `has subtitle`."
+ },
+ {
+  "xid": "24036:165597",
+  "testo": "Un link testuale con icona, per rimandare a un altro accesso: non va a capo, e in hover si schiarisce e si sottolinea. Si accende con `has cta`."
+ },
+ {
+  "xid": "24036:165600",
+  "testo": "Il markup è lo stesso a ogni breakpoint: a xs e sm il titolo è più piccolo. L’asse `breakpoint` sceglie fra `breakpoint=xs-sm` e `breakpoint=md-lg`."
+ },
+ {
+  "xid": "24036:2083",
+  "testo": "Il logo del prodotto fa da titolo; il nome resta nel codice per gli screen reader. A xs è centrato e più basso, da sm allineato a sinistra."
+ },
+ {
+  "xid": "24036:2086",
+  "testo": "Va a capo senza limite di righe e a xs si centra con il logo. Nel kit a lg cresce di corpo, come nelle altre intestazioni."
+ },
+ {
+  "xid": "24036:2089",
+  "testo": "L’asse `breakpoint` sceglie fra `breakpoint=xs`, `breakpoint=sm` e `breakpoint=md-lg`: cambiano allineamento e altezza del logo, il markup no. Nel kit c’è su una pagina sola, Brand."
+ },
+ {
+  "xid": "23851:702",
+  "testo": "Compare solo da md: a xs e sm sparisce senza sostituto. A md le voci intermedie si accorciano con i puntini e si riaprono in hover. Si accende con `has breadcrumb`."
+ },
+ {
+  "xid": "23851:705",
+  "testo": "Va a capo senza limite di righe; a xs è centrato, da sm a sinistra, e cresce di corpo a md e a lg. `has-title` spegne l’intera riga del titolo."
+ },
+ {
+  "xid": "23851:708",
+  "testo": "Segue l’allineamento del titolo, quindi a xs è centrato, e a lg cresce di corpo. Si accende con la property `has subtitle`."
+ },
+ {
+  "xid": "23851:711",
+  "testo": "Un paragrafo di introduzione sotto il sottotitolo, per le pagine che hanno bisogno di più contesto. Si accende con la property `has body text`."
+ },
+ {
+  "xid": "23851:714",
+  "testo": "Il principale è basso fino a sm e prende la taglia piena da md; il secondo è un link. Si accendono con `has button` e `has second button`."
+ },
+ {
+  "xid": "23851:717",
+  "testo": "`content-pattern` accende l’onda azzurra che sporge sotto la sezione, solo da sm. `has-side` apre lo slot `Side` a destra del titolo: a xs scende sotto."
+ },
+ {
+  "xid": "24036:2209",
+  "testo": "A xs e sm «Ciao» e il nome stanno sulla stessa riga; da md il saluto va su una riga propria, più piccolo, sopra il nome. A xs il blocco è centrato."
+ },
+ {
+  "xid": "24036:2212",
+  "testo": "La data dell’ultimo accesso, sotto il nome e con il suo stesso allineamento. Si accende con la property `has subtitle`."
+ },
+ {
+  "xid": "24036:2215",
+  "testo": "Il box del consulente sta sotto il saluto a xs e sm, e gli si affianca a destra da md."
+ },
+ {
+  "xid": "24036:2218",
+  "testo": "Da sm è un filetto ondulato bianco sul bordo basso della sezione; a xs diventa una curva bianca. Si accende con la property `content-pattern`."
+ },
+ {
+  "xid": "24036:2221",
+  "testo": "Il fondo azzurro chiaro resta a ogni breakpoint. L’asse `breakpoint` ha una variante per breakpoint."
+ },
+ {
+  "xid": "24036:165705",
+  "testo": "Compare solo da md: a xs e sm sparisce. A md le voci intermedie si accorciano con i puntini e si riaprono in hover. Si accende con `has breadcrumb`."
+ },
+ {
+  "xid": "24036:165708",
+  "testo": "Il titolo del passo va a capo senza limite di righe e resta allineato a sinistra anche a xs; cresce di corpo a md e a lg. Si scrive in `h1`."
+ },
+ {
+  "xid": "24036:165711",
+  "testo": "Va a capo liberamente e a lg cresce di corpo. Si scrive in `subtitle`; la property `has subtitle` lo toglie, come nei passi di registrazione del kit."
+ },
+ {
+  "xid": "24036:165714",
+  "testo": "Da sm la sezione ha il fondo azzurro chiaro; a xs il fondo sparisce e il titolo sta sul bianco della pagina."
+ },
+ {
+  "xid": "24036:165717",
+  "testo": "`content-pattern` accende l’onda azzurra che sporge sotto la sezione, su cui si appoggia il pannello che segue. A xs il kit non la disegna. Di default è spenta."
+ },
+ {
+  "xid": "24036:165865",
+  "testo": "Il nome dell’offerta va a capo senza troncarsi. È più piccolo a xs e cresce a ogni breakpoint."
+ },
+ {
+  "xid": "24036:165868",
+  "testo": "La riga con la validità dell’offerta, in corpo piccolo. Si accende con la property `has subtitle`."
+ },
+ {
+  "xid": "24036:165871",
+  "testo": "Importo, sconto e immagine promo stanno a destra da sm e sotto il titolo a xs. A xs e sm prezzo e immagine sono più piccoli."
+ },
+ {
+  "xid": "24036:165874",
+  "testo": "«Mostra dettaglio» apre e chiude il dettaglio, e l’etichetta non cambia. Da md sta sotto il titolo, a xs e sm sotto il prezzo. L’asse `accordion` mostra i due stati."
+ },
+ {
+  "xid": "24036:165877",
+  "testo": "Con `accordion=open` si apre sotto tutta l’intestazione, a piena larghezza: un titolo e l’elenco di ciò che è incluso, con le spunte."
+ },
+ {
+  "xid": "24036:165880",
+  "testo": "Compare solo da md: a xs e sm sparisce. Si accende con la property `has breadcrumb`."
+ },
+ {
+  "xid": "24036:165958",
+  "testo": "Un’onda azzurra che sporge sotto l’intestazione senza occupare spazio: il pannello che segue ci si appoggia. A xs non c’è. L’asse `pattern` sceglie `pattern=01` o `pattern=02`."
+ },
+ {
+  "xid": "24036:165961",
+  "testo": "Sulle intestazioni dell’area clienti la sagoma è un’altra, il componente .content-pattern-reverse: un filetto bianco dentro il bordo basso da sm, e una curva bianca a xs."
+ },
+ {
+  "xid": "23851:306",
+  "testo": "L’asse `concept` sceglie la resa: `concept=a` ha fondo chiaro e un cerchio celeste dietro l’immagine, `concept=b` un fondo a gradiente con l’onda bianca in basso. I valori promo cambiano l’immagine."
+ },
+ {
+  "xid": "23851:309",
+  "testo": "Non occupa spazio: in concept A sborda sopra e sotto la sezione. A xs va sopra il testo in A e sotto in B, più piccola. L’asse `columns` conta solo a lg."
+ },
+ {
+  "xid": "23851:312",
+  "testo": "Va a capo senza limite di righe; a xs è centrato. Cresce di corpo a md e di nuovo a lg. Il testo si scrive in `Title`."
+ },
+ {
+  "xid": "23851:315",
+  "testo": "Segue l’allineamento del titolo e a lg cresce di corpo. Il testo si scrive in `Subtitle`."
+ },
+ {
+  "xid": "23851:318",
+  "testo": "Lo slot `Advantage` ospita un abstract-advantage, con i vantaggi o il prezzo dell’offerta. `show-bubbles` accende le bolle animate di concept B."
+ },
+ {
+  "xid": "23851:535",
+  "testo": "Il carosello cambia slide da solo ogni 8 secondi, in dissolvenza e senza fine; si ferma con il mouse sopra o con il tasto pausa. Ogni slide sta nello slot `Slide`."
+ },
+ {
+  "xid": "23851:538",
+  "testo": "Va a capo senza limite di righe e a xs è centrato. È bianco sulle slide scure e scuro su quelle chiare, e cresce di corpo da md."
+ },
+ {
+  "xid": "23851:541",
+  "testo": "Un abstract-advantage con i vantaggi del prodotto, sotto il titolo; a xs prende tutta la larghezza."
+ },
+ {
+  "xid": "23851:544",
+  "testo": "Soggetto e pattern stanno a destra del testo; a xs scendono sotto, centrati. Da sm l’immagine fa un leggero zoom quando la sua slide entra."
+ },
+ {
+  "xid": "23851:547",
+  "testo": "Un puntino per slide, accanto al tasto pausa: quello attivo si riempie mentre passano gli 8 secondi. Le frecce portano alla slide precedente o successiva."
+ },
+ {
+  "xid": "24036:169451",
+  "testo": "L’etichetta sopra il titolo, come «Consiglio 1», compare solo a xs e sm; da md sparisce. Il testo si scrive in `Eyebrow`."
+ },
+ {
+  "xid": "24036:169454",
+  "testo": "Va a capo senza limite di righe. Il testo si scrive in `Heading`."
+ },
+ {
+  "xid": "24036:169457",
+  "testo": "Si scrive in `Body`. Da md il box del testo ha un’altezza fissa e un testo lungo scorre al suo interno; a xs e sm il box cresce con il testo."
+ },
+ {
+  "xid": "24036:169460",
+  "testo": "Il pannello con l’immagine non c’è a xs; a sm sta sotto il testo, da md accanto."
+ },
+ {
+  "xid": "24036:169463",
+  "testo": "Due bottoni blu tondi, precedente e successivo, in basso. Il carosello non scorre da solo, e cambiando slide l’altezza si adatta a quella nuova."
+ },
+ {
+  "xid": "24036:169466",
+  "testo": "Ogni slide porta il proprio colore di fondo. L’asse `breakpoint` ha una variante per breakpoint."
+ },
+ {
+  "xid": "24036:169605",
+  "testo": "Lo slot `wrap` ospita l’outcome. A xs l’esito sta direttamente sul giallo, senza card; da sm è una card bianca centrata su 10 colonne."
+ },
+ {
+  "xid": "24036:169608",
+  "testo": "A xs la sezione diventa gialla; da sm torna sul fondo della pagina, con più spazio sopra e sotto."
+ },
+ {
+  "xid": "24036:169619",
+  "testo": "La sezione che ospita un panel-showcase, mostrata a sm."
+ },
+ {
+  "xid": "24036:169699",
+  "testo": "Il panel-showcase occupa tutta la colonna. A xs immagine e testo vanno in colonna e testo e bottone si centrano; da sm l’immagine sta di fianco al testo."
+ },
+ {
+  "xid": "24036:169702",
+  "testo": "È un content: lo spazio sotto cresce col breakpoint. L’asse `breakpoint` sceglie la resa, il markup è lo stesso."
+ },
+ {
+  "xid": "24036:169837",
+  "testo": "Il banner di campagna sta in un content-panel trasparente, senza card: fondo, immagini e carosello sono del banner stesso."
+ },
+ {
+  "xid": "24036:169840",
+  "testo": "Lo spazio sotto la sezione cresce col breakpoint. L’asse `breakpoint` sceglie la resa, il markup è lo stesso."
+ },
+ {
+  "xid": "24036:170346",
+  "testo": "Va a capo liberamente e a xs è centrato. Si scrive in `title`; la property `has-title` lo toglie."
+ },
+ {
+  "xid": "24036:170349",
+  "testo": "Lo slot `cards` ospita le righe di card. Da sm le card di una riga equalizzata si pareggiano in altezza; a xs ognuna è alta quanto il suo contenuto."
+ },
+ {
+  "xid": "24036:170352",
+  "testo": "Con `wrap=standalone` la sezione sta sul fondo della pagina; con `wrap=multiwrap` entra in un content-multiwrap, sul suo fondo, e lo stacco sotto si stringe."
+ },
+ {
+  "xid": "24036:170363",
+  "testo": "La sezione con un panel a tutta colonna, mostrata a md."
+ },
+ {
+  "xid": "24036:170434",
+  "testo": "Il panel sta nello slot `Panel Full` o `Panel Narrow`, secondo la colonna; come si comporta a xs lo decide il suo tono."
+ },
+ {
+  "xid": "24036:170437",
+  "testo": "`column=full` occupa tutta la riga; `column=narrow` stringe il pannello a 10 colonne centrate, ma solo da md: a xs e sm rende come `column=full`."
+ },
+ {
+  "xid": "24036:170440",
+  "testo": "Lo spazio sotto la sezione cresce col breakpoint; sull’ultima sezione della pagina lascia il posto a un fondo di 40 px."
+ },
+ {
+  "xid": "24036:170532",
+  "testo": "Lo slot `wrap` ospita l’abstract-search. Da md tutta la ricerca si stringe a 10 colonne centrate."
+ },
+ {
+  "xid": "24036:170535",
+  "testo": "Il titolo usa la tipografia pop: a lg cresce di corpo."
+ },
+ {
+  "xid": "24036:170624",
+  "testo": "Il titolo è centrato a ogni breakpoint e cresce di corpo a md e a lg. Il testo si scrive in `Title`."
+ },
+ {
+  "xid": "24036:170627",
+  "testo": "Il campo di ricerca è pieno a xs e da sm si stringe a 10 colonne centrate sotto il titolo. La ricerca parte dal bottone o con Invio."
+ },
+ {
+  "xid": "24036:170630",
+  "testo": "Una variante sola, `breakpoint=responsive`, vale per tutti i breakpoint."
+ },
+ {
+  "xid": "24036:170720",
+  "testo": "Lo stepper sta nello slot container: da sm ha uno stacco sopra che a xs non c’è, e a lg si stringe a 10 colonne centrate."
+ },
+ {
+  "xid": "24036:170723",
+  "testo": "La sezione non ha property: passo corrente e barra si impostano sull’istanza di stepper."
+ },
+ {
+  "xid": "23693:873",
+  "testo": "Il bottone pieno button-solid, per l’azione principale di un blocco."
+ },
+ {
+  "xid": "23693:145496",
+  "testo": "Pill alta secondo `Size`. In hover il fondo diventa blu chiaro, premuto blu scuro, disabilitato grigio; `Focus Ring` mostra l’anello arancione del focus da tastiera."
+ },
+ {
+  "xid": "23693:145499",
+  "testo": "Resta su una riga sola. Con `Full Width At Xs` a xs il bottone prende tutta la riga e la label troppo lunga si tronca con i puntini. Si scrive in `Label Text`."
+ },
+ {
+  "xid": "23693:145502",
+  "testo": "Facoltativa, prima della label, e ne segue il colore: con `Type=secondary` è blu e diventa bianca in hover. Si accende con `Has Icon`, si sceglie con `Icon Type`."
+ },
+ {
+  "xid": "23834:48",
+  "testo": "Il bottone testuale button-default, per le azioni secondarie senza fondo."
+ },
+ {
+  "xid": "23834:153",
+  "testo": "`Padding=none` porta la label a filo; `Padding=adjacent` aggiunge un piccolo rientro, per quando segue un altro bottone; `Padding=responsive` è basso fino a sm e a taglia piena da md."
+ },
+ {
+  "xid": "23834:156",
+  "testo": "Blu primario, su una riga sola. Con `Size=xs` in hover si sottolinea; premuta diventa blu scuro, disabilitata grigia. Si scrive in `Label Text`; `Has Label` la nasconde e lascia l’icona."
+ },
+ {
+  "xid": "23834:159",
+  "testo": "Prima o dopo la label secondo `Icon Position`, e dello stesso colore in ogni stato. Si sceglie con `Icon Type`; `Has Icon` la toglie."
+ },
+ {
+  "xid": "23834:162",
+  "testo": "Senza fondo né bordo a riposo. Con `Size=default` in hover e premuto compare un bordo blu a pill, con `Size=xs` no. `Focus Ring` disegna qui l’anello di focus."
+ },
+ {
+  "xid": "23834:173",
+  "testo": "Il bottone di sola icona button-icon."
+ },
+ {
+  "xid": "23834:271",
+  "testo": "Tondo, di taglia fissa secondo `Size`; `Size=responsive` è piccolo fino a sm e grande da md. Al clic non ha l’effetto ripple. `Focus Ring` mostra l’anello di focus."
+ },
+ {
+  "xid": "23834:274",
+  "testo": "Sta al centro e va sempre scelta con `Icon Type`: senza testo visibile, è l’icona a dire che cosa fa il bottone."
+ },
+ {
+  "xid": "23834:277",
+  "testo": "`Type=primary` è pieno blu, `Type=secondary` bianco con bordo, `Type=tertiary` senza fondo. In hover i primi due diventano blu chiaro e il terzo mostra il bordo; premuti si scuriscono."
+ },
+ {
+  "xid": "24036:177719",
+  "testo": "Un anello che si allarga dal punto del clic e svanisce in un secondo: bianco sui bottoni pieni, blu su quelli senza fondo. Lo aggiunge il codice, non si compone."
+ },
+ {
+  "xid": "23834:707",
+  "testo": "Il gruppo di chip button-group-chip, a scelta singola o multipla."
+ },
+ {
+  "xid": "23834:844",
+  "testo": "Bianca con bordo blu; in hover si riempie di blu chiaro, selezionata di blu. Con `Selection=single` sceglierne una deseleziona le altre; con `Selection=multiple` se ne scelgono più."
+ },
+ {
+  "xid": "23834:847",
+  "testo": "Blu a riposo, bianca in hover e da selezionata."
+ },
+ {
+  "xid": "23834:850",
+  "testo": "Solo con `Selection=multiple`: la chip selezionata mostra la spunta al posto dell’icona, a sinistra o a destra."
+ },
+ {
+  "xid": "23834:853",
+  "testo": "Lo slot `Items` tiene le chip in fila, quante ne servono. Nel kit la fila scorre in orizzontale quando non ci stanno; in Figma il gruppo taglia ciò che esce."
+ },
+ {
+  "xid": "23835:178",
+  "testo": "Il contenitore dei bottoni button-group."
+ },
+ {
+  "xid": "23835:340",
+  "testo": "Lo slot `Buttons` tiene i bottoni in riga; l’asse `align` li allinea a sinistra, al centro o a destra."
+ },
+ {
+  "xid": "23835:343",
+  "testo": "Con `layout=stacked` a xs i bottoni vanno in colonna, uno per riga, anche se ci starebbero affiancati; da sm tornano in riga. `responsive=true` li fa bassi fino a sm."
+ },
+ {
+  "xid": "23835:346",
+  "testo": "Con `align=flow` lo slot `Primary` tiene il bottone che conferma, a destra. A xs tutti i bottoni prendono la riga intera e il primario va in cima."
+ },
+ {
+  "xid": "23835:349",
+  "testo": "Con `align=flow` lo slot `Secondary` tiene i bottoni per tornare indietro o annullare, a sinistra. La property `has-secondary` lo spegne quando c’è solo «Prosegui»."
+ },
+ {
+  "xid": "24036:174772",
+  "testo": "Bianca con bordo blu; in hover si riempie di blu chiaro. Con `Selected=true` diventa piena blu."
+ },
+ {
+  "xid": "24036:174775",
+  "testo": "Blu a riposo, bianca in hover e da selezionata. Il testo si scrive in `Label`."
+ },
+ {
+  "xid": "24036:174778",
+  "testo": "Compare quando la chip è selezionata: a sinistra con `Checked=left`, a destra con `Checked=right`. Nel codice selezione e spunta sono un solo stato, quindi vanno accese insieme."
+ },
+ {
+  "xid": "24036:174781",
+  "testo": "`Has icon` aggiunge un’icona prima della label, scelta con `Icon Type`. Quando la chip è selezionata l’icona sparisce e al suo posto c’è la spunta."
+ },
+ {
+  "xid": "24036:174792",
+  "testo": "La chip a scelta singola, nelle forme `shape=default` e `shape=round`."
+ },
+ {
+  "xid": "24036:174865",
+  "testo": "Bianca con bordo blu; in hover blu chiaro, con `Selected=true` piena blu. È una scelta singola: selezionarne una deseleziona le altre del gruppo."
+ },
+ {
+  "xid": "24036:174868",
+  "testo": "Blu a riposo, bianca in hover e da selezionata. Il testo si scrive in `Label`."
+ },
+ {
+  "xid": "24036:174871",
+  "testo": "Con `shape=round` la chip è tonda, per un numero come i risultati per pagina; con un testo più lungo si allarga."
+ },
+ {
+  "xid": "24036:174874",
+  "testo": "`Has icon` aggiunge un’icona prima della label, scelta con `Icon Type`; in hover e da selezionata diventa bianca."
+ },
+ {
+  "xid": "23834:288",
+  "testo": "Il link testuale, senza fondo né bordo."
+ },
+ {
+  "xid": "23834:387",
+  "testo": "Prima o dopo la label secondo `Icon Position`; si sceglie con `Icon Type` e si toglie con `Has Icon`."
+ },
+ {
+  "xid": "23834:390",
+  "testo": "Blu primario, su una riga sola: in hover si schiarisce e si sottolinea, premuta diventa blu scura. Si scrive in `Label`."
+ },
+ {
+  "xid": "23834:393",
+  "testo": "Senza fondo né padding, sta a filo del testo intorno. `Is Link` sceglie solo se nel codice è un link o un bottone: la resa non cambia."
+ },
+ {
+  "xid": "23835:48",
+  "testo": "La pill filtro link-lever."
+ },
+ {
+  "xid": "23835:161",
+  "testo": "Bianca con bordo blu; in hover si riempie di blu chiaro. Con `State=active` è piena blu e resta così anche col mouse sopra: segna il filtro scelto."
+ },
+ {
+  "xid": "23835:164",
+  "testo": "Non va mai a capo. Blu a riposo, bianca in hover e da attiva. Si scrive in `Label Text`."
+ },
+ {
+  "xid": "23835:167",
+  "testo": "Facoltativa, prima della label; diventa bianca in hover e da attiva. Si accende con `Has icon` e si sceglie con `Icon Type`."
+ },
+ {
+  "xid": "24036:174952",
+  "testo": "Un pittogramma della library icone, scelto con `Icon Type`."
+ },
+ {
+  "xid": "24036:174955",
+  "testo": "Un’area quadrata senza margini: lo spazio fra icona e label lo decide il link che la ospita."
+ },
+ {
+  "xid": "23851:1195",
+  "testo": "Lo scheletro della pagina, body, mostrato nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1275",
+  "testo": "Lo slot `header` accoglie l’header, che resta agganciato in alto allo scroll. Nel codice la pagina si apre con i link di salto per la tastiera, che qui non si disegnano."
+ },
+ {
+  "xid": "23851:1278",
+  "testo": "Lo slot `main` accoglie le sezioni della pagina, una sotto l’altra; ciò che esce ai lati viene tagliato. L’ultima sezione non ha margine sotto ma un fondo di 40 px."
+ },
+ {
+  "xid": "23851:1281",
+  "testo": "Lo slot `footer` accoglie il footer. `show-bg` accende lo sfondo decorativo della pagina, che nel codice è una classe sul body."
+ },
+ {
+  "xid": "23851:1292",
+  "testo": "Il panel, mostrato nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1378",
+  "testo": "Bianca con bordo a ogni breakpoint; da sm ha anche l’ombra, a xs no e il bordo è un grigio più scuro. Il raggio non cambia."
+ },
+ {
+  "xid": "23851:1381",
+  "testo": "`has-title` accende il titolo, scritto in `Title`, che va a capo e resta a sinistra anche a xs; `has-description` la descrizione, in `Description`; `has-media` lo slot `Media`."
+ },
+ {
+  "xid": "23851:1384",
+  "testo": "Lo slot `Content` accoglie testo, righe di campi, tabelle. `has-content` lo spegne per un pannello di sola intestazione."
+ },
+ {
+  "xid": "23851:1387",
+  "testo": "`tone=default` resta card anche a xs, `tone=xs-basic` a xs perde card e padding laterale, `tone=basic` è sempre trasparente, `tone=accent` e `tone=lead` sono azzurro chiaro. `separator` aggiunge un filetto sotto, solo a xs."
+ },
+ {
+  "xid": "23851:1485",
+  "testo": "La sezione full width content-wrap, mostrata nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1558",
+  "testo": "Occupa tutta la larghezza della pagina e porta lo sfondo; quando il fondo è colorato prende spazio anche sopra e sotto il contenuto."
+ },
+ {
+  "xid": "23851:1561",
+  "testo": "Lo slot `container` è centrato: largo 744, 964 e 1164 px da sm, md e lg, fluido a xs."
+ },
+ {
+  "xid": "23851:1572",
+  "testo": "Più sezioni sullo stesso sfondo con content-multiwrap, mostrate nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1656",
+  "testo": "Il bordo ondulato azzurro in testa: non si scala, resta centrato e si taglia ai lati. Con il motivo acceso il titolo della prima sezione si centra."
+ },
+ {
+  "xid": "23851:1659",
+  "testo": "Lo slot `wraps` accoglie le sezioni che condividono lo sfondo, una sotto l’altra. Due content-multiwrap consecutivi si agganciano senza stacco fra loro."
+ },
+ {
+  "xid": "23851:1662",
+  "testo": "Il bordo ondulato in coda chiude lo sfondo sotto l’ultima sezione. L’asse `pattern` sceglie `pattern=01`, `pattern=02` o `pattern=none`, senza bordi, come nella maggior parte del kit."
+ },
+ {
+  "xid": "24036:164243",
+  "testo": "Il bordo decorativo di content-multiwrap, mostrato a sm."
+ },
+ {
+  "xid": "24036:164316",
+  "testo": "Un bordo ondulato azzurro che continua lo sfondo della sezione: non si scala, resta centrato e si taglia ai lati. L’asse `pattern` sceglie `pattern=01` o `pattern=02`."
+ },
+ {
+  "xid": "24036:164319",
+  "testo": "Con `bordo=top` chiude la sezione in alto, con `bordo=bottom` in basso. Si usa solo dentro content-multiwrap."
+ },
+ {
+  "xid": "23851:1398",
+  "testo": "Il blocco di primo livello content, mostrato nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1471",
+  "testo": "Lo slot `container` è centrato: largo 744, 964 e 1164 px da sm, md e lg, fluido a xs."
+ },
+ {
+  "xid": "23851:1474",
+  "testo": "Lo spazio sotto il blocco cresce col breakpoint. Con `wrap=nested` il container passa per lo slot `content-wrap`, che può avere un fondo e un padding propri."
+ },
+ {
+  "xid": "24036:164399",
+  "testo": "Lo slot `Content` accoglie il testo della redazione: titoli, paragrafi, elenchi. Dentro un pannello il primo titolo non ha spazio sopra e i link sono sottolineati."
+ },
+ {
+  "xid": "24036:164484",
+  "testo": "`recipe=spaced` aggiunge uno stacco sopra la riga, più largo da md; `recipe=fixed` e `recipe=card-group` recuperano il margine sotto l’ultima fila di card."
+ },
+ {
+  "xid": "24036:164487",
+  "testo": "Lo slot `columns` accoglie le colonne: in riga con `breakpoint=sm-md-lg`, in colonna con `breakpoint=xs`, come le colonne piene del kit a xs."
+ },
+ {
+  "xid": "24036:164573",
+  "testo": "Lo slot `content` accoglie il contenuto della colonna, che ne prende la larghezza."
+ },
+ {
+  "xid": "24036:164576",
+  "testo": "L’asse `recipe` è la classe della colonna: con `recipe=xs-12-sm-6` è piena a xs e mezza riga da sm; con `recipe=xs-6` è mezza riga a ogni breakpoint."
+ },
+ {
+  "xid": "24036:164668",
+  "testo": "Lo slot `Content` accoglie il contenuto del tab."
+ },
+ {
+  "xid": "24036:164671",
+  "testo": "Si vede un pannello alla volta: `active` mostra quello del tab selezionato, e il cambio è istantaneo. `Panel ID` e `Labelled by` lo collegano al suo tab."
+ },
+ {
+  "xid": "24036:164674",
+  "testo": "Con `presentation=vertical` il pannello sta a destra dei tab verticali da sm; a xs i tab diventano un menu a tendina e il pannello va a piena larghezza."
+ },
+ {
+  "xid": "24036:168545",
+  "testo": "Lo slot `Panels` accoglie un pannello per tab; se ne vede uno alla volta."
+ },
+ {
+  "xid": "24036:168548",
+  "testo": "`vertical` adatta il contenitore ai tab verticali: da sm sta a destra dell’elenco dei tab e ha un’altezza minima."
+ },
+ {
+  "xid": "24036:168635",
+  "testo": "Lo slot `Items` accoglie le voci del pannello, una sotto l’altra."
+ },
+ {
+  "xid": "24036:168638",
+  "testo": "L’asse `level` indica il livello del menu, `level=none` un pannello senza livelli. Si vede un pannello alla volta; `Menu name` e `Panel ID` lo identificano."
+ },
+ {
+  "xid": "24036:168723",
+  "testo": "Lo slot `Content` accoglie il contenuto della voce: un pannello, una card, un elenco di link."
+ },
+ {
+  "xid": "24036:168726",
+  "testo": "Lo spazio sotto ogni voce è più stretto a xs che da sm in su."
+ },
+ {
+  "xid": "23851:1768",
+  "testo": "Il gruppo di campi form-fieldset, mostrato nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1848",
+  "testo": "Con `legend=label-like` la legend si vede come una label sopra i campi; con `legend=hidden` la legge solo lo screen reader, come nella maggior parte dei form del kit. Si scrive in `Legend`."
+ },
+ {
+  "xid": "23851:1851",
+  "testo": "Lo slot `Content` accoglie i campi, di solito in righe di form-row."
+ },
+ {
+  "xid": "23851:1854",
+  "testo": "`separator` chiude il gruppo con un filetto grigio spesso, a ogni breakpoint, per staccarlo dal gruppo che segue."
+ },
+ {
+  "xid": "23851:1673",
+  "testo": "La riga dei campi form-row, mostrata nella resa da sm in su."
+ },
+ {
+  "xid": "23851:1751",
+  "testo": "Gli slot `Column 1`, `Column 2` e `Column 3` si dividono la riga in parti uguali; l’asse `columns` sceglie quante, `columns=1` per un campo solo."
+ },
+ {
+  "xid": "23851:1754",
+  "testo": "Lo stacco fra le colonne è quello della griglia, uguale da sm a lg."
+ },
+ {
+  "xid": "23851:1757",
+  "testo": "Con `breakpoint=xs` i campi vanno in colonna, uno per riga, come nel kit sotto sm; con `breakpoint=sm-md-lg` stanno affiancati."
+ },
+ {
+  "xid": "24036:168828",
+  "testo": "Le bolle stanno dietro il contenuto, centrate sulla pagina e ancorate in alto, e scorrono con lei. Non si scalano: a xs se ne vede solo la parte centrale."
+ },
+ {
+  "xid": "24036:168831",
+  "testo": "L’asse `pattern` sceglie il disegno: `pattern=simple-01`, il più usato, `pattern=full-01` o `pattern=bottom-02`. Nel codice è una classe sul body, non un elemento."
+ },
+ {
+  "xid": "24036:180599",
+  "testo": "Il logo del TG Poste apre il bottone, a sinistra dell’icona play."
+ },
+ {
+  "xid": "24036:180602",
+  "testo": "L’icona play dice che il bottone porta a un video."
+ },
+ {
+  "xid": "24036:180605",
+  "testo": "La label «Guarda» chiude il bottone e non cambia."
+ },
+ {
+  "xid": "24036:180608",
+  "testo": "Fisso in basso a sinistra sopra la pagina, uguale a ogni breakpoint; quando arriva il footer si alza per non coprirlo. Sta solo in home e non va composto."
+ },
+ {
+  "xid": "24036:169036",
+  "testo": "Il banner dei cookie del fornitore esterno, nella variante xs: sta in cima alla pagina, con un velo scuro sul resto."
+ },
+ {
+  "xid": "24036:169131",
+  "testo": "Il titolo del banner, in grassetto."
+ },
+ {
+  "xid": "24036:169134",
+  "testo": "L’informativa va a capo liberamente e contiene il link alla cookie policy, blu e sottolineato."
+ },
+ {
+  "xid": "24036:169137",
+  "testo": "Il link blu sottolineato apre la gestione delle preferenze."
+ },
+ {
+  "xid": "24036:169140",
+  "testo": "«Accetto» e «Non accetto» vanno in colonna a tutta larghezza sotto i 480 px e in riga sopra; in Figma la colonna è la variante `breakpoint=xs`."
+ },
+ {
+  "xid": "24036:169143",
+  "testo": "L’icona di chiusura, in alto a destra, chiude il banner."
+ }
+]

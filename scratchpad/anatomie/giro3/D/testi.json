@@ -1,0 +1,842 @@
+[
+ {
+  "xid": "23694:1193",
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit c’è anche la label flottante (.form-group-abs), che sta nel campo e sale al focus: in Figma manca."
+ },
+ {
+  "xid": "23694:1196",
+  "testo": "`has-prefix` mette un testo fisso prima del valore, `has-suffix` dopo (come «€»), `has-cents-field` aggiunge i centesimi dopo la virgola. Al focus il loro filetto diventa blu con quello del campo."
+ },
+ {
+  "xid": "23694:1199",
+  "testo": "Si accende con `has-supporting-text`, si scrive in `supporting-text` e va a capo sotto il campo. Con un esito resta grigio: si colorano label e filetto."
+ },
+ {
+  "xid": "23694:1202",
+  "testo": "Si accende con `has-trailing-icon` e si sceglie con `Icon Type`. Con `has-link` o `has-button` diventa un comando, per esempio mostrare la password o aprire il popover di aiuto."
+ },
+ {
+  "xid": "23694:1205",
+  "testo": "Con `state=active` (il focus) il filetto diventa blu e più spesso; con `feedback` prende il colore dell’esito. Con `state=disabled` è tratteggiato e il testo diventa grigio. L’altezza non cambia."
+ },
+ {
+  "xid": "23838:181",
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Nel kit, con un esito, la label porta davanti l’icona di esito."
+ },
+ {
+  "xid": "23838:184",
+  "testo": "Ogni casella accetta una cifra. Al focus diventa blu solo la casella attiva; con `feedback` tutte prendono il colore dell’esito, con `status=disabled` diventano tratteggiate."
+ },
+ {
+  "xid": "23838:187",
+  "testo": "Le otto caselle stanno sempre su una riga, anche a xs: lo stacco fra loro è più stretto a xs e sm che da md."
+ },
+ {
+  "xid": "23838:190",
+  "testo": "Si accende con `has-supporting-text` e si scrive in `supporting-text`: conta i tentativi («tentativo 1 di 3») o spiega l’esito."
+ },
+ {
+  "xid": "23837:510",
+  "testo": "La barra non ha una label visibile: il nome sta nel placeholder. Con `state=active` (il focus) il bordo diventa blu e più spesso."
+ },
+ {
+  "xid": "23837:513",
+  "testo": "Il placeholder si scrive in `placeholder`, il valore in `value` con `state=filled`. Il testo resta su una riga e scorre, senza passare sotto il bottone."
+ },
+ {
+  "xid": "23837:516",
+  "testo": "Il `button-icon` primario con la lente avvia la ricerca ed è sempre visibile, anche a campo vuoto."
+ },
+ {
+  "xid": "23761:852",
+  "testo": "Si scrive in `label` e con `feedback` prende il colore dell’esito. Come in `text-field`, nel kit può anche essere flottante (classe .form-group-abs); in Figma c’è solo la fissa."
+ },
+ {
+  "xid": "23761:855",
+  "testo": "Il bordo corre su tutti i lati: con `state=focused` diventa blu e più spesso, con `feedback` prende il colore dell’esito, con `state=disabled` è tratteggiato."
+ },
+ {
+  "xid": "23761:858",
+  "testo": "Placeholder e valore si scrivono in `placeholder` e `value` e vanno a capo. Il campo è alto sei righe: un testo più lungo scorre dentro, il campo non cresce."
+ },
+ {
+  "xid": "24036:164686",
+  "testo": "L’icona di esito che precede la label di un campo, nei tre valori di `state`."
+ },
+ {
+  "xid": "24036:164766",
+  "testo": "`state` sceglie l’esito: croce per `error`, esclamativo per `warning`, spunta per `success`, ciascuna nel colore dell’esito."
+ },
+ {
+  "xid": "24036:164769",
+  "testo": "Nel kit sta davanti al testo della label, non dentro il campo, e compare solo quando il campo ha un esito."
+ },
+ {
+  "xid": "24036:164864",
+  "testo": "Con `status=active` la casella ha il focus e il filetto diventa blu e più spesso; con `status=disabled` è tratteggiato. Il focus accende solo questa casella, non le vicine."
+ },
+ {
+  "xid": "24036:164867",
+  "testo": "La cifra è centrata: con `content=value` mostra il valore, con `content=placeholder` il trattino."
+ },
+ {
+  "xid": "24036:164870",
+  "testo": "`feedback` colora e ispessisce il filetto con `error`, `warning` o `valid`; con `none` resta grigio."
+ },
+ {
+  "xid": "24036:164962",
+  "testo": "Con `type=monetary` mostra la valuta. `state` segue il campo: con `feedback` il filetto prende il colore dell’esito, con `disabled` diventa tratteggiato e grigio."
+ },
+ {
+  "xid": "24036:164965",
+  "testo": "Con `type=phone` il prefisso telefonico è fisso; con `type=phone-choice` è una select nativa con i prefissi internazionali."
+ },
+ {
+  "xid": "24036:164968",
+  "testo": "La freccia c’è solo con `type=phone-choice` e dice che il prefisso si sceglie da una lista."
+ },
+ {
+  "xid": "23838:316",
+  "testo": "La label nomina il gruppo, si scrive in `label` e si spegne con `show-label`."
+ },
+ {
+  "xid": "23838:319",
+  "testo": "Con `layout=stacked` le opzioni stanno in colonna; con `layout=inline` stanno in riga e vanno a capo quando non ci stanno."
+ },
+ {
+  "xid": "23838:322",
+  "testo": "Ogni opzione è un `toggle-single-checkbox-radio`: una label lunga va a capo allineata al testo, non sotto il segno."
+ },
+ {
+  "xid": "23837:902",
+  "testo": "Tutto il box è cliccabile. Con `selected=true` prende il bordo blu e il fondo azzurro; `Focus Ring` mostra l’anello attorno all’intero box, come da tastiera."
+ },
+ {
+  "xid": "23837:905",
+  "testo": "Il radio con la label è un `toggle-single-checkbox-radio`; dentro il box la label è in semibold."
+ },
+ {
+  "xid": "23837:908",
+  "testo": "Con `type=recommended` compaiono il tag giallo accanto alla label e, a riposo, il bordo giallo del box."
+ },
+ {
+  "xid": "23837:911",
+  "testo": "Si accende con `has-subtitle` e si scrive in `subtitle`; va a capo allineata alla label, non sotto il radio."
+ },
+ {
+  "xid": "23837:914",
+  "testo": "I marchi dei circuiti accettati si accendono con `has-acceptance-marks`, per le scelte di pagamento."
+ },
+ {
+  "xid": "23838:442",
+  "testo": "Il track è azzurro con `selected=true` e grigio con `false`; il colore cambia con un passaggio animato mentre il thumb scorre."
+ },
+ {
+  "xid": "23838:445",
+  "testo": "All’accensione il thumb scorre verso destra: acceso è blu con la spunta, spento bianco col segno meno. Con `state=disabled` il thumb acceso si schiarisce."
+ },
+ {
+  "xid": "23838:448",
+  "testo": "Si scrive in `value`; `toggle-position` la mette a sinistra o a destra dello switch. Con `state=disabled` diventa grigia."
+ },
+ {
+  "xid": "23761:889",
+  "testo": "Il segno è tondo per il radio e quadrato per la checkbox, col bordo blu. In errore il bordo diventa rosso; disabilitato è grigio su fondo grigio chiaro."
+ },
+ {
+  "xid": "23761:892",
+  "testo": "Da selezionato il radio mostra il pallino blu, la checkbox il fondo blu con la spunta bianca; in errore il blu diventa rosso."
+ },
+ {
+  "xid": "23761:895",
+  "testo": "La label va a capo allineata al testo, non sotto il segno. Il focus da tastiera accende l’anello attorno a segno e label insieme."
+ },
+ {
+  "xid": "23761:898",
+  "testo": "Con `layout=stacked` le voci stanno in colonna; con `layout=inline` stanno in riga e vanno a capo quando non ci stanno."
+ },
+ {
+  "xid": "24036:167181",
+  "testo": "Il track è azzurro con `selected=true` e grigio con `false`, con un passaggio animato. Nel kit `state=disabled` non cambia il track: si schiarisce solo il thumb acceso."
+ },
+ {
+  "xid": "24036:167184",
+  "testo": "Il thumb scorre verso destra quando lo switch si accende: blu con la spunta da acceso, bianco col trattino da spento."
+ },
+ {
+  "xid": "24036:167187",
+  "testo": "`Focus Ring` mostra l’anello arancione attorno al track: nel sito compare solo navigando da tastiera, non al clic."
+ },
+ {
+  "xid": "24036:167278",
+  "testo": "Il segno è tondo con `type=radio` e quadrato con `type=checkbox`, col bordo blu a riposo. Con `state=disabled` bordo e fondo diventano grigi."
+ },
+ {
+  "xid": "24036:167281",
+  "testo": "Con `selected=true` il radio mostra il pallino blu, il checkbox il fondo blu con la spunta bianca."
+ },
+ {
+  "xid": "24036:167284",
+  "testo": "Con `error=true` il bordo diventa rosso e, da selezionato, anche il pallino o il fondo. Con `state=disabled` l’errore non si usa."
+ },
+ {
+  "xid": "23837:1142",
+  "testo": "Il tile prende la larghezza della colonna e ne mantiene la proporzione: 4:3 con `ratio=4-3`, 2:1 con `ratio=2-1`. È cliccabile per intero."
+ },
+ {
+  "xid": "23837:1145",
+  "testo": "L’icona sta sempre in alto a sinistra, qualunque sia la larghezza del tile."
+ },
+ {
+  "xid": "23837:1148",
+  "testo": "Si scrive in `Label`, sta in basso nel tile e va a capo se è lunga."
+ },
+ {
+  "xid": "23837:1151",
+  "testo": "Con `state=selected` il bordo diventa blu e più spesso. `selection` sceglie fra scelta singola e multipla; `Focus Ring` mostra l’anello da tastiera sul tile."
+ },
+ {
+  "xid": "23837:147",
+  "testo": "Si scrive in `label` e si spegne con `show-label`. Come nei campi di testo, nel kit può anche essere flottante (classe .form-group-abs); in Figma c’è la fissa."
+ },
+ {
+  "xid": "23837:150",
+  "testo": "Al tocco si apre la lista nativa del sistema. Con `state=active` il filetto diventa blu, con `feedback` prende il colore dell’esito, con `state=disabled` è tratteggiato."
+ },
+ {
+  "xid": "23837:153",
+  "testo": "La freccia a destra dice che si apre una lista; nel campo disabilitato diventa grigia."
+ },
+ {
+  "xid": "23837:156",
+  "testo": "Si accende con `has-supporting-text`, si scrive in `supporting-text` e va a capo sotto il campo."
+ },
+ {
+  "xid": "23837:256",
+  "testo": "Il track copre l’intervallo e prende la larghezza della colonna. Il thumb si trascina lungo il track; con `state=disabled` non risponde."
+ },
+ {
+  "xid": "23837:259",
+  "testo": "Il riempimento blu segue il thumb mentre lo si trascina; `value` lo mostra a 0, 25, 50, 75 o 100. Da disabilitato resta blu."
+ },
+ {
+  "xid": "23837:262",
+  "testo": "Con `state=disabled` il thumb diventa grigio. Il focus da tastiera gli accende attorno un anello arancione."
+ },
+ {
+  "xid": "24036:165052",
+  "testo": "La bolla segue il thumb e il numero si aggiorna mentre lo si trascina."
+ },
+ {
+  "xid": "24036:165055",
+  "testo": "Il valore si scrive in `value` ed è centrato sopra il thumb."
+ },
+ {
+  "xid": "24036:165147",
+  "testo": "Con `active=true` è il tratto già percorso, dal minimo al thumb: si allunga e si accorcia mentre il thumb si muove."
+ },
+ {
+  "xid": "24036:165150",
+  "testo": "Con `active=false` è il fondo grigio dell’intervallo intero e prende la larghezza della colonna."
+ },
+ {
+  "xid": "24036:165244",
+  "testo": "Il thumb si trascina lungo il track; il focus da tastiera gli accende attorno un anello arancione."
+ },
+ {
+  "xid": "24036:165247",
+  "testo": "Con `state=disabled` il thumb diventa grigio e non si trascina più."
+ },
+ {
+  "xid": "23837:1268",
+  "testo": "L’area accoglie i file trascinati. Con `state=hover` il fondo diventa azzurro; con `state=uploading` l’azzurro riempie il fondo da sinistra fino alla percentuale caricata."
+ },
+ {
+  "xid": "23837:1271",
+  "testo": "Il bordo tratteggiato blu resta uguale in tutti gli stati e segna dove rilasciare il file."
+ },
+ {
+  "xid": "23837:1274",
+  "testo": "L’illustrazione c’è a riposo e in hover; durante il caricamento lascia il posto alla percentuale."
+ },
+ {
+  "xid": "23837:1277",
+  "testo": "A riposo invita a trascinare il documento; durante il caricamento mostra la percentuale in grande e il nome del file."
+ },
+ {
+  "xid": "23837:1280",
+  "testo": "A riposo il bottone «Carica» apre la scelta del file; durante il caricamento diventa «Annulla», che nel kit è un bottone secondario."
+ },
+ {
+  "xid": "24036:172254",
+  "testo": "Allo scroll la top bar esce e torna solo quando si risale in cima alla pagina. `show-top-bar` la toglie, come nell’header delle landing."
+ },
+ {
+  "xid": "24036:172257",
+  "testo": "Da md le `.top-menu-item` elencano i siti (Privati, Business e gli altri); a xs e sm resta la sola voce corrente, che apre il pannello «I nostri siti»."
+ },
+ {
+  "xid": "24036:172260",
+  "testo": "Le `.top-menu-action` aprono i pannelli laterali di assistenza, notifiche e profilo. `show-assistance` accende Assistenza, la cui label compare solo da lg."
+ },
+ {
+  "xid": "24036:172263",
+  "testo": "Con `logged-user=yes` compaiono campanella e bollino `.user`; il nome accanto al bollino compare solo da md e, se è lungo, si tronca con i puntini."
+ },
+ {
+  "xid": "24036:172266",
+  "testo": "La navbar è fissa: scendendo esce dallo schermo con tutto l’header, risalendo ricompare da sola. Da sm è più alta."
+ },
+ {
+  "xid": "24036:172269",
+  "testo": "Il menu apre il drilldown menu e si accende con `show-menu`. A xs il cerchio attorno all’icona sparisce e la label «Menu» si nasconde."
+ },
+ {
+  "xid": "24036:172272",
+  "testo": "Il logo resta al centro della navbar e porta alla home. È più piccolo a xs (150 px di larghezza) che da sm (194 px)."
+ },
+ {
+  "xid": "24036:172275",
+  "testo": "La lente porta alla pagina Cerca e si accende con `show-search`."
+ },
+ {
+  "xid": "24036:172278",
+  "testo": "`area` sceglie fra `public`, `my` e `vol`. Con `sticky-cta=yes` la barra con la CTA entra dopo circa 500 px di scroll e resta fissa in alto."
+ },
+ {
+  "xid": "24036:167690",
+  "testo": "Si scrive in `label`; con `state=hover` il testo diventa blu primario."
+ },
+ {
+  "xid": "24036:167693",
+  "testo": "Con `active=true` la voce indica il sito in cui ci si trova: testo blu e filetto blu sotto."
+ },
+ {
+  "xid": "24036:167696",
+  "testo": "`has-dropdown` accende la freccia sulle voci che aprono il pannello «I nostri siti», come Business."
+ },
+ {
+  "xid": "24036:167788",
+  "testo": "L’icona si sceglie con `Icon`. Ogni azione apre un pannello laterale, tranne l’accesso, che porta alla pagina di login."
+ },
+ {
+  "xid": "24036:167791",
+  "testo": "Si scrive in `Label` e si spegne con il booleano `label`. Il nome dell’utente, se è lungo, si tronca con i puntini."
+ },
+ {
+  "xid": "24036:167794",
+  "testo": "Con `type=azione` la label compare solo da lg; con `type=login` compare già da sm, e a xs resta la sola icona."
+ },
+ {
+  "xid": "24036:167889",
+  "testo": "L’anello mostra quanto è completo il profilo: il tratto blu cresce in senso orario sulla traccia."
+ },
+ {
+  "xid": "24036:167892",
+  "testo": "Il disco bianco porta l’iniziale del nome dell’utente."
+ },
+ {
+  "xid": "24036:167895",
+  "testo": "Il nome si scrive in `label` e si tronca con i puntini se è lungo. `position` sceglie fra top bar (`top`) e navbar (`main`), dove il nome compare solo da md."
+ },
+ {
+  "xid": "23848:1140",
+  "testo": "Con `icon=round` l’icona sta in un cerchio giallo chiaro, con `icon=plain` senza. Nel kit il cerchio sparisce a xs solo sul menu (`icon=round-menu`)."
+ },
+ {
+  "xid": "23848:1143",
+  "testo": "L’icona si sceglie con `Icon Type`: menu, ricerca, assistenza o notifiche."
+ },
+ {
+  "xid": "23848:1146",
+  "testo": "Si accende con `Has Label`. Nel kit la label del menu si nasconde a xs, quella di Assistenza compare solo da lg."
+ },
+ {
+  "xid": "23848:1149",
+  "testo": "Con `State=hover` compare una linea scura sotto la label."
+ },
+ {
+  "xid": "24036:172391",
+  "testo": "Il pannello blu scende dall’header con gli angoli in basso arrotondati ed è allineato al container della pagina."
+ },
+ {
+  "xid": "24036:172394",
+  "testo": "Il titolo dice che cosa si sta acquistando: «Stai acquistando:» in regular e il nome del prodotto in bold."
+ },
+ {
+  "xid": "24036:172397",
+  "testo": "Il più apre il riepilogo e diventa un meno; si controlla con `state`."
+ },
+ {
+  "xid": "24036:172400",
+  "testo": "Il riepilogo compare con `state=open`: le voci di costo stanno in riga e vanno a capo quando lo spazio non basta."
+ },
+ {
+  "xid": "23848:1978",
+  "testo": "La sezione gialla in testa al footer; si accende con `show-top-band`."
+ },
+ {
+  "xid": "23848:1981",
+  "testo": "Il logo Poste è centrato a xs e allineato a sinistra da sm."
+ },
+ {
+  "xid": "23848:1984",
+  "testo": "I canali social stanno sotto il logo a xs e accanto al logo a sm; da md, nel footer con le colonne di link, vanno in colonna."
+ },
+ {
+  "xid": "23848:1987",
+  "testo": "Da md i link stanno in colonne, ognuna col suo titolo; a xs e sm diventano un accordion con una voce aperta alla volta. `breakpoint` sceglie la resa."
+ },
+ {
+  "xid": "23848:1990",
+  "testo": "La sezione azzurra in fondo, con marchio e note legali, c’è sempre."
+ },
+ {
+  "xid": "23848:1993",
+  "testo": "Il marchio «Crescere sostenibili» è grigio di proposito, perché è deprecato: non va ricolorato."
+ },
+ {
+  "xid": "23848:1996",
+  "testo": "Copyright e link legali sono centrati a xs e allineati a destra da sm."
+ },
+ {
+  "xid": "24036:173167",
+  "testo": "Ogni voce è una `footer-accordion-item`: si apre toccando la riga, e aprendone una si chiude quella aperta prima."
+ },
+ {
+  "xid": "24036:173170",
+  "testo": "Accetta solo `footer-accordion-item`, una per gruppo di link. È la resa a xs e sm delle colonne di `footer` e non si usa da sola."
+ },
+ {
+  "xid": "24036:172585",
+  "testo": "Da sm i link stanno a sinistra e la partnership a destra; a xs vanno in colonna, prima i link. `breakpoint` sceglie la resa."
+ },
+ {
+  "xid": "24036:172588",
+  "testo": "Da md i link stanno in colonne col titolo; a xs e sm ogni gruppo è una `footer-accordion-item`, con una voce aperta alla volta."
+ },
+ {
+  "xid": "24036:172591",
+  "testo": "La `.footer-social-bar` sta sotto la label «Seguici su:», centrata a xs e sm e allineata a sinistra da md."
+ },
+ {
+  "xid": "24036:172594",
+  "testo": "Il marchio Milano Cortina 2026 è centrato fino a sm e allineato a sinistra da md, ed è più largo a xs. In Figma è un segnaposto in attesa dell’asset definitivo."
+ },
+ {
+  "xid": "24036:172597",
+  "testo": "La sezione azzurra in fondo, con marchio e note legali, c’è sempre."
+ },
+ {
+  "xid": "24036:172600",
+  "testo": "Il marchio «Crescere sostenibili» è grigio di proposito, perché è deprecato: non va ricolorato."
+ },
+ {
+  "xid": "24036:172603",
+  "testo": "Copyright e link legali sono centrati a xs e allineati a destra da sm."
+ },
+ {
+  "xid": "24036:172716",
+  "testo": "Il segno a sinistra è un più con la voce chiusa e un meno con `state=open`."
+ },
+ {
+  "xid": "24036:172719",
+  "testo": "Si scrive in `label`; tutta la riga apre e chiude la voce."
+ },
+ {
+  "xid": "24036:172722",
+  "testo": "Contiene i `footer-link` del gruppo e si vede solo con `state=open`; nel footer, aprendo una voce si chiude quella aperta prima."
+ },
+ {
+  "xid": "24036:172806",
+  "testo": "Si scrive in `Label`; in hover il link si sottolinea."
+ },
+ {
+  "xid": "24036:172809",
+  "testo": "Va nelle colonne del footer o dentro una `footer-accordion-item`. Se il testo va a capo, la voce cresce di una riga da 24 px."
+ },
+ {
+  "xid": "24036:172903",
+  "testo": "Il disco blu primario porta il simbolo bianco del canale e apre il profilo social in una nuova finestra."
+ },
+ {
+  "xid": "24036:173039",
+  "testo": "Con `layout=vertical` i canali stanno in colonna: è la resa da md del footer con le colonne di link. Con gli altri valori stanno in riga."
+ },
+ {
+  "xid": "24036:173042",
+  "testo": "`layout=horizontal-padded` aggiunge spazio sopra e sotto, per la barra sotto il logo a xs."
+ },
+ {
+  "xid": "23848:665",
+  "testo": "Ogni tab è un `tab-tab-item` nello slot `Items`. Le label non vanno mai a capo: se i tab non ci stanno, la barra scorre in orizzontale."
+ },
+ {
+  "xid": "23848:668",
+  "testo": "Il tab selezionato ha la label in semibold e il filetto blu sotto. Con la classe .mode-center la barra scorre da sola per portarlo al centro."
+ },
+ {
+  "xid": "23848:671",
+  "testo": "Il filetto grigio corre sotto tutta la barra. Con `align=distributed` i tab si distribuiscono su tutta la larghezza, come nel glossario dalla A alla Z."
+ },
+ {
+  "xid": "24036:167389",
+  "testo": "Si scrive in `Label` e non va a capo; da selezionata passa in semibold. `tab state=hover` mostra il passaggio del mouse."
+ },
+ {
+  "xid": "24036:167392",
+  "testo": "Con `tab state=selected` compare sotto il tab il filetto blu, arrotondato in alto, sopra il filetto grigio della barra."
+ },
+ {
+  "xid": "24036:167395",
+  "testo": "`Has Icon` accende un’icona prima della label e `Icon Type` la sceglie. `Target` e `Control ID` collegano il tab al suo pannello e non si vedono."
+ },
+ {
+  "xid": "24036:167475",
+  "testo": "Il filetto grigio corre per tutta la larghezza della barra e resta fermo quando i tab scorrono."
+ },
+ {
+  "xid": "23848:831",
+  "testo": "La voce selezionata ha il fondo azzurro e il pallino blu a sinistra."
+ },
+ {
+  "xid": "23848:834",
+  "testo": "Ogni voce è un `tab-vertical-item`; una label lunga va a capo."
+ },
+ {
+  "xid": "23848:837",
+  "testo": "Lo slot `Items` tiene le voci in colonna, accanto ai contenuti. A xs il kit la sostituisce con una select con le stesse voci, che in Figma non c’è."
+ },
+ {
+  "xid": "24036:167579",
+  "testo": "Con `state=active` compare a sinistra il pallino blu; lo spazio resta anche sulle altre voci, così le label restano allineate."
+ },
+ {
+  "xid": "24036:167582",
+  "testo": "Si scrive in `label` e va a capo se è lunga."
+ },
+ {
+  "xid": "24036:167585",
+  "testo": "Il fondo azzurro compare con `state=hover` e `state=active`; con `state=default` la voce è trasparente."
+ },
+ {
+  "xid": "23848:1395",
+  "testo": "Il titolo di ogni livello si scrive in `Heading`."
+ },
+ {
+  "xid": "23848:1398",
+  "testo": "Ogni voce è un `drilldown-item`: con la freccia apre il livello successivo, senza è un link. La voce del percorso aperto ha il fondo azzurro."
+ },
+ {
+  "xid": "23848:1401",
+  "testo": "Lo slot `Items` tiene le voci del livello in colonna; se non ci stanno, il livello scorre in verticale."
+ },
+ {
+  "xid": "23848:1404",
+  "testo": "Da md i livelli stanno affiancati, uno per colonna; a xs e sm se ne vede uno solo, con in cima il link per tornare al livello precedente."
+ },
+ {
+  "xid": "24036:172079",
+  "testo": "Si scrive in `Heading`. A xs e sm il livello porta sopra il titolo il link per tornare al precedente."
+ },
+ {
+  "xid": "24036:172082",
+  "testo": "Lo slot `Items` contiene i `drilldown-item` del livello; se sono troppi, il livello scorre in verticale sotto l’header."
+ },
+ {
+  "xid": "24036:176767",
+  "testo": "`tone` sceglie il fondo: bianco con `default`, azzurro con `dashboard` e `detail`. A xs e sm il fondo sparisce e la sezione resta su bianco."
+ },
+ {
+  "xid": "24036:176653",
+  "testo": "Si scrive in `Heading`; con `heading=h4` il titolo è più piccolo, con `heading=none` il gruppo non ha titolo."
+ },
+ {
+  "xid": "24036:176656",
+  "testo": "Lo slot `Content` contiene i `drilldown-item` del gruppo, che occupano tutta la larghezza del livello."
+ },
+ {
+  "xid": "24036:176560",
+  "testo": "Si scrive in `label` e va a capo se è lunga, senza passare sotto la freccia."
+ },
+ {
+  "xid": "24036:176563",
+  "testo": "La freccia dice che la voce apre un livello; in hover diventa una freccia lunga e si sposta a destra. Con `chevron=no` la voce è un semplice link."
+ },
+ {
+  "xid": "24036:176566",
+  "testo": "Con `state=active` la voce è quella aperta: fondo azzurro e label sottolineata. `state=hover` mostra lo stesso fondo al passaggio del mouse."
+ },
+ {
+  "xid": "24036:178940",
+  "testo": "Il filetto grigio attraversa il livello e si interrompe dove sta la label."
+ },
+ {
+  "xid": "24036:178943",
+  "testo": "Si scrive in `Label`, sta al centro sopra il filetto e introduce un gruppo diverso di voci, come «Scopri l’offerta»."
+ },
+ {
+  "xid": "23848:1254",
+  "testo": "Il titolo del pannello si accende con `show-intro`."
+ },
+ {
+  "xid": "23848:1260",
+  "testo": "La chiusura si accende con `close-icon`; `close-disc` la mette in un cerchio. Il pannello si chiude anche toccando l’overlay o premendo Esc."
+ },
+ {
+  "xid": "23848:1263",
+  "testo": "Entra di lato sopra un overlay scuro, blocca lo scroll della pagina e fa scorrere il contenuto al suo interno. A xs occupa tutto lo schermo, da sm è largo 548 px."
+ },
+ {
+  "xid": "24036:181343",
+  "testo": "Il titolo «Assistenza» apre il pannello, che entra da destra; il contenuto sotto scorre se supera l’altezza dello schermo."
+ },
+ {
+  "xid": "24036:181346",
+  "testo": "Due `.offcanvas-item` contengono ognuna un `panel` senza fondo, con un accordion e dei link."
+ },
+ {
+  "xid": "24036:181349",
+  "testo": "Tre `card-wizard` senza fondo, una per `.offcanvas-item`, portano ai canali di contatto."
+ },
+ {
+  "xid": "24036:179130",
+  "testo": "Il titolo «I nostri siti». Questo pannello entra da sinistra; gli altri pannelli laterali entrano da destra."
+ },
+ {
+  "xid": "24036:179133",
+  "testo": "Una `.offcanvas-item` contiene le `.menu-navigazione-item`, una per sito."
+ },
+ {
+  "xid": "24036:179136",
+  "testo": "La voce del sito in cui ci si trova ha il fondo azzurro e il pallino blu."
+ },
+ {
+  "xid": "24036:181507",
+  "testo": "Il titolo «Bacheca»; il pannello si apre dalla campanella dell’header ed entra da destra."
+ },
+ {
+  "xid": "24036:181510",
+  "testo": "La CTA è un `button-solid` primario, nella misura xs."
+ },
+ {
+  "xid": "24036:181513",
+  "testo": "Due `button-default` nella misura xs, Elimina e l’ordinamento, agiscono sui messaggi sotto."
+ },
+ {
+  "xid": "24036:181516",
+  "testo": "I messaggi stanno uno sotto l’altro, ognuno in un tile; la lista scorre dentro il pannello."
+ },
+ {
+  "xid": "24036:181649",
+  "testo": "Il testo di apertura introduce il link al profilo. Sopra, la testata azzurra col nome dell’utente resta ferma mentre questo contenuto scorre."
+ },
+ {
+  "xid": "24036:181652",
+  "testo": "Il link al profilo è un `link` con la freccia a destra e porta alla pagina Profilo."
+ },
+ {
+  "xid": "24036:181655",
+  "testo": "Un `box-summary` presenta il consulente con i contatti; un’email lunga va a capo invece di uscire dal box."
+ },
+ {
+  "xid": "24036:171122",
+  "testo": "La label va a capo se è lunga, allineata dopo lo spazio del pallino."
+ },
+ {
+  "xid": "24036:171125",
+  "testo": "Con `state=active` la voce indica il sito corrente: fondo azzurro e pallino blu a sinistra. Con `hover=yes` il testo diventa blu chiaro e sottolineato."
+ },
+ {
+  "xid": "24036:171128",
+  "testo": "`Focus Ring` mostra l’anello arancione, che nel sito compare solo navigando da tastiera."
+ },
+ {
+  "xid": "23848:156",
+  "testo": "Ogni voce è una `.breadcrumbs-item`: le voci intermedie sono link sottolineati, separati da « / »."
+ },
+ {
+  "xid": "23848:159",
+  "testo": "L’ultima voce è la pagina in cui ci si trova: non è un link ed è preceduta dalla freccia."
+ },
+ {
+  "xid": "23848:162",
+  "testo": "Le voci intermedie si accorciano per breakpoint: a xs e sm diventano «...», a md si troncano, a lg sono intere. In hover o al focus tornano complete."
+ },
+ {
+  "xid": "24036:176467",
+  "testo": "Si scrive in `label`; finché è un link è sottolineata. Con `first=true` la voce non ha il separatore davanti."
+ },
+ {
+  "xid": "24036:176470",
+  "testo": "Il separatore « / » divide la voce dalla precedente; davanti alla voce corrente diventa una freccia."
+ },
+ {
+  "xid": "24036:176473",
+  "testo": "Con `current=true` la voce è la pagina aperta: non è un link e la precede la freccia."
+ },
+ {
+  "xid": "24036:176476",
+  "testo": "Con `trim=clamp` la voce si tronca con i puntini (nel kit a md), con `trim=dots` diventa «...» (a xs e sm); in hover o al focus torna intera."
+ },
+ {
+  "xid": "23848:433",
+  "testo": "Ogni numero è una `.pagination-item`; in hover il fondo diventa blu chiaro. A xs i numeri stanno più vicini."
+ },
+ {
+  "xid": "23848:436",
+  "testo": "La pagina corrente ha il numero bianco su fondo blu primario."
+ },
+ {
+  "xid": "23848:439",
+  "testo": "Il `.pagination-control` porta alla pagina precedente o successiva ed è spento sulla prima o sull’ultima."
+ },
+ {
+  "xid": "23848:442",
+  "testo": "`has-prima` e `has-dopo` accendono i link alla prima e all’ultima pagina, in testa e in coda."
+ },
+ {
+  "xid": "24036:171341",
+  "testo": "Il box ha la stessa misura e lo stesso hover dei numeri di pagina."
+ },
+ {
+  "xid": "24036:171344",
+  "testo": "Con `state=disabled` la freccia è grigia e non risponde all’hover: succede sulla prima o sull’ultima pagina."
+ },
+ {
+  "xid": "24036:171446",
+  "testo": "Il numero porta a quella pagina; con due o più cifre il box si allarga."
+ },
+ {
+  "xid": "24036:171449",
+  "testo": "Con `state=hover` il fondo diventa blu chiaro e il numero bianco."
+ },
+ {
+  "xid": "24036:171452",
+  "testo": "Con `state=active` il numero è bianco su fondo blu primario e indica la pagina aperta."
+ },
+ {
+  "xid": "24036:171455",
+  "testo": "Con `state=disabled` il numero è grigio e non è cliccabile."
+ },
+ {
+  "xid": "23848:284",
+  "testo": "Ogni voce è una `list-content-item`; quella selezionata ha il fondo azzurro e il pallino blu."
+ },
+ {
+  "xid": "23848:287",
+  "testo": "A sinistra di ogni voce c’è lo spazio del pallino, che compare solo sulla voce selezionata."
+ },
+ {
+  "xid": "23848:290",
+  "testo": "Il testo è un link blu primario e va a capo se è lungo."
+ },
+ {
+  "xid": "23848:293",
+  "testo": "Lo slot `items` tiene le voci in colonna. A xs l’elenco non c’è: nel kit al suo posto compare una select con le stesse voci."
+ },
+ {
+  "xid": "24036:176374",
+  "testo": "Il pallino compare solo con `state=selected`; lo spazio resta anche sulle altre voci, così le label restano allineate. `icon-variant` cambia l’icona."
+ },
+ {
+  "xid": "24036:176377",
+  "testo": "Si scrive in `label` e va a capo se è lunga."
+ },
+ {
+  "xid": "24036:176380",
+  "testo": "Con `state=selected` la voce ha il fondo azzurro; `state=hover` mostra lo stesso fondo al passaggio del mouse."
+ },
+ {
+  "xid": "23848:1563",
+  "testo": "Ogni lever è un `navigation-lever-item`; quella del filtro attivo è piena di blu."
+ },
+ {
+  "xid": "23848:1566",
+  "testo": "Lo slot `Items` tiene le lever in riga e non va mai a capo."
+ },
+ {
+  "xid": "23848:1569",
+  "testo": "Con `overflow=auto` la riga scorre in orizzontale quando le lever non ci stanno. Con `mode-center` scorre da sola per portare al centro la lever toccata."
+ },
+ {
+  "xid": "24036:178859",
+  "testo": "La label non va mai a capo: una lever lunga allarga la pill."
+ },
+ {
+  "xid": "24036:178862",
+  "testo": "In hover la pill si riempie di blu chiaro col testo bianco, attiva è blu primario. Va dentro `navigation-lever-strip`, una per voce."
+ },
+ {
+  "xid": "23848:1678",
+  "testo": "Il testo invita a condividere: a xs si accorcia in «Condividi:», da sm diventa «Condividi questo articolo:»."
+ },
+ {
+  "xid": "23848:1681",
+  "testo": "Ogni canale è un cerchio blu primario con l’icona bianca e apre la condivisione in una nuova finestra."
+ },
+ {
+  "xid": "23848:1684",
+  "testo": "Invito e canali stanno su una riga allineata a destra; a xs e sm la barra ha un filetto sopra."
+ },
+ {
+  "xid": "24036:171660",
+  "testo": "Il logo del canale si sceglie con `social-media`, che comprende anche la mail."
+ },
+ {
+  "xid": "24036:171663",
+  "testo": "Il disco blu primario è uguale per tutti i canali, mail compresa."
+ },
+ {
+  "xid": "23840:1414",
+  "testo": "L’header giallo porta il titolo e la chiusura; `show-header` lo spegne. Un titolo lungo va a capo e l’header cresce."
+ },
+ {
+  "xid": "23840:1417",
+  "testo": "Lo slot `Body` contiene il testo. Se la modal supera l’altezza dello schermo scorre lei, non la pagina sotto."
+ },
+ {
+  "xid": "23840:1423",
+  "testo": "A xs la finestra occupa la larghezza dello schermo con un piccolo margine; da sm è larga 600 px e centrata, con `size=lg` 900 px da md."
+ },
+ {
+  "xid": "23840:1426",
+  "testo": "L’overlay nero al 50% copre la pagina, che sotto resta ferma. All’apertura la finestra scende dall’alto con una dissolvenza."
+ },
+ {
+  "xid": "24036:168929",
+  "testo": "Si scrive in `title`; un titolo lungo va a capo e l’header cresce in altezza."
+ },
+ {
+  "xid": "24036:168932",
+  "testo": "L’icona di chiusura sta in alto a destra e chiude la modal."
+ },
+ {
+  "xid": "24036:168935",
+  "testo": "Con `kind=default` l’header ha il fondo giallo Poste e gli angoli in alto arrotondati come la finestra."
+ },
+ {
+  "xid": "24036:168938",
+  "testo": "Con `kind=basic` l’header non ha fondo e al posto del titolo porta un testo in regular, più vicino al contenuto."
+ },
+ {
+  "xid": "23840:1265",
+  "testo": "Il popover si apre toccando l’icona di aiuto, di solito accanto a un campo, e si chiude con un secondo tocco. Il box è grigio scuro e ha larghezza fissa."
+ },
+ {
+  "xid": "23840:1268",
+  "testo": "Il testo si scrive in `Content` e va a capo dentro la larghezza del box. `has-title` accende sopra un titolo, che si scrive in `Title`."
+ },
+ {
+  "xid": "23840:1271",
+  "testo": "La freccia punta all’elemento che ha aperto il popover; `placement` sceglie il lato: `top`, `bottom`, `left` o `right`."
+ },
+ {
+  "xid": "24036:169022",
+  "testo": "Con `type=offcanvas` è il velo scuro dietro un pannello laterale: blocca lo scroll della pagina e, toccato, chiude il pannello."
+ },
+ {
+  "xid": "24036:169025",
+  "testo": "Con `type=modal` è il velo dietro la modal, che lo contiene già: qui è solo documentazione e non si usa da solo."
+ }
+]

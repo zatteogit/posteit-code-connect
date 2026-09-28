@@ -1,0 +1,598 @@
+[
+ {
+  "xid": "23696:8056",
+  "testo": "Da sm ha un’ombra leggera, a xs solo il bordo grigio. In una riga di card, da sm si pareggia in altezza con le vicine; a xs no."
+ },
+ {
+  "xid": "23696:8059",
+  "testo": "Il tag facoltativo sta sotto il titolo e ne dice lo stato, per esempio «Completato». Si accende con la property `has tag`."
+ },
+ {
+  "xid": "23696:8062",
+  "testo": "Il titolo si scrive in `heading` e va a capo senza limite di righe. Con `mode=center` titolo, testo e bottone si centrano."
+ },
+ {
+  "xid": "23696:8141",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente; `has second line` aggiunge `p2`. Con `content=related-links` segue un elenco di link a freccia, che a xs sparisce."
+ },
+ {
+  "xid": "23696:8144",
+  "testo": "Il bottone si accende con `has CTA` e `has icon CTA` gli aggiunge la freccia. Nelle righe di card pareggiate il link resta allineato in fondo alla card."
+ },
+ {
+  "xid": "23843:687",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. A xs il testo occupa tutta la larghezza e l’immagine scende sotto, nello spazio lasciato libero in fondo."
+ },
+ {
+  "xid": "23843:690",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente. La property `has-p` aggiunge un paragrafo sotto il titolo."
+ },
+ {
+  "xid": "23843:693",
+  "testo": "I link sono in semibold, ognuno con la freccia. Da sm occupano tre quarti della card e lasciano libero l’angolo dell’immagine; a xs tutta la larghezza."
+ },
+ {
+  "xid": "23843:696",
+  "testo": "L’illustrazione resta intera a larghezza fissa: non scala con la card. Si sceglie con `Image Type`; con `img-position=flush` va a filo dell’angolo e usa `Flush Image Type`."
+ },
+ {
+  "xid": "23843:816",
+  "testo": "Superficie bianca con bordo e ombra da sm, con un pattern decorativo sul fondo. Da sm il testo lascia libera la colonna di destra all’immagine."
+ },
+ {
+  "xid": "23843:819",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente, restando nella colonna di sinistra."
+ },
+ {
+  "xid": "23843:822",
+  "testo": "Il paragrafo va a capo liberamente; sotto c’è il link con la freccia, che chiude il corpo."
+ },
+ {
+  "xid": "23843:825",
+  "testo": "L’illustrazione resta intera a larghezza fissa, centrata in altezza nella colonna di destra. A xs scende sotto il testo, centrata."
+ },
+ {
+  "xid": "24036:178079",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente."
+ },
+ {
+  "xid": "24036:178082",
+  "testo": "I link stanno in colonna, uno sotto l’altro, ognuno sulla sua riga."
+ },
+ {
+  "xid": "24036:178085",
+  "testo": "L’illustrazione resta intera a larghezza fissa, in basso a destra. La card le riserva lo spazio sotto il testo, quindi non si sovrappone mai al contenuto."
+ },
+ {
+  "xid": "24036:178088",
+  "testo": "Superficie bianca con raggio: da sm ha bordo chiaro e ombra, a xs solo il bordo grigio."
+ },
+ {
+  "xid": "24036:178091",
+  "testo": "Lo slot `Body` accoglie contenuto libero sotto il titolo, per esempio un sottotitolo e un paragrafo. Nel componente è spento."
+ },
+ {
+  "xid": "24036:178199",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente, nella colonna di sinistra."
+ },
+ {
+  "xid": "24036:178202",
+  "testo": "Il testo va a capo liberamente; a xs occupa tutta la larghezza, perché l’immagine scende sotto."
+ },
+ {
+  "xid": "24036:178205",
+  "testo": "Il link con la freccia rende cliccabile tutta la card: un clic in qualunque punto porta alla sua destinazione."
+ },
+ {
+  "xid": "24036:178208",
+  "testo": "L’illustrazione resta intera a larghezza fissa, in basso a destra. A xs scende sotto il testo, centrata."
+ },
+ {
+  "xid": "24036:178211",
+  "testo": "Il pattern decorativo copre il fondo ed è ritagliato sul bordo della card; a xs cambia disegno e si ancora in basso al centro."
+ },
+ {
+  "xid": "24036:178214",
+  "testo": "`Hover Border` mostra il bordo blu che compare attorno alla card al passaggio del mouse; `Focus Ring` mostra l’anello arancione del focus da tastiera."
+ },
+ {
+  "xid": "23843:947",
+  "testo": "La foto non scala: resta alla sua misura, centrata, e la card ne taglia i lati. Soggetto e messaggio vanno tenuti nell’area focus, al centro in alto."
+ },
+ {
+  "xid": "23843:950",
+  "testo": "Il titolo si scrive in `heading` e va a capo senza limite di righe. Con `mode=center` titolo, testo e azioni si centrano."
+ },
+ {
+  "xid": "23843:953",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente: la card cresce in altezza, il testo non si tronca."
+ },
+ {
+  "xid": "23843:956",
+  "testo": "Le azioni sono un button-group, allineato a sinistra o al centro come il testo."
+ },
+ {
+  "xid": "23843:959",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. In una riga di card, da sm si pareggia in altezza con le vicine; a xs resta alta quanto il contenuto."
+ },
+ {
+  "xid": "24036:178315",
+  "testo": "La foto non scala e la card ne mostra il centro. A xs e sm usa il taglio esteso, da md quello orizzontale."
+ },
+ {
+  "xid": "24036:178318",
+  "testo": "Il titolo si scrive in `heading` e va a capo senza limite di righe."
+ },
+ {
+  "xid": "24036:178321",
+  "testo": "Il testo si scrive in `p` e si ferma a tre righe a tutti i breakpoint: se è più lungo, l’ultima riga finisce con i puntini."
+ },
+ {
+  "xid": "24036:178324",
+  "testo": "Le azioni sono un button-group con un link a freccia."
+ },
+ {
+  "xid": "24036:178327",
+  "testo": "A xs e sm le card del mosaico scorrono in orizzontale e si pareggiano in altezza, anche a xs. Da md compongono il mosaico."
+ },
+ {
+  "xid": "24036:178429",
+  "testo": "Da md la foto sta a sinistra, in una colonna alta quanto la card e ancorata in alto a sinistra; a xs e sm sta sopra il testo."
+ },
+ {
+  "xid": "24036:178432",
+  "testo": "Il titolo si scrive in `heading` e va a capo senza limite di righe."
+ },
+ {
+  "xid": "24036:178435",
+  "testo": "Il testo si scrive in `p` e si tronca con i puntini: a tre righe a xs e sm, a due da md."
+ },
+ {
+  "xid": "24036:178438",
+  "testo": "Le azioni sono un button-group con un link a freccia."
+ },
+ {
+  "xid": "24036:178441",
+  "testo": "L’asse `breakpoint` sceglie la forma: con `breakpoint=xs-sm` la foto sta sopra il testo, con `breakpoint=md` e `breakpoint=lg` sta a sinistra."
+ },
+ {
+  "xid": "24036:175036",
+  "testo": "Con `format=verticale` è la colonna stretta delle card affiancate: la foto non scala, resta ancorata in alto a sinistra e la colonna ne mostra quanto la card è alta."
+ },
+ {
+  "xid": "24036:175039",
+  "testo": "Con `format=orizzontale` e `format=estesa` la foto non scala: resta centrata e la card ne taglia i lati. Quale formato si vede dipende dal breakpoint e dalla pagina."
+ },
+ {
+  "xid": "24036:175042",
+  "testo": "La property `show-spec` mostra l’area focus, la parte che resta visibile a ogni larghezza: soggetto e messaggio vanno lì dentro."
+ },
+ {
+  "xid": "23843:1072",
+  "testo": "L’immagine scala sempre intera: si allarga e si stringe con la card e l’altezza segue, senza tagli. Per questo non ha un’area focus."
+ },
+ {
+  "xid": "23843:1075",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente. Con `cta-on-heading=true` diventa un link blu con la freccia, che al passaggio del mouse si sottolinea."
+ },
+ {
+  "xid": "23843:1078",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente. Con `mode=center` titolo e testo si centrano."
+ },
+ {
+  "xid": "23843:1081",
+  "testo": "Il pannello bianco del testo sta sotto l’immagine. La property `has-ctas` aggiunge i bottoni, che con `mode=center` si centrano."
+ },
+ {
+  "xid": "23843:1308",
+  "testo": "Da sm l’immagine verticale occupa la colonna di sinistra per tutta l’altezza della card, senza scalare; a xs quella estesa sta sopra il contenuto."
+ },
+ {
+  "xid": "23843:1311",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente."
+ },
+ {
+  "xid": "23843:1314",
+  "testo": "L’elenco a spunte descrive i vantaggi. Il corpo cambia per breakpoint e si compone negli slot `Body XS`, `Body SM`, `Body MD` e `Body LG`."
+ },
+ {
+  "xid": "23843:1317",
+  "testo": "Il box del prezzo sta accanto all’elenco; il filetto che lo separa compare solo da md."
+ },
+ {
+  "xid": "23843:1320",
+  "testo": "Un bottone primario e un link con la freccia. Con `recommended=yes` la card usa gli slot `Body XS Recommended`, `Body SM Recommended`, `Body MD Recommended` e `Body LG Recommended`."
+ },
+ {
+  "xid": "24036:177961",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente; da sm occupa i due terzi della card."
+ },
+ {
+  "xid": "24036:177964",
+  "testo": "Il tag «Consigliato da Poste» segue il titolo sulla stessa riga e si accende con `has-tags`. Nel kit accompagna `recommended=yes`."
+ },
+ {
+  "xid": "24036:177967",
+  "testo": "L’elenco a spunte descrive l’offerta; ogni voce va a capo allineata al testo e può contenere un link."
+ },
+ {
+  "xid": "24036:177970",
+  "testo": "Da sm il box del prezzo sta a destra dell’elenco, separato da un filetto; a xs scende sotto l’elenco, senza filetto, accanto ai bottoni."
+ },
+ {
+  "xid": "24036:177973",
+  "testo": "Un bottone primario e un link con la freccia. Da sm stanno sotto l’elenco; a xs occupano metà riga, accanto al prezzo."
+ },
+ {
+  "xid": "24036:177976",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. Con `recommended=yes` il bordo diventa giallo e il prezzo passa in blu, con quello precedente barrato."
+ },
+ {
+  "xid": "24036:177810",
+  "testo": "Ogni numero è un valore della scala; quello corrente è in semibold, su un cerchio giallo."
+ },
+ {
+  "xid": "24036:177813",
+  "testo": "Lo slot `numbers` tiene i valori in riga, in ordine; a xs i numeri si avvicinano per stare nella colonna."
+ },
+ {
+  "xid": "24036:175215",
+  "testo": "Con `state=active` il numero passa in semibold e dietro compare il cerchio giallo; il colore del testo non cambia."
+ },
+ {
+  "xid": "24036:175218",
+  "testo": "Il numero si scrive in `value`; nel kit la scala va da 1 a 7."
+ },
+ {
+  "xid": "24036:175298",
+  "testo": "L’immagine non scala: la colonna ne mostra quanto la card è alta. L’asse `focus` sceglie se tenere l’alto, il centro o il basso; `scala=stretch` restringe la colonna."
+ },
+ {
+  "xid": "24036:175301",
+  "testo": "La property `show-spec` mostra l’area focus, la parte garantita a ogni breakpoint: di default è in alto, al centro o in basso se la consegna lo dice."
+ },
+ {
+  "xid": "24036:175378",
+  "testo": "È l’immagine della card a xs: sta sopra il contenuto, non scala, resta centrata e la card ne taglia i lati."
+ },
+ {
+  "xid": "24036:175381",
+  "testo": "La property `show-spec` mostra l’area focus al centro, la parte che resta visibile anche nella card più stretta."
+ },
+ {
+  "xid": "23843:1449",
+  "testo": "Il fondo è un’illustrazione grande che non scala: è ancorata in basso a destra e la card ne mostra l’angolo. Con `background-color=dark` titolo, testo e link diventano bianchi."
+ },
+ {
+  "xid": "23843:1452",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente; da sm occupa la metà sinistra della card, accanto al soggetto."
+ },
+ {
+  "xid": "23843:1455",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente; la property `show-note` aggiunge la nota, che si scrive in `note`."
+ },
+ {
+  "xid": "23843:1458",
+  "testo": "Il soggetto scala sempre intero e non si taglia mai. Da sm sta in basso a destra accanto al testo; a xs scende sotto il testo, centrato."
+ },
+ {
+  "xid": "24036:178540",
+  "testo": "Il titolo si scrive in `heading`. Accanto a un’altra card trendy, da sm titolo e testo si pareggiano in altezza, così i due soggetti partono alla stessa quota."
+ },
+ {
+  "xid": "24036:178543",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente; con `theme=dark` titolo e testo diventano bianchi."
+ },
+ {
+  "xid": "24036:178546",
+  "testo": "Le azioni sono link con la freccia pensati per stare sul colore: neri con `theme=light`, bianchi con `theme=dark`."
+ },
+ {
+  "xid": "24036:178549",
+  "testo": "Il soggetto sta sotto il testo, centrato, e scala sempre intero con la card: non si taglia mai."
+ },
+ {
+  "xid": "24036:178552",
+  "testo": "Lo sfondo non scala: è ancorato in basso a destra e la card ne mostra l’angolo. L’asse `theme` sceglie fra `theme=light` e `theme=dark`."
+ },
+ {
+  "xid": "23843:1581",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. Da md a destra compare l’illustrazione, scelta con `Image Type`; a xs e sm non c’è."
+ },
+ {
+  "xid": "23843:1584",
+  "testo": "Il titolo si scrive in `title` e va a capo liberamente."
+ },
+ {
+  "xid": "23843:1587",
+  "testo": "Il sottotitolo e il testo del contatto dicono per chi è il numero e quando è attivo; vanno a capo liberamente."
+ },
+ {
+  "xid": "23843:1590",
+  "testo": "Il numero è un link che avvia la chiamata. Da sm sta a destra, dopo un filetto; a xs scende sotto il testo. `has second contact` aggiunge un secondo contatto."
+ },
+ {
+  "xid": "23843:1826",
+  "testo": "La foto non scala: la card ne mostra la fascia centrale, che deve contenere l’area focus. Le foto delle card vicine vanno pensate insieme."
+ },
+ {
+  "xid": "23843:1829",
+  "testo": "Il titolo si scrive in `title` e il testo in `p`, centrati. Da sm titolo e testo si pareggiano in altezza con le card vicine; a xs no."
+ },
+ {
+  "xid": "23843:1832",
+  "testo": "Il prezzo precedente, barrato su fondo bianco, sta accanto al nuovo, su fondo azzurro: sono due box della classe .offer-box."
+ },
+ {
+  "xid": "23843:1835",
+  "testo": "La property `show-spec` accende l’elenco a spunte, sempre allineato a sinistra, con l’introduzione in `lista-intro` e la chiusura in `lista-nota`."
+ },
+ {
+  "xid": "23843:1838",
+  "testo": "I bottoni stanno al centro della card. Le card di confronto stanno in una riga che scorre in orizzontale."
+ },
+ {
+  "xid": "23843:1841",
+  "testo": "La nota in fondo, in corpo piccolo, si scrive in `note`."
+ },
+ {
+  "xid": "24036:175461",
+  "testo": "Con `type=previous-offer` il box è bianco e il prezzo è barrato. I due testi si scrivono in `discount-line-1` e `discount-line-2`."
+ },
+ {
+  "xid": "24036:175464",
+  "testo": "Con `type=offer` il box è azzurro e il prezzo, in grassetto blu, si scrive in `offer`."
+ },
+ {
+  "xid": "24036:175467",
+  "testo": "Il dettaglio sotto il prezzo, per esempio «al mese», si scrive in `offer-detail`."
+ },
+ {
+  "xid": "24036:175470",
+  "testo": "Il box si allarga col testo che contiene e sta in riga col suo gemello, centrato in altezza."
+ },
+ {
+  "xid": "23843:1968",
+  "testo": "Con `tone=accent` il fondo è giallo Poste, con `tone=default` è bianco. Da sm la card ha un’altezza minima e si pareggia con le vicine; a xs segue il contenuto."
+ },
+ {
+  "xid": "23843:1971",
+  "testo": "Il titolo si scrive in `title`: è più piccolo a xs e cresce da sm."
+ },
+ {
+  "xid": "23843:1974",
+  "testo": "L’icona si sceglie con `icon`. Da sm sta in un cerchio giallo; a xs il cerchio è più piccolo e senza fondo."
+ },
+ {
+  "xid": "23843:1977",
+  "testo": "La property `has summary` accende il box del saldo; i campi si compongono negli slot `Fields Accent` e `Fields Default`, secondo il tono."
+ },
+ {
+  "xid": "23843:1980",
+  "testo": "Il link con la freccia rende cliccabile tutta la card e resta in fondo. `Hover Border` mostra il bordo blu del passaggio del mouse, `Focus Ring` l’anello attorno alla card."
+ },
+ {
+  "xid": "23843:2139",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. Da md le due card stanno affiancate; da sm si pareggiano in altezza, a xs no."
+ },
+ {
+  "xid": "23843:2142",
+  "testo": "L’asse `kind` sceglie il pannello: `kind=organization` per i dati dell’organizzazione, `kind=operator` per quelli dell’operatore."
+ },
+ {
+  "xid": "23843:2145",
+  "testo": "Lo stato è un messaggio breve con l’icona verde, per esempio «Stato attivo»."
+ },
+ {
+  "xid": "23843:2148",
+  "testo": "Ogni dato sta in un box azzurro; i valori lunghi, come un’e-mail, vanno a capo anche a metà parola. Da sm i box stanno affiancati, a xs in colonna."
+ },
+ {
+  "xid": "23843:2151",
+  "testo": "Il footer tiene il link con la freccia per vedere o gestire i dati."
+ },
+ {
+  "xid": "23843:2787",
+  "testo": "Superficie bianca con bordo e ombra da sm. Con `variant=basic` perde superficie e padding, per stare dentro il drawer di assistenza."
+ },
+ {
+  "xid": "23843:2790",
+  "testo": "Il titolo si scrive in `heading` e va a capo liberamente."
+ },
+ {
+  "xid": "23843:2793",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente; la property `has-CTAs` aggiunge il link con la freccia."
+ },
+ {
+  "xid": "23843:2796",
+  "testo": "L’illustrazione sta in una colonna proporzionale alla card e scala intera con lei. Si sceglie con `Image Type`."
+ },
+ {
+  "xid": "23843:2913",
+  "testo": "La data si scrive in `data` ed è sottolineata da un filetto giallo."
+ },
+ {
+  "xid": "23843:2916",
+  "testo": "Il titolo si scrive in `heading` e va a capo senza limite di righe."
+ },
+ {
+  "xid": "23843:2919",
+  "testo": "Il testo si scrive in `p` e va a capo liberamente; per un contenuto più ricco c’è lo slot `Body`."
+ },
+ {
+  "xid": "23843:2922",
+  "testo": "Il link «Leggi la notizia» ha la freccia. La card non ha superficie: sta direttamente sul fondo della sezione."
+ },
+ {
+  "xid": "23843:3084",
+  "testo": "Superficie bianca con bordo; da sm ha un’ombra leggera. Da sm il corpo si pareggia con quello della card accanto, così i bottoni restano allineati."
+ },
+ {
+  "xid": "23843:3087",
+  "testo": "La label, in grigio, dice dove si svolge l’appuntamento e si scrive in `label`; lascia spazio al tag a destra e va a capo se è lunga."
+ },
+ {
+  "xid": "23843:3090",
+  "testo": "Il tag informativo sta in alto a destra e mostra la distanza dell’ufficio."
+ },
+ {
+  "xid": "23843:3093",
+  "testo": "Il nome dell’ufficio si scrive in `heading` ed è chiuso sotto da un filetto, a tutti i breakpoint."
+ },
+ {
+  "xid": "23843:3096",
+  "testo": "L’indirizzo si scrive in `address` e va a capo liberamente; accanto stanno i link a icona per la pagina, gli orari e la mappa dell’ufficio."
+ },
+ {
+  "xid": "23843:3099",
+  "testo": "I bottoni per prenotare e per cambiare ufficio stanno in fondo alla card."
+ },
+ {
+  "xid": "24036:178652",
+  "testo": "La label, in grigio, si scrive in `label` e va a capo se è lunga, senza passare sotto l’illustrazione."
+ },
+ {
+  "xid": "24036:178655",
+  "testo": "L’illustrazione del consulente sta in alto a destra, alla sua misura, uguale a tutti i breakpoint."
+ },
+ {
+  "xid": "24036:178658",
+  "testo": "Il nome si scrive in `heading` e va a capo se è lungo; un filetto lo separa dall’indirizzo."
+ },
+ {
+  "xid": "24036:178661",
+  "testo": "L’indirizzo si scrive in `address` e va a capo liberamente. Da sm si pareggia in altezza con il corpo della card accanto."
+ },
+ {
+  "xid": "24036:178664",
+  "testo": "L’unica azione è il bottone primario «Prenota»."
+ },
+ {
+  "xid": "24036:178667",
+  "testo": "Superficie bianca con bordo: da sm ha un’ombra leggera, a xs solo il bordo grigio."
+ },
+ {
+  "xid": "23846:222",
+  "testo": "Ogni voce è un accordion-item nello slot `Items`, chiuso in basso da un filetto grigio. Aprendo una voce si chiudono le altre: ne resta aperta una sola."
+ },
+ {
+  "xid": "23846:225",
+  "testo": "Il titolo va a capo se è lungo, senza passare sotto l’indicatore. Al passaggio del mouse non cambia."
+ },
+ {
+  "xid": "23846:228",
+  "testo": "L’indicatore mostra un più da chiusa e un meno da aperta. Tutta la riga apre e chiude la voce, e un link all’ancora della voce la apre all’arrivo."
+ },
+ {
+  "xid": "23846:231",
+  "testo": "Il contenuto compare solo quando la voce è aperta e spinge giù ciò che sta sotto. Dentro un pannello, all’apertura la pagina scorre fino al titolo della voce."
+ },
+ {
+  "xid": "23846:234",
+  "testo": "Con `presentation=pills` ogni voce sta in un pannello bianco con ombra e il titolo è più grande; le voci sono distanziate fra loro."
+ },
+ {
+  "xid": "24036:1870",
+  "testo": "Il titolo, «Le tue credenziali SPID», è fisso: tutta la riga apre e chiude l’elenco delle credenziali."
+ },
+ {
+  "xid": "24036:1873",
+  "testo": "Il più a destra diventa un meno quando l’elenco è aperto."
+ },
+ {
+  "xid": "24036:1876",
+  "testo": "Il tag riporta quante credenziali sono attive ed è seguito dalla scritta «credenziali attive»."
+ },
+ {
+  "xid": "24036:1879",
+  "testo": "Con `breakpoint=xs-sm` il contatore sta sotto il titolo; con `breakpoint=md-lg` sale in alto a destra e a sinistra compare il logo SPID."
+ },
+ {
+  "xid": "24036:1302",
+  "testo": "Il logo SPID compare solo da md, su una linguetta blu che sporge dall’angolo in alto a sinistra dell’intestazione; sotto md è nascosto."
+ },
+ {
+  "xid": "24036:1525",
+  "testo": "Il titolo si scrive in `label` e va a capo se è lungo, senza passare sotto l’indicatore. Tutta la riga apre e chiude la voce."
+ },
+ {
+  "xid": "24036:1528",
+  "testo": "L’indicatore segue `state`: più con `state=closed`, meno con `state=open`. `Focus Ring` mostra l’anello arancione del focus da tastiera."
+ },
+ {
+  "xid": "24036:1531",
+  "testo": "Lo slot `Content` compare solo da aperta e spinge giù ciò che sta sotto. Per paragrafi con elenco a spunte si usa accordion-rich-body."
+ },
+ {
+  "xid": "24036:1534",
+  "testo": "Con `presentation=pills` la voce sta in un pannello bianco con ombra e titolo più grande; `has check` aggiunge la spunta dei passi completati."
+ },
+ {
+  "xid": "24036:1537",
+  "testo": "La property `after-panel` aggiunge lo stacco fra due voci: va accesa su tutte tranne la prima. Lo stato `disabled=true` non compare nelle pagine del kit."
+ },
+ {
+  "xid": "24036:1661",
+  "testo": "I paragrafi vanno a capo liberamente; il testo si scrive direttamente nei nodi."
+ },
+ {
+  "xid": "24036:1664",
+  "testo": "Le voci dell’elenco hanno la spunta su un disco giallo e, quando vanno a capo, restano allineate al testo e non sotto la spunta."
+ },
+ {
+  "xid": "24036:1667",
+  "testo": "Il corpo va nello slot Content di accordion-item, al posto del testo semplice, e si allunga col contenuto."
+ },
+ {
+  "xid": "24036:1764",
+  "testo": "Il titolo si scrive in `title` e va a capo se è lungo, senza passare sotto l’indicatore. Tutta l’intestazione apre e chiude il passo."
+ },
+ {
+  "xid": "24036:1767",
+  "testo": "Il più a destra diventa un meno quando il passo è aperto. Bordo, raggio e ombra li dà il panel che ospita l’intestazione."
+ },
+ {
+  "xid": "24036:1398",
+  "testo": "Con `state=closed` la voce è chiusa e il segno è un più blu primario."
+ },
+ {
+  "xid": "24036:1401",
+  "testo": "Con `state=open` la voce è aperta e il segno diventa un meno, sempre blu."
+ },
+ {
+  "xid": "24036:1404",
+  "testo": "Con `disabled=true` il segno diventa grigio; si imposta da accordion-item, non a mano. Nelle pagine del kit non ci sono voci disabilitate."
+ },
+ {
+  "xid": "24036:178225",
+  "testo": "La card picture del mosaico, mostrata a sm."
+ },
+ {
+  "xid": "24036:178338",
+  "testo": "La card picture affiancata del mosaico, mostrata a md."
+ },
+ {
+  "xid": "24036:174966",
+  "testo": "L’immagine delle card picture, nei formati verticale e orizzontale."
+ },
+ {
+  "xid": "24036:178452",
+  "testo": "La card trendy larga con `theme=light`, mostrata a sm."
+ },
+ {
+  "xid": "24036:1778",
+  "testo": "L’intestazione dell’accordion delle credenziali PosteID, con `breakpoint=xs-sm` mostrata a sm."
+ },
+ {
+  "xid": "24036:1415",
+  "testo": "La voce di accordion in due forme, standard aperta e con `presentation=pills` chiusa, mostrata a sm."
+ },
+ {
+  "xid": "24036:177987",
+  "testo": "La card con l’illustrazione sotto il testo, mostrata a sm."
+ },
+ {
+  "xid": "23843:970",
+  "testo": "La card con l’immagine che scala intera, nella variante da sm in su."
+ }
+]
