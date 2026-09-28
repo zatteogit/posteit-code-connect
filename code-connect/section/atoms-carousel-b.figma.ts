@@ -1,19 +1,10 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36225
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=6428-97579
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
 // component=.carousel-b
-// cc-gate: nodo-assente-dichiarato
-// ⚠ IL NODO 2885:36225 NON RISOLVE PIU', E NON VA RIPUNTATO A `.carousel-dots`.
-// Misurato il 10/09: a sparire e' il CONTENITORE della barra di controlli; il suo
-// item `carousel-b-item` (2885:36222) e' vivo e ha il proprio template
-// (`atoms-carousel-b-item.figma.ts`). I puntini di questa famiglia sono quelli
-// PROGRESSIVI dell'hero (assi `state`, `completion`), che non sono i puntini di
-// `.carousel-dot` (assi `state=current|other`, `hover`): ripuntare qui
-// `.carousel-dots` attaccherebbe la barra dell'hero alla famiglia dei puntini
-// di campagna, cioe' un modello sbagliato con il gate verde.
-// L'ancora nel kit e' viva — `hero-h-scroll-controls`, `content-hero-00.html` —
-// quindi il buco non e' il markup: e' che nessun componente Figma modella piu'
-// questa barra. E' il punto 5 delle DIVERGENZE qui sotto, ora senza contenitore.
-// Residuo aperto in RESIDUI.md; il template resta come specifica del markup.
+// [28/09] Ripuntato al componente vivo 6428:97579: la barra e' tornata a essere
+// modellata (pausa + slot `Dots` coi `carousel-b-item`), quindi il nodo assente
+// dichiarato dal 10/09 non c'e' piu'. Il componente non ha piu' l'asse
+// `breakpoint` ne' uno slot per banda: uno slot solo, `Dots`.
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -37,35 +28,11 @@ const instance = figma.selectedInstance
 // Slick ci appende dentro l'`<ul class="slick-dots">` e, separatamente, il
 // bottone di pausa in cima allo slider. Vedi DIVERGENZE punti 1 e 2.
 //
-// ATTENZIONE — varianti breakpoint.
-// Il contenitore non cambia markup fra le bande: cambiano la geometria del
-// puntino e la posizione del bottone pausa, che sono CSS
-// (core.css 7304 per xs, 7356 sm, 7394 md, 7456 lg). Tutti i valori mappano a
-// stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
-// resta esposta in metadata.props.
-// I valori erano `sm`/`xs`, che sull'asse NON esistono: erano due mappature
-// morte e le tre reali restavano `undefined`.
-const breakpoint = instance.getEnum('breakpoint', {
-  xs: '',
-  'sm-lg': '',
-  md: '',
-})
-
-// I puntini sono ospitati nello SLOT `Dots`: quanti puntini ci sono lo decide
-// l'istanza di carosello che li ospita.
-// `getSlot` torna `ResultSection[]`: si interpola, mai concatenato con `+` o
-// `.join()`.
-//
-// ⚠ LO SLOT È PER VARIANTE — una per banda. È il debito noto di `createSlot()`
-// (un `clone()` degrada lo SLOT a FRAME, quindi ogni variante ha il suo slot e
-// il suo id di property). A runtime non è ambiguo, perché un'istanza risolve
-// una variante sola.
-// Fino al 03/09 le tre si chiamavano TUTTE `Dots`, e Figma le contava come nomi
-// in conflitto — il pannello «Invalid assets» non lo mostrava solo perché
-// questo è un atom, quindi non pubblicato. Rinominate per banda: il template
-// non deve più leggere una property a caso fra tre omonime.
-const bandaDots = instance.getEnum('breakpoint', { xs: 'Dots XS', 'sm-lg': 'Dots SM-LG', md: 'Dots MD' })
-const dots = instance.getSlot(bandaDots ?? 'Dots SM-LG')
+// I puntini stanno nello SLOT `Dots`: quanti sono lo decide l'istanza.
+// `getSlot` torna `ResultSection[]`: si interpola, mai concatenato.
+// La geometria per banda (core.css 7304 xs, 7356 sm, 7394 md, 7456 lg) e' CSS:
+// il markup non cambia.
+const dots = instance.getSlot('Dots')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) IL BOTTONE DI PAUSA NON USA L'ICONA DELLO SPRITE. Il componente dichiara
@@ -120,6 +87,5 @@ export default {
   id: 'atoms-carousel-b',
   metadata: {
     nestable: true,
-    props: { breakpoint },
   },
 }

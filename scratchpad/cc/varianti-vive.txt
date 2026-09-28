@@ -197,3 +197,8 @@
 20368:676=type:header,row-header
 20371:679=type:colgroup-header,row-header,subheader,lead-cell
 20371:744=type:header,row-cont,lead-cell
+# 28/09 notte: aggiunta la riga di .table-cell (24299:177504), letta dalla REST (assi element, surface, align, icon-tone).
+24299:177504=element:th,td;surface:grey,white;align:left,center;icon-tone:default,success,error
+# 28/09 notte: drilldown-section e drilldown-section-obj, lette dalla REST per i template nuovi.
+23662:3482=tone:default,dashboard,detail
+23662:3445=heading:h3,h4,none

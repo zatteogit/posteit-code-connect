@@ -12,13 +12,16 @@
 # leggibile un buco, perche' `find` su un nome di page che non esiste risponde `undefined` senza
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
-#   Abstract 8 · Hero 3 · Body sections 8 · Buttons 5 · Button groups 4 · Links 4 · Card 33
-#    Accordions 7 · Boxes 9 · Carousels 12 · Tables 10 · Lists 2 · Advantage 4
-#    Media 5 · Summaries 5 · Showcases 4 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
-#    Outcome 1 · Text inputs 7 · Toggles 7 · Selects 1 · Sliders 4 · Uploads 1 · Headers 6
-#    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 7 · Wayfinding 9 · Social 2 · Modals 3
-#    Popovers 1 · Layout 15 · Image assets 46 · Extra 6  =  272
+#   Abstract 8 · Body section 8 · Hero 3 · Link 5 · Button group 4 · Button 5 · Accordion 7 · Summary 5 · Box 12
+#    · Card 31 · Carousel 12 · Divider 1 · Media 3 · List 2 · Table 10 · Advantage 4 · Showcase 2 · Progress 8 ·
+#    Tag 1 · Message 5 · Outcome 1 · Select 1 · Slider 4 · Text input 7 · Toggle 7 · Upload 1 · Wayfinding 9 ·
+#    Tab 5 · Header 6 · Offcanvas 7 · Drilldown menu 6 · Social 2 · Footer 7 · Popover 1 · Modal 3 · Layout 15 ·
+#    Image assets 46 · Extra 8  =  272
 #
+# ⚠ 28/09 notte (tardi): page RINOMINATE AL SINGOLARE (decisione dell'utente: Buttons → Button, Boxes → Box, …);
+# `object-related` → Link, `media`, `media_wizard` e `cosa-ti-serve` → Box; cancellati `.media-trendy-subject` e
+# `.media-trendy-background`; + `.doc-measure` e il `.doc-prop` nuovo (24093:327). Il vecchio `.doc-prop`
+# (23872:150114, zero istanze) è marcato `⛔ DEPRECATO`. 272 → 272.
 # ⚠ 28/09 (decisioni dell'utente): `Summaries & showcases` divisa in `Summaries` e `Showcases`; il set `.scrim` diviso
 # in due atom, `.scrim_offcanvas` (Offcanvas) e `.scrim_modal` (Modals), che sono le due varianti di prima con lo
 # stesso id; la page Scrim non c'e' piu'. 274 → 275.
@@ -85,48 +88,48 @@ Abstract	abstract-funnel	2287:5937
 Abstract	abstract-vol	2935:57382
 Abstract	.content-pattern	13803:5119
 Abstract	.content-pattern-reverse	14014:5341
-Body sections	content-outcome	21679:136207
-Body sections	content-showcase	23325:141278
+Body section	content-outcome	21679:136207
+Body section	content-showcase	23325:141278
 Hero	hero-intro	12357:2958
 Hero	hero-homepage	3657:96423
 Hero	hero-content-double	15631:5930
-Body sections	content-campaign	23325:141765
-Body sections	content-cards	21657:13590
-Body sections	content-panel	21834:5589
-Body sections	content-search	21679:136252
-Body sections	abstract-search	2960:29375
-Body sections	content-stepper	22168:122540
-Links	link	9187:15713
-Links	title-link	18625:592
-Links	link-lever	11696:282
-Links	link-icon	10757:251
-Button groups	button-group-chip	9187:14817
-Button groups	button-group	9187:14807
-Button groups	button-group-chip-multiple	9187:14846
-Button groups	button-group-chip-single	18462:10174
-Buttons	button-solid	9175:59572
-Buttons	button-default	9175:60198
-Buttons	button-default_on-color	9225:20778
-Buttons	button-icon	9175:59885
-Buttons	.ripple	19417:23
-Accordions	accordion	10712:139
-Accordions	accordion_posteid-credentials	15564:5371
-Accordions	.posteid-logo-spid	18462:11807
-Accordions	accordion-item	10711:86
-Accordions	accordion-rich-body	15595:5262
-Accordions	accordion-header-pills	2448:21952
-Accordions	.accordion-indicator	10711:50
-Summaries	box-summary	11305:81027
-Summaries	summary-field	23398:8000
-Boxes	box-message-frame	2240:6040
-Boxes	box-message-head-my-poste	3447:67134
-Boxes	box-message-rack-file	12377:10458
-Boxes	box-message-rack-payment-card	14447:124455
-Boxes	box-message-rack-custom	2242:7701
-Boxes	box-summary_account	14449:124501
-Boxes	password-requirement	11861:10755
-Boxes	list-file	11867:10704
-Boxes	list-file-item	2250:6299
+Body section	content-campaign	23325:141765
+Body section	content-cards	21657:13590
+Body section	content-panel	21834:5589
+Body section	content-search	21679:136252
+Body section	abstract-search	2960:29375
+Body section	content-stepper	22168:122540
+Link	link	9187:15713
+Link	title-link	18625:592
+Link	link-lever	11696:282
+Link	link-icon	10757:251
+Button group	button-group-chip	9187:14817
+Button group	button-group	9187:14807
+Button group	button-group-chip-multiple	9187:14846
+Button group	button-group-chip-single	18462:10174
+Button	button-solid	9175:59572
+Button	button-default	9175:60198
+Button	button-default_on-color	9225:20778
+Button	button-icon	9175:59885
+Button	.ripple	19417:23
+Accordion	accordion	10712:139
+Accordion	accordion_posteid-credentials	15564:5371
+Accordion	.posteid-logo-spid	18462:11807
+Accordion	accordion-item	10711:86
+Accordion	accordion-rich-body	15595:5262
+Accordion	accordion-header-pills	2448:21952
+Accordion	.accordion-indicator	10711:50
+Summary	box-summary	11305:81027
+Summary	summary-field	23398:8000
+Box	box-message-frame	2240:6040
+Box	box-message-head-my-poste	3447:67134
+Box	box-message-rack-file	12377:10458
+Box	box-message-rack-payment-card	14447:124455
+Box	box-message-rack-custom	2242:7701
+Box	box-summary_account	14449:124501
+Box	password-requirement	11861:10755
+Box	list-file	11867:10704
+Box	list-file-item	2250:6299
 Card	card-default	8762:177038
 Card	card-default_icon	250:3377
 Card	card-bg-default	8775:191216
@@ -149,8 +152,6 @@ Card	.media-detailed-image-vertical	8750:12957
 Card	.media-detailed-image-wide	18462:11487
 Card	card-trendy-single	454:4286
 Card	card-trendy-stretch	18462:11633
-Card	.media-trendy-subject	8847:24224
-Card	.media-trendy-background	18462:11680
 Card	card-default_call	633:9270
 Card	card-comparison	389:2257
 Card	.offer-box	8827:10724
@@ -160,45 +161,45 @@ Card	card-wizard	6283:102526
 Card	card-default_news	8847:27602
 Card	card-appointment-office	8775:196883
 Card	card-appointment-consultant	18462:11732
-Carousels	banner-campaign	3416:10480
-Carousels	banner-campaign-slide	14381:122266
-Carousels	carousel-services	3514:50248
-Carousels	carousel-services-item	16317:4312
-Carousels	carousel-dot	14378:122149
-Carousels	.carousel-dots	14378:122150
-Carousels	.carousel-arrows	6251:104558
-Carousels	.carousel-arrow	13465:5144
-Carousels	.carousel-track	19441:4986
-Carousels	hero-homepage-slide	14384:5688
-Carousels	carousel-b-item	2885:36222
-Carousels	.carousel-b	6428:97579
-Dividers	divider-separator	10700:13707
+Carousel	banner-campaign	3416:10480
+Carousel	banner-campaign-slide	14381:122266
+Carousel	carousel-services	3514:50248
+Carousel	carousel-services-item	16317:4312
+Carousel	carousel-dot	14378:122149
+Carousel	.carousel-dots	14378:122150
+Carousel	.carousel-arrows	6251:104558
+Carousel	.carousel-arrow	13465:5144
+Carousel	.carousel-track	19441:4986
+Carousel	hero-homepage-slide	14384:5688
+Carousel	carousel-b-item	2885:36222
+Carousel	.carousel-b	6428:97579
+Divider	divider-separator	10700:13707
 Media	embed-video	11302:10471
-Lists	list	10725:209
-Lists	list-item	10725:95
-Media	media	11301:80983
-Media	media_wizard	11760:2736
-Showcases	object-related	11304:10483
-Tables	table-responsive-viewport	10695:83531
-Tables	table	10697:238
-Tables	figure-table	10698:192
-Tables	table-row	24299:177505
-Tables	.table-cell	24299:177504
-Tables	table-row-legacy	10663:13760
-Tables	table-row-bordered	10663:83375
-Tables	table-row-cap	13761:702
-Tables	table-figcaption	10844:10938
-Tables	table-caption	11983:659
-Summaries	tile	10718:165
-Summaries	tile-content	10717:154
-Summaries	tile-field	10612:12945
+List	list	10725:209
+List	list-item	10725:95
+Box	media	11301:80983
+Box	media_wizard	11760:2736
+Link	object-related	11304:10483
+Table	table-responsive-viewport	10695:83531
+Table	table	10697:238
+Table	figure-table	10698:192
+Table	table-row	24299:177505
+Table	.table-cell	24299:177504
+Table	table-row-legacy	10663:13760
+Table	table-row-bordered	10663:83375
+Table	table-row-cap	13761:702
+Table	table-figcaption	10844:10938
+Table	table-caption	11983:659
+Summary	tile	10718:165
+Summary	tile-content	10717:154
+Summary	tile-field	10612:12945
 Advantage	abstract-advantage	12415:18271
 Advantage	advantage-detail-spec-row	3132:45865
 Advantage	advantage-detail-spec-boxed	18462:11905
 Advantage	.advantage-detail-spec-container	631:4648
-Showcases	panel-showcase	645:11491
-Showcases	.panel-showcase-image	11777:62
-Showcases	cosa-ti-serve	2724:29160
+Showcase	panel-showcase	645:11491
+Showcase	.panel-showcase-image	11777:62
+Box	cosa-ti-serve	2724:29160
 Media	.animation-objgroup-01	13834:5249
 Media	.animation-objgroup-02	13835:5249
 Progress	progress-bar	11822:290
@@ -210,32 +211,32 @@ Progress	.progress-bar-divider	2141:4988
 Progress	.steps-item	11666:3035
 Progress	.progress-bar-circle	2480:27177
 Tag	.tag	10706:52
-Messages	box-message-default-large	2228:19467
-Messages	box-message-default-medium	2228:20499
-Messages	box-message-default-small	2230:23164
-Messages	box-messages-standing	23748:10960
-Messages	.box-message-default-small-icon	2228:16829
+Message	box-message-default-large	2228:19467
+Message	box-message-default-medium	2228:20499
+Message	box-message-default-small	2230:23164
+Message	box-messages-standing	23748:10960
+Message	.box-message-default-small-icon	2228:16829
 Outcome	outcome	2438:28389
-Selects	select	2019:4719
-Sliders	slider	2276:11142
-Sliders	.slider-item-label-container	2276:10896
-Sliders	.slider-item-track	2276:11091
-Sliders	.slider-item	2276:11097
-Text inputs	text-field	8841:166211
-Text inputs	text-field-otp	5105:87947
-Text inputs	text-field-search	3993:6893
-Text inputs	text-area	8841:158115
-Text inputs	.input-state	899:4973
-Text inputs	.input-otp	5111:88023
-Text inputs	.text-input-input-field-prefix	8841:165767
-Toggles	toggle-group	22183:764
-Toggles	toggle-boxed-group	2076:4704
-Toggles	toggle-single-switch	2054:1600
-Toggles	toggle-single-checkbox-radio	2054:1303
-Toggles	toggle-element-switch	2054:1249
-Toggles	toggle-element-checkbox-radio	2030:5760
-Toggles	square-control	11753:16908
-Uploads	file-upload	3665:27860
+Select	select	2019:4719
+Slider	slider	2276:11142
+Slider	.slider-item-label-container	2276:10896
+Slider	.slider-item-track	2276:11091
+Slider	.slider-item	2276:11097
+Text input	text-field	8841:166211
+Text input	text-field-otp	5105:87947
+Text input	text-field-search	3993:6893
+Text input	text-area	8841:158115
+Text input	.input-state	899:4973
+Text input	.input-otp	5111:88023
+Text input	.text-input-input-field-prefix	8841:165767
+Toggle	toggle-group	22183:764
+Toggle	toggle-boxed-group	2076:4704
+Toggle	toggle-single-switch	2054:1600
+Toggle	toggle-single-checkbox-radio	2054:1303
+Toggle	toggle-element-switch	2054:1249
+Toggle	toggle-element-checkbox-radio	2030:5760
+Toggle	square-control	11753:16908
+Upload	file-upload	3665:27860
 Wayfinding	.breadcrumbs	6255:190657
 Wayfinding	.breadcrumbs-item	11805:1531
 Wayfinding	list-content	587:4441
@@ -243,17 +244,17 @@ Wayfinding	list-content-item	590:5096
 Wayfinding	pagination	2250:10427
 Wayfinding	.pagination-control	2250:10390
 Wayfinding	.pagination-item	2250:10234
-Tabs	tab	11796:1734
-Tabs	tab-vertical	11314:461
-Tabs	tab-tab-item	2442:24153
-Tabs	tab-vertical-item	11314:454
-Tabs	.tab-line	2442:24159
-Headers	header	2889:15493
-Headers	header-cart-bar	11465:333
-Headers	navbar-object	9223:641
-Headers	.top-menu-item	2904:6468
-Headers	.user	3018:16861
-Headers	.top-menu-action	13279:1441
+Tab	tab	11796:1734
+Tab	tab-vertical	11314:461
+Tab	tab-tab-item	2442:24153
+Tab	tab-vertical-item	11314:454
+Tab	.tab-line	2442:24159
+Header	header	2889:15493
+Header	header-cart-bar	11465:333
+Header	navbar-object	9223:641
+Header	.top-menu-item	2904:6468
+Header	.user	3018:16861
+Header	.top-menu-action	13279:1441
 Offcanvas	offcanvas	11315:454
 Offcanvas	offcanvas-assistenza-content	17323:1630
 Offcanvas	offcanvas-sites-panel-0	17343:115630
@@ -278,10 +279,10 @@ Footer	footer-social-link	18087:4869
 Footer	footer-accordion-item	14246:119148
 Footer	.footer-social-bar	18087:4936
 Footer	.footer-accordion	18174:432
-Popovers	popover	22645:162
-Modals	modal	2610:35267
-Modals	.modal-header	11964:70
-Modals	.scrim_modal	16361:111169
+Popover	popover	22645:162
+Modal	modal	2610:35267
+Modal	.modal-header	11964:70
+Modal	.scrim_modal	16361:111169
 Layout	body	12580:47
 Layout	panel	11765:3880
 Layout	content-wrap	12580:40
@@ -346,6 +347,8 @@ Image assets	.page-background	12890:116781
 Extra	.floating-tgposte	17311:91
 Extra	.cookie-banner	17312:72
 Extra	.doc-callout	23693:861
-Extra	.doc-prop	23872:150114
+Extra	⛔ DEPRECATO — .doc-prop	23872:150114
 Extra	safari-status-bar	23553:120
 Extra	safari-toolbar	23627:200
+Extra	.doc-measure	24036:181723
+Extra	.doc-prop	24093:327

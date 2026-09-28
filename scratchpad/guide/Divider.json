@@ -1,0 +1,250 @@
+{
+ "page": "Divider",
+ "guida": "divider",
+ "set": [
+  "divider-separator"
+ ],
+ "occhiello": "DISPLAY  ·  COMPONENT",
+ "titolo": "Dividers",
+ "intro": "Il divider separa due blocchi della stessa pagina con una barra grigia alta 8 px. Non è un filetto fra righe: divide il contenuto in parti distinte, e per questo si usa poco.",
+ "classi": "hr.separator · fieldset.separator",
+ "anatomia": null,
+ "configurazioni": {
+  "intro": "C’è una sola forma, senza property: cambia solo il punto in cui la metti.",
+  "voci": [
+   {
+    "nome": "Separatore",
+    "set": "divider-separator",
+    "valori": {},
+    "chip": [],
+    "testo": "Barra grigia alta 8 px, larga quanto il contenitore. Va fra due blocchi e chiude quello sopra."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Il divider compare in una pagina del kit HTML.",
+  "righe": [
+   {
+    "voce": "Separatore",
+    "pagine": "Messaggio: 1 pagina",
+    "perche": "Separa l’intestazione del messaggio, con titolo, ora e comandi, dal testo."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Nei form usalo per chiudere un gruppo di campi, come fa il kit HTML sotto ogni fieldset, con 8 px di spazio sopra.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Nome",
+         "value": "Mario",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Cognome",
+         "value": "Rossi",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       },
+       {
+        "set": "divider-separator",
+        "valori": {},
+        "riempi": true
+       },
+       {
+        "titolo": "Indirizzo di residenza",
+        "stile": "heading/title-small-h3"
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Indirizzo",
+         "value": "Via Roma 12",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       }
+      ],
+      "gap": 16,
+      "larghezza": 360
+     }
+    },
+    "evitare": {
+     "testo": "Metterlo fra due campi dello stesso gruppo: il form si spezza in blocchi che sembrano passi diversi.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Nome",
+         "value": "Mario",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       },
+       {
+        "set": "divider-separator",
+        "valori": {},
+        "riempi": true
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Cognome",
+         "value": "Rossi",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       },
+       {
+        "set": "divider-separator",
+        "valori": {},
+        "riempi": true
+       },
+       {
+        "titolo": "Indirizzo di residenza",
+        "stile": "heading/title-small-h3"
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "label": "Indirizzo",
+         "value": "Via Roma 12",
+         "content": "value",
+         "state": "default",
+         "feedback": "none",
+         "has-link": false
+        },
+        "riempi": true
+       }
+      ],
+      "gap": 16,
+      "larghezza": 360
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Per separare le righe di una lista usa il filetto della lista stessa.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Conto BancoPosta",
+         "show-meta": false,
+         "state": "first"
+        }
+       },
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Libretto Smart",
+         "show-meta": false,
+         "state": "rest"
+        }
+       },
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Buoni fruttiferi postali",
+         "show-meta": false,
+         "state": "rest"
+        }
+       }
+      ],
+      "gap": 0
+     }
+    },
+    "evitare": {
+     "testo": "Usare il divider come filetto fra le righe: pesa più del contenuto e la lista non si legge più come un blocco unico.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Conto BancoPosta",
+         "show-meta": false,
+         "state": "first"
+        },
+        "riempi": true
+       },
+       {
+        "set": "divider-separator",
+        "valori": {},
+        "riempi": true
+       },
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Libretto Smart",
+         "show-meta": false,
+         "state": "first"
+        },
+        "riempi": true
+       },
+       {
+        "set": "divider-separator",
+        "valori": {},
+        "riempi": true
+       },
+       {
+        "set": "list-item",
+        "valori": {
+         "family": "bordered",
+         "label": "Buoni fruttiferi postali",
+         "show-meta": false,
+         "state": "first"
+        },
+        "riempi": true
+       }
+      ],
+      "gap": 0,
+      "larghezza": 360
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Prima di aggiungere un divider prova con la spaziatura fra i blocchi: spesso basta.",
+   "Non cambiarne colore né altezza: è un segnale di struttura e deve essere uguale ovunque.",
+   "Un divider non sostituisce un titolo: se le due parti hanno un nome, scrivilo."
+  ]
+ }
+}

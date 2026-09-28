@@ -1,39 +1,27 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «scopertiDeprecati» = set marcati ⛔ nel nome, in attesa di cancellazione dall'interfaccia, esclusi dal verdetto e non dalla vista; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey, SENZA il marcatore «cc-gate: nodo-assente-dichiarato»; «orfaniDichiarati» = gli stessi, ma dichiarati nel template con la ragione, quindi esclusi dal verdetto e non dalla vista. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-09-27T09:11:34.623Z",
- "pagine": 17,
- "vivi": 273,
- "citati": 271,
+ "quando": "2026-09-28T17:25:27.693Z",
+ "pagine": 60,
+ "vivi": 271,
+ "citati": 270,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
-   "id": "6428:97579",
-   "name": ".carousel-b",
-   "type": "COMPONENT",
-   "page": "Display"
-  },
-  {
-   "id": "23662:3482",
-   "name": "drilldown-section",
-   "type": "COMPONENT_SET",
-   "page": "Navigation"
-  },
-  {
-   "id": "23662:3445",
-   "name": "drilldown-section-obj",
-   "type": "COMPONENT_SET",
-   "page": "Navigation"
-  },
-  {
-   "id": "23304:162613",
-   "name": "ico-pin",
-   "type": "COMPONENT",
-   "page": "Image assets"
-  },
-  {
    "id": "23693:861",
    "name": ".doc-callout",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
+  },
+  {
+   "id": "24036:181723",
+   "name": ".doc-measure",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
+  },
+  {
+   "id": "24093:327",
+   "name": ".doc-prop",
    "type": "COMPONENT_SET",
    "page": "Extra"
   },
@@ -52,32 +40,20 @@
  ],
  "scopertiProduttivi": [
   {
-   "id": "6428:97579",
-   "name": ".carousel-b",
-   "type": "COMPONENT",
-   "page": "Display"
-  },
-  {
-   "id": "23662:3482",
-   "name": "drilldown-section",
-   "type": "COMPONENT_SET",
-   "page": "Navigation"
-  },
-  {
-   "id": "23662:3445",
-   "name": "drilldown-section-obj",
-   "type": "COMPONENT_SET",
-   "page": "Navigation"
-  },
-  {
-   "id": "23304:162613",
-   "name": "ico-pin",
-   "type": "COMPONENT",
-   "page": "Image assets"
-  },
-  {
    "id": "23693:861",
    "name": ".doc-callout",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
+  },
+  {
+   "id": "24036:181723",
+   "name": ".doc-measure",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
+  },
+  {
+   "id": "24093:327",
+   "name": ".doc-prop",
    "type": "COMPONENT_SET",
    "page": "Extra"
   },
@@ -98,10 +74,6 @@
  "scopertiDeprecati": [],
  "orfani": [],
  "orfaniDichiarati": [
-  {
-   "id": "2885:36225",
-   "file": "code-connect/section/atoms-carousel-b.figma.ts"
-  },
   {
    "id": "18205:132347",
    "file": "code-connect/section/carousel-h-scroll-box-message.figma.ts"

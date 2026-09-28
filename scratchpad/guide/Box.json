@@ -1,7 +1,7 @@
 [
  {
-  "page": "Boxes",
-  "sezione": "Boxes",
+  "page": "Box",
+  "sezione": "Box",
   "guida": "box-message-frame",
   "set": [
    "box-message-frame"
@@ -265,8 +265,8 @@
   }
  },
  {
-  "page": "Boxes",
-  "sezione": "Boxes",
+  "page": "Box",
+  "sezione": "Box",
   "guida": "box-message-head-my-poste",
   "set": [
    "box-message-head-my-poste"
@@ -407,8 +407,8 @@
   }
  },
  {
-  "page": "Boxes",
-  "sezione": "Boxes",
+  "page": "Box",
+  "sezione": "Box",
   "guida": "box-rack",
   "set": [
    "box-message-rack-custom",
@@ -626,8 +626,8 @@
   }
  },
  {
-  "page": "Boxes",
-  "sezione": "Boxes",
+  "page": "Box",
+  "sezione": "Box",
   "guida": "password-requirement",
   "set": [
    "password-requirement"
@@ -876,8 +876,8 @@
   }
  },
  {
-  "page": "Boxes",
-  "sezione": "Boxes",
+  "page": "Box",
+  "sezione": "Box",
   "guida": "list-file",
   "set": [
    "list-file",

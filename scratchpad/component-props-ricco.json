@@ -786,7 +786,7 @@
    "name": "box-summary_account",
    "type": "COMPONENT",
    "props": {
-    "Campi#14449:0": {
+    "Fields#14449:0": {
      "type": "SLOT",
      "options": null
     }
@@ -1265,11 +1265,11 @@
      "type": "BOOLEAN",
      "options": null
     },
-    "Campi Accent#15299:0": {
+    "Fields Accent#15299:0": {
      "type": "SLOT",
      "options": null
     },
-    "Campi Default#15299:3": {
+    "Fields Default#15299:3": {
      "type": "SLOT",
      "options": null
     },
@@ -1545,28 +1545,6 @@
      ]
     }
    }
-  },
-  "18462:11680": {
-   "name": ".media-trendy-background",
-   "type": "COMPONENT_SET",
-   "props": {
-    "show-spec#13053:9": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "theme": {
-     "type": "VARIANT",
-     "options": [
-      "light",
-      "dark"
-     ]
-    }
-   }
-  },
-  "8847:24224": {
-   "name": ".media-trendy-subject",
-   "type": "COMPONENT",
-   "props": {}
   },
   "11304:10483": {
    "name": "object-related",
@@ -2016,6 +1994,57 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "24299:177504": {
+   "name": ".table-cell",
+   "type": "COMPONENT_SET",
+   "props": {
+    "text#24299:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "has-icon#24304:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "has-text#24304:9": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "icon#24304:18": {
+     "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "element": {
+     "type": "VARIANT",
+     "options": [
+      "th",
+      "td"
+     ]
+    },
+    "surface": {
+     "type": "VARIANT",
+     "options": [
+      "grey",
+      "white"
+     ]
+    },
+    "align": {
+     "type": "VARIANT",
+     "options": [
+      "left",
+      "center"
+     ]
+    },
+    "icon-tone": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "success",
+      "error"
+     ]
+    }
+   }
+  },
   "10697:238": {
    "name": "table",
    "type": "COMPONENT_SET",
@@ -2185,7 +2214,7 @@
    }
   },
   "10663:13760": {
-   "name": "table-row",
+   "name": "table-row-legacy",
    "type": "COMPONENT_SET",
    "props": {
     "Cell 1#10663:0": {
@@ -2243,70 +2272,13 @@
     }
    }
   },
-  "20366:676": {
-   "name": "table-row_anagrafica-trasposta",
-   "type": "COMPONENT_SET",
+  "24299:177505": {
+   "name": "table-row",
+   "type": "COMPONENT",
    "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "row-header"
-     ]
-    }
-   }
-  },
-  "20359:715": {
-   "name": "table-row_anagrafica",
-   "type": "COMPONENT_SET",
-   "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "header",
-      "data"
-     ]
-    }
-   }
-  },
-  "20368:676": {
-   "name": "table-row_pacchetti",
-   "type": "COMPONENT_SET",
-   "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "header",
-      "row-header"
-     ]
-    }
-   }
-  },
-  "20371:679": {
-   "name": "table-row_pianeti",
-   "type": "COMPONENT_SET",
-   "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "colgroup-header",
-      "row-header",
-      "subheader",
-      "lead-cell"
-     ]
-    }
-   }
-  },
-  "20371:744": {
-   "name": "table-row_poster",
-   "type": "COMPONENT_SET",
-   "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "header",
-      "row-cont",
-      "lead-cell"
-     ]
+    "Cells#24299:9": {
+     "type": "SLOT",
+     "options": null
     }
    }
   },
@@ -2449,19 +2421,19 @@
    "name": "box-message-default-large",
    "type": "COMPONENT_SET",
    "props": {
-    "Corpo Danger#20121:5": {
+    "Body Danger#20121:5": {
      "type": "SLOT",
      "options": null
     },
-    "Corpo Warning#20127:0": {
+    "Body Warning#20127:0": {
      "type": "SLOT",
      "options": null
     },
-    "Corpo Success#20127:5": {
+    "Body Success#20127:5": {
      "type": "SLOT",
      "options": null
     },
-    "Corpo Info#20127:10": {
+    "Body Info#20127:10": {
      "type": "SLOT",
      "options": null
     },
@@ -2820,6 +2792,11 @@
   },
   "16881:108416": {
    "name": "ico-pin-puntoposte",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "23304:162613": {
+   "name": "ico-pin",
    "type": "COMPONENT",
    "props": {}
   },
@@ -3868,6 +3845,46 @@
     }
    }
   },
+  "23662:3445": {
+   "name": "drilldown-section-obj",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Content#23662:3": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Heading#23662:4": {
+     "type": "TEXT",
+     "options": null
+    },
+    "heading": {
+     "type": "VARIANT",
+     "options": [
+      "h3",
+      "h4",
+      "none"
+     ]
+    }
+   }
+  },
+  "23662:3482": {
+   "name": "drilldown-section",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Objects#23662:11": {
+     "type": "SLOT",
+     "options": null
+    },
+    "tone": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "dashboard",
+      "detail"
+     ]
+    }
+   }
+  },
   "11317:460": {
    "name": "drilldown-separator",
    "type": "COMPONENT",
@@ -4059,11 +4076,11 @@
    "name": "pagination",
    "type": "COMPONENT",
    "props": {
-    "has-prima#4037:0": {
+    "has-first#4037:0": {
      "type": "BOOLEAN",
      "options": null
     },
-    "has-dopo#4037:1": {
+    "has-last#4037:1": {
      "type": "BOOLEAN",
      "options": null
     }
@@ -4223,18 +4240,15 @@
     }
    }
   },
-  "16361:111170": {
-   "name": ".scrim",
-   "type": "COMPONENT_SET",
-   "props": {
-    "type": {
-     "type": "VARIANT",
-     "options": [
-      "offcanvas",
-      "modal"
-     ]
-    }
-   }
+  "16361:111169": {
+   "name": ".scrim_modal",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16361:111167": {
+   "name": ".scrim_offcanvas",
+   "type": "COMPONENT",
+   "props": {}
   },
   "12415:18271": {
    "name": "abstract-advantage",
@@ -4744,6 +4758,16 @@
     }
    }
   },
+  "6428:97579": {
+   "name": ".carousel-b",
+   "type": "COMPONENT",
+   "props": {
+    "Dots#21689:0": {
+     "type": "SLOT",
+     "options": null
+    }
+   }
+  },
   "14378:122150": {
    "name": ".carousel-dots",
    "type": "COMPONENT",
@@ -4978,7 +5002,7 @@
    }
   },
   "7153:133065": {
-   "name": "footer_milano-cortina",
+   "name": "footer_co-branding",
    "type": "COMPONENT_SET",
    "props": {
     "area": {

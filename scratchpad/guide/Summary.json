@@ -1,6 +1,6 @@
 [
  {
-  "page": "Summaries",
+  "page": "Summary",
   "sezione": "Box summary",
   "guida": "box-summary",
   "set": [
@@ -315,7 +315,7 @@
   }
  },
  {
-  "page": "Summaries",
+  "page": "Summary",
   "sezione": "Tiles",
   "guida": "tile",
   "set": [

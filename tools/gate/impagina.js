@@ -225,7 +225,7 @@ async function titola(p) {
     const g = row.children[0], nome = leggibile(g.name.slice(8))
     if (norma(nome) === norma(p.name)) continue
     const intro = g.findAll(n => n.type === 'TEXT' && n.characters.length > 60)[0]
-    const frase = intro ? intro.characters.split(/(?<=[.:;])\s/)[0] : ''
+    const frase = intro ? intro.characters.split(/(?<=\.)\s/)[0] : ''
     const t = figma.createFrame(); t.name = 'Title'; t.layoutMode = 'VERTICAL'; t.itemSpacing = 8; t.fills = []; t.clipsContent = false
     col.insertChild(col.children.indexOf(row), t); t.layoutSizingHorizontal = 'FILL'; t.layoutSizingVertical = 'HUG'
     for (const [k, txt] of [['.documentation/page-title', nome], ['.documentation/body', frase]]) {
