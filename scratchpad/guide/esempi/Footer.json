@@ -1,29 +1,77 @@
 [
-  {
-    "guida": "footer",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "L'istanza staccata non è più un'istanza: nessuna property la mostra."
+ {
+  "guida": "footer",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Staccare un’istanza non cambia la resa: il danno è che le correzioni della library non arrivano più, e un’immagine non lo mostra. Anche nascondere le colonne a mano non si può comporre: i layer delle colonne si chiamano tutti «col» e il primo è quello del logo."
+ },
+ {
+  "guida": "footer",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "footer",
+   "valori": {
+    "area": "pubblica",
+    "breakpoint": "xs"
+   },
+   "larghezza": 414,
+   "testi": {
+    "Lorem ipsum": "Canali"
+   }
   },
-  {
-    "guida": "footer",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": {
-      "set": "footer",
-      "valori": {
-        "area": "pubblica",
-        "breakpoint": "md"
-      }
-    },
-    "nota": "La variante md, quella da non usare nelle tavole xs: la guida la riduce in scala e non la schiaccia."
+  "nota": "Footer pubblica xs a 414 px, colonne in accordion (la prima label di default «Lorem ipsum» è sostituita con «Canali»)."
+ },
+ {
+  "guida": "footer",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "footer",
+     "valori": {
+      "area": "pubblica",
+      "breakpoint": "md"
+     },
+     "larghezza": 414
+    }
+   ],
+   "finestra": 414,
+   "scosta": 0
   },
-  {
-    "guida": "footer",
-    "coppia": 2,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Il marchio a colori al posto del grigio è uno scambio d'asset, non una property."
-  }
+  "nota": "Footer md in una cornice xs di 414 px: le colonne escono tagliate."
+ },
+ {
+  "guida": "footer",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "set": "footer",
+   "valori": {
+    "area": "privata",
+    "breakpoint": "xs",
+    "show-top-band": false
+   }
+  },
+  "nota": "Footer privata xs senza fascia superiore."
+ },
+ {
+  "guida": "footer",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "set": "footer",
+   "valori": {
+    "area": "privata",
+    "breakpoint": "xs",
+    "show-top-band": false
+   },
+   "tinte": {
+    "crescere-sostenibili": "#0047BB"
+   }
+  },
+  "nota": "Lo stesso con il segnaposto grigio del marchio ricolorato in blu."
+ }
 ]

@@ -170,12 +170,18 @@
           "testo": "Usare `breakpoint=md` in una tavola xs: le colonne si schiacciano in una forma che il sito a quella larghezza non mostra.",
           "fonte": "Dal kit HTML",
           "esempio": {
-            "set": "footer",
-            "valori": {
-              "area": "pubblica",
-              "breakpoint": "md"
-            },
-            "larghezza": 414
+            "pezzi": [
+              {
+                "set": "footer",
+                "valori": {
+                  "area": "pubblica",
+                  "breakpoint": "md"
+                },
+                "larghezza": 414
+              }
+            ],
+            "finestra": 414,
+            "scosta": 0
           }
         }
       },

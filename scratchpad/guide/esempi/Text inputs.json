@@ -63,6 +63,22 @@
  {
   "guida": "text-field",
   "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "set": "text-field",
+   "valori": {
+    "content": "value",
+    "has-prefix": false,
+    "has-suffix": true,
+    "label": "Importo",
+    "value": "150,00"
+   }
+  },
+  "nota": "Importo con l’addon € (has-suffix), stesso valore del «da evitare»."
+ },
+ {
+  "guida": "text-field",
+  "coppia": 2,
   "lato": "evitare",
   "esempio": {
    "set": "text-field",

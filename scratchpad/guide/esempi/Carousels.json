@@ -1,72 +1,310 @@
 [
-  {
-    "guida": "banner-campaign",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Frecce e dot su una campagna sola chiedono di lasciare una slide sola negli slot: con le property l'istanza è identica al «da fare»."
+ {
+  "guida": "banner-campaign",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "banner-campaign",
+   "valori": {
+    "has carousel": true,
+    "position": "left",
+    "breakpoint": "sm"
+   },
+   "nascondi": [
+    "carousel-dot"
+   ]
   },
-  {
-    "guida": "banner-campaign",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": {
-      "set": "banner-campaign-slide",
-      "valori": {
-        "position": "left",
-        "breakpoint": "sm-md-lg",
-        "show-spec": false,
-        "lead": "Per i clienti BancoPosta fino al 10% di sconto sulla polizza auto, e in più un mese gratis se attivi l’offerta online entro la fine del mese",
-        "p": "Promozione valida per i nuovi clienti che attivano una linea di investimento entro il 30 ottobre 2022. Lo sconto si applica al premio annuo della polizza e non è cumulabile con altre promozioni in corso. Per conoscere condizioni, costi, limiti ed esclusioni della copertura leggi il set informativo disponibile negli Uffici Postali e sul sito prima della sottoscrizione."
-      }
+  "nota": "Il banner con frecce e un solo dot: il dot corrente è spento, resta un pallino per una campagna."
+ },
+ {
+  "guida": "banner-campaign",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "banner-campaign-slide",
+   "valori": {
+    "position": "left",
+    "breakpoint": "sm-md-lg",
+    "show-spec": false
+   },
+   "larghezza": 718
+  },
+  "nota": "La slide a 718 px (larghezza sm) col testo breve."
+ },
+ {
+  "guida": "banner-campaign",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "banner-campaign-slide",
+   "valori": {
+    "position": "left",
+    "breakpoint": "sm-md-lg",
+    "show-spec": false,
+    "lead": "Per i clienti BancoPosta fino al 10% di sconto sulla polizza auto, e in più un mese gratis se attivi l’offerta online entro la fine del mese",
+    "p": "Promozione valida per i nuovi clienti che attivano una linea di investimento entro il 30 ottobre 2022. Lo sconto si applica al premio annuo della polizza e non è cumulabile con altre promozioni in corso. Per conoscere condizioni, costi, limiti ed esclusioni della copertura leggi il set informativo disponibile negli Uffici Postali e sul sito prima della sottoscrizione."
+   },
+   "larghezza": 718
+  },
+  "nota": "La slide a 718 px col testo lungo: in Figma il testo non scorre e finisce sopra bottone e nota."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Preventivo\nluce e gas",
+      "Icon": "11836:3527"
+     }
     },
-    "nota": "Testi lunghi: in Figma il box cresce invece di scorrere, ma si vede che il testo supera i 360 px."
-  },
-  {
-    "guida": "carousel-services",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Il carosello a filo del bordo dipende dal numero di item nello slot e dalla larghezza: nessuna property lo rende."
-  },
-  {
-    "guida": "carousel-services",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": {
-      "set": "carousel-services-item",
-      "valori": {
-        "size": "large",
-        "State": "enabled",
-        "Label": "Richiedi il preventivo per luce e gas di casa"
-      }
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
     },
-    "nota": "Una label che va su tre righe."
-  },
-  {
-    "guida": "carousel-services",
-    "coppia": 2,
-    "lato": "fare",
-    "esempio": {
-      "set": "carousel-services-item",
-      "valori": {
-        "size": "large",
-        "State": "enabled"
-      }
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
     },
-    "nota": ""
-  },
-  {
-    "guida": "carousel-services",
-    "coppia": 2,
-    "lato": "evitare",
-    "esempio": {
-      "set": "carousel-services-item",
-      "valori": {
-        "size": "default",
-        "State": "enabled"
-      }
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bonifico SEPA",
+      "Icon": "14429:124754"
+     }
     },
-    "nota": "La seconda forma, quella da non mescolare: il mescolamento vero chiede più item nello slot."
-  }
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Ricarica\ntelefonica"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio",
+   "finestra": 384,
+   "scosta": 0
+  },
+  "nota": "Cinque item in una finestra di 384 px: tre interi e metà del quarto."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Preventivo\nluce e gas",
+      "Icon": "11836:3527"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio"
+  },
+  "nota": "Tre item interi, niente di tagliato: la fila sembra finita."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Preventivo\nluce e gas",
+      "Icon": "11836:3527"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio"
+  },
+  "nota": "Tre item con label su una o due righe."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Richiedi il\npreventivo\nluce e gas",
+      "Icon": "11836:3527"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio"
+  },
+  "nota": "Lo stesso con una label su tre righe: l’item si allunga."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bonifico SEPA",
+      "Icon": "14429:124754"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio"
+  },
+  "nota": "Tre item size=large."
+ },
+ {
+  "guida": "carousel-services",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Invio pacchi",
+      "Icon": "14429:124752"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "default",
+      "State": "enabled",
+      "Label": "Bollo auto",
+      "Icon": "14429:124720"
+     }
+    },
+    {
+     "set": "carousel-services-item",
+     "valori": {
+      "size": "large",
+      "State": "enabled",
+      "Label": "Bonifico SEPA",
+      "Icon": "14429:124754"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "inizio"
+  },
+  "nota": "Large, default, large: l’illustrazione di mezzo è più piccola."
+ }
 ]

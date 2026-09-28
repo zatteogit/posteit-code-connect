@@ -1,28 +1,211 @@
 [
-  {
-    "guida": "divider",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Il divider fra due campi è una posizione nel form: da solo il divider è identico al «da fare»."
-  },
-  {
-    "guida": "divider",
-    "coppia": 1,
-    "lato": "fare",
-    "esempio": {
-      "set": "list",
-      "valori": {
-        "family": "bordered"
-      }
+ {
+  "guida": "divider",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Nome",
+      "value": "Mario",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
     },
-    "nota": "La lista con il filetto proprio fra le righe."
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Cognome",
+      "value": "Rossi",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
+    },
+    {
+     "set": "divider-separator",
+     "valori": {},
+     "riempi": true
+    },
+    {
+     "titolo": "Indirizzo di residenza",
+     "stile": "heading/title-small-h3"
+    },
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Indirizzo",
+      "value": "Via Roma 12",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 16,
+   "larghezza": 360
   },
-  {
-    "guida": "divider",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "I divider fra le righe sono una composizione di più istanze."
-  }
+  "nota": "Nome e Cognome, poi il divider che chiude il gruppo, poi «Indirizzo di residenza»."
+ },
+ {
+  "guida": "divider",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Nome",
+      "value": "Mario",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
+    },
+    {
+     "set": "divider-separator",
+     "valori": {},
+     "riempi": true
+    },
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Cognome",
+      "value": "Rossi",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
+    },
+    {
+     "set": "divider-separator",
+     "valori": {},
+     "riempi": true
+    },
+    {
+     "titolo": "Indirizzo di residenza",
+     "stile": "heading/title-small-h3"
+    },
+    {
+     "set": "text-field",
+     "valori": {
+      "label": "Indirizzo",
+      "value": "Via Roma 12",
+      "content": "value",
+      "state": "default",
+      "feedback": "none",
+      "has-link": false
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 16,
+   "larghezza": 360
+  },
+  "nota": "Lo stesso form con un divider anche fra Nome e Cognome."
+ },
+ {
+  "guida": "divider",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Conto BancoPosta",
+      "show-meta": false,
+      "state": "first"
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Libretto Smart",
+      "show-meta": false,
+      "state": "rest"
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Buoni fruttiferi postali",
+      "show-meta": false,
+      "state": "rest"
+     }
+    }
+   ],
+   "gap": 0
+  },
+  "nota": "Tre list-item bordered col filetto proprio."
+ },
+ {
+  "guida": "divider",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Conto BancoPosta",
+      "show-meta": false,
+      "state": "first"
+     },
+     "riempi": true
+    },
+    {
+     "set": "divider-separator",
+     "valori": {},
+     "riempi": true
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Libretto Smart",
+      "show-meta": false,
+      "state": "first"
+     },
+     "riempi": true
+    },
+    {
+     "set": "divider-separator",
+     "valori": {},
+     "riempi": true
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "bordered",
+      "label": "Buoni fruttiferi postali",
+      "show-meta": false,
+      "state": "first"
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 0,
+   "larghezza": 360
+  },
+  "nota": "Tre voci separate da divider-separator."
+ }
 ]

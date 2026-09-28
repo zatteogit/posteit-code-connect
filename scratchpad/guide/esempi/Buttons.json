@@ -1,30 +1,161 @@
 [
-  {
-    "guida": "button",
-    "coppia": 1,
-    "lato": "fare",
-    "esempio": null,
-    "nota": "Il tema scuro lo dà il modo del contenitore, non una property del bottone: un'istanza sola renderebbe il primario blu su bianco, cioè il contrario del testo."
+ {
+  "guida": "button",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "secondary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Annulla"
+     }
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Prosegui"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "centro"
   },
-  {
-    "guida": "button",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Due primari affiancati sono due istanze: l'esempio è un'istanza sola."
+  "nota": "Secondario «Annulla» accanto al primario «Prosegui»."
+ },
+ {
+  "guida": "button",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Annulla"
+     }
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Prosegui"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "centro"
   },
-  {
-    "guida": "button",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "Il bottone staccato e ricolorato è un nodo fuori dal componente."
+  "nota": "Due primari affiancati, stesso contenuto del «da fare»."
+ },
+ {
+  "guida": "button",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "card-trendy-single",
+   "valori": {
+    "breakpoint": "xs",
+    "background-color": "dark"
+   },
+   "testi": {
+    "Heading Text": "Postepay Evolution",
+    "Paragraph Text": "Richiedi la carta e gestiscila dall’app"
+   }
   },
-  {
-    "guida": "button",
-    "coppia": 2,
-    "lato": "evitare",
-    "esempio": null,
-    "nota": "L'istanza ridimensionata a mano è un override di dimensione, non una property."
-  }
+  "nota": "card-trendy-single scura: il modo scuro del contenitore rende bianco il bottone testuale (button-default_on-color). Il set del bottone primario non ha un modo scuro esponibile da istanza: si mostra il meccanismo su un bottone che lo eredita."
+ },
+ {
+  "guida": "button",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "card-trendy-single",
+   "valori": {
+    "breakpoint": "xs",
+    "background-color": "light"
+   },
+   "testi": {
+    "Heading Text": "Postepay Evolution",
+    "Paragraph Text": "Richiedi la carta e gestiscila dall’app"
+   },
+   "tinte": {
+    "label": "#FFFFFF"
+   }
+  },
+  "nota": "La stessa card chiara con l’etichetta del bottone ricolorata a mano in bianco: sul fondo giallo sparisce."
+ },
+ {
+  "guida": "button",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "xs",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Prosegui"
+     }
+    },
+    {
+     "segnaposto": "Testo che segue il bottone",
+     "larghezza": 320,
+     "altezza": 48
+    }
+   ],
+   "gap": 4,
+   "allinea": "centro"
+  },
+  "nota": "Il bottone xs (36 px) sopra il testo che segue."
+ },
+ {
+  "guida": "button",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Prosegui"
+     },
+     "larghezza": 102,
+     "altezza": 36
+    },
+    {
+     "segnaposto": "Testo che segue il bottone",
+     "larghezza": 320,
+     "altezza": 48
+    }
+   ],
+   "gap": 4,
+   "allinea": "centro"
+  },
+  "nota": "Il bottone default ridimensionato a 102×36: il bottone disegnato resta alto 52 e copre il testo che segue. Testo della coppia corretto: la label non esce dal centro, è il bottone a sbordare dalla scatola."
+ }
 ]

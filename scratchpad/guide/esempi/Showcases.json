@@ -1,0 +1,184 @@
+[
+ {
+  "guida": "object-related",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "set": "object-related",
+   "valori": {
+    "heading": "no"
+   },
+   "testi": {
+    "Lorem ipsum dolor sit amet conse adipisicing elit.": "Come preparare il pacco prima di spedirlo"
+   }
+  },
+  "nota": "Rimando a un approfondimento."
+ },
+ {
+  "guida": "object-related",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "object-related",
+   "valori": {
+    "heading": "no"
+   },
+   "testi": {
+    "Lorem ipsum dolor sit amet conse adipisicing elit.": "Paga il bollettino"
+   }
+  },
+  "nota": "Rimando usato per un’azione («Paga il bollettino»)."
+ },
+ {
+  "guida": "object-related",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "object-related",
+   "valori": {
+    "heading": "yes"
+   },
+   "tinte": {
+    "Body": "#0047BB"
+   }
+  },
+  "nota": "Descrizione tinta nel blu del link: sembrano due link."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "panel-showcase",
+     "valori": {
+      "breakpoint": "sm-md-lg",
+      "picture-position": "left",
+      "Title": "Conto BancoPosta"
+     },
+     "testi": {
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+     },
+     "larghezza": 544
+    },
+    {
+     "set": "panel-showcase",
+     "valori": {
+      "breakpoint": "sm-md-lg",
+      "picture-position": "right",
+      "Title": "Postepay Evolution"
+     },
+     "testi": {
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+     },
+     "larghezza": 544
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Due vetrine a sm, foto a sinistra poi a destra."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "panel-showcase",
+     "valori": {
+      "breakpoint": "sm-md-lg",
+      "picture-position": "left",
+      "Title": "Conto BancoPosta"
+     },
+     "testi": {
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+     },
+     "larghezza": 544
+    },
+    {
+     "set": "panel-showcase",
+     "valori": {
+      "breakpoint": "sm-md-lg",
+      "picture-position": "left",
+      "Title": "Postepay Evolution"
+     },
+     "testi": {
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+     },
+     "larghezza": 544,
+     "annidati": {
+      ".panel-showcase-image": {
+       "asset": "02",
+       "preview": "desktop",
+       "focus": "top"
+      }
+     }
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Due vetrine con la foto a sinistra."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".panel-showcase-image",
+     "valori": {
+      "asset": "01",
+      "preview": "mobile",
+      "focus": "top"
+     },
+     "larghezza": 480,
+     "altezza": 200
+    },
+    {
+     "set": ".panel-showcase-image",
+     "valori": {
+      "asset": "01",
+      "preview": "desktop",
+      "focus": "center"
+     }
+    }
+   ],
+   "gap": 16,
+   "allinea": "centro"
+  },
+  "nota": "Taglio xs (480×200) e taglio sm (278×304) della foto 01, soggetto centrato."
+ },
+ {
+  "guida": "panel-showcase",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".panel-showcase-image",
+     "valori": {
+      "asset": "02",
+      "preview": "mobile",
+      "focus": "top"
+     },
+     "larghezza": 480,
+     "altezza": 200
+    },
+    {
+     "set": ".panel-showcase-image",
+     "valori": {
+      "asset": "02",
+      "preview": "desktop",
+      "focus": "top"
+     }
+    }
+   ],
+   "gap": 16,
+   "allinea": "centro"
+  },
+  "nota": "Stessi tagli della foto 02: nel taglio verticale il pollice del soggetto esce dal bordo. Effetto lieve: il kit non ha una foto con il soggetto davvero sul bordo."
+ }
+]

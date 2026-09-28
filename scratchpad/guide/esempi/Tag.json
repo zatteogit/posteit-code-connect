@@ -2,27 +2,117 @@
  {
   "guida": "tag",
   "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "segnaposto": "Card del pagamento",
+     "larghezza": 240,
+     "altezza": 64
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "success",
+      "tag-label": "Pagato"
+     }
+    }
+   ],
+   "gap": 8,
+   "larghezza": 240
+  },
+  "nota": "Tag «Pagato» sotto una card di 240 px."
+ },
+ {
+  "guida": "tag",
+  "coppia": 0,
   "lato": "evitare",
   "esempio": {
-   "set": ".tag",
-   "valori": {
-    "tone": "success",
-    "tag-label": "Il pagamento è stato completato correttamente"
-   }
+   "pezzi": [
+    {
+     "segnaposto": "Card del pagamento",
+     "larghezza": 240,
+     "altezza": 64
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "success",
+      "tag-label": "Il pagamento è stato completato correttamente"
+     }
+    }
+   ],
+   "gap": 8,
+   "larghezza": 240
   },
-  "nota": "Una frase nel tag: si allunga su una riga sola."
+  "nota": "Tag con una frase: esce dalla card di 240 px."
+ },
+ {
+  "guida": "tag",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "success",
+      "tag-label": "Completato"
+     }
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "warning",
+      "tag-label": "In attesa"
+     }
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "info",
+      "tag-label": "Nuovo"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro"
+  },
+  "nota": "Completato verde, In attesa arancio, Nuovo azzurro."
  },
  {
   "guida": "tag",
   "coppia": 1,
   "lato": "evitare",
   "esempio": {
-   "set": ".tag",
-   "valori": {
-    "tone": "success",
-    "tag-label": "Nuovo"
-   }
+   "pezzi": [
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "success",
+      "tag-label": "Completato"
+     }
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "warning",
+      "tag-label": "In attesa"
+     }
+    },
+    {
+     "set": ".tag",
+     "valori": {
+      "tone": "success",
+      "tag-label": "Nuovo"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro"
   },
-  "nota": "«Nuovo» in verde, che si legge come «Completato»."
+  "nota": "«Nuovo» verde come «Completato»."
  }
 ]
