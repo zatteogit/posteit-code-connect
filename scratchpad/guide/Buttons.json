@@ -235,5 +235,19 @@
    "Lascia `State=enabled`: gli stati hover e pressed servono a documentare, non a comporre.",
    "Accendi `Is Link` se il bottone porta a un’altra pagina, spegnilo se esegue un’azione: lo legge il codice."
   ]
- }
+ },
+ "raffigura": [
+  {
+   "set": "button-solid",
+   "valori": {
+    "Type": "primary",
+    "Size": "default",
+    "State": "enabled",
+    "Full Width At Xs": "true",
+    "Has Icon": false,
+    "Label Text": "Conferma"
+   },
+   "riempi_xs": true
+  }
+ ]
 }

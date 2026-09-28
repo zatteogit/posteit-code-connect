@@ -13,7 +13,7 @@
 # fallire (RESIDUI §81), e le page di questo file si sono gia' rinominate una volta.
 #
 #   Abstract 8 · Hero 3 · Body sections 8 · Buttons 5 · Button groups 4 · Links 4 · Card 33
-#    Accordions 7 · Boxes 9 · Carousels 12 · Tables & figures 13 · Lists 2 · Advantage 4
+#    Accordions 7 · Boxes 9 · Carousels 12 · Tables 13 · Lists 2 · Advantage 4
 #    Media 5 · Summaries 5 · Showcases 4 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
 #    Outcome 1 · Text inputs 7 · Toggles 7 · Selects 1 · Sliders 4 · Uploads 1 · Headers 6
 #    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 7 · Wayfinding 9 · Social 2 · Modals 3
@@ -176,19 +176,19 @@ Lists	list-item	10725:95
 Media	media	11301:80983
 Media	media_wizard	11760:2736
 Showcases	object-related	11304:10483
-Tables & figures	table-responsive-viewport	10695:83531
-Tables & figures	table	10697:238
-Tables & figures	figure-table	10698:192
-Tables & figures	table-row	10663:13760
-Tables & figures	table-row_anagrafica	20359:715
-Tables & figures	table-row_anagrafica-trasposta	20366:676
-Tables & figures	table-row_pacchetti	20368:676
-Tables & figures	table-row_pianeti	20371:679
-Tables & figures	table-row_poster	20371:744
-Tables & figures	table-row-bordered	10663:83375
-Tables & figures	table-row-cap	13761:702
-Tables & figures	table-figcaption	10844:10938
-Tables & figures	table-caption	11983:659
+Tables	table-responsive-viewport	10695:83531
+Tables	table	10697:238
+Tables	figure-table	10698:192
+Tables	table-row	10663:13760
+Tables	table-row_anagrafica	20359:715
+Tables	table-row_anagrafica-trasposta	20366:676
+Tables	table-row_pacchetti	20368:676
+Tables	table-row_pianeti	20371:679
+Tables	table-row_poster	20371:744
+Tables	table-row-bordered	10663:83375
+Tables	table-row-cap	13761:702
+Tables	table-figcaption	10844:10938
+Tables	table-caption	11983:659
 Summaries	tile	10718:165
 Summaries	tile-content	10717:154
 Summaries	tile-field	10612:12945

@@ -87,6 +87,7 @@ function spezza(p) {
 // sinistra ha la stessa larghezza in tutta la colonna, quindi i componenti partono tutti dallo stesso bordo.
 function allinea(f) {
   if (!f.children || f.layoutMode !== 'VERTICAL') return 0
+  sciogli(f)
   const coppie = f.children.filter(c => c.name.startsWith('pair · '))
   if (!coppie.length) return 0
   const L = Math.max(...coppie.map(c => c.children[0].name === 'note' ? 0 : c.children[0].width))
@@ -161,6 +162,7 @@ function natF(n) {
   if (!n.visible) return 0
   if (n.name.startsWith('guide · ')) return n.width
   if (n.name.startsWith('pair · ')) return natF(n.children[0]) + n.itemSpacing + Math.max(n.children[1].minWidth || 0, natF(n.children[1]))
+  if (n.name === 'row · coppie') return n.children.reduce((a, c) => a + natF(c), 0) + n.itemSpacing * (n.children.length - 1)
   if (n.type !== 'FRAME' || !n.layoutMode || n.layoutMode === 'NONE' || n.layoutMode === 'GRID') return n.width
   if (n.layoutSizingHorizontal === 'HUG' || n.name === 'sample tray' || n.name === 'specimen' || n.name === 'note') return n.width
   const k = n.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE' && !TESTA.includes(c.name) && c.name !== 'filo')
@@ -170,8 +172,13 @@ function natF(n) {
   return Math.max(...k.map(natF)) + pad
 }
 // colonna in ordine: un rettangolo largo quanto il suo pezzo più largo; tutto FILL tranne la guida (1440)
+// le righe di coppie impacchettate si sciolgono prima di misurare, e si rifanno dopo (idempotente)
+function sciogli(f) {
+  for (const r of f.children.filter(c => c.name === 'row · coppie')) { const i = f.children.indexOf(r); [...r.children].forEach((c, k) => f.insertChild(i + k, c)); r.remove() }
+}
 function squadra(f) {
   if (!f.children || f.layoutMode !== 'VERTICAL' || f.name.startsWith('guide · ')) return
+  sciogli(f)
   const W = Math.max(...f.children.filter(c => c.visible && !TESTA.includes(c.name)).map(natF), 400)
   f.layoutSizingHorizontal = 'FIXED'; f.resize(W + f.paddingLeft + f.paddingRight, f.height); f.layoutSizingVertical = 'HUG'
   for (const c of f.children) {
@@ -179,6 +186,26 @@ function squadra(f) {
     try { c.layoutSizingHorizontal = 'FILL' } catch (e) {}
     if (c.name.startsWith('pair · ')) { c.children[1].layoutSizingHorizontal = 'FILL'; c.layoutSizingVertical = 'HUG' }
   }
+  impacchetta(f, W)
+}
+// «quando c'è spazio a destra, sfruttiamolo» (commento dell'utente, 28/09, vale ovunque): le coppie consecutive
+// abbastanza strette stanno affiancate su una riga larga quanto la colonna, invece di essere stirate una sotto l'altra
+const GAP_RIGA = 80
+function impacchetta(f, W) {
+  const kids = [...f.children]; let run = []
+  const chiudi = () => {
+    if (run.length < 2) { run = []; return }
+    let riga = [], largo = 0
+    const posa = () => { if (riga.length < 2) { riga = []; largo = 0; return }
+      const r = figma.createAutoLayout('HORIZONTAL'); f.insertChild(f.children.indexOf(riga[0]), r); r.name = 'row · coppie'
+      r.fills = []; r.clipsContent = false; r.itemSpacing = GAP_RIGA; r.counterAxisAlignItems = 'MIN'
+      for (const c of riga) { const w = natF(c); r.appendChild(c); c.layoutSizingHorizontal = 'FIXED'; c.resize(w, c.height); c.layoutSizingVertical = 'HUG'; c.children[1].layoutSizingHorizontal = 'FILL' }
+      r.layoutSizingHorizontal = 'FILL'; r.layoutSizingVertical = 'HUG'; riga = []; largo = 0 }
+    for (const c of run) { const w = natF(c); if (riga.length && largo + GAP_RIGA + w > W) posa(); riga.push(c); largo += (riga.length > 1 ? GAP_RIGA : 0) + w }
+    posa(); run = []
+  }
+  for (const c of kids) { if (c.name.startsWith('pair · ') && c.visible && natF(c) <= (W - GAP_RIGA) / 2) run.push(c); else chiudi() }
+  chiudi()
 }
 // righe di colonne: da sinistra a destra finché la riga non supera RIGA, poi a capo; y della riga = max altezze
 function scaffale(nodi, x0, y0, riga = RIGA) {

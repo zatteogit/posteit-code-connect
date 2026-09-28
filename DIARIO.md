@@ -26068,3 +26068,26 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - **«rappresentarli» (testata delle guide)**: le pillole degli assi mostrano i valori (`trim false · dots · clamp`); un
   asse sì/no è rombo + interruttore. In `guida.js` e dal vivo su 47 guide.
 - **Lists**: accanto a ogni variante del set `list` il nome della family.
+
+### 28/09 — risposte ai commenti e i thread aperti
+
+- **120 risposte** pubblicate via REST sui thread lavorati (prefisso «Claude:»; `POST /comments` con `comment_id`). La REST
+  non spunta: la risoluzione resta all'utente.
+- Verificati sul kit HTML prima di rispondere: i **tag** sono quasi tutti stati (Ora aperto, Bozza, Eseguito…) più
+  qualche etichetta informativa; `<figure>` è solo `.figure-table` (page rinominata **Tables**); il cerchio di
+  `carousel-services-item` è dentro l'asset (Badge 80×80), all'hover solo l'anello `::after`; le «bolle» di
+  `.animation-objgroup` sono quadrati col raggio che va dal 20% al 50% (`animate-radius`), il triangolo ha 8 px.
+- **Composizione** (Layout) rifatta come `guide · composizione`, a sinistra della page, nello stile delle guide.
+- **Motion**: in 19 anatomie la riga «In movimento: Foundations › Motion › <scena>» col link alla scena.
+- **`.carousel-b`**: comportamento con tre fotogrammi del riempimento (0 · 4 · 8 s).
+- **Sliders**: tutto nell'anatomia di `slider` (parte 4 «Valore»), tolte le tre anatomie degli atom.
+- **Atom accanto al loro componente** (censimento su tutto il file): Progress (`progress-bar-item`,
+  `.progress-bar-divider`, `.steps-item`) e Carousels (`.carousel-dots`, `carousel-dot`).
+- **Spazio a destra**: `impagina.js` affianca le coppie consecutive abbastanza strette (`row · coppie`, sciolte e rifatte
+  a ogni corsa): 6 su Tabs e Layout. Su Toggles nessuna coppia ci sta due volte nella colonna (1361–1974 su 1974).
+- **Uso e breakpoint › larghezza raffigurata** su Buttons: quattro riquadri al modo di ogni banda, col bottone full width
+  e il `button-group responsive=true` (36 → 52 da md). In `guida.js` la chiave `raffigura` della specifica; il
+  `button-group` dei riquadri è stato composto a mano (il builder non riempie gli slot).
+- Card trendy stretch, banner-campaign, panel-showcase: descrizioni con la fascia a cui corrispondono e il non-cambio
+  col breakpoint; header-cart-bar con le bande di misura bordate di bianco sul blu; tag con le etichette fuori dalla pill.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.

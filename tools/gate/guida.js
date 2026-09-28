@@ -230,6 +230,24 @@ for (const S of SPECS) {
     for (const [i, k] of ['xs', 'sm', 'md', 'lg'].entries()) {
       if (!S.bande[k]) righe[i].remove(); else await testo(righe[i].children[1], S.bande[k])
     }
+    // «raffigura le casistiche» (commento dell'utente, 28/09): sotto le righe, un riquadro per banda con le istanze
+    // vere al modo Responsive di quella banda. `raffigura`: [{ set, valori, modo?, riempi_xs? }]
+    if (S.raffigura) {
+      const casi = figma.createAutoLayout('HORIZONTAL'); b.appendChild(casi); casi.name = 'casi'; casi.fills = []; casi.clipsContent = false
+      casi.itemSpacing = 24; casi.paddingTop = 16; casi.counterAxisAlignItems = 'MAX'
+      const lab0 = b.findAll(n => n.type === 'TEXT').pop()
+      for (const [k, testoB, w] of [['xs', 'fino a 767 px', 236], ['sm', 'da 768 px', 256], ['md', 'da 992 px', 330], ['lg', 'da 1200 px', 480]]) {
+        const c = figma.createAutoLayout('VERTICAL'); casi.appendChild(c); c.name = 'caso · ' + k; c.fills = []; c.clipsContent = false; c.itemSpacing = 8
+        const t = lab0.clone(); c.appendChild(t); await testo(t, k + ' · ' + testoB); t.textAutoResize = 'WIDTH_AND_HEIGHT'
+        const st = figma.createAutoLayout('VERTICAL'); c.appendChild(st); st.name = 'stage'; st.clipsContent = false; st.itemSpacing = 12
+        st.fills = T.pair.children[0].children[0].fills; st.cornerRadius = 8
+        st.paddingTop = st.paddingBottom = st.paddingLeft = st.paddingRight = 16
+        st.layoutSizingHorizontal = 'FIXED'; st.resize(w, 100); st.layoutSizingVertical = 'HUG'
+        st.setExplicitVariableModeForCollection(RESP, RESP.modes.find(m => m.name === k).modeId)
+        for (const r of S.raffigura) { const i = istanza(r.set, r.valori); st.appendChild(i); if (r.riempi_xs && k === 'xs') i.layoutSizingHorizontal = 'FILL' }
+      }
+      casi.layoutSizingHorizontal = 'HUG'
+    }
   }
   const tab = T.usoTab.clone(); cu.appendChild(tab); tab.name = 'uso'
   await testo(tab.children[0], 'Dove si usa')

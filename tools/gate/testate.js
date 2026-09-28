@@ -22,7 +22,7 @@ const DESC = {
   'Accordions': 'Contenuti che si aprono e si chiudono, dalle domande frequenti alle credenziali di PosteID.',
   'Boxes': 'Box con fascia colorata, file, pagamenti e liste di documenti.',
   'Carousels': 'Caroselli di card e di banner, con puntini e frecce.',
-  'Tables & figures': 'Tabelle, righe specializzate e didascalie.',
+  'Tables': 'Tabelle, righe specializzate e tabelle con didascalia (figure-table).',
   'Lists': 'Liste puntate, con spunta e con freccia.',
   'Advantage': 'I vantaggi di un prodotto, in elenco o in tabella.',
   'FEEDBACK': 'Lo stato e la risposta del sistema: progress, messaggi, esiti, tag.',
