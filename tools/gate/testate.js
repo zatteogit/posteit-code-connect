@@ -67,9 +67,6 @@ for (const c of await figma.variables.getLocalVariableCollectionsAsync()) {
   for (const id of c.variableIds) { const v = await figma.variables.getVariableByIdAsync(id); V[v.name] = v }
 }
 const paint = v => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', v)
-const indice = figma.root.children.find(p => p.name === 'Indice')
-await indice.loadAsync()
-const indiceRoot = indice.children.find(c => c.name === 'indice')
 
 async function T(par, chars, style, col, mode) {
   const t = figma.createText(); par.appendChild(t)
@@ -125,23 +122,33 @@ async function testata(p, catPage) {
   const h = figma.createFrame(); p.appendChild(h); h.name = 'page-header · ' + p.name
   h.layoutMode = 'VERTICAL'; h.resize(W, 100); h.counterAxisSizingMode = 'FIXED'; h.primaryAxisSizingMode = 'AUTO'
   h.itemSpacing = 28; [h.paddingTop, h.paddingRight, h.paddingBottom, h.paddingLeft] = [64, 80, 56, 80]
-  h.fills = [paint(V['section/color/surface/default'])]; h.clipsContent = false
+  h.fills = []; h.clipsContent = false   // diventa un GROUP alla fine: senza fondo (rilievo dell'utente, 28/09)
   const top = F(h, 'top', 'HORIZONTAL', 24); top.primaryAxisAlignItems = 'SPACE_BETWEEN'
   const eb = await T(top, (catPage ? catPage.name : isCat(p.name) ? 'CATEGORIA' : 'RISORSE') + '  ·  UI LIBRARY WEB', '.documentation/eyebrow-wide', V['accent/info'], 'hug')
   if (catPage && HEAD[catPage.id]) eb.setRangeHyperlink(0, catPage.name.length, { type: 'NODE', value: HEAD[catPage.id] })
-  if (indiceRoot) { const t = await T(top, '← Torna all’Indice', '.documentation/label-strong', V['accent/info'], 'hug'); link(t, indiceRoot.id) }
   const cols = F(h, 'cols', 'VERTICAL', 40)
   const L = F(cols, 'left', 'VERTICAL', 28), R = F(cols, 'right', 'VERTICAL', 28)
   const head = F(L, 'head', 'VERTICAL', 12)
   await T(head, isCat(p.name) ? p.name[0] + p.name.slice(1).toLowerCase() : p.name, '.documentation/display', V['ink/strong'], 'hug')
   await T(head, DESC[p.name], '.documentation/title', V['ink/muted'], 880)
-  const leg = F(L, 'legend', 'HORIZONTAL', 48, { pad: [24, 0, 0, 0] })
-  leg.strokes = [paint(V['divider/color/rule'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
-  for (const [lab, tiers] of [['SI LEGGE', ['documentation']], ['SI TRASCINA IN PAGINA', ['content', 'public', 'internal', 'structure']], ['INTERNO, NON SI USA DA SOLO', ['atom']]]) {
-    const c = F(leg, 'layer · ' + lab, 'VERTICAL', 10, { hug: true })
-    await T(c, lab, '.documentation/eyebrow-wide', V['ink/muted'], 'hug')
-    const r = F(c, 'pills', 'HORIZONTAL', 6, { hug: true })
-    for (const k of tiers) if (PILL[k]) { const pl = PILL[k].clone(); r.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
+  // al posto della legenda uguale su ogni page, CHE COSA c'è in questa (rilievo dell'utente, 28/09)
+  const conta = {}
+  const cam = (n, d) => { if (d > 9 || n.type === 'INSTANCE' || n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') return
+    const m = n.name.match(/^block — ([A-Z ]+) · (.+)$/); if (m) { if (m[1] !== 'DOCUMENTATION') conta[m[1]] = (conta[m[1]] || 0) + 1; return }
+    if (n.children) for (const c of n.children) cam(c, d + 1) }
+  for (const c of p.children) if (c !== h) cam(c, 0)
+  const tiers = Object.keys(conta)
+  if (tiers.length) {
+    const leg = F(L, 'tiers', 'HORIZONTAL', 12, { pad: [24, 0, 0, 0] }); leg.counterAxisAlignItems = 'CENTER'
+    leg.strokes = [paint(V['divider/color/rule'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
+    const ORD = ['CONTENT', 'COMPONENT', 'BUILDING BLOCK', 'STRUCTURE', 'ATOM']
+    for (const k of ORD.filter(k => conta[k])) {
+      const c = F(leg, 'tier · ' + k, 'HORIZONTAL', 6, { hug: true }); c.counterAxisAlignItems = 'CENTER'
+      if (PILL[TIER[k]]) { const pl = PILL[TIER[k]].clone(); c.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
+      await T(c, '× ' + conta[k], '.documentation/label-strong', V['ink/muted'], 'hug')
+    }
+    const COSA = { CONTENT: 'fasce di pagina già composte', COMPONENT: 'componenti da comporre in pagina', 'BUILDING BLOCK': 'building block: non si usano da soli, si inseriscono negli slot dei componenti', STRUCTURE: 'strutture che reggono la composizione', ATOM: 'atom: pezzi interni dei componenti, non si usano da soli' }
+    if (tiers.length === 1) await T(leg, 'Qui ci sono solo ' + COSA[tiers[0]] + '.', '.documentation/note', V['ink/muted'], 'hug')
   }
   // le categorie non hanno componenti (decisione dell'utente, 28/09): niente sommario vuoto
   const figli = p.children.filter(c => c !== h)
@@ -153,7 +160,7 @@ async function testata(p, catPage) {
     if (c.name.startsWith('guide · ')) await chip(w, 'Guida · ' + c.name.slice(8), c.id, V['tier/documentation/surface'], V['tier/documentation/border'])
     else await chip(w, c.name, c.id, V['tier/lane/surface'], V['tier/lane/border'])
   }
-  HEAD[p.id] = h.id; h.setSharedPluginData('posteit', 'right', R.id)
+  HEAD[p.id] = top.id; h.setSharedPluginData('posteit', 'right', R.id)
   return h
 }
 function posa(p, h) {
@@ -187,6 +194,12 @@ for (const x of pagine.filter(x => x.isCat)) {
     if (!nomi.length) nomi = TIER_NOMI(y.p, /^block — (BUILDING BLOCK|STRUCTURE) · (.+)$/)
     if (nomi.length) { const w = F(k, 'items', 'HORIZONTAL', 6, { wrap: 6 }); for (const c of nomi.slice(0, 10)) await chip(w, c.n, c.id, V['tier/public/surface'], V['tier/public/border']) }
   }
+}
+// la testata è un GROUP (rilievo dell'utente, 28/09: «facciamoli tutti così: group, quindi senza sfondo»)
+for (const x of pagine) {
+  x.h.x = 0; x.h.y = 0
+  const g = figma.group([...x.h.children], x.p); g.name = x.h.name; x.h.remove(); x.h = g
+  g.x = 0; g.y = 0
 }
 for (const x of pagine) out.push(x.p.name + ' Δ' + posa(x.p, x.h))
 return { out, pill: Object.keys(PILL).length }

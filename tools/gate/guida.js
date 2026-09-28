@@ -18,8 +18,12 @@ const T = {
   intro: g.children[0], chapter: cCfg, cfg: cCfg.children[2],
   bande: cUso.children[2], usoTab: cUso.children[3], pair: cDf.children[2], bp: cDf.children[cDf.children.length - 1],
 }
-const DOCPROP = (await figma.getNodeByIdAsync('23872:150114'))
+// le pillole sono l'atom `.doc-prop` (24093:327, nome + valore), lo stesso delle didascalie delle anatomie
+const DOCPROP = (await figma.getNodeByIdAsync('24093:327'))
 const variante = t => DOCPROP.children.find(c => c.name === 'type=' + t)
+const DK = Object.keys(DOCPROP.componentPropertyDefinitions)
+const KN = DK.find(k => k.startsWith('name')), KV = DK.find(k => k.startsWith('value')), KH = DK.find(k => k.startsWith('has-value'))
+const BOOL = { yes: true, true: true, on: true, no: false, false: false, off: false }
 // i nomi del sistema si scrivono fra apici inversi nelle specifiche (COPY.md): sulla tavola gli apici spariscono e il
 // nome esce in semibold, nello stesso corpo del testo
 async function testo(t, s) {
@@ -38,16 +42,32 @@ async function testo(t, s) {
     pezzi.forEach((p, k) => { if (k % 2 === 1 && p.length) t.setRangeFontName(i, i + p.length, forte); i += p.length })
   }
 }
+// «asse=valore» → rombo con il valore; un asse a valori sì/no (yes/no, true/false) è rombo + interruttore; «nome:on|off»
+// è un booleano di VISIBILITÀ, e ha l'occhio aperto o chiuso (rilievo dell'utente, 28/09); «slot:», «text:», «mode:» (la mazzetta dei modi di variabile)
 function chipNode(s) {
-  let tipo = 'variant', nome = s
+  let tipo = 'variant', nome = s, val = null
   if (/:on$/.test(s)) { tipo = 'boolean-on'; nome = s.slice(0, -3) }
   else if (/:off$/.test(s)) { tipo = 'boolean-off'; nome = s.slice(0, -4) }
   else if (/^slot:/.test(s)) { tipo = 'slot'; nome = s.slice(5) }
   else if (/^text:/.test(s)) { tipo = 'text'; nome = s.slice(5) }
+  else if (/^mode:/.test(s)) { tipo = 'mode'; nome = s.slice(5) }
+  else if (s.includes('=')) {
+    const [a, b] = s.split('='); nome = a
+    if (b.toLowerCase() in BOOL) tipo = BOOL[b.toLowerCase()] ? 'variant-on' : 'variant-off'; else val = b
+  }
   const i = variante(tipo).createInstance()
-  const k = Object.keys(i.componentProperties).find(k => k.startsWith('prop#'))
-  i.setProperties({ [k]: nome })
+  i.setProperties({ [KN]: nome, [KV]: val || '', [KH]: !!val })
   return i
+}
+// il titolo di una configurazione è il nome VERO della variante (rilievo dell'utente, 28/09: «non tradotto o
+// adattato»): i valori degli assi, e i booleani accesi per nome
+function nomeVero(v) {
+  const c = v.chip || []
+  const assi = c.filter(x => x.includes('=') && !(x.split('=')[1].toLowerCase() in BOOL)).map(x => x.split('=')[1])
+  const on = c.filter(x => /:on$/.test(x)).map(x => x.slice(0, -3)).concat(c.filter(x => x.includes('=') && BOOL[x.split('=')[1].toLowerCase()] === true).map(x => x.split('=')[0]))
+  const off = c.filter(x => /:off$/.test(x)).map(x => 'no ' + x.slice(0, -4)).concat(c.filter(x => x.includes('=') && BOOL[x.split('=')[1].toLowerCase()] === false).map(x => 'no ' + x.split('=')[0]))
+  const n = [...assi, ...on, ...off].join(' · ')
+  return n || v.set   // senza pillole: il nome del set
 }
 function riempiChip(frame, chips) { for (const c of [...frame.children]) c.remove(); for (const s of chips) frame.appendChild(chipNode(s)) }
 // i set si cercano su tutte le page: chiave = nome del set (o del componente senza set)
@@ -125,7 +145,9 @@ for (const S of SPECS) {
   if (pos) { pos.par.insertChild(pos.i, guida); if (pos.par.type === 'PAGE') { guida.x = pos.x; guida.y = pos.y } else { guida.layoutSizingHorizontal = 'FIXED'; guida.layoutSizingVertical = 'HUG' } } else { guida.x = 0; guida.y = 0 }
   // intro
   const intro = T.intro.clone(); guida.appendChild(intro)
-  await testo(intro.children[0], S.occhiello); await testo(intro.children[1], S.titolo); await testo(intro.children[2], S.intro)
+  // occhiello e titolo non ripetono la testata della page (rilievo dell'utente, 28/09: «perché ripetiamo "Button
+  // groups"? vale ovunque»): la guida dice di QUALE famiglia parla, col suo nome vero
+  await testo(intro.children[0], 'GUIDA'); await testo(intro.children[1], S.guida); await testo(intro.children[2], S.intro)
   const meta = intro.children[3]
   await testo(meta.children[0].children[1], S.classi || '—')
   const V = [], P = []
@@ -161,9 +183,9 @@ for (const S of SPECS) {
   griglia.layoutMode = 'HORIZONTAL'; griglia.layoutWrap = 'WRAP'; griglia.itemSpacing = GAP_C; griglia.counterAxisSpacing = 48
   griglia.layoutSizingHorizontal = 'FILL'; griglia.layoutSizingVertical = 'HUG'
   for (const v of cf.voci) {
-    const r = T.cfg.clone(); griglia.appendChild(r); r.name = 'config · ' + v.nome
+    const r = T.cfg.clone(); griglia.appendChild(r); r.name = 'config · ' + nomeVero(v)
     const lab = r.children[0], st = r.children[1]
-    await testo(lab.children[0], v.nome); riempiChip(lab.children[1], v.chip || []); await testo(lab.children[2], v.testo)
+    await testo(lab.children[0], nomeVero(v)); riempiChip(lab.children[1], v.chip || []); await testo(lab.children[2], v.testo)
     for (const k of [...st.children]) k.remove()
     const inst = istanza(v.set, v.valori)
     const col = CARD.find(c => inst.width <= c - 2 * PAD_S) || CARD[CARD.length - 1]
@@ -201,7 +223,7 @@ for (const S of SPECS) {
     for (const k of [...w.children].slice(1)) k.remove()
     const row = w.children[0]
     const voce = cf.voci.find(v => v.nome === rr.voce)
-    await testo(row.children[0].children[0], rr.voce)
+    await testo(row.children[0].children[0], voce ? nomeVero(voce) : rr.voce)
     riempiChip(row.children[0].children[1], voce ? voce.chip || [] : [])
     if (!row.children[0].children[1].children.length) row.children[0].children[1].visible = false
     await testo(row.children[1], rr.pagine); await testo(row.children[2], rr.perche)

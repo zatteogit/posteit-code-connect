@@ -1,130 +1,130 @@
 {
-  "page": "Popovers",
-  "guida": "popover",
-  "set": [
-    "popover"
-  ],
-  "occhiello": "OVERLAY  ·  COMPONENT",
-  "titolo": "Popovers",
-  "intro": "Il popover si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta, serve un modal. Si sceglie il lato con l’asse `placement` e, se serve, si accende il titolo con `has-title`.",
-  "classi": ".popover · .popover-title · .popover-content · .arrow",
-  "anatomia": {
-    "blocco": "popover anatomy",
-    "intro": "Il box con il testo e la freccia che punta al comando."
-  },
-  "configurazioni": {
-    "intro": "Quattro lati e un titolo facoltativo. Il lato dipende dallo spazio libero intorno al comando.",
-    "voci": [
-      {
-        "nome": "Popover sopra",
-        "set": "popover",
-        "valori": {
-          "placement": "top",
-          "has-title": false
-        },
-        "chip": [
-          "placement=top"
-        ],
-        "testo": "È il valore di default di `placement`, e nel kit il lato più usato."
-      },
-      {
-        "nome": "Popover sotto",
-        "set": "popover",
-        "valori": {
-          "placement": "bottom",
-          "has-title": false
-        },
-        "chip": [
-          "placement=bottom"
-        ],
-        "testo": "Si usa quando sopra non c’è spazio, per esempio a ridosso dell’header."
-      },
-      {
-        "nome": "Popover laterale",
-        "set": "popover",
-        "valori": {
-          "placement": "right",
-          "has-title": false
-        },
-        "chip": [
-          "placement=right"
-        ],
-        "testo": "Si usa per un comando a bordo pagina: il popover si apre verso il centro."
-      },
-      {
-        "nome": "Con titolo",
-        "set": "popover",
-        "valori": {
-          "placement": "top",
-          "has-title": true
-        },
-        "chip": [
-          "has-title:on"
-        ],
-        "testo": "Il titolo serve quando il testo, da solo, non basta a dire di che cosa parla."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Nessuna delle schermate censite mostra un popover.",
-    "righe": [
-      {
-        "voce": "Popover sopra",
-        "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
-        "perche": "Spiega un comando senza portare altrove."
-      },
-      {
-        "voce": "Con titolo",
-        "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
-        "perche": "Nel kit è la versione che si chiude con un clic fuori dal box."
-      }
-    ]
-  },
-  "bande": null,
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Scrivi poco: nel kit il testo sta in una colonna larga 140 px.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "popover",
-            "valori": {
-              "placement": "top",
-              "has-title": false
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Un paragrafo intero nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Scegli il lato che lascia in vista il comando e il testo intorno.",
-          "fonte": "Raccomandazione",
-          "esempio": {
-            "set": "popover",
-            "valori": {
-              "placement": "right",
-              "has-title": false
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima che l’utente possa usarlo.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Popovers",
+ "guida": "popover",
+ "set": [
+  "popover"
+ ],
+ "occhiello": "OVERLAY  ·  COMPONENT",
+ "titolo": "Popovers",
+ "intro": "Il popover si apre accanto a un comando per spiegarlo in due righe. Non porta azioni: se il testo chiede una scelta, serve un modal. Si sceglie il lato con l’asse `placement` e, se serve, si accende il titolo con `has-title`.",
+ "classi": ".popover · .popover-title · .popover-content · .arrow",
+ "anatomia": {
+  "blocco": "popover anatomy",
+  "intro": "Il box con il testo e la freccia che punta al comando."
+ },
+ "configurazioni": {
+  "intro": "Quattro lati e un titolo facoltativo. Il lato dipende dallo spazio libero intorno al comando.",
+  "voci": [
+   {
+    "nome": "Popover sopra",
+    "set": "popover",
+    "valori": {
+     "placement": "top",
+     "has-title": false
+    },
+    "chip": [
+     "placement=top"
     ],
-    "buone_pratiche": [
-      "Scrivi un titolo corto e un testo di una o due frasi.",
-      "Tieni aperto un popover per volta.",
-      "Il popover spiega e non avverte: per errori e avvisi ci sono i messaggi."
-    ]
-  }
+    "testo": "È il valore di default di `placement`, e nel kit il lato più usato."
+   },
+   {
+    "nome": "Popover sotto",
+    "set": "popover",
+    "valori": {
+     "placement": "bottom",
+     "has-title": false
+    },
+    "chip": [
+     "placement=bottom"
+    ],
+    "testo": "Si usa quando sopra non c’è spazio, per esempio a ridosso dell’header."
+   },
+   {
+    "nome": "Popover laterale",
+    "set": "popover",
+    "valori": {
+     "placement": "right",
+     "has-title": false
+    },
+    "chip": [
+     "placement=right"
+    ],
+    "testo": "Si usa per un comando a bordo pagina: il popover si apre verso il centro."
+   },
+   {
+    "nome": "Con titolo",
+    "set": "popover",
+    "valori": {
+     "placement": "top",
+     "has-title": true
+    },
+    "chip": [
+     "has-title:on"
+    ],
+    "testo": "Il titolo sta sopra il testo, separato da un filetto chiaro da bordo a bordo. Nel kit il CSS c’è ma nessuna pagina lo usa: tutti i popover sono di solo testo."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nessuna delle schermate censite mostra un popover.",
+  "righe": [
+   {
+    "voce": "Popover sopra",
+    "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
+    "perche": "Spiega un comando senza portare altrove."
+   },
+   {
+    "voce": "Con titolo",
+    "pagine": "Nessuna pagina: nel kit il popover compare solo nella vetrina dei componenti.",
+    "perche": "Nel kit è la versione che si chiude con un clic fuori dal box."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Scrivi poco: nel kit il testo sta in una colonna larga 140 px.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "popover",
+      "valori": {
+       "placement": "top",
+       "has-title": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Un paragrafo intero nel popover: diventa una colonna stretta e alta che copre ciò che spiega.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Scegli il lato che lascia in vista il comando e il testo intorno.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "popover",
+      "valori": {
+       "placement": "right",
+       "has-title": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima che l’utente possa usarlo.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Scrivi un titolo corto e un testo di una o due frasi.",
+   "Tieni aperto un popover per volta.",
+   "Il popover spiega e non avverte: per errori e avvisi ci sono i messaggi."
+  ]
+ }
 }

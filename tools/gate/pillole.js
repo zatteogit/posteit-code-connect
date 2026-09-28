@@ -4,13 +4,15 @@
 //   dell'esemplare (confronto senza maiuscole, trattini, spazi), o `asse=valore` di una variante;
 // - nei COMPORTAMENTI, per ogni caso: la configurazione dello stesso caso, letta dalla specifica (`__CASI__`,
 //   { '<id blocco anatomy>': [[{prop: valore}…] per caso] }), col valore vero sull'interruttore.
-// Il tipo della pillola viene dalla definizione: BOOLEAN → interruttore, VARIANT → rombo, TEXT → T, SLOT →
+// Il tipo della pillola viene dalla definizione: BOOLEAN (visibilità) → occhio, VARIANT a valori sì/no → rombo +
+// interruttore, VARIANT → rombo, TEXT → T, SLOT →
 // tratteggio, INSTANCE_SWAP → ⇄. Una seconda corsa toglie le righe e le rifà.
 const CASI = __CASI__
 const set = await figma.getNodeByIdAsync('24093:327')
 const V = Object.fromEntries(set.children.map(c => [c.name.replace('type=', ''), c]))
 const K = Object.keys(set.componentPropertyDefinitions), KN = K.find(k => k.startsWith('name')), KV = K.find(k => k.startsWith('value')), KH = K.find(k => k.startsWith('has-value'))
 const norm = s => s.toLowerCase().replace(/[\s_\-]/g, '')
+const BOOLV = { yes: true, true: true, on: true, no: false, false: false, off: false }
 const TIPO = { BOOLEAN: 'boolean-on', VARIANT: 'variant', TEXT: 'text', SLOT: 'slot', INSTANCE_SWAP: 'swap' }
 function pillola(tipo, nome, valore) {
   const p = (V[tipo] || V.text).createInstance(); p.name = 'prop · ' + nome
@@ -45,7 +47,8 @@ for (const b of blocchi) {
         const [a, val] = t.split('=')
         const hit = per[norm(a)]; if (!hit) continue
         const chiave = hit.nome + '=' + (val || ''); if (visti.has(chiave)) continue; visti.add(chiave)
-        pills.push(pillola(TIPO[hit.d.type], hit.nome, hit.d.type === 'VARIANT' ? (val || null) : null))
+        if (hit.d.type === 'VARIANT' && val && val.toLowerCase() in BOOLV) pills.push(pillola(BOOLV[val.toLowerCase()] ? 'variant-on' : 'variant-off', hit.nome, null))
+        else pills.push(pillola(TIPO[hit.d.type], hit.nome, hit.d.type === 'VARIANT' ? (val || null) : null))
       }
     }
     if (pills.length) { riga(body, pills); out.parti++; out.pillole += pills.length }
@@ -61,8 +64,9 @@ for (const b of blocchi) {
     const val = casi[i]; if (!val || !Object.keys(val).length) return
     const pills = []
     for (const [p, v] of Object.entries(val)) { const hit = per[norm(p)]; if (!hit) continue
-      const tipo = hit.d.type === 'BOOLEAN' ? (v === true || v === 'true' ? 'boolean-on' : 'boolean-off') : TIPO[hit.d.type]
-      pills.push(pillola(tipo, hit.nome, hit.d.type === 'VARIANT' ? v : hit.d.type === 'TEXT' ? v : null)) }
+      const vb = hit.d.type === 'VARIANT' && String(v).toLowerCase() in BOOLV
+      const tipo = hit.d.type === 'BOOLEAN' ? (v === true || v === 'true' ? 'boolean-on' : 'boolean-off') : vb ? (BOOLV[String(v).toLowerCase()] ? 'variant-on' : 'variant-off') : TIPO[hit.d.type]
+      pills.push(pillola(tipo, hit.nome, vb ? null : hit.d.type === 'VARIANT' ? v : hit.d.type === 'TEXT' ? v : null)) }
     const stage = c.findOne(n => n.name === 'stage'); if (pills.length) { riga(stage, pills); out.casi++ }
   })
 }

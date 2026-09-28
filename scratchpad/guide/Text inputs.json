@@ -1,239 +1,239 @@
 {
-  "page": "Text inputs",
-  "guida": "text-field",
-  "set": [
-    "text-field",
-    "text-field-otp",
-    "text-field-search",
-    "text-area"
-  ],
-  "occhiello": "INPUT  ·  COMPONENT",
-  "titolo": "Text inputs",
-  "intro": "I campi in cui si scrive. `text-field` è la base e si estende con le property (prefisso, suffisso, icona o bottone in coda, helper text) invece di moltiplicarsi in set diversi; accanto ci sono il campo OTP, la barra di ricerca e la text area. L’asse `state` descrive che cosa fa l’utente, l’asse `feedback` l’esito della validazione: sono due scelte distinte.",
-  "classi": ".form-group · .control-label · .form-control · .input-group-addon · .input-group-addon-decimals · .note · .has-error · .has-warning · .has-success · .form-otp · .form-searchbar",
-  "anatomia": {
-    "blocco": "text-field anatomy",
-    "intro": "Label sopra, campo con il solo bordo inferiore, addon ai lati e helper text sotto."
-  },
-  "configurazioni": {
-    "intro": "Otto configurazioni: le cinque di `text-field` usate nelle pagine e i tre campi specializzati.",
-    "voci": [
-      {
-        "nome": "Campo vuoto",
-        "set": "text-field",
-        "valori": {
-          "content": "none",
-          "feedback": "none",
-          "state": "default"
-        },
-        "chip": [
-          "content=none"
-        ],
-        "testo": "Label e linea, come lo trova chi compila. È la forma più frequente nei form."
-      },
-      {
-        "nome": "Prefisso e helper text",
-        "set": "text-field",
-        "valori": {
-          "content": "placeholder",
-          "has-prefix": true,
-          "has-supporting-text": true
-        },
-        "chip": [
-          "content=placeholder",
-          "has-prefix:on",
-          "has-supporting-text:on"
-        ],
-        "testo": "È il campo del telefono nei form: con `has-prefix` il «+39» sta fisso a sinistra, e con `has-supporting-text` l’helper text indica il formato prima che arrivi un errore."
-      },
-      {
-        "nome": "Errore",
-        "set": "text-field",
-        "valori": {
-          "content": "value",
-          "feedback": "error"
-        },
-        "chip": [
-          "content=value",
-          "feedback=error"
-        ],
-        "testo": "Con `feedback=error` il valore non ha superato la validazione: resta nel campo, e l’icona di esito compare nella label."
-      },
-      {
-        "nome": "Password",
-        "set": "text-field",
-        "valori": {
-          "content": "value",
-          "has-trailing-icon": true,
-          "has-button": true,
-          "has-link": false
-        },
-        "chip": [
-          "has-trailing-icon:on",
-          "has-button:on",
-          "has-link:off"
-        ],
-        "testo": "È il campo del login: con `has-button` compare in coda il bottone con l’occhio, che mostra o nasconde il testo."
-      },
-      {
-        "nome": "Disabilitato",
-        "set": "text-field",
-        "valori": {
-          "state": "disabled",
-          "content": "value"
-        },
-        "chip": [
-          "state=disabled"
-        ],
-        "testo": "Con `state=disabled` il dato si vede ma qui non si modifica, come un valore già certificato."
-      },
-      {
-        "nome": "Codice OTP",
-        "set": "text-field-otp",
-        "valori": {
-          "status": "default",
-          "feedback": "none",
-          "has-supporting-text": true
-        },
-        "chip": [
-          "has-supporting-text:on"
-        ],
-        "testo": "Otto caselle, una cifra ciascuna, e un helper text che conta i tentativi. Si usa solo per codici ricevuti via SMS o app."
-      },
-      {
-        "nome": "Barra di ricerca",
-        "set": "text-field-search",
-        "valori": {
-          "state": "default"
-        },
-        "chip": [
-          "state=default"
-        ],
-        "testo": "Sta in testa alle pagine indice: è alta 60 px, a forma di pill, con il bottone della lente. È un set a sé, `text-field-search`, non un `text-field` con un’icona."
-      },
-      {
-        "nome": "Text area",
-        "set": "text-area",
-        "valori": {
-          "content": "placeholder",
-          "state": "default"
-        },
-        "chip": [
-          "content=placeholder"
-        ],
-        "testo": "Per il testo libero: bordo su tutti i lati e sei righe visibili, così si capisce quanto spazio c’è."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "`text-field` compare in 7 pagine e la barra di ricerca in 5; il campo OTP e la text area non compaiono in nessuna pagina, e il kit li mostra solo nella vetrina dei form.",
-    "righe": [
-      {
-        "voce": "Campo vuoto",
-        "pagine": "Bacheca, Form Funnel, Form Base, Vol Accordion: 4 pagine.",
-        "perche": "È lo stato di partenza di ogni form."
-      },
-      {
-        "voce": "Prefisso e helper text",
-        "pagine": "Form Funnel, Landing, Premium, Vol Accordion: 4 pagine.",
-        "perche": "Form e landing chiedono il telefono, e il formato va detto prima."
-      },
-      {
-        "voce": "Errore",
-        "pagine": "Form Funnel, Vol Accordion: 2 pagine.",
-        "perche": "Nei flussi l’errore arriva dopo l’invio, sul valore già scritto."
-      },
-      {
-        "voce": "Password",
-        "pagine": "Login: 1 pagina.",
-        "perche": "Mostrare la password evita di riscriverla alla cieca."
-      },
-      {
-        "voce": "Disabilitato",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "Nessuna pagina blocca un campo: serve solo per dati che l’utente non può modificare."
-      },
-      {
-        "voce": "Codice OTP",
-        "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
-        "perche": "Serve nei passaggi di verifica, che le pagine del kit non hanno."
-      },
-      {
-        "voce": "Barra di ricerca",
-        "pagine": "Homepage, Assistenza, Bacheca, Documentale, Glossario: 5 pagine.",
-        "perche": "Sta dove l’utente cerca prima di navigare: home, assistenza, archivi."
-      },
-      {
-        "voce": "Text area",
-        "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
-        "perche": "Nessun form del kit chiede testo libero."
-      }
-    ]
-  },
-  "bande": null,
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Indica il formato atteso nell’helper text, prima che l’utente scriva.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "text-field",
-            "valori": {
-              "content": "placeholder",
-              "has-supporting-text": true
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Affidare il formato al solo placeholder: sparisce alla prima cifra, proprio quando servirebbe.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "In errore lascia il valore nel campo: l’utente corregge, non ricomincia.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "text-field",
-            "valori": {
-              "content": "value",
-              "feedback": "error"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Svuotare il campo in errore: si perde anche la parte giusta, e non si vede più che cosa correggere.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Metti prefissi, valute e unità negli addon, con `has-prefix` e `has-suffix`, fuori dal testo inserito.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "text-field",
-            "valori": {
-              "content": "placeholder",
-              "has-suffix": true
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Far scrivere «€» o «+39» nel campo: il valore arriva sporco, e ognuno lo scrive a modo suo.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Text inputs",
+ "guida": "text-field",
+ "set": [
+  "text-field",
+  "text-field-otp",
+  "text-field-search",
+  "text-area"
+ ],
+ "occhiello": "INPUT  ·  COMPONENT",
+ "titolo": "Text inputs",
+ "intro": "I campi in cui si scrive. `text-field` è la base e si estende con le property (prefisso, suffisso, icona o bottone in coda, helper text) invece di moltiplicarsi in set diversi; accanto ci sono il campo OTP, la barra di ricerca e la text area. L’asse `state` descrive che cosa fa l’utente, l’asse `feedback` l’esito della validazione: sono due scelte distinte.",
+ "classi": ".form-group · .control-label · .form-control · .input-group-addon · .input-group-addon-decimals · .note · .has-error · .has-warning · .has-success · .form-otp · .form-searchbar",
+ "anatomia": {
+  "blocco": "text-field anatomy",
+  "intro": "Label sopra, campo con il solo bordo inferiore, addon ai lati e helper text sotto."
+ },
+ "configurazioni": {
+  "intro": "Otto configurazioni: le cinque di `text-field` usate nelle pagine e i tre campi specializzati. Nel kit la label si comporta in due modi, e la sceglie il form, non il campo. Di solito resta fissa fuori dal campo, e dentro, sotto la label, c’è il placeholder con l’esempio (`content=placeholder`). In alcuni form (quattro pagine del kit, classe .form-group-abs) è invece flottante: sta dentro il campo come un placeholder e, al focus o quando il campo è pieno, sale sopra e rimpicciolisce. In Figma oggi c’è solo la label fissa.",
+  "voci": [
+   {
+    "nome": "Campo vuoto",
+    "set": "text-field",
+    "valori": {
+     "content": "none",
+     "feedback": "none",
+     "state": "default"
+    },
+    "chip": [
+     "content=none"
     ],
-    "buone_pratiche": [
-      "Tieni la label sopra e sempre visibile: il placeholder è un esempio, non un nome.",
-      "In focus il bordo inferiore diventa blu e spesso 2 px; il focus ring arancione compare solo navigando da tastiera.",
-      "Per cercare usa `text-field-search`: altezza, forma e bottone cambiano insieme.",
-      "Nel campo OTP le caselle distano 4 px fino a sm e 8 px da md, così entrano anche nella colonna più stretta."
-    ]
-  }
+    "testo": "Label e linea, come lo trova chi compila. È la forma più frequente nei form."
+   },
+   {
+    "nome": "Prefisso e helper text",
+    "set": "text-field",
+    "valori": {
+     "content": "placeholder",
+     "has-prefix": true,
+     "has-supporting-text": true
+    },
+    "chip": [
+     "content=placeholder",
+     "has-prefix:on",
+     "has-supporting-text:on"
+    ],
+    "testo": "È il campo del telefono nei form: con `has-prefix` il «+39» sta fisso a sinistra, e con `has-supporting-text` l’helper text indica il formato prima che arrivi un errore."
+   },
+   {
+    "nome": "Errore",
+    "set": "text-field",
+    "valori": {
+     "content": "value",
+     "feedback": "error"
+    },
+    "chip": [
+     "content=value",
+     "feedback=error"
+    ],
+    "testo": "Con `feedback=error` il valore non ha superato la validazione: resta nel campo, e l’icona di esito compare nella label."
+   },
+   {
+    "nome": "Password",
+    "set": "text-field",
+    "valori": {
+     "content": "value",
+     "has-trailing-icon": true,
+     "has-button": true,
+     "has-link": false
+    },
+    "chip": [
+     "has-trailing-icon:on",
+     "has-button:on",
+     "has-link:off"
+    ],
+    "testo": "È il campo del login: con `has-button` compare in coda il bottone con l’occhio, che mostra o nasconde il testo."
+   },
+   {
+    "nome": "Disabilitato",
+    "set": "text-field",
+    "valori": {
+     "state": "disabled",
+     "content": "value"
+    },
+    "chip": [
+     "state=disabled"
+    ],
+    "testo": "Con `state=disabled` il dato si vede ma qui non si modifica, come un valore già certificato."
+   },
+   {
+    "nome": "Codice OTP",
+    "set": "text-field-otp",
+    "valori": {
+     "status": "default",
+     "feedback": "none",
+     "has-supporting-text": true
+    },
+    "chip": [
+     "has-supporting-text:on"
+    ],
+    "testo": "Otto caselle, una cifra ciascuna, e un helper text che conta i tentativi. Si usa solo per codici ricevuti via SMS o app."
+   },
+   {
+    "nome": "Barra di ricerca",
+    "set": "text-field-search",
+    "valori": {
+     "state": "default"
+    },
+    "chip": [
+     "state=default"
+    ],
+    "testo": "Sta in testa alle pagine indice: è alta 60 px, a forma di pill, con il bottone della lente. È un set a sé, `text-field-search`, non un `text-field` con un’icona."
+   },
+   {
+    "nome": "Text area",
+    "set": "text-area",
+    "valori": {
+     "content": "placeholder",
+     "state": "default"
+    },
+    "chip": [
+     "content=placeholder"
+    ],
+    "testo": "Per il testo libero: bordo su tutti i lati e sei righe visibili, così si capisce quanto spazio c’è."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "`text-field` compare in 7 pagine e la barra di ricerca in 5; il campo OTP e la text area non compaiono in nessuna pagina, e il kit li mostra solo nella vetrina dei form.",
+  "righe": [
+   {
+    "voce": "Campo vuoto",
+    "pagine": "Bacheca, Form Funnel, Form Base, Vol Accordion: 4 pagine.",
+    "perche": "È lo stato di partenza di ogni form."
+   },
+   {
+    "voce": "Prefisso e helper text",
+    "pagine": "Form Funnel, Landing, Premium, Vol Accordion: 4 pagine.",
+    "perche": "Form e landing chiedono il telefono, e il formato va detto prima."
+   },
+   {
+    "voce": "Errore",
+    "pagine": "Form Funnel, Vol Accordion: 2 pagine.",
+    "perche": "Nei flussi l’errore arriva dopo l’invio, sul valore già scritto."
+   },
+   {
+    "voce": "Password",
+    "pagine": "Login: 1 pagina.",
+    "perche": "Mostrare la password evita di riscriverla alla cieca."
+   },
+   {
+    "voce": "Disabilitato",
+    "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+    "perche": "Nessuna pagina blocca un campo: serve solo per dati che l’utente non può modificare."
+   },
+   {
+    "voce": "Codice OTP",
+    "pagine": "Nessuna pagina: il kit lo mostra solo nella vetrina dei form.",
+    "perche": "Serve nei passaggi di verifica, che le pagine del kit non hanno."
+   },
+   {
+    "voce": "Barra di ricerca",
+    "pagine": "Homepage, Assistenza, Bacheca, Documentale, Glossario: 5 pagine.",
+    "perche": "Sta dove l’utente cerca prima di navigare: home, assistenza, archivi."
+   },
+   {
+    "voce": "Text area",
+    "pagine": "Nessuna pagina: il kit la mostra solo nella vetrina dei form.",
+    "perche": "Nessun form del kit chiede testo libero."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Indica il formato atteso nell’helper text, prima che l’utente scriva.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "placeholder",
+       "has-supporting-text": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Affidare il formato al solo placeholder: sparisce alla prima cifra, proprio quando servirebbe.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "In errore lascia il valore nel campo: l’utente corregge, non ricomincia.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "value",
+       "feedback": "error"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Svuotare il campo in errore: si perde anche la parte giusta, e non si vede più che cosa correggere.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Metti prefissi, valute e unità negli addon, con `has-prefix` e `has-suffix`, fuori dal testo inserito.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "text-field",
+      "valori": {
+       "content": "placeholder",
+       "has-suffix": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Far scrivere «€» o «+39» nel campo: il valore arriva sporco, e ognuno lo scrive a modo suo.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Tieni la label sopra e sempre visibile: il placeholder è un esempio, non un nome.",
+   "In focus il bordo inferiore diventa blu e spesso 2 px; il focus ring arancione compare solo navigando da tastiera.",
+   "Per cercare usa `text-field-search`: altezza, forma e bottone cambiano insieme.",
+   "Nel campo OTP le caselle distano 4 px fino a sm e 8 px da md, così entrano anche nella colonna più stretta."
+  ]
+ }
 }

@@ -1,174 +1,174 @@
 {
-  "page": "Modals",
-  "guida": "modal",
-  "set": [
-    "modal"
-  ],
-  "occhiello": "OVERLAY  ·  COMPONENT",
-  "titolo": "Modals",
-  "intro": "Il modal interrompe la pagina per chiedere una decisione o far leggere un’informazione prima di proseguire. È una famiglia sola: con l’asse `size` si sceglie la misura, con l’asse `basic` la forma dell’header. Il contenuto va negli slot `Body` e `Actions`.",
-  "classi": ".modal · .modal-dialog · .modal-lg · .modal-basic · .modal-header · .modal-body · .modal-footer",
-  "anatomia": {
-    "blocco": "modal anatomy",
-    "intro": "Il modal base con header, body e azioni; sotto, lo scrim che copre la pagina."
-  },
-  "configurazioni": {
-    "intro": "Cinque configurazioni: due misure, due forme di header, il modal senza header e la resa a xs. Il valore `lg` esiste solo da md: a una larghezza minore sarebbe identico alla base.",
-    "voci": [
-      {
-        "nome": "Base",
-        "set": "modal",
-        "valori": {
-          "size": "default",
-          "basic": "false",
-          "breakpoint": "sm-md-lg"
-        },
-        "chip": [
-          "size=default"
-        ],
-        "testo": "Il modal di partenza: header giallo con titolo e chiusura, body e azioni in fondo. Da sm è largo 600 px."
-      },
-      {
-        "nome": "Largo",
-        "set": "modal",
-        "valori": {
-          "size": "lg",
-          "basic": "false",
-          "breakpoint": "md-lg"
-        },
-        "chip": [
-          "size=lg"
-        ],
-        "testo": "Con `size=lg` il modal è largo 900 px da md. Serve quando il contenuto chiede spazio: un elenco, una tabella, una mappa."
-      },
-      {
-        "nome": "Header essenziale",
-        "set": "modal",
-        "valori": {
-          "size": "lg",
-          "basic": "true",
-          "breakpoint": "md-lg"
-        },
-        "chip": [
-          "basic=true"
-        ],
-        "testo": "Con `basic=true` l’header perde il fondo giallo e si avvicina al body, e le azioni spariscono. Si usa quando il modal informa e non chiede niente."
-      },
-      {
-        "nome": "Senza header",
-        "set": "modal",
-        "valori": {
-          "size": "default",
-          "basic": "false",
-          "breakpoint": "sm-md-lg",
-          "show-header": false
-        },
-        "chip": [
-          "show-header:off"
-        ],
-        "testo": "Con la property `show-header` spenta restano body e azioni, e il testo è centrato. È la forma per un messaggio breve, come quello del login."
-      },
-      {
-        "nome": "Modal a xs",
-        "set": "modal",
-        "valori": {
-          "size": "default",
-          "basic": "false",
-          "breakpoint": "xs"
-        },
-        "chip": [
-          "breakpoint=xs"
-        ],
-        "testo": "La variante `breakpoint=xs` occupa tutta la larghezza meno 10 px di margine per lato, e ha un’ombra più corta."
-      }
-    ]
-  },
-  "uso": {
-    "intro": "Nessuna delle schermate censite mostra un modal: si apre sopra la pagina, e il censimento fotografa le pagine a riposo.",
-    "righe": [
-      {
-        "voce": "Base",
-        "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-        "perche": "Il kit lo usa come modal d’esempio dei form."
-      },
-      {
-        "voce": "Header essenziale",
-        "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-        "perche": "Nel kit si apre, nella misura larga, dalla ricerca delle spedizioni."
-      },
-      {
-        "voce": "Senza header",
-        "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
-        "perche": "Nel kit si apre dalla pagina di login."
-      }
-    ]
-  },
-  "bande": {
-    "xs": "Full width, con 10 px di margine per lato e un’ombra più corta.",
-    "sm": "Largo 600 px e centrato, con l’ombra piena.",
-    "md": "Largo 600 px, oppure 900 px con `size=lg`.",
-    "lg": "Come md."
-  },
-  "da_fare": {
-    "intro": null,
-    "coppie": [
-      {
-        "fare": {
-          "testo": "Scegli `size=lg` solo quando il contenuto chiede spazio, e solo da md.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "modal",
-            "valori": {
-              "size": "lg",
-              "basic": "false",
-              "breakpoint": "md-lg"
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Un modal largo per un messaggio di due righe: i lati restano vuoti e il testo si perde al centro.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Metti i bottoni nello slot `Actions`, con l’azione principale per ultima.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        },
-        "evitare": {
-          "testo": "Bottoni dentro il body: il modal perde il footer delle azioni e l’utente deve cercare come uscire.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      },
-      {
-        "fare": {
-          "testo": "Per un messaggio breve spegni `show-header` e centra il testo, come nel login.",
-          "fonte": "Dal kit",
-          "esempio": {
-            "set": "modal",
-            "valori": {
-              "size": "default",
-              "basic": "false",
-              "breakpoint": "sm-md-lg",
-              "show-header": false
-            }
-          }
-        },
-        "evitare": {
-          "testo": "Togliere l’header a un modal che chiede una decisione: senza titolo l’utente non capisce che cosa sta confermando.",
-          "fonte": "Raccomandazione",
-          "esempio": null
-        }
-      }
+ "page": "Modals",
+ "guida": "modal",
+ "set": [
+  "modal"
+ ],
+ "occhiello": "OVERLAY  ·  COMPONENT",
+ "titolo": "Modals",
+ "intro": "Il modal interrompe la pagina per chiedere una decisione o far leggere un’informazione prima di proseguire. È una famiglia sola: con l’asse `size` si sceglie la misura, con l’asse `basic` la forma dell’header. Il contenuto va negli slot `Body` e `Actions`.",
+ "classi": ".modal · .modal-dialog · .modal-lg · .modal-basic · .modal-header · .modal-body · .modal-footer",
+ "anatomia": {
+  "blocco": "modal anatomy",
+  "intro": "Il modal base con header, body e azioni; sotto, lo scrim che copre la pagina."
+ },
+ "configurazioni": {
+  "intro": "Cinque configurazioni: due misure, due forme di header, il modal senza header e la resa a xs. Il valore `lg` esiste solo da md: a una larghezza minore sarebbe identico alla base.",
+  "voci": [
+   {
+    "nome": "Base",
+    "set": "modal",
+    "valori": {
+     "size": "default",
+     "basic": "false",
+     "breakpoint": "sm-md-lg"
+    },
+    "chip": [
+     "size=default"
     ],
-    "buone_pratiche": [
-      "Scegli il valore di `breakpoint` come quello della tavola: `xs` sotto 768 px, `sm-md-lg` da 768 px, `md-lg` per il modal largo da 992 px.",
-      "Apri un modal per volta, sopra lo scrim con `type=modal`.",
-      "Scrivi nel titolo che cosa si decide o si legge, non «Attenzione».",
-      "Lascia sempre la chiusura in alto: è l’uscita per chi ha aperto il modal per sbaglio."
-    ]
-  }
+    "testo": "Il modal di partenza: header giallo con titolo e chiusura, body e azioni in fondo. Da sm è largo 600 px."
+   },
+   {
+    "nome": "Largo",
+    "set": "modal",
+    "valori": {
+     "size": "lg",
+     "basic": "false",
+     "breakpoint": "md-lg"
+    },
+    "chip": [
+     "size=lg"
+    ],
+    "testo": "Con `size=lg` il modal è largo 900 px da md. Serve quando il contenuto chiede spazio: un elenco, una tabella, una mappa."
+   },
+   {
+    "nome": "Header essenziale",
+    "set": "modal",
+    "valori": {
+     "size": "lg",
+     "basic": "true",
+     "breakpoint": "md-lg"
+    },
+    "chip": [
+     "basic=true"
+    ],
+    "testo": "Con `basic=true` l’header perde il fondo giallo e tiene solo una riga di categoria in grigio (nel kit «Ufficio Postale»); il titolo vero è un titolo di sezione, in cima al body. È il modal della ricerca uffici."
+   },
+   {
+    "nome": "Senza header",
+    "set": "modal",
+    "valori": {
+     "size": "default",
+     "basic": "false",
+     "breakpoint": "sm-md-lg",
+     "show-header": false
+    },
+    "chip": [
+     "show-header:off"
+    ],
+    "testo": "Con la property `show-header` spenta restano body e azioni, e il testo è centrato. È la forma per un messaggio breve, come quello del login."
+   },
+   {
+    "nome": "Modal a xs",
+    "set": "modal",
+    "valori": {
+     "size": "default",
+     "basic": "false",
+     "breakpoint": "xs"
+    },
+    "chip": [
+     "breakpoint=xs"
+    ],
+    "testo": "La variante `breakpoint=xs` occupa tutta la larghezza meno 10 px di margine per lato, e ha un’ombra più corta."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nessuna delle schermate censite mostra un modal: si apre sopra la pagina, e il censimento fotografa le pagine a riposo.",
+  "righe": [
+   {
+    "voce": "Base",
+    "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
+    "perche": "Il kit lo usa come modal d’esempio dei form."
+   },
+   {
+    "voce": "Header essenziale",
+    "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
+    "perche": "Nel kit si apre, nella misura larga, dalla ricerca delle spedizioni."
+   },
+   {
+    "voce": "Senza header",
+    "pagine": "Nessuna schermata: il modal si apre sopra la pagina.",
+    "perche": "Nel kit si apre dalla pagina di login."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Full width, con 10 px di margine per lato e un’ombra più corta.",
+  "sm": "Largo 600 px e centrato, con l’ombra piena.",
+  "md": "Largo 600 px, oppure 900 px con `size=lg`.",
+  "lg": "Come md."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Scegli `size=lg` solo quando il contenuto chiede spazio, e solo da md.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "modal",
+      "valori": {
+       "size": "lg",
+       "basic": "false",
+       "breakpoint": "md-lg"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Un modal largo per un messaggio di due righe: i lati restano vuoti e il testo si perde al centro.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Metti i bottoni nello slot `Actions`, con l’azione principale per ultima.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    },
+    "evitare": {
+     "testo": "Bottoni dentro il body: il modal perde il footer delle azioni e l’utente deve cercare come uscire.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Per un messaggio breve spegni `show-header` e centra il testo, come nel login.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "modal",
+      "valori": {
+       "size": "default",
+       "basic": "false",
+       "breakpoint": "sm-md-lg",
+       "show-header": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Togliere l’header a un modal che chiede una decisione: senza titolo l’utente non capisce che cosa sta confermando.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Scegli il valore di `breakpoint` come quello della tavola: `xs` sotto 768 px, `sm-md-lg` da 768 px, `md-lg` per il modal largo da 992 px.",
+   "Apri un modal per volta, sopra lo scrim con `type=modal`.",
+   "Scrivi nel titolo che cosa si decide o si legge, non «Attenzione».",
+   "Lascia sempre la chiusura in alto: è l’uscita per chi ha aperto il modal per sbaglio."
+  ]
+ }
 }

@@ -39,7 +39,7 @@ async function etichetta(nodo, campo, val) {
   const v = await figma.variables.getVariableByIdAsync(id); if (!v) return fmt(val)
   const r = []; for (const m of BANDE) r.push(await risolvi(v, m.modeId))
   if (r.some(x => typeof x !== 'number') || r.every(x => x === r[0])) return fmt(val)
-  const out = [fmt(r[0])]; for (let k = 1; k < r.length; k++) if (r[k] !== r[k - 1]) out.push(BANDE[k].name + ' ' + fmt(r[k]))
+  const out = [BANDE[0].name + ' ' + fmt(r[0])]; for (let k = 1; k < r.length; k++) if (r[k] !== r[k - 1]) out.push(BANDE[k].name + ' ' + fmt(r[k]))
   return out.join(' · ')
 }
 const dip = n => (n.fills && n.fills.some && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0)) || (n.strokes && n.strokes.length)
@@ -50,6 +50,30 @@ function superficie(i) {
   const q = [i]
   while (q.length) { const n = q.shift(); for (const c of (n.children || [])) { if (c.visible === false || c.type === 'INSTANCE') continue; if (auto(c) && dip(c)) return c; if (c.children) q.push(c) } }
   return auto(i) ? i : null
+}
+// la legenda dei colori, una per anatomia, sotto l'esemplare (rilievo dell'utente, 28/09: «una piccola legenda colore
+// margin, padding, vale ovunque»)
+const ST = {}; for (const x of await figma.getLocalTextStylesAsync()) ST[x.name] = x
+let INK = null; for (const c of await figma.variables.getLocalVariableCollectionsAsync()) if (c.name === '.Documentation') for (const id of c.variableIds) { const v = await figma.variables.getVariableByIdAsync(id); if (v.name === 'ink/muted') INK = v }
+const tintaDi = V => JSON.parse(JSON.stringify(V.findOne(n => n.name === 'fondo').fills))
+const bordoDi = V => { const b = V.findOne(n => n.name === 'badge'); return JSON.parse(JSON.stringify(b.fills)) }
+async function legenda(sp) {
+  const par = sp.parent; if (!par || !par.layoutMode || par.layoutMode === 'NONE') return
+  const old = par.children.find(c => c.name === 'legenda misure'); if (old) old.remove()
+  const L = figma.createAutoLayout('HORIZONTAL'); L.name = 'legenda misure'; L.fills = []; L.itemSpacing = 16; L.counterAxisAlignItems = 'CENTER'; L.clipsContent = false
+  par.insertChild(par.children.indexOf(sp) + 1, L)
+  const voce = async (nome, disegna) => {
+    const v = figma.createAutoLayout('HORIZONTAL'); v.name = nome; v.fills = []; v.itemSpacing = 6; v.counterAxisAlignItems = 'CENTER'; L.appendChild(v)
+    disegna(v)
+    const t = figma.createText(); v.appendChild(t); const st = ST['.documentation/note']
+    if (st) { await t.setTextStyleIdAsync(st.id); await figma.loadFontAsync(t.fontName) } else await figma.loadFontAsync(t.fontName)
+    t.characters = nome; if (INK) t.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', INK)]
+  }
+  const quadro = (V) => v => { const r = figma.createRectangle(); v.appendChild(r); r.resize(14, 14); r.cornerRadius = 2; r.fills = tintaDi(V); r.strokes = bordoDi(V); r.strokeWeight = 1; r.strokeAlign = 'INSIDE' }
+  await voce('padding', quadro(V_BAND))
+  await voce('gap e margini', quadro(V_GAP))
+  await voce('raggio', v => { const e = figma.createEllipse(); v.appendChild(e); e.resize(14, 14); e.fills = []; e.strokes = bordoDi(V_RAD); e.strokeWeight = 1; e.dashPattern = [2, 2] })
+  L.layoutSizingHorizontal = 'HUG'; L.layoutSizingVertical = 'HUG'
 }
 const blocchi = []
 if (BLOCCHI) for (const id of BLOCCHI) blocchi.push(await figma.getNodeByIdAsync(id))
@@ -62,7 +86,7 @@ for (const b of blocchi) {
   const inst = sp.children.find(k => k.layoutPositioning !== 'ABSOLUTE'); if (!inst) continue
   const sb = sp.absoluteBoundingBox
   // le etichette di due fasce vicine si sovrappongono: la seconda si sposta verso un capo della fascia
-  const posate = []
+  const posate = [], fatte = []
   const urta = (r) => posate.some(p => r.x < p.x + p.w && p.x < r.x + r.w && r.y < p.y + p.h && p.y < r.y + r.h)
   const fascia = (V, nome, x, y, w, h, val) => {
     if (w < 1 || h < 1) return 0
@@ -72,29 +96,35 @@ for (const b of blocchi) {
     const bg = m.findOne(n => n.name === 'badge')
     const rett = () => { const r = bg.absoluteBoundingBox; return { x: r.x - sb.x, y: r.y - sb.y, w: r.width, h: r.height } }
     for (const a of ['CENTER', 'MIN', 'MAX']) { try { m.primaryAxisAlignItems = a } catch (e) {} ; if (!urta(rett())) break }
-    posate.push(rett())
+    posate.push(rett()); fatte.push({ m, V, x, y, w, h, val: typeof val === 'string' ? val : fmt(val) })
     return 1
   }
+  // il raggio: niente quando è pieno (pill, cerchio: si vede da sé, e sui pezzi piccoli affollava — rilievo
+  // dell'utente, 28/09); altrimenti un cerchio discreto, tratteggiato, e l'etichetta COLLEGATA all'arco da un filo
   const raggio = async (nodo) => {
     const r0 = typeof nodo.cornerRadius === 'number' ? nodo.cornerRadius : nodo.topLeftRadius
     if (!(r0 > 0)) return 0
-    const bb = nodo.absoluteBoundingBox, r = Math.min(r0, bb.height / 2, bb.width / 2)
-    const x0 = bb.x - sb.x, y0 = bb.y - sb.y
+    const bb = nodo.absoluteBoundingBox
+    if (r0 >= Math.min(bb.height, bb.width) / 2 - 0.5) return 0
+    const r = r0, x0 = bb.x - sb.x, y0 = bb.y - sb.y
+    const tinta = ARC ? [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', ARC)] : []
     const a = figma.createEllipse(); sp.appendChild(a); a.layoutPositioning = 'ABSOLUTE'; a.name = 'misura · cerchio del raggio'
     a.resize(2 * r, 2 * r); a.x = x0; a.y = y0; a.fills = []
-    a.strokes = ARC ? [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', ARC)] : a.strokes
-    a.strokeWeight = 1.5; a.strokeAlign = 'CENTER'
+    a.strokes = tinta; a.strokeWeight = 1; a.strokeAlign = 'CENTER'; a.dashPattern = [2, 2]; a.opacity = 0.7
     const m = V_RAD.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · raggio'
     const k = Object.keys(m.componentProperties).find(k => k.startsWith('value'))
-    m.setProperties({ [k]: 'r ' + (r0 >= Math.min(bb.height, bb.width) / 2 ? 'pieno' : await etichetta(nodo, 'topLeftRadius', r0)) })
-    m.x = x0 - m.width - 2; m.y = y0 - m.height - 2
+    m.setProperties({ [k]: 'r ' + await etichetta(nodo, 'topLeftRadius', r0) })
+    const px = x0 + r - r / Math.SQRT2, py = y0 + r - r / Math.SQRT2   // il punto dell'arco a 45°
+    m.x = px - 14 - m.width; m.y = py - 14 - m.height
+    const l = figma.createLine(); sp.appendChild(l); l.layoutPositioning = 'ABSOLUTE'; l.name = 'misura · filo del raggio'
+    l.resize(14 * Math.SQRT2, 0); l.x = px; l.y = py; l.rotation = 135; l.strokes = tinta; l.strokeWeight = 1
     return 1
   }
   // le foto si schiariscono: sopra un'immagine piena le misure non si leggono
   const cammina = (n, f) => { f(n); for (const c of (n.children || [])) cammina(c, f) }
   cammina(inst, n => { if (n.fills && n.fills !== figma.mixed && n.fills.some && n.fills.some(p => p.type === 'IMAGE')) n.fills = n.fills.map(p => p.type === 'IMAGE' ? Object.assign({}, p, { opacity: 0.35 }) : p) })
   const s0 = superficie(inst)
-  if (!s0) { const n = await raggio(inst); conta[n ? 'solo raggio' : 'niente'] = (conta[n ? 'solo raggio' : 'niente'] || 0) + 1; continue }
+  if (!s0) { const n = await raggio(inst); if (n) await legenda(sp); conta[n ? 'solo raggio' : 'niente'] = (conta[n ? 'solo raggio' : 'niente'] || 0) + 1; continue }
   let s = s0
   const vuoto = n => !n.paddingTop && !n.paddingBottom && !n.paddingLeft && !n.paddingRight && !n.itemSpacing
   for (let d = 0; d < 4 && vuoto(s); d++) { const f = vivi(s); if (f.length !== 1 || !auto(f[0]) || f[0].type === 'INSTANCE') break; s = f[0] }
@@ -105,6 +135,10 @@ for (const b of blocchi) {
   if (s.paddingBottom > 0) n += fascia(V_BAND, 'padding bottom', X, Y + H - s.paddingBottom, W, s.paddingBottom, await etichetta(s, 'paddingBottom', s.paddingBottom))
   if (s.paddingLeft > 0) n += fascia(V_BAND, 'padding left', X, Y + s.paddingTop, s.paddingLeft, H - s.paddingTop - s.paddingBottom, await etichetta(s, 'paddingLeft', s.paddingLeft))
   if (s.paddingRight > 0) n += fascia(V_BAND, 'padding right', X + W - s.paddingRight, Y + s.paddingTop, s.paddingRight, H - s.paddingTop - s.paddingBottom, await etichetta(s, 'paddingRight', s.paddingRight))
+  // la stessa etichetta sui quattro lati affolla e copre il contenuto (rilievo dell'utente, 28/09): si scrive una volta
+  // sola, sulla fascia in alto; le altre fasce uguali restano senza badge
+  { const top = fatte.find(f => f.m.name === 'misura · padding top')
+    if (top) for (const f of fatte) if (f !== top && /^misura · padding (bottom|left|right)$/.test(f.m.name) && f.val === top.val) { const bg = f.m.findOne(k => k.name === 'badge'); if (bg) bg.visible = false } }
   // i gap: la superficie e i frame in auto-layout sotto di lei, fino a tre livelli, senza entrare nelle istanze
   const gaps = async (c, d) => {
     if (!auto(c) || c.primaryAxisAlignItems === 'SPACE_BETWEEN') return
@@ -133,7 +167,26 @@ for (const b of blocchi) {
     if (d < 4) for (const k of f) if (k.type !== 'INSTANCE') await gaps(k, d + 1)
   }
   await gaps(s, 0)
+  // gap e margin ACCOPPIATI (rilievo dell'utente, 28/09): due fasce contigue sulla stessa colonna (o riga) sono lo
+  // stesso vuoto visto da due nodi — il gap del contenitore e il padding del figlio, cioè i due margini del kit.
+  // Si disegnano come una fascia sola, con la somma scritta per parti: `8 + 16`.
+  for (let fuse = true; fuse;) {
+    fuse = false
+    for (const a of fatte) { for (const b of fatte) {
+      if (a === b || a.morto || b.morto) continue
+      const vert = Math.abs(a.x - b.x) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.y + a.h - b.y) < 0.6
+      const oriz = Math.abs(a.y - b.y) < 1 && Math.abs(a.h - b.h) < 1 && Math.abs(a.x + a.w - b.x) < 0.6
+      if (!vert && !oriz) continue
+      const x = a.x, y = a.y, w = vert ? a.w : a.w + b.w, h = vert ? a.h + b.h : a.h, val = a.val + ' + ' + b.val
+      a.m.remove(); b.m.remove(); a.morto = b.morto = true
+      const m = V_GAP.createInstance(); sp.appendChild(m); m.layoutPositioning = 'ABSOLUTE'; m.name = 'misura · gap + margin'
+      m.resize(w, h); m.x = x; m.y = y
+      const k = Object.keys(m.componentProperties).find(k => k.startsWith('value')); m.setProperties({ [k]: val })
+      fatte.push({ m, V: V_GAP, x, y, w, h, val }); fuse = true; break
+    } if (fuse) break }
+  }
   n += await raggio(s0)
+  if (n) await legenda(sp)
   conta[n ? 'con misure' : 'niente'] = (conta[n ? 'con misure' : 'niente'] || 0) + 1
 }
 return { blocchi: blocchi.length, conta }
