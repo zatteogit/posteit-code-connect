@@ -1072,6 +1072,8 @@ avrebbe detto «legato, valore giusto». Si riscrive `opacity: 1` **dopo** il le
 decidere l'alfa del token. *La prova non è il campo: è l'anteprima al modo in cui la variabile è
 opaca*, perché al modo di default il paint giusto e quello spento rendono identici.
 
+⚠ **E sulle ISTANZE l'`opacity` di un paint legato a una variabile torna a 1** (29/09, le pillole `.doc-prop`): la main rilegge 0,1, ogni istanza — anche creata dopo — rende piena. Una tinta chiara si porta nella VARIABILE (`prop/surface` opaca), non nell'opacità del paint.
+
 ⚠ **Il render legge il GREZZO di un paint legato.** Si scrive il valore risolto
 (`tok.resolveForConsumer(nodo).value`) **prima** di legare. Vale al contrario per
 `minWidth`/`maxWidth`, dove il layout risolve e il grezzo resta a mentire a chi legge il
