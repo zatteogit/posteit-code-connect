@@ -19,7 +19,10 @@ out = {}
 for p in doc['children']:
     if p['name'] in SALTA or p['name'].startswith('.') or p['name'] == '---':
         continue
-    r = get('/files/%s/nodes?ids=%s&depth=9' % (FILE_KEY, p['id']))['nodes'][p['id']]['document']
+    # ⚠ niente `depth`: la REST calcola i `variantOptions` di un set SOLO dalle varianti che rientrano nella profondità
+    # letta (28/09: con depth=9 `footer.area` perdeva `funnel`, `link.Icon Position` perdeva `trailing`, e i set di
+    # Abstract, più profondi dopo impagina.js, sparivano del tutto)
+    r = get('/files/%s/nodes?ids=%s' % (FILE_KEY, p['id']))['nodes'][p['id']]['document']
     sezioni = []
     for s in r.get('children', []):
         if s['name'].startswith(('page-header', 'guide · ')):
@@ -49,7 +52,7 @@ for p in doc['children']:
                 dentro(n)
                 blocchi.append(b)
                 return
-            if n.get('type') in ('INSTANCE', 'COMPONENT_SET', 'COMPONENT') or d > 7:
+            if n.get('type') in ('INSTANCE', 'COMPONENT_SET', 'COMPONENT') or d > 14:
                 return
             for c in n.get('children', []):
                 cam(c, d + 1)

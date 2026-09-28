@@ -138,6 +138,21 @@ async function scritta(s, stile, colore) {
   t.characters = s; t.fills = [{ type: 'SOLID', color: hex(colore || '#1A1C1E') }]; t.name = s.slice(0, 40)
   return t
 }
+// testi {layer | testo attuale: nuovo | [nuovi…]}: con un elenco i valori vanno, in ordine, alle occorrenze successive
+// (due bottoni «Button» nella stessa istanza). Vale per gli esempi e per le configurazioni (28/09: i segnaposto delle
+// guide si correggono nelle specifiche, o una rigenerazione li riporta)
+async function metteTesti(i, testi, nomeSet) {
+  if (!testi) return
+  const salta = figma.skipInvisibleInstanceChildren; figma.skipInvisibleInstanceChildren = false
+  try {
+    for (const [k, v] of Object.entries(testi)) {
+      const tutti = i.findAll(x => x.type === 'TEXT' && (x.name === k || x.characters === k))
+      if (!tutti.length) throw new Error(nomeSet + ': testo inesistente ' + k)
+      const valori = Array.isArray(v) ? v : [v]
+      for (let j = 0; j < valori.length && j < tutti.length; j++) { await carica(tutti[j]); tutti[j].characters = valori[j] }
+    }
+  } finally { figma.skipInvisibleInstanceChildren = salta }
+}
 async function componi(e) {
   if (e.pezzi) {
     const f = figma.createAutoLayout(e.direzione === 'HORIZONTAL' ? 'HORIZONTAL' : 'VERTICAL')
@@ -178,7 +193,7 @@ async function componi(e) {
   const salta = figma.skipInvisibleInstanceChildren; figma.skipInvisibleInstanceChildren = false
   try {
     const trova = (k, tipo) => { const n = i.findOne(x => (!tipo || x.type === tipo) && (x.name === k || (x.type === 'TEXT' && x.characters === k))); if (!n) throw new Error(e.set + ': layer inesistente ' + k); return n }
-    for (const [k, v] of Object.entries(e.testi || {})) { const t = trova(k, 'TEXT'); await carica(t); t.characters = v }
+    await metteTesti(i, e.testi, e.set)
     for (const k of e.nascondi || []) trova(k).visible = false
     for (const k of e.mostra || []) trova(k).visible = true
     for (const [k, v] of Object.entries(e.annidati || {})) {
@@ -334,6 +349,7 @@ for (const S of SPECS) {
     await testo(lab.children[0], nomeVero(v)); riempiChip(lab.children[1], v.chip || []); await testo(lab.children[2], v.testo)
     for (const k of [...st.children]) k.remove()
     const inst = istanza(v.set, v.valori, v.modo)
+    await metteTesti(inst, v.testi, v.set)
     const col = CARD.find(c => inst.width <= c - 2 * PAD_S) || CARD[CARD.length - 1]
     r.layoutMode = 'VERTICAL'; r.itemSpacing = 16; r.paddingTop = 0; r.paddingBottom = 0; r.strokes = []
     r.insertChild(0, st)

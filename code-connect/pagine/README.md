@@ -69,7 +69,7 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 
 | Famiglia | Header | Intestazione | Corpo |
 |---|---|---|---|
-| Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
+| Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.hero-h-scroll-controls`) | servizi in evidenza, card, banner, notizie |
 | Area clienti | `header` (area=my) | `abstract_my-poste` | caroselli orizzontali di card |
 | Profilo / bacheca / conti | `header` (area=my) | `abstract-default` (12/09: bacheca e conti erano due set propri, ora migrati) | + `#content-filter` su bacheca e conti |
 | Scheda prodotto | `header` (area=public) | ⚠ **non più modellata** — vedi sotto | sezioni prodotto, vantaggi, banner |

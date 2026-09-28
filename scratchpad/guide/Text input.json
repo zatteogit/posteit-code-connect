@@ -44,7 +44,10 @@
      "has-prefix:on",
      "has-supporting-text:on"
     ],
-    "testo": "È il campo del telefono nei form: con `has-prefix` il «+39» sta fisso a sinistra, e con `has-supporting-text` l’helper text indica il formato prima che arrivi un errore."
+    "testo": "È il campo del telefono nei form: con `has-prefix` il «+39» sta fisso a sinistra, e con `has-supporting-text` l’helper text indica il formato prima che arrivi un errore.",
+    "testi": {
+     "Label": "Nome"
+    }
    },
    {
     "nome": "Errore",
@@ -73,7 +76,10 @@
      "has-button:on",
      "has-link:off"
     ],
-    "testo": "È il campo del login: con `has-button` compare in coda il bottone con l’occhio, che mostra o nasconde il testo."
+    "testo": "È il campo del login: con `has-button` compare in coda il bottone con l’occhio, che mostra o nasconde il testo.",
+    "testi": {
+     "Label": "Email"
+    }
    },
    {
     "nome": "Disabilitato",

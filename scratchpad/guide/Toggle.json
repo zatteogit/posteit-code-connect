@@ -43,7 +43,14 @@
      "layout=inline",
      "show-label:off"
     ],
-    "testo": "Con `layout=inline` due risposte brevi stanno affiancate, come «Accetto» e «Non accetto» nei consensi."
+    "testo": "Con `layout=inline` due risposte brevi stanno affiancate, come «Accetto» e «Non accetto» nei consensi.",
+    "testi": {
+     "Value": [
+      "Posta",
+      "Pacchi",
+      "Telegrammi"
+     ]
+    }
    },
    {
     "nome": "Gruppo in colonna",

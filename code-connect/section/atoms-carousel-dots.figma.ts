@@ -11,7 +11,7 @@ const instance = figma.selectedInstance
 //
 // QUANTI PUNTINI CI SONO NON LO DECIDE IL COMPONENTE: lo decide quante slide ha
 // il carosello, cioè la pagina. Per questo `Dots` è uno SLOT e non un numero
-// fisso di istanze — è la stessa correzione fatta su `.atoms/carousel-b`, dove
+// fisso di istanze — è la stessa correzione fatta su `.hero-h-scroll-controls`, dove
 // il template risolveva cinque puntini a indice fisso e uno slot con sei ne
 // perdeva uno in silenzio. `getSlot` torna `ResultSection[]`: si interpola,
 // non si concatena.

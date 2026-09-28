@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=6428-97579
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=.carousel-b
+// component=.hero-h-scroll-controls
 // [28/09] Ripuntato al componente vivo 6428:97579: la barra e' tornata a essere
 // modellata (pausa + slot `Dots` coi `carousel-b-item`), quindi il nodo assente
 // dichiarato dal 10/09 non c'e' piu'. Il componente non ha piu' l'asse
@@ -57,9 +57,9 @@ const dots = instance.getSlot('Dots')
 // 3) Il numero di puntini è modellato: `Dots` è uno SLOT e il puntino è
 //    `.atoms/carousel-b-item`. Nel kit i puntini non stanno nel markup, li conta e
 //    li genera slick. Il componente li modella perché il disegno deve mostrarli.
-// 4) IL NOME È OPACO. `.atoms/carousel-b` non dice che è la barra dei controlli
-//    dell'hero: "b" distingue questo carosello da un altro, ma solo per chi
-//    conosce la convenzione. Da rinominare, per esempio `hero/carousel-controls`.
+// 4) RISOLTO il 28/09: il set si chiamava `.carousel-b` (poi `.atoms/carousel-b`), un nome che nel kit
+//    non esiste; ora è `.hero-h-scroll-controls`, la classe del contenitore dei controlli. L'id Code Connect
+//    resta `atoms-carousel-b`, perché altri template lo risolvono per quella stringa.
 // 5) MANCA IL CAROSELLO. Questo componente disegna i controlli; il pannello è
 //    `hero-homepage`; il contenitore `.hero-h-scroll` che li lega non è modellato
 //    da nessuna parte — vedi il punto 1 di hero-homepage.figma.ts.

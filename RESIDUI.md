@@ -11353,3 +11353,42 @@ resta all'utente). Cancello identico alla base dopo ogni scrittura.
   tipo**, non per posizione, perché `pillole.js` ha messo la riga `props` in mezzo (la corsa cadeva su un FRAME).
   ⚠ Le sovrapposizioni lette nella **stessa chiamata** che cambia i testi usano la scatola vecchia: sono state
   ricalcolate in una chiamata separata.
+
+### §134-quinquies — Quello che restava (28/09, notte)
+
+Cancello alla base dopo ogni lotto (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+**§132 — ✅ chiusa: i caroselli di card erano 8 px più in basso, e la causa era un padding scambiato.** Misurati sul
+DOM `home`, `brand`, `a02`, `scheda-default` e `index` alle quattro larghezze (lista slick contro `carousel-track`):
+- `a02`, `scheda-default`, `index` combaciano già (liste e frecce alla cifra);
+- `home` sm/md/lg e `brand` xs/sm/md/lg: la `row` che contiene la pista aveva **8 in più sopra e 8 in meno sotto**
+  (xs 16/24 su home, ma 24/16 a sm e 32/16 a md-lg; brand 24/16 anche a xs). Otto righe portate a 16/24 (xs-sm) e
+  24/24 (md-lg): liste a **Δ 0** su brand e home md/lg, **+1** sul primo carosello di home a xs e sm (c'era già a xs,
+  è costante: il `padding-y` 1 del multiwrap, nominato). Altezze invariate per costruzione (guardia per riga).
+  ⚠ **Il layout non si è ricalcolato**: padding 16 letto, figlio ancora a 24. Sbloccato con la procedura del repo
+  (±1 in una chiamata, rimesso nella successiva) e riletto in chiamata pulita.
+- ⚠ **La frase «il kit HTML non ha il carosello su `index`» era falsa**: `index` ne ha tre (`slick-h-scroll`), e i
+  puntini ci sono sul terzo. Il difetto vero era un altro: a **md e lg** i puntini (ABSOLUTE, constraint BOTTOM) erano
+  fermi a y 47,41, cioè **sopra** le card; portati a lista + 421,41 come a xs e sm (kit +422).
+
+**§133 — `.carousel-b` ✅**: il nome non esisteva nel kit; ora il set è **`.hero-h-scroll-controls`** (la classe del
+contenitore dei controlli), con blocco, cartiglio, anatomia, coppia, `nomi-set.txt` e template allineati (l'id Code
+Connect `atoms-carousel-b` resta). Le altre quattro divergenze del template sono **⚪ dichiarate**: il glifo di pausa è
+l'icona di library equivalente (15 contro 15,5 di inchiostro), il bottone nel DOM sta altrove ma rende nello stesso
+punto, i puntini sono modellati perché il disegno li deve mostrare, `.hero-h-scroll` come contenitore non ha un
+componente perché lo porta `hero-homepage`.
+
+**§133 — `drilldown-section` ⚪ dichiarate**: `tone=detail` resta una comodità di Figma (dichiarata nel template);
+`drilldown-section-pinned` (`drilldown-menu.html:144/229`, il bottone «indietro» a xs-sm) è **già reso** sulla tavola
+`menu-detail` da una `drilldown-section` col padding sotto azzerato per override (26 di altezza, come il kit). Il
+carrier giusto sarebbe un valore `pinned` dell'asse `tone`, ma il set ha uno SLOT e clonare una variante lo degrada a
+FRAME: si fa quando la famiglia, dichiarata WIP, viene rimodellata.
+
+**Stabilità delle correzioni fatte sulle tavole ✅**:
+- i 14 «Lorem ipsum dolet» del `price-subinfo` erano il **default della main** `.advantage-detail-spec-container`: ora
+  «(iva inclusa)», il testo del kit, su sei varianti;
+- `guida.js` applica ora `testi` anche alle **configurazioni** (prima solo agli esempi), con un elenco di valori per le
+  occorrenze ripetute (`"Button": ["Vai all’area personale", "Torna alla home"]`); i 18 testi corretti stanno nelle
+  specifiche di 10 page;
+- `card-picture`: l'immagine con i dettagli ai lati è ora anche nell'**esemplare** dell'anatomia, da cui
+  `comportamento.js` la prende.
