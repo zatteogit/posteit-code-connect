@@ -11169,3 +11169,14 @@ Restano aperti:
   (RESIDUI §126): da valutare con l'utente.
 - **migrazione dei tre generici** (`table-row-legacy`, `table-row-bordered`, `table-row-cap`) al modello a slot, anche
   sulle bande Scheda prodotto e Cerca.
+
+**Prova GRID (28/09, richiesta dell'utente)** — frame `PROVA GRID · tabella A` su `.backup` (24317:447): la tabella A
+rifatta come frame `layoutMode: GRID` 7×8 con `.table-cell` come figli diretti. Esito: colspan (`gridColumnSpan`) e
+**rowspan** (`gridRowSpan`) nativi, colonne allineate per costruzione (larghezze dichiarate una volta, `FLEX` 1,5 e 1),
+nessuna somma a mano. Due vincoli misurati:
+- righe `HUG` + celle tutte `FILL` = righe collassate a 49 e testo tagliato (una cella `FILL` non conta per il `HUG`
+  della traccia); celle tutte `HUG` = altezze giuste ma buchi sotto le celle più basse. Regge la forma **mista**: in
+  ogni riga la cella più alta in `HUG`, le altre (e quelle con rowspan) in `FILL`. È l'equalizzazione di CLAUDE.md:
+  se il testo di una cella `FILL` cresce oltre la riga viene tagliato, e chi compone deve spostare l'`HUG`.
+- `GRID` non si applica a uno SLOT: in `table` la griglia sarebbe un frame dentro lo slot delle righe (come i `Fields`
+  di `tile`, §126), e le celle perdono il `<tr>` — Code Connect non ricostruisce le righe da celle piatte.
