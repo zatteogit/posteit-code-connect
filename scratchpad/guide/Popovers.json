@@ -118,14 +118,42 @@
       "set": "popover",
       "valori": {
        "placement": "right",
-       "has-title": false
+       "has-title": false,
+       "Content": "Il codice è sul retro della carta."
       }
      }
     },
     "evitare": {
      "testo": "Link o bottoni nel popover: si chiude appena il focus si sposta, e il comando sparisce prima che l’utente possa usarlo.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "popover",
+        "valori": {
+         "placement": "top",
+         "has-title": false,
+         "Content": "Il codice è sul retro della carta.  "
+        }
+       },
+       {
+        "pezzi": [
+         {
+          "set": "link",
+          "valori": {
+           "Label": "Scopri di più",
+           "Has Icon": false,
+           "State": "enabled"
+          }
+         }
+        ],
+        "direzione": "HORIZONTAL",
+        "finestra": 142,
+        "scosta": 15
+       }
+      ],
+      "gap": -69
+     }
     }
    }
   ],

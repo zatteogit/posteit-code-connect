@@ -238,8 +238,11 @@
      "esempio": {
       "set": "text-field",
       "valori": {
-       "content": "placeholder",
-       "has-suffix": true
+       "content": "value",
+       "has-prefix": false,
+       "has-suffix": true,
+       "label": "Importo",
+       "value": "150,00"
       }
      }
     },

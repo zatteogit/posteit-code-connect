@@ -119,13 +119,23 @@
        "set": "progress-bar",
        "valori": {
         "layout": "overlap"
-       }
+       },
+       "larghezza": 480
       }
      },
      "evitare": {
       "testo": "Il segmento più lungo per ultimo: sta sopra e copre l’altro, e il confronto sparisce.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "progress-bar",
+       "valori": {
+        "layout": "overlap"
+       },
+       "larghezza": 480,
+       "tinte": {
+        "progress-bar-item": "#DF7400"
+       }
+      }
      }
     },
     {
@@ -136,17 +146,47 @@
        "set": "progress-bar",
        "valori": {
         "layout": "overlap-extra"
-       }
+       },
+       "larghezza": 480
       }
      },
      "evitare": {
       "testo": "Allungare il segmento oltre il bordo: il 100% non è più un punto preciso e non si capisce di quanto si è sforato.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "progress-bar",
-       "valori": {
-        "layout": "single"
-       }
+       "pezzi": [
+        {
+         "pezzi": [
+          {
+           "titolo": "100%",
+           "stile": "body/small/regular"
+          }
+         ],
+         "larghezza": 400,
+         "allinea": "fine"
+        },
+        {
+         "pezzi": [
+          {
+           "set": "progress-bar",
+           "valori": {
+            "layout": "single"
+           },
+           "larghezza": 400
+          },
+          {
+           "set": "progress-bar-item",
+           "valori": {
+            "kind": "standard"
+           },
+           "larghezza": 480,
+           "altezza": 12
+          }
+         ],
+         "gap": -12
+        }
+       ],
+       "gap": 8
       }
      }
     },
@@ -155,18 +195,40 @@
       "testo": "In un flusso a passi usa lo `stepper`, che porta la barra insieme alla label.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "stepper",
-       "valori": {}
+       "pezzi": [
+        {
+         "set": "stepper",
+         "valori": {},
+         "larghezza": 456
+        },
+        {
+         "segnaposto": "Campi del form",
+         "larghezza": 456,
+         "altezza": 120
+        }
+       ],
+       "gap": 24
       }
      },
      "evitare": {
       "testo": "Una barra sola in cima a un form: si capisce che si avanza, ma non quanti passi mancano.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "progress-bar",
-       "valori": {
-        "layout": "single"
-       }
+       "pezzi": [
+        {
+         "set": "progress-bar",
+         "valori": {
+          "layout": "single"
+         },
+         "larghezza": 456
+        },
+        {
+         "segnaposto": "Campi del form",
+         "larghezza": 456,
+         "altezza": 120
+        }
+       ],
+       "gap": 24
       }
      }
     }
@@ -227,25 +289,95 @@
       "fonte": "Dal kit HTML",
       "esempio": {
        "set": "stepper",
-       "valori": {}
+       "valori": {},
+       "larghezza": 456
       }
      },
      "evitare": {
       "testo": "Riempire la barra secondo il tempo stimato o i campi compilati: numero e barra dicono due cose diverse, e l’utente non si fida di nessuno dei due.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "stepper",
+       "valori": {},
+       "larghezza": 456,
+       "testi": {
+        "Step Number": "3"
+       }
+      }
      }
     },
     {
      "fare": {
       "testo": "Metti lo `stepper` nella sua sezione, sopra il contenitore del form e nella stessa colonna.",
       "fonte": "Dal kit HTML",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "stepper",
+         "valori": {},
+         "larghezza": 456
+        },
+        {
+         "pezzi": [
+          {
+           "set": "panel",
+           "valori": {
+            "tone": "default",
+            "has-title": false,
+            "has-content": false
+           },
+           "modo": "sm",
+           "larghezza": 456,
+           "altezza": 200
+          },
+          {
+           "segnaposto": "Campi del form",
+           "larghezza": 408,
+           "altezza": 152
+          }
+         ],
+         "gap": -200,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 24
+      }
      },
      "evitare": {
       "testo": "Metterlo dentro il contenitore, sopra i campi: sembra una parte del form, quasi un campo da compilare.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "panel",
+         "valori": {
+          "tone": "default",
+          "has-title": false,
+          "has-content": false
+         },
+         "modo": "sm",
+         "larghezza": 456,
+         "altezza": 280
+        },
+        {
+         "pezzi": [
+          {
+           "set": "stepper",
+           "valori": {},
+           "larghezza": 408
+          },
+          {
+           "segnaposto": "Campi del form",
+           "larghezza": 408,
+           "altezza": 152
+          }
+         ],
+         "gap": 16
+        }
+       ],
+       "gap": -280,
+       "allinea": "centro"
+      }
      }
     }
    ],
@@ -349,16 +481,101 @@
       "testo": "Segna un solo stato attuale; quelli superati restano bianchi con bordo blu, e la linea blu scende da lì verso l’origine.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": ".steps-item",
-       "valori": {
-        "state": "active"
-       }
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
       }
      },
      "evitare": {
       "testo": "Riempire tutti gli stati raggiunti: non si capisce più a che punto è la spedizione.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
      }
     },
     {
@@ -366,16 +583,81 @@
       "testo": "Metti in cima gli stati mancanti, in grigio: si vede subito quanti passaggi restano prima della consegna.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": ".steps-item",
-       "valori": {
-        "state": "default"
-       }
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
       }
      },
      "evitare": {
       "testo": "Elencare solo gli stati già avvenuti: l’elenco finisce sullo stato attuale e non dice se la spedizione è quasi arrivata.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
      }
     }
    ],
@@ -435,14 +717,28 @@
       "testo": "Affianca all’anello il livello in testo e la stessa percentuale: nel kit HTML c’è il nome del livello seguito da «(100%)».",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "profile-completion-ring",
-       "valori": {}
+       "pezzi": [
+        {
+         "set": "profile-completion-ring",
+         "valori": {}
+        },
+        {
+         "titolo": "Livello del profilo: Completo (100%)",
+         "stile": "body/medium/regular"
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16,
+       "allinea": "centro"
       }
      },
      "evitare": {
       "testo": "Affidare il dato al solo anello: chi non lo vede, o non sa che cosa misura, non sa a che punto è il suo profilo.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "profile-completion-ring",
+       "valori": {}
+      }
      }
     },
     {
@@ -450,20 +746,58 @@
       "testo": "Usa l’anello nella pagina del profilo: l’avatar dell’header ha un anello suo, `.progress-bar-circle`, di 64 px.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "profile-completion-ring",
-       "valori": {
-        "label": "75%"
-       }
+       "pezzi": [
+        {
+         "titolo": "Il tuo profilo",
+         "stile": "heading/title-medium-h2"
+        },
+        {
+         "pezzi": [
+          {
+           "set": "profile-completion-ring",
+           "valori": {}
+          },
+          {
+           "titolo": "Livello del profilo: Completo (100%)",
+           "stile": "body/medium/regular"
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 16
       }
      },
      "evitare": {
       "testo": "Scambiare i due anelli: hanno misure e contesti diversi, e nell’header quello del profilo non si allinea all’avatar.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": ".progress-bar-circle",
-       "valori": {
-        "state": "100%"
-       }
+       "pezzi": [
+        {
+         "titolo": "Il tuo profilo",
+         "stile": "heading/title-medium-h2"
+        },
+        {
+         "pezzi": [
+          {
+           "set": ".progress-bar-circle",
+           "valori": {
+            "state": "100%"
+           }
+          },
+          {
+           "titolo": "Livello del profilo: Completo (100%)",
+           "stile": "body/medium/regular"
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 16
       }
      }
     }

@@ -88,7 +88,16 @@
     "evitare": {
      "testo": "Un’area che accetta solo il trascinamento: su touch e da tastiera il drag and drop non funziona, e il file non si carica.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "file-upload",
+      "valori": {
+       "state": "default"
+      },
+      "nascondi": [
+       "oppure",
+       "button-solid"
+      ]
+     }
     }
    },
    {
@@ -105,7 +114,18 @@
     "evitare": {
      "testo": "Bloccare la pagina fino alla fine del caricamento: chi ha scelto il file sbagliato non ha via d’uscita.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "file-upload",
+      "valori": {
+       "state": "uploading"
+      },
+      "testi": {
+       "Caricamento di Documento.pdf in corso ...": "Attendi la fine del caricamento per continuare"
+      },
+      "nascondi": [
+       "button-default_on-color"
+      ]
+     }
     }
    }
   ],

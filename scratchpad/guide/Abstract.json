@@ -1,247 +1,373 @@
 {
- "page": "Abstract",
- "guida": "abstract",
- "set": [
-  "abstract-default",
-  "abstract-funnel",
-  "abstract_my-poste",
-  "abstract-vol",
-  "abstract-login",
-  "abstract-logo"
- ],
- "occhiello": "CONTENT SECTIONS  ·  CONTENT",
- "titolo": "Abstract",
- "intro": "L’intestazione della pagina, sopra il contenuto: breadcrumb, titolo e sottotitolo. `abstract-default` copre quasi tutte le pagine, accendendo e spegnendo le sue parti. Gli altri set servono solo dove la pagina chiede qualcosa in più: il passo di un funnel, il saluto di MyPoste, il riepilogo VOL, il login, il logo di brand.",
- "classi": "#content-abstract · .abstract · .abstract-heading · .abstract-subtitle · .content-pattern · .display-pop",
- "anatomia": {
-  "blocco": "abstract-default anatomy",
-  "intro": "Ogni parte si accende o si spegne con la sua property; non si cancella a mano."
- },
- "configurazioni": {
-  "intro": "Prima si sceglie il set in base al tipo di pagina, poi si spengono le parti che non servono. Le combinazioni che il kit HTML usa sono otto.",
-  "voci": [
-   {
-    "nome": "Pagina informativa",
-    "set": "abstract-default",
-    "valori": {
-     "breakpoint": "md-lg",
-     "has breadcrumb": true,
-     "has subtitle": true,
-     "has body text": false,
-     "has button": false
-    },
-    "chip": [
-     "has breadcrumb:on",
-     "has subtitle:on",
-     "has button:off"
-    ],
-    "testo": "Titolo e sottotitolo, senza bottoni. È il caso più frequente, perché l’azione sta nel contenuto."
-   },
-   {
-    "nome": "Con slot Side",
-    "set": "abstract-default",
-    "valori": {
-     "breakpoint": "md-lg",
-     "has-side": true,
-     "has subtitle": false
-    },
-    "chip": [
-     "has-side:on",
-     "has subtitle:off"
-    ],
-    "testo": "Una seconda colonna accanto al titolo, nello slot `Side`: nel kit HTML porta canale e data dell’ultimo accesso. Se non c’è spazio, va a capo."
-   },
-   {
-    "nome": "Solo breadcrumb",
-    "set": "abstract-default",
-    "valori": {
-     "breakpoint": "md-lg",
-     "has-title": false,
-     "has subtitle": false
-    },
-    "chip": [
-     "has-title:off"
-    ],
-    "testo": "Per le pagine di dettaglio che hanno già il titolo nel contenuto, come il messaggio aperto in Bacheca. Spegnendo `has-title` sparisce tutta la riga del titolo."
-   },
-   {
-    "nome": "Con onda",
-    "set": "abstract-default",
-    "valori": {
-     "breakpoint": "md-lg",
-     "content-pattern": true
-    },
-    "chip": [
-     "content-pattern:on"
-    ],
-    "testo": "La property `content-pattern` accende l’onda azzurra che sporge sotto l’intestazione. L’onda è fuori dal flusso, quindi il blocco successivo non si sposta."
-   },
-   {
-    "nome": "Passo di funnel",
-    "set": "abstract-funnel",
-    "valori": {
-     "breakpoint": "md",
-     "has breadcrumb": true,
-     "has subtitle": false
-    },
-    "chip": [
-     "has subtitle:off"
-    ],
-    "testo": "Titolo e sottotitolo si scrivono dalle property `h1` e `subtitle`: a ogni passo cambia il testo senza entrare nell’istanza."
-   },
-   {
-    "nome": "Home MyPoste",
-    "set": "abstract_my-poste",
-    "valori": {
-     "breakpoint": "lg",
-     "content-pattern": true
-    },
-    "chip": [
-     "breakpoint=lg"
-    ],
-    "testo": "Il saluto a sinistra e il box del consulente a destra. Il layout è diverso, per questo è un set a parte."
-   },
-   {
-    "nome": "Flusso VOL",
-    "set": "abstract-vol",
-    "valori": {
-     "breakpoint": "md",
-     "accordion": "close"
-    },
-    "chip": [
-     "accordion=close"
-    ],
-    "testo": "Il riepilogo dell’offerta (nome, validità, prezzo) con il dettaglio apribile. Il valore `accordion=open` serve a mostrare il dettaglio aperto."
-   },
-   {
-    "nome": "Login",
-    "set": "abstract-login",
-    "valori": {
-     "breakpoint": "md-lg",
-     "has subtitle": true,
-     "has cta": true
-    },
-    "chip": [
-     "has cta:on"
-    ],
-    "testo": "Tutto centrato, con il link all’area business sotto il sottotitolo. Per le pagine di brand, con il logo al posto del titolo, c’è `abstract-logo`."
-   }
-  ]
- },
- "uso": {
-  "intro": "La famiglia compare in 21 pagine del kit HTML, e `abstract-default` da sola in 13.",
-  "righe": [
-   {
-    "voce": "Pagina informativa",
-    "pagine": "Approfondimento, Documentale, Glossario, Hub (indice), PosteID… 8 pagine",
-    "perche": "Nelle pagine di contenuto e di servizio il titolo orienta e l’azione sta nel contenuto."
-   },
-   {
-    "voce": "Con slot Side",
-    "pagine": "Conti, Carte: 2 pagine",
-    "perche": "Entrando nel conto si vede subito da dove e quando è stato fatto l’ultimo accesso."
-   },
-   {
-    "voce": "Solo breadcrumb",
-    "pagine": "Messaggio: 1 pagina",
-    "perche": "Il titolo è l’oggetto del messaggio, che sta già nel contenuto."
-   },
-   {
-    "voce": "Con onda",
-    "pagine": "Assistenza · Recupero credenziali, Form Base, MyPoste (area clienti), e Il tuo profilo con l’onda rovesciata: 4 pagine",
-    "perche": "L’onda separa un’intestazione su fondo pieno dal pannello che la segue."
-   },
-   {
-    "voce": "Passo di funnel",
-    "pagine": "Form Funnel, Form Base, Form Funnel (privacy), Form Esito: 4 pagine",
-    "perche": "Nei form il titolo cambia a ogni passo, e il breadcrumb riporta indietro."
-   },
-   {
-    "voce": "Home MyPoste",
-    "pagine": "MyPoste (area clienti): 1 pagina",
-    "perche": "È l’unica pagina che saluta l’utente per nome."
-   },
-   {
-    "voce": "Flusso VOL",
-    "pagine": "Vol Accordion: 1 pagina",
-    "perche": "Durante l’acquisto l’offerta e il prezzo restano sempre in vista."
-   },
-   {
-    "voce": "Login",
-    "pagine": "Login: 1 pagina; `abstract-logo` compare su Pagina Brand",
-    "perche": "Non c’è un contesto da mostrare: conta solo l’invito ad accedere."
-   }
-  ]
- },
- "bande": {
-  "xs": "Il titolo è 28/42 e il breadcrumb non c’è.",
-  "sm": "Il titolo resta 28/42 e il breadcrumb è ancora nascosto.",
-  "md": "Compare il breadcrumb e il titolo sale a 36/44.",
-  "lg": "Il titolo sale a 48/56. In `abstract-default` md e lg sono la stessa variante, `md-lg`: cambia solo la tipografia."
- },
- "da_fare": {
-  "intro": null,
-  "coppie": [
-   {
-    "fare": {
-     "testo": "Per togliere una parte spegni la sua property (`has breadcrumb`, `has subtitle`, `has button`): la spaziatura si ricompone da sola.",
-     "fonte": "Raccomandazione",
-     "esempio": {
-      "set": "abstract-default",
-      "valori": {
-       "breakpoint": "md-lg",
-       "has button": false
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Svuotare il testo o nascondere il layer a mano: la riga resta alta e sotto l’intestazione compare un vuoto.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   },
-   {
-    "fare": {
-     "testo": "Metti sempre il breadcrumb, anche se a xs non si vede: da md in su è la strada per tornare indietro.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "abstract-default",
-      "valori": {
-       "breakpoint": "md-lg",
-       "has breadcrumb": true
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Ripetere il percorso nel sottotitolo per compensare: da md in su si legge due volte.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   },
-   {
-    "fare": {
-     "testo": "Accendi l’onda e lascia il blocco successivo dov’è: sporge di 120 px sotto l’intestazione senza spingere niente.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "abstract-default",
-      "valori": {
-       "breakpoint": "md-lg",
-       "content-pattern": true
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Aggiungere spazio sotto l’intestazione per fare posto all’onda: quando la spegni, resta un vuoto.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   }
+  "page": "Abstract",
+  "guida": "abstract",
+  "set": [
+    "abstract-default",
+    "abstract-funnel",
+    "abstract_my-poste",
+    "abstract-vol",
+    "abstract-login",
+    "abstract-logo"
   ],
-  "buone_pratiche": [
-   "Un solo titolo per pagina, nell’intestazione; sotto partono i titoli di sezione.",
-   "Il sottotitolo dice che cosa si può fare nella pagina, non ripete il titolo.",
-   "Metti i bottoni nell’intestazione solo se l’azione è lo scopo della pagina; altrimenti vanno nel contenuto.",
-   "Prima di staccare un’istanza, controlla se un altro set della famiglia copre già il caso."
-  ]
- }
+  "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+  "titolo": "Abstract",
+  "intro": "L’intestazione della pagina, sopra il contenuto: breadcrumb, titolo e sottotitolo. `abstract-default` copre quasi tutte le pagine, accendendo e spegnendo le sue parti. Gli altri set servono solo dove la pagina chiede qualcosa in più: il passo di un funnel, il saluto di MyPoste, il riepilogo VOL, il login, il logo di brand.",
+  "classi": "#content-abstract · .abstract · .abstract-heading · .abstract-subtitle · .content-pattern · .display-pop",
+  "anatomia": {
+    "blocco": "abstract-default anatomy",
+    "intro": "Ogni parte si accende o si spegne con la sua property; non si cancella a mano."
+  },
+  "configurazioni": {
+    "intro": "Prima si sceglie il set in base al tipo di pagina, poi si spengono le parti che non servono. Le combinazioni che il kit HTML usa sono otto.",
+    "voci": [
+      {
+        "nome": "Pagina informativa",
+        "set": "abstract-default",
+        "valori": {
+          "breakpoint": "md-lg",
+          "has breadcrumb": true,
+          "has subtitle": true,
+          "has body text": false,
+          "has button": false
+        },
+        "chip": [
+          "has breadcrumb:on",
+          "has subtitle:on",
+          "has button:off"
+        ],
+        "testo": "Titolo e sottotitolo, senza bottoni. È il caso più frequente, perché l’azione sta nel contenuto."
+      },
+      {
+        "nome": "Con slot Side",
+        "set": "abstract-default",
+        "valori": {
+          "breakpoint": "md-lg",
+          "has-side": true,
+          "has subtitle": false
+        },
+        "chip": [
+          "has-side:on",
+          "has subtitle:off"
+        ],
+        "testo": "Una seconda colonna accanto al titolo, nello slot `Side`: nel kit HTML porta canale e data dell’ultimo accesso. Se non c’è spazio, va a capo."
+      },
+      {
+        "nome": "Solo breadcrumb",
+        "set": "abstract-default",
+        "valori": {
+          "breakpoint": "md-lg",
+          "has-title": false,
+          "has subtitle": false
+        },
+        "chip": [
+          "has-title:off"
+        ],
+        "testo": "Per le pagine di dettaglio che hanno già il titolo nel contenuto, come il messaggio aperto in Bacheca. Spegnendo `has-title` sparisce tutta la riga del titolo."
+      },
+      {
+        "nome": "Con onda",
+        "set": "abstract-default",
+        "valori": {
+          "breakpoint": "md-lg",
+          "content-pattern": true
+        },
+        "chip": [
+          "content-pattern:on"
+        ],
+        "testo": "La property `content-pattern` accende l’onda azzurra che sporge sotto l’intestazione. L’onda è fuori dal flusso, quindi il blocco successivo non si sposta."
+      },
+      {
+        "nome": "Passo di funnel",
+        "set": "abstract-funnel",
+        "valori": {
+          "breakpoint": "md",
+          "has breadcrumb": true,
+          "has subtitle": false
+        },
+        "chip": [
+          "has subtitle:off"
+        ],
+        "testo": "Titolo e sottotitolo si scrivono dalle property `h1` e `subtitle`: a ogni passo cambia il testo senza entrare nell’istanza."
+      },
+      {
+        "nome": "Home MyPoste",
+        "set": "abstract_my-poste",
+        "valori": {
+          "breakpoint": "lg",
+          "content-pattern": true
+        },
+        "chip": [
+          "breakpoint=lg"
+        ],
+        "testo": "Il saluto a sinistra e il box del consulente a destra. Il layout è diverso, per questo è un set a parte."
+      },
+      {
+        "nome": "Flusso VOL",
+        "set": "abstract-vol",
+        "valori": {
+          "breakpoint": "md",
+          "accordion": "close"
+        },
+        "chip": [
+          "accordion=close"
+        ],
+        "testo": "Il riepilogo dell’offerta (nome, validità, prezzo) con il dettaglio apribile. Il valore `accordion=open` serve a mostrare il dettaglio aperto."
+      },
+      {
+        "nome": "Login",
+        "set": "abstract-login",
+        "valori": {
+          "breakpoint": "md-lg",
+          "has subtitle": true,
+          "has cta": true
+        },
+        "chip": [
+          "has cta:on"
+        ],
+        "testo": "Tutto centrato, con il link all’area business sotto il sottotitolo. Per le pagine di brand, con il logo al posto del titolo, c’è `abstract-logo`."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "La famiglia compare in 21 pagine del kit HTML, e `abstract-default` da sola in 13.",
+    "righe": [
+      {
+        "voce": "Pagina informativa",
+        "pagine": "Approfondimento, Documentale, Glossario, Hub (indice), PosteID… 8 pagine",
+        "perche": "Nelle pagine di contenuto e di servizio il titolo orienta e l’azione sta nel contenuto."
+      },
+      {
+        "voce": "Con slot Side",
+        "pagine": "Conti, Carte: 2 pagine",
+        "perche": "Entrando nel conto si vede subito da dove e quando è stato fatto l’ultimo accesso."
+      },
+      {
+        "voce": "Solo breadcrumb",
+        "pagine": "Messaggio: 1 pagina",
+        "perche": "Il titolo è l’oggetto del messaggio, che sta già nel contenuto."
+      },
+      {
+        "voce": "Con onda",
+        "pagine": "Assistenza · Recupero credenziali, Form Base, MyPoste (area clienti), e Il tuo profilo con l’onda rovesciata: 4 pagine",
+        "perche": "L’onda separa un’intestazione su fondo pieno dal pannello che la segue."
+      },
+      {
+        "voce": "Passo di funnel",
+        "pagine": "Form Funnel, Form Base, Form Funnel (privacy), Form Esito: 4 pagine",
+        "perche": "Nei form il titolo cambia a ogni passo, e il breadcrumb riporta indietro."
+      },
+      {
+        "voce": "Home MyPoste",
+        "pagine": "MyPoste (area clienti): 1 pagina",
+        "perche": "È l’unica pagina che saluta l’utente per nome."
+      },
+      {
+        "voce": "Flusso VOL",
+        "pagine": "Vol Accordion: 1 pagina",
+        "perche": "Durante l’acquisto l’offerta e il prezzo restano sempre in vista."
+      },
+      {
+        "voce": "Login",
+        "pagine": "Login: 1 pagina; `abstract-logo` compare su Pagina Brand",
+        "perche": "Non c’è un contesto da mostrare: conta solo l’invito ad accedere."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Il titolo è 28/42 e il breadcrumb non c’è.",
+    "sm": "Il titolo resta 28/42 e il breadcrumb è ancora nascosto.",
+    "md": "Compare il breadcrumb e il titolo sale a 36/44.",
+    "lg": "Il titolo sale a 48/56. In `abstract-default` md e lg sono la stessa variante, `md-lg`: cambia solo la tipografia."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Per togliere una parte spegni la sua property (`has breadcrumb`, `has subtitle`, `has button`): la spaziatura si ricompone da sola.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "abstract-default",
+                "valori": {
+                  "breakpoint": "xs",
+                  "has body text": false,
+                  "has subtitle": false,
+                  "has button": false
+                },
+                "modo": "xs",
+                "testi": {
+                  "Home privati": "Home",
+                  "Livello": "Privati",
+                  "Foglia": "Spedizioni",
+                  "Title": "Spedizioni"
+                }
+              },
+              {
+                "segnaposto": "Blocco successivo",
+                "larghezza": 336,
+                "altezza": 64
+              }
+            ],
+            "gap": 0
+          }
+        },
+        "evitare": {
+          "testo": "Svuotare il testo o nascondere il layer a mano: la riga resta alta e sotto l’intestazione compare un vuoto.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "abstract-default",
+                "valori": {
+                  "breakpoint": "xs",
+                  "has body text": true,
+                  "has subtitle": true,
+                  "has button": true
+                },
+                "modo": "xs",
+                "testi": {
+                  "Home privati": "Home",
+                  "Livello": "Privati",
+                  "Foglia": "Spedizioni",
+                  "Title": "Spedizioni",
+                  "Subtitle": "",
+                  "Description": ""
+                },
+                "nascondi": [
+                  "button-solid"
+                ]
+              },
+              {
+                "segnaposto": "Blocco successivo",
+                "larghezza": 336,
+                "altezza": 64
+              }
+            ],
+            "gap": 0
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Metti sempre il breadcrumb, anche se a xs non si vede: da md in su è la strada per tornare indietro.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "set": "abstract-default",
+            "valori": {
+              "breakpoint": "sm",
+              "has body text": false,
+              "has button": false
+            },
+            "modo": "sm",
+            "testi": {
+              "Home privati": "Home",
+              "Livello": "Spedizioni",
+              "Foglia": "Pacco ordinario",
+              "Title": "Pacco ordinario",
+              "Subtitle": "Spedisci in Italia pacchi fino a 30 kg, con consegna in 3-5 giorni lavorativi."
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Ripetere il percorso nel sottotitolo per compensare: da md in su si legge due volte.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "abstract-default",
+            "valori": {
+              "breakpoint": "sm",
+              "has body text": false,
+              "has button": false
+            },
+            "modo": "sm",
+            "testi": {
+              "Home privati": "Home",
+              "Livello": "Spedizioni",
+              "Foglia": "Pacco ordinario",
+              "Title": "Pacco ordinario",
+              "Subtitle": "Home › Spedizioni › Pacco ordinario: spedisci in Italia pacchi fino a 30 kg, con consegna in 3-5 giorni lavorativi."
+            }
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Accendi l’onda e lascia il blocco successivo dov’è: sporge di 120 px sotto l’intestazione senza spingere niente.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "abstract-default",
+                "valori": {
+                  "breakpoint": "sm",
+                  "has body text": false,
+                  "has button": false,
+                  "content-pattern": true
+                },
+                "modo": "sm",
+                "testi": {
+                  "Home privati": "Home",
+                  "Livello": "Spedizioni",
+                  "Foglia": "Pacco ordinario",
+                  "Title": "Pacco ordinario",
+                  "Subtitle": "Spedisci in Italia pacchi fino a 30 kg, con consegna in 3-5 giorni lavorativi."
+                }
+              },
+              {
+                "segnaposto": "Blocco successivo",
+                "larghezza": 480,
+                "altezza": 96
+              }
+            ],
+            "gap": 0,
+            "allinea": "centro"
+          }
+        },
+        "evitare": {
+          "testo": "Aggiungere spazio sotto l’intestazione per fare posto all’onda: quando la spegni, resta un vuoto.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "abstract-default",
+                "valori": {
+                  "breakpoint": "sm",
+                  "has body text": false,
+                  "has button": false,
+                  "content-pattern": false
+                },
+                "modo": "sm",
+                "testi": {
+                  "Home privati": "Home",
+                  "Livello": "Spedizioni",
+                  "Foglia": "Pacco ordinario",
+                  "Title": "Pacco ordinario",
+                  "Subtitle": "Spedisci in Italia pacchi fino a 30 kg, con consegna in 3-5 giorni lavorativi."
+                }
+              },
+              {
+                "titolo": "↕ 120 px aggiunti per l’onda: con l’onda spenta restano vuoti",
+                "stile": ".documentation/note",
+                "colore": "#C62828"
+              },
+              {
+                "segnaposto": "Blocco successivo",
+                "larghezza": 480,
+                "altezza": 96
+              }
+            ],
+            "gap": 48,
+            "allinea": "centro"
+          }
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Un solo titolo per pagina, nell’intestazione; sotto partono i titoli di sezione.",
+      "Il sottotitolo dice che cosa si può fare nella pagina, non ripete il titolo.",
+      "Metti i bottoni nell’intestazione solo se l’azione è lo scopo della pagina; altrimenti vanno nel contenuto.",
+      "Prima di staccare un’istanza, controlla se un altro set della famiglia copre già il caso."
+    ]
+  }
 }

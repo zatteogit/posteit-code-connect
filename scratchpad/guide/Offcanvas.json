@@ -109,18 +109,61 @@
      "testo": "Cambia il contenuto, non il pannello: assistenza, siti, profilo e bacheca sono lo stesso `offcanvas` con slot diversi.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "offcanvas",
-      "valori": {
-       "show-intro": false,
-       "close-icon": true,
-       "close-disc": false
-      }
+      "pezzi": [
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "altezza": 440
+       },
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": true,
+         "close-icon": false,
+         "close-disc": true
+        },
+        "altezza": 440
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
      }
     },
     "evitare": {
      "testo": "Disegnare un pannello nuovo per ogni caso: larghezza, margini e chiusura divergono al primo ritocco.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "altezza": 440
+       },
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "larghezza": 340,
+        "altezza": 440,
+        "nascondi": [
+         "close-wrap"
+        ]
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+     }
     }
    },
    {
@@ -152,16 +195,62 @@
      "testo": "Lascia la spaziatura verticale alle voci del pannello: ognuna porta il suo margine inferiore, anche l’ultima.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "offcanvas",
-      "valori": {
-       "show-intro": false
-      }
+      "pezzi": [
+       {
+        "titolo": "Hai bisogno di aiuto?",
+        "stile": "heading/title-medium-h2"
+       },
+       {
+        "segnaposto": "Assistenza online",
+        "larghezza": 342,
+        "altezza": 72
+       },
+       {
+        "segnaposto": "Contattaci",
+        "larghezza": 342,
+        "altezza": 72
+       },
+       {
+        "segnaposto": "Trova l’Ufficio Postale",
+        "larghezza": 342,
+        "altezza": 72
+       }
+      ],
+      "gap": 24
      }
     },
     "evitare": {
      "testo": "Aggiungere spazio al contenitore: appena cambia il numero di voci, le distanze fra i blocchi diventano irregolari.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Hai bisogno di aiuto?",
+        "stile": "heading/title-medium-h2"
+       },
+       {
+        "pezzi": [
+         {
+          "segnaposto": "Assistenza online",
+          "larghezza": 342,
+          "altezza": 72
+         },
+         {
+          "segnaposto": "Contattaci",
+          "larghezza": 342,
+          "altezza": 72
+         }
+        ],
+        "gap": 56
+       },
+       {
+        "segnaposto": "Trova l’Ufficio Postale",
+        "larghezza": 342,
+        "altezza": 72
+       }
+      ],
+      "gap": 24
+     }
     }
    }
   ],

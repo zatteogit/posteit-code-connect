@@ -164,23 +164,55 @@
      "testo": "Per una scelta Sì/No affianca i due radio con `layout=inline`.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "toggle-group",
-      "valori": {
-       "layout": "inline",
-       "show-label": false
-      }
+      "pezzi": [
+       {
+        "titolo": "Acconsenti al trattamento dei dati per finalità di marketing?",
+        "stile": "body/medium/regular"
+       },
+       {
+        "pezzi": [
+         {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+           "type": "radio",
+           "selected": "false",
+           "width": "hug",
+           "value": "Sì"
+          }
+         },
+         {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+           "type": "radio",
+           "selected": "false",
+           "width": "hug",
+           "value": "No"
+          }
+         }
+        ],
+        "direzione": "HORIZONTAL",
+        "gap": 24
+       }
+      ],
+      "gap": 8
      }
     },
     "evitare": {
      "testo": "Una checkbox sola per un consenso che chiede una scelta esplicita: se non è spuntata, il «no» non si distingue dal «non l’ho letto».",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": "toggle-single-checkbox-radio",
-      "valori": {
-       "type": "checkbox",
-       "selected": "false",
-       "value": "Acconsento al trattamento dei dati per finalità di marketing"
-      }
+      "pezzi": [
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "false",
+         "width": "hug",
+         "value": "Acconsento al trattamento dei dati per finalità di marketing"
+        }
+       }
+      ],
+      "gap": 8
      }
     }
    },
@@ -192,14 +224,31 @@
       "set": "toggle-boxed-group",
       "valori": {
        "selected": "true",
-       "type": "default"
+       "type": "default",
+       "subtitle": "Paga con le principali carte di credito e prepagate"
+      },
+      "testi": {
+       "Value": "Carta di pagamento"
       }
      }
     },
     "evitare": {
      "testo": "Un link o un bottone dentro il box: due target nella stessa card fanno sbagliare il tap.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "toggle-boxed-group",
+      "valori": {
+       "selected": "true",
+       "type": "default",
+       "subtitle": "Consulta le commissioni applicate"
+      },
+      "testi": {
+       "Value": "Carta di pagamento"
+      },
+      "tinte": {
+       "Description": "#0047BB"
+      }
+     }
     }
    },
    {
@@ -207,16 +256,67 @@
      "testo": "Usa lo switch solo per ciò che cambia subito; se serve una conferma, usa una checkbox.",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": "toggle-single-switch",
-      "valori": {
-       "selected": "true"
-      }
+      "pezzi": [
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "true",
+         "width": "hug",
+         "value": "Ricevi l’estratto conto online"
+        }
+       },
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "false",
+         "width": "hug",
+         "value": "Ricevi le offerte via email"
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Label Text": "Salva le preferenze",
+         "Size": "xs",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
      }
     },
     "evitare": {
      "testo": "Uno switch in un form da inviare: l’utente crede che la modifica sia già salvata.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "toggle-single-switch",
+        "valori": {
+         "selected": "true",
+         "value": "Ricevi l’estratto conto online"
+        }
+       },
+       {
+        "set": "toggle-single-switch",
+        "valori": {
+         "selected": "false",
+         "value": "Ricevi le offerte via email"
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Label Text": "Salva le preferenze",
+         "Size": "xs",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
+     }
     }
    }
   ],

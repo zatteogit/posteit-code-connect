@@ -167,20 +167,56 @@
       "testo": "Dentro un panel usa `family=default`: il bordo c’è già, e il riepilogo deve solo ordinare i dati.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "box-summary",
-       "valori": {
-        "family": "default"
-       }
+       "pezzi": [
+        {
+         "set": "panel",
+         "valori": {
+          "tone": "default",
+          "has-title": false,
+          "has-content": false
+         },
+         "modo": "sm",
+         "larghezza": 528,
+         "altezza": 224
+        },
+        {
+         "set": "box-summary",
+         "valori": {
+          "family": "default"
+         },
+         "larghezza": 480
+        }
+       ],
+       "gap": -224,
+       "allinea": "centro"
       }
      },
      "evitare": {
       "testo": "Un box grigio o azzurro dentro un panel bianco: due contenitori uno dentro l’altro, e il dato perde peso.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "box-summary",
-       "valori": {
-        "family": "rack-grey"
-       }
+       "pezzi": [
+        {
+         "set": "panel",
+         "valori": {
+          "tone": "default",
+          "has-title": false,
+          "has-content": false
+         },
+         "modo": "sm",
+         "larghezza": 528,
+         "altezza": 240
+        },
+        {
+         "set": "box-summary",
+         "valori": {
+          "family": "rack-grey"
+         },
+         "larghezza": 480
+        }
+       ],
+       "gap": -240,
+       "allinea": "centro"
       }
      }
     },
@@ -192,13 +228,35 @@
        "set": "box-summary",
        "valori": {
         "family": "receipt"
+       },
+       "testi": {
+        "Note": "Conserva il riepilogo fino all’attivazione della SIM."
        }
       }
      },
      "evitare": {
       "testo": "Una ricevuta per dati che non sono una transazione: il tratteggio fa pensare a un documento da conservare.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "box-summary",
+       "valori": {
+        "family": "receipt"
+       },
+       "testi": {
+        "Spedizione": "Nome",
+        "Gratuita": "Mario Rossi",
+        "Attivazione SIM": "Codice fiscale",
+        "10,00 €": "RSSMRA80A01H501Z",
+        "Title": "I tuoi dati",
+        "TOTALE": "E-mail",
+        "20,00 €": "mario.rossi@poste.it",
+        "Note": "I dati del tuo profilo Poste.it."
+       },
+       "nascondi": [
+        "Prima ricarica",
+        "10,00 €"
+       ]
+      }
      }
     },
     {
@@ -209,7 +267,9 @@
        "set": "summary-field",
        "valori": {
         "has-icon": "false",
-        "has-link": false
+        "has-link": false,
+        "label": "Indirizzo di consegna",
+        "value": "Via Roma 12, 00184 Roma"
        }
       }
      },
@@ -393,14 +453,29 @@
       "esempio": {
        "set": "tile-content",
        "valori": {
-        "layout": "fluid"
+        "layout": "fixed"
+       },
+       "modo": "xs",
+       "larghezza": 400,
+       "testi": {
+        "Value": "N. 12345678"
        }
       }
      },
      "evitare": {
       "testo": "Portare un campo fino al bordo destro: a xs finisce sotto la freccia.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "tile-content",
+       "valori": {
+        "layout": "fixed"
+       },
+       "modo": "xs",
+       "larghezza": 400,
+       "testi": {
+        "Value": "N. 12345678 intestato ad Alessandro Rossi e Chiara Bianchi"
+       }
+      }
      }
     },
     {
@@ -408,16 +483,109 @@
       "testo": "Metti al massimo due campi in evidenza per riga, che cos’è e quanto vale, come descrizione e importo nei movimenti.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "tile-field",
-       "valori": {
-        "emphasis": "strong"
-       }
+       "pezzi": [
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Descrizione",
+          "Lorem ipsum": "Pagamento POS"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "regular"
+         },
+         "testi": {
+          "Label": "Data contabile",
+          "Lorem ipsum": "12/11/2023"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "regular"
+         },
+         "testi": {
+          "Label": "Data valuta",
+          "Lorem ipsum": "12/11/2023"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Importo",
+          "Lorem ipsum": "-25,00 €"
+         },
+         "larghezza": 120
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16
       }
      },
      "evitare": {
       "testo": "Tutti i valori in grassetto: nessuno risalta e la riga non si legge a colpo d’occhio.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Descrizione",
+          "Lorem ipsum": "Pagamento POS"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Data contabile",
+          "Lorem ipsum": "12/11/2023"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Data valuta",
+          "Lorem ipsum": "12/11/2023"
+         },
+         "larghezza": 120
+        },
+        {
+         "set": "tile-field",
+         "valori": {
+          "emphasis": "strong"
+         },
+         "testi": {
+          "Label": "Importo",
+          "Lorem ipsum": "-25,00 €"
+         },
+         "larghezza": 120
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16
+      }
      }
     },
     {
@@ -428,13 +596,28 @@
        "set": "tile",
        "valori": {
         "expanded": "true"
+       },
+       "modo": "xs",
+       "larghezza": 480,
+       "testi": {
+        "Details content": "Codice ISIN IT0005123456 · Avvio 01/03/2016 · Commissione di gestione 1,20%"
        }
       }
      },
      "evitare": {
       "testo": "Ripetere nei dettagli i campi già visibili nella riga: chi apre cerca il resto e trova una copia.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "tile",
+       "valori": {
+        "expanded": "true"
+       },
+       "modo": "xs",
+       "larghezza": 480,
+       "testi": {
+        "Details content": "Denominazione fondo BancoPosta MIX 3 - Classe A · Valore quota 1,342 · Variazione +0.12%"
+       }
+      }
      }
     }
    ],

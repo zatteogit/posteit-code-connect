@@ -90,8 +90,14 @@
      "esempio": {
       "set": "outcome",
       "valori": {
+       "Title": "Pagamento eseguito",
+       "Description": "Il bollettino è stato pagato. Trovi la ricevuta nell’area personale, alla voce Pagamenti.",
        "has-cta": true,
        "has-secondary-button": false
+      },
+      "testi": {
+       "label": "Nuovo pagamento",
+       "Button": "Torna alla home"
       }
      }
     },
@@ -101,8 +107,14 @@
      "esempio": {
       "set": "outcome",
       "valori": {
+       "Title": "Pagamento eseguito",
+       "Description": "Il bollettino è stato pagato. Trovi la ricevuta nell’area personale, alla voce Pagamenti.",
        "has-cta": true,
        "has-secondary-button": true
+      },
+      "testi": {
+       "label": "Scopri i servizi",
+       "Button": "Torna alla home"
       }
      }
     }
@@ -118,6 +130,10 @@
        "Description": "Da adesso puoi accedere ai servizi online con le tue credenziali Poste.it.",
        "has-cta": true,
        "has-secondary-button": false
+      },
+      "testi": {
+       "label": "Nuovo pagamento",
+       "Button": "Accedi"
       }
      }
     },
@@ -131,6 +147,10 @@
        "Description": "La richiesta è stata elaborata.",
        "has-cta": true,
        "has-secondary-button": false
+      },
+      "testi": {
+       "label": "Nuovo pagamento",
+       "Button": "Accedi"
       }
      }
     }

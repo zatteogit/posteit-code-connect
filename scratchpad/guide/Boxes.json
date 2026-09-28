@@ -77,14 +77,21 @@
        "set": "box-message-frame",
        "valori": {
         "type": "V",
-        "breakpoint": "lg"
+        "breakpoint": "md"
        }
       }
      },
      "evitare": {
       "testo": "Un `type=H` in una colonna stretta: testo e comando si contendono lo spazio e il titolo va a capo parola per parola.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "box-message-frame",
+       "valori": {
+        "type": "H",
+        "breakpoint": "sm"
+       },
+       "larghezza": 458
+      }
      }
     },
     {
@@ -95,14 +102,75 @@
        "set": "box-message-frame",
        "valori": {
         "type": "H",
-        "breakpoint": "lg"
+        "breakpoint": "xs"
+       },
+       "testi": {
+        "Title": "Documento in scadenza",
+        "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+       },
+       "annidati": {
+        "link": {
+         "Label": "Aggiorna il documento"
+        }
        }
       }
      },
      "evitare": {
       "testo": "Usarlo per un’informazione di servizio, o metterne tanti nella stessa schermata: nessuno attira più l’attenzione. Per le informazioni c’è `box-message-rack-custom`.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "box-message-frame",
+         "valori": {
+          "type": "H",
+          "breakpoint": "xs"
+         },
+         "testi": {
+          "Title": "Orari degli uffici",
+          "Details": "Gli uffici postali sono aperti dal lunedì al venerdì fino alle 19:05."
+         },
+         "annidati": {
+          "link": {
+           "Label": "Trova l’ufficio"
+          }
+         }
+        },
+        {
+         "set": "box-message-frame",
+         "valori": {
+          "type": "H",
+          "breakpoint": "xs"
+         },
+         "testi": {
+          "Title": "Nuova app Poste Italiane",
+          "Details": "Scopri le nuove funzioni dell’app per gestire i tuoi servizi."
+         },
+         "annidati": {
+          "link": {
+           "Label": "Scopri l’app"
+          }
+         }
+        },
+        {
+         "set": "box-message-frame",
+         "valori": {
+          "type": "H",
+          "breakpoint": "xs"
+         },
+         "testi": {
+          "Title": "Documento in scadenza",
+          "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+         },
+         "annidati": {
+          "link": {
+           "Label": "Aggiorna il documento"
+          }
+         }
+        }
+       ],
+       "gap": 8
+      }
      }
     },
     {
@@ -113,14 +181,70 @@
        "set": "box-message-frame",
        "valori": {
         "type": "H",
-        "breakpoint": "lg"
+        "breakpoint": "xs"
+       },
+       "testi": {
+        "Title": "Documento in scadenza",
+        "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+       },
+       "annidati": {
+        "link": {
+         "Label": "Aggiorna il documento"
+        }
        }
       }
      },
      "evitare": {
       "testo": "Due bottoni nel box: l’avviso diventa un form e non si legge più con un colpo d’occhio.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "box-message-frame",
+         "valori": {
+          "type": "H",
+          "breakpoint": "xs"
+         },
+         "testi": {
+          "Title": "Documento in scadenza",
+          "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+         },
+         "nascondi": [
+          "link"
+         ],
+         "altezza": 172
+        },
+        {
+         "pezzi": [
+          {
+           "set": "button-solid",
+           "valori": {
+            "Type": "primary",
+            "State": "enabled",
+            "Size": "xs",
+            "Label Text": "Aggiorna",
+            "Has Icon": false
+           }
+          },
+          {
+           "set": "button-solid",
+           "valori": {
+            "Size": "xs",
+            "State": "enabled",
+            "Type": "secondary",
+            "Label Text": "Ricordamelo dopo",
+            "Has Icon": false
+           }
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 8,
+         "finestra": 390,
+         "scosta": 66
+        }
+       ],
+       "gap": -60
+      }
      }
     }
    ],
@@ -223,7 +347,17 @@
      "evitare": {
       "testo": "Invertire ruolo e nome: il box sembra un’etichetta generica e perde il tono personale.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "box-message-head-my-poste",
+       "valori": {
+        "has-CTA": true,
+        "breakpoint": "lg-sm"
+       },
+       "testi": {
+        "Consultant Title": "Anna Rita Aversano",
+        "Consultant Name": "Il tuo consulente finanziario"
+       }
+      }
      }
     },
     {
@@ -241,7 +375,18 @@
      "evitare": {
       "testo": "Un link generico come «Scopri», messo per riempire: l’utente lo segue aspettandosi di parlare con la persona.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "box-message-head-my-poste",
+       "valori": {
+        "has-CTA": true,
+        "breakpoint": "lg-sm"
+       },
+       "annidati": {
+        "button-default": {
+         "Label Text": "Scopri"
+        }
+       }
+      }
      }
     }
    ],
@@ -374,13 +519,25 @@
        "set": "box-message-rack-payment-card",
        "valori": {
         "show-row-2": true
-       }
+       },
+       "larghezza": 480
       }
      },
      "evitare": {
       "testo": "Aggiungere un secondo comando nella riga: il clic sulla riga lo copre e l’utente non sa quale sta premendo.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "box-message-rack-payment-card",
+       "valori": {
+        "show-row-2": true
+       },
+       "larghezza": 480,
+       "annidati": {
+        "link": {
+         "Label": "Blocca la carta"
+        }
+       }
+      }
      }
     },
     {
@@ -388,16 +545,45 @@
       "testo": "Lascia che la larghezza la decida la colonna: in Conti le carte sono una per riga a xs, due a sm, tre da md in su.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "box-message-rack-payment-card",
-       "valori": {
-        "show-row-2": true
-       }
+       "pezzi": [
+        {
+         "segnaposto": "Colonna della griglia",
+         "larghezza": 480,
+         "altezza": 32
+        },
+        {
+         "set": "box-message-rack-payment-card",
+         "valori": {
+          "show-row-2": true
+         },
+         "riempi": true
+        }
+       ],
+       "larghezza": 480,
+       "gap": 8
       }
      },
      "evitare": {
       "testo": "Fissare la larghezza a mano: al cambio di breakpoint la riga resta stretta o esce dal contenitore.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "segnaposto": "Colonna della griglia",
+         "larghezza": 480,
+         "altezza": 32
+        },
+        {
+         "set": "box-message-rack-payment-card",
+         "valori": {
+          "show-row-2": true
+         },
+         "larghezza": 300
+        }
+       ],
+       "larghezza": 480,
+       "gap": 8
+      }
      }
     },
     {
@@ -493,16 +679,104 @@
       "testo": "Disponi i requisiti in griglia, con righe alte uguali: uno per riga a xs, due da sm, tre da lg.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "password-requirement",
-       "valori": {
-        "state": "met"
-       }
+       "pezzi": [
+        {
+         "pezzi": [
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "met",
+            "Text": "Lunghezza da 8 a 16 caratteri"
+           },
+           "larghezza": 260
+          },
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno una lettera maiuscola"
+           },
+           "larghezza": 260
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16
+        },
+        {
+         "pezzi": [
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno un numero"
+           },
+           "larghezza": 260
+          },
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno un carattere speciale"
+           },
+           "larghezza": 260
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16
+        }
+       ],
+       "gap": 8
       }
      },
      "evitare": {
       "testo": "Righe affiancate di altezza diversa: la lista sembra disordinata e i requisiti brevi passano inosservati.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "pezzi": [
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "met",
+            "Text": "Lunghezza da 8 a 16 caratteri"
+           }
+          },
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno un carattere speciale fra quelli ammessi: ! ? @ # $ % & *"
+           },
+           "larghezza": 260
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16
+        },
+        {
+         "pezzi": [
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno un numero"
+           }
+          },
+          {
+           "set": "password-requirement",
+           "valori": {
+            "state": "unmet",
+            "Text": "Almeno una lettera maiuscola"
+           }
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16
+        }
+       ],
+       "gap": 8
+      }
      }
     },
     {
@@ -534,16 +808,54 @@
       "testo": "Mostra tutti i requisiti da subito, grigi, e lascia che diventino verdi uno alla volta.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "password-requirement",
-       "valori": {
-        "state": "unmet"
-       }
+       "pezzi": [
+        {
+         "set": "password-requirement",
+         "valori": {
+          "state": "met",
+          "Text": "Lunghezza da 8 a 16 caratteri"
+         }
+        },
+        {
+         "set": "password-requirement",
+         "valori": {
+          "state": "unmet",
+          "Text": "Almeno una lettera maiuscola"
+         }
+        },
+        {
+         "set": "password-requirement",
+         "valori": {
+          "state": "unmet",
+          "Text": "Almeno un numero"
+         }
+        }
+       ],
+       "gap": 8
       }
      },
      "evitare": {
       "testo": "Mostrare solo quelli da soddisfare: la lista si accorcia mentre si scrive, e ciò che è fatto sparisce senza conferma.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "password-requirement",
+         "valori": {
+          "state": "unmet",
+          "Text": "Almeno una lettera maiuscola"
+         }
+        },
+        {
+         "set": "password-requirement",
+         "valori": {
+          "state": "unmet",
+          "Text": "Almeno un numero"
+         }
+        }
+       ],
+       "gap": 8
+      }
      }
     }
    ],
@@ -652,7 +964,8 @@
        "set": "list-file-item",
        "valori": {
         "action": "delete",
-        "breakpoint": "sm-md-lg"
+        "breakpoint": "sm-md-lg",
+        "Text": "Documento d’identità.pdf"
        }
       }
      },

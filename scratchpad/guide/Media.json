@@ -66,17 +66,59 @@
       "testo": "Metti il video a tutta colonna: l’altezza segue la larghezza e il rapporto resta 16:9.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "embed-video",
-       "valori": {
-        "show-play": true,
-        "show-controls": false
-       }
+       "pezzi": [
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 304,
+         "altezza": 171
+        },
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 208,
+         "altezza": 117
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16,
+       "allinea": "fine"
       }
      },
      "evitare": {
       "testo": "Fissare l’altezza del player: a un’altra larghezza compaiono barre nere, oppure il video viene tagliato.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 304,
+         "altezza": 171
+        },
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 208,
+         "altezza": 171
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16,
+       "allinea": "fine"
+      }
      }
     },
     {
@@ -84,23 +126,48 @@
       "testo": "Metti un titolo sopra il video e, per i video del sito, il link alla trascrizione sotto.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "link",
-       "valori": {
-        "Label": "Trascrizione del video",
-        "Has Icon": false,
-        "State": "enabled"
-       }
+       "pezzi": [
+        {
+         "titolo": "Come spedire un pacco con Poste Delivery",
+         "stile": "heading/title-small-h3"
+        },
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 480,
+         "altezza": 270
+        },
+        {
+         "set": "link",
+         "valori": {
+          "Label": "Trascrizione del video",
+          "Has Icon": false,
+          "State": "enabled"
+         }
+        }
+       ],
+       "gap": 16
       }
      },
      "evitare": {
       "testo": "Un video senza titolo né trascrizione: chi non può ascoltarlo non sa nemmeno che cosa si perde.",
       "fonte": "Raccomandazione",
       "esempio": {
-       "set": "embed-video",
-       "valori": {
-        "show-play": true,
-        "show-controls": false
-       }
+       "pezzi": [
+        {
+         "set": "embed-video",
+         "valori": {
+          "show-play": true,
+          "show-controls": false
+         },
+         "larghezza": 480,
+         "altezza": 270
+        }
+       ],
+       "gap": 16
       }
      }
     }
@@ -239,7 +306,7 @@
         "layout": "media",
         "image-size": "small",
         "has-button": false,
-        "breakpoint": "sm"
+        "breakpoint": "xs"
        }
       }
      },
@@ -248,7 +315,9 @@
       "fonte": "Dal kit HTML",
       "esempio": {
        "set": "media",
-       "valori": {}
+       "valori": {},
+       "modo": "xs",
+       "larghezza": 336
       }
      }
     },
@@ -262,14 +331,37 @@
         "layout": "grid",
         "image-size": "large",
         "has-button": true,
-        "breakpoint": "sm"
+        "breakpoint": "xs"
        }
       }
      },
      "evitare": {
       "testo": "Due bottoni nel blocco: diventa una scelta, e un messaggio così breve non la regge.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "media_wizard",
+         "valori": {
+          "layout": "grid",
+          "image-size": "large",
+          "has-button": true,
+          "breakpoint": "xs"
+         }
+        },
+        {
+         "set": "button-solid",
+         "valori": {
+          "Label Text": "Scopri di più",
+          "Type": "secondary",
+          "Size": "xs",
+          "Has Icon": false
+         }
+        }
+       ],
+       "gap": -8,
+       "allinea": "centro"
+      }
      }
     }
    ],

@@ -70,13 +70,24 @@
        "set": "object-related",
        "valori": {
         "heading": "no"
+       },
+       "testi": {
+        "Lorem ipsum dolor sit amet conse adipisicing elit.": "Come preparare il pacco prima di spedirlo"
        }
       }
      },
      "evitare": {
       "testo": "Usarlo per un’azione, come inviare o pagare: la freccia fa pensare a una lettura. Per le azioni c’è il bottone.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "object-related",
+       "valori": {
+        "heading": "no"
+       },
+       "testi": {
+        "Lorem ipsum dolor sit amet conse adipisicing elit.": "Paga il bollettino"
+       }
+      }
      }
     },
     {
@@ -93,7 +104,15 @@
      "evitare": {
       "testo": "Rendere link anche la descrizione: ci sono due link verso la stessa pagina, e chi naviga da tastiera li incontra due volte.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "set": "object-related",
+       "valori": {
+        "heading": "yes"
+       },
+       "tinte": {
+        "Body": "#0047BB"
+       }
+      }
      }
     }
    ],
@@ -191,17 +210,74 @@
       "testo": "Fra due vetrine vicine alterna il lato della foto.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": "panel-showcase",
-       "valori": {
-        "picture-position": "left",
-        "breakpoint": "sm-md-lg"
-       }
+       "pezzi": [
+        {
+         "set": "panel-showcase",
+         "valori": {
+          "breakpoint": "sm-md-lg",
+          "picture-position": "left",
+          "Title": "Conto BancoPosta"
+         },
+         "testi": {
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+         },
+         "larghezza": 544
+        },
+        {
+         "set": "panel-showcase",
+         "valori": {
+          "breakpoint": "sm-md-lg",
+          "picture-position": "right",
+          "Title": "Postepay Evolution"
+         },
+         "testi": {
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+         },
+         "larghezza": 544
+        }
+       ],
+       "gap": 24
       }
      },
      "evitare": {
       "testo": "Due vetrine con la foto sullo stesso lato: la pagina diventa una colonna di immagini e perde ritmo.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "panel-showcase",
+         "valori": {
+          "breakpoint": "sm-md-lg",
+          "picture-position": "left",
+          "Title": "Conto BancoPosta"
+         },
+         "testi": {
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+         },
+         "larghezza": 544
+        },
+        {
+         "set": "panel-showcase",
+         "valori": {
+          "breakpoint": "sm-md-lg",
+          "picture-position": "left",
+          "Title": "Postepay Evolution"
+         },
+         "testi": {
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+         },
+         "larghezza": 544,
+         "annidati": {
+          ".panel-showcase-image": {
+           "asset": "02",
+           "preview": "desktop",
+           "focus": "top"
+          }
+         }
+        }
+       ],
+       "gap": 24
+      }
      }
     },
     {
@@ -209,18 +285,57 @@
       "testo": "Scegli una foto con il soggetto al centro: da sm si vede un taglio verticale largo 278 px, a xs un taglio orizzontale centrato.",
       "fonte": "Dal kit HTML",
       "esempio": {
-       "set": ".panel-showcase-image",
-       "valori": {
-        "asset": "01",
-        "preview": "mobile",
-        "focus": "center"
-       }
+       "pezzi": [
+        {
+         "set": ".panel-showcase-image",
+         "valori": {
+          "asset": "01",
+          "preview": "mobile",
+          "focus": "top"
+         },
+         "larghezza": 480,
+         "altezza": 200
+        },
+        {
+         "set": ".panel-showcase-image",
+         "valori": {
+          "asset": "01",
+          "preview": "desktop",
+          "focus": "center"
+         }
+        }
+       ],
+       "gap": 16,
+       "allinea": "centro"
       }
      },
      "evitare": {
       "testo": "Un soggetto sul bordo della foto: a uno dei breakpoint esce dal taglio.",
       "fonte": "Raccomandazione",
-      "esempio": null
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".panel-showcase-image",
+         "valori": {
+          "asset": "02",
+          "preview": "mobile",
+          "focus": "top"
+         },
+         "larghezza": 480,
+         "altezza": 200
+        },
+        {
+         "set": ".panel-showcase-image",
+         "valori": {
+          "asset": "02",
+          "preview": "desktop",
+          "focus": "top"
+         }
+        }
+       ],
+       "gap": 16,
+       "allinea": "centro"
+      }
      }
     }
    ],

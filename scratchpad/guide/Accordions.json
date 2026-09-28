@@ -87,20 +87,53 @@
      "testo": "Per gli step di un flusso usa `accordion-header-pills` dentro un pannello, come in Vol Accordion.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "accordion-header-pills",
-      "valori": {
-       "has check icon": true
-      }
+      "pezzi": [
+       {
+        "set": "accordion-header-pills",
+        "valori": {
+         "has check icon": true,
+         "title": "Dati del mittente"
+        },
+        "larghezza": 520
+       },
+       {
+        "set": "accordion-header-pills",
+        "valori": {
+         "has check icon": false,
+         "title": "Dati del destinatario"
+        },
+        "larghezza": 520
+       }
+      ],
+      "gap": 16
      }
     },
     "evitare": {
      "testo": "Usare `presentation=pills` sulla lista: ha le misure della lista e non del pannello, e il titolo resta piccolo.",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": "accordion",
-      "valori": {
-       "presentation": "pills"
-      }
+      "pezzi": [
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "pills",
+         "label": "Dati del mittente",
+         "has check": true
+        },
+        "larghezza": 520
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "pills",
+         "label": "Dati del destinatario"
+        },
+        "larghezza": 520
+       }
+      ],
+      "gap": 16
      }
     }
    },
@@ -109,17 +142,85 @@
      "testo": "Lascia aperto il primo item quando contiene ciò che quasi tutti cercano.",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": "accordion-item",
-      "valori": {
-       "state": "open",
-       "presentation": "standard"
-      }
+      "pezzi": [
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quali documenti servono?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Un documento di identità valido e il codice fiscale."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "standard",
+         "label": "Quanto costa?"
+        },
+        "larghezza": 520
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "standard",
+         "label": "Dove posso richiederlo?"
+        },
+        "larghezza": 520
+       }
+      ],
+      "gap": 0
      }
     },
     "evitare": {
      "testo": "Aprire tutti gli item: la lista perde senso e la pagina diventa più lunga di un testo continuo.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quali documenti servono?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Un documento di identità valido e il codice fiscale."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quanto costa?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Dove posso richiederlo?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "In ogni Ufficio Postale o dall’app BancoPosta."
+        }
+       }
+      ],
+      "gap": 0
+     }
     }
    },
    {
@@ -127,17 +228,82 @@
      "testo": "Mostra un item aperto alla volta: nel kit HTML, aprendone uno, l’altro si chiude.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "accordion-item",
-      "valori": {
-       "state": "open",
-       "presentation": "standard"
-      }
+      "pezzi": [
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "standard",
+         "label": "Quali documenti servono?"
+        },
+        "larghezza": 520
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quanto costa?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "standard",
+         "label": "Dove posso richiederlo?"
+        },
+        "larghezza": 520
+       }
+      ],
+      "gap": 0
      }
     },
     "evitare": {
      "testo": "Due item aperti nella stessa lista: è uno stato che il sito non produce.",
      "fonte": "Dal kit HTML",
-     "esempio": null
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quali documenti servono?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Un documento di identità valido e il codice fiscale."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "open",
+         "presentation": "standard",
+         "label": "Quanto costa?"
+        },
+        "larghezza": 520,
+        "testi": {
+         "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+        }
+       },
+       {
+        "set": "accordion-item",
+        "valori": {
+         "state": "closed",
+         "presentation": "standard",
+         "label": "Dove posso richiederlo?"
+        },
+        "larghezza": 520
+       }
+      ],
+      "gap": 0
+     }
     }
    }
   ],

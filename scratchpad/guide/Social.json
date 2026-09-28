@@ -78,18 +78,40 @@
      "testo": "Metti la barra in fondo al contenuto da condividere, allineata a destra.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "social-bar",
-      "valori": {}
+      "pezzi": [
+       {
+        "segnaposto": "Testo dell’articolo",
+        "larghezza": 480,
+        "altezza": 120
+       },
+       {
+        "set": "social-bar",
+        "valori": {}
+       }
+      ],
+      "gap": 24,
+      "allinea": "fine"
      }
     },
     "evitare": {
      "testo": "Usare i canali del footer per condividere: portano ai profili di Poste e non condividono la pagina.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": ".footer-social-bar",
-      "valori": {
-       "layout": "horizontal"
-      }
+      "pezzi": [
+       {
+        "segnaposto": "Testo dell’articolo",
+        "larghezza": 480,
+        "altezza": 120
+       },
+       {
+        "set": ".footer-social-bar",
+        "valori": {
+         "layout": "horizontal"
+        }
+       }
+      ],
+      "gap": 24,
+      "allinea": "fine"
      }
     }
    },
@@ -97,16 +119,25 @@
     "fare": {
      "testo": "A xs accorcia l’invito in «Condividi:», come nel kit HTML.",
      "fonte": "Dal kit HTML",
-     "esempio": null
+     "esempio": {
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "testi": {
+       "Label": "Condividi:"
+      }
+     }
     },
     "evitare": {
      "testo": "Togliere l’invito: le sole icone non dicono se condividono la pagina o aprono i profili di Poste.",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": ".social-icons",
-      "valori": {
-       "social-media": "facebook"
-      }
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "nascondi": [
+       "Label"
+      ]
      }
     }
    }

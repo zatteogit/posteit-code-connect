@@ -1,219 +1,415 @@
 {
- "page": "Advantage",
- "guida": "advantage",
- "set": [
-  "abstract-advantage",
-  "advantage-detail-spec-row",
-  "advantage-detail-spec-boxed"
- ],
- "occhiello": "DISPLAY  ·  BUILDING BLOCK",
- "titolo": "Advantage",
- "intro": "Il blocco dei vantaggi che apre una scheda prodotto, sotto il titolo: riassume che cosa si ottiene e porta alla CTA. È un template: le cinque forme si scambiano con l’asse `template`, non si compongono a mano. Si sceglie in base a che cosa il prodotto deve mostrare: un prezzo, un elenco, dei valori da confrontare.",
- "classi": ".abstract-advantage · .abstract-advantage-list · .advantage-detail-spec · .advantage-detail-spec-boxed",
- "anatomia": {
-  "blocco": null,
-  "intro": null
- },
- "configurazioni": {
-  "intro": "Cinque template, uno per ogni pagina concept del kit HTML, più la riga e il box che li riempiono.",
-  "voci": [
-   {
-    "nome": "Base",
-    "set": "abstract-advantage",
-    "valori": {
-     "template": "base",
-     "breakpoint": "lg",
-     "has-cta": true
-    },
-    "chip": [
-     "template=base"
-    ],
-    "testo": "Solo la CTA, quando i vantaggi li racconta già il resto della pagina."
-   },
-   {
-    "nome": "Elenco con prezzo",
-    "set": "abstract-advantage",
-    "valori": {
-     "template": "elenco",
-     "breakpoint": "lg",
-     "has-cta": true
-    },
-    "chip": [
-     "template=elenco"
-    ],
-    "testo": "Una lista con spunte e, accanto, il prezzo di partenza separato da un filetto."
-   },
-   {
-    "nome": "Elenco senza prezzo",
-    "set": "abstract-advantage",
-    "valori": {
-     "template": "elenco-np",
-     "breakpoint": "lg",
-     "has-cta": true
-    },
-    "chip": [
-     "template=elenco-np"
-    ],
-    "testo": "Una lista con spunte full width, per un prodotto che non ha un prezzo da mostrare."
-   },
-   {
-    "nome": "Tabella",
-    "set": "abstract-advantage",
-    "valori": {
-     "template": "tabella",
-     "breakpoint": "lg",
-     "has-cta": true
-    },
-    "chip": [
-     "template=tabella"
-    ],
-    "testo": "Righe servizio-valore, per un prodotto che si sceglie confrontando poche voci."
-   },
-   {
-    "nome": "Box di valori",
-    "set": "abstract-advantage",
-    "valori": {
-     "template": "boxed",
-     "breakpoint": "lg",
-     "has-cta": true
-    },
-    "chip": [
-     "template=boxed"
-    ],
-    "testo": "Tre o quattro valori affiancati in box: giga, minuti, prezzo."
-   },
-   {
-    "nome": "Riga prezzo",
-    "set": "advantage-detail-spec-row",
-    "valori": {
-     "type": "price",
-     "color": "accent"
-    },
-    "chip": [
-     "type=price",
-     "color=accent"
-    ],
-    "testo": "L’ultima riga della tabella, con il prezzo. Con `color=accent` è in blu primario, quando il prezzo è l’argomento principale."
-   },
-   {
-    "nome": "Valore in evidenza",
-    "set": "advantage-detail-spec-boxed",
-    "valori": {
-     "type": "stroke",
-     "value-emphasis": "True"
-    },
-    "chip": [
-     "value-emphasis=True"
-    ],
-    "testo": "Con `value-emphasis` acceso il valore del box è in blu primario; spento resta nero, come nelle pagine di Concept B."
-   }
-  ]
- },
- "uso": {
-  "intro": "Il blocco apre 17 pagine, e l’elenco con prezzo è il template più usato.",
-  "righe": [
-   {
-    "voce": "Elenco con prezzo",
-    "pagine": "Concept A (Elenco), Concept A (Promo), Concept B (Elenco), Scheda prodotto, Assistenza · Chiamaci… 6 pagine",
-    "perche": "È la forma più completa: vantaggi, prezzo e CTA insieme."
-   },
-   {
-    "voce": "Base",
-    "pagine": "Concept A (Base), Concept B (Base), Assistenza, Gamma prodotto, Servizi online · Pagamenti: 5 pagine",
-    "perche": "Sono pagine in cui l’apertura deve solo portare all’azione; su Concept B (Base) c’è anche una nota sotto."
-   },
-   {
-    "voce": "Tabella",
-    "pagine": "Concept A (Tabella), Concept B (Tabella): 2 pagine",
-    "perche": "Prodotti che si scelgono confrontando i valori riga per riga."
-   },
-   {
-    "voce": "Box di valori",
-    "pagine": "Concept A (Boxed), Concept B (Boxed): 2 pagine",
-    "perche": "Offerte che si riassumono in tre numeri."
-   },
-   {
-    "voce": "Elenco senza prezzo",
-    "pagine": "Concept A (Elenco, no prezzo), Concept B (Elenco, no prezzo): 2 pagine",
-    "perche": "Il prezzo non è il punto, oppure dipende da una configurazione."
-   },
-   {
-    "voce": "Valore in evidenza",
-    "pagine": "Concept A (Boxed): 1 pagina; spento su Concept B (Boxed), Gamma prodotto, Homepage, Landing, Premium, Milano Cortina",
-    "perche": "Il blu è tipico di Concept A; altrove il valore resta nero."
-   }
-  ]
- },
- "bande": {
-  "xs": "Nell’elenco con prezzo la lista è full width, e sotto stanno prezzo e CTA affiancati. I box hanno un padding verticale di 4 px.",
-  "sm": "La lista resta come a xs; il padding verticale dei box torna a 16 px.",
-  "md": "Nell’elenco con prezzo la lista occupa due terzi della riga, il prezzo sta a destra dopo il filetto e la CTA sotto, full width.",
-  "lg": "Come md."
- },
- "da_fare": {
-  "intro": null,
-  "coppie": [
-   {
-    "fare": {
-     "testo": "Per cambiare forma cambia `template`: le colonne si adattano da sole a ogni breakpoint.",
-     "fonte": "Raccomandazione",
-     "esempio": {
-      "set": "abstract-advantage",
-      "valori": {
-       "template": "elenco",
-       "breakpoint": "lg",
-       "has-cta": true
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Ricomporre a mano lista, prezzo e CTA: a xs il prezzo non sta più accanto alla CTA e le schede smettono di somigliarsi.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   },
-   {
-    "fare": {
-     "testo": "Imposta `value-emphasis` in base al concept della pagina: acceso in Concept A, spento in Concept B.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "advantage-detail-spec-boxed",
-      "valori": {
-       "type": "stroke",
-       "value-emphasis": "False"
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Mescolare box blu e box neri nella stessa riga: il blu non segnala più il valore che conta.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   },
-   {
-    "fare": {
-     "testo": "Nel template `tabella` metti il prezzo nell’ultima riga, senza filetto sotto.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "advantage-detail-spec-row",
-      "valori": {
-       "type": "price",
-       "color": "accent"
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Il prezzo in mezzo alle righe: si legge come una caratteristica qualsiasi.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   }
+  "page": "Advantage",
+  "guida": "advantage",
+  "set": [
+    "abstract-advantage",
+    "advantage-detail-spec-row",
+    "advantage-detail-spec-boxed"
   ],
-  "buone_pratiche": [
-   "Metti da tre a cinque vantaggi: sono la sintesi della pagina, non l’indice.",
-   "Una sola CTA principale, per l’azione che la pagina vende.",
-   "Scrivi il prezzo come nel kit: cifra grande, centesimi e valuta piccoli, condizione sotto.",
-   "Nei box scrivi valori brevi, al massimo due parole: le colonne sono strette."
-  ]
- }
+  "occhiello": "DISPLAY  ·  BUILDING BLOCK",
+  "titolo": "Advantage",
+  "intro": "Il blocco dei vantaggi che apre una scheda prodotto, sotto il titolo: riassume che cosa si ottiene e porta alla CTA. È un template: le cinque forme si scambiano con l’asse `template`, non si compongono a mano. Si sceglie in base a che cosa il prodotto deve mostrare: un prezzo, un elenco, dei valori da confrontare.",
+  "classi": ".abstract-advantage · .abstract-advantage-list · .advantage-detail-spec · .advantage-detail-spec-boxed",
+  "anatomia": {
+    "blocco": null,
+    "intro": null
+  },
+  "configurazioni": {
+    "intro": "Cinque template, uno per ogni pagina concept del kit HTML, più la riga e il box che li riempiono.",
+    "voci": [
+      {
+        "nome": "Base",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "base",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=base"
+        ],
+        "testo": "Solo la CTA, quando i vantaggi li racconta già il resto della pagina."
+      },
+      {
+        "nome": "Elenco con prezzo",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "elenco",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=elenco"
+        ],
+        "testo": "Una lista con spunte e, accanto, il prezzo di partenza separato da un filetto."
+      },
+      {
+        "nome": "Elenco senza prezzo",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "elenco-np",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=elenco-np"
+        ],
+        "testo": "Una lista con spunte full width, per un prodotto che non ha un prezzo da mostrare."
+      },
+      {
+        "nome": "Tabella",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "tabella",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=tabella"
+        ],
+        "testo": "Righe servizio-valore, per un prodotto che si sceglie confrontando poche voci."
+      },
+      {
+        "nome": "Box di valori",
+        "set": "abstract-advantage",
+        "valori": {
+          "template": "boxed",
+          "breakpoint": "lg",
+          "has-cta": true
+        },
+        "chip": [
+          "template=boxed"
+        ],
+        "testo": "Tre o quattro valori affiancati in box: giga, minuti, prezzo."
+      },
+      {
+        "nome": "Riga prezzo",
+        "set": "advantage-detail-spec-row",
+        "valori": {
+          "type": "price",
+          "color": "accent"
+        },
+        "chip": [
+          "type=price",
+          "color=accent"
+        ],
+        "testo": "L’ultima riga della tabella, con il prezzo. Con `color=accent` è in blu primario, quando il prezzo è l’argomento principale."
+      },
+      {
+        "nome": "Valore in evidenza",
+        "set": "advantage-detail-spec-boxed",
+        "valori": {
+          "type": "stroke",
+          "value-emphasis": "True"
+        },
+        "chip": [
+          "value-emphasis=True"
+        ],
+        "testo": "Con `value-emphasis` acceso il valore del box è in blu primario; spento resta nero, come nelle pagine di Concept B."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "Il blocco apre 17 pagine, e l’elenco con prezzo è il template più usato.",
+    "righe": [
+      {
+        "voce": "Elenco con prezzo",
+        "pagine": "Concept A (Elenco), Concept A (Promo), Concept B (Elenco), Scheda prodotto, Assistenza · Chiamaci… 6 pagine",
+        "perche": "È la forma più completa: vantaggi, prezzo e CTA insieme."
+      },
+      {
+        "voce": "Base",
+        "pagine": "Concept A (Base), Concept B (Base), Assistenza, Gamma prodotto, Servizi online · Pagamenti: 5 pagine",
+        "perche": "Sono pagine in cui l’apertura deve solo portare all’azione; su Concept B (Base) c’è anche una nota sotto."
+      },
+      {
+        "voce": "Tabella",
+        "pagine": "Concept A (Tabella), Concept B (Tabella): 2 pagine",
+        "perche": "Prodotti che si scelgono confrontando i valori riga per riga."
+      },
+      {
+        "voce": "Box di valori",
+        "pagine": "Concept A (Boxed), Concept B (Boxed): 2 pagine",
+        "perche": "Offerte che si riassumono in tre numeri."
+      },
+      {
+        "voce": "Elenco senza prezzo",
+        "pagine": "Concept A (Elenco, no prezzo), Concept B (Elenco, no prezzo): 2 pagine",
+        "perche": "Il prezzo non è il punto, oppure dipende da una configurazione."
+      },
+      {
+        "voce": "Valore in evidenza",
+        "pagine": "Concept A (Boxed): 1 pagina; spento su Concept B (Boxed), Gamma prodotto, Homepage, Landing, Premium, Milano Cortina",
+        "perche": "Il blu è tipico di Concept A; altrove il valore resta nero."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Nell’elenco con prezzo la lista è full width, e sotto stanno prezzo e CTA affiancati. I box hanno un padding verticale di 4 px.",
+    "sm": "La lista resta come a xs; il padding verticale dei box torna a 16 px.",
+    "md": "Nell’elenco con prezzo la lista occupa due terzi della riga, il prezzo sta a destra dopo il filetto e la CTA sotto, full width.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Per cambiare forma cambia `template`: le colonne si adattano da sole a ogni breakpoint.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "abstract-advantage",
+            "valori": {
+              "template": "elenco",
+              "breakpoint": "xs",
+              "has-cta": true
+            },
+            "modo": "xs"
+          }
+        },
+        "evitare": {
+          "testo": "Ricomporre a mano lista, prezzo e CTA: a xs il prezzo non sta più accanto alla CTA e le schede smettono di somigliarsi.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "pezzi": [
+                  {
+                    "set": "list-item",
+                    "valori": {
+                      "family": "check",
+                      "link": "no",
+                      "state": "default",
+                      "tone": "neutral",
+                      "show-meta": false,
+                      "label": "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura"
+                    },
+                    "larghezza": 351
+                  },
+                  {
+                    "set": "list-item",
+                    "valori": {
+                      "family": "check",
+                      "link": "no",
+                      "state": "default",
+                      "tone": "neutral",
+                      "show-meta": false,
+                      "label": "Risparmio se ne acquisti di più"
+                    },
+                    "larghezza": 351
+                  },
+                  {
+                    "set": "list-item",
+                    "valori": {
+                      "family": "check",
+                      "link": "no",
+                      "state": "default",
+                      "tone": "neutral",
+                      "show-meta": false,
+                      "label": "Restituzione gratuita in caso di mancata consegna"
+                    },
+                    "larghezza": 351
+                  },
+                  {
+                    "set": "list-item",
+                    "valori": {
+                      "family": "check",
+                      "link": "no",
+                      "state": "default",
+                      "tone": "neutral",
+                      "show-meta": false,
+                      "label": "Giacenza di 15 giorni"
+                    },
+                    "larghezza": 351
+                  }
+                ],
+                "gap": 0
+              },
+              {
+                "set": ".advantage-detail-spec-container",
+                "valori": {
+                  "type": "value",
+                  "color": "default",
+                  "has info": true,
+                  "has regular price": true,
+                  "has subinfo": true
+                }
+              },
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Label Text": "Acquista online",
+                  "Size": "xs",
+                  "Has Icon": false
+                }
+              }
+            ],
+            "gap": 24
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Imposta `value-emphasis` in base al concept della pagina: acceso in Concept A, spento in Concept B.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "True"
+                },
+                "testi": {
+                  "servizio": "Chiamate e SMS",
+                  "prezzo": "Illimitati"
+                }
+              },
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "True"
+                },
+                "testi": {
+                  "servizio": "Internet",
+                  "prezzo": "150 GB"
+                }
+              },
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "True"
+                },
+                "testi": {
+                  "servizio": "Costo mensile",
+                  "prezzo": "8,99 €"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16
+          }
+        },
+        "evitare": {
+          "testo": "Mescolare box blu e box neri nella stessa riga: il blu non segnala più il valore che conta.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "True"
+                },
+                "testi": {
+                  "servizio": "Chiamate e SMS",
+                  "prezzo": "Illimitati"
+                }
+              },
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "False"
+                },
+                "testi": {
+                  "servizio": "Internet",
+                  "prezzo": "150 GB"
+                }
+              },
+              {
+                "set": "advantage-detail-spec-boxed",
+                "valori": {
+                  "type": "stroke",
+                  "value-emphasis": "True"
+                },
+                "testi": {
+                  "servizio": "Costo mensile",
+                  "prezzo": "8,99 €"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Nel template `tabella` metti il prezzo nell’ultima riga, senza filetto sotto.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "1-row",
+                  "color": "default"
+                },
+                "larghezza": 480
+              },
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "2-row",
+                  "color": "default"
+                },
+                "larghezza": 480
+              },
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "price",
+                  "color": "default"
+                },
+                "larghezza": 480
+              }
+            ],
+            "gap": 0
+          }
+        },
+        "evitare": {
+          "testo": "Il prezzo in mezzo alle righe: si legge come una caratteristica qualsiasi.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "1-row",
+                  "color": "default"
+                },
+                "larghezza": 480
+              },
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "price",
+                  "color": "default"
+                },
+                "larghezza": 480
+              },
+              {
+                "set": "advantage-detail-spec-row",
+                "valori": {
+                  "type": "2-row",
+                  "color": "default"
+                },
+                "larghezza": 480
+              }
+            ],
+            "gap": 0
+          }
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Metti da tre a cinque vantaggi: sono la sintesi della pagina, non l’indice.",
+      "Una sola CTA principale, per l’azione che la pagina vende.",
+      "Scrivi il prezzo come nel kit: cifra grande, centesimi e valuta piccoli, condizione sotto.",
+      "Nei box scrivi valori brevi, al massimo due parole: le colonne sono strette."
+    ]
+  }
 }

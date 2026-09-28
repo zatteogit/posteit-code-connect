@@ -2,40 +2,275 @@
   {
     "guida": "drilldown-menu",
     "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "yes",
+            "state": "default",
+            "label": "Conti e invio denaro"
+          }
+        },
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "yes",
+            "state": "default",
+            "label": "Carte"
+          }
+        },
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "no",
+            "state": "default",
+            "label": "Trova l’Ufficio Postale"
+          }
+        }
+      ],
+      "gap": 0
+    },
+    "nota": "Tre voci: la freccia sulle due che aprono un livello, non su «Trova l’Ufficio Postale»."
+  },
+  {
+    "guida": "drilldown-menu",
+    "coppia": 0,
     "lato": "evitare",
     "esempio": {
-      "set": "drilldown-item",
-      "valori": {
-        "chevron": "yes",
-        "state": "default",
-        "label": "Trova l’Ufficio Postale"
-      }
+      "pezzi": [
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "yes",
+            "state": "default",
+            "label": "Conti e invio denaro"
+          }
+        },
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "yes",
+            "state": "default",
+            "label": "Carte"
+          }
+        },
+        {
+          "set": "drilldown-item",
+          "valori": {
+            "chevron": "yes",
+            "state": "default",
+            "label": "Trova l’Ufficio Postale"
+          }
+        }
+      ],
+      "gap": 0
     },
-    "nota": "Una voce che porta a una pagina, con la freccia accesa."
+    "nota": "Le stesse tre voci con la freccia anche sulla voce che porta a una pagina."
+  },
+  {
+    "guida": "drilldown-menu",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "drilldown-layer",
+          "valori": {
+            "content": "sections"
+          },
+          "larghezza": 260
+        },
+        {
+          "set": "drilldown-layer",
+          "valori": {
+            "content": "sections"
+          },
+          "larghezza": 260
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+    },
+    "nota": "Due colonne content=sections affiancate: titoli e fondi allineati."
   },
   {
     "guida": "drilldown-menu",
     "coppia": 1,
     "lato": "evitare",
     "esempio": {
-      "set": "drilldown-layer",
-      "valori": {
-        "content": "custom"
-      }
+      "pezzi": [
+        {
+          "set": "drilldown-layer",
+          "valori": {
+            "content": "sections"
+          },
+          "larghezza": 260
+        },
+        {
+          "set": "drilldown-layer",
+          "valori": {
+            "content": "custom"
+          },
+          "larghezza": 260
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
     },
-    "nota": ""
+    "nota": "Una colonna sections accanto a una custom: titoli, rientri e fondi non coincidono."
+  },
+  {
+    "guida": "drilldown-menu",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "pezzi": [
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "default",
+                "label": "Posta e pacchi"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "active",
+                "label": "Conti e invio denaro"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "default",
+                "label": "Carte"
+              },
+              "larghezza": 248
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "pezzi": [
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "default",
+                "label": "Operazioni"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "active",
+                "label": "Conti BancoPosta"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "default",
+                "label": "Vaglia"
+              },
+              "larghezza": 248
+            }
+          ],
+          "gap": 0
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 24
+    },
+    "nota": "Due livelli, la voce scelta selezionata in entrambi."
   },
   {
     "guida": "drilldown-menu",
     "coppia": 2,
     "lato": "evitare",
     "esempio": {
-      "set": "drilldown-item",
-      "valori": {
-        "chevron": "yes",
-        "state": "default"
-      }
+      "pezzi": [
+        {
+          "pezzi": [
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "default",
+                "label": "Posta e pacchi"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "default",
+                "label": "Conti e invio denaro"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "yes",
+                "state": "default",
+                "label": "Carte"
+              },
+              "larghezza": 248
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "pezzi": [
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "default",
+                "label": "Operazioni"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "active",
+                "label": "Conti BancoPosta"
+              },
+              "larghezza": 248
+            },
+            {
+              "set": "drilldown-item",
+              "valori": {
+                "chevron": "no",
+                "state": "default",
+                "label": "Vaglia"
+              },
+              "larghezza": 248
+            }
+          ],
+          "gap": 0
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 24
     },
-    "nota": "La voce scelta senza selezione: i livelli aperti accanto non stanno in un'istanza sola."
+    "nota": "Gli stessi due livelli senza selezione nel primo."
   }
 ]

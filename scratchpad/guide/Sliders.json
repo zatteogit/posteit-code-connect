@@ -85,22 +85,42 @@
      "testo": "Metti sopra lo slider una label che dice che cosa si misura: la bolla dice solo quanto.",
      "fonte": "Dal kit HTML",
      "esempio": {
-      "set": "slider",
-      "valori": {
-       "state": "enabled",
-       "value": "25"
-      }
+      "pezzi": [
+       {
+        "titolo": "Quanto usi l’auto ogni settimana?",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "slider",
+        "valori": {
+         "state": "enabled",
+         "value": "25"
+        },
+        "larghezza": 480
+       }
+      ],
+      "gap": 44
      }
     },
     "evitare": {
      "testo": "Uno slider per un valore esatto, come un importo: trascinare fino alla cifra giusta è frustrante, e un `text-field` lo fa meglio.",
      "fonte": "Raccomandazione",
      "esempio": {
-      "set": "slider",
-      "valori": {
-       "state": "enabled",
-       "value": "75"
-      }
+      "pezzi": [
+       {
+        "titolo": "Importo da ricaricare: 37,50 €",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "slider",
+        "valori": {
+         "state": "enabled",
+         "value": "75"
+        },
+        "larghezza": 480
+       }
+      ],
+      "gap": 44
      }
     }
    },
@@ -113,13 +133,24 @@
       "valori": {
        "state": "disabled",
        "value": "50"
-      }
+      },
+      "larghezza": 480
      }
     },
     "evitare": {
      "testo": "Nascondere il valore di uno slider disabilitato: l’utente non sa più che cosa è impostato.",
      "fonte": "Raccomandazione",
-     "esempio": null
+     "esempio": {
+      "set": "slider",
+      "valori": {
+       "state": "disabled",
+       "value": "50"
+      },
+      "larghezza": 480,
+      "nascondi": [
+       "Slider Label"
+      ]
+     }
     }
    }
   ],

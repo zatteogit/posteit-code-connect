@@ -2,9 +2,66 @@
   {
     "guida": "offcanvas",
     "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "offcanvas",
+          "valori": {
+            "show-intro": false,
+            "close-icon": true,
+            "close-disc": false
+          },
+          "altezza": 440
+        },
+        {
+          "set": "offcanvas",
+          "valori": {
+            "show-intro": true,
+            "close-icon": false,
+            "close-disc": true
+          },
+          "altezza": 440
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+    },
+    "nota": "Due offcanvas uguali (aiuto e profilo), cambiano solo contenuto e chiusura; ritagliati a 440."
+  },
+  {
+    "guida": "offcanvas",
+    "coppia": 0,
     "lato": "evitare",
-    "esempio": null,
-    "nota": "Un pannello ridisegnato a mano non è un'istanza del set: non c'è niente di onesto da mostrare."
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "offcanvas",
+          "valori": {
+            "show-intro": false,
+            "close-icon": true,
+            "close-disc": false
+          },
+          "altezza": 440
+        },
+        {
+          "set": "offcanvas",
+          "valori": {
+            "show-intro": false,
+            "close-icon": true,
+            "close-disc": false
+          },
+          "larghezza": 340,
+          "altezza": 440,
+          "nascondi": [
+            "close-wrap"
+          ]
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+    },
+    "nota": "Accanto al pannello vero, uno più stretto (340) e senza chiusura: il pannello rifatto a mano."
   },
   {
     "guida": "offcanvas",
@@ -17,25 +74,84 @@
         "close-disc": true
       }
     },
-    "nota": "La chiusura nel cerchio: l'alternativa alla X semplice, già mostrata nella prima coppia."
+    "nota": "Chiusura nel cerchio."
+  },
+  {
+    "guida": "offcanvas",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "offcanvas",
+      "valori": {
+        "close-icon": false,
+        "close-disc": false
+      }
+    },
+    "nota": "close-icon e close-disc spenti: nessuna uscita."
   },
   {
     "guida": "offcanvas",
     "coppia": 2,
     "lato": "fare",
     "esempio": {
-      "set": "offcanvas",
-      "valori": {
-        "show-intro": false
-      }
+      "pezzi": [
+        {
+          "titolo": "Hai bisogno di aiuto?",
+          "stile": "heading/title-medium-h2"
+        },
+        {
+          "segnaposto": "Assistenza online",
+          "larghezza": 342,
+          "altezza": 72
+        },
+        {
+          "segnaposto": "Contattaci",
+          "larghezza": 342,
+          "altezza": 72
+        },
+        {
+          "segnaposto": "Trova l’Ufficio Postale",
+          "larghezza": 342,
+          "altezza": 72
+        }
+      ],
+      "gap": 24
     },
-    "nota": "Il pannello con le voci di default, ognuna col proprio margine inferiore; la spaziatura non è una property, quindi la card mostra la resa giusta."
+    "nota": "Schema con segnaposto: tre voci a passo regolare (24)."
   },
   {
     "guida": "offcanvas",
     "coppia": 2,
     "lato": "evitare",
-    "esempio": null,
-    "nota": "Lo spazio aggiunto al contenitore è un override di padding, non una property."
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Hai bisogno di aiuto?",
+          "stile": "heading/title-medium-h2"
+        },
+        {
+          "pezzi": [
+            {
+              "segnaposto": "Assistenza online",
+              "larghezza": 342,
+              "altezza": 72
+            },
+            {
+              "segnaposto": "Contattaci",
+              "larghezza": 342,
+              "altezza": 72
+            }
+          ],
+          "gap": 56
+        },
+        {
+          "segnaposto": "Trova l’Ufficio Postale",
+          "larghezza": 342,
+          "altezza": 72
+        }
+      ],
+      "gap": 24
+    },
+    "nota": "Schema con segnaposto: lo spazio aggiunto al contenitore rende irregolare il passo (56 poi 24)."
   }
 ]

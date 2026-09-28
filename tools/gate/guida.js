@@ -16,8 +16,18 @@ const cap = s => { const c = g.children.find(k => k.name === 'chapter · ' + s);
 const cCfg = cap('Configurazioni'), cUso = cap('Uso e breakpoint'), cDf = cap('Da fare, da evitare')
 const T = {
   intro: g.children[0], chapter: cCfg, cfg: cCfg.children[2],
-  bande: cUso.children[2], usoTab: cUso.children[3], pair: cDf.children[2], bp: cDf.children[cDf.children.length - 1],
+  bande: cUso.children[2], usoTab: null, pair: cDf.children[2], bp: cDf.children[cDf.children.length - 1],
 }
+// la tabella «Dove si usa» non sta più nella guida modello (la sua «come» ha un'altra forma dal 28/09): si clona da
+// una guida già generata, fuori dal suo capitolo, e si butta alla fine
+let pg0 = g; while (pg0.type !== 'PAGE') pg0 = pg0.parent
+for (const pg of figma.root.children) {
+  if (pg.isPageDivider || T.usoTab) continue
+  await pg.loadAsync()
+  const u = pg.findOne(x => x.type === 'FRAME' && x.name === 'uso' && x.parent && x.parent.name.startsWith('chapter · Uso') && x.children[1] && x.children[1].name === 'head')
+  if (u) { T.usoTab = u.clone(); pg0.appendChild(T.usoTab); T.usoTab.visible = false }
+}
+if (!T.usoTab) throw new Error('nessuna tabella «Dove si usa» da clonare')
 // le pillole sono l'atom `.doc-prop` (24093:327, nome + valore), lo stesso delle didascalie delle anatomie
 const DOCPROP = (await figma.getNodeByIdAsync('24093:327'))
 const variante = t => DOCPROP.children.find(c => c.name === 'type=' + t)
@@ -111,6 +121,70 @@ function istanza(nomeSet, valori, modo) {
   return i
 }
 const RESP = (await figma.variables.getLocalVariableCollectionsAsync()).find(c => c.name === 'Responsive')
+// un esempio può essere una COMPOSIZIONE (commento dell'utente, 28/09: il «?» sulle card «da evitare» senza immagine):
+// più pezzi in fila, testi e visibilità sovrascritti, misure forzate, un segnaposto per il contesto (l'elenco sotto la
+// paginazione, il titolo della pagina accanto alle briciole). È la documentazione dell'errore: gli override sono voluti.
+// Campi (SCHEMA.md): set/valori/modo, testi {layer|testo attuale: nuovo}, nascondi [], mostra [], tinte {layer: #hex},
+// annidati {layer: {property: valore}},
+// larghezza, altezza; oppure pezzi [] con direzione, gap, allinea, centra, acapo (con larghezza), finestra + scosta; oppure segnaposto «testo» (+ larghezza, altezza);
+// oppure titolo «testo» (+ stile)
+const STILI = {}; for (const x of await figma.getLocalTextStylesAsync()) STILI[x.name] = x
+const hex = h => { const n = parseInt(h.replace('#', ''), 16); return { r: (n >> 16 & 255) / 255, g: (n >> 8 & 255) / 255, b: (n & 255) / 255 } }
+async function carica(t) { for (const sg of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(sg.fontName) }
+async function scritta(s, stile, colore) {
+  const t = figma.createText(); const st = STILI[stile]
+  if (!st) throw new Error('stile inesistente: ' + stile)
+  await figma.loadFontAsync(st.fontName); await t.setTextStyleIdAsync(st.id)
+  t.characters = s; t.fills = [{ type: 'SOLID', color: hex(colore || '#1A1C1E') }]; t.name = s.slice(0, 40)
+  return t
+}
+async function componi(e) {
+  if (e.pezzi) {
+    const f = figma.createAutoLayout(e.direzione === 'HORIZONTAL' ? 'HORIZONTAL' : 'VERTICAL')
+    f.name = 'esempio'; f.fills = []; f.clipsContent = false
+    f.itemSpacing = e.gap != null ? e.gap : 16
+    f.counterAxisAlignItems = { inizio: 'MIN', centro: 'CENTER', fine: 'MAX' }[e.allinea || 'inizio']
+    if (e.larghezza) { f.resize(e.larghezza, 10); f.layoutSizingHorizontal = 'FIXED'; f.layoutSizingVertical = 'HUG' }
+    if (e.acapo) { f.layoutWrap = 'WRAP'; f.counterAxisSpacing = e.gap != null ? e.gap : 16 }
+    if (e.centra) f.primaryAxisAlignItems = 'CENTER'
+    for (const p of e.pezzi) { const k = await componi(p); f.appendChild(k); if (p.riempi) k.layoutSizingHorizontal = 'FILL' }
+    // «finestra»: la fila si vede dentro una cornice più stretta che la ritaglia, spostata di «scosta» px o centrata
+    // sul pezzo n («centro:n») — è la fila che scorre, ferma in un punto
+    if (e.finestra) {
+      const w = figma.createFrame(); w.name = 'finestra'; w.fills = []; w.clipsContent = true
+      w.resize(e.finestra, f.height); w.appendChild(f)
+      const m = String(e.scosta || 0).match(/^centro:(\d+)$/)
+      f.x = m ? Math.round(e.finestra / 2 - (f.children[+m[1]].x + f.children[+m[1]].width / 2)) : +(e.scosta || 0); f.y = 0
+      return w
+    }
+    return f
+  }
+  if (e.segnaposto != null) {
+    const f = figma.createAutoLayout('VERTICAL'); f.name = 'segnaposto · ' + e.segnaposto
+    f.fills = [{ type: 'SOLID', color: hex('#E6E6EA') }]; f.cornerRadius = 8; f.clipsContent = false
+    f.primaryAxisAlignItems = 'CENTER'; f.counterAxisAlignItems = 'CENTER'
+    f.resize(e.larghezza || 320, e.altezza || 72); f.layoutSizingHorizontal = 'FIXED'; f.layoutSizingVertical = 'FIXED'
+    f.appendChild(await scritta(e.segnaposto, '.documentation/note', '#5D5E61'))
+    return f
+  }
+  if (e.titolo != null) return await scritta(e.titolo, e.stile || 'heading/title-medium-h2', e.colore)
+  const i = istanza(e.set, e.valori, e.modo)
+  const salta = figma.skipInvisibleInstanceChildren; figma.skipInvisibleInstanceChildren = false
+  try {
+    const trova = (k, tipo) => { const n = i.findOne(x => (!tipo || x.type === tipo) && (x.name === k || (x.type === 'TEXT' && x.characters === k))); if (!n) throw new Error(e.set + ': layer inesistente ' + k); return n }
+    for (const [k, v] of Object.entries(e.testi || {})) { const t = trova(k, 'TEXT'); await carica(t); t.characters = v }
+    for (const k of e.nascondi || []) trova(k).visible = false
+    for (const k of e.mostra || []) trova(k).visible = true
+    for (const [k, v] of Object.entries(e.annidati || {})) {
+      const n = trova(k, 'INSTANCE'), cp = n.componentProperties, w = {}
+      for (const [a, b] of Object.entries(v)) { const kk = Object.keys(cp).find(x => x.split('#')[0] === a); if (!kk) throw new Error(k + ': property inesistente ' + a); w[kk] = b }
+      n.setProperties(w)
+    }
+    for (const [k, c] of Object.entries(e.tinte || {})) { const n = trova(k); const f = { type: 'SOLID', color: hex(c) }; if (n.type === 'VECTOR' || n.type === 'LINE') n.strokes = n.strokes.length ? [f] : n.strokes; if ('fills' in n && n.fills.length) n.fills = [f] }
+  } finally { figma.skipInvisibleInstanceChildren = salta }
+  if (e.larghezza || e.altezza) i.resize(e.larghezza || i.width, e.altezza || i.height)
+  return i
+}
 const GAP_C = 32, PAD_S = 32
 const CARD = [(1280 - 2 * GAP_C) / 3, (1280 - GAP_C) / 2, 1280]   // tre, due o una card per riga
 const LAB_MIN = 320   // una card a tutta riga con l'esempio stretto mette il testo accanto, non sotto
@@ -137,11 +211,54 @@ async function capitolo(guida, num, titolo, intro) {
   if (intro) await testo(h.children[2], intro); else h.children[2].remove()
   return c
 }
+async function daFare(cd, df) {
+  for (const cp of df.coppie) {
+    const p = T.pair.clone(); cd.appendChild(p)
+    p.counterAxisAlignItems = 'MIN'
+    for (const [i, lato] of [[0, cp.fare], [1, cp.evitare]]) {
+      // verdetto e testo in testa, esempio sotto: le due colonne partono alla stessa altezza anche
+      // quando un lato non ha esempio. Il filetto colorato passa dallo stage alla card.
+      const card = p.children[i]
+      const st = card.children[0]
+      card.strokes = st.strokes; card.strokeTopWeight = 4; card.strokeBottomWeight = 0; card.strokeLeftWeight = 0; card.strokeRightWeight = 0
+      card.strokeAlign = 'INSIDE'; card.paddingTop = 16
+      st.strokes = []
+      for (const k of [...st.children]) k.remove()
+      await testo(card.children[card.children.length - 2].children[1], lato.fonte)
+      await testo(card.children[card.children.length - 1], lato.testo)
+      if (lato.esempio) { card.appendChild(st); metti(st, await componi(lato.esempio), 544); st.layoutSizingVertical = 'HUG'; st.minHeight = 176 }
+      else st.remove()
+    }
+  }
+  if (df.buone_pratiche && df.buone_pratiche.length) {
+    const bp = T.bp.clone(); cd.appendChild(bp)
+    const it = bp.children[1]
+    for (const k of [...bp.children].slice(2)) k.remove()
+    for (const s of df.buone_pratiche) { const x = it.clone(); bp.appendChild(x); await testo(x.children[1], s) }
+    it.remove()
+  }
+}
+const INTRO_DF = '«Dal kit HTML»: il sito fa così. «Raccomandazione»: è una scelta di progetto.'
 const out = []
 for (const S of SPECS) {
   const page = figma.root.children.find(p => p.name === S.page)
   if (!page) throw new Error('page inesistente: ' + S.page)
   const nome = 'guide · ' + S.guida
+  // «solo: da_fare» (guida_prep.py --dafare): si rifà il solo capitolo delle coppie nella guida che c'è, allo stesso
+  // posto e con lo stesso numero — la chiamata porta un quinto delle specifiche
+  if (S.solo === 'da_fare') {
+    const guida = page.findOne(c => c.type === 'FRAME' && c.name === nome)
+    if (!guida) throw new Error('guida inesistente: ' + nome)
+    const vecchio = guida.children.find(k => k.name === 'chapter · Da fare, da evitare')
+    if (!vecchio) throw new Error(nome + ': manca il capitolo Da fare, da evitare')
+    const i = guida.children.indexOf(vecchio), n0 = vecchio.children[1].children[0].characters
+    vecchio.remove()
+    const cd = await capitolo(guida, n0, 'Da fare, da evitare', S.da_fare.intro || INTRO_DF)
+    guida.insertChild(i, cd)
+    await daFare(cd, S.da_fare)
+    out.push({ page: S.page, guida: guida.id, h: Math.round(guida.height), solo: 'da_fare' })
+    continue
+  }
   // rigenerazione: la guida vecchia può stare sulla page o DENTRO la colonna della famiglia (impagina.js, dal 28/09
   // notte): la nuova prende il suo posto — stesso genitore, stesso indice
   let pos = null
@@ -249,7 +366,7 @@ for (const S of SPECS) {
       casi.layoutSizingHorizontal = 'HUG'
     }
   }
-  const tab = T.usoTab.clone(); cu.appendChild(tab); tab.name = 'uso'
+  const tab = T.usoTab.clone(); cu.appendChild(tab); tab.name = 'uso'; tab.visible = true
   await testo(tab.children[0], 'Dove si usa')
   const mod = tab.children[2]
   for (const k of [...tab.children].slice(2)) if (k !== mod) k.remove()
@@ -266,33 +383,9 @@ for (const S of SPECS) {
   }
   mod.remove()
   // da fare, da evitare
-  const df = S.da_fare
-  const cd = await capitolo(guida, num(), 'Da fare, da evitare', df.intro || '«Dal kit HTML»: il sito fa così. «Raccomandazione»: è una scelta di progetto.')
-  for (const cp of df.coppie) {
-    const p = T.pair.clone(); cd.appendChild(p)
-    p.counterAxisAlignItems = 'MIN'
-    for (const [i, lato] of [[0, cp.fare], [1, cp.evitare]]) {
-      // verdetto e testo in testa, esempio sotto: le due colonne partono alla stessa altezza anche
-      // quando un lato non ha esempio. Il filetto colorato passa dallo stage alla card.
-      const card = p.children[i]
-      const st = card.children[0]
-      card.strokes = st.strokes; card.strokeTopWeight = 4; card.strokeBottomWeight = 0; card.strokeLeftWeight = 0; card.strokeRightWeight = 0
-      card.strokeAlign = 'INSIDE'; card.paddingTop = 16
-      st.strokes = []
-      for (const k of [...st.children]) k.remove()
-      await testo(card.children[card.children.length - 2].children[1], lato.fonte)
-      await testo(card.children[card.children.length - 1], lato.testo)
-      if (lato.esempio) { card.appendChild(st); metti(st, istanza(lato.esempio.set, lato.esempio.valori), 544); st.layoutSizingVertical = 'HUG'; st.minHeight = 176 }
-      else st.remove()
-    }
-  }
-  if (df.buone_pratiche && df.buone_pratiche.length) {
-    const bp = T.bp.clone(); cd.appendChild(bp)
-    const it = bp.children[1]
-    for (const k of [...bp.children].slice(2)) k.remove()
-    for (const s of df.buone_pratiche) { const x = it.clone(); bp.appendChild(x); await testo(x.children[1], s) }
-    it.remove()
-  }
+  const cd = await capitolo(guida, num(), 'Da fare, da evitare', S.da_fare.intro || INTRO_DF)
+  await daFare(cd, S.da_fare)
   out.push({ page: S.page, guida: guida.id, h: Math.round(guida.height), cap: n })
 }
+T.usoTab.remove()
 return out

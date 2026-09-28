@@ -57,7 +57,7 @@ const DESC = {
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
 }
-const TIER = { COMPONENT: 'public', 'BUILDING BLOCK': 'internal', ATOM: 'atom', STRUCTURE: 'structure', CONTENT: 'content', DOCUMENTATION: 'documentation' }
+const TIER = { COMPONENT: 'public', 'BUILDING BLOCK': 'internal', ATOM: 'atom', STRUCTURE: 'structure', CONTENT: 'content', COMPOSITION: 'composition', DOCUMENTATION: 'documentation' }
 const isCat = n => n === n.toUpperCase() && /[A-Z]/.test(n)
 
 const ST = {}; for (const s of await figma.getLocalTextStylesAsync()) ST[s.name] = s
@@ -141,13 +141,13 @@ async function testata(p, catPage) {
   if (tiers.length) {
     const leg = F(L, 'tiers', 'HORIZONTAL', 12, { pad: [24, 0, 0, 0] }); leg.counterAxisAlignItems = 'CENTER'
     leg.strokes = [paint(V['divider/color/rule'])]; leg.strokeTopWeight = 1; leg.strokeBottomWeight = 0; leg.strokeLeftWeight = 0; leg.strokeRightWeight = 0; leg.strokeAlign = 'INSIDE'
-    const ORD = ['CONTENT', 'COMPONENT', 'BUILDING BLOCK', 'STRUCTURE', 'ATOM']
+    const ORD = ['CONTENT', 'COMPOSITION', 'COMPONENT', 'BUILDING BLOCK', 'STRUCTURE', 'ATOM']
     for (const k of ORD.filter(k => conta[k])) {
       const c = F(leg, 'tier · ' + k, 'HORIZONTAL', 6, { hug: true }); c.counterAxisAlignItems = 'CENTER'
       if (PILL[TIER[k]]) { const pl = PILL[TIER[k]].clone(); c.appendChild(pl); if (pl.layoutMode && pl.layoutMode !== 'NONE') pl.layoutSizingHorizontal = 'HUG' }
       await T(c, '× ' + conta[k], '.documentation/label-strong', V['ink/muted'], 'hug')
     }
-    const COSA = { CONTENT: 'fasce di pagina già composte', COMPONENT: 'componenti da comporre in pagina', 'BUILDING BLOCK': 'building block: non si usano da soli, si inseriscono negli slot dei componenti', STRUCTURE: 'strutture che reggono la composizione', ATOM: 'atom: pezzi interni dei componenti, non si usano da soli' }
+    const COSA = { CONTENT: 'fasce di pagina già composte', COMPOSITION: 'composizioni pronte da mettere in uno slot', COMPONENT: 'componenti da comporre in pagina', 'BUILDING BLOCK': 'building block: non si usano da soli, si inseriscono negli slot dei componenti', STRUCTURE: 'strutture che reggono la composizione', ATOM: 'atom: pezzi interni dei componenti, non si usano da soli' }
     if (tiers.length === 1) await T(leg, 'Qui ci sono solo ' + COSA[tiers[0]] + '.', '.documentation/note', V['ink/muted'], 'hug')
   }
   // le categorie non hanno componenti (decisione dell'utente, 28/09): niente sommario vuoto
@@ -190,7 +190,7 @@ for (const x of pagine.filter(x => x.isCat)) {
     const t = await T(k, y.p.name + ' →', '.documentation/title', V['ink/strong'], 'hug'); link(t, HEAD[y.p.id])
     await T(k, DESC[y.p.name], '.documentation/note', V['ink/muted'], 592)
     // i componenti; se la famiglia non ne ha (Advantage), i suoi building block e strutture
-    let nomi = TIER_NOMI(y.p, /^block — (COMPONENT|CONTENT) · (.+)$/)
+    let nomi = TIER_NOMI(y.p, /^block — (COMPONENT|CONTENT|COMPOSITION) · (.+)$/)
     if (!nomi.length) nomi = TIER_NOMI(y.p, /^block — (BUILDING BLOCK|STRUCTURE) · (.+)$/)
     if (nomi.length) { const w = F(k, 'items', 'HORIZONTAL', 6, { wrap: 6 }); for (const c of nomi.slice(0, 10)) await chip(w, c.n, c.id, V['tier/public/surface'], V['tier/public/border']) }
   }

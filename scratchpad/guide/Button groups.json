@@ -1,262 +1,486 @@
 {
- "page": "Button groups",
- "guida": "button-group",
- "set": [
-  "button-group",
-  "button-group-chip"
- ],
- "occhiello": "ACTION  ·  BUILDING BLOCK",
- "titolo": "Button groups",
- "intro": "Due modi di raggruppare più comandi. `button-group` raccoglie i bottoni in fondo a un blocco o a un form: ne gestisce allineamento, spaziatura e ordine, e decide se a xs vanno in colonna. `button-group-chip` è una riga di chip a scelta singola o multipla, che si mettono nel suo slot.",
- "classi": ".btn-container · .btn-container-center · .btn-container-right · .btn-container-flow · .btn-container-xs-center · .block-xs · .container-switch · .scroll-content-x",
- "anatomia": {
-  "blocco": "button-group anatomy",
-  "intro": "Con `align=flow` i bottoni vanno negli slot `Primary` e `Secondary`; con gli altri allineamenti nello slot `Buttons`."
- },
- "configurazioni": {
-  "intro": "Per i bottoni si sceglie l’allineamento, e nei form si usa `flow`. Per le chip si sceglie se ne può restare attiva una sola o più d’una.",
-  "voci": [
-   {
-    "nome": "Avanti e indietro",
-    "set": "button-group",
-    "valori": {
-     "align": "flow",
-     "has-secondary": true,
-     "layout": "inline",
-     "responsive": "false"
-    },
-    "chip": [
-     "align=flow",
-     "has-secondary:on"
-    ],
-    "testo": "Primario a destra e secondario a sinistra: è la chiusura di ogni passo di un form."
-   },
-   {
-    "nome": "In colonna a xs",
-    "set": "button-group",
-    "valori": {
-     "align": "flow",
-     "has-secondary": true,
-     "layout": "stacked",
-     "responsive": "false"
-    },
-    "chip": [
-     "layout=stacked"
-    ],
-    "testo": "È lo stesso gruppo a xs: bottoni full width uno sotto l’altro, primario in cima, 16 px fra l’uno e l’altro."
-   },
-   {
-    "nome": "Solo avanti",
-    "set": "button-group",
-    "valori": {
-     "align": "flow",
-     "has-secondary": false,
-     "layout": "inline",
-     "responsive": "false"
-    },
-    "chip": [
-     "align=flow",
-     "has-secondary:off"
-    ],
-    "testo": "Per il primo passo di un flusso, da cui non si torna indietro. Spegnendo la property `has-secondary` lo slot sparisce e il primario resta a destra."
-   },
-   {
-    "nome": "Allineati a sinistra",
-    "set": "button-group",
-    "valori": {
-     "align": "left",
-     "layout": "inline",
-     "responsive": "false"
-    },
-    "chip": [
-     "align=left"
-    ],
-    "testo": "Bottoni in riga, allineati al testo che sta sopra: per le azioni in fondo a un blocco di contenuto."
-   },
-   {
-    "nome": "Centrati",
-    "set": "button-group",
-    "valori": {
-     "align": "center",
-     "layout": "inline",
-     "responsive": "false"
-    },
-    "chip": [
-     "align=center"
-    ],
-    "testo": "Si usa sotto un contenuto centrato, come un esito o una card con `mode=center`."
-   },
-   {
-    "nome": "Chip a scelta unica",
-    "set": "button-group-chip",
-    "valori": {
-     "Selection": "single"
-    },
-    "chip": [
-     "Selection=single"
-    ],
-    "testo": "Una sola chip attiva per volta, per i filtri che si escludono a vicenda."
-   },
-   {
-    "nome": "Chip a scelta multipla",
-    "set": "button-group-chip",
-    "valori": {
-     "Selection": "multiple"
-    },
-    "chip": [
-     "Selection=multiple"
-    ],
-    "testo": "Più chip attive insieme, ognuna con il suo check, per i filtri che si sommano."
-   },
-   {
-    "nome": "Chip tonde",
-    "set": "button-group-chip-single",
-    "valori": {
-     "shape": "round",
-     "Selected": "true",
-     "State": "enabled"
-    },
-    "chip": [
-     "shape=round",
-     "Selected=true"
-    ],
-    "testo": "Nel kit HTML sono il filtro del periodo nei movimenti di carte e conti («Ultimi 7 giorni», «Ultimo mese», «Ultimi 3 mesi»): una sola attiva, e a xs la fila scorre in orizzontale invece di andare a capo."
-   }
-  ]
- },
- "uso": {
-  "intro": "`button-group` compare in 4 pagine del kit HTML e i gruppi di chip in altre 4: servono nei flussi e nella ricerca.",
-  "righe": [
-   {
-    "voce": "Avanti e indietro",
-    "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion: 3 pagine",
-    "perche": "In un form si deve poter tornare al passo precedente senza perdere i dati."
-   },
-   {
-    "voce": "In colonna a xs",
-    "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion, e Form Base senza il secondario: 4 pagine",
-    "perche": "A xs due bottoni affiancati sono troppo piccoli da toccare."
-   },
-   {
-    "voce": "Solo avanti",
-    "pagine": "Form Base: 1 pagina",
-    "perche": "È un passo che si può solo confermare."
-   },
-   {
-    "voce": "Allineati a sinistra",
-    "pagine": "Nessuna pagina del kit HTML.",
-    "perche": "Serve per le azioni in fondo a un blocco di contenuto allineato a sinistra."
-   },
-   {
-    "voce": "Centrati",
-    "pagine": "Nessuna pagina del kit HTML.",
-    "perche": "Il kit HTML prevede l’allineamento centrato, ma nessuna pagina lo compone con questo set."
-   },
-   {
-    "voce": "Chip a scelta unica",
-    "pagine": "Cerca · Mappa: 1 pagina",
-    "perche": "È il filtro della ricerca su mappa: una scelta esclude le altre."
-   },
-   {
-    "voce": "Chip a scelta multipla",
-    "pagine": "Cerca · Risultati sulla mappa: 1 pagina",
-    "perche": "Sono i filtri dei risultati sulla mappa, che si possono combinare."
-   },
-   {
-    "voce": "Chip tonde",
-    "pagine": "Carte, Conti: 2 pagine",
-    "perche": "Fanno da selettore della carta o del conto."
-   }
-  ]
- },
- "bande": {
-  "xs": "Con `layout=stacked` i bottoni vanno in colonna, full width, con 16 px fra l’uno e l’altro; con `responsive=true` sono in `Size=xs`. Le chip non vanno a capo: la riga scorre in orizzontale.",
-  "sm": "I bottoni tornano in riga; con `responsive=true` restano in `Size=xs`.",
-  "md": "Con `responsive=true` i bottoni passano a `Size=default`.",
-  "lg": "Come md."
- },
- "da_fare": {
-  "intro": null,
-  "coppie": [
-   {
-    "fare": {
-     "testo": "Nei form usa `align=flow`: il primario sta a destra e a xs passa in cima.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "button-group",
-      "valori": {
-       "align": "flow",
-       "has-secondary": true,
-       "layout": "inline",
-       "responsive": "false"
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Mettere il primario a sinistra: in un flusso l’utente lo cerca sempre nello stesso punto, e ogni spostamento lo rallenta.",
-     "fonte": "Raccomandazione",
-     "esempio": {
-      "set": "button-group",
-      "valori": {
-       "align": "left",
-       "has-secondary": true,
-       "layout": "inline",
-       "responsive": "false"
-      }
-     }
-    }
-   },
-   {
-    "fare": {
-     "testo": "Per avere i bottoni in colonna a xs scegli `layout=stacked`: nel kit HTML vanno in colonna anche quando in riga ci starebbero.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "button-group",
-      "valori": {
-       "align": "flow",
-       "has-secondary": true,
-       "layout": "stacked",
-       "responsive": "false"
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Affidarsi alla larghezza del contenitore per mandarli a capo: sugli schermi xs più larghi restano affiancati e la tavola non corrisponde al sito.",
-     "fonte": "Raccomandazione",
-     "esempio": {
-      "set": "button-group",
-      "valori": {
-       "align": "flow",
-       "has-secondary": true,
-       "layout": "inline",
-       "responsive": "false"
-      }
-     }
-    }
-   },
-   {
-    "fare": {
-     "testo": "Se le chip non stanno in una riga, lasciale scorrere in orizzontale.",
-     "fonte": "Dal kit HTML",
-     "esempio": {
-      "set": "button-group-chip",
-      "valori": {
-       "Selection": "single"
-      }
-     }
-    },
-    "evitare": {
-     "testo": "Mandare le chip a capo su due righe: sembrano due filtri diversi e la scelta attiva si perde.",
-     "fonte": "Raccomandazione",
-     "esempio": null
-    }
-   }
+  "page": "Button groups",
+  "guida": "button-group",
+  "set": [
+    "button-group",
+    "button-group-chip"
   ],
-  "buone_pratiche": [
-   "Metti i bottoni nel gruppo, non in un frame: è il gruppo a gestire gli 8 px sopra e gli 8 px sotto.",
-   "Al massimo un primario per gruppo.",
-   "Tieni le label delle chip a una o due parole: si leggono solo quelle in vista.",
-   "Il check su una chip indica un filtro attivo: non usarlo per stati che non si possono togliere."
-  ]
- }
+  "occhiello": "ACTION  ·  BUILDING BLOCK",
+  "titolo": "Button groups",
+  "intro": "Due modi di raggruppare più comandi. `button-group` raccoglie i bottoni in fondo a un blocco o a un form: ne gestisce allineamento, spaziatura e ordine, e decide se a xs vanno in colonna. `button-group-chip` è una riga di chip a scelta singola o multipla, che si mettono nel suo slot.",
+  "classi": ".btn-container · .btn-container-center · .btn-container-right · .btn-container-flow · .btn-container-xs-center · .block-xs · .container-switch · .scroll-content-x",
+  "anatomia": {
+    "blocco": "button-group anatomy",
+    "intro": "Con `align=flow` i bottoni vanno negli slot `Primary` e `Secondary`; con gli altri allineamenti nello slot `Buttons`."
+  },
+  "configurazioni": {
+    "intro": "Per i bottoni si sceglie l’allineamento, e nei form si usa `flow`. Per le chip si sceglie se ne può restare attiva una sola o più d’una.",
+    "voci": [
+      {
+        "nome": "Avanti e indietro",
+        "set": "button-group",
+        "valori": {
+          "align": "flow",
+          "has-secondary": true,
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=flow",
+          "has-secondary:on"
+        ],
+        "testo": "Primario a destra e secondario a sinistra: è la chiusura di ogni passo di un form."
+      },
+      {
+        "nome": "In colonna a xs",
+        "set": "button-group",
+        "valori": {
+          "align": "flow",
+          "has-secondary": true,
+          "layout": "stacked",
+          "responsive": "false"
+        },
+        "chip": [
+          "layout=stacked"
+        ],
+        "testo": "È lo stesso gruppo a xs: bottoni full width uno sotto l’altro, primario in cima, 16 px fra l’uno e l’altro."
+      },
+      {
+        "nome": "Solo avanti",
+        "set": "button-group",
+        "valori": {
+          "align": "flow",
+          "has-secondary": false,
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=flow",
+          "has-secondary:off"
+        ],
+        "testo": "Per il primo passo di un flusso, da cui non si torna indietro. Spegnendo la property `has-secondary` lo slot sparisce e il primario resta a destra."
+      },
+      {
+        "nome": "Allineati a sinistra",
+        "set": "button-group",
+        "valori": {
+          "align": "left",
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=left"
+        ],
+        "testo": "Bottoni in riga, allineati al testo che sta sopra: per le azioni in fondo a un blocco di contenuto."
+      },
+      {
+        "nome": "Centrati",
+        "set": "button-group",
+        "valori": {
+          "align": "center",
+          "layout": "inline",
+          "responsive": "false"
+        },
+        "chip": [
+          "align=center"
+        ],
+        "testo": "Si usa sotto un contenuto centrato, come un esito o una card con `mode=center`."
+      },
+      {
+        "nome": "Chip a scelta unica",
+        "set": "button-group-chip",
+        "valori": {
+          "Selection": "single"
+        },
+        "chip": [
+          "Selection=single"
+        ],
+        "testo": "Una sola chip attiva per volta, per i filtri che si escludono a vicenda."
+      },
+      {
+        "nome": "Chip a scelta multipla",
+        "set": "button-group-chip",
+        "valori": {
+          "Selection": "multiple"
+        },
+        "chip": [
+          "Selection=multiple"
+        ],
+        "testo": "Più chip attive insieme, ognuna con il suo check, per i filtri che si sommano."
+      },
+      {
+        "nome": "Chip tonde",
+        "set": "button-group-chip-single",
+        "valori": {
+          "shape": "round",
+          "Selected": "true",
+          "State": "enabled"
+        },
+        "chip": [
+          "shape=round",
+          "Selected=true"
+        ],
+        "testo": "Nel kit HTML sono il filtro del periodo nei movimenti di carte e conti («Ultimi 7 giorni», «Ultimo mese», «Ultimi 3 mesi»): una sola attiva, e a xs la fila scorre in orizzontale invece di andare a capo."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "`button-group` compare in 4 pagine del kit HTML e i gruppi di chip in altre 4: servono nei flussi e nella ricerca.",
+    "righe": [
+      {
+        "voce": "Avanti e indietro",
+        "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion: 3 pagine",
+        "perche": "In un form si deve poter tornare al passo precedente senza perdere i dati."
+      },
+      {
+        "voce": "In colonna a xs",
+        "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion, e Form Base senza il secondario: 4 pagine",
+        "perche": "A xs due bottoni affiancati sono troppo piccoli da toccare."
+      },
+      {
+        "voce": "Solo avanti",
+        "pagine": "Form Base: 1 pagina",
+        "perche": "È un passo che si può solo confermare."
+      },
+      {
+        "voce": "Allineati a sinistra",
+        "pagine": "Nessuna pagina del kit HTML.",
+        "perche": "Serve per le azioni in fondo a un blocco di contenuto allineato a sinistra."
+      },
+      {
+        "voce": "Centrati",
+        "pagine": "Nessuna pagina del kit HTML.",
+        "perche": "Il kit HTML prevede l’allineamento centrato, ma nessuna pagina lo compone con questo set."
+      },
+      {
+        "voce": "Chip a scelta unica",
+        "pagine": "Cerca · Mappa: 1 pagina",
+        "perche": "È il filtro della ricerca su mappa: una scelta esclude le altre."
+      },
+      {
+        "voce": "Chip a scelta multipla",
+        "pagine": "Cerca · Risultati sulla mappa: 1 pagina",
+        "perche": "Sono i filtri dei risultati sulla mappa, che si possono combinare."
+      },
+      {
+        "voce": "Chip tonde",
+        "pagine": "Carte, Conti: 2 pagine",
+        "perche": "Fanno da selettore della carta o del conto."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Con `layout=stacked` i bottoni vanno in colonna, full width, con 16 px fra l’uno e l’altro; con `responsive=true` sono in `Size=xs`. Le chip non vanno a capo: la riga scorre in orizzontale.",
+    "sm": "I bottoni tornano in riga; con `responsive=true` restano in `Size=xs`.",
+    "md": "Con `responsive=true` i bottoni passano a `Size=default`.",
+    "lg": "Come md."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Nei form usa `align=flow`: il primario sta a destra e a xs passa in cima.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "secondary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Annulla"
+                }
+              },
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "primary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Conferma"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16,
+            "allinea": "centro"
+          }
+        },
+        "evitare": {
+          "testo": "Mettere il primario a sinistra: in un flusso l’utente lo cerca sempre nello stesso punto, e ogni spostamento lo rallenta.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "primary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Conferma"
+                }
+              },
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "secondary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Annulla"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16,
+            "allinea": "centro"
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Per avere i bottoni in colonna a xs scegli `layout=stacked`: nel kit HTML vanno in colonna anche quando in riga ci starebbero.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "segnaposto": "Campi del form",
+                "larghezza": 390,
+                "altezza": 72
+              },
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "primary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Conferma i tuoi dati",
+                  "Full Width At Xs": "true"
+                },
+                "riempi": true,
+                "modo": "xs"
+              },
+              {
+                "set": "button-solid",
+                "valori": {
+                  "Type": "secondary",
+                  "Size": "default",
+                  "Has Icon": false,
+                  "State": "enabled",
+                  "Label Text": "Annulla",
+                  "Full Width At Xs": "true"
+                },
+                "riempi": true,
+                "modo": "xs"
+              }
+            ],
+            "gap": 16,
+            "larghezza": 390
+          }
+        },
+        "evitare": {
+          "testo": "Affidarsi alla larghezza del contenitore per mandarli a capo: sugli schermi xs più larghi restano affiancati e la tavola non corrisponde al sito.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "segnaposto": "Campi del form",
+                "larghezza": 390,
+                "altezza": 72
+              },
+              {
+                "pezzi": [
+                  {
+                    "set": "button-solid",
+                    "valori": {
+                      "Type": "secondary",
+                      "Size": "default",
+                      "Has Icon": false,
+                      "State": "enabled",
+                      "Label Text": "Annulla"
+                    }
+                  },
+                  {
+                    "set": "button-solid",
+                    "valori": {
+                      "Type": "primary",
+                      "Size": "default",
+                      "Has Icon": false,
+                      "State": "enabled",
+                      "Label Text": "Conferma i tuoi dati"
+                    }
+                  }
+                ],
+                "direzione": "HORIZONTAL",
+                "gap": 16,
+                "allinea": "centro"
+              }
+            ],
+            "gap": 16,
+            "larghezza": 390
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Se le chip non stanno in una riga, lasciale scorrere in orizzontale.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Tutti",
+                  "Selected": "true",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Spedizioni",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Pagamenti",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Conti e carte",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Assicurazioni",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Investimenti",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 8,
+            "allinea": "centro",
+            "finestra": 400,
+            "scosta": 0
+          }
+        },
+        "evitare": {
+          "testo": "Mandare le chip a capo su due righe: sembrano due filtri diversi e la scelta attiva si perde.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Tutti",
+                  "Selected": "true",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Spedizioni",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Pagamenti",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Conti e carte",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Assicurazioni",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              },
+              {
+                "set": "button-group-chip-single",
+                "valori": {
+                  "Label": "Investimenti",
+                  "Selected": "false",
+                  "State": "enabled",
+                  "shape": "default",
+                  "Has icon": false
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 8,
+            "allinea": "centro",
+            "acapo": true,
+            "larghezza": 400
+          }
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Metti i bottoni nel gruppo, non in un frame: è il gruppo a gestire gli 8 px sopra e gli 8 px sotto.",
+      "Al massimo un primario per gruppo.",
+      "Tieni le label delle chip a una o due parole: si leggono solo quelle in vista.",
+      "Il check su una chip indica un filtro attivo: non usarlo per stati che non si possono togliere."
+    ]
+  }
 }

@@ -34,7 +34,8 @@
 // `COMPONENTE` e le page `Card`/`Containment`/`Section`/`Data display`, che non esistono piu'
 // dal 03/09: rispondeva ZERO cartigli su tutto il file, e zero si legge come verde. Le page si
 // leggono dal file (con una lista di ESCLUSIONE dichiarata), i tier sono sei — ATOM,
-// BUILDING BLOCK, COMPONENT, DOCUMENTATION (era EXAMPLE fino al 28/09), STRUCTURE, CONTENT — ognuno con la sua variabile
+// BUILDING BLOCK, COMPONENT, DOCUMENTATION (era EXAMPLE fino al 28/09), STRUCTURE, CONTENT, COMPOSITION (dal 28/09:
+// le ricette pronte da mettere in uno slot, come i contenuti del drawer) — ognuno con la sua variabile
 // `tier/<x>/pill`, e il punto in testa al nome vale per DUE tier: atom e structure.
 // ⚠ Un nodo che si chiama `header` non e' per forza un cartiglio: le istanze del component
 // `header` nei sample tray di Navigation e lo SLOT `header` del campione di `body` si chiamano
@@ -42,12 +43,13 @@
 
 const SKIP_PAGES = /^(Cover|Foundations|Asset|Image assets|sandbox|Templates|Pages|Backup|\.backup|---|STATO.*|Deprecati)$/;
 const DA_PILL = { 'ATOM': 'atom', 'BUILDING BLOCK': 'bb', 'COMPONENT': 'comp',
-                  'DOCUMENTATION': 'doc', 'STRUCTURE': 'structure', 'CONTENT': 'content' };
+                  'DOCUMENTATION': 'doc', 'STRUCTURE': 'structure', 'CONTENT': 'content', 'COMPOSITION': 'composition' };
 const DA_VAR  = { 'tier/atom/pill': 'atom', 'tier/internal/pill': 'bb',
                   'tier/public/pill': 'comp', 'tier/documentation/pill': 'doc',
-                  'tier/structure/pill': 'structure', 'tier/content/pill': 'content' };
+                  'tier/structure/pill': 'structure', 'tier/content/pill': 'content',
+                  'tier/composition/pill': 'composition' };
 // il punto in testa: si' per atom e structure, no per tutti gli altri
-const COL_PUNTO = { atom: true, structure: null, bb: false, comp: false, content: false, doc: false };   // null = non si verifica
+const COL_PUNTO = { atom: true, structure: null, bb: false, comp: false, content: false, composition: false, doc: false };   // null = non si verifica
 // STRUCTURE puo' essere PUBBLICATA (decisione dell'utente, 10/09 notte): il punto in testa vale
 // come tier solo per gli atom. Una struttura che chi compone importa (`main-pills`,
 // `form-fieldset`) resta STRUCTURE nella pill e pubblicata nel nome; una che vive solo dentro
@@ -56,7 +58,7 @@ const COL_PUNTO = { atom: true, structure: null, bb: false, comp: false, content
 const varName = async id => { const v = await figma.variables.getVariableByIdAsync(id); return v ? v.name : '?'; };
 const difetti = [];
 const dichiarate = [];
-const conteggi = { atom: 0, bb: 0, comp: 0, doc: 0, structure: 0, content: 0 };
+const conteggi = { atom: 0, bb: 0, comp: 0, doc: 0, structure: 0, content: 0, composition: 0 };
 const perPage = {};
 let tot = 0, senzaSet = 0, nonCartigli = 0;
 

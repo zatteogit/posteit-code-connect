@@ -2,21 +2,78 @@
   {
     "guida": "slider",
     "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Quanto usi l’auto ogni settimana?",
+          "stile": "body/medium/regular"
+        },
+        {
+          "set": "slider",
+          "valori": {
+            "state": "enabled",
+            "value": "25"
+          },
+          "larghezza": 480
+        }
+      ],
+      "gap": 44
+    },
+    "nota": "Label che dice che cosa si misura, sopra lo slider."
+  },
+  {
+    "guida": "slider",
+    "coppia": 0,
     "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Importo da ricaricare: 37,50 €",
+          "stile": "body/medium/regular"
+        },
+        {
+          "set": "slider",
+          "valori": {
+            "state": "enabled",
+            "value": "75"
+          },
+          "larghezza": 480
+        }
+      ],
+      "gap": 44
+    },
+    "nota": "Lo slider usato per un importo esatto («37,50 €»)."
+  },
+  {
+    "guida": "slider",
+    "coppia": 1,
+    "lato": "fare",
     "esempio": {
       "set": "slider",
       "valori": {
-        "state": "enabled",
-        "value": "75"
-      }
+        "state": "disabled",
+        "value": "50"
+      },
+      "larghezza": 480
     },
-    "nota": "Lo slider in sé è giusto: l'errore è usarlo per un importo esatto, che nessuna property rende. Si mostra lo slider con un valore qualunque."
+    "nota": "Disabilitato con la bolla del valore."
   },
   {
     "guida": "slider",
     "coppia": 1,
     "lato": "evitare",
-    "esempio": null,
-    "nota": "Non c'è una combinazione verificata di slider disabilitato senza bolla: state=default potrebbe esserlo, ma senza la misura dei varianti è un'ipotesi."
+    "esempio": {
+      "set": "slider",
+      "valori": {
+        "state": "disabled",
+        "value": "50"
+      },
+      "larghezza": 480,
+      "nascondi": [
+        "Slider Label"
+      ]
+    },
+    "nota": "Disabilitato con la bolla nascosta (layer Slider Label)."
   }
 ]
