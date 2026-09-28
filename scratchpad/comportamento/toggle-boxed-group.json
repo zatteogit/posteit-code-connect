@@ -1,0 +1,22 @@
+{
+ "block": "23837:649",
+ "intro": "Tutto il box è cliccabile. La scelta si vede da due segni insieme: il `radio` pieno e il `bordo` blu da 2 px.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "selected": "false"
+   },
+   "etichetta": "non scelto",
+   "didascalia": "Non scelto: radio vuoto e bordo sottile."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "selected": "true"
+   },
+   "etichetta": "scelto",
+   "didascalia": "Scelto: radio pieno e bordo blu da 2 px. Il contenuto non si sposta."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"block":"23843:1082","intro":"Nella card detailed-bg l'immagine `non scala` e sta sotto il contenuto: il pannello bianco ne copre una parte. Ciò che conta sta nell'`area focus`, ancorata in alto per default (al centro o in basso se la consegna lo dice).",
+"casi":[
+ {"tipo":"asset","nodo":"cards-detailed-bg","larghezza":186,"base":[310,500],"focus":[9.5,0,291,258],"etichetta":"l'asset verticale","didascalia":"L'asset verticale è 310×500; l'area focus, 291×258, sta in alto."},
+ {"tipo":"istanza","etichetta":"sm · 720 px","sovrapposizioni":[{"tipo":"focus","nodo":"cards-detailed-bg","base":[310,500],"focus":[9.5,0,291,258]}],"didascalia":"La cornice mostra l'immagine alla misura vera e ne taglia il fondo. L'area focus in alto resta visibile e il contenuto le sta accanto."}
+]}

@@ -1,0 +1,49 @@
+{
+ "block": "23837:38",
+ "intro": "La select si comporta come il campo di testo: cambia il `bordo inferiore`, non l'altezza.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "default",
+    "content": "placeholder",
+    "feedback": "none"
+   },
+   "larghezza": 300,
+   "etichetta": "a riposo",
+   "didascalia": "A riposo mostra il placeholder e la freccia.",
+   "testi": {
+    "placeholder": "Seleziona la provincia"
+   }
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "active",
+    "content": "value",
+    "feedback": "none"
+   },
+   "larghezza": 300,
+   "etichetta": "a fuoco",
+   "didascalia": "A fuoco il bordo inferiore passa a 2 px blu.",
+   "testi": {
+    "placeholder": "Seleziona la provincia"
+   }
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "default",
+    "content": "value",
+    "feedback": "error",
+    "has-supporting-text": true
+   },
+   "larghezza": 300,
+   "etichetta": "con errore",
+   "didascalia": "Con feedback=error bordo e testo di aiuto prendono il colore dell'esito.",
+   "testi": {
+    "placeholder": "Seleziona la provincia"
+   }
+  }
+ ]
+}

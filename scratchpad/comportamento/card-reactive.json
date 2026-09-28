@@ -1,0 +1,40 @@
+{
+ "block": "23843:960",
+ "intro": "L'immagine della card reactive `scala sempre intera`: l'asset è uno solo e cambia misura con la card, senza tagli. Per questo non ha un'area focus.",
+ "casi": [
+  {
+   "tipo": "asset",
+   "nodo": "campaign-alfa-01a",
+   "larghezza": 372,
+   "focus": null,
+   "etichetta": "l'asset",
+   "didascalia": "L'asset è uno solo, in proporzione 743:360. Tutta l'immagine è contenuto: non c'è niente da sacrificare."
+  },
+  {
+   "tipo": "istanza",
+   "larghezza": 288,
+   "modo": "xs",
+   "etichetta": "card a 288 px",
+   "sovrapposizioni": [
+    {
+     "tipo": "intera",
+     "nodo": "campaign-alfa-01a"
+    }
+   ],
+   "didascalia": "Stretta, l'immagine si rimpicciolisce e l'altezza segue: resta intera."
+  },
+  {
+   "tipo": "istanza",
+   "larghezza": 520,
+   "modo": "sm",
+   "etichetta": "card a 520 px",
+   "sovrapposizioni": [
+    {
+     "tipo": "intera",
+     "nodo": "campaign-alfa-01a"
+    }
+   ],
+   "didascalia": "Larga, la stessa immagine cresce in proporzione. Il testo sotto va a capo, l'immagine no."
+  }
+ ]
+}

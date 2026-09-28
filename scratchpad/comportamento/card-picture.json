@@ -1,0 +1,69 @@
+{
+ "block": "23843:826",
+ "intro": "L'immagine della card picture `non scala`: resta alla sua misura e la card la ritaglia. Ciò che conta sta nell'`area focus`, che resta visibile a ogni larghezza.",
+ "casi": [
+  {
+   "tipo": "asset",
+   "nodo": "SEGNAPOSTO",
+   "larghezza": 372,
+   "focus": [
+    204,
+    0,
+    274,
+    185
+   ],
+   "etichetta": "l'asset",
+   "didascalia": "L'asset estesa è 743×195; soggetto e messaggio stanno nell'area focus di 274×185, al centro in alto.",
+   "base": [
+    743,
+    195
+   ]
+  },
+  {
+   "tipo": "istanza",
+   "larghezza": 366,
+   "modo": "xs",
+   "etichetta": "card a 366 px (xs)",
+   "sovrapposizioni": [
+    {
+     "tipo": "focus",
+     "nodo": "SEGNAPOSTO",
+     "focus": [
+      204,
+      0,
+      274,
+      185
+     ],
+     "base": [
+      743,
+      195
+     ]
+    }
+   ],
+   "didascalia": "A xs la card taglia i lati dell'immagine; l'area focus, larga 274 px, resta dentro."
+  },
+  {
+   "tipo": "istanza",
+   "larghezza": 470,
+   "modo": "sm",
+   "etichetta": "card a 470 px (sm)",
+   "sovrapposizioni": [
+    {
+     "tipo": "focus",
+     "nodo": "SEGNAPOSTO",
+     "focus": [
+      204,
+      0,
+      274,
+      185
+     ],
+     "base": [
+      743,
+      195
+     ]
+    }
+   ],
+   "didascalia": "Larga, si scopre più immagine ai lati, alla stessa misura: niente si ingrandisce."
+  }
+ ]
+}

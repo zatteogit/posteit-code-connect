@@ -1,0 +1,30 @@
+{
+ "block": "23848:1264",
+ "intro": "Il drilldown mostra `un livello alla volta`: toccando una voce, il suo contenuto prende il posto della lista.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "content": "root"
+   },
+   "etichetta": "radice",
+   "didascalia": "Si parte dalla radice: le voci con la freccia aprono un livello."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "content": "category"
+   },
+   "etichetta": "categoria",
+   "didascalia": "Aperta una voce, la categoria sostituisce la radice nello stesso spazio."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "content": "detail"
+   },
+   "etichetta": "dettaglio",
+   "didascalia": "L'ultimo livello è il dettaglio."
+  }
+ ]
+}

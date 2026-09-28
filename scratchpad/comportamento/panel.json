@@ -1,0 +1,36 @@
+{
+ "block": "23851:1282",
+ "intro": "Il pannello ha due rese a xs, e le sceglie il tono. Con `default` resta una card; con `xs-basic` a xs la card sparisce e il contenuto va a filo della pagina, poi da sm torna card.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "tone": "default"
+   },
+   "modo": "xs",
+   "larghezza": 390,
+   "etichetta": "default · xs",
+   "didascalia": "A xs il pannello default resta bianco e bordato, senza ombra."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "tone": "xs-basic"
+   },
+   "modo": "xs",
+   "larghezza": 390,
+   "etichetta": "xs-basic · xs",
+   "didascalia": "A xs il pannello xs-basic perde fondo, bordo e padding laterale: è quello dei form del funnel."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "tone": "xs-basic"
+   },
+   "modo": "sm",
+   "larghezza": 600,
+   "etichetta": "xs-basic · sm",
+   "didascalia": "Da sm lo stesso pannello torna identico al default: bianco, bordo, ombra e padding 24 px."
+  }
+ ]
+}
