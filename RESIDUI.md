@@ -11180,3 +11180,13 @@ nessuna somma a mano. Due vincoli misurati:
   se il testo di una cella `FILL` cresce oltre la riga viene tagliato, e chi compone deve spostare l'`HUG`.
 - `GRID` non si applica a uno SLOT: in `table` la griglia sarebbe un frame dentro lo slot delle righe (come i `Fields`
   di `tile`, §126), e le celle perdono il `<tr>` — Code Connect non ricostruisce le righe da celle piatte.
+
+## §132 — I caroselli di card stanno ~8 px più in basso che nel kit HTML (28/09 notte)
+
+Misurato via REST e sul DOM (`tools/.tmp/dots.mjs`) su home, brand, a02, scheda-default, alle quattro bande: la
+`.slick-list` rende 420 in tutti e due i lati, ma in Figma **comincia 7–9 px più in basso** (home sm: 1360 contro 1351),
+e il cancello resta identico, quindi più sotto qualcosa è 8 più corto. I pallini erano stati messi alla **posizione
+assoluta** del kit e risultavano 8 px troppo vicini alla card: ora sono agganciati allo **stacco** (12,81 dal fondo della
+lista, 27,81 dalla card, 35,81 sul carosello notizie a xs), che è ciò che si vede. ⏸ Da trovare: il +8 sopra il carosello
+e il −8 che lo compensa sotto. ⏸ `index`: il kit HTML non ha il carosello su quella pagina, e le quattro istanze di
+pallini lì (xs/sm sotto le frecce, md/lg sopra la lista) non hanno un riferimento: da capire da dove viene quel blocco.
