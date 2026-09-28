@@ -194,6 +194,14 @@ async function componi(e) {
 const GAP_C = 32, PAD_S = 32
 const CARD = [(1280 - 2 * GAP_C) / 3, (1280 - GAP_C) / 2, 1280]   // tre, due o una card per riga
 const LAB_MIN = 320   // una card a tutta riga con l'esempio stretto mette il testo accanto, non sotto
+async function ripete(inst) {
+  const mc = await inst.getMainComponentAsync(); const set = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc
+  const defs = set.componentPropertyDefinitions
+  for (const [k, v] of Object.entries(inst.componentProperties)) { if (v.type === 'VARIANT' || v.type === 'TEXT' || v.type === 'SLOT') continue; const d = defs[k]; if (!d || v.value !== d.defaultValue) return false }
+  const firma = n => (n.children || []).filter(c => c.visible !== false).map(c => c.name + (c.type === 'INSTANCE' && c.mainComponent ? '@' + c.mainComponent.id : '')).join('|')
+  const sI = inst.findAll(x => x.type === 'SLOT'), sM = mc.findAll(x => x.type === 'SLOT')
+  return sI.length === sM.length && sI.every((x, i) => firma(x) === firma(sM[i]))
+}
 function affianca(r) {
   const st = r.children[0], lab = r.children[1], inst = st.children[0]
   if (r.width < 1280 || !inst || inst.width + 2 * PAD_S + GAP_C + LAB_MIN > 1280) return
@@ -343,7 +351,18 @@ for (const S of SPECS) {
     for (const k of lab.children) { try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }
     lab.children[1].layoutWrap = 'WRAP'; lab.children[1].counterAxisSpacing = 6
     affianca(r)
+    // una configurazione che è SOLO una variante del set — booleani, scambi e slot al default, niente modo né FILL — si
+    // vede già nel set a destra: card di solo testo, in coda al capitolo (commento dell'utente, 28/09 notte: «serve tutta
+    // 'sta roba se poi le ripetiamo sotto?»). I testi d'esempio non contano: sono contenuto.
+    if (!v.modo && !v.riempi && await ripete(inst)) {
+      st.remove(); r.layoutMode = 'VERTICAL'; r.itemSpacing = 12
+      r.layoutSizingHorizontal = 'FIXED'; r.resize(CARD[0], r.height); r.layoutSizingVertical = 'HUG'; lab.paddingTop = 0
+      await testo(lab.children[2], v.testo + ' Si vede fra le varianti del set, a destra.')
+      for (const k of lab.children) { if (k.type === 'TEXT') k.textAutoResize = 'HEIGHT'; try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }
+      r.setSharedPluginData('posteit', 'ripete', '1')
+    }
   }
+  { const tt = griglia.children.filter(c => c.getSharedPluginData('posteit', 'ripete') === '1'); if (tt.length < griglia.children.length) for (const c of tt) griglia.appendChild(c) }
   // uso (e breakpoint)
   const uso = S.uso
   const cu = await capitolo(guida, num(), S.bande ? 'Uso e breakpoint' : 'Uso', uso.intro)

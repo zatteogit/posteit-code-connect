@@ -26172,3 +26172,14 @@ Rilievo dell'utente: rosa e blu con le righe nello stesso verso, e lo «scalino�
 - **Aperti**: «allinea a dx» su table-row (chiesto a cosa si riferisce); configurazioni delle guide ripetute dalle
   varianti (proposta all'utente, in attesa).
 - Cancello identico.
+
+## 28/09 notte — configurazioni delle guide che ripetono il set
+
+Decisione dell'utente («fai del tuo meglio») sulla proposta: una configurazione di guida **tiene l'esemplare** solo se
+mostra qualcosa che il set da solo non mostra — un BOOLEAN o un INSTANCE_SWAP diverso dal default, contenuto proprio
+negli SLOT (firma dei figli diversa da quella della variante), un modo esplicito sull'istanza, la larghezza FILL. I TEXT
+non contano (sono contenuto d'esempio) e nemmeno il pin di banda dello **stage**, che è di presentazione. ⚠ La prima
+corsa del censimento ha risposto **0 su 235**: contava il pin dello stage, che hanno tutte. *Uno zero su una
+popolazione intera è il predicato, non il file.* Esito: **162 su 235** diventano card di solo testo in coda al capitolo
+(`posteit/ripete` sul nodo), 73 tengono l'esemplare. `guida.js` fa lo stesso (`ripete()`); il corpo salvato in Figma è
+più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricarica con `--carica`.
