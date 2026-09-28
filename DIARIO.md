@@ -26132,3 +26132,23 @@ Rilievo dell'utente: rosa e blu con le righe nello stesso verso, e lo «scalino�
   la vecchia campitura `/`, che la main non aveva più. Ripulite riscrivendo i fill della main. E le 224 legende avevano
   fotografato lo stesso fill al momento della creazione: ora il campione è una **mini-istanza della variante**
   (`anatomia_misure.js`), che segue la main.
+
+## 28/09 notte — commenti della sera (12 thread)
+
+- **Pallini dei caroselli**: erano alla posizione **assoluta** del kit HTML, ma la `.slick-list` in Figma sta 7–9 px più in
+  basso (RESIDUI §132), quindi risultavano 8 px troppo vicini alla card. Agganciati allo stacco: 12,81 dal fondo della
+  lista su ogni carosello e banda (27,81 dalla card, 35,81 sul carosello notizie a xs). *Due riferimenti che nel kit
+  coincidono — la pagina e la card — in Figma divergono, e l'occhio legge il secondo.*
+- **Mosaico**: nessuna foto adatta in library; segnaposto dichiarato e `SEGNALAZIONE-LIBRARY` §22.
+- **Note che «vagano»**: la cella `note` delle coppie è larga quanto il bordo comune della colonna (1200 px); il commento
+  ora è allineato a destra e largo al massimo 560 (`impagina.js`, funzione `nota`), 8 note su 6 page.
+- **Indice nero**: `paint()` di `indice.js` e `testate.js` legava su un grezzo `#000000`; ora scrive il valore risolto al
+  modo di default (alias seguiti) prima di legare. Indice e testate rigenerati.
+- **`.top-menu-item`**: il set era `FIXED` 164 con varianti fino a 292 — la voce attiva usciva dal riquadro; ora hugga.
+- **Tassonomia**: `Object related` → Links (è un link, `.object-related a`), `Cosa ti serve` → Media (pannello di
+  `.media`). Showcases resta con la sola vetrina a contenitori; descrizioni di page aggiornate in `testate.js` e `indice.js`.
+- **Area focus di card-picture**: la specifica dice «centro alto 274×185 a X 204» su 743, ma centrata è 234,5 — refuso
+  copiato dalle righe da 334. Centrate le tre aree; annotato in `ASSET-GRAFICI.md`.
+- **Outcome**: il Body facoltativo ha il suo richiamo (5) e la sua didascalia.
+- **Focus ring**: il blocco a parte c'era già (`focus ring — accessibilità`, fondo di Buttons); l'anatomia resta senza anello.
+- Cancello identico a ogni passo (2416421249 · 1939563854 · 1220566705 · 760457131).

@@ -39,10 +39,10 @@ const DESC = {
   'Offcanvas': 'I pannelli laterali: menu, assistenza, siti, bacheca e profilo.',
   'OVERLAY': 'Ciò che si apre sopra la pagina: modali, popover, scrim.',
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
-  'Links': 'I link: testuali, a leva, con icona.',
-  'Media': 'Immagini, video incorporati e animazioni.',
+  'Links': 'I link: testuali, a leva, con icona, e il rimando a un contenuto correlato.',
+  'Media': 'Immagini, video incorporati, animazioni e l’elenco a media object «Cosa ti serve».',
   'Summaries': 'Riepiloghi di dati: il box di riepilogo con i suoi campi e i tile.',
-  'Showcases': 'Vetrine di contenuto: oggetti correlati, vetrine a contenitori e «Cosa ti serve».',
+  'Showcases': 'Vetrine di contenuto a contenitori.',
   'Dividers': 'Il separatore fra blocchi di contenuto.',
   'Tag': 'Etichette brevi di stato o di categoria.',
   'Outcome': 'L’esito di un’operazione, positivo o negativo, con i passi successivi.',
@@ -66,7 +66,12 @@ for (const c of await figma.variables.getLocalVariableCollectionsAsync()) {
   if (c.name !== '.Documentation') continue
   for (const id of c.variableIds) { const v = await figma.variables.getVariableByIdAsync(id); V[v.name] = v }
 }
-const paint = v => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', v)
+// il render legge il GREZZO di un paint legato (CLAUDE.md, «Letture che mentono»): si scrive il valore risolto al modo
+// di default e poi si lega — col grezzo nero la radice dell'Indice rendeva nera (commento dell'utente, 28/09)
+const RAW = {}
+async function grezzo(v) { let x = v; for (let i = 0; i < 10 && x; i++) { const c = await figma.variables.getVariableCollectionByIdAsync(x.variableCollectionId); const val = x.valuesByMode[c.defaultModeId]; if (val && val.type === 'VARIABLE_ALIAS') { x = await figma.variables.getVariableByIdAsync(val.id); continue } return val } return null }
+const paint = v => { const c = RAW[v.id] || { r: 0, g: 0, b: 0, a: 1 }; return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: c.r, g: c.g, b: c.b }, opacity: c.a ?? 1 }, 'color', v) }
+for (const v of Object.values(V)) if (v && v.resolvedType === 'COLOR') RAW[v.id] = await grezzo(v)
 
 async function T(par, chars, style, col, mode) {
   const t = figma.createText(); par.appendChild(t)

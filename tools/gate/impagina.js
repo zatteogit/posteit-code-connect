@@ -108,7 +108,7 @@ function allinea(f) {
     if (c.name.startsWith('pair · ')) {
       const [sx, comp] = c.children
       if (sx.name !== 'note') { c.itemSpacing = GAP_PAIR + (Ldi(sx.width) - sx.width); const k = commento(comp); if (k) { k.visible = false; comp.minWidth = nat(comp) } }
-      else { sx.resize(L, sx.height) }
+      else { sx.resize(L, sx.height); nota(sx, L) }
       continue
     }
     if (!/^block — /.test(c.name)) continue
@@ -119,14 +119,22 @@ function allinea(f) {
     const note = figma.createAutoLayout('VERTICAL'); note.name = 'note'; note.fills = []; note.clipsContent = false
     note.paddingTop = 64   // sotto il cartiglio del blocco
     p.appendChild(note); p.appendChild(c)
-    if (k0) { note.appendChild(k0); k0.visible = true; k0.layoutSizingHorizontal = 'FILL' }
+    if (k0) { note.appendChild(k0); k0.visible = true }
     const w = nat(c)
-    note.layoutSizingHorizontal = 'FIXED'; note.resize(L, Math.max(1, note.height)); note.layoutSizingVertical = 'HUG'
+    note.layoutSizingHorizontal = 'FIXED'; note.resize(L, Math.max(1, note.height)); note.layoutSizingVertical = 'HUG'; nota(note, L)
     c.layoutSizingHorizontal = 'FIXED'; c.resize(w, c.height); c.minWidth = w; c.layoutSizingVertical = 'HUG'
     p.layoutSizingHorizontal = 'HUG'; p.layoutSizingVertical = 'HUG'
     n++
   }
   return n
+}
+// la nota sta appoggiata al suo blocco, non in fondo a sinistra della cella: la cella è larga quanto il bordo comune
+// della colonna, il commento al massimo NOTA e allineato a destra (rilievo dell'utente, 28/09: il paragrafo «vaga nello
+// spazio» su Button groups, a 1200 px dal suo esempio)
+const NOTA = 560
+function nota(cell, L) {
+  cell.counterAxisAlignItems = 'MAX'
+  for (const k of cell.children) { k.layoutSizingHorizontal = 'FIXED'; k.resize(Math.min(NOTA, L), k.height); try { k.layoutSizingVertical = 'HUG' } catch (e) {} }
 }
 // la guida sta IN TESTA alla sua colonna (sopra le coppie), o subito prima della coppia della sua famiglia quando la
 // colonna ne raccoglie più d'una; il blocco `Title` che ripeteva la famiglia sparisce (28/09 notte: su Buttons e
