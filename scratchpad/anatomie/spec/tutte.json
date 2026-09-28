@@ -1,0 +1,4159 @@
+{
+ "link": {
+  "key": "link",
+  "before": "15831:101413",
+  "desc": "Le parti del rimando testuale e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9187:15713",
+    "vname": "State=enabled, Icon Position=leading",
+    "props": {
+     "Label": "Scopri di più"
+    }
+   },
+   {
+    "set": "9187:15713",
+    "vname": "State=enabled, Icon Position=trailing",
+    "props": {
+     "Label": "Scopri di più"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "icon-wrap",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "icon-wrap",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "24×24, 4 dall’etichetta, prima o dopo (Icon Position). Icon Type la sceglie, Has Icon la toglie."
+   ],
+   [
+    "Etichetta",
+    "Semi Bold 16/24, #0047BB; col mouse sopra più chiara e sottolineata, premuta blu scuro. Il testo sta in Label."
+   ],
+   [
+    "Riga",
+    "Alta 24, senza fondo, bordo né padding: il rimando sta a filo del blocco che lo ospita. Per il titolo di una card c’è title-link, 20/30."
+   ]
+  ],
+  "ts": "2026-09-27T12:13:47.861Z"
+ },
+ "button-default": {
+  "key": "button-default",
+  "before": "15831:101378",
+  "desc": "Le parti del bottone testuale e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9175:60198",
+    "vname": "Size=default, Padding=adjacent, State=enabled, Icon Position=leading, Full Width At Xs=false",
+    "props": {
+     "Label Text": "Annulla"
+    }
+   },
+   {
+    "set": "9175:60198",
+    "vname": "Size=xs, Padding=none, State=enabled, Icon Position=leading, Full Width At Xs=false",
+    "props": {
+     "Label Text": "Annulla"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "wrap@1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "dettaglio/019a-plus-m",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": "wrap",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Rientro",
+    "Padding: «adjacent» e «responsive» mettono 8 attorno al contenuto (più 16 ai lati alla taglia default), «none» porta l’etichetta a filo. Adjacent è per il bottone che segue un altro bottone."
+   ],
+   [
+    "Etichetta",
+    "Semi Bold 16/46 a default, 14/30 a xs, #0047BB. Il testo sta in Label Text."
+   ],
+   [
+    "Icona",
+    "24×24, 4 dall’etichetta, prima o dopo (Icon Position). Has Icon la toglie."
+   ],
+   [
+    "Contenitore",
+    "Niente fondo né bordo visibili: alto 52 a default e 36 a xs, raggio pieno a default e 10 a xs. È la scatola del focus."
+   ]
+  ],
+  "ts": "2026-09-27T12:13:47.861Z"
+ },
+ "button-icon": {
+  "key": "button-icon",
+  "before": "15831:101371",
+  "desc": "Le parti del bottone di sola icona e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9175:59885",
+    "vname": "Type=primary, Size=default, State=enabled"
+   },
+   {
+    "set": "9175:59885",
+    "vname": "Type=secondary, Size=default, State=enabled"
+   },
+   {
+    "set": "9175:59885",
+    "vname": "Type=tertiary, Size=xs, State=enabled"
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "wrap",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "dettaglio/019a-plus-m",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "Tondo. 52 a default, 30 a xs, 36 su telefono e tablet e 52 da desktop a responsive. Bordo 1 #0047BB con 2 di rientro."
+   ],
+   [
+    "Icona",
+    "24×24 al centro: 11 dal bordo a default, 3 a responsive, a filo a xs. Icon Type è obbligatoria."
+   ],
+   [
+    "Tipo",
+    "primary pieno #0047BB con l’icona bianca, secondary bianco col bordo, tertiary senza fondo né bordo."
+   ]
+  ],
+  "ts": "2026-09-27T12:13:47.861Z"
+ },
+ "link-lever": {
+  "key": "link-lever",
+  "before": "15831:101420",
+  "desc": "Le parti della pillola-filtro e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11696:282",
+    "vname": "State=enabled",
+    "props": {
+     "Label Text": "Conto 001234",
+     "Has icon": true
+    }
+   },
+   {
+    "set": "11696:282",
+    "vname": "State=active",
+    "props": {
+     "Label Text": "Conto 001234"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "wrap",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 0,
+    "t": "icon-wrap",
+    "dir": "down",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pillola",
+    "Raggio pieno, bordo 1 #0047BB, 20 ai lati; alta 31,25 (riga 29 più 0,125 sopra e sotto e il bordo). Bianca a riposo, blu piena da attiva."
+   ],
+   [
+    "Etichetta",
+    "Semi Bold 14/29, blu a riposo e bianca da attiva. Il testo sta in Label Text."
+   ],
+   [
+    "Icona",
+    "Facoltativa (Has icon): 24, 11,5 prima dell’etichetta."
+   ]
+  ],
+  "ts": "2026-09-27T12:16:04.439Z"
+ },
+ "button-group": {
+  "key": "button-group",
+  "before": "15831:101392",
+  "gap": 80,
+  "desc": "Le parti del contenitore dei bottoni e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9187:14807",
+    "vname": "responsive=false, layout=inline, align=left",
+    "w": 440
+   },
+   {
+    "set": "9187:14807",
+    "vname": "responsive=false, layout=inline, align=flow",
+    "w": 440
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "button-solid",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 0,
+    "t": null,
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "Primary",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": "Secondary",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.25
+   }
+  ],
+  "parts": [
+   [
+    "Slot Buttons",
+    "I bottoni, in riga: 4,5 fra loro con align=left (lo spazio fra due inline-flex del kit), 8 con center e right."
+   ],
+   [
+    "Stacco",
+    "8 sopra e 8 sotto la riga. Con layout=stacked sul telefono i bottoni si impilano a 16 (.block-xs)."
+   ],
+   [
+    "Primary",
+    "Con align=flow: il bottone che conferma, a destra; sul telefono va in cima, a tutta larghezza."
+   ],
+   [
+    "Secondary",
+    "Con align=flow: indietro, annulla… a sinistra; has-secondary lo spegne."
+   ]
+  ],
+  "ts": "2026-09-27T12:16:04.439Z"
+ },
+ "button-group-chip": {
+  "key": "button-group-chip",
+  "before": "15831:101399",
+  "desc": "Le parti del gruppo di chip e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9187:14817",
+    "vname": "Selection=multiple"
+   },
+   {
+    "set": "9187:14846",
+    "vname": "State=enabled, Selected=true, Checked=left",
+    "props": {
+     "Label": "Uffici"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "s": 0,
+    "t": "button-group-chip-multiple",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "dettaglio/010a-check-m",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "s": 0,
+    "t": "Items",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Chip",
+    "Pillola alta 35 (riga 29, 2 sopra e sotto, bordo 1), 20 ai lati, raggio pieno. Bianca col bordo #0047BB, blu piena da selezionata."
+   ],
+   [
+    "Etichetta",
+    "Semi Bold 14/29, bianca da selezionata. Il testo sta in Label."
+   ],
+   [
+    "Spunta",
+    "Solo a scelta multiple e da selezionata: 24, 11,5 dall’etichetta, a sinistra o a destra (Checked). Prende il posto dell’icona guida."
+   ],
+   [
+    "Riga",
+    "Slot Items: 8 fra le chip e 8 sopra e sotto. Non va a capo: nel kit scorre in orizzontale."
+   ]
+  ],
+  "ts": "2026-09-27T12:13:47.861Z"
+ },
+ "select": {
+  "key": "select",
+  "before": "18476:6298",
+  "desc": "Le parti della tendina e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2019:4719",
+    "vname": "state=default, feedback=none, content=value",
+    "w": 360,
+    "props": {
+     "label": "Provincia",
+     "value": "Rieti",
+     "has-supporting-text": true,
+     "supporting-text": "Scegli dall’elenco"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "label-text",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "content",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Icon",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "supporting-text",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "14/24 regular #1A1C1E, in una riga da 28. show-label la spegne."
+   ],
+   [
+    "Campo",
+    "Alto 40, fondo bianco, bordo inferiore 1 #909194 (2 #0047BB aperto e negli esiti). Il valore 16/24 sta a 8 dal bordo; content sceglie fra value e placeholder."
+   ],
+   [
+    "Chevron",
+    "L’icona expand-more, 20×20, a destra del campo."
+   ],
+   [
+    "Supporting text",
+    "Italic 12/18 #5D5E61 sotto il campo (has-supporting-text). Il gruppo lascia 24 sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "slider": {
+  "key": "slider",
+  "before": "18476:6311",
+  "desc": "Le parti del cursore e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2276:11142",
+    "vname": "state=enabled, value=50"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".slider-item-track",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".slider-item-track@1",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".slider-item",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pista",
+    "L’intervallo intero: spessa 4, raggio pieno, tutta la larghezza della colonna."
+   ],
+   [
+    "Riempimento",
+    "Dal minimo al pomello, spesso 6. value lo porta a 0, 25, 50, 75 o 100."
+   ],
+   [
+    "Pomello",
+    "24×24 tondo #0047BB, centrato sulla fine del riempimento. Da disabilitato si spegne insieme alla pista (state)."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "text-field-otp": {
+  "key": "text-field-otp",
+  "before": "18476:6376",
+  "desc": "Le parti del campo del codice e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "5105:87947",
+    "vname": "status=default, feedback=none",
+    "props": {
+     "label": "Codice di verifica"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "label-text",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".input-otp@5",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "supporting-text",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "14/24 regular #1A1C1E, 4 sopra le caselle."
+   ],
+   [
+    "Casella",
+    "32×40, fondo bianco, bordo #E2E2E6 (#0047BB a fuoco, il colore dell’esito con feedback). Una cifra per casella."
+   ],
+   [
+    "Riga",
+    "Otto caselle a 4 l’una dall’altra."
+   ],
+   [
+    "Supporting text",
+    "13,6/24 #1A1C1E, 8 sotto le caselle: il conto dei tentativi o l’esito. Il gruppo lascia 24 sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:19:55.704Z"
+ },
+ "text-field-search": {
+  "key": "text-field-search",
+  "before": "18476:6389",
+  "desc": "Le parti della barra di ricerca e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3993:6893",
+    "vname": "state=default",
+    "w": 480,
+    "props": {
+     "placeholder": "Cerca un ufficio postale"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "placeholder-text",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "button-icon",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "Pillola alta 60, fondo bianco, bordo 1 #909194; 4 di padding attorno."
+   ],
+   [
+    "Testo",
+    "16/24: il segnaposto #5D5E61, il valore #1A1C1E; 32 di rientro a sinistra."
+   ],
+   [
+    "Bottone",
+    "button-icon primary 52, con la lente, a filo del bordo destro."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "toggle-group": {
+  "key": "toggle-group",
+  "before": "18476:6454",
+  "desc": "Le parti del gruppo di scelte e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "22183:764",
+    "vname": "layout=stacked",
+    "w": 360,
+    "props": {
+     "label": "Come vuoi essere contattato?"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "label-text",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "toggle-single-checkbox-radio@2",
+    "dir": "right",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Intestazione",
+    "14/24 regular, 4 sopra le opzioni. show-label la spegne."
+   ],
+   [
+    "Slot Items",
+    "Le opzioni: impilate a 10 con layout=stacked, affiancate in riga con layout=inline (.form-inline .form-check). Il gruppo lascia 24 sotto."
+   ],
+   [
+    "Opzione",
+    "Un toggle-single-checkbox-radio: casella o pallino con la sua etichetta (v. la sua anatomia)."
+   ]
+  ],
+  "ts": "2026-09-27T12:19:55.704Z"
+ },
+ "toggle-boxed-group": {
+  "key": "toggle-boxed-group",
+  "before": "18476:6467",
+  "desc": "Le parti della scelta in riquadro e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2076:4704",
+    "vname": "selected=true, type=recommended",
+    "w": 430
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "toggle-single-checkbox-radio",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".tag",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "Description",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "acceptance-marks",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Card cliccabile per intero: raggio 8, padding 16, 8 fra le righe. Selezionata porta il bordo 2 #0047BB."
+   ],
+   [
+    "Pallino",
+    "Il radio con l’etichetta: toggle-single-checkbox-radio."
+   ],
+   [
+    "Tag",
+    "Solo type=recommended: il .tag giallo accanto all’etichetta."
+   ],
+   [
+    "Descrizione",
+    "16/24, rientrata di 36 per stare sotto l’etichetta (has-subtitle)."
+   ],
+   [
+    "Marchi",
+    "Facoltativi (has-acceptance-marks): i circuiti accettati, 53×36, a 4,5 l’uno dall’altro."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "toggle-single-switch": {
+  "key": "toggle-single-switch",
+  "before": "18476:6480",
+  "desc": "Le parti dell’interruttore e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2054:1600",
+    "vname": "toggle-position=left, state=enabled, selected=true",
+    "props": {
+     "value": "Ricevi le notifiche"
+    }
+   },
+   {
+    "set": "2054:1600",
+    "vname": "toggle-position=left, state=enabled, selected=false",
+    "props": {
+     "value": "Ricevi le notifiche"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "toggle-element-switch",
+    "dir": "down",
+    "n": 1,
+    "fx": 0.15
+   },
+   {
+    "s": 1,
+    "t": "Handle shape",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": "body",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pista",
+    "36×16, raggio pieno: #DAE2FF da acceso, #E2E2E6 da spento."
+   ],
+   [
+    "Pomello",
+    "20×20 tondo col bordo #0047BB: blu pieno con la spunta da acceso, bianco col meno da spento."
+   ],
+   [
+    "Etichetta",
+    "16/24 #1A1C1E, 4,5 dall’interruttore; toggle-position la mette a sinistra o a destra. Il testo sta in value."
+   ]
+  ],
+  "ts": "2026-09-27T12:19:55.704Z"
+ },
+ "square-control": {
+  "key": "square-control",
+  "before": "18476:6532",
+  "desc": "Le parti del controllo a tessera e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11753:16908",
+    "vname": "state=default, ratio=4-3, selection=single",
+    "props": {
+     "Label": "Pacco"
+    }
+   },
+   {
+    "set": "11753:16908",
+    "vname": "state=selected, ratio=4-3, selection=single",
+    "props": {
+     "Label": "Pacco"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Label",
+    "dir": "up",
+    "n": 3
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Tessera",
+    "168×126 con ratio=4-3 (2:1 l’altra), padding 8, raggio 8, fondo #F2F8FF, bordo 1 #D8D8D8."
+   ],
+   [
+    "Icona",
+    "22×22 in alto a sinistra."
+   ],
+   [
+    "Etichetta",
+    "Bold 16/24 in basso. Il testo sta in Label."
+   ],
+   [
+    "Selezione",
+    "state=selected porta il bordo #0047BB; selection dice se si sceglie una tessera sola o più."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "file-upload": {
+  "key": "file-upload",
+  "before": "18476:6545",
+  "desc": "Le parti dell’area di caricamento e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3665:27860",
+    "vname": "state=default"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": "dragging-upload-bordered",
+    "dir": "right",
+    "n": 2,
+    "fy": 0.8
+   },
+   {
+    "t": "img",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": "p",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "button-solid",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Area",
+    "Fondo #F6F6F6, raggio 6,4, padding 16 (.dragging-upload-percentage p-3). Durante il caricamento si riempie di #EEF0FF fino alla percentuale (state=uploading)."
+   ],
+   [
+    "Bordo",
+    "Tratteggio 2 #0047BB, raggio 6,4, padding 40/16/24/16 (.dragging-upload-bordered)."
+   ],
+   [
+    "Illustrazione",
+    "ico-upload 62×48, centrata in alto."
+   ],
+   [
+    "Testo",
+    "16/24 centrato: «Trascina qui il documento oppure». Col caricamento diventa la percentuale e il nome del file."
+   ],
+   [
+    "Bottone",
+    "button-solid xs «Carica», 24 sopra; «Annulla» durante il caricamento."
+   ]
+  ],
+  "ts": "2026-09-27T12:18:26.448Z"
+ },
+ "progress-bar": {
+  "key": "progress-bar",
+  "before": "18304:100",
+  "desc": "Le parti della barra di avanzamento e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11822:290",
+    "vname": "layout=single",
+    "w": 440
+   },
+   {
+    "set": "11822:290",
+    "vname": "layout=overlap",
+    "w": 440
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "progress-bar-item",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Binario",
+    "Alto 12, raggio 24, fondo #EEF0FF, tutta la larghezza della colonna."
+   ],
+   [
+    "Segmento",
+    "progress-bar-item nello slot Segments: giallo #EEDC00, raggio 24, lungo quanto la percentuale."
+   ],
+   [
+    "layout",
+    "single un segmento; overlap più segmenti sovrapposti (.progress-multiple); overlap-extra con la colonna extra a destra."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "stepper": {
+  "key": "stepper",
+  "before": "18304:113",
+  "desc": "Le parti dello stepper dei flussi e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "2354:8649"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Label",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Step Number",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "progress-bar",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Etichetta",
+    "14/20 regular #1A1C1E: il nome del flusso con i due punti, poi «di 5». 4 fra i pezzi."
+   ],
+   [
+    "Passo",
+    "Il numero del passo, Bold 20/28."
+   ],
+   [
+    "Barra",
+    "progress-bar 12, 8 sotto l’etichetta; 16 in fondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "steps": {
+  "key": "steps",
+  "before": "18304:152",
+  "desc": "Le parti dell’elenco degli stati e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11668:221"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "dot",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "linea",
+    "dir": "right",
+    "n": 2,
+    "fy": 0.8
+   },
+   {
+    "t": "step-desc",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.1
+   },
+   {
+    "t": "step-detail@5",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Pallino",
+    "20×20 tondo, bianco col bordo #C6C6C9 a riposo; state=active e passed lo colorano."
+   ],
+   [
+    "Tratto",
+    "Largo 4, #C6C6C9, unisce un pallino al successivo; ultimo=true lo toglie."
+   ],
+   [
+    "Stato",
+    "Bold 16/24, 40 dal bordo sinistro."
+   ],
+   [
+    "Dettaglio",
+    "16/24 regular sotto lo stato (luogo, data). Ogni voce lascia 8 sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "profile-completion-ring": {
+  "key": "profile-completion-ring",
+  "before": "18304:191",
+  "desc": "Le parti dell’anello di completamento e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "15217:208"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "ring",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Anello",
+    "Cerchio da 50: tratto 3,85, la parte piena è la percentuale completata."
+   ],
+   [
+    "Percentuale",
+    "Bold 14 al centro. Il testo sta in label."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "box-message-default-large": {
+  "key": "box-message-default-large",
+  "before": "18304:223",
+  "desc": "Le parti del messaggio grande e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2228:19467",
+    "vname": "state=danger"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "ico",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Message type",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.3
+   },
+   {
+    "t": "Message text",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "close",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Raggio 8, bordo 1 e fondo tenue del tono (danger #BA1B1B su #FFE9E5), padding 24/56."
+   ],
+   [
+    "Icona di stato",
+    "24 in un quadrato da 32, a sinistra del titolo."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30 #1A1C1E, 20 sopra il corpo."
+   ],
+   [
+    "Corpo",
+    "Lo slot del tono (Corpo Danger…): 16/24, 16 fra i paragrafi."
+   ],
+   [
+    "Chiusura",
+    "close 24 in 32, in alto a destra."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "box-message-default-medium": {
+  "key": "box-message-default-medium",
+  "before": "18304:236",
+  "desc": "Le parti del messaggio medio e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2228:20499",
+    "vname": "state=danger, breakpoint=sm, has-CTA=true",
+    "w": 720
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "ico",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Message",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.2
+   },
+   {
+    "t": "button-solid",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Raggio 8, bordo 1 e fondo tenue del tono, padding 24/44."
+   ],
+   [
+    "Icona di stato",
+    "24, 12 dall’alto, a sinistra del testo."
+   ],
+   [
+    "Testo",
+    "16/24 #1A1C1E, 12 dall’icona."
+   ],
+   [
+    "CTA",
+    "button-solid xs, 16 sotto il testo (has-CTA). has-closing-btn aggiunge la chiusura."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "box-message-default-small": {
+  "key": "box-message-default-small",
+  "before": "18304:249",
+  "desc": "Le parti del messaggio piccolo e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2230:23164",
+    "vname": "state=info",
+    "w": 720
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Message",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Riga",
+    "Fondo bianco, raggio 8, padding 8/8/8/50,4."
+   ],
+   [
+    "Quadratino",
+    "32×32, raggio 6,4, fondo tenue del tono, icona 24 dentro (.box-message-default-small-icon)."
+   ],
+   [
+    "Testo",
+    "14/20 #1A1C1E, 8 dal quadratino. Il testo sta in Message."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "box-messages-standing": {
+  "key": "box-messages-standing",
+  "before": "23748:10962",
+  "desc": "Le parti del riquadro d’avviso e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "23748:10960",
+    "w": 720
+   }
+  ],
+  "callouts": [
+   {
+    "t": "heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Body",
+    "dir": "right",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Semi Bold 14/30, 12 ai lati. Il testo sta in Heading."
+   ],
+   [
+    "Corpo",
+    "Lo slot Body, 24 ai lati e 8 sotto il titolo: elenchi e paragrafi 14/20. Niente icona né cornice."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "outcome": {
+  "key": "outcome",
+  "before": "18478:9981",
+  "desc": "Le parti della schermata di esito e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2438:28389",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "img-wrap",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Description",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "Button Group",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 24/36 #1A1C1E. Il testo sta in Title."
+   ],
+   [
+    "Illustrazione",
+    "8 sopra e 32 sotto, centrata."
+   ],
+   [
+    "Testo",
+    "16/24 in Description; has-body accende lo slot Body per un contenuto più ricco."
+   ],
+   [
+    "Azioni",
+    "I bottoni in riga, 16 fra loro e 8 sopra e sotto; has-cta e has-secondary-button li accendono."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "popover": {
+  "key": "popover",
+  "before": "18475:5860",
+  "desc": "Le parti del fumetto e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "22645:162",
+    "vname": "placement=top"
+   },
+   {
+    "set": "22645:162",
+    "vname": "placement=right"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "popover",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Content",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "arrow",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Fumetto",
+    "Fondo #5D5E61, raggio 6, bordo 1 nero al 20% fuori dal fondo."
+   ],
+   [
+    "Testo",
+    "14/20 bianco, padding 9/14. has-title accende il titolo sopra il contenuto."
+   ],
+   [
+    "Freccia",
+    "20×10 (più il pixel del bordo) sul lato scelto da placement: top, bottom, left, right."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "modal": {
+  "key": "modal",
+  "before": "18475:5873",
+  "desc": "Le parti della finestra di dialogo e le misure con cui il kit le rende. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2610:35267",
+    "vname": "size=default, basic=false, breakpoint=sm-md-lg"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".modal-header",
+    "dir": "right",
+    "n": 1,
+    "dx": -10
+   },
+   {
+    "t": "body",
+    "dir": "right",
+    "n": 2,
+    "dx": -10
+   },
+   {
+    "t": "footer",
+    "dir": "right",
+    "n": 3,
+    "dx": -10
+   },
+   {
+    "t": "dialog",
+    "dir": "left",
+    "n": 4,
+    "dx": 10
+   },
+   {
+    "t": null,
+    "dir": "down",
+    "n": 5,
+    "fx": 0.9
+   }
+  ],
+  "parts": [
+   [
+    "Intestazione",
+    ".modal-header: fondo #EEDC00, titolo e chiusura, padding 16/24. show-header la spegne."
+   ],
+   [
+    "Corpo",
+    "Lo slot Body, padding 40/24/24/24."
+   ],
+   [
+    "Azioni",
+    "Lo slot Actions: i bottoni a 5 l’uno dall’altro, padding 16/24/24/24."
+   ],
+   [
+    "Finestra",
+    "Bianca, raggio 6, bordo 1 nero al 20%; l’ombra cambia con la banda (0 3 9 a xs, 0 5 15 da sm)."
+   ],
+   [
+    "Velo",
+    "Nero al 50% su tutta la pagina, 10 ai lati della finestra."
+   ]
+  ],
+  "ts": "2026-09-27T12:22:45.115Z"
+ },
+ "card-bg-default": {
+  "key": "card-bg-default",
+  "before": "21870:150997",
+  "desc": "Le parti della card con l’immagine decorativa e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "8775:191216",
+    "vname": "breakpoint=sm, img-position=default"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "Heading 3",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "img-wrap",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 24 da sm, 16 a xs."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30, 8 sotto; has-p aggiunge il testo 16/24."
+   ],
+   [
+    "Link",
+    "La riga dei link, 16 fra l’uno e l’altro."
+   ],
+   [
+    "Immagine",
+    "200×120 in basso a destra (Image Type). img-position la porta a filo del bordo (Flush Image Type)."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-bg-config-01": {
+  "key": "card-bg-config-01",
+  "before": "21870:151012",
+  "desc": "Le parti della card con l’immagine sul fianco e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "18462:11274",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "Heading 3",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "img",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 24/0/24/24: a destra l’immagine va a filo. Sotto c’è il pattern bg-pattern-cards-service."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30, 8 sotto."
+   ],
+   [
+    "Link",
+    "La riga dei link, 16 fra l’uno e l’altro."
+   ],
+   [
+    "Immagine",
+    "Una colonna da 240 con la figura 200×120."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-picture": {
+  "key": "card-picture",
+  "before": "21870:151065",
+  "desc": "Le parti della card con la fotografia e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2:16846",
+    "vname": "mode=default"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".media-picture-image",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Heading 3",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "p",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "wrap",
+    "dir": "left",
+    "n": 5,
+    "fy": 0.75
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    ".media-picture-image: alta 195, a tutta larghezza, raggio 8 in alto."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30, 8 sotto."
+   ],
+   [
+    "Testo",
+    "16/24, 8 sotto. Il testo sta in p."
+   ],
+   [
+    "Azioni",
+    "button-group, 16 sopra e 8 sotto."
+   ],
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Il testo ha 16 di padding."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-reactive": {
+  "key": "card-reactive",
+  "before": "21870:151131",
+  "desc": "Le parti della card reattiva e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "184:2583",
+    "vname": "mode=default, cta-on-heading=true"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.3
+   },
+   {
+    "t": "Heading 3",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "p",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "panel-wrap",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "La fotografia grande in alto, alta 252, raggio 8."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30, 8 sotto; con cta-on-heading è lui il link."
+   ],
+   [
+    "Testo",
+    "16/24, 8 sotto."
+   ],
+   [
+    "Pannello",
+    "Bianco, raggio 8, padding 16. has-ctas aggiunge i bottoni."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-detailed-bg": {
+  "key": "card-detailed-bg",
+  "before": "21870:151155",
+  "desc": "Le parti della card di prodotto e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9187:19182",
+    "vname": "breakpoint=sm, recommended=no"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".media-detailed-image-vertical",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Title",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": "list",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": ".advantage-detail-spec-container",
+    "dir": "up",
+    "n": 4
+   },
+   {
+    "t": "btn-container",
+    "dir": "left",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    ".media-detailed-image-vertical: verticale, 291×410 a sm, raggio 8."
+   ],
+   [
+    "Titolo",
+    "Bold 24/36, 8 sotto. Il pannello ha padding 24."
+   ],
+   [
+    "Elenco",
+    "list family=check, 8 sopra. Il corpo è uno slot per banda (Body XS, SM, MD, LG)."
+   ],
+   [
+    "Vantaggi",
+    ".advantage-detail-spec-container: il prezzo o la specifica in evidenza."
+   ],
+   [
+    "Azioni",
+    "I bottoni, 16 sopra. recommended=yes usa i corpi «Recommended»."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-trendy-single": {
+  "key": "card-trendy-single",
+  "before": "21870:151247",
+  "desc": "Le parti della card grande con l’illustrazione e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "454:4286",
+    "vname": "breakpoint=sm, background-color=light"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "Heading",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": "Panel Body",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": ".media-trendy-subject",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Card",
+    "Fondo #E2E2E6 con background-color=light, raggio 8; dietro c’è .media-trendy-background. Padding 24."
+   ],
+   [
+    "Titolo",
+    "8 sotto il titolo."
+   ],
+   [
+    "Corpo",
+    "Testo e nota (show-note)."
+   ],
+   [
+    "Soggetto",
+    ".media-trendy-subject, 390×270 in basso a destra."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-default_call": {
+  "key": "card-default_call",
+  "before": "21870:151313",
+  "desc": "Le parti della card del numero verde e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "633:9270",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": "Ti chiamiamo noi",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "cards-content",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "col-fixed@2",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 24."
+   ],
+   [
+    "Titolo",
+    "Bold 24/36, 8 sotto."
+   ],
+   [
+    "Contatto",
+    "Il testo del contatto e gli orari, largo 440."
+   ],
+   [
+    "Numero",
+    "La colonna da 218 col numero, bordo sinistro da sm e 12 di rientro. has second contact aggiunge la seconda riga."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-comparison": {
+  "key": "card-comparison",
+  "before": "21870:151336",
+  "desc": "Le parti della card di confronto e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "389:2257"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "picture",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "title",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "offer-boxes",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "bullet-list",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": "note",
+    "dir": "right",
+    "n": 6
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    "Alta 195, raggio 8 in alto."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30 e sotto il testo 16/24; padding 16."
+   ],
+   [
+    "Prezzi",
+    ".offer-box, vecchio e nuovo, 4 fra loro."
+   ],
+   [
+    "Elenco",
+    "Le spunte, 16 sopra (show-spec)."
+   ],
+   [
+    "Azioni",
+    "I due bottoni, 8 sopra."
+   ],
+   [
+    "Nota",
+    "14/20 in fondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-service": {
+  "key": "card-service",
+  "before": "21870:151373",
+  "desc": "Le parti della card della dashboard e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "15239:116013",
+    "vname": "tone=accent"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": "h3.cards-text-heading",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "icon-round-yellow",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "panel-body",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "stretched-link",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Card",
+    "Raggio 12, padding 16: gialla #EEDC00 con tone=accent, bianca con default."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 16/30."
+   ],
+   [
+    "Icona",
+    "Nel tondo da 32 a destra del titolo (icon)."
+   ],
+   [
+    "Saldo",
+    "Il riquadro col saldo (has summary): i campi stanno negli slot Campi Accent e Campi Default."
+   ],
+   [
+    "Link",
+    "stretched-link: tutta la card è cliccabile. 8 sopra."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-posteid-data": {
+  "key": "card-posteid-data",
+  "before": "21870:151396",
+  "desc": "Le parti del pannello dei dati PosteID e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "15560:5337",
+    "vname": "kind=organization, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.05
+   },
+   {
+    "t": "heading",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "status",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "rack-1",
+    "dir": "up",
+    "n": 4
+   },
+   {
+    "t": "footer",
+    "dir": "right",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 24, 8 fra le righe."
+   ],
+   [
+    "Titolo",
+    "kind sceglie organizzazione oppure operatore."
+   ],
+   [
+    "Stato",
+    "box-message-default-small: il riquadro dello stato."
+   ],
+   [
+    "Campi",
+    "Tre riquadri #F2F8FF, raggio 8, padding 16, 24 fra loro, con i summary-field."
+   ],
+   [
+    "Piede",
+    "8 sopra: i comandi del pannello."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-wizard": {
+  "key": "card-wizard",
+  "before": "21870:151417",
+  "desc": "Le parti della card con l’illustrazione a fianco e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "6283:102526",
+    "vname": "variant=default, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": "Heading 3",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "content",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "image",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 24, 8 sotto il titolo."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30."
+   ],
+   [
+    "Testo",
+    "Il testo e, con has-CTAs, i bottoni."
+   ],
+   [
+    "Illustrazione",
+    "107×64 a destra, 24 dal testo (Image Type)."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-default_news": {
+  "key": "card-default_news",
+  "before": "21870:151440",
+  "desc": "Le parti della card di una notizia e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "8847:27602"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "panel-heading-subinfo",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Heading 3",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "text",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Data",
+    "La riga della data, 24 sopra il titolo."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 20/30."
+   ],
+   [
+    "Testo",
+    "16/24, 8 sotto il titolo."
+   ],
+   [
+    "Link",
+    "Il link per leggerla, 8 sopra. La notizia non ha superficie: sta sul fondo della fascia."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "card-appointment-office": {
+  "key": "card-appointment-office",
+  "before": "21870:151463",
+  "desc": "Le parti della card dell’appuntamento e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "8775:196883"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.05
+   },
+   {
+    "t": "label",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": ".tag",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "border-bottom",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "cards-content",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": "button-group/default",
+    "dir": "right",
+    "n": 6
+   }
+  ],
+  "parts": [
+   [
+    "Contenitore",
+    "La superficie del file: bianco, raggio 8, bordo 1 (#F3F3F3 da sm, #E2E2E6 a xs), ombra da sm. Padding 16."
+   ],
+   [
+    "Etichetta",
+    "16/24 #5D5E61: dove e quando."
+   ],
+   [
+    "Tag",
+    ".tag accanto all’etichetta, in una griglia (col-xs-7/5)."
+   ],
+   [
+    "Intestazione",
+    "Il titolo col filetto inferiore, 8 sotto."
+   ],
+   [
+    "Indirizzo",
+    "24 sopra, 8 sotto."
+   ],
+   [
+    "Azioni",
+    "I comandi per gestirlo, 8 sopra e sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:26:59.041Z"
+ },
+ "accordion": {
+  "key": "accordion",
+  "before": "15861:107463",
+  "desc": "Le parti della lista di voci apribili e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "10712:139",
+    "vname": "presentation=standard"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "accordion-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Label",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.2
+   },
+   {
+    "t": "Indicator",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "Content",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "accordion-item@2",
+    "dir": "up",
+    "n": 5,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "accordion-item: un filetto 1 #C6C6C9 fra le voci e ai lati. Le voci stanno nello slot Items."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 16/20 nella riga da 40 (10 sopra e sotto). Il Semi Bold è quello dell’hN che contiene il toggle."
+   ],
+   [
+    "Indicatore",
+    ".accordion-indicator 24: il più da chiusa, il meno da aperta."
+   ],
+   [
+    "Contenuto",
+    "Lo slot Content, 16/24: 8 sopra e 32 sotto. Si vede con state=open."
+   ],
+   [
+    "Presentazione",
+    "presentation=pills porta l’intestazione a pannello (accordion-header-pills: 84 di altezza, padding 24/32, titolo 24/36)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "box-summary": {
+  "key": "box-summary",
+  "before": "15888:107317",
+  "desc": "Le parti del riquadro di riepilogo e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11305:81027",
+    "vname": "family=default",
+    "w": 690
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "summary-field",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "fields",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Slot",
+    "Lo slot della famiglia (Content Default, Rack Grey, Rack Cyan, Receipt): le coppie in riga, 24 fra loro e 24 sotto."
+   ],
+   [
+    "Campo",
+    "summary-field: l’etichetta sopra il valore, 4 fra loro; has-icon e has-link aggiungono l’occhio della password e il link."
+   ],
+   [
+    "Famiglia",
+    "family: default senza riquadro, rack-grey e rack-cyan su fondo grigio o azzurro, receipt con la nota in fondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "box-message-frame": {
+  "key": "box-message-frame",
+  "before": "15888:107411",
+  "desc": "Le parti del riquadro con la fascia colorata e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2240:6040",
+    "vname": "type=H, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "icon (::before)",
+    "dir": "up",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": "Info Icon",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": "box-body",
+    "dir": "down",
+    "n": 4,
+    "fx": 0.3
+   },
+   {
+    "t": "Action",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Bianco, raggio 8, bordo 1."
+   ],
+   [
+    "Fascia",
+    "Il ::before colorato: 66 da sm, 50 a xs, raggio 8 0 0 8, alto quanto il padding box."
+   ],
+   [
+    "Icona",
+    "30×30 nella fascia, 19,2 dal bordo (Icon Type)."
+   ],
+   [
+    "Testo",
+    "box-body: padding 8/24, 4 fra titolo e testo."
+   ],
+   [
+    "Azione",
+    "Lo slot Action a destra, 16 dal testo."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "box-message-head-my-poste": {
+  "key": "box-message-head-my-poste",
+  "before": "18478:10072",
+  "desc": "Le parti del riquadro del consulente e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3447:67134",
+    "vname": "breakpoint=lg-sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "icon",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Face Icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "txt",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.3
+   },
+   {
+    "t": "button-default",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Fascia",
+    "Gialla #EEDC00, larga 66, sul fianco sinistro."
+   ],
+   [
+    "Icona",
+    "30×30 al centro della fascia (Icon Type)."
+   ],
+   [
+    "Testo",
+    "Padding 8/16, 8 fra le righe."
+   ],
+   [
+    "Link",
+    "button-default, 24 dal testo (has-CTA)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "box-message-rack-payment-card": {
+  "key": "box-message-rack-payment-card",
+  "before": "15888:107515",
+  "desc": "Le parti della riga su fondo azzurro (vale anche per rack-file e rack-custom) e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "14447:124455"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "box-body",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.3
+   },
+   {
+    "t": ".box-footer",
+    "dir": "left",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Fondo #F2F8FF, raggio 8, padding 16, 16 fra le parti. È la stessa riga di rack-file (un allegato) e rack-custom (un’illustrazione piccola e un link)."
+   ],
+   [
+    "Logo",
+    "48: la carta (Logo)."
+   ],
+   [
+    "Testo",
+    "row-1 e row-2 (show-row-2)."
+   ],
+   [
+    "Freccia",
+    ".box-footer a destra: la riga è cliccabile (Hover Border, Focus Ring)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "password-requirement": {
+  "key": "password-requirement",
+  "before": "15888:107450",
+  "desc": "Le parti della riga di un requisito e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11861:10755",
+    "vname": "state=met"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "success indicator",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "text",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Riga",
+    "Raggio 8, padding 10/14: verde #EFF9EC quando il requisito è soddisfatto, grigia altrimenti (state)."
+   ],
+   [
+    "Bollo",
+    "16×16, a sinistra, 8 dal testo."
+   ],
+   [
+    "Testo",
+    "14/20 #1A1C1E (Text)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "list-file": {
+  "key": "list-file",
+  "before": "15888:107463",
+  "desc": "Le parti dell’elenco dei documenti e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11867:10704",
+    "w": 690
+   }
+  ],
+  "callouts": [
+   {
+    "t": "list-file-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "list-file-item: fondo #F2F8FF, raggio 8, padding 16; l’icona del documento, il nome e l’azione (action)."
+   ],
+   [
+    "Elenco",
+    "Lo slot Items, 17,6 fra le voci."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "list": {
+  "key": "list",
+  "before": "21870:165306",
+  "desc": "Le parti dell’elenco e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "10725:209",
+    "vname": "family=check"
+   },
+   {
+    "set": "10725:209",
+    "vname": "family=arrow"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "list-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "list-item",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.03
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "list-item: 4 sopra e sotto (32 a riga), 8 fra il segno e il testo. Le voci stanno nello slot Items."
+   ],
+   [
+    "Segno",
+    "Il disco giallo 16 con la spunta per check, la freccia per arrow, l’icona del file per file."
+   ],
+   [
+    "Famiglia",
+    "family: check, arrow, arrow-large, file, bordered (col filetto), icon, inline (in riga), applfunction. Lo spazio fra le voci lo decide la famiglia."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "media": {
+  "key": "media",
+  "before": "15888:107343",
+  "desc": "Le parti del blocco illustrazione e testo e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11301:80983",
+    "vname": "family=object"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "media-object",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Title",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": "Paragraph",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.3
+   }
+  ],
+  "parts": [
+   [
+    "Illustrazione",
+    "media-object, a sinistra, 16 dal testo."
+   ],
+   [
+    "Titolo",
+    "Bold 24/36 (title). Il testo sta rientrato di 8."
+   ],
+   [
+    "Testo",
+    "16/24 (body), 8 sotto il titolo e 8 in fondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "media_wizard": {
+  "key": "media_wizard",
+  "before": "18478:10059",
+  "desc": "Le parti del blocco illustrazione dei passi guidati e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11760:2736",
+    "vname": "layout=media, breakpoint=sm, image-size=large"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Container@1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Testo",
+    "Il testo e, con has-button, il bottone; 16 fra loro e 16 dall’illustrazione."
+   ],
+   [
+    "Illustrazione",
+    "200×140 con image-size=large, più piccola con small; layout la mette a fianco o sopra."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "object-related": {
+  "key": "object-related",
+  "before": "15888:107369",
+  "desc": "Le parti del rimando correlato e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11304:10483",
+    "vname": "heading=no"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Arrow",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Body",
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Freccia",
+    "20×20, 4 dal testo."
+   ],
+   [
+    "Testo",
+    "16/24 #0047BB. heading=yes aggiunge il titolo sopra."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "table-responsive-viewport": {
+  "key": "table-responsive-viewport",
+  "before": "21870:165458",
+  "desc": "Le parti della tabella e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "10695:83531",
+    "vname": "position=none"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "table-caption",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "table-row",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "table-row@2",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "viewport-frame",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Didascalia",
+    "table-caption, 8 sopra e sotto; caption la mette sopra, sotto o la toglie."
+   ],
+   [
+    "Riga",
+    "table-row: il filetto 1 #C6C6C9 fra le righe."
+   ],
+   [
+    "Stile",
+    "La tabella nello slot Table: style default, bordered, striped, hover."
+   ],
+   [
+    "Viewport",
+    "Il contenitore scorre in orizzontale quando la tabella è più larga della colonna (position)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "tile": {
+  "key": "tile",
+  "before": "15883:4408",
+  "desc": "Le parti del riquadro con la riga di dati e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "10718:165",
+    "vname": "expanded=false",
+    "w": 900
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "tile-field",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "Fields",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "Bianco col bordo 1; lo slot Content ha padding 8/16."
+   ],
+   [
+    "Campo",
+    "tile-field: etichetta con la riga di 24 e il valore 4 sotto, padding 8/0."
+   ],
+   [
+    "Riga",
+    "tile-content: i campi a 16 l’uno dall’altro (layout fluid, fixed, selectable)."
+   ],
+   [
+    "Dettagli",
+    "expanded=true apre sotto lo slot Details."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "panel-showcase": {
+  "key": "panel-showcase",
+  "before": "18478:9994",
+  "desc": "Le parti della fascia vetrina e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "645:11491",
+    "vname": "breakpoint=sm-md-lg, picture-position=left"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".panel-showcase-image",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Title",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": "cards-content",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Immagine",
+    ".panel-showcase-image, raggio 8; picture-position la mette a sinistra o a destra."
+   ],
+   [
+    "Titolo",
+    "Il titolo del pannello (Title)."
+   ],
+   [
+    "Testo",
+    "Il pannello bianco con padding 24 e 8 fra le righe; il corpo è uno slot per banda e lato."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "banner-campaign": {
+  "key": "banner-campaign",
+  "before": "18478:10020",
+  "desc": "Le parti della fascia della campagna e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3416:10480",
+    "vname": "position=left, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "panel",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Slide Left SM",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.3
+   },
+   {
+    "t": ".atoms/carousel-arrows",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "slick-dots",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Pannello",
+    "Fondo #F2F8FF, raggio 8, bordo 1."
+   ],
+   [
+    "Slide",
+    "Lo slot della slide, uno per banda e per lato (Slide Left SM…); position sceglie il lato dell’immagine."
+   ],
+   [
+    "Frecce",
+    ".carousel-arrows, 80×36."
+   ],
+   [
+    "Puntini",
+    ".carousel-dots, 32 sotto il pannello; has carousel li accende."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "carousel-services": {
+  "key": "carousel-services",
+  "before": "18478:9721",
+  "desc": "Le parti del carosello delle operazioni e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3514:50248",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Carousel Item",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "services",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "arrows",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "carousel-services-item, 122×144: l’icona nel tondo e l’etichetta, 12 fra loro."
+   ],
+   [
+    "Riga",
+    "Lo slot services: le voci scorrono in orizzontale; 20 sopra e 24 sotto."
+   ],
+   [
+    "Frecce",
+    ".carousel-arrows."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ "embed-video": {
+  "key": "embed-video",
+  "before": "15888:107356",
+  "desc": "Le parti del riquadro video e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11302:10471"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Play background",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Riquadro",
+    "16:9, nero: l’altezza segue la larghezza."
+   ],
+   [
+    "Play",
+    "Tondo bianco da 64 con l’icona 24 al centro (show-play)."
+   ],
+   [
+    "Controlli",
+    "La barra dei comandi a filo del fondo (show-controls)."
+   ]
+  ],
+  "ts": "2026-09-27T12:30:54.455Z"
+ },
+ ".breadcrumbs": {
+  "key": ".breadcrumbs",
+  "before": "18477:7321",
+  "desc": "Le parti del percorso di navigazione e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "6255:190657"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".atom/breadcrumbs-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".atom/breadcrumbs-item@2",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    ".breadcrumbs-item: Semi Bold 14/24 #1A1C1E, col separatore « / » dopo (il suo ::after). first toglie il separatore davanti."
+   ],
+   [
+    "Voce corrente",
+    "current=true: la pagina in cui si è, non è un link."
+   ],
+   [
+    "Riga",
+    "Lo slot Items, 1 sopra e 8 sotto; trim=clamp tronca la voce lunga."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "list-content": {
+  "key": "list-content",
+  "before": "18477:7347",
+  "desc": "Le parti dell’elenco «I nostri siti» e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "587:4441",
+    "vname": "breakpoint=lg-md-sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "list-content-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "icon",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "link",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "items",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "list-content-item: padding 8, 4 fra icona e testo; selezionata su fondo #F2F8FF."
+   ],
+   [
+    "Icona",
+    "24×24 (icon-variant)."
+   ],
+   [
+    "Testo",
+    "Semi Bold 16/24 #0047BB (label)."
+   ],
+   [
+    "Elenco",
+    "Lo slot items: 8 fra le voci, 4 sopra e sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "pagination": {
+  "key": "pagination",
+  "before": "18477:7373",
+  "desc": "Le parti della paginazione e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "2250:10427"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".pagination-item@1",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": ".pagination-item@2",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": ".pagination-control",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": ".pagination-item",
+    "dir": "right",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Numero",
+    ".pagination-item: 33×35, raggio 8, padding 6; 16/22,86 #46474A. 4 fra una voce e l’altra."
+   ],
+   [
+    "Pagina corrente",
+    "state=active: fondo #0047BB, numero bianco."
+   ],
+   [
+    "Freccia",
+    ".pagination-control: avanti e indietro."
+   ],
+   [
+    "Estremi",
+    "has-prima e has-dopo accendono «prima» e «dopo» in testa e in coda."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "tab": {
+  "key": "tab",
+  "before": "18477:7412",
+  "desc": "Le parti della barra delle linguette e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11796:1734",
+    "vname": "align=default",
+    "w": 900
+   }
+  ],
+  "callouts": [
+   {
+    "t": "tab-tab-item",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Tab Label@1",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 3,
+    "fy": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Linguetta",
+    "tab-tab-item: padding 12/20. Le linguette stanno nello slot Items."
+   ],
+   [
+    "Etichetta",
+    "16/22,86 #0047BB; la selezionata porta sotto il filetto blu 3,008 #0047BB, raggio 8/8/0/0."
+   ],
+   [
+    "Filetto di base",
+    "1 #C6C6C9 sotto tutta la barra; align ne cambia l’allineamento."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "tab-vertical": {
+  "key": "tab-vertical",
+  "before": "18477:7451",
+  "desc": "Le parti della colonna dei tab verticali e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11314:461"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "tab-vertical-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "tab-vertical-item@2",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": "Items",
+    "dir": "up",
+    "n": 3,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Selezionata",
+    "Fondo #F2F8FF, raggio 8."
+   ],
+   [
+    "Voce",
+    "tab-vertical-item: alta 40, padding 8/8/8/0."
+   ],
+   [
+    "Colonna",
+    "Lo slot Items, 8 fra le voci."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "header": {
+  "key": "header",
+  "before": "18477:7477",
+  "desc": "Le parti della testata del sito e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2889:15493",
+    "vname": "logged-user=no, area=public, sticky-cta=no"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".top-menu-item",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".top-menu-action",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": "row@1",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "hamburger",
+    "dir": "up",
+    "n": 5
+   },
+   {
+    "t": "Poste Italiane",
+    "dir": "up",
+    "n": 6
+   },
+   {
+    "t": "search",
+    "dir": "up",
+    "n": 7
+   }
+  ],
+  "parts": [
+   [
+    "Barra superiore",
+    "La fedbar: alta 44, #F2F8FF (show-top-bar)."
+   ],
+   [
+    "Voce",
+    ".top-menu-item: Semi Bold 16/26 #0047BB; attiva col filetto 3, raggio 8/8/0/0."
+   ],
+   [
+    "Azioni",
+    ".top-menu-action: assistenza e accesso (show-assistance)."
+   ],
+   [
+    "Barra gialla",
+    "#EEDC00, alta 52 a xs e 64 da sm."
+   ],
+   [
+    "Menu",
+    "navbar-object: tondo #FFF47E da 32 da sm, trasparente a xs (show-menu)."
+   ],
+   [
+    "Logo",
+    "150 a xs, 194 da sm, al centro."
+   ],
+   [
+    "Ricerca",
+    "navbar-object con la lente (show-search). area, logged-user e sticky-cta scelgono l’ambito."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "navbar-object": {
+  "key": "navbar-object",
+  "before": "18477:7542",
+  "desc": "Le parti del comando della barra gialla e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "9223:641",
+    "vname": "State=hover, icon=round",
+    "props": {
+     "Label": "Menu"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "wrap",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "dettaglio/019a-plus-m",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "label",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": "underline",
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Tondo",
+    "32 con icon=round: #FFF47E da sm, trasparente a xs. Padding 4."
+   ],
+   [
+    "Icona",
+    "24×24 (Icon Type)."
+   ],
+   [
+    "Etichetta",
+    "Semi Bold 16/32 #1A1C1E, 8 dall’icona (Has Label)."
+   ],
+   [
+    "Sottolineatura",
+    "2 #1A1C1E, col mouse sopra."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "offcanvas": {
+  "key": "offcanvas",
+  "before": "18477:7555",
+  "desc": "Le parti del pannello laterale e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11315:454"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "side-offcanvas-obj 1",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "close-side-offcanvas",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 4,
+    "fy": 0.9
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 28/42 (show-intro)."
+   ],
+   [
+    "Blocco",
+    "side-offcanvas-obj: fondo #F5F5F7, raggio 8; stanno negli slot Primary items e Secondary items, 24 fra loro."
+   ],
+   [
+    "Chiusura",
+    "24, 20 dal bordo (close-icon; close-disc lo mette in un disco)."
+   ],
+   [
+    "Pannello",
+    "Bianco, largo 414: 60 sopra e 24 a sinistra il contenuto, 24 in fondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "drilldown-menu": {
+  "key": "drilldown-menu",
+  "before": "18477:7646",
+  "desc": "Le parti del menu a scomparsa (un livello) e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "18118:2971",
+    "vname": "content=custom"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "drilldown-item",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4
+   }
+  ],
+  "parts": [
+   [
+    "Titolo",
+    "Bold 22/30, 24 ai lati."
+   ],
+   [
+    "Voce",
+    "drilldown-item: alta 40, padding 8/20/8/16; selezionata su #F2F8FF."
+   ],
+   [
+    "Voci",
+    "Lo slot Items, 2 fra le voci."
+   ],
+   [
+    "Livello",
+    "drilldown-layer: bianco, 24 sopra e sotto, 16 fra titolo e voci. Il menu li mette in fila nello slot Layers."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "navigation-lever-strip": {
+  "key": "navigation-lever-strip",
+  "before": "18477:7672",
+  "desc": "Le parti della striscia di leve e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "18103:7446",
+    "vname": "overflow=auto"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "navigation-lever-item",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "fx": 0.3
+   }
+  ],
+  "parts": [
+   [
+    "Leva",
+    "navigation-lever-item: la pillola di link-lever."
+   ],
+   [
+    "Riga",
+    "Lo slot Items, 8 fra le leve; 8 sopra e 12 sotto."
+   ],
+   [
+    "Scorrimento",
+    "overflow=auto scorre in orizzontale; mode-center la centra."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "social-bar": {
+  "key": "social-bar",
+  "before": "18475:4729",
+  "desc": "Le parti della barra di condivisione e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "11303:80965"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Label",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": ".social-icons",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Invito",
+    "16/24 #1A1C1E."
+   ],
+   [
+    "Canale",
+    ".social-icons: disco 32 #0047BB con l’icona bianca."
+   ],
+   [
+    "Riga",
+    "6 fra le parti, 10 sopra e sotto."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "footer": {
+  "key": "footer",
+  "before": "18478:9877",
+  "desc": "Le parti del piede del sito e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "2930:20443",
+    "vname": "area=pubblica, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "wrap-logo",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".footer-social-bar",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": ".footer-accordion",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "row@1",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": "crescere-sostenibili",
+    "dir": "up",
+    "n": 6
+   },
+   {
+    "t": "Link",
+    "dir": "up",
+    "n": 7
+   }
+  ],
+  "parts": [
+   [
+    "Banda gialla",
+    "#EEDC00, 24 sopra e sotto (show-top-band)."
+   ],
+   [
+    "Logo",
+    "wrap-logo, 8 sopra e sotto."
+   ],
+   [
+    "Social",
+    ".footer-social-bar, 32 dal logo."
+   ],
+   [
+    "Colonne dei link",
+    ".footer-accordion: a xs a fisarmonica, da sm aperte."
+   ],
+   [
+    "Banda azzurra",
+    "#F2F8FF, 24 sopra e sotto: c’è sempre."
+   ],
+   [
+    "Marchio",
+    "«Crescere sostenibili»: grigio di proposito, è deprecato."
+   ],
+   [
+    "Copyright e link",
+    "Il copyright e i link legali, 8 fra le righe."
+   ]
+  ],
+  "ts": "2026-09-27T12:34:09.064Z"
+ },
+ "hero-intro": {
+  "key": "hero-intro",
+  "before": "12357:2958",
+  "desc": "Le parti dell’apertura di una pagina prodotto e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "12357:2958",
+    "vname": "breakpoint=sm, concept=a, columns=5+7"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.04
+   },
+   {
+    "t": "picture",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "h1",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": "abstract-subtitle",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": "Advantage",
+    "dir": "left",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Fascia",
+    "40 sopra e sotto; il container è 744 da sm, con 12 ai lati. concept sceglie il fondo (a, a-promo, b)."
+   ],
+   [
+    "Immagine",
+    "Nella colonna di sinistra: la figura 375×375, 70 dall’alto. columns sceglie 5+7 o 4+8."
+   ],
+   [
+    "Titolo",
+    "h1 Semi Bold: 28/42 a xs e sm, 36/44 a md, 48/56 a lg (Title)."
+   ],
+   [
+    "Sottotitolo",
+    "20/28, 8 sotto il titolo; a lg 24/36 (Subtitle)."
+   ],
+   [
+    "Vantaggi",
+    "Lo slot Advantage con abstract-advantage; show-bubbles accende le bolle di Concept B."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "hero-homepage": {
+  "key": "hero-homepage",
+  "before": "3657:96423",
+  "desc": "Le parti del carosello della homepage e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3657:96423",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "hero-slide",
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": "title",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "abstract-advantage",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "img",
+    "dir": "left",
+    "n": 4
+   },
+   {
+    "t": ".carousel-b",
+    "dir": "up",
+    "n": 5
+   }
+  ],
+  "parts": [
+   [
+    "Slide",
+    "hero-homepage-slide nello slot Slide: il fondo a tutta larghezza, il container con padding 16/12/32/12."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 28/36 bianco."
+   ],
+   [
+    "Vantaggi",
+    "abstract-advantage, 16 sopra."
+   ],
+   [
+    "Immagine",
+    "Il soggetto e il pattern, a destra del testo, 24 di stacco."
+   ],
+   [
+    "Puntini",
+    ".carousel-b, 53 sotto la slide."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "abstract-default": {
+  "key": "abstract-default",
+  "before": "3155:74312",
+  "desc": "Le parti dell’intestazione generica di una pagina e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "3155:74312",
+    "vname": "breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": ".breadcrumbs",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Title",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "Subtitle",
+    "dir": "right",
+    "n": 3
+   },
+   {
+    "t": "Description",
+    "dir": "right",
+    "n": 4
+   },
+   {
+    "t": "Button Container",
+    "dir": "right",
+    "n": 5
+   },
+   {
+    "t": null,
+    "dir": "left",
+    "n": 6,
+    "fy": 0.1
+   }
+  ],
+  "parts": [
+   [
+    "Breadcrumb",
+    ".breadcrumbs, 8 sotto (has breadcrumb)."
+   ],
+   [
+    "Titolo",
+    "Semi Bold 28/42, cresce con la banda (has-title)."
+   ],
+   [
+    "Sottotitolo",
+    "20/28, 8 sotto il titolo (has subtitle)."
+   ],
+   [
+    "Testo",
+    "16/24 #46474A (has body text)."
+   ],
+   [
+    "Bottoni",
+    "button-solid e il secondo bottone, 32 fra loro (has button, has second button)."
+   ],
+   [
+    "Fascia",
+    "40 sopra e 32 sotto, container 744 da sm con 12 ai lati. content-pattern accende il motivo; has-side lo slot Side a destra."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "content-cards": {
+  "key": "content-cards",
+  "before": "21657:13590",
+  "desc": "Le parti della fascia di card e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "21657:13590",
+    "vname": "wrap=standalone",
+    "w": 1040
+   }
+  ],
+  "callouts": [
+   {
+    "t": "heading",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "cards",
+    "dir": "right",
+    "n": 2,
+    "fy": 0.2
+   },
+   {
+    "t": "row-cards@1",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "fx": 0.9
+   }
+  ],
+  "parts": [
+   [
+    "Intestazione",
+    "Il titolo della fascia: 24 sopra, 8 sotto (has-title, title)."
+   ],
+   [
+    "Slot cards",
+    "Il container con 12 ai lati; le righe di card cominciano 24 sotto il titolo."
+   ],
+   [
+    "Riga",
+    "row-cards: 24 fra le card e 24 fra le righe; le card sono FILL e le righe vanno a capo."
+   ],
+   [
+    "Stacco",
+    "32 in fondo alla fascia. wrap=multiwrap la mette dentro un content-multiwrap."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "body": {
+  "key": "body",
+  "before": "12580:47",
+  "desc": "Le parti dello scheletro della pagina e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "12580:47",
+    "w": 1040
+   }
+  ],
+  "callouts": [
+   {
+    "t": "header",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "main",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "footer",
+    "dir": "right",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "header",
+    "Lo slot della testata."
+   ],
+   [
+    "main",
+    "Lo slot del corpo: una fila di content, uno per fascia."
+   ],
+   [
+    "footer",
+    "Lo slot del piede. show-bg accende lo sfondo di pagina."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "panel": {
+  "key": "panel",
+  "before": "11765:3880",
+  "desc": "Le parti del pannello e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "11765:3880",
+    "vname": "tone=default",
+    "w": 900,
+    "props": {
+     "has-title": true
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.1
+   },
+   {
+    "t": null,
+    "dir": "down",
+    "n": 2,
+    "fx": 0.1
+   },
+   {
+    "t": "Content",
+    "dir": "left",
+    "n": 3
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 4,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Superficie",
+    "La ricetta del file: bianco, raggio 8, bordo 1 e ombra da sm, padding 24 da sm e 16 a xs."
+   ],
+   [
+    "Intestazione",
+    "has-title e Title, has-description e Description, lo slot Media."
+   ],
+   [
+    "Contenuto",
+    "Lo slot Content: testo, moduli (form-row), tabelle."
+   ],
+   [
+    "Tono",
+    "tone: default, accent, lead; basic trasparente a ogni banda, xs-basic trasparente solo a xs."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "content": {
+  "key": "content",
+  "before": "22336:134722",
+  "desc": "Le parti del blocco di primo livello e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "22336:134722",
+    "vname": "wrap=flat",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": "container",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 2,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Container",
+    "Lo slot container: 744, 964 e 1164 da sm, fluido a xs, con 12 ai lati."
+   ],
+   [
+    "Blocco",
+    ".content: 16 sotto. wrap=nested mette il container dentro un content-wrap che porta lo sfondo."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "content-wrap": {
+  "key": "content-wrap",
+  "before": "12580:40",
+  "desc": "Le parti della fascia a tutta larghezza e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "v": "12580:40",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1,
+    "fy": 0.2
+   },
+   {
+    "t": "container",
+    "dir": "left",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Fascia",
+    "A tutta larghezza: porta lo sfondo della fascia."
+   ],
+   [
+    "Container",
+    "Lo slot container, centrato, con 12 ai lati."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "content-multiwrap": {
+  "key": "content-multiwrap",
+  "before": "18027:63",
+  "desc": "Le parti del raggruppamento di fasce e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "18027:63",
+    "vname": "pattern=01",
+    "w": 1000
+   }
+  ],
+  "callouts": [
+   {
+    "t": "::before · pattern top",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "wraps",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": "::after flow anchor",
+    "dir": "right",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pattern sopra",
+    "Il ::before: .content-multiwrap-pattern, alto 28."
+   ],
+   [
+    "Fasce",
+    "Lo slot wraps: più fasce sullo stesso sfondo, 28 sopra e 32 sotto."
+   ],
+   [
+    "Pattern sotto",
+    "Il ::after, ancorato in flusso all’ultima fascia (−32 di sovrapposizione). pattern sceglie 01, 02 o nessuno."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "form-row": {
+  "key": "form-row",
+  "before": "22255:134527",
+  "desc": "Le parti della riga Bootstrap e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "22255:134527",
+    "vname": "columns=2, breakpoint=sm-md-lg",
+    "w": 800
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Column 1",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Colonna",
+    "Gli slot Column 1, 2, 3: metà o un terzo della riga, senza morsetti di larghezza."
+   ],
+   [
+    "Gutter",
+    "24 fra le colonne (tech/grid/gutter-width)."
+   ],
+   [
+    "Banda",
+    "breakpoint=xs impila le colonne; columns=1 è la riga a tutta larghezza."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ },
+ "form-fieldset": {
+  "key": "form-fieldset",
+  "before": "17985:1257",
+  "desc": "Le parti del gruppo di campi e le misure con cui il kit le rende, da sm in su. I numeri dei richiami corrispondono alla legenda sotto.",
+  "specimens": [
+   {
+    "set": "17985:1257",
+    "vname": "legend=label-like",
+    "w": 600
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "down",
+    "n": 1,
+    "fx": 0.1
+   },
+   {
+    "t": "Content",
+    "dir": "right",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 3,
+    "fx": 0.8
+   }
+  ],
+  "parts": [
+   [
+    "Legenda",
+    "legend=label-like la mostra come un’etichetta; hidden la tiene solo per lo screen reader (sr-only)."
+   ],
+   [
+    "Contenuto",
+    "Lo slot Content: i campi, di solito in form-row."
+   ],
+   [
+    "Separatore",
+    "separator: il filetto grigio sotto il gruppo (hr.separator)."
+   ]
+  ],
+  "ts": "2026-09-27T12:37:09.891Z"
+ }
+}

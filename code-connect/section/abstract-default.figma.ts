@@ -83,9 +83,9 @@ const abstractClasses = ['content', hasContentPattern ? `concept-app content-pat
 // sul breadcrumb, già presente nel markup. Tutti i valori mappano quindi a
 // stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
 // resta esposta in metadata.props.
+// 25/09 (RESIDUI §121): le varianti che differivano solo per la larghezza sono state fuse.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
+  'md-lg': '',
   sm: '',
   xs: '',
 })

@@ -13,9 +13,12 @@ const title = instance.getString('Title')
 // `Corpo`, che non esiste: `getSlot` tornava `undefined` e il corpo della
 // vetrina spariva dal markup emesso, senza errore.
 // Il nome si compone dalle due varianti, che il template gia' legge.
-const corpoBanda = instance.getEnum('breakpoint', { lg: 'LG', sm: 'SM', xs: 'XS' })
+// Dal 25/09 (RESIDUI §121) le varianti sono `xs | sm-md-lg`: gli slot `Body LG *`
+// sono stati cancellati insieme alle varianti lg, e da sm in su il corpo sta in
+// `Body SM *` — il nome dello slot porta ancora la banda da cui e' nato.
+const corpoBanda = instance.getEnum('breakpoint', { 'sm-md-lg': 'SM', xs: 'XS' })
 const corpoLato = instance.getEnum('picture-position', { left: 'Left', right: 'Right' })
-const corpo = instance.getSlot(`Body ${corpoBanda ?? 'LG'} ${corpoLato ?? 'Left'}`)
+const corpo = instance.getSlot(`Body ${corpoBanda ?? 'SM'} ${corpoLato ?? 'Left'}`)
 
 // La vetrina: immagine a tutta altezza da un lato, testo dall'altro. Nel kit i
 // due blocchi sono FRATELLI, non annidati (pills-light-showcase-left.html):
@@ -41,11 +44,10 @@ const picturePosition = instance.getEnum('picture-position', {
 // (_base-element.scss 6268-6312): è CSS sullo stesso markup. Tutti i valori
 // mappano quindi a stringa vuota — mappati TUTTI, così nessuno resta
 // `undefined` — e la property resta esposta in metadata.props.
-// ⚠ IL TAGLIO, NON L'ETICHETTA: il set espone `xs | sm | lg`. Con la cascata Bootstrap
-// `sm` copre sm-md.
+// Il set espone `xs | sm-md-lg`: da sm in su la sola differenza era la larghezza,
+// che la da' il contenitore (RESIDUI §121).
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  sm: '',
+  'sm-md-lg': '',
   xs: '',
 })
 

@@ -1,0 +1,22 @@
+{
+ "block": "24036:1405",
+ "intro": "L'accordion nasconde il contenuto finché non lo si apre: il toggle cambia icona e il pannello `spinge giù` ciò che sta sotto.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "closed"
+   },
+   "etichetta": "chiuso",
+   "didascalia": "Chiuso si vede solo l'intestazione, col +. È lo stato di partenza."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "open"
+   },
+   "etichetta": "aperto",
+   "didascalia": "Aperto, l'icona diventa − e il contenuto compare sotto l'intestazione; la pagina si allunga di quanto è alto."
+  }
+ ]
+}

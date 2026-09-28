@@ -8,18 +8,12 @@ const instance = figma.selectedInstance
 const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
 
-// Il tema è già calcolato dal building-block figlio
-// (building-block/media/trendy/background, id
-// building-blocks-media-trendy-background), che condivide lo stesso nome di
-// property ("theme") e la stessa mappa (_base-element.scss 2084-2086). Lo
-// leggiamo dai suoi metadata.props per non duplicare la logica (pattern
-// "metadata prop passing", vedi building-blocks-card-details-content.figma.ts).
-const bg = instance.findConnectedInstance('building-blocks-media-trendy-background')
-let themeClass = ''
-if (bg && bg.type === 'INSTANCE') {
-  const theme = bg.executeTemplate().metadata?.props?.theme
-  themeClass = typeof theme === 'string' ? theme : ''
-}
+// "theme" pilota la classe `mode-dark` sull'elemento della card (_base-element.scss 2084-2086). Fino al
+// 28/09 la mappa stava nell'atom `.media-trendy-background`, cancellato: ora la legge la card.
+const themeClass = instance.getEnum('theme', {
+  light: '',
+  dark: 'mode-dark',
+})
 
 const buttonGroup = instance.findConnectedInstance('button-group-default')
 let buttonGroupCode
@@ -27,11 +21,13 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
   buttonGroupCode = buttonGroup.executeTemplate().example
 }
 
-const subject = instance.findConnectedInstance('building-blocks-media-trendy-subject')
-let subjectCode
-if (subject && subject.type === 'INSTANCE') {
-  subjectCode = subject.executeTemplate().example
-}
+// Il soggetto in primo piano (`.cards-wrap.picture-wrap`, _base-element.scss 2093-2110) era un atom a sé,
+// `.media-trendy-subject`, cancellato il 28/09 insieme a `.media-trendy-background`: il markup sta qui.
+const subjectCode = `<div class="cards-wrap picture-wrap">
+        <picture>
+          <img loading="lazy" src="/assets-da/publisher/img/prodotto/postepay/cards-trendy-01.png" class="" alt="Lorem ipsum">
+        </picture>
+      </div>`
 
 // "mode-stretch" (cards-trendy-02/03.html riga 1) e "panel-cards-clear" sono
 // classi fisse di questa variante: nessuna property Figma le pilota (il set
@@ -55,10 +51,8 @@ const classes = [
 //    di card/trendy/single — nessun elemento "note" esiste realmente nelle
 //    card trendy del kit.
 // 2) L'URL dell'immagine di sfondo (style="background-image:url(...)") non è
-//    pilotato da nessuna property Figma: riuso lo stesso placeholder
-//    hardcodato nel building-block figlio
-//    (building-blocks-media-trendy-background.figma.ts), per coerenza fra i
-//    due template invece di inventarne uno diverso qui.
+//    pilotato da nessuna property Figma: resta il placeholder del kit, lo
+//    stesso di card-trendy-single.
 export default {
   example: figma.code`
     <div class="${classes}" style="background-image:url(/assets-da/publisher/img/prodotto/postepay/cards-trendy-bg-01.jpg);">

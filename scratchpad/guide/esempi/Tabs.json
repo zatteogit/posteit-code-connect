@@ -1,0 +1,236 @@
+[
+ {
+  "guida": "tab",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Spedizioni",
+      "tab state": "selected",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Pagamenti",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Conti e carte",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Assicurazioni",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Investimenti",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Telefonia",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "segnaposto": "",
+     "larghezza": 1,
+     "altezza": 56
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 0,
+   "allinea": "inizio",
+   "finestra": 480,
+   "scosta": 0
+  },
+  "nota": "Sei tab in una finestra di 480 px: la barra scorre."
+ },
+ {
+  "guida": "tab",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Spedizioni",
+      "tab state": "selected",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Pagamenti",
+      "tab state": "default",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Conti e carte",
+      "tab state": "default",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Assicurazioni",
+      "tab state": "default",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Investimenti",
+      "tab state": "default",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Telefonia",
+      "tab state": "default",
+      "Has Icon": false
+     },
+     "larghezza": 80
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 0,
+   "allinea": "inizio",
+   "larghezza": 480
+  },
+  "nota": "Gli stessi sei tab distribuiti a forza su 480 px: le label si sovrappongono."
+ },
+ {
+  "guida": "tab",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Spedizioni",
+      "tab state": "selected",
+      "Has Icon": true
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Pagamenti",
+      "tab state": "default",
+      "Has Icon": true
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Conti",
+      "tab state": "default",
+      "Has Icon": true
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 0,
+   "allinea": "inizio"
+  },
+  "nota": "Tre tab tutti con icona."
+ },
+ {
+  "guida": "tab",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Spedizioni",
+      "tab state": "selected",
+      "Has Icon": true
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Pagamenti",
+      "tab state": "default",
+      "Has Icon": false
+     }
+    },
+    {
+     "set": "tab-tab-item",
+     "valori": {
+      "Label": "Conti",
+      "tab state": "default",
+      "Has Icon": true
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 0,
+   "allinea": "inizio"
+  },
+  "nota": "Tre tab, quello di mezzo senza icona."
+ },
+ {
+  "guida": "tab",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "select",
+   "valori": {
+    "content": "value",
+    "value": "Presso gli ATM",
+    "show-label": false
+   }
+  },
+  "nota": "La select che nel kit sostituisce i tab verticali a xs (pills-light-infotabs.html, label sr-only): prima voce «Presso gli ATM», come tab-vertical-item."
+ },
+ {
+  "guida": "tab",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "tab-vertical",
+   "valori": {}
+  },
+  "nota": "I tab verticali: la banda xs non si rende (il set non ha asse breakpoint), l’istanza mostra ciò che non va tenuto a xs."
+ }
+]

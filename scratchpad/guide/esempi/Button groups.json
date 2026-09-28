@@ -1,0 +1,305 @@
+[
+ {
+  "guida": "button-group",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "secondary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Annulla"
+     }
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Conferma"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "centro"
+  },
+  "nota": "Secondario a sinistra, primario a destra (composizione di button-solid: le label nello slot del gruppo non si impostano da property)."
+ },
+ {
+  "guida": "button-group",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Conferma"
+     }
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "secondary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Annulla"
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "centro"
+  },
+  "nota": "Primario a sinistra."
+ },
+ {
+  "guida": "button-group",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "segnaposto": "Campi del form",
+     "larghezza": 390,
+     "altezza": 72
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "primary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Conferma i tuoi dati",
+      "Full Width At Xs": "true"
+     },
+     "riempi": true,
+     "modo": "xs"
+    },
+    {
+     "set": "button-solid",
+     "valori": {
+      "Type": "secondary",
+      "Size": "default",
+      "Has Icon": false,
+      "State": "enabled",
+      "Label Text": "Annulla",
+      "Full Width At Xs": "true"
+     },
+     "riempi": true,
+     "modo": "xs"
+    }
+   ],
+   "gap": 16,
+   "larghezza": 390
+  },
+  "nota": "A xs, sotto i campi del form, primario e secondario a tutta larghezza in colonna."
+ },
+ {
+  "guida": "button-group",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "segnaposto": "Campi del form",
+     "larghezza": 390,
+     "altezza": 72
+    },
+    {
+     "pezzi": [
+      {
+       "set": "button-solid",
+       "valori": {
+        "Type": "secondary",
+        "Size": "default",
+        "Has Icon": false,
+        "State": "enabled",
+        "Label Text": "Annulla"
+       }
+      },
+      {
+       "set": "button-solid",
+       "valori": {
+        "Type": "primary",
+        "Size": "default",
+        "Has Icon": false,
+        "State": "enabled",
+        "Label Text": "Conferma i tuoi dati"
+       }
+      }
+     ],
+     "direzione": "HORIZONTAL",
+     "gap": 16,
+     "allinea": "centro"
+    }
+   ],
+   "gap": 16,
+   "larghezza": 390
+  },
+  "nota": "In una colonna di 390 px i due bottoni restano affiancati."
+ },
+ {
+  "guida": "button-group",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Tutti",
+      "Selected": "true",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Spedizioni",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Pagamenti",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Conti e carte",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Assicurazioni",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Investimenti",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro",
+   "finestra": 400,
+   "scosta": 0
+  },
+  "nota": "Sei chip in una fila che scorre (finestra 400 px)."
+ },
+ {
+  "guida": "button-group",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Tutti",
+      "Selected": "true",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Spedizioni",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Pagamenti",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Conti e carte",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Assicurazioni",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "button-group-chip-single",
+     "valori": {
+      "Label": "Investimenti",
+      "Selected": "false",
+      "State": "enabled",
+      "shape": "default",
+      "Has icon": false
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro",
+   "acapo": true,
+   "larghezza": 400
+  },
+  "nota": "Le stesse sei chip mandate a capo su tre righe."
+ }
+]

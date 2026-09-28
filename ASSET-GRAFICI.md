@@ -175,7 +175,7 @@ basso-sinistro, che nell'atto 134 avevo dovuto dedurre da un vincolo `MAX` che s
 |---|---|---|---|---|
 | **Card Reactive** (p.38) | unico | `743*360` | n/a | **scala**, sempre intera, mai tagliata |
 | **Card Picture** (p.39-40) | orizzontale | `556*275` | centro alto `456*212` a `X 50 Y 0` | **non scala**: soggetto stessa misura, al centro |
-| | estesa | `743*195` | centro alto `274*185` a `X 204 Y 0` | **non scala** |
+| | estesa | `743*195` | centro alto `274*185` a `X 204 Y 0` ⚠ **refuso della specifica: centrata è `X 234,5`** (il 204 è delle righe da 334; la Card Comparison, stessa scatola, dice 235). In Figma è centrata (commento dell'utente, 28/09) | **non scala** |
 | | verticale | `160*280` | alto sx `150*186` ⚠ `X 204` | |
 | **Card Comparison** (p.42) | unico | `743*195` | centro `274*195` a `X 235 Y 0` | **non scala**; sempre in relazione a card contigue |
 | **Card Detailed BG** (p.45) | estesa | `743*285` | cx `334*275` a `X 204 Y 0` | **non scala** |

@@ -1,0 +1,316 @@
+{
+ "page": "Link",
+ "guida": "link",
+ "set": [
+  "link",
+  "link-lever",
+  "link-icon"
+ ],
+ "occhiello": "ACTION  ·  BUILDING BLOCK",
+ "titolo": "Links",
+ "intro": "I link testuali portano altrove senza chiedere una decisione. `link` sta dentro un blocco, con l’icona prima o dopo la label; `link-lever` è la pill di filtro, attiva sulla voce corrente; `link-icon` è il link di sola icona, per gli elenchi in riga.",
+ "classi": ".btn-link · .btn-default · .btn-xs · .link-lever",
+ "anatomia": {
+  "blocco": "link anatomy",
+  "intro": "Il link non ha fondo né padding: il testo sta nella property `Label`, l’icona si sceglie con `Icon Type`."
+ },
+ "configurazioni": {
+  "intro": "Per `link` l’unica scelta è la posizione dell’icona, che anticipa che cosa succede al clic. Per `link-lever` si sceglie se è la voce corrente.",
+  "voci": [
+   {
+    "nome": "Icona prima",
+    "set": "link",
+    "valori": {
+     "Icon Position": "leading",
+     "Has Icon": true,
+     "State": "enabled"
+    },
+    "chip": [
+     "Icon Position=leading"
+    ],
+    "testo": "L’icona anticipa il tipo di destinazione: un documento, un numero di telefono, un indirizzo."
+   },
+   {
+    "nome": "Icona dopo",
+    "set": "link",
+    "valori": {
+     "Icon Position": "trailing",
+     "Has Icon": true,
+     "State": "enabled"
+    },
+    "chip": [
+     "Icon Position=trailing"
+    ],
+    "testo": "La freccia in coda indica che si passa a un’altra pagina."
+   },
+   {
+    "nome": "Senza icona",
+    "set": "link",
+    "valori": {
+     "Has Icon": false,
+     "State": "enabled"
+    },
+    "chip": [
+     "Has Icon:off"
+    ],
+    "testo": "Solo la label, quando il contesto dice già dove si va."
+   },
+   {
+    "nome": "Lever a riposo",
+    "set": "link-lever",
+    "valori": {
+     "State": "enabled",
+     "Has icon": false
+    },
+    "chip": [
+     "State=enabled"
+    ],
+    "testo": "Fondo bianco e bordo blu primario: è una delle voci fra cui scegliere."
+   },
+   {
+    "nome": "Lever attivo",
+    "set": "link-lever",
+    "valori": {
+     "State": "active",
+     "Has icon": false
+    },
+    "chip": [
+     "State=active"
+    ],
+    "testo": "Fondo blu primario: è la voce corrente, e ce n’è una sola per riga."
+   },
+   {
+    "nome": "Link di sola icona",
+    "set": "link-icon",
+    "valori": {},
+    "chip": [],
+    "testo": "Un’icona di 24 × 24 px senza fondo, per una fila di link che si riconoscono dall’icona."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "`link` compare in 13 pagine del kit HTML; `link-lever` e `link-icon` in nessuna.",
+  "righe": [
+   {
+    "voce": "Icona prima",
+    "pagine": "Documentale, Gamma prodotto, Glossario, MyPoste (area clienti), Login… 8 pagine",
+    "perche": "Sono link a documenti e servizi, dove conta sapere che cosa si apre."
+   },
+   {
+    "voce": "Icona dopo",
+    "pagine": "Assistenza, Bacheca, MyPoste (area clienti), Il tuo profilo: 4 pagine",
+    "perche": "Sono link che portano a un’altra pagina."
+   },
+   {
+    "voce": "Senza icona",
+    "pagine": "Carte, Conti: 2 pagine",
+    "perche": "Stanno dentro righe già dense, dove un’icona in più affollerebbe."
+   },
+   {
+    "voce": "Lever a riposo",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Nelle pagine la riga di lever è `navigation-lever-strip`, sulla page Wayfinding."
+   },
+   {
+    "voce": "Lever attivo",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Anche lo stato attivo, nelle pagine, arriva da `navigation-lever-strip`."
+   },
+   {
+    "voce": "Link di sola icona",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Esiste per gli elenchi di icone in riga."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Allinea il link a filo del testo che lo precede: non ha padding ed è alto 24 px.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "link",
+        "valori": {
+         "Label": "Scopri di più",
+         "Has Icon": false,
+         "State": "enabled"
+        }
+       }
+      ],
+      "gap": 4
+     }
+    },
+    "evitare": {
+     "testo": "Mettere un bottone testuale al posto del link dentro un testo: porta il suo padding e la riga si sposta di lato.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "button-default",
+        "valori": {
+         "Label Text": "Scopri di più",
+         "Has Icon": false,
+         "Padding": "adjacent",
+         "Size": "default",
+         "State": "enabled"
+        }
+       }
+      ],
+      "gap": 4
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Lascia la sottolineatura all’hover: a riposo il link si riconosce dal blu e dal semibold.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "link",
+        "valori": {
+         "Label": "Scopri di più",
+         "Has Icon": false,
+         "State": "enabled"
+        }
+       }
+      ],
+      "gap": 4
+     }
+    },
+    "evitare": {
+     "testo": "Sottolineare o ricolorare il link a riposo: si confonde con il testo evidenziato e l’hover non si nota più.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+        "stile": "body/medium/regular"
+       },
+       {
+        "set": "link",
+        "valori": {
+         "Label": "Scopri di più",
+         "Has Icon": false,
+         "State": "hover"
+        }
+       }
+      ],
+      "gap": 4
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "In una riga di lever tieni attiva una sola voce, con `State=active`.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Tutti",
+         "State": "active",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Carte",
+         "State": "enabled",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Conti",
+         "State": "enabled",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Pagamenti",
+         "State": "enabled",
+         "Has icon": false
+        }
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 8,
+      "allinea": "centro"
+     }
+    },
+    "evitare": {
+     "testo": "Usare i lever per le scelte multiple: per quelle c’è `button-group-chip`, con il check.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Tutti",
+         "State": "enabled",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Carte",
+         "State": "active",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Conti",
+         "State": "active",
+         "Has icon": false
+        }
+       },
+       {
+        "set": "link-lever",
+        "valori": {
+         "Label Text": "Pagamenti",
+         "State": "active",
+         "Has icon": false
+        }
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 8,
+      "allinea": "centro"
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "La label nomina la destinazione: «Leggi il regolamento», non «Clicca qui».",
+   "Scegli l’icona per ciò che succede, non per decorare.",
+   "Tieni accesa `Is Link` per i link veri; spegnila solo se il comando esegue un’azione sul posto.",
+   "Per il titolo cliccabile di una card non ingrandire il link: il titolo ha il suo corpo, 20/30."
+  ]
+ }
+}

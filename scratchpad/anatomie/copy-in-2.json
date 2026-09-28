@@ -1,0 +1,2168 @@
+[
+ {
+  "id": "23846:2179",
+  "page": "Carousels",
+  "key": "banner-campaign",
+  "desc": {
+   "id": "23846:2189",
+   "t": "Il banner della campagna, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2378",
+    "titolo": "1 · Pannello",
+    "xid": "23846:2379",
+    "testo": "Fondo azzurro, raggio 8, bordo 1."
+   },
+   {
+    "tid": "23846:2381",
+    "titolo": "2 · Slide",
+    "xid": "23846:2382",
+    "testo": "Uno slot per breakpoint e per lato (Slide Left SM…). position sceglie il lato dell’immagine."
+   },
+   {
+    "tid": "23846:2384",
+    "titolo": "3 · Frecce",
+    "xid": "23846:2385",
+    "testo": "Le frecce del carosello, 80×36."
+   },
+   {
+    "tid": "23846:2387",
+    "titolo": "4 · Dots",
+    "xid": "23846:2388",
+    "testo": "32 sotto il pannello; has carousel li accende."
+   }
+  ]
+ },
+ {
+  "id": "24036:170855",
+  "page": "Carousels",
+  "key": "banner-campaign-slide",
+  "desc": {
+   "id": "24036:170865",
+   "t": "Una campagna del banner promozionale, variante sm-md-lg mostrata a lg."
+  },
+  "parts": [
+   {
+    "tid": "24036:170953",
+    "titolo": "1 · Immagine",
+    "xid": "24036:170954",
+    "testo": "Colonna immagine. position=left o right la mette a sinistra o a destra."
+   },
+   {
+    "tid": "24036:170956",
+    "titolo": "2 · Titolo",
+    "xid": "24036:170957",
+    "testo": "Bold 24/36, nella property title."
+   },
+   {
+    "tid": "24036:170959",
+    "titolo": "3 · Testi",
+    "xid": "24036:170960",
+    "testo": "lead 20/28 e p 14/20, nelle property omonime."
+   },
+   {
+    "tid": "24036:170962",
+    "titolo": "4 · Bottoni",
+    "xid": "24036:170963",
+    "testo": "Un button-group. Frecce e puntini non sono della slide: stanno su banner-campaign."
+   },
+   {
+    "tid": "24036:170965",
+    "titolo": "5 · Nota",
+    "xid": "24036:170966",
+    "testo": "Il messaggio pubblicitario, 12/18, nella property note."
+   }
+  ]
+ },
+ {
+  "id": "23846:2389",
+  "page": "Carousels",
+  "key": "carousel-services",
+  "desc": {
+   "id": "23846:2399",
+   "t": "Il carosello delle operazioni, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2785",
+    "titolo": "1 · Voce",
+    "xid": "23846:2786",
+    "testo": "carousel-services-item, 122×144: icona nel tondo e label."
+   },
+   {
+    "tid": "23846:2788",
+    "titolo": "2 · Slot services",
+    "xid": "23846:2789",
+    "testo": "Le voci scorrono in orizzontale."
+   },
+   {
+    "tid": "23846:2791",
+    "titolo": "3 · Frecce",
+    "xid": "23846:2792",
+    "testo": "Le frecce del carosello."
+   }
+  ]
+ },
+ {
+  "id": "24036:166499",
+  "page": "Carousels",
+  "key": "carousel-services-item",
+  "desc": {
+   "id": "24036:166509",
+   "t": "La voce del carosello delle operazioni veloci, nelle due taglie, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166611",
+    "titolo": "1 · Illustrazione",
+    "xid": "24036:166612",
+    "testo": "80×80 a size=large, scelta con Icon."
+   },
+   {
+    "tid": "24036:166614",
+    "titolo": "2 · Label",
+    "xid": "24036:166615",
+    "testo": "Semi Bold 14/20, su due righe al massimo, nella property Label."
+   },
+   {
+    "tid": "24036:166617",
+    "titolo": "3 · size=default",
+    "xid": "24036:166618",
+    "testo": "Illustrazione 64: stessa altezza, più aria sopra la label."
+   }
+  ]
+ },
+ {
+  "id": "24036:166619",
+  "page": "Carousels",
+  "key": "carousel-dot",
+  "desc": {
+   "id": "24036:166629",
+   "t": "Il puntino del carosello, corrente e non, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166707",
+    "titolo": "1 · Corrente",
+    "xid": "24036:166708",
+    "testo": "state=current: pill blu primario larga 28."
+   },
+   {
+    "tid": "24036:166710",
+    "titolo": "2 · Altri",
+    "xid": "24036:166711",
+    "testo": "state=other: 16, bianco col bordo."
+   },
+   {
+    "tid": "24036:166713",
+    "titolo": "3 · Hover",
+    "xid": "24036:166714",
+    "testo": "hover=yes col mouse sopra."
+   }
+  ]
+ },
+ {
+  "id": "24036:165962",
+  "page": "Carousels",
+  "key": ".carousel-dots",
+  "desc": {
+   "id": "24036:165972",
+   "t": "La fila di puntini sotto un carosello, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166052",
+    "titolo": "1 · Puntino corrente",
+    "xid": "24036:166053",
+    "testo": "carousel-dot state=current: pill blu più larga."
+   },
+   {
+    "tid": "24036:166055",
+    "titolo": "2 · Altri puntini",
+    "xid": "24036:166056",
+    "testo": "carousel-dot state=other, uno per slide."
+   },
+   {
+    "tid": "24036:166058",
+    "titolo": "3 · Slot Dots",
+    "xid": "24036:166059",
+    "testo": "Si riempie di carousel-dot, 16 fra l’uno e l’altro. Sta in overlay sotto la pista, fuori dal flusso."
+   }
+  ]
+ },
+ {
+  "id": "24036:166060",
+  "page": "Carousels",
+  "key": ".carousel-arrows",
+  "desc": {
+   "id": "24036:166070",
+   "t": "La coppia di frecce del carosello, con active=both, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166155",
+    "titolo": "1 · Indietro",
+    "xid": "24036:166156",
+    "testo": ".carousel-arrow direction=previous."
+   },
+   {
+    "tid": "24036:166158",
+    "titolo": "2 · Avanti",
+    "xid": "24036:166159",
+    "testo": ".carousel-arrow direction=next, 8 dalla prima."
+   },
+   {
+    "tid": "24036:166161",
+    "titolo": "3 · active",
+    "xid": "24036:166162",
+    "testo": "next all’inizio, previous alla fine, both in mezzo: la freccia che non serve è spenta."
+   }
+  ]
+ },
+ {
+  "id": "24036:166163",
+  "page": "Carousels",
+  "key": ".carousel-arrow",
+  "desc": {
+   "id": "24036:166173",
+   "t": "La singola freccia del carosello, a riposo e in hover, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166257",
+    "titolo": "1 · Cerchio",
+    "xid": "24036:166258",
+    "testo": "Area cliccabile 36×36 col cerchio del bottone."
+   },
+   {
+    "tid": "24036:166260",
+    "titolo": "2 · Chevron",
+    "xid": "24036:166261",
+    "testo": "Icona 20, verso da direction."
+   },
+   {
+    "tid": "24036:166263",
+    "titolo": "3 · Hover",
+    "xid": "24036:166264",
+    "testo": "state=hover; disabled spegne la freccia a inizio o fine corsa."
+   }
+  ]
+ },
+ {
+  "id": "24036:166932",
+  "page": "Carousels",
+  "key": ".carousel-track",
+  "desc": {
+   "id": "24036:166942",
+   "t": "La pista che ritaglia un carosello a scorrimento orizzontale, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:167014",
+    "titolo": "1 · Slot slides",
+    "xid": "24036:167015",
+    "testo": "Le card del carosello, da tre a undici, 24 fra l’una e l’altra."
+   },
+   {
+    "tid": "24036:167017",
+    "titolo": "2 · Ritaglio",
+    "xid": "24036:167018",
+    "testo": "La pista taglia le card e lascia intravedere la successiva."
+   }
+  ]
+ },
+ {
+  "id": "24036:166715",
+  "page": "Carousels",
+  "key": "hero-homepage-slide",
+  "desc": {
+   "id": "24036:166725",
+   "t": "Una slide del carosello grande della homepage, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:166829",
+    "titolo": "1 · Titolo",
+    "xid": "24036:166830",
+    "testo": "Semi Bold 28/36."
+   },
+   {
+    "tid": "24036:166832",
+    "titolo": "2 · Dettagli",
+    "xid": "24036:166833",
+    "testo": "Un abstract-advantage: righe di vantaggi, nota e bottone."
+   },
+   {
+    "tid": "24036:166835",
+    "titolo": "3 · Immagine",
+    "xid": "24036:166836",
+    "testo": "Il soggetto sul pattern. Frecce, pausa e puntini stanno su hero-homepage."
+   }
+  ]
+ },
+ {
+  "id": "24036:166837",
+  "page": "Carousels",
+  "key": "carousel-b-item",
+  "desc": {
+   "id": "24036:166847",
+   "t": "La pill di avanzamento del carosello della homepage, a riposo e corrente, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:166924",
+    "titolo": "1 · A riposo",
+    "xid": "24036:166925",
+    "testo": "state=default: 16, le slide non correnti."
+   },
+   {
+    "tid": "24036:166927",
+    "titolo": "2 · Corrente",
+    "xid": "24036:166928",
+    "testo": "state=active: 28, si riempie di blu."
+   },
+   {
+    "tid": "24036:166930",
+    "titolo": "3 · completion",
+    "xid": "24036:166931",
+    "testo": "empty, partial e full: tre fotogrammi del riempimento, non tre stati."
+   }
+  ]
+ },
+ {
+  "id": "24036:166265",
+  "page": "Carousels",
+  "key": ".carousel-b",
+  "desc": {
+   "id": "24036:166275",
+   "t": "La barra di avanzamento del carosello grande della homepage, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:166359",
+    "titolo": "1 · Pausa",
+    "xid": "24036:166360",
+    "testo": "Ferma e riprende lo scorrimento automatico."
+   },
+   {
+    "tid": "24036:166362",
+    "titolo": "2 · Slide corrente",
+    "xid": "24036:166363",
+    "testo": "carousel-b-item state=active: la pill si riempie di blu mentre la slide scorre."
+   },
+   {
+    "tid": "24036:166365",
+    "titolo": "3 · Slot Dots",
+    "xid": "24036:166366",
+    "testo": "Un carousel-b-item per slide."
+   }
+  ]
+ },
+ {
+  "id": "23846:1657",
+  "page": "Tables & figures",
+  "key": "table-responsive-viewport",
+  "desc": {
+   "id": "23846:1667",
+   "t": "La tabella, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1892",
+    "titolo": "1 · Didascalia",
+    "xid": "23846:1893",
+    "testo": "table-caption; caption la mette sopra, sotto o la toglie."
+   },
+   {
+    "tid": "23846:1895",
+    "titolo": "2 · Riga",
+    "xid": "23846:1896",
+    "testo": "table-row, con un filetto grigio fra le righe."
+   },
+   {
+    "tid": "23846:1901",
+    "titolo": "3 · Viewport",
+    "xid": "23846:1902",
+    "testo": "Scorre in orizzontale quando la tabella è più larga della colonna (position)."
+   },
+   {
+    "tid": "23846:1898",
+    "titolo": "Stile (proprietà)",
+    "xid": "23846:1899",
+    "testo": "Tabella nello slot Table; style sceglie default, bordered, striped o hover."
+   }
+  ]
+ },
+ {
+  "id": "24041:38",
+  "page": "Tables & figures",
+  "key": "table",
+  "desc": {
+   "id": "24041:48",
+   "t": "La tabella con didascalia sopra, style=default, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24041:217",
+    "titolo": "1 · Slot Caption",
+    "xid": "24041:218",
+    "testo": "La table-caption nativa: scorre con la tabella."
+   },
+   {
+    "tid": "24041:220",
+    "titolo": "2 · Riga",
+    "xid": "24041:221",
+    "testo": "Una table-row per riga, qui l’intestazione."
+   },
+   {
+    "tid": "24041:223",
+    "titolo": "3 · Slot Rows",
+    "xid": "24041:224",
+    "testo": "Le righe della tabella. Il nome dello slot cambia con caption."
+   },
+   {
+    "tid": "24041:226",
+    "titolo": "4 · style",
+    "xid": "24041:227",
+    "testo": "default, bordered, striped, hover. Va sempre dentro table-responsive-viewport."
+   }
+  ]
+ },
+ {
+  "id": "24036:181851",
+  "page": "Tables & figures",
+  "key": "figure-table",
+  "desc": {
+   "id": "24036:181861",
+   "t": "La tabella dentro una figura, con didascalia sopra, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181982",
+    "titolo": "1 · Slot Figcaption",
+    "xid": "24036:181983",
+    "testo": "La table-figcaption: resta ferma quando la tabella scorre."
+   },
+   {
+    "tid": "24036:181985",
+    "titolo": "2 · Slot Table",
+    "xid": "24036:181986",
+    "testo": "La tabella, già dentro table-responsive-viewport."
+   },
+   {
+    "tid": "24036:181988",
+    "titolo": "3 · placement",
+    "xid": "24036:181989",
+    "testo": "top o bottom: didascalia sopra o sotto, 24 dalla tabella."
+   }
+  ]
+ },
+ {
+  "id": "24036:181990",
+  "page": "Tables & figures",
+  "key": "table-row",
+  "desc": {
+   "id": "24036:182000",
+   "t": "La riga di tabella, intestazione e dati a tre colonne, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182088",
+    "titolo": "1 · Intestazione",
+    "xid": "24036:182089",
+    "testo": "type=header: Bold 16/24."
+   },
+   {
+    "tid": "24036:182091",
+    "titolo": "2 · Cella",
+    "xid": "24036:182092",
+    "testo": "Padding 24, Regular 16/24. Testi in Cell 1…6."
+   },
+   {
+    "tid": "24036:182094",
+    "titolo": "3 · Colonne",
+    "xid": "24036:182095",
+    "testo": "Cell 1–3 sempre; show-cell-4, -5, -6 accendono le altre e lo spazio si ridistribuisce."
+   },
+   {
+    "tid": "24036:182097",
+    "titolo": "4 · type",
+    "xid": "24036:182098",
+    "testo": "header, data, row-header, striped, footer; state=hover al passaggio."
+   }
+  ]
+ },
+ {
+  "id": "24036:182099",
+  "page": "Tables & figures",
+  "key": "table-row_anagrafica",
+  "desc": {
+   "id": "24036:182109",
+   "t": "La riga della tabella Anagrafica clienti, intestazione, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182180",
+    "titolo": "1 · Colonne",
+    "xid": "24036:182181",
+    "testo": "Quattro colonne con le larghezze della tabella Anagrafica clienti: ID stretta, Username larga."
+   },
+   {
+    "tid": "24036:182183",
+    "titolo": "2 · type",
+    "xid": "24036:182184",
+    "testo": "header in Bold, data in Regular. Per le altre tabelle si usa table-row."
+   }
+  ]
+ },
+ {
+  "id": "24036:182185",
+  "page": "Tables & figures",
+  "key": "table-row_anagrafica-trasposta",
+  "desc": {
+   "id": "24036:182195",
+   "t": "La riga della tabella Anagrafica clienti trasposta, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182266",
+    "titolo": "1 · Intestazione a sinistra",
+    "xid": "24036:182267",
+    "testo": "Bold 16/24 nella prima cella: la tabella si legge per righe."
+   },
+   {
+    "tid": "24036:182269",
+    "titolo": "2 · Valori",
+    "xid": "24036:182270",
+    "testo": "Regular 16/24, una colonna per cliente."
+   }
+  ]
+ },
+ {
+  "id": "24036:182271",
+  "page": "Tables & figures",
+  "key": "table-row_pacchetti",
+  "desc": {
+   "id": "24036:182281",
+   "t": "La riga della tabella Pacchetti assicurativi, intestazione, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182352",
+    "titolo": "1 · Cella vuota",
+    "xid": "24036:182353",
+    "testo": "La prima cella dell’intestazione resta vuota."
+   },
+   {
+    "tid": "24036:182355",
+    "titolo": "2 · Piani",
+    "xid": "24036:182356",
+    "testo": "Bold 16/24, uno per colonna."
+   },
+   {
+    "tid": "24036:182358",
+    "titolo": "3 · row-header",
+    "xid": "24036:182359",
+    "testo": "Le righe di corpo portano il segno di incluso o non incluso. A sm il testo va a capo."
+   }
+  ]
+ },
+ {
+  "id": "24036:182360",
+  "page": "Tables & figures",
+  "key": "table-row_pianeti",
+  "desc": {
+   "id": "24036:182370",
+   "t": "La riga della tabella Marte / Venere: gruppo di colonne e cella alta due righe, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182439",
+    "titolo": "1 · Gruppo",
+    "xid": "24036:182440",
+    "testo": "colgroup-header: il piano superiore dell’intestazione, una cella per gruppo."
+   },
+   {
+    "tid": "24036:182442",
+    "titolo": "2 · Cella lead",
+    "xid": "24036:182443",
+    "testo": "lead-cell: vuota, alta due righe, apre l’intestazione."
+   },
+   {
+    "tid": "24036:182445",
+    "titolo": "3 · Altri piani",
+    "xid": "24036:182446",
+    "testo": "subheader per le sottocolonne, row-header per i dati."
+   }
+  ]
+ },
+ {
+  "id": "24036:182447",
+  "page": "Tables & figures",
+  "key": "table-row_poster",
+  "desc": {
+   "id": "24036:182457",
+   "t": "La riga della tabella Disponibilità poster: intestazione e cella di gruppo, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182529",
+    "titolo": "1 · Cella su tre colonne",
+    "xid": "24036:182530",
+    "testo": "«Formati disponibili» copre le tre colonne dei formati."
+   },
+   {
+    "tid": "24036:182532",
+    "titolo": "2 · Cella di gruppo",
+    "xid": "24036:182533",
+    "testo": "lead-cell: il gruppo, alto più righe."
+   },
+   {
+    "tid": "24036:182535",
+    "titolo": "3 · row-cont",
+    "xid": "24036:182536",
+    "testo": "Le righe dentro il gruppo, senza la prima cella."
+   }
+  ]
+ },
+ {
+  "id": "24036:182537",
+  "page": "Tables & figures",
+  "key": "table-row-bordered",
+  "desc": {
+   "id": "24036:182547",
+   "t": "La riga di tabella bordata, dati a tre colonne, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182622",
+    "titolo": "1 · Cella bordata",
+    "xid": "24036:182623",
+    "testo": "Filetto su tutti i lati di ogni cella: va in table style=bordered."
+   },
+   {
+    "tid": "24036:182625",
+    "titolo": "2 · Testi",
+    "xid": "24036:182626",
+    "testo": "Cell 1…6, Regular 16/24; Bold con type=header."
+   },
+   {
+    "tid": "24036:182628",
+    "titolo": "3 · columns",
+    "xid": "24036:182629",
+    "testo": "Da 2 a 6 colonne come variante, non con i booleani di table-row."
+   }
+  ]
+ },
+ {
+  "id": "24036:182630",
+  "page": "Tables & figures",
+  "key": "table-row-cap",
+  "desc": {
+   "id": "24036:182640",
+   "t": "La riga della tabella dei CAP, intestazione, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182715",
+    "titolo": "1 · Colonne calibrate",
+    "xid": "24036:182716",
+    "testo": "Come table-row a quattro colonne, con le larghezze sul contenuto della tabella CAP."
+   },
+   {
+    "tid": "24036:182718",
+    "titolo": "2 · type",
+    "xid": "24036:182719",
+    "testo": "header, data o striped."
+   }
+  ]
+ },
+ {
+  "id": "24036:182720",
+  "page": "Tables & figures",
+  "key": "table-figcaption",
+  "desc": {
+   "id": "24036:182730",
+   "t": "La didascalia della figura sopra la tabella, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182795",
+    "titolo": "1 · Titolo",
+    "xid": "24036:182796",
+    "testo": "Bold 16/24, nella property Title."
+   },
+   {
+    "tid": "24036:182798",
+    "titolo": "2 · Descrizione",
+    "xid": "24036:182799",
+    "testo": "Regular 16/24, in Description; si spegne con Show description."
+   },
+   {
+    "tid": "24036:182801",
+    "titolo": "3 · Varianti",
+    "xid": "24036:182802",
+    "testo": "placement sopra o sotto, bordered col filetto, surface=light su fondo bianco."
+   }
+  ]
+ },
+ {
+  "id": "24036:182803",
+  "page": "Tables & figures",
+  "key": "table-caption",
+  "desc": {
+   "id": "24036:182813",
+   "t": "La didascalia nativa della tabella, sopra, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:182879",
+    "titolo": "1 · Titolo",
+    "xid": "24036:182880",
+    "testo": "Semi Bold 16/24, nella property Title."
+   },
+   {
+    "tid": "24036:182882",
+    "titolo": "2 · Descrizione",
+    "xid": "24036:182883",
+    "testo": "Regular 16/24, in Description; si spegne con Show description."
+   },
+   {
+    "tid": "24036:182885",
+    "titolo": "3 · Varianti",
+    "xid": "24036:182886",
+    "testo": "Scorre con la tabella, a differenza di table-figcaption. In bordered table adatta il filetto."
+   }
+  ]
+ },
+ {
+  "id": "23846:1002",
+  "page": "Lists",
+  "key": "list",
+  "desc": {
+   "id": "23846:1012",
+   "t": "L’elenco, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1188",
+    "titolo": "1 · Voce",
+    "xid": "23846:1189",
+    "testo": "list-item nello slot Items, alta 32. 8 fra segno e testo."
+   },
+   {
+    "tid": "23846:1191",
+    "titolo": "2 · Segno",
+    "xid": "23846:1192",
+    "testo": "Disco giallo con spunta per check, freccia per arrow, icona del file per file."
+   },
+   {
+    "tid": "23846:1194",
+    "titolo": "Famiglia (proprietà)",
+    "xid": "23846:1195",
+    "testo": "family sceglie il tipo di elenco e lo spazio fra le voci: check, arrow, bordered, inline…"
+   }
+  ]
+ },
+ {
+  "id": "24036:177455",
+  "page": "Lists",
+  "key": "list-item",
+  "desc": {
+   "id": "24036:177465",
+   "t": "La voce di elenco nelle famiglie check, arrow e file, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:177553",
+    "titolo": "1 · Marcatore",
+    "xid": "24036:177554",
+    "testo": "family=check: disco giallo con la spunta. Le altre famiglie usano Icon Type."
+   },
+   {
+    "tid": "24036:177556",
+    "titolo": "2 · Label",
+    "xid": "24036:177557",
+    "testo": "Semi Bold 16/24, nella property label."
+   },
+   {
+    "tid": "24036:177559",
+    "titolo": "3 · Arrow",
+    "xid": "24036:177560",
+    "testo": "family=arrow: voce link con freccia, tone=primary."
+   },
+   {
+    "tid": "24036:177562",
+    "titolo": "4 · File",
+    "xid": "24036:177563",
+    "testo": "family=file: icona del file e meta sotto, con show-meta."
+   },
+   {
+    "tid": "24036:177565",
+    "titolo": "5 · family",
+    "xid": "24036:177566",
+    "testo": "check, arrow, file, bordered, icon, inline, applfunction: la famiglia segue la list che la contiene."
+   }
+  ]
+ },
+ {
+  "id": "24036:173423",
+  "page": "Advantage",
+  "key": "abstract-advantage",
+  "desc": {
+   "id": "24036:173433",
+   "t": "I vantaggi in apertura di una pagina prodotto, template elenco e tabella mostrati a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:173593",
+    "titolo": "1 · Slot Items",
+    "xid": "24036:173594",
+    "testo": "L’elenco a spunte del template elenco."
+   },
+   {
+    "tid": "24036:173596",
+    "titolo": "2 · Prezzo",
+    "xid": "24036:173597",
+    "testo": ".advantage-detail-spec-container, accanto all’elenco."
+   },
+   {
+    "tid": "24036:173599",
+    "titolo": "3 · Bottone",
+    "xid": "24036:173600",
+    "testo": "button-group con la CTA, acceso da has-cta."
+   },
+   {
+    "tid": "24036:173602",
+    "titolo": "4 · Slot Rows",
+    "xid": "24036:173603",
+    "testo": "Righe advantage-detail-spec-row del template tabella."
+   },
+   {
+    "tid": "24036:173605",
+    "titolo": "5 · Nota",
+    "xid": "24036:173606",
+    "testo": "Riga piccola sotto le righe, accesa da note."
+   },
+   {
+    "tid": "24036:173608",
+    "titolo": "6 · template",
+    "xid": "24036:173609",
+    "testo": "base, elenco, elenco-np, tabella, boxed: si scambia il template, non si compone a mano."
+   }
+  ]
+ },
+ {
+  "id": "24036:173610",
+  "page": "Advantage",
+  "key": "advantage-detail-spec-row",
+  "desc": {
+   "id": "24036:173620",
+   "t": "La riga servizio-valore del template tabella, normale e del prezzo, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:173693",
+    "titolo": "1 · Servizio",
+    "xid": "24036:173694",
+    "testo": "Il nome del servizio, Regular 16/24, a sinistra."
+   },
+   {
+    "tid": "24036:173696",
+    "titolo": "2 · Valore",
+    "xid": "24036:173697",
+    "testo": "A destra. type=1-row e 2-row hanno il filetto sotto."
+   },
+   {
+    "tid": "24036:173699",
+    "titolo": "3 · Prezzo",
+    "xid": "24036:173700",
+    "testo": "type=price: prezzo pieno barrato e cifra grande, senza filetto. color=accent lo fa blu."
+   }
+  ]
+ },
+ {
+  "id": "24036:176820",
+  "page": "Advantage",
+  "key": "advantage-detail-spec-boxed",
+  "desc": {
+   "id": "24036:176830",
+   "t": "Il box di un vantaggio del template boxed, valore blu e nero, mostrato a xs."
+  },
+  "parts": [
+   {
+    "tid": "24036:176898",
+    "titolo": "1 · Box",
+    "xid": "24036:176899",
+    "testo": "Bordo e raggio 8, padding 4 a xs."
+   },
+   {
+    "tid": "24036:176901",
+    "titolo": "2 · Servizio",
+    "xid": "24036:176902",
+    "testo": "Regular 14/20."
+   },
+   {
+    "tid": "24036:176904",
+    "titolo": "3 · Valore",
+    "xid": "24036:176905",
+    "testo": "Bold 16/24. value-emphasis=True blu, False nero: lo decide il concept della pagina."
+   }
+  ]
+ },
+ {
+  "id": "24036:176906",
+  "page": "Advantage",
+  "key": ".advantage-detail-spec-container",
+  "desc": {
+   "id": "24036:176916",
+   "t": "La colonna prezzo della card di prodotto, prezzo in cifre e scala di livello, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:177015",
+    "titolo": "1 · Info",
+    "xid": "24036:177016",
+    "testo": "Riga sopra il prezzo, accesa da has info."
+   },
+   {
+    "tid": "24036:177018",
+    "titolo": "2 · Prezzo",
+    "xid": "24036:177019",
+    "testo": "Unità Bold 36, centesimi e valuta Semi Bold 20. type=value small e word lo rimpiccioliscono o lo scrivono a parole."
+   },
+   {
+    "tid": "24036:177021",
+    "titolo": "3 · Prezzo pieno",
+    "xid": "24036:177022",
+    "testo": "Barrato, acceso da has regular price."
+   },
+   {
+    "tid": "24036:177024",
+    "titolo": "4 · Subinfo",
+    "xid": "24036:177025",
+    "testo": "Riga sotto, accesa da has subinfo."
+   },
+   {
+    "tid": "24036:177027",
+    "titolo": "5 · Livello",
+    "xid": "24036:177028",
+    "testo": "type=level: la scala di livello al posto del prezzo."
+   }
+  ]
+ },
+ {
+  "id": "23846:2793",
+  "page": "Media",
+  "key": "embed-video",
+  "desc": {
+   "id": "23846:2803",
+   "t": "Il box video, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2881",
+    "titolo": "1 · Box",
+    "xid": "23846:2882",
+    "testo": "16:9, nero: l’altezza segue la larghezza."
+   },
+   {
+    "tid": "23846:2884",
+    "titolo": "2 · Play",
+    "xid": "23846:2885",
+    "testo": "Tondo bianco da 64 con l’icona al centro; show-play lo accende."
+   },
+   {
+    "tid": "23846:2887",
+    "titolo": "3 · Controlli",
+    "xid": "23846:2888",
+    "testo": "Barra dei comandi a filo del fondo; show-controls la accende."
+   }
+  ]
+ },
+ {
+  "id": "23846:1196",
+  "page": "Media",
+  "key": "media",
+  "desc": {
+   "id": "23846:1206",
+   "t": "Il blocco illustrazione e testo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1286",
+    "titolo": "1 · Illustrazione",
+    "xid": "23846:1287",
+    "testo": "A sinistra, 16 dal testo."
+   },
+   {
+    "tid": "23846:1289",
+    "titolo": "2 · Titolo",
+    "xid": "23846:1290",
+    "testo": "24/36 bold, in title."
+   },
+   {
+    "tid": "23846:1292",
+    "titolo": "3 · Testo",
+    "xid": "23846:1293",
+    "testo": "16/24 in body, 8 sotto il titolo."
+   }
+  ]
+ },
+ {
+  "id": "23846:1294",
+  "page": "Media",
+  "key": "media_wizard",
+  "desc": {
+   "id": "23846:1304",
+   "t": "Il blocco illustrazione dei passi guidati, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1561",
+    "titolo": "1 · Testo",
+    "xid": "23846:1562",
+    "testo": "Testo e, con has-button, il bottone; 16 fra loro."
+   },
+   {
+    "tid": "23846:1564",
+    "titolo": "2 · Illustrazione",
+    "xid": "23846:1565",
+    "testo": "200×140 con image-size=large, più piccola con small. layout la mette a fianco o sopra."
+   }
+  ]
+ },
+ {
+  "id": "24036:173895",
+  "page": "Media",
+  "key": ".animation-objgroup-01",
+  "desc": {
+   "id": "24036:173905",
+   "t": "Il gruppo di forme animate della colonna immagine delle pagine di concept, fermo su un fotogramma, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:173984",
+    "titolo": "1 · Bolle",
+    "xid": "24036:173985",
+    "testo": "Quadrati arrotondati di misure diverse, ognuno sul proprio rail."
+   },
+   {
+    "tid": "24036:173987",
+    "titolo": "2 · Triangolo",
+    "xid": "24036:173988",
+    "testo": "L’unica forma non tonda del gruppo."
+   },
+   {
+    "tid": "24036:173990",
+    "titolo": "3 · Rail",
+    "xid": "24036:173991",
+    "testo": "Posizioni in percentuale: il gruppo si adatta alla larghezza da solo."
+   }
+  ]
+ },
+ {
+  "id": "24036:173992",
+  "page": "Media",
+  "key": ".animation-objgroup-02",
+  "desc": {
+   "id": "24036:174002",
+   "t": "Il gruppo di particelle che salgono nella colonna immagine di una pagina di concept, fermo su un fotogramma, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:174085",
+    "titolo": "1 · Particelle grandi",
+    "xid": "24036:174086",
+    "testo": "Fino a 150, sui rail più lenti."
+   },
+   {
+    "tid": "24036:174088",
+    "titolo": "2 · Particelle piccole",
+    "xid": "24036:174089",
+    "testo": "Da 15 a 25. Dieci forme, ognuna in una posizione distinta, nessun triangolo."
+   },
+   {
+    "tid": "24036:174091",
+    "titolo": "3 · Colore",
+    "xid": "24036:174092",
+    "testo": "Lo decide il tema del contenitore, non una variante."
+   }
+  ]
+ },
+ {
+  "id": "23846:235",
+  "page": "Summaries & showcases",
+  "key": "box-summary",
+  "desc": {
+   "id": "23846:245",
+   "t": "Il box di riepilogo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:343",
+    "titolo": "1 · Slot",
+    "xid": "23846:344",
+    "testo": "Uno per famiglia (Content Default, Rack Grey, Rack Cyan, Receipt): coppie in riga, 24 fra loro."
+   },
+   {
+    "tid": "23846:346",
+    "titolo": "2 · Campo",
+    "xid": "23846:347",
+    "testo": "summary-field: label sopra il valore. has-icon aggiunge l’occhio della password, has-link il link."
+   },
+   {
+    "tid": "23846:349",
+    "titolo": "Famiglia (proprietà)",
+    "xid": "23846:350",
+    "testo": "family: default senza box, rack-grey e rack-cyan su fondo grigio o azzurro, receipt con la nota in fondo."
+   }
+  ]
+ },
+ {
+  "id": "24036:174177",
+  "page": "Summaries & showcases",
+  "key": "summary-field",
+  "desc": {
+   "id": "24036:174187",
+   "t": "La coppia label-valore di un riepilogo, con link e con icona, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:174263",
+    "titolo": "1 · Label",
+    "xid": "24036:174264",
+    "testo": "Regular 14/24, nella property label."
+   },
+   {
+    "tid": "24036:174266",
+    "titolo": "2 · Valore",
+    "xid": "24036:174267",
+    "testo": "Regular 16/24, nella property value. Si legge, non si modifica."
+   },
+   {
+    "tid": "24036:174269",
+    "titolo": "3 · Link",
+    "xid": "24036:174270",
+    "testo": "Riga di approfondimento, accesa da has-link; testo in link."
+   },
+   {
+    "tid": "24036:174272",
+    "titolo": "4 · Icona",
+    "xid": "24036:174273",
+    "testo": "has-icon=true: mostra il contenuto nascosto, per i campi mascherati."
+   }
+  ]
+ },
+ {
+  "id": "23846:1903",
+  "page": "Summaries & showcases",
+  "key": "tile",
+  "desc": {
+   "id": "23846:1913",
+   "t": "Il box con la riga di dati, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2066",
+    "titolo": "1 · Box",
+    "xid": "23846:2067",
+    "testo": "Bianco col bordo; lo slot Content ha 16 ai lati."
+   },
+   {
+    "tid": "23846:2069",
+    "titolo": "2 · Campo",
+    "xid": "23846:2070",
+    "testo": "tile-field: label e valore, 4 fra loro."
+   },
+   {
+    "tid": "23846:2072",
+    "titolo": "3 · Riga",
+    "xid": "23846:2073",
+    "testo": "tile-content, 16 fra i campi. layout sceglie fluid, fixed o selectable."
+   },
+   {
+    "tid": "23846:2075",
+    "titolo": "Dettagli (proprietà)",
+    "xid": "23846:2076",
+    "testo": "expanded=true apre sotto lo slot Details."
+   }
+  ]
+ },
+ {
+  "id": "24036:174274",
+  "page": "Summaries & showcases",
+  "key": "tile-content",
+  "desc": {
+   "id": "24036:174284",
+   "t": "La riga di dati del tile, variante selectable mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:174366",
+    "titolo": "1 · Slot Leading",
+    "xid": "24036:174367",
+    "testo": "Il comando di selezione a sinistra."
+   },
+   {
+    "tid": "24036:174369",
+    "titolo": "2 · Slot Fields",
+    "xid": "24036:174370",
+    "testo": "Le tile-field della riga, 16 fra l’una e l’altra."
+   },
+   {
+    "tid": "24036:174372",
+    "titolo": "3 · Slot Actions",
+    "xid": "24036:174373",
+    "testo": "La freccia o l’azione a destra. A xs si ancora in alto a destra."
+   },
+   {
+    "tid": "24036:174375",
+    "titolo": "4 · layout",
+    "xid": "24036:174376",
+    "testo": "fluid colonne sul contenuto, fixed in parti uguali, selectable con la selezione."
+   }
+  ]
+ },
+ {
+  "id": "24036:174377",
+  "page": "Summaries & showcases",
+  "key": "tile-field",
+  "desc": {
+   "id": "24036:174387",
+   "t": "La coppia label-valore dentro una riga di tile, regular e strong, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:174467",
+    "titolo": "1 · Slot Label",
+    "xid": "24036:174468",
+    "testo": "Regular 14/24. 8 sopra e sotto la coppia."
+   },
+   {
+    "tid": "24036:174470",
+    "titolo": "2 · Slot Value",
+    "xid": "24036:174471",
+    "testo": "Regular 16/24. Un tag si mette qui."
+   },
+   {
+    "tid": "24036:174473",
+    "titolo": "3 · Valore strong",
+    "xid": "24036:174474",
+    "testo": "emphasis=strong per il dato principale della riga."
+   }
+  ]
+ },
+ {
+  "id": "23846:1566",
+  "page": "Summaries & showcases",
+  "key": "object-related",
+  "desc": {
+   "id": "23846:1576",
+   "t": "Il rimando correlato, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:1652",
+    "titolo": "1 · Freccia",
+    "xid": "23846:1653",
+    "testo": "20×20, 4 dal testo."
+   },
+   {
+    "tid": "23846:1655",
+    "titolo": "2 · Testo",
+    "xid": "23846:1656",
+    "testo": "16/24 blu primario. heading=yes aggiunge il titolo sopra."
+   }
+  ]
+ },
+ {
+  "id": "23846:2077",
+  "page": "Summaries & showcases",
+  "key": "panel-showcase",
+  "desc": {
+   "id": "23846:2087",
+   "t": "La sezione vetrina, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:2171",
+    "titolo": "1 · Immagine",
+    "xid": "23846:2172",
+    "testo": "Raggio 8; picture-position la mette a sinistra o a destra."
+   },
+   {
+    "tid": "23846:2174",
+    "titolo": "2 · Titolo",
+    "xid": "23846:2175",
+    "testo": "Il titolo del panel, in Title."
+   },
+   {
+    "tid": "23846:2177",
+    "titolo": "3 · Testo",
+    "xid": "23846:2178",
+    "testo": "Panel bianco con padding 24. Il corpo è uno slot per breakpoint e lato."
+   }
+  ]
+ },
+ {
+  "id": "24036:174093",
+  "page": "Summaries & showcases",
+  "key": ".panel-showcase-image",
+  "desc": {
+   "id": "24036:174103",
+   "t": "La foto della sezione vetrina nei due tagli, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:174169",
+    "titolo": "1 · Taglio verticale",
+    "xid": "24036:174170",
+    "testo": "preview=desktop, raggio 8. asset=01 o 02 sceglie la foto."
+   },
+   {
+    "tid": "24036:174172",
+    "titolo": "2 · Taglio largo",
+    "xid": "24036:174173",
+    "testo": "preview=mobile, per xs."
+   },
+   {
+    "tid": "24036:174175",
+    "titolo": "3 · focus",
+    "xid": "24036:174176",
+    "testo": "top, center o bottom: la parte della foto che resta visibile. A xs resta sempre in alto."
+   }
+  ]
+ },
+ {
+  "id": "24036:177567",
+  "page": "Dividers",
+  "key": "divider-separator",
+  "desc": {
+   "id": "24036:177577",
+   "t": "Il separatore fra due blocchi di pagina, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:177642",
+    "titolo": "1 · Filetto",
+    "xid": "24036:177643",
+    "testo": "Fascia grigia alta 8 e raggio 8, full width del blocco."
+   }
+  ]
+ },
+ {
+  "id": "23840:38",
+  "page": "Progress",
+  "key": "progress-bar",
+  "desc": {
+   "id": "23840:48",
+   "t": "La barra di avanzamento."
+  },
+  "parts": [
+   {
+    "tid": "23840:139",
+    "titolo": "1 · Track",
+    "xid": "23840:140",
+    "testo": "Alta 12, raggio pieno, full width sulla colonna. Fondo azzurro chiaro."
+   },
+   {
+    "tid": "23840:142",
+    "titolo": "2 · Segmento",
+    "xid": "23840:143",
+    "testo": "progress-bar-item nello slot Segments: giallo Poste, lungo quanto la percentuale."
+   },
+   {
+    "tid": "23840:145",
+    "titolo": "3 · Layout",
+    "xid": "23840:146",
+    "testo": "single un segmento, overlap più segmenti sovrapposti, overlap-extra con una colonna extra a destra."
+   }
+  ]
+ },
+ {
+  "id": "23840:147",
+  "page": "Progress",
+  "key": "stepper",
+  "desc": {
+   "id": "23840:157",
+   "t": "Lo stepper dei flussi."
+  },
+  "parts": [
+   {
+    "tid": "23840:244",
+    "titolo": "1 · Label",
+    "xid": "23840:245",
+    "testo": "14/20: il nome del flusso, poi «di 5»."
+   },
+   {
+    "tid": "23840:247",
+    "titolo": "2 · Passo",
+    "xid": "23840:248",
+    "testo": "Il numero del passo, 20/28 bold."
+   },
+   {
+    "tid": "23840:250",
+    "titolo": "3 · Barra",
+    "xid": "23840:251",
+    "testo": "progress-bar alta 12, 8 sotto la label."
+   }
+  ]
+ },
+ {
+  "id": "23840:252",
+  "page": "Progress",
+  "key": "steps",
+  "desc": {
+   "id": "23840:262",
+   "t": "L’elenco degli stati."
+  },
+  "parts": [
+   {
+    "tid": "23840:407",
+    "titolo": "1 · Pallino",
+    "xid": "23840:408",
+    "testo": "Tondo 20×20, bianco col bordo grigio a riposo; state=active e passed lo colorano."
+   },
+   {
+    "tid": "23840:410",
+    "titolo": "2 · Tratto",
+    "xid": "23840:411",
+    "testo": "Largo 4, grigio, unisce un pallino al successivo. ultimo=true lo toglie."
+   },
+   {
+    "tid": "23840:413",
+    "titolo": "3 · Stato",
+    "xid": "23840:414",
+    "testo": "16/24 bold, 40 dal bordo sinistro."
+   },
+   {
+    "tid": "23840:416",
+    "titolo": "4 · Dettaglio",
+    "xid": "23840:417",
+    "testo": "16/24 sotto lo stato: luogo e data. 8 sotto ogni voce."
+   }
+  ]
+ },
+ {
+  "id": "23840:418",
+  "page": "Progress",
+  "key": "profile-completion-ring",
+  "desc": {
+   "id": "23840:428",
+   "t": "L’anello di completamento del profilo."
+  },
+  "parts": [
+   {
+    "tid": "23840:501",
+    "titolo": "1 · Anello",
+    "xid": "23840:502",
+    "testo": "Cerchio da 50: la parte piena è la percentuale completata."
+   },
+   {
+    "tid": "23840:504",
+    "titolo": "2 · Percentuale",
+    "xid": "23840:505",
+    "testo": "14 bold al centro. Il testo sta in label."
+   }
+  ]
+ },
+ {
+  "id": "24035:162343",
+  "page": "Progress",
+  "key": "progress-bar-item",
+  "desc": {
+   "id": "24035:162353",
+   "t": "Il singolo segmento di progress-bar, nei due valori di kind."
+  },
+  "parts": [
+   {
+    "tid": "24035:162427",
+    "titolo": "1 · Segmento",
+    "xid": "24035:162428",
+    "testo": "Alto 12, raggio pieno, giallo Poste. La lunghezza è la percentuale di avanzamento."
+   },
+   {
+    "tid": "24035:162430",
+    "titolo": "2 · Extra",
+    "xid": "24035:162431",
+    "testo": "kind=extra è il segmento finale, staccato dagli altri. Va nello slot Segments di progress-bar."
+   }
+  ]
+ },
+ {
+  "id": "24035:162254",
+  "page": "Progress",
+  "key": ".progress-bar-divider",
+  "desc": {
+   "id": "24035:162264",
+   "t": "Il separatore del segmento extra, mostrato dentro progress-bar con layout=overlap-extra."
+  },
+  "parts": [
+   {
+    "tid": "24035:162338",
+    "titolo": "1 · Separatore",
+    "xid": "24035:162339",
+    "testo": "Tratto verticale 1×16 in grigio scuro, fra il segmento extra e il resto della barra."
+   },
+   {
+    "tid": "24035:162341",
+    "titolo": "2 · Uso",
+    "xid": "24035:162342",
+    "testo": "Non si compone: lo mette progress-bar quando c’è il segmento extra."
+   }
+  ]
+ },
+ {
+  "id": "24035:162432",
+  "page": "Progress",
+  "key": ".steps-item",
+  "desc": {
+   "id": "24035:162442",
+   "t": "La singola voce di steps, in corso e completata."
+  },
+  "parts": [
+   {
+    "tid": "24035:162532",
+    "titolo": "1 · Pallino",
+    "xid": "24035:162533",
+    "testo": "20×20 tondo. state lo colora: grigio a default, blu pieno ad active, anello blu a passed."
+   },
+   {
+    "tid": "24035:162535",
+    "titolo": "2 · Tratto",
+    "xid": "24035:162536",
+    "testo": "Largo 4, unisce la voce alla successiva. Con ultimo=true si interrompe."
+   },
+   {
+    "tid": "24035:162538",
+    "titolo": "3 · Stato",
+    "xid": "24035:162539",
+    "testo": "16/24 bold, 40 dal bordo sinistro. Il testo sta in desc."
+   },
+   {
+    "tid": "24035:162541",
+    "titolo": "4 · Dettaglio",
+    "xid": "24035:162542",
+    "testo": "16/24 regular sotto lo stato, 8 sotto la voce. Il testo sta in detail."
+   }
+  ]
+ },
+ {
+  "id": "24035:162543",
+  "page": "Progress",
+  "key": ".progress-bar-circle",
+  "desc": {
+   "id": "24035:162553",
+   "t": "L’anello di completamento del profilo, a state=25% e 75%."
+  },
+  "parts": [
+   {
+    "tid": "24035:162639",
+    "titolo": "1 · Anello",
+    "xid": "24035:162640",
+    "testo": "64×64, traccia chiara attorno al disco bianco."
+   },
+   {
+    "tid": "24035:162642",
+    "titolo": "2 · Percentuale",
+    "xid": "24035:162643",
+    "testo": "14/20 al centro, riporta il valore di state."
+   },
+   {
+    "tid": "24035:162645",
+    "titolo": "3 · Avanzamento",
+    "xid": "24035:162646",
+    "testo": "Il settore blu cresce con state: 25%, 50%, 75% o 100%."
+   }
+  ]
+ },
+ {
+  "id": "23840:506",
+  "page": "Messages",
+  "key": "box-message-default-large",
+  "desc": {
+   "id": "23840:516",
+   "t": "Il messaggio grande."
+  },
+  "parts": [
+   {
+    "tid": "23840:611",
+    "titolo": "1 · Box",
+    "xid": "23840:612",
+    "testo": "Raggio 8, bordo e fondo tenue del tono (per danger, rosso su rosa). Padding 24/56."
+   },
+   {
+    "tid": "23840:614",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:615",
+    "testo": "24 in un box da 32, a sinistra del titolo."
+   },
+   {
+    "tid": "23840:617",
+    "titolo": "3 · Titolo",
+    "xid": "23840:618",
+    "testo": "20/30 semibold, 20 sopra il corpo."
+   },
+   {
+    "tid": "23840:620",
+    "titolo": "4 · Corpo",
+    "xid": "23840:621",
+    "testo": "Uno slot per tono (Corpo Danger…), testo 16/24."
+   },
+   {
+    "tid": "23840:623",
+    "titolo": "5 · Chiusura",
+    "xid": "23840:624",
+    "testo": "Icona close in alto a destra."
+   }
+  ]
+ },
+ {
+  "id": "23840:625",
+  "page": "Messages",
+  "key": "box-message-default-medium",
+  "desc": {
+   "id": "23840:635",
+   "t": "Il messaggio medio."
+  },
+  "parts": [
+   {
+    "tid": "23840:738",
+    "titolo": "1 · Box",
+    "xid": "23840:739",
+    "testo": "Raggio 8, bordo e fondo tenue del tono. Padding 24/44."
+   },
+   {
+    "tid": "23840:741",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:742",
+    "testo": "24, a sinistra del testo."
+   },
+   {
+    "tid": "23840:744",
+    "titolo": "3 · Testo",
+    "xid": "23840:745",
+    "testo": "16/24, 12 dall’icona."
+   },
+   {
+    "tid": "23840:747",
+    "titolo": "4 · CTA",
+    "xid": "23840:748",
+    "testo": "button-solid xs con has-CTA, 16 sotto il testo. has-closing-btn aggiunge la chiusura."
+   }
+  ]
+ },
+ {
+  "id": "23840:749",
+  "page": "Messages",
+  "key": "box-message-default-small",
+  "desc": {
+   "id": "23840:759",
+   "t": "Il messaggio piccolo."
+  },
+  "parts": [
+   {
+    "tid": "23840:844",
+    "titolo": "1 · Riga",
+    "xid": "23840:845",
+    "testo": "Fondo bianco, raggio 8, padding 8."
+   },
+   {
+    "tid": "23840:847",
+    "titolo": "2 · Icona di stato",
+    "xid": "23840:848",
+    "testo": "Box 32×32 nel fondo tenue del tono, con l’icona 24."
+   },
+   {
+    "tid": "23840:850",
+    "titolo": "3 · Testo",
+    "xid": "23840:851",
+    "testo": "14/20 in Message, 8 dall’icona."
+   }
+  ]
+ },
+ {
+  "id": "23840:852",
+  "page": "Messages",
+  "key": "box-messages-standing",
+  "desc": {
+   "id": "23840:862",
+   "t": "Il box d’avviso."
+  },
+  "parts": [
+   {
+    "tid": "23840:957",
+    "titolo": "1 · Titolo",
+    "xid": "23840:958",
+    "testo": "14/30 semibold, in Heading."
+   },
+   {
+    "tid": "23840:960",
+    "titolo": "2 · Slot Body",
+    "xid": "23840:961",
+    "testo": "Elenchi e paragrafi 14/20, 8 sotto il titolo. Niente icona né bordo."
+   }
+  ]
+ },
+ {
+  "id": "24035:162647",
+  "page": "Messages",
+  "key": ".box-message-default-small-icon",
+  "desc": {
+   "id": "24035:162657",
+   "t": "L’icona quadrata del messaggio piccolo, a state=danger e success."
+  },
+  "parts": [
+   {
+    "tid": "24035:162735",
+    "titolo": "1 · Container",
+    "xid": "24035:162736",
+    "testo": "32×32, raggio 6, fondo tenue del colore dello stato. state sceglie danger, warning, success o info."
+   },
+   {
+    "tid": "24035:162738",
+    "titolo": "2 · Icona",
+    "xid": "24035:162739",
+    "testo": "24×24 dalla library, a colore pieno, 4 dal bordo."
+   }
+  ]
+ },
+ {
+  "id": "24035:162740",
+  "page": "Tag",
+  "key": ".tag",
+  "desc": {
+   "id": "24035:162750",
+   "t": "L’etichetta di stato, a tone=success e warning."
+  },
+  "parts": [
+   {
+    "tid": "24035:162824",
+    "titolo": "1 · Container",
+    "xid": "24035:162825",
+    "testo": "Pill alta 24, 10 ai lati. tone cambia il fondo: base, recommended, success, warning, danger, info, evidence."
+   },
+   {
+    "tid": "24035:162827",
+    "titolo": "2 · Label",
+    "xid": "24035:162828",
+    "testo": "12/18 semibold, sempre scura. Il testo sta in tag-label."
+   }
+  ]
+ },
+ {
+  "id": "23840:962",
+  "page": "Outcome",
+  "key": "outcome",
+  "desc": {
+   "id": "23840:972",
+   "t": "La schermata di esito."
+  },
+  "parts": [
+   {
+    "tid": "23840:1155",
+    "titolo": "1 · Titolo",
+    "xid": "23840:1156",
+    "testo": "24/36 bold, in Title."
+   },
+   {
+    "tid": "23840:1158",
+    "titolo": "2 · Illustrazione",
+    "xid": "23840:1159",
+    "testo": "Centrata, 32 sotto."
+   },
+   {
+    "tid": "23840:1161",
+    "titolo": "3 · Testo",
+    "xid": "23840:1162",
+    "testo": "16/24 in Description. has-body accende lo slot Body per un contenuto più ricco."
+   },
+   {
+    "tid": "23840:1164",
+    "titolo": "4 · Azioni",
+    "xid": "23840:1165",
+    "testo": "Bottoni in riga, 16 fra loro. Si accendono con has-cta e has-secondary-button."
+   }
+  ]
+ },
+ {
+  "id": "23694:779",
+  "page": "Text inputs",
+  "key": "text-field",
+  "desc": {
+   "id": "23694:790",
+   "t": "Il campo di testo."
+  },
+  "parts": [
+   {
+    "tid": "23694:1192",
+    "titolo": "1 · Label",
+    "xid": "23694:1193",
+    "testo": "16/24 in label, 4 sopra il campo."
+   },
+   {
+    "tid": "23694:1195",
+    "titolo": "2 · Prefix",
+    "xid": "23694:1196",
+    "testo": "Addon di testo prima del campo, con has-prefix. has-suffix lo mette dopo, come il «€»."
+   },
+   {
+    "tid": "23694:1198",
+    "titolo": "3 · Supporting text",
+    "xid": "23694:1199",
+    "testo": "12/18 corsivo sotto il campo, con has-supporting-text."
+   },
+   {
+    "tid": "23694:1201",
+    "titolo": "4 · Trailing icon",
+    "xid": "23694:1202",
+    "testo": "Icona 24×24 a destra, con has-trailing-icon e Icon Type. has-link o has-button ne decidono il ruolo."
+   },
+   {
+    "tid": "23694:1204",
+    "titolo": "5 · Bordo inferiore",
+    "xid": "23694:1205",
+    "testo": "1 px grigio a riposo, 2 px blu primario a focus e negli esiti. Il campo è alto 40."
+   }
+  ]
+ },
+ {
+  "id": "23838:38",
+  "page": "Text inputs",
+  "key": "text-field-otp",
+  "desc": {
+   "id": "23838:48",
+   "t": "Il campo del codice."
+  },
+  "parts": [
+   {
+    "tid": "23838:180",
+    "titolo": "1 · Label",
+    "xid": "23838:181",
+    "testo": "14/24, 4 sopra le caselle."
+   },
+   {
+    "tid": "23838:183",
+    "titolo": "2 · Casella",
+    "xid": "23838:184",
+    "testo": "32×40, una cifra per casella. Bordo grigio, blu a focus, del colore dell’esito con feedback."
+   },
+   {
+    "tid": "23838:186",
+    "titolo": "3 · Riga",
+    "xid": "23838:187",
+    "testo": "Otto caselle, 4 fra l’una e l’altra."
+   },
+   {
+    "tid": "23838:189",
+    "titolo": "4 · Supporting text",
+    "xid": "23838:190",
+    "testo": "8 sotto le caselle: il conto dei tentativi o l’esito."
+   }
+  ]
+ },
+ {
+  "id": "23837:408",
+  "page": "Text inputs",
+  "key": "text-field-search",
+  "desc": {
+   "id": "23837:418",
+   "t": "La barra di ricerca."
+  },
+  "parts": [
+   {
+    "tid": "23837:509",
+    "titolo": "1 · Container",
+    "xid": "23837:510",
+    "testo": "Pill alta 60, fondo bianco, bordo grigio."
+   },
+   {
+    "tid": "23837:512",
+    "titolo": "2 · Testo",
+    "xid": "23837:513",
+    "testo": "16/24: placeholder grigio, valore scuro. 32 di rientro a sinistra."
+   },
+   {
+    "tid": "23837:515",
+    "titolo": "3 · Bottone",
+    "xid": "23837:516",
+    "testo": "button-icon primary 52 con la lente, a filo del bordo destro."
+   }
+  ]
+ },
+ {
+  "id": "23761:828",
+  "page": "Text inputs",
+  "key": "text-area",
+  "desc": {
+   "id": "23761:838",
+   "t": "Il campo a più righe."
+  },
+  "parts": [
+   {
+    "tid": "23761:851",
+    "titolo": "1 · Label",
+    "xid": "23761:852",
+    "testo": "14/24 in label, 4 sopra il campo."
+   },
+   {
+    "tid": "23761:854",
+    "titolo": "2 · Campo",
+    "xid": "23761:855",
+    "testo": "Bordo grigio su tutti i lati e raggio 8; text-field ha solo il bordo sotto."
+   },
+   {
+    "tid": "23761:857",
+    "titolo": "3 · Testo",
+    "xid": "23761:858",
+    "testo": "16 regular, in alto a sinistra. Con sei righe il campo è alto 151."
+   }
+  ]
+ },
+ {
+  "id": "24036:164676",
+  "page": "Text inputs",
+  "key": ".input-state",
+  "desc": {
+   "id": "24036:164686",
+   "t": "L’icona di esito dentro un campo di testo, nei tre valori di state."
+  },
+  "parts": [
+   {
+    "tid": "24036:164765",
+    "titolo": "1 · Icona",
+    "xid": "24036:164766",
+    "testo": "Pill 20×14 a colore pieno col glifo bianco: croce rossa per error, esclamativo arancione per warning, spunta verde per success."
+   },
+   {
+    "tid": "24036:164768",
+    "titolo": "2 · Uso",
+    "xid": "24036:164769",
+    "testo": "Non si compone da sola: la accende il campo quando la verifica non è neutra."
+   }
+  ]
+ },
+ {
+  "id": "24036:164770",
+  "page": "Text inputs",
+  "key": ".input-otp",
+  "desc": {
+   "id": "24036:164780",
+   "t": "La singola casella di text-field-otp: vuota, in digitazione e con errore."
+  },
+  "parts": [
+   {
+    "tid": "24036:164863",
+    "titolo": "1 · Casella",
+    "xid": "24036:164864",
+    "testo": "32×40 col filo sotto, 1 a riposo e 2 in digitazione. status: default, active o disabled."
+   },
+   {
+    "tid": "24036:164866",
+    "titolo": "2 · Cifra",
+    "xid": "24036:164867",
+    "testo": "16/24 al centro. content=value la mostra, placeholder lascia il trattino."
+   },
+   {
+    "tid": "24036:164869",
+    "titolo": "3 · Esito",
+    "xid": "24036:164870",
+    "testo": "feedback colora il filo: error, warning o valid. none è neutro."
+   }
+  ]
+ },
+ {
+  "id": "24036:164871",
+  "page": "Text inputs",
+  "key": ".text-input-input-field-prefix",
+  "desc": {
+   "id": "24036:164881",
+   "t": "Il prefisso dentro un campo di testo, a type=monetary e phone-choice."
+  },
+  "parts": [
+   {
+    "tid": "24036:164961",
+    "titolo": "1 · Simbolo",
+    "xid": "24036:164962",
+    "testo": "16/24 grigio, 8 ai lati. Con type=monetary è la valuta; state segue il campo (feedback, disabled)."
+   },
+   {
+    "tid": "24036:164964",
+    "titolo": "2 · Prefisso",
+    "xid": "24036:164965",
+    "testo": "type=phone è il prefisso fisso, phone-choice quello da scegliere."
+   },
+   {
+    "tid": "24036:164967",
+    "titolo": "3 · Freccia",
+    "xid": "24036:164968",
+    "testo": "16×16, solo con phone-choice: apre la tendina dei prefissi."
+   }
+  ]
+ },
+ {
+  "id": "23838:191",
+  "page": "Toggles",
+  "key": "toggle-group",
+  "desc": {
+   "id": "23838:201",
+   "t": "Il gruppo di scelte."
+  },
+  "parts": [
+   {
+    "tid": "23838:315",
+    "titolo": "1 · Label",
+    "xid": "23838:316",
+    "testo": "14/24, 4 sopra le opzioni. show-label la spegne."
+   },
+   {
+    "tid": "23838:318",
+    "titolo": "2 · Slot Items",
+    "xid": "23838:319",
+    "testo": "Le opzioni: in colonna a 10 con layout=stacked, in riga con layout=inline."
+   },
+   {
+    "tid": "23838:321",
+    "titolo": "3 · Opzione",
+    "xid": "23838:322",
+    "testo": "Un toggle-single-checkbox-radio, con la sua anatomia."
+   }
+  ]
+ },
+ {
+  "id": "23837:649",
+  "page": "Toggles",
+  "key": "toggle-boxed-group",
+  "desc": {
+   "id": "23837:659",
+   "t": "La scelta in box."
+  },
+  "parts": [
+   {
+    "tid": "23837:901",
+    "titolo": "1 · Box",
+    "xid": "23837:902",
+    "testo": "Card cliccabile per intero, raggio 8, padding 16. Da selezionata ha il bordo 2 blu primario."
+   },
+   {
+    "tid": "23837:904",
+    "titolo": "2 · Radio",
+    "xid": "23837:905",
+    "testo": "Il radio con la label: toggle-single-checkbox-radio."
+   },
+   {
+    "tid": "23837:907",
+    "titolo": "3 · Tag",
+    "xid": "23837:908",
+    "testo": "Solo con type=recommended: il tag giallo accanto alla label."
+   },
+   {
+    "tid": "23837:910",
+    "titolo": "4 · Descrizione",
+    "xid": "23837:911",
+    "testo": "16/24 sotto la label, rientrata di 36. has-subtitle la accende."
+   },
+   {
+    "tid": "23837:913",
+    "titolo": "5 · Marchi",
+    "xid": "23837:914",
+    "testo": "Facoltativi, con has-acceptance-marks: i circuiti accettati, 53×36."
+   }
+  ]
+ },
+ {
+  "id": "23838:323",
+  "page": "Toggles",
+  "key": "toggle-single-switch",
+  "desc": {
+   "id": "23838:333",
+   "t": "Lo switch."
+  },
+  "parts": [
+   {
+    "tid": "23838:441",
+    "titolo": "1 · Track",
+    "xid": "23838:442",
+    "testo": "36×16, raggio pieno: azzurro da acceso, grigio da spento."
+   },
+   {
+    "tid": "23838:444",
+    "titolo": "2 · Thumb",
+    "xid": "23838:445",
+    "testo": "Tondo 20×20 col bordo blu: pieno con la spunta da acceso, bianco col meno da spento."
+   },
+   {
+    "tid": "23838:447",
+    "titolo": "3 · Label",
+    "xid": "23838:448",
+    "testo": "16/24 in value. toggle-position la mette a sinistra o a destra."
+   }
+  ]
+ },
+ {
+  "id": "23761:865",
+  "page": "Toggles",
+  "key": "toggle-single-checkbox-radio",
+  "desc": {
+   "id": "23761:875",
+   "t": "Radio e checkbox."
+  },
+  "parts": [
+   {
+    "tid": "23761:888",
+    "titolo": "1 · Controllo",
+    "xid": "23761:889",
+    "testo": "18×18 con bordo blu primario: cerchio per il radio, quadrato con raggio 4 per la checkbox."
+   },
+   {
+    "tid": "23761:891",
+    "titolo": "2 · Selezione",
+    "xid": "23761:892",
+    "testo": "Radio: pallino pieno al centro. Checkbox: fondo blu primario e spunta bianca."
+   },
+   {
+    "tid": "23761:894",
+    "titolo": "3 · Label",
+    "xid": "23761:895",
+    "testo": "16/24, 36 dal bordo della voce. La voce è alta 28."
+   },
+   {
+    "tid": "23761:897",
+    "titolo": "4 · Gruppo",
+    "xid": "23761:898",
+    "testo": "Le voci in colonna, a passo 38, oppure in riga."
+   }
+  ]
+ },
+ {
+  "id": "24036:167075",
+  "page": "Toggles",
+  "key": "toggle-element-switch",
+  "desc": {
+   "id": "24036:167085",
+   "t": "La pista col pomello dell’interruttore, acceso, spento e col focus."
+  },
+  "parts": [
+   {
+    "tid": "24036:167180",
+    "titolo": "1 · Pista",
+    "xid": "24036:167181",
+    "testo": "36×16, raggio pieno: azzurra con selected=true, grigia con false. state=disabled la spegne."
+   },
+   {
+    "tid": "24036:167183",
+    "titolo": "2 · Pomello",
+    "xid": "24036:167184",
+    "testo": "20×20 tondo col bordo blu: pieno con la spunta da acceso, bianco col trattino da spento."
+   },
+   {
+    "tid": "24036:167186",
+    "titolo": "3 · Focus",
+    "xid": "24036:167187",
+    "testo": "Focus Ring accende l’anello arancione, spesso 3."
+   }
+  ]
+ }
+]

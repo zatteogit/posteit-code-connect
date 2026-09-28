@@ -1,0 +1,45 @@
+[
+  {
+    "guida": "select",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Hai già un conto BancoPosta?",
+          "stile": "body/medium/regular"
+        },
+        {
+          "pezzi": [
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "state": "enabled",
+                "error": "false",
+                "selected": "false",
+                "width": "hug",
+                "value": "Sì"
+              }
+            },
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "state": "enabled",
+                "error": "false",
+                "selected": "false",
+                "width": "hug",
+                "value": "No"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "gap": 24
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "Domanda con due toggle-single-checkbox-radio affiancati."
+  }
+]

@@ -290,6 +290,11 @@ lavora. Tutto il resto si apre su richiesta.
   `figma-code-sync` §2 e `references/api-traps.md`: è metodo Figma, non una decisione di
   questo file. Qui restano solo i **portatori** di questo progetto.
 
+  ⚠ **Vale per le superfici col bordo OPACO. Un bordo semitrasparente dichiarato con `background-clip: padding-box`
+  (il `popover`: nero al 20% fuori dal fondo `#5D5E61`) resta `OUTSIDE`**: `INSIDE` lo stende sopra il fondo e il filo
+  chiaro sparisce, con la geometria giusta e la resa sbagliata (misurato a ×4 il 27/09, rilievo dell'utente). Prima
+  di cambiare un `strokeAlign`: shot prima e dopo.
+
   Stato: applicata a **88 pannelli su Containment**, **41 su Section** e alle 4 varianti
   `tone=default` di `main-pills`. Esclusi finché non sono misurati i **controlli**
   (`text-field/*`): in CSS sono border-box anche loro, ma non è noto con quale convenzione
@@ -317,6 +322,17 @@ lavora. Tutto il resto si apre su richiesta.
   > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
   > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
   > delta zero.
+  > ⚠ **Ma a xs il corollario si rovescia (decisione dell'utente, 26/09)**: con le board libere fra 360 e 767 una
+  > soglia di wrap a xs **non esiste** (per impilare a 767 servirebbe > 359,5, per non sbordare a 360 ≤ 336), e nel kit
+  > `col-xs-12` impila sempre. Quindi a xs le righe che impilano sono `VERTICAL` coi figli `FILL`, e le variabili di
+  > wrap valgono 0 a xs. ⚠ Convertendo, lo stacco fra le righe del `WRAP` era il **`counterAxisSpacing`** e in
+  > `VERTICAL` diventa l'**`itemSpacing`**: va travasato col suo legame, o ogni riga cresce di `itemSpacing −
+  > counterAxisSpacing` per stacco. E una riga che a xs è **davvero** a più colonne (`col-xs-6`) non si impila: si porta
+  > su una `GRID` — che però **non si applica a uno SLOT**: si mette la GRID su un frame `row` **dentro** lo slot (i `Fields` di `tile` su bpol, RESIDUI §126). Una proporzione del kit (`embed-responsive-16by9`, i controlli 4:3) si porta con `lockAspectRatio()`, non con un'altezza per banda. ⚠ E il `layoutMode` di uno SLOT dentro un'istanza **non si scrive** (rilegge
+  `HORIZONTAL`, non solleva): dove la riga è un'istanza il carrier è un **asse della main** — `.grid-row` ha
+  `breakpoint=xs` con lo slot `columns` verticale (27/09), e lo stesso slot fonde le due varianti, quindi il contenuto
+  segue il cambio. ⚠ E il censimento delle soglie va fatto anche sui `minWidth` **letterali**: i legati erano già a 0,
+  68 a mano (356, 348, 360, 390) no.
 
   > ⚠ **Ma il corollario vale solo dove l'impilamento È una soglia di larghezza, e su una riga
   > di FORM non lo è** (misurato il 18/09 su `form-01.shtml`, `.main-pills .row > .col-sm-6`):
@@ -396,12 +412,21 @@ lavora. Tutto il resto si apre su richiesta.
   page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
-  2. tutte le sezioni a `y=0`, fila unica, gutter **dichiarato dal file**
-     (`.Documentation:section/gap` = **80**; Foundations lo rispetta, `Card` sta a 76 —
-     la regola vecchia diceva 200 ed era stale), ordine alfabetico
-     (eccezioni dichiarate: Foundations va in ordine di **lettura**; **«Deprecati» va
-     in coda alla fila** — una sezione di scarto in mezzo si legge come materiale vivo);
-  3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
+  2. ⚠ **La disposizione la fa `tools/gate/impagina.js`** — terza forma, 28/09 notte (decisione dell'utente:
+     «colonne infinite non è la soluzione», poi «disponiamole comunque in orizzontale»). Testata
+     `page-header` larga **1440** in `(0,0)`; sotto, **una riga orizzontale di colonne** allineate in alto,
+     gap 160: ogni guida e ogni famiglia è una colonna, la guida subito a sinistra della sua sezione; dentro
+     una SECTION le famiglie in riga, margine 80. Nella famiglia l'anatomia sta **accanto** al suo
+     componente (frame `pair · <nome>`). ⚠ **La famiglia è un blocco solo** (28/09 notte, «guida all’uso ed embed sono
+     separati»): in testa `_Status`, `Divider`, `Title`, sotto la riga `row · guida` con la guida a sinistra e i blocchi
+     (`group · <famiglia>`) a destra. Il `Title` porta il nome della **famiglia** (non della colonna) e c’è **sempre quando
+     è diverso dal titolo della page**. ⚠ Scartate: la tela da 2880 a blocchi due per riga (metà fuori
+     vista) e la colonna unica (Card a 70 000 px). Le page di **categoria** (MAIUSCOLO) non hanno
+     componenti: solo testata con descrizione e indice delle famiglie; le famiglie piccole stanno aggregate
+     in page dal nome parlante, mai «other». Si rilancia dopo ogni cambio di misura, **dopo** `testate.js`,
+     poi `indice.js`. Foundations e Pages restano fuori, con le loro regole (Foundations in ordine di
+     **lettura**; «Deprecati» in coda);
+  3. **zero materiale sciolto** al primo livello — sulle page di libreria il contenitore è la **colonna di famiglia** (dal 28/09 notte, decisione dell'utente: la SECTION «Card» che avvolgeva tutto è stata tolta); nelle altre tavole, tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;
   5. **margine interno uniforme a 80** su tutti e quattro i lati (80 sta sulla
@@ -479,10 +504,20 @@ per giro: valgono tutte, e ognuna rimanda alla sezione di `DIARIO.md` che la ese
 | 10/09 | **`CLAUDE.md` resta piccolo**: la cronaca va in `DIARIO.md`, e qui sale solo ciò che cambia una regola, un fatto o una trappola. |
 | 10/09 | **Se rende come il kit ed è più facile da fare, si fa** — la resa vince sul tier: il guscio di pagina (`body`, `content`, `content-wrap`, `content-multiwrap`, e allora anche `grid-row`/`grid-column`, **retierati ad atom il 12/09**) è **pubblicato** come building block; `outcome` ha lo SLOT `Body` (spento di default, senza ancora, dichiarato); `toggle-group` ha l'asse `layout` con l'ancora `.form-inline .form-check`; `summary-field` ha `has-link` (ancora `carte`) ed e' pubblicato. |
 | 12/09 | **La fusione degli `abstract-*` si ferma a due su tre**: `bacheca` e `conti`/`carte` passano ad `abstract-default`, `abstract_my-poste` resta un set suo perché chiederebbe un **asse** e non un booleano (padding esterno 88·104·104·104 contro 40·72·80·80, deciso dalla classe `concept-app mode-reverse`). E i due set vuoti si **marcano** `⛔ DEPRECATO`: la cancellazione la fa l'utente dall'interfaccia. |
-| 19/09 | **La descrizione di un componente è scritta per chi lo SCEGLIE**: appare nell'elenco quando si compone, quindi dice che cos'è il pezzo, quando si sceglie quello e non un altro, che cosa si può cambiare, e chiude con la riga `Kit: <classe>`. **Set e variante hanno due registri distinti** — il set la famiglia, la variante una riga sola sul proprio valore. La roba tecnica esce e va in `docs/descrizioni-archivio/<page>.md`, nei template Code Connect e in `DIARIO.md`; la cronologia esce del tutto, perché la descrizione fotografa lo stato di adesso. Vale identico per i **cartigli**, EXAMPLE compresi. |
+| 19/09 | **La descrizione di un componente è scritta per chi lo SCEGLIE**: appare nell'elenco quando si compone, quindi dice che cos'è il pezzo, quando si sceglie quello e non un altro, che cosa si può cambiare, e chiude con la riga `Kit: <classe>`. **Set e variante hanno due registri distinti** — il set la famiglia, la variante una riga sola sul proprio valore. La roba tecnica esce e va in `docs/descrizioni-archivio/<page>.md`, nei template Code Connect e in `DIARIO.md`; la cronologia esce del tutto, perché la descrizione fotografa lo stato di adesso. Vale identico per i **cartigli**, DOCUMENTATION compresi. |
 | 19/09 | **La descrizione di una VARIABILE è scritta per chi la lega**: ruolo in una frase, il discriminante contro il token che le somiglia, la riga `Kit:` dove l'ancora esiste. **Non ripete il valore risolto, la catena di alias né l'elenco degli ambiti**, che il pannello mostra già ed erano le tre cache andate stantie. E la **destinazione d'uso è un campo**: gli ambiti si stringono al ruolo, decidendo con la misura di quali campi consumano il token — non col nome. Il tecnico esce in `docs/descrizioni-archivio/variabili-<collection>.md`. |
 | 12/09 | **La riga e la colonna tornano ATOM** (`.grid-row`, `.grid-column`): il tier lo decide «lo usa l'utente?», e la misura dice di no — l'86% delle righe e l'83% delle colonne delle 204 bande sono frame a mano, si usa **una** rampa su otto e **una** ricetta su cinque, e nei set di `Display`, `Content sections` e nello stress test VOL la griglia **non compare mai**. Chi compone prende fasce. |
-| 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
+| 25/09 | **Righe e colonne a mano: fedeltà al kit E facilità di composizione** — si portano sulle ricette pubblicate (fasce `content-*`, `form-row`), frame solo dove nessuna ricetta le porta. **In `Responsive` restano solo le costanti con un fratello che cambia.** ⛔ **Il token Figma del 12/09 non va più nominato né chiesto** (§81-bis chiusa). |
+| 26/09 | **Se una schermata nasconde un contenuto per esigenze di layout, si fanno tutte e due le versioni, CHIUSA e APERTA** (accordion, collapse, «mostra di più», testo troncato). Non vale per ciò che è nascosto per banda (`hidden-*`): quello lo decide la banda, non un'interazione. **Forma decisa**: una banda «aperta» per pagina (`— xs aperto` …) solo sulle pagine col contenuto nascosto; il footer aperto una volta sola, sulla sua tavola; i **tab** si aprono solo se mostrano composizioni che non stanno altrove (il glossario no). ⚠ **E si apre UN accordion solo, il PRIMO** (27/09, ribadito il 28/09), salvo che un altro porti contenuti davvero rilevanti: gli item di un accordion ripetono la stessa composizione, spesso con lo stesso testo, quindi la banda aperta ne apre uno e lascia gli altri chiusi — la verifica si fa con `sonda_aperto.mjs --solo=<bersagli>`. ⚠ **E la banda aperta si fa solo se porta qualcosa** (28/09): niente accordion di solo testo finto né copie di composizioni che stanno altrove — se il primo item è già aperto a pagina chiusa, la banda aperta non serve. Censimento: `tools/gate/sonda_nascosti.mjs`, RESIDUI §123. |
+| 26/09 | **Le LETTURE passano dalla REST, il connettore Figma resta per le SCRITTURE, accorpate** (il connettore ha un limite a finestra: 600 chiamate al giorno e 20 al minuto sul piano Enterprise). `tools/gate/figma_rest.py`: `altezze` è il cancello delle 204 bande in **una** chiamata REST con le stesse impronte del cancello JS (verificato alla cifra, compreso l'arrotondamento del mezzo alla `Math.round`), `percorsi <slug>` la convergenza per «Select matching layers», `nodo <id>` il dump. Token in `FIGMA_TOKEN`, mai su file tracciato. ⚠ La REST legge lo stato salvato: subito dopo una scrittura, se il numero non torna, si rilegge prima di concludere. |
+| 26/09 | ⛔ **Una variabile (o una larghezza `FIXED`) tarata sulla misura di un DISPOSITIVO è sbagliata.** Dentro un breakpoint la board può stare a qualunque larghezza fra `min` e `max`, e la schermata si deve adattare da sola (`FILL`, `HUG`, wrap). Sono legittimi solo i **limiti** del breakpoint e i **tetti** che a quella banda non mordono; non lo sono i valori ricavati dalla larghezza della board (414 − padding = 390, 356, 354…) né le soglie di wrap calibrate sul tetto di xs (360). Lo verifica lo **stress test** ai bordi della banda (RESIDUI §126). Ogni board ha `minWidth`/`maxWidth` legati a `tech/viewport/min-width`/`max-width`; il `minHeight` a `tech/viewport/default-height` **solo sulle bande xs** (v. sotto). |
+| 26/09 | **Altezza minima della board = il viewport, ma il footer non si ancora**: fedeltà al kit (il sito lascia il fondo sotto il footer di una pagina corta), la board resta alta almeno uno schermo per comporre. ⚠ **Dal 28/09 solo sui tagli mobile (xs)**: da sm in su la board hugga il contenuto (rilievo dell'utente: «lunga», «troppo lunga» sulle md). ⚠ E il `minHeight` **nascondeva body stantii**: `brand` e `scheda-default` lg rendevano 1024 con un `body` fermo a 759 e 665 — il cancello verde per giorni. |
+| 28/09 | **Più page, ordinate** (decisione dell'utente): i DIVISORI separano le categorie; la prima page di un gruppo, in **MAIUSCOLO**, è la **categoria** (`CONTENT SECTION`, `ACTION`, `DISPLAY`, `FEEDBACK`, `INPUT`, `NAVIGATION`, `OVERLAY`): ospita le famiglie piccole e ha nella testata l'indice a schede delle altre; seguono le **page di famiglia** per le famiglie grandi (Abstract, Hero, Button, Button group, Card, Accordion, Box, Carousel, Table (ex «Tables & figures»: nel kit HTML `<figure>` è solo `.figure-table`), List, Advantage, Progress, Message, Text input, Toggle, Header, Footer, Tab, Drilldown menu, Offcanvas). ⚠ **Dal 28/09 notte i nomi delle page sono al SINGOLARE** (decisione dell'utente; restano al plurale Foundations, Pages e Image assets, che non sono famiglie), e la categoria è `CONTENT SECTION`. Una page nuova chiede una riga in `DESC` di `testate.js` e `indice.js`, che altrimenti sollevano. |
+| 28/09 | **Una guida per FAMIGLIA, mai per page** (`guide · <famiglia>`; rilievo dell'utente: configurazioni e anatomia di componenti diversi nella stessa tavola sono fuorvianti): una page con più famiglie ha più guide, ognuna subito prima della sua sezione (`posteit/sezione`, la posa la fa `impagina.js`). Si **genera** con `tools/gate/guida.js` dalla specifica `scratchpad/guide/<Page>.json`, controllata prima da `tools/gate/guida_prep.py`; la forma si cambia sulla guida `header`, che è il modello da cui si clonano i pezzi. Dopo: `testate.js`, `impagina.js`, `indice.js`. |
+| 28/09 | **La page `Indice` (fra Cover e il primo divisore) si RIGENERA** con `tools/gate/indice.js` dopo ogni rinomina, famiglia nuova o spostamento: è una cache dei nomi, e i gruppi li danno i divisori di page (`isPageDivider`), non il nome `---`. Lo stesso per le **testate di page** (`page-header · <page>`, `tools/gate/testate.js`): si rilanciano dopo aver aggiunto o rinominato una sezione. |
+| 28/09 | **Il cartiglio EXAMPLE si chiama DOCUMENTATION** (pill, nome del blocco `block — DOCUMENTATION · …`, variabili `tier/documentation/*`): ci stanno gli esempi d'uso e l'**anatomia dei componenti**, sul modello del Corporate. L'anatomia sta **solo nei cartigli**, non in Foundations; il richiamo numerato è l'atom `.doc-callout` (sezione `Documentation` di `Extra`). ⚠ **Dal 28/09 notte la pill delle anatomie dice ANATOMY** (stesso colore; il nome del blocco resta `block — DOCUMENTATION · … anatomy`, che è la chiave degli script). |
+| 28/09 | **Decisioni sulla tassonomia delle tavole**: i contenuti pronti del drawer (`offcanvas-assistenza-content`, `-sites-panel-0`, `-bacheca-content`, `-profilo-content`) sono tier **COMPOSITION** (ridefinito dall'utente lo stesso giorno: CONTENT resta **solo** per le fasce di pagina `content-*`; COMPOSITION è la ricetta pronta da mettere in uno slot, pubblicata, pill blu `tier/composition/*`; ciò che si guarda e non si usa — il bottone su fondo scuro — è DOCUMENTATION), non building block; `Summaries & showcases` si divide in **`Summaries`** (riepiloghi di dati) e **`Showcases`** (vetrine); lo **scrim** si divide in due atom accanto a chi li usa, `.scrim_offcanvas` (Offcanvas) e `.scrim_modal` (Modals), e la page Scrim sparisce; il **comportamento sta DENTRO l'anatomia** (sezione «Comportamento» sotto le parti, mai un blocco suo: `comportamento.js` non chiama più `stacca()`). Il footer di partnership è **`footer_co-branding`**: nessun nome di partner né del marchio «Crescere sostenibili» nei testi — si dice «eventuale marchio». |
+| 11/09 | **«Pills» esce dai NOMI** (`main-pills` → `panel`, `content-pills` → `content-panel`, `pill-showcase` → `panel-showcase`, slot `Panel Full/Narrow`, variabili `component/panel/*`); l'ancora e Code Connect restano `.main-pills`. **Il criterio dello stress test è il plug&play senza perdere la resa**: chi compone non deve fare frame grezzi né override — da qui `form-row` (riga di campi nel pannello, FILL senza morsetti), l'intestazione del pannello come property (`has-title`/`Title`/`has-description`/`Description` + slot `Media`), `button-group` pubblicato (ex `.button-group`, allineamento sulla radice), il footer dei funnel come `footer area=funnel` (spostato da `footer_milano-cortina`, dal 28/09 `footer_co-branding`). Il footer delle tavole è diverso da quelli in libreria: autorizzato a non usare il componente — poi risolto col valore `funnel`. |
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 
@@ -1041,6 +1076,8 @@ avrebbe detto «legato, valore giusto». Si riscrive `opacity: 1` **dopo** il le
 decidere l'alfa del token. *La prova non è il campo: è l'anteprima al modo in cui la variabile è
 opaca*, perché al modo di default il paint giusto e quello spento rendono identici.
 
+⚠ **E sulle ISTANZE l'`opacity` di un paint legato a una variabile torna a 1** (28/09, le pillole `.doc-prop`): la main rilegge 0,1, ogni istanza — anche creata dopo — rende piena. Una tinta chiara si porta nella VARIABILE (`prop/surface` opaca), non nell'opacità del paint.
+
 ⚠ **Il render legge il GREZZO di un paint legato.** Si scrive il valore risolto
 (`tok.resolveForConsumer(nodo).value`) **prima** di legare. Vale al contrario per
 `minWidth`/`maxWidth`, dove il layout risolve e il grezzo resta a mentire a chi legge il
@@ -1059,6 +1096,16 @@ scrittura non attecchisce» e manda a cercare un no-op che non c'è. Si scrive
 `setRangeBoundVariable(start, end, …)` **per segmento**. *Quando una passata idempotente
 riporta lo stesso numero due volte di fila, il sospettato non è il numero di giri: è che la
 scrittura non sia quella.*
+
+⚠⚠ **Una passata «di presentazione» sui vassoi dei blocchi che scrive layout su un COMPONENT singolo sta scrivendo
+sulla MAIN** (28/09 notte): margine e passo 40 pensati per i set sono finiti su 37 componenti singoli, e 111 schermate
+su 196 sono cresciute. Il ripristino ha chiesto quattro cose, nessuna ovvia: (1) i valori originali si leggono dalla
+**REST con `version=`** — e la versione più recente coincide con lo stato attuale, serve quella PRIMA della scrittura;
+(2) riscrivere un numero **stacca il legame di variabile**, quindi si ricollegano i `boundVariables` letti dalla stessa
+versione; (3) le istanze e i TEXT restano alla misura sbagliata anche a proprietà identiche, e si sbloccano spostando di
+1 il margine della main in una chiamata e rimettendolo nella successiva, più il round-trip dei `characters`; (4) un'istanza
+passata a `FIXED` durante lo stato sbagliato **tiene l'altezza sbagliata** (social-bar su hub-scheda, 80 invece di 53).
+Il cancello delle altezze, confrontato frame per frame con la versione di prima, è l'unica prova che la riparazione è finita.
 
 ### Letture che mentono
 
@@ -1220,6 +1267,33 @@ scrittura non sia quella.*
   ⚠ Un figlio **ereditato** non si rimuove (si spegne); uno **autorato** sì — e provarlo è
   distruttivo: si legge `instance.overrides` invece di provare.
 - ⚠ **Spostare nodi da un frame grezzo dentro uno SLOT, in un ciclo, invalida i proxy del frame SORGENTE** (11/09): dopo il primo `appendChild` la rilettura dei figli del frame grezzo — anche risolto di nuovo dal frame di pagina — solleva «node does not exist», e la transazione annulla tutto. Regge la forma **leggi tutto prima, costruisci nodi NUOVI (`createText`, `createInstance` + `setProperties`), rimuovi il grezzo alla fine**; i soli spostamenti sicuri sono quelli di ISTANZE, una per risoluzione dal frame di pagina. ⚠ E **`createInstance()` congela l'ALTEZZA** (una `grid-column` nasce `FIXED 100`): si scrive `layoutSizingVertical = 'HUG'` subito, o le colonne stanno a 100 col contenuto che sborda. ⚠ **`clone()` di una VARIANTE con uno SLOT degrada lo slot a FRAME**: un asse nuovo su un set con slot non si fa clonando le varianti (fallito su `button-group`: l'allineamento sta sulla radice, con lo slot a `HUG`).
+- ⚠⚠ **Spostare nodi dentro il contenuto autorato di slot ANNIDATI guasta la vista per percorso** (25/09, RESIDUI
+  §82-a): dopo `insertChild` i figli dei nodi spostati si leggono con id e `parent` del `body` radice, e una camminata
+  ricorsiva **non termina** (errore «API error trying to convert error message»). Il documento e la resa sono integri, la
+  vista per id nudo è giusta. Ogni camminata dopo uno spostamento va scritta con l'insieme dei visitati, e il rilevatore è
+  `x.parent.id !== genitoreDiCamminata.id`.
+- ⚠⚠ **Togliere uno SLOT da una main DISTRUGGE il contenuto autorato che le istanze ci avevano messo** (26/09, provato in
+  sandbox): nessun parcheggio, l'id nudo non risolve più. Per unificare slot per variante (`hero-intro`, 5 slot → 1,
+  26 istanze): **prima** si porta il contenuto autorato fuori, in un frame di parcheggio sulla page (senza rileggere il
+  nodo nella stessa chiamata); poi si estrae la variante, le si crea uno slot con lo **stesso nome** di quello condiviso,
+  ci si spostano i figli di default del vecchio, si toglie il vecchio e si riappende (la property si fonde); si
+  cancellano le property orfane sul SET; si rimette il contenuto e, in una chiamata dopo, si toglie **per posizione** il
+  default materializzato (il primo figlio). ⚠ Si perdono anche gli **override sullo slot** delle istanze (un
+  `paddingBottom: 8` su due bande): li trova solo il cancello delle altezze. ⚠ E **il nome del layer SLOT È il nome della
+  property**: rinominare i layer non unifica niente, crea property omonime (il «Conflicting property names»).
+  ⚠ E il contenuto parcheggiato che ha l'altezza **`FIXED`** torna **collassato** (le quattro slide di `hero-homepage` a
+  md: 470 → 25, −370/−445 per pagina): prima di spostarlo si legge `height`, dopo si riscrive.
+- ✓ **Una riga Bootstrap con colonne che cambiano span per banda si porta con `layoutMode: 'GRID'`**, 12 colonne `FLEX` e
+  gap 24 (26/09, `abstract-advantage` template `elenco`): uno span di N colonne misura **esattamente** `col-N` (lo span 8 su
+  538,33 dà 350,89, come il kit), senza soglie di wrap, quindi anche a xs fluido. La struttura resta identica fra le bande
+  (conta per «Select matching layers») e cambiano solo posizione e span. Le posizioni si scrivono **prima** degli span, o lo
+  span solleva sui vicini; e i figli spostati in griglia vanno riportati a `HUG` verticale (il `layoutGrow` diventa `FILL`).
+- ⚠ **Appiattire una riga `HORIZONTAL` trasforma il `FILL` in larghezza del figlio in `FILL` in ALTEZZA** (26/09): è
+  `layoutGrow = 1`, che nel nuovo genitore `VERTICAL` vale sull'altro asse; in un genitore che hugga il figlio collassa a
+  100 e il contenuto sborda. Dopo ogni spostamento fra assi diversi si riscrivono i due sizing.
+- **«Select matching layers» richiede che TUTTI gli antenati abbiano lo stesso nome, esclusi i frame di primo livello, e
+  lavora solo dentro una sezione** (help center Figma). Per questo le 204 bande stanno a primo livello nella loro sezione
+  (26/09): il loro nome porta la banda e non deve essere un antenato.
 - ⚠ **I morsetti di `grid-column` sono del PRIMO livello**: `minWidth`/`maxWidth` legati a `tech/grid/width/content/col-N` valgono nel `.container`; dentro un pannello (`col-10`, 896) due `xs-12-sm-6` a 558 non ci stanno e la riga va a capo. Nel kit le colonne annidate sono percentuali della riga: il carrier è **`form-row`** (colonne FILL, niente morsetti), non una `grid-column` con i legami sciolti a mano.
 - ⚠ **`cornerRadius` su un VECTOR è un NO-OP silenzioso, e il legame si posa lo stesso** (18/09,
   la traccia dello slider): scritto 999, rilegge **0**, e `setBoundVariable('topLeftRadius', …)`
@@ -1298,7 +1372,10 @@ scrittura non sia quella.*
 - ⚠ **Rinominare una property slot col nome di un'altra NON le fonde: lascia DUE property
   omonime** (provato il 12/09 su nodi usa-e-getta). La fusione avviene al
   `combineAsVariants` **oppure riappendendo al set una variante estratta** (v. la voce «✓ Come si aggiunge uno
-  SLOT a un set multi-variante»): quello che non la produce è la **rinomina**. Quindi un set con slot per variante
+  SLOT a un set multi-variante»): quello che non la produce è la **rinomina** — ⚠ **nemmeno seguita dalla
+  riappensione** (25/09): la riappensione fonde solo uno slot **creato** sulla variante estratta, non due esistenti.
+  Per portare il contenuto da uno slot all'altro si fa lo swap e si spostano i figli **parcheggiati**, che restano
+  vivi per id nudo (`appendChild` nello slot nuovo via percorso, poi il default si toglie per posizione). Quindi un set con slot per variante
   (`Caption Top`/`Caption Bottom`) non si «unifica» a posteriori: o si ricostruisce col
   combine, o il ramo sta nel template, che legge la variante e sceglie lo slot.
 - ⚠ **Figma ACCETTA due property con lo stesso nome se sono di tipo diverso, e Code Connect
@@ -1322,7 +1399,10 @@ scrittura non sia quella.*
   compreso** (16/09: `login` 374 → 258, cioè un `paddingTop: 140` autorato tornato a 24). Non
   fallisce e non lo dichiara. La forma che regge è **cattura → scrivi → ri-scrivi ciò che è
   cambiato**, con la guardia per nodo sull'altezza che solleva: `use_figma` è transazionale,
-  quindi il lotto si annulla e il file non vede mai il difetto. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
+  quindi il lotto si annulla e il file non vede mai il difetto. ⚠ **E anche fra varianti con lo STESSO slot perde gli
+  override dei figli dello slot** (25/09, `button-group align=left → center`: il secondo bottone acceso a mano è tornato
+  spento, −52): sono chiavati sugli id dei figli della variante di partenza. Se la differenza è un allineamento, si
+  sovrascrive lo slot dell'istanza (`counterAxisAlignItems`) invece di cambiare variante. ⚠ `Icon Type` vuole l'**id del nodo**, non la key; e i `preferredValues`
   della property **non sono l'icona giusta**.
 - ⚠ **Un'icona scambiata PERDE il colore della main e ricade su quello della library** (24/09): il vettore torna
   legato a `Illu_Cross/Nero` (`#1a1a1a`), che è il default dell'icona remota. Il censimento che lo trova in una
@@ -1348,6 +1428,9 @@ scrittura non sia quella.*
   giro successivo stava per rifare. Il rilevatore non è la memoria né il diario — è il **confine del
   piano**: il lotto escludeva 4 nodi su un token diverso, e quei 4 erano gli unici rimasti col vecchio
   modello. *Un censimento difettoso non riproduce il confine di un piano; un'esecuzione sì.*
+- ⚠⚠ **Anche un `use_figma` RIFIUTATO dall'utente può essere già stato applicato** (27/09): la rimozione delle barre
+  di Safari da 66 frame, fermata con «non voglio procedere», era scritta — l'ha rivelata uno screenshot alto 148 in meno.
+  Dopo un rifiuto si rilegge lo stato (REST) prima di andare avanti, come dopo un timeout.
 - ⚠ **Un `use_figma` andato in timeout, o che risponde «internal error», PUÒ aver applicato
   TUTTO** — successo **dieci volte** (la decima il 12/09: la rimozione di `push-1`, otto carrier e property, data per fallita e trovata gia' applicata alla rilettura). *Dopo un errore si rilegge lo stato, non si ri-esegue*:
   è la ragione per cui ogni passata va scritta **idempotente**.
@@ -1761,6 +1844,11 @@ dichiara questa riga.
   inline-flex) · **8** su `-left`/`-right` (float con `margin: 8`) e su `-center` (`4+4`) ·
   **16** fra due linee del wrap. ⚠ In Figma `itemSpacing` vuol dire due cose secondo il
   `layoutMode` dello slot: su `VERTICAL` **è** il gap verticale, e vale 16.
+- ⚠ **Una lista di `li.col-sm-6` FLOTTANTI non è un wrap quando una voce è più alta delle altre** (misurato il 26/09 su
+  `cerca`, `.list-tailback`): le `li` successive si agganciano sotto la voce alta e l'ordine non va più per righe — a 768
+  la terza voce finisce a destra sotto la seconda. Il carrier fedele sono **due colonne** con l'ordine del DOM, non un
+  `WRAP` (che pareggia per linea). Con voci della stessa riga alte uguali il float non si aggancia e il `WRAP` è giusto
+  (`documentale`). *Si decide misurando le `top` delle `li`, non leggendo la classe.*
 - **Il wrap**: `minWidth` è lo strumento, ma impila **solo** se il contenitore ha
   `layoutWrap: 'WRAP'`. ⚠ Impilare cambiando `layoutMode` a `VERTICAL` dà la stessa geometria
   e **si rompe al primo cambio di larghezza**. E a xs la soglia non dipende dalla ricetta:
@@ -1886,6 +1974,34 @@ col portatore giusto **12**.
 - ⚠ **`tools/ssi_inline.py` prende due argomenti** e le direttive SSI vanno risolte **in ordine
   di documento** (`#set`/`#echo` decidono se un titolo è `<h2>` o `<h3>`): la classe negata
   `[^>]*` non basta, perché il valore contiene `>` e `\"`.
+
+## Le larghezze delle bande (decisione del 26/09, dati StatCounter Italia agosto 2026)
+
+| banda | board | preset Figma per il prototipo | perché |
+|---|---:|---|---|
+| **xs** | **414** × 896 | iPhone 11 Pro Max (archivio) | seconda larghezza mobile in Italia (12,4%), a 2 px dall'Android Compact (412): copre anche il 65% Android |
+| **sm** | **768** × 1024 | iPad mini 5 (archivio) | la larghezza iPad più usata (8,9% dei tablet) ed è il bordo del breakpoint |
+| **md** | **1024** × 1366 | iPad Pro 12.9" | iPad orizzontale e finestre strette: l'unica popolazione della banda |
+| **lg** | **1440** × 1024 | Desktop | fra 1366 e 1536, le misure desktop più usate; era 1334, che non ha né preset né uso |
+
+Le portano `tech/viewport/default-width` e `default-height`. **Le board xs hanno `minHeight` legato a
+`tech/viewport/default-height`** (decisione dell'utente, 26/09; dal 28/09 solo xs, da sm in su la board hugga): una pagina corta resta alta uno schermo, e sotto il
+footer c'è il fondo — **il footer NON si ancora in basso e il body non riempie**, perché è la resa del sito (fedeltà al
+kit). Le board a misura fissa (`menu`, drawer) portano l'altezza legata o portata al viewport, perché su un frame
+`NONE` il `minHeight` non agisce. ⚠ **Le 51 bande xs portano le barre di Safari** (27/09, RESIDUI §124): `safari-status-bar` (62) in testa e
+`safari-toolbar` (86) in coda — cioè sono **148 più alte del documento del kit** (i menu no: toolbar
+ancorata al fondo). ⚠ **In vista prototipo le barre sono FISSE** (direttiva dell'utente, 27/09): nel flusso restano due aree vuote,
+`status-bar-safe-area` (62) e `toolbar-safe-area` (86), e le due istanze sono gli **ultimi due figli**, `ABSOLUTE`,
+`STRETCH/MIN` e `STRETCH/MAX`, con `numberOfFixedChildren = 2` sul frame. ⚠ **Restano nelle tavole** (decisione dell'utente, 27/09): valutato di toglierle per tenere la tavola uguale al documento del kit, e scartato — il costo (148 da togliere nei confronti xs, due percorsi divergenti in «Select matching layers») è accettato. La toolbar resta visibile di default. Dietro la barra di stato c'è lo `Scroll Edge Effect - Soft` `Edge=Top` remoto (il vetro), gemello di quello `Edge=Bottom` della toolbar: a pagina ferma non si vede, si vede quando il contenuto ci scorre sotto. La toolbar ha `state=default` (86, pagina ferma) e `state=minimized` (50, la ridotta di Safari mentre si scorre): il prototipo non ha un trigger di scroll (`ON_SCROLL` rifiutato), quindi la ridotta si mostra, non si anima. In questo runtime `scrollBehavior` **non
+esiste** (solleva): il carrier è `numberOfFixedChildren`, che fissa i figli in cima alla pila dei layer. Una banda xs
+nuova si fa così, o la toolbar scorre via con la pagina. Un confronto d'altezza xs col kit toglie quei 148, o accusa ogni pagina; lo stress test non se ne
+accorge perché lavora sulla differenza fra due larghezze. **Larghezze di verifica**, non bande: **375** (prima in
+Italia, 15,1%) e **360** (pavimento Android) sotto xs, **1920** (primo desktop, 22,1%) sopra lg. ⚠ Da sm in su il
+container è fisso: allargare la board **non cambia nessuna altezza** (misurato su 51 pagine su 51 fra 1334 e 1440,
+`tools/gate/sonda_altezze_larghezze.mjs`) e sposta solo sfondi e pattern a tutta pagina — la verifica di una
+migrazione di larghezza è «nessun nodo resta alla larghezza vecchia», non il cancello delle altezze. ⚠ E un nodo
+**spento** legge `FIXED` alla larghezza vecchia anche quando la main è `FILL` (`heading` di `content-cards`): prima di
+correggerlo si guarda la main.
 
 ## Fatti kit misurati (header, non ri-derivare)
 
@@ -2540,7 +2656,7 @@ ripete è quella che si dimentica: va scritta come esempio, non come principio.*
 
 > ⚠ **E il COLORE di una tavola è un vocabolario: riusarlo su un'altra tassonomia fa mentire la
 > tavola.** La palette di documentazione ha una famiglia per ogni tier di COMPONENTE
-> (`tier/{public,internal,atom,structure,content,example}/{surface,border,pill,label}`), quindi una
+> (`tier/{public,internal,atom,structure,content,documentation}/{surface,border,pill,label}`), quindi una
 > card verde dice «questo è un COMPONENT» anche su una tavola che parla d'altro. Costruendo la
 > sezione `Tokens` (18/09) clonando `Tassonomia`, le sei card hanno portato i sei colori dei tier
 > dei componenti sopra i tre tier dei TOKEN: neutralizzate su `tier/lane/{surface,border}`. *È la
@@ -2573,7 +2689,7 @@ I quindici (`abstract_my-poste` si è aggiunto il 12/09): `accordion_posteid-cr
 `button-default_on-color` · `card-bg-config-01_stretch` · `card-default_call` ·
 `card-default_icon` · `card-default_news` · `card-detailed-bg_stretch` ·
 `card-picture_mosaic` · `card-picture_mosaic_stretch` · `card-picture_stretch` ·
-`card-reactive_icon` · `footer_milano-cortina` · `media_wizard` · `abstract_my-poste`.
+`card-reactive_icon` · `footer_co-branding` · `media_wizard` · `abstract_my-poste`.
 
 ## Quando serve davvero una variabile, una variante, un nome (06/09) — la regola
 
@@ -2668,7 +2784,10 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > main pinnata `lg`, risolvono invece la banda del frame. Quindi un pin di **presentazione** sulla main
 > (quello che serve solo a far vedere la tavola) finisce addosso a chiunque componga da lì in poi: va sul
 > **contenitore padre** (`sample tray`, `campione`), direttiva dell'utente del 24/09. Il pin **coerente
-> con l'asse** della variante (`breakpoint=md` → `md`) invece resta: è ciò che rende la variante uguale a
+> con l'asse** della variante (`breakpoint=md` → `md`) invece resta ⚠ **tranne sulla variante PIÙ ALTA quando il set non
+> ha tutte le bande** (25/09): `md` di un set senza `lg` serve anche lg, e il suo pin si stampava sulle istanze lg —
+> 19 varianti in 7 set; il pin di anteprima di quella variante va sul **set**, e le istanze nuove risolvono la cornice.
+> Negli altri casi il pin coerente resta, perché è ciò che rende la variante uguale a
 > sé stessa ovunque la si trascini. *La frase che stava qui — «un'istanza NON eredita i modi espliciti
 > della propria variante» — descriveva le istanze vecchie di `panel` ed era falsa come regola.* Da qui in
 > giù vale per le istanze **senza** pin: Ne discende il predicato che dice se un
@@ -2677,6 +2796,13 @@ Questa e' la contraddizione che il giro ha sciolto. Un morsetto (`min`/`maxWidth
 > della banda giusta — l'asse portava la sola larghezza di anteprima, e venti varianti sono
 > diventate cinque a cancello identico. *Affiancare le varianti fa vedere `16/24/24/24` e sembra
 > che a dirlo sia l'asse: a dirlo è il carrier, e la variante lo sta solo accompagnando.*
+
+> ⚠⚠ **«Identiche salvo la larghezza» va provato su TUTTI i campi di layout, altezze comprese** (25/09, RESIDUI §121):
+> un confronto su struttura, token, testi e allineamenti ha dato per gemelle coppie che differivano per un'altezza
+> `FIXED` (il pavimento dell'equalizzazione), un `minHeight`, un `maxHeight` di troncamento, un peso di crescita o un
+> `minWidth`/`maxWidth` legato — e fonderle ha mosso quattro bande. E lo `swapComponent` fra due varianti perde gli
+> override chiavati sugli id dei figli (testi) e **parcheggia** il contenuto degli slot se le property slot differiscono:
+> si trasferiscono property, testi e visibilità per posizione, e si verifica la firma in una chiamata pulita.
 
 > ⚠ **E una coppia di varianti identiche non autorizza un collasso: il collasso è
 > dell'ASSE, non della coppia.** Se `md == lg` in **tre gruppi su sei**, collassare dà cinque

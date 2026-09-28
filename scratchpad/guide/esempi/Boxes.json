@@ -1,0 +1,316 @@
+[
+  {
+    "guida": "box-message-frame",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "box-message-frame",
+      "valori": {
+        "type": "H",
+        "breakpoint": "sm"
+      },
+      "larghezza": 458
+    },
+    "nota": "type=H sm stretto a 458 px (la larghezza del type=V): il testo va a capo ogni due parole."
+  },
+  {
+    "guida": "box-message-frame",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "box-message-frame",
+          "valori": {
+            "type": "H",
+            "breakpoint": "xs"
+          },
+          "testi": {
+            "Title": "Orari degli uffici",
+            "Details": "Gli uffici postali sono aperti dal lunedì al venerdì fino alle 19:05."
+          },
+          "annidati": {
+            "link": {
+              "Label": "Trova l’ufficio"
+            }
+          }
+        },
+        {
+          "set": "box-message-frame",
+          "valori": {
+            "type": "H",
+            "breakpoint": "xs"
+          },
+          "testi": {
+            "Title": "Nuova app Poste Italiane",
+            "Details": "Scopri le nuove funzioni dell’app per gestire i tuoi servizi."
+          },
+          "annidati": {
+            "link": {
+              "Label": "Scopri l’app"
+            }
+          }
+        },
+        {
+          "set": "box-message-frame",
+          "valori": {
+            "type": "H",
+            "breakpoint": "xs"
+          },
+          "testi": {
+            "Title": "Documento in scadenza",
+            "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+          },
+          "annidati": {
+            "link": {
+              "Label": "Aggiorna il documento"
+            }
+          }
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "Tre avvisi di servizio impilati: nessuno spicca."
+  },
+  {
+    "guida": "box-message-frame",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "box-message-frame",
+          "valori": {
+            "type": "H",
+            "breakpoint": "xs"
+          },
+          "testi": {
+            "Title": "Documento in scadenza",
+            "Details": "Il tuo documento d’identità scade il 30 ottobre: aggiornalo per continuare a operare sul conto."
+          },
+          "nascondi": [
+            "link"
+          ],
+          "altezza": 172
+        },
+        {
+          "pezzi": [
+            {
+              "titolo": "    ",
+              "stile": "body/medium/regular"
+            },
+            {
+              "pezzi": [
+                {
+                  "set": "button-solid",
+                  "valori": {
+                    "Type": "primary",
+                    "State": "enabled",
+                    "Size": "xs",
+                    "Label Text": "Aggiorna",
+                    "Has Icon": false
+                  }
+                },
+                {
+                  "set": "button-solid",
+                  "valori": {
+                    "Size": "xs",
+                    "State": "enabled",
+                    "Type": "secondary",
+                    "Label Text": "Ricordamelo dopo",
+                    "Has Icon": false
+                  }
+                }
+              ],
+              "direzione": "HORIZONTAL",
+              "gap": 8,
+              "larghezza": 324
+            }
+          ],
+          "gap": 0
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": -324
+    },
+    "nota": "Il link dello slot spento e due button-solid xs sovrapposti al box (gap negativo): lo slot Action non si riempie da property."
+  },
+  {
+    "guida": "box-message-head-my-poste",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "box-message-head-my-poste",
+      "valori": {
+        "has-CTA": true,
+        "breakpoint": "lg-sm"
+      },
+      "testi": {
+        "Consultant Title": "Anna Rita Aversano",
+        "Consultant Name": "Il tuo consulente finanziario"
+      }
+    },
+    "nota": "Ruolo e nome scambiati con override di testo."
+  },
+  {
+    "guida": "box-message-head-my-poste",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "box-message-head-my-poste",
+      "valori": {
+        "has-CTA": true,
+        "breakpoint": "lg-sm"
+      },
+      "annidati": {
+        "button-default": {
+          "Label Text": "Scopri"
+        }
+      }
+    },
+    "nota": "La label del button-default annidato a «Scopri»."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "box-message-rack-payment-card",
+      "valori": {
+        "show-row-2": true
+      },
+      "larghezza": 480,
+      "annidati": {
+        "link": {
+          "Label": "Blocca la carta"
+        }
+      }
+    },
+    "nota": "La freccia della riga riceve una label («Blocca la carta»): diventa un secondo comando."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "segnaposto": "Colonna della griglia",
+          "larghezza": 480,
+          "altezza": 32
+        },
+        {
+          "set": "box-message-rack-payment-card",
+          "valori": {
+            "show-row-2": true
+          },
+          "riempi": true
+        }
+      ],
+      "larghezza": 480,
+      "gap": 8
+    },
+    "nota": "Segnaposto della colonna sopra la carta a larghezza piena."
+  },
+  {
+    "guida": "box-rack",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "segnaposto": "Colonna della griglia",
+          "larghezza": 480,
+          "altezza": 32
+        },
+        {
+          "set": "box-message-rack-payment-card",
+          "valori": {
+            "show-row-2": true
+          },
+          "larghezza": 300
+        }
+      ],
+      "larghezza": 480,
+      "gap": 8
+    },
+    "nota": "La stessa carta fissata a 300 px sotto la stessa colonna."
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "pezzi": [
+            {
+              "set": "password-requirement",
+              "valori": {
+                "state": "met",
+                "Text": "Lunghezza da 8 a 16 caratteri"
+              }
+            },
+            {
+              "set": "password-requirement",
+              "valori": {
+                "state": "unmet",
+                "Text": "Almeno un carattere speciale fra quelli ammessi: ! ? @ # $ % & *"
+              },
+              "larghezza": 260
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "gap": 16
+        },
+        {
+          "pezzi": [
+            {
+              "set": "password-requirement",
+              "valori": {
+                "state": "unmet",
+                "Text": "Almeno un numero"
+              }
+            },
+            {
+              "set": "password-requirement",
+              "valori": {
+                "state": "unmet",
+                "Text": "Almeno una lettera maiuscola"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "gap": 16
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "Un requisito lungo su due righe accanto a uno corto, larghezze libere: la griglia si rompe."
+  },
+  {
+    "guida": "password-requirement",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "password-requirement",
+          "valori": {
+            "state": "unmet",
+            "Text": "Almeno una lettera maiuscola"
+          }
+        },
+        {
+          "set": "password-requirement",
+          "valori": {
+            "state": "unmet",
+            "Text": "Almeno un numero"
+          }
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "La stessa lista senza il requisito già soddisfatto."
+  }
+]

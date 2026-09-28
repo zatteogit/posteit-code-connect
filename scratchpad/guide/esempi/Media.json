@@ -1,0 +1,188 @@
+[
+  {
+    "guida": "embed-video",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 304,
+          "altezza": 171
+        },
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 208,
+          "altezza": 117
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16,
+      "allinea": "fine"
+    },
+    "nota": "Due player a due larghezze, entrambi 16:9: l’altezza segue la larghezza."
+  },
+  {
+    "guida": "embed-video",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 304,
+          "altezza": 171
+        },
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 208,
+          "altezza": 171
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16,
+      "allinea": "fine"
+    },
+    "nota": "Stesse due larghezze con l’altezza fissata a 171: il secondo player non è più 16:9."
+  },
+  {
+    "guida": "embed-video",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Come spedire un pacco con Poste Delivery",
+          "stile": "heading/title-small-h3"
+        },
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 480,
+          "altezza": 270
+        },
+        {
+          "set": "link",
+          "valori": {
+            "Label": "Trascrizione del video",
+            "Has Icon": false,
+            "State": "enabled"
+          }
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Titolo h3 sopra, player, link «Trascrizione del video» sotto (etichetta del kit)."
+  },
+  {
+    "guida": "embed-video",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "embed-video",
+          "valori": {
+            "show-play": true,
+            "show-controls": false
+          },
+          "larghezza": 480,
+          "altezza": 270
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Il solo player, senza titolo né trascrizione."
+  },
+  {
+    "guida": "media",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "set": "media_wizard",
+      "valori": {
+        "layout": "media",
+        "image-size": "small",
+        "has-button": false,
+        "breakpoint": "xs"
+      }
+    },
+    "nota": "media_wizard a xs: illustrazione sotto il testo, in colonna."
+  },
+  {
+    "guida": "media",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "media",
+      "valori": {},
+      "modo": "xs",
+      "larghezza": 336
+    },
+    "nota": "media al modo xs e largo 336: il testo resta affiancato e schiacciato."
+  },
+  {
+    "guida": "media",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "media_wizard",
+      "valori": {
+        "layout": "grid",
+        "image-size": "large",
+        "has-button": true,
+        "breakpoint": "xs"
+      }
+    },
+    "nota": "media_wizard grid a xs con il solo bottone «Partecipa»."
+  },
+  {
+    "guida": "media",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "media_wizard",
+          "valori": {
+            "layout": "grid",
+            "image-size": "large",
+            "has-button": true,
+            "breakpoint": "xs"
+          }
+        },
+        {
+          "set": "button-solid",
+          "valori": {
+            "Label Text": "Scopri di più",
+            "Type": "secondary",
+            "Size": "xs",
+            "Has Icon": false
+          }
+        }
+      ],
+      "gap": -8,
+      "allinea": "centro"
+    },
+    "nota": "Lo stesso blocco con un secondo bottone «Scopri di più» composto sotto."
+  }
+]

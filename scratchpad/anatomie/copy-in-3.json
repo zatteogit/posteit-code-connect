@@ -1,0 +1,2139 @@
+[
+ {
+  "id": "24036:167188",
+  "page": "Toggles",
+  "key": "toggle-element-checkbox-radio",
+  "desc": {
+   "id": "24036:167198",
+   "t": "Il segno del controllo: radio e checkbox selezionati, checkbox vuoto con errore."
+  },
+  "parts": [
+   {
+    "tid": "24036:167277",
+    "titolo": "1 · Container",
+    "xid": "24036:167278",
+    "testo": "18×18 col bordo 1: type=radio tondo, checkbox quadrato con raggio 4."
+   },
+   {
+    "tid": "24036:167280",
+    "titolo": "2 · Segno",
+    "xid": "24036:167281",
+    "testo": "Con selected=true: pallino blu nel radio, fondo blu con la spunta nel checkbox."
+   },
+   {
+    "tid": "24036:167283",
+    "titolo": "3 · Errore",
+    "xid": "24036:167284",
+    "testo": "error=true colora di rosso il bordo. Con state=disabled non esiste."
+   }
+  ]
+ },
+ {
+  "id": "23837:1041",
+  "page": "Toggles",
+  "key": "square-control",
+  "desc": {
+   "id": "23837:1051",
+   "t": "Il controllo a tile."
+  },
+  "parts": [
+   {
+    "tid": "23837:1141",
+    "titolo": "1 · Tile",
+    "xid": "23837:1142",
+    "testo": "168×126 con ratio=4-3, 2:1 con l’altra. Fondo azzurro, bordo grigio, raggio 8."
+   },
+   {
+    "tid": "23837:1144",
+    "titolo": "2 · Icona",
+    "xid": "23837:1145",
+    "testo": "22×22 in alto a sinistra."
+   },
+   {
+    "tid": "23837:1147",
+    "titolo": "3 · Label",
+    "xid": "23837:1148",
+    "testo": "16/24 bold in basso, in Label."
+   },
+   {
+    "tid": "23837:1150",
+    "titolo": "4 · Selezione",
+    "xid": "23837:1151",
+    "testo": "state=selected porta il bordo blu. selection sceglie fra scelta singola e multipla."
+   }
+  ]
+ },
+ {
+  "id": "23837:38",
+  "page": "Selects",
+  "key": "select",
+  "desc": {
+   "id": "23837:48",
+   "t": "La tendina."
+  },
+  "parts": [
+   {
+    "tid": "23837:146",
+    "titolo": "1 · Label",
+    "xid": "23837:147",
+    "testo": "14/24 in una riga da 28. show-label la spegne."
+   },
+   {
+    "tid": "23837:149",
+    "titolo": "2 · Campo",
+    "xid": "23837:150",
+    "testo": "Alto 40, bordo inferiore grigio, blu da aperto e negli esiti. content sceglie fra value e placeholder."
+   },
+   {
+    "tid": "23837:152",
+    "titolo": "3 · Chevron",
+    "xid": "23837:153",
+    "testo": "Icona expand-more 20×20, a destra del campo."
+   },
+   {
+    "tid": "23837:155",
+    "titolo": "4 · Supporting text",
+    "xid": "23837:156",
+    "testo": "12/18 corsivo sotto il campo, con has-supporting-text."
+   }
+  ]
+ },
+ {
+  "id": "23837:157",
+  "page": "Sliders",
+  "key": "slider",
+  "desc": {
+   "id": "23837:167",
+   "t": "Il cursore."
+  },
+  "parts": [
+   {
+    "tid": "23837:255",
+    "titolo": "1 · Track",
+    "xid": "23837:256",
+    "testo": "L’intervallo intero: spesso 4, raggio pieno, full width sulla colonna."
+   },
+   {
+    "tid": "23837:258",
+    "titolo": "2 · Riempimento",
+    "xid": "23837:259",
+    "testo": "Dal minimo al thumb, spesso 6. value lo porta a 0, 25, 50, 75 o 100."
+   },
+   {
+    "tid": "23837:261",
+    "titolo": "3 · Thumb",
+    "xid": "23837:262",
+    "testo": "Tondo 24×24 blu primario, sulla fine del riempimento. Da disabilitato (state) si spegne col track."
+   }
+  ]
+ },
+ {
+  "id": "24036:164969",
+  "page": "Sliders",
+  "key": ".slider-item-label-container",
+  "desc": {
+   "id": "24036:164979",
+   "t": "La bolla col valore del cursore, sopra il pomello."
+  },
+  "parts": [
+   {
+    "tid": "24036:165051",
+    "titolo": "1 · Bolla",
+    "xid": "24036:165052",
+    "testo": "Largo 41 e alto 28, senza fondo: sta sopra il pomello e ne segue la posizione."
+   },
+   {
+    "tid": "24036:165054",
+    "titolo": "2 · Valore",
+    "xid": "24036:165055",
+    "testo": "14/20 al centro. Il testo sta in value."
+   }
+  ]
+ },
+ {
+  "id": "24036:165056",
+  "page": "Sliders",
+  "key": ".slider-item-track",
+  "desc": {
+   "id": "24036:165066",
+   "t": "La traccia del cursore: strato percorso, strato di fondo e percorso da disabilitato."
+  },
+  "parts": [
+   {
+    "tid": "24036:165146",
+    "titolo": "1 · Percorso",
+    "xid": "24036:165147",
+    "testo": "active=true: spesso 6, blu primario, raggio pieno. Va dal minimo al pomello."
+   },
+   {
+    "tid": "24036:165149",
+    "titolo": "2 · Fondo",
+    "xid": "24036:165150",
+    "testo": "active=false: spesso 4, grigio chiaro, tutto l’intervallo."
+   },
+   {
+    "tid": "24036:165152",
+    "titolo": "3 · Disabilitata",
+    "xid": "24036:165153",
+    "testo": "state=disabled: il percorso resta blu, come nel kit; si spegne solo il pomello."
+   }
+  ]
+ },
+ {
+  "id": "24036:165154",
+  "page": "Sliders",
+  "key": ".slider-item",
+  "desc": {
+   "id": "24036:165164",
+   "t": "Il pomello del cursore, attivo, disabilitato e col valore."
+  },
+  "parts": [
+   {
+    "tid": "24036:165243",
+    "titolo": "1 · Pomello",
+    "xid": "24036:165244",
+    "testo": "24×24 tondo, blu primario."
+   },
+   {
+    "tid": "24036:165246",
+    "titolo": "2 · Disabilitato",
+    "xid": "24036:165247",
+    "testo": "state=disabled lo fa grigio."
+   },
+   {
+    "tid": "24036:165249",
+    "titolo": "3 · Valore",
+    "xid": "24036:165250",
+    "testo": "valued=true mostra sopra la bolla col valore."
+   }
+  ]
+ },
+ {
+  "id": "23837:1152",
+  "page": "Uploads",
+  "key": "file-upload",
+  "desc": {
+   "id": "23837:1162",
+   "t": "L’area di caricamento."
+  },
+  "parts": [
+   {
+    "tid": "23837:1267",
+    "titolo": "1 · Area",
+    "xid": "23837:1268",
+    "testo": "Fondo grigio chiaro, padding 16. Con state=uploading si riempie d’azzurro fino alla percentuale."
+   },
+   {
+    "tid": "23837:1270",
+    "titolo": "2 · Bordo",
+    "xid": "23837:1271",
+    "testo": "Tratteggio 2 blu primario."
+   },
+   {
+    "tid": "23837:1273",
+    "titolo": "3 · Illustrazione",
+    "xid": "23837:1274",
+    "testo": "ico-upload 62×48, centrata in alto."
+   },
+   {
+    "tid": "23837:1276",
+    "titolo": "4 · Testo",
+    "xid": "23837:1277",
+    "testo": "16/24 centrato: «Trascina qui il documento oppure». In caricamento mostra percentuale e nome del file."
+   },
+   {
+    "tid": "23837:1279",
+    "titolo": "5 · Bottone",
+    "xid": "23837:1280",
+    "testo": "button-solid xs «Carica», 24 sopra; «Annulla» durante il caricamento."
+   }
+  ]
+ },
+ {
+  "id": "24036:172086",
+  "page": "Headers",
+  "key": "header",
+  "desc": {
+   "id": "24036:172096",
+   "t": "La testata a logged-user=yes, area=public, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172253",
+    "titolo": "1 · Barra in alto",
+    "xid": "24036:172254",
+    "testo": "Alta 44, azzurra. show-top-bar la toglie: è la testata delle landing."
+   },
+   {
+    "tid": "24036:172256",
+    "titolo": "2 · Voci",
+    "xid": "24036:172257",
+    "testo": ".top-menu-item a sinistra: Privati, Imprese e le altre sezioni del sito."
+   },
+   {
+    "tid": "24036:172259",
+    "titolo": "3 · Azioni",
+    "xid": "24036:172260",
+    "testo": ".top-menu-action a destra; show-assistance accende Assistenza."
+   },
+   {
+    "tid": "24036:172262",
+    "titolo": "4 · Utente",
+    "xid": "24036:172263",
+    "testo": ".user con logged-user=yes, accanto alla campanella delle notifiche."
+   },
+   {
+    "tid": "24036:172265",
+    "titolo": "5 · Barra gialla",
+    "xid": "24036:172266",
+    "testo": "Alta 52 a xs, 64 da sm."
+   },
+   {
+    "tid": "24036:172268",
+    "titolo": "6 · Menu",
+    "xid": "24036:172269",
+    "testo": "hamburger a sinistra, con show-menu."
+   },
+   {
+    "tid": "24036:172271",
+    "titolo": "7 · Logo",
+    "xid": "24036:172272",
+    "testo": "Marchio Poste al centro, largo 150 a xs e 194 da sm."
+   },
+   {
+    "tid": "24036:172274",
+    "titolo": "8 · Cerca",
+    "xid": "24036:172275",
+    "testo": "search a destra, con show-search."
+   },
+   {
+    "tid": "24036:172277",
+    "titolo": "9 · Varianti",
+    "xid": "24036:172278",
+    "testo": "area sceglie public, my o vol; sticky-cta=yes aggiunge la barra con la CTA."
+   }
+  ]
+ },
+ {
+  "id": "24036:167586",
+  "page": "Headers",
+  "key": ".top-menu-item",
+  "desc": {
+   "id": "24036:167596",
+   "t": "La voce della barra in alto di header, attiva e a riposo."
+  },
+  "parts": [
+   {
+    "tid": "24036:167689",
+    "titolo": "1 · Label",
+    "xid": "24036:167690",
+    "testo": "16/26 semibold, 12 ai lati. Il testo sta in label."
+   },
+   {
+    "tid": "24036:167692",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:167693",
+    "testo": "Filetto blu da 3 sotto la voce, con active=true."
+   },
+   {
+    "tid": "24036:167695",
+    "titolo": "3 · Freccia",
+    "xid": "24036:167696",
+    "testo": "24×24, con has-dropdown: la voce apre un pannello."
+   }
+  ]
+ },
+ {
+  "id": "24036:167697",
+  "page": "Headers",
+  "key": ".top-menu-action",
+  "desc": {
+   "id": "24036:167707",
+   "t": "L’azione della barra in alto di header, a type=azione."
+  },
+  "parts": [
+   {
+    "tid": "24036:167787",
+    "titolo": "1 · Icona",
+    "xid": "24036:167788",
+    "testo": "24×24, si sceglie con Icon."
+   },
+   {
+    "tid": "24036:167790",
+    "titolo": "2 · Label",
+    "xid": "24036:167791",
+    "testo": "16/32 semibold, 8 dall’icona. Il testo sta in Label; la property label la spegne."
+   },
+   {
+    "tid": "24036:167793",
+    "titolo": "3 · Tipo",
+    "xid": "24036:167794",
+    "testo": "type=azione mostra la label solo da lg, login già da sm."
+   }
+  ]
+ },
+ {
+  "id": "24036:167795",
+  "page": "Headers",
+  "key": ".user",
+  "desc": {
+   "id": "24036:167805",
+   "t": "Il bollino utente di header, a position=main."
+  },
+  "parts": [
+   {
+    "tid": "24036:167888",
+    "titolo": "1 · Anello",
+    "xid": "24036:167889",
+    "testo": "32×32, spessore 4: il tratto blu mostra quanto è completo il profilo."
+   },
+   {
+    "tid": "24036:167891",
+    "titolo": "2 · Iniziale",
+    "xid": "24036:167892",
+    "testo": "Disco bianco da 24 con l’iniziale, 16 semibold."
+   },
+   {
+    "tid": "24036:167894",
+    "titolo": "3 · Nome",
+    "xid": "24036:167895",
+    "testo": "16 semibold, 8 dal bollino. Il testo sta in label; position sceglie top o main."
+   }
+  ]
+ },
+ {
+  "id": "23848:1042",
+  "page": "Headers",
+  "key": "navbar-object",
+  "desc": {
+   "id": "23848:1052",
+   "t": "Il comando della navbar, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1139",
+    "titolo": "1 · Tondo",
+    "xid": "23848:1140",
+    "testo": "32 con icon=round: giallo chiaro da sm, trasparente a xs."
+   },
+   {
+    "tid": "23848:1142",
+    "titolo": "2 · Icona",
+    "xid": "23848:1143",
+    "testo": "24×24, scelta con Icon Type."
+   },
+   {
+    "tid": "23848:1145",
+    "titolo": "3 · Label",
+    "xid": "23848:1146",
+    "testo": "16/32 semibold, 8 dall’icona. Has Label la accende."
+   },
+   {
+    "tid": "23848:1148",
+    "titolo": "4 · Sottolineatura",
+    "xid": "23848:1149",
+    "testo": "2 px scura, in hover."
+   }
+  ]
+ },
+ {
+  "id": "24036:172279",
+  "page": "Headers",
+  "key": "header-cart-bar",
+  "desc": {
+   "id": "24036:172289",
+   "t": "La barra del carrello sotto header, a state=open, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172390",
+    "titolo": "1 · Pannello",
+    "xid": "24036:172391",
+    "testo": "Blu primario, 14 ai lati, dentro il container della pagina."
+   },
+   {
+    "tid": "24036:172393",
+    "titolo": "2 · Titolo",
+    "xid": "24036:172394",
+    "testo": "16/20 bianco: «Stai acquistando:» regular e il prodotto in bold."
+   },
+   {
+    "tid": "24036:172396",
+    "titolo": "3 · Segno",
+    "xid": "24036:172397",
+    "testo": "Più o meno a destra: apre e chiude il riepilogo con state."
+   },
+   {
+    "tid": "24036:172399",
+    "titolo": "4 · Riepilogo",
+    "xid": "24036:172400",
+    "testo": "Solo con state=open: le voci di costo in riga, 24 fra loro, 16 sopra e sotto."
+   }
+  ]
+ },
+ {
+  "id": "23848:1685",
+  "page": "Footer",
+  "key": "footer",
+  "desc": {
+   "id": "23848:1695",
+   "t": "Il footer del sito, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1977",
+    "titolo": "1 · Top band",
+    "xid": "23848:1978",
+    "testo": "Giallo Poste, 24 sopra e sotto. show-top-band la accende."
+   },
+   {
+    "tid": "23848:1980",
+    "titolo": "2 · Logo",
+    "xid": "23848:1981",
+    "testo": "8 sopra e sotto."
+   },
+   {
+    "tid": "23848:1983",
+    "titolo": "3 · Social",
+    "xid": "23848:1984",
+    "testo": "La barra social, 32 dal logo."
+   },
+   {
+    "tid": "23848:1986",
+    "titolo": "4 · Colonne link",
+    "xid": "23848:1987",
+    "testo": "Le sezioni di link, ognuna col suo titolo. A xs diventano accordion."
+   },
+   {
+    "tid": "23848:1989",
+    "titolo": "5 · Sezione azzurra",
+    "xid": "23848:1990",
+    "testo": "Fondo azzurro, 24 sopra e sotto. C’è sempre."
+   },
+   {
+    "tid": "23848:1992",
+    "titolo": "6 · Marchio",
+    "xid": "23848:1993",
+    "testo": "«Crescere sostenibili»: grigio di proposito, è deprecato."
+   },
+   {
+    "tid": "23848:1995",
+    "titolo": "7 · Note legali",
+    "xid": "23848:1996",
+    "testo": "Copyright e link legali, 8 fra le righe."
+   }
+  ]
+ },
+ {
+  "id": "24036:173043",
+  "page": "Footer",
+  "key": ".footer-accordion",
+  "desc": {
+   "id": "24036:173053",
+   "t": "Il contenitore dell’accordion del footer, con cinque voci chiuse."
+  },
+  "parts": [
+   {
+    "tid": "24036:173166",
+    "titolo": "1 · Voce",
+    "xid": "24036:173167",
+    "testo": "footer-accordion-item, chiusa: il più a sinistra e la label."
+   },
+   {
+    "tid": "24036:173169",
+    "titolo": "2 · Slot Items",
+    "xid": "24036:173170",
+    "testo": "Accetta solo footer-accordion-item, una per gruppo di link. Lo porta footer: non si compone da solo."
+   }
+  ]
+ },
+ {
+  "id": "24036:172401",
+  "page": "Footer",
+  "key": "footer_milano-cortina",
+  "desc": {
+   "id": "24036:172411",
+   "t": "Il footer con la partnership Milano Cortina 2026, a breakpoint=sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172584",
+    "titolo": "1 · Sezione gialla",
+    "xid": "24036:172585",
+    "testo": "24 sopra e sotto: link a sinistra, partnership a destra, 62 fra le colonne."
+   },
+   {
+    "tid": "24036:172587",
+    "titolo": "2 · Link",
+    "xid": "24036:172588",
+    "testo": "footer-accordion-item, uno per gruppo di link."
+   },
+   {
+    "tid": "24036:172590",
+    "titolo": "3 · Social",
+    "xid": "24036:172591",
+    "testo": ".footer-social-bar sotto la label «Seguici su:»."
+   },
+   {
+    "tid": "24036:172593",
+    "titolo": "4 · Partnership",
+    "xid": "24036:172594",
+    "testo": "Marchio Milano Cortina 2026, 210 da sm e 260 a xs. È un placeholder in attesa dell’asset."
+   },
+   {
+    "tid": "24036:172596",
+    "titolo": "5 · Sezione azzurra",
+    "xid": "24036:172597",
+    "testo": "24 sopra e sotto, sempre presente."
+   },
+   {
+    "tid": "24036:172599",
+    "titolo": "6 · Marchio",
+    "xid": "24036:172600",
+    "testo": "«Crescere sostenibili»: grigio di proposito, è deprecato."
+   },
+   {
+    "tid": "24036:172602",
+    "titolo": "7 · Copyright",
+    "xid": "24036:172603",
+    "testo": "Copyright e link legali, 8 fra le righe."
+   }
+  ]
+ },
+ {
+  "id": "24036:172604",
+  "page": "Footer",
+  "key": "footer-accordion-item",
+  "desc": {
+   "id": "24036:172614",
+   "t": "La voce dell’accordion del footer, chiusa e aperta."
+  },
+  "parts": [
+   {
+    "tid": "24036:172715",
+    "titolo": "1 · Segno",
+    "xid": "24036:172716",
+    "testo": "24×24 nero a sinistra: più da chiusa, meno con state=open."
+   },
+   {
+    "tid": "24036:172718",
+    "titolo": "2 · Label",
+    "xid": "24036:172719",
+    "testo": "16/20 regular, 24 dal bordo sinistro. Il testo sta in label."
+   },
+   {
+    "tid": "24036:172721",
+    "titolo": "3 · Slot Items",
+    "xid": "24036:172722",
+    "testo": "I footer-link del gruppo, solo con state=open: 8 sopra, 16 sotto."
+   }
+  ]
+ },
+ {
+  "id": "24036:172723",
+  "page": "Footer",
+  "key": "footer-link",
+  "desc": {
+   "id": "24036:172733",
+   "t": "Il link di una colonna del footer."
+  },
+  "parts": [
+   {
+    "tid": "24036:172805",
+    "titolo": "1 · Label",
+    "xid": "24036:172806",
+    "testo": "14/22 regular. Il testo sta in Label."
+   },
+   {
+    "tid": "24036:172808",
+    "titolo": "2 · Riga",
+    "xid": "24036:172809",
+    "testo": "Alta 36, 7 sopra e sotto. Va nelle colonne del footer o nello slot Items di footer-accordion-item."
+   }
+  ]
+ },
+ {
+  "id": "24036:172810",
+  "page": "Footer",
+  "key": "footer-social-link",
+  "desc": {
+   "id": "24036:172820",
+   "t": "Il link a un canale social del footer, a network=facebook, linkedin e instagram."
+  },
+  "parts": [
+   {
+    "tid": "24036:172902",
+    "titolo": "1 · Disco",
+    "xid": "24036:172903",
+    "testo": "32×32 tondo, blu primario, col glifo bianco del canale."
+   },
+   {
+    "tid": "24036:172905",
+    "titolo": "2 · Canale",
+    "xid": "24036:172906",
+    "testo": "network sceglie facebook, twitter, linkedin, youtube o instagram."
+   }
+  ]
+ },
+ {
+  "id": "24036:172907",
+  "page": "Footer",
+  "key": ".footer-social-bar",
+  "desc": {
+   "id": "24036:172917",
+   "t": "Il gruppo dei canali social del footer, a layout=horizontal e horizontal-padded."
+  },
+  "parts": [
+   {
+    "tid": "24036:173035",
+    "titolo": "1 · Canale",
+    "xid": "24036:173036",
+    "testo": "footer-social-link nello slot Items, da uno a cinque."
+   },
+   {
+    "tid": "24036:173038",
+    "titolo": "2 · Spaziatura",
+    "xid": "24036:173039",
+    "testo": "10 fra i canali in riga, 6 in colonna con layout=vertical."
+   },
+   {
+    "tid": "24036:173041",
+    "titolo": "3 · Rientri",
+    "xid": "24036:173042",
+    "testo": "horizontal-padded aggiunge 16 sopra e 10 sotto."
+   }
+  ]
+ },
+ {
+  "id": "23848:443",
+  "page": "Tabs",
+  "key": "tab",
+  "desc": {
+   "id": "23848:453",
+   "t": "La barra dei tab, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:664",
+    "titolo": "1 · Tab item",
+    "xid": "23848:665",
+    "testo": "tab-tab-item nello slot Items, padding 12/20."
+   },
+   {
+    "tid": "23848:667",
+    "titolo": "2 · Label",
+    "xid": "23848:668",
+    "testo": "16 regular, blu primario. La selezionata ha sotto un filetto blu da 3."
+   },
+   {
+    "tid": "23848:670",
+    "titolo": "3 · Filetto di base",
+    "xid": "23848:671",
+    "testo": "1 px grigio sotto tutta la barra. align cambia l’allineamento dei tab."
+   }
+  ]
+ },
+ {
+  "id": "24036:167285",
+  "page": "Tabs",
+  "key": "tab-tab-item",
+  "desc": {
+   "id": "24036:167295",
+   "t": "La singola linguetta di tab, selezionata e a riposo."
+  },
+  "parts": [
+   {
+    "tid": "24036:167388",
+    "titolo": "1 · Label",
+    "xid": "24036:167389",
+    "testo": "16/23, blu primario, semibold da selezionata. Il testo sta in Label."
+   },
+   {
+    "tid": "24036:167391",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:167392",
+    "testo": "Filetto blu da 3 sotto la linguetta, solo con tab state=selected."
+   },
+   {
+    "tid": "24036:167394",
+    "titolo": "3 · Container",
+    "xid": "24036:167395",
+    "testo": "12 sopra e sotto, 20 ai lati. Has Icon accende l’icona a sinistra, Icon Type la sceglie."
+   }
+  ]
+ },
+ {
+  "id": "24036:167396",
+  "page": "Tabs",
+  "key": ".tab-line",
+  "desc": {
+   "id": "24036:167406",
+   "t": "Il filetto di base della barra delle linguette."
+  },
+  "parts": [
+   {
+    "tid": "24036:167474",
+    "titolo": "1 · Filetto",
+    "xid": "24036:167475",
+    "testo": "Alto 1, grigio, per tutta la larghezza della barra."
+   },
+   {
+    "tid": "24036:167477",
+    "titolo": "2 · Uso",
+    "xid": "24036:167478",
+    "testo": "Sta già dentro tab: non si compone a parte."
+   }
+  ]
+ },
+ {
+  "id": "23848:672",
+  "page": "Tabs",
+  "key": "tab-vertical",
+  "desc": {
+   "id": "23848:682",
+   "t": "La colonna dei tab verticali, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:830",
+    "titolo": "1 · Selezionata",
+    "xid": "23848:831",
+    "testo": "Fondo azzurro, raggio 8."
+   },
+   {
+    "tid": "23848:833",
+    "titolo": "2 · Voce",
+    "xid": "23848:834",
+    "testo": "tab-vertical-item, alta 40."
+   },
+   {
+    "tid": "23848:836",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:837",
+    "testo": "Le voci in colonna, 8 fra loro."
+   }
+  ]
+ },
+ {
+  "id": "24036:167479",
+  "page": "Tabs",
+  "key": "tab-vertical-item",
+  "desc": {
+   "id": "24036:167489",
+   "t": "La voce di tab-vertical, attiva, a riposo e in hover."
+  },
+  "parts": [
+   {
+    "tid": "24036:167578",
+    "titolo": "1 · Pallino",
+    "xid": "24036:167579",
+    "testo": "Blu, in uno spazio di 28 a sinistra; solo con state=active."
+   },
+   {
+    "tid": "24036:167581",
+    "titolo": "2 · Label",
+    "xid": "24036:167582",
+    "testo": "16/24 semibold. Il testo sta in label."
+   },
+   {
+    "tid": "24036:167584",
+    "titolo": "3 · Container",
+    "xid": "24036:167585",
+    "testo": "Alto 40, raggio 8. Fondo azzurro con state=hover e active, trasparente a default."
+   }
+  ]
+ },
+ {
+  "id": "23848:1264",
+  "page": "Drilldown menu",
+  "key": "drilldown-menu",
+  "desc": {
+   "id": "23848:1274",
+   "t": "Il menu a scomparsa (un livello), nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1394",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1395",
+    "testo": "22/30 bold, 24 ai lati."
+   },
+   {
+    "tid": "23848:1397",
+    "titolo": "2 · Voce",
+    "xid": "23848:1398",
+    "testo": "drilldown-item alta 40; la selezionata su fondo azzurro."
+   },
+   {
+    "tid": "23848:1400",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:1401",
+    "testo": "Le voci, 2 fra l’una e l’altra."
+   },
+   {
+    "tid": "23848:1403",
+    "titolo": "4 · Livello",
+    "xid": "23848:1404",
+    "testo": "drilldown-layer: bianco, 16 fra titolo e voci. Il menu li mette in fila nello slot Layers."
+   }
+  ]
+ },
+ {
+  "id": "24036:171970",
+  "page": "Drilldown menu",
+  "key": "drilldown-layer",
+  "desc": {
+   "id": "24036:171980",
+   "t": "Un livello del menu drilldown, content=custom, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172078",
+    "titolo": "1 · Heading",
+    "xid": "24036:172079",
+    "testo": "Bold 22/30, il testo sta in Heading."
+   },
+   {
+    "tid": "24036:172081",
+    "titolo": "2 · Slot Items",
+    "xid": "24036:172082",
+    "testo": "Le drilldown-item del livello, 2 fra una e l’altra."
+   },
+   {
+    "tid": "24036:172084",
+    "titolo": "3 · Contenuto",
+    "xid": "24036:172085",
+    "testo": "content sceglie il livello (root, category, detail); sections usa lo slot Sections, custom si compone."
+   }
+  ]
+ },
+ {
+  "id": "24036:176657",
+  "page": "Drilldown menu",
+  "key": "drilldown-section",
+  "desc": {
+   "id": "24036:176667",
+   "t": "La sezione del drilldown, tone default e dashboard, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176763",
+    "titolo": "1 · Slot Objects",
+    "xid": "24036:176764",
+    "testo": "Le drilldown-section-obj, un gruppo di voci ciascuna."
+   },
+   {
+    "tid": "24036:176766",
+    "titolo": "2 · Tone",
+    "xid": "24036:176767",
+    "testo": "tone sceglie la resa della sezione: default, dashboard, detail."
+   }
+  ]
+ },
+ {
+  "id": "24036:176567",
+  "page": "Drilldown menu",
+  "key": "drilldown-section-obj",
+  "desc": {
+   "id": "24036:176577",
+   "t": "Un gruppo di voci del drilldown con il suo titolo, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176652",
+    "titolo": "1 · Heading",
+    "xid": "24036:176653",
+    "testo": "Bold 22/30, il testo sta in Heading. heading=h4 più piccolo, none lo toglie."
+   },
+   {
+    "tid": "24036:176655",
+    "titolo": "2 · Slot Content",
+    "xid": "24036:176656",
+    "testo": "Le drilldown-item del gruppo, 2 fra una e l’altra, 16 sotto il gruppo."
+   }
+  ]
+ },
+ {
+  "id": "24036:176477",
+  "page": "Drilldown menu",
+  "key": "drilldown-item",
+  "desc": {
+   "id": "24036:176487",
+   "t": "La voce del menu drilldown, a riposo e aperta, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176559",
+    "titolo": "1 · Label",
+    "xid": "24036:176560",
+    "testo": "Semi Bold 16/24, il testo sta in label."
+   },
+   {
+    "tid": "24036:176562",
+    "titolo": "2 · Chevron",
+    "xid": "24036:176563",
+    "testo": "Freccia 24 che apre il livello successivo. chevron=no la toglie."
+   },
+   {
+    "tid": "24036:176565",
+    "titolo": "3 · Stato",
+    "xid": "24036:176566",
+    "testo": "state=active: la voce aperta, con fondo. state=hover al passaggio del mouse."
+   }
+  ]
+ },
+ {
+  "id": "24036:178863",
+  "page": "Drilldown menu",
+  "key": "drilldown-separator",
+  "desc": {
+   "id": "24036:178873",
+   "t": "Il separatore con etichetta del menu drilldown, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178939",
+    "titolo": "1 · Filetto",
+    "xid": "24036:178940",
+    "testo": "Linea 1 a tutta larghezza, 16 ai lati."
+   },
+   {
+    "tid": "24036:178942",
+    "titolo": "2 · Label",
+    "xid": "24036:178943",
+    "testo": "Regular 14/20 sopra il filetto, con il fondo del menu. Il testo sta in Label."
+   }
+  ]
+ },
+ {
+  "id": "23848:1150",
+  "page": "Offcanvas",
+  "key": "offcanvas",
+  "desc": {
+   "id": "23848:1160",
+   "t": "Il pannello laterale, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1253",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1254",
+    "testo": "28/42 bold. show-intro lo accende."
+   },
+   {
+    "tid": "23848:1256",
+    "titolo": "2 · Blocco",
+    "xid": "23848:1257",
+    "testo": "side-offcanvas-obj su fondo grigio chiaro, raggio 8, negli slot Primary items e Secondary items."
+   },
+   {
+    "tid": "23848:1259",
+    "titolo": "3 · Chiusura",
+    "xid": "23848:1260",
+    "testo": "Icona 24 con close-icon; close-disc la mette in un disco."
+   },
+   {
+    "tid": "23848:1262",
+    "titolo": "4 · Pannello",
+    "xid": "23848:1263",
+    "testo": "Bianco, largo 414."
+   }
+  ]
+ },
+ {
+  "id": "24036:180609",
+  "page": "Offcanvas",
+  "key": "offcanvas-assistenza-content",
+  "desc": {
+   "id": "24036:180619",
+   "t": "Il contenuto del pannello «Assistenza», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181342",
+    "titolo": "1 · Titolo",
+    "xid": "24036:181343",
+    "testo": "Bold 28/42."
+   },
+   {
+    "tid": "24036:181345",
+    "titolo": "2 · Approfondimenti",
+    "xid": "24036:181346",
+    "testo": "Due .offcanvas-item con un panel basic: accordion e link."
+   },
+   {
+    "tid": "24036:181348",
+    "titolo": "3 · Canali",
+    "xid": "24036:181349",
+    "testo": "Tre card-wizard basic, una per .offcanvas-item, 24 fra l’una e l’altra."
+   }
+  ]
+ },
+ {
+  "id": "24036:179036",
+  "page": "Offcanvas",
+  "key": "offcanvas-sites-panel-0",
+  "desc": {
+   "id": "24036:179046",
+   "t": "Il contenuto del pannello «I nostri siti», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:179129",
+    "titolo": "1 · Titolo",
+    "xid": "24036:179130",
+    "testo": "Bold 28/42."
+   },
+   {
+    "tid": "24036:179132",
+    "titolo": "2 · Voci",
+    "xid": "24036:179133",
+    "testo": "Una .offcanvas-item con le .menu-navigazione-item, 2 fra una e l’altra."
+   },
+   {
+    "tid": "24036:179135",
+    "titolo": "3 · Sito corrente",
+    "xid": "24036:179136",
+    "testo": "La voce del sito aperto, con state=active."
+   }
+  ]
+ },
+ {
+  "id": "24036:181350",
+  "page": "Offcanvas",
+  "key": "offcanvas-bacheca-content",
+  "desc": {
+   "id": "24036:181360",
+   "t": "Il contenuto del pannello «Bacheca», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181506",
+    "titolo": "1 · Titolo",
+    "xid": "24036:181507",
+    "testo": "Bold 28/42."
+   },
+   {
+    "tid": "24036:181509",
+    "titolo": "2 · CTA",
+    "xid": "24036:181510",
+    "testo": "button-solid primario Size=xs."
+   },
+   {
+    "tid": "24036:181512",
+    "titolo": "3 · Azioni",
+    "xid": "24036:181513",
+    "testo": "Elimina e ordinamento: due button-default xs sopra i messaggi."
+   },
+   {
+    "tid": "24036:181515",
+    "titolo": "4 · Messaggi",
+    "xid": "24036:181516",
+    "testo": "I messaggi come tile, uno sotto l’altro."
+   }
+  ]
+ },
+ {
+  "id": "24036:181517",
+  "page": "Offcanvas",
+  "key": "offcanvas-profilo-content",
+  "desc": {
+   "id": "24036:181527",
+   "t": "Il contenuto del pannello «Profilo», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181648",
+    "titolo": "1 · Intro",
+    "xid": "24036:181649",
+    "testo": "Regular 16/24, il testo di apertura."
+   },
+   {
+    "tid": "24036:181651",
+    "titolo": "2 · Link al profilo",
+    "xid": "24036:181652",
+    "testo": "link con icona a destra."
+   },
+   {
+    "tid": "24036:181654",
+    "titolo": "3 · Consulente",
+    "xid": "24036:181655",
+    "testo": "box-summary con il consulente, i contatti e il link per l’appuntamento."
+   },
+   {
+    "tid": "24036:181657",
+    "titolo": "4 · Esci",
+    "xid": "24036:181658",
+    "testo": "link con icona a sinistra, in fondo al pannello."
+   }
+  ]
+ },
+ {
+  "id": "24036:171031",
+  "page": "Offcanvas",
+  "key": ".menu-navigazione-item",
+  "desc": {
+   "id": "24036:171041",
+   "t": "La voce del menu «I nostri siti», a riposo e attiva, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171121",
+    "titolo": "1 · Label",
+    "xid": "24036:171122",
+    "testo": "Semi Bold 16/24, il testo della voce."
+   },
+   {
+    "tid": "24036:171124",
+    "titolo": "2 · Voce attiva",
+    "xid": "24036:171125",
+    "testo": "state=active: il sito corrente, con fondo e raggio 8. hover=yes al passaggio del mouse."
+   },
+   {
+    "tid": "24036:171127",
+    "titolo": "3 · Focus",
+    "xid": "24036:171128",
+    "testo": "Focus Ring accende l’anello di focus da tastiera."
+   }
+  ]
+ },
+ {
+  "id": "23848:38",
+  "page": "Wayfinding",
+  "key": ".breadcrumbs",
+  "desc": {
+   "id": "23848:48",
+   "t": "Il percorso di navigazione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:155",
+    "titolo": "1 · Voce",
+    "xid": "23848:156",
+    "testo": ".breadcrumbs-item: 14/24 semibold, con « / » dopo. first toglie il separatore davanti."
+   },
+   {
+    "tid": "23848:158",
+    "titolo": "2 · Voce corrente",
+    "xid": "23848:159",
+    "testo": "current=true: la pagina in cui si è, non è un link."
+   },
+   {
+    "tid": "23848:161",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:162",
+    "testo": "Le voci in riga, 8 sotto. trim=clamp tronca la voce lunga."
+   }
+  ]
+ },
+ {
+  "id": "24036:176381",
+  "page": "Wayfinding",
+  "key": ".breadcrumbs-item",
+  "desc": {
+   "id": "24036:176391",
+   "t": "Le voci del breadcrumb: prima, intermedia e corrente, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176466",
+    "titolo": "1 · Label",
+    "xid": "24036:176467",
+    "testo": "Semi Bold 14/24, il testo sta in label. first=true per la prima voce, senza separatore."
+   },
+   {
+    "tid": "24036:176469",
+    "titolo": "2 · Separatore",
+    "xid": "24036:176470",
+    "testo": "Il segno che separa la voce dalla precedente."
+   },
+   {
+    "tid": "24036:176472",
+    "titolo": "3 · Voce corrente",
+    "xid": "24036:176473",
+    "testo": "current=true: la pagina aperta, preceduta dalla freccia."
+   },
+   {
+    "tid": "24036:176475",
+    "titolo": "4 · Troncamento",
+    "xid": "24036:176476",
+    "testo": "trim=clamp tronca una voce lunga, trim=dots la sostituisce coi puntini."
+   }
+  ]
+ },
+ {
+  "id": "23848:294",
+  "page": "Wayfinding",
+  "key": "pagination",
+  "desc": {
+   "id": "23848:304",
+   "t": "La paginazione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:432",
+    "titolo": "1 · Numero",
+    "xid": "23848:433",
+    "testo": ".pagination-item 33×35, raggio 8, 4 fra le voci."
+   },
+   {
+    "tid": "23848:435",
+    "titolo": "2 · Pagina corrente",
+    "xid": "23848:436",
+    "testo": "state=active: fondo blu primario, numero bianco."
+   },
+   {
+    "tid": "23848:438",
+    "titolo": "3 · Freccia",
+    "xid": "23848:439",
+    "testo": ".pagination-control: avanti e indietro."
+   },
+   {
+    "tid": "23848:441",
+    "titolo": "4 · Estremi",
+    "xid": "23848:442",
+    "testo": "has-prima e has-dopo accendono «prima» e «dopo» in testa e in coda."
+   }
+  ]
+ },
+ {
+  "id": "24036:171241",
+  "page": "Wayfinding",
+  "key": ".pagination-control",
+  "desc": {
+   "id": "24036:171251",
+   "t": "Le frecce della paginazione, attive e disabilitata, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171337",
+    "titolo": "1 · Freccia",
+    "xid": "24036:171338",
+    "testo": "Il glifo della direzione: versus=back o forwards."
+   },
+   {
+    "tid": "24036:171340",
+    "titolo": "2 · Box",
+    "xid": "24036:171341",
+    "testo": "33×35 con raggio 8, come i numeri di pagina."
+   },
+   {
+    "tid": "24036:171343",
+    "titolo": "3 · Disabilitata",
+    "xid": "24036:171344",
+    "testo": "state=disabled sulla prima o sull’ultima pagina."
+   }
+  ]
+ },
+ {
+  "id": "24036:171345",
+  "page": "Wayfinding",
+  "key": ".pagination-item",
+  "desc": {
+   "id": "24036:171355",
+   "t": "Il numero di pagina nei quattro stati, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171445",
+    "titolo": "1 · Numero",
+    "xid": "24036:171446",
+    "testo": "Regular 16, il numero della pagina."
+   },
+   {
+    "tid": "24036:171448",
+    "titolo": "2 · Hover",
+    "xid": "24036:171449",
+    "testo": "state=hover al passaggio del mouse."
+   },
+   {
+    "tid": "24036:171451",
+    "titolo": "3 · Pagina corrente",
+    "xid": "24036:171452",
+    "testo": "state=active: la pagina aperta."
+   },
+   {
+    "tid": "24036:171454",
+    "titolo": "4 · Disabilitata",
+    "xid": "24036:171455",
+    "testo": "state=disabled."
+   }
+  ]
+ },
+ {
+  "id": "23848:163",
+  "page": "Wayfinding",
+  "key": "list-content",
+  "desc": {
+   "id": "23848:173",
+   "t": "L’elenco «I nostri siti», nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:283",
+    "titolo": "1 · Voce",
+    "xid": "23848:284",
+    "testo": "list-content-item, padding 8; la selezionata su fondo azzurro."
+   },
+   {
+    "tid": "23848:286",
+    "titolo": "2 · Icona",
+    "xid": "23848:287",
+    "testo": "24×24, scelta con icon-variant."
+   },
+   {
+    "tid": "23848:289",
+    "titolo": "3 · Testo",
+    "xid": "23848:290",
+    "testo": "16/24 semibold blu primario, in label."
+   },
+   {
+    "tid": "23848:292",
+    "titolo": "4 · Slot items",
+    "xid": "23848:293",
+    "testo": "Le voci, 8 fra l’una e l’altra."
+   }
+  ]
+ },
+ {
+  "id": "24036:176289",
+  "page": "Wayfinding",
+  "key": "list-content-item",
+  "desc": {
+   "id": "24036:176299",
+   "t": "La voce dell’indice dei contenuti, a riposo e selezionata, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176373",
+    "titolo": "1 · Icona",
+    "xid": "24036:176374",
+    "testo": "Pallino 24 che segna la voce selezionata, 4 dalla label. icon-variant cambia l’icona."
+   },
+   {
+    "tid": "24036:176376",
+    "titolo": "2 · Label",
+    "xid": "24036:176377",
+    "testo": "Link Semi Bold 16/24, il testo sta in label."
+   },
+   {
+    "tid": "24036:176379",
+    "titolo": "3 · Selezionata",
+    "xid": "24036:176380",
+    "testo": "state=selected: la sezione in vista, con fondo. state=hover al passaggio del mouse."
+   }
+  ]
+ },
+ {
+  "id": "23848:1405",
+  "page": "Wayfinding",
+  "key": "navigation-lever-strip",
+  "desc": {
+   "id": "23848:1415",
+   "t": "La riga di pill filtro, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1562",
+    "titolo": "1 · Lever",
+    "xid": "23848:1563",
+    "testo": "navigation-lever-item: la pill di link-lever."
+   },
+   {
+    "tid": "23848:1565",
+    "titolo": "2 · Slot Items",
+    "xid": "23848:1566",
+    "testo": "Le lever in riga, 8 fra loro."
+   },
+   {
+    "tid": "23848:1568",
+    "titolo": "3 · Scorrimento",
+    "xid": "23848:1569",
+    "testo": "overflow=auto scorre in orizzontale; mode-center centra la riga."
+   }
+  ]
+ },
+ {
+  "id": "24036:178772",
+  "page": "Wayfinding",
+  "key": "navigation-lever-item",
+  "desc": {
+   "id": "24036:178782",
+   "t": "La leva della navigazione a leve, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178858",
+    "titolo": "1 · Label",
+    "xid": "24036:178859",
+    "testo": "Semi Bold 14, il testo della leva."
+   },
+   {
+    "tid": "24036:178861",
+    "titolo": "2 · Pill",
+    "xid": "24036:178862",
+    "testo": "Pill con bordo. Si mette dentro navigation-lever-strip, una per voce."
+   }
+  ]
+ },
+ {
+  "id": "23848:1570",
+  "page": "Social",
+  "key": "social-bar",
+  "desc": {
+   "id": "23848:1580",
+   "t": "La barra di condivisione, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1677",
+    "titolo": "1 · Invito",
+    "xid": "23848:1678",
+    "testo": "Il testo che invita a condividere, 16/24."
+   },
+   {
+    "tid": "23848:1680",
+    "titolo": "2 · Canale",
+    "xid": "23848:1681",
+    "testo": "Disco 32 blu primario con l’icona bianca."
+   },
+   {
+    "tid": "23848:1683",
+    "titolo": "3 · Riga",
+    "xid": "23848:1684",
+    "testo": "6 fra le parti, 10 sopra e sotto."
+   }
+  ]
+ },
+ {
+  "id": "24036:171561",
+  "page": "Social",
+  "key": ".social-icons",
+  "desc": {
+   "id": "24036:171571",
+   "t": "Le icone social nelle sei varianti, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171659",
+    "titolo": "1 · Logo",
+    "xid": "24036:171660",
+    "testo": "Icona 24 del social, scelta con social-media."
+   },
+   {
+    "tid": "24036:171662",
+    "titolo": "2 · Disco",
+    "xid": "24036:171663",
+    "testo": "Cerchio 32 pieno, anche per la mail."
+   }
+  ]
+ },
+ {
+  "id": "23840:1272",
+  "page": "Modals",
+  "key": "modal",
+  "desc": {
+   "id": "23840:1282",
+   "t": "La modal."
+  },
+  "parts": [
+   {
+    "tid": "23840:1413",
+    "titolo": "1 · Header",
+    "xid": "23840:1414",
+    "testo": "Fondo giallo Poste con titolo e chiusura. show-header lo spegne."
+   },
+   {
+    "tid": "23840:1416",
+    "titolo": "2 · Slot Body",
+    "xid": "23840:1417",
+    "testo": "Il contenuto, 40 sopra."
+   },
+   {
+    "tid": "23840:1419",
+    "titolo": "3 · Slot Actions",
+    "xid": "23840:1420",
+    "testo": "I bottoni della modal."
+   },
+   {
+    "tid": "23840:1422",
+    "titolo": "4 · Finestra",
+    "xid": "23840:1423",
+    "testo": "Bianca, raggio 6. L’ombra è più corta a xs e più ampia da sm."
+   },
+   {
+    "tid": "23840:1425",
+    "titolo": "5 · Overlay",
+    "xid": "23840:1426",
+    "testo": "Nero al 50% su tutta la pagina."
+   }
+  ]
+ },
+ {
+  "id": "24036:168832",
+  "page": "Modals",
+  "key": ".modal-header",
+  "desc": {
+   "id": "24036:168842",
+   "t": "L’intestazione della modale nelle due varianti, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168928",
+    "titolo": "1 · Titolo",
+    "xid": "24036:168929",
+    "testo": "Bold 26, il testo sta in title. Se è lungo, l’header cresce."
+   },
+   {
+    "tid": "24036:168931",
+    "titolo": "2 · Chiusura",
+    "xid": "24036:168932",
+    "testo": "Icona close 24, in alto a destra."
+   },
+   {
+    "tid": "24036:168934",
+    "titolo": "3 · Header",
+    "xid": "24036:168935",
+    "testo": "kind=default: fondo giallo e filetto sotto, padding 16/24."
+   },
+   {
+    "tid": "24036:168937",
+    "titolo": "4 · Testo di servizio",
+    "xid": "24036:168938",
+    "testo": "kind=basic: senza fondo, un testo 16/24 al posto del titolo."
+   }
+  ]
+ },
+ {
+  "id": "23840:1166",
+  "page": "Popovers",
+  "key": "popover",
+  "desc": {
+   "id": "23840:1176",
+   "t": "Il popover."
+  },
+  "parts": [
+   {
+    "tid": "23840:1264",
+    "titolo": "1 · Box",
+    "xid": "23840:1265",
+    "testo": "Fondo grigio scuro, raggio 6, bordo nero al 20% fuori dal fondo."
+   },
+   {
+    "tid": "23840:1267",
+    "titolo": "2 · Testo",
+    "xid": "23840:1268",
+    "testo": "14/20 bianco. has-title accende il titolo sopra."
+   },
+   {
+    "tid": "23840:1270",
+    "titolo": "3 · Freccia",
+    "xid": "23840:1271",
+    "testo": "20×10 sul lato scelto con placement: top, bottom, left, right."
+   }
+  ]
+ },
+ {
+  "id": "24036:168939",
+  "page": "Scrim",
+  "key": ".scrim",
+  "desc": {
+   "id": "24036:168949",
+   "t": "Il velo scuro sotto un livello sovrapposto, nelle due varianti."
+  },
+  "parts": [
+   {
+    "tid": "24036:169021",
+    "titolo": "1 · Scrim offcanvas",
+    "xid": "24036:169022",
+    "testo": "type=offcanvas: il velo dietro il menu offcanvas."
+   },
+   {
+    "tid": "24036:169024",
+    "titolo": "2 · Scrim modal",
+    "xid": "24036:169025",
+    "testo": "type=modal: il velo dietro la modale, che lo dipinge già. Qui è documentato, non si compone."
+   }
+  ]
+ },
+ {
+  "id": "23851:1185",
+  "page": "Layout",
+  "key": "body",
+  "desc": {
+   "id": "23851:1195",
+   "t": "Lo scheletro della pagina, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1274",
+    "titolo": "1 · Slot header",
+    "xid": "23851:1275",
+    "testo": "L’header della pagina."
+   },
+   {
+    "tid": "23851:1277",
+    "titolo": "2 · Slot main",
+    "xid": "23851:1278",
+    "testo": "Il corpo: una colonna di content, uno per sezione."
+   },
+   {
+    "tid": "23851:1280",
+    "titolo": "3 · Slot footer",
+    "xid": "23851:1281",
+    "testo": "Il footer. show-bg accende lo sfondo di pagina."
+   }
+  ]
+ },
+ {
+  "id": "23851:1282",
+  "page": "Layout",
+  "key": "panel",
+  "desc": {
+   "id": "23851:1292",
+   "t": "Il pannello, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1377",
+    "titolo": "1 · Superficie",
+    "xid": "23851:1378",
+    "testo": "Bianca con bordo, raggio 8 e ombra da sm. Padding 24, 16 a xs."
+   },
+   {
+    "tid": "23851:1380",
+    "titolo": "2 · Intestazione",
+    "xid": "23851:1381",
+    "testo": "has-title con Title, has-description con Description, e lo slot Media."
+   },
+   {
+    "tid": "23851:1383",
+    "titolo": "3 · Slot Content",
+    "xid": "23851:1384",
+    "testo": "Testo, form-row, tabelle."
+   },
+   {
+    "tid": "23851:1386",
+    "titolo": "4 · Tono",
+    "xid": "23851:1387",
+    "testo": "tone: default, accent, lead; basic è trasparente sempre, xs-basic solo a xs."
+   }
+  ]
+ },
+ {
+  "id": "23851:1475",
+  "page": "Layout",
+  "key": "content-wrap",
+  "desc": {
+   "id": "23851:1485",
+   "t": "La sezione full width, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1557",
+    "titolo": "1 · Sezione",
+    "xid": "23851:1558",
+    "testo": "Full width, porta lo sfondo."
+   },
+   {
+    "tid": "23851:1560",
+    "titolo": "2 · Container",
+    "xid": "23851:1561",
+    "testo": "Slot container centrato, 12 ai lati."
+   }
+  ]
+ },
+ {
+  "id": "23851:1562",
+  "page": "Layout",
+  "key": "content-multiwrap",
+  "desc": {
+   "id": "23851:1572",
+   "t": "Più sezioni sullo stesso sfondo, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1655",
+    "titolo": "1 · Pattern sopra",
+    "xid": "23851:1656",
+    "testo": "Il motivo in testa, alto 28."
+   },
+   {
+    "tid": "23851:1658",
+    "titolo": "2 · Slot wraps",
+    "xid": "23851:1659",
+    "testo": "Le sezioni sullo stesso sfondo, 28 sopra e 32 sotto."
+   },
+   {
+    "tid": "23851:1661",
+    "titolo": "3 · Pattern sotto",
+    "xid": "23851:1662",
+    "testo": "Il motivo in coda, sovrapposto di 32 all’ultima sezione. pattern sceglie 01, 02 o nessuno."
+   }
+  ]
+ },
+ {
+  "id": "24036:164233",
+  "page": "Layout",
+  "key": ".content-multiwrap-pattern",
+  "desc": {
+   "id": "24036:164243",
+   "t": "Il bordo a pattern di content-multiwrap, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164315",
+    "titolo": "1 · Pattern",
+    "xid": "24036:164316",
+    "testo": "Bordo alto 28 col motivo del fondo della sezione. Il motivo si sceglie con pattern (01, 02)."
+   },
+   {
+    "tid": "24036:164318",
+    "titolo": "2 · Lato",
+    "xid": "24036:164319",
+    "testo": "bordo=top chiude la sezione in alto, bordo=bottom in basso."
+   }
+  ]
+ },
+ {
+  "id": "23851:1388",
+  "page": "Layout",
+  "key": "content",
+  "desc": {
+   "id": "23851:1398",
+   "t": "Il blocco di primo livello, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1470",
+    "titolo": "1 · Container",
+    "xid": "23851:1471",
+    "testo": "Slot container: 744 a sm, 964 a md, 1164 a lg, fluido a xs."
+   },
+   {
+    "tid": "23851:1473",
+    "titolo": "2 · Blocco",
+    "xid": "23851:1474",
+    "testo": "16 sotto. wrap=nested mette il container in un content-wrap che porta lo sfondo."
+   }
+  ]
+ },
+ {
+  "id": "24036:164320",
+  "page": "Layout",
+  "key": ".content-editable-area",
+  "desc": {
+   "id": "24036:164330",
+   "t": "L’area editabile dal CMS, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164398",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:164399",
+    "testo": "Il contenuto libero della redazione: testo e media inseriti dal CMS."
+   }
+  ]
+ },
+ {
+  "id": "24036:164401",
+  "page": "Layout",
+  "key": ".grid-row",
+  "desc": {
+   "id": "24036:164411",
+   "t": "La riga della griglia, ricetta spaced, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164483",
+    "titolo": "1 · Riga",
+    "xid": "24036:164484",
+    "testo": "La riga della griglia. recipe sceglie la ricetta (base, spaced, fixed, card-group): spaced aggiunge 16 sopra."
+   },
+   {
+    "tid": "24036:164486",
+    "titolo": "2 · Slot columns",
+    "xid": "24036:164487",
+    "testo": "Ospita le grid-column: in riga da sm, in colonna con breakpoint=xs."
+   }
+  ]
+ },
+ {
+  "id": "24036:164490",
+  "page": "Layout",
+  "key": ".grid-column",
+  "desc": {
+   "id": "24036:164500",
+   "t": "La colonna della griglia, ricetta xs-12-sm-6, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164572",
+    "titolo": "1 · Slot content",
+    "xid": "24036:164573",
+    "testo": "Il contenuto della colonna."
+   },
+   {
+    "tid": "24036:164575",
+    "titolo": "2 · Ricetta",
+    "xid": "24036:164576",
+    "testo": "recipe dà la larghezza per breakpoint con il nome della classe: xs-12-sm-6 è piena a xs, metà da sm."
+   }
+  ]
+ },
+ {
+  "id": "24036:164578",
+  "page": "Layout",
+  "key": ".tab-panel",
+  "desc": {
+   "id": "24036:164588",
+   "t": "Il pannello di una tab, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164667",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:164668",
+    "testo": "Il contenuto della tab."
+   },
+   {
+    "tid": "24036:164670",
+    "titolo": "2 · Stato",
+    "xid": "24036:164671",
+    "testo": "active mostra il pannello. Panel ID e Labelled by lo legano alla sua tab."
+   },
+   {
+    "tid": "24036:164673",
+    "titolo": "3 · Presentation",
+    "xid": "24036:164674",
+    "testo": "presentation=vertical per le tab verticali."
+   }
+  ]
+ },
+ {
+  "id": "24036:168461",
+  "page": "Layout",
+  "key": ".tab-content",
+  "desc": {
+   "id": "24036:168471",
+   "t": "Il contenitore dei pannelli delle tab, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168544",
+    "titolo": "1 · Slot Panels",
+    "xid": "24036:168545",
+    "testo": "Ospita i .tab-panel, uno per tab: se ne vede uno alla volta."
+   },
+   {
+    "tid": "24036:168547",
+    "titolo": "2 · Verticale",
+    "xid": "24036:168548",
+    "testo": "vertical per le tab verticali."
+   }
+  ]
+ },
+ {
+  "id": "24036:168550",
+  "page": "Layout",
+  "key": ".offcanvas-panel",
+  "desc": {
+   "id": "24036:168560",
+   "t": "Il pannello di un livello del menu offcanvas, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168634",
+    "titolo": "1 · Slot Items",
+    "xid": "24036:168635",
+    "testo": "Le .offcanvas-item del pannello, in colonna."
+   },
+   {
+    "tid": "24036:168637",
+    "titolo": "2 · Livello",
+    "xid": "24036:168638",
+    "testo": "level dice il livello del menu (0, 1, 2), none per un pannello senza livelli. Menu name e Panel ID lo identificano."
+   }
+  ]
+ },
+ {
+  "id": "24036:168640",
+  "page": "Layout",
+  "key": ".offcanvas-item",
+  "desc": {
+   "id": "24036:168650",
+   "t": "Una voce del pannello offcanvas, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168722",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:168723",
+    "testo": "Il contenuto della voce: panel, card, elenco di link."
+   },
+   {
+    "tid": "24036:168725",
+    "titolo": "2 · Stacco",
+    "xid": "24036:168726",
+    "testo": "24 sotto ogni voce."
+   }
+  ]
+ },
+ {
+  "id": "23851:1758",
+  "page": "Layout",
+  "key": "form-fieldset",
+  "desc": {
+   "id": "23851:1768",
+   "t": "Il gruppo di campi, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1847",
+    "titolo": "1 · Legend",
+    "xid": "23851:1848",
+    "testo": "legend=label-like la mostra come una label; hidden la lascia solo allo screen reader."
+   },
+   {
+    "tid": "23851:1850",
+    "titolo": "2 · Slot Content",
+    "xid": "23851:1851",
+    "testo": "I campi, di solito in form-row."
+   },
+   {
+    "tid": "23851:1853",
+    "titolo": "Separatore (proprietà)",
+    "xid": "23851:1854",
+    "testo": "separator: il filetto grigio sotto il gruppo."
+   }
+  ]
+ },
+ {
+  "id": "23851:1663",
+  "page": "Layout",
+  "key": "form-row",
+  "desc": {
+   "id": "23851:1673",
+   "t": "La riga Bootstrap dei campi, nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1750",
+    "titolo": "1 · Colonna",
+    "xid": "23851:1751",
+    "testo": "Slot Column 1, 2, 3: metà o un terzo della riga."
+   },
+   {
+    "tid": "23851:1753",
+    "titolo": "2 · Gutter",
+    "xid": "23851:1754",
+    "testo": "24 fra le colonne."
+   },
+   {
+    "tid": "23851:1756",
+    "titolo": "3 · Breakpoint",
+    "xid": "23851:1757",
+    "testo": "breakpoint=xs mette le colonne una sotto l’altra; columns=1 è la riga full width."
+   }
+  ]
+ },
+ {
+  "id": "24036:168729",
+  "page": "Image assets",
+  "key": ".page-background",
+  "desc": {
+   "id": "24036:168739",
+   "t": "Il fondo decorativo della pagina nelle tre varianti, in scala ridotta."
+  },
+  "parts": [
+   {
+    "tid": "24036:168827",
+    "titolo": "1 · Bolle",
+    "xid": "24036:168828",
+    "testo": "Cerchi decorativi dietro il contenuto, ancorati in alto."
+   },
+   {
+    "tid": "24036:168830",
+    "titolo": "2 · Pattern",
+    "xid": "24036:168831",
+    "testo": "pattern sceglie la disposizione: simple-01, full-01, bottom-02."
+   }
+  ]
+ },
+ {
+  "id": "24036:180517",
+  "page": "Extra",
+  "key": ".floating-tgposte",
+  "desc": {
+   "id": "24036:180527",
+   "t": "Il bottone flottante del TG Poste sulla home, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:180598",
+    "titolo": "1 · Logo",
+    "xid": "24036:180599",
+    "testo": "Il logo TG Poste."
+   },
+   {
+    "tid": "24036:180601",
+    "titolo": "2 · Play",
+    "xid": "24036:180602",
+    "testo": "Icona play 30."
+   },
+   {
+    "tid": "24036:180604",
+    "titolo": "3 · Label",
+    "xid": "24036:180605",
+    "testo": "Semi Bold 16, «Guarda»."
+   },
+   {
+    "tid": "24036:180607",
+    "titolo": "4 · Bottone",
+    "xid": "24036:180608",
+    "testo": "Pill gialla alta 52, in basso a sinistra sopra la pagina. Non si compone."
+   }
+  ]
+ },
+ {
+  "id": "24036:169026",
+  "page": "Extra",
+  "key": ".cookie-banner",
+  "desc": {
+   "id": "24036:169036",
+   "t": "Il banner cookie del fornitore esterno, variante xs."
+  },
+  "parts": [
+   {
+    "tid": "24036:169130",
+    "titolo": "1 · Titolo",
+    "xid": "24036:169131",
+    "testo": "Bold 18/24."
+   },
+   {
+    "tid": "24036:169133",
+    "titolo": "2 · Testo",
+    "xid": "24036:169134",
+    "testo": "Informativa 15/24 con il link alla cookie policy."
+   },
+   {
+    "tid": "24036:169136",
+    "titolo": "3 · Preferenze",
+    "xid": "24036:169137",
+    "testo": "Link che apre la gestione delle preferenze."
+   },
+   {
+    "tid": "24036:169139",
+    "titolo": "4 · Bottoni",
+    "xid": "24036:169140",
+    "testo": "Accetto e Non accetto: in colonna full width a xs, in riga con breakpoint=sm-md-lg."
+   },
+   {
+    "tid": "24036:169142",
+    "titolo": "5 · Chiusura",
+    "xid": "24036:169143",
+    "testo": "Icona close in alto a destra."
+   }
+  ]
+ }
+]

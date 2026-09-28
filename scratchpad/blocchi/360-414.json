@@ -1,0 +1,3595 @@
+{
+ "LARG": [
+  360,
+  414
+ ],
+ "saltate": [],
+ "tutto": {
+  "home": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     6162.47
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.display-pop",
+     665
+    ],
+    [
+     "  div.content",
+     794
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     566
+    ],
+    [
+     "  div.content.display-pop",
+     556.81
+    ],
+    [
+     "  div.content.display-pop",
+     984
+    ],
+    [
+     "  div.content.display-pop",
+     509.22
+    ],
+    [
+     "  div.content.display-pop",
+     978.44
+    ],
+    [
+     "  div.content",
+     282
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     699
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     6065.8
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.display-pop",
+     665
+    ],
+    [
+     "  div.content",
+     770
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     566
+    ],
+    [
+     "  div.content.display-pop",
+     534.97
+    ],
+    [
+     "  div.content.display-pop",
+     984
+    ],
+    [
+     "  div.content.display-pop",
+     518.61
+    ],
+    [
+     "  div.content.display-pop",
+     1025.22
+    ],
+    [
+     "  div.content",
+     229
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     645
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "banner": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     795
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div.content",
+     114
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     181
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     795
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div.content",
+     114
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     161
+    ]
+   ]
+  },
+  "menu": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1802
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     804
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1624
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     752
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "gamma": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     4609
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     590
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     2583
+    ],
+    [
+     "  div.content.display-pop",
+     934
+    ],
+    [
+     "  div.content.display-pop",
+     470
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     4435
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     562
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     2539
+    ],
+    [
+     "  div.content.display-pop",
+     832
+    ],
+    [
+     "  div.content.display-pop",
+     470
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "brand": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     6072.08
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     144
+    ],
+    [
+     "  div.content.display-pop",
+     572.81
+    ],
+    [
+     "  div.content",
+     300
+    ],
+    [
+     "  div.content",
+     236
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1337.27
+    ],
+    [
+     "  div.content",
+     1068
+    ],
+    [
+     "  div.content.display-pop",
+     480
+    ],
+    [
+     "  div.content.display-pop",
+     1049
+    ],
+    [
+     "  div.content.display-pop",
+     58
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     699
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     5852.23
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     144
+    ],
+    [
+     "  div.content.display-pop",
+     550.97
+    ],
+    [
+     "  div.content",
+     300
+    ],
+    [
+     "  div.content",
+     236
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1337.27
+    ],
+    [
+     "  div.content",
+     1068
+    ],
+    [
+     "  div.content.display-pop",
+     456
+    ],
+    [
+     "  div.content.display-pop",
+     929
+    ],
+    [
+     "  div.content.display-pop",
+     58
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     645
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "scheda-default": {
+   "360": [
+    [
+     "nav#skiplink",
+     104
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     16574.47
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     828
+    ],
+    [
+     "  div.content",
+     92
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1334
+    ],
+    [
+     "  div.content.content-multiwrap",
+     1030
+    ],
+    [
+     "  div.content.display-pop",
+     480
+    ],
+    [
+     "  div.content.display-pop",
+     980
+    ],
+    [
+     "  div.content.display-pop",
+     641
+    ],
+    [
+     "  div.content.display-pop",
+     1049
+    ],
+    [
+     "  div.content.display-pop",
+     978
+    ],
+    [
+     "  div.content.content-multiwrap",
+     1110
+    ],
+    [
+     "  div.content.display-pop",
+     934
+    ],
+    [
+     "  div.content.display-pop",
+     430
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content",
+     1644
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content",
+     1664
+    ],
+    [
+     "  div.content.display-pop",
+     556.81
+    ],
+    [
+     "  div.content",
+     392
+    ],
+    [
+     "  div.content",
+     1120
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     104
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     15616.94
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     776
+    ],
+    [
+     "  div.content",
+     92
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1148
+    ],
+    [
+     "  div.content.content-multiwrap",
+     958
+    ],
+    [
+     "  div.content.display-pop",
+     456
+    ],
+    [
+     "  div.content.display-pop",
+     956
+    ],
+    [
+     "  div.content.display-pop",
+     617
+    ],
+    [
+     "  div.content.display-pop",
+     929
+    ],
+    [
+     "  div.content.display-pop",
+     930
+    ],
+    [
+     "  div.content.content-multiwrap",
+     1038
+    ],
+    [
+     "  div.content.display-pop",
+     832
+    ],
+    [
+     "  div.content.display-pop",
+     430
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content",
+     1548
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content",
+     1664
+    ],
+    [
+     "  div.content.display-pop",
+     534.97
+    ],
+    [
+     "  div.content",
+     368
+    ],
+    [
+     "  div.content",
+     1072
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "approfondimento": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1988
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1720
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1814
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1546
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "documentale": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1281.63
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     266
+    ],
+    [
+     "  div.content",
+     92
+    ],
+    [
+     "  div.content",
+     907.63
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1233.63
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     238
+    ],
+    [
+     "  div.content",
+     92
+    ],
+    [
+     "  div.content",
+     887.63
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "glossario": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1589.84
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     280
+    ],
+    [
+     "  div#content-main.content",
+     1309.84
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1441.84
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     252
+    ],
+    [
+     "  div#content-main.content",
+     1189.84
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a01": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1864
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     796
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     954
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1686
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     744
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     828
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a02": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1934
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     726
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1094
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1838
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     702
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1022
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a03": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1877
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     809
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     954
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1731
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     789
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     828
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a04": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1606
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     538
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     954
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1480
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     538
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     828
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a05": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1752
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     684
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     954
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1542
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     600
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     828
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "a06": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1876
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     808
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     954
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1698
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     756
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     828
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "b01": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1802
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     804
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1624
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     752
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "b02": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1750
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     752
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1572
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     700
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "b03": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1759
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     761
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1615
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     743
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "b04": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1666
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     668
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1498
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     626
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "b05": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1598
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     600
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     876
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     96
+    ],
+    [
+     "main#accessibility-anchor",
+     1402
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     530
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     750
+    ],
+    [
+     "  div.content.display-pop",
+     98
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "form-01": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     2397.19
+    ],
+    [
+     "  h1#form-label-1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     132
+    ],
+    [
+     "  div#content-stepper.content.mb-4",
+     64
+    ],
+    [
+     "  div#content-main.content",
+     2177.19
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     2277.19
+    ],
+    [
+     "  h1#form-label-1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     132
+    ],
+    [
+     "  div#content-stepper.content.mb-4",
+     64
+    ],
+    [
+     "  div#content-main.content",
+     2057.19
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "form-privacy": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     3088
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     132
+    ],
+    [
+     "  div#content-stepper.content",
+     64
+    ],
+    [
+     "  div#content-main.content",
+     2876
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     2776
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     132
+    ],
+    [
+     "  div#content-stepper.content",
+     64
+    ],
+    [
+     "  div#content-main.content",
+     2564
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "form-02": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     872
+    ],
+    [
+     "  h1#form-label-1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     266
+    ],
+    [
+     "  div#content-main.content",
+     606
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     844
+    ],
+    [
+     "  h1#form-label-1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     238
+    ],
+    [
+     "  div#content-main.content",
+     606
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "form-esito-01": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     545
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-outcome.content",
+     545
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     485
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-outcome.content",
+     485
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "vol-01": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     2050.91
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.content-cart",
+     236
+    ],
+    [
+     "  div#content-stepper.content",
+     96
+    ],
+    [
+     "  div#content-main.content",
+     1702.91
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     1978.91
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract.content.content-cart",
+     236
+    ],
+    [
+     "  div#content-stepper.content",
+     96
+    ],
+    [
+     "  div#content-main.content",
+     1630.91
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "myposte-index": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     5226.64
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     300
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     253
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     438
+    ],
+    [
+     "  div.content",
+     205.64
+    ],
+    [
+     "  div#content-main.content",
+     1936
+    ],
+    [
+     "  div.content",
+     214
+    ],
+    [
+     "  div.content.content-multiwrap",
+     628
+    ],
+    [
+     "  div.content",
+     392
+    ],
+    [
+     "  div.content",
+     424
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     5094.64
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     276
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     229
+    ],
+    [
+     "  div.content.slick-h-scroll",
+     438
+    ],
+    [
+     "  div.content",
+     205.64
+    ],
+    [
+     "  div#content-main.content",
+     1912
+    ],
+    [
+     "  div.content",
+     214
+    ],
+    [
+     "  div.content.content-multiwrap",
+     592
+    ],
+    [
+     "  div.content",
+     368
+    ],
+    [
+     "  div.content",
+     424
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "profilo": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2396
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     123
+    ],
+    [
+     "  div.content",
+     65
+    ],
+    [
+     "  div.content",
+     202
+    ],
+    [
+     "  div#content-main.content",
+     1974
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2336
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     123
+    ],
+    [
+     "  div.content",
+     65
+    ],
+    [
+     "  div.content",
+     202
+    ],
+    [
+     "  div#content-main.content",
+     1914
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "bacheca": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     894.91
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     123
+    ],
+    [
+     "  div#content-filter.content.mb-2",
+     192.27
+    ],
+    [
+     "  div#content-main.content.pt-3",
+     571.64
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     846.91
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     123
+    ],
+    [
+     "  div#content-filter.content.mb-2",
+     192.27
+    ],
+    [
+     "  div#content-main.content.pt-3",
+     523.64
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "bacheca-messaggio": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2707.3
+    ],
+    [
+     "  div#content-abstract.content",
+     73
+    ],
+    [
+     "  div#content-main.content.content-multiwrap",
+     2634.3
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2410.16
+    ],
+    [
+     "  div#content-abstract.content",
+     73
+    ],
+    [
+     "  div#content-main.content.content-multiwrap",
+     2337.16
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "conti": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3318.41
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     171
+    ],
+    [
+     "  div#content-filter.content",
+     43.27
+    ],
+    [
+     "  div.content",
+     242
+    ],
+    [
+     "  div#content-main.content",
+     670
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content",
+     1852.14
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3270.41
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     171
+    ],
+    [
+     "  div#content-filter.content",
+     43.27
+    ],
+    [
+     "  div.content",
+     218
+    ],
+    [
+     "  div#content-main.content",
+     670
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content",
+     1828.14
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "carte": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3132.95
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     171
+    ],
+    [
+     "  div#content-main.content",
+     801.81
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content",
+     1852.14
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3143.16
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     171
+    ],
+    [
+     "  div#content-main.content",
+     836.02
+    ],
+    [
+     "  div.content",
+     276
+    ],
+    [
+     "  div.content",
+     1828.14
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "serv-online-pagamenti": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3645.19
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     622
+    ],
+    [
+     "  div#content-main.content",
+     1416.38
+    ],
+    [
+     "  div.content.display-pop",
+     556.81
+    ],
+    [
+     "  div.content.display-pop",
+     1018
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3383.34
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     622
+    ],
+    [
+     "  div#content-main.content",
+     1224.38
+    ],
+    [
+     "  div.content.display-pop",
+     534.97
+    ],
+    [
+     "  div.content.display-pop",
+     970
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "serv-online-spedizioni": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3876.92
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     578
+    ],
+    [
+     "  div#content-main.content",
+     1316
+    ],
+    [
+     "  div.content",
+     397.09
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content.display-pop",
+     1018
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3583.08
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     578
+    ],
+    [
+     "  div#content-main.content",
+     1140
+    ],
+    [
+     "  div.content",
+     349.09
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content.display-pop",
+     970
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "assistenza-home": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     4125.28
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     566
+    ],
+    [
+     "  div.content",
+     1054.19
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     1412
+    ],
+    [
+     "  div.content.mb-4",
+     560.09
+    ],
+    [
+     "  div.content.display-pop",
+     470
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3981.28
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     566
+    ],
+    [
+     "  div.content",
+     958.19
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     1412
+    ],
+    [
+     "  div.content.mb-4",
+     512.09
+    ],
+    [
+     "  div.content.display-pop",
+     470
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "assistenza-chiamaci": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3238
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     406
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1500
+    ],
+    [
+     "  div.content",
+     282
+    ],
+    [
+     "  div.content.display-pop",
+     1018
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3089
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     406
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1452
+    ],
+    [
+     "  div.content",
+     229
+    ],
+    [
+     "  div.content.display-pop",
+     970
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "assistenza-recupero-credenziali": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1128
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     210
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     584
+    ],
+    [
+     "  div.content",
+     310
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1080
+    ],
+    [
+     "  div#content-abstract.content.concept-app",
+     210
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     536
+    ],
+    [
+     "  div.content",
+     310
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "cerca": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1256.81
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     182
+    ],
+    [
+     "  div.content.mb-3",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     572.81
+    ],
+    [
+     "  div.content",
+     470
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1234.97
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     182
+    ],
+    [
+     "  div.content.mb-3",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     550.97
+    ],
+    [
+     "  div.content",
+     470
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "cerca-mappa": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     893.02
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     243.02
+    ],
+    [
+     "  div.content.display-pop",
+     358
+    ],
+    [
+     "  div.content.display-pop",
+     260
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     850.02
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     243.02
+    ],
+    [
+     "  div.content.display-pop",
+     358
+    ],
+    [
+     "  div.content.display-pop",
+     217
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "cerca-mappa-risultati": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1311.02
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     1311.02
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1311.02
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     1311.02
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "cerca-risultati": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3370
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div.content.content-multiwrap",
+     787
+    ],
+    [
+     "  div.content",
+     1917
+    ],
+    [
+     "  div.content",
+     432
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     3202
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div.content.content-multiwrap",
+     763
+    ],
+    [
+     "  div.content",
+     1797
+    ],
+    [
+     "  div.content",
+     408
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "cerca-risultati-luoghi": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1522
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div.content.display-pop",
+     837
+    ],
+    [
+     "  div.content.display-pop",
+     467
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1494
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div.content.display-pop",
+     837
+    ],
+    [
+     "  div.content.display-pop",
+     439
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "cerca-spedizioni": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     5973.64
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div#content-main.content",
+     3548
+    ],
+    [
+     "  div.content.display-pop",
+     853.64
+    ],
+    [
+     "  div.content",
+     1298
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     5793.64
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div.content.display-pop",
+     186
+    ],
+    [
+     "  div#content-main.content",
+     3440
+    ],
+    [
+     "  div.content.display-pop",
+     781.64
+    ],
+    [
+     "  div.content",
+     1298
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "hub-indice": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1871.5
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     182
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1689.5
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1974.28
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     1820.28
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "hub-scheda": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2530.75
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     224
+    ],
+    [
+     "  div.content.content-hero",
+     436
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     590
+    ],
+    [
+     "  div.content.display-pop",
+     611
+    ],
+    [
+     "  div.content.display-pop",
+     247.88
+    ],
+    [
+     "  div.content.display-pop",
+     341.88
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     2347.5
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     196
+    ],
+    [
+     "  div.content.content-hero",
+     412
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     494
+    ],
+    [
+     "  div.content.display-pop",
+     515
+    ],
+    [
+     "  div.content.display-pop",
+     278.25
+    ],
+    [
+     "  div.content.display-pop",
+     372.25
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "appuntamenti-home": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1748.64
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     717
+    ],
+    [
+     "  div.content.content-multiwrap",
+     853.64
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1572.64
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.mb-4",
+     613
+    ],
+    [
+     "  div.content.content-multiwrap",
+     781.64
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "landing": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     11537.47
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     262
+    ],
+    [
+     "  div.content.mb-4",
+     1246
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content.display-pop",
+     556.81
+    ],
+    [
+     "  div.content.content-multiwrap",
+     2124
+    ],
+    [
+     "  div.content.content-multiwrap",
+     847
+    ],
+    [
+     "  div.content",
+     3659
+    ],
+    [
+     "  div.content.display-pop",
+     1018
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header.sticky",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     11211.94
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div#content-main.content.display-pop",
+     238
+    ],
+    [
+     "  div.content.mb-4",
+     1150
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content.display-pop",
+     534.97
+    ],
+    [
+     "  div.content.content-multiwrap",
+     2124
+    ],
+    [
+     "  div.content.content-multiwrap",
+     755
+    ],
+    [
+     "  div.content",
+     3659
+    ],
+    [
+     "  div.content.display-pop",
+     970
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "premium": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     11537.47
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div#content-main.content",
+     262
+    ],
+    [
+     "  div.content.mb-4",
+     1246
+    ],
+    [
+     "  div.content",
+     519.83
+    ],
+    [
+     "  div.content.display-pop",
+     519.83
+    ],
+    [
+     "  div.content.display-pop",
+     556.81
+    ],
+    [
+     "  div.content.content-multiwrap",
+     2124
+    ],
+    [
+     "  div.content.content-multiwrap",
+     847
+    ],
+    [
+     "  div.content",
+     3659
+    ],
+    [
+     "  div.content.display-pop",
+     1018
+    ],
+    [
+     "footer#footer",
+     561
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     11211.94
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div#content-main.content",
+     238
+    ],
+    [
+     "  div.content.mb-4",
+     1150
+    ],
+    [
+     "  div.content",
+     497.98
+    ],
+    [
+     "  div.content.display-pop",
+     497.98
+    ],
+    [
+     "  div.content.display-pop",
+     534.97
+    ],
+    [
+     "  div.content.content-multiwrap",
+     2124
+    ],
+    [
+     "  div.content.content-multiwrap",
+     755
+    ],
+    [
+     "  div.content",
+     3659
+    ],
+    [
+     "  div.content.display-pop",
+     970
+    ],
+    [
+     "footer#footer",
+     541
+    ]
+   ]
+  },
+  "posteid": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1511.97
+    ],
+    [
+     "  div.content.bg-cyan",
+     59.78
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.bg-cyan",
+     1298.19
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     1494.45
+    ],
+    [
+     "  div.content.bg-cyan",
+     64.27
+    ],
+    [
+     "  div#content-abstract.content.display-pop",
+     154
+    ],
+    [
+     "  div#content-main.content.bg-cyan",
+     1276.19
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  },
+  "milano-cortina": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     795
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div.content",
+     114
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     894
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "main#accessibility-anchor",
+     795
+    ],
+    [
+     "  h1.sr-only",
+     1
+    ],
+    [
+     "  div#content-abstract-hero.content.content-multiwrap",
+     665
+    ],
+    [
+     "  div.content",
+     114
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     874
+    ]
+   ]
+  },
+  "login": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     1233
+    ],
+    [
+     "  form#form-id090909",
+     1233
+    ],
+    [
+     "footer#footer",
+     181
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     1233
+    ],
+    [
+     "  form#form-id090909",
+     1233
+    ],
+    [
+     "footer#footer",
+     161
+    ]
+   ]
+  },
+  "ui-elements-form": {
+   "360": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     42078.31
+    ],
+    [
+     "  div#content-abstract.content.concept-a",
+     434
+    ],
+    [
+     "  div.content",
+     41644.31
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     285
+    ]
+   ],
+   "414": [
+    [
+     "nav#skiplink",
+     80
+    ],
+    [
+     "header",
+     52
+    ],
+    [
+     "main#accessibility-anchor",
+     39504.03
+    ],
+    [
+     "  div#content-abstract.content.concept-a",
+     434
+    ],
+    [
+     "  div.content",
+     39070.03
+    ],
+    [
+     "aside",
+     1
+    ],
+    [
+     "footer#footer",
+     265
+    ]
+   ]
+  }
+ }
+}

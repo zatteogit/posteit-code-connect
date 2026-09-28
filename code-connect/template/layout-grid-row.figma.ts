@@ -16,6 +16,11 @@ const classes = instance.getEnum('recipe', {
   'card-group': 'row row-group row-fix',
 })
 
+// L'asse `breakpoint` NON cambia il markup: la `.row` e' la stessa a ogni banda, e a impilare a xs sono le
+// colonne `col-xs-12`, non la riga. In Figma serve perche' una soglia di wrap a xs non esiste (la board va da 360
+// a 767): la variante `xs` porta lo slot verticale. Si legge qui per dichiarare che e' stato visto.
+instance.getEnum('breakpoint', { xs: '', 'sm-md-lg': '' })
+
 export default {
   example: figma.code`<div class="${classes}">${columns}</div>`,
   id: 'layout-grid-row',

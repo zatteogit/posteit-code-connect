@@ -1,0 +1,770 @@
+{
+ "414": {
+  "host": {
+   "x": 12,
+   "y": 16752.8,
+   "w": 390,
+   "h": 360
+  },
+  "bottoni": [
+   {
+    "testo": "Popover left",
+    "x": 29,
+    "y": 16823.8,
+    "w": 143.81,
+    "h": 52,
+    "rx": 17,
+    "ry": 71
+   },
+   {
+    "testo": "Popover top",
+    "x": 177.31,
+    "y": 16823.8,
+    "w": 143.75,
+    "h": 52,
+    "rx": 165.31,
+    "ry": 71
+   },
+   {
+    "testo": "Popover bottom",
+    "x": 29,
+    "y": 16883.8,
+    "w": 174.02,
+    "h": 52,
+    "rx": 17,
+    "ry": 131
+   },
+   {
+    "testo": "Popover right",
+    "x": 207.52,
+    "y": 16883.8,
+    "w": 154.45,
+    "h": 52,
+    "rx": 195.52,
+    "ry": 131
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "x": 29,
+    "y": 16975.8,
+    "w": 258.48,
+    "h": 52,
+    "rx": 17,
+    "ry": 223
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "x": 29,
+    "y": 17035.8,
+    "w": 392.92,
+    "h": 52,
+    "rx": 17,
+    "ry": 283
+   }
+  ],
+  "popover": [
+   {
+    "testo": "Popover left",
+    "dichiarato": "left",
+    "lato": "left",
+    "titolo": "",
+    "popover": {
+     "x": -125,
+     "y": 16798.8,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -154,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": 143,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover top",
+    "dichiarato": "top",
+    "lato": "top",
+    "titolo": "",
+    "popover": {
+     "x": 177.19,
+     "y": 16711.8,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -0.12,
+    "dy": -112,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": 101,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover bottom",
+    "dichiarato": "bottom",
+    "lato": "bottom",
+    "titolo": "",
+    "popover": {
+     "x": 44,
+     "y": 16945.8,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 15,
+    "dy": 62,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": -10,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover right",
+    "dichiarato": "right",
+    "lato": "right",
+    "titolo": "",
+    "popover": {
+     "x": 371.97,
+     "y": 16858.8,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 164.45,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 297.48,
+     "y": 16887.3,
+     "w": 144,
+     "h": 259
+    },
+    "dx": 268.48,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.61,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 423.92,
+     "y": 16947.3,
+     "w": 144,
+     "h": 259
+    },
+    "dx": 402.92,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.61,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   }
+  ]
+ },
+ "768": {
+  "host": {
+   "x": 24,
+   "y": 12776.67,
+   "w": 720,
+   "h": 272
+  },
+  "bottoni": [
+   {
+    "testo": "Popover left",
+    "x": 49,
+    "y": 12855.67,
+    "w": 143.81,
+    "h": 52,
+    "rx": 25,
+    "ry": 79
+   },
+   {
+    "testo": "Popover top",
+    "x": 197.31,
+    "y": 12855.67,
+    "w": 143.75,
+    "h": 52,
+    "rx": 173.31,
+    "ry": 79
+   },
+   {
+    "testo": "Popover bottom",
+    "x": 345.56,
+    "y": 12855.67,
+    "w": 174.02,
+    "h": 52,
+    "rx": 321.56,
+    "ry": 79
+   },
+   {
+    "testo": "Popover right",
+    "x": 524.08,
+    "y": 12855.67,
+    "w": 154.45,
+    "h": 52,
+    "rx": 500.08,
+    "ry": 79
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "x": 49,
+    "y": 12963.67,
+    "w": 258.48,
+    "h": 52,
+    "rx": 25,
+    "ry": 187
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "x": 311.98,
+    "y": 12963.67,
+    "w": 392.92,
+    "h": 52,
+    "rx": 287.98,
+    "ry": 187
+   }
+  ],
+  "popover": [
+   {
+    "testo": "Popover left",
+    "dichiarato": "left",
+    "lato": "left",
+    "titolo": "",
+    "popover": {
+     "x": -105,
+     "y": 12830.67,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -154,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": 143,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover top",
+    "dichiarato": "top",
+    "lato": "top",
+    "titolo": "",
+    "popover": {
+     "x": 197.19,
+     "y": 12743.67,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -0.12,
+    "dy": -112,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": 101,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover bottom",
+    "dichiarato": "bottom",
+    "lato": "bottom",
+    "titolo": "",
+    "popover": {
+     "x": 360.56,
+     "y": 12917.67,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 15,
+    "dy": 62,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": -10,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover right",
+    "dichiarato": "right",
+    "lato": "right",
+    "titolo": "",
+    "popover": {
+     "x": 688.53,
+     "y": 12830.67,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 164.45,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 317.48,
+     "y": 12875.17,
+     "w": 168.94,
+     "h": 229
+    },
+    "dx": 268.48,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.5,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 714.91,
+     "y": 12875.17,
+     "w": 144,
+     "h": 259
+    },
+    "dx": 402.93,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.61,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   }
+  ]
+ },
+ "1024": {
+  "host": {
+   "x": 42,
+   "y": 12451.25,
+   "w": 940,
+   "h": 272
+  },
+  "bottoni": [
+   {
+    "testo": "Popover left",
+    "x": 67,
+    "y": 12530.25,
+    "w": 143.81,
+    "h": 52,
+    "rx": 25,
+    "ry": 79
+   },
+   {
+    "testo": "Popover top",
+    "x": 215.31,
+    "y": 12530.25,
+    "w": 143.75,
+    "h": 52,
+    "rx": 173.31,
+    "ry": 79
+   },
+   {
+    "testo": "Popover bottom",
+    "x": 363.56,
+    "y": 12530.25,
+    "w": 174.02,
+    "h": 52,
+    "rx": 321.56,
+    "ry": 79
+   },
+   {
+    "testo": "Popover right",
+    "x": 542.08,
+    "y": 12530.25,
+    "w": 154.45,
+    "h": 52,
+    "rx": 500.08,
+    "ry": 79
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "x": 67,
+    "y": 12638.25,
+    "w": 258.48,
+    "h": 52,
+    "rx": 25,
+    "ry": 187
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "x": 329.98,
+    "y": 12638.25,
+    "w": 392.92,
+    "h": 52,
+    "rx": 287.98,
+    "ry": 187
+   }
+  ],
+  "popover": [
+   {
+    "testo": "Popover left",
+    "dichiarato": "left",
+    "lato": "left",
+    "titolo": "",
+    "popover": {
+     "x": -87,
+     "y": 12505.25,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -154,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": 143,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": true
+   },
+   {
+    "testo": "Popover top",
+    "dichiarato": "top",
+    "lato": "top",
+    "titolo": "",
+    "popover": {
+     "x": 215.19,
+     "y": 12418.25,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -0.12,
+    "dy": -112,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": 101,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover bottom",
+    "dichiarato": "bottom",
+    "lato": "bottom",
+    "titolo": "",
+    "popover": {
+     "x": 378.56,
+     "y": 12592.25,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 15,
+    "dy": 62,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": -10,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover right",
+    "dichiarato": "right",
+    "lato": "right",
+    "titolo": "",
+    "popover": {
+     "x": 706.53,
+     "y": 12505.25,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 164.45,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 335.48,
+     "y": 12549.75,
+     "w": 168.94,
+     "h": 229
+    },
+    "dx": 268.48,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.5,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 732.91,
+     "y": 12549.75,
+     "w": 168.94,
+     "h": 229
+    },
+    "dx": 402.93,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.5,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   }
+  ]
+ },
+ "1440": {
+  "host": {
+   "x": 150,
+   "y": 12338.75,
+   "w": 1140,
+   "h": 272
+  },
+  "bottoni": [
+   {
+    "testo": "Popover left",
+    "x": 175,
+    "y": 12417.75,
+    "w": 143.81,
+    "h": 52,
+    "rx": 25,
+    "ry": 79
+   },
+   {
+    "testo": "Popover top",
+    "x": 323.31,
+    "y": 12417.75,
+    "w": 143.75,
+    "h": 52,
+    "rx": 173.31,
+    "ry": 79
+   },
+   {
+    "testo": "Popover bottom",
+    "x": 471.56,
+    "y": 12417.75,
+    "w": 174.02,
+    "h": 52,
+    "rx": 321.56,
+    "ry": 79
+   },
+   {
+    "testo": "Popover right",
+    "x": 650.08,
+    "y": 12417.75,
+    "w": 154.45,
+    "h": 52,
+    "rx": 500.08,
+    "ry": 79
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "x": 175,
+    "y": 12525.75,
+    "w": 258.48,
+    "h": 52,
+    "rx": 25,
+    "ry": 187
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "x": 437.98,
+    "y": 12525.75,
+    "w": 392.92,
+    "h": 52,
+    "rx": 287.98,
+    "ry": 187
+   }
+  ],
+  "popover": [
+   {
+    "testo": "Popover left",
+    "dichiarato": "left",
+    "lato": "left",
+    "titolo": "",
+    "popover": {
+     "x": 21,
+     "y": 12392.75,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -154,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": 143,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover top",
+    "dichiarato": "top",
+    "lato": "top",
+    "titolo": "",
+    "popover": {
+     "x": 323.19,
+     "y": 12305.75,
+     "w": 144,
+     "h": 102
+    },
+    "dx": -0.12,
+    "dy": -112,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": 101,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover bottom",
+    "dichiarato": "bottom",
+    "lato": "bottom",
+    "titolo": "",
+    "popover": {
+     "x": 486.56,
+     "y": 12479.75,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 15,
+    "dy": 62,
+    "frecciaDaPopover": {
+     "x": 61,
+     "y": -10,
+     "w": 22,
+     "h": 11
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover right",
+    "dichiarato": "right",
+    "lato": "right",
+    "titolo": "",
+    "popover": {
+     "x": 814.53,
+     "y": 12392.75,
+     "w": 144,
+     "h": 102
+    },
+    "dx": 164.45,
+    "dy": -25,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 40,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover eliminabile al click",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 443.48,
+     "y": 12437.25,
+     "w": 168.94,
+     "h": 229
+    },
+    "dx": 268.48,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.5,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   },
+   {
+    "testo": "Popover eliminabile al click custom template",
+    "dichiarato": "(auto)",
+    "lato": "right",
+    "titolo": "Dismissible popover",
+    "popover": {
+     "x": 840.91,
+     "y": 12437.25,
+     "w": 168.94,
+     "h": 229
+    },
+    "dx": 402.93,
+    "dy": -88.5,
+    "frecciaDaPopover": {
+     "x": -10,
+     "y": 103.5,
+     "w": 11,
+     "h": 22
+    },
+    "esceDalViewport": false
+   }
+  ]
+ }
+}

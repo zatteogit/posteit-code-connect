@@ -1,0 +1,145 @@
+[
+ {
+  "guida": "breadcrumbs",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": ".breadcrumbs-item",
+   "valori": {
+    "first": "false",
+    "current": "true",
+    "trim": "clamp",
+    "label": "Richiedi il rimborso di una raccomandata non consegnata"
+   }
+  },
+  "nota": "La voce corrente troncata con trim=clamp."
+ },
+ {
+  "guida": "breadcrumbs",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": null,
+  "nota": "La lunghezza del percorso sta nello slot Items di .breadcrumbs, che non ha property."
+ },
+ {
+  "guida": "breadcrumbs",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Come sopra: il numero di voci non si imposta da property."
+ },
+ {
+  "guida": "breadcrumbs",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Serve il titolo della pagina accanto per vedere la differenza; la voce da sola sembra corretta."
+ },
+ {
+  "guida": "pagination",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "set": "pagination",
+   "valori": {
+    "has-first": true,
+    "has-last": true
+   }
+  },
+  "nota": "Corretto: il testo dice di accendere Prima e Ultima, l’esempio le aveva spente. È la configurazione di bacheca."
+ },
+ {
+  "guida": "pagination",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "pagination",
+   "valori": {
+    "has-first": true,
+    "has-last": true
+   }
+  },
+  "nota": "Tutti i comandi accesi. I numeri non sono una property: il componente ne mostra sempre cinque, come il kit, quindi «due o tre pagine» non si vede e l’esempio coincide col «da fare». Se serve distinguerli, bisogna aggiungere al set un asse per il numero di pagine."
+ },
+ {
+  "guida": "pagination",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "pagination",
+   "valori": {
+    "has-first": false,
+    "has-last": false
+   }
+  },
+  "nota": "Allineato a «come nei movimenti di conti e carte»: in bpol/conti e bpol/carte Prima e Ultima sono spente (li.hide)."
+ },
+ {
+  "guida": "pagination",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "La posizione rispetto all’elenco non è una property."
+ },
+ {
+  "guida": "list-content",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Gli item stanno nello slot items; un list-content-item selezionato da solo renderebbe come il «da fare»."
+ },
+ {
+  "guida": "list-content",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": null,
+  "nota": "Il contenuto dell’elenco (siti contro sezioni) non si imposta da property."
+ },
+ {
+  "guida": "list-content",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "Come sopra."
+ },
+ {
+  "guida": "navigation-lever-strip",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "overflow ha il solo valore auto: la fila su due righe non si può rendere."
+ },
+ {
+  "guida": "navigation-lever-strip",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "navigation-lever-strip",
+   "valori": {
+    "overflow": "auto",
+    "mode-center": true
+   }
+  },
+  "nota": "mode-center acceso a riposo: la prima leva resta sul bordo sinistro, che è ciò che il testo dice. Rende come il «da fare», e qui è proprio il punto."
+ },
+ {
+  "guida": "navigation-lever-strip",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "set": "navigation-lever-strip",
+   "valori": {
+    "overflow": "auto",
+    "mode-center": false
+   }
+  },
+  "nota": "Da verificare in Figma che il contenuto di default dello slot Items abbia la prima leva («Tutti») selezionata: navigation-lever-item non ha property per lo stato."
+ },
+ {
+  "guida": "navigation-lever-strip",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": null,
+  "nota": "navigation-lever-item non ha property: nessuna leva deselezionata si può rendere."
+ }
+]

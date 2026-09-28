@@ -1,0 +1,168 @@
+[
+  {
+    "guida": "toggle",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "titolo": "Acconsenti al trattamento dei dati per finalità di marketing?",
+          "stile": "body/medium/regular"
+        },
+        {
+          "pezzi": [
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "selected": "false",
+                "width": "hug",
+                "value": "Sì"
+              }
+            },
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "selected": "false",
+                "width": "hug",
+                "value": "No"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "gap": 24
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "Domanda di consenso con due radio Sì/No affiancati (resa di layout=inline; lo slot Items non si compone)."
+  },
+  {
+    "guida": "toggle",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+            "type": "checkbox",
+            "selected": "false",
+            "width": "hug",
+            "value": "Acconsento al trattamento dei dati per finalità di marketing"
+          }
+        }
+      ],
+      "gap": 8
+    },
+    "nota": "Una checkbox sola, non spuntata, per lo stesso consenso."
+  },
+  {
+    "guida": "toggle",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "toggle-boxed-group",
+      "valori": {
+        "selected": "true",
+        "type": "default",
+        "subtitle": "Paga con le principali carte di credito e prepagate"
+      },
+      "testi": {
+        "Value": "Carta di pagamento"
+      }
+    },
+    "nota": "Box di scelta selezionato, testi realistici al posto del Lorem."
+  },
+  {
+    "guida": "toggle",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "toggle-boxed-group",
+      "valori": {
+        "selected": "true",
+        "type": "default",
+        "subtitle": "Consulta le commissioni applicate"
+      },
+      "testi": {
+        "Value": "Carta di pagamento"
+      },
+      "tinte": {
+        "Description": "#0047BB"
+      }
+    },
+    "nota": "Lo stesso box con un link blu nel sottotitolo: secondo target nella card."
+  },
+  {
+    "guida": "toggle",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+            "type": "checkbox",
+            "selected": "true",
+            "width": "hug",
+            "value": "Ricevi l’estratto conto online"
+          }
+        },
+        {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+            "type": "checkbox",
+            "selected": "false",
+            "width": "hug",
+            "value": "Ricevi le offerte via email"
+          }
+        },
+        {
+          "set": "button-solid",
+          "valori": {
+            "Label Text": "Salva le preferenze",
+            "Size": "xs",
+            "Has Icon": false
+          }
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Preferenze con checkbox e bottone «Salva le preferenze»."
+  },
+  {
+    "guida": "toggle",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "toggle-single-switch",
+          "valori": {
+            "selected": "true",
+            "value": "Ricevi l’estratto conto online"
+          }
+        },
+        {
+          "set": "toggle-single-switch",
+          "valori": {
+            "selected": "false",
+            "value": "Ricevi le offerte via email"
+          }
+        },
+        {
+          "set": "button-solid",
+          "valori": {
+            "Label Text": "Salva le preferenze",
+            "Size": "xs",
+            "Has Icon": false
+          }
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Le stesse preferenze con switch e lo stesso bottone di invio."
+  }
+]

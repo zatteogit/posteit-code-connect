@@ -1,0 +1,1553 @@
+{
+ ".progress-bar-divider": {
+  "key": ".progress-bar-divider",
+  "before": "2141:4988",
+  "desc": "Il separatore del segmento extra, mostrato dentro progress-bar con layout=overlap-extra.",
+  "specimens": [
+   {
+    "set": "11822:290",
+    "vname": "layout=overlap-extra",
+    "w": 640
+   }
+  ],
+  "callouts": [
+   {
+    "t": "divider",
+    "dir": "down",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Separatore",
+    "Tratto verticale 1×16 in grigio scuro, fra il segmento extra e il resto della barra."
+   ],
+   [
+    "Uso",
+    "Non si compone: lo mette progress-bar quando c’è il segmento extra."
+   ]
+  ],
+  "id": "24035:162254"
+ },
+ "progress-bar-item": {
+  "key": "progress-bar-item",
+  "before": "11820:284",
+  "desc": "Il singolo segmento di progress-bar, nei due valori di kind.",
+  "specimens": [
+   {
+    "set": "11820:284",
+    "vname": "kind=standard",
+    "w": 320
+   },
+   {
+    "set": "11820:284",
+    "vname": "kind=extra",
+    "w": 120
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "up",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Segmento",
+    "Alto 12, raggio pieno, giallo Poste. La lunghezza è la percentuale di avanzamento."
+   ],
+   [
+    "Extra",
+    "kind=extra è il segmento finale, staccato dagli altri. Va nello slot Segments di progress-bar."
+   ]
+  ],
+  "id": "24035:162343"
+ },
+ ".steps-item": {
+  "key": ".steps-item",
+  "before": "11666:3035",
+  "desc": "La singola voce di steps, in corso e completata.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "11666:3035",
+    "vname": "state=active, ultimo=false",
+    "w": 420,
+    "props": {
+     "desc": "In consegna",
+     "detail": "Centro di smistamento di Bologna"
+    }
+   },
+   {
+    "set": "11666:3035",
+    "vname": "state=passed, ultimo=true",
+    "w": 420,
+    "props": {
+     "desc": "Consegnato",
+     "detail": "Chivasso (TO)"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "dot",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "linea",
+    "dir": "right",
+    "n": 2,
+    "fy": 0.8
+   },
+   {
+    "t": "step-desc",
+    "dir": "down",
+    "n": 3,
+    "fx": 0.2
+   },
+   {
+    "t": "step-detail",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Pallino",
+    "20×20 tondo. state lo colora: grigio a default, blu pieno ad active, anello blu a passed."
+   ],
+   [
+    "Tratto",
+    "Largo 4, unisce la voce alla successiva. Con ultimo=true si interrompe."
+   ],
+   [
+    "Stato",
+    "16/24 bold, 40 dal bordo sinistro. Il testo sta in desc."
+   ],
+   [
+    "Dettaglio",
+    "16/24 regular sotto lo stato, 8 sotto la voce. Il testo sta in detail."
+   ]
+  ],
+  "id": "24035:162432"
+ },
+ ".progress-bar-circle": {
+  "key": ".progress-bar-circle",
+  "before": "2480:27177",
+  "desc": "L’anello di completamento del profilo, a state=25% e 75%.",
+  "specimens": [
+   {
+    "set": "2480:27177",
+    "vname": "state=25%"
+   },
+   {
+    "set": "2480:27177",
+    "vname": "state=75%"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "background",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "percentuale",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Anello",
+    "64×64, traccia chiara attorno al disco bianco."
+   ],
+   [
+    "Percentuale",
+    "14/20 al centro, riporta il valore di state."
+   ],
+   [
+    "Avanzamento",
+    "Il settore blu cresce con state: 25%, 50%, 75% o 100%."
+   ]
+  ],
+  "id": "24035:162543"
+ },
+ ".box-message-default-small-icon": {
+  "key": ".box-message-default-small-icon",
+  "before": "2228:16829",
+  "desc": "L’icona quadrata del messaggio piccolo, a state=danger e success.",
+  "specimens": [
+   {
+    "set": "2228:16829",
+    "vname": "state=danger"
+   },
+   {
+    "set": "2228:16829",
+    "vname": "state=success"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Error Icon",
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Container",
+    "32×32, raggio 6, fondo tenue del colore dello stato. state sceglie danger, warning, success o info."
+   ],
+   [
+    "Icona",
+    "24×24 dalla library, a colore pieno, 4 dal bordo."
+   ]
+  ],
+  "id": "24035:162647"
+ },
+ ".tag": {
+  "key": ".tag",
+  "before": "10706:52",
+  "desc": "L’etichetta di stato, a tone=success e warning.",
+  "specimens": [
+   {
+    "set": "10706:52",
+    "vname": "tone=success",
+    "props": {
+     "tag-label": "Attivo"
+    }
+   },
+   {
+    "set": "10706:52",
+    "vname": "tone=warning",
+    "props": {
+     "tag-label": "In scadenza"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Label",
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Container",
+    "Pill alta 24, 10 ai lati. tone cambia il fondo: base, recommended, success, warning, danger, info, evidence."
+   ],
+   [
+    "Label",
+    "12/18 semibold, sempre scura. Il testo sta in tag-label."
+   ]
+  ],
+  "id": "24035:162740"
+ },
+ ".input-state": {
+  "key": ".input-state",
+  "before": "899:4973",
+  "desc": "L’icona di esito dentro un campo di testo, nei tre valori di state.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "899:4973",
+    "vname": "state=error"
+   },
+   {
+    "set": "899:4973",
+    "vname": "state=warning"
+   },
+   {
+    "set": "899:4973",
+    "vname": "state=success"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 2,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "Pill 20×14 a colore pieno col glifo bianco: croce rossa per error, esclamativo arancione per warning, spunta verde per success."
+   ],
+   [
+    "Uso",
+    "Non si compone da sola: la accende il campo quando la verifica non è neutra."
+   ]
+  ],
+  "id": "24036:164676"
+ },
+ ".input-otp": {
+  "key": ".input-otp",
+  "before": "5111:88023",
+  "desc": "La singola casella di text-field-otp: vuota, in digitazione e con errore.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "5111:88023",
+    "vname": "status=default, feedback=none, content=placeholder"
+   },
+   {
+    "set": "5111:88023",
+    "vname": "status=active, feedback=none, content=value",
+    "text": [
+     [
+      [
+       "input-text",
+       "input-text"
+      ],
+      "4"
+     ]
+    ]
+   },
+   {
+    "set": "5111:88023",
+    "vname": "status=default, feedback=error, content=value",
+    "text": [
+     [
+      [
+       "input-text",
+       "input-text"
+      ],
+      "7"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": [
+     "input-text",
+     "input-text"
+    ],
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Casella",
+    "32×40 col filo sotto, 1 a riposo e 2 in digitazione. status: default, active o disabled."
+   ],
+   [
+    "Cifra",
+    "16/24 al centro. content=value la mostra, placeholder lascia il trattino."
+   ],
+   [
+    "Esito",
+    "feedback colora il filo: error, warning o valid. none è neutro."
+   ]
+  ],
+  "id": "24036:164770"
+ },
+ ".text-input-input-field-prefix": {
+  "key": ".text-input-input-field-prefix",
+  "before": "8841:165767",
+  "desc": "Il prefisso dentro un campo di testo, a type=monetary e phone-choice.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "8841:165767",
+    "vname": "type=monetary, state=enabled"
+   },
+   {
+    "set": "8841:165767",
+    "vname": "type=phone-choice, state=enabled"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "currency",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "prefix",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "Expand More Icon",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Simbolo",
+    "16/24 grigio, 8 ai lati. Con type=monetary è la valuta; state segue il campo (feedback, disabled)."
+   ],
+   [
+    "Prefisso",
+    "type=phone è il prefisso fisso, phone-choice quello da scegliere."
+   ],
+   [
+    "Freccia",
+    "16×16, solo con phone-choice: apre la tendina dei prefissi."
+   ]
+  ],
+  "id": "24036:164871"
+ },
+ ".slider-item-label-container": {
+  "key": ".slider-item-label-container",
+  "before": "2276:10896",
+  "desc": "La bolla col valore del cursore, sopra il pomello.",
+  "specimens": [
+   {
+    "v": "2276:10896",
+    "props": {
+     "value": "50"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Number",
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Bolla",
+    "Largo 41 e alto 28, senza fondo: sta sopra il pomello e ne segue la posizione."
+   ],
+   [
+    "Valore",
+    "14/20 al centro. Il testo sta in value."
+   ]
+  ],
+  "id": "24036:164969"
+ },
+ ".slider-item-track": {
+  "key": ".slider-item-track",
+  "before": "2276:11091",
+  "desc": "La traccia del cursore: strato percorso, strato di fondo e percorso da disabilitato.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2276:11091",
+    "vname": "active=true, state=default"
+   },
+   {
+    "set": "2276:11091",
+    "vname": "active=false, state=default"
+   },
+   {
+    "set": "2276:11091",
+    "vname": "active=true, state=disabled"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "up",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Percorso",
+    "active=true: spesso 6, blu primario, raggio pieno. Va dal minimo al pomello."
+   ],
+   [
+    "Fondo",
+    "active=false: spesso 4, grigio chiaro, tutto l’intervallo."
+   ],
+   [
+    "Disabilitata",
+    "state=disabled: il percorso resta blu, come nel kit; si spegne solo il pomello."
+   ]
+  ],
+  "id": "24036:165056"
+ },
+ ".slider-item": {
+  "key": ".slider-item",
+  "before": "2276:11097",
+  "desc": "Il pomello del cursore, attivo, disabilitato e col valore.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2276:11097",
+    "vname": "state=default, valued=false"
+   },
+   {
+    "set": "2276:11097",
+    "vname": "state=disabled, valued=false"
+   },
+   {
+    "set": "2276:11097",
+    "vname": "state=default, valued=true",
+    "text": [
+     [
+      [
+       "Slider Label",
+       "Number"
+      ],
+      "50"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": "Slider Label",
+    "dir": "right",
+    "n": 3,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Pomello",
+    "24×24 tondo, blu primario."
+   ],
+   [
+    "Disabilitato",
+    "state=disabled lo fa grigio."
+   ],
+   [
+    "Valore",
+    "valued=true mostra sopra la bolla col valore."
+   ]
+  ],
+  "id": "24036:165154"
+ },
+ "toggle-element-switch": {
+  "key": "toggle-element-switch",
+  "before": "2054:1249",
+  "desc": "La pista col pomello dell’interruttore, acceso, spento e col focus.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2054:1249",
+    "vname": "selected=true, state=enabled"
+   },
+   {
+    "set": "2054:1249",
+    "vname": "selected=false, state=enabled"
+   },
+   {
+    "set": "2054:1249",
+    "vname": "selected=true, state=enabled",
+    "props": {
+     "Focus Ring": true
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "Handle shape",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": "focus-ring",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pista",
+    "36×16, raggio pieno: azzurra con selected=true, grigia con false. state=disabled la spegne."
+   ],
+   [
+    "Pomello",
+    "20×20 tondo col bordo blu: pieno con la spunta da acceso, bianco col trattino da spento."
+   ],
+   [
+    "Focus",
+    "Focus Ring accende l’anello arancione, spesso 3."
+   ]
+  ],
+  "id": "24036:167075"
+ },
+ "toggle-element-checkbox-radio": {
+  "key": "toggle-element-checkbox-radio",
+  "before": "2030:5760",
+  "desc": "Il segno del controllo: radio e checkbox selezionati, checkbox vuoto con errore.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2030:5760",
+    "vname": "type=radio, selected=true, state=enabled, error=false"
+   },
+   {
+    "set": "2030:5760",
+    "vname": "type=checkbox, selected=true, state=enabled, error=false"
+   },
+   {
+    "set": "2030:5760",
+    "vname": "type=checkbox, selected=false, state=enabled, error=true"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 1,
+    "t": "check",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Container",
+    "18×18 col bordo 1: type=radio tondo, checkbox quadrato con raggio 4."
+   ],
+   [
+    "Segno",
+    "Con selected=true: pallino blu nel radio, fondo blu con la spunta nel checkbox."
+   ],
+   [
+    "Errore",
+    "error=true colora di rosso il bordo. Con state=disabled non esiste."
+   ]
+  ],
+  "id": "24036:167188"
+ },
+ "tab-tab-item": {
+  "key": "tab-tab-item",
+  "before": "2442:24153",
+  "desc": "La singola linguetta di tab, selezionata e a riposo.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "2442:24153",
+    "vname": "tab state=selected",
+    "props": {
+     "Label": "Spedire"
+    }
+   },
+   {
+    "set": "2442:24153",
+    "vname": "tab state=default",
+    "props": {
+     "Label": "Ricevere"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Tab Label",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "indicator",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "16/23, blu primario, semibold da selezionata. Il testo sta in Label."
+   ],
+   [
+    "Indicatore",
+    "Filetto blu da 3 sotto la linguetta, solo con tab state=selected."
+   ],
+   [
+    "Container",
+    "12 sopra e sotto, 20 ai lati. Has Icon accende l’icona a sinistra, Icon Type la sceglie."
+   ]
+  ],
+  "id": "24036:167285"
+ },
+ ".tab-line": {
+  "key": ".tab-line",
+  "before": "2442:24159",
+  "desc": "Il filetto di base della barra delle linguette.",
+  "specimens": [
+   {
+    "v": "2442:24159",
+    "w": 720
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "up",
+    "n": 1
+   }
+  ],
+  "parts": [
+   [
+    "Filetto",
+    "Alto 1, grigio, per tutta la larghezza della barra."
+   ],
+   [
+    "Uso",
+    "Sta già dentro tab: non si compone a parte."
+   ]
+  ],
+  "id": "24036:167396"
+ },
+ "tab-vertical-item": {
+  "key": "tab-vertical-item",
+  "before": "11314:454",
+  "desc": "La voce di tab-vertical, attiva, a riposo e in hover.",
+  "gap": 64,
+  "specimens": [
+   {
+    "set": "11314:454",
+    "vname": "state=active",
+    "props": {
+     "label": "Presso gli ATM"
+    }
+   },
+   {
+    "set": "11314:454",
+    "vname": "state=default",
+    "props": {
+     "label": "In ufficio"
+    }
+   },
+   {
+    "set": "11314:454",
+    "vname": "state=hover",
+    "props": {
+     "label": "Online"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "•",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Label",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Pallino",
+    "Blu, in uno spazio di 28 a sinistra; solo con state=active."
+   ],
+   [
+    "Label",
+    "16/24 semibold. Il testo sta in label."
+   ],
+   [
+    "Container",
+    "Alto 40, raggio 8. Fondo azzurro con state=hover e active, trasparente a default."
+   ]
+  ],
+  "id": "24036:167479"
+ },
+ ".top-menu-item": {
+  "key": ".top-menu-item",
+  "before": "2904:6468",
+  "desc": "La voce della barra in alto di header, attiva e a riposo.",
+  "gap": 64,
+  "specimens": [
+   {
+    "set": "2904:6468",
+    "vname": "active=true, state=default",
+    "props": {
+     "label": "Privati"
+    },
+    "h": 44
+   },
+   {
+    "set": "2904:6468",
+    "vname": "active=false, state=default",
+    "props": {
+     "label": "Imprese",
+     "has-dropdown": true
+    },
+    "h": 44
+   }
+  ],
+  "callouts": [
+   {
+    "t": "Label",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "active-indicator",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "s": 1,
+    "t": "base/007a-expand-more-m",
+    "dir": "left",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "16/26 semibold, 12 ai lati. Il testo sta in label."
+   ],
+   [
+    "Indicatore",
+    "Filetto blu da 3 sotto la voce, con active=true."
+   ],
+   [
+    "Freccia",
+    "24×24, con has-dropdown: la voce apre un pannello."
+   ]
+  ],
+  "mode": "lg",
+  "id": "24036:167586",
+  "nota": "h=44 non è letto da build(): la main è FIXED alta 1,33; gli esemplari sono stati portati a 44 a mano dopo il build."
+ },
+ ".top-menu-action": {
+  "key": ".top-menu-action",
+  "before": "13279:1441",
+  "desc": "L’azione della barra in alto di header, a type=azione.",
+  "specimens": [
+   {
+    "set": "13279:1441",
+    "vname": "type=azione, State=enabled",
+    "props": {
+     "Label": "Assistenza"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "base/028a-help-m",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "obj-label",
+    "dir": "up",
+    "n": 2
+   },
+   {
+    "t": null,
+    "dir": "down",
+    "n": 3,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Icona",
+    "24×24, si sceglie con Icon."
+   ],
+   [
+    "Label",
+    "16/32 semibold, 8 dall’icona. Il testo sta in Label; la property label la spegne."
+   ],
+   [
+    "Tipo",
+    "type=azione mostra la label solo da lg, login già da sm."
+   ]
+  ],
+  "id": "24036:167697"
+ },
+ ".user": {
+  "key": ".user",
+  "before": "3018:16861",
+  "desc": "Il bollino utente di header, a position=main.",
+  "mode": "lg",
+  "specimens": [
+   {
+    "set": "3018:16861",
+    "vname": "position=main",
+    "props": {
+     "label": "Maria"
+    },
+    "text": [
+     [
+      "initial",
+      "M"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "track",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "initial",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": "label",
+    "dir": "up",
+    "n": 3
+   }
+  ],
+  "parts": [
+   [
+    "Anello",
+    "32×32, spessore 4: il tratto blu mostra quanto è completo il profilo."
+   ],
+   [
+    "Iniziale",
+    "Disco bianco da 24 con l’iniziale, 16 semibold."
+   ],
+   [
+    "Nome",
+    "16 semibold, 8 dal bollino. Il testo sta in label; position sceglie top o main."
+   ]
+  ],
+  "id": "24036:167795"
+ },
+ "header": {
+  "key": "header",
+  "before": "2889:15493",
+  "desc": "La testata a logged-user=yes, area=public, mostrata a sm.",
+  "specimens": [
+   {
+    "set": "2889:15493",
+    "vname": "logged-user=yes, area=public, sticky-cta=no",
+    "text": [
+     [
+      [
+       ".atom/user",
+       "label"
+      ],
+      "Maria"
+     ],
+     [
+      [
+       ".atom/user",
+       "initial"
+      ],
+      "M"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 1,
+    "fisso": true
+   },
+   {
+    "t": ".top-menu-item",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".top-menu-action",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": ".atom/user",
+    "dir": "down",
+    "n": 4
+   },
+   {
+    "t": "row@1",
+    "dir": "left",
+    "n": 5,
+    "fisso": true
+   },
+   {
+    "t": "hamburger",
+    "dir": "up",
+    "n": 6
+   },
+   {
+    "t": "Poste Italiane",
+    "dir": "up",
+    "n": 7
+   },
+   {
+    "t": "search",
+    "dir": "up",
+    "n": 8
+   },
+   {
+    "t": null,
+    "dir": "up",
+    "n": 9,
+    "via": true
+   }
+  ],
+  "parts": [
+   [
+    "Barra in alto",
+    "Alta 44, azzurra. show-top-bar la toglie: è la testata delle landing."
+   ],
+   [
+    "Voci",
+    ".top-menu-item a sinistra: Privati, Imprese e le altre sezioni del sito."
+   ],
+   [
+    "Azioni",
+    ".top-menu-action a destra; show-assistance accende Assistenza."
+   ],
+   [
+    "Utente",
+    ".user con logged-user=yes, accanto alla campanella delle notifiche."
+   ],
+   [
+    "Barra gialla",
+    "Alta 52 a xs, 64 da sm."
+   ],
+   [
+    "Menu",
+    "hamburger a sinistra, con show-menu."
+   ],
+   [
+    "Logo",
+    "Marchio Poste al centro, largo 150 a xs e 194 da sm."
+   ],
+   [
+    "Cerca",
+    "search a destra, con show-search."
+   ],
+   [
+    "Varianti",
+    "area sceglie public, my o vol; sticky-cta=yes aggiunge la barra con la CTA."
+   ]
+  ],
+  "id": "24036:172086"
+ },
+ "header-cart-bar": {
+  "key": "header-cart-bar",
+  "before": "11465:333",
+  "desc": "La barra del carrello sotto header, a state=open, mostrata a sm.",
+  "specimens": [
+   {
+    "set": "11465:333",
+    "vname": "state=open"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "cartbar-cart",
+    "dir": "right",
+    "n": 1,
+    "fisso": true
+   },
+   {
+    "t": "title-wrap",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.15
+   },
+   {
+    "t": "toggle-glyph",
+    "dir": "left",
+    "n": 3,
+    "fisso": true
+   },
+   {
+    "t": "cart-prices",
+    "dir": "up",
+    "n": 4,
+    "fx": 0.2
+   }
+  ],
+  "parts": [
+   [
+    "Pannello",
+    "Blu primario, 14 ai lati, dentro il container della pagina."
+   ],
+   [
+    "Titolo",
+    "16/20 bianco: «Stai acquistando:» regular e il prodotto in bold."
+   ],
+   [
+    "Segno",
+    "Più o meno a destra: apre e chiude il riepilogo con state."
+   ],
+   [
+    "Riepilogo",
+    "Solo con state=open: le voci di costo in riga, 24 fra loro, 16 sopra e sotto."
+   ]
+  ],
+  "id": "24036:172279"
+ },
+ "footer_milano-cortina": {
+  "key": "footer_milano-cortina",
+  "before": "7153:133065",
+  "desc": "Il footer con la partnership Milano Cortina 2026, a breakpoint=sm.",
+  "specimens": [
+   {
+    "set": "7153:133065",
+    "vname": "area=pubblica, breakpoint=sm"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "row",
+    "dir": "right",
+    "n": 1,
+    "fisso": true
+   },
+   {
+    "t": "Column / accordion",
+    "dir": "down",
+    "n": 2
+   },
+   {
+    "t": ".footer-social-bar",
+    "dir": "down",
+    "n": 3
+   },
+   {
+    "t": "Mi-Co",
+    "dir": "left",
+    "n": 4,
+    "fisso": true
+   },
+   {
+    "t": "row@1",
+    "dir": "right",
+    "n": 5,
+    "fisso": true
+   },
+   {
+    "t": "crescere-sostenibili 152×49",
+    "dir": "up",
+    "n": 6
+   },
+   {
+    "t": "Link",
+    "dir": "up",
+    "n": 7
+   }
+  ],
+  "parts": [
+   [
+    "Sezione gialla",
+    "24 sopra e sotto: link a sinistra, partnership a destra, 62 fra le colonne."
+   ],
+   [
+    "Link",
+    "footer-accordion-item, uno per gruppo di link."
+   ],
+   [
+    "Social",
+    ".footer-social-bar sotto la label «Seguici su:»."
+   ],
+   [
+    "Partnership",
+    "Marchio Milano Cortina 2026, 210 da sm e 260 a xs. È un placeholder in attesa dell’asset."
+   ],
+   [
+    "Sezione azzurra",
+    "24 sopra e sotto, sempre presente."
+   ],
+   [
+    "Marchio",
+    "«Crescere sostenibili»: grigio di proposito, è deprecato."
+   ],
+   [
+    "Copyright",
+    "Copyright e link legali, 8 fra le righe."
+   ]
+  ],
+  "id": "24036:172401"
+ },
+ "footer-accordion-item": {
+  "key": "footer-accordion-item",
+  "before": "14246:119148",
+  "desc": "La voce dell’accordion del footer, chiusa e aperta.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "14246:119148",
+    "vname": "state=closed",
+    "w": 420,
+    "props": {
+     "label": "Chi siamo"
+    }
+   },
+   {
+    "set": "14246:119148",
+    "vname": "state=open",
+    "w": 420,
+    "props": {
+     "label": "Prodotti"
+    },
+    "text": [
+     [
+      [
+       "footer-link@0",
+       "a"
+      ],
+      "Conti e carte"
+     ],
+     [
+      [
+       "footer-link@1",
+       "a"
+      ],
+      "Spedizioni"
+     ],
+     [
+      [
+       "footer-link@2",
+       "a"
+      ],
+      "Assicurazioni"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "marker",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "label",
+    "dir": "down",
+    "n": 2,
+    "fx": 0.1
+   },
+   {
+    "s": 1,
+    "t": "Items",
+    "dir": "left",
+    "n": 3,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Segno",
+    "24×24 nero a sinistra: più da chiusa, meno con state=open."
+   ],
+   [
+    "Label",
+    "16/20 regular, 24 dal bordo sinistro. Il testo sta in label."
+   ],
+   [
+    "Slot Items",
+    "I footer-link del gruppo, solo con state=open: 8 sopra, 16 sotto."
+   ]
+  ],
+  "id": "24036:172604"
+ },
+ "footer-link": {
+  "key": "footer-link",
+  "before": "18086:4848",
+  "desc": "Il link di una colonna del footer.",
+  "specimens": [
+   {
+    "v": "18086:4848",
+    "props": {
+     "Label": "Spedizioni"
+    }
+   }
+  ],
+  "callouts": [
+   {
+    "t": "a",
+    "dir": "up",
+    "n": 1
+   },
+   {
+    "t": null,
+    "dir": "right",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Label",
+    "14/22 regular. Il testo sta in Label."
+   ],
+   [
+    "Riga",
+    "Alta 36, 7 sopra e sotto. Va nelle colonne del footer o nello slot Items di footer-accordion-item."
+   ]
+  ],
+  "id": "24036:172723"
+ },
+ "footer-social-link": {
+  "key": "footer-social-link",
+  "before": "18087:4869",
+  "desc": "Il link a un canale social del footer, a network=facebook, linkedin e instagram.",
+  "gap": 64,
+  "specimens": [
+   {
+    "set": "18087:4869",
+    "vname": "network=facebook"
+   },
+   {
+    "set": "18087:4869",
+    "vname": "network=linkedin"
+   },
+   {
+    "set": "18087:4869",
+    "vname": "network=instagram"
+   }
+  ],
+  "callouts": [
+   {
+    "t": null,
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "s": 2,
+    "t": null,
+    "dir": "up",
+    "n": 2
+   }
+  ],
+  "parts": [
+   [
+    "Disco",
+    "32×32 tondo, blu primario, col glifo bianco del canale."
+   ],
+   [
+    "Canale",
+    "network sceglie facebook, twitter, linkedin, youtube o instagram."
+   ]
+  ],
+  "id": "24036:172810"
+ },
+ ".footer-social-bar": {
+  "key": ".footer-social-bar",
+  "before": "18087:4936",
+  "desc": "Il gruppo dei canali social del footer, a layout=horizontal e horizontal-padded.",
+  "gap": 80,
+  "specimens": [
+   {
+    "set": "18087:4936",
+    "vname": "layout=horizontal"
+   },
+   {
+    "set": "18087:4936",
+    "vname": "layout=horizontal-padded"
+   }
+  ],
+  "callouts": [
+   {
+    "t": "footer-social-link",
+    "dir": "down",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "up",
+    "n": 2,
+    "tra": true
+   },
+   {
+    "s": 1,
+    "t": null,
+    "dir": "left",
+    "n": 3,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Canale",
+    "footer-social-link nello slot Items, da uno a cinque."
+   ],
+   [
+    "Spaziatura",
+    "10 fra i canali in riga, 6 in colonna con layout=vertical."
+   ],
+   [
+    "Rientri",
+    "horizontal-padded aggiunge 16 sopra e 10 sotto."
+   ]
+  ],
+  "id": "24036:172907"
+ },
+ ".footer-accordion": {
+  "key": ".footer-accordion",
+  "before": "18174:432",
+  "desc": "Il contenitore dell’accordion del footer, con cinque voci chiuse.",
+  "specimens": [
+   {
+    "v": "18174:432",
+    "w": 600,
+    "text": [
+     [
+      [
+       "footer-accordion-item@0",
+       "label"
+      ],
+      "Prodotti"
+     ],
+     [
+      [
+       "footer-accordion-item@1",
+       "label"
+      ],
+      "Assistenza"
+     ],
+     [
+      [
+       "footer-accordion-item@2",
+       "label"
+      ],
+      "Chi siamo"
+     ],
+     [
+      [
+       "footer-accordion-item@3",
+       "label"
+      ],
+      "Investitori"
+     ],
+     [
+      [
+       "footer-accordion-item@4",
+       "label"
+      ],
+      "Media"
+     ]
+    ]
+   }
+  ],
+  "callouts": [
+   {
+    "t": "footer-accordion-item",
+    "dir": "right",
+    "n": 1
+   },
+   {
+    "t": "Items",
+    "dir": "left",
+    "n": 2,
+    "fisso": true
+   }
+  ],
+  "parts": [
+   [
+    "Voce",
+    "footer-accordion-item, chiusa: il più a sinistra e la label."
+   ],
+   [
+    "Slot Items",
+    "Accetta solo footer-accordion-item, una per gruppo di link. Lo porta footer: non si compone da solo."
+   ]
+  ],
+  "id": "24036:173043"
+ }
+}

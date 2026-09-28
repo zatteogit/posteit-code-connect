@@ -67,6 +67,7 @@ file.**
 | **Launcher BancoPosta** (quadrato giallo «BP») | `login` | i launcher pubblicati sono P · ID · TG · Postego · NoidiPoste · Poste Business · Postepay tandem · **BPIOL key** — che è un'altra cosa |
 | **Logo «Crescere sostenibili»** | footer di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
+| **`ico-campaign-arrow.png`** (sprite 72×36, due frecce 36×36 con ombra) | `hero-homepage`: `home`, `landing`, `premium`, `milano-cortina`, `banner` | in Figma sono due frame di vettori (`ombra` + `chevron`) dentro il set, cioè un'icona **ricostruita**: rende come il kit (confronto a scala 1, 28/09) ma va sostituita da un'istanza remota quando la library la avrà. Nessuna freccia della library porta l'ombra |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
 | **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **chiusa il 27/08 dalla page `Asset`** — v. §7 |
 | **`ico-cloud-online`** (200×120) | `cerca-spedizioni`, `myposte-index` | ✅ **nella page `Asset` dal 21/08** (200×120, «PNG del kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale`, `-scrivi`: la cascata degli asset è risolta al **secondo** gradino, non serve più l'equivalente. Resta aperta verso la library. — v. §7-bis e §9 |
@@ -696,3 +697,18 @@ della mappa (`ico-pin-pt`, `-puntoposte`, `-locker`), ma hanno tutti un logo den
 
 **Che cosa è stato fatto**: aggiunto a `Image assets` come componente 70×86 col PNG del kit, terzo gradino della
 cascata degli asset. **Richiesta**: pubblicarlo in `Illustrazioni Web` insieme agli altri pin; quando c'è, si scambia.
+
+## §22 — `cards-picture-mosaic-04a`, la foto grande del mosaico (28/09) — ✅ CHIUSA
+
+**Che cosa manca**: la fotografia della card grande di `card-picture_mosaic` (470×195 nell'anatomia), che nel kit HTML è
+un'immagine di contenuto del mosaico delle offerte.
+
+**Cercato in library**: nessuna fotografia equivalente. Le immagini di `mamma/figlia` sono state provate e scartate
+dall'utente («non abbiamo mamma/figlia giusta per il mosaico qui»).
+
+**Che cosa è stato fatto**: nell'anatomia l'immagine è un **segnaposto dichiarato** grigio `#E6E6EA`, nodo
+`SEGNAPOSTO — cards-picture-mosaic-04a (manca in library)`. **Richiesta**: una foto di contenuto adatta al mosaico; quando
+c'è, si mette al posto del segnaposto.
+
+✅ **Chiusa il 28/09 notte** (commento dell'utente, «usa quella del paesaggio»): l'anatomia usa la foto del paesaggio che il
+componente ha già nella sua main (`cards-picture-mosaic-04a`), schiarita come le altre foto delle anatomie. Il segnaposto è tolto.

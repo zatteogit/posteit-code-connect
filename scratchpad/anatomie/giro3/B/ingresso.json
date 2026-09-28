@@ -1,0 +1,1462 @@
+[
+ {
+  "id": "23696:8031",
+  "page": "Card",
+  "key": "card-default",
+  "set": "8762:177038",
+  "desc": {
+   "id": "23696:8042",
+   "t": "La card base, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "23696:8055",
+    "titolo": "1 · Container",
+    "xid": "23696:8056",
+    "testo": "È una superficie bianca con bordo, raggio 8 px e ombra leggera da sm. Il padding è 16 px a xs e 24 px da sm."
+   },
+   {
+    "tid": "23696:8058",
+    "titolo": "2 · Tag",
+    "xid": "23696:8059",
+    "testo": "Il tag è facoltativo e sta fra titolo e testo. Si accende con la property `has tag`."
+   },
+   {
+    "tid": "23696:8061",
+    "titolo": "3 · Titolo",
+    "xid": "23696:8062",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "23696:8140",
+    "titolo": "4 · Testo",
+    "xid": "23696:8141",
+    "testo": "Il testo è 16/24, con 8 px sotto, e si scrive in `p`. La property `has second line` aggiunge `p2`."
+   },
+   {
+    "tid": "23696:8143",
+    "titolo": "5 · CTA",
+    "xid": "23696:8144",
+    "testo": "Un bottone in misura `xs`, con 8 px sopra, si accende con `has CTA`. La property `has icon CTA` gli aggiunge l’icona."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "has CTA : BOOLEAN",
+   "has tag : BOOLEAN",
+   "has second line : BOOLEAN",
+   "p2 : TEXT",
+   "has icon CTA : BOOLEAN",
+   "mode : VARIANT [default|center]",
+   "content : VARIANT [standard|related-links]"
+  ]
+ },
+ {
+  "id": "23843:38",
+  "page": "Card",
+  "key": "card-bg-default",
+  "set": "8775:191216",
+  "desc": {
+   "id": "23843:48",
+   "t": "La card con l’immagine decorativa, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:686",
+    "titolo": "1 · Container",
+    "xid": "23843:687",
+    "testo": "È una superficie bianca con bordo, raggio 8 px e ombra da sm. Il padding è 16 px a xs e 24 px da sm."
+   },
+   {
+    "tid": "23843:689",
+    "titolo": "2 · Titolo",
+    "xid": "23843:690",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto. La property `has-p` aggiunge un testo 16/24."
+   },
+   {
+    "tid": "23843:692",
+    "titolo": "3 · Link",
+    "xid": "23843:693",
+    "testo": "La riga dei link tiene 16 px fra un link e l’altro."
+   },
+   {
+    "tid": "23843:695",
+    "titolo": "4 · Immagine",
+    "xid": "23843:696",
+    "testo": "L’immagine di 200×120 px sta in basso a destra e si sceglie con `Image Type`. Con `img-position=flush` va a filo del bordo e si sceglie con `Flush Image Type`."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "has-p : BOOLEAN",
+   "Image Type : INSTANCE_SWAP",
+   "Flush Image Type : INSTANCE_SWAP",
+   "breakpoint : VARIANT [lg|lg-col-8|md|md-col-8|sm|xs]",
+   "img-position : VARIANT [default|flush]"
+  ]
+ },
+ {
+  "id": "23843:697",
+  "page": "Card",
+  "key": "card-bg-config-01",
+  "set": "18462:11274",
+  "desc": {
+   "id": "23843:707",
+   "t": "La card con l’immagine sul fianco, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:815",
+    "titolo": "1 · Container",
+    "xid": "23843:816",
+    "testo": "È una superficie bianca con bordo e ombra da sm, con un pattern decorativo sul fondo. A destra non c’è padding, così l’immagine va a filo."
+   },
+   {
+    "tid": "23843:818",
+    "titolo": "2 · Titolo",
+    "xid": "23843:819",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto."
+   },
+   {
+    "tid": "23843:821",
+    "titolo": "3 · Corpo",
+    "xid": "23843:822",
+    "testo": "Il corpo è un paragrafo 16/24 seguito dal link, a 16 px di distanza."
+   },
+   {
+    "tid": "23843:824",
+    "titolo": "4 · Immagine",
+    "xid": "23843:825",
+    "testo": "La colonna di destra è larga 240 px e contiene la figura di 200×120 px."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "breakpoint : VARIANT [md|sm|xs|lg]"
+  ]
+ },
+ {
+  "id": "24036:177977",
+  "page": "Card",
+  "key": "card-bg-stretch",
+  "set": "18462:10920",
+  "desc": {
+   "id": "24036:177987",
+   "t": "La card con l’illustrazione a tutta altezza, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178078",
+    "titolo": "1 · Titolo",
+    "xid": "24036:178079",
+    "testo": "Il titolo è Semibold 24/36, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178081",
+    "titolo": "2 · Link",
+    "xid": "24036:178082",
+    "testo": "I due link stanno in colonna, a 8 px l’uno dall’altro."
+   },
+   {
+    "tid": "24036:178084",
+    "titolo": "3 · Illustrazione",
+    "xid": "24036:178085",
+    "testo": "L’illustrazione di 200×120 px sta in basso a destra, nei 160 px lasciati liberi sotto il testo."
+   },
+   {
+    "tid": "24036:178087",
+    "titolo": "4 · Container",
+    "xid": "24036:178088",
+    "testo": "È una superficie bianca con raggio 8 px e padding 24 px."
+   },
+   {
+    "tid": "24036:178090",
+    "titolo": "5 · Slot Body",
+    "xid": "24036:178091",
+    "testo": "Lo slot `Body` accoglie contenuto libero sotto il titolo. Nel componente è spento."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "Body : SLOT",
+   "breakpoint : VARIANT [xs|sm]"
+  ]
+ },
+ {
+  "id": "24036:178092",
+  "page": "Card",
+  "key": "card-bg-config-01_stretch",
+  "set": "18462:10554",
+  "desc": {
+   "id": "24036:178102",
+   "t": "La card con motivo e immagine a destra, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178198",
+    "titolo": "1 · Titolo",
+    "xid": "24036:178199",
+    "testo": "Il titolo è Semibold 20/28, con 16 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178201",
+    "titolo": "2 · Testo",
+    "xid": "24036:178202",
+    "testo": "Il testo è 16/24, con 8 px sotto."
+   },
+   {
+    "tid": "24036:178204",
+    "titolo": "3 · Link",
+    "xid": "24036:178205",
+    "testo": "Il link di rimando sta sotto il testo."
+   },
+   {
+    "tid": "24036:178207",
+    "titolo": "4 · Immagine",
+    "xid": "24036:178208",
+    "testo": "L’illustrazione di 200×120 px sta nella colonna di destra, larga 240 px."
+   },
+   {
+    "tid": "24036:178210",
+    "titolo": "5 · Motivo",
+    "xid": "24036:178211",
+    "testo": "Un pattern decorativo copre il fondo ed è ritagliato sul bordo della card."
+   },
+   {
+    "tid": "24036:178213",
+    "titolo": "6 · Stati",
+    "xid": "24036:178214",
+    "testo": "Le property `Hover Border` e `Focus Ring` accendono il bordo di hover e l’anello di focus."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "Hover Border : BOOLEAN",
+   "Focus Ring : BOOLEAN",
+   "breakpoint : VARIANT [lg|sm|md|xs]"
+  ]
+ },
+ {
+  "id": "23843:826",
+  "page": "Card",
+  "key": "card-picture",
+  "set": "2:16846",
+  "desc": {
+   "id": "23843:836",
+   "t": "La card con la foto, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:946",
+    "titolo": "1 · Immagine",
+    "xid": "23843:947",
+    "testo": "La foto è full width, alta 195 px, con raggio 8 px negli angoli in alto."
+   },
+   {
+    "tid": "23843:949",
+    "titolo": "2 · Titolo",
+    "xid": "23843:950",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto."
+   },
+   {
+    "tid": "23843:952",
+    "titolo": "3 · Testo",
+    "xid": "23843:953",
+    "testo": "Il testo è 16/24, con 8 px sotto, e si scrive in `p`."
+   },
+   {
+    "tid": "23843:955",
+    "titolo": "4 · Azioni",
+    "xid": "23843:956",
+    "testo": "Le azioni sono un `button-group`, con 16 px sopra."
+   },
+   {
+    "tid": "23843:958",
+    "titolo": "5 · Container",
+    "xid": "23843:959",
+    "testo": "È una superficie bianca con bordo e ombra da sm. La parte di testo ha padding 16 px."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "mode : VARIANT [default|center]"
+  ]
+ },
+ {
+  "id": "24036:178215",
+  "page": "Card",
+  "key": "card-picture_mosaic",
+  "set": "417:4370",
+  "desc": {
+   "id": "24036:178225",
+   "t": "La `card-picture` del mosaico, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178314",
+    "titolo": "1 · Immagine",
+    "xid": "24036:178315",
+    "testo": "L’immagine è un `.media-picture-image` a tutta larghezza, alto 185 px, con raggio 8 px in alto."
+   },
+   {
+    "tid": "24036:178317",
+    "titolo": "2 · Titolo",
+    "xid": "24036:178318",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178320",
+    "titolo": "3 · Testo",
+    "xid": "24036:178321",
+    "testo": "Il testo è 16/24 e si ferma a due righe, con i puntini di sospensione. Si scrive in `p`."
+   },
+   {
+    "tid": "24036:178323",
+    "titolo": "4 · Azioni",
+    "xid": "24036:178324",
+    "testo": "Le azioni sono un `button-group`, con 8 px sopra."
+   },
+   {
+    "tid": "24036:178326",
+    "titolo": "5 · Container",
+    "xid": "24036:178327",
+    "testo": "È una superficie bianca con raggio 8 px; il testo ha padding 24 px."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "breakpoint : VARIANT [xs-sm|md|lg]"
+  ]
+ },
+ {
+  "id": "24036:178328",
+  "page": "Card",
+  "key": "card-picture_mosaic_stretch",
+  "set": "8820:28885",
+  "desc": {
+   "id": "24036:178338",
+   "t": "La `card-picture` larga del mosaico, mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:178428",
+    "titolo": "1 · Immagine",
+    "xid": "24036:178429",
+    "testo": "Da md l’immagine sta a sinistra, larga 150 px; a xs e sm sta sopra il testo."
+   },
+   {
+    "tid": "24036:178431",
+    "titolo": "2 · Titolo",
+    "xid": "24036:178432",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178434",
+    "titolo": "3 · Testo",
+    "xid": "24036:178435",
+    "testo": "Il testo è 16/24 e si ferma a due righe, con i puntini di sospensione. Si scrive in `p`."
+   },
+   {
+    "tid": "24036:178437",
+    "titolo": "4 · Azioni",
+    "xid": "24036:178438",
+    "testo": "Le azioni sono un `button-group`, con 8 px sopra."
+   },
+   {
+    "tid": "24036:178440",
+    "titolo": "5 · Container",
+    "xid": "24036:178441",
+    "testo": "La card ha raggio 8 px e il testo padding 24 px. L’asse `breakpoint` sceglie la variante."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "breakpoint : VARIANT [xs-sm|md|lg]"
+  ]
+ },
+ {
+  "id": "24036:174956",
+  "page": "Card",
+  "key": ".media-picture-image",
+  "set": "8820:26685",
+  "desc": {
+   "id": "24036:174966",
+   "t": "L’immagine delle `card-picture`, nei formati verticale e orizzontale."
+  },
+  "parts": [
+   {
+    "tid": "24036:175035",
+    "titolo": "1 · Verticale",
+    "xid": "24036:175036",
+    "testo": "Con `format=verticale` l’immagine misura 150×254 px, con raggio 8 px."
+   },
+   {
+    "tid": "24036:175038",
+    "titolo": "2 · Orizzontale",
+    "xid": "24036:175039",
+    "testo": "Con `format=orizzontale` misura 556×275 px; con `format=estesa` misura 743×195 px."
+   },
+   {
+    "tid": "24036:175041",
+    "titolo": "3 · Focus",
+    "xid": "24036:175042",
+    "testo": "La property `show-spec` mostra l’area dell’immagine che resta visibile."
+   }
+  ],
+  "props": [
+   "show-spec : BOOLEAN",
+   "format : VARIANT [estesa|verticale|orizzontale]"
+  ]
+ },
+ {
+  "id": "23843:960",
+  "page": "Card",
+  "key": "card-reactive",
+  "set": "184:2583",
+  "desc": {
+   "id": "23843:970",
+   "t": "La card reattiva, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1071",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1072",
+    "testo": "La foto grande in alto è alta 252 px, con raggio 8 px."
+   },
+   {
+    "tid": "23843:1074",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1075",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto. Con `cta-on-heading` il titolo diventa il link."
+   },
+   {
+    "tid": "23843:1077",
+    "titolo": "3 · Testo",
+    "xid": "23843:1078",
+    "testo": "Il testo è 16/24, con 8 px sotto."
+   },
+   {
+    "tid": "23843:1080",
+    "titolo": "4 · Pannello",
+    "xid": "23843:1081",
+    "testo": "Il pannello è bianco, con raggio 8 px e padding 16 px. La property `has-ctas` aggiunge i bottoni."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "has-ctas : BOOLEAN",
+   "mode : VARIANT [default|center]",
+   "cta-on-heading : VARIANT [false|true]"
+  ]
+ },
+ {
+  "id": "23843:1082",
+  "page": "Card",
+  "key": "card-detailed-bg",
+  "set": "9187:19182",
+  "desc": {
+   "id": "23843:1092",
+   "t": "La card di prodotto, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1307",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1308",
+    "testo": "L’immagine è verticale, 291×410 px a sm, con raggio 8 px."
+   },
+   {
+    "tid": "23843:1310",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1311",
+    "testo": "Il titolo è Bold 24/36, con 8 px sotto. Il pannello del testo ha padding 24 px."
+   },
+   {
+    "tid": "23843:1313",
+    "titolo": "3 · Elenco",
+    "xid": "23843:1314",
+    "testo": "L’elenco è una `list` con `family=check`, con 8 px sopra. Il corpo ha uno slot per breakpoint: `Body XS`, `Body SM`, `Body MD`, `Body LG`."
+   },
+   {
+    "tid": "23843:1316",
+    "titolo": "4 · Vantaggi",
+    "xid": "23843:1317",
+    "testo": "Un `.advantage-detail-spec-container` mette in evidenza un prezzo o una specifica."
+   },
+   {
+    "tid": "23843:1319",
+    "titolo": "5 · Azioni",
+    "xid": "23843:1320",
+    "testo": "I bottoni hanno 16 px sopra. Con `recommended=yes` la card usa i corpi `Recommended`."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "Body LG : SLOT",
+   "Body XS : SLOT",
+   "Body XS Recommended : SLOT",
+   "Body SM : SLOT",
+   "Body SM Recommended : SLOT",
+   "Body MD : SLOT",
+   "Body MD Recommended : SLOT",
+   "Body LG Recommended : SLOT",
+   "breakpoint : VARIANT [xs|sm|md|lg]",
+   "recommended : VARIANT [no|yes]"
+  ]
+ },
+ {
+  "id": "24036:177814",
+  "page": "Card",
+  "key": "card-detailed-content",
+  "set": "647:17891",
+  "desc": {
+   "id": "24036:177824",
+   "t": "La card con i dettagli di un’offerta, mostrata a sm nella versione consigliata."
+  },
+  "parts": [
+   {
+    "tid": "24036:177960",
+    "titolo": "1 · Titolo",
+    "xid": "24036:177961",
+    "testo": "Il titolo è Semibold 24/36, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:177963",
+    "titolo": "2 · Tag",
+    "xid": "24036:177964",
+    "testo": "Il `.tag` sta accanto al titolo e si accende con la property `has-tags`."
+   },
+   {
+    "tid": "24036:177966",
+    "titolo": "3 · Vantaggi",
+    "xid": "24036:177967",
+    "testo": "Una `list` elenca le voci dell’offerta, alte 32 px ciascuna."
+   },
+   {
+    "tid": "24036:177969",
+    "titolo": "4 · Prezzo",
+    "xid": "24036:177970",
+    "testo": "Un `.advantage-detail-spec-container` sta a destra, separato da un filetto."
+   },
+   {
+    "tid": "24036:177972",
+    "titolo": "5 · Azioni",
+    "xid": "24036:177973",
+    "testo": "Le azioni sono un `button-group` con 16 px sopra: un `button-solid` e un link."
+   },
+   {
+    "tid": "24036:177975",
+    "titolo": "6 · Container",
+    "xid": "24036:177976",
+    "testo": "È una superficie bianca con raggio 8 px e padding 24 px, 16 px a xs. Con `recommended=yes` ha il bordo giallo."
+   }
+  ],
+  "props": [
+   "has-tags : BOOLEAN",
+   "heading : TEXT",
+   "breakpoint : VARIANT [xs|sm|md|lg]",
+   "recommended : VARIANT [no|yes]"
+  ]
+ },
+ {
+  "id": "24036:177720",
+  "page": "Card",
+  "key": ".level-range",
+  "set": "10593:23900",
+  "desc": {
+   "id": "24036:177730",
+   "t": "La scala dei livelli, con il livello corrente evidenziato."
+  },
+  "parts": [
+   {
+    "tid": "24036:177809",
+    "titolo": "1 · Valore",
+    "xid": "24036:177810",
+    "testo": "Ogni livello è un `.level-range-value`; quello corrente ha `state=active`."
+   },
+   {
+    "tid": "24036:177812",
+    "titolo": "2 · Riga",
+    "xid": "24036:177813",
+    "testo": "Lo slot `numbers` tiene i valori in riga, a passo fisso."
+   }
+  ],
+  "props": [
+   "numbers : SLOT"
+  ]
+ },
+ {
+  "id": "24036:175137",
+  "page": "Card",
+  "key": ".level-range-value",
+  "set": "609:5107",
+  "desc": {
+   "id": "24036:175147",
+   "t": "Il singolo valore della scala dei livelli, attivo e non attivo."
+  },
+  "parts": [
+   {
+    "tid": "24036:175214",
+    "titolo": "1 · Cerchio",
+    "xid": "24036:175215",
+    "testo": "Con `state=active` compare un cerchio di 26 px dietro il numero."
+   },
+   {
+    "tid": "24036:175217",
+    "titolo": "2 · Numero",
+    "xid": "24036:175218",
+    "testo": "Il numero è 16/24 e si scrive in `value`."
+   }
+  ],
+  "props": [
+   "value : TEXT",
+   "state : VARIANT [active|default]"
+  ]
+ },
+ {
+  "id": "24036:175219",
+  "page": "Card",
+  "key": ".media-detailed-image-vertical",
+  "set": "8750:12957",
+  "desc": {
+   "id": "24036:175229",
+   "t": "L’immagine verticale delle card detailed, con e senza l’area di focus."
+  },
+  "parts": [
+   {
+    "tid": "24036:175297",
+    "titolo": "1 · Immagine",
+    "xid": "24036:175298",
+    "testo": "L’immagine misura 298×264 px, con raggio 8 px. L’asse `focus` sceglie l’ancoraggio; `scala=stretch` la adatta alla card."
+   },
+   {
+    "tid": "24036:175300",
+    "titolo": "2 · Focus",
+    "xid": "24036:175301",
+    "testo": "La property `show-spec` mostra l’area dell’immagine che resta visibile a ogni breakpoint."
+   }
+  ],
+  "props": [
+   "show-spec : BOOLEAN",
+   "focus : VARIANT [center-top|center|center-bottom]",
+   "scala : VARIANT [1|stretch]"
+  ]
+ },
+ {
+  "id": "24036:175302",
+  "page": "Card",
+  "key": ".media-detailed-image-wide",
+  "set": "18462:11487",
+  "desc": {
+   "id": "24036:175312",
+   "t": "L’immagine larga delle card detailed, con l’area di focus accesa."
+  },
+  "parts": [
+   {
+    "tid": "24036:175377",
+    "titolo": "1 · Immagine",
+    "xid": "24036:175378",
+    "testo": "L’immagine misura 655×275 px, con raggio 8 px, ed è ritagliata sul centro."
+   },
+   {
+    "tid": "24036:175380",
+    "titolo": "2 · Focus",
+    "xid": "24036:175381",
+    "testo": "La property `show-spec` mostra l’area dell’immagine che resta visibile a ogni breakpoint."
+   }
+  ],
+  "props": [
+   "show-spec : BOOLEAN"
+  ]
+ },
+ {
+  "id": "23843:1321",
+  "page": "Card",
+  "key": "card-trendy-single",
+  "set": "454:4286",
+  "desc": {
+   "id": "23843:1331",
+   "t": "La card grande con l’illustrazione, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1448",
+    "titolo": "1 · Card",
+    "xid": "23843:1449",
+    "testo": "La card ha raggio 8 px e padding 24 px. Il fondo è l’illustrazione, gialla con `background-color=light`."
+   },
+   {
+    "tid": "23843:1451",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1452",
+    "testo": "Il titolo è Semibold 24/36, con 8 px di spazio sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "23843:1454",
+    "titolo": "3 · Corpo",
+    "xid": "23843:1455",
+    "testo": "Il corpo contiene testo e nota; la property `show-note` accende la nota."
+   },
+   {
+    "tid": "23843:1457",
+    "titolo": "4 · Soggetto",
+    "xid": "23843:1458",
+    "testo": "L’illustrazione in primo piano misura 390×270 px e sta in basso a destra. Viene dalla page Image assets e non va scalata."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "note : TEXT",
+   "show-note : BOOLEAN",
+   "breakpoint : VARIANT [xs|sm|md|lg]",
+   "background-color : VARIANT [light|dark]"
+  ]
+ },
+ {
+  "id": "24036:178442",
+  "page": "Card",
+  "key": "card-trendy-stretch",
+  "set": "18462:11633",
+  "desc": {
+   "id": "24036:178452",
+   "t": "La card trendy larga, nel tema `light`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178539",
+    "titolo": "1 · Titolo",
+    "xid": "24036:178540",
+    "testo": "Il titolo è Semibold 24/36, con 8 px sotto. Il testo si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178542",
+    "titolo": "2 · Testo",
+    "xid": "24036:178543",
+    "testo": "Il testo è 20/28 e si scrive in `p`."
+   },
+   {
+    "tid": "24036:178545",
+    "titolo": "3 · Azioni",
+    "xid": "24036:178546",
+    "testo": "Le azioni sono un `button-group` con bottoni `button-default_on-color`."
+   },
+   {
+    "tid": "24036:178548",
+    "titolo": "4 · Soggetto",
+    "xid": "24036:178549",
+    "testo": "L’illustrazione in primo piano sta sotto il testo, larga al massimo 520 px e sempre nelle sue proporzioni."
+   },
+   {
+    "tid": "24036:178551",
+    "titolo": "5 · Sfondo",
+    "xid": "24036:178552",
+    "testo": "L’illustrazione di fondo colora la card; l’asse `theme` sceglie fra `light` e `dark`. Tutte e due vengono dalla page Image assets."
+   },
+   {
+    "tid": "24036:178554",
+    "titolo": "6 · Nota",
+    "xid": "24036:178555",
+    "testo": "La property `show-note` aggiunge la nota legale sotto le azioni."
+   }
+  ],
+  "props": [
+   "heading : TEXT",
+   "p : TEXT",
+   "show-note : BOOLEAN",
+   "theme : VARIANT [light|dark]"
+  ]
+ },
+ {
+  "id": "23843:1459",
+  "page": "Card",
+  "key": "card-default_call",
+  "set": "633:9270",
+  "desc": {
+   "id": "23843:1469",
+   "t": "La card del numero verde, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1580",
+    "titolo": "1 · Container",
+    "xid": "23843:1581",
+    "testo": "È una superficie bianca con bordo e ombra da sm, con padding 24 px."
+   },
+   {
+    "tid": "23843:1583",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1584",
+    "testo": "Il titolo è Bold 24/36, con 8 px sotto."
+   },
+   {
+    "tid": "23843:1586",
+    "titolo": "3 · Contatto",
+    "xid": "23843:1587",
+    "testo": "Il testo del contatto e gli orari stanno in una colonna larga 440 px."
+   },
+   {
+    "tid": "23843:1589",
+    "titolo": "4 · Numero",
+    "xid": "23843:1590",
+    "testo": "Il numero sta in una colonna di 218 px, con un bordo a sinistra da sm. La property `has second contact` aggiunge la seconda riga."
+   }
+  ],
+  "props": [
+   "title : TEXT",
+   "has second contact : BOOLEAN",
+   "Image Type : INSTANCE_SWAP",
+   "breakpoint : VARIANT [lg|md|sm|xs]"
+  ]
+ },
+ {
+  "id": "23843:1591",
+  "page": "Card",
+  "key": "card-comparison",
+  "set": "389:2257",
+  "desc": {
+   "id": "23843:1601",
+   "t": "La card di confronto, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1825",
+    "titolo": "1 · Immagine",
+    "xid": "23843:1826",
+    "testo": "L’immagine è alta 195 px, con raggio 8 px in alto."
+   },
+   {
+    "tid": "23843:1828",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1829",
+    "testo": "Il titolo è Semibold 20/30, seguito da un testo 16/24; il blocco ha padding 16 px."
+   },
+   {
+    "tid": "23843:1831",
+    "titolo": "3 · Prezzi",
+    "xid": "23843:1832",
+    "testo": "Il prezzo vecchio e quello nuovo stanno a 4 px l’uno dall’altro."
+   },
+   {
+    "tid": "23843:1834",
+    "titolo": "4 · Elenco",
+    "xid": "23843:1835",
+    "testo": "L’elenco di spunte ha 16 px sopra e si accende con la property `show-spec`."
+   },
+   {
+    "tid": "23843:1837",
+    "titolo": "5 · Azioni",
+    "xid": "23843:1838",
+    "testo": "I due bottoni hanno 8 px sopra."
+   },
+   {
+    "tid": "23843:1840",
+    "titolo": "6 · Nota",
+    "xid": "23843:1841",
+    "testo": "In fondo alla card c’è una nota 14/20."
+   }
+  ],
+  "props": [
+   "show-spec : BOOLEAN",
+   "title : TEXT",
+   "p : TEXT",
+   "lista-intro : TEXT",
+   "lista-nota : TEXT",
+   "note : TEXT"
+  ]
+ },
+ {
+  "id": "24036:175382",
+  "page": "Card",
+  "key": ".offer-box",
+  "set": "8827:10724",
+  "desc": {
+   "id": "24036:175392",
+   "t": "Il box del prezzo, nelle forme offerta precedente e offerta."
+  },
+  "parts": [
+   {
+    "tid": "24036:175460",
+    "titolo": "1 · Prezzo precedente",
+    "xid": "24036:175461",
+    "testo": "Con `type=previous-offer` il prezzo è 16/20 barrato. I testi si scrivono in `discount-line-1` e `discount-line-2`."
+   },
+   {
+    "tid": "24036:175463",
+    "titolo": "2 · Prezzo",
+    "xid": "24036:175464",
+    "testo": "Con `type=offer` il prezzo è Semibold 24/30 e si scrive in `offer`."
+   },
+   {
+    "tid": "24036:175466",
+    "titolo": "3 · Dettaglio",
+    "xid": "24036:175467",
+    "testo": "Il dettaglio è 16/20, sotto il prezzo, e si scrive in `offer-detail`."
+   },
+   {
+    "tid": "24036:175469",
+    "titolo": "4 · Box",
+    "xid": "24036:175470",
+    "testo": "Il box ha padding 8 px in verticale e 16 px ai lati, con raggio 8 px."
+   }
+  ],
+  "props": [
+   "offer-detail : TEXT",
+   "offer : TEXT",
+   "discount-line-1 : TEXT",
+   "discount-line-2 : TEXT",
+   "type : VARIANT [previous-offer|offer]"
+  ]
+ },
+ {
+  "id": "23843:1842",
+  "page": "Card",
+  "key": "card-service",
+  "set": "15239:116013",
+  "desc": {
+   "id": "23843:1852",
+   "t": "La card della dashboard, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:1967",
+    "titolo": "1 · Card",
+    "xid": "23843:1968",
+    "testo": "La card ha raggio 12 px e padding 16 px. È giallo Poste con `tone=accent` e bianca con `tone=default`."
+   },
+   {
+    "tid": "23843:1970",
+    "titolo": "2 · Titolo",
+    "xid": "23843:1971",
+    "testo": "Il titolo è Semibold 16/30."
+   },
+   {
+    "tid": "23843:1973",
+    "titolo": "3 · Icona",
+    "xid": "23843:1974",
+    "testo": "L’icona sta in un cerchio di 32 px a destra del titolo e si sceglie con `icon`."
+   },
+   {
+    "tid": "23843:1976",
+    "titolo": "4 · Saldo",
+    "xid": "23843:1977",
+    "testo": "Il box del saldo si accende con `has summary`. I campi stanno negli slot `Fields Accent` e `Fields Default`."
+   },
+   {
+    "tid": "23843:1979",
+    "titolo": "5 · Link",
+    "xid": "23843:1980",
+    "testo": "Il link ha 8 px sopra ed è uno stretched link: tutta la card è cliccabile."
+   }
+  ],
+  "props": [
+   "title : TEXT",
+   "icon : INSTANCE_SWAP",
+   "has summary : BOOLEAN",
+   "Fields Accent : SLOT",
+   "Fields Default : SLOT",
+   "Hover Border : BOOLEAN",
+   "Focus Ring : BOOLEAN",
+   "tone : VARIANT [accent|default]"
+  ]
+ },
+ {
+  "id": "23843:1981",
+  "page": "Card",
+  "key": "card-posteid-data",
+  "set": "15560:5337",
+  "desc": {
+   "id": "23843:1991",
+   "t": "Il pannello dei dati PosteID, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2138",
+    "titolo": "1 · Container",
+    "xid": "23843:2139",
+    "testo": "È una superficie bianca con bordo e ombra da sm, padding 24 px e 8 px fra le righe."
+   },
+   {
+    "tid": "23843:2141",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2142",
+    "testo": "L’asse `kind` sceglie il titolo: organizzazione oppure operatore."
+   },
+   {
+    "tid": "23843:2144",
+    "titolo": "3 · Stato",
+    "xid": "23843:2145",
+    "testo": "Lo stato è un `box-message-default-small`."
+   },
+   {
+    "tid": "23843:2147",
+    "titolo": "4 · Campi",
+    "xid": "23843:2148",
+    "testo": "Tre box azzurri con raggio 8 px, a 24 px l’uno dall’altro, contengono i `summary-field`."
+   },
+   {
+    "tid": "23843:2150",
+    "titolo": "5 · Footer",
+    "xid": "23843:2151",
+    "testo": "Il footer tiene i comandi del pannello, con 8 px sopra."
+   }
+  ],
+  "props": [
+   "kind : VARIANT [organization|operator]",
+   "breakpoint : VARIANT [xs|sm|md|lg]"
+  ]
+ },
+ {
+  "id": "23843:2152",
+  "page": "Card",
+  "key": "card-wizard",
+  "set": "6283:102526",
+  "desc": {
+   "id": "23843:2162",
+   "t": "La card con l’illustrazione a fianco, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2786",
+    "titolo": "1 · Container",
+    "xid": "23843:2787",
+    "testo": "È una superficie bianca con bordo e ombra da sm, con padding 24 px."
+   },
+   {
+    "tid": "23843:2789",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2790",
+    "testo": "Il titolo è Semibold 20/30, con 8 px sotto."
+   },
+   {
+    "tid": "23843:2792",
+    "titolo": "3 · Testo",
+    "xid": "23843:2793",
+    "testo": "Il testo sta sotto il titolo; la property `has-CTAs` aggiunge i bottoni."
+   },
+   {
+    "tid": "23843:2795",
+    "titolo": "4 · Illustrazione",
+    "xid": "23843:2796",
+    "testo": "L’illustrazione di 107×64 px sta a destra, a 24 px dal testo. Si sceglie con `Image Type`."
+   }
+  ],
+  "props": [
+   "has-CTAs : BOOLEAN",
+   "p : TEXT",
+   "heading : TEXT",
+   "Image Type : INSTANCE_SWAP",
+   "variant : VARIANT [default|basic]",
+   "breakpoint : VARIANT [xs|sm]"
+  ]
+ },
+ {
+  "id": "23843:2797",
+  "page": "Card",
+  "key": "card-default_news",
+  "set": "8847:27602",
+  "desc": {
+   "id": "23843:2807",
+   "t": "La card di una notizia, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:2912",
+    "titolo": "1 · Data",
+    "xid": "23843:2913",
+    "testo": "La data sta 24 px sopra il titolo."
+   },
+   {
+    "tid": "23843:2915",
+    "titolo": "2 · Titolo",
+    "xid": "23843:2916",
+    "testo": "Il titolo è Semibold 20/30."
+   },
+   {
+    "tid": "23843:2918",
+    "titolo": "3 · Testo",
+    "xid": "23843:2919",
+    "testo": "Il testo è 16/24 e sta 8 px sotto il titolo."
+   },
+   {
+    "tid": "23843:2921",
+    "titolo": "4 · Link",
+    "xid": "23843:2922",
+    "testo": "Il link alla notizia ha 8 px sopra. La card non ha superficie e sta sul fondo della sezione."
+   }
+  ],
+  "props": [
+   "data : TEXT",
+   "heading : TEXT",
+   "p : TEXT",
+   "Body : SLOT"
+  ]
+ },
+ {
+  "id": "23843:2923",
+  "page": "Card",
+  "key": "card-appointment-office",
+  "set": "8775:196883",
+  "desc": {
+   "id": "23843:2933",
+   "t": "La card dell’appuntamento in ufficio, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23843:3083",
+    "titolo": "1 · Container",
+    "xid": "23843:3084",
+    "testo": "È una superficie bianca con bordo e ombra da sm, con padding 16 px."
+   },
+   {
+    "tid": "23843:3086",
+    "titolo": "2 · Label",
+    "xid": "23843:3087",
+    "testo": "La label dice dove e quando, in 16/24 grigio."
+   },
+   {
+    "tid": "23843:3089",
+    "titolo": "3 · Tag",
+    "xid": "23843:3090",
+    "testo": "Il tag sta accanto alla label."
+   },
+   {
+    "tid": "23843:3092",
+    "titolo": "4 · Intestazione",
+    "xid": "23843:3093",
+    "testo": "Il titolo ha un filetto sotto, a 8 px di distanza."
+   },
+   {
+    "tid": "23843:3095",
+    "titolo": "5 · Indirizzo",
+    "xid": "23843:3096",
+    "testo": "L’indirizzo ha 24 px sopra e 8 px sotto."
+   },
+   {
+    "tid": "23843:3098",
+    "titolo": "6 · Azioni",
+    "xid": "23843:3099",
+    "testo": "I comandi per gestire l’appuntamento hanno 8 px sopra e sotto."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "heading : TEXT",
+   "address : TEXT"
+  ]
+ },
+ {
+  "id": "24036:178556",
+  "page": "Card",
+  "key": "card-appointment-consultant",
+  "set": "18462:11732",
+  "desc": {
+   "id": "24036:178566",
+   "t": "La card dell’appuntamento con il consulente."
+  },
+  "parts": [
+   {
+    "tid": "24036:178651",
+    "titolo": "1 · Label",
+    "xid": "24036:178652",
+    "testo": "La label è 16/24 e si scrive in `label`."
+   },
+   {
+    "tid": "24036:178654",
+    "titolo": "2 · Illustrazione",
+    "xid": "24036:178655",
+    "testo": "L’illustrazione `ico-consulente` di 51×51 px viene dalla library e sta a destra della label."
+   },
+   {
+    "tid": "24036:178657",
+    "titolo": "3 · Nome",
+    "xid": "24036:178658",
+    "testo": "Il nome è Semibold 24/36, con un filetto sotto. Si scrive in `heading`."
+   },
+   {
+    "tid": "24036:178660",
+    "titolo": "4 · Indirizzo",
+    "xid": "24036:178661",
+    "testo": "L’indirizzo è 16/24, con 24 px sopra, e si scrive in `address`."
+   },
+   {
+    "tid": "24036:178663",
+    "titolo": "5 · Azioni",
+    "xid": "24036:178664",
+    "testo": "L’azione è un `button-solid`, con 8 px sopra."
+   },
+   {
+    "tid": "24036:178666",
+    "titolo": "6 · Container",
+    "xid": "24036:178667",
+    "testo": "È una superficie bianca con raggio 8 px e padding 24 px."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "heading : TEXT",
+   "address : TEXT"
+  ]
+ },
+ {
+  "id": "23846:38",
+  "page": "Accordions",
+  "key": "accordion",
+  "set": "10712:139",
+  "desc": {
+   "id": "23846:48",
+   "t": "L’elenco di voci apribili, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23846:221",
+    "titolo": "1 · Voce",
+    "xid": "23846:222",
+    "testo": "Ogni voce è un `accordion-item` nello slot `Items`, chiuso in basso da un filetto grigio."
+   },
+   {
+    "tid": "23846:224",
+    "titolo": "2 · Titolo",
+    "xid": "23846:225",
+    "testo": "Il titolo è Semibold 16/20, in una riga alta 40 px."
+   },
+   {
+    "tid": "23846:227",
+    "titolo": "3 · Indicatore",
+    "xid": "23846:228",
+    "testo": "L’`.accordion-indicator` di 24 px mostra un più quando la voce è chiusa e un meno quando è aperta."
+   },
+   {
+    "tid": "23846:230",
+    "titolo": "4 · Slot Content",
+    "xid": "23846:231",
+    "testo": "Lo slot `Content` è visibile con `state=open`: testo 16/24, con 8 px sopra e 32 px sotto."
+   },
+   {
+    "tid": "23846:233",
+    "titolo": "Presentazione (proprietà)",
+    "xid": "23846:234",
+    "testo": "Con `presentation=pills` l’intestazione sta in un `panel` alto 84 px, con il titolo in 24/36."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "presentation : VARIANT [standard|pills]"
+  ]
+ },
+ {
+  "id": "24036:1768",
+  "page": "Accordions",
+  "key": "accordion_posteid-credentials",
+  "set": "15564:5371",
+  "desc": {
+   "id": "24036:1778",
+   "t": "L’intestazione dell’accordion delle credenziali PosteID, nella variante `xs-sm` mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:1869",
+    "titolo": "1 · Titolo",
+    "xid": "24036:1870",
+    "testo": "Il titolo è Bold 24/36, con un testo fisso della pagina PosteID."
+   },
+   {
+    "tid": "24036:1872",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:1873",
+    "testo": "Il più apre l’elenco delle credenziali."
+   },
+   {
+    "tid": "24036:1875",
+    "titolo": "3 · Contatore",
+    "xid": "24036:1876",
+    "testo": "Un tag mostra il numero di credenziali attive."
+   },
+   {
+    "tid": "24036:1878",
+    "titolo": "4 · Stato",
+    "xid": "24036:1879",
+    "testo": "A xs e sm lo stato sta sotto il titolo; da md, con `breakpoint=md-lg`, sta in alto a destra."
+   }
+  ],
+  "props": [
+   "breakpoint : VARIANT [xs-sm|md-lg]"
+  ]
+ },
+ {
+  "id": "24036:1224",
+  "page": "Accordions",
+  "key": ".posteid-logo-spid",
+  "set": "18462:11807",
+  "desc": {
+   "id": "24036:1234",
+   "t": "Il logo SPID dell’intestazione delle credenziali PosteID, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:1301",
+    "titolo": "1 · Logo",
+    "xid": "24036:1302",
+    "testo": "Il logo SPID misura 72×35 px. Si usa solo dentro `accordion_posteid-credentials`, accanto al titolo."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:1405",
+  "page": "Accordions",
+  "key": "accordion-item",
+  "set": "10711:86",
+  "desc": {
+   "id": "24036:1415",
+   "t": "La voce di accordion in due forme, standard aperta e `pills` chiusa, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:1524",
+    "titolo": "1 · Titolo",
+    "xid": "24036:1525",
+    "testo": "Il titolo è Semibold 16 px e si scrive nella property `label`. Tutta la riga apre e chiude la voce."
+   },
+   {
+    "tid": "24036:1527",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:1528",
+    "testo": "L’indicatore segue `state`: più quando la voce è chiusa, meno quando è aperta."
+   },
+   {
+    "tid": "24036:1530",
+    "titolo": "3 · Slot Content",
+    "xid": "24036:1531",
+    "testo": "Lo slot `Content` contiene la voce aperta. Per un testo con elenco si usa `accordion-rich-body`."
+   },
+   {
+    "tid": "24036:1533",
+    "titolo": "4 · Pills",
+    "xid": "24036:1534",
+    "testo": "Con `presentation=pills` la voce sta su una card, per i flussi dei dispositivi."
+   },
+   {
+    "tid": "24036:1536",
+    "titolo": "5 · Stacco",
+    "xid": "24036:1537",
+    "testo": "La property `after-panel` aggiunge lo stacco fra due voci. Va accesa su tutte le voci tranne la prima."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "Content : SLOT",
+   "Focus Ring : BOOLEAN",
+   "has check : BOOLEAN",
+   "after-panel : BOOLEAN",
+   "presentation : VARIANT [standard|pills]",
+   "state : VARIANT [closed|open]",
+   "disabled : VARIANT [false|true]"
+  ]
+ },
+ {
+  "id": "24036:1538",
+  "page": "Accordions",
+  "key": "accordion-rich-body",
+  "set": "15595:5262",
+  "desc": {
+   "id": "24036:1548",
+   "t": "Il corpo di accordion con paragrafi ed elenco a spunte, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:1660",
+    "titolo": "1 · Paragrafo",
+    "xid": "24036:1661",
+    "testo": "Il paragrafo è Regular 16/24; il testo si scrive direttamente nei nodi."
+   },
+   {
+    "tid": "24036:1663",
+    "titolo": "2 · Elenco",
+    "xid": "24036:1664",
+    "testo": "Le voci sono `list-item` con `family=check`: una spunta su un disco giallo."
+   },
+   {
+    "tid": "24036:1666",
+    "titolo": "3 · Contenitore",
+    "xid": "24036:1667",
+    "testo": "Il corpo va nello slot `Content` di `accordion-item`, al posto del testo semplice."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:1668",
+  "page": "Accordions",
+  "key": "accordion-header-pills",
+  "set": "2448:21952",
+  "desc": {
+   "id": "24036:1678",
+   "t": "L’intestazione di un passo nei flussi dei dispositivi, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:1760",
+    "titolo": "1 · Spunta",
+    "xid": "24036:1761",
+    "testo": "La spunta segna il passo già completato e si toglie con `has check icon`."
+   },
+   {
+    "tid": "24036:1763",
+    "titolo": "2 · Titolo",
+    "xid": "24036:1764",
+    "testo": "Il titolo è Bold 24/36 e si scrive nella property `title`."
+   },
+   {
+    "tid": "24036:1766",
+    "titolo": "3 · Indicatore",
+    "xid": "24036:1767",
+    "testo": "Il più o il meno sta a destra. Bordo, raggio e ombra li dà il `panel` che ospita l’intestazione."
+   }
+  ],
+  "props": [
+   "has check icon : BOOLEAN",
+   "title : TEXT"
+  ]
+ },
+ {
+  "id": "24036:1303",
+  "page": "Accordions",
+  "key": ".accordion-indicator",
+  "set": "10711:50",
+  "desc": {
+   "id": "24036:1313",
+   "t": "Il segno più o meno a destra del titolo di un accordion, nei due stati, uguale a tutti i breakpoint."
+  },
+  "parts": [
+   {
+    "tid": "24036:1397",
+    "titolo": "1 · Più",
+    "xid": "24036:1398",
+    "testo": "Con `state=closed` la voce è chiusa e l’icona di 24×24 px è un più blu primario."
+   },
+   {
+    "tid": "24036:1400",
+    "titolo": "2 · Meno",
+    "xid": "24036:1401",
+    "testo": "Con `state=open` la voce è aperta e il segno diventa un meno."
+   },
+   {
+    "tid": "24036:1403",
+    "titolo": "3 · Disabilitato",
+    "xid": "24036:1404",
+    "testo": "Con `disabled=true` il segno diventa grigio. Si imposta da `accordion-item`, non a mano."
+   }
+  ],
+  "props": [
+   "state : VARIANT [closed|open]",
+   "disabled : VARIANT [false|true]"
+  ]
+ }
+]

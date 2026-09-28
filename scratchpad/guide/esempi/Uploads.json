@@ -1,0 +1,60 @@
+[
+  {
+    "guida": "file-upload",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "set": "file-upload",
+      "valori": {
+        "state": "default"
+      }
+    },
+    "nota": "Area con «oppure» e bottone «Carica»."
+  },
+  {
+    "guida": "file-upload",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "file-upload",
+      "valori": {
+        "state": "default"
+      },
+      "nascondi": [
+        "oppure",
+        "button-solid"
+      ]
+    },
+    "nota": "La stessa area con «oppure» e bottone nascosti: resta solo il trascinamento."
+  },
+  {
+    "guida": "file-upload",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "file-upload",
+      "valori": {
+        "state": "uploading"
+      }
+    },
+    "nota": "Caricamento in corso con «Annulla»."
+  },
+  {
+    "guida": "file-upload",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "file-upload",
+      "valori": {
+        "state": "uploading"
+      },
+      "testi": {
+        "Caricamento di Documento.pdf in corso ...": "Attendi la fine del caricamento per continuare"
+      },
+      "nascondi": [
+        "button-default_on-color"
+      ]
+    },
+    "nota": "Caricamento senza «Annulla» e con il messaggio «Attendi la fine del caricamento per continuare»."
+  }
+]

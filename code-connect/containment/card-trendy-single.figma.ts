@@ -27,26 +27,13 @@ const breakpoint = instance.getEnum('breakpoint', {
   lg: 'lg',
 })
 
-// "background-color" è l'equivalente per questa card della property "theme"
-// del building-block figlio (building-block/media/trendy/background, id
-// building-blocks-media-trendy-background): entrambe pilotano la stessa
-// classe `mode-dark` sullo stesso elemento (_base-element.scss 2084-2086).
-// Per non riderivare due volte la stessa mappa, leggiamo la classe già
-// calcolata dai metadata.props del figlio (pattern "metadata prop passing"
-// fra template, vedi building-blocks-card-details-content.figma.ts). Il
-// valore della property propria resta comunque letto qui sotto per
-// documentazione/coerenza in metadata.props.
-const backgroundColor = instance.getEnum('background-color', {
-  light: 'light',
-  dark: 'dark',
+// "background-color" pilota la classe `mode-dark` sull'elemento della card (_base-element.scss 2084-2086):
+// `light` è il tema di base, `dark` aggiunge `mode-dark`. Fino al 28/09 la mappa stava nell'atom
+// `.media-trendy-background`, cancellato: ora la legge la card.
+const themeClass = instance.getEnum('background-color', {
+  light: '',
+  dark: 'mode-dark',
 })
-
-const bg = instance.findConnectedInstance('building-blocks-media-trendy-background')
-let themeClass = ''
-if (bg && bg.type === 'INSTANCE') {
-  const theme = bg.executeTemplate().metadata?.props?.theme
-  themeClass = typeof theme === 'string' ? theme : ''
-}
 
 const buttonGroup = instance.findConnectedInstance('button-group-default')
 let buttonGroupCode
@@ -54,11 +41,13 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
   buttonGroupCode = buttonGroup.executeTemplate().example
 }
 
-const subject = instance.findConnectedInstance('building-blocks-media-trendy-subject')
-let subjectCode
-if (subject && subject.type === 'INSTANCE') {
-  subjectCode = subject.executeTemplate().example
-}
+// Il soggetto in primo piano (`.cards-wrap.picture-wrap`, _base-element.scss 2093-2110) era un atom a sé,
+// `.media-trendy-subject`, cancellato il 28/09 insieme a `.media-trendy-background`: il markup sta qui.
+const subjectCode = `<div class="cards-wrap picture-wrap">
+        <picture>
+          <img loading="lazy" src="/assets-da/publisher/img/prodotto/postepay/cards-trendy-01.png" class="" alt="Lorem ipsum">
+        </picture>
+      </div>`
 
 // "panel-cards-clear" è una classe fissa dei tre esempi trendy del kit
 // (nessuna property Figma la pilota): la manteniamo come classe di base,
@@ -74,10 +63,8 @@ const classes = ['panel', 'panel-cards', 'panel-cards-trendy', themeClass, 'pane
 //    Andrebbero rimosse dal componente o marcate come puramente documentative.
 // 2) L'URL dell'immagine di sfondo (style="background-image:url(...)") non è
 //    pilotato da nessuna property Figma. Qui riuso lo stesso placeholder già
-//    hardcodato nel building-block figlio
-//    (building-blocks-media-trendy-background.figma.ts, che a sua volta non
-//    lo varia per breakpoint/tema): servirebbe una property INSTANCE_SWAP o
-//    un asset-fill dedicato per renderla configurabile.
+//    del kit: servirebbe una property INSTANCE_SWAP o un asset-fill dedicato
+//    per renderla configurabile.
 export default {
   example: figma.code`
     <div class="${classes}" style="background-image:url(/assets-da/publisher/img/prodotto/postepay/cards-trendy-bg-01.jpg);">
@@ -110,6 +97,6 @@ export default {
   id: 'card-trendy-single',
   metadata: {
     nestable: true,
-    props: { note, breakpoint, backgroundColor },
+    props: { note, breakpoint, backgroundColor: themeClass },
   },
 }

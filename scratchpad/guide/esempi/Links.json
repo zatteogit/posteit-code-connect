@@ -1,0 +1,186 @@
+[
+ {
+  "guida": "link",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+     "stile": "body/medium/regular"
+    },
+    {
+     "set": "link",
+     "valori": {
+      "Label": "Scopri di più",
+      "Has Icon": false,
+      "State": "enabled"
+     }
+    }
+   ],
+   "gap": 4
+  },
+  "nota": "Paragrafo e link sotto, a filo."
+ },
+ {
+  "guida": "link",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+     "stile": "body/medium/regular"
+    },
+    {
+     "set": "button-default",
+     "valori": {
+      "Label Text": "Scopri di più",
+      "Has Icon": false,
+      "Padding": "adjacent",
+      "Size": "default",
+      "State": "enabled"
+     }
+    }
+   ],
+   "gap": 4
+  },
+  "nota": "Lo stesso paragrafo col bottone testuale (Padding=adjacent): la riga rientra."
+ },
+ {
+  "guida": "link",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+     "stile": "body/medium/regular"
+    },
+    {
+     "set": "link",
+     "valori": {
+      "Label": "Scopri di più",
+      "Has Icon": false,
+      "State": "enabled"
+     }
+    }
+   ],
+   "gap": 4
+  },
+  "nota": "Paragrafo e link a riposo."
+ },
+ {
+  "guida": "link",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Per conoscere costi e condizioni del conto leggi il foglio informativo.",
+     "stile": "body/medium/regular"
+    },
+    {
+     "set": "link",
+     "valori": {
+      "Label": "Scopri di più",
+      "Has Icon": false,
+      "State": "hover"
+     }
+    }
+   ],
+   "gap": 4
+  },
+  "nota": "Paragrafo e link nello stato hover usato come riposo: colore diverso."
+ },
+ {
+  "guida": "link",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Tutti",
+      "State": "active",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Carte",
+      "State": "enabled",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Conti",
+      "State": "enabled",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Pagamenti",
+      "State": "enabled",
+      "Has icon": false
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro"
+  },
+  "nota": "Quattro lever, uno solo attivo."
+ },
+ {
+  "guida": "link",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Tutti",
+      "State": "enabled",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Carte",
+      "State": "active",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Conti",
+      "State": "active",
+      "Has icon": false
+     }
+    },
+    {
+     "set": "link-lever",
+     "valori": {
+      "Label Text": "Pagamenti",
+      "State": "active",
+      "Has icon": false
+     }
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 8,
+   "allinea": "centro"
+  },
+  "nota": "Quattro lever, tre attivi insieme come scelta multipla."
+ }
+]

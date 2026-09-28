@@ -1,0 +1,404 @@
+{
+ "page": "Drilldown menu",
+ "guida": "drilldown-menu",
+ "set": [
+  "drilldown-menu",
+  "drilldown-layer",
+  "drilldown-section"
+ ],
+ "occhiello": "NAVIGATION  ·  COMPONENT",
+ "titolo": "Drilldown menu",
+ "intro": "Il menu in overlay che si apre dal comando Menu: copre la pagina e si esplora per livelli, dall’area di Poste alla singola operazione. È composto a strati: `drilldown-menu` affianca le colonne (`drilldown-layer`), ogni colonna contiene delle `drilldown-section`, e ogni sezione dei gruppi di voci.",
+ "classi": ".drilldown-menu · .drilldown-menu-content · .drilldown-layer-wrap · .drilldown-section · .drilldown-section-dashboard · .drilldown-section-obj",
+ "anatomia": {
+  "blocco": "drilldown-menu anatomy",
+  "intro": "Un livello del menu, con il titolo, le voci e il contenitore."
+ },
+ "configurazioni": {
+  "intro": "L’asse `breakpoint` decide quante colonne si vedono; dentro, le sezioni si distinguono per il fondo e le voci per quello che fanno.",
+  "voci": [
+   {
+    "nome": "Tre colonne",
+    "set": "drilldown-menu",
+    "valori": {
+     "breakpoint": "md-lg",
+     "state": "detail"
+    },
+    "chip": [
+     "breakpoint=md-lg",
+     "state=detail"
+    ],
+    "testo": "Da md in su i livelli sono affiancati: mentre si sceglie si vede da dove si arriva."
+   },
+   {
+    "nome": "Una colonna",
+    "set": "drilldown-menu",
+    "valori": {
+     "breakpoint": "xs-sm",
+     "state": "detail"
+    },
+    "chip": [
+     "breakpoint=xs-sm",
+     "state=detail"
+    ],
+    "testo": "A xs e sm si vede solo il livello aperto."
+   },
+   {
+    "nome": "Primo livello",
+    "set": "drilldown-menu",
+    "valori": {
+     "breakpoint": "md-lg",
+     "state": "root"
+    },
+    "chip": [
+     "state=root"
+    ],
+    "testo": "Il menu appena aperto, prima di scegliere una categoria."
+   },
+   {
+    "nome": "Colonna a sezioni",
+    "set": "drilldown-layer",
+    "valori": {
+     "content": "sections"
+    },
+    "chip": [
+     "content=sections"
+    ],
+    "testo": "È la forma del kit: la colonna si riempie di `drilldown-section` nello slot `Sections`."
+   },
+   {
+    "nome": "Scorciatoie",
+    "set": "drilldown-section",
+    "valori": {
+     "tone": "dashboard"
+    },
+    "chip": [
+     "tone=dashboard"
+    ],
+    "testo": "Una sezione con il fondo azzurro chiaro in cima alla colonna: raccoglie ciò che serve subito, separato dal catalogo."
+   },
+   {
+    "nome": "Voce con sottolivello",
+    "set": "drilldown-item",
+    "valori": {
+     "chevron": "yes",
+     "state": "default"
+    },
+    "chip": [
+     "chevron=yes"
+    ],
+    "testo": "La freccia indica che la voce apre la colonna successiva; una voce senza freccia porta a una pagina."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Il menu compare in una pagina del kit HTML, Menu (drilldown, livello 2), aperto su un dettaglio e a tutti i breakpoint.",
+  "righe": [
+   {
+    "voce": "Tre colonne",
+    "pagine": "Menu (drilldown, livello 2): 1 pagina",
+    "perche": "Mostra insieme categoria, sottocategoria e operazioni."
+   },
+   {
+    "voce": "Una colonna",
+    "pagine": "Menu (drilldown, livello 2): 1 pagina",
+    "perche": "È lo stesso menu a xs e sm, un livello alla volta."
+   },
+   {
+    "voce": "Primo livello",
+    "pagine": "Nessuna pagina del kit: il kit HTML mostra il menu già aperto su un dettaglio.",
+    "perche": "Serve per disegnare il primo passo della navigazione."
+   },
+   {
+    "voce": "Scorciatoie",
+    "pagine": "Menu (drilldown, livello 2): 1 pagina",
+    "perche": "In ogni colonna l’area personale e le operazioni più frequenti vengono prima del catalogo."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Si vede una colonna alla volta, con `breakpoint=xs-sm`.",
+  "sm": "Come xs.",
+  "md": "Le tre colonne sono affiancate, con `breakpoint=md-lg`.",
+  "lg": "Come md."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Metti la freccia solo sulle voci che aprono un altro livello.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "yes",
+         "state": "default",
+         "label": "Conti e invio denaro"
+        }
+       },
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "yes",
+         "state": "default",
+         "label": "Carte"
+        }
+       },
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "no",
+         "state": "default",
+         "label": "Trova l’Ufficio Postale"
+        }
+       }
+      ],
+      "gap": 0
+     }
+    },
+    "evitare": {
+     "testo": "La freccia su una voce che porta a una pagina: l’utente si aspetta un livello e si ritrova altrove.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "yes",
+         "state": "default",
+         "label": "Conti e invio denaro"
+        }
+       },
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "yes",
+         "state": "default",
+         "label": "Carte"
+        }
+       },
+       {
+        "set": "drilldown-item",
+        "valori": {
+         "chevron": "yes",
+         "state": "default",
+         "label": "Trova l’Ufficio Postale"
+        }
+       }
+      ],
+      "gap": 0
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Componi le colonne con `content=sections`: è la forma del kit HTML, e spaziature e fondi coincidono fra una colonna e l’altra.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "drilldown-layer",
+        "valori": {
+         "content": "sections"
+        },
+        "larghezza": 260
+       },
+       {
+        "set": "drilldown-layer",
+        "valori": {
+         "content": "sections"
+        },
+        "larghezza": 260
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+     }
+    },
+    "evitare": {
+     "testo": "Partire da `content=custom` e costruire la colonna a mano: spaziature e fondi non coincidono più con le colonne vicine.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "drilldown-layer",
+        "valori": {
+         "content": "sections"
+        },
+        "larghezza": 260
+       },
+       {
+        "set": "drilldown-layer",
+        "valori": {
+         "content": "custom"
+        },
+        "larghezza": 260
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "In ogni livello aperto tieni selezionata la voce scelta.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "pezzi": [
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "default",
+           "label": "Posta e pacchi"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "active",
+           "label": "Conti e invio denaro"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "default",
+           "label": "Carte"
+          },
+          "larghezza": 248
+         }
+        ],
+        "gap": 0
+       },
+       {
+        "pezzi": [
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "default",
+           "label": "Operazioni"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "active",
+           "label": "Conti BancoPosta"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "default",
+           "label": "Vaglia"
+          },
+          "larghezza": 248
+         }
+        ],
+        "gap": 0
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 24
+     }
+    },
+    "evitare": {
+     "testo": "Togliere la selezione dai livelli precedenti: con tre colonne aperte non si capisce più il percorso.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "pezzi": [
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "default",
+           "label": "Posta e pacchi"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "default",
+           "label": "Conti e invio denaro"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "yes",
+           "state": "default",
+           "label": "Carte"
+          },
+          "larghezza": 248
+         }
+        ],
+        "gap": 0
+       },
+       {
+        "pezzi": [
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "default",
+           "label": "Operazioni"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "active",
+           "label": "Conti BancoPosta"
+          },
+          "larghezza": 248
+         },
+         {
+          "set": "drilldown-item",
+          "valori": {
+           "chevron": "no",
+           "state": "default",
+           "label": "Vaglia"
+          },
+          "larghezza": 248
+         }
+        ],
+        "gap": 0
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 24
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Allinea l’asse `breakpoint` alla tavola: `xs-sm` a xs e sm, `md-lg` da md in su.",
+   "Metti le scorciatoie (`tone=dashboard`) in cima alla colonna, prima del catalogo.",
+   "Nei gruppi (`drilldown-section-obj`) l’asse `heading` vale `h3` per un gruppo e `h4` per un sottogruppo; `none` si usa solo per le voci che non hanno bisogno di un titolo.",
+   "Il `drilldown-separator` segna un cambio di argomento dentro una colonna; fra un gruppo e l’altro non serve."
+  ]
+ }
+}

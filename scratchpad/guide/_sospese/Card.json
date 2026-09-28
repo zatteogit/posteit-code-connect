@@ -1,0 +1,156 @@
+{
+ "page": "Card",
+ "guida": "card-default",
+ "set": [
+  "card-default"
+ ],
+ "occhiello": "DISPLAY  ·  COMPONENT",
+ "titolo": "Card default",
+ "intro": "La card base: titolo, testo e un bottone xs, senza immagine. È la card di partenza delle sezioni di card, adatta a qualsiasi argomento; tag, secondo paragrafo e link correlati si accendono con le loro property. Se il contenuto ha un’immagine, la card giusta è un’altra famiglia.",
+ "classi": ".panel · .panel-cards · .panel-cards-default · .panel-heading · .panel-body · .panel-footer",
+ "anatomia": {
+  "blocco": "card-default anatomy",
+  "intro": "Le parti facoltative si accendono con le property has."
+ },
+ "configurazioni": {
+  "intro": "Tre configurazioni: la card base, la card col tag di stato e la card coi link correlati.",
+  "voci": [
+   {
+    "nome": "Card base",
+    "set": "card-default",
+    "valori": {
+     "content": "standard",
+     "mode": "default",
+     "has CTA": true,
+     "has tag": false
+    },
+    "chip": [
+     "content=standard",
+     "has CTA:on"
+    ],
+    "testo": "Titolo, testo e bottone xs, senza immagine. È la card di base delle sezioni di card, adatta a qualsiasi argomento."
+   },
+   {
+    "nome": "Con link correlati",
+    "set": "card-default",
+    "valori": {
+     "content": "related-links",
+     "mode": "default",
+     "has CTA": true
+    },
+    "chip": [
+     "content=related-links"
+    ],
+    "testo": "Sotto il testo, una lista di link. A xs la lista non c’è: la card resta corta e il bottone porta alla pagina."
+   },
+   {
+    "nome": "Con tag",
+    "set": "card-default",
+    "valori": {
+     "content": "standard",
+     "mode": "default",
+     "has tag": true,
+     "has CTA": true
+    },
+    "chip": [
+     "has tag:on"
+    ],
+    "testo": "Il tag sotto il titolo mostra lo stato di ciò che la card descrive."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "La card default compare in 4 pagine del kit.",
+  "righe": [
+   {
+    "voce": "Card base",
+    "pagine": "glossario (senza bottone), cerca-mappa-risultati: 2 pagine",
+    "perche": "Voci da consultare, affiancate."
+   },
+   {
+    "voce": "Con link correlati",
+    "pagine": "assistenza-home: 1 pagina",
+    "perche": "Una card che rimanda a più pagine collegate senza aggiungere una sezione."
+   },
+   {
+    "voce": "Con tag",
+    "pagine": "profilo, cerca-mappa-risultati: 2 pagine",
+    "perche": "Lo stato si legge prima del testo, senza aprire niente."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Bordo grigio chiaro, niente ombra, padding 16. I link correlati spariscono.",
+  "sm": "Bordo più tenue, ombra leggera, padding 24. Compaiono i link correlati.",
+  "md": "Come sm.",
+  "lg": "Come sm."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Per mostrare o togliere una parte usa la sua property (has tag, has CTA, has second line): la spaziatura si ricompone.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "card-default",
+      "valori": {
+       "content": "standard",
+       "has tag": true,
+       "has CTA": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Staccare la card per aggiungere un elemento: non segue più la superficie del sistema e a xs tiene ombra e padding di sm.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Metti i link correlati con content=related-links, sapendo che a xs non si vedono.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "card-default",
+      "valori": {
+       "content": "related-links",
+       "has CTA": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Riscrivere la lista a mano nel testo per averla anche a xs: la card raddoppia in altezza proprio dove c’è meno spazio.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Spegni has CTA quando la card è una voce da consultare, come nel glossario: il titolo basta.",
+     "fonte": "Dal kit",
+     "esempio": {
+      "set": "card-default",
+      "valori": {
+       "content": "standard",
+       "has CTA": false
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Tenere un bottone generico («Scopri di più») su ogni voce: la riga di card diventa una fila di bottoni uguali.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Card default nella stessa sezione con altre card default: forme diverse rompono la riga.",
+   "Il titolo dice che cosa c’è dentro, il bottone che cosa si fa.",
+   "Al massimo un bottone per card, il bottone xs.",
+   "Il tag porta uno stato, non una categoria: se tutte le card lo hanno uguale, non serve."
+  ]
+ },
+ "sezione": "Default",
+ "famiglia": true
+}

@@ -329,3 +329,12 @@ giro 419 — ghost di panel ripuntati (89), fasce showcase e campaign ad asse br
 giro 421 (25/09) — prima di scrivere: p3 a 2890133657 / 155965.4236 (scheda-default lg +1, multiwrap FIXED 1093).
 Dopo HUG sul multiwrap e §117 (16 token md ai decimali 1/64, relayout forzato su 163 legami):
 · 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 422 (25/09) — pin della variante più alta spostati sul set (7 set), button-group stacked+left a MIN con i 5 xs centrati
+per override, etichette di gamma xs, progress-profile-level cancellato.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 422 (25/09) — summary-field set con asse has-icon (icona remota 016b), 8 Password di ui-elements-form + esempio Display, hack 1,64 tolto; tag list-file-item 128→134.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 422 (25/09) — 8 piste a02/scheda-default su .carousel-track, home xs righe carosello 16/24.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236
+giro 422 (25/09) — §73: 27 costanti spostate da Responsive a Component/Semantic (384→357), 1719 legami ricollegati.
+· 1451243761 3716707128 1553767267 3976820568 · 207469.8377 158823.5955 156673.8374 155964.4236

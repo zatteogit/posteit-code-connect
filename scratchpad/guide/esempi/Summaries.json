@@ -1,0 +1,316 @@
+[
+ {
+  "guida": "box-summary",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "panel",
+     "valori": {
+      "tone": "default",
+      "has-title": false,
+      "has-content": false
+     },
+     "modo": "sm",
+     "larghezza": 528,
+     "altezza": 196
+    },
+    {
+     "pezzi": [
+      {
+       "set": "box-summary",
+       "valori": {
+        "family": "default"
+       },
+       "larghezza": 480
+      },
+      {
+       "titolo": " ",
+       "stile": "body/small/regular"
+      }
+     ],
+     "gap": 0
+    }
+   ],
+   "gap": -196,
+   "allinea": "centro"
+  },
+  "nota": "box-summary default sovrapposto a un panel (gap negativo)."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "panel",
+     "valori": {
+      "tone": "default",
+      "has-title": false,
+      "has-content": false
+     },
+     "modo": "sm",
+     "larghezza": 528,
+     "altezza": 212
+    },
+    {
+     "pezzi": [
+      {
+       "set": "box-summary",
+       "valori": {
+        "family": "rack-grey"
+       },
+       "larghezza": 480
+      },
+      {
+       "titolo": " ",
+       "stile": "body/small/regular"
+      }
+     ],
+     "gap": 0
+    }
+   ],
+   "gap": -212,
+   "allinea": "centro"
+  },
+  "nota": "box-summary rack-grey dentro lo stesso panel: due contenitori."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "set": "box-summary",
+   "valori": {
+    "family": "receipt"
+   },
+   "testi": {
+    "Note": "Conserva il riepilogo fino all’attivazione della SIM."
+   }
+  },
+  "nota": "Ricevuta con nota reale."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "set": "box-summary",
+   "valori": {
+    "family": "receipt"
+   },
+   "testi": {
+    "Spedizione": "Nome",
+    "Gratuita": "Mario Rossi",
+    "Attivazione SIM": "Codice fiscale",
+    "10,00 €": "RSSMRA80A01H501Z",
+    "Title": "I tuoi dati",
+    "TOTALE": "E-mail",
+    "20,00 €": "mario.rossi@poste.it",
+    "Note": "I dati del tuo profilo Poste.it."
+   },
+   "nascondi": [
+    "Prima ricarica",
+    "10,00 €"
+   ]
+  },
+  "nota": "Ricevuta riempita con dati anagrafici: la riga «Prima ricarica» è spenta."
+ },
+ {
+  "guida": "box-summary",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "set": "summary-field",
+   "valori": {
+    "has-icon": "false",
+    "has-link": false,
+    "label": "Indirizzo di consegna",
+    "value": "Via Roma 12, 00184 Roma"
+   }
+  },
+  "nota": "Indirizzo confermato."
+ },
+ {
+  "guida": "tile",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "set": "tile-content",
+   "valori": {
+    "layout": "fixed"
+   },
+   "modo": "xs",
+   "larghezza": 400,
+   "testi": {
+    "Value": "N. 12345678"
+   }
+  },
+  "nota": "Riga fixed a xs con un valore corto: l’angolo del comando resta libero."
+ },
+ {
+  "guida": "tile",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "tile-content",
+   "valori": {
+    "layout": "fixed"
+   },
+   "modo": "xs",
+   "larghezza": 400,
+   "testi": {
+    "Value": "N. 12345678 intestato ad Alessandro Rossi e Chiara Bianchi"
+   }
+  },
+  "nota": "Stesso tile con un valore lungo che arriva sotto il comando."
+ },
+ {
+  "guida": "tile",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Descrizione",
+      "Lorem ipsum": "Pagamento POS"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "regular"
+     },
+     "testi": {
+      "Label": "Data contabile",
+      "Lorem ipsum": "12/11/2023"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "regular"
+     },
+     "testi": {
+      "Label": "Data valuta",
+      "Lorem ipsum": "12/11/2023"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Importo",
+      "Lorem ipsum": "-25,00 €"
+     },
+     "larghezza": 120
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16
+  },
+  "nota": "Quattro tile-field, due strong."
+ },
+ {
+  "guida": "tile",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Descrizione",
+      "Lorem ipsum": "Pagamento POS"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Data contabile",
+      "Lorem ipsum": "12/11/2023"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Data valuta",
+      "Lorem ipsum": "12/11/2023"
+     },
+     "larghezza": 120
+    },
+    {
+     "set": "tile-field",
+     "valori": {
+      "emphasis": "strong"
+     },
+     "testi": {
+      "Label": "Importo",
+      "Lorem ipsum": "-25,00 €"
+     },
+     "larghezza": 120
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16
+  },
+  "nota": "Quattro tile-field tutti strong."
+ },
+ {
+  "guida": "tile",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "set": "tile",
+   "valori": {
+    "expanded": "true"
+   },
+   "modo": "xs",
+   "larghezza": 480,
+   "testi": {
+    "Details content": "Codice ISIN IT0005123456 · Avvio 01/03/2016 · Commissione di gestione 1,20%"
+   }
+  },
+  "nota": "Tile aperto con dati nuovi nei dettagli (testo, non un box-summary: lo slot Details non si compone da un esempio)."
+ },
+ {
+  "guida": "tile",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "set": "tile",
+   "valori": {
+    "expanded": "true"
+   },
+   "modo": "xs",
+   "larghezza": 480,
+   "testi": {
+    "Details content": "Denominazione fondo BancoPosta MIX 3 - Classe A · Valore quota 1,342 · Variazione +0.12%"
+   }
+  },
+  "nota": "Tile aperto che ripete nei dettagli i campi della riga."
+ }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "guida": "box-message",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "box-message-default-medium",
+          "valori": {
+            "state": "danger",
+            "has-CTA": "true",
+            "breakpoint": "xs"
+          },
+          "larghezza": 480,
+          "testi": {
+            "Message": "Il pagamento non è andato a buon fine: verifica i dati della carta e riprova."
+          },
+          "annidati": {
+            "button-solid": {
+              "Label Text": "Verifica i dati"
+            }
+          }
+        },
+        {
+          "pezzi": [
+            {
+              "titolo": " ",
+              "stile": "body/small/regular"
+            },
+            {
+              "set": "link-icon",
+              "valori": {
+                "Icon Type": "10528:14985"
+              }
+            }
+          ],
+          "gap": 0
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": -48
+    },
+    "nota": "La chiusura (link-icon 009a-close-m) sovrapposta al medio con CTA: le varianti con CTA non hanno la chiusura, e il componente impedisce l’errore."
+  },
+  {
+    "guida": "box-message",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "box-message-default-medium",
+          "valori": {
+            "state": "danger",
+            "has-CTA": "true",
+            "breakpoint": "xs"
+          },
+          "larghezza": 480,
+          "testi": {
+            "Message": "Il codice fiscale non è corretto: controlla il campo evidenziato."
+          },
+          "annidati": {
+            "button-solid": {
+              "Label Text": "Correggi il codice fiscale"
+            }
+          }
+        },
+        {
+          "set": "text-field",
+          "valori": {
+            "content": "value",
+            "label": "Nome e cognome",
+            "value": "Mario Rossi",
+            "has-link": false
+          }
+        },
+        {
+          "set": "text-field",
+          "valori": {
+            "content": "value",
+            "feedback": "error",
+            "label": "Codice fiscale",
+            "value": "RSSMRA80A01H50",
+            "has-link": false
+          }
+        },
+        {
+          "set": "button-solid",
+          "valori": {
+            "Type": "primary",
+            "Size": "default",
+            "State": "enabled",
+            "Label Text": "Continua",
+            "Has Icon": false
+          }
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Composizione: messaggio d’errore, due text-field, button-solid."
+  },
+  {
+    "guida": "box-message",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "text-field",
+          "valori": {
+            "content": "value",
+            "label": "Nome e cognome",
+            "value": "Mario Rossi",
+            "has-link": false
+          }
+        },
+        {
+          "set": "text-field",
+          "valori": {
+            "content": "value",
+            "feedback": "error",
+            "label": "Codice fiscale",
+            "value": "RSSMRA80A01H50",
+            "has-link": false
+          }
+        },
+        {
+          "set": "box-message-default-medium",
+          "valori": {
+            "state": "danger",
+            "has-CTA": "true",
+            "breakpoint": "xs"
+          },
+          "larghezza": 480,
+          "testi": {
+            "Message": "Il codice fiscale non è corretto: controlla il campo evidenziato."
+          },
+          "annidati": {
+            "button-solid": {
+              "Label Text": "Correggi il codice fiscale"
+            }
+          }
+        },
+        {
+          "set": "button-solid",
+          "valori": {
+            "Type": "primary",
+            "Size": "default",
+            "State": "enabled",
+            "Label Text": "Continua",
+            "Has Icon": false
+          }
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Gli stessi pezzi con il messaggio fra i campi e il bottone."
+  },
+  {
+    "guida": "box-message",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "box-message-default-medium",
+      "valori": {
+        "state": "info",
+        "has-CTA": "true",
+        "breakpoint": "xs"
+      },
+      "larghezza": 480,
+      "testi": {
+        "Message": "Credenziali sospese  Le tue credenziali rimarranno in stato Sospeso per un periodo massimo di 30 giorni.  Allo scadere del periodo, in assenza di una richiesta di revoca, torneranno nuovamente attive."
+      },
+      "annidati": {
+        "button-solid": {
+          "Label Text": "Richiedi la revoca"
+        }
+      }
+    },
+    "nota": "Il testo del medio allungato con due paragrafi (U+2028)."
+  }
+]

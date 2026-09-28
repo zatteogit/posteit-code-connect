@@ -1,0 +1,51 @@
+{
+ "block": "23694:779",
+ "intro": "Il campo cambia solo il `bordo inferiore` e il testo di aiuto: l'altezza resta 40 px in ogni stato, quindi il form sotto non si sposta mai.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "default",
+    "content": "placeholder",
+    "feedback": "none"
+   },
+   "larghezza": 300,
+   "etichetta": "a riposo",
+   "didascalia": "A riposo il bordo inferiore è grigio, da 1 px, e si legge il placeholder."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "active",
+    "content": "placeholder",
+    "feedback": "none"
+   },
+   "larghezza": 300,
+   "etichetta": "a fuoco",
+   "didascalia": "A fuoco il bordo passa a 2 px e diventa blu primario. Il campo non cresce: il bordo sta dentro i 40 px."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "default",
+    "content": "placeholder",
+    "feedback": "error",
+    "has-supporting-text": true
+   },
+   "larghezza": 300,
+   "etichetta": "con errore",
+   "didascalia": "Con feedback=error bordo e testo di aiuto prendono il colore dell'esito, e il testo dice che cosa correggere."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "state": "disabled",
+    "content": "placeholder",
+    "feedback": "none"
+   },
+   "larghezza": 300,
+   "etichetta": "disabilitato",
+   "didascalia": "Disabilitato, il campo si schiarisce e non riceve il fuoco."
+  }
+ ]
+}

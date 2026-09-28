@@ -1,0 +1,264 @@
+{
+ "page": "Offcanvas",
+ "guida": "offcanvas",
+ "set": [
+  "offcanvas"
+ ],
+ "occhiello": "NAVIGATION  ·  COMPONENT",
+ "titolo": "Offcanvas",
+ "intro": "Il pannello laterale entra da un lato sopra la pagina e ospita un compito accessorio senza farla lasciare: assistenza, siti del gruppo, profilo, bacheca. Il componente è uno solo: cambia il contenuto degli slot `Primary items` e `Secondary items`, e con le property si scelgono header e chiusura.",
+ "classi": ".side-offcanvas · .right-side-offcanvas · .left-side-offcanvas · .side-offcanvas-content · .side-offcanvas-obj · .close-side-offcanvas",
+ "anatomia": {
+  "blocco": "offcanvas anatomy",
+  "intro": "Il pannello con titolo, blocchi di contenuto e chiusura."
+ },
+ "configurazioni": {
+  "intro": "Il kit HTML usa quattro pannelli con la stessa struttura. Cambiano l’header, la forma della chiusura e la presenza di un secondo livello.",
+  "voci": [
+   {
+    "nome": "Assistenza",
+    "set": "offcanvas",
+    "valori": {
+     "show-intro": false,
+     "close-icon": true,
+     "close-disc": false
+    },
+    "chip": [
+     "close-icon:on"
+    ],
+    "testo": "La chiusura è una X semplice in alto a destra, accesa con `close-icon`. Il contenuto, `offcanvas-assistenza-content`, va nello slot `Primary items`."
+   },
+   {
+    "nome": "Profilo",
+    "set": "offcanvas",
+    "valori": {
+     "show-intro": true,
+     "close-icon": false,
+     "close-disc": true
+    },
+    "chip": [
+     "show-intro:on",
+     "close-disc:on"
+    ],
+    "testo": "Con `show-intro` compare un header azzurro con nome e livello del profilo, seguito dalle azioni. La chiusura sta in un cerchio bianco, con `close-disc`."
+   },
+   {
+    "nome": "Bacheca",
+    "set": "offcanvas",
+    "valori": {
+     "show-intro": false,
+     "close-icon": false,
+     "close-disc": true
+    },
+    "chip": [
+     "close-disc:on"
+    ],
+    "testo": "Senza header e con la chiusura nel cerchio bianco. Nel kit HTML è la forma dei due pannelli dell’area personale."
+   },
+   {
+    "nome": "Secondo livello",
+    "set": "offcanvas",
+    "valori": {
+     "show-panel-1": true,
+     "show-back": true
+    },
+    "chip": [
+     "show-panel-1:on",
+     "show-back:on"
+    ],
+    "testo": "Con `show-panel-1` il pannello dei siti apre un secondo livello, e `show-back` mostra il comando Indietro per tornare al primo."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nessuna delle schermate censite mostra un offcanvas: si apre sopra la pagina, e il censimento fotografa le pagine a riposo.",
+  "righe": [
+   {
+    "voce": "Assistenza",
+    "pagine": "Nessuna schermata: il pannello si apre sopra la pagina.",
+    "perche": "Si apre dal comando Assistenza dell’header, da qualunque pagina."
+   },
+   {
+    "voce": "Profilo",
+    "pagine": "Nessuna schermata: il pannello si apre sopra la pagina.",
+    "perche": "Si apre dall’avatar dell’utente, nell’area personale."
+   },
+   {
+    "voce": "Bacheca",
+    "pagine": "Nessuna schermata: il pannello si apre sopra la pagina.",
+    "perche": "Si apre dalla campanella, per leggere i messaggi senza lasciare la pagina."
+   },
+   {
+    "voce": "Secondo livello",
+    "pagine": "Nessuna schermata: il pannello si apre sopra la pagina.",
+    "perche": "Il menu «I nostri siti» scende di un livello per elencare le aree del gruppo."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Full width: il contenuto parte a 60 px dall’alto e a 24 px dal bordo, con 24 px fra i blocchi.",
+  "sm": "Largo 548 px sul suo lato: il contenuto parte a 84 px dall’alto e a 48 px dal bordo, con 32 px fra i blocchi.",
+  "md": "Come sm.",
+  "lg": "Come sm."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Cambia il contenuto, non il pannello: assistenza, siti, profilo e bacheca sono lo stesso `offcanvas` con slot diversi.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "altezza": 440
+       },
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": true,
+         "close-icon": false,
+         "close-disc": true
+        },
+        "altezza": 440
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+     }
+    },
+    "evitare": {
+     "testo": "Disegnare un pannello nuovo per ogni caso: larghezza, margini e chiusura divergono al primo ritocco.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "altezza": 440
+       },
+       {
+        "set": "offcanvas",
+        "valori": {
+         "show-intro": false,
+         "close-icon": true,
+         "close-disc": false
+        },
+        "larghezza": 340,
+        "altezza": 440,
+        "nascondi": [
+         "close-wrap"
+        ]
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": 16
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Tieni sempre una chiusura visibile: la X semplice o quella nel cerchio.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "offcanvas",
+      "valori": {
+       "close-icon": false,
+       "close-disc": true
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Spegnere `close-icon` senza accendere `close-disc`: il pannello resta senza un’uscita visibile.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "offcanvas",
+      "valori": {
+       "close-icon": false,
+       "close-disc": false
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Lascia la spaziatura verticale alle voci del pannello: ognuna porta il suo margine inferiore, anche l’ultima.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Hai bisogno di aiuto?",
+        "stile": "heading/title-medium-h2"
+       },
+       {
+        "segnaposto": "Assistenza online",
+        "larghezza": 342,
+        "altezza": 72
+       },
+       {
+        "segnaposto": "Contattaci",
+        "larghezza": 342,
+        "altezza": 72
+       },
+       {
+        "segnaposto": "Trova l’Ufficio Postale",
+        "larghezza": 342,
+        "altezza": 72
+       }
+      ],
+      "gap": 24
+     }
+    },
+    "evitare": {
+     "testo": "Aggiungere spazio al contenitore: appena cambia il numero di voci, le distanze fra i blocchi diventano irregolari.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Hai bisogno di aiuto?",
+        "stile": "heading/title-medium-h2"
+       },
+       {
+        "pezzi": [
+         {
+          "segnaposto": "Assistenza online",
+          "larghezza": 342,
+          "altezza": 72
+         },
+         {
+          "segnaposto": "Contattaci",
+          "larghezza": 342,
+          "altezza": 72
+         }
+        ],
+        "gap": 56
+       },
+       {
+        "segnaposto": "Trova l’Ufficio Postale",
+        "larghezza": 342,
+        "altezza": 72
+       }
+      ],
+      "gap": 24
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Il lato non è una property: aiuto e utente entrano da destra, i siti del gruppo da sinistra, come nel kit HTML.",
+   "Scrivi nel titolo il compito in una parola: Assistenza, Bacheca, I nostri siti.",
+   "Cambia nome e livello del profilo dalle property `Profile name` e `Profile level`, senza staccare il testo.",
+   "Metti sotto il pannello lo scrim con `type=offcanvas`."
+  ]
+ }
+}

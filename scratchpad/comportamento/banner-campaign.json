@@ -1,0 +1,5 @@
+{"block":"23846:2179","intro":"Nel banner campaign l'immagine orizzontale `non si ridimensiona` quando lo spazio si stringe: la cornice la taglia ai lati, e ciò che conta sta nell'`area focus`.",
+"casi":[
+ {"tipo":"asset","nodo":"SEGNAPOSTO","larghezza":312,"base":[520,360],"focus":[85,0,350,360],"etichetta":"l'asset","didascalia":"L'asset orizzontale è 520×360; l'area focus, 350×360, sta al centro."},
+ {"tipo":"istanza","etichetta":"sm · 720 px","sovrapposizioni":[{"tipo":"focus","nodo":"SEGNAPOSTO","base":[520,360],"focus":[85,0,350,360]}],"didascalia":"Da sm immagine e testo stanno affiancati e l'immagine è intera. Stringendo, la cornice ne taglia i lati alla stessa misura: l'area focus resta."}
+]}

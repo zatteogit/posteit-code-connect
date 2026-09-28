@@ -1,0 +1,125 @@
+[
+  {
+    "guida": "modal",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "set": "modal",
+      "valori": {
+        "size": "lg",
+        "basic": "false",
+        "breakpoint": "md-lg"
+      },
+      "larghezza": 940,
+      "altezza": 480,
+      "annidati": {
+        ".modal-header": {
+          "title": "Esci dalla pagina"
+        }
+      },
+      "testi": {
+        "Section description": "Vuoi uscire? Le modifiche non salvate andranno perse.",
+        "Close": "Annulla",
+        "Save changes": "Esci"
+      },
+      "nascondi": [
+        "h3"
+      ]
+    },
+    "nota": "La root del modal non scende sotto il min-height del viewport: lo scrim resta alto."
+  },
+  {
+    "guida": "modal",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "modal",
+          "valori": {
+            "size": "default",
+            "basic": "true",
+            "breakpoint": "sm-md-lg"
+          },
+          "larghezza": 600,
+          "altezza": 232,
+          "annidati": {
+            ".modal-header": {
+              "title": "Annulla la spedizione"
+            }
+          },
+          "testi": {
+            "Section description": "Vuoi annullare la spedizione del pacco? Il ritiro a domicilio già prenotato verrà cancellato.   "
+          },
+          "nascondi": [
+            "h3"
+          ]
+        },
+        {
+          "pezzi": [
+            {
+              "titolo": "              ",
+              "stile": "body/medium/regular"
+            },
+            {
+              "pezzi": [
+                {
+                  "set": "button-solid",
+                  "valori": {
+                    "Type": "secondary",
+                    "Size": "default",
+                    "State": "enabled",
+                    "Label Text": "Indietro",
+                    "Has Icon": false
+                  }
+                },
+                {
+                  "set": "button-solid",
+                  "valori": {
+                    "Type": "primary",
+                    "Size": "default",
+                    "State": "enabled",
+                    "Label Text": "Annulla la spedizione",
+                    "Has Icon": false
+                  }
+                }
+              ],
+              "direzione": "HORIZONTAL",
+              "gap": 16,
+              "larghezza": 576
+            }
+          ],
+          "gap": 0
+        }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": -576
+    },
+    "nota": "Modal basic (senza footer) con due button-solid sovrapposti al body: lo slot Body non si riempie da property."
+  },
+  {
+    "guida": "modal",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "set": "modal",
+      "valori": {
+        "size": "default",
+        "basic": "false",
+        "breakpoint": "sm-md-lg",
+        "show-header": false
+      },
+      "larghezza": 640,
+      "altezza": 240,
+      "testi": {
+        "Section description": "Vuoi continuare?",
+        "Close": "Annulla",
+        "Save changes": "Conferma"
+      },
+      "nascondi": [
+        "h3"
+      ]
+    },
+    "nota": "show-header spento su un modal con azioni «Annulla»/«Conferma»."
+  }
+]

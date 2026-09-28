@@ -25752,3 +25752,464 @@ guardia sull'altezza attesa.
 
 Cancello dopo il relayout: **identico 4/4** alla base del 24/09 (1451243761 · 3716707128 · 1553767267 · 3976820568).
 Nessuna altezza si è mossa per §117: i 16 valori spostano le colonne di al più 0,67 px e nessun testo cambia riga.
+
+## Giro 422 (25/09) — «chiudi i residui»: triage, tutte le piccole, §40, §28, §73 e la copertura Code Connect
+
+Richiesta dell'utente: *«chiudi i residui»*, poi *«riprendi»*. Le quattro decisioni che servivano sono state chieste una
+volta sola e stanno in testa a `RESIDUI.md` (griglia a mano → ricette pubblicate; costanti di `Responsive` solo con un
+fratello che cambia; `progress-profile-level` cancellato; il resto col default conservativo).
+
+### Triage e piccole
+
+Il triage ha chiuso o dichiarato ~45 voci su misura, non su lettura. Poi le piccole, tutte con cancello identico 4/4:
+pin della variante più alta spostati sul set (7 set, e la regola in CLAUDE.md), `button-group` stacked a sinistra con i
+cinque xs centrati per override, etichette di `gamma` xs, `content-cards` legato al tema, morsetti di
+`abstract-funnel`, sottolineature a 1px, sei sezioni che sbordavano.
+
+### §40: `summary-field` ha l'icona
+
+Il set nuovo (23398:8000) ha l'asse `has-icon`; nella variante `true` il valore sta in una riga con gap 4,5 (lo spazio
+fra testo e `<a>`) e l'icona remota `016b-visibility-on-m` a 24 in un frame `a` con `paddingTop` 1,64 (la discesa
+dell'inline-block). Sulle bande: icona a **x 76,5 · y 29,64**, voce 53,64 + 24 = 77,64, cioè il kit alla cifra. Tolto il
+`paddingBottom: 1,64` dalle otto celle Password. ⚠ Due trappole già scritte, ripagate: il cambio di variante si porta
+dietro un override `NONE` sul testo, e `textAutoResize` non attecchisce finché il verticale è `FILL`.
+
+### Le altre di taglia S
+
+§28, le ultime 8 piste su `.carousel-track` (30 su 30, posa invariata). §72y-septies `home` xs, righe dei caroselli
+24/16 → 16/24: la card a y 24 come il kit, totale invariato. §75-l-bis: zero default ereditati fra le istanze di
+`panel` negli slot, verificato su un esempio prima di credere allo zero. §66-a: il giallo è del kit. §101-b: nessun
+`.btn-cta` con testo nel kit. §36 (due cascate, non un doppione), §38, §39 (tag 134 contro 133,69), §59.
+
+### §73 e la copertura Code Connect
+
+27 costanti senza fratello variabile ricreate in `Component`/`Semantic`, 1719 legami ricollegati, vecchie cancellate:
+`Responsive` 384 → 357. Sedici set scoperti coperti da template nuovi (sette fasce `content-*`, cinque `table-row_*`,
+quattro asset): 266 su 266. Le sei decisioni minori dichiarate nelle loro voci.
+
+Cancello a fine di ogni blocco: **identico 4/4** (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 422, coda — `panel-showcase` fuso (§121 chiusa)
+
+Ultima riga di §121. sm e lg differivano per larghezza, pin e property dello slot. La rinomina della property seguita
+dalla riappensione della variante **non fonde** due slot esistenti (sandbox); regge invece lo spostamento del contenuto
+parcheggiato dallo swap, per id nudo, nello slot SM. Quattro istanze migrate (una in `content-showcase`, tre sulle bande
+lg), ripristinato l'override `paddingBottom: 8` dello slot che lo swap perde, varianti lg e property `Body LG *`
+cancellate, `sm-md-lg` sbloccata col pin sul set. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 422, coda — §82-a: le righe di campi su `form-row`
+
+Ri-censite le righe a mano per classe (per banda: ~125 con un figlio solo, ~31 di card, 6 di campi, ~100 altre). Le 24
+righe di campi (`form-01`, `form-02`, `vol-01`) sono ora istanze di `form-row`, con i `text-field` spostati negli slot.
+Due trappole: i campi arrivano nello slot `FILL` in verticale e collassano a 40; una rimozione durante la camminata
+annulla la transazione. Cancello identico 4/4.
+
+### Giro 422, coda — involucri neutri: 46 tolti a sm, poi sospesa
+
+Pilota su `content-cards` → solo un cambio di nome, righe di card dichiarate come forma voluta. Scelta dell'utente: togliere
+gli involucri neutri. Fatti 46 a sm con cancello identico, ma lo spostamento fra slot annidati lascia la vista per percorso
+dell'API in alias sul `body` radice (camminate ricorsive che non terminano): 48 alias residui su 10 pagine, documento e resa
+integri. Sospesa in attesa di decidere se proseguire.
+
+### Giro 423 (26/09) — bande a primo livello e involucri tolti, per il multi-edit fra bande
+
+Richiesta dell'utente: selezionando un elemento in una banda, «Select matching layers» deve prendere lo stesso elemento
+nelle altre tre. Causa principale trovata sul criterio di Figma: le bande erano antenate dei layer, e il loro nome
+differisce per banda. Portate a primo livello nelle sezioni (204, cancello identico). Involucri neutri tolti su xs, sm, md e
+lg (231 in tutto, vetrina esclusa), con un collasso a `index` dovuto al `layoutGrow` che cambia asse, corretto. Convergenza
+dei percorsi comuni: 35% (43% con nomi normalizzati); il resto sono bande costruite in modo diverso, da armonizzare pagina
+per pagina.
+
+### Giro 423, coda — i form armonizzati per il multi-edit
+
+Cinque form: stepper in `row › col` centrata, `btn-group-left` a xs, 166 nomi normalizzati (istanze col nome del set, niente
+note nei nomi dei frame). Percorsi comuni alle quattro bande: 100% su quattro form, 63% su `form-esito-01`, dove l'abstract
+manca a xs/sm anche nel kit (`hidden-sm hidden-xs`). Trovato di passaggio un difetto di resa: la colonna centrata di
+`form-esito-01` stava a sinistra; ora centrata dalla riga, senza push, a 0 · 62 · 80,34 · 97. Cancello identico 4/4
+(1451243761 · 3716707128 · 1553767267 · 3976820568); alias §82-a su `form-esito-01`, documento integro.
+
+### Giro 423, coda — pulizia dei nomi con nota su tutto il file
+
+Direttiva: «odio i nomi con le note». Nomi ripuliti dentro i componenti di libreria (212) e sulle 204 bande (928 frame,
+2 514 istanze rinominate col set), documentazione e chiavi escluse, i layer letti da Code Connect protetti. Note
+archiviate in `docs/descrizioni-archivio/note-dai-nomi.md`. Zero residui; cancello identico 4/4 (1451243761 ·
+3716707128 · 1553767267 · 3976820568). Convergenza fra bande 35% → 47%.
+
+### Giro 423, coda — pagine armonizzate e `hero-intro` a slot unico
+
+`bpol/carte`, `bacheca-messaggio`, `posteid` al 100% dei percorsi comuni (fasce nominate dall'id del kit, elementi
+`hidden-*` tenuti spenti in tutte le bande, `nested` a un wrap convertite a `flat` con le spaziature misurate sul DOM);
+`col` mancanti a xs su schede B, `menu`, `cerca`; 603 nomi con nota negli interni d'istanza riportati alla main (e
+rimediati dove la main nominava l'asset sbagliato: icone per componente, foto per `imageHash`). `hero-intro` portato a
+uno slot solo con la procedura parcheggio → unificazione → reinserimento (trappola nuova in `CLAUDE.md`). Cancello
+identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `home`: carosello servizi, slide e pannello
+
+Richiesta: «fai il carosello servizi di home». Slot di `carousel-services` chiamato `services` a tutte le bande e 10 voci
+ovunque (il kit ne rende 10). Di passaggio, sulla stessa pagina: slide dell'hero a xs da frame a istanza di
+`hero-homepage-slide`, `col` in più attorno alla `card-trendy-single` a xs tolta, pannello «Cliente Business»
+ricostruito come `row › col + col` a tutte le bande (7+5 a sm, 6+6 da md, impilato a xs). Convergenza di `home`
+49% → 83%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `documentale` al 100%
+
+Lista dei PDF portata al modello del kit (una `ul`, voci che vanno a capo da sm) a tutte le bande, con un token di soglia
+nuovo per la lista annidata nel pannello dell'accordion: a sm la riga sbordava di 2px. `col` attorno al campo di ricerca
+anche a xs. Convergenza 41% → 100%; cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — `cerca` al 100%
+
+La lista dei link utili da sm è modellata con due `grid-column` perché nel kit le `li` flottanti si agganciano sotto la
+prima voce, che va su due righe: il DOM a 768 e 1024 dà esattamente l'ordine e le y di Figma, e un `WRAP` non le
+riprodurrebbe. Allineata xs con due colonne impilate. Convergenza 52% → 100%; cancello identico 4/4.
+
+### Giro 423, coda — `abstract-advantage` in griglia, schede Concept al 100%
+
+Il template `elenco` raggruppava in modo diverso per banda (lista sopra e prezzo+bottone in riga a xs/sm, lista+prezzo in riga
+e bottone sotto a md/lg); nel kit è una `row` sola con tre colonne che riflussano. Portato a una griglia Figma a 12 colonne,
+che riproduce `col-N` alla cifra. `elenco-np` allineato con la `row` anche a xs/sm. Direttiva nuova dell'utente: versione
+chiusa e aperta dei contenuti nascosti per layout. Cancello identico 4/4 (1451243761 · 3716707128 · 1553767267 · 3976820568).
+
+### Giro 423, coda — letture via REST, prima banda aperta, `accordion-item` con `after-panel`
+
+Direttiva: letture Figma via REST (`tools/gate/figma_rest.py`), scritture accorpate. Il cancello delle 204 bande costa
+ora una chiamata REST con le stesse impronte (verificato alla cifra, compreso il mezzo arrotondato alla `Math.round`).
+Pilota delle bande aperte su `serv-online-pagamenti` chiuso a Σ del kit dopo aver portato il padding `.panel + .panel`
+su una property di posizione (`after-panel`) invece che sullo stato. Cancello identico 4/4 (1451243761 · 3716707128 ·
+1553767267 · 3976820568). Non ri-derivare: voce di accordion standard nel kit = 42 prima, 45 dopo, +256 aperta a lg.
+
+### Giro 423, coda — xs relativo, board alte un viewport
+
+Righe di pagina `VERTICAL` a xs (48), stacco travasato dal `counterAxisSpacing`; variabili di componente tarate su 414
+a col-12; `minHeight` delle 224 board al viewport (il footer resta dove lo mette il contenuto, come il sito); menu e
+drawer a misura di viewport, drawer lg a 1440; 19 `list-item` con `Content FIXED` in override riportati a `HUG`.
+Stress xs a 360: sbordi 219 → 172. Cancello 2855453306 · 2106819070 · 922286886 · 2391667777 (18 bande cresciute al
+viewport, il resto identico). Dettaglio e voci aperte in RESIDUI §126.
+
+### Giro 424 — il copyright del footer va a capo a 360
+
+Il −20 costante di una dozzina di pagine a 360 era la riga del copyright: nel kit un testo solo che a 336 si spezza, in
+Figma tre testi in una riga senza wrap. `WRAP` sulle varianti xs; `area=funnel` riallineata al kit (stile e testo).
+Stress 360: 30 pagine su 51 come il kit (erano 2). Cancello a 414 identico (2855453306 · 2106819070 · 922286886 ·
+2391667777). Sonda nuova `tools/gate/sonda_blocchi.mjs` (altezze dei blocchi di primo livello a più larghezze).
+
+### Giro 424, coda — le soglie a mano e `.grid-row breakpoint=xs`
+
+68 `minWidth` letterali in 21 righe `WRAP` a xs: 9 righe `VERTICAL`, 12 istanze di `.grid-row` spostate sulla variante
+nuova `breakpoint=xs` (slot `columns` verticale, fuso con quello delle altre ricette). Template e fotografie dei gate
+aggiornati. Stress 360: sbordi 172 → 118, 31 pagine su 51 come il kit. Cancello a 414 identico (2855453306 ·
+2106819070 · 922286886 · 2391667777). Sonde nuove: `tools/gate/sonda_delta.mjs` (dentro un blocco, chi cambia altezza
+fra due larghezze) e `sonda_blocchi.mjs --tutte`.
+
+### Giro 424, terza coda — colonne vere a xs, video 16:9, pulsanti chiave
+
+Soglie a mano sotto i 336 (11 righe), `Fields` di bpol in GRID dentro lo slot, `keybtn` di brand relativi, `embed-video`
+col rapporto bloccato. Confronto foglia per foglia kit ⇄ Figma (sonda_delta sul kit, alberi REST in Figma) per trovare le
+cause. Stress 360: sbordi 118 → 100, `ui-elements-form` +661 → −72. Cancello a 414 identico (2855453306 · 2106819070 ·
+922286886 · 2391667777).
+
+
+### Giro 424, quarta coda — le misure di un dispositivo dentro i componenti
+
+Card appuntamento in GRID 7/5 (lo span non si lega a variabili: md/lg dichiarati), `media` che va a capo, `outcome`,
+`hero-content-double`, `text-field-otp`, `card-bg-config-01` senza larghezze da 414; `cerca-mappa` a tutta larghezza;
+12 `.grid-row` spostate su `breakpoint=xs`; `box-rack` di posteid in `HUG`; tre immagini `img-responsive` con rapporto
+bloccato. Stress 360: sbordi 100 → 52. Cancello a 414: 1622668577 · 2106819070 · 922286886 · 2391667777. Dettaglio in
+RESIDUI §126.
+
+### Giro 424, quinta coda — override HUG, testi copiati, float
+
+`tile-field` di bacheca con gli slot in override `HUG` (24, unici nel file), i testi dei box di `b04` copiati da un
+altro include, testi `FIXED 356` nella tab di brand. Stress 360: 37 pagine su 51 come il kit, sbordi 48. Dichiarati la
+nota legale in corsivo (rasterizzazione), il float di `scheda-default`, il menu. Aperta la sezione Popover/Modals che
+manca alla vetrina `ui-elements-form`. Cancello a 414 invariato (1622668577 · 2106819070 · 922286886 · 2391667777).
+
+### Giro 425 — Safari sulle bande xs
+
+Dalle due istanze del kit iOS 27 appoggiate dall'utente su `Extra`: `safari-status-bar` e `safari-toolbar` (86, campo
+`poste.it`, zona dell'home indicator). In testa e in coda alle 51 bande xs: +148 su 47, +54 su `form-esito-01`, menu
+con la toolbar ancorata al fondo. Sezioni di `Pages` ricollocate. Nuovo baseline: 2219740741 · 2106819070 ·
+922286886 · 2391667777. Prima, lo stesso giorno: il titolo del `popover` che segue il testo, con shot prima/dopo dalla
+REST identici al pixel.
+Poi, sull'esempio dell'utente (il componente `Safari` del kit): i due main rifatti coi pezzi veri — `Status bar -
+iPhone` senza fondo, `Toolbar - Bottom - Safari` con `Scroll Edge Effect` e `Home Indicator`. Altezze invariate,
+cancello identico.
+
+### Giro 426 — `ui-elements-form` a 360 chiusa (27/09)
+
+Il −48 a 360 si scompone in tre difetti di modello e una soglia (RESIDUI §126): `file-upload` `FIXED` → `HUG`, titolo
+della `table-figcaption` top a 700 come `<strong>`, e un **override di stile** sulla `Note` di `box-summary receipt` che
+teneva le quattro istanze sullo stile vecchio anche dopo la correzione della main — *correggere la main non basta quando
+ogni consumatore la sovrascrive: il censimento si fa sui consumatori, via REST*. Il −18,9 del pannello 8 è una soglia di
+0,09 px del kit (218,09 in 218). Sette pannelli su dieci alla cifra. Cancello identico: 2219740741 · 2106819070 ·
+922286886 · 2391667777.
+
+### Giro 426, coda — `landing`, `premium`, `posteid` a 360 (27/09)
+
+Tre cause, nessuna delle quali un «valore sbagliato»: lo stacco fra le linee di un wrap (0 dove due float danno 8 + 8),
+un **`min-height`** del kit letto come interlinea (`.form-control-static` 40, e Figma lo imitava con un padding tarato
+per rack), e una colonna `FIXED` col contenuto centrato dove il kit la fa crescere dal padding. Tutte e tre invisibili a
+414: *un difetto che la larghezza di riferimento non esercita si trova solo stringendo*. Main a 360 alla cifra su tutte
+e tre le pagine. Il resize della board non raggiunge il contenuto dello slot `main` finché non si tocca un padding.
+
+### Giro 427 — bande aperte in serie, e il giro di pulizia comincia dalle variabili (27/09)
+
+Sei pagine su 14 di §123 hanno lo stesso accordion del pilota: la banda aperta si fa clonando la chiusa e sostituendo il
+`content-panel` con quello aperto del pilota, **copiando il padding del pannello chiuso** (è di pagina: 16 su
+`scheda-default`, 40 altrove). Delta identici al pilota su 24 bande, cancello a 414 identico. Per la pulizia (richiesta
+dell'utente): audit delle variabili via REST (`/variables/local` risponde; `/styles` dà solo i 21 pubblicati), e il
+primo fatto è che **tre variabili marcate `⛔ DEPRECATA` sono ancora i carrier vivi della main `header`** — la
+descrizione dichiarava la struttura a due rami, e il modello legava ancora i token vecchi. Classe §7, il rovescio.
+
+
+## Giro 428 (27/09) — documentale xs aperto, `list-item family=file`, barre Safari fisse
+
+- **`documentale — xs aperto`**: Δ **+1512,4** contro **+1512,34** del kit. Gli item tornano a 987,6 · 719,4 · 482,2
+  (kit 987,56 · 719,38 · 482,19). Tre correzioni, tutte e tre misurate sul kit:
+  1. la `box-editable-area` sta **prima** degli elenchi, com'è nel DOM;
+  2. il margine fra i due `list-file` sta sul secondo (`paddingTop 16`);
+  3. l'ultimo item, senza il link, non ha il `paddingBottom 8`.
+- **`list-item family=file`**: `.list-file li a` ha `padding 3/0/3/35` e l'icona come **sfondo** 24 a `left 2px`
+  (`core.css:11076`), quindi la voce a una riga in 14/20 misura **26** e non 30. Nel modello l'`Indicator` è ora alto
+  20, con l'icona che sborda di 1 in alto (`clipsContent: false`, y −1 → icona a 2 dal bordo, come nel kit). In 16/24
+  la voce resta 30. ⚠ Il primo tentativo era sui padding di riga: **non propagano** alle istanze (override nascosti), e
+  va provato su un consumatore; l'ho annullato. Cancello identico: nessuna banda chiusa ha voci file a una riga visibili.
+- **Barre Safari fisse in prototipo** (richiesta dell'utente): RESIDUI §124, CLAUDE.md «Le larghezze delle bande».
+- **`documentale` sm/md/lg aperte** e ritorno a **un solo item aperto** anche a xs (direttiva dell'utente): RESIDUI §123.
+- **`safari-toolbar` state=minimized** (50): RESIDUI §124.
+- Barre di Safari: valutato di toglierle dalle tavole xs (o di nascondere la toolbar di default), **l'utente ha deciso di lasciarle** come sono.
+- Vetro (`Scroll Edge Effect` `Edge=Top`) dietro `safari-status-bar`; ripristino delle barre dopo una rimozione rifiutata ma applicata (RESIDUI §124).
+- 28/09: `cerca-spedizioni` xs aperta alla cifra; `.steps-item` HUG col pavimento 78; stili di `button-default` rifatti e verificati via REST; stile `body/medium/italic`; censimento delle tavole sovrapposte e dei 5 commenti (RESIDUI §123). Fermato sul limite del connettore.
+- 28/09: tolte 40 bande aperte senza valore; `cerca-spedizioni` aperta alla cifra; page `Pages` reimpaginata; `content` centra le colonne col push; 168 link nei paragrafi corretti per contesto (RESIDUI §123).
+- 28/09: chiusi i 5 commenti (menu md a tutta altezza col velo, drilldown-item trasparente e voci a tutta colonna, Fill della toolbar spento, grassetto su brand/scheda-default).
+- 28/09: menu e menu-detail sm/lg allineati al kit (pannello a tutta altezza, velo, larghezze del container).
+- 28/09: contenuto del menu allineato al kit a tutte le bande (xs: colonna 2/412, `drilldown-item` col rientro legato a `component/drilldown/inset`); tavola `menu` tolta; `drilldown-section` e `drilldown-section-obj` documentati; cancello a 200 bande (RESIDUI §123).
+- 28/09: «Visualizza il contenuto nascosto» = `title` dei link a icona degli addon. `text-field`: `Trailing Icon` 46 con `container` 30 e booleano `has-link` (distanziatore 3,28 = scarto del `vertical-align: middle` nella riga da 28 del link); spento su 32 istanze. Kit: `<butto` sul login (CENSIMENTO §49). RESIDUI §123.
+- 28/09: chiusi i due residui degli addon di `text-field`: `has-button` (area 32 del `.btn-addon`, info e login), «€» di «Importo 1» dall'icona al suffisso, `paddingBottom` degli addon = spessore del bordo (1/2). RESIDUI §123.
+- 28/09: `minHeight` del viewport solo su xs (159 bande sm/md/lg sciolte); `body` stantii sbloccati su `brand` e `scheda-default` lg (il `minHeight` li copriva); `cerca-spedizioni` aperta sul primo accordion (+360/+192/+192/+168 come il kit); cancello a 196 bande, base 2416421249 · 1939563854 · 1220566705 · 760457131.
+- 28/09: anatomia sul modello del Corporate: `.doc-callout` e tre cartigli EXAMPLE (`button-solid`, `text-field`, `card-default`) con le misure del kit dal DOM; sezione `Card` di Display riportata a margini 80. RESIDUI §127.
+- 28/09: tier EXAMPLE → DOCUMENTATION (blocchi, pill, variabili, `tier.js`, Tassonomia); `.doc-callout` nella sezione `Documentation` di Extra e barre Safari nella sezione `Safari`; §66 chiusa (160 cartigli senza `Frame 2`, 227/227).
+- 28/09 · §29 chiusa: `hub-indice` migrata a `navigation-lever-strip` e riportata al kit (lever 8 px più in basso a xs, 16 da sm; compensazione su `row-cards`), cancello identico alla base.
+- 28/09 · §64 chiusa (le card service stanno alle y del kit); §126 a 360: landing, premium e posteid tornano col kit, ui-elements-form −20,4 = una soglia di rasterizzazione (dichiarata) + 1px di line box (dichiarato) + lo stacco verticale dei tag portato da 4,5 a 2.
+- 28/09 · §23 chiusa: `button-group` ha `align=flow` (slot `Primary` e `Secondary`, `has-secondary`), 16 bande dei funnel migrate dai frame grezzi; la prima forma (WRAP + SPACE_BETWEEN) stringeva il genitore a lg, corretta in NO_WRAP + MAX. Template allineati (anche `drilldown-layer` sections e `drilldown-separator` Label).
+- 28/09 · §13 chiusa: copyright dei footer a un TEXT solo (come il kit), card-trendy con `button-group` vero e md dark riallineata ai fratelli; label-container e abstract già a posto. §24 chiusa (slide già istanze).
+- 28/09 · §35 chiusa: `button-group` porta il margine del bottone (`button/margin-bottom`) sulla main, il caso card come override esplicito (26 in libreria); i tre corpi di `box-message-default-large` della vetrina rendono 52 come il kit, il compenso stava nello slot `Corpo`. §44 chiusa: `box-messages-standing` componente con `Heading` e slot `Body`, 8 occorrenze migrate, template.
+- 28/09 · §65-b chiusa: `cerca`, `cerca-risultati` e `index` migrate su `content-panel column=narrow` (12 bande, pose al kit); fuori ricetta dichiarati `form-02`, `cerca-risultati-luoghi`, `profilo`, `bacheca-messaggio`.
+- 28/09 · §127 chiusa: anatomie di `text-area` e radio/checkbox (dai due specimen nuovi del Corporate, misure dal kit Poste.it); corretto il testo di `text-area` (centrato e 8 px a destra) sulle 15 varianti; anatomia di `text-field` riportata in `Text inputs`.
+- 28/09 · ri-censite e chiuse le voci con titolo ancora aperto: §72 (f, j, l con `.breadcrumbs` esposto in `abstract-funnel`, footer lg a 1440), §72y-octies, §72z-octies, §72z-duodecies, §72z-quinquies (morsetti legati, letti al modo di default), §97 (la card del mosaico ora cresce: prova annullata dalla transazione).
+- 28/09 · §65 ri-censita: 2082 frame grezzi row/col sulle bande (762 nella vetrina ui-elements-form). È l'unica voce aperta.
+- 28/09 · §65 primo lotto: 112 righe/colonne grezze dei `form-fieldset` (`.row > .col-sm-12` del kit) portate su `form-row columns=1` → 142 istanze su 24 bande, pose identiche 93/93, cancello 4/4 identico; grezzi 2082 → 1897.
+- 28/09 · §65 secondo lotto: righe `.grid-column xs-12` e miste dei `form-fieldset` → `form-row` (68 righe, 6 saltate dalla guardia); pose identiche 52/52, cancello 4/4; grezzi 1897 → 1712, nei fieldset 219 → 33 (13 righe fuori ricetta dichiarate: form-inline, col-md-10, griglie WRAP col-lg-4).
+- 28/09 · §65 chiusa: passata universale su tutti gli ospiti (wrapper inerti sciolti, righe col padding su `form-row columns=1`, righe di 2–3 colonne uguali su `columns=2|3`); descrizione di `form-row` allargata a `.row › .col-*`. Grezzi 1712 → 1145 → 1049, terza passata a zero scritture; cancello 196/196 identico. I 1049 restanti sono fuori ricetta per costruzione (WRAP, colonne vere, morsetti col-md, assoluti, righe che dipingono, multi-colonna a xs, GRID, colonne nascoste da 1px): categorie e quattro lezioni in RESIDUI §65.
+- 28/09 · commento «questo perché sta qui?» (Input › Uploads, `block — DOCUMENTATION · upload documenti`): resta come esempio d'uso (singolo `.input-upload` contro multiplo `.dragging-upload`), rifatto sulle ricette — le due righe campo + bottone su `form-row columns=2` (`.row › .col-sm-6 + .col-sm-6`, prima il campo era 454 e il bottone a fianco), le due liste su `list family=file` con le `list-file-item` nello slot, wrapper a figlio unico sciolti, colonne a metà. Tolti o rinominati i `Frame NNNN` del blocco e gli 8 nella main di `file-upload` (`dragging-upload-bordered`, `body`, `p`); restano i due `Frame 1` dei cartigli, che è la forma di tutti i cartigli. Risposta sul thread.
+- 28/09 · commento «sicuri che questo sia un componente e non una fascia?» su `abstract-search` (Input › Text inputs): è il blocco interno di `content-search` (unico ospite), come gli altri `abstract-*`. Blocco spostato in `Content sections › Content search`, pill e colori a CONTENT; igiene delle due page invariata (fila, gutter 80). Rigenerata `scratchpad/cc/nomi-set.txt`: 266 → 273 (7 set nuovi, join per id), `check_template_names` da 1 problema a 0.
+- 28/09 sera · anatomie estese: 78 nuove (83 in tutto) sui cartigli DOCUMENTATION di Action, Input, Feedback, Overlay, Display, Navigation, fasce principali e STRUCTURE (sagome tratteggiate sugli slot), generate con `tools/gate/anatomia.js`; ogni blocco verificato allo screenshot, igiene delle otto page verde. Sbloccati text-area e checkbox/radio (erano tagliati dal `body` FILL). RESIDUI §127.
+- 28/09 · ordine delle anatomie: regola decisa dall'utente, «anatomia subito prima del suo componente». Censite tutte le 83: 82 già al posto giusto, spostata quella di `toggle-single-checkbox-radio` (era in cima a Toggles) e l'esempio «upload documenti» dopo `file-upload`. Genitori tutti in auto-layout, zero sovrapposizioni.
+- 28/09 · §128 pilota su Navigation: sezioni in ordine di lettura, nuova sezione `Lever strips`, ogni sezione anatomia → componente → esempi → pezzi, gruppi `group · <componente>` in Headers, Tabs, Footer (con `Condivisi`). Fila a 80, zero sovrapposizioni.
+- 28/09 sera · tavola editoriale pilota `guide · header` su Navigation (anatomia, configurazioni, breakpoint, scroll, uso misurato via REST, da fare/da evitare), atom `.doc-prop` per citare le property col loro tipo; cartigli anatomia e anteprime di header assorbiti nella tavola. RESIDUI §128.
+- 28/09 sera · tavola header: property e breakpoint citati dentro le frasi (chip in linea, tipo `mode` nuovo), legenda su due righe, do/don't con filetto e pastiglia, `accent/danger` nuovo, grigi alleggeriti. RESIDUI §128.
+- 28/09 · page `Indice` dopo la Cover (RESIDUI §129): legenda dei tre strati con le pastiglie vere, tre regole dei nomi, page raggruppate dai divisori con un chip-link per ogni pezzo (219 cartigli + 47 set fuori cartiglio). Generatore `tools/gate/indice.js`, si rigenera dopo ogni rinomina.
+- 28/09 · testate di page (`tools/gate/testate.js`) su 10 page di libreria: legenda dei tre strati, sommario a link, ritorno all'Indice; l'Indice rimanda alle testate (RESIDUI §129).
+- 28/09 · testate chiare (non più blu); `guide · header`: Breakpoint e Uso fusi in «03 Uso e breakpoint», una riga per configurazione con la resa alle quattro bande (RESIDUI §129).
+- 28/09 notte · page riorganizzate: 7 categorie in maiuscolo + 20 page di famiglia, divisori; testate a due colonne da 2880 con indice delle famiglie; `impagina.js` (mosaico a due colonne, blocchi due per riga); Indice per categorie (RESIDUI §129).
+- 28/09 notte · impaginazione rifatta sul viewport a zoom 100% (screenshot dell'utente): testate a 1440 su una colonna, page impilate in verticale (guide, poi sezioni, gap 160), i frame `blocks` a due per riga disfatti; categorie senza componenti (descrizione + indice delle famiglie), famiglie piccole aggregate in page con nome parlante (Body sections, Links, Media, Summaries & showcases, Dividers, Tag, Outcome, Selects, Sliders, Uploads, Wayfinding, Social, Modals, Popovers, Scrim); fondo della documentazione bianco (`tier/documentation/surface`); Indice rigenerato (9 capitoli, i titoli di categoria linkano la testata); `nomi-set.txt` rigenerata, 274 set, gate a 0 (RESIDUI §129).
+- 28/09 notte · guide famiglia per famiglia (RESIDUI §130): 34 tavole generate da `tools/gate/guida.js` a partire dalle specifiche in `scratchpad/guide/` (controllate da `guida_prep.py`), con anatomia, configurazioni su istanze vive, uso misurato, bande dove la resa cambia, da fare / da evitare; testate, impaginazione e Indice rigenerati (35 guide). Istanze più larghe dello stage ridotte in scala, non stirate.
+- 28/09 notte · guide per FAMIGLIA (rilievo dell'utente su Wayfinding): le 7 guide miste sostituite da 28 guide di famiglia (Wayfinding 4, Media 2, Carousels 2, Summaries & showcases 4, Boxes 5, Body sections 7, Progress 4), specifiche riscritte da tre agenti e controllate da `guida_prep.py`; ogni guida subito prima della sua sezione (`posteit/sezione`, `impagina.js` riordina anche i layer); testate e Indice rigenerati (56 guide). Guardando la guida: la voce corrente delle briciole era sottolineata, ora usa `.component/breadcrumbs/current` come il kit. Cancello 4/4 alla base (RESIDUI §130).
+- 28/09 notte · testi e layout delle guide (RESIDUI §130): guida di stile, 34 specifiche e 82 anatomie riscritte, 55 guide rigenerate con configurazioni in griglia e affiancate; anatomie verificate a scala 1 (due revisioni): fili dei richiami fino all'inchiostro (main `.doc-callout` FIXED), lato più vicino al bersaglio, slot sul gruppo, property non visibili in legenda senza numero, testi reali negli esemplari.
+- 28/09 notte · impaginazione, terza forma (decisione dell'utente): colonne affiancate in orizzontale — guida, poi una colonna per famiglia; anatomia accanto al componente (37 `pair ·`). Card da 6146×53880 a 33709×12175.
+- 28/09 notte · Card: la guida (su `card-default`) entra nella SECTION come prima colonna di Default, non più in testa alla page come se valesse per tutte (rilievo dell'utente); famiglie delle SECTION in ordine dei layer.
+- 28/09 notte · Card: la guida mista (otto card) sostituita da `guide · card-default` (rilievo dell'utente: «un mischione delle card non ha senso»): solo `card-default` — anatomia, tre configurazioni, uso, bande, da fare — come prima colonna della famiglia Default; testi reali negli esempi. Le altre 12 famiglie di card restano senza guida.
+- 28/09 notte · «fai ordine»: ogni guida entra nella colonna della sua famiglia (al posto del `Title`, niente più colonna «Card default» doppia), le anatomie escono dalle guide e stanno accanto al loro componente (44 spostate, `guida.js` non le sposta più), le colonne con più famiglie si spezzano (Boxes +4, Progress +3, Carousels +1), ogni colonna è un rettangolo.
+- 28/09 notte · Card: nessuna guida (decisione dell'utente: «perché continui a raffigurare card default diversamente dalle altre?»). La colonna Default ha la stessa forma delle altre 12 — testata, `Title`, anatomia accanto al componente, blocchi. Specifica della guida parcheggiata in `scratchpad/guide/_sospese/Card.json`.
+- 28/09 notte · due colonne fisse in ogni famiglia (rilievo dell'utente): a sinistra anatomia o, dove manca, il commento del blocco (cella `note`), a destra il componente, allineati allo stesso bordo; commenti a destra nascosti dove c'è l'anatomia. Misura naturale ricorsiva in `impagina.js` dopo tre errori (guida fuori colonna, colonne a 400, Image assets a 24 000), tutti ripristinati.
+- 28/09 notte · esemplari in una forma sola (`tools/gate/vassoi.js`, rilievo dell'utente «due card vicine, due modi di rappresentarle»): 209 vassoi a margine 40, 72 frame intermedi trasparenti, 216 set a margine e passo 40 senza fondo, 32 set che huggano le varianti. Fuori 10 vassoi col fondo che significa (SPID, strutture). SECTION «Card» tolta. Anatomie per i 137 blocchi che non l'avevano in corso (quattro agenti, `scratchpad/anatomie/ISTRUZIONI-NUOVE.md`); le 6 composizioni marcate DOCUMENTATION diventeranno esempi del loro componente.
+- 28/09 notte · ⚠ `vassoi.js` aveva scritto margine e passo 40 anche su 37 COMPONENT singoli (main vere): 111 schermate più alte. Ripristino dalla versione REST delle 21:52 (valori, legami di variabile, dimensioni fisse di 4 main e 4 istanze social-bar, 115 TEXT sbloccati, ricalcolo forzato delle istanze): cancello identico alla base 2416421249 · 1939563854 · 1220566705 · 760457131. Lo script ora tocca solo i COMPONENT_SET. Allarme lanciato dall'agente del gruppo D.
+- 28/09 notte · anatomie per tutti i blocchi (decisione dell'utente «tutti i 137»): 133 nuove da quattro agenti, 215 in tutto, nessun blocco senza coppia; cinque composizioni convertite in esempi del loro componente; misure disegnate (`tools/gate/anatomia_misure.js`, atom `.doc-measure`: padding, primo gap e raggio, e il raggio anche sugli esemplari senza auto-layout) su 175 anatomie.
+- 28/09 notte · atom trendy tolti (domanda dell'utente: «servono davvero come atomi?»): le 10 varianti delle card trendy prendono soggetto e fondo dalla page Image assets. ⚠ Il primo cambio ha alzato la home di 274/120/44 px: i frame nuovi avevano perso proporzioni bloccate e tetto 520 delle istanze di prima (lette sulla versione delle 21:52 via REST). Rimessi, e le istanze non si sono mosse finché un tocco sul `maxWidth` della main non ha forzato il relayout — cancello 4/4 alla base. Zero istanze dei due atom, coppie tolte.
+- 28/09 notte · copy (rilievo dell'utente: «sono ancora tremendi… impegnati»): brief `scratchpad/guide/COPY.md`, 949 testi di anatomia e 33 guide riscritti da cinque agenti e rivisti a mano (250 correzioni: frasi senza verbo, dubbi risolti leggendo le property), scritti con `anatomia_testi_scrivi.js` e `guida.js` (nomi in Semibold, «px» unito al numero); `guide · header` a mano. Trovati per strada: sette slot ancora italiani (`Corpo *`, `Campi *` → `Body *`, `Fields *`), la legenda delle anatomie tarata su una larghezza vecchia (tre colonne che andavano a capo in due, ricalcolate su 215), il rifila che avrebbe riscritto i testi vecchi, e la guida modello con il capitolo Anatomia tolto (indici scalati: ora `guida.js` trova i pezzi per nome). RESIDUI §130.
+- 28/09 notte · misure leggibili (rilievo dell'utente): atom `.doc-measure` con tre tipi, `anatomia_misure.js` rilanciato su 215 anatomie. Sezione «Comportamento» nelle anatomie (`tools/gate/comportamento.js`, specifiche in `scratchpad/comportamento/`): 14 famiglie, area focus e «immagine intera» disegnate su istanze vere dai numeri del documento agenzie. Trovato un difetto di fedeltà: `card-reactive` mostrava `campaign-alfa-01b` tagliato invece di `01a` intero — corretto sulle tre varianti. Cancello 4/4 identico. Esemplare del banner-campaign con quattro TEXT stantii (altezza doppia), sbloccati col giro dei caratteri.
+- 28/09 · anatomie, rilievi dell'utente: raggio a cerchio, foto schiarite, valori responsive nei badge (`16 · sm 24`), comportamento in un blocco suo, pillole `.doc-prop` (fondo `prop/surface` in variabile: sulle istanze l'opacità di un paint legato torna a 1). Terzo giro dei testi «comportamento, non misure»: 737 testi da quattro agenti verificati sul kit, 781 pillole; le differenze kit ⇄ Figma trovate stanno in RESIDUI §130 e in `scratchpad/anatomie/giro3/*/note.md`.
+- 28/09 · commenti dell'utente (tre giri, ~100 pin; elenco e stato in `scratchpad/commenti-28-09.md`). Testate di page come GROUP senza fondo, senza «torna all'Indice» e senza legenda (al suo posto i tier della page con i conti). Pillole `.doc-prop` coi glifi di Figma incollati in `.backup` (Variant, Text, Slot, occhio aperto/chiuso per i booleani di visibilità, «Apply variable mode» per i modi); assi sì/no = rombo + interruttore (ON pieno, OFF a contorno), modo = `Responsive xs · sm · lg`, stesso asse raggruppato in una pillola sola. Guide: occhiello `GUIDA` e titolo = famiglia, «proprietà», «pagine di esempio», classi del kit tolte (restano in Code Connect), configurazioni col nome vero della variante, righe di banda allineate, 78 esempi nuovi nei «da fare / da evitare» (tre agenti, controllati su `famiglie.json`). Anatomie: niente raggio sulle pill, cerchio tratteggiato col filo verso l'etichetta, `xs 16 · sm 24`, gap e margin accoppiati (`8 + 16`), legenda solo delle voci disegnate, badge fuori dalle fasce sottili, righe diagonali sugli elementi che non dipingono (48), illustrazioni schiarite come le foto, richiami viola (`callout/base`). Casi: footer a sm con il primo accordion aperto + resa md; header anche a lg; ripple dentro il bottone con focus ring; outcome col body; link-icon ×3; button-group behaviour in `align=flow` (a xs a tutta larghezza, verificato sul kit: 390 su 390); card-detailed-bg con focus alto/centro/basso; set mamma/figlia (`cards-picture-01a/b`) negli esemplari di card-picture e come segnaposto di `card-picture` (le main di stretch/mosaic tengono le foto del kit: home e brand le ereditano, verificato via REST). Componenti: `banner-campaign-slide` sm-md-lg a 938 (il testo sbordava), Safari larga quanto il contenuto, popover col titolo a tutta larghezza, modal basic con «Ufficio Postale» (nel kit è una categoria, il titolo sta nel body), `.breadcrumbs-item` link sottolineati come nel kit, pagination `has-first`/`has-last` (template Code Connect aggiornato), «kit» → «kit HTML» in 543 testi. `body` dei cartigli HUG e senza ritaglio (439: il sample tray era tagliato); `impagina.js` squadra anche i gruppi annidati (zero sbordi). Cancello 4/4 alla base.
+
+### 28/09 — commenti, sesto giro (header, clamp, bottoni, co-branding)
+
+- **header anatomy**: la versione lg a scala 1 (la colonna del vassoio passa a HUG, il blocco si allarga a 1298), niente
+  nota, richiami 2 e 3 spostati sulla lg dove voci e azioni si vedono; sm allineata a sinistra come la lg.
+- **Sovrapposizioni delle misure su esemplari piccoli** (`.top-menu-item`, `navbar-object`, `button-icon`): le
+  etichette si spostano FUORI dall'esemplare e un padding uniforme ne tiene una sola. ⚠ Correzioni a mano: una nuova
+  corsa di `anatomia_misure.js` le rifarebbe — la regola «padding uguale sui quattro lati = un'etichetta sola, fuori»
+  va portata nello script (RESIDUI §130).
+- **clamp dei breadcrumbs**: il morsetto (`component/breadcrumbs/item/max-width`) vale 60 solo a md, quindi l'esempio
+  si mostra col modo md esplicito e una label lunga. `guida.js` ha ora `modo` e `riempi` nelle voci di configurazione.
+- **Buttons**: full width a FILL e senza «+» di default; buona pratica «icona sul primario solo se precisa l'azione»;
+  label «Aggiungi» nell'anatomia; niente anello di focus nel caso del ripple; il campione su fondo scuro è una tabella
+  stato × tipo con label reali; i due set di button-default hanno un titolo.
+- **`footer_milano-cortina` → `footer_co-branding`** (commento dell'utente: «potrebbero esserci altre partnership»):
+  set, gruppo, blocchi, guida, istanze sulle bande, template Code Connect e fotografia dei nomi. I testi non nominano
+  più né il partner né il marchio «Crescere sostenibili»: si dice «eventuale marchio». Il markup emesso dal template
+  resta quello del kit HTML. Cancello identico.
+
+### 28/09 — le quattro decisioni, la homepage sm, le pillole degli assi
+
+- **Homepage sm «non dovrebbe essere ancorata in basso?»**: sì. Misurato sul kit HTML (`tools/gate/sonda_trendy.mjs`,
+  quattro larghezze): l'immagine delle card trendy tocca il fondo della card sempre (1 px), perché a sm/md/lg
+  l'equalizzazione del kit sta sul `panel-wrap`. In Figma la terza card (stretch dark) restava sollevata di 57 · 29 · 37.
+  Carrier: `Panel Wrap` `FILL` verticale sulle due varianti di `card-trendy-stretch` — quando la riga stira la card, lo
+  spazio lo prende il testo. Dopo: 0/1 px su tutte le bande di home, cancello identico.
+- **Offcanvas**: i quattro contenuti del drawer passano a CONTENT (pill, colori del cartiglio, nome del blocco).
+- **Summaries / Showcases**: due page; spec guide divise in `Summaries.json` e `Showcases.json`.
+- **Scrim**: le due varianti del set `.scrim` escono dal set e diventano due componenti con lo STESSO id
+  (`16361:111167` `.scrim_offcanvas`, `16361:111169` `.scrim_modal`): le 19 + 3 istanze li seguono senza swap. Il set
+  rimasto vuoto sparisce da sé; page Scrim rimossa; `scrim.figma.ts` diviso in due template; fotografia dei nomi 274 → 275.
+- **Comportamento dentro l'anatomia**: i 14 blocchi `behaviour` rientrati come sezione sotto le parti. ⚠ Allargando la
+  colonna l'esemplare si ricentra e gli overlay ABSOLUTE restano dov'erano: lo scostamento si legge dalle bande di misura
+  (nascono allineate all'esemplare) e si ricopia sugli overlay. Portato in `comportamento.js`.
+- **«rappresentarli» (testata delle guide)**: le pillole degli assi mostrano i valori (`trim false · dots · clamp`); un
+  asse sì/no è rombo + interruttore. In `guida.js` e dal vivo su 47 guide.
+- **Lists**: accanto a ogni variante del set `list` il nome della family.
+
+### 28/09 — risposte ai commenti e i thread aperti
+
+- **120 risposte** pubblicate via REST sui thread lavorati (prefisso «Claude:»; `POST /comments` con `comment_id`). La REST
+  non spunta: la risoluzione resta all'utente.
+- Verificati sul kit HTML prima di rispondere: i **tag** sono quasi tutti stati (Ora aperto, Bozza, Eseguito…) più
+  qualche etichetta informativa; `<figure>` è solo `.figure-table` (page rinominata **Tables**); il cerchio di
+  `carousel-services-item` è dentro l'asset (Badge 80×80), all'hover solo l'anello `::after`; le «bolle» di
+  `.animation-objgroup` sono quadrati col raggio che va dal 20% al 50% (`animate-radius`), il triangolo ha 8 px.
+- **Composizione** (Layout) rifatta come `guide · composizione`, a sinistra della page, nello stile delle guide.
+- **Motion**: in 19 anatomie la riga «In movimento: Foundations › Motion › <scena>» col link alla scena.
+- **`.carousel-b`**: comportamento con tre fotogrammi del riempimento (0 · 4 · 8 s).
+- **Sliders**: tutto nell'anatomia di `slider` (parte 4 «Valore»), tolte le tre anatomie degli atom.
+- **Atom accanto al loro componente** (censimento su tutto il file): Progress (`progress-bar-item`,
+  `.progress-bar-divider`, `.steps-item`) e Carousels (`.carousel-dots`, `carousel-dot`).
+- **Spazio a destra**: `impagina.js` affianca le coppie consecutive abbastanza strette (`row · coppie`, sciolte e rifatte
+  a ogni corsa): 6 su Tabs e Layout. Su Toggles nessuna coppia ci sta due volte nella colonna (1361–1974 su 1974).
+- **Uso e breakpoint › larghezza raffigurata** su Buttons: quattro riquadri al modo di ogni banda, col bottone full width
+  e il `button-group responsive=true` (36 → 52 da md). In `guida.js` la chiave `raffigura` della specifica; il
+  `button-group` dei riquadri è stato composto a mano (il builder non riempie gli slot).
+- Card trendy stretch, banner-campaign, panel-showcase: descrizioni con la fascia a cui corrispondono e il non-cambio
+  col breakpoint; header-cart-bar con le bande di misura bordate di bianco sul blu; tag con le etichette fuori dalla pill.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+- Commento sul ripple («va aggiunta una sezione col focus ring, a parte! Magari con info a11y»): blocco
+  `block — DOCUMENTATION · focus ring anatomy` su Buttons, quattro bottoni con l'anello e quattro parti (anello, solo da
+  tastiera, accessibilità coi contrasti calcolati, difetto `.btn:active:focus`); il ripple torna a mostrare solo il ripple.
+  Contrasto insufficiente dell'arancione registrato in `CENSIMENTO.md` §50.
+
+### 28/09 sera — stress test delle tabelle (RESIDUI §131)
+
+- Tre tabelle di poste.it (posta-ordinaria ×2, conto-corrente-bancoposta) rifatte su `.backup` con `table-row` a slot e
+  `.table-cell`: colspan, doppia intestazione, intestazione di riga, spunte/croci con testo — tutto senza stacchi.
+- Trovati e corretti: slot delle righe di `table` in tre sizing diversi (ora `FILL`); default della property `icon`
+  cambiato dallo scambio sulle varianti `error`; line box dell'icona senza discendente (−1,64 per tabella su
+  `ui-elements-form`, trovata col confronto frame per frame contro la versione delle 08:42).
+- `tools/gate/figma_rest.py`: `FIGMA_VERSION` legge una versione passata, `FIGMA_RIGHE` scrive le righe del cancello —
+  il diff frame per frame fra due versioni costa due corse.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+
+### 28/09 sera — commenti del pomeriggio (44 thread)
+
+- **Pallini dei caroselli di card**: 22 istanze autorate in 6 pagine (`home`, `brand`, `index`, `a02`, `scheda-default`) stirate a 80 invece di 24, quindi lo slot centrato portava i pallini 27,4 px sopra il kit HTML (misurato: `btnTop − cardBottom` = 27,8 sul kit, ~0 in Figma). Riportate a 24 e posate sul kit; `scheda-default` lg allineata alla card (lì le card stanno 46 px più in basso che nel kit, compensati sotto). La forma 16×13,19 è quella del kit HTML (vendor `accessible-slick-theme.css`), non un difetto.
+  ⚠ Il vincolo `MAX` di un'istanza in una `row` VERTICAL ha sommato lo spostamento: tre pagine su cinque hanno chiesto una seconda correzione. E la REST, subito dopo, ha letto quattro frame col `body` stantio (759, 665, 2271, 64): sbloccati spostando di 1 il padding della main `body` in una chiamata e rimettendolo nella successiva.
+- **`content-outcome`**: la colonna `col-10` stava a sinistra; nel kit HTML è `col-sm-push-1`, centrata. `counterAxisAlignItems: CENTER` sulla main e sulle tre istanze che portavano l'override.
+- **Spunta del checkbox** (`toggle-element-checkbox-radio`): ridisegnata come la L del kit HTML (tratto 2, rotazione 40°), tarata sull'inchiostro a ×4 del browser: estremi entro 0,25 px. Resta l'estremo del braccio lungo, tagliato in orizzontale nel kit HTML dal bordo trasparente.
+- Anatomie: frase d'apertura senza il nome ripetuto (19), etichette del padding laterale di lato (`anatomia_misure.js` e sulle anatomie esistenti), cerchio del raggio con fondo bianco sopra le fasce (56), righe diagonali di `.doc-measure` vettoriali (erano una tessera PNG), anello di focus visibile nell'anatomia di `button-icon`, elenco del body di `outcome` centrato, mosaico di `card-picture` con la mamma/figlia.
+- Guide: segnaposto con righe diagonali (43 esistenti e nel generatore), occhiello = famiglia e titolo «Guida d’uso» portati in `guida.js` (libreria ricaricata, hash `bd4b8dbed77d`), chip tonde col selettore «Risultati per pagina» di carte e conti, esempi di lever strip, pagination, breadcrumbs, list-content e table rifatti perché mostrino il loro testo (agente).
+- Tabelle: stress test su `.backup` con la forma in griglia (`table-grid` nello slot delle righe), descritta nel set `table`.
+- Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+
+## 28/09 notte — campiture delle misure: direzione e continuità
+
+Rilievo dell'utente: rosa e blu con le righe nello stesso verso, e lo «scalino» dove due fasce si toccano.
+- **Rosa (padding) `\`, blu (gap e margini) `/`**: il vettore `diagonali` di `kind=band` è specchiato.
+- **Lo scalino** veniva dall'origine delle righe, che era l'angolo di ogni fascia. Ora il frame `righe` sta a
+  x −3000 (STRETCH, la variante ritaglia), è auto-layout, e la **fase** è il suo `paddingLeft` (0–6): ogni istanza la
+  riceve dalla posizione assoluta (`X+Y` per `/`, `X−Y` per `\`, modulo 6) e le righe cadono su una griglia globale.
+  Spostare un blocco sposta tutte le sue fasce insieme, quindi la continuità interna regge anche dopo `impagina.js`.
+  ⚠ Il gap negativo di un auto-layout (distanziatore + `itemSpacing −3000`) è stato **ignorato** (il vettore restava a 0):
+  per spostare a sinistra serve il frame, non il gap.
+- ⚠ **Il rosa rendeva a croce** anche col vettore giusto: 719 istanze portavano sul `fondo` un override `IMAGE TILE` con
+  la vecchia campitura `/`, che la main non aveva più. Ripulite riscrivendo i fill della main. E le 224 legende avevano
+  fotografato lo stesso fill al momento della creazione: ora il campione è una **mini-istanza della variante**
+  (`anatomia_misure.js`), che segue la main.
+
+## 28/09 notte — commenti della sera (12 thread)
+
+- **Pallini dei caroselli**: erano alla posizione **assoluta** del kit HTML, ma la `.slick-list` in Figma sta 7–9 px più in
+  basso (RESIDUI §132), quindi risultavano 8 px troppo vicini alla card. Agganciati allo stacco: 12,81 dal fondo della
+  lista su ogni carosello e banda (27,81 dalla card, 35,81 sul carosello notizie a xs). *Due riferimenti che nel kit
+  coincidono — la pagina e la card — in Figma divergono, e l'occhio legge il secondo.*
+- **Mosaico**: nessuna foto adatta in library; segnaposto dichiarato e `SEGNALAZIONE-LIBRARY` §22.
+- **Note che «vagano»**: la cella `note` delle coppie è larga quanto il bordo comune della colonna (1200 px); il commento
+  ora è allineato a destra e largo al massimo 560 (`impagina.js`, funzione `nota`), 8 note su 6 page.
+- **Indice nero**: `paint()` di `indice.js` e `testate.js` legava su un grezzo `#000000`; ora scrive il valore risolto al
+  modo di default (alias seguiti) prima di legare. Indice e testate rigenerati.
+- **`.top-menu-item`**: il set era `FIXED` 164 con varianti fino a 292 — la voce attiva usciva dal riquadro; ora hugga.
+- **Tassonomia**: `Object related` → Links (è un link, `.object-related a`), `Cosa ti serve` → Media (pannello di
+  `.media`). Showcases resta con la sola vetrina a contenitori; descrizioni di page aggiornate in `testate.js` e `indice.js`.
+- **Area focus di card-picture**: la specifica dice «centro alto 274×185 a X 204» su 743, ma centrata è 234,5 — refuso
+  copiato dalle righe da 334. Centrate le tre aree; annotato in `ASSET-GRAFICI.md`.
+- **Outcome**: il Body facoltativo ha il suo richiamo (5) e la sua didascalia.
+- **Focus ring**: il blocco a parte c'era già (`focus ring — accessibilità`, fondo di Buttons); l'anatomia resta senza anello.
+- Cancello identico a ogni passo (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+## 28/09 notte — secondo giro di commenti (15 thread)
+
+- **Impaginazione**: la guida non sta più in testa alla colonna della famiglia ma è una **colonna a sé, subito a sinistra**
+  (`impagina.js`: `stacca()` sostituisce `fondi()` e `capi()`, tolti). Su Messages la guida finiva centrata in una
+  colonna di 2354: sparito il caso. Le colonne tornano ad avere il **`Title`** dove la sezione non si chiama come la page:
+  38 sezioni, testi ripresi dalla versione del 27/09 via REST (`version=`) e ripuliti dove erano stantii.
+- **Tassonomia**: `media` e «Cosa ti serve» in **Boxes** (sono `.media`, illustrazione e testo affiancati); Media resta
+  con Embed e Animazioni.
+- **Pill ANATOMY** su 209 anatomie; il nome del blocco non cambia.
+- **Fasce di misura con un filo di 1 px** (colore della campitura al 60%): i «doppi padding» adiacenti si separano.
+- **Cerchio del raggio**: su 6 anatomie misurava la radice dell'istanza e non la superficie dipinta (1–1,3 px di
+  scarto); allineati, e `anatomia_misure.js` cerca la superficie che dipinge con quel raggio.
+- **Vetrine di Card che ritagliavano**: 14 frame con `clipsContent` tagliavano ombra e bordo chiaro sugli angoli
+  (consulente). Spenti dove i figli stavano già dentro.
+- **Banner campaign**: contenuti della slide schiariti; descrizione e parte 2 dicono che il banner fa scorrere le slide.
+- **«area focus dello sfondo»** sulle 7 etichette di card-trendy-single e card-detailed-bg.
+- **Aperti**: «allinea a dx» su table-row (chiesto a cosa si riferisce); configurazioni delle guide ripetute dalle
+  varianti (proposta all'utente, in attesa).
+- Cancello identico.
+
+## 28/09 notte — configurazioni delle guide che ripetono il set
+
+Decisione dell'utente («fai del tuo meglio») sulla proposta: una configurazione di guida **tiene l'esemplare** solo se
+mostra qualcosa che il set da solo non mostra — un BOOLEAN o un INSTANCE_SWAP diverso dal default, contenuto proprio
+negli SLOT (firma dei figli diversa da quella della variante), un modo esplicito sull'istanza, la larghezza FILL. I TEXT
+non contano (sono contenuto d'esempio) e nemmeno il pin di banda dello **stage**, che è di presentazione. ⚠ La prima
+corsa del censimento ha risposto **0 su 235**: contava il pin dello stage, che hanno tutte. *Uno zero su una
+popolazione intera è il predicato, non il file.* Esito: **162 su 235** diventano card di solo testo in coda al capitolo
+(`posteit/ripete` sul nodo), 73 tengono l'esemplare. `guida.js` fa lo stesso (`ripete()`); il corpo salvato in Figma è
+più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricarica con `--carica`.
+
+## 28/09 notte — terzo giro di commenti: la famiglia è un blocco solo
+
+- **Guida e sezione separate** (rilievo dell'utente: «ora guida all'uso ed embed sono separati»): la guida come colonna
+  a sé staccava anche il titolo di sezione dalla sua guida. Forma nuova (`impagina.js`, `incorpora()` al posto di
+  `stacca()`): la colonna tiene `_Status`, `Divider`, `Title` e sotto una riga `row · guida` = guida + `group · <famiglia>`.
+- **Titolo di sezione della FAMIGLIA** (`titola()`): «se diverso dal titolo di pagina ci va il titolo di sezione… vale
+  per tutto». La regola precedente guardava il nome della *colonna* (`Boxes` su Boxes → niente titolo) e mancava le
+  famiglie; ora il nome è la chiave della guida resa leggibile e la descrizione la prima frase della guida. 16 titoli
+  nuovi; dove coincide con la page (Buttons, Toggles…) no. ⚠ Prima corsa con la frase tagliata ai due punti: descrizioni
+  che finivano con «:» — si taglia al punto.
+- **Arco del raggio**: il cerchio intero col fondo bianco copriva l'angolo; ora è un quarto d'arco tratteggiato sopra lo
+  smusso (56 anatomie + script).
+- **Etichette**: sui padding interni uguali un'etichetta sola (33 doppie tolte + script). TG Poste: richiamo 4 e due
+  etichette sciolti a mano.
+- **Mosaico**: il paesaggio della main al posto del segnaposto; SEGNALAZIONE §22 chiusa.
+
+## 28/09 notte — ultimi due commenti
+
+- **Fasce accoppiate** («se è 8+8 perché non lo vedo separato?»): un filo `misura · divisione` al confine fra le parti,
+  su 42 fasce `gap + margin`; per le parti responsive si sceglie il valore la cui somma torna con la misura disegnata.
+  4 fasce le cui parti non sommano alla misura restano senza filo. `anatomia_misure.js` lo disegna alla fusione.
+- **card-trendy-single**: l'area focus dello sfondo dietro il riquadro del soggetto intero (il soggetto vero è dentro
+  l'istanza e sotto di lui un riquadro non può andare).
+
+## 28/09 notte — page al singolare e Code Connect aggiornato
+
+- **Page al singolare** (richiesta dell'utente): `CONTENT SECTION`, Body section, Button, Button group, Link, Accordion, Box, Carousel, Table, List, Summary, Showcase, Divider, Message, Text input, Toggle, Select, Slider, Upload, Header, Tab, Modal, Popover. Restano plurali Foundations, Pages, Image assets. Chiavi `DESC` di `testate.js` e `indice.js`, specifiche `scratchpad/guide/*.json` e CLAUDE.md allineati; testate e indice rigenerati. Cancello identico 4/4.
+- **Code Connect**: tolti i template di `.media-trendy-background` e `.media-trendy-subject` (set cancellati), il soggetto di `card-trendy-*` ora è in linea; `.carousel-b` ripuntato al componente vivo 6428:97579 (slot `Dots` unico, via il marcatore di nodo assente); nuovi `drilldown-section` (tone → `drilldown-section-dashboard`, e `detail` è la stessa classe dentro `#layer-03`), `drilldown-section-obj` (h3/h4/none) e `ico-pin` (sfondo del `.box-wrap`, non `<img>`). Fotografie `nomi-set.txt` (272) e `varianti-vive.txt` aggiornate. Gate: nomi, props, enum, varianti a 0 problemi, `tsc` e `parse` puliti; copertura 270/271 — scoperti solo i tre atom di documentazione (`.doc-*`) e le due barre Safari, che non hanno markup.
+- Il vecchio `.doc-prop` (23872:150114) è marcato `⛔ DEPRECATO`: lo cancella l'utente dall'interfaccia.

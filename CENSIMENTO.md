@@ -1227,3 +1227,51 @@ riga esplicita invece di lasciarla derivare dall'inline più alto.
 per due centesimi, e proprio sulla superficie su cui cade il focus dei link sciolti nel corpo della pagina. Figma
 resta fedele al kit (decisione dell'utente del 24/09, `RESIDUI.md` §119); **il rimedio è kit-side**: una tinta di
 poco più scura (intorno a `#DE7200`) regge 3:1 su entrambe le superfici senza cambiare la famiglia del colore.
+
+### §51 · «Vemduto» nell'intestazione della tabella Marte / Venere (25/09)
+
+`includes-da/object/pills-light-genericform-table.html:492`, quarta sottocolonna del secondo piano di
+intestazione: `Vemduto` dove le altre tre dicono `Prodotto` / `Venduto`. È un refuso di contenuto e
+non tocca la resa; il template Code Connect di `table-row_pianeti` emette «Venduto» e lo dichiara.
+
+### §52 · I popover della vetrina escono dallo schermo: Bootstrap 3 non ribalta il lato (27/09)
+
+`includes-da/object/pills-light-popover.html`: sei inneschi con `data-container="body"` e `data-placement` fisso
+(`left`, `top`, `bottom`, `right`) oppure assente, che in Bootstrap 3 vale `right`. Senza `auto` il lato non si
+ribalta quando manca spazio, e misurato sul DOM (`tools/gate/sonda_popover_pos.mjs`, dati in
+`scratchpad/popover-pos.json`, un popover aperto per volta):
+
+| innesco | 414 | 768 | 1024 | 1440 |
+|---|---|---|---|---|
+| `Popover left` | esce a sinistra | esce | esce | dentro |
+| `Popover right` | esce a destra | esce | dentro | dentro |
+| `eliminabile al click` (auto → right) | esce | dentro | dentro | dentro |
+| `eliminabile … custom template` | esce | esce | dentro | dentro |
+
+Dove esce, il palloncino viene anche **stretto** dallo spazio che resta (144 invece di 168,94) e il titolo va a capo.
+Rimedio nel kit: `data-placement="auto right"` (o `auto left`), che Bootstrap 3 supporta.
+
+### §53 · A 991 px esatti i caroselli `slick` passano al layout md (27/09)
+
+`poste-it.js:327-338` configura `.slick-scroll-items-evidence` con `slidesToShow: 8` e `responsive: [{ breakpoint: 991,
+settings: { slidesToShow: 6 } }, …]`. Slick applica un breakpoint solo per larghezze **strettamente minori** del valore,
+mentre il CSS del kit chiude sm con `max-width: 991px` (incluso). Quindi a 991 esatti la pagina è sm per il CSS e md per
+il carosello: i `keybtn` passano da 122 a 91 di larghezza, il testo va a capo una volta di più e il `min-height` sale a
+164. Misurato (`tools/gate/sonda_blocchi.mjs <pagina> --larghezze=768,990,991`): **identico a 768 fino a 990**, e a 991 +20 su
+`home`, `brand`, `myposte/index`, `bpol/conti`, `bpol/carte`, più +226 sullo `slick-h-scroll` di `myposte/index`.
+Rimedio nel kit: `breakpoint: 992` (e lo stesso scarto di 1 sugli altri `responsive` scritti sui bordi CSS).
+
+## §49 — Tag troncato `<butto` nel campo password di `login` (28/09)
+
+`pages/posteit-area/login/login.shtml:115` apre `<butto class="btn btn-addon" type="button" …>` e chiude con `</button>`. Il
+browser crea un elemento sconosciuto `butto` con le classi `btn btn-addon`: non è un pulsante, quindi niente tastiera né ruolo.
+Per fortuna rende come il `<button>` degli altri addon (occhio a 12 dal bordo, y 7,5). Rimedio: `<button`.
+
+## §50 — L'anello di focus arancione non raggiunge 3:1 su quasi nessun fondo del sito (28/09)
+
+`core.css:1363-1391`: `outline: 3px solid #E47701` su tutti i controlli, solo da tastiera (`:focus-visible`). Il
+contrasto dell'arancione contro i colori adiacenti, calcolato con la formula WCAG: **3,03:1 sul bianco**, 2,98 sul fondo
+pagina `#FDFDFD`, 2,83 sull'azzurro della fedbar `#F2F8FF`, **2,65 sul blu dei bottoni `#0047BB`**, **2,14 sul giallo
+della navbar `#EEDC00`**; supera la soglia solo su antracite (5,65) e blu scuro (4,34). Il criterio 1.4.11 (contrasto
+dei componenti non testuali) chiede 3:1: l'anello lo raggiunge per un soffio sul bianco e lo manca altrove. Lo spessore
+(3 px) è a posto. Proposta da discutere: un arancione più scuro, o un doppio anello (arancione + bianco interno).

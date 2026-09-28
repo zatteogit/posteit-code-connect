@@ -1,0 +1,24 @@
+{
+ "block": "24036:172086",
+ "intro": "L'header è sticky. Scorrendo, la barra superiore esce e resta la `navbar`; nelle pagine di prodotto, dopo 500 px di scroll, sotto l'header entra la barra con titolo e CTA.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "sticky-cta": "no"
+   },
+   "etichetta": "a pagina ferma",
+   "didascalia": "In cima alla pagina si vedono tutte e due le barre."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "logged-user": "no",
+    "area": "public",
+    "sticky-cta": "yes"
+   },
+   "etichetta": "con la barra CTA",
+   "didascalia": "Con `sticky-cta=yes` si vede lo stato dopo lo scroll: in alto resta la barra con il titolo del prodotto e il bottone."
+  }
+ ]
+}

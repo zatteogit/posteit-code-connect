@@ -1,0 +1,361 @@
+{
+ "page": "Message",
+ "guida": "box-message",
+ "set": [
+  "box-message-default-large",
+  "box-message-default-medium",
+  "box-message-default-small",
+  "box-messages-standing"
+ ],
+ "occhiello": "FEEDBACK  ·  COMPONENT",
+ "titolo": "Messages",
+ "intro": "I messaggi di sistema in pagina: avvisano, confermano, bloccano. Ci sono quattro misure — grande, medio, piccolo e il box di nota senza icona — e in tutte l’asse `state` sceglie colore e icona. La scelta che conta è la misura, cioè quanto il messaggio deve interrompere la lettura.",
+ "classi": ".box-messages · .box-messages-large · .box-messages-medium · .box-messages-small · .box-messages-standing · .box-danger · .box-warning · .box-success · .box-info · .box-messages-dismiss",
+ "anatomia": {
+  "blocco": "box-message-default-large anatomy",
+  "intro": "Un box colorato secondo lo stato, con l’icona di stato, il titolo e il testo nello slot che corrisponde allo stato."
+ },
+ "configurazioni": {
+  "intro": "Sei configurazioni. Nel medio la CTA e la chiusura si escludono: il messaggio chiede un’azione oppure si chiude.",
+  "voci": [
+   {
+    "nome": "Errore con CTA",
+    "set": "box-message-default-medium",
+    "valori": {
+     "state": "danger",
+     "has-CTA": "true",
+     "has-closing-btn": false
+    },
+    "chip": [
+     "state=danger",
+     "has-CTA=true",
+     "has-closing-btn:off"
+    ],
+    "testo": "È il caso dei form: qualcosa va corretto prima di proseguire, e la CTA porta al campo. Il messaggio non si chiude."
+   },
+   {
+    "nome": "Avviso chiudibile",
+    "set": "box-message-default-medium",
+    "valori": {
+     "state": "danger",
+     "has-CTA": "false",
+     "has-closing-btn": true
+    },
+    "chip": [
+     "state=danger",
+     "has-CTA=false",
+     "has-closing-btn:on"
+    ],
+    "testo": "Un avviso senza azione: si legge e si chiude, e la pagina resta utilizzabile."
+   },
+   {
+    "nome": "Conferma in pagina",
+    "set": "box-message-default-medium",
+    "valori": {
+     "state": "success",
+     "has-CTA": "false",
+     "has-closing-btn": true
+    },
+    "chip": [
+     "state=success",
+     "has-closing-btn:on"
+    ],
+    "testo": "L’esito positivo di un’azione fatta nella stessa pagina. Se l’azione chiude un flusso serve `outcome`, non un messaggio."
+   },
+   {
+    "nome": "Grande con titolo",
+    "set": "box-message-default-large",
+    "valori": {
+     "state": "warning"
+    },
+    "chip": [
+     "state=warning"
+    ],
+    "testo": "Per un avviso con titolo e più paragrafi. Il testo va nello slot del suo stato (qui `Body Warning`) e gli altri tre restano spenti."
+   },
+   {
+    "nome": "Piccolo informativo",
+    "set": "box-message-default-small",
+    "valori": {
+     "state": "info"
+    },
+    "chip": [
+     "state=info"
+    ],
+    "testo": "Una riga su fondo bianco accanto a un contenuto: informa senza interrompere. Il testo sta nella property `Message`."
+   },
+   {
+    "nome": "Nota nel form",
+    "set": "box-messages-standing",
+    "valori": {},
+    "chip": [],
+    "testo": "Per le note lunghe dentro un form: titolo piccolo e testo libero nello slot `Body`, senza icona né bordo. Non ha uno stato, perché non segnala un esito."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Solo il medio compare davvero nelle pagine, in 3; il piccolo è in una pagina, il grande e la nota in nessuna.",
+  "righe": [
+   {
+    "voce": "Errore con CTA",
+    "pagine": "Form Funnel, Vol Accordion: 2 pagine",
+    "perche": "Nei flussi sta sopra il form, e la CTA porta dritta al campo sbagliato."
+   },
+   {
+    "voce": "Avviso chiudibile",
+    "pagine": "Conti: 1 pagina",
+    "perche": "Nella pagina del conto l’avviso non blocca l’operatività: chi l’ha letto lo chiude."
+   },
+   {
+    "voce": "Conferma in pagina",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Nessuna pagina conferma un’azione in pagina: gli esiti dei flussi passano da `outcome`."
+   },
+   {
+    "voce": "Grande con titolo",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "È il formato degli avvisi articolati, che nelle pagine del kit HTML non compaiono."
+   },
+   {
+    "voce": "Piccolo informativo",
+    "pagine": "Scheda prodotto: 1 pagina",
+    "perche": "Nella scheda prodotto accompagna un contenuto senza distrarre dalla lettura."
+   },
+   {
+    "voce": "Nota nel form",
+    "pagine": "Nessuna pagina del kit HTML.",
+    "perche": "Serve dove un form deve spiegare condizioni lunghe prima dei campi."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Nel medio la CTA va sotto il testo, allineata a sinistra, e sotto il messaggio restano 16 px prima del blocco successivo.",
+  "sm": "Il testo occupa 8 colonne e la CTA sta a destra sulle altre 4; il margine sotto sale a 24 px.",
+  "md": "Il testo occupa 9 colonne e la CTA 3; il margine sotto sale a 32 px.",
+  "lg": "Come md: la variante `breakpoint=md` vale anche a lg."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Dai al messaggio la CTA oppure la chiusura, non tutte e due: nel kit HTML chi chiede un’azione non si chiude, e viceversa.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "box-message-default-medium",
+      "valori": {
+       "state": "danger",
+       "has-CTA": "true",
+       "breakpoint": "xs"
+      },
+      "larghezza": 480,
+      "testi": {
+       "Message": "Il pagamento non è andato a buon fine: verifica i dati della carta e riprova."
+      },
+      "annidati": {
+       "button-solid": {
+        "Label Text": "Verifica i dati"
+       }
+      }
+     }
+    },
+    "evitare": {
+     "testo": "CTA e chiusura insieme: l’utente non sa se deve agire o se può ignorare il messaggio, e quasi sempre lo chiude.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "box-message-default-medium",
+        "valori": {
+         "state": "danger",
+         "has-CTA": "true",
+         "breakpoint": "xs"
+        },
+        "larghezza": 480,
+        "testi": {
+         "Message": "Il pagamento non è andato a buon fine: verifica i dati della carta e riprova."
+        },
+        "annidati": {
+         "button-solid": {
+          "Label Text": "Verifica i dati"
+         }
+        }
+       },
+       {
+        "pezzi": [
+         {
+          "titolo": " ",
+          "stile": "body/small/regular"
+         },
+         {
+          "set": "link-icon",
+          "valori": {
+           "Icon Type": "10528:14985"
+          }
+         }
+        ],
+        "gap": 0
+       }
+      ],
+      "direzione": "HORIZONTAL",
+      "gap": -48
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "In un form metti l’errore sopra i campi e fai puntare la CTA al campo da correggere.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "box-message-default-medium",
+        "valori": {
+         "state": "danger",
+         "has-CTA": "true",
+         "breakpoint": "xs"
+        },
+        "larghezza": 480,
+        "testi": {
+         "Message": "Il codice fiscale non è corretto: controlla il campo evidenziato."
+        },
+        "annidati": {
+         "button-solid": {
+          "Label Text": "Correggi il codice fiscale"
+         }
+        }
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "content": "value",
+         "label": "Nome e cognome",
+         "value": "Mario Rossi",
+         "has-link": false
+        }
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "content": "value",
+         "feedback": "error",
+         "label": "Codice fiscale",
+         "value": "RSSMRA80A01H50",
+         "has-link": false
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Type": "primary",
+         "Size": "default",
+         "State": "enabled",
+         "Label Text": "Continua",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
+     }
+    },
+    "evitare": {
+     "testo": "L’errore accanto al bottone di invio: chi rilegge il form dall’alto lo scopre solo alla fine.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "text-field",
+        "valori": {
+         "content": "value",
+         "label": "Nome e cognome",
+         "value": "Mario Rossi",
+         "has-link": false
+        }
+       },
+       {
+        "set": "text-field",
+        "valori": {
+         "content": "value",
+         "feedback": "error",
+         "label": "Codice fiscale",
+         "value": "RSSMRA80A01H50",
+         "has-link": false
+        }
+       },
+       {
+        "set": "box-message-default-medium",
+        "valori": {
+         "state": "danger",
+         "has-CTA": "true",
+         "breakpoint": "xs"
+        },
+        "larghezza": 480,
+        "testi": {
+         "Message": "Il codice fiscale non è corretto: controlla il campo evidenziato."
+        },
+        "annidati": {
+         "button-solid": {
+          "Label Text": "Correggi il codice fiscale"
+         }
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Type": "primary",
+         "Size": "default",
+         "State": "enabled",
+         "Label Text": "Continua",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Per un testo con titolo e più paragrafi usa il grande, con il testo nello slot del suo stato.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "box-message-default-large",
+      "valori": {
+       "state": "info"
+      },
+      "testi": {
+       "Message type": "Credenziali sospese"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Allungare il medio con più paragrafi: l’icona resta in alto e la CTA si allontana dal testo che la motiva.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "box-message-default-medium",
+      "valori": {
+       "state": "info",
+       "has-CTA": "true",
+       "breakpoint": "xs"
+      },
+      "larghezza": 480,
+      "testi": {
+       "Message": "Credenziali sospese  Le tue credenziali rimarranno in stato Sospeso per un periodo massimo di 30 giorni.  Allo scadere del periodo, in assenza di una richiesta di revoca, torneranno nuovamente attive."
+      },
+      "annidati": {
+       "button-solid": {
+        "Label Text": "Richiedi la revoca"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Colore e icona dicono la stessa cosa, e il testo deve dirla anche da solo: il colore non arriva a tutti.",
+   "Un messaggio per zona: due avvisi uno sotto l’altro si leggono come uno, e passa solo il più vistoso.",
+   "Il box di nota non è un errore: non si colora con gli stati.",
+   "Scegli la misura dal peso, non dalla lunghezza: il piccolo informa, il medio chiede attenzione, il grande spiega."
+  ]
+ }
+}

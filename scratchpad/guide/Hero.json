@@ -1,0 +1,341 @@
+{
+  "page": "Hero",
+  "guida": "hero",
+  "set": [
+    "hero-intro",
+    "hero-homepage",
+    "hero-content-double"
+  ],
+  "occhiello": "CONTENT SECTIONS  ·  CONTENT",
+  "titolo": "Hero",
+  "intro": "Il blocco che apre la pagina e presenta un prodotto o un tema, con immagine e vantaggi. `hero-intro` apre le pagine prodotto e si configura con due assi: `concept`, che decide fondo e tono, e `columns`, che decide quanto spazio prende il testo. `hero-homepage` e `hero-content-double` sono caroselli, da usare solo dove li mette il kit HTML.",
+  "classi": "#content-abstract · .concept-a · .concept-b · .mode-promo · #content-abstract-hero · .display-pop",
+  "anatomia": {
+    "blocco": "hero-intro anatomy",
+    "intro": "Titolo e sottotitolo si scrivono dalle property; i vantaggi stanno nello slot `Advantage`."
+  },
+  "configurazioni": {
+    "intro": "Il `concept` lo decide la pagina: A per le schede prodotto, B per le pagine con le forme animate, promo per un’offerta a tempo. L’asse `columns` agisce solo a lg.",
+    "voci": [
+      {
+        "nome": "Concept A",
+        "set": "hero-intro",
+        "valori": {
+          "breakpoint": "lg",
+          "concept": "a",
+          "columns": "5+7",
+          "show-bubbles": false
+        },
+        "chip": [
+          "concept=a",
+          "columns=5+7"
+        ],
+        "testo": "L’hero standard delle schede prodotto: immagine tonda a destra e testo su sette colonne a sinistra."
+      },
+      {
+        "nome": "Concept B",
+        "set": "hero-intro",
+        "valori": {
+          "breakpoint": "lg",
+          "concept": "b",
+          "columns": "5+7",
+          "show-bubbles": true
+        },
+        "chip": [
+          "concept=b",
+          "show-bubbles:on"
+        ],
+        "testo": "Fondo pieno e bolle animate. Le bolle si accendono con la property `show-bubbles`: il concept da solo dà soltanto il fondo."
+      },
+      {
+        "nome": "Promo A",
+        "set": "hero-intro",
+        "valori": {
+          "breakpoint": "lg",
+          "concept": "a-promo",
+          "columns": "5+7"
+        },
+        "chip": [
+          "concept=a-promo"
+        ],
+        "testo": "Il concept A applicato a un’offerta: cambia la forma dell’immagine, non la struttura. Promo è una modifica dei due concept, non un terzo concept."
+      },
+      {
+        "nome": "Promo B",
+        "set": "hero-intro",
+        "valori": {
+          "breakpoint": "lg",
+          "concept": "b-promo",
+          "columns": "6+6"
+        },
+        "chip": [
+          "concept=b-promo",
+          "columns=6+6"
+        ],
+        "testo": "Il concept B applicato a un’offerta, senza bolle. A lg testo e immagine si dividono la riga a metà."
+      },
+      {
+        "nome": "Colonne 5+6",
+        "set": "hero-intro",
+        "valori": {
+          "breakpoint": "lg",
+          "concept": "a",
+          "columns": "5+6"
+        },
+        "chip": [
+          "columns=5+6"
+        ],
+        "testo": "A lg il testo passa da sette a sei colonne e lascia una colonna vuota verso l’immagine. Sotto lg rende come `5+7`."
+      },
+      {
+        "nome": "Carosello homepage",
+        "set": "hero-homepage",
+        "valori": {
+          "breakpoint": "lg"
+        },
+        "chip": [
+          "breakpoint=lg"
+        ],
+        "testo": "Ogni slide è un’istanza di `hero-homepage-slide` nello slot `Slide`; i dot li gestisce il componente."
+      },
+      {
+        "nome": "Carosello editoriale",
+        "set": "hero-content-double",
+        "valori": {
+          "breakpoint": "lg"
+        },
+        "chip": [
+          "breakpoint=lg"
+        ],
+        "testo": "Testo e immagine affiancati, controlli in basso. Serve a raccontare un tema in più passi, non a presentare un prodotto."
+      }
+    ]
+  },
+  "uso": {
+    "intro": "La famiglia compare in 23 pagine del kit HTML, e `hero-intro` da solo in 18.",
+    "righe": [
+      {
+        "voce": "Concept A",
+        "pagine": "Le schede Concept A, Scheda prodotto, Gamma prodotto, Assistenza, Servizi online: 11 pagine",
+        "perche": "Nelle schede di prodotto e di servizio l’hero presenta, il contenuto sotto spiega."
+      },
+      {
+        "voce": "Concept B",
+        "pagine": "Concept B (Elenco), Concept B (Elenco, no prezzo), Concept B (Tabella), Concept B (Boxed), Menu (drilldown, livello 2): 5 pagine",
+        "perche": "Nelle pagine del concept B l’hero porta anche il movimento."
+      },
+      {
+        "voce": "Promo A",
+        "pagine": "Concept A (Promo): 1 pagina",
+        "perche": "È l’unica scheda A che vende un’offerta."
+      },
+      {
+        "voce": "Promo B",
+        "pagine": "Concept B (Base): 1 pagina",
+        "perche": "È l’unica scheda B che vende un’offerta."
+      },
+      {
+        "voce": "Colonne 5+6",
+        "pagine": "Concept A (Tabella), Concept A (Base): 2 pagine, solo a lg; Concept B (Tabella) usa `6+6`",
+        "perche": "Due schede A che a lg staccano di più il testo dall’immagine: è una scelta della pagina, non del contenuto."
+      },
+      {
+        "voce": "Carosello homepage",
+        "pagine": "Homepage, Landing, Premium, Milano Cortina: 4 pagine",
+        "perche": "Sono pagine d’ingresso che presentano più cose insieme."
+      },
+      {
+        "voce": "Carosello editoriale",
+        "pagine": "Hub (scheda): 1 pagina",
+        "perche": "È una scheda di approfondimento organizzata per consigli."
+      }
+    ]
+  },
+  "bande": {
+    "xs": "Testo e immagine vanno in colonna. Il titolo è 28/42 e il breadcrumb non c’è.",
+    "sm": "Testo e immagine si affiancano, con l’immagine a destra. Il titolo resta 28/42 e il breadcrumb è ancora nascosto.",
+    "md": "Compare il breadcrumb e il titolo sale a 36/44.",
+    "lg": "Il titolo è 48/56 e il sottotitolo 24/36. Solo qui `columns` cambia la divisione della riga: `5+7`, `5+6` o `6+6`."
+  },
+  "da_fare": {
+    "intro": null,
+    "coppie": [
+      {
+        "fare": {
+          "testo": "Scegli il concept in base alla pagina e mantienilo: nel kit HTML il concept non tocca i blocchi sotto, quindi si vede solo nell’hero.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "hero-intro",
+                "valori": {
+                  "breakpoint": "xs",
+                  "concept": "a",
+                  "columns": "5+7"
+                },
+                "modo": "xs",
+                "testi": {
+                  "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+                  "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+                  "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+                  "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+                  "h1": "Offerta Luce"
+                }
+              },
+              {
+                "set": "hero-intro",
+                "valori": {
+                  "breakpoint": "xs",
+                  "concept": "a",
+                  "columns": "5+7"
+                },
+                "modo": "xs",
+                "testi": {
+                  "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+                  "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+                  "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+                  "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+                  "h1": "Offerta Gas"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16
+          }
+        },
+        "evitare": {
+          "testo": "Mescolare concept diversi fra le schede dello stesso prodotto: il tono cambia da una scheda all’altra e il confronto fra le offerte si perde.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "pezzi": [
+              {
+                "set": "hero-intro",
+                "valori": {
+                  "breakpoint": "xs",
+                  "concept": "a",
+                  "columns": "5+7"
+                },
+                "modo": "xs",
+                "testi": {
+                  "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+                  "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+                  "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+                  "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+                  "h1": "Offerta Luce"
+                }
+              },
+              {
+                "set": "hero-intro",
+                "valori": {
+                  "breakpoint": "xs",
+                  "concept": "b",
+                  "columns": "5+7"
+                },
+                "modo": "xs",
+                "testi": {
+                  "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+                  "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+                  "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+                  "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+                  "h1": "Offerta Gas"
+                }
+              }
+            ],
+            "direzione": "HORIZONTAL",
+            "gap": 16
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Metti i vantaggi nello slot `Advantage` con `abstract-advantage`: tre righe brevi, che si leggono al volo.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "hero-intro",
+            "valori": {
+              "breakpoint": "xs",
+              "concept": "a",
+              "columns": "5+7"
+            },
+            "modo": "xs",
+            "testi": {
+              "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+              "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+              "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+              "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+              "h1": "Offerta Luce e Gas"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Allungare il sottotitolo per elencare i vantaggi: a xs il testo spinge prezzo e pulsante sotto la prima schermata.",
+          "fonte": "Raccomandazione",
+          "esempio": {
+            "set": "hero-intro",
+            "valori": {
+              "breakpoint": "xs",
+              "concept": "a",
+              "columns": "5+7",
+              "Subtitle": "Scegli l’opzione rata fissa e paghi ogni mese la stessa cifra in bolletta. In più: prezzo bloccato per 24 mesi, energia da fonti rinnovabili, nessun costo di attivazione e assistenza 7 giorni su 7."
+            },
+            "modo": "xs",
+            "testi": {
+              "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+              "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+              "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+              "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+              "h1": "Offerta Luce e Gas"
+            }
+          }
+        }
+      },
+      {
+        "fare": {
+          "testo": "Con `concept=b` accendi `show-bubbles`: sono le bolle a distinguere il concept B, non il fondo.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "set": "hero-intro",
+            "valori": {
+              "breakpoint": "xs",
+              "concept": "b",
+              "columns": "5+7",
+              "show-bubbles": true
+            },
+            "modo": "xs",
+            "testi": {
+              "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura": "Prezzo bloccato per 24 mesi",
+              "Risparmio se ne acquisti di più": "Energia da fonti rinnovabili",
+              "Restituzione gratuita in caso di mancata consegna": "Nessun costo di attivazione",
+              "Giacenza di 15 giorni": "Assistenza 7 giorni su 7",
+              "h1": "Offerta Luce e Gas"
+            }
+          }
+        },
+        "evitare": {
+          "testo": "Accendere le bolle sui promo: su Concept B (Base) il kit HTML le esclude, e sopra un’offerta distraggono dal prezzo.",
+          "fonte": "Dal kit HTML",
+          "esempio": {
+            "set": "hero-intro",
+            "valori": {
+              "breakpoint": "xs",
+              "concept": "b-promo",
+              "columns": "5+7",
+              "show-bubbles": true
+            },
+            "modo": "xs",
+            "testi": {
+              "h1": "Offerta Luce e Gas",
+              "Lorem ipsum dolor sit amet mea examine.": "Offerta valida per le attivazioni entro il 31 ottobre."
+            }
+          }
+        }
+      }
+    ],
+    "buone_pratiche": [
+      "Un hero per pagina, sempre in testa.",
+      "Il titolo nomina il prodotto, il sottotitolo dice perché sceglierlo.",
+      "Controlla il testo a xs prima di approvarlo: è lì che l’hero si allunga.",
+      "Cambia breakpoint con l’asse `breakpoint`, non ridimensionando l’istanza: tipografia e colonne seguono la variante."
+    ]
+  }
+}

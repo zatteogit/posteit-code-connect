@@ -1,0 +1,474 @@
+[
+ {
+  "guida": "progress-bar",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "progress-bar",
+   "valori": {
+    "layout": "overlap"
+   },
+   "larghezza": 480,
+   "tinte": {
+    "progress-bar-item": "#DF7400"
+   }
+  },
+  "nota": "Il segmento lungo tinto come quello corto: una barra sola, il valore minore sparisce (l’ordine nello slot non si inverte da property)."
+ },
+ {
+  "guida": "progress-bar",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "pezzi": [
+      {
+       "titolo": "100%",
+       "stile": "body/small/regular"
+      }
+     ],
+     "larghezza": 400,
+     "allinea": "fine"
+    },
+    {
+     "pezzi": [
+      {
+       "set": "progress-bar",
+       "valori": {
+        "layout": "single"
+       },
+       "larghezza": 400
+      },
+      {
+       "set": "progress-bar-item",
+       "valori": {
+        "kind": "standard"
+       },
+       "larghezza": 480,
+       "altezza": 12
+      }
+     ],
+     "gap": -12
+    }
+   ],
+   "gap": 8
+  },
+  "nota": "Un segmento largo 480 sopra una traccia di 400, con «100%» sul bordo: la barra sfora la colonna."
+ },
+ {
+  "guida": "progress-bar",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "stepper",
+     "valori": {},
+     "larghezza": 456
+    },
+    {
+     "segnaposto": "Campi del form",
+     "larghezza": 456,
+     "altezza": 120
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Stepper sopra il segnaposto dei campi."
+ },
+ {
+  "guida": "progress-bar",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "progress-bar",
+     "valori": {
+      "layout": "single"
+     },
+     "larghezza": 456
+    },
+    {
+     "segnaposto": "Campi del form",
+     "larghezza": 456,
+     "altezza": 120
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "La barra sola sopra il segnaposto dei campi: nessun «1 di 5»."
+ },
+ {
+  "guida": "stepper",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "stepper",
+   "valori": {},
+   "larghezza": 456,
+   "testi": {
+    "Step Number": "3"
+   }
+  },
+  "nota": "«3 di 5» con la barra al 20%: numero e barra non concordano."
+ },
+ {
+  "guida": "stepper",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "stepper",
+     "valori": {},
+     "larghezza": 456
+    },
+    {
+     "pezzi": [
+      {
+       "set": "panel",
+       "valori": {
+        "tone": "default",
+        "has-title": false,
+        "has-content": false
+       },
+       "modo": "sm",
+       "larghezza": 456,
+       "altezza": 200
+      },
+      {
+       "segnaposto": "Campi del form",
+       "larghezza": 408,
+       "altezza": 152
+      }
+     ],
+     "gap": -200,
+     "allinea": "centro"
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Stepper fuori dal panel, nella stessa colonna; il panel è sovrapposto al segnaposto dei campi con gap negativo."
+ },
+ {
+  "guida": "stepper",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "panel",
+     "valori": {
+      "tone": "default",
+      "has-title": false,
+      "has-content": false
+     },
+     "modo": "sm",
+     "larghezza": 456,
+     "altezza": 280
+    },
+    {
+     "pezzi": [
+      {
+       "set": "stepper",
+       "valori": {},
+       "larghezza": 408
+      },
+      {
+       "segnaposto": "Campi del form",
+       "larghezza": 408,
+       "altezza": 152
+      }
+     ],
+     "gap": 16
+    }
+   ],
+   "gap": -280,
+   "allinea": "centro"
+  },
+  "nota": "Stepper dentro il panel, sopra i campi (sovrapposizione con gap negativo)."
+ },
+ {
+  "guida": "steps",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "default",
+      "ultimo": "false",
+      "desc": "Consegnato",
+      "detail": "Roma (RM)"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "false",
+      "desc": "In consegna",
+      "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "passed",
+      "ultimo": "false",
+      "desc": "In transito",
+      "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "passed",
+      "ultimo": "true",
+      "desc": "Presa in carico",
+      "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 0,
+   "larghezza": 480
+  },
+  "nota": "Un solo stato active, i precedenti passed."
+ },
+ {
+  "guida": "steps",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "default",
+      "ultimo": "false",
+      "desc": "Consegnato",
+      "detail": "Roma (RM)"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "false",
+      "desc": "In consegna",
+      "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "false",
+      "desc": "In transito",
+      "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "true",
+      "desc": "Presa in carico",
+      "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 0,
+   "larghezza": 480
+  },
+  "nota": "Tutti gli stati raggiunti in active."
+ },
+ {
+  "guida": "steps",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "default",
+      "ultimo": "false",
+      "desc": "Consegnato",
+      "detail": "Roma (RM)"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "default",
+      "ultimo": "false",
+      "desc": "In consegna",
+      "detail": "Roma (RM)"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "false",
+      "desc": "In transito",
+      "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "passed",
+      "ultimo": "true",
+      "desc": "Presa in carico",
+      "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 0,
+   "larghezza": 480
+  },
+  "nota": "Due stati mancanti in grigio in cima."
+ },
+ {
+  "guida": "steps",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "active",
+      "ultimo": "false",
+      "desc": "In transito",
+      "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+     },
+     "riempi": true
+    },
+    {
+     "set": ".steps-item",
+     "valori": {
+      "state": "passed",
+      "ultimo": "true",
+      "desc": "Presa in carico",
+      "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+     },
+     "riempi": true
+    }
+   ],
+   "gap": 0,
+   "larghezza": 480
+  },
+  "nota": "Solo gli stati avvenuti: l’elenco comincia dallo stato attuale."
+ },
+ {
+  "guida": "profile-completion-ring",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "profile-completion-ring",
+     "valori": {}
+    },
+    {
+     "titolo": "Livello del profilo: Completo (100%)",
+     "stile": "body/medium/regular"
+    }
+   ],
+   "direzione": "HORIZONTAL",
+   "gap": 16,
+   "allinea": "centro"
+  },
+  "nota": "Anello e livello in testo con la percentuale."
+ },
+ {
+  "guida": "profile-completion-ring",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "set": "profile-completion-ring",
+   "valori": {}
+  },
+  "nota": "L’anello da solo."
+ },
+ {
+  "guida": "profile-completion-ring",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Il tuo profilo",
+     "stile": "heading/title-medium-h2"
+    },
+    {
+     "pezzi": [
+      {
+       "set": "profile-completion-ring",
+       "valori": {}
+      },
+      {
+       "titolo": "Livello del profilo: Completo (100%)",
+       "stile": "body/medium/regular"
+      }
+     ],
+     "direzione": "HORIZONTAL",
+     "gap": 16,
+     "allinea": "centro"
+    }
+   ],
+   "gap": 16
+  },
+  "nota": "Titolo «Il tuo profilo», anello del profilo e livello."
+ },
+ {
+  "guida": "profile-completion-ring",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "titolo": "Il tuo profilo",
+     "stile": "heading/title-medium-h2"
+    },
+    {
+     "pezzi": [
+      {
+       "set": ".progress-bar-circle",
+       "valori": {
+        "state": "100%"
+       }
+      },
+      {
+       "titolo": "Livello del profilo: Completo (100%)",
+       "stile": "body/medium/regular"
+      }
+     ],
+     "direzione": "HORIZONTAL",
+     "gap": 16,
+     "allinea": "centro"
+    }
+   ],
+   "gap": 16
+  },
+  "nota": "Stessa composizione con l’anello dell’header (.progress-bar-circle, 64 px)."
+ }
+]

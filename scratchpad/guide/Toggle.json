@@ -1,0 +1,330 @@
+{
+ "page": "Toggle",
+ "guida": "toggle",
+ "set": [
+  "toggle-single-checkbox-radio",
+  "toggle-group",
+  "toggle-single-switch",
+  "toggle-boxed-group",
+  "square-control"
+ ],
+ "occhiello": "INPUT  ·  COMPONENT",
+ "titolo": "Toggles",
+ "intro": "I controlli di selezione: checkbox, radio, switch, box di scelta e `square-control`. Il controllo singolo porta la sua label; il gruppo aggiunge la domanda e dispone le opzioni nello slot `Items`. Si sceglie in base alla risposta: una sola (radio), più d’una (checkbox), con effetto immediato (switch).",
+ "classi": ".form-check · .form-inline · .form-boxed · .box-rack · .box-recommended · .toggles · .lever · .square-control · .square-control-check · .ratio-2-1",
+ "anatomia": {
+  "blocco": "toggle-single-checkbox-radio anatomy",
+  "intro": "Il controllo di 18 px, il segno di selezione e la label: tutto l’item è area di tocco."
+ },
+ "configurazioni": {
+  "intro": "Sette configurazioni: due forme del gruppo, due casi del controllo singolo e tre controlli per scelte particolari.",
+  "voci": [
+   {
+    "nome": "Checkbox",
+    "set": "toggle-single-checkbox-radio",
+    "valori": {
+     "type": "checkbox",
+     "selected": "true",
+     "width": "fill"
+    },
+    "chip": [
+     "type=checkbox"
+    ],
+    "testo": "Per un’opzione indipendente: un’accettazione, un «ricordami», un elemento da selezionare in un elenco."
+   },
+   {
+    "nome": "Scelta binaria in riga",
+    "set": "toggle-group",
+    "valori": {
+     "layout": "inline",
+     "show-label": false
+    },
+    "chip": [
+     "layout=inline",
+     "show-label:off"
+    ],
+    "testo": "Con `layout=inline` due risposte brevi stanno affiancate, come «Accetto» e «Non accetto» nei consensi."
+   },
+   {
+    "nome": "Gruppo in colonna",
+    "set": "toggle-group",
+    "valori": {
+     "layout": "stacked",
+     "show-label": true
+    },
+    "chip": [
+     "layout=stacked",
+     "show-label:on"
+    ],
+    "testo": "Con `layout=stacked` le opzioni stanno una sotto l’altra, con la domanda in testa: per più di due opzioni o label lunghe."
+   },
+   {
+    "nome": "Radio in errore",
+    "set": "toggle-single-checkbox-radio",
+    "valori": {
+     "type": "radio",
+     "error": "true",
+     "selected": "false"
+    },
+    "chip": [
+     "type=radio",
+     "error=true"
+    ],
+    "testo": "Con `error=true` una scelta obbligatoria lasciata vuota mostra tutte le opzioni del gruppo nel colore di errore."
+   },
+   {
+    "nome": "Switch",
+    "set": "toggle-single-switch",
+    "valori": {
+     "selected": "true",
+     "toggle-position": "left"
+    },
+    "chip": [
+     "selected=true",
+     "toggle-position=left"
+    ],
+    "testo": "Per un’impostazione con effetto immediato, senza conferma. L’asse `toggle-position` sposta lo switch a destra della label."
+   },
+   {
+    "nome": "Box di scelta",
+    "set": "toggle-boxed-group",
+    "valori": {
+     "type": "recommended",
+     "selected": "true",
+     "has-acceptance-marks": true
+    },
+    "chip": [
+     "type=recommended",
+     "has-acceptance-marks:on"
+    ],
+    "testo": "Per opzioni da spiegare, come i metodi di pagamento: tutto il box è cliccabile, e con `type=recommended` un tag segnala l’opzione consigliata."
+   },
+   {
+    "nome": "Square control",
+    "set": "square-control",
+    "valori": {
+     "ratio": "4-3",
+     "selection": "single",
+     "state": "selected"
+    },
+    "chip": [
+     "ratio=4-3",
+     "selection=single"
+    ],
+    "testo": "Per poche opzioni riconoscibili dall’icona. Con `selection=multiple` se ne può scegliere più d’una."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Checkbox e radio compaiono in 3 pagine, il gruppo in 1; switch, box di scelta e `square-control` non compaiono in nessuna pagina, e il kit HTML li mostra solo nella vetrina dei form.",
+  "righe": [
+   {
+    "voce": "Checkbox",
+    "pagine": "Bacheca, Form Funnel (privacy), Login: 3 pagine.",
+    "perche": "Si usa dove ogni voce si spunta da sola: login, consensi, bacheca."
+   },
+   {
+    "voce": "Scelta binaria in riga",
+    "pagine": "Form Funnel (privacy): 1 pagina.",
+    "perche": "Ogni consenso chiede una risposta esplicita, e le due opzioni affiancate si leggono insieme."
+   },
+   {
+    "voce": "Gruppo in colonna",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Le pagine del kit HTML non hanno domande con più di due risposte."
+   },
+   {
+    "voce": "Radio in errore",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "È lo stato dopo un invio incompleto, che le pagine del kit HTML non mostrano."
+   },
+   {
+    "voce": "Switch",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Nessuna pagina ha impostazioni con effetto immediato."
+   },
+   {
+    "voce": "Box di scelta",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Serve alla scelta del metodo di pagamento, che le pagine del kit HTML non hanno."
+   },
+   {
+    "voce": "Square control",
+    "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+    "perche": "Serve per scelte visive brevi, che nessuna pagina propone."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Per una scelta Sì/No affianca i due radio con `layout=inline`.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "titolo": "Acconsenti al trattamento dei dati per finalità di marketing?",
+        "stile": "body/medium/regular"
+       },
+       {
+        "pezzi": [
+         {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+           "type": "radio",
+           "selected": "false",
+           "width": "hug",
+           "value": "Sì"
+          }
+         },
+         {
+          "set": "toggle-single-checkbox-radio",
+          "valori": {
+           "type": "radio",
+           "selected": "false",
+           "width": "hug",
+           "value": "No"
+          }
+         }
+        ],
+        "direzione": "HORIZONTAL",
+        "gap": 24
+       }
+      ],
+      "gap": 8
+     }
+    },
+    "evitare": {
+     "testo": "Una checkbox sola per un consenso che chiede una scelta esplicita: se non è spuntata, il «no» non si distingue dal «non l’ho letto».",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "false",
+         "width": "hug",
+         "value": "Acconsento al trattamento dei dati per finalità di marketing"
+        }
+       }
+      ],
+      "gap": 8
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Nel box di scelta rendi cliccabile tutta la card: quella selezionata ha il bordo blu di 2 px e il fondo chiaro.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "toggle-boxed-group",
+      "valori": {
+       "selected": "true",
+       "type": "default",
+       "subtitle": "Paga con le principali carte di credito e prepagate"
+      },
+      "testi": {
+       "Value": "Carta di pagamento"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Un link o un bottone dentro il box: due target nella stessa card fanno sbagliare il tap.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "toggle-boxed-group",
+      "valori": {
+       "selected": "true",
+       "type": "default",
+       "subtitle": "Consulta le commissioni applicate"
+      },
+      "testi": {
+       "Value": "Carta di pagamento"
+      },
+      "tinte": {
+       "Description": "#0047BB"
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Usa lo switch solo per ciò che cambia subito; se serve una conferma, usa una checkbox.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "true",
+         "width": "hug",
+         "value": "Ricevi l’estratto conto online"
+        }
+       },
+       {
+        "set": "toggle-single-checkbox-radio",
+        "valori": {
+         "type": "checkbox",
+         "selected": "false",
+         "width": "hug",
+         "value": "Ricevi le offerte via email"
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Label Text": "Salva le preferenze",
+         "Size": "xs",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
+     }
+    },
+    "evitare": {
+     "testo": "Uno switch in un form da inviare: l’utente crede che la modifica sia già salvata.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "toggle-single-switch",
+        "valori": {
+         "selected": "true",
+         "value": "Ricevi l’estratto conto online"
+        }
+       },
+       {
+        "set": "toggle-single-switch",
+        "valori": {
+         "selected": "false",
+         "value": "Ricevi le offerte via email"
+        }
+       },
+       {
+        "set": "button-solid",
+        "valori": {
+         "Label Text": "Salva le preferenze",
+         "Size": "xs",
+         "Has Icon": false
+        }
+       }
+      ],
+      "gap": 16
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Non mescolare radio e checkbox nello stesso gruppo: il tipo di controllo dice quante risposte sono ammesse.",
+   "Usa il controllo senza label, `toggle-element-checkbox-radio`, quando la label sta altrove, come nella selezione dei messaggi in bacheca.",
+   "Il `square-control` si regge sull’icona: senza icona conviene il box di scelta.",
+   "Rendi cliccabile la label quanto il controllo: fanno parte della stessa voce."
+  ]
+ }
+}

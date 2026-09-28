@@ -1,0 +1,83 @@
+{
+ "block": "23843:1321",
+ "intro": "La card trendy ha due immagini con due regole. Il `soggetto` scala intero e sta accanto al testo. Lo `sfondo` non scala: è un quadrato grande, ancorato in basso a destra, e la card ne mostra solo l'angolo.",
+ "casi": [
+  {
+   "tipo": "asset",
+   "nodo": "background",
+   "larghezza": 300,
+   "base": [
+    1138,
+    1138
+   ],
+   "focus": [
+    804,
+    778,
+    334,
+    360
+   ],
+   "etichetta": "lo sfondo",
+   "didascalia": "Lo sfondo è 1138×1138. L'area focus, 334×360, è a filo dell'angolo in basso a destra: è la parte che si vede sempre."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "breakpoint": "xs"
+   },
+   "modo": "xs",
+   "etichetta": "xs",
+   "sovrapposizioni": [
+    {
+     "tipo": "intera",
+     "nodo": "subject",
+     "testo": "soggetto intero"
+    },
+    {
+     "tipo": "focus",
+     "nodo": "background",
+     "base": [
+      1138,
+      1138
+     ],
+     "focus": [
+      804,
+      778,
+      334,
+      360
+     ]
+    }
+   ],
+   "didascalia": "A xs il soggetto sta sotto il testo, intero; lo sfondo resta ancorato in basso a destra."
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "breakpoint": "sm"
+   },
+   "modo": "sm",
+   "etichetta": "sm",
+   "sovrapposizioni": [
+    {
+     "tipo": "intera",
+     "nodo": "subject",
+     "testo": "soggetto intero"
+    },
+    {
+     "tipo": "focus",
+     "nodo": "background",
+     "base": [
+      1138,
+      1138
+     ],
+     "focus": [
+      804,
+      778,
+      334,
+      360
+     ]
+    }
+   ],
+   "didascalia": "Da sm soggetto e testo stanno affiancati. Il soggetto si riduce intero; lo sfondo mostra più superficie, ma l'angolo in basso a destra c'è sempre."
+  }
+ ]
+}

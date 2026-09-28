@@ -1,0 +1,842 @@
+[
+ {
+  "xid": "23846:470",
+  "testo": "Box bianco con il bordo grigio. Non si chiude: nel kit HTML non ha il comando di chiusura."
+ },
+ {
+  "xid": "23846:473",
+  "testo": "La barra resta alta quanto il box anche quando il testo va su più righe, ed è più stretta a xs. Nel kit HTML il colore è giallo, azzurro o grigio."
+ },
+ {
+  "xid": "23846:476",
+  "testo": "L’icona si sceglie con `Icon Type` e resta centrata in verticale nella barra, qualunque sia l’altezza del box."
+ },
+ {
+  "xid": "23846:479",
+  "testo": "Titolo e testo vanno a capo, e il box cresce in altezza con loro."
+ },
+ {
+  "xid": "23846:482",
+  "testo": "Con `type=H` lo slot `Action` sta a destra del testo, con `type=V` va sotto. Nel kit HTML un box può stare in colonna a xs e in riga da sm."
+ },
+ {
+  "xid": "23846:599",
+  "testo": "La barra giallo Poste distingue il box del consulente e resta alta quanto il box."
+ },
+ {
+  "xid": "23846:602",
+  "testo": "L’icona, di solito il volto del consulente, si sceglie con `Icon Type` e resta centrata nella barra."
+ },
+ {
+  "xid": "23846:605",
+  "testo": "Due righe: il ruolo in corpo piccolo e, sotto, il nome del consulente in evidenza. Un nome lungo va a capo."
+ },
+ {
+  "xid": "23846:608",
+  "testo": "Il button-default «Contatta» si accende con `has-CTA` e resta a destra anche a xs. Con `breakpoint=md-xs` perde l’etichetta e mostra solo la freccia."
+ },
+ {
+  "xid": "24036:177226",
+  "testo": "Box azzurro senza bordo: raccoglie gli allegati, per esempio in fondo a un messaggio della bacheca."
+ },
+ {
+  "xid": "24036:177229",
+  "testo": "Lo slot `Content` contiene una list-file: il nome del file è scuro e diventa blu all’hover, e sotto può stare il tipo di documento in corpo piccolo."
+ },
+ {
+  "xid": "23846:724",
+  "testo": "Tutta la riga è un link: si clicca ovunque, non solo sulla freccia. A riposo il box azzurro non ha bordo."
+ },
+ {
+  "xid": "23846:727",
+  "testo": "Il logo della carta o del circuito si sceglie con `Logo` e resta centrato in verticale sulle righe di testo."
+ },
+ {
+  "xid": "23846:730",
+  "testo": "Il nome della carta va in `row-1`, il numero mascherato in `row-2`, che si spegne con `show-row-2`. Tutte e due le righe sono in bold."
+ },
+ {
+  "xid": "23846:733",
+  "testo": "All’hover un bordo blu circonda tutta la riga (`Hover Border`); da tastiera l’anello arancione del focus la circonda intera (`Focus Ring`)."
+ },
+ {
+  "xid": "24036:177332",
+  "testo": "L’illustrazione si sceglie con `Icon Type`. Da sm è centrata in verticale sul testo, a xs resta allineata in alto."
+ },
+ {
+  "xid": "24036:177335",
+  "testo": "Il testo va a capo e occupa lo spazio fra l’illustrazione e il link."
+ },
+ {
+  "xid": "24036:177338",
+  "testo": "Da sm il link con la freccia sta a destra del testo, centrato in verticale."
+ },
+ {
+  "xid": "24036:177341",
+  "testo": "Con `breakpoint=xs` testo e link vanno uno sotto l’altro, accanto all’illustrazione."
+ },
+ {
+  "xid": "24036:177445",
+  "testo": "Il titolo riporta il nome e il numero della carta o del conto, e va a capo se è lungo."
+ },
+ {
+  "xid": "24036:177448",
+  "testo": "Il bottone nasconde i saldi. Nel kit HTML da sm mostra l’icona e l’etichetta «Nascondi saldi», a xs solo l’icona."
+ },
+ {
+  "xid": "24036:177451",
+  "testo": "Lo slot `Fields` contiene i summary-field dei saldi: due sulla carta, quattro sul conto. A xs vanno in colonna, da sm stanno affiancati."
+ },
+ {
+  "xid": "24036:177454",
+  "testo": "Il fondo azzurro con pattern e illustrazione non si configura. A xs l’illustrazione si rimpicciolisce e si sposta verso l’angolo in basso a destra."
+ },
+ {
+  "xid": "23846:826",
+  "testo": "La riga è verde quando la password soddisfa il requisito (`state=met`) e grigia finché non lo soddisfa (`state=unmet`)."
+ },
+ {
+  "xid": "23846:829",
+  "testo": "Nel kit HTML la spunta compare solo a requisito soddisfatto; a requisito mancante la riga non ha icona e il testo parte dal bordo."
+ },
+ {
+  "xid": "23846:832",
+  "testo": "Il requisito si scrive in `Text` e va a capo se non ci sta. Nel kit HTML i requisiti stanno in griglia: uno per riga a xs, due da sm, tre da lg."
+ },
+ {
+  "xid": "23846:998",
+  "testo": "Ogni voce è un list-file-item: il nome del documento è un link e il comando a destra agisce sul file."
+ },
+ {
+  "xid": "24036:177126",
+  "testo": "L’icona del documento è la stessa per PDF, Word ed Excel."
+ },
+ {
+  "xid": "24036:177129",
+  "testo": "Il nome si scrive nella property `Text` ed è un link blu che si sottolinea all’hover. Un nome lungo va a capo e la riga cresce."
+ },
+ {
+  "xid": "24036:177132",
+  "testo": "Il comando a destra cambia con `action`: `action=download` scarica il file, `action=downloaded` segnala che è già stato scaricato, `action=delete` lo elimina."
+ },
+ {
+  "xid": "24036:177135",
+  "testo": "Con `breakpoint=xs` il comando va sotto il nome, allineato a destra, e `action=delete` diventa la parola «elimina» al posto dell’icona."
+ },
+ {
+  "xid": "23846:2379",
+  "testo": "Da sm il pannello ha altezza fissa: un testo troppo lungo scorre dentro la sua colonna. A xs l’immagine va sopra il testo e perde l’ombra."
+ },
+ {
+  "xid": "23846:2382",
+  "testo": "C’è uno slot per breakpoint e per lato, come `Slide Left SM`; l’asse `position` mette l’immagine a sinistra o a destra."
+ },
+ {
+  "xid": "23846:2385",
+  "testo": "Le frecce stanno in basso, dal lato del testo, e girano in tondo: dopo l’ultima slide torna la prima, quindi non si spengono mai."
+ },
+ {
+  "xid": "23846:2388",
+  "testo": "Dot e frecce si accendono con `has carousel`; senza, il banner mostra una sola campagna. Il carosello non scorre da solo: cambia slide solo al comando."
+ },
+ {
+  "xid": "24036:170954",
+  "testo": "`position=left` mette l’immagine a sinistra, `position=right` a destra. Da sm non si ridimensiona: la colonna la taglia ai lati e resta visibile l’area focus."
+ },
+ {
+  "xid": "24036:170957",
+  "testo": "Il titolo si scrive nella property `title` e va a capo senza troncarsi."
+ },
+ {
+  "xid": "24036:170960",
+  "testo": "Il lead, in corpo più grande, si scrive in `lead`; il paragrafo in `p`."
+ },
+ {
+  "xid": "24036:170963",
+  "testo": "I bottoni sono un button-group. Frecce e dot non fanno parte della slide: stanno su banner-campaign."
+ },
+ {
+  "xid": "24036:170966",
+  "testo": "Il messaggio pubblicitario si scrive in `note` e chiude la colonna, lasciando libero a destra lo spazio delle frecce."
+ },
+ {
+  "xid": "23846:2786",
+  "testo": "Ogni voce è un carousel-services-item: tutta la voce è un link all’operazione."
+ },
+ {
+  "xid": "23846:2789",
+  "testo": "Lo slot `services` contiene le voci. Se ne vedono otto da md, sei a sm e tre e mezza a xs, dove l’ultima resta tagliata e invita a scorrere."
+ },
+ {
+  "xid": "23846:2792",
+  "testo": "Le frecce stanno sopra il carosello, a destra, e fanno avanzare di un gruppo di voci. All’inizio e alla fine quella che non serve diventa grigia."
+ },
+ {
+  "xid": "24036:166612",
+  "testo": "L’illustrazione si sceglie con `Icon`. All’hover compare attorno un anello blu sottile (`State=hover`); da tastiera si aggiunge l’anello arancione del focus (`Focus Ring`)."
+ },
+ {
+  "xid": "24036:166615",
+  "testo": "La label si scrive in `Label`, centrata, e va a capo. Nel kit HTML le label lunghe sono spezzate a mano su due righe."
+ },
+ {
+  "xid": "24036:166618",
+  "testo": "Con `size=default` l’illustrazione è più piccola, ma la label parte alla stessa altezza: voci delle due taglie restano allineate."
+ },
+ {
+  "xid": "24036:166708",
+  "testo": "Con `state=current` il dot è la pill blu più larga e indica la pagina del carosello che si sta guardando."
+ },
+ {
+  "xid": "24036:166711",
+  "testo": "Con `state=other` il dot è bianco con il bordo grigio; un clic porta a quella pagina."
+ },
+ {
+  "xid": "24036:166714",
+  "testo": "Con `hover=yes` il dot si riempie di blu al passaggio del mouse; `Focus Ring` mostra il focus da tastiera."
+ },
+ {
+  "xid": "24036:166053",
+  "testo": "Il dot corrente è un carousel-dot nella variante corrente e si sposta mentre il carosello scorre."
+ },
+ {
+  "xid": "24036:166056",
+  "testo": "Ogni altro dot è un carousel-dot non corrente: un clic porta il carosello a quella pagina."
+ },
+ {
+  "xid": "24036:166059",
+  "testo": "Lo slot `Dots` ha un carousel-dot per pagina, non per card: se il carosello avanza di tre card, un dot vale tre card. La fila sta sotto, fuori dal flusso."
+ },
+ {
+  "xid": "24036:166156",
+  "testo": "È una carousel-arrow rivolta a sinistra: riporta al gruppo di card precedente."
+ },
+ {
+  "xid": "24036:166159",
+  "testo": "È una carousel-arrow rivolta a destra: porta al gruppo successivo. Nei caroselli di card la coppia sta sopra il carosello, a destra."
+ },
+ {
+  "xid": "24036:166162",
+  "testo": "Con `active=next` si è all’inizio e la freccia indietro è grigia; con `active=previous` si è alla fine; con `active=both` sono attive tutte e due."
+ },
+ {
+  "xid": "24036:166258",
+  "testo": "Il cerchio ha il bordo blu e il fondo trasparente; l’area cliccabile è più grande del cerchio disegnato."
+ },
+ {
+  "xid": "24036:166261",
+  "testo": "Il verso lo decide `direction`: `direction=previous` punta a sinistra, `direction=next` a destra."
+ },
+ {
+  "xid": "24036:166264",
+  "testo": "Con `state=hover` il cerchio si riempie di blu e la freccia diventa bianca. Con `state=disabled` il cerchio è grigio, la freccia sbiadisce e il clic non ha effetto."
+ },
+ {
+  "xid": "24036:167015",
+  "testo": "Lo slot `slides` contiene le card. Nel carosello di card più usato se ne vedono tre da md, due a sm e poco più di una a xs."
+ },
+ {
+  "xid": "24036:167018",
+  "testo": "Il track taglia le card che escono dal bordo ma lascia spazio per le ombre. A xs si intravede la card successiva; le card tagliate perdono l’ombra."
+ },
+ {
+  "xid": "24036:166830",
+  "testo": "Il titolo cresce da md in su e a xs è centrato. Quando la slide cambia, il testo esce con una dissolvenza verso sinistra."
+ },
+ {
+  "xid": "24036:166833",
+  "testo": "Un abstract-advantage porta le righe dei vantaggi, la nota e il bottone. I link delle slide non visibili non ricevono il focus."
+ },
+ {
+  "xid": "24036:166836",
+  "testo": "Il soggetto sta sul pattern; da sm, a ogni cambio di slide, l’immagine entra con un breve zoom. Frecce, pausa e dot stanno su hero-homepage."
+ },
+ {
+  "xid": "24036:166925",
+  "testo": "Con `state=default` la pill indica una slide non corrente; un clic porta a quella slide."
+ },
+ {
+  "xid": "24036:166928",
+  "testo": "Con `state=active` la pill si riempie di blu da sinistra in otto secondi, il tempo prima del cambio automatico. Nel kit HTML è più larga delle altre solo a xs."
+ },
+ {
+  "xid": "24036:166931",
+  "testo": "`completion=empty`, `completion=partial` e `completion=full` sono tre momenti dello stesso riempimento, non tre stati diversi."
+ },
+ {
+  "xid": "24036:166360",
+  "testo": "Il bottone ferma e riprende lo scorrimento automatico. Lo scorrimento si ferma anche quando il mouse passa sopra la slide."
+ },
+ {
+  "xid": "24036:166363",
+  "testo": "La pill della slide corrente si riempie di blu in otto secondi; poi la slide cambia con una dissolvenza e il riempimento riparte."
+ },
+ {
+  "xid": "24036:166366",
+  "testo": "Lo slot `Dots` contiene una carousel-b-item per ogni slide; dopo l’ultima il carosello riparte dalla prima."
+ },
+ {
+  "xid": "23846:1893",
+  "testo": "La didascalia è una table-caption e fa parte della tabella: quando la tabella scorre, scorre con lei."
+ },
+ {
+  "xid": "23846:1896",
+  "testo": "Ogni riga è una table-row; le righe sono separate da un filetto grigio."
+ },
+ {
+  "xid": "23846:1902",
+  "testo": "Se la tabella è più larga della colonna il viewport scorre, e un filetto arancione segna il lato con contenuto nascosto. `position` mostra l’inizio, il mezzo o la fine."
+ },
+ {
+  "xid": "23846:1899",
+  "testo": "La tabella sta nello slot `Table`; lo stile si sceglie sulla tabella. A xs il testo delle celle non va a capo, quindi la tabella scorre quasi sempre."
+ },
+ {
+  "xid": "24041:218",
+  "testo": "Gli slot `Caption Top` e `Caption Bottom` contengono la table-caption, che fa parte della tabella e scorre con lei. `caption=none` la toglie."
+ },
+ {
+  "xid": "24041:221",
+  "testo": "C’è una table-row per ogni riga; qui è l’intestazione, su fondo grigio."
+ },
+ {
+  "xid": "24041:224",
+  "testo": "Le righe stanno in `Rows With Top Caption`, `Rows With Bottom Caption` o `Rows Without Caption`: lo slot giusto dipende dall’asse `caption`."
+ },
+ {
+  "xid": "24041:227",
+  "testo": "`style=striped` alterna righe grigie, `style=hover` accende di grigio la riga sotto il mouse, `style=bordered` chiude ogni cella con un filetto."
+ },
+ {
+  "xid": "24036:181983",
+  "testo": "Gli slot `Figcaption Top` e `Figcaption Bottom` contengono la table-figcaption, che sta fuori dalla tabella e resta ferma quando la tabella scorre."
+ },
+ {
+  "xid": "24036:181986",
+  "testo": "Gli slot `Table With Top Caption` e `Table With Bottom Caption` contengono la tabella, già dentro table-responsive-viewport."
+ },
+ {
+  "xid": "24036:181989",
+  "testo": "L’asse `placement` mette la didascalia sopra (`placement=top`) o sotto (`placement=bottom`) la tabella."
+ },
+ {
+  "xid": "24036:182089",
+  "testo": "Con `type=header` le celle sono su fondo grigio, con il testo in bold, e un filetto le separa dai dati."
+ },
+ {
+  "xid": "24036:182092",
+  "testo": "I testi stanno nelle property da `Cell 1` a `Cell 6`. Da sm vanno a capo; a xs restano su una riga e la tabella scorre."
+ },
+ {
+  "xid": "24036:182098",
+  "testo": "`type=row-header` mette l’intestazione nella prima cella, `type=striped` è la riga grigia alterna. `state=hover` mostra la riga grigia al passaggio del mouse."
+ },
+ {
+  "xid": "24036:182181",
+  "testo": "Le quattro colonne hanno le larghezze della tabella Anagrafica clienti: ID è stretta, Username è larga."
+ },
+ {
+  "xid": "24036:182184",
+  "testo": "Con `type=header` la riga fa da intestazione su fondo grigio, con `type=data` porta i valori. Per le altre tabelle si usa table-row."
+ },
+ {
+  "xid": "24036:182267",
+  "testo": "La prima cella fa da intestazione, su fondo grigio: la tabella si legge per righe."
+ },
+ {
+  "xid": "24036:182270",
+  "testo": "I valori stanno uno per colonna, una colonna per cliente; a xs non vanno a capo e la tabella scorre."
+ },
+ {
+  "xid": "24036:182356",
+  "testo": "I nomi dei piani stanno uno per colonna, nell’intestazione su fondo grigio."
+ },
+ {
+  "xid": "24036:182359",
+  "testo": "Le righe di corpo (`type=row-header`) portano la spunta verde per incluso e la croce rossa per non incluso. Il nome del servizio va a capo da sm, a xs no."
+ },
+ {
+  "xid": "24036:182440",
+  "testo": "`type=colgroup-header` è il livello superiore dell’intestazione, con una cella che copre ogni gruppo di colonne."
+ },
+ {
+  "xid": "24036:182443",
+  "testo": "`type=lead-cell` è la cella vuota che apre l’intestazione ed è alta due righe."
+ },
+ {
+  "xid": "24036:182446",
+  "testo": "`type=subheader` porta le sottocolonne, `type=row-header` le righe di dati."
+ },
+ {
+  "xid": "24036:182533",
+  "testo": "`type=lead-cell` contiene il nome del gruppo ed è alta quanto le sue righe."
+ },
+ {
+  "xid": "24036:182536",
+  "testo": "Le righe `type=row-cont` stanno dentro il gruppo e non hanno la prima cella."
+ },
+ {
+  "xid": "24036:182623",
+  "testo": "Ogni cella ha il filetto su tutti i lati: si usa nella tabella con lo stile a bordi. A xs il filetto esterno sparisce e il bordo lo disegna il viewport."
+ },
+ {
+  "xid": "24036:182626",
+  "testo": "I testi stanno nelle property da `Cell 1` a `Cell 6`; con `type=header` le celle vanno su fondo grigio e il testo in bold."
+ },
+ {
+  "xid": "24036:182629",
+  "testo": "Il numero di colonne, da 2 a 6, si sceglie con l’asse `columns`. `state=hover` mostra la riga grigia al passaggio del mouse."
+ },
+ {
+  "xid": "24036:182716",
+  "testo": "È come table-row a quattro colonne, con le larghezze adattate al contenuto della tabella dei CAP."
+ },
+ {
+  "xid": "24036:182719",
+  "testo": "L’asse `type` vale `type=header`, `type=data` o `type=striped`, la riga grigia alterna."
+ },
+ {
+  "xid": "24036:182796",
+  "testo": "Il titolo si scrive in `Title` e va a capo; resta fermo quando la tabella scorre."
+ },
+ {
+  "xid": "24036:182799",
+  "testo": "La descrizione si scrive in `Description` e si spegne con `Show description`."
+ },
+ {
+  "xid": "24036:182802",
+  "testo": "`placement` la mette sopra o sotto la tabella. Sotto ha il fondo grigio: `surface=light` lo rende bianco e `bordered=yes` la chiude con il filetto."
+ },
+ {
+  "xid": "24036:182880",
+  "testo": "Il titolo, in semibold, si scrive in `Title`. La didascalia fa parte della tabella e scorre con lei."
+ },
+ {
+  "xid": "24036:182883",
+  "testo": "La descrizione, in regular, si scrive in `Description` e si spegne con `Show description`."
+ },
+ {
+  "xid": "24036:182886",
+  "testo": "Sotto la tabella (`placement=bottom`) ha il fondo grigio, che `tone=light` rende bianco. `In bordered table` la chiude con il filetto; a xs resta solo quello in alto."
+ },
+ {
+  "xid": "23846:1189",
+  "testo": "Ogni voce è un list-item nello slot `Items`. Un testo lungo va a capo allineato al testo, non sotto il segno, che resta sulla prima riga."
+ },
+ {
+  "xid": "23846:1192",
+  "testo": "Il segno cambia con la famiglia: disco giallo con la spunta per `family=check`, freccia blu per `family=arrow`, icona del documento per `family=file`."
+ },
+ {
+  "xid": "23846:1195",
+  "testo": "`family` sceglie il tipo di elenco e lo spazio fra le voci. Con `family=inline` le voci stanno in riga e vanno a capo intere; con `family=bordered` un filetto le separa."
+ },
+ {
+  "xid": "24036:177554",
+  "testo": "Con `family=check` il segno è il disco giallo con la spunta; nelle altre famiglie è l’icona scelta con `Icon Type`. Resta allineato alla prima riga."
+ },
+ {
+  "xid": "24036:177557",
+  "testo": "La label si scrive in `label` e va a capo con il rientro, allineata al testo della riga sopra."
+ },
+ {
+  "xid": "24036:177560",
+  "testo": "Con `family=arrow` e `link=yes` la voce è un link blu senza sottolineatura, che si sottolinea all’hover (`state=hover`). `Focus Ring` mostra il focus da tastiera."
+ },
+ {
+  "xid": "24036:177563",
+  "testo": "Con `family=file` il nome del documento è un link con l’icona del file; sotto compare il tipo di documento, che si accende con `show-meta` e si scrive in `meta`."
+ },
+ {
+  "xid": "24036:177566",
+  "testo": "`family` deve essere quella della list che contiene la voce. Con `family=bordered`, `state=first` toglie il filetto sopra la prima voce."
+ },
+ {
+  "xid": "24036:173594",
+  "testo": "Lo slot `Items` contiene l’elenco a spunte di `template=elenco`. Con `list-col-md-8` da md l’elenco occupa due terzi della riga."
+ },
+ {
+  "xid": "24036:173597",
+  "testo": "La colonna del prezzo va sotto l’elenco a xs e sm, accanto al bottone; da md passa a fianco dell’elenco, con un filetto a sinistra."
+ },
+ {
+  "xid": "24036:173600",
+  "testo": "Un button-group porta la CTA e si accende con `has-cta`. A xs i bottoni vanno uno sotto l’altro e diventano più piccoli."
+ },
+ {
+  "xid": "24036:173603",
+  "testo": "Lo slot `Rows` contiene le righe servizio-valore di `template=tabella`."
+ },
+ {
+  "xid": "24036:173606",
+  "testo": "La nota in corpo piccolo si accende con `note` e sta sotto le righe, prima del bottone."
+ },
+ {
+  "xid": "24036:173609",
+  "testo": "Si cambia template invece di comporre a mano: `template=elenco` ha spunte e prezzo, `template=tabella` le righe servizio-valore, `template=boxed` i box affiancati."
+ },
+ {
+  "xid": "24036:173694",
+  "testo": "Il nome del servizio sta a sinistra. Da sm il testo della riga è più grande che a xs."
+ },
+ {
+  "xid": "24036:173697",
+  "testo": "Il valore sta a destra. Con `type=2-row` ha una seconda riga in corpo piccolo; `type=1-row` e `type=2-row` hanno il filetto sotto."
+ },
+ {
+  "xid": "24036:173700",
+  "testo": "Con `type=price` la riga mostra il prezzo pieno barrato e il prezzo nuovo in grande, senza filetto. `color=accent` colora il prezzo di blu."
+ },
+ {
+  "xid": "24036:176899",
+  "testo": "I box di una riga sono sempre larghi uguali, qualunque sia il testo. Su fondo scuro il bordo diventa bianco semitrasparente."
+ },
+ {
+  "xid": "24036:176902",
+  "testo": "Il nome del servizio sta in alto, centrato, e va a capo se è lungo."
+ },
+ {
+  "xid": "24036:176905",
+  "testo": "Il valore è in evidenza: blu con `value-emphasis=True`, nero con `value-emphasis=False`. La scelta dipende dal concept della pagina."
+ },
+ {
+  "xid": "24036:177016",
+  "testo": "La riga sopra il prezzo, per esempio «A partire da», si accende con `has info`."
+ },
+ {
+  "xid": "24036:177019",
+  "testo": "Le unità sono il numero più grande; centesimi e valuta stanno allineati in alto. `type=value small` rimpicciolisce il prezzo, `type=word` lo scrive a parole."
+ },
+ {
+  "xid": "24036:177025",
+  "testo": "La riga sotto il prezzo, per esempio la validità dell’offerta, si accende con `has subinfo`."
+ },
+ {
+  "xid": "23846:2885",
+  "testo": "Il play si accende con `show-play` e rappresenta il video fermo, prima dell’avvio."
+ },
+ {
+  "xid": "23846:2888",
+  "testo": "La barra dei comandi si accende con `show-controls`. Nel kit HTML è quella del player del browser o di YouTube, quindi l’aspetto dipende dal browser."
+ },
+ {
+  "xid": "23846:1287",
+  "testo": "L’illustrazione sta a sinistra e resta accanto al testo a tutti i breakpoint, anche a xs."
+ },
+ {
+  "xid": "23846:1290",
+  "testo": "Il titolo si scrive nella property `title` e va a capo."
+ },
+ {
+  "xid": "23846:1293",
+  "testo": "Il testo si scrive nella property `body` e va a capo sotto il titolo."
+ },
+ {
+  "xid": "23846:1562",
+  "testo": "La colonna contiene il testo e, con `has-button`, il bottone: da sm il bottone sta a destra del testo, a xs va sotto."
+ },
+ {
+  "xid": "23846:1565",
+  "testo": "L’illustrazione sta a destra del testo; `image-size=small` la rimpicciolisce. L’asse `layout` la mette a fianco del testo o sopra."
+ },
+ {
+  "xid": "24036:173985",
+  "testo": "Le forme salgono in diagonale ruotando, compaiono e svaniscono, e da quadrati arrotondati diventano tonde. Il ciclo dura 25 secondi e ricomincia."
+ },
+ {
+  "xid": "24036:174086",
+  "testo": "Ogni particella sale dal fondo con una durata propria e poi ricomincia; le forme si muovono sfasate fra loro."
+ },
+ {
+  "xid": "24036:174089",
+  "testo": "Le forme sono dieci, di misure diverse, ognuna in una posizione orizzontale diversa; non ci sono triangoli."
+ },
+ {
+  "xid": "24036:174092",
+  "testo": "Il colore lo decide il tema del contenitore: grigio trasparente su fondo chiaro, bianco trasparente su fondo scuro."
+ },
+ {
+  "xid": "23846:344",
+  "testo": "C’è uno slot per famiglia (`Content Default`, `Content Rack Grey`, `Content Rack Cyan`, `Content Receipt`). A xs i campi vanno in colonna, da sm stanno affiancati."
+ },
+ {
+  "xid": "23846:347",
+  "testo": "Ogni campo è un summary-field, con la label sopra il valore; un valore lungo va a capo."
+ },
+ {
+  "xid": "23846:350",
+  "testo": "`family=default` non ha box; `family=rack-grey` e `family=rack-cyan` hanno il fondo grigio o azzurro; `family=receipt` ha il bordo tratteggiato, come una ricevuta."
+ },
+ {
+  "xid": "24036:174264",
+  "testo": "La label si scrive in `label` e resta sempre sopra il valore."
+ },
+ {
+  "xid": "24036:174267",
+  "testo": "Il valore si scrive in `value` ed è in sola lettura; un valore lungo, come un IBAN, va a capo."
+ },
+ {
+  "xid": "24036:174273",
+  "testo": "Con `has-icon=true` compare l’occhio che mostra il valore nascosto, per i campi mascherati come la password."
+ },
+ {
+  "xid": "23846:2067",
+  "testo": "Il tile è bianco con il bordo grigio; più tile in fila condividono il bordo, senza doppio filetto."
+ },
+ {
+  "xid": "23846:2070",
+  "testo": "Ogni campo è un tile-field, con la label sopra il valore."
+ },
+ {
+  "xid": "23846:2073",
+  "testo": "La riga è un tile-content: da sm i campi stanno affiancati, a xs vanno in colonna."
+ },
+ {
+  "xid": "23846:2076",
+  "testo": "Con `expanded=true` si apre sotto la riga lo slot `Details`, su fondo azzurro. Si apre con il più e si chiude con il meno; aprendo un tile si chiudono gli altri dello stesso gruppo."
+ },
+ {
+  "xid": "24036:174367",
+  "testo": "Lo slot `Leading` contiene il comando di selezione, a sinistra: resta in alto fino a sm e da md si centra in verticale."
+ },
+ {
+  "xid": "24036:174370",
+  "testo": "Lo slot `Fields` contiene i tile-field della riga: da sm stanno affiancati, a xs vanno in colonna."
+ },
+ {
+  "xid": "24036:174373",
+  "testo": "Lo slot `Actions` contiene il più che apre i dettagli, o un’altra azione. A xs si ancora in alto a destra, sopra i campi."
+ },
+ {
+  "xid": "24036:174468",
+  "testo": "Lo slot `Label` contiene l’etichetta, che resta sopra il valore."
+ },
+ {
+  "xid": "24036:174471",
+  "testo": "Lo slot `Value` contiene il valore, che va a capo se è lungo; al suo posto si può mettere un tag di stato."
+ },
+ {
+  "xid": "24036:174474",
+  "testo": "Con `emphasis=strong` il valore va in bold, per il dato principale della riga."
+ },
+ {
+  "xid": "23846:1653",
+  "testo": "La freccia blu segna il rimando e resta allineata alla prima riga del testo."
+ },
+ {
+  "xid": "23846:1656",
+  "testo": "Il testo è un link blu che si sottolinea all’hover e va a capo senza passare sotto la freccia. `heading=yes` aggiunge un titolo sopra."
+ },
+ {
+  "xid": "23846:2172",
+  "testo": "Da sm l’asse `picture-position` mette l’immagine a sinistra o a destra. A xs l’immagine va sempre sopra il testo, a tutta larghezza."
+ },
+ {
+  "xid": "23846:2175",
+  "testo": "Il titolo del panel si scrive nella property `Title`; a xs il testo del panel è centrato."
+ },
+ {
+  "xid": "23846:2178",
+  "testo": "Il corpo è uno slot diverso per breakpoint e per lato, da `Body XS Left` a `Body SM Right`. Da sm il panel è alto almeno quanto l’immagine e cresce col testo."
+ },
+ {
+  "xid": "24036:174170",
+  "testo": "Con `preview=desktop` è il taglio verticale di sm, md e lg; `asset` sceglie la foto. La foto non si ridimensiona: la colonna la taglia."
+ },
+ {
+  "xid": "24036:174173",
+  "testo": "Con `preview=mobile` è il taglio largo di xs: la foto resta centrata e, se lo schermo è stretto, si tagliano i lati."
+ },
+ {
+  "xid": "24036:174176",
+  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML il ritaglio parte sempre dall’alto."
+ },
+ {
+  "xid": "24036:177643",
+  "testo": "Il separatore stacca due blocchi di pagina e occupa tutta la larghezza del blocco. Non si configura."
+ },
+ {
+  "xid": "23840:140",
+  "testo": "Il track occupa tutta la larghezza della colonna. Il testo sull’avanzamento c’è ma non si vede: lo leggono gli screen reader."
+ },
+ {
+  "xid": "23840:143",
+  "testo": "Ogni segmento è un progress-bar-item nello slot `Segments`, lungo quanto la percentuale; anche allo 0% resta visibile un tratto minimo."
+ },
+ {
+  "xid": "23840:146",
+  "testo": "`layout=single` ha un segmento; `layout=overlap` sovrappone più segmenti partendo da sinistra; `layout=overlap-extra` aggiunge in fondo un segmento extra, staccato dal track."
+ },
+ {
+  "xid": "23840:245",
+  "testo": "La label riporta il nome del flusso e il passo corrente, per esempio «Creazione account: 1 di 5»."
+ },
+ {
+  "xid": "23840:248",
+  "testo": "Il numero del passo corrente è in bold e in corpo più grande del resto della label."
+ },
+ {
+  "xid": "23840:251",
+  "testo": "La barra è una progress-bar che si allunga a ogni passo del flusso."
+ },
+ {
+  "xid": "23840:408",
+  "testo": "Il pallino dice lo stato: bianco con il bordo grigio se non ancora raggiunto, blu pieno se in corso, con l’anello blu se superato. Quello in corso lampeggia."
+ },
+ {
+  "xid": "23840:411",
+  "testo": "Il tratto verticale unisce i pallini: è blu fino allo stato in corso e grigio dopo; sotto l’ultima voce non c’è."
+ },
+ {
+  "xid": "23840:414",
+  "testo": "Il nome dello stato è in bold e va a capo accanto al pallino, senza passargli sotto."
+ },
+ {
+  "xid": "23840:417",
+  "testo": "Sotto lo stato ci sono il luogo e la data. Ogni voce ha un’altezza minima, anche con un dettaglio corto."
+ },
+ {
+  "xid": "23840:502",
+  "testo": "La parte piena dell’anello indica la percentuale di profilo completata; il resto dell’anello resta chiaro."
+ },
+ {
+  "xid": "23840:505",
+  "testo": "La percentuale sta al centro e si scrive nella property `label`."
+ },
+ {
+  "xid": "24035:162428",
+  "testo": "Il segmento è giallo Poste e lungo quanto la percentuale; anche allo 0% resta un tratto minimo visibile."
+ },
+ {
+  "xid": "24035:162431",
+  "testo": "Con `kind=extra` è il segmento finale, staccato dagli altri da un separatore e sfumato verso il bianco. Va nello slot Segments di progress-bar."
+ },
+ {
+  "xid": "24035:162339",
+  "testo": "Il separatore è un tratto verticale scuro, più alto del track, fra il segmento extra e il resto della barra."
+ },
+ {
+  "xid": "24035:162342",
+  "testo": "Non si inserisce a mano: lo aggiunge progress-bar con `layout=overlap-extra`."
+ },
+ {
+  "xid": "24035:162533",
+  "testo": "`state=default` è bianco con il bordo grigio, `state=active` blu pieno, `state=passed` bianco con il bordo blu. Nel kit HTML il pallino attivo lampeggia, tranne sulla prima voce."
+ },
+ {
+  "xid": "24035:162536",
+  "testo": "Il tratto verso la voce successiva è blu con `state=active` e `state=passed`, grigio con `state=default`; con `ultimo=true` non c’è."
+ },
+ {
+  "xid": "24035:162539",
+  "testo": "Il nome dello stato si scrive in `desc`, in bold, e va a capo accanto al pallino."
+ },
+ {
+  "xid": "24035:162542",
+  "testo": "Il dettaglio, per esempio luogo e data, si scrive in `detail`. La voce ha un’altezza minima anche con un dettaglio corto."
+ },
+ {
+  "xid": "24035:162640",
+  "testo": "L’anello è una traccia chiara attorno a un disco bianco; il settore blu mostra l’avanzamento."
+ },
+ {
+  "xid": "24035:162643",
+  "testo": "La percentuale sta al centro e riporta il valore di `state`."
+ },
+ {
+  "xid": "24035:162646",
+  "testo": "Il settore blu cresce in senso orario con `state`, da `state=25%` a `state=100%`."
+ },
+ {
+  "xid": "23840:612",
+  "testo": "Bordo e fondo prendono la tinta dello `state`: blu per `state=info`, verde per `state=success`, arancio per `state=warning`, rosso per `state=danger`."
+ },
+ {
+  "xid": "23840:615",
+  "testo": "L’icona di stato cambia con `state` e sta a sinistra del titolo, nel colore pieno dello stato."
+ },
+ {
+  "xid": "23840:618",
+  "testo": "Il titolo va a capo se è lungo; il corpo parte sempre sotto."
+ },
+ {
+  "xid": "23840:621",
+  "testo": "C’è uno slot per ogni stato, da `Body Danger` a `Body Info`: può contenere testo con link, elenchi e bottoni."
+ },
+ {
+  "xid": "23840:624",
+  "testo": "Il comando di chiusura sta in alto a destra. Nel kit HTML il bottone c’è ma non chiude: nessuno script lo gestisce."
+ },
+ {
+  "xid": "23840:739",
+  "testo": "Bordo e fondo prendono la tinta dello `state`; il box cresce in altezza con il testo."
+ },
+ {
+  "xid": "23840:742",
+  "testo": "L’icona di stato cambia con `state` e resta in alto a sinistra anche quando il testo va su più righe."
+ },
+ {
+  "xid": "23840:745",
+  "testo": "Il testo va a capo e occupa la larghezza lasciata libera dalla CTA."
+ },
+ {
+  "xid": "23840:748",
+  "testo": "La CTA si accende con `has-CTA`: nel kit HTML va sotto il testo a xs e sta a destra da sm. `has-closing-btn` aggiunge la chiusura."
+ },
+ {
+  "xid": "23840:845",
+  "testo": "Il messaggio ha fondo bianco e nessun bordo: il colore dello stato sta solo nel box dell’icona."
+ },
+ {
+  "xid": "23840:848",
+  "testo": "Il box dell’icona prende la tinta tenue dello `state`, l’icona il colore pieno."
+ },
+ {
+  "xid": "23840:851",
+  "testo": "Il testo si scrive in `Message` e va a capo accanto all’icona, senza passarle sotto."
+ },
+ {
+  "xid": "23840:958",
+  "testo": "Il titolo si scrive in `Heading` ed è più piccolo dei titoli normali, qualunque sia il suo livello."
+ },
+ {
+  "xid": "23840:961",
+  "testo": "Lo slot `Body` contiene elenchi e paragrafi in corpo piccolo. Il box non ha icona, bordo né fondo, e non si chiude."
+ },
+ {
+  "xid": "24035:162736",
+  "testo": "Il quadrato prende la tinta tenue dello `state`: `state=danger`, `state=warning`, `state=success` o `state=info`."
+ },
+ {
+  "xid": "24035:162739",
+  "testo": "L’icona viene dalla library, nel colore pieno dello stato."
+ },
+ {
+  "xid": "24035:162825",
+  "testo": "Il tag è una pill di altezza fissa: il testo non va mai a capo. L’asse `tone` cambia solo il fondo, da `tone=base` a `tone=evidence`."
+ },
+ {
+  "xid": "24035:162828",
+  "testo": "La label si scrive in `tag-label` ed è sempre scura, su ogni fondo."
+ },
+ {
+  "xid": "23840:1156",
+  "testo": "Il titolo si scrive in `Title` ed è centrato. A xs la schermata sta su fondo giallo Poste, senza il box bianco."
+ },
+ {
+  "xid": "23840:1159",
+  "testo": "L’illustrazione è centrata sotto il titolo e conferma l’esito."
+ },
+ {
+  "xid": "23840:1162",
+  "testo": "Il testo si scrive in `Description` e sta in una colonna più stretta, centrata. `has-body` accende lo slot `Body` per un contenuto più ricco."
+ },
+ {
+  "xid": "23840:1165",
+  "testo": "I bottoni sono centrati e si accendono con `has-cta` e `has-secondary-button`. Nel kit HTML c’è un solo bottone, primario."
+ },
+ {
+  "xid": "24036:166847",
+  "testo": "La pill di avanzamento del carosello della homepage, a riposo e corrente."
+ }
+]

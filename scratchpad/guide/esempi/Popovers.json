@@ -1,0 +1,36 @@
+[
+  {
+    "guida": "popover",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "popover",
+          "valori": {
+            "placement": "top",
+            "has-title": false,
+            "Content": "Il codice è sul retro della carta.  "
+          }
+        },
+        {
+          "pezzi": [
+            {
+              "set": "link",
+              "valori": {
+                "Label": "Scopri di più",
+                "Has Icon": false,
+                "State": "enabled"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "finestra": 142,
+          "scosta": 15
+        }
+      ],
+      "gap": -69
+    },
+    "nota": "Un link sovrapposto al fondo del popover: il componente ha solo testo."
+  }
+]

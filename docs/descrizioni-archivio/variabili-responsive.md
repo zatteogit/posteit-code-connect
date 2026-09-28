@@ -432,3 +432,16 @@ su una property e non vanno offerti in nessun elenco.
 tutto — e dichiaravano ancora la base `743` a sm, cioè lo stato del file **prima della ribasatura
 del 01/08**, che ha portato sm a 744 e xs a 767. Due mesi di stantio in ventiquattro copie, e
 nessun cancello poteva vederlo: a essere falsa era la prosa.
+
+## 25/09 (giro 422) — 27 costanti spostate fuori da `Responsive`
+
+Decisione dell'utente (§73): in `Responsive` restano solo le costanti con un **fratello che cambia**. Le 27 senza
+fratello variabile (stesso genitore nel nome) sono state ricreate — stesso valore, ambiti, descrizione e code syntax —
+in `Component` senza il prefisso `component/` (26) e in `Semantic` come `spacing/padding/none` (la ex
+`semantic/layout/padding/none`, lo zero che alla scala mancava). Ricollegati 3 legami di stile, 1335 sulle page di
+libreria e 381 sulle 204 bande; zero legami vecchi su 138 505 + 39 903 nodi; vecchie cancellate (384 → 357). Mappa
+vecchio → nuovo in `scratchpad/responsive-costanti/mappa-25-09.json`.
+
+Restano in `Responsive`, dichiarate: `component/panel/heading/{font-size,line-height}` (alias a variabili di
+`Responsive` che cambiano per modo, quindi costanti solo sul grezzo) e `tech/grid/{margin,gutter-width}` (membri della
+griglia, che in `Responsive` ha 47 variabili per modo).

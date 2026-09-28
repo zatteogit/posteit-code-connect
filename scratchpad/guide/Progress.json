@@ -1,0 +1,812 @@
+[
+ {
+  "page": "Progress",
+  "sezione": "Progress",
+  "guida": "progress-bar",
+  "set": [
+   "progress-bar",
+   "progress-bar-item"
+  ],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Progress bar",
+  "intro": "La barra di avanzamento misura una quantità su un intervallo noto, non il passo di un flusso. È un track con uno o più segmenti nello slot `Segments`. La scelta che conta è quanti valori confronta e se uno di loro può superare il totale.",
+  "classi": ".progress · .progress-bar · .progress-rounded · .progress-multiple · .progress-extra-content · .progress-bar-extra",
+  "anatomia": {
+   "blocchi": [
+    "progress-bar anatomy"
+   ],
+   "intro": "Il track rappresenta l’intervallo, il segmento la quantità."
+  },
+  "configurazioni": {
+   "intro": "Tre layout della barra, secondo quanti valori porta, e i due segmenti con cui si riempie.",
+   "voci": [
+    {
+     "nome": "Valore singolo",
+     "set": "progress-bar",
+     "valori": {
+      "layout": "single"
+     },
+     "chip": [
+      "layout=single"
+     ],
+     "testo": "Un solo segmento nello slot `Segments`: una soglia raggiunta, un consumo sul totale."
+    },
+    {
+     "nome": "Due valori sovrapposti",
+     "set": "progress-bar",
+     "valori": {
+      "layout": "overlap"
+     },
+     "chip": [
+      "layout=overlap"
+     ],
+     "testo": "Stimato e reale sullo stesso track. I segmenti partono tutti da sinistra e l’ultimo sta sopra, quindi il più lungo va per primo."
+    },
+    {
+     "nome": "Con eccedenza",
+     "set": "progress-bar",
+     "valori": {
+      "layout": "overlap-extra"
+     },
+     "chip": [
+      "layout=overlap-extra"
+     ],
+     "testo": "Serve quando un valore supera il totale: il track si accorcia di 60 px e l’eccedenza sta a destra del separatore, senza allungare la barra."
+    },
+    {
+     "nome": "Segmento",
+     "set": "progress-bar-item",
+     "valori": {
+      "kind": "standard"
+     },
+     "chip": [
+      "kind=standard"
+     ],
+     "testo": "Il segmento da mettere nello slot. È largo almeno 20 px, così anche un valore zero resta visibile."
+    },
+    {
+     "nome": "Segmento extra",
+     "set": "progress-bar-item",
+     "valori": {
+      "kind": "extra"
+     },
+     "chip": [
+      "kind=extra"
+     ],
+     "testo": "La parte oltre il totale, solo con `layout=overlap-extra`: è arrotondata a sinistra e sfumata a destra."
+    }
+   ]
+  },
+  "uso": {
+   "intro": "La barra completa non compare in nessuna pagina del sito: il kit HTML la mostra solo nella vetrina dei form. Il segmento compare in 3 pagine, sempre dentro lo `stepper`.",
+   "righe": [
+    {
+     "voce": "Valore singolo",
+     "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+     "perche": "Nelle pagine il segmento singolo sta dentro lo `stepper`, insieme alla label del passo."
+    },
+    {
+     "voce": "Due valori sovrapposti",
+     "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+     "perche": "Nessuna pagina confronta due consumi: è il caso di catalogo per stimato e reale."
+    },
+    {
+     "voce": "Con eccedenza",
+     "pagine": "Nessuna pagina: il kit HTML la mostra solo nella vetrina dei form.",
+     "perche": "Va usata solo dove un valore può davvero superare il tetto, come un consumo oltre soglia."
+    },
+    {
+     "voce": "Segmento",
+     "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion: 3 pagine.",
+     "perche": "Sono tre flussi a passi, dove il segmento è la barra dello `stepper`."
+    },
+    {
+     "voce": "Segmento extra",
+     "pagine": "Nessuna pagina: il kit HTML lo mostra solo nella vetrina dei form.",
+     "perche": "Esiste solo con `layout=overlap-extra`."
+    }
+   ]
+  },
+  "bande": null,
+  "da_fare": {
+   "intro": null,
+   "coppie": [
+    {
+     "fare": {
+      "testo": "Con `layout=overlap` metti per primo il valore più lungo, nella tinta più chiara: nel kit HTML lo stimato è chiaro e sta sotto, il reale è scuro e sta sopra.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "progress-bar",
+       "valori": {
+        "layout": "overlap"
+       },
+       "larghezza": 480
+      }
+     },
+     "evitare": {
+      "testo": "Il segmento più lungo per ultimo: sta sopra e copre l’altro, e il confronto sparisce.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "set": "progress-bar",
+       "valori": {
+        "layout": "overlap"
+       },
+       "larghezza": 480,
+       "tinte": {
+        "progress-bar-item": "#DF7400"
+       }
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "Per un valore oltre il totale usa `layout=overlap-extra`: la barra resta nella colonna e l’eccedenza si legge oltre il separatore.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "progress-bar",
+       "valori": {
+        "layout": "overlap-extra"
+       },
+       "larghezza": 480
+      }
+     },
+     "evitare": {
+      "testo": "Allungare il segmento oltre il bordo: il 100% non è più un punto preciso e non si capisce di quanto si è sforato.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "pezzi": [
+          {
+           "titolo": "100%",
+           "stile": "body/small/regular"
+          }
+         ],
+         "larghezza": 400,
+         "allinea": "fine"
+        },
+        {
+         "pezzi": [
+          {
+           "set": "progress-bar",
+           "valori": {
+            "layout": "single"
+           },
+           "larghezza": 400
+          },
+          {
+           "set": "progress-bar-item",
+           "valori": {
+            "kind": "standard"
+           },
+           "larghezza": 480,
+           "altezza": 12
+          }
+         ],
+         "gap": -12
+        }
+       ],
+       "gap": 8
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "In un flusso a passi usa lo `stepper`, che porta la barra insieme alla label.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "stepper",
+         "valori": {},
+         "larghezza": 456
+        },
+        {
+         "segnaposto": "Campi del form",
+         "larghezza": 456,
+         "altezza": 120
+        }
+       ],
+       "gap": 24
+      }
+     },
+     "evitare": {
+      "testo": "Una barra sola in cima a un form: si capisce che si avanza, ma non quanti passi mancano.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "progress-bar",
+         "valori": {
+          "layout": "single"
+         },
+         "larghezza": 456
+        },
+        {
+         "segnaposto": "Campi del form",
+         "larghezza": 456,
+         "altezza": 120
+        }
+       ],
+       "gap": 24
+      }
+     }
+    }
+   ],
+   "buone_pratiche": [
+    "Scrivi il valore anche in testo: nel kit HTML la label del segmento non si vede, ma lo screen reader la legge.",
+    "Il track occupa tutta la colonna: per una barra più corta stringi la colonna, non il componente.",
+    "Scrivi il numero accanto alla barra: la lunghezza dà l’ordine di grandezza, non il dato."
+   ]
+  }
+ },
+ {
+  "page": "Progress",
+  "sezione": "Progress",
+  "guida": "stepper",
+  "set": [
+   "stepper"
+  ],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Stepper",
+  "intro": "Lo stepper dei flussi su più schermate: la label dice dove si è («Creazione account: 1 di 5») e la barra sotto dice quanto manca. Sta in testa al flusso, sopra il contenitore del form, e non ha varianti.",
+  "classi": ".stepper · .progress · .progress-multiple · .progress-rounded",
+  "anatomia": {
+   "blocchi": [
+    "stepper anatomy"
+   ],
+   "intro": "Nome del flusso, numero del passo e barra."
+  },
+  "configurazioni": {
+   "intro": "Una configurazione sola: si cambiano i testi, non la forma.",
+   "voci": [
+    {
+     "nome": "Passo del flusso",
+     "set": "stepper",
+     "valori": {},
+     "chip": [],
+     "testo": "Nome del flusso, passo in grassetto e totale; sotto, la barra riempita in proporzione al passo, per esempio al 20% con 1 di 5."
+    }
+   ]
+  },
+  "uso": {
+   "intro": "Lo `stepper` compare in 3 pagine del kit HTML, cioè nei tre flussi a passi.",
+   "righe": [
+    {
+     "voce": "Passo del flusso",
+     "pagine": "Form Funnel, Form Funnel (privacy), Vol Accordion: 3 pagine.",
+     "perche": "Registrazione, consenso e acquisto sono flussi lunghi, e chi compila vuole sapere quanto manca."
+    }
+   ]
+  },
+  "bande": null,
+  "da_fare": {
+   "intro": null,
+   "coppie": [
+    {
+     "fare": {
+      "testo": "Riempi la barra in base al passo: con 1 di 5 è al 20%, e cresce di un quinto a ogni schermata.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "stepper",
+       "valori": {},
+       "larghezza": 456
+      }
+     },
+     "evitare": {
+      "testo": "Riempire la barra secondo il tempo stimato o i campi compilati: numero e barra dicono due cose diverse, e l’utente non si fida di nessuno dei due.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "set": "stepper",
+       "valori": {},
+       "larghezza": 456,
+       "testi": {
+        "Step Number": "3"
+       }
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "Metti lo `stepper` nella sua sezione, sopra il contenitore del form e nella stessa colonna.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "stepper",
+         "valori": {},
+         "larghezza": 456
+        },
+        {
+         "pezzi": [
+          {
+           "set": "panel",
+           "valori": {
+            "tone": "default",
+            "has-title": false,
+            "has-content": false
+           },
+           "modo": "sm",
+           "larghezza": 456,
+           "altezza": 200
+          },
+          {
+           "segnaposto": "Campi del form",
+           "larghezza": 408,
+           "altezza": 152
+          }
+         ],
+         "gap": -200,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 24
+      }
+     },
+     "evitare": {
+      "testo": "Metterlo dentro il contenitore, sopra i campi: sembra una parte del form, quasi un campo da compilare.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "panel",
+         "valori": {
+          "tone": "default",
+          "has-title": false,
+          "has-content": false
+         },
+         "modo": "sm",
+         "larghezza": 456,
+         "altezza": 280
+        },
+        {
+         "pezzi": [
+          {
+           "set": "stepper",
+           "valori": {},
+           "larghezza": 408
+          },
+          {
+           "segnaposto": "Campi del form",
+           "larghezza": 408,
+           "altezza": 152
+          }
+         ],
+         "gap": 16
+        }
+       ],
+       "gap": -280,
+       "allinea": "centro"
+      }
+     }
+    }
+   ],
+   "buone_pratiche": [
+    "Tieni uguale il nome del flusso in tutti i passi: cambia solo il numero.",
+    "Togli lo `stepper` dalla pagina di esito: l’esito non è un passo.",
+    "Se i passi dipendono dalle risposte, mostra il totale solo quando è certo: un «di 5» che diventa «di 7» toglie fiducia."
+   ]
+  }
+ },
+ {
+  "page": "Progress",
+  "sezione": "Progress",
+  "guida": "steps",
+  "set": [
+   "steps",
+   ".steps-item"
+  ],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Steps",
+  "intro": "La timeline di una spedizione: pallini uniti da una linea verticale, con stato e luogo accanto. Si legge in ordine cronologico inverso: in cima gli stati che mancano, poi lo stato attuale, sotto quelli già passati.",
+  "classi": ".steps · .steps-vertical · .step-number · .step-desc · .step-detail",
+  "anatomia": {
+   "blocchi": [
+    "steps anatomy"
+   ],
+   "intro": "Ogni item ha un pallino per lo stato, un tratto verso l’item successivo e il testo."
+  },
+  "configurazioni": {
+   "intro": "L’elenco completo e le forme dell’item: tre stati del pallino e l’item finale.",
+   "voci": [
+    {
+     "nome": "Elenco completo",
+     "set": "steps",
+     "valori": {},
+     "chip": [],
+     "testo": "La storia intera della spedizione, dal primo stato all’ultimo previsto, in ordine cronologico inverso."
+    },
+    {
+     "nome": "Stato attuale",
+     "set": ".steps-item",
+     "valori": {
+      "state": "active"
+     },
+     "chip": [
+      "state=active"
+     ],
+     "testo": "Con `state=active` il pallino è blu pieno e indica dove si trova la spedizione adesso. Ce n’è uno solo per elenco."
+    },
+    {
+     "nome": "Stato superato",
+     "set": ".steps-item",
+     "valori": {
+      "state": "passed"
+     },
+     "chip": [
+      "state=passed"
+     ],
+     "testo": "Con `state=passed` il pallino è bianco con bordo blu e la linea è blu: è uno stato già passato, con luogo, data e ora."
+    },
+    {
+     "nome": "Stato previsto",
+     "set": ".steps-item",
+     "valori": {
+      "state": "default"
+     },
+     "chip": [
+      "state=default"
+     ],
+     "testo": "Con `state=default` pallino e linea sono grigi: sono gli stati previsti e non ancora raggiunti, senza data."
+    },
+    {
+     "nome": "Stato iniziale",
+     "set": ".steps-item",
+     "valori": {
+      "ultimo": "true"
+     },
+     "chip": [
+      "ultimo=true"
+     ],
+     "testo": "Con `ultimo=true` l’item chiude l’elenco senza linea sotto: è il primo stato della spedizione."
+    }
+   ]
+  },
+  "uso": {
+   "intro": "Nessuna delle schermate censite usa `steps`: nel kit HTML lo usa la ricerca delle spedizioni, che il censimento non comprende.",
+   "righe": [
+    {
+     "voce": "Elenco completo",
+     "pagine": "Nessuna pagina censita: nel kit HTML sta in Cerca spedizioni, fuori dal censimento.",
+     "perche": "Chi segue una spedizione vuole sapere dov’è adesso e da dove è passata."
+    }
+   ]
+  },
+  "bande": null,
+  "da_fare": {
+   "intro": null,
+   "coppie": [
+    {
+     "fare": {
+      "testo": "Segna un solo stato attuale; quelli superati restano bianchi con bordo blu, e la linea blu scende da lì verso l’origine.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
+     },
+     "evitare": {
+      "testo": "Riempire tutti gli stati raggiunti: non si capisce più a che punto è la spedizione.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM) - 12/11/2023 - Ore 10.00"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "Metti in cima gli stati mancanti, in grigio: si vede subito quanti passaggi restano prima della consegna.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "Consegnato",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "default",
+          "ultimo": "false",
+          "desc": "In consegna",
+          "detail": "Roma (RM)"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
+     },
+     "evitare": {
+      "testo": "Elencare solo gli stati già avvenuti: l’elenco finisce sullo stato attuale e non dice se la spedizione è quasi arrivata.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "active",
+          "ultimo": "false",
+          "desc": "In transito",
+          "detail": "Fiumicino (RM) - 11/11/2023 - Ore 7.21"
+         },
+         "riempi": true
+        },
+        {
+         "set": ".steps-item",
+         "valori": {
+          "state": "passed",
+          "ultimo": "true",
+          "desc": "Presa in carico",
+          "detail": "Torino (TO) - 10/11/2023 - Ore 17.50"
+         },
+         "riempi": true
+        }
+       ],
+       "gap": 0,
+       "larghezza": 480
+      }
+     }
+    }
+   ],
+   "buone_pratiche": [
+    "Nel kit HTML l’elenco sta dietro «Dettagli spedizione», sotto una barra di sintesi: prima il riepilogo, poi la storia a richiesta.",
+    "Lo stato attuale pulsa fino alla consegna; a spedizione consegnata il pallino è fermo.",
+    "Scrivi luogo, data e ora nello stesso ordine in ogni item.",
+    "Dichiara l’ordine anche a chi non vede i pallini: nel kit HTML un testo per screen reader avvisa che l’ordine è inverso."
+   ]
+  }
+ },
+ {
+  "page": "Progress",
+  "sezione": "Progress",
+  "guida": "profile-completion-ring",
+  "set": [
+   "profile-completion-ring"
+  ],
+  "occhiello": "FEEDBACK  ·  COMPONENT",
+  "titolo": "Profile completion ring",
+  "intro": "L’anello di completamento del profilo mostra a colpo d’occhio quanti dati personali sono stati inseriti. Accanto ha sempre il livello scritto in testo e un’azione per completare ciò che manca.",
+  "classi": "svg inline · .picture-wrap",
+  "anatomia": {
+   "blocchi": [
+    "profile-completion-ring anatomy"
+   ],
+   "intro": "L’anello, con la percentuale al centro nella property `label`."
+  },
+  "configurazioni": {
+   "intro": "Una configurazione sola: si cambia la percentuale nella property `label`.",
+   "voci": [
+    {
+     "nome": "Anello con percentuale",
+     "set": "profile-completion-ring",
+     "valori": {},
+     "chip": [],
+     "testo": "Un cerchio di 50 px con la percentuale al centro. Nel kit HTML compare al 100%."
+    }
+   ]
+  },
+  "uso": {
+   "intro": "Il `profile-completion-ring` compare in 1 pagina del kit HTML.",
+   "righe": [
+    {
+     "voce": "Anello con percentuale",
+     "pagine": "Il tuo profilo: 1 pagina.",
+     "perche": "Sta in testa al profilo, accanto al livello raggiunto, e invita a completare i dati mancanti."
+    }
+   ]
+  },
+  "bande": null,
+  "da_fare": {
+   "intro": null,
+   "coppie": [
+    {
+     "fare": {
+      "testo": "Affianca all’anello il livello in testo e la stessa percentuale: nel kit HTML c’è il nome del livello seguito da «(100%)».",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "profile-completion-ring",
+         "valori": {}
+        },
+        {
+         "titolo": "Livello del profilo: Completo (100%)",
+         "stile": "body/medium/regular"
+        }
+       ],
+       "direzione": "HORIZONTAL",
+       "gap": 16,
+       "allinea": "centro"
+      }
+     },
+     "evitare": {
+      "testo": "Affidare il dato al solo anello: chi non lo vede, o non sa che cosa misura, non sa a che punto è il suo profilo.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "set": "profile-completion-ring",
+       "valori": {}
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "Usa l’anello nella pagina del profilo: l’avatar dell’header ha un anello suo, `.progress-bar-circle`, di 64 px.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "titolo": "Il tuo profilo",
+         "stile": "heading/title-medium-h2"
+        },
+        {
+         "pezzi": [
+          {
+           "set": "profile-completion-ring",
+           "valori": {}
+          },
+          {
+           "titolo": "Livello del profilo: Completo (100%)",
+           "stile": "body/medium/regular"
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 16
+      }
+     },
+     "evitare": {
+      "testo": "Scambiare i due anelli: hanno misure e contesti diversi, e nell’header quello del profilo non si allinea all’avatar.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "titolo": "Il tuo profilo",
+         "stile": "heading/title-medium-h2"
+        },
+        {
+         "pezzi": [
+          {
+           "set": ".progress-bar-circle",
+           "valori": {
+            "state": "100%"
+           }
+          },
+          {
+           "titolo": "Livello del profilo: Completo (100%)",
+           "stile": "body/medium/regular"
+          }
+         ],
+         "direzione": "HORIZONTAL",
+         "gap": 16,
+         "allinea": "centro"
+        }
+       ],
+       "gap": 16
+      }
+     }
+    }
+   ],
+   "buone_pratiche": [
+    "Metti vicino all’anello l’azione che lo fa crescere.",
+    "Scrivi la percentuale come numero intero: su un cerchio di 50 px i decimali non si leggono.",
+    "Il kit HTML mostra solo il profilo completo: per valori intermedi verifica la resa prima di comporre."
+   ]
+  }
+ }
+]

@@ -57,20 +57,10 @@ const breakpoint = instance.getEnum('breakpoint', {
 // Il markup del kit resta come RIPIEGO: `getSlot` torna `undefined` quando lo
 // slot è vuoto, e in quel caso emettere il pannello del kit è meglio che
 // emettere un contenitore vuoto — nessun altro componente porta quel markup.
-// ⚠ E LO SLOT DELLA SLIDE E' PER VARIANTE. `createSlot()` genera un id nuovo a
-// ogni chiamata: il set ne dichiara TRE — `Slide Default`, `Slide MD`, `Slide MD
-// Wide` — perche' `md` e `md-wide` sono state costruite dopo. Il template ne
-// leggeva uno chiamato `Slide`, che non esiste. Misurato variante per variante:
-// md -> `Slide MD`, md-wide -> `Slide MD Wide`, le altre quattro -> `Slide Default`.
-const slideBanda = instance.getEnum('breakpoint', {
-  lg: 'Slide Default',
-  'md-wide': 'Slide MD Wide',
-  md: 'Slide MD',
-  'sm-wide': 'Slide Default',
-  sm: 'Slide Default',
-  xs: 'Slide Default',
-})
-const slide = instance.getSlot(slideBanda ?? 'Slide Default')
+// Dal 26/09 lo slot della slide è UNO su tutte le sei varianti («Slide»): prima
+// `md` e `md-wide` avevano uno slot proprio (`Slide MD`, `Slide MD Wide`), debito
+// di `createSlot()`, e il template sceglieva lo slot per banda.
+const slide = instance.getSlot('Slide')
 
 const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg'
 

@@ -1,0 +1,99 @@
+{
+ "page": "Scrim",
+ "guida": "scrim",
+ "set": [
+  ".scrim"
+ ],
+ "occhiello": "OVERLAY  ·  ATOM",
+ "titolo": "Scrim",
+ "intro": "Lo scrim è l’overlay scuro che sta sotto un livello aperto sopra la pagina: toglie peso alla pagina e indica che per tornarci bisogna chiudere ciò che sta sopra. Non si usa da solo: lo porta il livello che si apre.",
+ "classi": "#overlay · .overlay · .modal-backdrop",
+ "anatomia": null,
+ "configurazioni": {
+  "intro": "Due configurazioni, perché nel kit HTML sono due elementi diversi: una per l’offcanvas, una per il modal.",
+  "voci": [
+   {
+    "nome": "Scrim offcanvas",
+    "set": ".scrim",
+    "valori": {
+     "type": "offcanvas"
+    },
+    "chip": [
+     "type=offcanvas"
+    ],
+    "testo": "Antracite al 50%, sotto il pannello laterale."
+   },
+   {
+    "nome": "Scrim modal",
+    "set": ".scrim",
+    "valori": {
+     "type": "modal"
+    },
+    "chip": [
+     "type=modal"
+    ],
+    "testo": "Nero al 50%, sotto il modal."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nessuna delle schermate censite mostra lo scrim: esiste solo quando qualcosa si apre sopra la pagina.",
+  "righe": [
+   {
+    "voce": "Scrim offcanvas",
+    "pagine": "Nessuna pagina: esiste solo quando un offcanvas è aperto.",
+    "perche": "Sta sotto i pannelli di assistenza, profilo, bacheca e siti del gruppo."
+   },
+   {
+    "voce": "Scrim modal",
+    "pagine": "Nessuna pagina: esiste solo quando un modal è aperto.",
+    "perche": "Sta sotto ogni modal."
+   }
+  ]
+ },
+ "bande": null,
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Usa lo scrim del livello che apri: `type=offcanvas` sotto un pannello, `type=modal` sotto un modal.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": ".scrim",
+      "valori": {
+       "type": "modal"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Scambiarli: i due scuri sono diversi, e se sulla stessa pagina si passa da un pannello a un modal la differenza si nota.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   },
+   {
+    "fare": {
+     "testo": "Stendi lo scrim su tutta la tavola, header compreso.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": ".scrim",
+      "valori": {
+       "type": "offcanvas"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Lasciare scoperto l’header: sembra ancora cliccabile, e il livello aperto perde la precedenza.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Usa uno scrim per volta, sotto il livello più alto.",
+   "Non mettere contenuti né colori di marca nello scrim: l’opacità è quella del kit HTML, 50%.",
+   "Nella tavola lo scrim sta fra la pagina e il livello aperto, mai sopra."
+  ]
+ }
+}

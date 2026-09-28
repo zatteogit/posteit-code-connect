@@ -18,11 +18,10 @@ const hasCta = instance.getBoolean('has cta')
 // Il markup non cambia: il blocco è a larghezza piena e centrato in tutti i
 // breakpoint. Tutti i valori mappano quindi a stringa vuota — mappati TUTTI,
 // così nessuno resta `undefined` — e la property resta esposta in metadata.props.
+// 25/09 (RESIDUI §121): le varianti che differivano solo per la larghezza sono state fuse.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
-  sm: '',
-  xs: '',
+  'md-lg': '',
+  'xs-sm': '',
 })
 
 const subtitle = hasSubtitle

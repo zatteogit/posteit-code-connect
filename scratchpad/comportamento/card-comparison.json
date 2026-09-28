@@ -1,0 +1,5 @@
+{"block":"23843:1591","intro":"La card comparison sta sempre accanto ad altre card uguali, e l'immagine `non scala`: la card, stretta, ne mostra solo il centro. Per questo soggetto e messaggio vanno tenuti nell'`area focus`.",
+"casi":[
+ {"tipo":"asset","nodo":"postepay/cards-comparison","larghezza":372,"base":[743,195],"focus":[235,0,274,195],"etichetta":"l'asset","didascalia":"L'asset è 743×195. L'area focus, 274×195, sta al centro."},
+ {"tipo":"istanza","etichetta":"card a 272 px","sovrapposizioni":[{"tipo":"focus","nodo":"postepay/cards-comparison","base":[743,195],"focus":[235,0,274,195]}],"didascalia":"La card mostra la fascia centrale alla misura vera: l'area focus è quasi tutto ciò che si vede. I soggetti di due card affiancate devono stare bene insieme."}
+]}

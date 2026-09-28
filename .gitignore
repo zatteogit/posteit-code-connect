@@ -163,3 +163,4 @@ scratchpad/cta/*.png
 # caricato in Figma, e senza di lui il tratteggio non e' rigenerabile.
 scratchpad/overlay/*.png
 !scratchpad/overlay/hatch-8.png
+tools/.tmp/

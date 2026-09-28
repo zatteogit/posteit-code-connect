@@ -1,0 +1,2434 @@
+[
+ {
+  "id": "23694:779",
+  "page": "Text inputs",
+  "key": "text-field",
+  "set": "8841:166211",
+  "desc": {
+   "id": "23694:790",
+   "t": "Il campo di testo a una riga."
+  },
+  "parts": [
+   {
+    "tid": "23694:1192",
+    "titolo": "1 · Label",
+    "xid": "23694:1193",
+    "testo": "La label è in 16/24, nella property `label`, 4 px sopra il campo."
+   },
+   {
+    "tid": "23694:1195",
+    "titolo": "2 · Prefix",
+    "xid": "23694:1196",
+    "testo": "Il prefisso è un testo prima del campo e si accende con `has-prefix`; `has-suffix` mette un testo dopo, come «€»."
+   },
+   {
+    "tid": "23694:1198",
+    "titolo": "3 · Supporting text",
+    "xid": "23694:1199",
+    "testo": "Il testo di aiuto è corsivo 12/18, sotto il campo, e si accende con `has-supporting-text`."
+   },
+   {
+    "tid": "23694:1201",
+    "titolo": "4 · Trailing icon",
+    "xid": "23694:1202",
+    "testo": "L’icona di 24×24 px a destra si accende con `has-trailing-icon` e si sceglie con `Icon Type`. `has-link` e `has-button` la rendono cliccabile."
+   },
+   {
+    "tid": "23694:1204",
+    "titolo": "5 · Bordo inferiore",
+    "xid": "23694:1205",
+    "testo": "Il bordo inferiore è grigio da 1 px e passa a 2 px a focus e con l’asse `feedback`, nel colore dell’esito. Il campo è alto 40 px."
+   }
+  ],
+  "props": [
+   "has-supporting-text : BOOLEAN",
+   "label : TEXT",
+   "placeholder : TEXT",
+   "value : TEXT",
+   "supporting-text : TEXT",
+   "cents : TEXT",
+   "cent-placeholder : TEXT",
+   "has-trailing-icon : BOOLEAN",
+   "has-prefix : BOOLEAN",
+   "has-cents-field : BOOLEAN",
+   "Icon Type : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "has-suffix : BOOLEAN",
+   "has-link : BOOLEAN",
+   "has-button : BOOLEAN",
+   "state : VARIANT [active|default|disabled]",
+   "feedback : VARIANT [none|error|warning|valid]",
+   "content : VARIANT [placeholder|none|value]"
+  ]
+ },
+ {
+  "id": "23838:38",
+  "page": "Text inputs",
+  "key": "text-field-otp",
+  "set": "5105:87947",
+  "desc": {
+   "id": "23838:48",
+   "t": "Il campo del codice di verifica, a riposo."
+  },
+  "parts": [
+   {
+    "tid": "23838:180",
+    "titolo": "1 · Label",
+    "xid": "23838:181",
+    "testo": "La label è in 14/24, 4 px sopra le caselle."
+   },
+   {
+    "tid": "23838:183",
+    "titolo": "2 · Casella",
+    "xid": "23838:184",
+    "testo": "Ogni casella misura 32×40 px e contiene una cifra. Il bordo è grigio, blu a focus e del colore dell’esito con `feedback`."
+   },
+   {
+    "tid": "23838:186",
+    "titolo": "3 · Riga",
+    "xid": "23838:187",
+    "testo": "La riga contiene otto caselle, a 4 px l’una dall’altra."
+   },
+   {
+    "tid": "23838:189",
+    "titolo": "4 · Supporting text",
+    "xid": "23838:190",
+    "testo": "Il testo di aiuto sta 8 px sotto le caselle e riporta i tentativi rimasti o l’esito."
+   }
+  ],
+  "props": [
+   "has-supporting-text : BOOLEAN",
+   "label : TEXT",
+   "supporting-text : TEXT",
+   "status : VARIANT [default|active|disabled]",
+   "feedback : VARIANT [none|error|warning|valid]"
+  ]
+ },
+ {
+  "id": "23837:408",
+  "page": "Text inputs",
+  "key": "text-field-search",
+  "set": "3993:6893",
+  "desc": {
+   "id": "23837:418",
+   "t": "La barra di ricerca, a riposo."
+  },
+  "parts": [
+   {
+    "tid": "23837:509",
+    "titolo": "1 · Container",
+    "xid": "23837:510",
+    "testo": "La barra è una pill alta 60 px, con fondo bianco e bordo grigio."
+   },
+   {
+    "tid": "23837:512",
+    "titolo": "2 · Testo",
+    "xid": "23837:513",
+    "testo": "Il testo è in 16/24: il placeholder è grigio, il valore scuro. Rientra di 32 px a sinistra."
+   },
+   {
+    "tid": "23837:515",
+    "titolo": "3 · Bottone",
+    "xid": "23837:516",
+    "testo": "Un `button-icon` primario da 52 px con la lente sta a filo del bordo destro."
+   }
+  ],
+  "props": [
+   "value : TEXT",
+   "placeholder : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|filled|active]"
+  ]
+ },
+ {
+  "id": "23761:828",
+  "page": "Text inputs",
+  "key": "text-area",
+  "set": "8841:158115",
+  "desc": {
+   "id": "23761:838",
+   "t": "Il campo di testo a più righe."
+  },
+  "parts": [
+   {
+    "tid": "23761:851",
+    "titolo": "1 · Label",
+    "xid": "23761:852",
+    "testo": "La label è in 14/24, nella property `label`, 4 px sopra il campo."
+   },
+   {
+    "tid": "23761:854",
+    "titolo": "2 · Campo",
+    "xid": "23761:855",
+    "testo": "Il campo ha il bordo grigio su tutti i lati e raggio 8 px; `text-field` invece ha solo il bordo inferiore."
+   },
+   {
+    "tid": "23761:857",
+    "titolo": "3 · Testo",
+    "xid": "23761:858",
+    "testo": "Il testo è in Regular 16 px e parte in alto a sinistra. Con sei righe il campo è alto 151 px."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "placeholder : TEXT",
+   "value : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|disabled|focused]",
+   "feedback : VARIANT [warning|valid|error|none]",
+   "content : VARIANT [placeholder|value|none]"
+  ]
+ },
+ {
+  "id": "24036:164676",
+  "page": "Text inputs",
+  "key": ".input-state",
+  "set": "899:4973",
+  "desc": {
+   "id": "24036:164686",
+   "t": "L’icona di esito dentro un campo di testo, nei tre valori di `state`."
+  },
+  "parts": [
+   {
+    "tid": "24036:164765",
+    "titolo": "1 · Icona",
+    "xid": "24036:164766",
+    "testo": "L’icona è una pill di 20×14 px a colore pieno con il glifo bianco: croce rossa per `error`, esclamativo arancione per `warning`, spunta verde per `success`."
+   },
+   {
+    "tid": "24036:164768",
+    "titolo": "2 · Uso",
+    "xid": "24036:164769",
+    "testo": "Non si inserisce a mano: la accende il campo quando la verifica non è neutra."
+   }
+  ],
+  "props": [
+   "state : VARIANT [error|warning|success]"
+  ]
+ },
+ {
+  "id": "24036:164770",
+  "page": "Text inputs",
+  "key": ".input-otp",
+  "set": "5111:88023",
+  "desc": {
+   "id": "24036:164780",
+   "t": "La singola casella di `text-field-otp`: vuota, in digitazione e con errore."
+  },
+  "parts": [
+   {
+    "tid": "24036:164863",
+    "titolo": "1 · Casella",
+    "xid": "24036:164864",
+    "testo": "La casella misura 32×40 px; il bordo inferiore passa da 1 a 2 px in digitazione. L’asse `status` vale `default`, `active` o `disabled`."
+   },
+   {
+    "tid": "24036:164866",
+    "titolo": "2 · Cifra",
+    "xid": "24036:164867",
+    "testo": "La cifra è in 16/24, al centro. `content=value` la mostra, `placeholder` lascia il trattino."
+   },
+   {
+    "tid": "24036:164869",
+    "titolo": "3 · Esito",
+    "xid": "24036:164870",
+    "testo": "L’asse `feedback` colora il bordo inferiore con `error`, `warning` o `valid`; con `none` resta neutro."
+   }
+  ],
+  "props": [
+   "status : VARIANT [default|active|disabled]",
+   "feedback : VARIANT [error|none|valid|warning]",
+   "content : VARIANT [value|placeholder]"
+  ]
+ },
+ {
+  "id": "24036:164871",
+  "page": "Text inputs",
+  "key": ".text-input-input-field-prefix",
+  "set": "8841:165767",
+  "desc": {
+   "id": "24036:164881",
+   "t": "Il prefisso dentro un campo di testo, a `type=monetary` e `type=phone-choice`."
+  },
+  "parts": [
+   {
+    "tid": "24036:164961",
+    "titolo": "1 · Simbolo",
+    "xid": "24036:164962",
+    "testo": "Il simbolo è in 16/24 grigio, con 8 px ai lati; con `type=monetary` è la valuta. L’asse `state` segue il campo."
+   },
+   {
+    "tid": "24036:164964",
+    "titolo": "2 · Prefisso",
+    "xid": "24036:164965",
+    "testo": "Con `type=phone` è il prefisso telefonico fisso, con `phone-choice` quello da scegliere."
+   },
+   {
+    "tid": "24036:164967",
+    "titolo": "3 · Freccia",
+    "xid": "24036:164968",
+    "testo": "La freccia di 16×16 px c’è solo con `phone-choice` e apre la tendina dei prefissi."
+   }
+  ],
+  "props": [
+   "type : VARIANT [phone-choice|phone|monetary]",
+   "state : VARIANT [enabled|disabled|feedback]"
+  ]
+ },
+ {
+  "id": "23838:191",
+  "page": "Toggles",
+  "key": "toggle-group",
+  "set": "22183:764",
+  "desc": {
+   "id": "23838:201",
+   "t": "Il gruppo di scelte, con `layout=stacked`."
+  },
+  "parts": [
+   {
+    "tid": "23838:315",
+    "titolo": "1 · Label",
+    "xid": "23838:316",
+    "testo": "La label è in 14/24, 4 px sopra le opzioni; `show-label` la spegne."
+   },
+   {
+    "tid": "23838:318",
+    "titolo": "2 · Slot Items",
+    "xid": "23838:319",
+    "testo": "Lo slot `Items` contiene le opzioni: in colonna a 10 px l’una dall’altra con `layout=stacked`, in riga con `layout=inline`."
+   },
+   {
+    "tid": "23838:321",
+    "titolo": "3 · Opzione",
+    "xid": "23838:322",
+    "testo": "Ogni opzione è un `toggle-single-checkbox-radio`, con la sua anatomia."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "label : TEXT",
+   "show-label : BOOLEAN",
+   "layout : VARIANT [stacked|inline]"
+  ]
+ },
+ {
+  "id": "23837:649",
+  "page": "Toggles",
+  "key": "toggle-boxed-group",
+  "set": "2076:4704",
+  "desc": {
+   "id": "23837:659",
+   "t": "La scelta in box, selezionata e con `type=recommended`."
+  },
+  "parts": [
+   {
+    "tid": "23837:901",
+    "titolo": "1 · Box",
+    "xid": "23837:902",
+    "testo": "Il box è cliccabile per intero, con raggio 8 px e padding 16 px. Da selezionato ha il bordo blu primario da 2 px."
+   },
+   {
+    "tid": "23837:904",
+    "titolo": "2 · Radio",
+    "xid": "23837:905",
+    "testo": "Il radio con la label è un `toggle-single-checkbox-radio`."
+   },
+   {
+    "tid": "23837:907",
+    "titolo": "3 · Tag",
+    "xid": "23837:908",
+    "testo": "Il tag giallo compare accanto alla label solo con `type=recommended`."
+   },
+   {
+    "tid": "23837:910",
+    "titolo": "4 · Descrizione",
+    "xid": "23837:911",
+    "testo": "La descrizione, in 16/24, sta sotto la label con un rientro di 36 px; la accende `has-subtitle`."
+   },
+   {
+    "tid": "23837:913",
+    "titolo": "5 · Marchi",
+    "xid": "23837:914",
+    "testo": "I circuiti accettati, di 53×36 px, sono facoltativi e si accendono con `has-acceptance-marks`."
+   }
+  ],
+  "props": [
+   "has-acceptance-marks : BOOLEAN",
+   "has-subtitle : BOOLEAN",
+   "subtitle : TEXT",
+   "Focus Ring : BOOLEAN",
+   "selected : VARIANT [false|true]",
+   "type : VARIANT [default|recommended]"
+  ]
+ },
+ {
+  "id": "23838:323",
+  "page": "Toggles",
+  "key": "toggle-single-switch",
+  "set": "2054:1600",
+  "desc": {
+   "id": "23838:333",
+   "t": "Lo switch, acceso e spento."
+  },
+  "parts": [
+   {
+    "tid": "23838:441",
+    "titolo": "1 · Track",
+    "xid": "23838:442",
+    "testo": "Il track misura 36×16 px, con raggio pieno: azzurro da acceso, grigio da spento."
+   },
+   {
+    "tid": "23838:444",
+    "titolo": "2 · Thumb",
+    "xid": "23838:445",
+    "testo": "Il thumb è un cerchio di 20×20 px con il bordo blu: pieno con la spunta da acceso, bianco con il segno meno da spento."
+   },
+   {
+    "tid": "23838:447",
+    "titolo": "3 · Label",
+    "xid": "23838:448",
+    "testo": "La label è in 16/24, nella property `value`; l’asse `toggle-position` la mette a sinistra o a destra."
+   }
+  ],
+  "props": [
+   "value : TEXT",
+   "Focus Ring : BOOLEAN",
+   "toggle-position : VARIANT [right|left]",
+   "state : VARIANT [enabled|disabled]",
+   "selected : VARIANT [false|true]"
+  ]
+ },
+ {
+  "id": "23761:865",
+  "page": "Toggles",
+  "key": "toggle-single-checkbox-radio",
+  "set": "22183:764",
+  "desc": {
+   "id": "23761:875",
+   "t": "Il radio e la checkbox."
+  },
+  "parts": [
+   {
+    "tid": "23761:888",
+    "titolo": "1 · Controllo",
+    "xid": "23761:889",
+    "testo": "Il controllo misura 18×18 px, con il bordo blu primario: tondo per il radio, quadrato con raggio 4 px per la checkbox."
+   },
+   {
+    "tid": "23761:891",
+    "titolo": "2 · Selezione",
+    "xid": "23761:892",
+    "testo": "Da selezionato, il radio ha un pallino pieno al centro; la checkbox ha il fondo blu primario e la spunta bianca."
+   },
+   {
+    "tid": "23761:894",
+    "titolo": "3 · Label",
+    "xid": "23761:895",
+    "testo": "La label è in 16/24, a 36 px dal bordo della voce; la voce è alta 28 px."
+   },
+   {
+    "tid": "23761:897",
+    "titolo": "4 · Gruppo",
+    "xid": "23761:898",
+    "testo": "Le voci stanno in colonna, a un passo di 38 px, oppure in riga."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "label : TEXT",
+   "show-label : BOOLEAN",
+   "layout : VARIANT [stacked|inline]"
+  ]
+ },
+ {
+  "id": "24036:167075",
+  "page": "Toggles",
+  "key": "toggle-element-switch",
+  "set": "2054:1249",
+  "desc": {
+   "id": "24036:167085",
+   "t": "Il track con il thumb dello switch: acceso, spento e con il focus."
+  },
+  "parts": [
+   {
+    "tid": "24036:167180",
+    "titolo": "1 · Track",
+    "xid": "24036:167181",
+    "testo": "Il track misura 36×16 px, con raggio pieno: azzurro con `selected=true`, grigio con `false`. `state=disabled` lo spegne."
+   },
+   {
+    "tid": "24036:167183",
+    "titolo": "2 · Thumb",
+    "xid": "24036:167184",
+    "testo": "Il thumb è un cerchio di 20×20 px con il bordo blu: pieno con la spunta da acceso, bianco con il trattino da spento."
+   },
+   {
+    "tid": "24036:167186",
+    "titolo": "3 · Focus",
+    "xid": "24036:167187",
+    "testo": "La property `Focus Ring` accende l’anello di focus arancione, spesso 3 px."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "selected : VARIANT [false|true]",
+   "state : VARIANT [enabled|disabled]"
+  ]
+ },
+ {
+  "id": "24036:167188",
+  "page": "Toggles",
+  "key": "toggle-element-checkbox-radio",
+  "set": "2030:5760",
+  "desc": {
+   "id": "24036:167198",
+   "t": "Il segno di radio e checkbox: selezionati e, a destra, un checkbox vuoto in errore."
+  },
+  "parts": [
+   {
+    "tid": "24036:167277",
+    "titolo": "1 · Container",
+    "xid": "24036:167278",
+    "testo": "Il segno misura 18×18 px, con bordo da 1 px: tondo con `type=radio`, quadrato con raggio 4 px con `type=checkbox`."
+   },
+   {
+    "tid": "24036:167280",
+    "titolo": "2 · Segno",
+    "xid": "24036:167281",
+    "testo": "Con la property `selected` accesa il radio mostra un pallino blu, il checkbox un fondo blu con la spunta."
+   },
+   {
+    "tid": "24036:167283",
+    "titolo": "3 · Errore",
+    "xid": "24036:167284",
+    "testo": "La property `error` colora di rosso il bordo. Con `state=disabled` l’errore non è previsto."
+   }
+  ],
+  "props": [
+   "type : VARIANT [radio|checkbox]",
+   "selected : VARIANT [false|true]",
+   "state : VARIANT [enabled|disabled]",
+   "error : VARIANT [true|false]"
+  ]
+ },
+ {
+  "id": "23837:1041",
+  "page": "Toggles",
+  "key": "square-control",
+  "set": "11753:16908",
+  "desc": {
+   "id": "23837:1051",
+   "t": "Il controllo a tile `square-control`."
+  },
+  "parts": [
+   {
+    "tid": "23837:1141",
+    "titolo": "1 · Tile",
+    "xid": "23837:1142",
+    "testo": "Il tile misura 168×126 px con `ratio=4-3` ed è più basso con `ratio=2-1`. Ha fondo azzurro, bordo grigio e raggio 8 px."
+   },
+   {
+    "tid": "23837:1144",
+    "titolo": "2 · Icona",
+    "xid": "23837:1145",
+    "testo": "L’icona di 22×22 px sta in alto a sinistra nel tile."
+   },
+   {
+    "tid": "23837:1147",
+    "titolo": "3 · Label",
+    "xid": "23837:1148",
+    "testo": "La label è Bold 16/24, in basso nel tile. Il testo si scrive nella property `Label`."
+   },
+   {
+    "tid": "23837:1150",
+    "titolo": "4 · Selezione",
+    "xid": "23837:1151",
+    "testo": "Con `state=selected` il bordo diventa blu. L’asse `selection` sceglie fra scelta singola e scelta multipla."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "Label : TEXT",
+   "state : VARIANT [default|selected]",
+   "ratio : VARIANT [4-3|2-1]",
+   "selection : VARIANT [single|multiple]"
+  ]
+ },
+ {
+  "id": "23837:38",
+  "page": "Selects",
+  "key": "select",
+  "set": "2019:4719",
+  "desc": {
+   "id": "23837:48",
+   "t": "Il campo `select`, con label, campo e supporting text."
+  },
+  "parts": [
+   {
+    "tid": "23837:146",
+    "titolo": "1 · Label",
+    "xid": "23837:147",
+    "testo": "La label è Regular 14/24, su una riga alta 28 px. La property `show-label` la spegne."
+   },
+   {
+    "tid": "23837:149",
+    "titolo": "2 · Campo",
+    "xid": "23837:150",
+    "testo": "Il campo è alto 40 px, con il bordo inferiore grigio che diventa blu da aperto e prende il colore dell’esito. L’asse `content` sceglie fra valore e placeholder."
+   },
+   {
+    "tid": "23837:152",
+    "titolo": "3 · Chevron",
+    "xid": "23837:153",
+    "testo": "L’icona `expand-more` di 20×20 px sta a destra nel campo e dice che si apre una lista."
+   },
+   {
+    "tid": "23837:155",
+    "titolo": "4 · Supporting text",
+    "xid": "23837:156",
+    "testo": "Il testo di aiuto è corsivo 12/18, sotto il campo. Si accende con la property `has-supporting-text`."
+   }
+  ],
+  "props": [
+   "has-supporting-text : BOOLEAN",
+   "placeholder : TEXT",
+   "value : TEXT",
+   "label : TEXT",
+   "show-label : BOOLEAN",
+   "supporting-text : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|active|disabled]",
+   "feedback : VARIANT [none|error|warning|valid]",
+   "content : VARIANT [placeholder|value]"
+  ]
+ },
+ {
+  "id": "23837:157",
+  "page": "Sliders",
+  "key": "slider",
+  "set": "2276:11142",
+  "desc": {
+   "id": "23837:167",
+   "t": "Lo slider, con track, riempimento e thumb."
+  },
+  "parts": [
+   {
+    "tid": "23837:255",
+    "titolo": "1 · Track",
+    "xid": "23837:256",
+    "testo": "Il track è la linea dell’intero intervallo: spesso 4 px, con raggio pieno, occupa tutta la colonna."
+   },
+   {
+    "tid": "23837:258",
+    "titolo": "2 · Riempimento",
+    "xid": "23837:259",
+    "testo": "Il riempimento blu va dal minimo al thumb ed è spesso 6 px. L’asse `value` lo porta a 0, 25, 50, 75 o 100."
+   },
+   {
+    "tid": "23837:261",
+    "titolo": "3 · Thumb",
+    "xid": "23837:262",
+    "testo": "Il thumb è un cerchio blu primario di 24×24 px, alla fine del riempimento. Con `state=disabled` diventa grigio."
+   }
+  ],
+  "props": [
+   "state : VARIANT [default|enabled|disabled]",
+   "value : VARIANT [0|50|100|25|75]"
+  ]
+ },
+ {
+  "id": "24036:164969",
+  "page": "Sliders",
+  "key": ".slider-item-label-container",
+  "set": "2276:10896",
+  "desc": {
+   "id": "24036:164979",
+   "t": "La bolla che mostra il valore dello slider sopra il thumb."
+  },
+  "parts": [
+   {
+    "tid": "24036:165051",
+    "titolo": "1 · Bolla",
+    "xid": "24036:165052",
+    "testo": "La bolla misura 41×28 px, senza fondo, e segue il thumb."
+   },
+   {
+    "tid": "24036:165054",
+    "titolo": "2 · Valore",
+    "xid": "24036:165055",
+    "testo": "Il numero è Regular 14/20, al centro della bolla. Si scrive nella property `value`."
+   }
+  ],
+  "props": [
+   "value : TEXT"
+  ]
+ },
+ {
+  "id": "24036:165056",
+  "page": "Sliders",
+  "key": ".slider-item-track",
+  "set": "2276:11091",
+  "desc": {
+   "id": "24036:165066",
+   "t": "La traccia dello slider nei tre casi: tratto percorso, tratto di fondo e tratto percorso da disabilitato."
+  },
+  "parts": [
+   {
+    "tid": "24036:165146",
+    "titolo": "1 · Percorso",
+    "xid": "24036:165147",
+    "testo": "Con `active=true` la traccia è blu primario, spessa 6 px, con raggio pieno. Va dal minimo al thumb."
+   },
+   {
+    "tid": "24036:165149",
+    "titolo": "2 · Fondo",
+    "xid": "24036:165150",
+    "testo": "Con `active=false` la traccia è grigio chiaro, spessa 4 px, e copre tutto l’intervallo."
+   },
+   {
+    "tid": "24036:165152",
+    "titolo": "3 · Disabilitata",
+    "xid": "24036:165153",
+    "testo": "Con `state=disabled` il tratto percorso resta blu, come nel sito; si spegne solo il thumb."
+   }
+  ],
+  "props": [
+   "active : VARIANT [true|false]",
+   "state : VARIANT [disabled|default]"
+  ]
+ },
+ {
+  "id": "24036:165154",
+  "page": "Sliders",
+  "key": ".slider-item",
+  "set": "2276:11097",
+  "desc": {
+   "id": "24036:165164",
+   "t": "Il thumb dello slider: attivo, disabilitato e con il valore."
+  },
+  "parts": [
+   {
+    "tid": "24036:165243",
+    "titolo": "1 · Thumb",
+    "xid": "24036:165244",
+    "testo": "Il thumb è un cerchio blu primario di 24×24 px."
+   },
+   {
+    "tid": "24036:165246",
+    "titolo": "2 · Disabilitato",
+    "xid": "24036:165247",
+    "testo": "Con `state=disabled` il thumb diventa grigio."
+   },
+   {
+    "tid": "24036:165249",
+    "titolo": "3 · Valore",
+    "xid": "24036:165250",
+    "testo": "Con `valued=true` compare sopra il thumb la bolla con il valore."
+   }
+  ],
+  "props": [
+   "state : VARIANT [default|disabled]",
+   "valued : VARIANT [true|false]"
+  ]
+ },
+ {
+  "id": "23837:1152",
+  "page": "Uploads",
+  "key": "file-upload",
+  "set": "3665:27860",
+  "desc": {
+   "id": "23837:1162",
+   "t": "L’area di caricamento dei file `file-upload`."
+  },
+  "parts": [
+   {
+    "tid": "23837:1267",
+    "titolo": "1 · Area",
+    "xid": "23837:1268",
+    "testo": "L’area ha il fondo grigio chiaro e padding 16 px. Con `state=uploading` si riempie d’azzurro fino alla percentuale caricata."
+   },
+   {
+    "tid": "23837:1270",
+    "titolo": "2 · Bordo",
+    "xid": "23837:1271",
+    "testo": "Il bordo è tratteggiato, blu primario, spesso 2 px."
+   },
+   {
+    "tid": "23837:1273",
+    "titolo": "3 · Illustrazione",
+    "xid": "23837:1274",
+    "testo": "L’illustrazione `ico-upload` di 62×48 px sta centrata in alto."
+   },
+   {
+    "tid": "23837:1276",
+    "titolo": "4 · Testo",
+    "xid": "23837:1277",
+    "testo": "Il testo è Regular 16/24, centrato. Durante il caricamento mostra la percentuale e il nome del file."
+   },
+   {
+    "tid": "23837:1279",
+    "titolo": "5 · Bottone",
+    "xid": "23837:1280",
+    "testo": "Un `button-solid` in `Size=xs` sta 24 px sotto il testo: «Carica» a riposo, «Annulla» durante il caricamento."
+   }
+  ],
+  "props": [
+   "state : VARIANT [default|uploading|hover]"
+  ]
+ },
+ {
+  "id": "24036:172086",
+  "page": "Headers",
+  "key": "header",
+  "set": "2889:15493",
+  "desc": {
+   "id": "24036:172096",
+   "t": "L’header con `area=public` e `logged-user=yes`, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172253",
+    "titolo": "1 · Top bar",
+    "xid": "24036:172254",
+    "testo": "La top bar è azzurra, alta 44 px. La property `show-top-bar` la toglie, come nell’header delle landing."
+   },
+   {
+    "tid": "24036:172256",
+    "titolo": "2 · Voci",
+    "xid": "24036:172257",
+    "testo": "Le `.top-menu-item` a sinistra portano alle sezioni del sito: Privati, Imprese e le altre."
+   },
+   {
+    "tid": "24036:172259",
+    "titolo": "3 · Azioni",
+    "xid": "24036:172260",
+    "testo": "Le `.top-menu-action` stanno a destra. La property `show-assistance` accende Assistenza."
+   },
+   {
+    "tid": "24036:172262",
+    "titolo": "4 · Utente",
+    "xid": "24036:172263",
+    "testo": "Il bollino `.user` sta accanto alla campanella delle notifiche e compare con `logged-user=yes`."
+   },
+   {
+    "tid": "24036:172265",
+    "titolo": "5 · Navbar",
+    "xid": "24036:172266",
+    "testo": "La navbar gialla è alta 52 px a xs e 64 px da sm."
+   },
+   {
+    "tid": "24036:172268",
+    "titolo": "6 · Menu",
+    "xid": "24036:172269",
+    "testo": "L’icona del menu sta a sinistra e si accende con la property `show-menu`."
+   },
+   {
+    "tid": "24036:172271",
+    "titolo": "7 · Logo",
+    "xid": "24036:172272",
+    "testo": "Il logo Poste sta al centro: largo 150 px a xs e 194 px da sm."
+   },
+   {
+    "tid": "24036:172274",
+    "titolo": "8 · Cerca",
+    "xid": "24036:172275",
+    "testo": "L’icona di ricerca sta a destra e si accende con la property `show-search`."
+   },
+   {
+    "tid": "24036:172277",
+    "titolo": "9 · Varianti",
+    "xid": "24036:172278",
+    "testo": "L’asse `area` sceglie fra `public`, `my` e `vol`. Con `sticky-cta=yes` si aggiunge la barra con la CTA."
+   }
+  ],
+  "props": [
+   "show-top-bar : BOOLEAN",
+   "show-menu : BOOLEAN",
+   "show-search : BOOLEAN",
+   "show-assistance : BOOLEAN",
+   "logged-user : VARIANT [no|yes]",
+   "area : VARIANT [public|my|vol]",
+   "sticky-cta : VARIANT [no|yes]"
+  ]
+ },
+ {
+  "id": "24036:167586",
+  "page": "Headers",
+  "key": ".top-menu-item",
+  "set": "2904:6468",
+  "desc": {
+   "id": "24036:167596",
+   "t": "La voce della top bar dell’header, attiva e a riposo."
+  },
+  "parts": [
+   {
+    "tid": "24036:167689",
+    "titolo": "1 · Label",
+    "xid": "24036:167690",
+    "testo": "La label è Semibold 16/26, con 12 px di padding ai lati. Il testo si scrive nella property `label`."
+   },
+   {
+    "tid": "24036:167692",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:167693",
+    "testo": "Con `active=true` compare sotto la voce un filetto blu da 3 px."
+   },
+   {
+    "tid": "24036:167695",
+    "titolo": "3 · Freccia",
+    "xid": "24036:167696",
+    "testo": "La freccia di 24×24 px segnala le voci che aprono un pannello. Si accende con la property `has-dropdown`."
+   }
+  ],
+  "props": [
+   "has-dropdown : BOOLEAN",
+   "label : TEXT",
+   "Focus Ring : BOOLEAN",
+   "active : VARIANT [false|true]",
+   "state : VARIANT [default|hover]"
+  ]
+ },
+ {
+  "id": "24036:167697",
+  "page": "Headers",
+  "key": ".top-menu-action",
+  "set": "13279:1441",
+  "desc": {
+   "id": "24036:167707",
+   "t": "L’azione della top bar dell’header, con `type=azione`."
+  },
+  "parts": [
+   {
+    "tid": "24036:167787",
+    "titolo": "1 · Icona",
+    "xid": "24036:167788",
+    "testo": "L’icona di 24×24 px si sceglie con la property `Icon`."
+   },
+   {
+    "tid": "24036:167790",
+    "titolo": "2 · Label",
+    "xid": "24036:167791",
+    "testo": "La label è Semibold 16/32, 8 px a destra dell’icona. Il testo si scrive in `Label`; il booleano `label` la spegne."
+   },
+   {
+    "tid": "24036:167793",
+    "titolo": "3 · Tipo",
+    "xid": "24036:167794",
+    "testo": "Con `type=azione` la label compare solo da lg; con `type=login` compare già da sm."
+   }
+  ],
+  "props": [
+   "label : BOOLEAN",
+   "Label : TEXT",
+   "Icon : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "type : VARIANT [azione|login]",
+   "State : VARIANT [enabled|hover]"
+  ]
+ },
+ {
+  "id": "24036:167795",
+  "page": "Headers",
+  "key": ".user",
+  "set": "3018:16861",
+  "desc": {
+   "id": "24036:167805",
+   "t": "Il bollino utente dell’header, con `position=main`."
+  },
+  "parts": [
+   {
+    "tid": "24036:167888",
+    "titolo": "1 · Anello",
+    "xid": "24036:167889",
+    "testo": "L’anello misura 32×32 px ed è spesso 4 px. Il tratto blu mostra quanto è completo il profilo."
+   },
+   {
+    "tid": "24036:167891",
+    "titolo": "2 · Iniziale",
+    "xid": "24036:167892",
+    "testo": "Il disco bianco di 24 px porta l’iniziale dell’utente, Semibold 16 px."
+   },
+   {
+    "tid": "24036:167894",
+    "titolo": "3 · Nome",
+    "xid": "24036:167895",
+    "testo": "Il nome è Semibold 16 px, 8 px dopo il bollino, e si scrive in `label`. L’asse `position` sceglie `top` o `main`."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "position : VARIANT [top|main]"
+  ]
+ },
+ {
+  "id": "23848:1042",
+  "page": "Headers",
+  "key": "navbar-object",
+  "set": "9223:641",
+  "desc": {
+   "id": "23848:1052",
+   "t": "Il comando della navbar, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1139",
+    "titolo": "1 · Cerchio",
+    "xid": "23848:1140",
+    "testo": "Con `icon=round` l’icona sta in un cerchio di 32 px: giallo chiaro da sm, trasparente a xs."
+   },
+   {
+    "tid": "23848:1142",
+    "titolo": "2 · Icona",
+    "xid": "23848:1143",
+    "testo": "L’icona di 24×24 px si sceglie con la property `Icon Type`."
+   },
+   {
+    "tid": "23848:1145",
+    "titolo": "3 · Label",
+    "xid": "23848:1146",
+    "testo": "La label è Semibold 16/32, 8 px dopo l’icona. Si accende con la property `Has Label`."
+   },
+   {
+    "tid": "23848:1148",
+    "titolo": "4 · Sottolineatura",
+    "xid": "23848:1149",
+    "testo": "In hover compare sotto il comando una linea scura da 2 px."
+   }
+  ],
+  "props": [
+   "Icon Type : INSTANCE_SWAP",
+   "Label : TEXT",
+   "Has Label : BOOLEAN",
+   "Focus Ring : BOOLEAN",
+   "State : VARIANT [enabled|hover]",
+   "icon : VARIANT [round|plain|round-menu]"
+  ]
+ },
+ {
+  "id": "24036:172279",
+  "page": "Headers",
+  "key": "header-cart-bar",
+  "set": "11465:333",
+  "desc": {
+   "id": "24036:172289",
+   "t": "La barra del carrello sotto l’header, con `state=open`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172390",
+    "titolo": "1 · Pannello",
+    "xid": "24036:172391",
+    "testo": "Il pannello è blu primario, con 14 px di padding ai lati, allineato al container della pagina."
+   },
+   {
+    "tid": "24036:172393",
+    "titolo": "2 · Titolo",
+    "xid": "24036:172394",
+    "testo": "Il titolo è bianco, 16/20: «Stai acquistando:» in Regular e il nome del prodotto in Bold."
+   },
+   {
+    "tid": "24036:172396",
+    "titolo": "3 · Segno",
+    "xid": "24036:172397",
+    "testo": "Il più o il meno a destra apre e chiude il riepilogo. Si controlla con l’asse `state`."
+   },
+   {
+    "tid": "24036:172399",
+    "titolo": "4 · Riepilogo",
+    "xid": "24036:172400",
+    "testo": "Il riepilogo compare solo con `state=open`: le voci di costo stanno in riga, a 24 px fra loro, con 16 px sopra e sotto."
+   }
+  ],
+  "props": [
+   "state : VARIANT [closed|open]"
+  ]
+ },
+ {
+  "id": "23848:1685",
+  "page": "Footer",
+  "key": "footer",
+  "set": "2930:20443",
+  "desc": {
+   "id": "23848:1695",
+   "t": "Il footer del sito, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1977",
+    "titolo": "1 · Top band",
+    "xid": "23848:1978",
+    "testo": "La sezione gialla in testa al footer, con 24 px sopra e sotto. Si accende con la property `show-top-band`."
+   },
+   {
+    "tid": "23848:1980",
+    "titolo": "2 · Logo",
+    "xid": "23848:1981",
+    "testo": "Il logo Poste, con 8 px sopra e sotto."
+   },
+   {
+    "tid": "23848:1983",
+    "titolo": "3 · Social",
+    "xid": "23848:1984",
+    "testo": "La barra dei social sta 32 px sotto il logo."
+   },
+   {
+    "tid": "23848:1986",
+    "titolo": "4 · Colonne link",
+    "xid": "23848:1987",
+    "testo": "Ogni sezione di link ha il suo titolo. A xs le colonne diventano accordion."
+   },
+   {
+    "tid": "23848:1989",
+    "titolo": "5 · Sezione azzurra",
+    "xid": "23848:1990",
+    "testo": "La sezione azzurra in fondo, con 24 px sopra e sotto. È sempre presente."
+   },
+   {
+    "tid": "23848:1992",
+    "titolo": "6 · Marchio",
+    "xid": "23848:1993",
+    "testo": "Il marchio «Crescere sostenibili» è grigio di proposito, perché è deprecato."
+   },
+   {
+    "tid": "23848:1995",
+    "titolo": "7 · Note legali",
+    "xid": "23848:1996",
+    "testo": "Il copyright e i link legali, con 8 px fra le righe."
+   }
+  ],
+  "props": [
+   "show-top-band : BOOLEAN",
+   "area : VARIANT [pubblica|privata|funnel]",
+   "breakpoint : VARIANT [xs|sm|md]"
+  ]
+ },
+ {
+  "id": "24036:173043",
+  "page": "Footer",
+  "key": ".footer-accordion",
+  "set": "18174:432",
+  "desc": {
+   "id": "24036:173053",
+   "t": "L’accordion del footer, con cinque voci chiuse."
+  },
+  "parts": [
+   {
+    "tid": "24036:173166",
+    "titolo": "1 · Voce",
+    "xid": "24036:173167",
+    "testo": "Ogni voce è una `footer-accordion-item` chiusa, con il segno più a sinistra e la label."
+   },
+   {
+    "tid": "24036:173169",
+    "titolo": "2 · Slot Items",
+    "xid": "24036:173170",
+    "testo": "Accetta solo `footer-accordion-item`, una per gruppo di link. Il componente è già dentro `footer` e non si usa da solo."
+   }
+  ],
+  "props": [
+   "Items : SLOT"
+  ]
+ },
+ {
+  "id": "24036:172401",
+  "page": "Footer",
+  "key": "footer_milano-cortina",
+  "set": "7153:133065",
+  "desc": {
+   "id": "24036:172411",
+   "t": "Il footer con la partnership Milano Cortina 2026, con `breakpoint=sm`."
+  },
+  "parts": [
+   {
+    "tid": "24036:172584",
+    "titolo": "1 · Sezione gialla",
+    "xid": "24036:172585",
+    "testo": "La sezione gialla ha i link a sinistra e la partnership a destra, con 62 px fra le colonne e 24 px sopra e sotto."
+   },
+   {
+    "tid": "24036:172587",
+    "titolo": "2 · Link",
+    "xid": "24036:172588",
+    "testo": "Ogni gruppo di link è una `footer-accordion-item`."
+   },
+   {
+    "tid": "24036:172590",
+    "titolo": "3 · Social",
+    "xid": "24036:172591",
+    "testo": "La `.footer-social-bar` sta sotto la label «Seguici su:»."
+   },
+   {
+    "tid": "24036:172593",
+    "titolo": "4 · Partnership",
+    "xid": "24036:172594",
+    "testo": "Il marchio Milano Cortina 2026 è largo 260 px a xs e 210 px da sm. È un segnaposto in attesa dell’asset definitivo."
+   },
+   {
+    "tid": "24036:172596",
+    "titolo": "5 · Sezione azzurra",
+    "xid": "24036:172597",
+    "testo": "La sezione azzurra in fondo, con 24 px sopra e sotto. È sempre presente."
+   },
+   {
+    "tid": "24036:172599",
+    "titolo": "6 · Marchio",
+    "xid": "24036:172600",
+    "testo": "Il marchio «Crescere sostenibili» è grigio di proposito, perché è deprecato."
+   },
+   {
+    "tid": "24036:172602",
+    "titolo": "7 · Copyright",
+    "xid": "24036:172603",
+    "testo": "Il copyright e i link legali, con 8 px fra le righe."
+   }
+  ],
+  "props": [
+   "area : VARIANT [pubblica]",
+   "breakpoint : VARIANT [xs|sm|md]"
+  ]
+ },
+ {
+  "id": "24036:172604",
+  "page": "Footer",
+  "key": "footer-accordion-item",
+  "set": "14246:119148",
+  "desc": {
+   "id": "24036:172614",
+   "t": "La voce dell’accordion del footer, chiusa e aperta."
+  },
+  "parts": [
+   {
+    "tid": "24036:172715",
+    "titolo": "1 · Segno",
+    "xid": "24036:172716",
+    "testo": "Il segno nero di 24×24 px sta a sinistra: più da chiusa, meno con `state=open`."
+   },
+   {
+    "tid": "24036:172718",
+    "titolo": "2 · Label",
+    "xid": "24036:172719",
+    "testo": "La label è Regular 16/20, a 24 px dal bordo sinistro. Il testo si scrive nella property `label`."
+   },
+   {
+    "tid": "24036:172721",
+    "titolo": "3 · Slot Items",
+    "xid": "24036:172722",
+    "testo": "Lo slot `Items` contiene i `footer-link` del gruppo, con 8 px sopra e 16 px sotto. Si vede solo con `state=open`."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "Items : SLOT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [closed|open]"
+  ]
+ },
+ {
+  "id": "24036:172723",
+  "page": "Footer",
+  "key": "footer-link",
+  "set": "18086:4848",
+  "desc": {
+   "id": "24036:172733",
+   "t": "Il link di una colonna del footer."
+  },
+  "parts": [
+   {
+    "tid": "24036:172805",
+    "titolo": "1 · Label",
+    "xid": "24036:172806",
+    "testo": "La label è Regular 14/22. Il testo si scrive nella property `Label`."
+   },
+   {
+    "tid": "24036:172808",
+    "titolo": "2 · Riga",
+    "xid": "24036:172809",
+    "testo": "La riga è alta 36 px, con 7 px sopra e sotto. Va nelle colonne del footer o nello slot `Items` di `footer-accordion-item`."
+   }
+  ],
+  "props": [
+   "Label : TEXT"
+  ]
+ },
+ {
+  "id": "24036:172810",
+  "page": "Footer",
+  "key": "footer-social-link",
+  "set": "18087:4869",
+  "desc": {
+   "id": "24036:172820",
+   "t": "Il link a un canale social del footer, con `network=facebook`, `linkedin` e `instagram`."
+  },
+  "parts": [
+   {
+    "tid": "24036:172902",
+    "titolo": "1 · Disco",
+    "xid": "24036:172903",
+    "testo": "Il disco è blu primario, 32×32 px, con il simbolo bianco del canale."
+   },
+   {
+    "tid": "24036:172905",
+    "titolo": "2 · Canale",
+    "xid": "24036:172906",
+    "testo": "L’asse `network` sceglie fra `facebook`, `twitter`, `linkedin`, `youtube` e `instagram`."
+   }
+  ],
+  "props": [
+   "network : VARIANT [facebook|twitter|linkedin|youtube|instagram]"
+  ]
+ },
+ {
+  "id": "24036:172907",
+  "page": "Footer",
+  "key": ".footer-social-bar",
+  "set": "18087:4936",
+  "desc": {
+   "id": "24036:172917",
+   "t": "La barra dei canali social del footer, con `layout=horizontal` e `layout=horizontal-padded`."
+  },
+  "parts": [
+   {
+    "tid": "24036:173035",
+    "titolo": "1 · Canale",
+    "xid": "24036:173036",
+    "testo": "Lo slot `Items` accoglie da uno a cinque `footer-social-link`."
+   },
+   {
+    "tid": "24036:173038",
+    "titolo": "2 · Spaziatura",
+    "xid": "24036:173039",
+    "testo": "I canali stanno a 10 px fra loro in riga e a 6 px in colonna, con `layout=vertical`."
+   },
+   {
+    "tid": "24036:173041",
+    "titolo": "3 · Padding",
+    "xid": "24036:173042",
+    "testo": "Con `layout=horizontal-padded` la barra ha 16 px sopra e 10 px sotto."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "layout : VARIANT [vertical|horizontal|horizontal-padded]"
+  ]
+ },
+ {
+  "id": "23848:443",
+  "page": "Tabs",
+  "key": "tab",
+  "set": "11796:1734",
+  "desc": {
+   "id": "23848:453",
+   "t": "La barra dei tab, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:664",
+    "titolo": "1 · Tab item",
+    "xid": "23848:665",
+    "testo": "Ogni tab è un `tab-tab-item` nello slot `Items`, con 12 px di padding sopra e sotto e 20 px ai lati."
+   },
+   {
+    "tid": "23848:667",
+    "titolo": "2 · Label",
+    "xid": "23848:668",
+    "testo": "La label è 16 px, blu primario. Il tab selezionato ha sotto un filetto blu da 3 px."
+   },
+   {
+    "tid": "23848:670",
+    "titolo": "3 · Filetto",
+    "xid": "23848:671",
+    "testo": "Un filetto grigio da 1 px corre sotto tutta la barra. L’asse `align` cambia l’allineamento dei tab."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "align : VARIANT [default|distributed]"
+  ]
+ },
+ {
+  "id": "24036:167285",
+  "page": "Tabs",
+  "key": "tab-tab-item",
+  "set": "2442:24153",
+  "desc": {
+   "id": "24036:167295",
+   "t": "Il singolo tab, selezionato e a riposo."
+  },
+  "parts": [
+   {
+    "tid": "24036:167388",
+    "titolo": "1 · Label",
+    "xid": "24036:167389",
+    "testo": "La label è blu primario, 16/23, e passa in Semibold da selezionata. Il testo si scrive nella property `Label`."
+   },
+   {
+    "tid": "24036:167391",
+    "titolo": "2 · Indicatore",
+    "xid": "24036:167392",
+    "testo": "Con `tab state=selected` compare sotto il tab un filetto blu da 3 px."
+   },
+   {
+    "tid": "24036:167394",
+    "titolo": "3 · Container",
+    "xid": "24036:167395",
+    "testo": "Il container ha 12 px di padding sopra e sotto e 20 px ai lati. `Has Icon` accende l’icona a sinistra, `Icon Type` la sceglie."
+   }
+  ],
+  "props": [
+   "Has Icon : BOOLEAN",
+   "Icon Type : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "Label : TEXT",
+   "Target : TEXT",
+   "Control ID : TEXT",
+   "tab state : VARIANT [default|selected|hover]"
+  ]
+ },
+ {
+  "id": "24036:167396",
+  "page": "Tabs",
+  "key": ".tab-line",
+  "set": "2442:24159",
+  "desc": {
+   "id": "24036:167406",
+   "t": "Il filetto di base della barra dei tab."
+  },
+  "parts": [
+   {
+    "tid": "24036:167474",
+    "titolo": "1 · Filetto",
+    "xid": "24036:167475",
+    "testo": "Il filetto è grigio, alto 1 px, e corre per tutta la larghezza della barra."
+   },
+   {
+    "tid": "24036:167477",
+    "titolo": "2 · Uso",
+    "xid": "24036:167478",
+    "testo": "È già dentro `tab` e non si usa da solo."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "23848:672",
+  "page": "Tabs",
+  "key": "tab-vertical",
+  "set": "11314:461",
+  "desc": {
+   "id": "23848:682",
+   "t": "La colonna dei tab verticali, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:830",
+    "titolo": "1 · Voce selezionata",
+    "xid": "23848:831",
+    "testo": "La voce selezionata ha il fondo azzurro e raggio 8 px."
+   },
+   {
+    "tid": "23848:833",
+    "titolo": "2 · Voce",
+    "xid": "23848:834",
+    "testo": "Ogni voce è un `tab-vertical-item` alto 40 px."
+   },
+   {
+    "tid": "23848:836",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:837",
+    "testo": "Lo slot `Items` tiene le voci in colonna, a 8 px l’una dall’altra."
+   }
+  ],
+  "props": [
+   "Items : SLOT"
+  ]
+ },
+ {
+  "id": "24036:167479",
+  "page": "Tabs",
+  "key": "tab-vertical-item",
+  "set": "11314:454",
+  "desc": {
+   "id": "24036:167489",
+   "t": "La voce di `tab-vertical`: attiva, a riposo e in hover."
+  },
+  "parts": [
+   {
+    "tid": "24036:167578",
+    "titolo": "1 · Pallino",
+    "xid": "24036:167579",
+    "testo": "Con `state=active` compare a sinistra un pallino blu, in uno spazio di 28 px."
+   },
+   {
+    "tid": "24036:167581",
+    "titolo": "2 · Label",
+    "xid": "24036:167582",
+    "testo": "La label è Semibold 16/24. Il testo si scrive nella property `label`."
+   },
+   {
+    "tid": "24036:167584",
+    "titolo": "3 · Container",
+    "xid": "24036:167585",
+    "testo": "La voce è alta 40 px, con raggio 8 px. Il fondo è azzurro con `state=hover` e `active`, trasparente con `default`."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|hover|active]"
+  ]
+ },
+ {
+  "id": "23848:1264",
+  "page": "Drilldown menu",
+  "key": "drilldown-menu",
+  "set": "18118:2971",
+  "desc": {
+   "id": "23848:1274",
+   "t": "Il drilldown menu con un livello, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1394",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1395",
+    "testo": "Il titolo è Bold 22/30, con 24 px di padding ai lati."
+   },
+   {
+    "tid": "23848:1397",
+    "titolo": "2 · Voce",
+    "xid": "23848:1398",
+    "testo": "Ogni voce è un `drilldown-item` alto 40 px; quella selezionata ha il fondo azzurro."
+   },
+   {
+    "tid": "23848:1400",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:1401",
+    "testo": "Lo slot `Items` tiene le voci del livello a 2 px l’una dall’altra."
+   },
+   {
+    "tid": "23848:1403",
+    "titolo": "4 · Livello",
+    "xid": "23848:1404",
+    "testo": "Ogni livello è un `drilldown-layer` su fondo bianco, con 16 px fra titolo e voci. Il menu mette i livelli in fila nello slot `Layers`."
+   }
+  ],
+  "props": [
+   "Heading : TEXT",
+   "Items : SLOT",
+   "Sections : SLOT",
+   "content : VARIANT [custom|root|category|detail|sections]"
+  ]
+ },
+ {
+  "id": "24036:171970",
+  "page": "Drilldown menu",
+  "key": "drilldown-layer",
+  "set": "18118:2971",
+  "desc": {
+   "id": "24036:171980",
+   "t": "Un livello del drilldown menu, con `content=custom`, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:172078",
+    "titolo": "1 · Heading",
+    "xid": "24036:172079",
+    "testo": "Il titolo è Bold 22/30 e si scrive nella property `Heading`."
+   },
+   {
+    "tid": "24036:172081",
+    "titolo": "2 · Slot Items",
+    "xid": "24036:172082",
+    "testo": "Lo slot `Items` contiene i `drilldown-item` del livello, a 2 px l’uno dall’altro."
+   },
+   {
+    "tid": "24036:172084",
+    "titolo": "3 · Contenuto",
+    "xid": "24036:172085",
+    "testo": "L’asse `content` sceglie il livello: `root`, `category` o `detail`. Con `sections` si usa lo slot `Sections`, con `custom` si compone liberamente."
+   }
+  ],
+  "props": [
+   "Heading : TEXT",
+   "Items : SLOT",
+   "Sections : SLOT",
+   "content : VARIANT [custom|root|category|detail|sections]"
+  ]
+ },
+ {
+  "id": "24036:176657",
+  "page": "Drilldown menu",
+  "key": "drilldown-section",
+  "set": "23662:3482",
+  "desc": {
+   "id": "24036:176667",
+   "t": "La sezione del drilldown menu, con `tone=default` e `tone=dashboard`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176763",
+    "titolo": "1 · Slot Objects",
+    "xid": "24036:176764",
+    "testo": "Lo slot `Objects` contiene i `drilldown-section-obj`, ognuno con un gruppo di voci."
+   },
+   {
+    "tid": "24036:176766",
+    "titolo": "2 · Tono",
+    "xid": "24036:176767",
+    "testo": "L’asse `tone` sceglie la resa della sezione: `default`, `dashboard` o `detail`."
+   }
+  ],
+  "props": [
+   "Objects : SLOT",
+   "tone : VARIANT [default|dashboard|detail]"
+  ]
+ },
+ {
+  "id": "24036:176567",
+  "page": "Drilldown menu",
+  "key": "drilldown-section-obj",
+  "set": "23662:3445",
+  "desc": {
+   "id": "24036:176577",
+   "t": "Un gruppo di voci del drilldown menu con il suo titolo, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176652",
+    "titolo": "1 · Heading",
+    "xid": "24036:176653",
+    "testo": "Il titolo è Bold 22/30 e si scrive nella property `Heading`. Con `heading=h4` è più piccolo, con `none` sparisce."
+   },
+   {
+    "tid": "24036:176655",
+    "titolo": "2 · Slot Content",
+    "xid": "24036:176656",
+    "testo": "Lo slot `Content` contiene i `drilldown-item` del gruppo, a 2 px l’uno dall’altro, con 16 px sotto il gruppo."
+   }
+  ],
+  "props": [
+   "Content : SLOT",
+   "Heading : TEXT",
+   "heading : VARIANT [h3|h4|none]"
+  ]
+ },
+ {
+  "id": "24036:176477",
+  "page": "Drilldown menu",
+  "key": "drilldown-item",
+  "set": "11316:81026",
+  "desc": {
+   "id": "24036:176487",
+   "t": "La voce del drilldown menu, a riposo e aperta, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176559",
+    "titolo": "1 · Label",
+    "xid": "24036:176560",
+    "testo": "La label è Semibold 16/24. Il testo si scrive nella property `label`."
+   },
+   {
+    "tid": "24036:176562",
+    "titolo": "2 · Chevron",
+    "xid": "24036:176563",
+    "testo": "La freccia di 24 px apre il livello successivo. Con `chevron=no` sparisce."
+   },
+   {
+    "tid": "24036:176565",
+    "titolo": "3 · Stato",
+    "xid": "24036:176566",
+    "testo": "Con `state=active` la voce è aperta e ha il fondo; `state=hover` mostra la voce al passaggio del mouse."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|hover|active]",
+   "chevron : VARIANT [yes|no]"
+  ]
+ },
+ {
+  "id": "24036:178863",
+  "page": "Drilldown menu",
+  "key": "drilldown-separator",
+  "set": "11317:460",
+  "desc": {
+   "id": "24036:178873",
+   "t": "Il separatore con label del drilldown menu, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178939",
+    "titolo": "1 · Filetto",
+    "xid": "24036:178940",
+    "testo": "Il filetto da 1 px corre per tutta la larghezza, con 16 px di margine ai lati."
+   },
+   {
+    "tid": "24036:178942",
+    "titolo": "2 · Label",
+    "xid": "24036:178943",
+    "testo": "La label è Regular 14/20 e sta sopra il filetto. Il testo si scrive nella property `Label`."
+   }
+  ],
+  "props": [
+   "Label : TEXT"
+  ]
+ },
+ {
+  "id": "23848:1150",
+  "page": "Offcanvas",
+  "key": "offcanvas",
+  "set": "11315:454",
+  "desc": {
+   "id": "23848:1160",
+   "t": "Il pannello laterale `offcanvas`, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1253",
+    "titolo": "1 · Titolo",
+    "xid": "23848:1254",
+    "testo": "Il titolo è Bold 28/42 e si accende con la property `show-intro`."
+   },
+   {
+    "tid": "23848:1256",
+    "titolo": "2 · Blocco",
+    "xid": "23848:1257",
+    "testo": "Ogni blocco è un `side-offcanvas-obj` su fondo grigio chiaro con raggio 8 px, negli slot `Primary items` e `Secondary items`."
+   },
+   {
+    "tid": "23848:1259",
+    "titolo": "3 · Chiusura",
+    "xid": "23848:1260",
+    "testo": "L’icona di chiusura di 24 px si accende con `close-icon`; la property `close-disc` la mette in un cerchio."
+   },
+   {
+    "tid": "23848:1262",
+    "titolo": "4 · Pannello",
+    "xid": "23848:1263",
+    "testo": "Il pannello è bianco e largo 414 px."
+   }
+  ],
+  "props": [
+   "Primary items : SLOT",
+   "Secondary items : SLOT",
+   "show-intro : BOOLEAN",
+   "show-panel-1 : BOOLEAN",
+   "show-back : BOOLEAN",
+   "close-icon : BOOLEAN",
+   "close-disc : BOOLEAN",
+   "Profile name : TEXT",
+   "Profile level : TEXT"
+  ]
+ },
+ {
+  "id": "24036:180609",
+  "page": "Offcanvas",
+  "key": "offcanvas-assistenza-content",
+  "set": "17323:1630",
+  "desc": {
+   "id": "24036:180619",
+   "t": "Il contenuto del pannello «Assistenza», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181342",
+    "titolo": "1 · Titolo",
+    "xid": "24036:181343",
+    "testo": "Il titolo del pannello è Bold 28/42."
+   },
+   {
+    "tid": "24036:181345",
+    "titolo": "2 · Approfondimenti",
+    "xid": "24036:181346",
+    "testo": "Due `.offcanvas-item` contengono ognuna un `panel` con `tone=basic`, con un accordion e dei link."
+   },
+   {
+    "tid": "24036:181348",
+    "titolo": "3 · Canali",
+    "xid": "24036:181349",
+    "testo": "Tre `card-wizard` in `tone=basic`, una per `.offcanvas-item`, stanno a 24 px l’una dall’altra."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:179036",
+  "page": "Offcanvas",
+  "key": "offcanvas-sites-panel-0",
+  "set": "17343:115630",
+  "desc": {
+   "id": "24036:179046",
+   "t": "Il contenuto del pannello «I nostri siti», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:179129",
+    "titolo": "1 · Titolo",
+    "xid": "24036:179130",
+    "testo": "Il titolo del pannello è Bold 28/42."
+   },
+   {
+    "tid": "24036:179132",
+    "titolo": "2 · Voci",
+    "xid": "24036:179133",
+    "testo": "Una `.offcanvas-item` contiene le `.menu-navigazione-item`, a 2 px l’una dall’altra."
+   },
+   {
+    "tid": "24036:179135",
+    "titolo": "3 · Sito corrente",
+    "xid": "24036:179136",
+    "testo": "La voce del sito in cui ci si trova ha `state=active`."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:181350",
+  "page": "Offcanvas",
+  "key": "offcanvas-bacheca-content",
+  "set": "17337:2631",
+  "desc": {
+   "id": "24036:181360",
+   "t": "Il contenuto del pannello «Bacheca», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181506",
+    "titolo": "1 · Titolo",
+    "xid": "24036:181507",
+    "testo": "Il titolo del pannello è Bold 28/42."
+   },
+   {
+    "tid": "24036:181509",
+    "titolo": "2 · CTA",
+    "xid": "24036:181510",
+    "testo": "La CTA è un `button-solid` primario in `Size=xs`."
+   },
+   {
+    "tid": "24036:181512",
+    "titolo": "3 · Azioni",
+    "xid": "24036:181513",
+    "testo": "Due `button-default` in `Size=xs`, Elimina e l’ordinamento, stanno sopra i messaggi."
+   },
+   {
+    "tid": "24036:181515",
+    "titolo": "4 · Messaggi",
+    "xid": "24036:181516",
+    "testo": "I messaggi stanno uno sotto l’altro, ognuno in un tile."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:181517",
+  "page": "Offcanvas",
+  "key": "offcanvas-profilo-content",
+  "set": "17341:2698",
+  "desc": {
+   "id": "24036:181527",
+   "t": "Il contenuto del pannello «Profilo», mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:181648",
+    "titolo": "1 · Intro",
+    "xid": "24036:181649",
+    "testo": "Il testo di apertura è Regular 16/24."
+   },
+   {
+    "tid": "24036:181651",
+    "titolo": "2 · Profilo",
+    "xid": "24036:181652",
+    "testo": "Il link al profilo è un `link` con l’icona a destra."
+   },
+   {
+    "tid": "24036:181654",
+    "titolo": "3 · Consulente",
+    "xid": "24036:181655",
+    "testo": "Un `box-summary` presenta il consulente, i suoi contatti e il link per prendere un appuntamento."
+   },
+   {
+    "tid": "24036:181657",
+    "titolo": "4 · Esci",
+    "xid": "24036:181658",
+    "testo": "Il link per uscire è un `link` con l’icona a sinistra, in fondo al pannello."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:171031",
+  "page": "Offcanvas",
+  "key": ".menu-navigazione-item",
+  "set": "14808:117170",
+  "desc": {
+   "id": "24036:171041",
+   "t": "La voce del menu «I nostri siti», a riposo e attiva, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171121",
+    "titolo": "1 · Label",
+    "xid": "24036:171122",
+    "testo": "La label è Semibold 16/24."
+   },
+   {
+    "tid": "24036:171124",
+    "titolo": "2 · Voce attiva",
+    "xid": "24036:171125",
+    "testo": "Con `state=active` la voce indica il sito corrente, con fondo e raggio 8 px. L’asse `hover` mostra la voce al passaggio del mouse."
+   },
+   {
+    "tid": "24036:171127",
+    "titolo": "3 · Focus",
+    "xid": "24036:171128",
+    "testo": "La property `Focus Ring` accende l’anello di focus da tastiera."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|active]",
+   "hover : VARIANT [no|yes]"
+  ]
+ },
+ {
+  "id": "23848:38",
+  "page": "Wayfinding",
+  "key": ".breadcrumbs",
+  "set": "6255:190657",
+  "desc": {
+   "id": "23848:48",
+   "t": "Il breadcrumb, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:155",
+    "titolo": "1 · Voce",
+    "xid": "23848:156",
+    "testo": "Ogni voce è una `.breadcrumbs-item` Semibold 14/24, seguita da « / ». Con `first=true` la voce non ha il separatore davanti."
+   },
+   {
+    "tid": "23848:158",
+    "titolo": "2 · Voce corrente",
+    "xid": "23848:159",
+    "testo": "Con `current=true` la voce indica la pagina in cui ci si trova e non è un link."
+   },
+   {
+    "tid": "23848:161",
+    "titolo": "3 · Slot Items",
+    "xid": "23848:162",
+    "testo": "Lo slot `Items` tiene le voci in riga, con 8 px sotto. Con `trim=clamp` la voce lunga viene troncata."
+   }
+  ],
+  "props": [
+   "Items : SLOT"
+  ]
+ },
+ {
+  "id": "24036:176381",
+  "page": "Wayfinding",
+  "key": ".breadcrumbs-item",
+  "set": "11805:1531",
+  "desc": {
+   "id": "24036:176391",
+   "t": "Le voci del breadcrumb, prima, intermedia e corrente, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176466",
+    "titolo": "1 · Label",
+    "xid": "24036:176467",
+    "testo": "La label è Semibold 14/24 e si scrive nella property `label`. Con `first=true` la prima voce non ha il separatore."
+   },
+   {
+    "tid": "24036:176469",
+    "titolo": "2 · Separatore",
+    "xid": "24036:176470",
+    "testo": "Il separatore divide la voce dalla precedente."
+   },
+   {
+    "tid": "24036:176472",
+    "titolo": "3 · Voce corrente",
+    "xid": "24036:176473",
+    "testo": "Con `current=true` la voce indica la pagina aperta ed è preceduta dalla freccia."
+   },
+   {
+    "tid": "24036:176475",
+    "titolo": "4 · Troncamento",
+    "xid": "24036:176476",
+    "testo": "Con `trim=clamp` una voce lunga viene troncata; con `trim=dots` è sostituita dai puntini."
+   }
+  ],
+  "props": [
+   "label : TEXT",
+   "Focus Ring : BOOLEAN",
+   "current : VARIANT [false|true]",
+   "first : VARIANT [true|false]",
+   "trim : VARIANT [false|clamp|dots]"
+  ]
+ },
+ {
+  "id": "23848:294",
+  "page": "Wayfinding",
+  "key": "pagination",
+  "set": "2250:10427",
+  "desc": {
+   "id": "23848:304",
+   "t": "La paginazione, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:432",
+    "titolo": "1 · Numero",
+    "xid": "23848:433",
+    "testo": "Ogni numero è una `.pagination-item` di 33×35 px con raggio 8 px, a 4 px dalla successiva."
+   },
+   {
+    "tid": "23848:435",
+    "titolo": "2 · Pagina corrente",
+    "xid": "23848:436",
+    "testo": "Con `state=active` il numero è bianco su fondo blu primario."
+   },
+   {
+    "tid": "23848:438",
+    "titolo": "3 · Freccia",
+    "xid": "23848:439",
+    "testo": "Il `.pagination-control` porta alla pagina precedente o successiva."
+   },
+   {
+    "tid": "23848:441",
+    "titolo": "4 · Estremi",
+    "xid": "23848:442",
+    "testo": "Le property `has-first` e `has-last` accendono «prima» in testa e «dopo» in coda."
+   }
+  ],
+  "props": [
+   "has-first : BOOLEAN",
+   "has-last : BOOLEAN"
+  ]
+ },
+ {
+  "id": "24036:171241",
+  "page": "Wayfinding",
+  "key": ".pagination-control",
+  "set": "2250:10390",
+  "desc": {
+   "id": "24036:171251",
+   "t": "Le frecce della paginazione, attive e disabilitate, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171337",
+    "titolo": "1 · Freccia",
+    "xid": "24036:171338",
+    "testo": "La freccia indica la direzione, scelta con l’asse `versus`: `back` o `forwards`."
+   },
+   {
+    "tid": "24036:171340",
+    "titolo": "2 · Box",
+    "xid": "24036:171341",
+    "testo": "Il box misura 33×35 px, con raggio 8 px, come i numeri di pagina."
+   },
+   {
+    "tid": "24036:171343",
+    "titolo": "3 · Disabilitata",
+    "xid": "24036:171344",
+    "testo": "Con `state=disabled` la freccia è spenta, sulla prima o sull’ultima pagina."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "versus : VARIANT [back|forwards]",
+   "state : VARIANT [default|disabled]"
+  ]
+ },
+ {
+  "id": "24036:171345",
+  "page": "Wayfinding",
+  "key": ".pagination-item",
+  "set": "2250:10234",
+  "desc": {
+   "id": "24036:171355",
+   "t": "Il numero di pagina nei quattro stati, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171445",
+    "titolo": "1 · Numero",
+    "xid": "24036:171446",
+    "testo": "Il numero di pagina è Regular 16 px."
+   },
+   {
+    "tid": "24036:171448",
+    "titolo": "2 · Hover",
+    "xid": "24036:171449",
+    "testo": "Con `state=hover` mostra il numero al passaggio del mouse."
+   },
+   {
+    "tid": "24036:171451",
+    "titolo": "3 · Pagina corrente",
+    "xid": "24036:171452",
+    "testo": "Con `state=active` indica la pagina aperta."
+   },
+   {
+    "tid": "24036:171454",
+    "titolo": "4 · Disabilitata",
+    "xid": "24036:171455",
+    "testo": "Con `state=disabled` il numero non è cliccabile."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|active|hover|disabled]"
+  ]
+ },
+ {
+  "id": "23848:163",
+  "page": "Wayfinding",
+  "key": "list-content",
+  "set": "587:4441",
+  "desc": {
+   "id": "23848:173",
+   "t": "L’elenco `list-content` «I nostri siti», mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:283",
+    "titolo": "1 · Voce",
+    "xid": "23848:284",
+    "testo": "Ogni voce è una `list-content-item` con padding 8 px; quella selezionata ha il fondo azzurro."
+   },
+   {
+    "tid": "23848:286",
+    "titolo": "2 · Icona",
+    "xid": "23848:287",
+    "testo": "L’icona di 24×24 px si sceglie con la property `icon-variant`."
+   },
+   {
+    "tid": "23848:289",
+    "titolo": "3 · Testo",
+    "xid": "23848:290",
+    "testo": "Il testo è Semibold 16/24, blu primario, e si scrive nella property `label`."
+   },
+   {
+    "tid": "23848:292",
+    "titolo": "4 · Slot Items",
+    "xid": "23848:293",
+    "testo": "Lo slot `Items` tiene le voci a 8 px l’una dall’altra."
+   }
+  ],
+  "props": [
+   "items : SLOT",
+   "breakpoint : VARIANT [lg-md-sm]"
+  ]
+ },
+ {
+  "id": "24036:176289",
+  "page": "Wayfinding",
+  "key": "list-content-item",
+  "set": "590:5096",
+  "desc": {
+   "id": "24036:176299",
+   "t": "La voce dell’indice dei contenuti, a riposo e selezionata, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:176373",
+    "titolo": "1 · Icona",
+    "xid": "24036:176374",
+    "testo": "Il pallino di 24 px segna la voce selezionata e sta 4 px prima della label. La property `icon-variant` cambia l’icona."
+   },
+   {
+    "tid": "24036:176376",
+    "titolo": "2 · Label",
+    "xid": "24036:176377",
+    "testo": "La label è un link Semibold 16/24. Il testo si scrive nella property `label`."
+   },
+   {
+    "tid": "24036:176379",
+    "titolo": "3 · Selezionata",
+    "xid": "24036:176380",
+    "testo": "Con `state=selected` la voce della sezione in vista ha il fondo; `state=hover` mostra il passaggio del mouse."
+   }
+  ],
+  "props": [
+   "icon-variant : INSTANCE_SWAP",
+   "label : TEXT",
+   "Focus Ring : BOOLEAN",
+   "state : VARIANT [default|hover|selected]"
+  ]
+ },
+ {
+  "id": "23848:1405",
+  "page": "Wayfinding",
+  "key": "navigation-lever-strip",
+  "set": "18103:7446",
+  "desc": {
+   "id": "23848:1415",
+   "t": "La riga di pill filtro `navigation-lever-strip`, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1562",
+    "titolo": "1 · Lever",
+    "xid": "23848:1563",
+    "testo": "Ogni lever è un `navigation-lever-item`, cioè la pill di un link-lever."
+   },
+   {
+    "tid": "23848:1565",
+    "titolo": "2 · Slot Items",
+    "xid": "23848:1566",
+    "testo": "Lo slot `Items` tiene le lever in riga, a 8 px l’una dall’altra."
+   },
+   {
+    "tid": "23848:1568",
+    "titolo": "3 · Scorrimento",
+    "xid": "23848:1569",
+    "testo": "Con `overflow=auto` la riga scorre in orizzontale. La property `mode-center` la centra."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "mode-center : BOOLEAN",
+   "overflow : VARIANT [auto]"
+  ]
+ },
+ {
+  "id": "24036:178772",
+  "page": "Wayfinding",
+  "key": "navigation-lever-item",
+  "set": "18130:2973",
+  "desc": {
+   "id": "24036:178782",
+   "t": "La lever della navigazione a lever, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:178858",
+    "titolo": "1 · Label",
+    "xid": "24036:178859",
+    "testo": "La label è Semibold 14 px."
+   },
+   {
+    "tid": "24036:178861",
+    "titolo": "2 · Pill",
+    "xid": "24036:178862",
+    "testo": "La pill ha il bordo e va dentro `navigation-lever-strip`, una per voce."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "23848:1570",
+  "page": "Social",
+  "key": "social-bar",
+  "set": "11303:80965",
+  "desc": {
+   "id": "23848:1580",
+   "t": "La barra di condivisione `social-bar`, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23848:1677",
+    "titolo": "1 · Invito",
+    "xid": "23848:1678",
+    "testo": "Il testo che invita a condividere è Regular 16/24."
+   },
+   {
+    "tid": "23848:1680",
+    "titolo": "2 · Canale",
+    "xid": "23848:1681",
+    "testo": "Ogni canale è un cerchio blu primario di 32 px con l’icona bianca."
+   },
+   {
+    "tid": "23848:1683",
+    "titolo": "3 · Riga",
+    "xid": "23848:1684",
+    "testo": "Le parti stanno a 6 px l’una dall’altra, con 10 px sopra e sotto."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:171561",
+  "page": "Social",
+  "key": ".social-icons",
+  "set": "2993:2104",
+  "desc": {
+   "id": "24036:171571",
+   "t": "Le icone social nelle sei varianti, mostrate a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:171659",
+    "titolo": "1 · Logo",
+    "xid": "24036:171660",
+    "testo": "L’icona del canale misura 24 px e si sceglie con l’asse `social-media`."
+   },
+   {
+    "tid": "24036:171662",
+    "titolo": "2 · Disco",
+    "xid": "24036:171663",
+    "testo": "Il disco pieno misura 32 px; c’è anche per la mail."
+   }
+  ],
+  "props": [
+   "social-media : VARIANT [facebook|twitter|linkedin|instagram|youtube|mail]"
+  ]
+ },
+ {
+  "id": "23840:1272",
+  "page": "Modals",
+  "key": "modal",
+  "set": "2610:35267",
+  "desc": {
+   "id": "23840:1282",
+   "t": "La modal nella variante `sm-md-lg`, con header, contenuto e azioni sopra l’overlay."
+  },
+  "parts": [
+   {
+    "tid": "23840:1413",
+    "titolo": "1 · Header",
+    "xid": "23840:1414",
+    "testo": "L’header ha il fondo giallo Poste, il titolo e la chiusura. La property `show-header` lo spegne."
+   },
+   {
+    "tid": "23840:1416",
+    "titolo": "2 · Slot Body",
+    "xid": "23840:1417",
+    "testo": "Lo slot `Body` contiene il testo della modal, con 40 px sopra."
+   },
+   {
+    "tid": "23840:1419",
+    "titolo": "3 · Slot Actions",
+    "xid": "23840:1420",
+    "testo": "Lo slot `Actions` contiene i bottoni della modal."
+   },
+   {
+    "tid": "23840:1422",
+    "titolo": "4 · Finestra",
+    "xid": "23840:1423",
+    "testo": "La finestra è un box bianco con raggio 6 px. L’ombra è più corta a xs e più ampia da sm."
+   },
+   {
+    "tid": "23840:1425",
+    "titolo": "5 · Overlay",
+    "xid": "23840:1426",
+    "testo": "L’overlay è un velo nero al 50% su tutta la pagina."
+   }
+  ],
+  "props": [
+   "show-header : BOOLEAN",
+   "Body : SLOT",
+   "Actions : SLOT",
+   "size : VARIANT [default|lg]",
+   "basic : VARIANT [false|true]",
+   "breakpoint : VARIANT [xs|sm-md-lg|md-lg]"
+  ]
+ },
+ {
+  "id": "24036:168832",
+  "page": "Modals",
+  "key": ".modal-header",
+  "set": "11964:70",
+  "desc": {
+   "id": "24036:168842",
+   "t": "L’header della modal nelle due varianti, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168928",
+    "titolo": "1 · Titolo",
+    "xid": "24036:168929",
+    "testo": "Il titolo è Bold 26 px e si scrive nella property `title`. Con un titolo lungo l’header cresce in altezza."
+   },
+   {
+    "tid": "24036:168931",
+    "titolo": "2 · Chiusura",
+    "xid": "24036:168932",
+    "testo": "L’icona di chiusura di 24 px sta in alto a destra."
+   },
+   {
+    "tid": "24036:168934",
+    "titolo": "3 · Header",
+    "xid": "24036:168935",
+    "testo": "Con `kind=default` l’header ha il fondo giallo e un filetto sotto, con 16 px di padding sopra e sotto e 24 px ai lati."
+   },
+   {
+    "tid": "24036:168937",
+    "titolo": "4 · Header basic",
+    "xid": "24036:168938",
+    "testo": "Con `kind=basic` non ha fondo, e al posto del titolo mostra un testo Regular 16/24."
+   }
+  ],
+  "props": [
+   "title : TEXT",
+   "kind : VARIANT [default|basic]"
+  ]
+ },
+ {
+  "id": "23840:1166",
+  "page": "Popovers",
+  "key": "popover",
+  "set": "22645:162",
+  "desc": {
+   "id": "23840:1176",
+   "t": "Il popover, con il testo e la freccia."
+  },
+  "parts": [
+   {
+    "tid": "23840:1264",
+    "titolo": "1 · Box",
+    "xid": "23840:1265",
+    "testo": "Il box è grigio scuro, con raggio 6 px, e ha attorno un bordo nero semitrasparente."
+   },
+   {
+    "tid": "23840:1267",
+    "titolo": "2 · Testo",
+    "xid": "23840:1268",
+    "testo": "Il testo è Regular 14/20, bianco. La property `has-title` accende un titolo sopra."
+   },
+   {
+    "tid": "23840:1270",
+    "titolo": "3 · Freccia",
+    "xid": "23840:1271",
+    "testo": "La freccia è un triangolo di 20×10 px sul lato scelto con l’asse `placement`: `top`, `bottom`, `left` o `right`."
+   }
+  ],
+  "props": [
+   "has-title : BOOLEAN",
+   "Title : TEXT",
+   "Content : TEXT",
+   "placement : VARIANT [top|bottom|left|right]"
+  ]
+ },
+ {
+  "id": "24036:168939",
+  "page": "Scrim",
+  "key": ".scrim",
+  "set": "16361:111170",
+  "desc": {
+   "id": "24036:168949",
+   "t": "Il velo scuro sotto un livello sovrapposto, nelle due varianti."
+  },
+  "parts": [
+   {
+    "tid": "24036:169021",
+    "titolo": "1 · Scrim offcanvas",
+    "xid": "24036:169022",
+    "testo": "Con `type=offcanvas` è il velo dietro il pannello offcanvas."
+   },
+   {
+    "tid": "24036:169024",
+    "titolo": "2 · Scrim modal",
+    "xid": "24036:169025",
+    "testo": "Con `type=modal` è il velo dietro la modal, che lo contiene già. È qui solo come documentazione e non si usa da solo."
+   }
+  ],
+  "props": [
+   "type : VARIANT [offcanvas|modal]"
+  ]
+ }
+]

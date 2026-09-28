@@ -1,0 +1,232 @@
+[
+  {
+    "guida": "accordion",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-header-pills",
+          "valori": {
+            "has check icon": true,
+            "title": "Dati del mittente"
+          },
+          "larghezza": 520
+        },
+        {
+          "set": "accordion-header-pills",
+          "valori": {
+            "has check icon": false,
+            "title": "Dati del destinatario"
+          },
+          "larghezza": 520
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Due accordion-header-pills (titolo grande, check sul primo)."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "pills",
+            "label": "Dati del mittente",
+            "has check": true
+          },
+          "larghezza": 520
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "pills",
+            "label": "Dati del destinatario"
+          },
+          "larghezza": 520
+        }
+      ],
+      "gap": 16
+    },
+    "nota": "Gli stessi due step come accordion-item presentation=pills: titolo piccolo, misure della lista."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quali documenti servono?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Un documento di identità valido e il codice fiscale."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "standard",
+            "label": "Quanto costa?"
+          },
+          "larghezza": 520
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "standard",
+            "label": "Dove posso richiederlo?"
+          },
+          "larghezza": 520
+        }
+      ],
+      "gap": 0
+    },
+    "nota": "Tre item, il primo aperto."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quali documenti servono?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Un documento di identità valido e il codice fiscale."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quanto costa?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Dove posso richiederlo?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "In ogni Ufficio Postale o dall’app BancoPosta."
+          }
+        }
+      ],
+      "gap": 0
+    },
+    "nota": "Gli stessi tre item tutti aperti."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 2,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "standard",
+            "label": "Quali documenti servono?"
+          },
+          "larghezza": 520
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quanto costa?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "standard",
+            "label": "Dove posso richiederlo?"
+          },
+          "larghezza": 520
+        }
+      ],
+      "gap": 0
+    },
+    "nota": "Tre item, uno solo aperto (il secondo)."
+  },
+  {
+    "guida": "accordion",
+    "coppia": 2,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quali documenti servono?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Un documento di identità valido e il codice fiscale."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "open",
+            "presentation": "standard",
+            "label": "Quanto costa?"
+          },
+          "larghezza": 520,
+          "testi": {
+            "Body": "Il servizio è gratuito per i titolari di un conto BancoPosta."
+          }
+        },
+        {
+          "set": "accordion-item",
+          "valori": {
+            "state": "closed",
+            "presentation": "standard",
+            "label": "Dove posso richiederlo?"
+          },
+          "larghezza": 520
+        }
+      ],
+      "gap": 0
+    },
+    "nota": "Due item aperti nella stessa lista."
+  }
+]

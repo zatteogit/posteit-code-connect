@@ -56,7 +56,13 @@ const align = instance.getEnum('align', {
   left: '',
   center: 'btn-container-center',
   right: 'btn-container-right',
+  // [28/09] `flow` = `.btn-container-flow` dei funnel di form (4 pagine: form-01,
+  // form-privacy, form-02, vol-01): il primario float a destra, gli altri a sinistra
+  // (core.css:9921-9929), e a xs tutti a tutta larghezza con `.btn-xs-expand`
+  // (core.css:13477). Nel kit porta sempre anche `btn-container-xs-center`.
+  flow: 'btn-container-xs-center btn-container-flow',
 })
+const flow = align === 'btn-container-xs-center btn-container-flow'
 const classiContenitore = ['btn-container', align, 'clearfix'].filter(Boolean).join(' ')
 
 // LO SLOT E' UNO SOLO, e si chiama `Buttons` (18/09). Fino a quel giorno erano
@@ -73,6 +79,15 @@ const classiContenitore = ['btn-container', align, 'clearfix'].filter(Boolean).j
 // `inline`. Figma parcheggia il contenuto PER VARIANTE, e il nome dello slot non
 // c'entra. Verbale: RESIDUI 72z-gamma.
 const bottoni = instance.getSlot('Buttons')
+
+// Con `align=flow` gli slot sono DUE, perché il primario sta a destra e i secondari a
+// sinistra (un `button-group` dentro lo slot di un altro solleverebbe per ciclo). Nel
+// markup del kit il primario viene PRIMA: è il float a destra a spostarlo. `has-secondary`
+// spegne lo slot dei secondari (form-02 ha il solo «Prosegui»): senza, uno slot vuoto in
+// Figma rende 100×100. I figli emettono da sé `btn-xs-expand` se hanno `Full Width At Xs`.
+const primario = instance.getSlot('Primary')
+const secondari = instance.getSlot('Secondary')
+const haSecondari = instance.getBoolean('has-secondary')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `layout=stacked` NON È UNO STATO STABILE, È UNA BANDA. Il `block-xs` che
@@ -99,12 +114,16 @@ const bottoni = instance.getSlot('Buttons')
 //    l'allineamento non è del componente, è il `text-align` ereditato, cioè lo
 //    decide il consumatore.
 export default {
-  example: impila
+  example: flow
+    ? haSecondari
+      ? figma.code`<div class="${classiContenitore}">${primario}${secondari}</div>`
+      : figma.code`<div class="${classiContenitore}">${primario}</div>`
+    : impila
     ? figma.code`<div class="${classiContenitore}"><span class="block-xs">${bottoni}</span></div>`
     : figma.code`<div class="${classiContenitore}">${bottoni}</div>`,
   id: 'button-group-default',
   metadata: {
     nestable: true,
-    props: { responsive, layout, align },
+    props: { responsive, layout, align, haSecondari },
   },
 }

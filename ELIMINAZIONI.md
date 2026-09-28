@@ -10754,3 +10754,30 @@ entrambe vuote), e aggiornate le due etichette rimaste al nome vecchio sulla tav
 > confronto di valori li distingue: il difetto è solo nel nome, quindi nessun censimento
 > geometrico o di token lo trova. Lo trova solo chi chiede *chi porta questo stile* — e la
 > risposta era «l'opposto di quello che dice l'etichetta».
+
+## 27/09 — giro di pulizia: variabili, stili, Foundations
+
+Censimento delle variabili via REST (`/variables/local`), legami diretti su **17 page e 193 926 nodi** (bande aperte
+comprese), alias e property.
+
+| variabile | esito | perché |
+|---|---|---|
+| `component/button/group/responsive-margin` | **cancellata** | `⛔` dal 24/09, zero legami, zero alias |
+| `component/header/slim/show-label-notify` | **cancellata** | falso a tutte le bande, un consumatore solo (`bacheca`, `area=my`): legame sostituito col letterale, altezza 44 invariata |
+| `component/header/main/show-label-menu` | **tenuta, `⛔` tolto** | la «coppia show-collapsed-menu / show-extended-menu» che la sostituiva **non esiste**: è l'unico carrier dell'etichetta «Menu» nelle due varianti `area=public` |
+| `component/header/menu-icon/bg` | **tenuta, `⛔` tolto** | idem: la «struttura a due rami» non esiste; porta il cerchio di `icon-round-yellow` (trasparente a xs) nella main di `navbar-object` |
+| remota `component/card/margin-bottom` (da un'altra copia della libreria) | **ripuntata** sulla gemella locale | 2 `row-cards` di `posteid`, altezze invariate |
+
+> **Una descrizione `⛔` che nomina il proprio sostituto va verificata sul sostituto.** Tutte e due rimandavano a una
+> struttura mai costruita: la marcatura avrebbe portato alla cancellazione dei soli carrier di un comportamento vivo su
+> 368 istanze. È la classe «rinvio a un buco» di `CLAUDE.md`, applicata a una variabile.
+
+Stili: `.component/carousel/servizio/label` → `services` (vocabolario del 03/09); `box-messages-standing/heading` e
+`table/figcaption-note` legati ai semantici (erano gli unici stili di componente senza nessun legame); descrizioni ai due
+effetti `.elevation/*` e ai due stili griglia. Restano senza legami, dichiarati: i `.documentation/*` (tavole interne) e
+i `.extra/cookie-banner/*` (senza scala). Foundations: sei nomi stantii corretti (due esempi della sezione `Tokens` che
+nominavano token inesistenti, quattro righe col prefisso `component/` che la collection non porta); il join nome-per-nome
+ora risponde solo coi segnaposto.
+⚠ **L'ordine non è un difetto visibile**: stili e variabili si leggono nel pannello per cartella e per percorso del nome,
+e `moveLocalTextStyleAfter` rifiuta di spostare uno stile fuori dalla propria cartella — i «gruppi spezzati» della lista
+piatta dell'API non compaiono a chi compone.

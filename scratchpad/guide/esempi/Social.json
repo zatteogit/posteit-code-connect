@@ -1,0 +1,74 @@
+[
+  {
+    "guida": "social-bar",
+    "coppia": 0,
+    "lato": "fare",
+    "esempio": {
+      "pezzi": [
+        {
+          "segnaposto": "Testo dell’articolo",
+          "larghezza": 480,
+          "altezza": 120
+        },
+        {
+          "set": "social-bar",
+          "valori": {}
+        }
+      ],
+      "gap": 24,
+      "allinea": "fine"
+    },
+    "nota": "social-bar in fondo al testo, allineata a destra."
+  },
+  {
+    "guida": "social-bar",
+    "coppia": 0,
+    "lato": "evitare",
+    "esempio": {
+      "pezzi": [
+        {
+          "segnaposto": "Testo dell’articolo",
+          "larghezza": 480,
+          "altezza": 120
+        },
+        {
+          "set": ".footer-social-bar",
+          "valori": {
+            "layout": "horizontal"
+          }
+        }
+      ],
+      "gap": 24,
+      "allinea": "fine"
+    },
+    "nota": "Nella stessa posizione, i canali del footer (.footer-social-bar horizontal)."
+  },
+  {
+    "guida": "social-bar",
+    "coppia": 1,
+    "lato": "fare",
+    "esempio": {
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "testi": {
+        "Label": "Condividi:"
+      }
+    },
+    "nota": "social-bar a xs con l’invito accorciato in «Condividi:» (override del testo)."
+  },
+  {
+    "guida": "social-bar",
+    "coppia": 1,
+    "lato": "evitare",
+    "esempio": {
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "nascondi": [
+        "Label"
+      ]
+    },
+    "nota": "social-bar con l’invito nascosto: restano le sole icone."
+  }
+]

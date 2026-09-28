@@ -1,0 +1,30 @@
+{
+ "block": "23835:168",
+ "intro": "In un form i bottoni stanno in riga da sm, col primario a destra; a xs si impilano a tutta larghezza, il primario in cima. Fuori dai form (`align=left`, `center`, `right`) a xs si impilano ma tengono la loro larghezza.",
+ "casi": [
+  {
+   "tipo": "istanza",
+   "valori": {
+    "has-secondary": true,
+    "layout": "inline",
+    "align": "flow"
+   },
+   "etichetta": "da sm",
+   "didascalia": "In riga: il secondario a sinistra, il primario a destra, ai due capi del form.",
+   "testi": {
+    "Primary": "Continua",
+    "Secondary": "Indietro"
+   }
+  },
+  {
+   "tipo": "istanza",
+   "valori": {
+    "has-secondary": true,
+    "layout": "stacked",
+    "align": "flow"
+   },
+   "etichetta": "a xs",
+   "didascalia": "Impilati e a tutta larghezza, il primario in cima, con 16 px fra le righe: nel kit HTML è la chiusura dei passi di un form."
+  }
+ ]
+}

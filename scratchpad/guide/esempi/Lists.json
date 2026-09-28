@@ -1,0 +1,276 @@
+[
+ {
+  "guida": "list",
+  "coppia": 0,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Ritiro a domicilio",
+      "show-meta": false
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Consegna in 24 ore",
+      "show-meta": false
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Tracciamento online",
+      "show-meta": false
+     }
+    }
+   ],
+   "gap": 0
+  },
+  "nota": "Tre voci con spunta, senza spazio fra le voci."
+ },
+ {
+  "guida": "list",
+  "coppia": 0,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Ritiro a domicilio",
+      "show-meta": false
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Consegna in 24 ore",
+      "show-meta": false
+     }
+    },
+    {
+     "set": "list-item",
+     "valori": {
+      "family": "check",
+      "label": "Tracciamento online",
+      "show-meta": false
+     }
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Le stesse tre voci con 24 px fra una e l’altra."
+ },
+ {
+  "guida": "list",
+  "coppia": 1,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "segnaposto": "Colonna · 360 px",
+     "larghezza": 360,
+     "altezza": 40
+    },
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Privati",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Imprese",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Pubblica Amministrazione",
+        "show-meta": false
+       }
+      }
+     ],
+     "direzione": "HORIZONTAL",
+     "gap": 12,
+     "allinea": "inizio"
+    }
+   ],
+   "gap": 8
+  },
+  "nota": "Tre voci brevi in riga, dentro una colonna di 360 px."
+ },
+ {
+  "guida": "list",
+  "coppia": 1,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "segnaposto": "Colonna · 360 px",
+     "larghezza": 360,
+     "altezza": 40
+    },
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Privati",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Consulta le condizioni generali del servizio prima di firmare",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "inline",
+        "label": "Imprese",
+        "show-meta": false
+       }
+      }
+     ],
+     "direzione": "HORIZONTAL",
+     "gap": 12,
+     "allinea": "inizio"
+    }
+   ],
+   "gap": 8
+  },
+  "nota": "Una voce lunga: la riga esce dalla colonna di 360 px."
+ },
+ {
+  "guida": "list",
+  "coppia": 2,
+  "lato": "fare",
+  "esempio": {
+   "pezzi": [
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Assicurazione inclusa",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Nessun costo di attivazione",
+        "show-meta": false
+       }
+      }
+     ],
+     "gap": 0
+    },
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "arrow",
+        "label": "Vai alle tariffe",
+        "show-meta": false,
+        "tone": "primary"
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "arrow",
+        "label": "Scarica il modulo",
+        "show-meta": false,
+        "tone": "primary"
+       }
+      }
+     ],
+     "gap": 0
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Spunte per i vantaggi inclusi, frecce per i link."
+ },
+ {
+  "guida": "list",
+  "coppia": 2,
+  "lato": "evitare",
+  "esempio": {
+   "pezzi": [
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Assicurazione inclusa",
+        "show-meta": false
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Nessun costo di attivazione",
+        "show-meta": false
+       }
+      }
+     ],
+     "gap": 0
+    },
+    {
+     "pezzi": [
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Vai alle tariffe",
+        "show-meta": false,
+        "link": "yes"
+       }
+      },
+      {
+       "set": "list-item",
+       "valori": {
+        "family": "check",
+        "label": "Scarica il modulo",
+        "show-meta": false,
+        "link": "yes"
+       }
+      }
+     ],
+     "gap": 0
+    }
+   ],
+   "gap": 24
+  },
+  "nota": "Spunte anche sui link."
+ }
+]

@@ -1,6 +1,14 @@
 # Rigenerato il 12/09 dal Plugin API, una `use_figma` per PAGE (il tool si fermava a
 # 18/09, giro 394: rigenerata dal Plugin API la riga di toggle-single-checkbox-radio (2054:1303),
 # che ha l'asse `width` nuovo (fill|hug). Nessun'altra riga toccata.
+# 25/09, giro 422: aggiunta la riga di summary-field (23398:8000), diventato set con l'asse `has-icon` (false|true). Nessun'altra riga toccata.
+# 25/09, giro 422: aggiunte le righe di content-campaign (23325:141765) e content-showcase (23325:141278), coperte dai template nuovi.
+# 28/09: riga di button-group (9187:14807) con il valore `flow` nuovo dell'asse `align`, letto dalla REST. Nessun'altra riga toccata.
+# 28/09: riga di drilldown-layer (18118:2971) con il valore `sections` nuovo, letto dalla REST.
+# 25/09, giro 422: aggiunte le cinque righe di table-row_* (anagrafica, anagrafica-trasposta, pacchetti, pianeti, poster), coperte dai template nuovi.
+# 25/09, giro 422: modal (2610:35267) — breakpoint xs|sm|md|lg → xs|sm-md-lg|md-lg (varianti fuse: differivano solo per la larghezza).
+# 25/09, giro 422 (§121): fusioni per larghezza — card-picture_mosaic e _stretch xs-sm, hero-homepage-slide senza -wide, abstract-login xs-sm/md-lg, abstract-logo e abstract-default md-lg.
+# 25/09, giro 422 (§121): banner-campaign-slide — breakpoint xs|sm-md-lg (colonna immagine su token per modo).
 # `setCurrentPageAsync` dentro un ciclo, che la skill figma-use vieta: una sola commutazione
 # di page per chiamata, e il fan-out in parallelo).
 # PERIMETRO CAMMINATO, dichiarato perche' un perimetro dimezzato in una fotografia e' peggio
@@ -13,11 +21,12 @@
 # `wrap:flat,nested`, la fusione content del giro dopo) e -2, verificati uno per uno —
 # 3988:100021 non risolve piu', 4028:131786 e' il ghost `⛔ DEPRECATO — abstract-myposte-conti`
 # staccato dalla page. Nessuno dei due e' citato da un template.
+# 27/09, giro 424: righe riallineate alla fotografia REST (tools/dump_component_props_rest.mjs); le righe che la REST non copre restano com'erano.
 9187:15713=State:enabled,hover,pressed;Icon Position:trailing,leading
 18625:592=State:enabled,hover,pressed;Icon Position:trailing,leading
 11696:282=State:enabled,hover,active
 9187:14817=Selection:multiple,single
-9187:14807=responsive:false,true;layout:inline,stacked;align:center,right,left
+9187:14807=responsive:false,true;layout:inline,stacked;align:center,right,left,flow
 9187:14846=State:enabled,hover;Selected:false,true;Checked:false,left,right
 18462:10174=State:enabled,hover;Selected:false,true;Checked:false;shape:default,round
 9175:59572=Size:default,xs;Type:primary,secondary;State:enabled,hover,pressed,disabled;Full Width At Xs:false,true
@@ -42,8 +51,8 @@
 18462:10554=breakpoint:lg,sm,md,xs
 2:16846=mode:default,center
 417:4584=breakpoint:xs,sm,md,lg;layout:stretch,stacked
-417:4370=breakpoint:xs,md,lg,sm
-8820:28885=breakpoint:lg,md,sm,xs
+417:4370=breakpoint:xs-sm,md,lg
+8820:28885=breakpoint:xs-sm,md,lg
 8820:26685=format:estesa,verticale,orizzontale
 184:2583=mode:default,center;cta-on-heading:false,true
 8773:190534=mode:center,center basic
@@ -67,8 +76,8 @@
 13465:5144=direction:previous,next;state:enabled,hover,disabled
 14378:122149=state:current,other;hover:no,yes
 3416:10480=position:left,right;breakpoint:xs,sm,lg,md
-14381:122266=position:left,right;breakpoint:xs,sm,lg,md
-14384:5688=breakpoint:xs,sm,sm-wide,md,md-wide,lg
+14381:122266=position:left,right;breakpoint:xs,sm-md-lg
+14384:5688=breakpoint:xs,sm,md,lg
 10725:209=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large
 10725:95=family:check,arrow,file,bordered,icon,inline,applfunction,arrow-large,arrow-bordered;state:default,hover,first,rest;tone:neutral,primary;link:no,yes
 11301:80983=family:object
@@ -94,7 +103,7 @@
 3132:45865=type:1-row,2-row,price;color:default,accent
 18462:11905=type:stroke;value-emphasis:True,False
 631:4648=type:value,value small,word,word small,level;color:default,accent
-645:11491=breakpoint:lg,sm,xs;picture-position:left,right
+645:11491=breakpoint:sm-md-lg,xs;picture-position:left,right
 11777:62=asset:01,02;preview:desktop,mobile;focus:top,center,bottom
 2724:29160=breakpoint:lg,md,xs,sm
 11822:290=layout:single,overlap,overlap-extra
@@ -117,7 +126,7 @@
 8841:158115=state:default,disabled,focused;feedback:warning,valid,error,none;content:placeholder,value,none
 899:4973=state:error,warning,success
 5111:88023=status:default,active,disabled;feedback:error,none,valid,warning;content:value,placeholder
-8841:165767=type:phone-choice,phone,monetary;state:enabled,feedback,disabled
+8841:165767=type:phone-choice,phone,monetary;state:enabled,disabled,feedback
 2960:29375=breakpoint:responsive
 22183:764=layout:stacked,inline
 2076:4704=selected:false,true;type:default,recommended
@@ -143,7 +152,7 @@
 13279:1441=type:azione,login;State:enabled,hover
 14808:117170=state:default,active;hover:no,yes
 14812:1547=breakpoint:xs-sm,md-lg;state:root,detail
-18118:2971=content:custom,root,category,detail
+18118:2971=content:custom,root,category,detail,sections
 18103:7446=overflow:auto
 11316:81026=state:default,hover,active;chevron:yes,no
 2993:2104=social-media:facebook,twitter,linkedin,instagram,youtube,mail
@@ -153,13 +162,13 @@
 14246:119148=state:closed,open
 18087:4936=layout:vertical,horizontal,horizontal-padded
 22645:162=placement:top,bottom,left,right
-2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm,md,lg
+2610:35267=size:default,lg;basic:false,true;breakpoint:xs,sm-md-lg,md-lg
 11964:70=kind:default,basic
 16361:111170=type:offcanvas,modal
 11765:3880=tone:default,accent,basic,xs-basic,lead
 18027:63=pattern:01,02,none
 22336:134722=wrap:flat,nested
-17982:72=recipe:base,spaced,fixed,spaced-fixed,card-group
+17982:72=recipe:base,spaced,fixed,spaced-fixed,card-group;breakpoint:sm-md-lg,xs
 17982:61=recipe:xs-12,xs-12-sm-4,xs-12-sm-6,xs-12-sm-6-md-4,xs-12-sm-7,xs-12-sm-8,xs-12-md-10,xs-6
 17988:112550=presentation:default,vertical
 17996:112733=level:none,0,1,2
@@ -167,16 +176,29 @@
 15136:5866=pattern:01,02;bordo:top,bottom
 13803:5119=pattern:01,02
 22255:134527=columns:1,2,3;breakpoint:sm-md-lg,xs
-2958:18847=breakpoint:lg,md,sm,xs
+2958:18847=breakpoint:xs-sm,md-lg
 2287:5937=breakpoint:xs,sm,md,lg
-2894:47135=breakpoint:lg,md,sm,xs
+2894:47135=breakpoint:md-lg,sm,xs
 3447:63563=breakpoint:lg,md,sm,xs
-3155:74312=breakpoint:xs,sm,md,lg
+3155:74312=breakpoint:xs,sm,md-lg
 2935:57382=breakpoint:md,sm,xs;accordion:close,open
 12357:2958=breakpoint:xs,sm,lg,md;concept:a,a-promo,b,b-promo;columns:5+7,6+6,5+6
-3657:96423=breakpoint:lg,xs,sm,md,sm-wide,md-wide
+3657:96423=breakpoint:lg,xs,sm,sm-wide,md,md-wide
 15631:5930=breakpoint:xs,sm,md,lg
 21657:13590=wrap:standalone,multiwrap
 21834:5589=column:full,narrow
 17312:72=breakpoint:xs,sm-md-lg
 12890:116781=pattern:simple-01,full-01,bottom-02
+23398:8000=has-icon:false,true
+23325:141765=breakpoint:lg,xs,sm,md
+23325:141278=breakpoint:lg,xs,sm,md
+20359:715=type:header,data
+20366:676=type:row-header
+20368:676=type:header,row-header
+20371:679=type:colgroup-header,row-header,subheader,lead-cell
+20371:744=type:header,row-cont,lead-cell
+# 28/09 notte: aggiunta la riga di .table-cell (24299:177504), letta dalla REST (assi element, surface, align, icon-tone).
+24299:177504=element:th,td;surface:grey,white;align:left,center;icon-tone:default,success,error
+# 28/09 notte: drilldown-section e drilldown-section-obj, lette dalla REST per i template nuovi.
+23662:3482=tone:default,dashboard,detail
+23662:3445=heading:h3,h4,none

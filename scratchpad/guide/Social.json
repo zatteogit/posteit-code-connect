@@ -1,0 +1,151 @@
+{
+ "page": "Social",
+ "guida": "social-bar",
+ "set": [
+  "social-bar",
+  ".social-icons"
+ ],
+ "occhiello": "NAVIGATION  ·  COMPONENT",
+ "titolo": "Social",
+ "intro": "La barra di condivisione chiude un contenuto editoriale con un invito e i canali per inviarlo. Non va confusa con i canali di Poste nel footer, che servono a seguire i profili.",
+ "classi": ".social-bar-container · .social-bar-container-right · .social-bar · .icon-round-blue",
+ "anatomia": {
+  "blocco": "social-bar anatomy",
+  "intro": "L’invito e i canali, su una riga."
+ },
+ "configurazioni": {
+  "intro": "La barra non ha varianti: in ogni icona si sceglie il canale con l’asse `social-media`.",
+  "voci": [
+   {
+    "nome": "Barra di condivisione",
+    "set": "social-bar",
+    "valori": {},
+    "chip": [
+     "social-bar"
+    ],
+    "testo": "Invito e canali allineati a destra, sotto un filetto che separa la barra dal testo."
+   },
+   {
+    "nome": "Canale social",
+    "set": ".social-icons",
+    "valori": {
+     "social-media": "facebook"
+    },
+    "chip": [
+     "social-media=facebook"
+    ],
+    "testo": "Un’icona tonda per canale. Il nome del canale sta in un testo per screen reader."
+   },
+   {
+    "nome": "Mail",
+    "set": ".social-icons",
+    "valori": {
+     "social-media": "mail"
+    },
+    "chip": [
+     "social-media=mail"
+    ],
+    "testo": "È l’unico canale che non è un social: condivide via e-mail, e nel kit HTML chiude la fila."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "La barra compare in una pagina del kit HTML.",
+  "righe": [
+   {
+    "voce": "Barra di condivisione",
+    "pagine": "Hub · Scheda: 1 pagina.",
+    "perche": "Un articolo si condivide dopo averlo letto."
+   },
+   {
+    "voce": "Canale social",
+    "pagine": "Nessuna pagina da sola: vive dentro `social-bar`.",
+    "perche": "È il pezzo che compone la barra."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "L’invito si accorcia in «Condividi:».",
+  "sm": "L’invito è intero: «Condividi questo articolo:».",
+  "md": "Come sm.",
+  "lg": "Come sm."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Metti la barra in fondo al contenuto da condividere, allineata a destra.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "segnaposto": "Testo dell’articolo",
+        "larghezza": 480,
+        "altezza": 120
+       },
+       {
+        "set": "social-bar",
+        "valori": {}
+       }
+      ],
+      "gap": 24,
+      "allinea": "fine"
+     }
+    },
+    "evitare": {
+     "testo": "Usare i canali del footer per condividere: portano ai profili di Poste e non condividono la pagina.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "segnaposto": "Testo dell’articolo",
+        "larghezza": 480,
+        "altezza": 120
+       },
+       {
+        "set": ".footer-social-bar",
+        "valori": {
+         "layout": "horizontal"
+        }
+       }
+      ],
+      "gap": 24,
+      "allinea": "fine"
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "A xs accorcia l’invito in «Condividi:», come nel kit HTML.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "testi": {
+       "Label": "Condividi:"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Togliere l’invito: le sole icone non dicono se condividono la pagina o aprono i profili di Poste.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "social-bar",
+      "valori": {},
+      "modo": "xs",
+      "nascondi": [
+       "Label"
+      ]
+     }
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Tieni i canali nell’ordine del kit: Facebook, Twitter, LinkedIn, Mail.",
+   "Dai a ogni icona un nome per screen reader: «via Facebook», «via Mail».",
+   "Metti una barra per contenuto, dopo il testo, mai in testa."
+  ]
+ }
+}
