@@ -649,7 +649,7 @@
  },
  {
   "xid": "24036:174176",
-  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML il ritaglio parte sempre dall’alto."
+  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML sono le classi `mode-img-top`, `mode-img-middle` e `mode-img-bottom`, attive da sm; a xs la foto larga parte sempre dall’alto."
  },
  {
   "xid": "24036:177643",

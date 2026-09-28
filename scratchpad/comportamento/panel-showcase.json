@@ -17,7 +17,11 @@
     270
    ],
    "etichetta": "focus in alto (default)",
-   "didascalia": "L’asset verticale è 310×650; l’area focus, 278×270, sta in alto: è l’ancoraggio di default."
+   "didascalia": "L’asset verticale è 310×650; l’area focus, 278×270, sta in alto: è l’ancoraggio di default.",
+   "sorgente": {
+    "set": "11777:62",
+    "variante": "asset=01, preview=desktop, focus=top"
+   }
   },
   {
    "tipo": "asset",
@@ -34,7 +38,11 @@
     270
    ],
    "etichetta": "focus al centro",
-   "didascalia": "Se la consegna lo chiede, l’area focus sta al centro dell’asset (`mode-img-middle` nel kit HTML)."
+   "didascalia": "Se la consegna lo chiede, l’area focus sta al centro dell’asset (`mode-img-middle` nel kit HTML).",
+   "sorgente": {
+    "set": "11777:62",
+    "variante": "asset=01, preview=desktop, focus=center"
+   }
   },
   {
    "tipo": "asset",
@@ -51,7 +59,11 @@
     270
    ],
    "etichetta": "focus in basso",
-   "didascalia": "Oppure in basso (`mode-img-bottom`): sopra resta sfondo, e la cornice scopre il soggetto dal fondo."
+   "didascalia": "Oppure in basso (`mode-img-bottom`): sopra resta sfondo, e la cornice scopre il soggetto dal fondo.",
+   "sorgente": {
+    "set": "11777:62",
+    "variante": "asset=01, preview=desktop, focus=bottom"
+   }
   },
   {
    "tipo": "istanza",
@@ -78,7 +90,13 @@
      ]
     }
    ],
-   "didascalia": "Con poco testo la vetrina è bassa: la cornice mostra solo l’area focus, in alto."
+   "didascalia": "Con poco testo la vetrina è bassa: la cornice mostra solo l’area focus, in alto.",
+   "testi": {
+    "Title": "PosteID abilitato a SPID"
+   },
+   "layer": {
+    "p": "Il servizio è disponibile online, in app e in tutti gli uffici postali."
+   }
   },
   {
    "tipo": "istanza",

@@ -11392,3 +11392,42 @@ FRAME: si fa quando la famiglia, dichiarata WIP, viene rimodellata.
   specifiche di 10 page;
 - `card-picture`: l'immagine con i dettagli ai lati è ora anche nell'**esemplare** dell'anatomia, da cui
   `comportamento.js` la prende.
+
+**Verifica di guide e anatomie su tutte le page ✅** — `tools/gate/verifica_doc.py` (nuovo), perimetro dichiarato:
+45 page, 55 guide, 209 anatomie, 220 blocchi, 17 225 testi. Esiti:
+- ⚠ **Il primo controllo del taglio era cieco**: la REST restituisce `absoluteRenderBounds` **già ritagliati** dagli
+  antenati, quindi confrontarli col ritaglio non scatta mai (zero su 13 229 testi). Il controllo positivo sul caso noto
+  (la didascalia di `figure-table`, fotografia di stamattina) ha detto zero; con la scatola non ritagliata dice 2.
+- **taglio**: 157 grezzi, quasi tutti **voluti** (finestre di scorrimento, piste dei caroselli, viewport della tabella
+  responsive, i due esempi «da evitare» di `banner-campaign` e `content-showcase`, che mostrano apposta il testo che
+  sborda) o **inerti** (scatole di testo più larghe della cella con l'inchiostro dentro: «Valore» in una cella da 200).
+  Uno vero: il badge «xs 16 · sm 24» della misura `padding left` di `drilldown-item`, tagliato dalla banda da 24 —
+  l'etichetta è ora fuori dalla banda (istanza `kind=radius`, come fa `strette()`).
+- **sovrapposizioni** 4, tutte volute (il ripple sopra il bottone, i richiami sopra il wireframe di `composizione`);
+- **segnaposto** 3 veri: i tre «Link» di `offcanvas-assistenza-content`, corretti **sulla main** coi testi del kit
+  («Chatta ora», «Richiedi contatto», «Chiama», `right-side-offcanvas.html`); il resto erano nomi di property nelle
+  pillole, ora esclusi dal controllo; i sottotitoli «Lorem ipsium…» visibili di Abstract corretti e portati in spec;
+- **apostrofi** al posto degli accenti: zero.
+
+**`famiglie.json` rigenerata** (la fotografia su cui `guida_prep.py` valida le specifiche era di prima delle page al
+singolare). ⚠ Con `depth=9` la REST calcola i `variantOptions` **solo dalle varianti lette**: `footer.area` perdeva
+`funnel`, `link.Icon Position` perdeva `trailing`, e i set di Abstract sparivano. `famiglie.py` legge ora senza
+`depth`. Le specifiche di `media` e `object-related` puntavano alle page vecchie: spostate in `Box.json` e `Link.json`.
+Tutte le specifiche validano.
+
+### §134-sexies — Sette commenti del 28/09 sera su `Pill showcase`: lavorati e con risposta
+
+- foto dei tre casi «asset» del Comportamento: prendevano tutti la foto del focus in basso; ora ognuno la sua variante
+  dell'atom (`sorgente` in `comportamento.js`), con la faccia dentro l'area focus;
+- «perché trasparente?»: il caso clonava l'esemplare dell'anatomia con la foto a 0,35; `comportamento.js` rimette a 1
+  le foto dei cloni;
+- «più testo»: l'esemplare dell'anatomia ha quattro righe; poi «sistemare la guida dei padding»: misure ridisegnate con
+  `anatomia_misure.js` sul solo blocco;
+- «riordinare la section»: l'anatomia allargata dal Comportamento aveva spinto il componente fuori dal gruppo;
+  `impagina.js` rilanciato sulla page;
+- «non è vero»: due frasi false nell'anatomia di `.panel-showcase-image` — «uguale a tutti i breakpoint» (il taglio
+  cambia fra xs e sm) e «nel kit il ritaglio parte sempre dall'alto» (ci sono `mode-img-top/-middle/-bottom` da sm).
+  Corrette in Figma e nei file dei testi. ⚠ **Quella frase finale è aggiunta in automatico a ogni set senza asse
+  `breakpoint`**, e il criterio non regge dove la banda la porta un altro asse o una classe (`.carousel-b-item`: a xs
+  la barra dentro la pill non c'è, `.prog-dots { display: none }`, `core.css` nel media fino a 767). Restano 11
+  occorrenze in Figma: da verificare una per una, non da dare per buone.

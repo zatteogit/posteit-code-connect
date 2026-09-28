@@ -38,7 +38,7 @@ for p in doc['children']:
     r = get('/files/%s/nodes?ids=%s' % (FILE_KEY, p['id']))['nodes'][p['id']]['document']
     visti['page'] += 1
 
-    def cam(n, radice, clip, vis, in_inst, solo_taglio=False, in_prop=False):
+    def cam(n, radice, clip, vis, in_inst, solo_taglio=False, in_prop=False, chi=''):
         # le pillole `.doc-prop` scrivono NOMI di property (Title, Label…): non sono segnaposto
         in_prop = in_prop or n.get('name', '').startswith(('.doc-prop', 'prop · '))
         vis = vis and n.get('visible', True)
@@ -54,7 +54,7 @@ for p in doc['children']:
             if rb and clip and s.strip():
                 c = clip
                 if rb[0] < c[0] - 1 or rb[2] > c[2] + 1 or rb[1] < c[1] - 1 or rb[3] > c[3] + 1:
-                    risultati['taglio'].append((p['name'], radice, s[:50]))
+                    risultati['taglio'].append((p['name'], radice, chi, s[:50]))
             if solo_taglio:
                 return
             if PH.match(s.strip()) and not any(k in s for k in KIT_LOREM) and not in_prop:
@@ -63,6 +63,7 @@ for p in doc['children']:
                 risultati['apostrofo'].append((p['name'], radice, APO.search(s).group(0), s[:60]))
             return
         if n.get('clipsContent') and bb(n):
+            chi = n.get('name', '')[:30]
             clip = bb(n) if not clip else tuple(max(a, b) if i < 2 else min(a, b) for i, (a, b) in enumerate(zip(clip, bb(n))))
         kids = [c for c in n.get('children', []) if c.get('visible', True)]
         if not solo_taglio and not in_inst and t in ('FRAME', 'GROUP') and n.get('layoutMode') in (None, 'NONE'):
@@ -81,7 +82,7 @@ for p in doc['children']:
                     if C[2] > P[2] + 1 or C[0] < P[0] - 1:
                         risultati['sborda'].append((p['name'], radice, n['name'][:30], c.get('characters', '')[:40], round(C[2] - P[2], 1)))
         for c in kids:
-            cam(c, radice, clip, vis, in_inst or t == 'INSTANCE', solo_taglio, in_prop)
+            cam(c, radice, clip, vis, in_inst or t == 'INSTANCE', solo_taglio, in_prop, chi)
 
     def trova(n):
         nm = n.get('name', '')

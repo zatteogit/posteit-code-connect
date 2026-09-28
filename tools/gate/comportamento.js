@@ -112,7 +112,11 @@ for (const spec of SPEC) {
     const stage = figma.createAutoLayout('VERTICAL'); cs.appendChild(stage); stage.name = 'stage'; stage.fills = []; stage.clipsContent = false
     let largo = c.larghezza
     if (c.tipo === 'asset') {
-      const src = trova(inst, c.nodo); const f = src.fills.find(p => p.type === 'IMAGE')
+      // `sorgente`: la foto si prende da una variante precisa di un set (una foto per focus, 28/09: commento dell'utente
+      // «devi scegliere la foto che ha la faccia nell'area focus… nell'atom ne trovi 3»), altrimenti dall'esemplare
+      let radiceAsset = inst
+      if (c.sorgente) { const ss = await figma.getNodeByIdAsync(c.sorgente.set); radiceAsset = ss.children.find(k => k.name === c.sorgente.variante); if (!radiceAsset) throw new Error('variante inesistente ' + c.sorgente.variante) }
+      const src = trova(radiceAsset, c.nodo); const f = src.fills.find(p => p.type === 'IMAGE')
       const { width: aw, height: ah } = await figma.getImageByHash(f.imageHash).getSizeAsync()
       const W = c.larghezza, H = Math.round(W * ah / aw * 100) / 100
       const im = figma.createRectangle(); stage.appendChild(im); im.name = 'asset'; im.resize(W, H); im.cornerRadius = 0
@@ -124,6 +128,10 @@ for (const spec of SPEC) {
       out.push(spec.block + ' asset ' + aw + 'x' + ah)
     } else {
       const i = inst.clone(); stage.appendChild(i)   // il clone porta gli override dell'esemplare (testi, slot)
+      // …e anche la foto a opacità 0,35 con cui l'anatomia sbiadisce l'esemplare: nel caso la foto va piena (28/09, «perché
+      // trasparente?»)
+      for (const n of i.findAll(x => 'fills' in x && Array.isArray(x.fills) && x.fills.some(p => p.type === 'IMAGE' && p.opacity < 1)))
+        n.fills = n.fills.map(p => p.type === 'IMAGE' ? Object.assign({}, p, { opacity: 1 }) : p)
       if (c.modo && MODI[c.modo]) { try { i.clearExplicitVariableModeForCollection(MODI._c) } catch (e) {} stage.setExplicitVariableModeForCollection(MODI._c, MODI[c.modo]) }
       // prima gli assi (cambiare variante azzera i testi), poi i testi dell'esemplare, poi quelli del caso
       const metti = (p, v) => { const k = Object.keys(i.componentProperties).find(k => k === p || k.split('#')[0] === p); if (!k) { out.push('!prop ' + p); return } i.setProperties({ [k]: v }) }
