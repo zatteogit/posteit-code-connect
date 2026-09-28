@@ -217,33 +217,42 @@
         {
          "pezzi": [
           {
-           "set": "button-solid",
-           "valori": {
-            "Type": "primary",
-            "State": "enabled",
-            "Size": "xs",
-            "Label Text": "Aggiorna",
-            "Has Icon": false
-           }
+           "titolo": "    ",
+           "stile": "body/medium/regular"
           },
           {
-           "set": "button-solid",
-           "valori": {
-            "Size": "xs",
-            "State": "enabled",
-            "Type": "secondary",
-            "Label Text": "Ricordamelo dopo",
-            "Has Icon": false
-           }
+           "pezzi": [
+            {
+             "set": "button-solid",
+             "valori": {
+              "Type": "primary",
+              "State": "enabled",
+              "Size": "xs",
+              "Label Text": "Aggiorna",
+              "Has Icon": false
+             }
+            },
+            {
+             "set": "button-solid",
+             "valori": {
+              "Size": "xs",
+              "State": "enabled",
+              "Type": "secondary",
+              "Label Text": "Ricordamelo dopo",
+              "Has Icon": false
+             }
+            }
+           ],
+           "direzione": "HORIZONTAL",
+           "gap": 8,
+           "larghezza": 324
           }
          ],
-         "direzione": "HORIZONTAL",
-         "gap": 8,
-         "finestra": 390,
-         "scosta": 66
+         "gap": 0
         }
        ],
-       "gap": -60
+       "direzione": "HORIZONTAL",
+       "gap": -324
       }
      }
     }

@@ -1,58 +1,45 @@
 [
   {
     "guida": "select",
-    "coppia": 0,
-    "lato": "fare",
-    "esempio": {
-      "set": "select",
-      "valori": {
-        "content": "placeholder",
-        "label": "Provincia",
-        "placeholder": "Scegli un’opzione"
-      }
-    },
-    "nota": "Il placeholder con la stringa del kit (pills-light-genericform.html)."
-  },
-  {
-    "guida": "select",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": {
-      "set": "select",
-      "valori": {
-        "content": "value",
-        "label": "Provincia",
-        "value": "Agrigento"
-      }
-    },
-    "nota": "La select che parte già con la prima provincia dell'elenco."
-  },
-  {
-    "guida": "select",
     "coppia": 1,
     "lato": "fare",
     "esempio": {
-      "set": "toggle-group",
-      "valori": {
-        "layout": "inline",
-        "label": "Hai già un conto BancoPosta?",
-        "show-label": true
-      }
+      "pezzi": [
+        {
+          "titolo": "Hai già un conto BancoPosta?",
+          "stile": "body/medium/regular"
+        },
+        {
+          "pezzi": [
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "state": "enabled",
+                "error": "false",
+                "selected": "false",
+                "width": "hug",
+                "value": "Sì"
+              }
+            },
+            {
+              "set": "toggle-single-checkbox-radio",
+              "valori": {
+                "type": "radio",
+                "state": "enabled",
+                "error": "false",
+                "selected": "false",
+                "width": "hug",
+                "value": "No"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "gap": 24
+        }
+      ],
+      "gap": 8
     },
-    "nota": "Il gruppo di scelte in riga; le voci sono il contenuto di default dello slot Items (da verificare in tavola che siano radio)."
-  },
-  {
-    "guida": "select",
-    "coppia": 1,
-    "lato": "evitare",
-    "esempio": {
-      "set": "select",
-      "valori": {
-        "content": "placeholder",
-        "label": "Hai già un conto BancoPosta?",
-        "placeholder": "Scegli un’opzione"
-      }
-    },
-    "nota": "Una domanda Sì/No affidata a una tendina."
+    "nota": "Domanda con due toggle-single-checkbox-radio affiancati."
   }
 ]

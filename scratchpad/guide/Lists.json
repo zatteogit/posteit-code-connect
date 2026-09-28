@@ -233,7 +233,7 @@
                   }
                 ],
                 "direzione": "HORIZONTAL",
-                "gap": 0,
+                "gap": 12,
                 "allinea": "inizio"
               }
             ],
@@ -278,7 +278,7 @@
                   }
                 ],
                 "direzione": "HORIZONTAL",
-                "gap": 0,
+                "gap": 12,
                 "allinea": "inizio"
               }
             ],

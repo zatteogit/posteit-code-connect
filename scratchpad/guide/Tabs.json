@@ -170,6 +170,11 @@
                   "tab state": "default",
                   "Has Icon": false
                 }
+              },
+              {
+                "segnaposto": "",
+                "larghezza": 1,
+                "altezza": 56
               }
             ],
             "direzione": "HORIZONTAL",

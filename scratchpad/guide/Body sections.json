@@ -57,29 +57,43 @@
             "esempio": {
               "pezzi": [
                 {
+                  "pezzi": [
+                    {
+                      "set": "content-outcome",
+                      "valori": {},
+                      "nascondi": [
+                        "outcome"
+                      ],
+                      "altezza": 260
+                    },
+                    {
+                      "set": "panel",
+                      "valori": {
+                        "tone": "default",
+                        "has-title": true,
+                        "Title": "Account creato con successo",
+                        "has-description": true,
+                        "Description": "Ora puoi accedere con il tuo account di Poste e operare online.",
+                        "has-content": false
+                      },
+                      "modo": "xs",
+                      "larghezza": 366,
+                      "altezza": 180
+                    }
+                  ],
+                  "gap": -220,
+                  "allinea": "centro"
+                },
+                {
                   "set": "content-outcome",
                   "valori": {},
                   "nascondi": [
                     "outcome"
                   ],
-                  "altezza": 260
-                },
-                {
-                  "set": "panel",
-                  "valori": {
-                    "tone": "default",
-                    "has-title": true,
-                    "Title": "Account creato con successo",
-                    "has-description": true,
-                    "Description": "Ora puoi accedere con il tuo account di Poste e operare online.",
-                    "has-content": false
-                  },
-                  "modo": "xs",
-                  "larghezza": 366,
-                  "altezza": 180
+                  "altezza": 40
                 }
               ],
-              "gap": -220,
+              "gap": 0,
               "allinea": "centro"
             }
           }
@@ -214,7 +228,12 @@
                   "valori": {
                     "breakpoint": "sm"
                   },
-                  "modo": "sm"
+                  "modo": "sm",
+                  "annidati": {
+                    "panel-showcase": {
+                      "Title": "Conto BancoPosta"
+                    }
+                  }
                 },
                 {
                   "set": "content-showcase",
@@ -224,6 +243,7 @@
                   "modo": "sm",
                   "annidati": {
                     "panel-showcase": {
+                      "Title": "Postepay Evolution",
                       "picture-position": "left"
                     }
                   }
@@ -242,14 +262,24 @@
                   "valori": {
                     "breakpoint": "sm"
                   },
-                  "modo": "sm"
+                  "modo": "sm",
+                  "annidati": {
+                    "panel-showcase": {
+                      "Title": "Conto BancoPosta"
+                    }
+                  }
                 },
                 {
                   "set": "content-showcase",
                   "valori": {
                     "breakpoint": "sm"
                   },
-                  "modo": "sm"
+                  "modo": "sm",
+                  "annidati": {
+                    "panel-showcase": {
+                      "Title": "Postepay Evolution"
+                    }
+                  }
                 }
               ],
               "gap": 0
@@ -352,27 +382,33 @@
             "testo": "Tieni il banner su tutta la riga: nel kit HTML la campagna non sta mai in una colonna stretta.",
             "fonte": "Dal kit HTML",
             "esempio": {
-              "set": "content-campaign",
+              "set": "banner-campaign-slide",
               "valori": {
-                "breakpoint": "md"
-              },
-              "modo": "md"
+                "position": "left",
+                "breakpoint": "sm-md-lg",
+                "show-spec": false,
+                "title": "Poste Guidare Sicuri",
+                "lead": "Fino al 10% di sconto per i clienti BancoPosta",
+                "p": "Offerta valida per le nuove attivazioni entro il 30 ottobre.",
+                "note": "Messaggio pubblicitario con finalità promozionale."
+              }
             }
           },
           "evitare": {
             "testo": "Metterlo in un pannello stretto per allinearlo ai testi: la foto resta larga 500 px e al testo resta una colonna sottile che scorre.",
             "fonte": "Raccomandazione",
             "esempio": {
-              "set": "content-campaign",
+              "set": "banner-campaign-slide",
               "valori": {
-                "breakpoint": "md"
+                "position": "left",
+                "breakpoint": "sm-md-lg",
+                "show-spec": false,
+                "title": "Poste Guidare Sicuri",
+                "lead": "Fino al 10% di sconto per i clienti BancoPosta",
+                "p": "Offerta valida per le nuove attivazioni entro il 30 ottobre.",
+                "note": "Messaggio pubblicitario con finalità promozionale."
               },
-              "modo": "md",
-              "annidati": {
-                "content-campaign-alfa": {
-                  "column": "narrow"
-                }
-              }
+              "larghezza": 640
             }
           }
         },
@@ -517,16 +553,12 @@
                   "larghezza": 390
                 },
                 {
-                  "set": "content-cards",
-                  "valori": {
-                    "wrap": "standalone",
-                    "has-title": false
-                  },
-                  "modo": "xs",
-                  "larghezza": 414
+                  "segnaposto": "Card della raccolta · has-title spento",
+                  "larghezza": 390,
+                  "altezza": 96
                 }
               ],
-              "gap": 16,
+              "gap": 24,
               "allinea": "centro"
             }
           },
@@ -556,10 +588,18 @@
                     "title": "Le nostre offerte"
                   },
                   "modo": "xs",
-                  "larghezza": 414
+                  "larghezza": 414,
+                  "nascondi": [
+                    "cards"
+                  ]
+                },
+                {
+                  "segnaposto": "Card della raccolta",
+                  "larghezza": 390,
+                  "altezza": 96
                 }
               ],
-              "gap": 16,
+              "gap": 0,
               "allinea": "centro"
             }
           }
@@ -578,7 +618,10 @@
                     "title": "Per i tuoi acquisti"
                   },
                   "modo": "xs",
-                  "larghezza": 414
+                  "larghezza": 414,
+                  "nascondi": [
+                    "cards"
+                  ]
                 },
                 {
                   "set": "content-cards",
@@ -588,7 +631,10 @@
                     "title": "Per i tuoi risparmi"
                   },
                   "modo": "xs",
-                  "larghezza": 414
+                  "larghezza": 414,
+                  "nascondi": [
+                    "cards"
+                  ]
                 }
               ],
               "gap": 0
@@ -612,7 +658,10 @@
                     "title": "Per i tuoi acquisti"
                   },
                   "modo": "xs",
-                  "larghezza": 414
+                  "larghezza": 414,
+                  "nascondi": [
+                    "cards"
+                  ]
                 },
                 {
                   "segnaposto": "Sezione successiva",
@@ -923,7 +972,8 @@
                   "modo": "xs",
                   "annidati": {
                     "text-field-search": {
-                      "value": "Spedire un pacco"
+                      "value": "Spedire un pacco",
+                      "state": "filled"
                     }
                   }
                 },

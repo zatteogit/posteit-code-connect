@@ -177,17 +177,26 @@
          },
          "modo": "sm",
          "larghezza": 528,
-         "altezza": 224
+         "altezza": 196
         },
         {
-         "set": "box-summary",
-         "valori": {
-          "family": "default"
-         },
-         "larghezza": 480
+         "pezzi": [
+          {
+           "set": "box-summary",
+           "valori": {
+            "family": "default"
+           },
+           "larghezza": 480
+          },
+          {
+           "titolo": " ",
+           "stile": "body/small/regular"
+          }
+         ],
+         "gap": 0
         }
        ],
-       "gap": -224,
+       "gap": -196,
        "allinea": "centro"
       }
      },
@@ -205,17 +214,26 @@
          },
          "modo": "sm",
          "larghezza": 528,
-         "altezza": 240
+         "altezza": 212
         },
         {
-         "set": "box-summary",
-         "valori": {
-          "family": "rack-grey"
-         },
-         "larghezza": 480
+         "pezzi": [
+          {
+           "set": "box-summary",
+           "valori": {
+            "family": "rack-grey"
+           },
+           "larghezza": 480
+          },
+          {
+           "titolo": " ",
+           "stile": "body/small/regular"
+          }
+         ],
+         "gap": 0
         }
        ],
-       "gap": -240,
+       "gap": -212,
        "allinea": "centro"
       }
      }

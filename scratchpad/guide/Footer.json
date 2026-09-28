@@ -160,7 +160,10 @@
               "area": "pubblica",
               "breakpoint": "xs"
             },
-            "larghezza": 414
+            "larghezza": 414,
+            "testi": {
+              "Lorem ipsum": "Canali"
+            }
           }
         },
         "evitare": {

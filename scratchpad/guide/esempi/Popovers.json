@@ -1,37 +1,36 @@
 [
   {
     "guida": "popover",
-    "coppia": 0,
-    "lato": "fare",
-    "esempio": {
-      "set": "popover",
-      "valori": {
-        "placement": "top",
-        "has-title": false,
-        "Content": "Il codice è sul retro della carta."
-      }
-    },
-    "nota": "Testo in italiano e breve, al posto del lorem ipsum di default."
-  },
-  {
-    "guida": "popover",
-    "coppia": 0,
-    "lato": "evitare",
-    "esempio": {
-      "set": "popover",
-      "valori": {
-        "placement": "top",
-        "has-title": false,
-        "Content": "Il codice di sicurezza è il numero di tre cifre stampato sul retro della carta, accanto alla firma. Serve a confermare che la carta è in tuo possesso quando paghi online, e non va mai comunicato a nessuno, nemmeno a chi dice di chiamare per conto di Poste Italiane."
-      }
-    },
-    "nota": "Un paragrafo intero. Attenzione: il popover è calibrato sulla stringa (RESIDUI §88-a) e un testo più lungo può uscire dal palloncino; controllare la card in tavola."
-  },
-  {
-    "guida": "popover",
     "coppia": 1,
     "lato": "evitare",
-    "esempio": null,
-    "nota": "Il popover ha solo Title e Content di testo: nessuna property mette un link o un bottone dentro."
+    "esempio": {
+      "pezzi": [
+        {
+          "set": "popover",
+          "valori": {
+            "placement": "top",
+            "has-title": false,
+            "Content": "Il codice è sul retro della carta.  "
+          }
+        },
+        {
+          "pezzi": [
+            {
+              "set": "link",
+              "valori": {
+                "Label": "Scopri di più",
+                "Has Icon": false,
+                "State": "enabled"
+              }
+            }
+          ],
+          "direzione": "HORIZONTAL",
+          "finestra": 142,
+          "scosta": 15
+        }
+      ],
+      "gap": -69
+    },
+    "nota": "Un link sovrapposto al fondo del popover: il componente ha solo testo."
   }
 ]
