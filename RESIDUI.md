@@ -866,7 +866,7 @@ campionate riga per riga contro il kit — **conteggi di pixel identici, scarto 
   descrizione (`border-sm-left` a `core.css:2628`/`:2773`; `ps-sm-4` + `ps-md-5`). Gate identico
   alla cifra: una rinomina non muove un pixel.
 
-### 12-bis. La mappa delle famiglie dei bottoni — ridotta il 04/09: **il grosso era altrove**
+### 12-bis. La mappa delle famiglie dei bottoni — ridotta il 04/09: **il grosso era altrove** — ✅ chiusa il 25/09 (giro 422, v. indice)
 
 Ri-censita prima di eseguirla, e i tre casi che la voce citava come «Figma **0**» erano tutti e
 tre descritti male:
@@ -1311,7 +1311,7 @@ riga, perché spostare una SECTION muove i frame con sé e le altezze non cambia
 
 </details>
 
-### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
+### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09 — ✅ chiusa il 25/09 (giro 422: erano 8 su 221, v. indice)
 
 Il commento «quando c'e' cosi' poco spazio, spostiamo la didascalia sotto» ha aperto un censimento
 che dice due cose diverse. La prima e' che **la colonna della didascalia e' 332 su 193 blocchi su
@@ -1669,7 +1669,7 @@ ogni bottone è avvolto in un altro FRAME grezzo **che porta il nome del compone
 default, quindi convertirla in istanza del building block è un lavoro **per schermata**, non uno
 scambio meccanico.
 
-### 25. 12 sottolineature di nodo intero a `textDecorationOffset: AUTO`
+### 25. 12 sottolineature di nodo intero a `textDecorationOffset: AUTO` — ✅ chiusa il 25/09 (giro 422, v. indice)
 
 Da calibrare al loro tier di componente. ⚠ La calibrazione **si misura sul render**, non si
 deriva: non segue l'em ma dove cade la baseline del nodo.
@@ -11216,3 +11216,39 @@ pallini lì (xs/sm sotto le frecce, md/lg sopra la lista) non hanno un riferimen
 - ⏸ **`drilldown-section-pinned`** (10 occorrenze nel kit, `core.css:12185` e `:12229`) non ha un valore d'asse su
   `drilldown-section`: toglie il margine sopra e il padding sotto degli oggetti. Da aggiungere se una composizione lo
   chiede.
+
+## §134 — Ri-censimento delle voci aperte di §130–§133 (28/09, via REST)
+
+Cancello alla base prima e dopo: **2416421249 · 1939563854 · 1220566705 · 760457131**, 196/196.
+
+**Chiuse dalla misura** (lo stato del file non descrive più il difetto):
+- §133 vecchio `.doc-prop` (23872:150114): **non esiste più**; l'unico set è 24093:327 su Extra.
+- §133 schede dell'indice nelle testate che elencano le guide come voci separate: **zero** testi `guide ·` nelle
+  testate di categoria (letta `page-header · NAVIGATION`: famiglie e componenti, niente guide).
+- §130 `.top-menu-item` main alta 1,33 FIXED: le tre varianti sono **HUG 44**.
+- §130 blocchi con `@` nel nome: **zero**.
+- §130 `link anatomy` che nomina `title-link`: **zero** testi.
+
+**Chiuse eseguendole** (piccole, cancello identico):
+- §133 copia di `guida.js` in Figma stantia: ricaricata (`guida_prep.py --carica`), hash **4272552b7274** = quello del
+  file. ⚠ Il runtime **riformatta** il sorgente di `LIB.toString()` (27 476 caratteri salvati contro 25 842 scritti):
+  la lunghezza non è una verifica, lo sono l'hash e la presenza delle funzioni (`ripete`, `affianca`, `raffigura`).
+- §130 `figure-table` Figcaption «FIXED 100 nella main»: il sospetto era giusto ma sull'**asse sbagliato** — l'altezza
+  è HUG, la **larghezza** dello slot `Figcaption Top` era FIXED 100 con dentro una didascalia larga 800, e lo slot
+  ritaglia: la variante `placement=top` rendeva «Confronto pia…». Slot e istanza a `FILL`, come `placement=bottom`.
+  Render rifatto: didascalia intera.
+- §130 testo residuo nel cartiglio di `abstract-advantage` («· nome col punto ⇒ fuori dalla library…», falso su un
+  building block pubblicato): rimosso.
+- §130 `.atom/user` dentro `header` e `.atom/breadcrumbs-item` nei default dello slot `Items` di `.breadcrumbs`: nomi
+  di layer stantii, portati a `.user` e `.breadcrumbs-item` sulle main (4 nodi).
+
+**Restano aperte, ri-misurate**:
+- §130 testi segnaposto negli esempi delle guide: **193 in 16 guide** (`Button` 150, `Lorem ipsum*` 33, `Label` 5,
+  `Value` 4, `Link` 1). ⚠ Non tutti i «Lorem» sono segnaposto: `mea examine`, `consectetur adipiscing elit.` e
+  `sit amet consectetur` stanno nel markup del kit (2, 4 e 5 file) — quelli restano.
+- §132 caroselli +8 / −8: non ri-misurata (chiede il DOM).
+- §133 verifica visiva di guide e anatomie, passata finale `testate → impagina → indice`, `.carousel-b`,
+  `drilldown-section tone=detail` e `-pinned`: invariate.
+- Trovato di passaggio: nella scheda Offcanvas della testata NAVIGATION compare fra i componenti
+  `offcanvas · esempio · offcanvas-item in uso`, che è un esempio di documentazione — `indice.js`/`testate.js` lo
+  prendono per un set. Da escludere nello script.
