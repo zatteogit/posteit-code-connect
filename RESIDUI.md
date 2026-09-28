@@ -11083,6 +11083,8 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 ✅ **Layout delle page** (rilievo dell'utente: «colonne infinite non è la soluzione», poi «disponiamole in orizzontale»): colonne affiancate — guida, poi una colonna per famiglia — e anatomia accanto al suo componente (`impagina.js`, terza forma).
 ⏸ **Aperti dalla revisione visiva** (`scratchpad/anatomie/revisione-visiva-2.md`): esemplari da ridisegnare — `modal` (overlay 990×1024), `offcanvas` (blocchi vuoti, 548 contro 414), `text-field-otp` (caselle senza bordo), `content-multiwrap` (le tre parti non si distinguono), `box-summary` (famiglia senza box), `hero-intro` (callout 1, 2, 5); icone scollegate in `carousel-services`, `square-control`, `navbar-object`, `list-file`; segnaposto rimasti negli **esempi delle guide** («Accordion standard 1», «Accordion item»…).
 
+⏸ **§130 — Etichette di misura sugli esemplari piccoli** (29/09): su `.top-menu-item`, `navbar-object` e `button-icon` le etichette si sovrapponevano ai richiami e fra loro, e sono state spostate **a mano** fuori dall'esemplare (un'etichetta sola per il padding uniforme). `anatomia_misure.js` non lo sa fare: una nuova corsa le rimetterebbe dentro. Da portare nello script: padding uguale sui quattro lati → un'etichetta sola, fuori; su esemplari sotto i ~80 px le etichette stanno sempre fuori; controllo di collisione coi `.doc-callout`.
+
 ✅ **§130 — Card senza guida** (decisione dell'utente): le 13 famiglie di card hanno tutte la stessa forma, nessuna ha una guida. La specifica di `card-default` è parcheggiata in `scratchpad/guide/_sospese/`; se un giorno le guide servono, si fanno per tutte e 13, una per famiglia.
 
 ✅ **28/09 notte (tardi) — copy riscritti, atom trendy tolti** (rilievo dell'utente: «i copy sono ancora tremendi… impegnati»). Brief operativo in `scratchpad/guide/COPY.md` (sette difetti con prima/dopo, forme fisse: nomi fra apici → Semibold, «16 px» con lo spazio unificatore, xs/sm/md/lg, titoli veri delle pagine). **949 testi di anatomia** (215 tavole) riscritti in `scratchpad/anatomie/copy-out-{1,2,3}.json`, rivisti a mano (250 correzioni in `correzioni-copy.py`: frasi senza verbo, dubbi risolti leggendo le property sul file) e scritti con `tools/gate/anatomia_testi_scrivi.js`; 33 guide riscritte e rigenerate; `guide · header` riscritta a mano. `.media-trendy-subject` e `.media-trendy-background` cancellati (zero istanze su tutte le page): le card trendy prendono soggetto e fondo dalla page Image assets, con le proporzioni 520:360 bloccate e il tetto 520 — cancello 4/4 alla base.
@@ -11091,7 +11093,7 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 ⏸ **Dubbi aperti dagli autori dei copy** (nessuno cambia il testo finché non è misurato):
 - `profile-completion-ring` misura 50, `.progress-bar-circle` 64×64: due taglie o un errore?
 - ✅ `slider` disabilitato: letto sulle varianti, il tratto percorso resta blu primario e il fondo grigio (`slider state=disabled`, `.slider-item-track active=true, state=disabled`); le due anatomie ora dicono la stessa cosa;
-- `footer_milano-cortina`: il marchio è più largo a xs (260) che da sm (210);
+- `footer_co-branding` (ex `footer_milano-cortina`): il marchio è più largo a xs (260) che da sm (210);
 - `tab-tab-item`: interlinea 16/23, da confermare sul kit;
 - `.breadcrumbs-item`: la voce corrente «preceduta dalla freccia» mentre le altre hanno « / »;
 - `offcanvas`: la property `show-intro` accende il titolo (nome fuorviante);
