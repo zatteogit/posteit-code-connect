@@ -26117,3 +26117,18 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
 - Guide: segnaposto con righe diagonali (43 esistenti e nel generatore), occhiello = famiglia e titolo «Guida d’uso» portati in `guida.js` (libreria ricaricata, hash `bd4b8dbed77d`), chip tonde col selettore «Risultati per pagina» di carte e conti, esempi di lever strip, pagination, breadcrumbs, list-content e table rifatti perché mostrino il loro testo (agente).
 - Tabelle: stress test su `.backup` con la forma in griglia (`table-grid` nello slot delle righe), descritta nel set `table`.
 - Cancello identico: 2416421249 · 1939563854 · 1220566705 · 760457131.
+
+## 28/09 notte — campiture delle misure: direzione e continuità
+
+Rilievo dell'utente: rosa e blu con le righe nello stesso verso, e lo «scalino» dove due fasce si toccano.
+- **Rosa (padding) `\`, blu (gap e margini) `/`**: il vettore `diagonali` di `kind=band` è specchiato.
+- **Lo scalino** veniva dall'origine delle righe, che era l'angolo di ogni fascia. Ora il frame `righe` sta a
+  x −3000 (STRETCH, la variante ritaglia), è auto-layout, e la **fase** è il suo `paddingLeft` (0–6): ogni istanza la
+  riceve dalla posizione assoluta (`X+Y` per `/`, `X−Y` per `\`, modulo 6) e le righe cadono su una griglia globale.
+  Spostare un blocco sposta tutte le sue fasce insieme, quindi la continuità interna regge anche dopo `impagina.js`.
+  ⚠ Il gap negativo di un auto-layout (distanziatore + `itemSpacing −3000`) è stato **ignorato** (il vettore restava a 0):
+  per spostare a sinistra serve il frame, non il gap.
+- ⚠ **Il rosa rendeva a croce** anche col vettore giusto: 719 istanze portavano sul `fondo` un override `IMAGE TILE` con
+  la vecchia campitura `/`, che la main non aveva più. Ripulite riscrivendo i fill della main. E le 224 legende avevano
+  fotografato lo stesso fill al momento della creazione: ora il campione è una **mini-istanza della variante**
+  (`anatomia_misure.js`), che segue la main.

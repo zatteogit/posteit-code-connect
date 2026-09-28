@@ -69,7 +69,8 @@ async function legenda(sp) {
     if (st) { await t.setTextStyleIdAsync(st.id); await figma.loadFontAsync(t.fontName) } else await figma.loadFontAsync(t.fontName)
     t.characters = nome; if (INK) t.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', INK)]
   }
-  const quadro = (V) => v => { const r = figma.createRectangle(); v.appendChild(r); r.resize(14, 14); r.cornerRadius = 2; r.fills = tintaDi(V); r.strokes = bordoDi(V); r.strokeWeight = 1; r.strokeAlign = 'INSIDE' }
+  // il campione è una mini-istanza della variante: righe, direzione e tinta vengono dalla main, non da una copia
+  const quadro = (V) => v => { const r = V.createInstance(); v.appendChild(r); r.resize(14, 14); const b = r.findOne(x => x.name === 'badge'); if (b) b.visible = false; r.strokes = bordoDi(V); r.strokeWeight = 1; r.strokeAlign = 'INSIDE' }
   // solo le voci che l'anatomia disegna davvero (rilievo dell'utente, 28/09: «non metterlo se il raggio non c'è»)
   const ms = sp.children.filter(k => k.name.startsWith('misura · '))
   const ha = V => ms.some(k => k.type === 'INSTANCE' && k.mainComponent && k.mainComponent.id === V.id)
@@ -105,6 +106,15 @@ function strette(sp) {
     const lato = /padding (left|right)$/.exec(m.name)
     if (lato) { e.x = lato[1] === 'left' ? m.x - e.width - 4 : m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
     else if (verticale) { e.x = m.x + m.width / 2 - e.width / 2; e.y = m.y - e.height - 2 } else { e.x = m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
+  }
+}
+// le righe di ogni fascia si agganciano a una griglia GLOBALE di passo 6 (paddingLeft del frame `righe`): due fasce che
+// si toccano continuano le stesse diagonali invece di fare lo scalino (rilievo dell'utente, 28/09). Rosa `\`, blu `/`.
+function fase(sp) {
+  for (const m of sp.children.filter(k => k.type === 'INSTANCE' && k.mainComponent && (k.mainComponent.id === V_GAP.id || k.mainComponent.id === V_BAND.id))) {
+    const r = m.findOne(x => x.name === 'righe'); if (!r) continue
+    const X = m.absoluteTransform[0][2], Y = m.absoluteTransform[1][2], q = m.mainComponent.id === V_GAP.id ? X + Y : X - Y
+    r.paddingLeft = Math.round((((-q) % 6) + 6) % 6 * 100) / 100
   }
 }
 async function contorno(sp, inst) {
@@ -248,6 +258,7 @@ for (const b of blocchi) {
   n += await raggio(s0)
   strette(sp)
   if (n) await legenda(sp)
+  fase(sp)
   await contorno(sp, inst)
   conta[n ? 'con misure' : 'niente'] = (conta[n ? 'con misure' : 'niente'] || 0) + 1
 }

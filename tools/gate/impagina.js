@@ -90,7 +90,13 @@ function allinea(f) {
   sciogli(f)
   const coppie = f.children.filter(c => c.name.startsWith('pair · '))
   if (!coppie.length) return 0
-  const L = Math.max(...coppie.map(c => c.children[0].name === 'note' ? 0 : c.children[0].width))
+  // il bordo comune si prende per GRUPPI di larghezza simile (scarto ≤ 240): un'anatomia larghissima (l'header) non
+  // deve spingere a mille pixel i componenti degli atom stretti che le stanno sotto (commento dell'utente, 28/09
+  // pomeriggio: «qui tutto 'sto spazio bianco»)
+  const larg = coppie.map(c => c.children[0].name === 'note' ? 0 : c.children[0].width).filter(w => w > 0).sort((a, b) => a - b)
+  const tetti = []; for (const w of larg) { if (!tetti.length || w - tetti[tetti.length - 1].min > 240) tetti.push({ min: w, max: w, n: 1 }); else { tetti[tetti.length - 1].max = w; tetti[tetti.length - 1].n++ } }
+  const Ldi = w => (tetti.find(t => w >= t.min && w <= t.max) || { max: w }).max
+  const L = tetti.length ? tetti.reduce((x, t) => t.n > x.n ? t : x).max : 0   // le celle «note» stanno col gruppo più numeroso
   const commento = b => { const body = b.children.find(c => c.name === 'body'); return body && body.children.find(c => c.name === 'col') }
   // larghezza naturale del blocco senza il commento: l'esemplare più i padding (un blocco FILL è stirato)
   const nat = b => { const body = b.children.find(c => c.name === 'body'); if (!body) return b.minWidth || b.width
@@ -101,7 +107,7 @@ function allinea(f) {
   for (const c of [...f.children]) {
     if (c.name.startsWith('pair · ')) {
       const [sx, comp] = c.children
-      if (sx.name !== 'note') { c.itemSpacing = GAP_PAIR + (L - sx.width); const k = commento(comp); if (k) { k.visible = false; comp.minWidth = nat(comp) } }
+      if (sx.name !== 'note') { c.itemSpacing = GAP_PAIR + (Ldi(sx.width) - sx.width); const k = commento(comp); if (k) { k.visible = false; comp.minWidth = nat(comp) } }
       else { sx.resize(L, sx.height) }
       continue
     }
