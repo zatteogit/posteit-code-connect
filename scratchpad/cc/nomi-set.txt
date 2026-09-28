@@ -14,11 +14,14 @@
 #
 #   Abstract 8 · Hero 3 · Body sections 8 · Buttons 5 · Button groups 4 · Links 4 · Card 33
 #    Accordions 7 · Boxes 9 · Carousels 12 · Tables & figures 13 · Lists 2 · Advantage 4
-#    Media 5 · Summaries & showcases 9 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
+#    Media 5 · Summaries 5 · Showcases 4 · Dividers 1 · Progress 8 · Messages 5 · Tag 1
 #    Outcome 1 · Text inputs 7 · Toggles 7 · Selects 1 · Sliders 4 · Uploads 1 · Headers 6
-#    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 6 · Wayfinding 9 · Social 2 · Modals 2
-#    Popovers 1 · Scrim 1 · Layout 15 · Image assets 46 · Extra 6  =  274
+#    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 7 · Wayfinding 9 · Social 2 · Modals 3
+#    Popovers 1 · Layout 15 · Image assets 46 · Extra 6  =  275
 #
+# ⚠ 29/09 (decisioni dell'utente): `Summaries & showcases` divisa in `Summaries` e `Showcases`; il set `.scrim` diviso
+# in due atom, `.scrim_offcanvas` (Offcanvas) e `.scrim_modal` (Modals), che sono le due varianti di prima con lo
+# stesso id; la page Scrim non c'e' piu'. 274 → 275.
 # ⚠ 28/09 notte: le page sono state riorganizzate (categorie in MAIUSCOLO con le famiglie piccole, una page per ogni
 # famiglia grande, divisori fra i gruppi): colonna page RIGENERATA per id via REST, nessun set entrato né uscito.
 # ⚠ 28/09 notte (2): le categorie restano SENZA componenti; le famiglie piccole passano in page proprie o
@@ -110,8 +113,8 @@ Accordions	accordion-item	10711:86
 Accordions	accordion-rich-body	15595:5262
 Accordions	accordion-header-pills	2448:21952
 Accordions	.accordion-indicator	10711:50
-Summaries & showcases	box-summary	11305:81027
-Summaries & showcases	summary-field	23398:8000
+Summaries	box-summary	11305:81027
+Summaries	summary-field	23398:8000
 Boxes	box-message-frame	2240:6040
 Boxes	box-message-head-my-poste	3447:67134
 Boxes	box-message-rack-file	12377:10458
@@ -172,7 +175,7 @@ Lists	list	10725:209
 Lists	list-item	10725:95
 Media	media	11301:80983
 Media	media_wizard	11760:2736
-Summaries & showcases	object-related	11304:10483
+Showcases	object-related	11304:10483
 Tables & figures	table-responsive-viewport	10695:83531
 Tables & figures	table	10697:238
 Tables & figures	figure-table	10698:192
@@ -186,16 +189,16 @@ Tables & figures	table-row-bordered	10663:83375
 Tables & figures	table-row-cap	13761:702
 Tables & figures	table-figcaption	10844:10938
 Tables & figures	table-caption	11983:659
-Summaries & showcases	tile	10718:165
-Summaries & showcases	tile-content	10717:154
-Summaries & showcases	tile-field	10612:12945
+Summaries	tile	10718:165
+Summaries	tile-content	10717:154
+Summaries	tile-field	10612:12945
 Advantage	abstract-advantage	12415:18271
 Advantage	advantage-detail-spec-row	3132:45865
 Advantage	advantage-detail-spec-boxed	18462:11905
 Advantage	.advantage-detail-spec-container	631:4648
-Summaries & showcases	panel-showcase	645:11491
-Summaries & showcases	.panel-showcase-image	11777:62
-Summaries & showcases	cosa-ti-serve	2724:29160
+Showcases	panel-showcase	645:11491
+Showcases	.panel-showcase-image	11777:62
+Showcases	cosa-ti-serve	2724:29160
 Media	.animation-objgroup-01	13834:5249
 Media	.animation-objgroup-02	13835:5249
 Progress	progress-bar	11822:290
@@ -257,6 +260,7 @@ Offcanvas	offcanvas-sites-panel-0	17343:115630
 Offcanvas	offcanvas-bacheca-content	17337:2631
 Offcanvas	offcanvas-profilo-content	17341:2698
 Offcanvas	.menu-navigazione-item	14808:117170
+Offcanvas	.scrim_offcanvas	16361:111167
 Drilldown menu	drilldown-menu	14812:1547
 Drilldown menu	drilldown-layer	18118:2971
 Wayfinding	navigation-lever-strip	18103:7446
@@ -277,7 +281,7 @@ Footer	.footer-accordion	18174:432
 Popovers	popover	22645:162
 Modals	modal	2610:35267
 Modals	.modal-header	11964:70
-Scrim	.scrim	16361:111170
+Modals	.scrim_modal	16361:111169
 Layout	body	12580:47
 Layout	panel	11765:3880
 Layout	content-wrap	12580:40

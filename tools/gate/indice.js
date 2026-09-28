@@ -3,7 +3,7 @@
 // Uso: incollare in use_figma con DATA aggiornata. Idempotente: svuota la page e la ricostruisce.
 // Legge: i separatori `---` (gruppi), i frame `guide · <x>` (tavole guida), i blocchi
 // `block — <TIER> · <nome>` fino a profondita' 8, fermandosi su INSTANCE/COMPONENT/SET.
-const DATA = '28/09/2026'
+const DATA = '29/09/2026'
 const W = 1920, PADX = 120, COLS = 3, GAP = 32
 const BLU = 'VariableID:f24decb0165c2f2672651ccb55f9f477f9d75ab5/9484:1'
 const GIALLO = 'VariableID:84c96223e3bdb2e9c4dd17949c04f7e68f38a2c9/9484:0'
@@ -45,7 +45,8 @@ const DESC = {
   'Body sections': 'Le fasce che seguono l’apertura: esito, vetrina, campagna, card, pannelli, ricerca, stepper.',
   'Links': 'I link: testuali, a leva, con icona.',
   'Media': 'Immagini, video incorporati e animazioni.',
-  'Summaries & showcases': 'Riepiloghi e vetrine: box di riepilogo, tile, oggetti correlati, vetrine a contenitori, «Cosa ti serve».',
+  'Summaries': 'Riepiloghi di dati: il box di riepilogo con i suoi campi e i tile.',
+  'Showcases': 'Vetrine di contenuto: oggetti correlati, vetrine a contenitori e «Cosa ti serve».',
   'Dividers': 'Il separatore fra blocchi di contenuto.',
   'Tag': 'Etichette brevi di stato o di categoria.',
   'Outcome': 'L’esito di un’operazione, positivo o negativo, con i passi successivi.',
@@ -56,7 +57,6 @@ const DESC = {
   'Social': 'I collegamenti ai canali social.',
   'Modals': 'Le finestre modali.',
   'Popovers': 'I suggerimenti che si aprono accanto a un elemento.',
-  'Scrim': 'Il velo che copre la pagina sotto un overlay.',
   'Layout': 'Il guscio di pagina e le strutture che reggono la composizione.',
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',

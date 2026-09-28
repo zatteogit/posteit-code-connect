@@ -11,8 +11,8 @@
 // L'area focus è in pixel dell'asset a @1x (`base: [w, h]` dice la misura @1x; l'immagine può essere @2x) e si proietta sul nodo con la geometria del suo fill (FILL copre e centra, FIT
 // contiene): quindi il disegno dice che cosa fa Figma, e dove Figma e le linee guida divergono lo si vede.
 // Colori: area focus su overlay/column/*, immagine intera e contorni su overlay/box/*. La sezione si chiama `behaviour`
-// e sta nel `col` del sample tray, dopo `parts`; una seconda corsa la toglie e la rifà. Poi `stacca()` la porta in un
-// blocco suo. Dopo il builder si lancia `pillole.js` (le pillole della configurazione di ogni caso) e `impagina.js`.
+// e sta nel `col` del sample tray, dopo `parts`; una seconda corsa la toglie e la rifà. (`stacca()`, che la portava in un
+// blocco suo, non si chiama più dal 29/09.) Dopo il builder si lancia `pillole.js` (le pillole della configurazione di ogni caso) e `impagina.js`.
 const SPEC = __SPEC__
 const MODI = { xs: null, sm: null, md: null, lg: null }
 const vars = {}
@@ -61,7 +61,8 @@ function proietta(nodo, aw, ah, [fx, fy, fw, fh]) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, taglio, s }
 }
 
-// Il comportamento sta in un blocco SUO (rilievo dell'utente: «se l'anatomia è troppo fitta, si può dividere»): la
+// ⛔ NON PIÙ USATA dal 29/09 (decisione dell'utente: il comportamento sta DENTRO l'anatomia). Storia:
+// il comportamento stava in un blocco SUO (rilievo dell'utente: «se l'anatomia è troppo fitta, si può dividere»): la
 // sezione `behaviour` costruita sopra si stacca dal cartiglio di anatomia e diventa `block — DOCUMENTATION · <key>
 // behaviour`, clonato dall'anatomia (stessa testata), con l'intro come descrizione e i casi nel vassoio. Sta nella
 // colonna subito dopo la coppia `pair · <key>`, a tutta larghezza; impagina.js non lo appaia.
@@ -151,6 +152,12 @@ for (const spec of SPEC) {
     }
     const d = tBody.clone(); cs.appendChild(d); d.name = 'caption'; d.layoutSizingHorizontal = 'FIXED'; d.resize(Math.max(240, largo), d.height); d.textAutoResize = 'HEIGHT'; await testo(d, c.didascalia)
   }
-  out.push(spec.block + ' ' + await stacca(b))
+  // il comportamento resta DENTRO l'anatomia (decisione dell'utente, 29/09: «dentro l'anatomia», vale ovunque): i casi
+  // in una riga, e la colonna si allarga a contenerli; l'esemplare si ricentra, quindi misure e richiami lo seguono
+  beh.paddingTop = 32; cases.layoutWrap = 'NO_WRAP'; cases.itemSpacing = 48; cases.layoutSizingHorizontal = 'HUG'
+  const x0 = inst.x, W = Math.max(col.width, cases.width)
+  col.layoutSizingHorizontal = 'FIXED'; col.resize(W, col.height); col.layoutSizingVertical = 'HUG'; beh.layoutSizingHorizontal = 'FILL'
+  const dx = inst.x - x0; if (dx) for (const o of sp.children.filter(k => k.layoutPositioning === 'ABSOLUTE')) o.x += dx
+  out.push(spec.block + ' dentro l’anatomia')
 }
 return out

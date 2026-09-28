@@ -26049,3 +26049,22 @@ descrizione dichiarava la struttura a due rami, e il modello legava ancora i tok
   set, gruppo, blocchi, guida, istanze sulle bande, template Code Connect e fotografia dei nomi. I testi non nominano
   più né il partner né il marchio «Crescere sostenibili»: si dice «eventuale marchio». Il markup emesso dal template
   resta quello del kit HTML. Cancello identico.
+
+### 29/09 — le quattro decisioni, la homepage sm, le pillole degli assi
+
+- **Homepage sm «non dovrebbe essere ancorata in basso?»**: sì. Misurato sul kit HTML (`tools/gate/sonda_trendy.mjs`,
+  quattro larghezze): l'immagine delle card trendy tocca il fondo della card sempre (1 px), perché a sm/md/lg
+  l'equalizzazione del kit sta sul `panel-wrap`. In Figma la terza card (stretch dark) restava sollevata di 57 · 29 · 37.
+  Carrier: `Panel Wrap` `FILL` verticale sulle due varianti di `card-trendy-stretch` — quando la riga stira la card, lo
+  spazio lo prende il testo. Dopo: 0/1 px su tutte le bande di home, cancello identico.
+- **Offcanvas**: i quattro contenuti del drawer passano a CONTENT (pill, colori del cartiglio, nome del blocco).
+- **Summaries / Showcases**: due page; spec guide divise in `Summaries.json` e `Showcases.json`.
+- **Scrim**: le due varianti del set `.scrim` escono dal set e diventano due componenti con lo STESSO id
+  (`16361:111167` `.scrim_offcanvas`, `16361:111169` `.scrim_modal`): le 19 + 3 istanze li seguono senza swap. Il set
+  rimasto vuoto sparisce da sé; page Scrim rimossa; `scrim.figma.ts` diviso in due template; fotografia dei nomi 274 → 275.
+- **Comportamento dentro l'anatomia**: i 14 blocchi `behaviour` rientrati come sezione sotto le parti. ⚠ Allargando la
+  colonna l'esemplare si ricentra e gli overlay ABSOLUTE restano dov'erano: lo scostamento si legge dalle bande di misura
+  (nascono allineate all'esemplare) e si ricopia sugli overlay. Portato in `comportamento.js`.
+- **«rappresentarli» (testata delle guide)**: le pillole degli assi mostrano i valori (`trim false · dots · clamp`); un
+  asse sì/no è rombo + interruttore. In `guida.js` e dal vivo su 47 guide.
+- **Lists**: accanto a ogni variante del set `list` il nome della family.

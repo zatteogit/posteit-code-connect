@@ -167,7 +167,10 @@ for (const S of SPECS) {
     const s = SETS[sn]; if (!s) throw new Error('set inesistente: ' + sn)
     for (const [k, d] of Object.entries(s.componentPropertyDefinitions)) {
       const n = k.split('#')[0]
-      if (d.type === 'VARIANT') { if (!V.includes(n)) V.push(n) }
+      // l'asse con i suoi valori (commento dell'utente, 28/09: «rappresentarli, vale ovunque»); un asse sì/no è il rombo con l'interruttore
+      if (d.type === 'VARIANT') { const o = d.variantOptions, bool = o.every(x => x.toLowerCase() in BOOL)
+        const c = bool ? n + '=' + (o.find(x => BOOL[x.toLowerCase()]) || o[0]) : n + '=' + o.join(' · ')
+        if (!V.some(x => x.split('=')[0] === n)) V.push(c) }
       else if (d.type === 'BOOLEAN') { const c = n + (d.defaultValue ? ':on' : ':off'); if (!P.includes(c)) P.push(c) }
       else if (d.type === 'SLOT') { if (!P.includes('slot:' + n)) P.push('slot:' + n) }
       else if (d.type === 'TEXT' && !P.includes('text:' + n)) P.push('text:' + n)

@@ -72,10 +72,9 @@ for (const b of blocchi) {
   }
   // il comportamento della stessa famiglia
   const casi = CASI[b.id]; if (!casi) continue
-  const key = b.name.replace('block — DOCUMENTATION · ', '').replace(/ anatomy$/, '')
-  let host = b; while (host.parent && host.parent.name.startsWith('pair · ')) host = host.parent
-  const bb = host.parent.children.find(c => c.name === 'block — DOCUMENTATION · ' + key + ' behaviour'); if (!bb) continue
-  const cs = bb.findOne(n => n.name === 'cases').children
+  // dal 29/09 i casi stanno DENTRO l'anatomia, nella sezione `behaviour`
+  const beh = b.findOne(n => n.name === 'behaviour'); if (!beh) continue
+  const cs = beh.findOne(n => n.name === 'cases').children
   cs.forEach((c, i) => {
     for (const k of c.children.filter(k => k.name === 'props')) k.remove()
     const val = casi[i]; if (!val || !Object.keys(val).length) return

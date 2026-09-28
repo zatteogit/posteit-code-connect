@@ -105,7 +105,7 @@ function allinea(f) {
       continue
     }
     if (!/^block — /.test(c.name)) continue
-    if (/ behaviour$/.test(c.name)) continue   // il comportamento sta sotto la sua coppia, a tutta larghezza: non si appaia
+    if (/ behaviour$/.test(c.name)) continue   // (fino al 29/09 il comportamento era un blocco suo: dal 29/09 sta nell'anatomia)
     const k0 = commento(c), i = f.children.indexOf(c)
     const p = figma.createAutoLayout('HORIZONTAL'); f.insertChild(i, p); p.name = 'pair · ' + c.name.split(' · ').slice(1).join(' · ')
     p.fills = []; p.clipsContent = false; p.itemSpacing = GAP_PAIR; p.counterAxisAlignItems = 'MIN'
