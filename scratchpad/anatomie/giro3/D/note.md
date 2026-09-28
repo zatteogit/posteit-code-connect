@@ -1,4 +1,4 @@
-# Gruppo D — note del terzo giro (29/09)
+# Gruppo D — note del terzo giro (28/09)
 
 210 parti riscritte su 220 (più la `desc` di `.input-state`). Le dieci invariate dicevano già solo comportamento o
 configurazione. Righe di `core.css` riferite a `kit_posteit_current/assets-da/core/css/core.css`.

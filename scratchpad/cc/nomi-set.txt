@@ -19,7 +19,7 @@
 #    Footer 7 · Tabs 5 · Drilldown menu 6 · Offcanvas 7 · Wayfinding 9 · Social 2 · Modals 3
 #    Popovers 1 · Layout 15 · Image assets 46 · Extra 6  =  275
 #
-# ⚠ 29/09 (decisioni dell'utente): `Summaries & showcases` divisa in `Summaries` e `Showcases`; il set `.scrim` diviso
+# ⚠ 28/09 (decisioni dell'utente): `Summaries & showcases` divisa in `Summaries` e `Showcases`; il set `.scrim` diviso
 # in due atom, `.scrim_offcanvas` (Offcanvas) e `.scrim_modal` (Modals), che sono le due varianti di prima con lo
 # stesso id; la page Scrim non c'e' piu'. 274 → 275.
 # ⚠ 28/09 notte: le page sono state riorganizzate (categorie in MAIUSCOLO con le famiglie piccole, una page per ogni

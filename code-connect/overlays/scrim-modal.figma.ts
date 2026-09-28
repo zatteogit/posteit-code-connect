@@ -3,7 +3,7 @@
 // component=.scrim_modal
 import figma from 'figma'
 
-// Il velo a tutto schermo, contesto modal. Dal 29/09 i due veli sono due atom
+// Il velo a tutto schermo, contesto modal. Dal 28/09 i due veli sono due atom
 // separati (`.scrim_offcanvas` in Offcanvas, `.scrim_modal` in Modals: decisione
 // dell'utente), non piu' l'asse `type` di un set solo.
 // Nel kit sono DUE elementi diversi, non due stati di

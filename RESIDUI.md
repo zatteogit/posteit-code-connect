@@ -11083,7 +11083,7 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 ✅ **Layout delle page** (rilievo dell'utente: «colonne infinite non è la soluzione», poi «disponiamole in orizzontale»): colonne affiancate — guida, poi una colonna per famiglia — e anatomia accanto al suo componente (`impagina.js`, terza forma).
 ⏸ **Aperti dalla revisione visiva** (`scratchpad/anatomie/revisione-visiva-2.md`): esemplari da ridisegnare — `modal` (overlay 990×1024), `offcanvas` (blocchi vuoti, 548 contro 414), `text-field-otp` (caselle senza bordo), `content-multiwrap` (le tre parti non si distinguono), `box-summary` (famiglia senza box), `hero-intro` (callout 1, 2, 5); icone scollegate in `carousel-services`, `square-control`, `navbar-object`, `list-file`; segnaposto rimasti negli **esempi delle guide** («Accordion standard 1», «Accordion item»…).
 
-⏸ **§130 — Etichette di misura sugli esemplari piccoli** (29/09): su `.top-menu-item`, `navbar-object` e `button-icon` le etichette si sovrapponevano ai richiami e fra loro, e sono state spostate **a mano** fuori dall'esemplare (un'etichetta sola per il padding uniforme). `anatomia_misure.js` non lo sa fare: una nuova corsa le rimetterebbe dentro. Da portare nello script: padding uguale sui quattro lati → un'etichetta sola, fuori; su esemplari sotto i ~80 px le etichette stanno sempre fuori; controllo di collisione coi `.doc-callout`.
+⏸ **§130 — Etichette di misura sugli esemplari piccoli** (28/09): su `.top-menu-item`, `navbar-object` e `button-icon` le etichette si sovrapponevano ai richiami e fra loro, e sono state spostate **a mano** fuori dall'esemplare (un'etichetta sola per il padding uniforme). `anatomia_misure.js` non lo sa fare: una nuova corsa le rimetterebbe dentro. Da portare nello script: padding uguale sui quattro lati → un'etichetta sola, fuori; su esemplari sotto i ~80 px le etichette stanno sempre fuori; controllo di collisione coi `.doc-callout`.
 
 ✅ **§130 — Card senza guida** (decisione dell'utente): le 13 famiglie di card hanno tutte la stessa forma, nessuna ha una guida. La specifica di `card-default` è parcheggiata in `scratchpad/guide/_sospese/`; se un giorno le guide servono, si fanno per tutte e 13, una per famiglia.
 
@@ -11115,7 +11115,7 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 ⏸ **Comportamento ancora da fare**: `panel-showcase` (focus 334×275 estesa, verticale «scoperta dal contenuto»), `hero-intro` e `hero-homepage` (focus per banda, Concept A/B), `card-picture_mosaic` (fill `CROP`: la proiezione non è implementata), `footer` (a xs le colonne diventano accordion? da misurare sul kit prima di scriverlo), `carousel-services` (item parziale a xs, da misurare), `modal` (xs contro sm).
 ⏸ **Il builder non copia i contenuti degli SLOT quando cambia la variante**: su `button-group layout=stacked` le etichette dei bottoni sono state rimesse a mano. Una specifica nuova con `valori` su un set con slot va guardata nel render.
 
-✅ **Anatomie, giro del 29/09** (rilievi dell'utente: raggio a cerchio, immagine leggera, comportamento separato se fitto, misure responsive, pillole nelle didascalie):
+✅ **Anatomie, giro del 28/09** (rilievi dell'utente: raggio a cerchio, immagine leggera, comportamento separato se fitto, misure responsive, pillole nelle didascalie):
 - raggio disegnato come **cerchio** tangente all'angolo; foto dell'esemplare a opacità 0,35; badge con i valori per banda quando il legame cambia (`16 · sm 24`, 114 etichette);
 - il comportamento sta in un **blocco suo** (`block — DOCUMENTATION · <key> behaviour`), sotto la coppia anatomia/componente a tutta larghezza; `impagina.js` non lo appaia;
 - atom **`.doc-prop`** (Extra › Documentation): interruttore acceso/spento, rombo, T, slot, ⇄ + nome + valore. `tools/gate/pillole.js`: 526 pillole in 409 parti (le property in grassetto nel testo) e la configurazione di 23 casi di comportamento.
@@ -11139,7 +11139,7 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 - intestazioni: `.concept-app` tiene il titolo a sinistra a xs e toglie il fondo; `abstract-vol` ha «Mostra dettaglio» anche sotto il prezzo a xs e sm; a lg il titolo cresce ancora (l'asse si ferma a `md`);
 - bottoni: la label non va mai a capo e con `Full Width At Xs` si tronca; `Padding=adjacent` è 4 px per lato; `.btn-responsive` non è un valore di `Size` su `button-solid`.
 
-**Commenti del 29/09 ancora aperti** (dettaglio in `scratchpad/commenti-28-09.md`):
+**Commenti del 28/09 ancora aperti** (dettaglio in `scratchpad/commenti-28-09.md`):
 - «Da evitare» ancora senza esempio: 76 lati, perché parlano di posizione nella pagina, contenuto degli slot o contesto (le ragioni per lato sono nelle `nota` di `scratchpad/guide/esempi/*.json`).
 - «Uso e breakpoint › larghezza: raffigura le casistiche»: le righe di banda sono ancora solo testo.
 - «Quando c'è spazio a destra, sfruttiamolo»: `squadra()` stira tutto alla colonna più larga; serve un impacchettamento dei blocchi stretti.

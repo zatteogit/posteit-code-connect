@@ -72,7 +72,7 @@ for (const b of blocchi) {
   }
   // il comportamento della stessa famiglia
   const casi = CASI[b.id]; if (!casi) continue
-  // dal 29/09 i casi stanno DENTRO l'anatomia, nella sezione `behaviour`
+  // dal 28/09 i casi stanno DENTRO l'anatomia, nella sezione `behaviour`
   const beh = b.findOne(n => n.name === 'behaviour'); if (!beh) continue
   const cs = beh.findOne(n => n.name === 'cases').children
   cs.forEach((c, i) => {

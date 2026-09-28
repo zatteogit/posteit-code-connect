@@ -214,7 +214,7 @@ for (const S of SPECS) {
     st.primaryAxisAlignItems = 'CENTER'; st.counterAxisAlignItems = 'CENTER'
     st.layoutSizingHorizontal = 'FILL'; st.layoutSizingVertical = 'HUG'; st.minHeight = 144
     metti(st, inst, col - 2 * PAD_S)
-    // «riempi»: l'esempio di un full width occupa lo stage, invece di restare congelato alla larghezza della variante (commento dell'utente, 29/09: «tagliato»)
+    // «riempi»: l'esempio di un full width occupa lo stage, invece di restare congelato alla larghezza della variante (commento dell'utente, 28/09: «tagliato»)
     if (v.riempi) inst.layoutSizingHorizontal = 'FILL'
     lab.layoutSizingHorizontal = 'FILL'
     for (const k of lab.children) { try { k.layoutSizingHorizontal = 'FILL' } catch (e) {} }

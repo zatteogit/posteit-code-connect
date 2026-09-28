@@ -3,7 +3,7 @@
 // Uso: incollare in use_figma con DATA aggiornata. Idempotente: svuota la page e la ricostruisce.
 // Legge: i separatori `---` (gruppi), i frame `guide · <x>` (tavole guida), i blocchi
 // `block — <TIER> · <nome>` fino a profondita' 8, fermandosi su INSTANCE/COMPONENT/SET.
-const DATA = '29/09/2026'
+const DATA = '28/09/2026'
 const W = 1920, PADX = 120, COLS = 3, GAP = 32
 const BLU = 'VariableID:f24decb0165c2f2672651ccb55f9f477f9d75ab5/9484:1'
 const GIALLO = 'VariableID:84c96223e3bdb2e9c4dd17949c04f7e68f38a2c9/9484:0'

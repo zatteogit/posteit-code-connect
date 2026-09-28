@@ -12,7 +12,7 @@
 // contiene): quindi il disegno dice che cosa fa Figma, e dove Figma e le linee guida divergono lo si vede.
 // Colori: area focus su overlay/column/*, immagine intera e contorni su overlay/box/*. La sezione si chiama `behaviour`
 // e sta nel `col` del sample tray, dopo `parts`; una seconda corsa la toglie e la rifà. (`stacca()`, che la portava in un
-// blocco suo, non si chiama più dal 29/09.) Dopo il builder si lancia `pillole.js` (le pillole della configurazione di ogni caso) e `impagina.js`.
+// blocco suo, non si chiama più dal 28/09.) Dopo il builder si lancia `pillole.js` (le pillole della configurazione di ogni caso) e `impagina.js`.
 const SPEC = __SPEC__
 const MODI = { xs: null, sm: null, md: null, lg: null }
 const vars = {}
@@ -61,7 +61,7 @@ function proietta(nodo, aw, ah, [fx, fy, fw, fh]) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, taglio, s }
 }
 
-// ⛔ NON PIÙ USATA dal 29/09 (decisione dell'utente: il comportamento sta DENTRO l'anatomia). Storia:
+// ⛔ NON PIÙ USATA dal 28/09 (decisione dell'utente: il comportamento sta DENTRO l'anatomia). Storia:
 // il comportamento stava in un blocco SUO (rilievo dell'utente: «se l'anatomia è troppo fitta, si può dividere»): la
 // sezione `behaviour` costruita sopra si stacca dal cartiglio di anatomia e diventa `block — DOCUMENTATION · <key>
 // behaviour`, clonato dall'anatomia (stessa testata), con l'intro come descrizione e i casi nel vassoio. Sta nella
@@ -152,7 +152,7 @@ for (const spec of SPEC) {
     }
     const d = tBody.clone(); cs.appendChild(d); d.name = 'caption'; d.layoutSizingHorizontal = 'FIXED'; d.resize(Math.max(240, largo), d.height); d.textAutoResize = 'HEIGHT'; await testo(d, c.didascalia)
   }
-  // il comportamento resta DENTRO l'anatomia (decisione dell'utente, 29/09: «dentro l'anatomia», vale ovunque): i casi
+  // il comportamento resta DENTRO l'anatomia (decisione dell'utente, 28/09: «dentro l'anatomia», vale ovunque): i casi
   // in una riga, e la colonna si allarga a contenerli; l'esemplare si ricentra, quindi misure e richiami lo seguono
   beh.paddingTop = 32; cases.layoutWrap = 'NO_WRAP'; cases.itemSpacing = 48; cases.layoutSizingHorizontal = 'HUG'
   const x0 = inst.x, W = Math.max(col.width, cases.width)

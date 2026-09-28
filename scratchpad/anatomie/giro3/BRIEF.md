@@ -1,4 +1,4 @@
-# Anatomie, terzo giro: il comportamento, non le misure (29/09)
+# Anatomie, terzo giro: il comportamento, non le misure (28/09)
 
 Rilievo dell'utente: **«Mettiamo le info che davvero contano. Ad esempio, nella label dei textfield non è importante
 specificare le dimensioni del testo ma il suo comportamento al focus, che può essere diverso a seconda delle

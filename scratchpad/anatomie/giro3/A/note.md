@@ -1,4 +1,4 @@
-# Gruppo A — note del terzo giro (29/09)
+# Gruppo A — note del terzo giro (28/09)
 
 168 voci in `testi.json`: tutte le 148 parti più 20 `desc`.
 Le `desc` riscritte sono quelle che mettevano fra apici inversi nomi di componente o valori senza l’asse
