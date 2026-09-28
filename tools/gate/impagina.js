@@ -105,6 +105,7 @@ function allinea(f) {
       continue
     }
     if (!/^block — /.test(c.name)) continue
+    if (/ behaviour$/.test(c.name)) continue   // il comportamento sta sotto la sua coppia, a tutta larghezza: non si appaia
     const k0 = commento(c), i = f.children.indexOf(c)
     const p = figma.createAutoLayout('HORIZONTAL'); f.insertChild(i, p); p.name = 'pair · ' + c.name.split(' · ').slice(1).join(' · ')
     p.fills = []; p.clipsContent = false; p.itemSpacing = GAP_PAIR; p.counterAxisAlignItems = 'MIN'

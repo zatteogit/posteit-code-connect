@@ -11112,3 +11112,10 @@ Nuovo atom **`.doc-prop`** (Extra › Documentation, accanto a `.doc-callout`): 
 - ✅ trovato così: **`card-reactive` usava `campaign-alfa-01b` (520×360) ritagliato in una cornice 743:360**, il kit usa `campaign-alfa-01a` (743×360) intero. Le tre varianti ora prendono `01a` dalla page Image assets, fill `FIT`.
 ⏸ **Comportamento ancora da fare**: `panel-showcase` (focus 334×275 estesa, verticale «scoperta dal contenuto»), `hero-intro` e `hero-homepage` (focus per banda, Concept A/B), `card-picture_mosaic` (fill `CROP`: la proiezione non è implementata), `footer` (a xs le colonne diventano accordion? da misurare sul kit prima di scriverlo), `carousel-services` (item parziale a xs, da misurare), `modal` (xs contro sm).
 ⏸ **Il builder non copia i contenuti degli SLOT quando cambia la variante**: su `button-group layout=stacked` le etichette dei bottoni sono state rimesse a mano. Una specifica nuova con `valori` su un set con slot va guardata nel render.
+
+✅ **Anatomie, giro del 29/09** (rilievi dell'utente: raggio a cerchio, immagine leggera, comportamento separato se fitto, misure responsive, pillole nelle didascalie):
+- raggio disegnato come **cerchio** tangente all'angolo; foto dell'esemplare a opacità 0,35; badge con i valori per banda quando il legame cambia (`16 · sm 24`, 114 etichette);
+- il comportamento sta in un **blocco suo** (`block — DOCUMENTATION · <key> behaviour`), sotto la coppia anatomia/componente a tutta larghezza; `impagina.js` non lo appaia;
+- atom **`.doc-prop`** (Extra › Documentation): interruttore acceso/spento, rombo, T, slot, ⇄ + nome + valore. `tools/gate/pillole.js`: 526 pillole in 409 parti (le property in grassetto nel testo) e la configurazione di 23 casi di comportamento.
+⏸ **text-field: label flottante** (`.form-group-abs`, ~52 campi nel kit, `core.css:4851-4915`): dentro il campo come placeholder, sale sopra al focus o a campo pieno e passa 16 → 14. Figma modella solo la label fissa.
+⏸ **In coda (decisione dell'utente)**: valori booleani coerenti (on/off, yes/no, true/false) nell'oggetto, nella famiglia e nel file; nomi di property coerenti in tutto il file.

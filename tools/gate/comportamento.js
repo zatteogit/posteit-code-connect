@@ -11,7 +11,8 @@
 // L'area focus è in pixel dell'asset a @1x (`base: [w, h]` dice la misura @1x; l'immagine può essere @2x) e si proietta sul nodo con la geometria del suo fill (FILL copre e centra, FIT
 // contiene): quindi il disegno dice che cosa fa Figma, e dove Figma e le linee guida divergono lo si vede.
 // Colori: area focus su overlay/column/*, immagine intera e contorni su overlay/box/*. La sezione si chiama `behaviour`
-// e sta nel `col` del sample tray, dopo `parts`; una seconda corsa la toglie e la rifà.
+// e sta nel `col` del sample tray, dopo `parts`; una seconda corsa la toglie e la rifà. Poi `stacca()` la porta in un
+// blocco suo. Dopo il builder si lancia `pillole.js` (le pillole della configurazione di ogni caso) e `impagina.js`.
 const SPEC = __SPEC__
 const MODI = { xs: null, sm: null, md: null, lg: null }
 const vars = {}
@@ -58,6 +59,31 @@ function proietta(nodo, aw, ah, [fx, fy, fw, fh]) {
   const taglio = x0 < -0.5 || y0 < -0.5 || x1 > W + 0.5 || y1 > H + 0.5
   x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1)
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, taglio, s }
+}
+
+// Il comportamento sta in un blocco SUO (rilievo dell'utente: «se l'anatomia è troppo fitta, si può dividere»): la
+// sezione `behaviour` costruita sopra si stacca dal cartiglio di anatomia e diventa `block — DOCUMENTATION · <key>
+// behaviour`, clonato dall'anatomia (stessa testata), con l'intro come descrizione e i casi nel vassoio. Sta nella
+// colonna subito dopo la coppia `pair · <key>`, a tutta larghezza; impagina.js non lo appaia.
+async function stacca(b) {
+  const beh = b.findOne(n => n.name === 'behaviour'); if (!beh) return 'niente'
+  const key = b.name.replace('block — DOCUMENTATION · ', '').replace(/ anatomy$/, '')
+  const nome = 'block — DOCUMENTATION · ' + key + ' behaviour'
+  let host = b; while (host.parent && host.parent.name.startsWith('pair · ')) host = host.parent
+  const col = host.parent
+  for (const k of col.children.filter(k => k.name === nome)) k.remove()
+  const nb = b.clone(); col.insertChild(col.children.indexOf(host) + 1, nb); nb.name = nome
+  const tit = nb.findOne(n => n.type === 'TEXT' && n.name === 'titolo'); await figma.loadFontAsync(tit.fontName); tit.characters = key + ' — behaviour'
+  const intro = beh.findOne(n => n.name === 'intro')
+  const desc = nb.findOne(n => n.name === 'desc'); const dt = desc && desc.findOne(n => n.type === 'TEXT')
+  if (dt) { if (intro) { const k = intro.clone(); desc.insertChild(0, k); k.layoutSizingHorizontal = 'FILL'; dt.remove() } }
+  const trayCol = nb.findOne(n => n.name === 'col' && n.parent.name === 'sample tray')
+  for (const k of [...trayCol.children]) k.remove()
+  const cases = beh.findOne(n => n.name === 'cases'); trayCol.appendChild(cases); cases.layoutSizingHorizontal = 'FILL'
+  for (const m of nb.findAll(n => n.name.startsWith('misura · '))) m.remove()
+  beh.remove()
+  try { nb.layoutSizingHorizontal = 'FILL' } catch (e) {}
+  return 'staccato'
 }
 const trova = (radice, pref) => radice.findOne(n => n.name.startsWith(pref) && n.fills && n.fills.some && n.fills.some(f => f.type === 'IMAGE')) || radice.findOne(n => n.name.startsWith(pref))
 const out = []
@@ -122,5 +148,6 @@ for (const spec of SPEC) {
     }
     const d = tBody.clone(); cs.appendChild(d); d.name = 'caption'; d.layoutSizingHorizontal = 'FIXED'; d.resize(Math.max(240, largo), d.height); d.textAutoResize = 'HEIGHT'; await testo(d, c.didascalia)
   }
+  out.push(spec.block + ' ' + await stacca(b))
 }
 return out

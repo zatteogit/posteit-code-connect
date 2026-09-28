@@ -1,0 +1,1714 @@
+[
+ {
+  "id": "24036:165503",
+  "page": "Abstract",
+  "key": "abstract-login",
+  "set": "2958:18847",
+  "desc": {
+   "id": "24036:165513",
+   "t": "L’intestazione della pagina di accesso, nella variante `md-lg`, cioè da md in su."
+  },
+  "parts": [
+   {
+    "tid": "24036:165590",
+    "titolo": "1 · Titolo",
+    "xid": "24036:165591",
+    "testo": "Il titolo è Semibold 36/44, con 8 px di spazio sopra il sottotitolo. Il testo si scrive nel layer `Title`."
+   },
+   {
+    "tid": "24036:165593",
+    "titolo": "2 · Sottotitolo",
+    "xid": "24036:165594",
+    "testo": "Il sottotitolo è 20/28 da md in su e 16/24 a xs e sm. Si accende con la property `has subtitle`."
+   },
+   {
+    "tid": "24036:165596",
+    "titolo": "3 · Link",
+    "xid": "24036:165597",
+    "testo": "Il link di rimando sta 8 px sotto il testo. Si accende con la property `has cta`."
+   },
+   {
+    "tid": "24036:165599",
+    "titolo": "4 · Sezione",
+    "xid": "24036:165600",
+    "testo": "La sezione ha 40 px sopra e sotto; il container ha 12 px ai lati. L’asse `breakpoint` sceglie fra `xs-sm` e `md-lg`."
+   }
+  ],
+  "props": [
+   "has subtitle : BOOLEAN",
+   "has cta : BOOLEAN",
+   "breakpoint : VARIANT [xs-sm|md-lg]"
+  ]
+ },
+ {
+  "id": "24036:1994",
+  "page": "Abstract",
+  "key": "abstract-logo",
+  "set": "2894:47135",
+  "desc": {
+   "id": "24036:2004",
+   "t": "L’intestazione con il logo del prodotto al posto del titolo, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:2082",
+    "titolo": "1 · Logo",
+    "xid": "24036:2083",
+    "testo": "Il logo del prodotto è un’istanza della library Loghi e sta 8 px sopra il sottotitolo."
+   },
+   {
+    "tid": "24036:2085",
+    "titolo": "2 · Sottotitolo",
+    "xid": "24036:2086",
+    "testo": "Il sottotitolo è 20/28 a tutti i breakpoint. Il testo si scrive nel layer `Subtitle`."
+   },
+   {
+    "tid": "24036:2088",
+    "titolo": "3 · Sezione",
+    "xid": "24036:2089",
+    "testo": "A sm la sezione ha 40 px sopra e 32 px sotto, a xs 24 e 16 px. L’asse `breakpoint` sceglie la variante."
+   }
+  ],
+  "props": [
+   "breakpoint : VARIANT [md-lg|sm|xs]"
+  ]
+ },
+ {
+  "id": "23851:548",
+  "page": "Abstract",
+  "key": "abstract-default",
+  "set": "3155:74312",
+  "desc": {
+   "id": "23851:558",
+   "t": "L’intestazione generica di pagina, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:701",
+    "titolo": "1 · Breadcrumb",
+    "xid": "23851:702",
+    "testo": "Il breadcrumb mostra il percorso sopra il titolo, a 8 px di distanza. Si accende con la property `has breadcrumb`."
+   },
+   {
+    "tid": "23851:704",
+    "titolo": "2 · Titolo",
+    "xid": "23851:705",
+    "testo": "Il titolo è Semibold, 28/42 a xs, e cresce con il breakpoint. Si accende e si spegne con la property `has-title`."
+   },
+   {
+    "tid": "23851:707",
+    "titolo": "3 · Sottotitolo",
+    "xid": "23851:708",
+    "testo": "Il sottotitolo è 20/28 e sta 8 px sotto il titolo. Si accende con la property `has subtitle`."
+   },
+   {
+    "tid": "23851:710",
+    "titolo": "4 · Testo",
+    "xid": "23851:711",
+    "testo": "Il testo è 16/24, in grigio scuro. Si accende con la property `has body text`."
+   },
+   {
+    "tid": "23851:713",
+    "titolo": "5 · Bottoni",
+    "xid": "23851:714",
+    "testo": "Sono un `button-solid` e un secondo bottone, a 32 px l’uno dall’altro. Si accendono con `has button` e `has second button`."
+   },
+   {
+    "tid": "23851:716",
+    "titolo": "6 · Sezione",
+    "xid": "23851:717",
+    "testo": "Da sm il container è largo 744 px, con 40 px sopra e 32 px sotto. `content-pattern` accende il motivo, `has-side` lo slot `Side`."
+   }
+  ],
+  "props": [
+   "has breadcrumb : BOOLEAN",
+   "has subtitle : BOOLEAN",
+   "has body text : BOOLEAN",
+   "has button : BOOLEAN",
+   "has second button : BOOLEAN",
+   "content-pattern : BOOLEAN",
+   "bg-profilo : BOOLEAN",
+   "content-pattern-reverse : BOOLEAN",
+   "has-side : BOOLEAN",
+   "Side : SLOT",
+   "has-title : BOOLEAN",
+   "breakpoint : VARIANT [xs|sm|md-lg]"
+  ]
+ },
+ {
+  "id": "24036:2090",
+  "page": "Abstract",
+  "key": "abstract_my-poste",
+  "set": "3447:63563",
+  "desc": {
+   "id": "24036:2100",
+   "t": "L’intestazione dell’area riservata MyPoste, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:2208",
+    "titolo": "1 · Saluto",
+    "xid": "24036:2209",
+    "testo": "Saluto e nome sono Semibold 28/42. Da md il saluto passa su una riga propria, in 20/30."
+   },
+   {
+    "tid": "24036:2211",
+    "titolo": "2 · Ultimo accesso",
+    "xid": "24036:2212",
+    "testo": "La riga dell’ultimo accesso è 14/20 e sta 4 px sotto il nome. Si accende con la property `has subtitle`."
+   },
+   {
+    "tid": "24036:2214",
+    "titolo": "3 · Box consulente",
+    "xid": "24036:2215",
+    "testo": "È un `box-message-head-my-poste`, 40 px sotto il titolo a sm e 24 px agli altri breakpoint."
+   },
+   {
+    "tid": "24036:2217",
+    "titolo": "4 · Motivo",
+    "xid": "24036:2218",
+    "testo": "Il `content-pattern-reverse` chiude la sezione in basso. Si accende con la property `content-pattern`."
+   },
+   {
+    "tid": "24036:2220",
+    "titolo": "5 · Sezione",
+    "xid": "24036:2221",
+    "testo": "La sezione ha 40 px sopra, 24 px a xs, e 64 px sotto. Il container ha 12 px ai lati."
+   }
+  ],
+  "props": [
+   "has subtitle : BOOLEAN",
+   "content-pattern : BOOLEAN",
+   "breakpoint : VARIANT [lg|md|sm|xs]"
+  ]
+ },
+ {
+  "id": "24036:165601",
+  "page": "Abstract",
+  "key": "abstract-funnel",
+  "set": "2287:5937",
+  "desc": {
+   "id": "24036:165611",
+   "t": "L’intestazione delle pagine di un funnel, mostrata a md con il breadcrumb."
+  },
+  "parts": [
+   {
+    "tid": "24036:165704",
+    "titolo": "1 · Breadcrumb",
+    "xid": "24036:165705",
+    "testo": "Il breadcrumb compare da md, sopra il titolo. Si accende con la property `has breadcrumb`."
+   },
+   {
+    "tid": "24036:165707",
+    "titolo": "2 · Titolo",
+    "xid": "24036:165708",
+    "testo": "Il titolo è Semibold 28/42, con 8 px sotto. Il testo si scrive in `h1`."
+   },
+   {
+    "tid": "24036:165710",
+    "titolo": "3 · Sottotitolo",
+    "xid": "24036:165711",
+    "testo": "Il sottotitolo è 20/28 e si scrive in `subtitle`. La property `has subtitle` lo toglie."
+   },
+   {
+    "tid": "24036:165713",
+    "titolo": "4 · Sezione",
+    "xid": "24036:165714",
+    "testo": "La sezione ha 24 px sopra e 16 px sotto; il container ha 12 px ai lati."
+   },
+   {
+    "tid": "24036:165716",
+    "titolo": "5 · Motivo",
+    "xid": "24036:165717",
+    "testo": "La property `content-pattern` accende il motivo decorativo dietro l’intestazione. Di default è spenta."
+   }
+  ],
+  "props": [
+   "has subtitle : BOOLEAN",
+   "h1 : TEXT",
+   "subtitle : TEXT",
+   "content-pattern : BOOLEAN",
+   "has breadcrumb : BOOLEAN",
+   "breakpoint : VARIANT [xs|sm|md|lg]"
+  ]
+ },
+ {
+  "id": "24036:165718",
+  "page": "Abstract",
+  "key": "abstract-vol",
+  "set": "2935:57382",
+  "desc": {
+   "id": "24036:165728",
+   "t": "L’intestazione delle pagine di acquisto online (VOL), mostrata a sm con il dettaglio aperto."
+  },
+  "parts": [
+   {
+    "tid": "24036:165864",
+    "titolo": "1 · Titolo",
+    "xid": "24036:165865",
+    "testo": "Il titolo è Semibold: 20/28 a xs, 28/42 a sm e 36/44 da md in su."
+   },
+   {
+    "tid": "24036:165867",
+    "titolo": "2 · Sottotitolo",
+    "xid": "24036:165868",
+    "testo": "Il sottotitolo è 12/24 e sta 8 px sotto il titolo. Si accende con la property `has subtitle`."
+   },
+   {
+    "tid": "24036:165870",
+    "titolo": "3 · Prezzo",
+    "xid": "24036:165871",
+    "testo": "Un `advantage-detail-spec` mostra importo e sconto, accanto all’immagine `cart-promo` di 100×100 px."
+   },
+   {
+    "tid": "24036:165873",
+    "titolo": "4 · Link",
+    "xid": "24036:165874",
+    "testo": "Il link apre e chiude il dettaglio dell’offerta. L’asse `accordion` sceglie fra `close` e `open`."
+   },
+   {
+    "tid": "24036:165876",
+    "titolo": "5 · Dettaglio",
+    "xid": "24036:165877",
+    "testo": "Compare solo con `accordion=open`, con 16 px sopra: un titolo Semibold 16/20 e una `list` di voci."
+   },
+   {
+    "tid": "24036:165879",
+    "titolo": "6 · Breadcrumb",
+    "xid": "24036:165880",
+    "testo": "Il breadcrumb compare da md, sopra il titolo. Si accende con la property `has breadcrumb`."
+   }
+  ],
+  "props": [
+   "has breadcrumb : BOOLEAN",
+   "has subtitle : BOOLEAN",
+   "breakpoint : VARIANT [md|sm|xs]",
+   "accordion : VARIANT [close|open]"
+  ]
+ },
+ {
+  "id": "24036:165881",
+  "page": "Abstract",
+  "key": ".content-pattern",
+  "set": "13803:5119",
+  "desc": {
+   "id": "24036:165891",
+   "t": "Il motivo decorativo delle intestazioni, nelle due forme: in cima e in chiusura."
+  },
+  "parts": [
+   {
+    "tid": "24036:165957",
+    "titolo": "1 · Motivo",
+    "xid": "24036:165958",
+    "testo": "È il pattern ritagliato, alto 120 px, che sta dietro l’intestazione. L’asse `pattern` sceglie fra `01` e `02`."
+   },
+   {
+    "tid": "24036:165960",
+    "titolo": "2 · Chiusura",
+    "xid": "24036:165961",
+    "testo": "Nella forma `content-pattern-reverse` il motivo è bianco, alto 28 px, e chiude la sezione in basso."
+   }
+  ],
+  "props": [
+   "pattern : VARIANT [01|02]"
+  ]
+ },
+ {
+  "id": "23851:38",
+  "page": "Hero",
+  "key": "hero-intro",
+  "set": "12357:2958",
+  "desc": {
+   "id": "23851:48",
+   "t": "L’apertura di una pagina prodotto, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:305",
+    "titolo": "1 · Sezione",
+    "xid": "23851:306",
+    "testo": "Da sm il container è largo 744 px, con 40 px sopra e sotto. L’asse `concept` sceglie il fondo: `a`, `a-promo` o `b`."
+   },
+   {
+    "tid": "23851:308",
+    "titolo": "2 · Immagine",
+    "xid": "23851:309",
+    "testo": "La figura tonda di 375×375 px sta a fianco del testo. L’asse `columns` sceglie la divisione `5+7` o `4+8`."
+   },
+   {
+    "tid": "23851:311",
+    "titolo": "3 · Titolo",
+    "xid": "23851:312",
+    "testo": "Il titolo è Semibold e cresce da 28/42 a xs fino a 48/56 a lg. Il testo si scrive in `Title`."
+   },
+   {
+    "tid": "23851:314",
+    "titolo": "4 · Sottotitolo",
+    "xid": "23851:315",
+    "testo": "Il sottotitolo è 20/28, 24/36 a lg, e sta 8 px sotto il titolo. Il testo si scrive in `Subtitle`."
+   },
+   {
+    "tid": "23851:317",
+    "titolo": "5 · Vantaggi",
+    "xid": "23851:318",
+    "testo": "Lo slot `Advantage` ospita un `abstract-advantage`. La property `show-bubbles` accende le bolle di Concept B."
+   }
+  ],
+  "props": [
+   "Title : TEXT",
+   "Subtitle : TEXT",
+   "Advantage : SLOT",
+   "show-bubbles : BOOLEAN",
+   "breakpoint : VARIANT [xs|sm|lg|md]",
+   "concept : VARIANT [a|a-promo|b|b-promo]",
+   "columns : VARIANT [5+7|6+6|5+6]"
+  ]
+ },
+ {
+  "id": "23851:319",
+  "page": "Hero",
+  "key": "hero-homepage",
+  "set": "3657:96423",
+  "desc": {
+   "id": "23851:329",
+   "t": "Il carosello della homepage, nella variante da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:534",
+    "titolo": "1 · Slide",
+    "xid": "23851:535",
+    "testo": "Ogni `hero-homepage-slide` sta nello slot `Slide` e ha il fondo full width e il container centrato."
+   },
+   {
+    "tid": "23851:537",
+    "titolo": "2 · Titolo",
+    "xid": "23851:538",
+    "testo": "Il titolo è Semibold 28/36, in bianco."
+   },
+   {
+    "tid": "23851:540",
+    "titolo": "3 · Vantaggi",
+    "xid": "23851:541",
+    "testo": "Sotto il titolo c’è un `abstract-advantage`, con 16 px di spazio sopra."
+   },
+   {
+    "tid": "23851:543",
+    "titolo": "4 · Immagine",
+    "xid": "23851:544",
+    "testo": "Soggetto e pattern stanno a destra del testo, a 24 px di distanza."
+   },
+   {
+    "tid": "23851:546",
+    "titolo": "5 · Dots",
+    "xid": "23851:547",
+    "testo": "Gli indicatori del carosello stanno 53 px sotto la slide."
+   }
+  ],
+  "props": [
+   "Slide : SLOT",
+   "breakpoint : VARIANT [lg|xs|sm|sm-wide|md|md-wide]"
+  ]
+ },
+ {
+  "id": "24036:169362",
+  "page": "Hero",
+  "key": "hero-content-double",
+  "set": "15631:5930",
+  "desc": {
+   "id": "24036:169372",
+   "t": "La sezione con testo e immagine a carosello, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:169450",
+    "titolo": "1 · Eyebrow",
+    "xid": "24036:169451",
+    "testo": "L’eyebrow è 14/20, con 8 px sotto. Il testo si scrive in `Eyebrow`."
+   },
+   {
+    "tid": "24036:169453",
+    "titolo": "2 · Titolo",
+    "xid": "24036:169454",
+    "testo": "Il titolo è Semibold 24/36, con 24 px sotto. Il testo si scrive in `Heading`."
+   },
+   {
+    "tid": "24036:169456",
+    "titolo": "3 · Testo",
+    "xid": "24036:169457",
+    "testo": "Il testo è 16/24 e si scrive in `Body`."
+   },
+   {
+    "tid": "24036:169459",
+    "titolo": "4 · Media",
+    "xid": "24036:169460",
+    "testo": "Il pannello con l’immagine ha padding 30 px in verticale e 20 px ai lati. Sta sotto il testo fino a sm, accanto da md."
+   },
+   {
+    "tid": "24036:169462",
+    "titolo": "5 · Controlli",
+    "xid": "24036:169463",
+    "testo": "Le frecce precedente e successiva misurano 30×30 px e stanno a 4 px l’una dall’altra."
+   },
+   {
+    "tid": "24036:169465",
+    "titolo": "6 · Sezione",
+    "xid": "24036:169466",
+    "testo": "A sm la sezione ha 32 px sopra e 96 px sotto. L’asse `breakpoint` sceglie la variante."
+   }
+  ],
+  "props": [
+   "Heading : TEXT",
+   "Body : TEXT",
+   "Eyebrow : TEXT",
+   "breakpoint : VARIANT [xs|sm|md|lg]"
+  ]
+ },
+ {
+  "id": "24036:169467",
+  "page": "Body sections",
+  "key": "content-outcome",
+  "set": "21679:136207",
+  "desc": {
+   "id": "24036:169477",
+   "t": "La sezione che ospita l’esito di un’operazione, mostrata a xs."
+  },
+  "parts": [
+   {
+    "tid": "24036:169604",
+    "titolo": "1 · Esito",
+    "xid": "24036:169605",
+    "testo": "Lo slot `wrap` ospita un `outcome`, con icona, titolo, testo e azioni dell’esito."
+   },
+   {
+    "tid": "24036:169607",
+    "titolo": "2 · Sezione",
+    "xid": "24036:169608",
+    "testo": "La sezione è un `content-wrap` con container e 12 px ai lati; ha 32 px sopra e 40 px sotto."
+   }
+  ],
+  "props": [
+   "wrap : SLOT"
+  ]
+ },
+ {
+  "id": "24036:169609",
+  "page": "Body sections",
+  "key": "content-showcase",
+  "set": "23325:141278",
+  "desc": {
+   "id": "24036:169619",
+   "t": "La sezione che ospita un `panel-showcase`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:169698",
+    "titolo": "1 · Showcase",
+    "xid": "24036:169699",
+    "testo": "Il `panel-showcase` sta nello slot `container` ed è largo quanto la colonna."
+   },
+   {
+    "tid": "24036:169701",
+    "titolo": "2 · Sezione",
+    "xid": "24036:169702",
+    "testo": "È un `content` con container largo 744 px a sm, 12 px ai lati e 24 px sotto. L’asse `breakpoint` sceglie la variante."
+   }
+  ],
+  "props": [
+   "breakpoint : VARIANT [lg|xs|sm|md]"
+  ]
+ },
+ {
+  "id": "24036:169703",
+  "page": "Body sections",
+  "key": "content-campaign",
+  "set": "23325:141765",
+  "desc": {
+   "id": "24036:169713",
+   "t": "La sezione con il banner di campagna, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:169836",
+    "titolo": "1 · Banner",
+    "xid": "24036:169837",
+    "testo": "Il banner di campagna, con immagine e testo, sta dentro un `content-panel`."
+   },
+   {
+    "tid": "24036:169839",
+    "titolo": "2 · Sezione",
+    "xid": "24036:169840",
+    "testo": "La sezione ha 24 px sotto. L’asse `breakpoint` sceglie la variante."
+   }
+  ],
+  "props": [
+   "breakpoint : VARIANT [lg|xs|sm|md]"
+  ]
+ },
+ {
+  "id": "24036:169841",
+  "page": "Body sections",
+  "key": "content-cards",
+  "set": "21657:13590",
+  "desc": {
+   "id": "24036:169851",
+   "t": "La sezione di card con titolo, mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:170345",
+    "titolo": "1 · Titolo",
+    "xid": "24036:170346",
+    "testo": "Il titolo è Semibold 28/42, con 24 px sopra e 8 px sotto. Si scrive in `title`; la property `has-title` lo toglie."
+   },
+   {
+    "tid": "24036:170348",
+    "titolo": "2 · Slot cards",
+    "xid": "24036:170349",
+    "testo": "Lo slot `cards` ospita i `row-cards`: le card sono in FILL, a 24 px fra loro e fra le righe."
+   },
+   {
+    "tid": "24036:170351",
+    "titolo": "3 · Sezione",
+    "xid": "24036:170352",
+    "testo": "La sezione ha 32 px in fondo. Con `wrap=multiwrap` sta dentro un `content-multiwrap`."
+   }
+  ],
+  "props": [
+   "has-title : BOOLEAN",
+   "title : TEXT",
+   "cards : SLOT",
+   "wrap : VARIANT [standalone|multiwrap]"
+  ]
+ },
+ {
+  "id": "24036:170353",
+  "page": "Body sections",
+  "key": "content-panel",
+  "set": "21834:5589",
+  "desc": {
+   "id": "24036:170363",
+   "t": "La sezione con un `panel` a tutta colonna, mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:170433",
+    "titolo": "1 · Panel",
+    "xid": "24036:170434",
+    "testo": "Il `panel` sta nello slot `Panel Full` o `Panel Narrow` e ha padding 24 px."
+   },
+   {
+    "tid": "24036:170436",
+    "titolo": "2 · Colonna",
+    "xid": "24036:170437",
+    "testo": "L’asse `column` sceglie fra `full`, su 12 colonne, e `narrow`, su 10 colonne centrate da md."
+   },
+   {
+    "tid": "24036:170439",
+    "titolo": "3 · Sezione",
+    "xid": "24036:170440",
+    "testo": "La sezione è un `content-wrap` con container e 12 px ai lati, e ha 32 px sotto."
+   }
+  ],
+  "props": [
+   "Panel Full : SLOT",
+   "Panel Narrow : SLOT",
+   "column : VARIANT [full|narrow]"
+  ]
+ },
+ {
+  "id": "24036:170441",
+  "page": "Body sections",
+  "key": "content-search",
+  "set": "21679:136252",
+  "desc": {
+   "id": "24036:170451",
+   "t": "La sezione con la ricerca in testa alla pagina, mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:170531",
+    "titolo": "1 · Ricerca",
+    "xid": "24036:170532",
+    "testo": "Lo slot `wrap` ospita un `abstract-search`, con titolo e campo di ricerca."
+   },
+   {
+    "tid": "24036:170534",
+    "titolo": "2 · Sezione",
+    "xid": "24036:170535",
+    "testo": "La sezione ha 16 px sotto la ricerca e 32 px in fondo."
+   }
+  ],
+  "props": [
+   "wrap : SLOT"
+  ]
+ },
+ {
+  "id": "24036:170536",
+  "page": "Body sections",
+  "key": "abstract-search",
+  "set": "2960:29375",
+  "desc": {
+   "id": "24036:170546",
+   "t": "L’intestazione con il campo di ricerca, mostrata a xs."
+  },
+  "parts": [
+   {
+    "tid": "24036:170623",
+    "titolo": "1 · Titolo",
+    "xid": "24036:170624",
+    "testo": "Il titolo è Semibold 28/42 e sta 8 px sopra il campo. Il testo si scrive in `Title`."
+   },
+   {
+    "tid": "24036:170626",
+    "titolo": "2 · Campo",
+    "xid": "24036:170627",
+    "testo": "Un `text-field-search` occupa tutta la larghezza della colonna."
+   },
+   {
+    "tid": "24036:170629",
+    "titolo": "3 · Sezione",
+    "xid": "24036:170630",
+    "testo": "La sezione ha 24 px sopra e sotto; il container ha 12 px ai lati."
+   }
+  ],
+  "props": [
+   "Title : TEXT",
+   "breakpoint : VARIANT [responsive]"
+  ]
+ },
+ {
+  "id": "24036:170631",
+  "page": "Body sections",
+  "key": "content-stepper",
+  "set": "22168:122540",
+  "desc": {
+   "id": "24036:170641",
+   "t": "La sezione con lo stepper di un funnel, mostrata a md."
+  },
+  "parts": [
+   {
+    "tid": "24036:170719",
+    "titolo": "1 · Stepper",
+    "xid": "24036:170720",
+    "testo": "Lo `stepper` sta nello slot `container`, con 32 px sopra."
+   },
+   {
+    "tid": "24036:170722",
+    "titolo": "2 · Sezione",
+    "xid": "24036:170723",
+    "testo": "La sezione è un `content-wrap` con container e 12 px ai lati, e ha 24 px sotto."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "23693:862",
+  "page": "Buttons",
+  "key": "button-solid",
+  "set": "9175:59572",
+  "desc": {
+   "id": "23693:873",
+   "t": "Il bottone pieno `button-solid`, per l’azione principale di un blocco."
+  },
+  "parts": [
+   {
+    "tid": "23693:145495",
+    "titolo": "1 · Container",
+    "xid": "23693:145496",
+    "testo": "Il container è una pill alta 52 px con `Size=default` e 36 px con `Size=xs`. L’altezza si sceglie con `Size`, non a mano."
+   },
+   {
+    "tid": "23693:145498",
+    "titolo": "2 · Label",
+    "xid": "23693:145499",
+    "testo": "La label è Semibold, 16 px con `Size=default` e 14 px con `Size=xs`. Il testo si scrive in `Label Text`."
+   },
+   {
+    "tid": "23693:145501",
+    "titolo": "3 · Icona",
+    "xid": "23693:145502",
+    "testo": "L’icona di 24×24 px è facoltativa e sta prima della label. Si accende con `Has Icon` e si sceglie con `Icon Type`."
+   }
+  ],
+  "props": [
+   "Label Text : TEXT",
+   "Has Icon : BOOLEAN",
+   "Icon Type : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "Is Link : BOOLEAN",
+   "Size : VARIANT [default|xs]",
+   "Type : VARIANT [primary|secondary]",
+   "State : VARIANT [enabled|hover|pressed|disabled]",
+   "Full Width At Xs : VARIANT [false|true]"
+  ]
+ },
+ {
+  "id": "23834:38",
+  "page": "Buttons",
+  "key": "button-default",
+  "set": "9175:60198",
+  "desc": {
+   "id": "23834:48",
+   "t": "Il bottone testuale `button-default`, per le azioni secondarie senza fondo."
+  },
+  "parts": [
+   {
+    "tid": "23834:152",
+    "titolo": "1 · Padding",
+    "xid": "23834:153",
+    "testo": "Con `adjacent` e `responsive` l’asse `Padding` mette 8 px attorno al contenuto; con `none` la label va a filo. Usa `adjacent` dopo un altro bottone."
+   },
+   {
+    "tid": "23834:155",
+    "titolo": "2 · Label",
+    "xid": "23834:156",
+    "testo": "La label è blu primario, Semibold, 16 px con `Size=default` e 14 px con `Size=xs`. Il testo si scrive in `Label Text`."
+   },
+   {
+    "tid": "23834:158",
+    "titolo": "3 · Icona",
+    "xid": "23834:159",
+    "testo": "L’icona di 24×24 px sta a 4 px dalla label, prima o dopo secondo `Icon Position`. La property `Has Icon` la toglie."
+   },
+   {
+    "tid": "23834:161",
+    "titolo": "4 · Container",
+    "xid": "23834:162",
+    "testo": "Il container, senza fondo né bordo, è alto 52 px con `Size=default` e 36 px con `Size=xs`. Su di lui si disegna il focus."
+   }
+  ],
+  "props": [
+   "Label Text : TEXT",
+   "Icon Type : INSTANCE_SWAP",
+   "Has Icon : BOOLEAN",
+   "Focus Ring : BOOLEAN",
+   "Is Link : BOOLEAN",
+   "Has Label : BOOLEAN",
+   "Size : VARIANT [default|xs]",
+   "Padding : VARIANT [adjacent|none|responsive]",
+   "State : VARIANT [enabled|hover|pressed|disabled]",
+   "Icon Position : VARIANT [leading|trailing]",
+   "Full Width At Xs : VARIANT [false|true]"
+  ]
+ },
+ {
+  "id": "23834:163",
+  "page": "Buttons",
+  "key": "button-icon",
+  "set": "9175:59885",
+  "desc": {
+   "id": "23834:173",
+   "t": "Il bottone di sola icona `button-icon`."
+  },
+  "parts": [
+   {
+    "tid": "23834:270",
+    "titolo": "1 · Container",
+    "xid": "23834:271",
+    "testo": "Il container è tondo e bordato di blu primario. L’asse `Size` lo fa di 52 px con `default`, di 30 px con `xs`; `responsive` passa da 36 a 52 px a md."
+   },
+   {
+    "tid": "23834:273",
+    "titolo": "2 · Icona",
+    "xid": "23834:274",
+    "testo": "L’icona di 24×24 px sta al centro. La property `Icon Type` va sempre impostata."
+   },
+   {
+    "tid": "23834:276",
+    "titolo": "3 · Tipo",
+    "xid": "23834:277",
+    "testo": "Con `primary` il bottone è pieno blu con icona bianca, con `secondary` è bianco con bordo, con `tertiary` non ha fondo né bordo."
+   }
+  ],
+  "props": [
+   "Focus Ring : BOOLEAN",
+   "Is Link : BOOLEAN",
+   "Icon Type : INSTANCE_SWAP",
+   "Type : VARIANT [primary|secondary|tertiary]",
+   "Size : VARIANT [default|xs|responsive]",
+   "State : VARIANT [enabled|hover|pressed|disabled]"
+  ]
+ },
+ {
+  "id": "24036:177644",
+  "page": "Buttons",
+  "key": ".ripple",
+  "set": "19417:23",
+  "desc": {
+   "id": "24036:177654",
+   "t": "L’effetto al tocco dei bottoni, mostrato da solo."
+  },
+  "parts": [
+   {
+    "tid": "24036:177718",
+    "titolo": "1 · Anello",
+    "xid": "24036:177719",
+    "testo": "Un anello blu chiaro di 140×140 px, con tratto di 20 px, si espande dal punto di rilascio e svanisce. Qui è a metà animazione."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "23834:697",
+  "page": "Button groups",
+  "key": "button-group-chip",
+  "set": "9187:14817",
+  "desc": {
+   "id": "23834:707",
+   "t": "Il gruppo di chip `button-group-chip`."
+  },
+  "parts": [
+   {
+    "tid": "23834:843",
+    "titolo": "1 · Chip",
+    "xid": "23834:844",
+    "testo": "Ogni chip è una pill alta 35 px, bianca con bordo blu primario; da selezionata diventa piena blu."
+   },
+   {
+    "tid": "23834:846",
+    "titolo": "2 · Label",
+    "xid": "23834:847",
+    "testo": "La label è Semibold 14 px e diventa bianca da selezionata. Il testo si scrive in `Label`."
+   },
+   {
+    "tid": "23834:849",
+    "titolo": "3 · Spunta",
+    "xid": "23834:850",
+    "testo": "Nella scelta multipla la chip selezionata mostra una spunta di 24 px al posto dell’icona guida, a sinistra o a destra secondo `Checked`."
+   },
+   {
+    "tid": "23834:852",
+    "titolo": "4 · Slot Items",
+    "xid": "23834:853",
+    "testo": "Lo slot `Items` tiene le chip a 8 px l’una dall’altra. Non va a capo: scorre in orizzontale."
+   }
+  ],
+  "props": [
+   "Items : SLOT",
+   "Selection : VARIANT [multiple|single]"
+  ]
+ },
+ {
+  "id": "23835:168",
+  "page": "Button groups",
+  "key": "button-group",
+  "set": "9187:14807",
+  "desc": {
+   "id": "23835:178",
+   "t": "Il contenitore dei bottoni `button-group`."
+  },
+  "parts": [
+   {
+    "tid": "23835:339",
+    "titolo": "1 · Slot Buttons",
+    "xid": "23835:340",
+    "testo": "Lo slot `Buttons` tiene i bottoni in riga, a 8 px fra loro con `align=center` o `align=right`."
+   },
+   {
+    "tid": "23835:342",
+    "titolo": "2 · Spaziatura",
+    "xid": "23835:343",
+    "testo": "Il gruppo ha 8 px sopra e sotto. Con `layout=stacked`, a xs i bottoni vanno in colonna a 16 px fra loro."
+   },
+   {
+    "tid": "23835:345",
+    "titolo": "3 · Primary",
+    "xid": "23835:346",
+    "testo": "Con `align=flow` è il bottone che conferma e sta a destra. A xs va in cima, full width."
+   },
+   {
+    "tid": "23835:348",
+    "titolo": "4 · Secondary",
+    "xid": "23835:349",
+    "testo": "Con `align=flow` è il bottone per tornare indietro o annullare, e sta a sinistra. La property `has-secondary` lo spegne."
+   }
+  ],
+  "props": [
+   "Buttons : SLOT",
+   "Secondary : SLOT",
+   "Primary : SLOT",
+   "has-secondary : BOOLEAN",
+   "responsive : VARIANT [false|true]",
+   "layout : VARIANT [inline|stacked]",
+   "align : VARIANT [center|right|left|flow]"
+  ]
+ },
+ {
+  "id": "24036:174687",
+  "page": "Button groups",
+  "key": "button-group-chip-multiple",
+  "set": "9187:14846",
+  "desc": {
+   "id": "24036:174697",
+   "t": "La chip a scelta multipla, non selezionata e selezionata."
+  },
+  "parts": [
+   {
+    "tid": "24036:174771",
+    "titolo": "1 · Chip",
+    "xid": "24036:174772",
+    "testo": "È una pill alta 35 px, con 20 px di padding ai lati e bordo blu. Con `Selected=true` diventa piena blu."
+   },
+   {
+    "tid": "24036:174774",
+    "titolo": "2 · Label",
+    "xid": "24036:174775",
+    "testo": "La label è Semibold 14/29 e diventa bianca da selezionata. Il testo si scrive in `Label`."
+   },
+   {
+    "tid": "24036:174777",
+    "titolo": "3 · Spunta",
+    "xid": "24036:174778",
+    "testo": "Con `Selected=true` compare una spunta di 24 px, a sinistra o a destra secondo `Checked`."
+   },
+   {
+    "tid": "24036:174780",
+    "titolo": "4 · Icona",
+    "xid": "24036:174781",
+    "testo": "La property `Has icon` aggiunge un’icona di 24 px prima della label; si sceglie con `Icon Type`."
+   }
+  ],
+  "props": [
+   "Has icon : BOOLEAN",
+   "Label : TEXT",
+   "Icon Type : INSTANCE_SWAP",
+   "State : VARIANT [enabled|hover]",
+   "Selected : VARIANT [false|true]",
+   "Checked : VARIANT [false|left|right]"
+  ]
+ },
+ {
+  "id": "24036:174782",
+  "page": "Button groups",
+  "key": "button-group-chip-single",
+  "set": "18462:10174",
+  "desc": {
+   "id": "24036:174792",
+   "t": "La chip a scelta singola, nelle forme `default` e `round`."
+  },
+  "parts": [
+   {
+    "tid": "24036:174864",
+    "titolo": "1 · Chip",
+    "xid": "24036:174865",
+    "testo": "È una pill alta 35 px con raggio pieno e 20 px di padding ai lati; diventa piena blu con `Selected=true`."
+   },
+   {
+    "tid": "24036:174867",
+    "titolo": "2 · Label",
+    "xid": "24036:174868",
+    "testo": "La label è Semibold 14/29. Il testo si scrive in `Label`."
+   },
+   {
+    "tid": "24036:174870",
+    "titolo": "3 · Tonda",
+    "xid": "24036:174871",
+    "testo": "Con `shape=round` la chip è un cerchio di 35×35 px, per un numero o un’icona sola."
+   },
+   {
+    "tid": "24036:174873",
+    "titolo": "4 · Icona",
+    "xid": "24036:174874",
+    "testo": "La property `Has icon` aggiunge un’icona prima della label; si sceglie con `Icon Type`."
+   }
+  ],
+  "props": [
+   "Has icon : BOOLEAN",
+   "Label : TEXT",
+   "Icon Type : INSTANCE_SWAP",
+   "State : VARIANT [enabled|hover]",
+   "Selected : VARIANT [false|true]",
+   "Checked : VARIANT [false]",
+   "shape : VARIANT [default|round]"
+  ]
+ },
+ {
+  "id": "23834:278",
+  "page": "Links",
+  "key": "link",
+  "set": "9187:15713",
+  "desc": {
+   "id": "23834:288",
+   "t": "Il link testuale `link`."
+  },
+  "parts": [
+   {
+    "tid": "23834:386",
+    "titolo": "1 · Icona",
+    "xid": "23834:387",
+    "testo": "L’icona, 24×24 px, sta a 4 px dalla label: `Icon Position` la mette prima o dopo, `Icon Type` la sceglie, `Has Icon` la toglie."
+   },
+   {
+    "tid": "23834:389",
+    "titolo": "2 · Label",
+    "xid": "23834:390",
+    "testo": "La label è Semibold 16/24, blu primario: in hover si sottolinea, in pressed diventa blu scuro. Il testo si scrive in `Label`."
+   },
+   {
+    "tid": "23834:392",
+    "titolo": "3 · Container",
+    "xid": "23834:393",
+    "testo": "Il container è alto 24 px, senza fondo, bordo né padding, e sta a filo del blocco. Sul titolo di una card si usa `title-link`."
+   }
+  ],
+  "props": [
+   "Icon Type : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "Has Icon : BOOLEAN",
+   "Label : TEXT",
+   "Is Link : BOOLEAN",
+   "State : VARIANT [enabled|hover|pressed]",
+   "Icon Position : VARIANT [trailing|leading]"
+  ]
+ },
+ {
+  "id": "23835:38",
+  "page": "Links",
+  "key": "link-lever",
+  "set": "11696:282",
+  "desc": {
+   "id": "23835:48",
+   "t": "La pill filtro `link-lever`."
+  },
+  "parts": [
+   {
+    "tid": "23835:160",
+    "titolo": "1 · Pill",
+    "xid": "23835:161",
+    "testo": "Ha bordo blu primario, raggio pieno e 20 px di padding ai lati. È bianca a riposo e piena blu da attiva."
+   },
+   {
+    "tid": "23835:163",
+    "titolo": "2 · Label",
+    "xid": "23835:164",
+    "testo": "La label è Semibold 14 px, blu a riposo e bianca da attiva. Il testo si scrive in `Label Text`."
+   },
+   {
+    "tid": "23835:166",
+    "titolo": "3 · Icona",
+    "xid": "23835:167",
+    "testo": "L’icona di 24 px è facoltativa e sta prima della label. Si accende con `Has icon`."
+   }
+  ],
+  "props": [
+   "Label Text : TEXT",
+   "Has icon : BOOLEAN",
+   "Icon Type : INSTANCE_SWAP",
+   "Focus Ring : BOOLEAN",
+   "State : VARIANT [enabled|hover|active]"
+  ]
+ },
+ {
+  "id": "24036:174875",
+  "page": "Links",
+  "key": "link-icon",
+  "set": "10757:251",
+  "desc": {
+   "id": "24036:174885",
+   "t": "L’icona di un link, mostrata da sola."
+  },
+  "parts": [
+   {
+    "tid": "24036:174951",
+    "titolo": "1 · Icona",
+    "xid": "24036:174952",
+    "testo": "È un pittogramma di 24×24 px della library icone, scelto con `Icon Type`."
+   },
+   {
+    "tid": "24036:174954",
+    "titolo": "2 · Area",
+    "xid": "24036:174955",
+    "testo": "L’area è di 24×24 px senza padding, così l’icona sta a filo della label del link che la ospita."
+   }
+  ],
+  "props": [
+   "Icon Type : INSTANCE_SWAP"
+  ]
+ },
+ {
+  "id": "23851:1185",
+  "page": "Layout",
+  "key": "body",
+  "set": "12580:47",
+  "desc": {
+   "id": "23851:1195",
+   "t": "Lo scheletro della pagina `body`, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1274",
+    "titolo": "1 · Slot header",
+    "xid": "23851:1275",
+    "testo": "Lo slot `header` accoglie l’header della pagina."
+   },
+   {
+    "tid": "23851:1277",
+    "titolo": "2 · Slot main",
+    "xid": "23851:1278",
+    "testo": "Lo slot `main` accoglie il corpo della pagina: un `content` per sezione, in colonna."
+   },
+   {
+    "tid": "23851:1280",
+    "titolo": "3 · Slot footer",
+    "xid": "23851:1281",
+    "testo": "Lo slot `footer` accoglie il footer. La property `show-bg` accende lo sfondo della pagina."
+   }
+  ],
+  "props": [
+   "header : SLOT",
+   "main : SLOT",
+   "footer : SLOT",
+   "show-bg : BOOLEAN"
+  ]
+ },
+ {
+  "id": "23851:1282",
+  "page": "Layout",
+  "key": "panel",
+  "set": "11765:3880",
+  "desc": {
+   "id": "23851:1292",
+   "t": "Il `panel`, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1377",
+    "titolo": "1 · Superficie",
+    "xid": "23851:1378",
+    "testo": "La superficie è bianca, con bordo, raggio 8 px e ombra leggera da sm. Il padding è 16 px a xs e 24 px da sm."
+   },
+   {
+    "tid": "23851:1380",
+    "titolo": "2 · Intestazione",
+    "xid": "23851:1381",
+    "testo": "`has-title` accende il titolo, scritto in `Title`; `has-description` la descrizione, scritta in `Description`. Lo slot `Media` accoglie un’immagine."
+   },
+   {
+    "tid": "23851:1383",
+    "titolo": "3 · Slot Content",
+    "xid": "23851:1384",
+    "testo": "Lo slot `Content` accoglie il contenuto del pannello: testo, `form-row`, tabelle."
+   },
+   {
+    "tid": "23851:1386",
+    "titolo": "4 · Tono",
+    "xid": "23851:1387",
+    "testo": "L’asse `tone` sceglie fra `default`, `accent` e `lead`. `basic` è sempre trasparente, `xs-basic` solo a xs."
+   }
+  ],
+  "props": [
+   "Content : SLOT",
+   "separator : BOOLEAN",
+   "has-title : BOOLEAN",
+   "Title : TEXT",
+   "has-description : BOOLEAN",
+   "Description : TEXT",
+   "Media : SLOT",
+   "has-media : BOOLEAN",
+   "has-content : BOOLEAN",
+   "tone : VARIANT [default|accent|basic|xs-basic|lead]"
+  ]
+ },
+ {
+  "id": "23851:1475",
+  "page": "Layout",
+  "key": "content-wrap",
+  "set": "12580:40",
+  "desc": {
+   "id": "23851:1485",
+   "t": "La sezione full width `content-wrap`, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1557",
+    "titolo": "1 · Sezione",
+    "xid": "23851:1558",
+    "testo": "La sezione è full width e porta lo sfondo."
+   },
+   {
+    "tid": "23851:1560",
+    "titolo": "2 · Container",
+    "xid": "23851:1561",
+    "testo": "Lo slot `container` è centrato, con 12 px di padding ai lati."
+   }
+  ],
+  "props": [
+   "container : SLOT"
+  ]
+ },
+ {
+  "id": "23851:1562",
+  "page": "Layout",
+  "key": "content-multiwrap",
+  "set": "18027:63",
+  "desc": {
+   "id": "23851:1572",
+   "t": "Più sezioni sullo stesso sfondo con `content-multiwrap`, mostrate nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1655",
+    "titolo": "1 · Pattern sopra",
+    "xid": "23851:1656",
+    "testo": "Il motivo decorativo in testa è alto 28 px."
+   },
+   {
+    "tid": "23851:1658",
+    "titolo": "2 · Slot wraps",
+    "xid": "23851:1659",
+    "testo": "Lo slot `wraps` accoglie le sezioni che condividono lo sfondo, con 28 px sopra e 32 px sotto."
+   },
+   {
+    "tid": "23851:1661",
+    "titolo": "3 · Pattern sotto",
+    "xid": "23851:1662",
+    "testo": "Il motivo in coda si sovrappone di 32 px all’ultima sezione. L’asse `pattern` sceglie `01`, `02` o nessun motivo."
+   }
+  ],
+  "props": [
+   "wraps : SLOT",
+   "pattern : VARIANT [01|02|none]"
+  ]
+ },
+ {
+  "id": "24036:164233",
+  "page": "Layout",
+  "key": ".content-multiwrap-pattern",
+  "set": "15136:5866",
+  "desc": {
+   "id": "24036:164243",
+   "t": "Il bordo decorativo di `content-multiwrap`, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164315",
+    "titolo": "1 · Pattern",
+    "xid": "24036:164316",
+    "testo": "Il bordo è alto 28 px e ripete il motivo dello sfondo. L’asse `pattern` sceglie `01` o `02`."
+   },
+   {
+    "tid": "24036:164318",
+    "titolo": "2 · Lato",
+    "xid": "24036:164319",
+    "testo": "Con `bordo=top` chiude la sezione in alto, con `bordo=bottom` in basso."
+   }
+  ],
+  "props": [
+   "pattern : VARIANT [01|02]",
+   "bordo : VARIANT [top|bottom]"
+  ]
+ },
+ {
+  "id": "23851:1388",
+  "page": "Layout",
+  "key": "content",
+  "set": "22336:134722",
+  "desc": {
+   "id": "23851:1398",
+   "t": "Il blocco di primo livello `content`, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1470",
+    "titolo": "1 · Container",
+    "xid": "23851:1471",
+    "testo": "Lo slot `container` è largo 744 px a sm, 964 px a md e 1164 px a lg; a xs occupa tutta la larghezza."
+   },
+   {
+    "tid": "23851:1473",
+    "titolo": "2 · Blocco",
+    "xid": "23851:1474",
+    "testo": "Il blocco ha 16 px di margine sotto. Con `wrap=nested` il container sta in un `content-wrap`, che porta lo sfondo."
+   }
+  ],
+  "props": [
+   "content-wrap : SLOT",
+   "container : SLOT",
+   "wrap : VARIANT [flat|nested]"
+  ]
+ },
+ {
+  "id": "24036:164320",
+  "page": "Layout",
+  "key": ".content-editable-area",
+  "set": "17985:401",
+  "desc": {
+   "id": "24036:164330",
+   "t": "L’area modificabile dal CMS, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164398",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:164399",
+    "testo": "Lo slot `Content` accoglie il contenuto libero della redazione: testi e media inseriti dal CMS."
+   }
+  ],
+  "props": [
+   "Content : SLOT"
+  ]
+ },
+ {
+  "id": "24036:164401",
+  "page": "Layout",
+  "key": ".grid-row",
+  "set": "17982:72",
+  "desc": {
+   "id": "24036:164411",
+   "t": "La riga della griglia con `recipe=spaced`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164483",
+    "titolo": "1 · Riga",
+    "xid": "24036:164484",
+    "testo": "L’asse `recipe` sceglie fra `base`, `spaced`, `fixed` e `card-group`. `spaced` aggiunge 16 px sopra la riga."
+   },
+   {
+    "tid": "24036:164486",
+    "titolo": "2 · Slot columns",
+    "xid": "24036:164487",
+    "testo": "Lo slot `columns` accoglie le `.grid-column`: in riga da sm, in colonna con `breakpoint=xs`."
+   }
+  ],
+  "props": [
+   "columns : SLOT",
+   "recipe : VARIANT [base|spaced|fixed|spaced-fixed|card-group]",
+   "breakpoint : VARIANT [sm-md-lg|xs]"
+  ]
+ },
+ {
+  "id": "24036:164490",
+  "page": "Layout",
+  "key": ".grid-column",
+  "set": "17982:61",
+  "desc": {
+   "id": "24036:164500",
+   "t": "La colonna della griglia con `recipe=xs-12-sm-6`, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164572",
+    "titolo": "1 · Slot content",
+    "xid": "24036:164573",
+    "testo": "Lo slot `content` accoglie il contenuto della colonna."
+   },
+   {
+    "tid": "24036:164575",
+    "titolo": "2 · Ricetta",
+    "xid": "24036:164576",
+    "testo": "L’asse `recipe` dà la larghezza per breakpoint: con `xs-12-sm-6` la colonna è piena a xs e occupa metà riga da sm."
+   }
+  ],
+  "props": [
+   "content : SLOT",
+   "recipe : VARIANT [xs-12|xs-12-sm-4|xs-12-sm-6|xs-12-sm-6-md-4|xs-12-sm-7|xs-12-sm-8|xs-12-md-10|xs-6]"
+  ]
+ },
+ {
+  "id": "24036:164578",
+  "page": "Layout",
+  "key": ".tab-panel",
+  "set": "17988:112550",
+  "desc": {
+   "id": "24036:164588",
+   "t": "Il pannello di un tab, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:164667",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:164668",
+    "testo": "Lo slot `Content` accoglie il contenuto del tab."
+   },
+   {
+    "tid": "24036:164670",
+    "titolo": "2 · Stato",
+    "xid": "24036:164671",
+    "testo": "La property `active` mostra il pannello. `Panel ID` e `Labelled by` lo collegano al suo tab."
+   },
+   {
+    "tid": "24036:164673",
+    "titolo": "3 · Presentazione",
+    "xid": "24036:164674",
+    "testo": "Con `presentation=vertical` il pannello si affianca ai tab verticali."
+   }
+  ],
+  "props": [
+   "Panel ID : TEXT",
+   "Labelled by : TEXT",
+   "active : BOOLEAN",
+   "Content : SLOT",
+   "presentation : VARIANT [default|vertical]"
+  ]
+ },
+ {
+  "id": "24036:168461",
+  "page": "Layout",
+  "key": ".tab-content",
+  "set": "17988:112551",
+  "desc": {
+   "id": "24036:168471",
+   "t": "Il contenitore dei pannelli dei tab, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168544",
+    "titolo": "1 · Slot Panels",
+    "xid": "24036:168545",
+    "testo": "Lo slot `Panels` accoglie i `.tab-panel`, uno per tab; se ne vede uno alla volta."
+   },
+   {
+    "tid": "24036:168547",
+    "titolo": "2 · Verticale",
+    "xid": "24036:168548",
+    "testo": "La property `vertical` adatta il contenitore ai tab verticali."
+   }
+  ],
+  "props": [
+   "Panels : SLOT",
+   "vertical : BOOLEAN"
+  ]
+ },
+ {
+  "id": "24036:168550",
+  "page": "Layout",
+  "key": ".offcanvas-panel",
+  "set": "17996:112733",
+  "desc": {
+   "id": "24036:168560",
+   "t": "Il pannello di un livello del menu offcanvas, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168634",
+    "titolo": "1 · Slot Items",
+    "xid": "24036:168635",
+    "testo": "Lo slot `Items` accoglie le `.offcanvas-item` del pannello, in colonna."
+   },
+   {
+    "tid": "24036:168637",
+    "titolo": "2 · Livello",
+    "xid": "24036:168638",
+    "testo": "L’asse `level` indica il livello del menu (`0`, `1`, `2`), `none` un pannello senza livelli. `Menu name` e `Panel ID` lo identificano."
+   }
+  ],
+  "props": [
+   "Panel ID : TEXT",
+   "Menu name : TEXT",
+   "Items : SLOT",
+   "level : VARIANT [none|0|1|2]"
+  ]
+ },
+ {
+  "id": "24036:168640",
+  "page": "Layout",
+  "key": ".offcanvas-item",
+  "set": "17996:2650",
+  "desc": {
+   "id": "24036:168650",
+   "t": "Una voce del pannello offcanvas, mostrata a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:168722",
+    "titolo": "1 · Slot Content",
+    "xid": "24036:168723",
+    "testo": "Lo slot `Content` accoglie il contenuto della voce: un `panel`, una card, un elenco di link."
+   },
+   {
+    "tid": "24036:168725",
+    "titolo": "2 · Spaziatura",
+    "xid": "24036:168726",
+    "testo": "Ogni voce ha 24 px di spazio sotto."
+   }
+  ],
+  "props": [
+   "Content : SLOT"
+  ]
+ },
+ {
+  "id": "23851:1758",
+  "page": "Layout",
+  "key": "form-fieldset",
+  "set": "17985:1257",
+  "desc": {
+   "id": "23851:1768",
+   "t": "Il gruppo di campi `form-fieldset`, mostrato nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1847",
+    "titolo": "1 · Legend",
+    "xid": "23851:1848",
+    "testo": "Con `legend=label-like` la legend appare come una label; con `hidden` resta solo per lo screen reader."
+   },
+   {
+    "tid": "23851:1850",
+    "titolo": "2 · Slot Content",
+    "xid": "23851:1851",
+    "testo": "Lo slot `Content` accoglie i campi, di solito dentro `form-row`."
+   },
+   {
+    "tid": "23851:1853",
+    "titolo": "Separatore (proprietà)",
+    "xid": "23851:1854",
+    "testo": "La property `separator` accende un filetto grigio sotto il gruppo."
+   }
+  ],
+  "props": [
+   "Legend : TEXT",
+   "separator : BOOLEAN",
+   "Content : SLOT",
+   "sr-only : BOOLEAN",
+   "legend : VARIANT [hidden|label-like]"
+  ]
+ },
+ {
+  "id": "23851:1663",
+  "page": "Layout",
+  "key": "form-row",
+  "set": "22255:134527",
+  "desc": {
+   "id": "23851:1673",
+   "t": "La riga dei campi `form-row`, mostrata nella resa da sm in su."
+  },
+  "parts": [
+   {
+    "tid": "23851:1750",
+    "titolo": "1 · Colonna",
+    "xid": "23851:1751",
+    "testo": "Gli slot `Column 1`, `Column 2` e `Column 3` occupano ognuno metà o un terzo della riga."
+   },
+   {
+    "tid": "23851:1753",
+    "titolo": "2 · Gutter",
+    "xid": "23851:1754",
+    "testo": "Le colonne stanno a 24 px l’una dall’altra."
+   },
+   {
+    "tid": "23851:1756",
+    "titolo": "3 · Breakpoint",
+    "xid": "23851:1757",
+    "testo": "Con `breakpoint=xs` le colonne vanno in colonna; con `columns=1` la riga ha un solo campo full width."
+   }
+  ],
+  "props": [
+   "Column 1 : SLOT",
+   "Column 2 : SLOT",
+   "Column 3 : SLOT",
+   "columns : VARIANT [1|2|3]",
+   "breakpoint : VARIANT [sm-md-lg|xs]"
+  ]
+ },
+ {
+  "id": "24036:168729",
+  "page": "Image assets",
+  "key": ".page-background",
+  "set": "12890:116781",
+  "desc": {
+   "id": "24036:168739",
+   "t": "Lo sfondo decorativo della pagina nelle tre varianti, in scala ridotta."
+  },
+  "parts": [
+   {
+    "tid": "24036:168827",
+    "titolo": "1 · Bolle",
+    "xid": "24036:168828",
+    "testo": "Le bolle decorative stanno dietro il contenuto, ancorate in alto."
+   },
+   {
+    "tid": "24036:168830",
+    "titolo": "2 · Pattern",
+    "xid": "24036:168831",
+    "testo": "L’asse `pattern` sceglie la disposizione: `simple-01`, `full-01` o `bottom-02`."
+   }
+  ],
+  "props": [
+   "pattern : VARIANT [simple-01|full-01|bottom-02]"
+  ]
+ },
+ {
+  "id": "24036:180517",
+  "page": "Extra",
+  "key": ".floating-tgposte",
+  "set": "17311:91",
+  "desc": {
+   "id": "24036:180527",
+   "t": "Il bottone flottante del TG Poste nella home, mostrato a sm."
+  },
+  "parts": [
+   {
+    "tid": "24036:180598",
+    "titolo": "1 · Logo",
+    "xid": "24036:180599",
+    "testo": "Il logo del TG Poste apre il bottone."
+   },
+   {
+    "tid": "24036:180601",
+    "titolo": "2 · Play",
+    "xid": "24036:180602",
+    "testo": "L’icona play misura 30 px."
+   },
+   {
+    "tid": "24036:180604",
+    "titolo": "3 · Label",
+    "xid": "24036:180605",
+    "testo": "La label «Guarda» è Semibold 16 px."
+   },
+   {
+    "tid": "24036:180607",
+    "titolo": "4 · Bottone",
+    "xid": "24036:180608",
+    "testo": "Il bottone è una pill gialla alta 52 px, fissa in basso a sinistra sopra la pagina. Vive solo nella home e non va composto."
+   }
+  ],
+  "props": []
+ },
+ {
+  "id": "24036:169026",
+  "page": "Extra",
+  "key": ".cookie-banner",
+  "set": "17312:72",
+  "desc": {
+   "id": "24036:169036",
+   "t": "Il banner dei cookie del fornitore esterno, nella variante xs."
+  },
+  "parts": [
+   {
+    "tid": "24036:169130",
+    "titolo": "1 · Titolo",
+    "xid": "24036:169131",
+    "testo": "Il titolo è Bold 18/24."
+   },
+   {
+    "tid": "24036:169133",
+    "titolo": "2 · Testo",
+    "xid": "24036:169134",
+    "testo": "L’informativa è Regular 15/24, con il link alla cookie policy."
+   },
+   {
+    "tid": "24036:169136",
+    "titolo": "3 · Preferenze",
+    "xid": "24036:169137",
+    "testo": "Il link apre la gestione delle preferenze."
+   },
+   {
+    "tid": "24036:169139",
+    "titolo": "4 · Bottoni",
+    "xid": "24036:169140",
+    "testo": "«Accetto» e «Non accetto» stanno in colonna e full width a xs, in riga con `breakpoint=sm-md-lg`."
+   },
+   {
+    "tid": "24036:169142",
+    "titolo": "5 · Chiusura",
+    "xid": "24036:169143",
+    "testo": "L’icona di chiusura sta in alto a destra."
+   }
+  ],
+  "props": [
+   "breakpoint : VARIANT [xs|sm-md-lg]"
+  ]
+ }
+]
