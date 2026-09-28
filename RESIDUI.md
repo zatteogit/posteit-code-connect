@@ -11252,3 +11252,36 @@ Cancello alla base prima e dopo: **2416421249 · 1939563854 · 1220566705 · 760
 - Trovato di passaggio: nella scheda Offcanvas della testata NAVIGATION compare fra i componenti
   `offcanvas · esempio · offcanvas-item in uso`, che è un esempio di documentazione — `indice.js`/`testate.js` lo
   prendono per un set. Da escludere nello script.
+
+### §134-bis — I nove dubbi di §130 misurati sul kit (28/09, sola lettura)
+
+**Figma già giusto → chiusi** (sette):
+- `text-field-otp`: il `wrap` lega `itemSpacing` a `component/input/otp/gap` = **4 · 4 · 8 · 8** (kit `core.css:5700-5705`
+  8 di base, 4 a xs `:6710` e sm `:6750`). «Figma: costante» era la variabile **letta al modo di default** — la
+  trappola di CLAUDE.md. Caselle 32×40, sempre 8.
+- `.breadcrumbs` a lg: `breadcrumb-md-trim-b` vive solo in `@media (992–1199)` (`:14224`); in Figma il `maxWidth` di
+  `label-clamp` è `component/breadcrumbs/item/max-width` = 9999 · 9999 · **60** · 9999, quindi `trim=clamp` a lg non
+  tronca. Già fedele.
+- `navigation-lever-strip mode-center`: sulla strip solo `brand.shtml:229` e `hub-indice.shtml:98`; nessuna regola
+  CSS, solo lo scorrimento JS (`utilita.js:950`). Anatomia e template dicono già così.
+- tab item 16/22,857 (`bootstrap.css:4010`, `1.42857143`): Figma identico, scatola 23 per il float32 documentato.
+- `footer_co-branding`: `.partnership-area` max 260 a xs e 210 da sm (`milano-cortina.css:7/14/30/46`) = Figma.
+- `hero-content-double` 30/20 (`:8884`) e `.offer-box` 8/16 (`:11581`): ordine dei lati giusto.
+- `pagination`: «Prima»/«Ultima» nel kit e in Figma; le property sono `has-first`/`has-last`, `has-dopo` non esiste.
+
+**Difetti Figma confermati → aperti**:
+- **`offcanvas` a xs**: `component/offcanvas/width` = **414** · 548 · 548 · 548, larghezza `FIXED` del componente
+  11315:454. Nel kit a xs è `width: 100% !important` (`core.css:12831`; `100vw` con `.pi-xs.pi-mobile`, `:12014`):
+  414 è la misura di un **dispositivo**, contro la direttiva del 26/09. Oggi non si vede perché le tavole xs del drawer
+  sono larghe 414; a 360 o 767 sbaglia. Correzione: a xs il pannello `FILL` della board, e il valore xs del token
+  esce dal modello.
+- **`.progress-bar-circle` 64×64**: ancorato a `.circle-progress`, che nel kit rende **32** (`2rem`, `:8356`); l'altra
+  taglia vera è 50 (`profile-completion-ring`, `profilo.shtml:94`). Una taglia 64 nel kit non esiste. Tre istanze,
+  tutte in tavole di documentazione: portarlo a 32 o marcarlo deprecato (decisione).
+
+**Piccoli, trovati di passaggio**:
+- anatomia `text-field-otp`: badge «r 4», ma il kit dà `border-radius: 0 !important` (`:5704`) e la main non ha raggio;
+- anatomia `pagination`: layer `prop · has-prima` (24210:48960) e `prop · has-dopo` (24210:48965) coi nomi vecchi;
+- `footer_co-branding`: layer `Mi-Co` e `logo-milano-cortina-2026`, contro la regola del 28/09 sul nome del partner;
+- `hero-content-double`: raggio del pannello 24 in Figma contro `border-radius: 30px` nel kit (da misurare sul DOM:
+  su un pannello basso potrebbe saturare).
