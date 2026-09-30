@@ -1,0 +1,166 @@
+/* ==========================================================================
+   PROTOTIPO — campo «boxed» (form-group-boxed)
+   Prova di fattibilità sul kit HTML, 30/09. NON è codice del kit: è un
+   foglio aggiunto in coda a core.min.css, per verificare che la resa della
+   bozza Figma «test-form» si ottenga senza toccare il markup.
+
+   Premessa misurata: il kit ha GIÀ l'etichetta flottante in CSS puro
+   (core.css:4896-4910, `label:has(+ .form-control:not(:placeholder-shown))`).
+   Il boxed è quindi un modificatore di .form-group-abs: stessa HTML, stesse
+   regole di stato, cambia solo DOVE atterra l'etichetta (dentro il box
+   invece che sopra) e la scatola del controllo.
+
+   Valori: palette e scale del kit / della library, non quelli della bozza
+   (che viene da un altro design system). Le differenze sono elencate in
+   scratchpad/campi-boxati/README.md.
+   ========================================================================== */
+
+.form-group.form-group-boxed {
+  margin-top: 0;               /* niente banda sopra: l'etichetta sta nel box */
+  padding-bottom: 1.5rem;      /* = kit .form-group */
+}
+
+/* --- la scatola ---------------------------------------------------------- */
+/* Il box sta sul controllo nudo o, se ci sono addon, sull'.input-group:
+   un bordo solo attorno a tutto, gli addon diventano trasparenti. */
+.form-group-boxed > .form-control,
+.form-group-boxed > .select-wrapper > .form-control,
+.form-group-boxed > .input-group {
+  height: 4.125rem;                    /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
+  border: 1px solid #909194;           /* color/neutral/60 = bordo della .form-control del kit: 3,15:1 sul bianco (WCAG 1.4.11) */
+  border-radius: 1rem !important;      /* radius/large = 16 */
+  background-color: #f5f5f7;           /* color/neutral/97 */
+}
+.form-group-boxed > .form-control,
+.form-group-boxed > .select-wrapper > .form-control,
+.form-group-boxed > .input-group > .form-control {
+  padding: 2rem 1rem 0.5rem;           /* 32 sopra il valore: 8 + 20 + 4 */
+  line-height: 1.5rem;
+  color: #1a1c1e;
+}
+.form-group-boxed > .input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  overflow: hidden;
+}
+.form-group-boxed > .input-group > .form-control {
+  flex: 1 1 auto;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+.form-group-boxed > .input-group > .input-group-addon {
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;                         /* bootstrap dà width: 1% (è una table-cell) */
+  align-items: center;
+  border: 0 !important;
+  background: transparent;
+  padding: 0 1rem;
+}
+.form-group-boxed > .input-group > .input-group-addon:first-child { padding-right: 0; }
+.form-group-boxed > .input-group > .input-group-addon:last-child  { padding-left: 0; }
+.form-group-boxed > .input-group > .input-group-addon:first-child + .form-control { padding-left: 1rem; }
+.form-group-boxed > .input-group > .form-control:has(+ .input-group-addon) { padding-right: 1rem; }
+.form-group-boxed .input-group-addon .icon { width: 1.5rem; }
+
+/* select: la freccia del kit, alla misura della bozza (24) e rientrata di 16 */
+.form-group-boxed select.form-control {
+  background-color: #f5f5f7;
+  background-size: 1.5rem;
+  background-position: right 1rem center;
+  padding-right: 3.5rem;
+}
+
+/* --- l'etichetta --------------------------------------------------------- */
+/* A riposo: dentro il box, centrata, 16/24 grigio. */
+.form-group.form-group-boxed label.control-label,
+.form-group.form-group-boxed .label-like {
+  top: 1.3125rem;                      /* (66 − 24) / 2 */
+  left: calc(1rem + 1px);              /* 16 dal bordo interno: allineata al valore */
+  max-width: calc(100% - 2rem);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #5d5e61;                      /* color/text/hint */
+  transform: none;
+}
+/* Alzata: resta DENTRO il box, 14/20, a 9 dalla cima (1 di bordo + 8).
+   Gli stessi selettori del kit (core.css:4868 e 4896-4903), più il focus
+   dentro l'.input-group che il kit copre già. */
+.form-group.form-group-boxed label.active,
+.form-group.form-group-boxed label.stable,
+.form-group.form-group-boxed label.control-label:has(+ .form-control:focus),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:not([placeholder=""])),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:not(:placeholder-shown)),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:focus),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:not([placeholder=""])),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:not(:placeholder-shown)),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:-webkit-autofill),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:-webkit-autofill) {
+  top: 0.5625rem;                      /* 9 */
+  left: calc(1rem + 1px) !important;   /* il kit forza 0 !important: qui 1 + 16 */
+  transform: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+/* Con un addon in testa l'etichetta si sposta dopo l'icona: il kit lo fa
+   in JS (utilita.js:738 labelrePosition, left = addon + 12). In CSS basta
+   il :has(), e il valore è quello della bozza: 1 + 16 + 24 + 16 = 57. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child) label.control-label {
+  left: calc(3.5rem + 1px) !important; /* 1 + 16 + 24 + 16 */
+}
+
+/* --- stati: quelli del kit, portati sul box ------------------------------ */
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .form-control:focus,
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .select-wrapper > .form-control:focus,
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .input-group:has(> .form-control:focus) {
+  border: 2px solid #0047bb;           /* = kit :focus, 2px, ma su 4 lati */
+  padding-top: calc(2rem - 1px);       /* il bordo cresce dentro: il valore non si muove */
+}
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .input-group:has(> .form-control:focus) {
+  padding-top: 0;
+}
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .input-group:has(> .form-control:focus) > .form-control {
+  padding-top: calc(2rem - 1px);
+}
+.form-group-boxed.has-error > .form-control,
+.form-group-boxed.has-error > .input-group { border: 2px solid #ba1b1b !important; }
+.form-group-boxed.has-warning > .form-control,
+.form-group-boxed.has-warning > .input-group { border: 2px solid #df7400 !important; }
+.form-group-boxed.has-success > .form-control,
+.form-group-boxed.has-success > .input-group { border: 2px solid #047b42 !important; }
+.form-group-boxed.disabled > .form-control,
+.form-group-boxed.disabled > .input-group { border-style: dashed; border-color: #c6c6c9; color: #909194; }
+
+/* la nota resta quella del kit (.form-group .note), con 8 di stacco dal box */
+.form-group-boxed .note { margin-top: 0.5rem; }
+
+/* --- OTP a caselle ------------------------------------------------------- */
+/* Stesso markup del kit (.form-otp .input-group-otp): le caselle si
+   dividono la colonna invece di stare a 2rem fisse. */
+.form-otp-boxed .form-group .input-group.input-group-otp {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: 4.125rem;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  border: 1px solid #909194;
+  border-radius: 1rem !important;
+  background-color: #f5f5f7;
+}
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus {
+  border: 2px solid #0047bb;
+}
+/* il gruppo OTP del kit è 24 più stretto della colonna (412 su 436 a lg):
+   nel boxed le caselle si dividono la colonna intera, come nella bozza */
+.form-otp-boxed .form-group { width: 100%; }
+.form-otp-boxed .note { margin-top: 0.5rem; }

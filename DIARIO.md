@@ -26213,3 +26213,30 @@ più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricaric
 - **Page al singolare** (richiesta dell'utente): `CONTENT SECTION`, Body section, Button, Button group, Link, Accordion, Box, Carousel, Table, List, Summary, Showcase, Divider, Message, Text input, Toggle, Select, Slider, Upload, Header, Tab, Modal, Popover. Restano plurali Foundations, Pages, Image assets. Chiavi `DESC` di `testate.js` e `indice.js`, specifiche `scratchpad/guide/*.json` e CLAUDE.md allineati; testate e indice rigenerati. Cancello identico 4/4.
 - **Code Connect**: tolti i template di `.media-trendy-background` e `.media-trendy-subject` (set cancellati), il soggetto di `card-trendy-*` ora è in linea; `.carousel-b` ripuntato al componente vivo 6428:97579 (slot `Dots` unico, via il marcatore di nodo assente); nuovi `drilldown-section` (tone → `drilldown-section-dashboard`, e `detail` è la stessa classe dentro `#layer-03`), `drilldown-section-obj` (h3/h4/none) e `ico-pin` (sfondo del `.box-wrap`, non `<img>`). Fotografie `nomi-set.txt` (272) e `varianti-vive.txt` aggiornate. Gate: nomi, props, enum, varianti a 0 problemi, `tsc` e `parse` puliti; copertura 270/271 — scoperti solo i tre atom di documentazione (`.doc-*`) e le due barre Safari, che non hanno markup.
 - Il vecchio `.doc-prop` (23872:150114) è marcato `⛔ DEPRECATO`: lo cancella l'utente dall'interfaccia.
+
+## 30/09 — Campi «boxed»: prova di fattibilità sul kit e ricostruzione in WIP
+
+Richiesta dell'utente: ricostruire con la library, nella page **WIP**, la bozza `test-form`
+(`Kze7HM3YamkQdhAWe3rV2Q`, campi di input in scatola con l'etichetta dentro) e provarne la
+fattibilità nel kit. Verbale completo: `scratchpad/campi-boxati/README.md`.
+
+- **Kit: solo CSS, stesso markup.** Il kit ha già l'etichetta flottante in CSS puro
+  (`core.css:4896-4910`); il boxed è il modificatore `.form-group-boxed` su `.form-group-abs`
+  (`boxed.css`), provato su `form-01` con select, addon `€`, icona in testa, nota, radio e OTP.
+  Sonda a 360·414·767·768·1024·1440, vuoto e compilato: box 66 ovunque, etichetta a `17,21`
+  (riposo) e `17,9` (alzata). Due trappole di Bootstrap 3: `.input-group-addon { width: 1% }`
+  collassa in flex; `.form-otp .form-group` è 24 più stretto della colonna.
+- **Figma (WIP 24459:1303)**: `text-field_boxed` (5 varianti), `select_boxed` (3),
+  `.input-otp_boxed` (3), `text-field-otp_boxed`, tutti su variabili, stili e icone remote della
+  library; due bande clonate da `form-01` (xs compilata, lg vuota). Costruite da zero e non per
+  clone (il clone perde i `componentPropertyReferences`).
+- **Confronto a scala 1**: pannello **670 = 670** (lg) e **914 = 914** (xs), ogni blocco interno a
+  Δ 0; −2 / −1 fuori dal pannello, del guscio (RESIDUI §134-c).
+- ⚠ **Il bordo della bozza non passa WCAG 1.4.11**: `#CACCCE` fa 1,61:1 sul bianco, e il fondo
+  `#F5F5F7` non delimita (1,1:1). Portato a `color/neutral/60` `#909194`, il bordo della
+  `.form-control` del kit: 3,15:1.
+- ⚠ **`createInstance()` congela l'altezza anche delle `form-row`** (già scritto per `grid-column`):
+  le quattro righe nuove sono nate `FIXED` e si sovrapponevano; a `HUG` subito dopo l'`appendChild`.
+- ⚠ **Spostare un'istanza fra slot e rileggere l'albero nella stessa chiamata solleva** («node does
+  not exist» sui proxy del vecchio slot) e annulla tutto: sposta in una chiamata, togli la riga vuota
+  nella successiva.

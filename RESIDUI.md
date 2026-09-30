@@ -11216,3 +11216,24 @@ pallini lì (xs/sm sotto le frecce, md/lg sopra la lista) non hanno un riferimen
 - ⏸ **`drilldown-section-pinned`** (10 occorrenze nel kit, `core.css:12185` e `:12229`) non ha un valore d'asse su
   `drilldown-section`: toglie il margine sopra e il padding sotto degli oggetti. Da aggiungere se una composizione lo
   chiede.
+
+## §134 — Campi «boxed» in prova (30/09, WIP) — aperta
+
+Verbale: `scratchpad/campi-boxati/README.md`. I quattro set stanno nella page WIP e **non** sono
+pubblicabili così: decidere prima i punti a–b.
+
+- **a. Colori e pesi della bozza contro la library** (decisione dell'utente/del design): fondo
+  `#F9F9FA` → `neutral/97`, etichetta e valore Medium → Regular, valore `#000` → `#1A1C1E`, nota
+  14/20 → nota del kit 12/18 corsivo. Oggi i componenti seguono la library; la tabella delle
+  differenze sta nel verbale §4.
+- **b. Dove vive**: un asse `appearance=underline|boxed` su `text-field`, `select`, `text-field-otp`
+  (una famiglia, regola «assi ortogonali») o set `_boxed` separati come adesso. L'asse tocca le istanze vive
+  di `text-field` (224 al 07/09, §6: da ricensire): va provato con la guardia per nodo sulle altezze.
+- **c. Il guscio di `form-01`**: `abstract-funnel has breadcrumb=false` rende 168 contro 169 del kit a
+  lg, e lo stacco stepper → pannello è 1 corto a xs e lg. Non riguarda i campi; da misurare sulla
+  banda `form-01` originale prima di attribuirlo.
+- **d. Da provare**: il ring di focus del kit dentro un `.input-group` boxed (sta sull'`<input>`,
+  l'`overflow: hidden` del box lo taglia); stati warning/valid in Figma (nel CSS ci sono); il
+  `Focus Ring` come property, come sulle sorelle.
+- **e. Letterali dichiarati**: padding 7/15 negli stati a bordo 2, `minHeight` 66, i 20 sopra
+  l'`hr.separator` portati dal `paddingBottom` della riga precedente.
