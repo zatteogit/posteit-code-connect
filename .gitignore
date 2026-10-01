@@ -164,3 +164,6 @@ scratchpad/cta/*.png
 scratchpad/overlay/*.png
 !scratchpad/overlay/hatch-8.png
 tools/.tmp/
+# scatti per campo delle sonde: si rigenerano, restano solo i provini
+scratchpad/campi-boxati/scatti/combo/
+scratchpad/campi-boxati/scatti/vetrina*/
