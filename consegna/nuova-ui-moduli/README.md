@@ -106,6 +106,21 @@ prima di andare in linea.
 sceglibile, Invio, Esc, Tab intrappolato), OTP, codice sconto valido e sbagliato, contatore, chiusura del messaggio;
 **axe 0 violazioni** con riepilogo, elenco e calendario aperti; nessun errore JavaScript.
 
+**Prova d’uso come una persona (01/10 sera, dopo il rilievo «apertura calendario, apertura file, anello su OTP…»)**:
+clic veri del mouse e tocchi su mobile, Tab su tutto il modulo, nella pagina di prova pubblicata. Corretto:
+
+| problema | causa | correzione |
+|---|---|---|
+| la data di sistema non si apriva col mouse | il kit nasconde il pulsante del selettore (`core.css:5098`) e il campo resta senza icona | icona del kit come sfondo del campo (solo Chrome/Edge, che hanno quel pulsante) e clic su tutto il campo che apre il selettore (`showPicker()`); il pulsante resta nascosto: in Chrome è una fermata di Tab su cui l’anello non si disegna |
+| la data di sistema raggiunta col Tab a volte senza anello | Chrome mette il fuoco nel sottocampo e non sempre accende `:focus-visible` | anello su `:focus:not(.focus-mouse)`, che con la logica del kit vuol dire «da tastiera» |
+| il caricamento file non si apriva cliccando a destra (icona compresa) | l’area cliccabile del kit è l’`::after` dell’etichetta, larga etichetta + 64 | etichetta larga quanto il box e `::after` che lo copre tutto; da tastiera l’anello va sul box |
+| anello arancione sulle caselle OTP mentre si scrive | lo script sposta il fuoco dopo un tasto, e per il browser è fuoco «da tastiera» | il fuoco spostato dallo script porta `.focus-mouse` |
+| errori già mostrati che non sparivano correggendo | la rivalidazione all’uscita dal campo partiva solo dopo un invio fatto in pagina | un modulo che arriva con errori segnati (risposta del server) conta come già inviato |
+
+Esito: 18 campi cliccati senza anello, 43 fermate di Tab tutte con l’anello, file che si apre in tre punti del box,
+calendario, OTP, scelte, interruttori; un flusso intero (correzione degli errori, autocomplete col tocco, calendario,
+invio) arriva alla conferma su desktop e su mobile. Script in `scratchpad/campi-boxati/audit-modulo.mjs`.
+
 ## Che cosa NON c’è (e perché)
 
 - **Validazione lato server**: lo script aiuta, ma il controllo vero resta del servizio.

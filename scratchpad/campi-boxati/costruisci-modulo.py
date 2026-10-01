@@ -1,0 +1,67 @@
+"""Costruisce la pagina autonoma del modulo (scratchpad/campi-boxati/modulo/) dal pacchetto consegna/nuova-ui-moduli,
+risolvendo gli include con tools/ssi_inline.py e copiando le risorse vere del kit con percorsi relativi.
+    python3 scratchpad/campi-boxati/costruisci-modulo.py
+Stampa il numero di file e i mancanti. Le risorse copiate sono ignorate da git (solo index.html è tracciato)."""
+import re, os, shutil, subprocess, sys
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+K = os.path.join(REPO, 'kit_posteit_current'); Q = os.path.join(REPO, 'consegna/nuova-ui-moduli'); D = os.path.join(REPO, 'scratchpad/campi-boxati/modulo')
+SPIEGAZIONE = 'https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD'
+shutil.copy(Q + '/includes-da/object/pills-light-genericform-boxed.html', K + '/__genericform-boxed.html')
+open(K + '/__form-boxed.shtml', 'w').write(open(Q + '/pages/posteit-area/form-generic/form-boxed.shtml').read()
+    .replace('/includes-da/object/pills-light-genericform-boxed.html', '/__genericform-boxed.html'))
+try:
+    subprocess.run([sys.executable, REPO + '/tools/ssi_inline.py', '/__form-boxed.shtml', '__form-boxed.html'], cwd=REPO, check=True, stdout=subprocess.DEVNULL)
+    h = open(K + '/__form-boxed.html', encoding='utf8').read()
+finally:
+    for f in ['__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']:
+        try: os.remove(K + '/' + f)
+        except FileNotFoundError: pass
+head = re.search(r'<head>(.*?)</head>', h, re.S).group(1); body = re.search(r'<body[^>]*>(.*)</body>', h, re.S).group(1)
+body = body.replace('<script src="/data/js/kit.js"></script>', '').replace('<!-- rimuovere dal template -->', '')
+rel = lambda s: re.sub(r'(?<=["\'(\s,])/(assets-da|includes-da)/', r'\1/', s)
+links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
+body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
+fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
+          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>')
+stile = '''<style>
+:root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
+body { background: #fdfdfd; }
+.fascia-prova { background: var(--fascia-fondo); color: var(--fascia-testo); font: 400 0.875rem/1.25rem Inter, system-ui, sans-serif;
+  padding: 0.625rem 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; }
+/* il guscio del kit sborda di 6px a xs (la .row dentro .content-navbar-wrap, difetto dell'header del kit, non del modulo)
+   e il pannello laterale chiuso resta in pagina spostato a destra: nella demo si tagliano tutti e due */
+header, .content { overflow-x: clip; }
+.side-offcanvas.side-offcanvas-close { display: none !important; }
+.fascia-prova strong { font-weight: 600; }
+.fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
+.fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+</style>'''
+demo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modulo-invio-demo.js')).read()
+os.makedirs(D, exist_ok=True)
+open(D + '/index.html', 'w', encoding='utf8').write('\n'.join(['<title>Modulo di prova Poste.it</title>',
+    '<meta name="description" content="Il modulo completo nella nuova UI degli elementi di modulo, con il CSS e il JavaScript del kit.">']
+    + links + [stile, fascia + body + '<script>\n' + demo + '\n</script>']))
+# prova.html: la stessa pagina con lo scheletro che la pubblicazione aggiunge (doctype, charset, viewport),
+# per le prove locali; si rigenera qui, mai a mano (una copia ferma ha già falsato un audit)
+open(D + '/prova.html', 'w', encoding='utf8').write('<!doctype html><html lang="it"><head><meta charset="utf-8">'
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>\n'
+    + open(D + '/index.html', encoding='utf8').read() + '\n</body></html>')
+tutto = '\n'.join(links) + body
+refs = set(re.findall(r'(?:src|href|xlink:href)="(assets-da/[^"#?]+)', tutto)) | set(re.findall(r"url\(['\"]?(assets-da/[^'\")?#]+)", tutto))
+for s in re.findall(r'srcset="([^"]+)"', tutto): refs |= set(re.findall(r'(assets-da/\S+)', s))
+mancanti, n = [], 0
+def copia(r, sorgente):
+    global n
+    dst = D + '/' + r; os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(sorgente, dst); n += 1
+for r in sorted(refs):
+    src = Q + '/' + r if os.path.exists(Q + '/' + r) else K + '/' + r
+    if not os.path.isfile(src): mancanti.append(r); continue
+    if r.endswith('.css'):
+        t = open(src, encoding='utf8', errors='ignore').read(); depth = r.count('/')
+        for u in set(re.findall(r"url\(['\"]?/(assets-da/[^'\")?#]+)", t)):
+            if os.path.isfile(K + '/' + u): copia(u, K + '/' + u)
+            else: mancanti.append(u + ' (da ' + r + ')')
+        t = re.sub(r"url\((['\"]?)/(assets-da/)", lambda m: 'url(' + m.group(1) + '../' * depth + m.group(2), t)
+        os.makedirs(os.path.dirname(D + '/' + r), exist_ok=True); open(D + '/' + r, 'w', encoding='utf8').write(t); n += 1
+    else: copia(r, src)
+print(n, 'file;', 'mancanti:', mancanti or 'nessuno')

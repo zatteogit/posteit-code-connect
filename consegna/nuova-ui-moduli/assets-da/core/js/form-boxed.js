@@ -25,6 +25,9 @@
   };
   var uid = 0;
   function id(prefisso) { uid += 1; return prefisso + '-' + uid; }
+  // Il fuoco che sposta lo script dopo che la persona ha SCRITTO (OTP che avanza) non è navigazione da tastiera:
+  // il kit (utilita.js:690) accende l'anello per ogni fuoco non preceduto da un clic, quindi lo marchiamo noi.
+  function fuocoSenzaAnello(el) { el.classList.add('focus-mouse'); el.focus(); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function gruppo(campo) { return campo.closest('.form-fieldset-boxed') || campo.closest('.form-check') || campo.closest('.form-group'); }
   function etichetta(campo) {
@@ -130,7 +133,9 @@
   }
   function iniziaValidazione(form) {
     var riepilogo = form.querySelector('[data-riepilogo-errori]');
-    var inviato = false;
+    // un modulo che arriva con errori già segnati (la risposta del server a un invio) conta come inviato:
+    // correggendo un campo, l'errore deve sparire all'uscita, non al prossimo «Conferma»
+    var inviato = !!form.querySelector('[aria-invalid="true"], .has-error');
     function valuta(c) {
       var fs = c.closest('.form-fieldset-boxed[data-gruppo-richiesto]');
       var m = fs ? controllaGruppo(fs) || controlla(c) : controlla(c);
@@ -436,16 +441,16 @@
     function distribuisci(da, testo) {
       var cifre = testo.replace(/\D/g, '').split('');
       for (var i = da; i < c.length && cifre.length; i++) c[i].value = cifre.shift();
-      var dopo = c.filter(function (x) { return !x.value; })[0] || c[c.length - 1]; dopo.focus();
+      var dopo = c.filter(function (x) { return !x.value; })[0] || c[c.length - 1]; fuocoSenzaAnello(dopo);
     }
     c.forEach(function (x, i) {
       x.addEventListener('input', function () {
         if (x.value.length > 1) { var v = x.value; x.value = ''; distribuisci(i, v); return; }
         x.value = x.value.replace(/\D/g, '');
-        if (x.value && c[i + 1]) c[i + 1].focus();
+        if (x.value && c[i + 1]) fuocoSenzaAnello(c[i + 1]);
       });
       x.addEventListener('keydown', function (e) {
-        if (e.key === 'Backspace' && !x.value && c[i - 1]) { e.preventDefault(); c[i - 1].value = ''; c[i - 1].focus(); }
+        if (e.key === 'Backspace' && !x.value && c[i - 1]) { e.preventDefault(); c[i - 1].value = ''; fuocoSenzaAnello(c[i - 1]); }
         else if (e.key === 'ArrowLeft' && c[i - 1]) { e.preventDefault(); c[i - 1].focus(); }
         else if (e.key === 'ArrowRight' && c[i + 1]) { e.preventDefault(); c[i + 1].focus(); }
       });
@@ -524,6 +529,14 @@
     if (!/^\d+(,\d{0,2})?$/.test(v)) return;
     var p = v.split(','), d = parseInt(c.getAttribute('data-decimali'), 10) || 2;
     c.value = p[0] + ',' + ((p[1] || '') + '00').slice(0, d);
+  });
+
+  /* Data di sistema: il kit nasconde l'icona del selettore (core.css:5098) perché usa un campo di testo; nel box
+     l'icona torna, e il clic in qualunque punto del campo apre il selettore dove il browser lo consente. */
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.form-group-boxed input[type=date]');
+    if (!c || c.disabled || c.readOnly || typeof c.showPicker !== 'function') return;
+    try { c.showPicker(); } catch (err) { /* in un iframe di un altro dominio il browser lo rifiuta: resta l'icona */ }
   });
 
   function avvia() {

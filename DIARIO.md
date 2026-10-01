@@ -26608,3 +26608,21 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - Trovati nel giro: due icone d'errore sul codice fiscale (lo script toglieva solo la propria, non quella del markup) e
   la classe dei diacritici dell'autocomplete scritta con caratteri letterali, che si rompe su una pagina servita senza
   dichiarare la codifica: ora è con gli escape `̀-ͯ`.
+
+### 01/10 (20) — Il modulo usato come lo usa una persona
+
+- Rilievo dell'utente: «apertura calendario, apertura file, focus ring inaspettato su otp… e tanto altro». Nuovo
+  `scratchpad/campi-boxati/audit-modulo.mjs`: clic veri (coordinate) e tocchi su mobile, Tab su tutto, anello letto sui
+  quattro portatori possibili. Corretti: data di sistema che col mouse non si apriva (icona del kit come sfondo + clic che
+  apre `showPicker()`; il pulsante del selettore resta nascosto come nel kit, perché in Chrome è una fermata di Tab che
+  non si può segnare), anello mancante sulla data raggiunta col Tab, file che non si apriva cliccando a destra, anello
+  sulle caselle OTP mentre si scrive, errori mostrati al caricamento che non sparivano correggendo, icona mancante nel box
+  di conferma della demo, pagina mobile allargata a 396 dal guscio del kit (tagliato solo nella demo).
+- ⚠ **Due falsi rossi dello strumento, prima dei difetti veri**: il wrapper `prova.html` (la pagina con lo scheletro
+  doctype/viewport che la pubblicazione aggiunge) era una **copia ferma**, quindi tre giri di correzioni non arrivavano al
+  browser e l'audit rispondeva identico — ora la genera `costruisci-modulo.py`; e tre scelte di file di fila sulla stessa
+  pagina: Chrome ignora un secondo selettore finché il primo è aperto, quindi «l'icona non apre» era la terza prova, non
+  l'icona. *Un audit che dopo una correzione risponde identico va verificato sul file che serve, prima che sul codice.*
+- Esito: 18 campi cliccati senza anello, 43 fermate di Tab con l'anello, file aperto in tre punti, flusso intero
+  (correzione, autocomplete col tocco, calendario, invio) fino alla conferma su desktop e mobile; `verifica-js.mjs`
+  38/38, axe 0.

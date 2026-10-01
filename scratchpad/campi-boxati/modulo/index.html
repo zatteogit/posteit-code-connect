@@ -10,6 +10,10 @@
 body { background: #fdfdfd; }
 .fascia-prova { background: var(--fascia-fondo); color: var(--fascia-testo); font: 400 0.875rem/1.25rem Inter, system-ui, sans-serif;
   padding: 0.625rem 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; }
+/* il guscio del kit sborda di 6px a xs (la .row dentro .content-navbar-wrap, difetto dell'header del kit, non del modulo)
+   e il pannello laterale chiuso resta in pagina spostato a destra: nella demo si tagliano tutti e due */
+header, .content { overflow-x: clip; }
+.side-offcanvas.side-offcanvas-close { display: none !important; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
@@ -49,8 +53,7 @@ body { background: #fdfdfd; }
                   aria-expanded="false" aria-haspopup="true" data-menu-pnl="assistenza-default-panel">
                   <span class="icon">
                     <svg focusable="false">
-                      <meta charset="utf-8">
-<title>Help online</title>
+                      <title>Help online</title>
                       <use xlink:href="assets-da/core/img/iconset/sprite.svg#028a-help-m"></use>
                     </svg>
                   </span>
@@ -61,8 +64,7 @@ body { background: #fdfdfd; }
                 <a class="navbar-object" href="/pages/posteit/home.shtml" title="Chiudi">
                   <span class="icon">
                     <svg focusable="false">
-                      <meta charset="utf-8">
-<title>Chiudi</title>
+                      <title>Chiudi</title>
                       <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
                     </svg>
                   </span><span class="obj-label"><span class="sr-xs-only sr-sm-only">Chiudi</span></span>
@@ -503,7 +505,7 @@ body { background: #fdfdfd; }
         </div>
         <div class="row">
             <div class="col-sm-6">
-                <!-- Data con solo un limite: il selettore di sistema -->
+                <!-- Data in un intervallo semplice, senza giorni chiusi: il selettore di sistema -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label stable" for="data-ritiro">Data di ritiro</label>
                     <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
@@ -754,8 +756,7 @@ body { background: #fdfdfd; }
     <button type="button" class="close close-side-offcanvas" aria-controls="assistenza-side" data-menu-pnl="assistenza-default-panel">
         <span aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
-                <meta charset="utf-8">
-<title></title>
+                <title></title>
                 <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
                     href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
             </svg>
@@ -880,8 +881,7 @@ body { background: #fdfdfd; }
                                                                     title="Chatta ora">
                                                                     <span class="icon">
                                                                         <svg focusable="false">
-                                                                            <meta charset="utf-8">
-<title>Chatta ora</title>
+                                                                            <title>Chatta ora</title>
                                                                             <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
                                                                                 href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
                                                                             </use>
@@ -924,8 +924,7 @@ body { background: #fdfdfd; }
                                                                     title="Richiedi contatto">
                                                                     <span class="icon">
                                                                         <svg focusable="false">
-                                                                            <meta charset="utf-8">
-<title>Richiedi contatto</title>
+                                                                            <title>Richiedi contatto</title>
                                                                             <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
                                                                                 href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
                                                                             </use>
@@ -968,8 +967,7 @@ body { background: #fdfdfd; }
                                                                 <a class="btn btn-xs btn-default btn-link" href="#" title="Chiama">
                                                                     <span class="icon">
                                                                         <svg focusable="false">
-                                                                            <meta charset="utf-8">
-<title>Chiama</title>
+                                                                            <title>Chiama</title>
                                                                             <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
                                                                                 href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
                                                                             </use>
@@ -1003,8 +1001,7 @@ body { background: #fdfdfd; }
     <button type="button" class="close close-side-offcanvas" aria-controls="menu-profilo" data-menu-pnl="panel-profilo-default">
         <span aria-hidden="true" class="icon icon-round icon-round-white">
             <svg viewBox="0 0 24 24" focusable="false">
-                <meta charset="utf-8">
-<title>Ipsum</title>
+                <title>Ipsum</title>
                 <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
             </svg>
         </span>
@@ -1035,8 +1032,7 @@ body { background: #fdfdfd; }
                                 <a class="btn btn-xs btn-default btn-link" href="/pages/posteit-area/private/myposte/profilo.shtml" title="Visualizza il tuo profilo">Vedi il tuo profilo
                                     <span class="icon">
                                         <svg focusable="false">
-                                            <meta charset="utf-8">
-<title>Lorem ipsum</title>
+                                            <title>Lorem ipsum</title>
                                             <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
                                                 href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
                                             </use>
@@ -1082,8 +1078,7 @@ body { background: #fdfdfd; }
                                                 <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1">Prenota un appuntamento
                                                     <span class="icon">
                                                         <svg focusable="false">
-                                                            <meta charset="utf-8">
-<title>Lorem ipsum</title>
+                                                            <title>Lorem ipsum</title>
                                                             <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
                                                                 href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
                                                             </use>
@@ -1100,8 +1095,7 @@ body { background: #fdfdfd; }
                             <div class="btn-container clearfix">
                                 <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1"><span class="icon">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Lorem ipsum</title>
+                                        <title>Lorem ipsum</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#035a-logout-m"
                                             href="assets-da/core/img/iconset/sprite.svg#035a-logout-m">
                                         </use>
@@ -1141,8 +1135,7 @@ body { background: #fdfdfd; }
                         <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale FaceBook, in una nuova finestra del browser"
                                     href="#" target="_blank">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Facebook, link etserno si apre in una nuova finestra del browser</title>
+                                        <title>Facebook, link etserno si apre in una nuova finestra del browser</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#503a-facebook-c"></use>
                                     </svg>
                                     <span class="sr-only">Facebook</span></a>
@@ -1151,8 +1144,7 @@ body { background: #fdfdfd; }
                         <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Twitter, in una nuova finestra del browser"
                                     href="#" target="_blank">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Twitter, link etserno si apre in una nuova finestra del browser</title>
+                                        <title>Twitter, link etserno si apre in una nuova finestra del browser</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#505a-twitter-c"></use>
                                     </svg>
                                     <span class="sr-only">Twitter</span></a>
@@ -1161,8 +1153,7 @@ body { background: #fdfdfd; }
                         <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Linkedin, in una nuova finestra del browser"
                                     href="#" target="_blank">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Linkedin, link etserno si apre in una nuova finestra del browser</title>
+                                        <title>Linkedin, link etserno si apre in una nuova finestra del browser</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#507a-linkedin-c"></use>
                                     </svg>
                                     <span class="sr-only">Linkedin</span></a>
@@ -1172,8 +1163,7 @@ body { background: #fdfdfd; }
                         <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Youtube, in una nuova finestra del browser"
                                     href="#" target="_blank">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Youtube, link etserno si apre in una nuova finestra del browser</title>
+                                        <title>Youtube, link etserno si apre in una nuova finestra del browser</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#506a-youtube-c"></use>
                                     </svg>
                                     <span class="sr-only">Youtube</span></a>
@@ -1183,8 +1173,7 @@ body { background: #fdfdfd; }
                         <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Instagram, in una nuova finestra del browser"
                                     href="#" target="_blank">
                                     <svg focusable="false">
-                                        <meta charset="utf-8">
-<title>Instagram, link etserno si apre in una nuova finestra del browser</title>
+                                        <title>Instagram, link etserno si apre in una nuova finestra del browser</title>
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#504a-Instagram-c"></use>
                                     </svg>
                                     <span class="sr-only">Instagram</span></a>
@@ -1232,8 +1221,7 @@ body { background: #fdfdfd; }
 <button class="btn btn-cta btn-primary back-to-top">
     <span class="icon">
         <svg focusable="false">
-            <meta charset="utf-8">
-<title>Lorem ipsum nuncque su</title>
+            <title>Lorem ipsum nuncque su</title>
             <use xlink:href="assets-da/core/img/iconset/sprite.svg#007b-expand-less-m"></use>
         </svg>
     </span>
@@ -1279,10 +1267,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!box) {
       box = document.createElement('div'); box.id = 'modulo-pronto'; box.tabIndex = -1; box.setAttribute('role', 'status');
       box.className = 'box-advice box-messages box-messages-large box-success mb-4';
-      box.innerHTML = '<div class="box-heading"><h2 class="h3 mt-0">Tutti i campi sono corretti</h2></div><div class="box-body"><p class="mb-0">In questa pagina di prova il modulo non viene inviato.</p></div>';
+      box.innerHTML = '<div class="box-heading"><h2 class="h3 mt-0"><span class="icon icon-round icon-round-success"><svg focusable="false" aria-hidden="true"><use xlink:href="assets-da/core/img/iconset/sprite.svg#006a-success-m" href="assets-da/core/img/iconset/sprite.svg#006a-success-m"></use></svg></span> Tutti i campi sono corretti</h2></div><div class="box-body"><p class="mb-0">In questa pagina di prova il modulo non viene inviato.</p></div>';
       var r = document.getElementById('riepilogo-errori'); r.parentNode.insertBefore(box, r);
     }
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
+
 </script>

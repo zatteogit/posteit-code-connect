@@ -747,3 +747,31 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
 
 /* messaggio d'errore sotto una checkbox: allineato al testo (36) */
 .form-ui-boxed .form-check > .help-block { display: block; margin: 0.25rem 0 0 2.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
+
+/* --- data di sistema: l'icona e il clic che apre il calendario ------------------- */
+/* Il kit nasconde il pulsante del selettore (core.css:5098) e il campo resta senza icona e senza modo,
+   col mouse, di aprire il calendario. Il pulsante resta nascosto come nel kit — in Chrome è una fermata
+   di Tab in più su cui l'anello non si può disegnare — e l'icona del kit diventa lo sfondo del campo
+   (solo dove esiste quel pulsante, cioè Chrome ed Edge; Firefox e Safari hanno già il proprio).
+   Il clic su tutto il campo apre il calendario: lo fa form-boxed.js con showPicker(). */
+@supports selector(::-webkit-calendar-picker-indicator) {
+  .form-group-boxed > input[type=date].form-control {
+    cursor: pointer; padding-right: 3.5rem;
+    background-image: url("/assets-da/core/img/iconset/012a-calendar-month-m.svg");
+    background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5rem;
+  }
+  .form-group-boxed > input[type=date].form-control:disabled { background-image: none; cursor: default; }
+}
+
+/* --- caricamento: tutto il box apre la scelta del file ----------------------------- */
+/* L'area cliccabile è l'::after dell'etichetta del kit: era larga quanto l'etichetta + 64, e a destra (icona
+   compresa) il clic non faceva niente. Ora l'etichetta è larga quanto il box e l'::after lo copre tutto. */
+.form-group.form-group-boxed .input-upload label.control-label { width: calc(100% - 2rem - 2px) !important; max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem); }
+.form-group.form-group-boxed .input-upload label.control-label::after { left: calc(-1rem - 1px); width: calc(100% + 2rem + 2px + 1.5rem + 1rem); }
+/* da tastiera il fuoco va sull'input file che il kit tiene fuori schermo: l'anello va sul box */
+.form-group-boxed > .input-upload:has(input[type=file]:focus-visible:not(.focus-mouse)) > .input-group { outline: 3px solid #E47701; outline-offset: 0; }
+.form-group-boxed > .input-upload:has(input[type=file]:focus) > .input-group { border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb; }
+/* La data nativa raggiunta col Tab: Chrome mette il fuoco nel sottocampo (giorno) e non sempre
+   accende :focus-visible sull'input, quindi l'anello del kit non arriva. Il clic lo marca
+   .focus-mouse (logica del kit), perciò :focus senza .focus-mouse è esattamente «da tastiera». */
+.form-group-boxed > input[type=date].form-control:focus:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
