@@ -3329,6 +3329,6666 @@
    "f": []
   }
  ],
+ "414": [
+  {
+   "i": 0,
+   "id": "cmb000",
+   "classi": "nessuno/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 1,
+   "id": "cmb001",
+   "classi": "nessuno/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 2,
+   "id": "cmb002",
+   "classi": "nessuno/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 3,
+   "id": "cmb003",
+   "classi": "nessuno/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 4,
+   "id": "cmb004",
+   "classi": "nessuno/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 5,
+   "id": "cmb005",
+   "classi": "nessuno/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 6,
+   "id": "cmb006",
+   "classi": "nessuno/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 7,
+   "id": "cmb007",
+   "classi": "nessuno/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 8,
+   "id": "cmb008",
+   "classi": "nessuno/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 9,
+   "id": "cmb009",
+   "classi": "nessuno/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 10,
+   "id": "cmb010",
+   "classi": "nessuno/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 11,
+   "id": "cmb011",
+   "classi": "nessuno/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 12,
+   "id": "cmb012",
+   "classi": "nessuno/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 13,
+   "id": "cmb013",
+   "classi": "nessuno/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 14,
+   "id": "cmb014",
+   "classi": "nessuno/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 15,
+   "id": "cmb015",
+   "classi": "nessuno/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 16,
+   "id": "cmb016",
+   "classi": "nessuno/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 17,
+   "id": "cmb017",
+   "classi": "nessuno/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 18,
+   "id": "cmb018",
+   "classi": "nessuno/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 19,
+   "id": "cmb019",
+   "classi": "nessuno/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 20,
+   "id": "cmb020",
+   "classi": "nessuno/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 21,
+   "id": "cmb021",
+   "classi": "nessuno/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 22,
+   "id": "cmb022",
+   "classi": "nessuno/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 23,
+   "id": "cmb023",
+   "classi": "nessuno/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 24,
+   "id": "cmb024",
+   "classi": "nessuno/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 25,
+   "id": "cmb025",
+   "classi": "nessuno/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 26,
+   "id": "cmb026",
+   "classi": "nessuno/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 27,
+   "id": "cmb027",
+   "classi": "nessuno/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 28,
+   "id": "cmb028",
+   "classi": "nessuno/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 29,
+   "id": "cmb029",
+   "classi": "nessuno/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 30,
+   "id": "cmb030",
+   "classi": "nessuno/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 31,
+   "id": "cmb031",
+   "classi": "nessuno/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 32,
+   "id": "cmb032",
+   "classi": "nessuno/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 33,
+   "id": "cmb033",
+   "classi": "nessuno/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 34,
+   "id": "cmb034",
+   "classi": "nessuno/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 35,
+   "id": "cmb035",
+   "classi": "nessuno/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 36,
+   "id": "cmb036",
+   "classi": "nessuno/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 37,
+   "id": "cmb037",
+   "classi": "nessuno/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 38,
+   "id": "cmb038",
+   "classi": "nessuno/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 39,
+   "id": "cmb039",
+   "classi": "nessuno/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 40,
+   "id": "cmb040",
+   "classi": "nessuno/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 41,
+   "id": "cmb041",
+   "classi": "nessuno/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 42,
+   "id": "cmb042",
+   "classi": "nessuno/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 43,
+   "id": "cmb043",
+   "classi": "nessuno/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 44,
+   "id": "cmb044",
+   "classi": "nessuno/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 45,
+   "id": "cmb045",
+   "classi": "nessuno/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 46,
+   "id": "cmb046",
+   "classi": "nessuno/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 47,
+   "id": "cmb047",
+   "classi": "nessuno/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 48,
+   "id": "cmb048",
+   "classi": "nessuno/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 49,
+   "id": "cmb049",
+   "classi": "nessuno/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 50,
+   "id": "cmb050",
+   "classi": "nessuno/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 51,
+   "id": "cmb051",
+   "classi": "nessuno/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 52,
+   "id": "cmb052",
+   "classi": "nessuno/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 53,
+   "id": "cmb053",
+   "classi": "nessuno/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 54,
+   "id": "cmb054",
+   "classi": "nessuno/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 55,
+   "id": "cmb055",
+   "classi": "nessuno/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 56,
+   "id": "cmb056",
+   "classi": "nessuno/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 57,
+   "id": "cmb057",
+   "classi": "nessuno/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 58,
+   "id": "cmb058",
+   "classi": "nessuno/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 59,
+   "id": "cmb059",
+   "classi": "nessuno/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 60,
+   "id": "cmb060",
+   "classi": "nessuno/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 61,
+   "id": "cmb061",
+   "classi": "nessuno/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 62,
+   "id": "cmb062",
+   "classi": "nessuno/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 63,
+   "id": "cmb063",
+   "classi": "nessuno/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 64,
+   "id": "cmb064",
+   "classi": "icona/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 65,
+   "id": "cmb065",
+   "classi": "icona/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 66,
+   "id": "cmb066",
+   "classi": "icona/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 67,
+   "id": "cmb067",
+   "classi": "icona/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 68,
+   "id": "cmb068",
+   "classi": "icona/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 69,
+   "id": "cmb069",
+   "classi": "icona/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 70,
+   "id": "cmb070",
+   "classi": "icona/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 71,
+   "id": "cmb071",
+   "classi": "icona/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 72,
+   "id": "cmb072",
+   "classi": "icona/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 73,
+   "id": "cmb073",
+   "classi": "icona/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 74,
+   "id": "cmb074",
+   "classi": "icona/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 75,
+   "id": "cmb075",
+   "classi": "icona/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 76,
+   "id": "cmb076",
+   "classi": "icona/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 77,
+   "id": "cmb077",
+   "classi": "icona/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 78,
+   "id": "cmb078",
+   "classi": "icona/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 79,
+   "id": "cmb079",
+   "classi": "icona/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 80,
+   "id": "cmb080",
+   "classi": "icona/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 81,
+   "id": "cmb081",
+   "classi": "icona/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 82,
+   "id": "cmb082",
+   "classi": "icona/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 83,
+   "id": "cmb083",
+   "classi": "icona/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 84,
+   "id": "cmb084",
+   "classi": "icona/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 85,
+   "id": "cmb085",
+   "classi": "icona/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 86,
+   "id": "cmb086",
+   "classi": "icona/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 87,
+   "id": "cmb087",
+   "classi": "icona/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 88,
+   "id": "cmb088",
+   "classi": "icona/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 89,
+   "id": "cmb089",
+   "classi": "icona/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 90,
+   "id": "cmb090",
+   "classi": "icona/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 91,
+   "id": "cmb091",
+   "classi": "icona/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 92,
+   "id": "cmb092",
+   "classi": "icona/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 93,
+   "id": "cmb093",
+   "classi": "icona/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 94,
+   "id": "cmb094",
+   "classi": "icona/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 95,
+   "id": "cmb095",
+   "classi": "icona/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 96,
+   "id": "cmb096",
+   "classi": "icona/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 97,
+   "id": "cmb097",
+   "classi": "icona/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 98,
+   "id": "cmb098",
+   "classi": "icona/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 99,
+   "id": "cmb099",
+   "classi": "icona/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 100,
+   "id": "cmb100",
+   "classi": "icona/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 101,
+   "id": "cmb101",
+   "classi": "icona/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 102,
+   "id": "cmb102",
+   "classi": "icona/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 103,
+   "id": "cmb103",
+   "classi": "icona/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 104,
+   "id": "cmb104",
+   "classi": "icona/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 105,
+   "id": "cmb105",
+   "classi": "icona/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 106,
+   "id": "cmb106",
+   "classi": "icona/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 107,
+   "id": "cmb107",
+   "classi": "icona/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 108,
+   "id": "cmb108",
+   "classi": "icona/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 109,
+   "id": "cmb109",
+   "classi": "icona/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 110,
+   "id": "cmb110",
+   "classi": "icona/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 111,
+   "id": "cmb111",
+   "classi": "icona/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 112,
+   "id": "cmb112",
+   "classi": "icona/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 113,
+   "id": "cmb113",
+   "classi": "icona/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 114,
+   "id": "cmb114",
+   "classi": "icona/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 115,
+   "id": "cmb115",
+   "classi": "icona/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 116,
+   "id": "cmb116",
+   "classi": "icona/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 117,
+   "id": "cmb117",
+   "classi": "icona/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 118,
+   "id": "cmb118",
+   "classi": "icona/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 119,
+   "id": "cmb119",
+   "classi": "icona/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 120,
+   "id": "cmb120",
+   "classi": "icona/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 121,
+   "id": "cmb121",
+   "classi": "icona/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 122,
+   "id": "cmb122",
+   "classi": "icona/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 123,
+   "id": "cmb123",
+   "classi": "icona/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 124,
+   "id": "cmb124",
+   "classi": "icona/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 125,
+   "id": "cmb125",
+   "classi": "icona/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 126,
+   "id": "cmb126",
+   "classi": "icona/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 127,
+   "id": "cmb127",
+   "classi": "icona/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 128,
+   "id": "cmb128",
+   "classi": "testo/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 129,
+   "id": "cmb129",
+   "classi": "testo/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 130,
+   "id": "cmb130",
+   "classi": "testo/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 131,
+   "id": "cmb131",
+   "classi": "testo/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 132,
+   "id": "cmb132",
+   "classi": "testo/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 133,
+   "id": "cmb133",
+   "classi": "testo/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 134,
+   "id": "cmb134",
+   "classi": "testo/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 135,
+   "id": "cmb135",
+   "classi": "testo/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 136,
+   "id": "cmb136",
+   "classi": "testo/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 137,
+   "id": "cmb137",
+   "classi": "testo/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 138,
+   "id": "cmb138",
+   "classi": "testo/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 139,
+   "id": "cmb139",
+   "classi": "testo/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 140,
+   "id": "cmb140",
+   "classi": "testo/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 141,
+   "id": "cmb141",
+   "classi": "testo/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 142,
+   "id": "cmb142",
+   "classi": "testo/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 143,
+   "id": "cmb143",
+   "classi": "testo/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 144,
+   "id": "cmb144",
+   "classi": "testo/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 145,
+   "id": "cmb145",
+   "classi": "testo/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 146,
+   "id": "cmb146",
+   "classi": "testo/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 147,
+   "id": "cmb147",
+   "classi": "testo/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 148,
+   "id": "cmb148",
+   "classi": "testo/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 149,
+   "id": "cmb149",
+   "classi": "testo/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 150,
+   "id": "cmb150",
+   "classi": "testo/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 151,
+   "id": "cmb151",
+   "classi": "testo/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 152,
+   "id": "cmb152",
+   "classi": "testo/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 153,
+   "id": "cmb153",
+   "classi": "testo/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 154,
+   "id": "cmb154",
+   "classi": "testo/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 155,
+   "id": "cmb155",
+   "classi": "testo/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 156,
+   "id": "cmb156",
+   "classi": "testo/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 157,
+   "id": "cmb157",
+   "classi": "testo/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 158,
+   "id": "cmb158",
+   "classi": "testo/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 159,
+   "id": "cmb159",
+   "classi": "testo/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 160,
+   "id": "cmb160",
+   "classi": "testo/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 161,
+   "id": "cmb161",
+   "classi": "testo/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 162,
+   "id": "cmb162",
+   "classi": "testo/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 163,
+   "id": "cmb163",
+   "classi": "testo/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 164,
+   "id": "cmb164",
+   "classi": "testo/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 165,
+   "id": "cmb165",
+   "classi": "testo/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 166,
+   "id": "cmb166",
+   "classi": "testo/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 167,
+   "id": "cmb167",
+   "classi": "testo/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 168,
+   "id": "cmb168",
+   "classi": "testo/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 169,
+   "id": "cmb169",
+   "classi": "testo/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 170,
+   "id": "cmb170",
+   "classi": "testo/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 171,
+   "id": "cmb171",
+   "classi": "testo/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 172,
+   "id": "cmb172",
+   "classi": "testo/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 173,
+   "id": "cmb173",
+   "classi": "testo/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 174,
+   "id": "cmb174",
+   "classi": "testo/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 175,
+   "id": "cmb175",
+   "classi": "testo/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 176,
+   "id": "cmb176",
+   "classi": "testo/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 177,
+   "id": "cmb177",
+   "classi": "testo/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 178,
+   "id": "cmb178",
+   "classi": "testo/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 179,
+   "id": "cmb179",
+   "classi": "testo/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 180,
+   "id": "cmb180",
+   "classi": "testo/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 181,
+   "id": "cmb181",
+   "classi": "testo/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 182,
+   "id": "cmb182",
+   "classi": "testo/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 183,
+   "id": "cmb183",
+   "classi": "testo/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 184,
+   "id": "cmb184",
+   "classi": "testo/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 185,
+   "id": "cmb185",
+   "classi": "testo/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 186,
+   "id": "cmb186",
+   "classi": "testo/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 187,
+   "id": "cmb187",
+   "classi": "testo/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 188,
+   "id": "cmb188",
+   "classi": "testo/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 189,
+   "id": "cmb189",
+   "classi": "testo/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 190,
+   "id": "cmb190",
+   "classi": "testo/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 191,
+   "id": "cmb191",
+   "classi": "testo/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 192,
+   "id": "cmb192",
+   "classi": "tendina/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 193,
+   "id": "cmb193",
+   "classi": "tendina/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 194,
+   "id": "cmb194",
+   "classi": "tendina/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 195,
+   "id": "cmb195",
+   "classi": "tendina/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 196,
+   "id": "cmb196",
+   "classi": "tendina/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 197,
+   "id": "cmb197",
+   "classi": "tendina/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 198,
+   "id": "cmb198",
+   "classi": "tendina/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 199,
+   "id": "cmb199",
+   "classi": "tendina/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 200,
+   "id": "cmb200",
+   "classi": "tendina/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 201,
+   "id": "cmb201",
+   "classi": "tendina/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 202,
+   "id": "cmb202",
+   "classi": "tendina/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 203,
+   "id": "cmb203",
+   "classi": "tendina/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 204,
+   "id": "cmb204",
+   "classi": "tendina/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 205,
+   "id": "cmb205",
+   "classi": "tendina/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 206,
+   "id": "cmb206",
+   "classi": "tendina/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 207,
+   "id": "cmb207",
+   "classi": "tendina/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 208,
+   "id": "cmb208",
+   "classi": "tendina/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 209,
+   "id": "cmb209",
+   "classi": "tendina/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 210,
+   "id": "cmb210",
+   "classi": "tendina/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 211,
+   "id": "cmb211",
+   "classi": "tendina/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 212,
+   "id": "cmb212",
+   "classi": "tendina/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 213,
+   "id": "cmb213",
+   "classi": "tendina/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 214,
+   "id": "cmb214",
+   "classi": "tendina/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 215,
+   "id": "cmb215",
+   "classi": "tendina/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 216,
+   "id": "cmb216",
+   "classi": "tendina/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 217,
+   "id": "cmb217",
+   "classi": "tendina/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 218,
+   "id": "cmb218",
+   "classi": "tendina/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 219,
+   "id": "cmb219",
+   "classi": "tendina/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 220,
+   "id": "cmb220",
+   "classi": "tendina/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 221,
+   "id": "cmb221",
+   "classi": "tendina/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 222,
+   "id": "cmb222",
+   "classi": "tendina/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 223,
+   "id": "cmb223",
+   "classi": "tendina/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 224,
+   "id": "cmb224",
+   "classi": "tendina/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 225,
+   "id": "cmb225",
+   "classi": "tendina/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 226,
+   "id": "cmb226",
+   "classi": "tendina/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 227,
+   "id": "cmb227",
+   "classi": "tendina/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 228,
+   "id": "cmb228",
+   "classi": "tendina/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 229,
+   "id": "cmb229",
+   "classi": "tendina/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 230,
+   "id": "cmb230",
+   "classi": "tendina/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 231,
+   "id": "cmb231",
+   "classi": "tendina/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 232,
+   "id": "cmb232",
+   "classi": "tendina/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 233,
+   "id": "cmb233",
+   "classi": "tendina/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 234,
+   "id": "cmb234",
+   "classi": "tendina/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 235,
+   "id": "cmb235",
+   "classi": "tendina/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 236,
+   "id": "cmb236",
+   "classi": "tendina/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 237,
+   "id": "cmb237",
+   "classi": "tendina/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 238,
+   "id": "cmb238",
+   "classi": "tendina/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 239,
+   "id": "cmb239",
+   "classi": "tendina/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 240,
+   "id": "cmb240",
+   "classi": "tendina/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 241,
+   "id": "cmb241",
+   "classi": "tendina/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 242,
+   "id": "cmb242",
+   "classi": "tendina/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 243,
+   "id": "cmb243",
+   "classi": "tendina/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 244,
+   "id": "cmb244",
+   "classi": "tendina/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 245,
+   "id": "cmb245",
+   "classi": "tendina/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 246,
+   "id": "cmb246",
+   "classi": "tendina/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 247,
+   "id": "cmb247",
+   "classi": "tendina/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 248,
+   "id": "cmb248",
+   "classi": "tendina/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 249,
+   "id": "cmb249",
+   "classi": "tendina/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 250,
+   "id": "cmb250",
+   "classi": "tendina/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 251,
+   "id": "cmb251",
+   "classi": "tendina/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 252,
+   "id": "cmb252",
+   "classi": "tendina/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 253,
+   "id": "cmb253",
+   "classi": "tendina/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 254,
+   "id": "cmb254",
+   "classi": "tendina/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 255,
+   "id": "cmb255",
+   "classi": "tendina/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    390,
+    66
+   ],
+   "f": []
+  }
+ ],
+ "640": [
+  {
+   "i": 0,
+   "id": "cmb000",
+   "classi": "nessuno/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 1,
+   "id": "cmb001",
+   "classi": "nessuno/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 2,
+   "id": "cmb002",
+   "classi": "nessuno/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 3,
+   "id": "cmb003",
+   "classi": "nessuno/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 4,
+   "id": "cmb004",
+   "classi": "nessuno/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 5,
+   "id": "cmb005",
+   "classi": "nessuno/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 6,
+   "id": "cmb006",
+   "classi": "nessuno/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 7,
+   "id": "cmb007",
+   "classi": "nessuno/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 8,
+   "id": "cmb008",
+   "classi": "nessuno/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 9,
+   "id": "cmb009",
+   "classi": "nessuno/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 10,
+   "id": "cmb010",
+   "classi": "nessuno/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 11,
+   "id": "cmb011",
+   "classi": "nessuno/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 12,
+   "id": "cmb012",
+   "classi": "nessuno/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 13,
+   "id": "cmb013",
+   "classi": "nessuno/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 14,
+   "id": "cmb014",
+   "classi": "nessuno/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 15,
+   "id": "cmb015",
+   "classi": "nessuno/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 16,
+   "id": "cmb016",
+   "classi": "nessuno/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 17,
+   "id": "cmb017",
+   "classi": "nessuno/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 18,
+   "id": "cmb018",
+   "classi": "nessuno/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 19,
+   "id": "cmb019",
+   "classi": "nessuno/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 20,
+   "id": "cmb020",
+   "classi": "nessuno/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 21,
+   "id": "cmb021",
+   "classi": "nessuno/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 22,
+   "id": "cmb022",
+   "classi": "nessuno/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 23,
+   "id": "cmb023",
+   "classi": "nessuno/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 24,
+   "id": "cmb024",
+   "classi": "nessuno/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 25,
+   "id": "cmb025",
+   "classi": "nessuno/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 26,
+   "id": "cmb026",
+   "classi": "nessuno/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 27,
+   "id": "cmb027",
+   "classi": "nessuno/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 28,
+   "id": "cmb028",
+   "classi": "nessuno/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 29,
+   "id": "cmb029",
+   "classi": "nessuno/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 30,
+   "id": "cmb030",
+   "classi": "nessuno/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 31,
+   "id": "cmb031",
+   "classi": "nessuno/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 32,
+   "id": "cmb032",
+   "classi": "nessuno/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 33,
+   "id": "cmb033",
+   "classi": "nessuno/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 34,
+   "id": "cmb034",
+   "classi": "nessuno/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 35,
+   "id": "cmb035",
+   "classi": "nessuno/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 36,
+   "id": "cmb036",
+   "classi": "nessuno/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 37,
+   "id": "cmb037",
+   "classi": "nessuno/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 38,
+   "id": "cmb038",
+   "classi": "nessuno/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 39,
+   "id": "cmb039",
+   "classi": "nessuno/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 40,
+   "id": "cmb040",
+   "classi": "nessuno/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 41,
+   "id": "cmb041",
+   "classi": "nessuno/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 42,
+   "id": "cmb042",
+   "classi": "nessuno/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 43,
+   "id": "cmb043",
+   "classi": "nessuno/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 44,
+   "id": "cmb044",
+   "classi": "nessuno/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 45,
+   "id": "cmb045",
+   "classi": "nessuno/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 46,
+   "id": "cmb046",
+   "classi": "nessuno/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 47,
+   "id": "cmb047",
+   "classi": "nessuno/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 48,
+   "id": "cmb048",
+   "classi": "nessuno/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 49,
+   "id": "cmb049",
+   "classi": "nessuno/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 50,
+   "id": "cmb050",
+   "classi": "nessuno/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 51,
+   "id": "cmb051",
+   "classi": "nessuno/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 52,
+   "id": "cmb052",
+   "classi": "nessuno/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 53,
+   "id": "cmb053",
+   "classi": "nessuno/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 54,
+   "id": "cmb054",
+   "classi": "nessuno/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 55,
+   "id": "cmb055",
+   "classi": "nessuno/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 56,
+   "id": "cmb056",
+   "classi": "nessuno/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 57,
+   "id": "cmb057",
+   "classi": "nessuno/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 58,
+   "id": "cmb058",
+   "classi": "nessuno/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 59,
+   "id": "cmb059",
+   "classi": "nessuno/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 60,
+   "id": "cmb060",
+   "classi": "nessuno/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 61,
+   "id": "cmb061",
+   "classi": "nessuno/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 62,
+   "id": "cmb062",
+   "classi": "nessuno/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 63,
+   "id": "cmb063",
+   "classi": "nessuno/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 64,
+   "id": "cmb064",
+   "classi": "icona/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 65,
+   "id": "cmb065",
+   "classi": "icona/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 66,
+   "id": "cmb066",
+   "classi": "icona/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 67,
+   "id": "cmb067",
+   "classi": "icona/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 68,
+   "id": "cmb068",
+   "classi": "icona/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 69,
+   "id": "cmb069",
+   "classi": "icona/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 70,
+   "id": "cmb070",
+   "classi": "icona/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 71,
+   "id": "cmb071",
+   "classi": "icona/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 72,
+   "id": "cmb072",
+   "classi": "icona/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 73,
+   "id": "cmb073",
+   "classi": "icona/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 74,
+   "id": "cmb074",
+   "classi": "icona/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 75,
+   "id": "cmb075",
+   "classi": "icona/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 76,
+   "id": "cmb076",
+   "classi": "icona/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 77,
+   "id": "cmb077",
+   "classi": "icona/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 78,
+   "id": "cmb078",
+   "classi": "icona/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 79,
+   "id": "cmb079",
+   "classi": "icona/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 80,
+   "id": "cmb080",
+   "classi": "icona/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 81,
+   "id": "cmb081",
+   "classi": "icona/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 82,
+   "id": "cmb082",
+   "classi": "icona/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 83,
+   "id": "cmb083",
+   "classi": "icona/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 84,
+   "id": "cmb084",
+   "classi": "icona/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 85,
+   "id": "cmb085",
+   "classi": "icona/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 86,
+   "id": "cmb086",
+   "classi": "icona/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 87,
+   "id": "cmb087",
+   "classi": "icona/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 88,
+   "id": "cmb088",
+   "classi": "icona/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 89,
+   "id": "cmb089",
+   "classi": "icona/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 90,
+   "id": "cmb090",
+   "classi": "icona/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 91,
+   "id": "cmb091",
+   "classi": "icona/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 92,
+   "id": "cmb092",
+   "classi": "icona/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 93,
+   "id": "cmb093",
+   "classi": "icona/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 94,
+   "id": "cmb094",
+   "classi": "icona/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 95,
+   "id": "cmb095",
+   "classi": "icona/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 96,
+   "id": "cmb096",
+   "classi": "icona/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 97,
+   "id": "cmb097",
+   "classi": "icona/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 98,
+   "id": "cmb098",
+   "classi": "icona/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 99,
+   "id": "cmb099",
+   "classi": "icona/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 100,
+   "id": "cmb100",
+   "classi": "icona/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 101,
+   "id": "cmb101",
+   "classi": "icona/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 102,
+   "id": "cmb102",
+   "classi": "icona/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 103,
+   "id": "cmb103",
+   "classi": "icona/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 104,
+   "id": "cmb104",
+   "classi": "icona/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 105,
+   "id": "cmb105",
+   "classi": "icona/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 106,
+   "id": "cmb106",
+   "classi": "icona/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 107,
+   "id": "cmb107",
+   "classi": "icona/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 108,
+   "id": "cmb108",
+   "classi": "icona/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 109,
+   "id": "cmb109",
+   "classi": "icona/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 110,
+   "id": "cmb110",
+   "classi": "icona/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 111,
+   "id": "cmb111",
+   "classi": "icona/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 112,
+   "id": "cmb112",
+   "classi": "icona/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 113,
+   "id": "cmb113",
+   "classi": "icona/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 114,
+   "id": "cmb114",
+   "classi": "icona/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 115,
+   "id": "cmb115",
+   "classi": "icona/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 116,
+   "id": "cmb116",
+   "classi": "icona/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 117,
+   "id": "cmb117",
+   "classi": "icona/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 118,
+   "id": "cmb118",
+   "classi": "icona/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 119,
+   "id": "cmb119",
+   "classi": "icona/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 120,
+   "id": "cmb120",
+   "classi": "icona/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 121,
+   "id": "cmb121",
+   "classi": "icona/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 122,
+   "id": "cmb122",
+   "classi": "icona/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 123,
+   "id": "cmb123",
+   "classi": "icona/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 124,
+   "id": "cmb124",
+   "classi": "icona/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 125,
+   "id": "cmb125",
+   "classi": "icona/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 126,
+   "id": "cmb126",
+   "classi": "icona/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 127,
+   "id": "cmb127",
+   "classi": "icona/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "icona+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 128,
+   "id": "cmb128",
+   "classi": "testo/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 129,
+   "id": "cmb129",
+   "classi": "testo/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 130,
+   "id": "cmb130",
+   "classi": "testo/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 131,
+   "id": "cmb131",
+   "classi": "testo/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 132,
+   "id": "cmb132",
+   "classi": "testo/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 133,
+   "id": "cmb133",
+   "classi": "testo/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 134,
+   "id": "cmb134",
+   "classi": "testo/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 135,
+   "id": "cmb135",
+   "classi": "testo/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 136,
+   "id": "cmb136",
+   "classi": "testo/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 137,
+   "id": "cmb137",
+   "classi": "testo/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 138,
+   "id": "cmb138",
+   "classi": "testo/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 139,
+   "id": "cmb139",
+   "classi": "testo/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 140,
+   "id": "cmb140",
+   "classi": "testo/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 141,
+   "id": "cmb141",
+   "classi": "testo/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 142,
+   "id": "cmb142",
+   "classi": "testo/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 143,
+   "id": "cmb143",
+   "classi": "testo/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 144,
+   "id": "cmb144",
+   "classi": "testo/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 145,
+   "id": "cmb145",
+   "classi": "testo/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 146,
+   "id": "cmb146",
+   "classi": "testo/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 147,
+   "id": "cmb147",
+   "classi": "testo/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 148,
+   "id": "cmb148",
+   "classi": "testo/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 149,
+   "id": "cmb149",
+   "classi": "testo/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 150,
+   "id": "cmb150",
+   "classi": "testo/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 151,
+   "id": "cmb151",
+   "classi": "testo/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 152,
+   "id": "cmb152",
+   "classi": "testo/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 153,
+   "id": "cmb153",
+   "classi": "testo/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 154,
+   "id": "cmb154",
+   "classi": "testo/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 155,
+   "id": "cmb155",
+   "classi": "testo/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 156,
+   "id": "cmb156",
+   "classi": "testo/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 157,
+   "id": "cmb157",
+   "classi": "testo/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 158,
+   "id": "cmb158",
+   "classi": "testo/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 159,
+   "id": "cmb159",
+   "classi": "testo/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 160,
+   "id": "cmb160",
+   "classi": "testo/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 161,
+   "id": "cmb161",
+   "classi": "testo/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 162,
+   "id": "cmb162",
+   "classi": "testo/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 163,
+   "id": "cmb163",
+   "classi": "testo/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 164,
+   "id": "cmb164",
+   "classi": "testo/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 165,
+   "id": "cmb165",
+   "classi": "testo/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 166,
+   "id": "cmb166",
+   "classi": "testo/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 167,
+   "id": "cmb167",
+   "classi": "testo/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 168,
+   "id": "cmb168",
+   "classi": "testo/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 169,
+   "id": "cmb169",
+   "classi": "testo/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 170,
+   "id": "cmb170",
+   "classi": "testo/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 171,
+   "id": "cmb171",
+   "classi": "testo/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 172,
+   "id": "cmb172",
+   "classi": "testo/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 173,
+   "id": "cmb173",
+   "classi": "testo/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 174,
+   "id": "cmb174",
+   "classi": "testo/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 175,
+   "id": "cmb175",
+   "classi": "testo/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 176,
+   "id": "cmb176",
+   "classi": "testo/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 177,
+   "id": "cmb177",
+   "classi": "testo/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 178,
+   "id": "cmb178",
+   "classi": "testo/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 179,
+   "id": "cmb179",
+   "classi": "testo/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 180,
+   "id": "cmb180",
+   "classi": "testo/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 181,
+   "id": "cmb181",
+   "classi": "testo/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 182,
+   "id": "cmb182",
+   "classi": "testo/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 183,
+   "id": "cmb183",
+   "classi": "testo/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 184,
+   "id": "cmb184",
+   "classi": "testo/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 185,
+   "id": "cmb185",
+   "classi": "testo/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 186,
+   "id": "cmb186",
+   "classi": "testo/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 187,
+   "id": "cmb187",
+   "classi": "testo/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 188,
+   "id": "cmb188",
+   "classi": "testo/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 189,
+   "id": "cmb189",
+   "classi": "testo/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 190,
+   "id": "cmb190",
+   "classi": "testo/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 191,
+   "id": "cmb191",
+   "classi": "testo/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "+39+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 192,
+   "id": "cmb192",
+   "classi": "tendina/nessuno/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 193,
+   "id": "cmb193",
+   "classi": "tendina/nessuno/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 194,
+   "id": "cmb194",
+   "classi": "tendina/nessuno/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 195,
+   "id": "cmb195",
+   "classi": "tendina/nessuno/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 196,
+   "id": "cmb196",
+   "classi": "tendina/nessuno/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 197,
+   "id": "cmb197",
+   "classi": "tendina/nessuno/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 198,
+   "id": "cmb198",
+   "classi": "tendina/nessuno/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 199,
+   "id": "cmb199",
+   "classi": "tendina/nessuno/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 200,
+   "id": "cmb200",
+   "classi": "tendina/nessuno/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 201,
+   "id": "cmb201",
+   "classi": "tendina/nessuno/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 202,
+   "id": "cmb202",
+   "classi": "tendina/nessuno/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 203,
+   "id": "cmb203",
+   "classi": "tendina/nessuno/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 204,
+   "id": "cmb204",
+   "classi": "tendina/nessuno/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 205,
+   "id": "cmb205",
+   "classi": "tendina/nessuno/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 206,
+   "id": "cmb206",
+   "classi": "tendina/nessuno/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 207,
+   "id": "cmb207",
+   "classi": "tendina/nessuno/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 208,
+   "id": "cmb208",
+   "classi": "tendina/icona/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 209,
+   "id": "cmb209",
+   "classi": "tendina/icona/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 210,
+   "id": "cmb210",
+   "classi": "tendina/icona/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 211,
+   "id": "cmb211",
+   "classi": "tendina/icona/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 212,
+   "id": "cmb212",
+   "classi": "tendina/icona/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 213,
+   "id": "cmb213",
+   "classi": "tendina/icona/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 214,
+   "id": "cmb214",
+   "classi": "tendina/icona/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 215,
+   "id": "cmb215",
+   "classi": "tendina/icona/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 216,
+   "id": "cmb216",
+   "classi": "tendina/icona/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 217,
+   "id": "cmb217",
+   "classi": "tendina/icona/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 218,
+   "id": "cmb218",
+   "classi": "tendina/icona/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 219,
+   "id": "cmb219",
+   "classi": "tendina/icona/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 220,
+   "id": "cmb220",
+   "classi": "tendina/icona/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 221,
+   "id": "cmb221",
+   "classi": "tendina/icona/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 222,
+   "id": "cmb222",
+   "classi": "tendina/icona/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 223,
+   "id": "cmb223",
+   "classi": "tendina/icona/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+icona",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 224,
+   "id": "cmb224",
+   "classi": "tendina/testo/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 225,
+   "id": "cmb225",
+   "classi": "tendina/testo/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 226,
+   "id": "cmb226",
+   "classi": "tendina/testo/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 227,
+   "id": "cmb227",
+   "classi": "tendina/testo/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 228,
+   "id": "cmb228",
+   "classi": "tendina/testo/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 229,
+   "id": "cmb229",
+   "classi": "tendina/testo/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 230,
+   "id": "cmb230",
+   "classi": "tendina/testo/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 231,
+   "id": "cmb231",
+   "classi": "tendina/testo/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 232,
+   "id": "cmb232",
+   "classi": "tendina/testo/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 233,
+   "id": "cmb233",
+   "classi": "tendina/testo/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 234,
+   "id": "cmb234",
+   "classi": "tendina/testo/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 235,
+   "id": "cmb235",
+   "classi": "tendina/testo/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 236,
+   "id": "cmb236",
+   "classi": "tendina/testo/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 237,
+   "id": "cmb237",
+   "classi": "tendina/testo/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 238,
+   "id": "cmb238",
+   "classi": "tendina/testo/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 239,
+   "id": "cmb239",
+   "classi": "tendina/testo/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+€",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 240,
+   "id": "cmb240",
+   "classi": "tendina/centesimi/default/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 241,
+   "id": "cmb241",
+   "classi": "tendina/centesimi/default/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 242,
+   "id": "cmb242",
+   "classi": "tendina/centesimi/default/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 243,
+   "id": "cmb243",
+   "classi": "tendina/centesimi/default/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 244,
+   "id": "cmb244",
+   "classi": "tendina/centesimi/has-error/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 245,
+   "id": "cmb245",
+   "classi": "tendina/centesimi/has-error/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 246,
+   "id": "cmb246",
+   "classi": "tendina/centesimi/has-error/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 247,
+   "id": "cmb247",
+   "classi": "tendina/centesimi/has-error/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 248,
+   "id": "cmb248",
+   "classi": "tendina/centesimi/has-success/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 249,
+   "id": "cmb249",
+   "classi": "tendina/centesimi/has-success/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 250,
+   "id": "cmb250",
+   "classi": "tendina/centesimi/has-success/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 251,
+   "id": "cmb251",
+   "classi": "tendina/centesimi/has-success/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 252,
+   "id": "cmb252",
+   "classi": "tendina/centesimi/disabled/corta/vuoto",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 253,
+   "id": "cmb253",
+   "classi": "tendina/centesimi/disabled/corta/pieno",
+   "label": "Importo",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 254,
+   "id": "cmb254",
+   "classi": "tendina/centesimi/disabled/lunga/vuoto",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 255,
+   "id": "cmb255",
+   "classi": "tendina/centesimi/disabled/lunga/pieno",
+   "label": "Indirizzo di residenza fiscale completo ",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix+input-group-addon-decimals",
+   "box": [
+    616,
+    66
+   ],
+   "f": []
+  }
+ ],
  "1440": [
   {
    "i": 0,

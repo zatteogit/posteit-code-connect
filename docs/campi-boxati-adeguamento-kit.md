@@ -92,7 +92,7 @@ conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole
 | etichetta dopo l’icona | left 57 px | 1 + 16 + 24 + 16 |
 | nota | 14/20 regolare, 8 px sotto il box | il kit oggi: 12/18 corsivo |
 | fuoco | bordo 1 px + `box-shadow: inset 0 0 0 1px` blu | 2 px visivi, la scatola non cambia misura |
-| caselle OTP | 66 × fino a 48 px, stacco 4 px | tonde solo all’esterno della fila |
+| caselle OTP | 66 × fino a 48 px, stacco 8 px | tutte uguali, raggio 16 (commento di Marina; la versione tonda solo all’esterno è nelle decisioni aperte) |
 | scostamento di riga | 28 px da sm | quando accanto c’è un controllo con l’etichetta fuori |
 
 ### Cinque trappole che il foglio aggira, e che vanno conservate
@@ -175,7 +175,7 @@ non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno i
 | `select_boxed` | `.select-wrapper > select.form-control` |
 | `text-area_boxed` | `textarea.form-control` |
 | `text-field-otp_boxed` + slot `Digits` | `.form-otp.form-otp-boxed .input-group-otp` |
-| `.input-otp_boxed` `position=first · middle · last` | `input:first-of-type` · intermedi · `input:last-of-type` |
+| `.input-otp_boxed` (tutte uguali) | `.input-group-otp input.form-control` |
 | variabile `component/form/boxed/align-offset` (0 · 28 · 28 · 28) | lo scostamento di riga da sm |
 
 I set boxed hanno **gli stessi nomi di property e di varianti** dei set a filetto (`text-field`, `select`,
@@ -221,3 +221,7 @@ Finché il gruppo di design non le prende, vale la proposta indicata.
 5. **Sola lettura senza box**, oppure un box «spento» senza bordo.
 6. **Stato di fuoco della text area a filetto**: in Figma si chiama `focused`, negli altri campi `active`.
    Rinominarlo in libreria fa passare anche il fuoco nello scambio con la text area boxed. Nel kit non cambia niente.
+7. **Raggio delle caselle OTP**: tutte uguali (applicato) oppure tondo solo all’esterno della fila, che le
+   legge come un valore solo. Nel foglio di studio è una regola sola, `border-radius: 1rem` sulle caselle.
+8. **Icone in testa o in coda**: sull’app stanno in testa per lasciare la coda all’icona «i»; il kit le ha in
+   tutti e due i posti. Da valutare col gruppo di design.

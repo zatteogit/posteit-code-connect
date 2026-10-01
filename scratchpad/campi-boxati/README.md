@@ -221,3 +221,13 @@ a filetto; `Focus Ring` sui tre set; OTP con `valid` (caselle e campo) e `disabl
 Lo scambio è provato nei due versi sulle quattro coppie. `content=placeholder` è provato nel kit con
 `sonda-placeholder.mjs`, senza CSS nuovo. Consumatori in WIP invariati: altezze dei frame identiche, 4 importi
 ripuliti dalla virgola doppia, zero istanze su main morte.
+
+## 8. Commenti di Marina (01/10, notte)
+
+Quattro commenti sul branch, letti con la REST. Esiti in `RESIDUI.md` §134-m; in breve: due set paralleli
+(confermato), **OTP con caselle tutte uguali** (applicato: raggio 16 e stacco 8 come la bozza, asse `position`
+tolto; rovescia la proposta del 01/10, quindi resta fra le decisioni aperte), **«manca la €»** (istanza in
+`content=none` dove serviva `placeholder`: corretta, ed era l'unica), **icone in testa come sull'app** (da valutare
+insieme, niente cambiato). Kit: `boxed.css` § OTP aggiornato; vetrina, zoom e matrice di nuovo puliti; caselle
+misurate a 320 (42,67 × 66 con 6, 30 × 66 con 8) e a 1440 (48 × 66).
+

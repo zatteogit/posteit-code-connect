@@ -135,7 +135,7 @@
     "chip": [
      "slot:Digits"
     ],
-    "testo": "Una cifra per casella, nello slot `Digits`: se ne mettono quante cifre ha il codice. La prima ha `position=first`, l’ultima `position=last`, le altre `middle`."
+    "testo": "Una cifra per casella, nello slot `Digits`: se ne mettono quante cifre ha il codice. Le caselle sono tutte uguali."
    }
   ]
  },

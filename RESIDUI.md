@@ -11263,6 +11263,16 @@ pubblicabili così: decidere prima i punti a–b.
   `disabled`. Scambio d'istanza provato nei due versi sulle quattro coppie. ⚠ Resta **aperto**: lo stato `focused`
   della `text-area` a filetto (gli altri set a filetto dicono `active`) non passa nello scambio — si corregge in
   libreria, non in WIP. Ciò che non passa per scelta del modello è dichiarato in `INVENTARIO.md` §L9.
-- **m. (01/10 sera) Commenti di Marina**: da elaborare. Sono commenti Figma, e il plugin non li legge: serve la
-  REST (`FIGMA_TOKEN` nell'ambiente, mai su file) oppure il testo dei commenti. Sulla page WIP non ci sono
-  annotazioni Dev Mode né testi che la nominano, e sulla pagina pubblicata non ci sono commenti.
+- **m. (01/10 notte) Commenti di Marina** — letti via REST (quattro sul branch, 01/10 mattina):
+  1. *«saremo costretti a mantenerli entrambi perché non abbiamo l'ok di propagazione sul web»* → è l'indicazione
+     che regge l: due set paralleli.
+  2. *«preferivo la versione con tutte le buche uguali»* (OTP) → ✓ **applicato in WIP**: caselle tutte uguali,
+     raggio 16, stacco 8, asse `position` tolto (68 caselle ripuntate, 22 varianti rimosse). ⚠ Rovescia la
+     proposta dell'utente del 01/10 (tondo solo all'esterno): resta **decisione aperta** (INVENTARIO I.7).
+     Residuo nominato: a 320 con 8 caselle la casella è larga 30 e il raggio satura a 15 (pillola).
+  3. *«manca la €»* → ✓ **corretto**: il campo «Importo» di `form-boxed` lg era `content=none`, che spegne la riga
+     del valore; nel kit con un'unità in coda l'etichetta è già alzata e l'€ si vede (misurato). Ora è
+     `content=placeholder` col suggerimento vuoto; la regola è nella descrizione del set. Censimento: era l'unico.
+  4. *«sull'app stanno dall'altra parte per fare spazio alla i»* (calendario in coda su 05.02) → **aperto, da
+     valutare insieme** (INVENTARIO I.8): niente cambiato in WIP.
+  Le risposte sui thread non sono state pubblicate: si scrivono col nome dell'utente, quindi le decide lui.

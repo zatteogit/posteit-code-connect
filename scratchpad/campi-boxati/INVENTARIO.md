@@ -86,13 +86,13 @@ in questa cartella.
 
 | # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
 |---|---|---|---|---|---|---|
-| F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **4** a ogni banda | una cifra in una casella da 69-138 px si perde; con il contorno lo stacco da 8 non serve | § OTP · Figma `text-field-otp_boxed` | P |
-| F2 | raggio | — | tondo solo all'**esterno** della fila (prima e ultima casella) | si legge come un valore solo | § OTP: un campo solo | P |
-| F3 | numero di caselle | 6 o 8 nel markup | in Figma lo **slot `Digits`** con le caselle: se ne mettono quante cifre ha il codice. Il raggio lo porta l’asse **`position` (first · middle · last)** della casella | il numero di cifre è contenuto, non struttura: niente varianti per numero di caselle (rilievo dell’utente, 01/10) | Figma `text-field-otp_boxed` · `.input-otp_boxed` | P |
+| F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **8** a ogni banda, come la bozza | una cifra in una casella da 69-138 px si perde | § OTP · Figma `text-field-otp_boxed` (slot `Digits`, `spacing/gap/small`) | P |
+| F2 | raggio | — | **16 su ogni casella**: caselle tutte uguali, come la bozza (commento di Marina, design, 01/10: «preferivo la versione con tutte le buche uguali»). La prova precedente aveva il tondo solo all'esterno della fila, per leggerla come un valore solo (proposta dell'utente): tolta, con l'asse `position` | preferenza del design | § OTP: caselle tutte uguali | **D** |
+| F3 | numero di caselle | 6 o 8 nel markup | in Figma lo **slot `Digits`** con le caselle: se ne mettono quante cifre ha il codice. Le caselle sono tutte uguali, quindi nessuna regola di posizione | il numero di cifre è contenuto, non struttura: niente varianti per numero di caselle (rilievo dell’utente, 01/10) | Figma `text-field-otp_boxed` · `.input-otp_boxed` | P |
 | F4 | larghezza del gruppo | `.form-otp .form-group` 24 px più stretto della colonna | il gruppo riempie la colonna; le caselle **non** si allargano oltre 48 | — | § OTP | P |
 | F5 | legenda | `legend` con icona di stato | icona in `inline-flex` alta 24: la legenda resta 24 | con l'icona diventava 145,19 invece di 144 | § OTP | P |
 | F6 | stati | riga colorata | bordo 2 px visivi su ogni casella; in attenzione la legenda resta neutra (v. B7) | — | § OTP negli stati | P · **D** |
-| F7 | area di tocco | — | ≥ 36,88 × 66 a 320 | WCAG 2.5.8 chiede 24 × 24 | — | A |
+| F7 | area di tocco | — | a 320: **42,67 × 66** con 6 caselle, **30 × 66** con 8. A 30 px il raggio 16 supera la metà della larghezza e il browser lo riduce a 15: la casella diventa una pillola (residuo nominato) | WCAG 2.5.8 chiede 24 × 24 | — | A |
 
 ## G. Layout del form (non campi)
 
@@ -144,6 +144,12 @@ oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxe
 5. **Sola lettura senza box** (E4), oppure un box «spento» senza bordo.
 6. **Stato di fuoco della text area a linea** (L11): rinominare `focused` in `active` sul set a filetto,
    così lo scambio con la text area boxed conserva anche il fuoco. Tocca la libreria, non la WIP.
+7. **Raggio delle caselle OTP** (F2): tutte uguali (commento di Marina, applicato in WIP) oppure tondo solo
+   all'esterno della fila (proposta dell'utente del 01/10). In Figma tornare indietro vuol dire rimettere l'asse
+   `position`.
+8. **Icone in testa o in coda** (D2, D3): sull'app le icone (es. il calendario) stanno in testa, per lasciare la
+   coda all'icona informativa «i» (commento di Marina, 01/10: «facciamo una valutazione insieme»). Il kit le ha in
+   tutti e due i posti (D2 in testa con `labelrePosition`, D3 in coda). In WIP non è cambiato niente.
 
 ## K. Motion (misurato con `sonda-motion.mjs`, campioni ogni ~16 ms)
 

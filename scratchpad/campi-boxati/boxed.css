@@ -153,7 +153,7 @@
    dividono la colonna invece di stare a 2rem fisse. */
 .form-otp-boxed .form-group .input-group.input-group-otp {
   display: flex;
-  gap: 0.25rem;                        /* 4 a ogni banda: le caselle hanno il contorno, non serve l'8 del kit a md/lg */
+  gap: 0.5rem;                         /* 8 a ogni banda, come la bozza: caselle tutte uguali e staccate (Marina, 01/10) */
   width: 100%;
 }
 .form-otp-boxed .form-group .input-group.input-group-otp input.form-control {
@@ -222,13 +222,12 @@
   max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);  /* 17 + (16 + 24 + 16 + 1) */
 }
 
-/* --- OTP: un campo solo, diviso in caselle --------------------------------- */
-/* Angoli tondi solo all'esterno della fila (proposta dell'utente, 01/10): si
-   legge come UN valore. Le label .sr-only stanno fra gli input, quindi si
-   contano gli input con :first-of-type / :last-of-type, non i figli. */
-.form-otp-boxed .form-group .input-group.input-group-otp input.form-control { border-radius: 0 !important; }
-.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:first-of-type { border-radius: 1rem 0 0 1rem !important; }
-.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:last-of-type  { border-radius: 0 1rem 1rem 0 !important; }
+/* --- OTP: caselle tutte uguali -------------------------------------------- */
+/* Il 01/10 la prova aveva gli angoli tondi solo all'esterno della fila (proposta
+   dell'utente: si legge come UN valore). Marina (design) preferisce le caselle
+   tutte uguali, come nella bozza: raggio 16 su ogni casella e stacco 8. Vale
+   il raggio della regola sopra (1rem su tutti gli angoli); decisione da chiudere
+   col gruppo di design, v. INVENTARIO F2. */
 /* il bordo del fuoco (2px) deve stare sopra ai vicini */
 .form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { position: relative; z-index: 2; }
 

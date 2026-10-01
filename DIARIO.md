@@ -26324,3 +26324,20 @@ Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelam
   commenti di Marina, che senza la REST non si leggono (§134-m).
 - **Id**: guida 24519:138839; tavola 24521:46, sezione L 24529:52; property nuove `placeholder` su
   `text-field_boxed` e `text-area_boxed`, `Focus Ring` sui tre set.
+
+## 01/10 (4) — Commenti di Marina sui campi boxed (WIP)
+
+Letti con la REST (`FIGMA_TOKEN` solo nell'ambiente del comando). Quattro sul branch, tutti di Marina, 01/10
+mattina. Esiti in `RESIDUI.md` §134-m, verbale in `scratchpad/campi-boxati/README.md` §8.
+
+- **OTP con caselle tutte uguali** (applicato): raggio 16 su ogni casella, stacco 8 (`spacing/gap/small`), come la
+  bozza. Asse `position` tolto da `.input-otp_boxed`: 68 caselle ripuntate su `middle` (passata idempotente, due
+  giri), 22 varianti rimosse, set da 33 a 11 varianti, zero istanze orfane, altezze invariate. Anatomia OTP rifatta
+  (blocco nuovo 24535:38) con le quote. ⚠ Rovescia la proposta dell'utente del mattino: decisione aperta I.7.
+- **«Manca la €»**: non era il modello, era l'istanza. Nel kit un'unità in coda alza già l'etichetta (misurato:
+  etichetta 14 px a 9, € sulla riga del valore), quindi il vuoto è `content=placeholder`, non `none`. Censimento sui
+  67 campi boxed della WIP: era l'unico.
+- **Icone in testa come sull'app**: da valutare insieme, non toccato (I.8).
+- ⚠ **Un commento sullo stesso nodo di una proposta dell'utente può rovesciarla**: «preferivo la versione con
+  tutte le buche uguali» cancella il tondo solo all'esterno che l'utente aveva chiesto lo stesso giorno. Si applica
+  perché è reversibile e torna alla bozza, ma si scrive fra le decisioni aperte, non fra le correzioni.
