@@ -26553,3 +26553,12 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   (binario 28×12, pomello 16, stesse proporzioni del kit: il pomello sporge di 2 sopra e sotto), centrato sull'asse
   della casella da 18 (centro a 14), testo a 36, 8 fra pomello ed etichetta, riga 28 come le `form-check`: passo
   regolare 36 sulla pila. Componente di libreria non toccato. Didascalia, differenza e consiglio di M19 riscritti.
+- **Switch della nuova UI come set in WIP** (rilievo dell'utente: «sistemare anche gli altri switch e checkbox»):
+  `toggle-element-switch_boxed` (4 varianti, binario 28×12, pomello 16) e `toggle-single-switch_boxed` (8 varianti,
+  riga 28, testo a 36, gap 8, property `value` e `Focus Ring`). Colori ri-letti contro `core.css:5978-6040`: identici
+  al kit su tutte e quattro (binario `#E2E2E6`/`#DAE2FF`, pomello `#0047BB` o bianco col filo, disabilitato acceso
+  `#4270E4`). ⚠ Errore mio trovato al controllo delle proporzioni: le icone del pomello erano rimaste alla misura del
+  pomello da 20 (spunta 14, «−» 10); riportate al rapporto del kit (70% e 50%: 11,2 e 8). I due switch di M19 puntati
+  al set nuovo, le due copie staccate della pila tornate istanze. Prova A/B pomello 16 contro 18 per il gruppo.
+- **M20 col messaggio grande** (rilievo dell'utente: «dovremmo avere anche il titoletto in kit»): il medio ha la × ma
+  non il titolo, il grande ha tutti e due. E nella versione col medio il grassetto di «Peso e formato:» non usciva.
