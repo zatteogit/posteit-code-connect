@@ -141,6 +141,19 @@ oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxe
 4. **Intero a destra nei centesimi** (D7).
 5. **Sola lettura senza box** (E4), oppure un box «spento» senza bordo.
 
+## K. Motion (misurato con `sonda-motion.mjs`, campioni ogni ~16 ms)
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| K1 | salita dell'etichetta | `transition: 0.2s ease-out` su tutto (`core.css:4865`); l'etichetta sale di `translateY(-116%)` sopra il campo | **stessa transizione**: dentro il box va da 21 a 9 px dalla cima e da 16/24 a 14/20 in **200 ms ease-out**; scende uguale quando il campo si svuota | nessun valore nuovo: si eredita la curva del kit | regole dell'etichetta | K |
+| K2 | bordo al fuoco e agli esiti | `border-color, box-shadow 0.15s ease-in-out` (Bootstrap) | **stessa transizione**: il bordo passa a blu e l'ombra interna a 1 px insieme, in **150 ms ease-in-out** | — | § stati | K |
+| K3 | spessore del fuoco sul campo nudo | `.form-group .form-control:focus { box-shadow: none !important }` (`core.css:4945`) | ombra interna con `!important` nel boxed | senza, il bordo del fuoco restava da **1 px** invece di 2 (campione: `box-shadow: none` per tutta la transizione) | § MOTION 1 | P · A |
+| K4 | box con addon | nessuna transizione (`0s`): il bordo cambia di colpo | stessa transizione del campo nudo | il campo nudo si animava e quello con icona no | § MOTION 2 | P |
+| K5 | riduci movimento | il kit ferma solo lo slider (`core.css:6514`); l'etichetta si anima anche con `prefers-reduced-motion: reduce` | etichetta e bordi cambiano **senza animazione** | WCAG 2.3.3 (AAA) e buona pratica: la salita è un movimento di 12 px non richiesto | § MOTION 3 | P · A |
+| K6 | OTP | bordo 150 ms come i campi | invariato; fuori da «riduci movimento» come gli altri | — | — | K |
+
+In Figma il motion non è un dato del componente: sta nella sezione «Comportamento» dell'anatomia, con le durate e le curve qui sopra.
+
 ## J. Come si rifà la verifica
 
 ```
@@ -156,6 +169,7 @@ node scratchpad/campi-boxati/stress-vetrina.mjs          # vetrina, 37 campi, 4 
 SRC=__combo.html node scratchpad/campi-boxati/stress-vetrina.mjs     # combinazioni
 ZOOM=1 W=320,640 node scratchpad/campi-boxati/stress-vetrina.mjs     # zoom pagina vero
 TESTO=2 W=414,1440 node scratchpad/campi-boxati/stress-vetrina.mjs   # ipotesi: root a 32 px
+node scratchpad/campi-boxati/sonda-motion.mjs                        # transizioni, con e senza riduci movimento
 python3 scratchpad/campi-boxati/provino.py [vetrina|vetrina-zoom|vetrina-testo2|combo]
 ```
 
