@@ -11431,3 +11431,10 @@ Tutte le specifiche validano.
   `breakpoint`**, e il criterio non regge dove la banda la porta un altro asse o una classe (`.carousel-b-item`: a xs
   la barra dentro la pill non c'è, `.prog-dots { display: none }`, `core.css` nel media fino a 767). Restano 11
   occorrenze in Figma: da verificare una per una, non da dare per buone.
+
+## §135 — Icone di `.backup` non ancora usate (01/10)
+
+- **Boolean**: il pannello di Figma mostra le property BOOLEAN con l'icona a interruttore; `.doc-prop` usa l'occhio
+  aperto/chiuso (la semantica della visibilità del layer). Da decidere con l'utente se uniformare al pannello.
+- **Nested instances** (`24568:3709`): sarebbe il glifo naturale per le property esposte da un'istanza annidata
+  (la chiave `annidati` di `comportamento.js`), che oggi non hanno un tipo di pillola proprio.

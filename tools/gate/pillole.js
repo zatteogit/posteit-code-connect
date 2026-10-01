@@ -6,7 +6,7 @@
 //   { '<id blocco anatomy>': [[{prop: valore}…] per caso] }), col valore vero sull'interruttore.
 // Il tipo della pillola viene dalla definizione: BOOLEAN (visibilità) → occhio, VARIANT a valori sì/no → rombo +
 // interruttore, VARIANT → rombo, TEXT → T, SLOT →
-// tratteggio, INSTANCE_SWAP → ⇄. Una seconda corsa toglie le righe e le rifà.
+// tratteggio, INSTANCE_SWAP → rombo con freccia (il simbolo di Figma). Una seconda corsa toglie le righe e le rifà.
 const CASI = __CASI__
 const set = await figma.getNodeByIdAsync('24093:327')
 const V = Object.fromEntries(set.children.map(c => [c.name.replace('type=', ''), c]))

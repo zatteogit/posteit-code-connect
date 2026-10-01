@@ -26213,3 +26213,12 @@ più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricaric
 - **Page al singolare** (richiesta dell'utente): `CONTENT SECTION`, Body section, Button, Button group, Link, Accordion, Box, Carousel, Table, List, Summary, Showcase, Divider, Message, Text input, Toggle, Select, Slider, Upload, Header, Tab, Modal, Popover. Restano plurali Foundations, Pages, Image assets. Chiavi `DESC` di `testate.js` e `indice.js`, specifiche `scratchpad/guide/*.json` e CLAUDE.md allineati; testate e indice rigenerati. Cancello identico 4/4.
 - **Code Connect**: tolti i template di `.media-trendy-background` e `.media-trendy-subject` (set cancellati), il soggetto di `card-trendy-*` ora è in linea; `.carousel-b` ripuntato al componente vivo 6428:97579 (slot `Dots` unico, via il marcatore di nodo assente); nuovi `drilldown-section` (tone → `drilldown-section-dashboard`, e `detail` è la stessa classe dentro `#layer-03`), `drilldown-section-obj` (h3/h4/none) e `ico-pin` (sfondo del `.box-wrap`, non `<img>`). Fotografie `nomi-set.txt` (272) e `varianti-vive.txt` aggiornate. Gate: nomi, props, enum, varianti a 0 problemi, `tsc` e `parse` puliti; copertura 270/271 — scoperti solo i tre atom di documentazione (`.doc-*`) e le due barre Safari, che non hanno markup.
 - Il vecchio `.doc-prop` (23872:150114) è marcato `⛔ DEPRECATO`: lo cancella l'utente dall'interfaccia.
+
+## 01/10 — `.doc-prop`: il glifo dello swap è quello di Figma
+
+Su indicazione dell'utente (icone del Corporate incollate in `.backup`) la variante `type=swap` di `.doc-prop`
+(`24093:327`, page Extra) non usa più ⇄: porta il vettore del pannello Properties di Figma (rombo con freccia,
+`24568:3621`), scalato 12/14 come gli altri glifi (11,13 nel riquadro 14), fill legato allo stesso token del
+rombo della variante. 24 istanze su 24 lo seguono; descrizione del set e commento di `pillole.js` aggiornati,
+zero testi di tavola che nominavano ⇄. Le altre icone di `.backup` (toggle del Boolean, «Nested instances»)
+restano da valutare: v. RESIDUI.
