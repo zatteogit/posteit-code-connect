@@ -132,7 +132,7 @@ oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxe
 
 **Scatti reali (01/10, `sonda-zoom-reale.mjs`, form-01 di produzione).** Due prove diverse, filetto e boxed:
 - **zoom dell'interfaccia**, finestra 1280×800 al 100 · 200 · 400% (1280 · 640 · 320 px CSS): tutti e due reggono, nessuna
-  etichetta tagliata; al 400% ci stanno 2 campi in vista. Il pulsante «torna su» del kit copre il secondo campo;
+  etichetta tagliata; al 400% ci stanno 2 campi in vista. Il «torna su» del kit (`.back-to-top`) compare solo mentre si scorre e sparisce dopo 2 s fermi (`poste-it.js:79-112`): copre l’angolo del campo solo in quel momento — la sonda scatta a pagina ferma;
 - **testo ingrandito al 200% come Chrome su Android** (moltiplica i caratteri, px compresi, e lascia le altezze): il
   **filetto del kit si rompe** (campo fermo a 40, l'etichetta finisce sulla riga, in errore si sovrappone al valore) e
   **anche il boxed si rompeva** (scatola ferma a 66). Corretto il foglio: `min-height` invece di `height`, spazio sopra il
@@ -252,7 +252,7 @@ da cui siamo partiti, e le abbiamo tenute. Le differenze stanno quasi tutte in t
 | M11 | prefisso a tendina (+39) | «+39 ⌄» grigio, nessun separatore, stacco 10 | «+39 ⌄» col valore, **filetto** 24 `#C6C6C9` prima del numero | il filetto dice che sono due controlli (prefisso e numero); senza, «+39» si legge come parte del numero | **D** |
 | M12 | importo | «10,00 €» come un valore unico, allineato a sinistra | «€» sulla riga del valore, centesimi in un campo a parte (,00 fisso), **intero a destra** | il kit ha i centesimi come input separato (D7); allineare a destra rende leggibile la cifra. È la decisione aperta D7 | **D** |
 | M13 | OTP | caselle **44 × 54**, raggio **8**, stacco **16**, margini 24 | caselle fino a **48 × 66**, raggio **16**, stacco **4** | (a) 66 = altezza degli altri campi, così OTP e campi stanno in riga (G1); (b) con stacco 16 e caselle da 44, **8 caselle non entrano nemmeno a 414** (464 contro 366) e 6 non entrano a 320 (344 contro 272): il kit usa codici da 6 e da 8; (c) raggio 16 come la scatola (preferenza di Marina: caselle tutte uguali) | **A** · K |
-| M14 | codice sconto con «Applica / Rimuovi» | bottone testuale in coda; stato validato con **fondo azzurro** `#F2F8FF`, bordo grigio e spunta verde fuori dal campo | ✓ **fatto (01/10)**: `has-action` (D12), applicato = esito valid, sbagliato = esito error | il bottone in coda ora c'è; il fondo azzurro sarebbe un quinto esito che il kit non ha: resta da decidere | **D** |
+| M14 | codice sconto con «Applica / Rimuovi» | bottone testuale in coda; stato validato con **solo il fondo azzurro** `#F2F8FF`, senza bordo né spunta (la spunta verde c’è solo nella loro versione a filetto); in errore anche loro mettono «Rimuovi» | ✓ **fatto (01/10)**: `has-action` (D12), applicato = esito valid, sbagliato = esito error | il bottone in coda ora c'è; il fondo azzurro sarebbe un quinto esito che il kit non ha: resta da decidere | **D** |
 | M15 | tema scuro | c'è (esempi dark) | no | il kit web non ha un tema scuro | K |
 
 **Tipo**: K = lo decide il kit (fondamenta o comportamento già presenti), A = accessibilità misurata, D = decisione del
@@ -271,20 +271,48 @@ dell'app accanto all'istanza boxed, zoom ×4 su bordo e fuoco, OTP a 6 e 8 casel
 | N1 | che cos'è | chip `.switch` in `.container-switch`, input radio o checkbox vero (`core.css:5818-5915`) | `draft_chips`, stessa resa per scelta unica e multipla | le chip del kit con un modificatore `.switch-boxed` | il componente c'è già: cambia la misura, non il controllo | P |
 | N2 | misura | alta 35, pillola, 14/29 semibold, padding 2/20 | alta 48, raggio 8, 16/24, padding 12/16 | **48, raggio 8, 16/24**, padding 11/15 + bordo 1 | area di tocco e ritmo dei campi boxed | P |
 | N3 | a riposo | bianca, bordo e testo `#0047BB` | fondo `#F2F8FF`, **nessun bordo**, testo nero | quella del kit | il fondo azzurro sul bianco fa 1,05:1: la chip non si vede come controllo (1.4.11) | A |
-| N4 | scelta | blu piena, testo bianco; checkbox con la spunta (a sinistra o `.switch-right`) | bordo e testo blu + **X** | quella del kit, spunta sulla multipla | la X dice «elimina»; un radio non si toglie; la spunta dice «se ne prendono più d'una» | A · K |
+| N4 | scelta | blu piena, testo bianco; checkbox con la spunta (a sinistra o `.switch-right`) | bordo e testo blu + **×**, anche sulla multipla | quella del kit; spunta sulla multipla; la × solo sulla risposta di una domanda chiusa (N9) | la spunta dice «se ne prendono più d'una»; la × ha un significato solo se annulla una risposta | A · K |
 | N5 | a capo | `list-inline-basic`: 12,5 fra le chip (4 + 4 + lo spazio inline), 13 fra le righe | 8 e 8 | **8 e 8** (flex con `gap`) | misurato: con `display: flex` sparisce lo spazio di riga sotto la chip | P |
 | N6 | opzione lunga | etichetta mai a capo (`nowrap`) | va su più righe (72 di altezza) | **scelte in box** (`.box-rack` › `.form-check.form-boxed`, `toggle-boxed-group`) per tutta la domanda | una chip su più righe non è più una chip; le scelte in box reggono testo e descrizione | **D** |
 | N7 | fuoco | anello `#E47701` 3 px da tastiera sulla `.lever` | — | invariato; in Figma `Focus Ring` | — | K |
 | N8 | Figma | `button-group-chip` (riga che scorre), `-single`, `-multiple` | — | `button-group-chip_boxed` (Selection, slot Items che va a capo), `-single_boxed`, `-multiple_boxed`: stessi nomi di property | parallelo coi set della libreria | P |
 
+| N9 | quando la domanda si chiude | — (il kit non ha domande concatenate) | flusso QAV: la scelta unica si chiude sulla risposta con la ×, le altre opzioni spariscono, sotto compare la domanda che ne dipende; la multipla resta aperta con la × su ogni scelta; Sì/No restano due box affiancati con la spunta nell'angolo. **La regola non è scritta e i disegni non la seguono sempre**: «Vivo da solo/a · Convivo» è binaria ma si chiude; la × sta ora in riga ora nell'angolo; una scelta unica con tre risposte e la × insieme | **binaria** (due opzioni) = due box affiancati, sempre aperti; **unica fra tre o più** = si chiude sulla risposta con la × (`has-close`); **multipla** = sempre aperta, con la spunta, niente × | vedi sotto | **D** · A |
+
 Misure: `sonda-chip.mjs` (kit), verifica del modificatore a 360 e 414: 48 · 8 · 8, spunta a 15 dal bordo.
+
+**N9 — il meccanismo, per intero** (proposta, da validare col gruppo di design; tavola di confronto, M22):
+
+1. *Binaria* (esattamente due opzioni, una risposta: Sì/No, Vivo da solo/a · Convivo): due box affiancati
+   50/50 (`toggle-boxed-group`, `.box-rack` › `.form-check.form-boxed`), sempre aperti; la scelta ha il bordo
+   blu e il punto del radio; si cambia toccando l'altro. Mai ×, mai chiusura: chiudere non risparmia spazio
+   (sta su una riga) e l'altra opzione serve a capire la domanda.
+2. *Unica fra tre o più opzioni*: chip. Al tocco la domanda si chiude: resta la chip scelta con la ×
+   (`has-close`), le altre spariscono, sotto compare la domanda che ne dipende. La × **annulla** la
+   risposta: tornano tutte le opzioni senza scelta, le domande che ne dipendevano spariscono e si svuotano.
+3. *Multipla*: chip, sempre aperta (si sta ancora scegliendo); ogni scelta con la spunta, si toglie
+   toccandola di nuovo. Niente ×: la × è riservata alla risposta chiusa.
+
+Sul web, in più:
+- **tastiera**: in un gruppo di radio le frecce spostano *e* selezionano; se la domanda si chiudesse al
+  `change`, la prima freccia la chiuderebbe. Si chiude al clic, al tocco o con Spazio, mai con le frecce;
+- **fuoco**: chiusa la domanda resta sulla risposta; riaperta, va sulla prima opzione;
+- **lettore di schermo**: la risposta chiusa resta dentro il `fieldset` con la domanda come `legend`; la ×
+  è un `button` «Annulla risposta: <valore>»; le opzioni nascoste sono tolte (`hidden`), non trasparenti;
+  la domanda nuova si annuncia (`aria-live="polite"`);
+- **WCAG 3.2.2**: mostrare la domanda successiva sotto è un cambio di contenuto, non di contesto, finché
+  il fuoco non si sposta da solo e la pagina non scorre (interpretazione);
+- tornando indietro, le domande già risposte si mostrano chiuse.
+
+**Da decidere** (D): se sul web la chiusura vale sempre o solo nei questionari a domande concatenate
+(dove tiene corta la pagina); in un modulo con una domanda sola le opzioni possono restare aperte.
 
 ## O. Altri controlli di modulo, app ⇄ kit (01/10)
 
 | # | controllo | app | kit | consiglio | tipo |
 |---|---|---|---|---|---|
-| O1 | checkbox e radio | icona 24, quadrato grigio `#62656A`, riga 48 | casella 18 blu, riga 28 + 8, etichetta cliccabile | tenere il kit; nice to have: riga a 48 nei moduli boxed | K · nice |
-| O2 | interruttore | binario 34×14 nero / blu, pomello 20 | binario 36×16, pomello 20, stati del kit | tenere il kit; nei moduli checkbox per ciò che si conferma, interruttore per ciò che vale subito | K |
+| O1 | checkbox e radio | casella 16 in un'icona 24, tratto grigio `#62656A` da 1,5 e raggio 2, piena blu con la spunta bianca da accesa, riga 48; **nell'app il radio non c'è** (nel file solo quello della «Prova Web COM»: cerchio 16 col filo blu, punto 6) | casella 18 blu, riga 28 + 8, etichetta cliccabile | tenere il kit; nice to have: riga a 48 nei moduli boxed | K · nice |
+| O2 | interruttore | traccia 34×14 **al 40% di opacità** (grigia da spenta, azzurra da accesa), pomello 20 con ombra, da acceso blu con la spunta bianca | binario 36×16, pomello 20, stati del kit | tenere il kit; nei moduli checkbox per ciò che si conferma, interruttore per ciò che vale subito | K |
 | O3 | messaggio | raggio 16, padding 16, fondo tinto, X | famiglia `box-message` (piccolo, medio, grande), raggio 6,4 | tenere il kit; da decidere se in un modulo boxed prende il raggio dei campi | K · nice |
 | O4 | bottone in fondo | 48, pillola, barra fissa | `button-solid` 52, pillola, a tutta larghezza a xs | tenere il kit; niente barra fissa (al 400% coprirebbe i campi) | K |
 

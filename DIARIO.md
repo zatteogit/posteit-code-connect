@@ -26475,3 +26475,28 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   ⚠ Il padding 12 non ha un semantico (la scala va da 8 a 16): letterale dichiarato, come i 7/15 dei campi.
 - **Altri controlli** nel confronto: checkbox e radio, interruttore, messaggi, bottoni (M18–M21), tutti con il
   consiglio; **piano degli interventi** in tre colonne in testa alla tavola e in `docs/…-adeguamento-kit.md` §0.
+
+## 01/10 (14) — Selettore: quando la domanda si chiude; repliche app corrette; descrizioni IN COMUNE / DIFFERENZE / CONSIGLIO
+
+- **Il meccanismo del selettore** (rilievo dell'utente): letto il flusso QAV dei consulenti (file «UI - POLO - Nuovo
+  Conto»). Due componenti e tre comportamenti: `draft_chips` che si chiudono sulla risposta con la × (scelta unica), che
+  restano aperte con la × su ogni scelta (multipla), e i box Sì/No affiancati con la spunta nell'angolo, che restano
+  aperti. La regola non è scritta e i disegni non la seguono sempre (binaria «Vivo da solo/a · Convivo» che si chiude, ×
+  in due posizioni, tre × su una scelta unica). Proposta in INVENTARIO N9 e nel documento §9: binaria = due box sempre
+  aperti; unica fra tre o più = si chiude con la × che **annulla** e svuota le domande dipendenti; multipla = sempre
+  aperta con la spunta. Sul web non si chiude al `change` (le frecce di un gruppo di radio selezionano). In Figma:
+  `has-close` su `button-group-chip-single_boxed` (× remota `009a-close-m`, colore dell'etichetta risolto per variante),
+  sezione **M22** con sei scatti del flusso e la sequenza in cinque passi; la guida non dice più «niente X».
+- ⚠ La prima passata di colore sulla × non aveva toccato niente: l'icona è spenta di default e la camminata girava con
+  `skipInvisibleInstanceChildren` al suo default. Lo ha detto lo screenshot (× blu su blu), non l'API.
+- **Repliche app sbagliate** (rilievo dell'utente), rifatte sui valori dell'originale: toggle con la traccia **al 40% di
+  opacità** (nero → grigio, blu → azzurro), pomello con ombra e, da acceso, la spunta bianca; casella 16 col tratto 1,5
+  `#62656A` e raggio 2; il radio **nell'app non esiste**: quello mostrato è della «Prova Web COM». Codice sconto: lo
+  stato applicato dell'app ha solo il fondo azzurro, **senza bordo né spunta** (la spunta verde è della loro versione a
+  filetto) — la mia didascalia diceva il contrario.
+- **Descrizioni della tavola di confronto**: sempre IN COMUNE / DIFFERENZE (elenco, tema in grassetto) / CONSIGLIO, sigle
+  sciolte («lo decide il kit», «accessibilità», «decisione del gruppo di design»), «scatola» → «box» in tutta la page
+  WIP e nelle descrizioni dei set boxed. Il lavoro si chiama ora **«Nuova UI degli elementi di modulo»**: tavole, guida,
+  sezione e titolo del documento (il percorso dei file resta `campi-boxati`).
+- Controllo visivo di tutte le 24 sezioni della tavola via REST: corretti anche l'importo di M12 (l'intero non era
+  allineato a destra come diceva la didascalia), la riga a due scatti di M22, il trattino orfano di M15.

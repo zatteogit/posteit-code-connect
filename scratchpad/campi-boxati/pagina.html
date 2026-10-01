@@ -68,7 +68,7 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
   <main>
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
-      <h1>Campi boxed — indicazioni per chi adegua il kit HTML</h1>
+      <h1>Nuova UI degli elementi di modulo — indicazioni per chi adegua il kit HTML</h1>
       <span class="stato">In prova, da validare dal gruppo di design</span>
     </header>
     
@@ -152,7 +152,11 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 <p>invariati**.</p>
 <ul><li>L’etichetta resta su una riga (<code>white-space: nowrap</code> del kit): se un’opzione è lunga, la domanda si fa</li></ul>
 <p>con le scelte in box (<code>.box-rack</code> › <code>.form-check.form-boxed</code>), non con le chip.</p>
-<ul><li>Niente X sulla scelta: in un gruppo di radio non si può togliere, e la X dice «elimina».</li><li>Figma: <code>button-group-chip_boxed</code> (Selection single · multiple, slot Items) con</li></ul>
+<ul><li>Tre comportamenti, decisi dal numero di opzioni e di risposte (proposta, da validare; inventario N9):</li></ul>
+<p>- <strong>binaria</strong> (due opzioni): due box affiancati (<code>.box-rack</code> › <code>.form-check.form-boxed</code>), sempre aperti; - <strong>scelta unica fra tre o più</strong>: al clic, al tocco o con Spazio la domanda si chiude sulla risposta; le altre opzioni si tolgono (<code>hidden</code>), resta la chip scelta con un <code>button</code> «Annulla risposta: &lt;valore&gt;» (la ×), e sotto compare la domanda che ne dipende (<code>aria-live="polite"</code>). La × annulla: tornano tutte le opzioni senza scelta, le domande dipendenti spariscono e si svuotano, il fuoco va sulla prima opzione; - <strong>multipla</strong>: sempre aperta, spunta del kit, niente ×.</p>
+<ul><li>⚠ <strong>Non si chiude al <code>change</code></strong>: in un gruppo di radio le frecce spostano e selezionano insieme, quindi la</li></ul>
+<p>prima freccia chiuderebbe la domanda. L'evento giusto è il clic (che il browser genera anche per Spazio), distinguendo <code>event.detail</code>/il tasto, oppure la chiusura all'uscita dal gruppo.</p>
+<ul><li>La × solo sulla risposta chiusa: sulla multipla dice «elimina» dove si sta ancora scegliendo.</li><li>Figma: <code>button-group-chip_boxed</code> (Selection single · multiple, slot Items) con</li></ul>
 <p><code>button-group-chip-single_boxed</code> e <code>-multiple_boxed</code>, stessi nomi di property delle chip della libreria.</p>
     <h2 id="foglio">Il foglio di studio</h2>
     <p>Il file intero, così com’è nel repository (<code>scratchpad/campi-boxati/boxed.css</code>). Ogni regola dice in un commento quale difetto chiude.</p>

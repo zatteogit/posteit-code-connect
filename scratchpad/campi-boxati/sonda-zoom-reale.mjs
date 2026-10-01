@@ -58,7 +58,9 @@ try {
       return { root: getComputedStyle(document.documentElement).fontSize, etichetta: getComputedStyle(l).fontSize, valore: getComputedStyle(c).fontSize, scatola: [Math.round(rb.width), Math.round(rb.height)],
         etichettaTagliata: l.scrollWidth > l.clientWidth + 1, campiVisibili: campi, larghezzaCSS: innerWidth, orizzontale: document.documentElement.scrollWidth > innerWidth + 1 }
     })
-    await pg.waitForTimeout(200)
+    // il «torna su» del kit (.back-to-top) compare scorrendo e sparisce dopo 2 s fermi (poste-it.js:79-112):
+    // si scatta a pagina ferma, quando è sparito, o si fotografa una dissolvenza a metà
+    await pg.waitForTimeout(3500)
     await pg.screenshot({ path: join(OUT, `${s.nome}-${tipo}.png`) })
     esito[`${s.nome}-${tipo}`] = info
     await ctx.close()

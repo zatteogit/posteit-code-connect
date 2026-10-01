@@ -1,4 +1,4 @@
-# Campi boxed — indicazioni per chi adegua il kit HTML
+# Nuova UI degli elementi di modulo — indicazioni per chi adegua il kit HTML
 
 **Stato: in prova, da validare dal gruppo di design.** Questo documento non chiede di cambiare il kit
 adesso: dice che cosa servirebbe per farlo, quando e se la proposta passa. Il kit non è stato
@@ -265,6 +265,16 @@ contenitore:
   invariati**.
 - L’etichetta resta su una riga (`white-space: nowrap` del kit): se un’opzione è lunga, la domanda si fa
   con le scelte in box (`.box-rack` › `.form-check.form-boxed`), non con le chip.
-- Niente X sulla scelta: in un gruppo di radio non si può togliere, e la X dice «elimina».
+- Tre comportamenti, decisi dal numero di opzioni e di risposte (proposta, da validare; inventario N9):
+  - **binaria** (due opzioni): due box affiancati (`.box-rack` › `.form-check.form-boxed`), sempre aperti;
+  - **scelta unica fra tre o più**: al clic, al tocco o con Spazio la domanda si chiude sulla risposta; le
+    altre opzioni si tolgono (`hidden`), resta la chip scelta con un `button` «Annulla risposta: <valore>»
+    (la ×), e sotto compare la domanda che ne dipende (`aria-live="polite"`). La × annulla: tornano tutte le
+    opzioni senza scelta, le domande dipendenti spariscono e si svuotano, il fuoco va sulla prima opzione;
+  - **multipla**: sempre aperta, spunta del kit, niente ×.
+- ⚠ **Non si chiude al `change`**: in un gruppo di radio le frecce spostano e selezionano insieme, quindi la
+  prima freccia chiuderebbe la domanda. L'evento giusto è il clic (che il browser genera anche per Spazio),
+  distinguendo `event.detail`/il tasto, oppure la chiusura all'uscita dal gruppo.
+- La × solo sulla risposta chiusa: sulla multipla dice «elimina» dove si sta ancora scegliendo.
 - Figma: `button-group-chip_boxed` (Selection single · multiple, slot Items) con
   `button-group-chip-single_boxed` e `-multiple_boxed`, stessi nomi di property delle chip della libreria.

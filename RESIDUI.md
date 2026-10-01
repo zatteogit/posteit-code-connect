@@ -11300,7 +11300,7 @@ pubblicabili così: decidere prima i punti a–b.
 - **r. (01/10 sera) Zoom e testo ingrandito, scatti reali** — tavola di stress, colonna «vista · zoom e testo reali»
   (sonda `scratchpad/campi-boxati/sonda-zoom-reale.mjs`). Da segnalare al kit: il campo a filetto si rompe col testo al
   200% di Android (altezze fisse in px); `form-01` a 414 scorre in orizzontale di 6 px (una `.row` più larga del
-  contenitore); il «torna su» copre i campi al 400%; `html, body { font-size: 16px }` blocca la dimensione caratteri.
+  contenitore); il «torna su» copre l’angolo del campo al 400% solo mentre si scorre (sparisce dopo 2 s, `poste-it.js:79-112`); `html, body { font-size: 16px }` blocca la dimensione caratteri.
 - **s. (01/10 sera) Selettore boxed e altri controlli** — set in WIP (`block · selettore boxed`: `button-group-chip_boxed`,
   `-single_boxed`, `-multiple_boxed`), modificatore `.switch-boxed` in `boxed.css`, sezioni M17–M21 e piano degli
   interventi nel confronto, configurazione nella guida. Aperti: le opzioni lunghe in box invece che chip su più righe
