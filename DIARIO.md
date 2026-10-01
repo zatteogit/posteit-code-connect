@@ -26259,4 +26259,5 @@ Ricostruiti in WIP (componenti locali, niente import) i form di `provamatteoVOL`
   (0,3,1) batteva `.has-error .control-label` (0,2,0). Gli stati vanno riscritti nel perimetro nuovo.
 - ⚠ **`createInstance()` di un componente remoto e `importComponentByKeyAsync` non servono a portare una
   composizione da un altro file**: si serializza (varianti, property, slot, override) e si ricompone coi
-  componenti locali per nome. La chiave pubblicata di un set non è garantita uguale nel branch.
+  componenti locali per nome. (Se la chiave pubblicata di un set coincida con quella del branch non è
+  stato verificato: la prova è stata fermata.)
