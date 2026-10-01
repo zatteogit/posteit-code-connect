@@ -11274,6 +11274,7 @@ pubblicabili così: decidere prima i punti a–b.
   3. *«manca la €»* → ✓ **corretto**: il campo «Importo» di `form-boxed` lg era `content=none`, che spegne la riga
      del valore; nel kit con un'unità in coda l'etichetta è già alzata e l'€ si vede (misurato). Ora è
      `content=placeholder` col suggerimento vuoto; la regola è nella descrizione del set. Censimento: era l'unico.
-  4. *«sull'app stanno dall'altra parte per fare spazio alla i»* (calendario in coda su 05.02) → **aperto, da
-     valutare insieme** (INVENTARIO I.8): niente cambiato in WIP.
+  4. *«sull'app stanno dall'altra parte per fare spazio alla i»* (calendario in coda su 05.02) → ✓ **applicato** su
+     indicazione dell'utente: calendario in testa nei 4 campi data di 05.02 e 10.02, coda alla «i» e ai comandi sul
+     valore; guida, anatomia, esempi di motion e descrizione del set aggiornati (INVENTARIO D3, I.8).
   Le risposte sui thread non sono state pubblicate: si scrivono col nome dell'utente, quindi le decide lui.

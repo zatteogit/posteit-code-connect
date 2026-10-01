@@ -26349,3 +26349,18 @@ Lo stacco fra le caselle, portato a 8 come la bozza dopo il commento di Marina, 
 resta uguale su ogni casella. Allineati `boxed.css` (`gap: .25rem`), inventario F1 e F7, guida per il kit, residui, verbale,
 tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura nel kit a 320: **46 × 66** con 6 caselle,
 **33,5 × 66** con 8; il raggio 16 resta sotto metà larghezza, quindi il residuo «pillola» del giro prima non c'è più.
+
+## 01/10 (6) — Icone come sull'app, centesimi fissi «,00»
+
+- **Commento 4 di Marina, applicato su indicazione dell'utente**: in testa l'icona che dice che cosa si scrive (il
+  calendario di una data), in coda solo la «i» o un comando sul valore (occhio, cartella). Calendario spostato in testa
+  sui 4 campi data di 05.02 (lg, xs) e 10.02 (emissione, scadenza), altezze di campi e bande invariate; guida («Icone in
+  testa e in coda», due pillole), anatomia (in coda la «i», `base/005a-info-m` remota), quattro esempi di motion,
+  descrizione del set, inventario D3 e decisione 8. Nel kit nessun CSS nuovo: la combinazione è già nella matrice.
+  ⚠ Sull'istanza il nodo dell'icona in testa prende il NOME dell'icona scambiata, non `prefix-icon`: la guardia scritta
+  sul nome è scattata su un nodo giusto (si cerca per posizione nel box).
+- **Centesimi fissi «,00»** (indicazione dell'utente): default di `cents` a «00», quattro importi della WIP portati a
+  «00», esempi di inventario, guida e tavola aggiornati.
+- **Etichette delle misure** riposizionate a mano dall'utente sull'anatomia di `text-field_boxed`, da portare in
+  `tools/gate/anatomia_misure.js` e sul file principale: regola ricavata e simulata (padding esatti al pixel, due gap da
+  chiarire con l'utente).

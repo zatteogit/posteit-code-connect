@@ -217,11 +217,11 @@ Finché il gruppo di design non le prende, vale la proposta indicata.
    aggiungere alla palette.
 3. **Ritmo dei gruppi di scelta** (domanda → opzioni 15 px, fra gruppi ≥ 32 px): regola di modulo con i
    campi boxed (`form:has(.form-group-boxed) .form-inline`) oppure densità del componente.
-4. **Intero allineato a destra nei centesimi** («€ … 21,30» invece di «€ 21 … ,30»).
+4. **Intero allineato a destra nei centesimi** («€ … 21,00» invece di «€ 21 … ,00»).
 5. **Sola lettura senza box**, oppure un box «spento» senza bordo.
 6. **Stato di fuoco della text area a filetto**: in Figma si chiama `focused`, negli altri campi `active`.
    Rinominarlo in libreria fa passare anche il fuoco nello scambio con la text area boxed. Nel kit non cambia niente.
 7. **Raggio delle caselle OTP**: tutte uguali (applicato) oppure tondo solo all’esterno della fila, che le
    legge come un valore solo. Nel foglio di studio è una regola sola, `border-radius: 1rem` sulle caselle.
-8. **Icone in testa o in coda**: sull’app stanno in testa per lasciare la coda all’icona «i»; il kit le ha in
-   tutti e due i posti. Da valutare col gruppo di design.
+8. ~~**Icone in testa o in coda**~~ — **applicata**: come sull’app, il calendario va in testa (`.input-group-addon:first-child`,
+   etichetta a 57 px) e la coda resta all’icona «i» o a un comando sul valore. Nel kit non serve CSS nuovo.
