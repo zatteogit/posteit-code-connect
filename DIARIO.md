@@ -26500,3 +26500,31 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   sezione e titolo del documento (il percorso dei file resta `campi-boxati`).
 - Controllo visivo di tutte le 24 sezioni della tavola via REST: corretti anche l'importo di M12 (l'intero non era
   allineato a destra come diceva la didascalia), la riga a due scatti di M22, il trattino orfano di M15.
+
+## 01/10 (15) — Importi, disabilitato, casistiche dei campi, date e ore, fonti con link, riferimenti al kit tolti
+
+- **Importo** (M12): due casi, distinti dall'utente. Centesimi fissi: «,00» a 14 nel grigio dell'etichetta, attaccato alla
+  cifra. Centesimi da scrivere: un campo solo, oppure due box separati per bene. € sempre dopo la cifra (Manuale UE §7.3.3),
+  campo corto, cifre a destra: così il «,00» segue la cifra senza JS (`field-sizing` è Baseline solo da giugno 2026).
+  Verificato sul kit: i centesimi sono sempre un secondo input, l'€ cambia lato, `type="number"` mostra «540.00».
+- **Disabilitato** (M23): tratteggio del kit e tre alternative (fondo pieno senza bordo, 50% alla Carbon, sola lettura).
+  Consiglio: sola lettura se il valore serve; altrimenti fondo pieno senza bordo; il tratteggio nel box rischia di leggersi
+  come area di caricamento, che nel kit è tratteggiata.
+- **Casistiche dei campi** (tavola `casistiche · campi di modulo`, INVENTARIO §P): prefissi e suffissi fissi o compilabili
+  (regola: ciò che si sceglie ha il suo box, ciò che è fisso sta dentro, grigio), date e ore con tabella «sistema o nostro»,
+  accessibilità e fattibilità per ognuna, allineamento del valore, autocomplete, altre casistiche, il modulo intero. M11
+  (prefisso +39) portato a due box.
+- **Fonti**: ogni CONSIGLIO ha la riga «Fonti» con link verificati (24 indirizzi, tutti 200). Non citate le pagine che non si
+  leggono da script (Material 3: solo via ricerca).
+- **Riferimenti al CSS e al JS del kit tolti dalle tavole** (indicazione dell'utente, «per ora»): 70 testi riscritti, la riga
+  `Kit:` tolta dalle 8 descrizioni dei set boxed; originali in `scratchpad/campi-boxati/riferimenti-kit-tolti-da-figma.md`.
+  Censimento finale: zero.
+- **Motion, fotogrammi reali** (`sonda-motion-fotogrammi.mjs`): le transizioni fermate col protocollo di Chrome e fotografate
+  a tempi fissi. Hanno trovato un difetto del foglio: l'anello arancio compariva al clic sui box con addon; corretto
+  (`:not(.focus-mouse)`), verificato: al clic niente anello, col Tab 3 px `#E47701`.
+- **Residui**: cartigli del selettore fatti; `text-area` a filetto `focused` → `active` nel branch (template aggiornato, gate
+  rosso finché la fotografia del principale non vede il merge); §135 chiusa (due etichette spostate a mano). ⚠ Il `link`
+  nel branch: ogni scrittura sulla sottolineatura si propaga alle sei varianti, ora nessuna è sottolineata; da sistemare a
+  mano prima del merge (RESIDUI §134 q).
+- **Interruttore**: l'utente l'ha messo a sinistra, attaccato all'etichetta; M19 aggiornata (vicinanza etichetta–controllo,
+  W3C Low Vision §3.6.2).

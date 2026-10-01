@@ -249,8 +249,8 @@ da cui siamo partiti, e le abbiamo tenute. Le differenze stanno quasi tutte in t
 | M8 | etichetta a riposo | **Medium** 16/24 | Regular 16/24 | nel kit l'etichetta non cambia peso salendo; cambiarlo vuol dire due pesi per lo stesso testo durante la salita animata (K1) | K |
 | M9 | icona in testa · in coda | segnaposto grigio in testa (stacco 16), «i» **blu** in coda | stessa regola (D3, dal commento di Marina); in coda l'icona è nel colore del kit | regola già allineata. Colore della «i»: nel kit `005a-info-m.svg` è `#1A1C1E`; blu solo se il design lo decide per tutto il kit | **D** |
 | M10 | tendina (select) | freccia **blu** `#0047BB` | freccia 24 `#1A1C1E` | nel kit la freccia è `007a-expand-more-m.svg`, `#1A1C1E` (`core.css:5103`); blu = interattivo solo se lo diventa per tutto il kit | **D** |
-| M11 | prefisso a tendina (+39) | «+39 ⌄» grigio, nessun separatore, stacco 10 | «+39 ⌄» col valore, **filetto** 24 `#C6C6C9` prima del numero | il filetto dice che sono due controlli (prefisso e numero); senza, «+39» si legge come parte del numero | **D** |
-| M12 | importo | «10,00 €» come un valore unico, allineato a sinistra | «€» sulla riga del valore, centesimi in un campo a parte (,00 fisso), **intero a destra** | il kit ha i centesimi come input separato (D7); allineare a destra rende leggibile la cifra. È la decisione aperta D7 | **D** |
+| M11 | prefisso a tendina (+39) | «+39 ⌄» grigio dentro lo stesso box del numero, nessun separatore, stacco 10 | **due box**: tendina «Prefisso» (140) e «Numero», ognuno con etichetta e fuoco, legenda sopra (01/10, regola dell’utente: ciò che si sceglie ha il suo box) | un box è un controllo: due controlli in un box hanno fuoco ambiguo, area di tocco piccola per la tendina, un’etichetta per due valori (GOV.UK Date input; WCAG 2.5.8, 3.3.2) | D |
+| M12 | importo | «10,00 €» come un valore unico, € dopo la cifra | **due casi** (01/10, distinzione dell’utente). *Centesimi fissi* (arrotondamento forzato): «,00» a 14 nel grigio dell’etichetta, non modificabile, attaccato alla cifra, € dopo, la nota lo dice. *Centesimi da scrivere*: un campo solo (`type="text"`, `inputmode="decimal"`), formattato a due decimali all’uscita; se il kit tiene i due input, **due box** con la loro etichetta, virgola fra i due, € dopo i centesimi. Sempre: **€ dopo la cifra**, campo corto, cifre a destra | in italiano € dopo la cifra (Manuale interistituzionale UE §7.3.3); campo corto + cifre a destra = «,00» ed € attaccati alla cifra col solo CSS (un «,00» che segue la cifra a sinistra chiede JS o `field-sizing`, Baseline solo da giugno 2026); il grigio dice «non lo scrivi tu» ma da solo non basta (WCAG 1.4.1, 3.3.2); NN/g Sherwin 2014 sul grigio scambiato per valore | D |
 | M13 | OTP | caselle **44 × 54**, raggio **8**, stacco **16**, margini 24 | caselle fino a **48 × 66**, raggio **16**, stacco **4** | (a) 66 = altezza degli altri campi, così OTP e campi stanno in riga (G1); (b) con stacco 16 e caselle da 44, **8 caselle non entrano nemmeno a 414** (464 contro 366) e 6 non entrano a 320 (344 contro 272): il kit usa codici da 6 e da 8; (c) raggio 16 come la scatola (preferenza di Marina: caselle tutte uguali) | **A** · K |
 | M14 | codice sconto con «Applica / Rimuovi» | bottone testuale in coda; stato validato con **solo il fondo azzurro** `#F2F8FF`, senza bordo né spunta (la spunta verde c’è solo nella loro versione a filetto); in errore anche loro mettono «Rimuovi» | ✓ **fatto (01/10)**: `has-action` (D12), applicato = esito valid, sbagliato = esito error | il bottone in coda ora c'è; il fondo azzurro sarebbe un quinto esito che il kit non ha: resta da decidere | **D** |
 | M15 | tema scuro | c'è (esempi dark) | no | il kit web non ha un tema scuro | K |
@@ -318,3 +318,31 @@ Sul web, in più:
 
 **Piano degli interventi**: principale / necessariamente correlati / nice to have, in testa alla tavola di
 confronto e in `docs/campi-boxati-adeguamento-kit.md` §0.
+
+
+## P. Casistiche dei campi e altre decisioni (01/10)
+
+Tavola Figma `casistiche · campi di modulo` (page WIP): ogni casistica con quando, come, perché, accessibilità, fattibilità
+e fonti con link. Regola generale proposta: **ciò che si scrive o si sceglie ha il suo box; ciò che è fisso sta dentro il
+box, nel grigio dell’etichetta.**
+
+| # | casistica | proposta | fonti |
+|---|---|---|---|
+| P1 | prefisso e suffisso **fissi** (IT dell’IBAN, %, mesi, €) | nel box, grigio dell’etichetta (#5D5E61), stesso corpo; numeri in campo corto e cifre a destra | GOV.UK Text input; WCAG 1.4.1; Manuale UE §7.3.3 |
+| P2 | prefisso e suffisso **compilabili** (+39, unità di una durata, centesimi) | un box per controllo, sulla stessa riga, legenda sopra | GOV.UK Date input; WCAG 2.5.8, 3.3.2 |
+| P3 | **date e ore** | data che si conosce: tre box, niente calendario · data con solo min/max: `type="date"` di sistema · data con giorni non disponibili: chip se poche, calendario nostro se molte (pattern W3C date picker dialog) · periodo libero: chip di periodi + due date di sistema · periodo con disponibilità: calendario nostro con intervallo · mese/anno: due box, mai `type="month"` · ora: fasce a chip; `type="time"` solo se libera · data e ora: due controlli | GOV.UK Dates pattern e Date input; NN/g Li 2017; W3C APG Date Picker Dialog (non pronto per la produzione); caniuse; MDN `month`, `date`, `autocomplete` |
+| P4 | **allineamento del valore** | a sinistra sempre; a destra solo importi e quantità, solo in campo corto; mai a destra in un campo largo | W3C Low Vision Needs §3.6.2 (vicinanza etichetta–valore); GOV.UK Text input; UX Patterns e Orbeon (convenzione, non norma) |
+| P5 | **autocomplete** (combobox) | campo boxed + lista sotto, corrispondenza in grassetto, voce attiva campita, «nessun risultato»; base: accessible-autocomplete di GOV.UK già nel kit (esempio commentato), anche su una select vera | W3C APG Combobox; alphagov/accessible-autocomplete; WCAG 4.1.3, 1.3.5 |
+| P6 | password, ricerca, cancella, contatore, verifica in corso, codici e formati, quantità, slider | tabella C6 della tavola | GOV.UK Password input, Character count, Text input; MDN autocomplete; WCAG 1.3.5, 4.1.3, 2.5.7 |
+| P7 | modulo intero | «(facoltativo)», riepilogo errori, validare all’invio, autocomplete/inputmode ovunque, niente `type="number"`, bottone d’invio sempre attivo | GOV.UK Question pages, Error summary, Validation, Text input, Button; WCAG 1.3.5, 3.3.1 |
+| P8 | **disabilitato** (M23) | prima la sola lettura se il valore serve; se serve un campo spento: fondo pieno senza bordo, testi #909194, nota che dice come sbloccarlo. Il tratteggio del kit è accettabile ma nel box sembra un’area di caricamento | Carbon Disabled states e Read-only states; GOV.UK Button; WCAG 1.4.11 |
+
+**Kit, verificato (01/10)**: nessun campo ha `autocomplete` né `inputmode`; `type="number"` su 19 campi; la data è un campo
+di testo con l’icona del calendario, che su telefono diventa `type="date"` e su desktop non apre niente; l’autocomplete esiste
+solo come esempio commentato; nessun segno per i facoltativi, nessun riepilogo degli errori. Nel kit il «,00» fisso non
+esiste: i centesimi sono sempre un secondo input.
+
+**Motion, fotogrammi reali** (`sonda-motion-fotogrammi.mjs`, tavola `motion · fotogrammi dal browser`, GIF in
+`scatti/motion/`): etichetta 200 ms ease-out, bordo 150 ms. Difetto trovato e corretto nel foglio: sui box con addon
+l’anello arancio compariva anche al clic (per un campo di testo `:focus-visible` è vero anche col mouse); ora la regola del
+box esclude `.focus-mouse`, come fa il kit.

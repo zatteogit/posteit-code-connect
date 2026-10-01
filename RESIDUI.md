@@ -11261,8 +11261,9 @@ pubblicabili così: decidere prima i punti a–b.
   kit (`label.stable` + segnaposto, misurato con `sonda-placeholder.mjs`), `Icon Type` = icona in coda (quella in
   testa è `Prefix Icon Type`), `has-cents-field`/`cents` con virgola fissa, `Focus Ring`, OTP con `valid` e
   `disabled`. Scambio d'istanza provato nei due versi sulle quattro coppie. ⚠ Resta **aperto**: lo stato `focused`
-  della `text-area` a filetto (gli altri set a filetto dicono `active`) non passa nello scambio — si corregge in
-  libreria, non in WIP. Ciò che non passa per scelta del modello è dichiarato in `INVENTARIO.md` §L9.
+  della `text-area` a filetto (gli altri set a filetto dicono `active`) non passa nello scambio — ✓ **rinominato `active` nel
+  branch il 01/10** (id invariati, template aggiornato); `check_template_enums` resta rosso su questa voce finché la
+  fotografia del principale non vede il merge. Ciò che non passa per scelta del modello è dichiarato in `INVENTARIO.md` §L9.
 - **m. (01/10 notte) Commenti di Marina** — letti via REST (quattro sul branch, 01/10 mattina):
   1. *«saremo costretti a mantenerli entrambi perché non abbiamo l'ok di propagazione sul web»* → è l'indicazione
      che regge l: due set paralleli.
@@ -11284,7 +11285,7 @@ pubblicabili così: decidere prima i punti a–b.
   padding 8/16, 14/20 + 16/24); le differenze sono fondamenta (K), accessibilità (bordo `#989B9F` 2,79:1, fuoco da 1 px,
   OTP 44 × 54 con stacco 16 che non contiene 8 cifre) e **cinque decisioni per la chiamata**: colore della «i» (M9) e della
   freccia (M10), filetto del prefisso a tendina (M11), importo (M12), codice sconto con «Applica» e stato validato (M14).
-- **o. (01/10 sera) Due difetti del set `text-field_boxed` trovati facendo la tavola di confronto**: con `has-cents-field`
+- **o.** ✓ **chiusa per decisione il 01/10**: l’importo non si fa più coi centesimi nello stesso box (INVENTARIO M12 e §P: centesimi fissi in grigio dopo la cifra, oppure un campo solo, oppure due box). `has-cents-field` resta solo per lo scambio col set a filetto. Testo di allora: **(01/10 sera) Due difetti del set `text-field_boxed` trovati facendo la tavola di confronto**: con `has-cents-field`
   (1) l'intero sta a sinistra, mentre la proposta (INVENTARIO D7, `boxed.css`) lo vuole a destra; (2) fra intero e
   «,00» c'è lo stacco 8 della `value-row` («10 ,00»). Sulla tavola sono override d'istanza. Da correggere sulle varianti
   (stacco 0 col gruppo dei centesimi e allineamento a destra del valore) senza toccare i campi senza centesimi.
@@ -11292,7 +11293,7 @@ pubblicabili così: decidere prima i punti a–b.
   della library in coda, «Applica» / «Rimuovi»). Aperti: lo stato «applicato» col fondo azzurro dell'app (oggi è l'esito
   valid del kit) e l'ancora nel kit (`.btn-link` dentro `.input-group`, da proporre a chi adegua il kit). Nel set a
   filetto non c'è: nello scambio non passa (INVENTARIO L9).
-- **q. (01/10 notte) Il `link` della library in hover non sottolinea** (`9187:15713`, `State=hover`: `textDecoration`
+- **q.** ⚠ **aggiornata il 01/10**: nel file principale l’hover del `link` è già sottolineato; il difetto era solo nel branch (variante con icona in testa). Provando a correggerlo, nel branch ogni scrittura su sottolineatura o stile dell’etichetta si è propagata a tutte e sei le varianti, anche sostituendo il nodo: **oggi nel branch nessuna variante è sottolineata**. Da sistemare a mano in Figma prima del merge (stile `.component/link/medium-hover` sulle due varianti hover), o l’hover perde la sottolineatura anche nel principale. Testo di allora: **(01/10 notte) Il `link` della library in hover non sottolinea** (`9187:15713`, `State=hover`: `textDecoration`
   NONE, colore `#4270E4`), mentre nel kit il link in hover è sottolineato (`.btn.btn-link:hover`, `core.css:10332`, e
   le 21 regole di hover sui link). Fuori dalla page WIP: non toccato. Trovato facendo le casistiche del codice sconto.
   Il `link` non ha nemmeno uno stato disabilitato: nel boxed il grigio dell'azione disabilitata è un override sulle due
@@ -11304,9 +11305,20 @@ pubblicabili così: decidere prima i punti a–b.
 - **s. (01/10 sera) Selettore boxed e altri controlli** — set in WIP (`block · selettore boxed`: `button-group-chip_boxed`,
   `-single_boxed`, `-multiple_boxed`), modificatore `.switch-boxed` in `boxed.css`, sezioni M17–M21 e piano degli
   interventi nel confronto, configurazione nella guida. Aperti: le opzioni lunghe in box invece che chip su più righe
-  (N6, da decidere); il blocco del selettore non ha ancora il cartiglio come gli altri set della page.
+  (N6, da decidere). ✓ Cartigli fatti il 01/10 (un blocco per set: COMPONENT il gruppo, BUILDING BLOCK le due chip).
 
-## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
+- **t. (01/10) Da sviluppare, non da disegnare**: il calendario con giorni non disponibili e con intervallo (INVENTARIO P3)
+  richiede un componente JavaScript nuovo; l’esempio W3C dichiara di non essere pronto per la produzione. Prima di farlo:
+  censire nei servizi quanti casi hanno davvero date con disponibilità (se le date sono poche bastano le chip).
+- **u. (01/10) Riferimenti al CSS del kit tolti dalle tavole** su indicazione dell’utente («per ora»): gli originali sono in
+  `scratchpad/campi-boxati/riferimenti-kit-tolti-da-figma.md` (82 nodi). Le descrizioni dei set boxed non chiudono più con
+  la riga `Kit:`, contro la regola del 19/09: da ripristinare quando l’utente lo dirà.
+
+## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — ✓ chiusa il 01/10
+
+Rimisurato il 01/10: restavano due sovrapposizioni, tutte e due fra etichetta e pallino («4.5» su `.level-range`, «120» su
+`banner-campaign-slide`), spostate a mano e guardate. Il filo del pallino 5 di `banner-campaign-slide` attraversa la banda
+da 120: è l’unico percorso dal testo al margine destro, accettato. Gli altri tre conflitti non c’erano più.
 
 La regola «catene di quote» (`tools/gate/anatomia_misure.js`, DIARIO 01/10 (7)) non trova posto a cinque etichette
 sul file principale; restano nella prima posizione candidata, sovrapposte. Da spostare a mano, guardandole:

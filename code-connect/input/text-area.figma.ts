@@ -9,7 +9,8 @@ const label = instance.getString('label')
 const placeholder = instance.getString('placeholder')
 const value = instance.getString('value')
 
-// `focused` è il focus, pseudo-classe senza controparte
+// `active` è il focus (fino al 01/10 il valore si chiamava `focused`, unico fra i campi:
+// rinominato per lo scambio coi set boxed), pseudo-classe senza controparte
 // (`.form-group:not(.has-error,.has-warning,.has-success) .form-control:focus`,
 // _forms.scss 178-183); `disabled` è la classe sul `.form-group`
 // (pills-light-genericform.html riga 1208) più l'attributo sulla textarea.
@@ -17,7 +18,7 @@ const value = instance.getString('value')
 // `undefined` a runtime.
 const isDisabled = instance.getEnum('state', {
   default: false,
-  focused: false,
+  active: false,
   disabled: true,
 })
 

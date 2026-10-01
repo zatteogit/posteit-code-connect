@@ -64,7 +64,7 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 #css-studio { max-height: 520px; overflow: auto }
 </style>
 <div class="wrap">
-  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li><li><a href="#0-piano-degli-interventi">0. Piano degli interventi</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
+  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li><li><a href="#0-piano-degli-interventi">0. Piano degli interventi</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</a></li><li><a href="#10-importi-01-10">10. Importi (01/10)</a></li><li><a href="#11-casistiche-dei-campi-01-10">11. Casistiche dei campi (01/10)</a></li><li><a href="#12-anello-di-fuoco-sui-box-con-addon-correzione-01-10">12. Anello di fuoco sui box con addon: correzione (01/10)</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
   <main>
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
@@ -158,10 +158,26 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 <p>prima freccia chiuderebbe la domanda. L'evento giusto è il clic (che il browser genera anche per Spazio), distinguendo <code>event.detail</code>/il tasto, oppure la chiusura all'uscita dal gruppo.</p>
 <ul><li>La × solo sulla risposta chiusa: sulla multipla dice «elimina» dove si sta ancora scegliendo.</li><li>Figma: <code>button-group-chip_boxed</code> (Selection single · multiple, slot Items) con</li></ul>
 <p><code>button-group-chip-single_boxed</code> e <code>-multiple_boxed</code>, stessi nomi di property delle chip della libreria.</p>
+<h2 id="10-importi-01-10">10. Importi (01/10)</h2>
+<p>Due casi diversi, che oggi il kit tratta allo stesso modo (un secondo input per i centesimi, in tutti e due):</p>
+<ul><li><strong>Centesimi fissi</strong> (arrotondamento forzato): un campo solo per gli euro; «,00» ed «€» sono testo fisso dopo la cifra, nel</li></ul>
+<p>grigio dell’etichetta, il «,00» a 14 px. La nota dice «Solo euro interi»: grigio e corpo da soli non bastano (WCAG 1.4.1).</p>
+<ul><li><strong>Centesimi da scrivere</strong>: un campo solo, <code>type="text" inputmode="decimal"</code>, che accetta «21,30» e «21» e all’uscita</li></ul>
+<p>mostra due decimali. Se il kit deve tenere i due input, vanno <strong>separati per bene</strong>: due box sulla stessa riga, «Euro» e «Centesimi», ognuno con la sua etichetta e il suo fuoco, la virgola fra i due, la legenda del gruppo sopra.</p>
+<ul><li><strong>€ sempre dopo la cifra</strong> (in italiano si scrive così: Manuale interistituzionale UE, §7.3.3). Oggi il kit lo mette prima</li></ul>
+<p>quando ci sono i centesimi e dopo quando non ci sono.</p>
+<ul><li><strong>Campo corto e cifre a destra</strong> per importi e quantità: così «,00» ed € restano attaccati alla cifra con il solo</li></ul>
+<p><code>text-align: right</code>. Un «,00» che segue la cifra con l’allineamento a sinistra chiede JavaScript (un input che si allarga) o <code>field-sizing: content</code>, che è Baseline solo da giugno 2026. Mai cifre a destra in un campo largo quanto la colonna: il valore finisce lontano dall’etichetta (W3C, Accessibility Requirements for People with Low Vision, §3.6.2).</p>
+<ul><li><code>type="number"</code> va tolto (19 campi): la rotella cambia il valore senza volerlo e mostra «540.00» col punto.</li></ul>
+<h2 id="11-casistiche-dei-campi-01-10">11. Casistiche dei campi (01/10)</h2>
+<p>L’elenco completo, con accessibilità, fattibilità e fonti, sta nella tavola Figma <code>casistiche · campi di modulo</code> e nell’inventario (§P). Per chi adegua il kit, in sintesi:</p>
+<div class="scroll"><table><thead><tr><th></th><th>che cosa</th><th>lavoro</th></tr></thead><tbody><tr><td>prefissi e suffissi fissi</td><td>testo dentro il box, grigio</td><td>solo CSS</td></tr><tr><td>prefissi e suffissi compilabili</td><td>un box per controllo, legenda sopra</td><td>markup (due <code>.form-group</code> in una riga)</td></tr><tr><td>data che si conosce</td><td>tre campi Giorno/Mese/Anno con <code>autocomplete</code> <code>bday-*</code></td><td>markup</td></tr><tr><td>data con solo un limite</td><td><code>type="date"</code> con <code>min</code>/<code>max</code> anche su desktop (oggi solo su telefono)</td><td>togliere il ramo «solo mobile»</td></tr><tr><td>data con disponibilità</td><td>chip se le date sono poche; calendario custom sul pattern W3C se molte</td><td>JavaScript nuovo e test con lettori di schermo</td></tr><tr><td>periodi</td><td>periodi pronti a chip + due <code>type="date"</code></td><td>markup</td></tr><tr><td>mese e anno</td><td>due campi, mai <code>type="month"</code></td><td>markup</td></tr><tr><td>ora</td><td>fasce a chip; <code>type="time"</code> solo per l’ora libera</td><td>markup</td></tr><tr><td>autocomplete</td><td>attivare l’accessible-autocomplete già presente (oggi commentato) e stilarlo col box</td><td>stile + attivazione</td></tr><tr><td>password</td><td>etichetta del bottone «Mostra/Nascondi password», <code>autocomplete</code></td><td>attributi</td></tr><tr><td>contatore, verifica in corso, cancella</td><td>nuovi, con messaggi di stato</td><td>JavaScript</td></tr><tr><td>modulo</td><td>«(facoltativo)», riepilogo errori, validare all’invio, <code>autocomplete</code>/<code>inputmode</code> ovunque, bottone d’invio mai disabilitato</td><td>markup e JavaScript di validazione</td></tr></tbody></table></div>
+<h2 id="12-anello-di-fuoco-sui-box-con-addon-correzione-01-10">12. Anello di fuoco sui box con addon: correzione (01/10)</h2>
+<p>Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche al clic, perché per un campo di testo <code>:focus-visible</code> è vero anche col mouse. La regola del box ora è <code>.input-group:has(.form-control:focus-visible:not(.focus-mouse))</code>, come quella del kit sul campo nudo: la classe <code>.focus-mouse</code> la mette già il JavaScript del kit al <code>mousedown</code>.</p>
     <h2 id="foglio">Il foglio di studio</h2>
     <p>Il file intero, così com’è nel repository (<code>scratchpad/campi-boxati/boxed.css</code>). Ogni regola dice in un commento quale difetto chiude.</p>
     <button class="copia" type="button" id="copia">Copia il foglio</button>
-    <details><summary>Mostra il foglio (531 righe)</summary>
+    <details><summary>Mostra il foglio (535 righe)</summary>
       <pre id="css-studio"><code>/* ==========================================================================
    PROTOTIPO — campo «boxed» (form-group-boxed)
    Prova di fattibilità sul kit HTML, 30/09. NON è codice del kit: è un
@@ -419,8 +435,12 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-group-boxed &gt; .input-group &gt; .form-control:focus-visible,
 .form-group-boxed &gt; .input-group &gt; .input-group-addon &gt; .form-control:focus-visible,
 .form-group-boxed &gt; .input-upload &gt; .input-group &gt; .form-control:focus-visible { outline-color: transparent !important; }
-.form-group-boxed &gt; .input-group:has(.form-control:focus-visible),
-.form-group-boxed &gt; .input-upload &gt; .input-group:has(.form-control:focus-visible) {
+/* ⚠ Come il kit (core.css:1429): l&#x27;anello solo da tastiera. Per un campo di testo il browser
+   rende vero :focus-visible anche al clic, quindi serve il :not(.focus-mouse) che il JS del kit
+   (utilita.js:690, focusFormMouse) mette al mousedown. Senza, al clic l&#x27;anello compariva sui box
+   con addon (trovato coi fotogrammi di sonda-motion-fotogrammi.mjs, 01/10). */
+.form-group-boxed &gt; .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
+.form-group-boxed &gt; .input-upload &gt; .input-group:has(.form-control:focus-visible:not(.focus-mouse)) {
   outline: 3px solid #E47701; outline-offset: 0;
 }
 

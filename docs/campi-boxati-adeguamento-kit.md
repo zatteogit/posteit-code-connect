@@ -278,3 +278,47 @@ contenitore:
 - La × solo sulla risposta chiusa: sulla multipla dice «elimina» dove si sta ancora scegliendo.
 - Figma: `button-group-chip_boxed` (Selection single · multiple, slot Items) con
   `button-group-chip-single_boxed` e `-multiple_boxed`, stessi nomi di property delle chip della libreria.
+
+## 10. Importi (01/10)
+
+Due casi diversi, che oggi il kit tratta allo stesso modo (un secondo input per i centesimi, in tutti e due):
+
+- **Centesimi fissi** (arrotondamento forzato): un campo solo per gli euro; «,00» ed «€» sono testo fisso dopo la cifra, nel
+  grigio dell’etichetta, il «,00» a 14 px. La nota dice «Solo euro interi»: grigio e corpo da soli non bastano (WCAG 1.4.1).
+- **Centesimi da scrivere**: un campo solo, `type="text" inputmode="decimal"`, che accetta «21,30» e «21» e all’uscita
+  mostra due decimali. Se il kit deve tenere i due input, vanno **separati per bene**: due box sulla stessa riga, «Euro» e
+  «Centesimi», ognuno con la sua etichetta e il suo fuoco, la virgola fra i due, la legenda del gruppo sopra.
+- **€ sempre dopo la cifra** (in italiano si scrive così: Manuale interistituzionale UE, §7.3.3). Oggi il kit lo mette prima
+  quando ci sono i centesimi e dopo quando non ci sono.
+- **Campo corto e cifre a destra** per importi e quantità: così «,00» ed € restano attaccati alla cifra con il solo
+  `text-align: right`. Un «,00» che segue la cifra con l’allineamento a sinistra chiede JavaScript (un input che si
+  allarga) o `field-sizing: content`, che è Baseline solo da giugno 2026. Mai cifre a destra in un campo largo quanto la
+  colonna: il valore finisce lontano dall’etichetta (W3C, Accessibility Requirements for People with Low Vision, §3.6.2).
+- `type="number"` va tolto (19 campi): la rotella cambia il valore senza volerlo e mostra «540.00» col punto.
+
+## 11. Casistiche dei campi (01/10)
+
+L’elenco completo, con accessibilità, fattibilità e fonti, sta nella tavola Figma `casistiche · campi di modulo` e
+nell’inventario (§P). Per chi adegua il kit, in sintesi:
+
+| | che cosa | lavoro |
+|---|---|---|
+| prefissi e suffissi fissi | testo dentro il box, grigio | solo CSS |
+| prefissi e suffissi compilabili | un box per controllo, legenda sopra | markup (due `.form-group` in una riga) |
+| data che si conosce | tre campi Giorno/Mese/Anno con `autocomplete` `bday-*` | markup |
+| data con solo un limite | `type="date"` con `min`/`max` anche su desktop (oggi solo su telefono) | togliere il ramo «solo mobile» |
+| data con disponibilità | chip se le date sono poche; calendario custom sul pattern W3C se molte | JavaScript nuovo e test con lettori di schermo |
+| periodi | periodi pronti a chip + due `type="date"` | markup |
+| mese e anno | due campi, mai `type="month"` | markup |
+| ora | fasce a chip; `type="time"` solo per l’ora libera | markup |
+| autocomplete | attivare l’accessible-autocomplete già presente (oggi commentato) e stilarlo col box | stile + attivazione |
+| password | etichetta del bottone «Mostra/Nascondi password», `autocomplete` | attributi |
+| contatore, verifica in corso, cancella | nuovi, con messaggi di stato | JavaScript |
+| modulo | «(facoltativo)», riepilogo errori, validare all’invio, `autocomplete`/`inputmode` ovunque, bottone d’invio mai disabilitato | markup e JavaScript di validazione |
+
+## 12. Anello di fuoco sui box con addon: correzione (01/10)
+
+Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche al clic, perché per un campo di testo
+`:focus-visible` è vero anche col mouse. La regola del box ora è
+`.input-group:has(.form-control:focus-visible:not(.focus-mouse))`, come quella del kit sul campo nudo: la classe
+`.focus-mouse` la mette già il JavaScript del kit al `mousedown`.

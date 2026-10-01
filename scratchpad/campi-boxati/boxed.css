@@ -255,8 +255,12 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-group-boxed > .input-group > .form-control:focus-visible,
 .form-group-boxed > .input-group > .input-group-addon > .form-control:focus-visible,
 .form-group-boxed > .input-upload > .input-group > .form-control:focus-visible { outline-color: transparent !important; }
-.form-group-boxed > .input-group:has(.form-control:focus-visible),
-.form-group-boxed > .input-upload > .input-group:has(.form-control:focus-visible) {
+/* ⚠ Come il kit (core.css:1429): l'anello solo da tastiera. Per un campo di testo il browser
+   rende vero :focus-visible anche al clic, quindi serve il :not(.focus-mouse) che il JS del kit
+   (utilita.js:690, focusFormMouse) mette al mousedown. Senza, al clic l'anello compariva sui box
+   con addon (trovato coi fotogrammi di sonda-motion-fotogrammi.mjs, 01/10). */
+.form-group-boxed > .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
+.form-group-boxed > .input-upload > .input-group:has(.form-control:focus-visible:not(.focus-mouse)) {
   outline: 3px solid #E47701; outline-offset: 0;
 }
 

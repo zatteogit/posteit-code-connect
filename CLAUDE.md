@@ -1530,6 +1530,11 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   famiglia.** Su `link` una scrittura ne cambiava sei, su `list` (17 varianti, stesso nome di
   layer) nessuna. Il test è controllato: una scrittura, una rilettura in **call pulita**,
   si conta quante varianti si sono mosse.
+  ⚠⚠ **E su `link` non c'è modo di differenziarle dall'API** (01/10, branch): sottolineatura, stile di testo e perfino un
+  nodo `label` **nuovo** al posto del vecchio sono tornati uguali su tutte e sei le varianti, e la prima scrittura ha
+  portato con sé le cinque che avevano lo stesso valore. Lo stato misto del file principale (hover sottolineato) l'API non
+  lo ricrea: *prima di scrivere uno stile su un set che propaga, si legge lo stato di tutte le sorelle e si verifica su una
+  sola variante in chiamata pulita; se propaga, ci si ferma e si fa a mano* (RESIDUI §134 q).
 
 ## Fatti del kit trasversali — non ri-derivare
 
