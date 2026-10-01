@@ -26548,3 +26548,8 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   33–57, uguale al valore, come già il `prefix-chevron` del campo di testo. 17 istanze in WIP, due annidate in
   `form-row` lette stantie e sbloccate col round-trip dei `characters`, poi 17 su 17 allineate. Le icone del campo di
   testo restano centrate: a riposo è lì che sta l'etichetta.
+- **Switch nella colonna di checkbox e radio** (dopo la prova dell'utente, che aveva staccato e rimpicciolito lo switch
+  in M19: testo a 36, ma pomello a 4,5 dall'etichetta e riga 32). Rifatta la copia staccata: controllo largo 28
+  (binario 28×12, pomello 16, stesse proporzioni del kit: il pomello sporge di 2 sopra e sotto), centrato sull'asse
+  della casella da 18 (centro a 14), testo a 36, 8 fra pomello ed etichetta, riga 28 come le `form-check`: passo
+  regolare 36 sulla pila. Componente di libreria non toccato. Didascalia, differenza e consiglio di M19 riscritti.
