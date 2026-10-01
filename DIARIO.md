@@ -26583,3 +26583,6 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   −5 usciva dalla colonna a xs (ora a 0); la data nativa alta 78; il margine del messaggio d'errore di gruppo annullato da
   una regola più tarda; l'hover `#4270E4` di «Applica» a 4,2:1 sul fondo del box; la scelta in box non selezionata senza
   contorno. ⚠ Lo scroll orizzontale di 6 px a xs è del kit: lo fa anche `form-01.shtml` così com'è.
+- **Interruttore del tema nella pagina di approfondimento** (richiesta dell'utente): «Tema scuro» accanto allo stato, con
+  lo switch della nuova UI (pomello 18, binario 28 × 14), ricordato fra le visite se il browser lo permette, e sul sistema
+  vince la scelta della persona. Il «campo dal vivo» resta sempre chiaro: il kit non ha un tema scuro.

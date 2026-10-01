@@ -155,6 +155,19 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
 .copia {{ font: 600 14px var(--font); background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; margin: 12px 0 }}
 .copia:focus-visible {{ outline: 3px solid #e47701; outline-offset: 2px }}
 #css-studio {{ max-height: 520px; overflow: auto }}
+/* interruttore del tema: lo switch della nuova UI (pomello 18, binario 28 × 14) */
+.testata {{ display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center }}
+.tema {{ display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none }}
+.tema input {{ position: absolute; opacity: 0; width: 1px; height: 1px }}
+.tema .leva {{ position: relative; width: 28px; height: 14px; border-radius: 999px; background: var(--line); transition: background .2s }}
+.tema .leva::after {{ content: ""; position: absolute; left: 0; top: -2px; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: var(--bg); border: 1px solid var(--accent); transition: left .2s }}
+.tema input:checked + .leva {{ background: var(--accent-soft) }}
+.tema input:checked + .leva::after {{ left: 10px; background: var(--accent) }}
+.tema input:focus-visible + .leva {{ outline: 3px solid #e47701; outline-offset: 4px }}
+@media (prefers-reduced-motion: reduce) {{ .tema .leva, .tema .leva::after {{ transition: none }} }}
+/* il campo dal vivo resta chiaro: il kit non ha un tema scuro, e un campo scuro sarebbe una resa che non esiste */
+.esemplare {{ --bg: #fbfbfd; --fg: #1a1c1e; --muted: #5d5e61; --line: #dcdde3; --panel: #f1f2f6; --accent: #0047bb; --accent-soft: #e6edf9; --err: #ba1b1b; --box: #f5f5f7; --boxline: #909194; color: var(--fg); color-scheme: light }}
 </style>
 <div class="wrap">
   <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li>{indice}<li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
@@ -162,7 +175,10 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
       <h1>{inline(titolo)}</h1>
-      <span class="stato">In prova, da validare dal gruppo di design</span>
+      <div class="testata">
+        <span class="stato">In prova, da validare dal gruppo di design</span>
+        <label class="tema"><input type="checkbox" id="tema-scuro" role="switch"><span class="leva" aria-hidden="true"></span>Tema scuro</label>
+      </div>
     </header>
     {ESEMPLARE}
     {corpo}
@@ -175,6 +191,14 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
   </main>
 </div>
 <script>
+// tema: la scelta della persona vince su quella del sistema, ed è ricordata (se il browser lo permette)
+(function () {{
+  const t = document.getElementById('tema-scuro'), r = document.documentElement
+  let salvato = null; try {{ salvato = localStorage.getItem('tema') }} catch (e) {{}}
+  const scuro = salvato ? salvato === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+  t.checked = scuro; r.setAttribute('data-theme', scuro ? 'dark' : 'light')
+  t.addEventListener('change', () => {{ const v = t.checked ? 'dark' : 'light'; r.setAttribute('data-theme', v); try {{ localStorage.setItem('tema', v) }} catch (e) {{}} }})
+}})()
 // stessa logica di focusFormMouse del kit (utilita.js:690)
 let daMouse = false
 document.addEventListener('mousedown', () => {{ daMouse = true }}, true)
