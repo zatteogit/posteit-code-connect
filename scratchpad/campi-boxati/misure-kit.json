@@ -3082,7 +3082,7 @@
      336,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -3115,7 +3115,7 @@
      336,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -3148,7 +3148,7 @@
      336,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",
@@ -3335,7 +3335,7 @@
      390,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -3368,7 +3368,7 @@
      390,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -3401,7 +3401,7 @@
      390,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",
@@ -3588,7 +3588,7 @@
      743,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -3621,7 +3621,7 @@
      743,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -3654,7 +3654,7 @@
      743,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",
@@ -3841,7 +3841,7 @@
      323,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -3874,7 +3874,7 @@
      323,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -3907,7 +3907,7 @@
      323,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",
@@ -4094,7 +4094,7 @@
      433,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -4127,7 +4127,7 @@
      433,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -4160,7 +4160,7 @@
      433,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",
@@ -4347,7 +4347,7 @@
      436,
      66
     ],
-    "bordo": "2px rgb(186, 27, 27)",
+    "bordo": "1px rgb(186, 27, 27)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Codice fiscale",
@@ -4380,7 +4380,7 @@
      436,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Data di emissione",
@@ -4413,7 +4413,7 @@
      436,
      66
     ],
-    "bordo": "2px rgb(0, 109, 54)",
+    "bordo": "1px rgb(0, 109, 54)",
     "raggio": "16px",
     "fondo": "rgb(245, 245, 247)",
     "label": "Numero cellulare",

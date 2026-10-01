@@ -1,0 +1,972 @@
+{
+ "320": [
+  {
+   "i": 0,
+   "id": "001b",
+   "classi": "",
+   "label": "Nome",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 1,
+   "id": "002b",
+   "classi": "",
+   "label": "Cognome",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 2,
+   "id": "s001b",
+   "classi": "has-error",
+   "label": "Errore - Codice fiscale",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 3,
+   "id": "s002b",
+   "classi": "has-warning",
+   "label": "Avviso - N. Patente",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 4,
+   "id": "s003b",
+   "classi": "has-success",
+   "label": "Validato - N. Documento",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 5,
+   "id": null,
+   "classi": "",
+   "label": "Sesso",
+   "tipo": "-",
+   "addon": "",
+   "box": [
+    262,
+    28
+   ],
+   "f": [
+    "non misurato"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "009",
+   "classi": "",
+   "label": "Cittadinanza",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 7,
+   "id": "007",
+   "classi": "disabled",
+   "label": "Città di residenza",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 8,
+   "id": "003a",
+   "classi": "",
+   "label": "Telefono fisso",
+   "tipo": "input:tel",
+   "addon": "+39",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 9,
+   "id": "a003a",
+   "classi": "has-success",
+   "label": "Validato - Telefono fisso",
+   "tipo": "input:tel",
+   "addon": "+39",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 10,
+   "id": "003bb",
+   "classi": "disabled",
+   "label": "Telefono fisso certificato",
+   "tipo": "input:tel",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 11,
+   "id": "phone01a",
+   "classi": "",
+   "label": "Telefono fisso",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 12,
+   "id": "phoneuff01a",
+   "classi": "has-warning",
+   "label": "Avviso - Telefono ufficio",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 13,
+   "id": "datex-01-02",
+   "classi": "",
+   "label": "Dati extra",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 14,
+   "id": "datex-d01",
+   "classi": "has-error",
+   "label": "Errore - Dati extra 2",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 15,
+   "id": "004a",
+   "classi": "",
+   "label": "Importo parziale 1",
+   "tipo": "input:number",
+   "addon": "€",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 16,
+   "id": "004b",
+   "classi": "disabled",
+   "label": "Importo totale 1",
+   "tipo": "input:number",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 17,
+   "id": "005a",
+   "classi": "",
+   "label": "Importo parziale 2",
+   "tipo": "input:number",
+   "addon": "€+input-group-addon-decimals",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 18,
+   "id": "005b",
+   "classi": "disabled",
+   "label": "Importo totale 2",
+   "tipo": "input:number",
+   "addon": "input-group-addon-disabled+input-group-addon-disabled input-group-addon-decimals",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 19,
+   "id": "006",
+   "classi": "",
+   "label": "Data di conferma",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 20,
+   "id": "005",
+   "classi": "disabled",
+   "label": "Data di nascita",
+   "tipo": "input:text",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 21,
+   "id": "password-01",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 22,
+   "id": "password-02",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 23,
+   "id": "geoloc-01",
+   "classi": "",
+   "label": "Localizzami",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 24,
+   "id": "geoloc-02",
+   "classi": "disabled",
+   "label": "Localizzami",
+   "tipo": "input:text",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 25,
+   "id": "inline-email-01",
+   "classi": "",
+   "label": "Indirizzo Email",
+   "tipo": "input:email",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 26,
+   "id": "inline-password-01",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 27,
+   "id": "inline-email-02",
+   "classi": "disabled",
+   "label": "Indirizzo Email",
+   "tipo": "input:email",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 28,
+   "id": "datex-01-001fil",
+   "classi": "",
+   "label": "Carica il documento",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 29,
+   "id": "datex-01-002fil",
+   "classi": "",
+   "label": "Carica il documento",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 30,
+   "id": "select-010",
+   "classi": "",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 31,
+   "id": "select-008",
+   "classi": "disabled",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 32,
+   "id": "select-009",
+   "classi": "has-error",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    262,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 33,
+   "id": "campo-textarea-01",
+   "classi": "",
+   "label": "Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    262,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 34,
+   "id": "campo-textarea-02",
+   "classi": "has-error",
+   "label": "Errore - Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    262,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 35,
+   "id": "campo-textarea-03",
+   "classi": "has-success",
+   "label": "Validato - Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    262,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 36,
+   "id": "campo-textarea-04",
+   "classi": "disabled",
+   "label": "Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    262,
+    186
+   ],
+   "f": []
+  }
+ ],
+ "640": [
+  {
+   "i": 0,
+   "id": "001b",
+   "classi": "",
+   "label": "Nome",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 1,
+   "id": "002b",
+   "classi": "",
+   "label": "Cognome",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 2,
+   "id": "s001b",
+   "classi": "has-error",
+   "label": "Errore - Codice fiscale",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 3,
+   "id": "s002b",
+   "classi": "has-warning",
+   "label": "Avviso - N. Patente",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 4,
+   "id": "s003b",
+   "classi": "has-success",
+   "label": "Validato - N. Documento",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 5,
+   "id": null,
+   "classi": "",
+   "label": "Sesso",
+   "tipo": "-",
+   "addon": "",
+   "box": [
+    582,
+    28
+   ],
+   "f": [
+    "non misurato"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "009",
+   "classi": "",
+   "label": "Cittadinanza",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 7,
+   "id": "007",
+   "classi": "disabled",
+   "label": "Città di residenza",
+   "tipo": "input:text",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 8,
+   "id": "003a",
+   "classi": "",
+   "label": "Telefono fisso",
+   "tipo": "input:tel",
+   "addon": "+39",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 9,
+   "id": "a003a",
+   "classi": "has-success",
+   "label": "Validato - Telefono fisso",
+   "tipo": "input:tel",
+   "addon": "+39",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 10,
+   "id": "003bb",
+   "classi": "disabled",
+   "label": "Telefono fisso certificato",
+   "tipo": "input:tel",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 11,
+   "id": "phone01a",
+   "classi": "",
+   "label": "Telefono fisso",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 12,
+   "id": "phoneuff01a",
+   "classi": "has-warning",
+   "label": "Avviso - Telefono ufficio",
+   "tipo": "input:text",
+   "addon": "input-group-addon-prefix",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 13,
+   "id": "datex-01-02",
+   "classi": "",
+   "label": "Dati extra",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 14,
+   "id": "datex-d01",
+   "classi": "has-error",
+   "label": "Errore - Dati extra 2",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 15,
+   "id": "004a",
+   "classi": "",
+   "label": "Importo parziale 1",
+   "tipo": "input:number",
+   "addon": "€",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 16,
+   "id": "004b",
+   "classi": "disabled",
+   "label": "Importo totale 1",
+   "tipo": "input:number",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 17,
+   "id": "005a",
+   "classi": "",
+   "label": "Importo parziale 2",
+   "tipo": "input:number",
+   "addon": "€+input-group-addon-decimals",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 18,
+   "id": "005b",
+   "classi": "disabled",
+   "label": "Importo totale 2",
+   "tipo": "input:number",
+   "addon": "input-group-addon-disabled+input-group-addon-disabled input-group-addon-decimals",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 19,
+   "id": "006",
+   "classi": "",
+   "label": "Data di conferma",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 20,
+   "id": "005",
+   "classi": "disabled",
+   "label": "Data di nascita",
+   "tipo": "input:text",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 21,
+   "id": "password-01",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 22,
+   "id": "password-02",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 23,
+   "id": "geoloc-01",
+   "classi": "",
+   "label": "Localizzami",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 24,
+   "id": "geoloc-02",
+   "classi": "disabled",
+   "label": "Localizzami",
+   "tipo": "input:text",
+   "addon": "input-group-addon-disabled",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 25,
+   "id": "inline-email-01",
+   "classi": "",
+   "label": "Indirizzo Email",
+   "tipo": "input:email",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 26,
+   "id": "inline-password-01",
+   "classi": "",
+   "label": "Password",
+   "tipo": "input:password",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 27,
+   "id": "inline-email-02",
+   "classi": "disabled",
+   "label": "Indirizzo Email",
+   "tipo": "input:email",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 28,
+   "id": "datex-01-001fil",
+   "classi": "",
+   "label": "Carica il documento",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 29,
+   "id": "datex-01-002fil",
+   "classi": "",
+   "label": "Carica il documento",
+   "tipo": "input:text",
+   "addon": "icona",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 30,
+   "id": "select-010",
+   "classi": "",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 31,
+   "id": "select-008",
+   "classi": "disabled",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 32,
+   "id": "select-009",
+   "classi": "has-error",
+   "label": "Etichetta",
+   "tipo": "select:select-one",
+   "addon": "",
+   "box": [
+    582,
+    66
+   ],
+   "f": []
+  },
+  {
+   "i": 33,
+   "id": "campo-textarea-01",
+   "classi": "",
+   "label": "Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    582,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 34,
+   "id": "campo-textarea-02",
+   "classi": "has-error",
+   "label": "Errore - Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    582,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 35,
+   "id": "campo-textarea-03",
+   "classi": "has-success",
+   "label": "Validato - Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    582,
+    186
+   ],
+   "f": []
+  },
+  {
+   "i": 36,
+   "id": "campo-textarea-04",
+   "classi": "disabled",
+   "label": "Note aggiuntive",
+   "tipo": "textarea:textarea",
+   "addon": "",
+   "box": [
+    582,
+    186
+   ],
+   "f": []
+  }
+ ]
+}
