@@ -60,7 +60,8 @@
      ------------------------------------------------------------------------ */
   function iconaEtichetta(l, tipo) {
     if (!l) return;
-    var vecchia = l.querySelector('.icon[data-stato]'); if (vecchia) vecchia.remove();
+    // toglie anche l'icona di stato scritta nel markup (img input-state-*), non solo quella messa da qui
+    $$('.icon', l).forEach(function (ic) { if (ic.hasAttribute('data-stato') || ic.querySelector('img[src*="input-state-"]')) ic.remove(); });
     if (!tipo) return;
     var s = document.createElement('span'); s.className = 'icon'; s.setAttribute('data-stato', tipo);
     var i = document.createElement('img'); i.src = ICONE[tipo]; i.alt = tipo === 'errore' ? 'Errore:' : 'Valido:';
@@ -212,7 +213,7 @@
      da data-autocomplete. Frecce per muoversi, Invio per scegliere, Esc per
      chiudere (una seconda Esc svuota). Il numero di risultati si annuncia.
      ------------------------------------------------------------------------ */
-  function normalizza(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function normalizza(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function iniziaAutocomplete(c) {
     var fonte = document.getElementById(c.dataset.autocomplete);
     var voci = fonte ? JSON.parse(fonte.textContent) : [];

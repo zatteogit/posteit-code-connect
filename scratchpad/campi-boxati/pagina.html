@@ -43,23 +43,6 @@ a { color: var(--accent) }
 /* esemplare dal vivo */
 .esemplare { background: var(--panel); border-radius: 12px; padding: 24px; margin-top: 32px }
 .esemplare h2 { border: 0; margin-top: 0; padding-top: 0 }
-.campi { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 16px }
-.fg { position: relative; padding-bottom: 24px }
-.fc { width: 100%; height: 66px; border: 1px solid var(--boxline); border-radius: 16px; background: var(--box); color: var(--fg);
-       font: 16px/24px var(--font); padding: 32px 16px 8px; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out; outline: none }
-.fg label { position: absolute; left: 17px; top: 21px; font: 16px/24px var(--font); color: var(--muted); transition: .2s ease-out; pointer-events: none;
-            max-width: calc(100% - 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 8px; align-items: center }
-.fc:focus + label, .fc:not(:placeholder-shown) + label, .pre label { top: 9px; font-size: 14px; line-height: 20px }
-.fc:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
-/* come il kit (utilita.js:690 focusFormMouse + core.css:1437): l'anello solo da tastiera. Per un campo di testo il
-   browser considera :focus-visible anche il clic, quindi serve la classe .focus-mouse messa al mousedown */
-.fc:focus-visible:not(.focus-mouse) { outline: 3px solid #e47701; outline-offset: 0 }
-.fg small { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted) }
-.err .fc { border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err) } .err label { color: var(--err) }
-.ico { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--err); color: var(--bg); font: 700 10px/1 var(--font) }
-.pre .pref { position: absolute; left: 17px; top: 33px; font: 16px/24px var(--font); padding-right: 10px; border-right: 1px solid var(--line) }
-.pre .fc { padding-left: 82px }
-@media (prefers-reduced-motion: reduce) { .fc, .fg label { transition: none } }
 details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 .copia { font: 600 14px var(--font); background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; margin: 12px 0 }
 .copia:focus-visible { outline: 3px solid #e47701; outline-offset: 2px }
@@ -75,11 +58,12 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 .tema input:checked + .leva::after { left: 10px; background: var(--accent) }
 .tema input:focus-visible + .leva { outline: 3px solid #e47701; outline-offset: 4px }
 @media (prefers-reduced-motion: reduce) { .tema .leva, .tema .leva::after { transition: none } }
-/* il campo dal vivo resta chiaro: il kit non ha un tema scuro, e un campo scuro sarebbe una resa che non esiste */
-.esemplare { --bg: #fbfbfd; --fg: #1a1c1e; --muted: #5d5e61; --line: #dcdde3; --panel: #f1f2f6; --accent: #0047bb; --accent-soft: #e6edf9; --err: #ba1b1b; --box: #f5f5f7; --boxline: #909194; color: var(--fg); color-scheme: light }
+.vai { display: inline-block; font-weight: 600; background: var(--accent); color: var(--bg); text-decoration: none; padding: 10px 20px; border-radius: 999px }
+.vai:hover { text-decoration: underline }
+.vai:focus-visible { outline: 3px solid #e47701; outline-offset: 2px }
 </style>
 <div class="wrap">
-  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li><li><a href="#0-piano-degli-interventi">0. Piano degli interventi</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</a></li><li><a href="#10-importi-01-10">10. Importi (01/10)</a></li><li><a href="#11-casistiche-dei-campi-01-10">11. Casistiche dei campi (01/10)</a></li><li><a href="#12-anello-di-fuoco-sui-box-con-addon-correzione-01-10">12. Anello di fuoco sui box con addon: correzione (01/10)</a></li><li><a href="#13-il-pacchetto-pronto-da-innestare-01-10">13. Il pacchetto pronto da innestare (01/10)</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
+  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il modulo, dal vivo</a></li><li><a href="#0-piano-degli-interventi">0. Piano degli interventi</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</a></li><li><a href="#10-importi-01-10">10. Importi (01/10)</a></li><li><a href="#11-casistiche-dei-campi-01-10">11. Casistiche dei campi (01/10)</a></li><li><a href="#12-anello-di-fuoco-sui-box-con-addon-correzione-01-10">12. Anello di fuoco sui box con addon: correzione (01/10)</a></li><li><a href="#13-il-pacchetto-pronto-da-innestare-01-10">13. Il pacchetto pronto da innestare (01/10)</a></li><li><a href="#14-javascript-nuovo-01-10">14. JavaScript nuovo (01/10)</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
   <main>
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
@@ -91,14 +75,9 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
     </header>
     
 <section class="esemplare" aria-labelledby="esemplare-t">
-  <h2 id="esemplare-t">Il campo, dal vivo</h2>
-  <p>Gli stessi numeri del foglio di studio, ridotti all’essenziale: prova a fare clic o a usare il tasto Tab. L’etichetta sale in 200 ms, il bordo cambia in 150 ms; con «riduci movimento» attivo i cambi sono immediati.</p>
-  <div class="campi">
-    <div class="fg"><input class="fc" id="e1" placeholder=" "><label for="e1">Comune di nascita</label><small>Campo vuoto: l’etichetta sta al centro</small></div>
-    <div class="fg"><input class="fc" id="e2" placeholder=" " value="12/05/2014"><label for="e2">Data di nascita</label><small>Formato gg/mm/aaaa</small></div>
-    <div class="fg err"><input class="fc" id="e3" placeholder=" " value="BNCFNC14E52" aria-describedby="e3n"><label for="e3"><span class="ico" aria-hidden="true">!</span>Codice fiscale</label><small id="e3n">Il codice fiscale deve avere 16 caratteri</small></div>
-    <div class="fg pre"><span class="pref">+39 <span aria-hidden="true">⌄</span></span><input class="fc" id="e4" placeholder=" " value="3771234567"><label for="e4">Telefono cellulare</label><small>Prefisso a tendina: etichetta sempre alzata</small></div>
-  </div>
+  <h2 id="esemplare-t">Il modulo, dal vivo</h2>
+  <p>Tutti i campi della nuova UI stanno in una pagina a sé, con il CSS, il JavaScript e le icone del kit: dati personali, contatti, importi, date e calendario, autocomplete, caricamento, codice a caselle, scelte, consensi. Si compila, si invia e mostra gli errori come farà il sito.</p>
+  <p><a class="vai" href="https://claude.ai/artifact/GT616fJre4XtbQF4n4YBRU" target="_blank" rel="noopener">Apri il modulo di prova</a></p>
 </section>
     <p><strong>Stato: in prova, da validare dal gruppo di design.</strong> Questo documento non chiede di cambiare il kit adesso: dice che cosa servirebbe per farlo, quando e se la proposta passa. Il kit non è stato modificato. Tutto ciò che è proposto è stato provato con un foglio di studio caricato in coda a <code>core.min.css</code> e misurato nel browser.</p>
 <div class="scroll"><table><thead><tr><th>che cosa</th><th>dove</th></tr></thead><tbody><tr><td>foglio di studio (la proposta, commentata regola per regola)</td><td><code>scratchpad/campi-boxati/boxed.css</code></td></tr><tr><td>inventario completo delle differenze dal kit (60 voci, con il perché)</td><td><code>scratchpad/campi-boxati/INVENTARIO.md</code></td></tr><tr><td>verbale dei giri di prova</td><td><code>scratchpad/campi-boxati/README.md</code></td></tr><tr><td>componenti e documentazione Figma</td><td>branch <code>ML60V51le35kRiRZKb0O2u</code> della UI Library, page <strong>WIP</strong></td></tr><tr><td>sonde e stress test</td><td><code>scratchpad/campi-boxati/*.mjs</code>, <code>combinazioni.py</code>, <code>provino.py</code></td></tr></tbody></table></div>
@@ -194,6 +173,8 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 <p>Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche al clic, perché per un campo di testo <code>:focus-visible</code> è vero anche col mouse. La regola del box ora è <code>.input-group:has(.form-control:focus-visible:not(.focus-mouse))</code>, come quella del kit sul campo nudo: la classe <code>.focus-mouse</code> la mette già il JavaScript del kit al <code>mousedown</code>.</p>
 <h2 id="13-il-pacchetto-pronto-da-innestare-01-10">13. Il pacchetto pronto da innestare (01/10)</h2>
 <p><code>consegna/nuova-ui-moduli/</code>: il foglio di produzione (<code>form-boxed.css</code>, il foglio di studio con le decisioni consigliate applicate), un modulo completo di tutti gli elementi (<code>pills-light-genericform-boxed.html</code>), la pagina d’esempio (<code>form-boxed.shtml</code>, stesso guscio di <code>form-01</code>), uno script facoltativo e il README con istruzioni, markup nuovo, decisioni applicate e verifica (5 larghezze, anello solo da tastiera, axe 0 violazioni).</p>
+<h2 id="14-javascript-nuovo-01-10">14. JavaScript nuovo (01/10)</h2>
+<p>Su richiesta dell’utente («se c’è bisogno di JS nuovo, fallo») <code>form-boxed.js</code> ha ora i comportamenti che il §11 dava come «JavaScript nuovo»: validazione all’invio con riepilogo, contatore, autocomplete (APG Combobox), calendario con date chiuse e consigliate (APG Date Picker Dialog), codice a caselle, codice sconto, chiusura del messaggio. Senza dipendenze, attivati da attributi, verificati in <code>consegna/nuova-ui-moduli/verifica-js.mjs</code> (38/38, axe 0). Da fare prima della produzione: prove con lettori di schermo veri e validazione lato server.</p>
     <h2 id="foglio">Il foglio di studio</h2>
     <p>Il file intero, così com’è nel repository (<code>scratchpad/campi-boxati/boxed.css</code>). Ogni regola dice in un commento quale difetto chiude.</p>
     <button class="copia" type="button" id="copia">Copia il foglio</button>
@@ -746,12 +727,6 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   t.checked = scuro; r.setAttribute('data-theme', scuro ? 'dark' : 'light')
   t.addEventListener('change', () => { const v = t.checked ? 'dark' : 'light'; r.setAttribute('data-theme', v); try { localStorage.setItem('tema', v) } catch (e) {} })
 })()
-// stessa logica di focusFormMouse del kit (utilita.js:690)
-let daMouse = false
-document.addEventListener('mousedown', () => { daMouse = true }, true)
-document.addEventListener('keydown', () => { daMouse = false }, true)
-document.addEventListener('focusin', e => { if (daMouse) e.target.classList.add('focus-mouse') })
-document.addEventListener('focusout', e => { e.target.classList.remove('focus-mouse') })
 document.getElementById('copia').addEventListener('click', async (e) => {
   const testo = document.querySelector('#css-studio code').textContent, b = e.currentTarget
   try { await navigator.clipboard.writeText(testo); b.textContent = 'Copiato' }

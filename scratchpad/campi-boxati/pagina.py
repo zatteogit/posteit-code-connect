@@ -79,14 +79,9 @@ indice = ''.join(f'<li><a href="#{a}">{inline(t)}</a></li>' for a, t in toc)
 
 ESEMPLARE = '''
 <section class="esemplare" aria-labelledby="esemplare-t">
-  <h2 id="esemplare-t">Il campo, dal vivo</h2>
-  <p>Gli stessi numeri del foglio di studio, ridotti all’essenziale: prova a fare clic o a usare il tasto Tab. L’etichetta sale in 200 ms, il bordo cambia in 150 ms; con «riduci movimento» attivo i cambi sono immediati.</p>
-  <div class="campi">
-    <div class="fg"><input class="fc" id="e1" placeholder=" "><label for="e1">Comune di nascita</label><small>Campo vuoto: l’etichetta sta al centro</small></div>
-    <div class="fg"><input class="fc" id="e2" placeholder=" " value="12/05/2014"><label for="e2">Data di nascita</label><small>Formato gg/mm/aaaa</small></div>
-    <div class="fg err"><input class="fc" id="e3" placeholder=" " value="BNCFNC14E52" aria-describedby="e3n"><label for="e3"><span class="ico" aria-hidden="true">!</span>Codice fiscale</label><small id="e3n">Il codice fiscale deve avere 16 caratteri</small></div>
-    <div class="fg pre"><span class="pref">+39 <span aria-hidden="true">⌄</span></span><input class="fc" id="e4" placeholder=" " value="3771234567"><label for="e4">Telefono cellulare</label><small>Prefisso a tendina: etichetta sempre alzata</small></div>
-  </div>
+  <h2 id="esemplare-t">Il modulo, dal vivo</h2>
+  <p>Tutti i campi della nuova UI stanno in una pagina a sé, con il CSS, il JavaScript e le icone del kit: dati personali, contatti, importi, date e calendario, autocomplete, caricamento, codice a caselle, scelte, consensi. Si compila, si invia e mostra gli errori come farà il sito.</p>
+  <p><a class="vai" href="https://claude.ai/artifact/GT616fJre4XtbQF4n4YBRU" target="_blank" rel="noopener">Apri il modulo di prova</a></p>
 </section>'''
 
 pagina = f'''<title>Campi boxed per il kit HTML</title>
@@ -134,23 +129,6 @@ a {{ color: var(--accent) }}
 /* esemplare dal vivo */
 .esemplare {{ background: var(--panel); border-radius: 12px; padding: 24px; margin-top: 32px }}
 .esemplare h2 {{ border: 0; margin-top: 0; padding-top: 0 }}
-.campi {{ display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 16px }}
-.fg {{ position: relative; padding-bottom: 24px }}
-.fc {{ width: 100%; height: 66px; border: 1px solid var(--boxline); border-radius: 16px; background: var(--box); color: var(--fg);
-       font: 16px/24px var(--font); padding: 32px 16px 8px; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out; outline: none }}
-.fg label {{ position: absolute; left: 17px; top: 21px; font: 16px/24px var(--font); color: var(--muted); transition: .2s ease-out; pointer-events: none;
-            max-width: calc(100% - 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 8px; align-items: center }}
-.fc:focus + label, .fc:not(:placeholder-shown) + label, .pre label {{ top: 9px; font-size: 14px; line-height: 20px }}
-.fc:focus {{ border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }}
-/* come il kit (utilita.js:690 focusFormMouse + core.css:1437): l'anello solo da tastiera. Per un campo di testo il
-   browser considera :focus-visible anche il clic, quindi serve la classe .focus-mouse messa al mousedown */
-.fc:focus-visible:not(.focus-mouse) {{ outline: 3px solid #e47701; outline-offset: 0 }}
-.fg small {{ display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted) }}
-.err .fc {{ border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err) }} .err label {{ color: var(--err) }}
-.ico {{ display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--err); color: var(--bg); font: 700 10px/1 var(--font) }}
-.pre .pref {{ position: absolute; left: 17px; top: 33px; font: 16px/24px var(--font); padding-right: 10px; border-right: 1px solid var(--line) }}
-.pre .fc {{ padding-left: 82px }}
-@media (prefers-reduced-motion: reduce) {{ .fc, .fg label {{ transition: none }} }}
 details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
 .copia {{ font: 600 14px var(--font); background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; margin: 12px 0 }}
 .copia:focus-visible {{ outline: 3px solid #e47701; outline-offset: 2px }}
@@ -166,11 +144,12 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
 .tema input:checked + .leva::after {{ left: 10px; background: var(--accent) }}
 .tema input:focus-visible + .leva {{ outline: 3px solid #e47701; outline-offset: 4px }}
 @media (prefers-reduced-motion: reduce) {{ .tema .leva, .tema .leva::after {{ transition: none }} }}
-/* il campo dal vivo resta chiaro: il kit non ha un tema scuro, e un campo scuro sarebbe una resa che non esiste */
-.esemplare {{ --bg: #fbfbfd; --fg: #1a1c1e; --muted: #5d5e61; --line: #dcdde3; --panel: #f1f2f6; --accent: #0047bb; --accent-soft: #e6edf9; --err: #ba1b1b; --box: #f5f5f7; --boxline: #909194; color: var(--fg); color-scheme: light }}
+.vai {{ display: inline-block; font-weight: 600; background: var(--accent); color: var(--bg); text-decoration: none; padding: 10px 20px; border-radius: 999px }}
+.vai:hover {{ text-decoration: underline }}
+.vai:focus-visible {{ outline: 3px solid #e47701; outline-offset: 2px }}
 </style>
 <div class="wrap">
-  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li>{indice}<li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
+  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il modulo, dal vivo</a></li>{indice}<li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
   <main>
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
@@ -199,12 +178,6 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
   t.checked = scuro; r.setAttribute('data-theme', scuro ? 'dark' : 'light')
   t.addEventListener('change', () => {{ const v = t.checked ? 'dark' : 'light'; r.setAttribute('data-theme', v); try {{ localStorage.setItem('tema', v) }} catch (e) {{}} }})
 }})()
-// stessa logica di focusFormMouse del kit (utilita.js:690)
-let daMouse = false
-document.addEventListener('mousedown', () => {{ daMouse = true }}, true)
-document.addEventListener('keydown', () => {{ daMouse = false }}, true)
-document.addEventListener('focusin', e => {{ if (daMouse) e.target.classList.add('focus-mouse') }})
-document.addEventListener('focusout', e => {{ e.target.classList.remove('focus-mouse') }})
 document.getElementById('copia').addEventListener('click', async (e) => {{
   const testo = document.querySelector('#css-studio code').textContent, b = e.currentTarget
   try {{ await navigator.clipboard.writeText(testo); b.textContent = 'Copiato' }}

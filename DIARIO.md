@@ -26596,3 +26596,15 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - `verifica-js.mjs`: 38/38 a 1024 e 414, axe 0 con riepilogo, elenco e calendario aperti. Trovati nel giro: la
   validazione cadeva sulle checkbox (cercava un `.form-group` che le `.form-check` non hanno) e, con l'eccezione, il
   modulo partiva verso `/` — il `formaction="#"` del kit risolve sulla radice; colonne del calendario disuguali a 414.
+
+### 01/10 (19) — Il modulo diviso dalla spiegazione
+
+- Richiesta dell'utente: «dividi il form dallo spiegone e mettimi tutti i campi». Il modulo completo è ora un artifact a
+  sé (https://claude.ai/artifact/GT616fJre4XtbQF4n4YBRU), costruito dalla pagina del pacchetto con gli include risolti e
+  con il CSS, il JavaScript, i font e le icone VERI del kit (86 file, 4,9 MB, percorsi resi relativi, url() dei CSS
+  riscritti). L'invio è gestito nella pagina (l'artifact non può inviare): senza errori dice «Tutti i campi sono corretti».
+  La pagina di spiegazione perde la demo a 4 campi e la sostituisce col collegamento.
+- Copia locale in `scratchpad/campi-boxati/modulo/` (solo `index.html` in git; le risorse sono copie del kit).
+- Trovati nel giro: due icone d'errore sul codice fiscale (lo script toglieva solo la propria, non quella del markup) e
+  la classe dei diacritici dell'autocomplete scritta con caratteri letterali, che si rompe su una pagina servita senza
+  dichiarare la codifica: ora è con gli escape `̀-ͯ`.

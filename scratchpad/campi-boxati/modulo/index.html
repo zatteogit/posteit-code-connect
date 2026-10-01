@@ -1,0 +1,1288 @@
+<title>Modulo di prova Poste.it</title>
+<meta name="description" content="Il modulo completo nella nuova UI degli elementi di modulo, con il CSS e il JavaScript del kit.">
+<link type="text/css" rel="stylesheet" href="assets-da/vendor/accessible-slick/css/slick.min.css">
+<link type="text/css" rel="stylesheet" href="assets-da/vendor/accessible-slick/css/accessible-slick-theme.min.css">
+<link type="text/css" rel="stylesheet" href="assets-da/vendor/bootstrap/css/bootstrap.min.css">
+<link type="text/css" rel="stylesheet" href="assets-da/core/css/core.min.css">
+<link type="text/css" rel="stylesheet" href="assets-da/core/css/form-boxed.css">
+<style>
+:root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
+body { background: #fdfdfd; }
+.fascia-prova { background: var(--fascia-fondo); color: var(--fascia-testo); font: 400 0.875rem/1.25rem Inter, system-ui, sans-serif;
+  padding: 0.625rem 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; }
+.fascia-prova strong { font-weight: 600; }
+.fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
+.fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+</style>
+<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>
+<nav id="skiplink" aria-label="Navigazione di pagina"><ul>
+        <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
+        principale</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#assistenza-side">Passa all'help</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer di pagina</a></li>
+    </ul></nav>
+  <header>
+        <!-- Content Navbar-->
+        <div class="content" id="content-navbar">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="content-navbar-wrap">
+  <div class="row">
+    <div class="col-sm-12">
+      <nav class="navbar navbar-default navbar-flow" id="nav-def-app"
+        aria-label="barra di navigazione: menu e ricerca del sito, assistenza">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header justify-content-sm-end">
+          <!-- <div class="navbar-wrap w-100 justify-content-start hidden-xs">&nbsp;</div> -->
+          <div class="navbar-wrap">
+            <a class="navbar-brand" href="/" title="Torna a Poste.it">
+              <img id="logo" alt="Logo PosteItaliane" src="assets-da/core/img/loghi/logo-poste-italiane.png"
+                srcset="assets-da/core/img/loghi/logo-poste-italiane@2x.png 2x">
+            </a>
+          </div>
+          <div class="navbar-wrap w-100 justify-content-end">
+            <ul class="nav navbar-nav text-right">
+              <li>
+                <button class="navbar-object offcanvas-toggle" aria-label="assistenza" aria-controls="assistenza-side"
+                  aria-expanded="false" aria-haspopup="true" data-menu-pnl="assistenza-default-panel">
+                  <span class="icon">
+                    <svg focusable="false">
+                      <meta charset="utf-8">
+<title>Help online</title>
+                      <use xlink:href="assets-da/core/img/iconset/sprite.svg#028a-help-m"></use>
+                    </svg>
+                  </span>
+                  <span class="obj-label"><span class="sr-xs-only sr-sm-only">Assistenza</span></span>
+                </button>
+              </li>
+              <li>
+                <a class="navbar-object" href="/pages/posteit/home.shtml" title="Chiudi">
+                  <span class="icon">
+                    <svg focusable="false">
+                      <meta charset="utf-8">
+<title>Chiudi</title>
+                      <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                    </svg>
+                  </span><span class="obj-label"><span class="sr-xs-only sr-sm-only">Chiudi</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="accessibility-anchor" tabindex="-1">
+
+        <h1 id="form-label-1" class="sr-only">Richiesta carta - modulo di esempio nella nuova UI degli elementi di modulo</h1>
+        <div class="content concept-app display-pop" id="content-abstract">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12 hidden-sm hidden-xs">
+                          <ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">
+                            <li>
+                              <a href="#" title="Home privati">
+                                <span>Home privati</span>
+                              </a>
+                            </li>
+                            <li class="active" aria-current="page"><span>Richiesta carta</span></li>
+                          </ol>
+                        </div>
+                      </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="abstract">
+                                <div class="abstract-heading">
+                                    <h1 class="clearfix">Richiesta carta</h1>
+                                    <!--
+                                    <span class="abstract-subtitle">Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.</span>
+                                    -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content mb-4" id="content-stepper">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row mt-sm-5">
+                        <div class="col-lg-10 col-lg-push-1">
+                            <div class="stepper">
+    <p id="labl-for-stepper" class="fs-small">Creazione account: <span class="fs-large fw-bold">1</span>&nbsp;di&nbsp;<span>5</span></p>
+    <div class="progress progress-multiple progress-rounded">
+        <div aria-labelledby="labl-for-stepper" id="progessbar-stepper" aria-label="Avanzamento del lorem ipsum dolor" class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width: 20%;">
+            Sei allo step Lorem ipsum sic
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content-main">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xs-12 col-lg-10 col-lg-push-1 col-structure">
+                            <div id="main">
+
+                                <div class="row">
+  
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <form id="form-1" class="form-ui-boxed" aria-labelledby="form-label-1" novalidate data-valida>
+                                                <div class="col-sm-12">
+                                                    <!-- ==========================================================================
+     Modulo completo nella nuova UI degli elementi di modulo (form-boxed.css).
+     IN PROVA, DA VALIDARE DAL GRUPPO DI DESIGN.
+     Si include dentro un <form class="form-ui-boxed" novalidate>: v. la pagina
+     pages/posteit-area/form-generic/form-boxed.shtml.
+     Ogni sezione mostra uno o più elementi; gli stati (errore, attenzione,
+     valido, disabilitato, sola lettura) sono messi su dati verosimili.
+     ========================================================================== -->
+
+<!-- Riepilogo degli errori: in cima al modulo, ogni voce porta al campo -->
+<div class="row">
+    <div class="col-sm-12">
+        <div role="alert" class="box-advice box-messages box-messages-large box-danger mb-4" id="riepilogo-errori" tabindex="-1" data-riepilogo-errori>
+            <div class="box-heading">
+                <h2 class="h3 mt-0"><span class="icon icon-round icon-round-danger">
+                    <svg focusable="false" aria-hidden="true">
+                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#003a-error-m"
+                            href="assets-da/core/img/iconset/sprite.svg#003a-error-m"></use>
+                    </svg>
+                </span> <span data-riepilogo-titolo>Controlla 2 campi</span></h2>
+            </div>
+            <div class="box-body">
+                <ul class="mb-0">
+                    <li><a href="#codice-fiscale">Il codice fiscale deve avere 16 caratteri</a></li>
+                    <li><a href="#importo-euro">Inserisci l’importo da versare</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 1. Dati personali ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Dati personali</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="nome">Nome</label>
+                    <input type="text" class="form-control" id="nome" placeholder="" value="Mario" autocomplete="given-name" required data-errore-richiesto="Inserisci il nome">
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="cognome">Cognome</label>
+                    <input type="text" class="form-control" id="cognome" placeholder="" autocomplete="family-name" required data-errore-richiesto="Inserisci il cognome">
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed has-error">
+                    <label class="control-label" for="codice-fiscale">
+                        <span class="icon">
+                            <img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:">
+                        </span>
+                        Codice fiscale</label>
+                    <input type="text" class="form-control" id="codice-fiscale" placeholder="" value="RSSMRA80A01H50"
+                        maxlength="16" autocomplete="off" spellcheck="false" required data-lunghezza="16"
+                        data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri" aria-invalid="true" aria-describedby="codice-fiscale-errore">
+                    <span class="help-block" id="codice-fiscale-errore">Il codice fiscale deve avere 16 caratteri</span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <span class="label-like control-label stable" id="cittadinanza-etichetta">Cittadinanza</span>
+                    <p class="form-control-static" aria-describedby="cittadinanza-etichetta cittadinanza-nota">Italiana</p>
+                    <small class="note" id="cittadinanza-nota">Dal tuo profilo</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Una data che si conosce: tre campi, non un calendario -->
+                <fieldset class="form-fieldset-boxed" aria-describedby="nascita-nota">
+                    <legend>Data di nascita</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-2">
+                            <label class="control-label" for="nascita-giorno">Giorno</label>
+                            <input type="text" class="form-control" id="nascita-giorno" placeholder="" value="27"
+                                inputmode="numeric" maxlength="2" autocomplete="bday-day">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-2">
+                            <label class="control-label" for="nascita-mese">Mese</label>
+                            <input type="text" class="form-control" id="nascita-mese" placeholder="" value="3"
+                                inputmode="numeric" maxlength="2" autocomplete="bday-month">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="nascita-anno">Anno</label>
+                            <input type="text" class="form-control" id="nascita-anno" placeholder="" value="1980"
+                                inputmode="numeric" maxlength="4" autocomplete="bday-year">
+                        </div>
+                    </div>
+                    <small class="note" id="nascita-nota">Per esempio 27 3 1980</small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <div class="select-wrapper">
+                        <label for="provincia" class="control-label stable">Provincia di residenza</label>
+                        <select class="form-control" id="provincia" autocomplete="address-level2">
+                            <option value="">Scegli la provincia</option>
+                            <option value="RI" selected>Rieti</option>
+                            <option value="RM">Roma</option>
+                            <option value="TR">Terni</option>
+                            <option value="VT">Viterbo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Autocompletamento: si scrive, l'elenco suggerisce (W3C APG Combobox) -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="comune">Comune di residenza</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="comune" placeholder="" autocomplete="address-level2"
+                            data-autocomplete="comuni-lazio" aria-describedby="comune-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella il comune">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="comune-nota">Scrivi almeno 2 lettere</small>
+                    <script type="application/json" id="comuni-lazio">["Accumoli","Amatrice","Antrodoco","Borgorose","Cantalice","Cittaducale","Cittareale","Contigliano","Fara in Sabina","Greccio","Leonessa","Magliano Sabina","Poggio Mirteto","Rieti","Roma","Fiumicino","Guidonia Montecelio","Tivoli","Viterbo","Civitavecchia","Latina","Frosinone","Terni","Cassino","Formia","Anzio","Pomezia","Velletri","Aprilia","Montefiascone"]</script>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices">
+                    <legend id="sesso-legenda">Sesso</legend>
+                    <div class="form-inline">
+                        <div class="form-check">
+                            <input name="sesso" type="radio" id="sesso-f" aria-labelledby="sesso-f-etichetta sesso-legenda">
+                            <label id="sesso-f-etichetta" class="control-label" for="sesso-f">Femminile</label>
+                        </div>
+                        <div class="form-check">
+                            <input name="sesso" type="radio" id="sesso-m" checked aria-labelledby="sesso-m-etichetta sesso-legenda">
+                            <label id="sesso-m-etichetta" class="control-label" for="sesso-m">Maschile</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 2. Contatti ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Contatti</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed has-success">
+                    <label class="control-label" for="email">
+                        <span class="icon">
+                            <img src="assets-da/app/generic/img/input-state-success.svg" alt="Valido:">
+                        </span>
+                        Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="" value="mario.rossi@esempio.it"
+                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-nota">
+                    <small class="note" id="email-nota">Indirizzo verificato</small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Prefisso compilabile: un box suo, con etichetta e fuoco -->
+                <fieldset class="form-fieldset-boxed">
+                    <legend>Numero di cellulare</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-prefix">
+                            <div class="select-wrapper">
+                                <label for="cell-prefisso" class="control-label stable">Prefisso</label>
+                                <select class="form-control" id="cell-prefisso" autocomplete="tel-country-code">
+                                    <option value="+39" selected>+39</option>
+                                    <option value="+41">+41</option>
+                                    <option value="+33">+33</option>
+                                    <option value="+49">+49</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="cell-numero">Numero</label>
+                            <input type="tel" class="form-control" id="cell-numero" placeholder="" value="333 1234567"
+                                autocomplete="tel-national" inputmode="tel" required
+                                data-errore-richiesto="Inserisci il numero di cellulare">
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Prefisso fisso: testo nel box, nel grigio dell'etichetta -->
+                <div class="form-group form-group-abs form-group-boxed has-warning">
+                    <label for="telefono-fisso" class="control-label">
+                        <span class="icon">
+                            <img src="assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:">
+                        </span>
+                        Telefono fisso (facoltativo)</label>
+                    <div class="input-group">
+                        <div class="input-group-addon">+39</div>
+                        <input type="tel" class="form-control" id="telefono-fisso" placeholder="" value="0746 12"
+                            autocomplete="tel-national" inputmode="tel" aria-describedby="telefono-fisso-nota">
+                    </div>
+                    <small class="note" id="telefono-fisso-nota">Il numero sembra incompleto</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 3. Pagamento ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Pagamento</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Centesimi fissi: «,00» ed «€» sono testo dopo la cifra -->
+                <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-short">
+                    <label class="control-label" for="ricarica">Ricarica</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="ricarica" placeholder="" value="50"
+                            inputmode="numeric" aria-describedby="ricarica-nota">
+                        <div class="input-group-addon"><span class="input-group-decimals-fixed">,00</span>&euro;</div>
+                    </div>
+                    <small class="note" id="ricarica-nota">Solo euro interi</small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Centesimi da scrivere: un campo solo -->
+                <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-short">
+                    <label class="control-label" for="bollettino">Importo bollettino</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="bollettino" placeholder="" value="21,30"
+                            inputmode="decimal" data-decimali="2">
+                        <div class="input-group-addon">&euro;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Se servono due campi: euro e centesimi in due box -->
+                <fieldset class="form-fieldset-boxed has-error" aria-describedby="importo-errore" data-gruppo-richiesto="Inserisci l’importo da versare">
+                    <legend>Importo da versare</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-w-euro has-error">
+                            <label class="control-label" for="importo-euro">Euro</label>
+                            <input type="text" class="form-control" id="importo-euro" placeholder="" inputmode="numeric" aria-invalid="true">
+                        </div>
+                        <span class="form-boxed-sep" aria-hidden="true">,</span>
+                        <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-w-4">
+                            <label class="control-label" for="importo-centesimi">Centesimi</label>
+                            <input type="text" class="form-control" id="importo-centesimi" placeholder="" inputmode="numeric" maxlength="2">
+                        </div>
+                        <span class="form-boxed-sep" aria-hidden="true">&euro;</span>
+                    </div>
+                    <span class="help-block" id="importo-errore">Inserisci l’importo da versare</span>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-short">
+                    <label class="control-label" for="detrazione">Detrazione</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="detrazione" placeholder="" value="19" inputmode="decimal">
+                        <div class="input-group-addon">%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="iban">IBAN</label>
+                    <div class="input-group">
+                        <div class="input-group-addon">IT</div>
+                        <input type="text" class="form-control" id="iban" placeholder="" maxlength="25"
+                            autocomplete="off" spellcheck="false" aria-describedby="iban-nota">
+                    </div>
+                    <small class="note" id="iban-nota">25 caratteri dopo IT, senza spazi</small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="codice-sconto">Codice sconto (facoltativo)</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="codice-sconto" placeholder="" value="BENVENUTO10"
+                            autocomplete="off" spellcheck="false" aria-describedby="codice-sconto-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn-addon-text" aria-controls="codice-sconto"
+                                data-codice-sconto="codice-sconto-nota" data-codici-validi="BENVENUTO10">Applica</button>
+                        </div>
+                    </div>
+                    <small class="note" id="codice-sconto-nota" aria-live="polite">Lo trovi nell’email di benvenuto</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices">
+                    <legend id="consegna-legenda">Come vuoi ricevere la carta</legend>
+                    <div class="box-rack box-recommended">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna" type="radio" id="consegna-ufficio" checked
+                                        aria-labelledby="consegna-ufficio-etichetta consegna-legenda" aria-describedby="consegna-ufficio-nota">
+                                    <label id="consegna-ufficio-etichetta" class="control-label" for="consegna-ufficio">Ritiro in ufficio postale</label>
+                                    <div class="ms-5 ps-1" id="consegna-ufficio-nota">Gratuito, entro 3 giorni lavorativi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna" type="radio" id="consegna-casa"
+                                        aria-labelledby="consegna-casa-etichetta consegna-legenda" aria-describedby="consegna-casa-nota">
+                                    <label id="consegna-casa-etichetta" class="control-label" for="consegna-casa">A domicilio</label>
+                                    <div class="ms-5 ps-1" id="consegna-casa-nota">5,00 &euro;, entro 5 giorni lavorativi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 4. Ritiro ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Ritiro</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Data con solo un limite: il selettore di sistema -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label stable" for="data-ritiro">Data di ritiro</label>
+                    <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
+                        min="2026-10-02" max="2026-10-30" aria-describedby="data-ritiro-nota">
+                    <small class="note" id="data-ritiro-nota">Dal 2 al 30 ottobre</small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Poche scelte fra cui una sola: il selettore a chip -->
+                <fieldset class="form-choices">
+                    <legend id="fascia-legenda">Fascia oraria</legend>
+                    <div class="container-switch switch-boxed">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="fascia-1">
+                                    <input type="radio" name="fascia" id="fascia-1" checked>
+                                    <span class="lever">9–12</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="fascia-2">
+                                    <input type="radio" name="fascia" id="fascia-2">
+                                    <span class="lever">12–15</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="fascia-3">
+                                    <input type="radio" name="fascia" id="fascia-3">
+                                    <span class="lever">15–18</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto (W3C APG Date Picker Dialog) -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="appuntamento">Data dell’appuntamento</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="appuntamento" placeholder="" inputmode="numeric" required
+                            data-calendario="2026-10-02/2026-11-30" data-esclusi-giorni="0" data-escluse="2026-11-02"
+                            data-consigliate="2026-10-07,2026-10-08,2026-10-14,2026-10-21"
+                            data-errore-richiesto="Scegli la data dell’appuntamento" aria-describedby="appuntamento-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-apri-calendario aria-label="Scegli la data dal calendario">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="note-ritiro">Note per l’ufficio (facoltativo)</label>
+                    <textarea class="form-control" rows="4" id="note-ritiro" aria-describedby="note-ritiro-nota" data-contatore="200" data-contatore-nota="note-ritiro-nota"></textarea>
+                    <small class="note" id="note-ritiro-nota">Al massimo 200 caratteri</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 5. Documenti e accesso ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Documenti e accesso</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <div class="input-upload">
+                        <label class="control-label stable" for="documento"><span>Documento d’identità</span></label>
+                        <div class="input-group">
+                            <input type="text" value="" aria-label="Seleziona il file" placeholder="Seleziona il file" id="documento-nome"
+                                class="form-control" tabindex="-1" aria-hidden="true">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#022a-folder-open-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#022a-folder-open-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <input type="file" class="form-control" id="documento" accept=".pdf,.jpg,.png" aria-describedby="documento-nota">
+                    </div>
+                    <small class="note" id="documento-nota">PDF, JPG o PNG, al massimo 5 MB</small>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label for="password" class="control-label">Crea una password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password" placeholder=""
+                            autocomplete="new-password" aria-describedby="password-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn-addon-text" data-mostra-password="password" aria-controls="password" aria-pressed="false">Mostra</button>
+                        </div>
+                    </div>
+                    <small class="note" id="password-nota">Almeno 8 caratteri, con una maiuscola e un numero</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-inline form-otp form-otp-boxed">
+                    <fieldset>
+                        <div class="form-group">
+                            <legend class="label-like stable" id="otp-legenda">Codice ricevuto via SMS</legend>
+                            <div class="input-group input-group-otp" role="group" aria-labelledby="otp-legenda" data-otp>
+                                <label class="sr-only" for="otp-1">Cifra 1 di 6</label>
+                                <input type="text" class="form-control" id="otp-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+                                <label class="sr-only" for="otp-2">Cifra 2 di 6</label>
+                                <input type="text" class="form-control" id="otp-2" placeholder="" maxlength="1" inputmode="numeric">
+                                <label class="sr-only" for="otp-3">Cifra 3 di 6</label>
+                                <input type="text" class="form-control" id="otp-3" placeholder="" maxlength="1" inputmode="numeric">
+                                <label class="sr-only" for="otp-4">Cifra 4 di 6</label>
+                                <input type="text" class="form-control" id="otp-4" placeholder="" maxlength="1" inputmode="numeric">
+                                <label class="sr-only" for="otp-5">Cifra 5 di 6</label>
+                                <input type="text" class="form-control" id="otp-5" placeholder="" maxlength="1" inputmode="numeric">
+                                <label class="sr-only" for="otp-6">Cifra 6 di 6</label>
+                                <input type="text" class="form-control" id="otp-6" placeholder="" maxlength="1" inputmode="numeric">
+                            </div>
+                            <small class="note">Tentativo 1 di 3</small>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Disabilitato: fondo pieno, senza bordo. Se il valore serve, meglio la sola lettura -->
+                <div class="form-group form-group-abs form-group-boxed disabled">
+                    <label class="control-label" for="codice-cliente">Codice cliente</label>
+                    <input type="text" class="form-control" id="codice-cliente" placeholder="" disabled aria-describedby="codice-cliente-nota">
+                    <small class="note" id="codice-cliente-nota">Lo assegniamo noi dopo l’invio</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 6. Consensi e preferenze ===================== -->
+<div class="main-pills main-pills-xs-basic">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Consensi e preferenze</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div role="status" class="box-advice box-messages box-messages-large box-info mb-4">
+                    <div class="box-heading">
+                        <h3><span class="icon icon-round icon-round-info">
+                            <svg focusable="false" aria-hidden="true">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#005a-info-m"
+                                    href="assets-da/core/img/iconset/sprite.svg#005a-info-m"></use>
+                            </svg>
+                        </span> Puoi cambiare idea</h3>
+                    </div>
+                    <div class="box-body">
+                        <p class="mb-0">I consensi facoltativi si modificano quando vuoi dal tuo profilo.</p>
+                    </div>
+                    <button type="button" class="close box-messages-dismiss" aria-label="Chiudi il messaggio">
+                        <span class="icon pt-1" aria-hidden="true">
+                            <svg focusable="false">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                    href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices">
+                    <legend id="consensi-legenda">Consensi</legend>
+                    <div class="form-check">
+                        <input id="consenso-condizioni" type="checkbox" required data-errore-richiesto="Accetta le condizioni per continuare" aria-labelledby="consenso-condizioni-etichetta consensi-legenda">
+                        <label id="consenso-condizioni-etichetta" class="control-label" for="consenso-condizioni">Accetto le condizioni del servizio</label>
+                    </div>
+                    <div class="form-check">
+                        <input id="consenso-offerte" type="checkbox" aria-labelledby="consenso-offerte-etichetta consensi-legenda">
+                        <label id="consenso-offerte-etichetta" class="control-label" for="consenso-offerte">Voglio ricevere offerte (facoltativo)</label>
+                    </div>
+                </fieldset>
+                <!-- Interruttore: solo per ciò che vale subito, non per ciò che si conferma con «Conferma» -->
+                <fieldset class="form-choices">
+                    <legend>Notifiche</legend>
+                    <div class="container-toggles toggles-boxed">
+                        <div class="toggles">
+                            <label for="notifiche-app">
+                                <input type="checkbox" id="notifiche-app" checked aria-describedby="notifiche-app-nota">
+                                <span class="lever"></span> Notifiche sull’app
+                                <span class="toggles-description" id="notifiche-app-nota">Si attivano subito</span>
+                            </label>
+                        </div>
+                        <div class="toggles">
+                            <label for="notifiche-email">
+                                <input type="checkbox" id="notifiche-email">
+                                <span class="lever"></span> Notifiche via email
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="btn-container btn-container-xs-center btn-container-flow clearfix">
+                                                        <button type="submit" form="form-1" formaction="#" class="btn btn-primary btn-xs-expand">Conferma</button>
+                                                        <button type="button" class="btn btn-secondary btn-xs-expand">Indietro</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside aria-labelledby="side-help-title">
+        <div id="assistenza-side" class="side-offcanvas right-side-offcanvas side-offcanvas-close" role="complementary" tabindex="-1" aria-hidden="true" aria-label="lorem ipsum area assistenza">
+    
+    <button type="button" class="close close-side-offcanvas" aria-controls="assistenza-side" data-menu-pnl="assistenza-default-panel">
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <meta charset="utf-8">
+<title></title>
+                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                    href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi la barra dell'assistenza</span>
+    </button>
+
+    <div class="side-offcanvas-content">
+        <div id="assistenza-default-panel" class="offcanvas-panel offcanvas-panel-show">
+            <div class="side-offcanvas-content-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h2 class="title-large" id="side-help-title">Assistenza</h2>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <div class="panel-group panel-group-unique panel-group-accordion"
+                                        id="sidebar-accordionunique-00">
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-01">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-01" aria-expanded="true"
+                                                        aria-controls="sidebar-collapse-01" title="lorem ipsum">Lorem ipsum
+                                                        voce 01</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-01" class="panel-collapse collapse in nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-01">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. 
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-02">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-02" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-02" title="lorem ipsum">Lorem ipsum
+                                                        voce 02</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-02" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-02">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-03">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-03" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-03" title="lorem ipsum">Lorem ipsum
+                                                        voce 03</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-03" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-03">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <ul class="list-arrow list-arrow-large fw-semibold">
+                                        <li><a title="lorem ipsum" href="#">Domande frequenti</a></li>
+                                        <li><a title="lorem ipsum" href="#">Video tutorial</a></li>
+                                        <li><a title="lorem ipsum" href="#">Recupero credenziali</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiedi aiuto all'assistente digitale</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Prover&agrave; a rispondere a tutte le tue domande,
+                                                                indicandoti la
+                                                                soluzione che stai cercando.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Chatta ora">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <meta charset="utf-8">
+<title>Chatta ora</title>
+                                                                            <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chatta ora</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="assets-da/core/img/ico/ico-cloud-chatbot.png"
+                                                            srcset="assets-da/core/img/ico/ico-cloud-chatbot@2x.png 2x"
+                                                            alt="Chatta ora">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Ti chiamiamo noi</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Inserisci i tuoi dati e verrai ricontattato dai nostri
+                                                                operatori
+                                                                quando preferisci.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Richiedi contatto">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <meta charset="utf-8">
+<title>Richiedi contatto</title>
+                                                                            <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Richiedi contatto</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="assets-da/core/img/ico/ico-cloud-consulente.png"
+                                                            srcset="assets-da/core/img/ico/ico-cloud-consulente@2x.png 2x"
+                                                            alt="Ti chiamiamo noi">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiamaci al numero verde</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>800.00.11.99 se vuoi assistenza sui servizi di Poste. Il
+                                                                numero
+                                                                &egrave; gratuito, attivo dalle ore 8:00 alle 20:00, dal
+                                                                luned&igrave; al sabato.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#" title="Chiama">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <meta charset="utf-8">
+<title>Chiama</title>
+                                                                            <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chiama</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="assets-da/core/img/ico/ico-cloud-online.png"
+                                                            srcset="assets-da/core/img/ico/ico-cloud-online@2x.png 2x"
+                                                            alt="Chiamaci">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div id="menu-profilo" class="side-offcanvas right-side-offcanvas side-offcanvas-close" role="complementary" tabindex="-1" aria-hidden="true" aria-label="lorem ipsum menu profilo">
+    <button type="button" class="close close-side-offcanvas" aria-controls="menu-profilo" data-menu-pnl="panel-profilo-default">
+        <span aria-hidden="true" class="icon icon-round icon-round-white">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <meta charset="utf-8">
+<title>Ipsum</title>
+                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi lorem ipsum profilo</span>
+    </button>
+    <div class="side-offcanvas-content side-offcanvas-content-fixed" style="background-image: url(assets-da/core/img/bg/bg-sidebar-profilo@2x.png);">
+        <div class="side-offcanvas-content-wrap">
+            <div class="row">
+                <div class="col-xs-9">
+                    <div class="side-offcanvas-obj side-offcanvas-obj-intro">
+                        <span class="fs-small mb-2">La tua area personale</span>
+                        <h2 class="title-large mb-2 mb-sm-3" id="side-profile-title">Pierferdinando</h2>
+                        <span class="block">Il tuo profilo &egrave; di</span>
+                        <span class="block mb-3"><strong>Livello Forte (95&percnt;)</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="side-offcanvas-content">
+        <div id="panel-profilo-default" class="offcanvas-panel offcanvas-panel-show">
+            <div class="side-offcanvas-content-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="side-offcanvas-obj">
+                            <p class="my-0">Gestisci le tue credenziali e i tuoi dati</p>
+                            <div class="btn-container clearfix">
+                                <a class="btn btn-xs btn-default btn-link" href="/pages/posteit-area/private/myposte/profilo.shtml" title="Visualizza il tuo profilo">Vedi il tuo profilo
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <meta charset="utf-8">
+<title>Lorem ipsum</title>
+                                            <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                            </use>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="box-summary box-rack box-cyan">
+                                <div class="box-body">
+                                    <div class="row row-fix">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <span class="label-like stable" id="id-off-profilo-01">Il tuo consulente finanziario</span>
+                                                <p class="form-control-static" aria-describedby="id-off-profilo-01"><strong>Roberta Bianchi</strong></p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <ul class="list-icon mt-0">
+                                                <li style="background-image: url(assets-da/core/img/iconset/064a-sim-card-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-02">Email</span>
+                                                        <p class="form-control-static text-break" aria-describedby="id-off-profilo-02">roberta.bianchi@posteitaliane.it</p>
+                                                    </div>
+                                                </li>
+                                                <li style="background-image: url(assets-da/core/img/iconset/066a-credit-card-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-03">Telefono</span>
+                                                        <p class="form-control-static" aria-describedby="id-off-profilo-03">+39 12345678</p>
+                                                    </div>
+                                                </li>
+                                                <li style="background-image: url(assets-da/core/img/iconset/070a-local-shipping-2-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-04">Ufficio Postale</span>
+                                                        <p class="form-control-static" aria-describedby="id-off-profilo-04">Roma Uff. Poste Viale Europa 175</p>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="btn-container clearfix">
+                                                <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1">Prenota un appuntamento
+                                                    <span class="icon">
+                                                        <svg focusable="false">
+                                                            <meta charset="utf-8">
+<title>Lorem ipsum</title>
+                                                            <use xlink:href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                href="assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                            </use>
+                                                        </svg>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="btn-container clearfix">
+                                <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1"><span class="icon">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Lorem ipsum</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#035a-logout-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#035a-logout-m">
+                                        </use>
+                                    </svg>
+                                </span>Esci
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </aside>
+
+    <footer id="footer">
+
+        <div class="content content-footer content-footer-main">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            
+<h2 class="sr-only">Lorem ipsum footer titulum</h2>
+<div class="row my-3 my-sm-4">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-12 clearfix">
+                <div class="text-xs-center pull-sm-left wrap-logo mb-3 my-sm-2 me-sm-5">
+                    <img loading="eager" src="assets-da/core/img/loghi/logo-poste-italiane-medium.png"
+                        srcset="assets-da/core/img/loghi/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane"
+                        class="pull-sm-left">
+                </div>
+                <div class="text-xs-center text-sm-left pull-sm-left social-bar-container">
+                    <ul class="social-bar p-0">
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale FaceBook, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Facebook, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#503a-facebook-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Facebook</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Twitter, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Twitter, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#505a-twitter-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Twitter</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Linkedin, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Linkedin, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#507a-linkedin-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Linkedin</span></a>
+                            </span>
+                        </li>
+
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Youtube, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Youtube, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#506a-youtube-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Youtube</span></a>
+                            </span>
+                        </li>
+                        
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Instagram, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <meta charset="utf-8">
+<title>Instagram, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#504a-Instagram-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Instagram</span></a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content content-footer content-footer-extra">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row my-4">
+    <div class="col-sm-4">
+        <div class="text-xs-center text-md-left clearfix">
+            <a class="pull-sm-left" href="#" title="Sostenibilit&agrave;">
+                <img loading="lazy" src="assets-da/core/img/loghi/crescere-sostenibili.png" srcset="assets-da/core/img/loghi/crescere-sostenibili@2x.png 2x" alt="Crescere Sostenibili">
+            </a> 
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="clearfix">
+            <div class="base-footer mt-3 mt-sm-0">
+                <div class="clearfix">
+                    <ul class="list-unstyled pull-sm-right">
+                        <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                        <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Lorem ipsum Cookie">Preferenze Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="btn btn-cta btn-primary back-to-top">
+    <span class="icon">
+        <svg focusable="false">
+            <meta charset="utf-8">
+<title>Lorem ipsum nuncque su</title>
+            <use xlink:href="assets-da/core/img/iconset/sprite.svg#007b-expand-less-m"></use>
+        </svg>
+    </span>
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+<!-- jQuery -->
+<script src="assets-da/vendor/jquery/jquery.min.js"></script>
+
+<!-- Tutti gli altri Js -->
+<script src="assets-da/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+<!-- vendors di default -->
+
+<script src="assets-da/vendor/accessible-slick/js/slick.min.js"></script>
+
+<!-- Script -->
+<script src="assets-da/core/js/utilita.js"></script>
+<script src="assets-da/core/js/poste-it.js"></script>
+<script src="assets-da/core/js/start-script.js"></script>
+
+
+
+
+        <script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>
+        
+    </footer>
+
+
+<script>
+// In questa pagina il modulo non ha un servizio a cui arrivare: se è tutto corretto lo diciamo qui, senza inviare.
+document.documentElement.lang = 'it';
+document.addEventListener('DOMContentLoaded', function () {
+  var f = document.getElementById('form-1'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    if (e.defaultPrevented) return;          // ci sono errori: li ha già mostrati form-boxed.js
+    e.preventDefault();
+    var box = document.getElementById('modulo-pronto');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'modulo-pronto'; box.tabIndex = -1; box.setAttribute('role', 'status');
+      box.className = 'box-advice box-messages box-messages-large box-success mb-4';
+      box.innerHTML = '<div class="box-heading"><h2 class="h3 mt-0">Tutti i campi sono corretti</h2></div><div class="box-body"><p class="mb-0">In questa pagina di prova il modulo non viene inviato.</p></div>';
+      var r = document.getElementById('riepilogo-errori'); r.parentNode.insertBefore(box, r);
+    }
+    box.focus(); box.scrollIntoView({ block: 'start' });
+  });
+});
+</script>
