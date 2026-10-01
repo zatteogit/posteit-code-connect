@@ -26438,3 +26438,16 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   esito × contenuto, più gli stati dell'azione (riposo, hover, premuto, fuoco da tastiera). Nel disabilitato l'azione
   ora è grigia (`color/interaction/default/label/disabled`, come `.btn-default[disabled]`); «Rimuovi» solo con un codice
   scritto. ⚠ Il `link` della library in hover non sottolinea, il kit sì: RESIDUI §134 q.
+
+## 01/10 (11) — Guida e confronto aggiornati: fuoco da click e da tastiera, consigli, spaziature
+
+- **Guida** (`24519:138839`): dieci configurazioni — in più «Fuoco: da click e da tastiera» (active senza e con
+  `Focus Ring`) e «Codice sconto: azione in coda» (`has-action`, tre stati); `has-action` e `Focus Ring` fra le property;
+  due buone pratiche (il fuoco da click non ha l'anello; il codice applicato si toglie con «Rimuovi»). La guida è
+  cresciuta di 671: la tavola delle differenze è scesa a y 6378.
+- **Confronto** (`confronto · campi dei consulenti`): M4 separa il fuoco da click (bordo 2 px) da quello da tastiera
+  (più anello), contro l'unico fuoco dell'app; ogni sezione ha un riquadro **CONSIGLIO** con la soluzione ritenuta
+  migliore — dove è dell'app lo dice (M12: campo unico per l'importo; M5: nota rossa in errore, nel kit con
+  `.help-block`); **M16 · disposizione e spaziature** a 414: margini 24 contro 12 (griglia del kit), stacco fra i campi
+  16 (e 20 nella stessa schermata) contro 24 (`.form-group`), nota 8 in tutti e due, 1 px di scarto interno per il
+  border-box. Sintesi per la chiamata aggiornata.
