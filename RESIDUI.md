@@ -11292,6 +11292,11 @@ pubblicabili così: decidere prima i punti a–b.
   della library in coda, «Applica» / «Rimuovi»). Aperti: lo stato «applicato» col fondo azzurro dell'app (oggi è l'esito
   valid del kit) e l'ancora nel kit (`.btn-link` dentro `.input-group`, da proporre a chi adegua il kit). Nel set a
   filetto non c'è: nello scambio non passa (INVENTARIO L9).
+- **q. (01/10 notte) Il `link` della library in hover non sottolinea** (`9187:15713`, `State=hover`: `textDecoration`
+  NONE, colore `#4270E4`), mentre nel kit il link in hover è sottolineato (`.btn.btn-link:hover`, `core.css:10332`, e
+  le 21 regole di hover sui link). Fuori dalla page WIP: non toccato. Trovato facendo le casistiche del codice sconto.
+  Il `link` non ha nemmeno uno stato disabilitato: nel boxed il grigio dell'azione disabilitata è un override sulle due
+  varianti `state=disabled`.
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 

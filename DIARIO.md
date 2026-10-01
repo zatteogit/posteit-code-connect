@@ -26433,3 +26433,8 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   Spenta di default: 85 consumatori invariati, altezze 90 su 16 varianti prima e dopo, legame verificato 16/16 in
   chiamata pulita. Stato applicato = esito valid del kit; il fondo azzurro dell'app resta una decisione aperta.
 - Tavola di confronto, sezione M14: al posto di «non modellato», le tre istanze vere (in scrittura, applicato, sbagliato).
+- **Casistiche del codice sconto** (richiesta dell'utente: «prevediamo tutte le casistiche già presenti oggi in kit»):
+  le 16 varianti di `text-field_boxed` con `has-action` sulla tavola di confronto (sezione «M14 casistiche»): stato ×
+  esito × contenuto, più gli stati dell'azione (riposo, hover, premuto, fuoco da tastiera). Nel disabilitato l'azione
+  ora è grigia (`color/interaction/default/label/disabled`, come `.btn-default[disabled]`); «Rimuovi» solo con un codice
+  scritto. ⚠ Il `link` della library in hover non sottolinea, il kit sì: RESIDUI §134 q.
