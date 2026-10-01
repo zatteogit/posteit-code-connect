@@ -26222,3 +26222,4 @@ Su indicazione dell'utente (icone del Corporate incollate in `.backup`) la varia
 rombo della variante. 24 istanze su 24 lo seguono; descrizione del set e commento di `pillole.js` aggiornati,
 zero testi di tavola che nominavano ⇄. Le altre icone di `.backup` (toggle del Boolean, «Nested instances»)
 restano da valutare: v. RESIDUI.
+Cancello REST identico: 2416421249 · 1939563854 · 1220566705 · 760457131 (196 frame).
