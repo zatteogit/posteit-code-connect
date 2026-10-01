@@ -68,7 +68,7 @@
   "file": {
    "etichetta": "NON si apre",
    "centro": "si apre",
-   "icona": "si apre"
+   "icona": "NON si apre"
   },
   "calendario": {
    "apertura": "aperto 192,51 334×402 viewport 1280 fuoco 2026-10-02",
@@ -165,7 +165,7 @@
    "icona": "si apre"
   },
   "calendario": {
-   "apertura": "aperto 12,124 366×374 viewport 390 fuoco 2026-10-02",
+   "apertura": "aperto 12,106 366×374 viewport 390 fuoco 2026-10-02",
    "anello": "BUTTON.calendario-giorno focus-mouse → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
    "scelta": "08/10/2026 aperto=false btn btn-addon focus-mouse"
   },
