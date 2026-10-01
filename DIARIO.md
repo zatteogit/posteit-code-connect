@@ -26542,3 +26542,9 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - **Ricognizione di tutti i messaggi dell'utente** della sessione (79), voce per voce contro inventario, documento e
   residui: coperti; aperti solo i tre già noti (link del branch a mano, gate dei template fino al merge, risposte a
   Marina non pubblicate).
+- **Freccia della tendina sulla riga del valore** (rilievo dell'utente sullo scatto di M11): `select_boxed` aveva il
+  chevron centrato sul box (21–45), cioè fra l'etichetta (centro 19) e il valore (centro 45), perché la tendina non ha
+  uno stato a riposo con l'etichetta al centro. `counterAxisAlignItems: MAX` sul `box` delle sei varianti: chevron
+  33–57, uguale al valore, come già il `prefix-chevron` del campo di testo. 17 istanze in WIP, due annidate in
+  `form-row` lette stantie e sbloccate col round-trip dei `characters`, poi 17 su 17 allineate. Le icone del campo di
+  testo restano centrate: a riposo è lì che sta l'etichetta.

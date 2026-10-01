@@ -76,7 +76,7 @@ in questa cartella.
 
 | # | tipo | kit oggi | proposta boxed | perché | dove | tipo |
 |---|---|---|---|---|---|---|
-| E1 | select | freccia 20 a destra (`core.css:5103`) | freccia **24**, rientrata **16**, valore a sinistra a 17 | misura della bozza | § select · Figma `select_boxed` | P |
+| E1 | select | freccia 20 a destra (`core.css:5103`) | freccia **24**, rientrata **16**, **sulla riga del valore** (33–57 nel box da 66, non centrata sul box), valore a sinistra a 17 | misura della bozza; la riga del valore perché la tendina ha sempre due righe (etichetta e valore) e la freccia centrata cadeva fra le due — rilievo dell’utente, 01/10. Nel campo di testo invece le icone restano centrate: a riposo l’etichetta sta lì | § select · Figma `select_boxed` | P |
 | E2 | text area | raggio 8, bordo sotto, altezza da `rows` (`core.css:5538`) | stesso box, **altezza da `rows`** (min 66), etichetta sempre in cima, ridimensionabile in verticale | senza regola dedicata la text area era schiacciata a 66 | § text area | P |
 | E3 | caricamento file (`.input-upload`) | campo di sola lettura con la riga sotto, etichetta con fondo bianco, area di click in `::after` | box con icona cartella in coda; etichetta senza fondo; area di click stesa su **tutto il box** | il fondo bianco dell'etichetta faceva una toppa sul grigio del box | § caricamento file | P |
 | E4 | sola lettura (`.label-like` + `.form-control-static`) | etichetta in alto, valore grigio `#5D5E61` | **nessun box** (un box promette un campo modificabile); etichetta 14/20 e valore `#1A1C1E` rientrati di 17, allineati al testo dei campi boxed | — | § sola lettura | **D** |
