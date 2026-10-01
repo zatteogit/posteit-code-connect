@@ -11288,6 +11288,10 @@ pubblicabili così: decidere prima i punti a–b.
   (1) l'intero sta a sinistra, mentre la proposta (INVENTARIO D7, `boxed.css`) lo vuole a destra; (2) fra intero e
   «,00» c'è lo stacco 8 della `value-row` («10 ,00»). Sulla tavola sono override d'istanza. Da correggere sulle varianti
   (stacco 0 col gruppo dei centesimi e allineamento a destra del valore) senza toccare i campi senza centesimi.
+- **p. (01/10 notte) Codice sconto nel boxed** — fatto su richiesta dell'utente: `text-field_boxed` ha `has-action` (link
+  della library in coda, «Applica» / «Rimuovi»). Aperti: lo stato «applicato» col fondo azzurro dell'app (oggi è l'esito
+  valid del kit) e l'ancora nel kit (`.btn-link` dentro `.input-group`, da proporre a chi adegua il kit). Nel set a
+  filetto non c'è: nello scambio non passa (INVENTARIO L9).
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 

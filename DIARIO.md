@@ -26423,3 +26423,13 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   e 20 a meno di 16 dal filo del raggio. Applicata: **16 spostati**, dopo **zero** violazioni (più `.carousel-dots`,
   specimen allungato a mano). In WIP 4 su 16. Le etichette delle misure non urtano i pallini spostati (verificato), quindi
   non sono state rifatte: rifarle avrebbe cancellato eventuali ritocchi a mano.
+
+## 01/10 (10) — Codice sconto nel set boxed
+
+- Richiesta dell'utente dopo il confronto coi consulenti (M14). Nel kit non c'è un'ancora, e nel set a filetto `has-button`
+  vuol dire un'altra cosa (l'icona in coda è un bottone), quindi il nome nuovo è **`has-action`**: in ognuna delle 16
+  varianti di `text-field_boxed` un'istanza del `link` della library (`Has Icon` spento, `Is Link` spento perché è un
+  bottone) nella scatola fra il valore e l'icona in coda, esposta come `action` per scriverci «Applica» o «Rimuovi».
+  Spenta di default: 85 consumatori invariati, altezze 90 su 16 varianti prima e dopo, legame verificato 16/16 in
+  chiamata pulita. Stato applicato = esito valid del kit; il fondo azzurro dell'app resta una decisione aperta.
+- Tavola di confronto, sezione M14: al posto di «non modellato», le tre istanze vere (in scrittura, applicato, sbagliato).
