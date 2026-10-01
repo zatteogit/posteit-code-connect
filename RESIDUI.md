@@ -11284,6 +11284,10 @@ pubblicabili così: decidere prima i punti a–b.
   padding 8/16, 14/20 + 16/24); le differenze sono fondamenta (K), accessibilità (bordo `#989B9F` 2,79:1, fuoco da 1 px,
   OTP 44 × 54 con stacco 16 che non contiene 8 cifre) e **cinque decisioni per la chiamata**: colore della «i» (M9) e della
   freccia (M10), filetto del prefisso a tendina (M11), importo (M12), codice sconto con «Applica» e stato validato (M14).
+- **o. (01/10 sera) Due difetti del set `text-field_boxed` trovati facendo la tavola di confronto**: con `has-cents-field`
+  (1) l'intero sta a sinistra, mentre la proposta (INVENTARIO D7, `boxed.css`) lo vuole a destra; (2) fra intero e
+  «,00» c'è lo stacco 8 della `value-row` («10 ,00»). Sulla tavola sono override d'istanza. Da correggere sulle varianti
+  (stacco 0 col gruppo dei centesimi e allineamento a destra del valore) senza toccare i campi senza centesimi.
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 
@@ -11299,3 +11303,5 @@ sul file principale; restano nella prima posizione candidata, sovrapposte. Da sp
 Le ultime tre hanno la stessa causa: un valore per banda scritto per esteso è più lungo della banda. Se ricorre, la
 leva è nella regola (permettere il ripiego fuori anche alle quote dei padding esterni), non a mano.
 Da guardare anche `card-bg-default` (`23843:38`): due «8» vicini, leggibili ma stretti.
+- **Callout (01/10)**: passata `anatomia_callout_fuori.js` applicata, zero violazioni. Resta un filo che corre per il lungo
+  dentro una fascia che non contiene il bersaglio: `banner-campaign-slide` #5 (padding interno). Da guardare a mano.

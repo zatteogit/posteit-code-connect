@@ -26401,3 +26401,25 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   8 non entra nemmeno a 414), più le fondamenta del kit (carattere, colori, pesi).
 - ⚠ Il secondo set dei consulenti (`345:100110`) è in stato d'errore («Component set has existing errors»): le property
   non si leggono, si legge solo il nome delle varianti.
+
+## 01/10 (9) — Tavola di confronto coi consulenti, righine, callout
+
+- **Tavola `confronto · campi dei consulenti`** in WIP (`24569:38`, a destra dello stress test): per ogni voce di
+  INVENTARIO §M la replica del campo dell'app (frame ricostruiti dai valori letti nel loro file, icone equivalenti della
+  library col nome che lo dice) accanto all'istanza boxed, zoom ×4 su bordo e fuoco, OTP a 6 e 8 caselle, razionale e
+  sintesi per la chiamata. ⚠ Rileggendola sono venuti fuori **tre errori miei**: il carattere del kit è **Inter**
+  (`core.css:24`), quindi M1 non è una differenza di carattere; la nota in errore nel boxed resta **grigia** come nel
+  kit (il rosso va su `.help-block`, non sulla `.note`); e nel set `text-field_boxed` l'importo **non** porta né l'intero
+  a destra (D7) né lo stacco 0 fra intero e centesimi — sulla tavola sono override d'istanza dichiarati (RESIDUI §134 o).
+- **Etichette delle misure senza righine** (rilievo dell'utente): fuori dalla striscia l'etichetta è solo il badge.
+  Lo script spegneva il `fondo` ma non le `righe` del componente: 479 etichette sul main e 15 in WIP, e
+  `anatomia_misure.js` spegne tutte e due.
+- **Regola dei callout** (rilievo dell'utente sull'anatomia OTP: un pallino seduto sulla fascia del padding), in
+  `tools/gate/anatomia_callout_fuori.js`. Non ricalcola la posa (che viene dalle specifiche e da ritocchi a mano):
+  corregge solo le violazioni. Il pallino sta fuori dall'ingombro dell'esemplare — istanza, fasce di misura, etichetta
+  del raggio — a 16; a 8 da un altro pallino o da un filo sottile; si sposta solo in fuori lungo il proprio filo, che si
+  allunga, così il bersaglio resta quello; lo specimen si allarga. Il filo può attraversare le fasce di traverso.
+  Censimento prima: su 653 callout, 2 pallini sull'esemplare, 1 su una fascia, 2 sovrapposti, 1 fuori dallo specimen,
+  e 20 a meno di 16 dal filo del raggio. Applicata: **16 spostati**, dopo **zero** violazioni (più `.carousel-dots`,
+  specimen allungato a mano). In WIP 4 su 16. Le etichette delle misure non urtano i pallini spostati (verificato), quindi
+  non sono state rifatte: rifarle avrebbe cancellato eventuali ritocchi a mano.

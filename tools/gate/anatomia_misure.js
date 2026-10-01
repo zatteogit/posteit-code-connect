@@ -150,7 +150,7 @@ function etichette(sp, inst, sup, sb, conflitti, chi) {
   for (const { m, v, r } of scelte) {
     const e = m.mainComponent.createInstance(); sp.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.name = 'misura · etichetta'
     const kv = Object.keys(e.componentProperties).find(k => k.startsWith('value')); e.setProperties({ [kv]: v })
-    const eb = e.findOne(x => x.name === 'badge'); const f = e.findOne(x => x.name === 'fondo'); if (f) f.visible = false
+    const eb = e.findOne(x => x.name === 'badge'); for (const x of e.children) if (x.name === 'fondo' || x.name === 'righe') x.visible = false   // fuori dalla striscia: solo il badge, niente tratteggio (rilievo dell'utente, 01/10)
     e.resize(eb.width, eb.height); const w = e.width, h = e.height
     const fam = FAMIGLIA(m.name, v, r.w, r.h), lato = (/padding (top|bottom|left|right)$/.exec(m.name) || [])[1]
     const cand = []   // [x, y, fuori]
