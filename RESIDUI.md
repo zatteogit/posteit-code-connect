@@ -11267,9 +11267,10 @@ pubblicabili così: decidere prima i punti a–b.
   1. *«saremo costretti a mantenerli entrambi perché non abbiamo l'ok di propagazione sul web»* → è l'indicazione
      che regge l: due set paralleli.
   2. *«preferivo la versione con tutte le buche uguali»* (OTP) → ✓ **applicato in WIP**: caselle tutte uguali,
-     raggio 16, stacco 8, asse `position` tolto (68 caselle ripuntate, 22 varianti rimosse). ⚠ Rovescia la
+     raggio 16, asse `position` tolto (68 caselle ripuntate, 22 varianti rimosse); lo stacco, portato a 8 come
+     la bozza, l'utente l'ha riportato a 4 lo stesso giorno. ⚠ Rovescia la
      proposta dell'utente del 01/10 (tondo solo all'esterno): resta **decisione aperta** (INVENTARIO I.7).
-     Residuo nominato: a 320 con 8 caselle la casella è larga 30 e il raggio satura a 15 (pillola).
+     A 320 con 8 caselle la casella è 33,5 × 66 e il raggio non satura.
   3. *«manca la €»* → ✓ **corretto**: il campo «Importo» di `form-boxed` lg era `content=none`, che spegne la riga
      del valore; nel kit con un'unità in coda l'etichetta è già alzata e l'€ si vede (misurato). Ora è
      `content=placeholder` col suggerimento vuoto; la regola è nella descrizione del set. Censimento: era l'unico.

@@ -92,7 +92,7 @@ conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole
 | etichetta dopo l’icona | left 57 px | 1 + 16 + 24 + 16 |
 | nota | 14/20 regolare, 8 px sotto il box | il kit oggi: 12/18 corsivo |
 | fuoco | bordo 1 px + `box-shadow: inset 0 0 0 1px` blu | 2 px visivi, la scatola non cambia misura |
-| caselle OTP | 66 × fino a 48 px, stacco 8 px | tutte uguali, raggio 16 (commento di Marina; la versione tonda solo all’esterno è nelle decisioni aperte) |
+| caselle OTP | 66 × fino a 48 px, stacco 4 px | tutte uguali, raggio 16 (commento di Marina; la versione tonda solo all’esterno è nelle decisioni aperte) |
 | scostamento di riga | 28 px da sm | quando accanto c’è un controllo con l’etichetta fuori |
 
 ### Cinque trappole che il foglio aggira, e che vanno conservate

@@ -26341,3 +26341,11 @@ mattina. Esiti in `RESIDUI.md` §134-m, verbale in `scratchpad/campi-boxati/READ
 - ⚠ **Un commento sullo stesso nodo di una proposta dell'utente può rovesciarla**: «preferivo la versione con
   tutte le buche uguali» cancella il tondo solo all'esterno che l'utente aveva chiesto lo stesso giorno. Si applica
   perché è reversibile e torna alla bozza, ma si scrive fra le decisioni aperte, non fra le correzioni.
+
+## 01/10 (5) — OTP boxed: stacco riportato a 4 dall'utente
+
+Lo stacco fra le caselle, portato a 8 come la bozza dopo il commento di Marina, l'utente l'ha riportato a **4** in Figma
+(`spacing/gap/extrasmall` sulle quattro varianti di `text-field-otp_boxed`; gli 8 consumatori lo seguono). Il raggio
+resta uguale su ogni casella. Allineati `boxed.css` (`gap: .25rem`), inventario F1 e F7, guida per il kit, residui, verbale,
+tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura nel kit a 320: **46 × 66** con 6 caselle,
+**33,5 × 66** con 8; il raggio 16 resta sotto metà larghezza, quindi il residuo «pillola» del giro prima non c'è più.

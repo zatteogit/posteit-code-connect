@@ -86,13 +86,13 @@ in questa cartella.
 
 | # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
 |---|---|---|---|---|---|---|
-| F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **8** a ogni banda, come la bozza | una cifra in una casella da 69-138 px si perde | § OTP · Figma `text-field-otp_boxed` (slot `Digits`, `spacing/gap/small`) | P |
+| F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **4** a ogni banda (la bozza aveva 8: riportato a 4 dall'utente, 01/10) | una cifra in una casella da 69-138 px si perde | § OTP · Figma `text-field-otp_boxed` (slot `Digits`, `spacing/gap/extrasmall`) | P |
 | F2 | raggio | — | **16 su ogni casella**: caselle tutte uguali, come la bozza (commento di Marina, design, 01/10: «preferivo la versione con tutte le buche uguali»). La prova precedente aveva il tondo solo all'esterno della fila, per leggerla come un valore solo (proposta dell'utente): tolta, con l'asse `position` | preferenza del design | § OTP: caselle tutte uguali | **D** |
 | F3 | numero di caselle | 6 o 8 nel markup | in Figma lo **slot `Digits`** con le caselle: se ne mettono quante cifre ha il codice. Le caselle sono tutte uguali, quindi nessuna regola di posizione | il numero di cifre è contenuto, non struttura: niente varianti per numero di caselle (rilievo dell’utente, 01/10) | Figma `text-field-otp_boxed` · `.input-otp_boxed` | P |
 | F4 | larghezza del gruppo | `.form-otp .form-group` 24 px più stretto della colonna | il gruppo riempie la colonna; le caselle **non** si allargano oltre 48 | — | § OTP | P |
 | F5 | legenda | `legend` con icona di stato | icona in `inline-flex` alta 24: la legenda resta 24 | con l'icona diventava 145,19 invece di 144 | § OTP | P |
 | F6 | stati | riga colorata | bordo 2 px visivi su ogni casella; in attenzione la legenda resta neutra (v. B7) | — | § OTP negli stati | P · **D** |
-| F7 | area di tocco | — | a 320: **42,67 × 66** con 6 caselle, **30 × 66** con 8. A 30 px il raggio 16 supera la metà della larghezza e il browser lo riduce a 15: la casella diventa una pillola (residuo nominato) | WCAG 2.5.8 chiede 24 × 24 | — | A |
+| F7 | area di tocco | — | a 320: **46 × 66** con 6 caselle, **33,5 × 66** con 8; il raggio 16 resta sotto metà larghezza, quindi la casella non diventa una pillola | WCAG 2.5.8 chiede 24 × 24 | — | A |
 
 ## G. Layout del form (non campi)
 
