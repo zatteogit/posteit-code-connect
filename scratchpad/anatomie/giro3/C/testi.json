@@ -629,7 +629,7 @@
  },
  {
   "xid": "23846:2172",
-  "testo": "Da sm l’asse `picture-position` mette l’immagine a sinistra o a destra. A xs l’immagine va sempre sopra il testo, a tutta larghezza."
+  "testo": "Da sm l’asse `picture-position` mette l’immagine a sinistra o a destra. A xs l’immagine va sempre sopra il testo, a tutta larghezza. La foto e la sua area focus si scelgono sull’immagine annidata, con `asset` e `focus`."
  },
  {
   "xid": "23846:2175",

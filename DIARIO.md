@@ -26223,3 +26223,12 @@ rombo della variante. 24 istanze su 24 lo seguono; descrizione del set e comment
 zero testi di tavola che nominavano ⇄. Le altre icone di `.backup` (toggle del Boolean, «Nested instances»)
 restano da valutare: v. RESIDUI.
 Cancello REST identico: 2416421249 · 1939563854 · 1220566705 · 760457131 (196 frame).
+
+## 01/10 — `.doc-prop`: valori in Regular e variante `nested`
+
+Rilievo dell'utente («poca differenza fra "Padding" e i valori»): nome e valori erano tutti e due
+`.documentation/tag` Semi Bold 10, distinti solo dal grigio. Il valore passa a `.documentation/caption` (Regular 10)
+in `ink/muted`, come nel pannello di Figma; `ink/faint` sulla tinta `prop/surface` starebbe sotto 4,5:1. 982
+istanze su 982 seguono. Poi la variante `type=nested` (RESIDUI §135): 13 set espongono istanze annidate, cinque
+anatomie ne descrivevano la configurazione senza nominarla. Cancello REST identico (2416421249 · 1939563854 ·
+1220566705 · 760457131); `verifica_doc.py` senza sbordi nuovi.

@@ -11432,9 +11432,14 @@ Tutte le specifiche validano.
   la barra dentro la pill non c'è, `.prog-dots { display: none }`, `core.css` nel media fino a 767). Restano 11
   occorrenze in Figma: da verificare una per una, non da dare per buone.
 
-## §135 — Icone di `.backup` non ancora usate (01/10)
+## §135 — Icone di `.backup` non ancora usate (01/10) — ✅ chiusa
 
-- **Boolean**: il pannello di Figma mostra le property BOOLEAN con l'icona a interruttore; `.doc-prop` usa l'occhio
-  aperto/chiuso (la semantica della visibilità del layer). Da decidere con l'utente se uniformare al pannello.
-- **Nested instances** (`24568:3709`): sarebbe il glifo naturale per le property esposte da un'istanza annidata
-  (la chiave `annidati` di `comportamento.js`), che oggi non hanno un tipo di pillola proprio.
+- **Boolean**: resta l'occhio (decisione dell'utente, 01/10).
+- **Nested instances**: fatta la variante `type=nested` di `.doc-prop` (`24591:693`), col glifo `24568:3709`.
+  Necessaria: il censimento REST dà **13 set** con istanze annidate esposte (65 nodi), e in cinque anatomie la
+  configurazione passa da lì. `pillole.js` riconosce le property degli `exposedInstances` dell'esemplare (se il set
+  non ne ha una omonima) e scrive la pillola col nome dell'istanza e la property come valore; `pillole_prep.py`
+  costruisce `CASI` con gli `annidati` e gli assi che cambiano della `sorgente`. Testi riscritti su abstract-funnel
+  (`Items`), panel-showcase (`asset`, `focus`), navigation-lever-item (`Label Text`, `State`), modal (`title`):
+  11 pillole nested, 6 sui casi del Comportamento di panel-showcase. ⚠ Il `clone()` della variante aveva perso i
+  `componentPropertyReferences` dei testi (le pillole dicevano «property value»): rimessi per nome di nodo.

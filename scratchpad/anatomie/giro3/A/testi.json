@@ -77,7 +77,7 @@
  },
  {
   "xid": "24036:165705",
-  "testo": "Compare solo da md: a xs e sm sparisce. A md le voci intermedie si accorciano con i puntini e si riaprono in hover. Si accende con `has breadcrumb`."
+  "testo": "Compare solo da md: a xs e sm sparisce. A md le voci intermedie si accorciano con i puntini e si riaprono in hover. Si accende con `has breadcrumb`; le voci vanno nello slot `Items` del breadcrumb annidato."
  },
  {
   "xid": "24036:165708",

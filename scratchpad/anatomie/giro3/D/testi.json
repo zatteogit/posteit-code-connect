@@ -761,11 +761,11 @@
  },
  {
   "xid": "24036:178859",
-  "testo": "La label non va mai a capo: una lever lunga allarga la pill."
+  "testo": "Si scrive in `Label Text` della lever annidata e non va mai a capo: una lever lunga allarga la pill."
  },
  {
   "xid": "24036:178862",
-  "testo": "In hover la pill si riempie di blu chiaro col testo bianco, attiva è blu primario. Va dentro `navigation-lever-strip`, una per voce."
+  "testo": "In hover la pill si riempie di blu chiaro col testo bianco, attiva è blu primario: lo stato si sceglie con `State` della lever annidata. Va dentro `navigation-lever-strip`, una per voce."
  },
  {
   "xid": "23848:1678",
@@ -789,7 +789,7 @@
  },
  {
   "xid": "23840:1414",
-  "testo": "L’header giallo porta il titolo e la chiusura; `show-header` lo spegne. Un titolo lungo va a capo e l’header cresce."
+  "testo": "L’header giallo porta il titolo e la chiusura; `show-header` lo spegne. Il titolo si scrive in `title` dell’header annidato; uno lungo va a capo e l’header cresce."
  },
  {
   "xid": "23840:1417",
