@@ -26528,3 +26528,17 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   mano prima del merge (RESIDUI §134 q).
 - **Interruttore**: l'utente l'ha messo a sinistra, attaccato all'etichetta; M19 aggiornata (vicinanza etichetta–controllo,
   W3C Low Vision §3.6.2).
+
+### 01/10 (16) — Nuova UI elementi di modulo: messaggio con la ×, switch accanto a checkbox e radio, ricognizione dei messaggi
+
+- **M20 confrontava mele con pere** (rilievo dell'utente): l'app ha la ×, e il piccolo del kit no. Il gemello è il
+  **medio con `box-messages-dismiss`**, vivo in produzione su `conti.shtml`; il grande ha anch'esso la × ed è quello col
+  titolo. Istanza sostituita (`box-message-default-medium`, `has-closing-btn`), testi riscritti. ⚠ La prima stesura
+  diceva «fascia colorata a sinistra», che il render del medio non ha: corretta guardando lo scatto.
+- **Switch accanto a checkbox e radio** (M19, pila nuova con due linee guida). Misurato sul kit (`.toggles`, 414): testo
+  dello switch a **40**, di checkbox e radio a **36**; riga dello switch 24 + 8/8, delle `form-check` 28. In Figma
+  `toggle-single-switch` left mette il testo a **45** e la riga a 32. ⚠ La sonda aveva reso l'etichetta dello switch in
+  grassetto: era il clone, il kit pesa 400 in tutti e due gli stati — tolta dalla tavola prima di lasciarla scritta.
+- **Ricognizione di tutti i messaggi dell'utente** della sessione (79), voce per voce contro inventario, documento e
+  residui: coperti; aperti solo i tre già noti (link del branch a mano, gate dei template fino al merge, risposte a
+  Marina non pubblicate).
