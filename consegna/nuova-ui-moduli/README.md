@@ -62,6 +62,9 @@ Tutto il resto è il markup che il kit usa oggi.
 | freccia della tendina | sulla riga del valore | al centro del box |
 | attenzione | etichetta grigia, lo stato lo portano bordo e icona (l’arancio su testo fa 3,16:1) | etichetta arancio come oggi |
 | anello di fuoco | solo da tastiera, sul box intero quando ci sono addon | — |
+| icone e testi a destra (×, calendario, cartella, «Applica», «Mostra») | stanno col testo su cui agiscono: sulla riga del valore quando c’è un valore (come la freccia della tendina), al centro col campo vuoto; si spostano insieme all’etichetta | al centro del box |
+| icona di stato nell’etichetta | 20 × 14,4, la misura del kit | 20 nel kit; nella prima versione boxed era scesa a 14 |
+| hint ed errori sotto il campo | a 17 dal bordo, allineati a etichetta e valore (Material: `supporting-text-leading-space` = `leading-space` = 16) | a filo del bordo |
 
 ## Verifica fatta (01/10)
 

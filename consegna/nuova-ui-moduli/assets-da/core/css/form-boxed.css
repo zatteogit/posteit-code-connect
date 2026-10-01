@@ -787,3 +787,39 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
   left: 0; top: 0; width: 100%; height: 100%; margin: 0; z-index: 2; cursor: pointer;
 }
 .form-ui-boxed .box-rack .form-check.form-boxed > input:disabled { cursor: default; }
+
+/* --- icone e testi a destra del campo: stanno col testo su cui agiscono ------------ */
+/* Regola unica (01/10): con l'etichetta alzata (c'è un valore, o il fuoco) l'addon a destra scende sulla riga del
+   valore, come la freccia della tendina; col campo vuoto l'etichetta è al centro e l'addon resta al centro con lei.
+   Si muove col padding, alla stessa velocità dell'etichetta. Centro dell'icona: 33 a vuoto, 45 col valore (= centro
+   della riga del valore: 1 + 32 + 12). */
+.form-group-boxed > .input-group > .form-control ~ .input-group-addon:last-child {
+  align-items: flex-end; padding-bottom: 1.25rem; transition: padding-bottom .2s ease-out;
+}
+.form-group-boxed:has(> label.control-label:is(.active, .stable)) > .input-group > .form-control ~ .input-group-addon:last-child,
+.form-group-boxed:has(> .input-group > .form-control:is(:focus, :not([placeholder=""]), :not(:placeholder-shown))) > .input-group > .form-control ~ .input-group-addon:last-child {
+  padding-bottom: 0.5rem;
+}
+/* il caricamento ha sempre «Seleziona il file» o il nome del file: riga del valore */
+.form-group-boxed > .input-upload > .input-group > .input-group-addon:last-child { align-items: flex-end; padding-bottom: 0.5rem; }
+@media (prefers-reduced-motion: reduce) { .form-group-boxed > .input-group > .input-group-addon { transition: none; } }
+/* la data di sistema ha sempre un valore o la maschera gg/mm/aaaa, quindi l'etichetta è sempre alzata */
+@supports selector(::-webkit-calendar-picker-indicator) {
+  .form-group-boxed > input[type=date].form-control { background-position: right 1rem bottom 0.5rem; }
+}
+
+/* --- icona di stato nell'etichetta: alla misura del kit -------------------------- */
+/* Era a 14 (10 di altezza): la × e il ! non si leggevano. Il kit la rende a 20 (core.css «label .icon img»,
+   1.25rem): 20 × 14,4, centrata sulla riga dell'etichetta (20). */
+.form-group-boxed label .icon img { width: 1.25rem; height: auto; }
+
+/* --- hint ed errori sotto il campo: allineati al testo, non al bordo -------------- */
+/* Etichetta e valore stanno a 17 dal bordo (1 + 16): l'hint a 0 rompeva l'asse del testo. Material fa lo stesso:
+   supporting-text-leading-space = leading-space = 16 (material-web, tokens/_md-comp-filled-field.scss). Vale anche
+   sotto i gruppi di box (data, importo, prefisso + numero, OTP), allineati al testo del primo box. */
+.form-group-boxed > .note, .form-group-boxed > .help-block,
+.form-group-boxed > .input-upload ~ .note, .form-group-boxed > .input-upload ~ .help-block,
+.form-fieldset-boxed > .note, .form-fieldset-boxed > .help-block,
+.form-otp-boxed .note, .form-otp-boxed .help-block {
+  padding-left: calc(1rem + 1px); padding-right: calc(1rem + 1px);
+}

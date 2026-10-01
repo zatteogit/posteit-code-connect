@@ -26631,3 +26631,11 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   l'`::before` di `.box-wrap` e copre il contenuto); radio semplici, chip e interruttori rispondevano già su tutta l'area,
   le checkbox larghe solo sul testo come nel kit. Corretto stendendo l'input invisibile su tutto il `.box-rack`: 6 su 6,
   bordi compresi, a desktop e mobile; anello e lettore di schermo invariati. Prova in `scratchpad/campi-boxati/tap.mjs`.
+- Rilievo dell'utente: «sistemare qualche iconcina nei campi, regolarne la dimensione, valutare l'allineamento degli
+  hint». Censimento misurato (`scratchpad/campi-boxati/icone.mjs`): icone di stato a 14 × 10 (il kit le rende a 20),
+  freccia della tendina sulla riga del valore (centro 45) e tutte le altre icone e testi a destra al centro (33) — 12 px
+  di sfalsamento fra Provincia e Comune —, hint a 0 contro etichetta e valore a 17. Regola scelta: **l'icona sta col testo
+  su cui agisce** (riga del valore con l'etichetta alzata, centro col campo vuoto, spostata col padding alla velocità
+  dell'etichetta), che conserva la decisione sulla tendina e la estende; icone di stato a 20; hint ed errori a 17, come
+  Material (`tokens/_md-comp-filled-field.scss`: `supporting-text-leading-space` 16 = `leading-space` 16). Misure dopo:
+  33/45 su tutti i campi, hint a 17 su tutti, 38/38, axe 0.
