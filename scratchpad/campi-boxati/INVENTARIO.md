@@ -313,7 +313,7 @@ Sul web, in più:
 |---|---|---|---|---|---|
 | O1 | checkbox e radio | casella 16 in un'icona 24, tratto grigio `#62656A` da 1,5 e raggio 2, piena blu con la spunta bianca da accesa, riga 48; **nell'app il radio non c'è** (nel file solo quello della «Prova Web COM»: cerchio 16 col filo blu, punto 6) | casella 18 blu, riga 28 + 8, etichetta cliccabile | tenere il kit; nice to have: riga a 48 nei moduli boxed | K · nice |
 | O2 | interruttore | traccia 34×14 **al 40% di opacità** (grigia da spenta, azzurra da accesa), pomello 20 con ombra, da acceso blu con la spunta bianca | binario 36×16, pomello 20, stati del kit | tenere il kit; nei moduli checkbox per ciò che si conferma, interruttore per ciò che vale subito | K | **Accanto a checkbox e radio** (01/10, rilievo dell’utente): testo dello switch a 45 in Figma e 40 nel kit, di checkbox e radio a 36; righe 32 contro 28; nel kit il pomello (20) sborda dal binario (16) e tocca l’etichetta. Proposta (01/10, dopo la prova dell’utente con lo switch rimpicciolito): switch con controllo largo 28 (binario 28×12, pomello 16) centrato sull’asse della casella da 18, testo a 36 per tutti e tre, 8 fra pomello ed etichetta, riga 28 — set `toggle-element-switch_boxed` e `toggle-single-switch_boxed` in WIP (colori del kit verificati, icone del pomello in proporzione: spunta 70%, «−» 50%), i due switch di M19 puntati lì, libreria non toccata; prova A/B pomello 16 contro 18 (`prova · pomello 16 o 18`); da decidere se vale ovunque o solo nelle pile miste. Consiglio: switch e checkbox non nella stessa pila (checkbox per ciò che si conferma, NN/g Kendrick 2018); se capita, lo switch in un gruppo suo; nel kit 8 fra pomello ed etichetta (testo a 44) e riga 28. Misura: `kit-switch-check-radio.png`, tavola M19.
-| O3 | messaggio | raggio 16, padding 16, fondo tinto senza bordo, titolo e testo 14/20, × per chiudere | il gemello è il **grande** (`box-messages-large` + `box-messages-dismiss`): titolo 20/30 Semi Bold, testo 16/24, rientro 56 per lato (icona a sinistra, × a destra), bordo e fondo dell’esito, raggio 6,4; il **medio** ha la × ma non il titolo (01/10: la tavola confrontava prima col piccolo, poi col medio — rilievi dell’utente). In Figma il titolo del grande non è una property | tenere il kit; da decidere il rientro 56 in colonne strette e il raggio 16 accanto ai campi | K · nice |
+| O3 | messaggio | raggio 16, padding 16, fondo tinto senza bordo, titolo e testo 14/20, × per chiudere | il gemello è il **grande** (`box-messages-large` + `box-messages-dismiss`): titolo 20/30 Semi Bold, testo 16/24, rientro 56 per lato (icona a sinistra, × a destra), bordo e fondo dell’esito, raggio **8** (il 6,4 scritto prima era il quadratino dell’icona del messaggio piccolo, non il messaggio); il **medio** ha la × ma non il titolo (01/10: la tavola confrontava prima col piccolo, poi col medio — rilievi dell’utente). In Figma il titolo del grande non è una property | tenere il kit; da decidere il rientro 56 in colonne strette e il raggio 16 accanto ai campi | K · nice |
 | O4 | bottone in fondo | 48, pillola, barra fissa | `button-solid` 52, pillola, a tutta larghezza a xs | tenere il kit; niente barra fissa (al 400% coprirebbe i campi) | K |
 
 **Piano degli interventi**: principale / necessariamente correlati / nice to have, in testa alla tavola di
@@ -346,3 +346,25 @@ esiste: i centesimi sono sempre un secondo input.
 `scatti/motion/`): etichetta 200 ms ease-out, bordo 150 ms. Difetto trovato e corretto nel foglio: sui box con addon
 l’anello arancio compariva anche al clic (per un campo di testo `:focus-visible` è vero anche col mouse); ora la regola del
 box esclude `.focus-mouse`, come fa il kit.
+
+### P-bis. Raggio, switch e glifi (01/10, sera)
+
+**Raggio 8 o 16 — tavola `raggio · 8 o 16 nel modulo` in WIP** (quattro pannelli: kit oggi, proposta attuale, tutto il
+modulo a 16, tutto a 8). Fatti: nel kit (censimento DOM 51 pagine × 4 larghezze, `scratchpad/radius/`) 8 è il raggio di
+pannelli, card, messaggi, modali, `box-frame`, scelte in box (`.box-rack .form-boxed`, 0.5rem) — ~2 600 nodi dipinti
+per larghezza su 49 pagine; i campi sono a 0, i bottoni a pillola, i piccoli a 10, frecce e addon a 4. Nel CSS l’8 è
+scritto a mano in circa 100–127 regole, non c’è una variabile. Valutazione: la coerenza che serve è **per ruolo**, non un
+numero unico (NN/g, Harley 2020, similarità; Material 3 usa una scala per dimensione). Se il 16 va nel kit: obbligatori
+tutti i controlli che si compilano (testo, tendina, area di testo, OTP, prefisso, centesimi, caricamento), consigliate
+le scelte in box; restano a 8 pannelli, card, modali e messaggi. Il campo a 16 dentro un pannello a 8 non viola la
+regola dei raggi concentrici: col padding 16–24 più grande del raggio, il raggio interno «concentrico» sarebbe 0.
+Consiglio: 16 su tutti i controlli del modulo, scelte in box comprese; alternativa: tutto a 8.
+
+**Switch nella colonna di checkbox e radio** — set `toggle-element-switch_boxed` e `toggle-single-switch_boxed` in WIP;
+prova `prova · pomello 16 o 18` con la colonna «kit oggi»: A pomello 16 (applicata), B pomello 18 come casella e radio,
+**C = B con lo stesso glifo della checkbox** (spunta 9,3 × 6,3 tratto 2, «−» 8 tratto 2). Nel kit i due glifi sono
+diversi: la checkbox disegna la spunta in CSS (bordi da 2 px), lo switch usa l’icona `010a-check-m` più sottile, e il
+«−» da 8 si legge appena. Consiglio C. M19 ha ora il pannello «kit oggi» sopra quello della nuova UI.
+
+**Regola dell’utente (01/10): per ogni cosa che cambia rispetto al kit di oggi, il confronto visivo col kit così com’è.**
+

@@ -26562,3 +26562,11 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   al set nuovo, le due copie staccate della pila tornate istanze. Prova A/B pomello 16 contro 18 per il gruppo.
 - **M20 col messaggio grande** (rilievo dell'utente: «dovremmo avere anche il titoletto in kit»): il medio ha la × ma
   non il titolo, il grande ha tutti e due. E nella versione col medio il grassetto di «Peso e formato:» non usciva.
+- **Raggio 8 o 16** (domanda dell'utente): tavola in WIP con quattro pannelli (kit oggi · proposta attuale · tutto il
+  modulo a 16 · tutto a 8) e valutazione con fonti, INVENTARIO §P-bis. ⚠ Due errori miei trovati qui: M20 e inventario
+  davano il messaggio a raggio **6,4**, che è il quadratino dell'icona del messaggio piccolo (il messaggio è 8, kit e
+  Figma); e nella nota avevo attribuito l'articolo sui raggi concentrici a un autore non verificato — corretto col nome
+  utente reale. Il `$radius_default` di `core.css:11407` sembrava un difetto del kit ed è dentro un commento.
+- **Glifi** (rilievo dell'utente): la checkbox ha la spunta in CSS da 2 px, lo switch l'icona sottile `010a-check-m`;
+  variante C nella prova con un glifo solo per la famiglia. Colonna «kit oggi» nella prova e pannello «kit oggi» in M19
+  (regola dell'utente: ogni cambiamento si confronta col kit così com'è).
