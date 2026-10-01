@@ -1,0 +1,253 @@
+{
+ "page": "WIP",
+ "guida": "campi boxed",
+ "set": [
+  "text-field_boxed",
+  "select_boxed",
+  "text-area_boxed",
+  "text-field-otp_boxed"
+ ],
+ "occhiello": "INPUT  ·  IN PROVA",
+ "titolo": "Campi boxed",
+ "intro": "I campi di modulo in versione boxed: una scatola chiusa con l’etichetta dentro, in prova sui moduli VOL. La famiglia ricalca quella a linea — campo di testo, tendina, text area, codice usa e getta — e cambia solo la forma del controllo, non il modo di comporre il modulo. È una proposta da validare con il gruppo di design: le scelte ancora aperte sono nella tavola «Differenze dal kit».",
+ "classi": ".form-group-boxed · .form-otp-boxed",
+ "anatomia": {
+  "blocchi": [
+   "text-field_boxed anatomy",
+   "select_boxed anatomy",
+   "text-area_boxed anatomy",
+   "text-field-otp_boxed anatomy"
+  ],
+  "intro": null
+ },
+ "configurazioni": {
+  "intro": "Otto configurazioni coprono i moduli VOL ricostruiti in prova. Il campo di testo si estende con le property (prefisso, centesimi, unità, icona in coda) invece di moltiplicarsi in set diversi; tendina, text area e codice usa e getta sono set a parte perché cambiano la struttura.",
+  "voci": [
+   {
+    "nome": "Compilato con nota",
+    "set": "text-field_boxed",
+    "valori": {
+     "content": "value",
+     "label": "Codice fiscale del minore",
+     "value": "BNCFNC14E52H501X",
+     "has-supporting-text": true,
+     "supporting-text": "16 caratteri, lettere e numeri"
+    },
+    "chip": [
+     "content=value",
+     "has-supporting-text:on"
+    ],
+    "testo": "Il caso più frequente: l’etichetta in alto, il valore sotto e il testo di supporto che dice il formato prima che arrivi un errore."
+   },
+   {
+    "nome": "Prefisso a tendina",
+    "set": "text-field_boxed",
+    "valori": {
+     "content": "value",
+     "label": "Telefono cellulare",
+     "value": "3771234567",
+     "has-prefix": true,
+     "prefix": "+39",
+     "has-prefix-select": true
+    },
+    "chip": [
+     "has-prefix:on",
+     "has-prefix-select:on"
+    ],
+    "testo": "Il prefisso internazionale si sceglie dalla tendina accanto al numero; un filetto li separa sulla riga del valore. Con un prefisso l’etichetta resta sempre alzata."
+   },
+   {
+    "nome": "Importo con centesimi",
+    "set": "text-field_boxed",
+    "valori": {
+     "content": "value",
+     "label": "Importo",
+     "value": "21",
+     "has-prefix": true,
+     "prefix": "€",
+     "has-decimals": true,
+     "decimals": ",30"
+    },
+    "chip": [
+     "has-prefix:on",
+     "has-decimals:on"
+    ],
+    "testo": "Intero e centesimi sono due campi del kit nello stesso box. In Figma l’intero resta a sinistra come nel kit; la proposta di allinearlo ai centesimi è nelle decisioni aperte."
+   },
+   {
+    "nome": "Icona in coda",
+    "set": "text-field_boxed",
+    "valori": {
+     "content": "value",
+     "label": "Password",
+     "value": "••••••••",
+     "has-trailing-icon": true
+    },
+    "chip": [
+     "has-trailing-icon:on"
+    ],
+    "testo": "Un comando sul valore: mostrare la password, aprire il calendario, scegliere il file da caricare. L’icona viene dalla library e si cambia con `Trailing Icon Type`."
+   },
+   {
+    "nome": "Errore",
+    "set": "text-field_boxed",
+    "valori": {
+     "content": "value",
+     "feedback": "error",
+     "label": "Codice fiscale del minore",
+     "value": "BNCFNC14E52",
+     "has-supporting-text": true,
+     "supporting-text": "Il codice fiscale deve avere 16 caratteri"
+    },
+    "chip": [
+     "feedback=error"
+    ],
+    "testo": "Bordo, icona ed etichetta in rosso; il testo di supporto dice che cosa correggere. Gli altri esiti sono `warning` e `valid`."
+   },
+   {
+    "nome": "Tendina",
+    "set": "select_boxed",
+    "valori": {
+     "label": "Tipo di documento",
+     "value": "Carta d’identità"
+    },
+    "chip": [],
+    "testo": "Per una scelta fra voci note. L’etichetta resta sempre alzata perché la scelta c’è sempre, anche quando è «Seleziona»."
+   },
+   {
+    "nome": "Text area",
+    "set": "text-area_boxed",
+    "valori": {
+     "content": "value",
+     "label": "Note aggiuntive"
+    },
+    "chip": [],
+    "testo": "Per un testo libero su più righe. Parte da quattro righe e cresce con il testo; l’etichetta sta sempre in cima."
+   },
+   {
+    "nome": "Codice SMS",
+    "set": "text-field-otp_boxed",
+    "valori": {
+     "label": "Codice SMS",
+     "has-supporting-text": true,
+     "supporting-text": "Tentativo 1 di 3"
+    },
+    "chip": [
+     "slot:Digits"
+    ],
+    "testo": "Una cifra per casella, nello slot `Digits`: se ne mettono quante cifre ha il codice. La prima ha `position=first`, l’ultima `position=last`, le altre `middle`."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "Nessuna pagina del kit HTML usa ancora i campi boxed: sono in prova su cinque schermate VOL ricostruite nella page WIP, più due bande di prova del modulo generico.",
+  "righe": [
+   {
+    "voce": "Compilato con nota",
+    "pagine": "Dati del minore, Documento del minore, Questionario adeguata verifica (in prova)",
+    "perche": "Sono moduli lunghi di dati anagrafici: la scatola separa i campi meglio della sola linea."
+   },
+   {
+    "voce": "Prefisso a tendina",
+    "pagine": "Codice SMS (in prova)",
+    "perche": "Il numero di cellulare a cui mandare il codice."
+   },
+   {
+    "voce": "Tendina",
+    "pagine": "Dati del minore, Documento del minore, Questionario adeguata verifica (in prova)",
+    "perche": "Comune, tipo di documento, scelte del questionario."
+   },
+   {
+    "voce": "Codice SMS",
+    "pagine": "Codice SMS, Dati del minore (in prova)",
+    "perche": "Il codice usa e getta della firma; in Dati del minore è usato per la provincia, uso da evitare."
+   },
+   {
+    "voce": "Icona in coda",
+    "pagine": "Password (in prova)",
+    "perche": "La password con il comando per mostrarla."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "Le colonne si impilano: ogni campo prende tutta la riga, e l’allineamento fra etichetta esterna e interna non serve.",
+  "sm": "In una riga con un controllo a etichetta esterna (il codice usa e getta) il campo boxed scende di 28 px, così le scatole stanno alla stessa altezza.",
+  "md": "Come sm.",
+  "lg": "Come sm."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Un’etichetta breve, al massimo 30 caratteri. Se serve una domanda, mettila sopra il campo come testo o titolo.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "text-field_boxed",
+      "valori": {
+       "content": "value",
+       "label": "Comune di nascita",
+       "value": "Napoli"
+      },
+      "larghezza": 296
+     }
+    },
+    "evitare": {
+     "testo": "Una domanda lunga nell’etichetta: a 320 px viene troncata con i puntini e chi compila non sa che cosa gli si chiede.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "text-field_boxed",
+      "valori": {
+       "content": "value",
+       "label": "Qual è il comune di nascita del minore che stai iscrivendo?",
+       "value": "Napoli"
+      },
+      "larghezza": 296
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Il codice usa e getta solo per un codice: SMS, OTP, firma. Le caselle dicono «scrivi le cifre che hai ricevuto».",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "text-field-otp_boxed",
+      "valori": {
+       "label": "Codice SMS"
+      }
+     }
+    },
+    "evitare": {
+     "testo": "Caselle per dati che non sono un codice, come la sigla della provincia: chi compila cerca un SMS che non arriverà. Lì serve un campo di testo o una tendina.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "set": "select_boxed",
+      "valori": {
+       "label": "Provincia di nascita",
+       "value": "NA"
+      }
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Nello stesso modulo, tutti i campi boxed.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    },
+    "evitare": {
+     "testo": "Campi boxed e campi a linea mescolati: le scatole e le linee hanno altezze e ritmi diversi, e il modulo sembra fatto di pezzi.",
+     "fonte": "Raccomandazione",
+     "esempio": null
+    }
+   }
+  ],
+  "buone_pratiche": [
+   "Il testo di supporto dice il formato prima dell’errore (gg/mm/aaaa), così l’errore non arriva.",
+   "La colonna si sceglie sul contenuto: data e CAP stanno in colonne strette, non serve allungarli a tutta riga.",
+   "In attenzione l’etichetta resta grigia: l’arancio sul testo non arriva al contrasto 4,5:1. Lo stato lo dicono bordo e icona.",
+   "Fra una domanda e le sue opzioni 15 px, fra un gruppo e il successivo almeno 32 px: la vicinanza dice che cosa sta insieme.",
+   "Con «riduci movimento» attivo nel sistema l’etichetta sale senza animazione."
+  ]
+ }
+}

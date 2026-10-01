@@ -88,7 +88,7 @@ in questa cartella.
 |---|---|---|---|---|---|---|
 | F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **4** a ogni banda | una cifra in una casella da 69-138 px si perde; con il contorno lo stacco da 8 non serve | § OTP · Figma `text-field-otp_boxed` | P |
 | F2 | raggio | — | tondo solo all'**esterno** della fila (prima e ultima casella) | si legge come un valore solo | § OTP: un campo solo | P |
-| F3 | numero di caselle | 6 o 8 nel markup | in Figma asse **`digits=6\|8`** | l'angolo tondo va sull'ultima casella **visibile**: un booleano non sa quale | Figma | P |
+| F3 | numero di caselle | 6 o 8 nel markup | in Figma lo **slot `Digits`** con le caselle: se ne mettono quante cifre ha il codice. Il raggio lo porta l’asse **`position` (first · middle · last)** della casella | il numero di cifre è contenuto, non struttura: niente varianti per numero di caselle (rilievo dell’utente, 01/10) | Figma `text-field-otp_boxed` · `.input-otp_boxed` | P |
 | F4 | larghezza del gruppo | `.form-otp .form-group` 24 px più stretto della colonna | il gruppo riempie la colonna; le caselle **non** si allargano oltre 48 | — | § OTP | P |
 | F5 | legenda | `legend` con icona di stato | icona in `inline-flex` alta 24: la legenda resta 24 | con l'icona diventava 145,19 invece di 144 | § OTP | P |
 | F6 | stati | riga colorata | bordo 2 px visivi su ogni casella; in attenzione la legenda resta neutra (v. B7) | — | § OTP negli stati | P · **D** |
