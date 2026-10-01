@@ -304,7 +304,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   line-height: 1.5rem;
   color: #1a1c1e;
 }
-.form-group-boxed > .input-group > .input-group-addon-prefix + .form-control { padding-left: 1rem; }
+.form-group-boxed > .input-group > .input-group-addon-prefix + .form-control { padding-left: 0.5rem; }   /* 8, come gli altri prefissi e come Figma */
 /* il filetto che separa prefisso e numero sta solo sulla riga del valore:
    alto tutto il box tagliava l'etichetta alzata (provino del 01/10) */
 .form-group-boxed > .input-group > .input-group-addon.input-group-addon-prefix { position: relative; }
