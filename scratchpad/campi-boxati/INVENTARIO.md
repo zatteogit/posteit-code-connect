@@ -208,3 +208,39 @@ python3 scratchpad/campi-boxati/provino.py [vetrina|vetrina-zoom|vetrina-testo2|
 ```
 
 I file `__*` nel kit sono temporanei: le sonde li cancellano a fine corsa. Il kit non va committato.
+
+## M. Confronto coi campi dei consulenti (app, 01/10 — commento di Marina: «stabilire le razionali»)
+
+Fonte: file `UI - POLO - Nuovo Conto` (`SIfKRy1bIsBDh6EUelAXR9`), page «input & chips», sezione «Prova preferita»
+(`345:99970`): le schermate F24, SCA, «Richiede denaro», la raccolta `Input per orion` (`481:3131`) e i codici sconto
+(`556:82382`, colonna scelta col pallino verde). Componente: `draft_input v1`, due set (`310:88399` e `345:100110`, il
+secondo in stato d'errore di Figma). Misure lette dai nodi, non dagli screenshot.
+
+**Prima il fatto che conta: la struttura coincide.** Scatola 66, raggio 16, padding 8/16, etichetta alzata 14/20 sopra
+valore 16/24 con stacco 4, nota 14/20 a 8 sotto la scatola, allineata al bordo: sono le misure della bozza `test-form`
+da cui siamo partiti, e le abbiamo tenute. Le differenze stanno quasi tutte in tre punti: **fondamenta** (l'app ha le
+sue, il web quelle del kit), **accessibilità** e **casi che il kit ha e l'app no** (o viceversa).
+
+| # | elemento | consulenti (app) | boxed web (WIP) | razionale | tipo |
+|---|---|---|---|---|---|
+| M1 | carattere e colori del testo | Inter; etichetta `#62656A`; valore Medium `#000000` | carattere del kit; etichetta `#5D5E61`, valore Regular `#1A1C1E` | fondamenta diverse: il web usa i token del kit, l'app i suoi. Non è una scelta del campo | K |
+| M2 | fondo della scatola | `#F9F9FA` (`card-ticket/neutral/top`) | `#F5F5F7` (`color/neutral/97`) | stessa idea, palette diverse. Tutti e due quasi invisibili sul bianco (1,05 e 1,1:1): il campo lo disegna il bordo | K |
+| M3 | bordo a riposo | `#989B9F`, 1 px (il primo set aveva `#CACCCE`) | `#909194`, 1 px | `#989B9F` fa **2,79:1** sul bianco e 2,65 sul fondo: **non passa WCAG 1.4.11** (3:1). `#909194` è il bordo della `.form-control` del kit e fa 3,15 | **A** |
+| M4 | fuoco | bordo blu `#0047BB` da **1 px**, etichetta **blu** | bordo blu da **2 px visivi** (1 + ombra interna), etichetta neutra, anello arancio 3 px da tastiera | il kit al fuoco ingrossa il bordo (1 → 2) e mette l'anello `#E47701` (`core.css:1437`): sul web serve chi naviga da tastiera. Con 1 px il fuoco è solo un cambio di colore (WCAG 1.4.1). Etichetta blu: nel kit al fuoco non cambia colore | **A** · K |
+| M5 | errore | bordo rosso 1 px, etichetta e nota rosse, icona errore in coda | bordo rosso 2 px visivi, etichetta e nota rosse, icona di stato **nell'etichetta** (kit) | spessore come M4. L'icona: nel kit lo stato sta nell'etichetta; la coda resta alla «i» e ai comandi (D3) | K · A |
+| M6 | attenzione e valido | non disegnati | bordo arancio / verde, etichetta neutra in attenzione (B7) | sono stati del kit (`has-warning`, `has-success`): esistono già nelle pagine | K |
+| M7 | disabilitato | non disegnato | tratteggio 1 px `#C6C6C9` | stato del kit | K |
+| M8 | etichetta a riposo | **Medium** 16/24 | Regular 16/24 | nel kit l'etichetta non cambia peso salendo; cambiarlo vuol dire due pesi per lo stesso testo durante la salita animata (K1) | K |
+| M9 | icona in testa · in coda | segnaposto grigio in testa (stacco 16), «i» **blu** in coda | stessa regola (D3, dal commento di Marina); in coda l'icona è nel colore del kit | regola già allineata. Colore della «i»: nel kit `005a-info-m.svg` è `#1A1C1E`; blu solo se il design lo decide per tutto il kit | **D** |
+| M10 | tendina (select) | freccia **blu** `#0047BB` | freccia 24 `#1A1C1E` | nel kit la freccia è `007a-expand-more-m.svg`, `#1A1C1E` (`core.css:5103`); blu = interattivo solo se lo diventa per tutto il kit | **D** |
+| M11 | prefisso a tendina (+39) | «+39 ⌄» grigio, nessun separatore, stacco 10 | «+39 ⌄» col valore, **filetto** 24 `#C6C6C9` prima del numero | il filetto dice che sono due controlli (prefisso e numero); senza, «+39» si legge come parte del numero | **D** |
+| M12 | importo | «10,00 €» come un valore unico, allineato a sinistra | «€» sulla riga del valore, centesimi in un campo a parte (,00 fisso), **intero a destra** | il kit ha i centesimi come input separato (D7); allineare a destra rende leggibile la cifra. È la decisione aperta D7 | **D** |
+| M13 | OTP | caselle **44 × 54**, raggio **8**, stacco **16**, margini 24 | caselle fino a **48 × 66**, raggio **16**, stacco **4** | (a) 66 = altezza degli altri campi, così OTP e campi stanno in riga (G1); (b) con stacco 16 e caselle da 44, **8 caselle non entrano nemmeno a 414** (464 contro 366) e 6 non entrano a 320 (344 contro 272): il kit usa codici da 6 e da 8; (c) raggio 16 come la scatola (preferenza di Marina: caselle tutte uguali) | **A** · K |
+| M14 | codice sconto con «Applica / Rimuovi» | bottone testuale in coda; stato validato con **fondo azzurro** senza bordo e spunta verde | non modellato: `has-button` del set a filetto non passa al boxed (L9) | nel kit c'è come addon in coda del campo a filetto; il fondo azzurro senza bordo è uno stato nuovo, che il kit non ha. Se serve, va aggiunto al boxed con la sua ancora | **D** |
+| M15 | tema scuro | c'è (esempi dark) | no | il kit web non ha un tema scuro | K |
+
+**Tipo**: K = lo decide il kit (fondamenta o comportamento già presenti), A = accessibilità misurata, D = decisione del
+gruppo di design. Contrasti calcolati con la formula WCAG 2.x sugli esadecimali letti dai nodi.
+
+**Da portare alla chiamata con Marina**: M9, M10, M11, M12, M14 (le cinque D). M3, M4 e M13 non sono gusto: con i
+valori dell'app il campo web non passa 1.4.11 o non contiene i codici da 8 cifre del kit.

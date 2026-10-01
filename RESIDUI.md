@@ -11278,6 +11278,12 @@ pubblicabili così: decidere prima i punti a–b.
      indicazione dell'utente: calendario in testa nei 4 campi data di 05.02 e 10.02, coda alla «i» e ai comandi sul
      valore; guida, anatomia, esempi di motion e descrizione del set aggiornati (INVENTARIO D3, I.8).
   Le risposte sui thread non sono state pubblicate: si scrivono col nome dell'utente, quindi le decide lui.
+- **n. (01/10 pomeriggio) Campi dei consulenti** — commento di Marina (*«guardiamo insieme i campi che avevano disegnato
+  i consulenti? … vorrei stabilire le razionali»*, thread `1949080159`). Confronto fatto sul file dell'app
+  (`SIfKRy1bIsBDh6EUelAXR9`, sezione «Prova preferita»): INVENTARIO §M, 15 righe. La struttura coincide (66, raggio 16,
+  padding 8/16, 14/20 + 16/24); le differenze sono fondamenta (K), accessibilità (bordo `#989B9F` 2,79:1, fuoco da 1 px,
+  OTP 44 × 54 con stacco 16 che non contiene 8 cifre) e **cinque decisioni per la chiamata**: colore della «i» (M9) e della
+  freccia (M10), filetto del prefisso a tendina (M11), importo (M12), codice sconto con «Applica» e stato validato (M14).
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 

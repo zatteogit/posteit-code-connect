@@ -26389,3 +26389,15 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   grigio non si leggeva il fondo del campo (rilievo dell'utente).
 - **Stress test**: lo «zoom» non era uno zoom — le colonne strette erano casi a 360, non ingranditi (rilievo dell'utente).
   Corrette le larghezze, aggiunta la colonna `vista · zoom 400%` (copia con `rescale(4)`), didascalie degli importi a «,00».
+
+## 01/10 (8) — Campi dei consulenti: le razionali
+
+- Commento nuovo di Marina, letto via REST: confrontare i campi dei consulenti (app «POLO — Nuovo Conto», sezione
+  «Prova preferita») con i nostri e stabilire le razionali. Letti i nodi (`draft_input v1`, `input/validation`,
+  `input-discount`), non gli screenshot: INVENTARIO §M, RESIDUI §134 n.
+- **La bozza `test-form` da cui siamo partiti è il loro `draft_input v1`**: stessa scatola, stessi padding, stessa
+  tipografia. Quindi le differenze non sono due proposte a confronto, sono le correzioni che il web ha chiesto: bordo
+  (2,79:1 non passa 1.4.11), fuoco a 2 px con l'anello del kit, OTP a 66 di altezza e stacco 4 (con 44 + 16 un codice da
+  8 non entra nemmeno a 414), più le fondamenta del kit (carattere, colori, pesi).
+- ⚠ Il secondo set dei consulenti (`345:100110`) è in stato d'errore («Component set has existing errors»): le property
+  non si leggono, si legge solo il nome delle varianti.
