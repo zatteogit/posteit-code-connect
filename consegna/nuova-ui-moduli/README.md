@@ -115,6 +115,7 @@ clic veri del mouse e tocchi su mobile, Tab su tutto il modulo, nella pagina di 
 | la data di sistema raggiunta col Tab a volte senza anello | Chrome mette il fuoco nel sottocampo e non sempre accende `:focus-visible` | anello su `:focus:not(.focus-mouse)`, che con la logica del kit vuol dire «da tastiera» |
 | il caricamento file non si apriva cliccando a destra (icona compresa) | l’area cliccabile del kit è l’`::after` dell’etichetta, larga etichetta + 64 | etichetta larga quanto il box e `::after` che lo copre tutto; da tastiera l’anello va sul box |
 | anello arancione sulle caselle OTP mentre si scrive | lo script sposta il fuoco dopo un tasto, e per il browser è fuoco «da tastiera» | il fuoco spostato dallo script porta `.focus-mouse` |
+| scelta in box: rispondeva solo la riga dell’etichetta (rilievo dell’utente) | il box visibile è l’`::before` di `.box-wrap`, sopra il contenuto: il tocco sul testo secondario, a destra o nei margini andava a vuoto | l’input, già invisibile nel kit, si stende su tutto il `.box-rack` (solo CSS): risponde ogni punto del box, bordi compresi |
 | errori già mostrati che non sparivano correggendo | la rivalidazione all’uscita dal campo partiva solo dopo un invio fatto in pagina | un modulo che arriva con errori segnati (risposta del server) conta come già inviato |
 
 Esito: 18 campi cliccati senza anello, 43 fermate di Tab tutte con l’anello, file che si apre in tre punti del box,

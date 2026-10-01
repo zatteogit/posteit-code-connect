@@ -775,3 +775,15 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
    accende :focus-visible sull'input, quindi l'anello del kit non arriva. Il clic lo marca
    .focus-mouse (logica del kit), perciò :focus senza .focus-mouse è esattamente «da tastiera». */
 .form-group-boxed > input[type=date].form-control:focus:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
+
+/* --- scelta in box: si sceglie toccando QUALUNQUE punto del box ------------------- */
+/* Nel kit risponde solo la riga dell'etichetta: il box visibile è l'::before di .box-wrap, che sta sopra il contenuto,
+   quindi un tocco sul testo secondario, a destra o nei margini non seleziona niente. L'input (già assoluto e invisibile
+   nel kit) si stende su tutto il .box-rack: il tocco lo raggiunge direttamente, e fuoco, anello e lettore di schermo
+   restano quelli di prima. */
+.form-ui-boxed .box-rack:has(> .box-wrap .form-check.form-boxed) .form-check.form-boxed { position: static; }
+.form-ui-boxed .box-rack .form-check.form-boxed > input[type=radio],
+.form-ui-boxed .box-rack .form-check.form-boxed > input[type=checkbox] {
+  left: 0; top: 0; width: 100%; height: 100%; margin: 0; z-index: 2; cursor: pointer;
+}
+.form-ui-boxed .box-rack .form-check.form-boxed > input:disabled { cursor: default; }

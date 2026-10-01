@@ -26626,3 +26626,8 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - Esito: 18 campi cliccati senza anello, 43 fermate di Tab con l'anello, file aperto in tre punti, flusso intero
   (correzione, autocomplete col tocco, calendario, invio) fino alla conferma su desktop e mobile; `verifica-js.mjs`
   38/38, axe 0.
+- Rilievo successivo dell'utente: «il tap sui radio dovrebbe essere su tutto il box». Misurato con sei punti per
+  controllo: sulla scelta in box rispondeva **solo la riga dell'etichetta** (5 tocchi su 6 a vuoto, il box visibile è
+  l'`::before` di `.box-wrap` e copre il contenuto); radio semplici, chip e interruttori rispondevano già su tutta l'area,
+  le checkbox larghe solo sul testo come nel kit. Corretto stendendo l'input invisibile su tutto il `.box-rack`: 6 su 6,
+  bordi compresi, a desktop e mobile; anello e lettore di schermo invariati. Prova in `scratchpad/campi-boxati/tap.mjs`.
