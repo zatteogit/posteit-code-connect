@@ -161,13 +161,15 @@ non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno i
 | Figma (page WIP) | kit |
 |---|---|
 | `text-field_boxed` | `.form-group.form-group-abs.form-group-boxed` + `.form-control` |
-| · `has-prefix-icon` + `Icon Type` | `.input-group-addon:first-child .icon` |
+| · `has-prefix-icon` + `Prefix Icon Type` | `.input-group-addon:first-child .icon` |
 | · `has-prefix` + `prefix` | `.input-group-addon:first-child` testuale |
 | · `has-prefix-select` | `.input-group-addon-prefix > select` |
-| · `has-decimals` + `decimals` | `.input-group-addon-decimals > input` |
+| · `has-cents-field` + `cents` | `.input-group-addon-decimals > input` (la virgola è fissa, come nel set a filetto) |
 | · `has-suffix` + `suffix` | `.input-group-addon:last-child` testuale |
-| · `has-trailing-icon` + `Trailing Icon Type` | `.input-group-addon:last-child > a .icon` |
+| · `has-trailing-icon` + `Icon Type` | `.input-group-addon:last-child > a .icon` |
 | · `has-supporting-text` | `.note` |
+| · `content=none` · `placeholder` · `value` | campo vuoto con l’etichetta dentro · `label.stable` + `placeholder` vero · valore |
+| · `Focus Ring` | `.input-group:has(.form-control:focus-visible)` / `.form-control:focus-visible` (anello 3 px) |
 | · `feedback=error · warning · valid` | `.has-error` · `.has-warning` · `.has-success` |
 | · `state=disabled` | `.disabled` + `[disabled]` |
 | `select_boxed` | `.select-wrapper > select.form-control` |
@@ -175,6 +177,11 @@ non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno i
 | `text-field-otp_boxed` + slot `Digits` | `.form-otp.form-otp-boxed .input-group-otp` |
 | `.input-otp_boxed` `position=first · middle · last` | `input:first-of-type` · intermedi · `input:last-of-type` |
 | variabile `component/form/boxed/align-offset` (0 · 28 · 28 · 28) | lo scostamento di riga da sm |
+
+I set boxed hanno **gli stessi nomi di property e di varianti** dei set a filetto (`text-field`, `select`,
+`text-area`, `text-field-otp`, `.input-otp`): in Figma si passa da una forma all’altra con lo scambio d’istanza
+senza perdere i valori, e nel kit la differenza resta il solo modificatore `.form-group-boxed` /
+`.form-otp-boxed`. Che cosa non passa, e perché, sta in `INVENTARIO.md` §L.
 
 ---
 
@@ -204,10 +211,13 @@ Le pagine `__*` nel kit sono temporanee: le sonde le cancellano a fine corsa, e 
 Finché il gruppo di design non le prende, vale la proposta indicata.
 
 1. **Dove vivono in libreria**: set separati `*_boxed` (oggi) oppure un asse `appearance` sui set
-   esistenti. Nel kit cambia poco: il modificatore resta lo stesso.
+   esistenti. Nel kit cambia poco: il modificatore resta lo stesso. Indicazione dell’utente: i due set devono poter
+   viaggiare in parallelo, e oggi lo fanno (stessi nomi di property e di varianti, `INVENTARIO.md` §L).
 2. **Etichetta in attenzione neutra** (unica soluzione che passa 1.4.3), oppure un arancio più scuro da
    aggiungere alla palette.
 3. **Ritmo dei gruppi di scelta** (domanda → opzioni 15 px, fra gruppi ≥ 32 px): regola di modulo con i
    campi boxed (`form:has(.form-group-boxed) .form-inline`) oppure densità del componente.
 4. **Intero allineato a destra nei centesimi** («€ … 21,30» invece di «€ 21 … ,30»).
 5. **Sola lettura senza box**, oppure un box «spento» senza bordo.
+6. **Stato di fuoco della text area a filetto**: in Figma si chiama `focused`, negli altri campi `active`.
+   Rinominarlo in libreria fa passare anche il fuoco nello scambio con la text area boxed. Nel kit non cambia niente.

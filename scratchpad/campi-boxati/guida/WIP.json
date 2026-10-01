@@ -65,12 +65,12 @@
      "value": "21",
      "has-prefix": true,
      "prefix": "€",
-     "has-decimals": true,
-     "decimals": ",30"
+     "has-cents-field": true,
+     "cents": "30"
     },
     "chip": [
      "has-prefix:on",
-     "has-decimals:on"
+     "has-cents-field:on"
     ],
     "testo": "Intero e centesimi sono due campi del kit nello stesso box. In Figma l’intero resta a sinistra come nel kit; la proposta di allinearlo ai centesimi è nelle decisioni aperte."
    },
@@ -86,7 +86,7 @@
     "chip": [
      "has-trailing-icon:on"
     ],
-    "testo": "Un comando sul valore: mostrare la password, aprire il calendario, scegliere il file da caricare. L’icona viene dalla library e si cambia con `Trailing Icon Type`."
+    "testo": "Un comando sul valore: mostrare la password, aprire il calendario, scegliere il file da caricare. L’icona viene dalla library e si cambia con `Icon Type`, lo stesso nome che ha nel campo a linea."
    },
    {
     "nome": "Errore",

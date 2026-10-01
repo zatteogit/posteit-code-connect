@@ -41,7 +41,7 @@ arancio 3 px del kit (`focus-qta-1440.png`), che segue il raggio.
 
 | set | varianti | property |
 |---|---|---|
-| `text-field_boxed` | state default·active·disabled × feedback none·error × content placeholder·value (5) | label, value, has-supporting-text, supporting-text, has-prefix-icon + Icon Type, has-suffix + suffix |
+| `text-field_boxed` | state default·active·disabled × feedback none·error × content placeholder·value (5) — **dal 01/10 notte 16, come `text-field`, v. §7** | label, value, has-supporting-text, supporting-text, has-prefix-icon + Icon Type (dal §7 `Prefix Icon Type`), has-suffix + suffix |
 | `select_boxed` | state default·active·disabled | label, value, has-supporting-text, supporting-text |
 | `.input-otp_boxed` (atom) | status default·active × content placeholder·value (3) | digit |
 | `text-field-otp_boxed` | — | label, has-supporting-text, supporting-text |
@@ -203,3 +203,21 @@ passano 1.4.11). Fatto così in Figma e nel CSS boxed. Caselle OTP ≥ 36,88 × 
   (256 campi), `provino.py` (provini), `sonda-motion.mjs` (transizioni campionate, con e senza riduci movimento).
 - **Figma, page WIP**: casi nuovi sui set, `text-area_boxed`, OTP a slot, descrizioni, anatomie, guida e tavola
   delle differenze. Gli id sono in `DIARIO.md` (01/10 (2)).
+
+## 7. Quarto giro (01/10, notte): i due set in parallelo
+
+Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelamente»*. Lo scambio d'istanza di
+Figma conserva i valori **per nome** di property e di variante: provato prima di scrivere, su istanze usa-e-getta.
+Erano rotte tre cose, e una era un errore vero: `Icon Type` nel set a filetto è l'icona **in coda**, nel boxed era
+quella **in testa**. Con lo stesso nome lo scambio avrebbe spostato l'icona dall'altra parte. Poi `content`:
+`placeholder` nel boxed voleva dire il `none` del set a filetto (etichetta a riposo), e il `placeholder` vero
+(`.stable` + segnaposto, il secondo pattern del kit) mancava. Infine i centesimi: `decimals` «,30» contro
+`cents` «30».
+
+Fatto, solo in WIP (dettaglio in `INVENTARIO.md` §L): rinomine con id conservati (`Prefix Icon Type`, `Icon Type`,
+`has-cents-field`, `cents`); virgola fissa nel gruppo `cents`; `content` none·placeholder·value e property
+`placeholder`; `text-field_boxed` 7 → **16** varianti e `text-area_boxed` 7 → **15**, le stesse combinazioni dei set
+a filetto; `Focus Ring` sui tre set; OTP con `valid` (caselle e campo) e `disabled` (caselle), 21 → 33 caselle.
+Lo scambio è provato nei due versi sulle quattro coppie. `content=placeholder` è provato nel kit con
+`sonda-placeholder.mjs`, senza CSS nuovo. Consumatori in WIP invariati: altezze dei frame identiche, 4 importi
+ripuliti dalla virgola doppia, zero istanze su main morte.

@@ -133,13 +133,17 @@ oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxe
 
 1. **Dove vivono i campi boxed in libreria**: set separati `*_boxed` (oggi, in WIP) **oppure** un asse
    `appearance=underline|boxed` sui set esistenti. Set separati: zero rischio sui consumatori attuali,
-   doppia manutenzione. Asse: una famiglia sola, ma tocca tutte le istanze vive.
+   doppia manutenzione. Asse: una famiglia sola, ma tocca tutte le istanze vive. **Indicazione
+   dell'utente (01/10): i due set devono poter viaggiare in parallelo** — oggi set separati con lo stesso
+   contratto di property e di varianti (sezione L), che è anche ciò che renderebbe possibile l'asse.
 2. **Etichetta in attenzione neutra** (B7, C5, F6): la proposta è l'unica che passa 1.4.3. In
    alternativa un arancio più scuro, che però va aggiunto alla palette.
 3. **Ritmo dei gruppi di scelta** (G2): variante/densità del `toggle-group`, oppure regola del form che
    vale solo con i campi boxed.
 4. **Intero a destra nei centesimi** (D7).
 5. **Sola lettura senza box** (E4), oppure un box «spento» senza bordo.
+6. **Stato di fuoco della text area a linea** (L11): rinominare `focused` in `active` sul set a filetto,
+   così lo scambio con la text area boxed conserva anche il fuoco. Tocca la libreria, non la WIP.
 
 ## K. Motion (misurato con `sonda-motion.mjs`, campioni ogni ~16 ms)
 
@@ -153,6 +157,29 @@ oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxe
 | K6 | OTP | bordo 150 ms come i campi | invariato; fuori da «riduci movimento» come gli altri | — | — | K |
 
 In Figma il motion non è un dato del componente: sta nella sezione «Comportamento» dell'anatomia, con le durate e le curve qui sopra.
+
+## L. In parallelo coi set a filetto (01/10, indicazione dell'utente: «i due set devono poter viaggiare parallelamente»)
+
+I set `*_boxed` e i set a filetto della libreria (`text-field`, `select`, `text-area`, `text-field-otp`,
+`.input-otp`) **convivono** e si scambiano con lo scambio d'istanza. Figma conserva i valori **per nome di
+property e di variante**, quindi il contratto è questo: stessi nomi, stessi valori. Provato con istanze
+usa-e-getta nei due versi su tutte e quattro le coppie: **passano** etichetta, valore, testo suggerito, testo di
+supporto, `state`, `feedback`, `content`, centesimi, icona in coda (anche scelta a mano, e resta remota),
+`Focus Ring`.
+
+| # | elemento | set a filetto | set boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| L1 | nomi delle property | `label`, `value`, `placeholder`, `has-supporting-text`, `supporting-text`, `has-prefix`, `has-suffix`, `has-trailing-icon`, `Icon Type`, `has-cents-field`, `cents`, `Focus Ring` | **gli stessi** | lo scambio d'istanza aggancia per nome | `text-field_boxed`, `select_boxed`, `text-area_boxed` | P |
+| L2 | `content` | `none` (etichetta nella riga) · `placeholder` (`.stable` + segnaposto) · `value` | **gli stessi tre**; prima il boxed aveva `placeholder` col significato di `none` | nel kit sono due pattern di campo diversi (form-01 li usa tutti e due: il Telefono è il secondo; DIARIO.md:10717): con lo stesso nome lo scambio sbagliava variante | idem | P |
+| L3 | `content=placeholder` nel kit | `label.stable` + `placeholder` vero | **nessun CSS nuovo**: etichetta a 9 px dalla cima, testo suggerito a 33, `#5D5E61`, nessuna sovrapposizione a 414 e 1440, anche con prefisso | misurato con `sonda-placeholder.mjs` | `boxed.css` § etichetta (`label.stable`) | K |
+| L4 | combinazioni | `text-field` 16, `text-area` 15 (stato × esito × contenuto) | **le stesse** 16 e 15: in più gli stati vuoti in errore, attenzione e valido e il testo suggerito in ogni esito | il campo vuoto in errore («campo obbligatorio») è il caso più comune e mancava | idem | P |
+| L5 | `Icon Type` | l'icona **in coda** | era l'icona in testa → ora `Icon Type` è quella in coda e l'icona in testa si chiama `Prefix Icon Type`; stessi valori preferiti del set a filetto | con lo stesso nome e un altro posto lo scambio spostava l'icona dall'altra parte | `text-field_boxed` | P |
+| L6 | centesimi | `has-cents-field` + `cents` = «30»; la virgola è un testo fisso | era `has-decimals` + `decimals` = «,30» → ora come il set a filetto, virgola fissa nel gruppo `cents` (stacco 0) | il valore passa nei due versi senza virgole doppie o mancanti | `text-field_boxed` | P |
+| L7 | `Focus Ring` | booleano, anello 3 px `#E47701` sulle varianti `active` | **lo stesso**: anello 3 px sul box, raggio 19 (16 + 3, segue il raggio come l'`outline` del kit), legato a `color/accessibility/border/focus` e `stroke/focus-ring`, spento di default | è l'anello da tastiera di C1: mancava come property | tre set boxed, varianti `active` | P · A |
+| L8 | OTP | `.input-otp`: `status` default·active·disabled, `feedback` none·error·warning·valid; `text-field-otp`: `status` + `feedback` | caselle: **gli stessi** valori (aggiunti `disabled` e `valid`); campo: `feedback` con `valid` | stessi esiti dell'altro set | `.input-otp_boxed`, `text-field-otp_boxed` | P |
+| L9 | cosa NON passa, per scelta del modello | — | da filetto a boxed: `cent-placeholder`, `has-link` e `has-button` (addon in coda del set a filetto), `show-label` della tendina (nel box l'etichetta serve sempre), lo `status` del campo OTP (nel boxed lo stato sta sulle caselle, nello slot). Da boxed a filetto: icona in testa, prefisso a tendina, testo di prefisso e unità (nel set a filetto sono istanze), lo slot `Digits` | sono differenze di modello dichiarate, non nomi diversi per la stessa cosa | descrizioni dei set | K |
+| L10 | default diversi | icona in coda `062a-my-location-m`; OTP con nota accesa («tentativo 1 di 3») | icona `012a-calendar-month-m`; nota spenta | contano solo dove l'istanza non ha scelto il valore; allinearli cambierebbe i consumatori boxed che si appoggiano al default | — | K |
+| L11 | stato di fuoco della text area | `text-area` lo chiama **`focused`** (gli altri set a filetto `active`) | `active`, come tutti gli altri campi | nello scambio `focused` non passa: è un'incoerenza del set a filetto | — | D |
 
 ## J. Come si rifà la verifica
 
@@ -170,6 +197,7 @@ SRC=__combo.html node scratchpad/campi-boxati/stress-vetrina.mjs     # combinazi
 ZOOM=1 W=320,640 node scratchpad/campi-boxati/stress-vetrina.mjs     # zoom pagina vero
 TESTO=2 W=414,1440 node scratchpad/campi-boxati/stress-vetrina.mjs   # ipotesi: root a 32 px
 node scratchpad/campi-boxati/sonda-motion.mjs                        # transizioni, con e senza riduci movimento
+node scratchpad/campi-boxati/sonda-placeholder.mjs                   # content=placeholder: .stable + segnaposto
 python3 scratchpad/campi-boxati/provino.py [vetrina|vetrina-zoom|vetrina-testo2|combo]
 ```
 

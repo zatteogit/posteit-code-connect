@@ -26300,3 +26300,27 @@ per il kit: `docs/campi-boxati-adeguamento-kit.md` (pubblicate anche come pagina
   24514:38 (OTP); `guide · campi boxed` 24519:138839; `differenze · campi boxed` 24521:46. Proprietà nuove su
   `text-field_boxed`: `has-prefix-select#24502:0`, `has-decimals#24502:8`, `decimals#24502:16`; OTP: slot
   `Digits#24505:9`, testi `label#24509:6` · `has-supporting-text#24509:10` · `supporting-text#24509:14`.
+
+## 01/10 (3) — Campi boxed in parallelo coi set a filetto (WIP)
+
+Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelamente»*. Verbale in
+`scratchpad/campi-boxati/README.md` §7, voci in `INVENTARIO.md` §L, residuo in `RESIDUI.md` §134-l.
+
+- **Prima di toccare, la prova**: istanze usa-e-getta del set a filetto scambiate col boxed. Lo scambio conserva le
+  property **per nome**, quindi i difetti erano tutti di nome: `Icon Type` con due significati opposti (in coda / in
+  testa), `content=placeholder` che nel boxed voleva dire `none`, `decimals` «,30» contro `cents` «30».
+- **Fatto (solo WIP)**: rinomine con `editComponentProperty` (gli id restano, i 156 consumatori non si muovono),
+  varianti mancanti (`text-field_boxed` 16, `text-area_boxed` 15, caselle OTP 33, campo OTP con `valid`),
+  `Focus Ring`, valori preferiti di `Icon Type` copiati dal set a filetto, descrizioni, guida e tavola delle
+  differenze (sezione L). Prova finale nei due versi sulle quattro coppie.
+- **Nel kit**: `content=placeholder` = `label.stable` + `placeholder` vero, già gestito da `boxed.css`:
+  etichetta a 9, testo a 33, `#5D5E61`, nessuna sovrapposizione (`sonda-placeholder.mjs`, 414 e 1440).
+- ⚠ **Un clone di variante finisce sulla PAGE, e lì i suoi `componentPropertyReferences` non si possono scrivere**:
+  «Could not find a component property with name …». Si inserisce prima nel set, poi si rimettono i riferimenti
+  (per percorso d'indice, con la guardia sul conto).
+- ⚠ **Lo scambio d'istanza aggancia per nome anche un INSTANCE_SWAP**: due property `Icon Type` su due nodi diversi
+  sono la stessa property per lo scambio. *Un nome uguale con un ruolo diverso è peggio di un nome diverso.*
+- **Aperti**: la `text-area` a filetto chiama il fuoco `focused` (gli altri `active`), da rinominare in libreria; i
+  commenti di Marina, che senza la REST non si leggono (§134-m).
+- **Id**: guida 24519:138839; tavola 24521:46, sezione L 24529:52; property nuove `placeholder` su
+  `text-field_boxed` e `text-area_boxed`, `Focus Ring` sui tre set.

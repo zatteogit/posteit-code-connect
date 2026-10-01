@@ -1243,7 +1243,9 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   ⚠ E con `skipInvisibleInstanceChildren` al default `children` di quell'istanza è **vuoto**:
   «no slot» dove lo slot c'è.
 - **`clone()`**: perde i `componentPropertyReferences` dei discendenti (si rimettono **per
-  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); ⚠ e **porta i LEGAMI
+  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); ⚠ **e il clone di una VARIANTE
+  nasce sulla page, dove scriverli solleva** («Could not find a component property»): si inserisce prima
+  nel set (`set.insertChild`), poi si rimettono (01/10); ⚠ e **porta i LEGAMI
   del modello, che vanno ri-puntati TUTTI, non quello a cui stavi pensando** (17/09): ogni riga
   della Token List di Color porta il colore due volte — nel `fill` del quadratino e
   nell'`effects` dell'ombra che getta — e ri-puntando solo il secondo le cinque righe nuove

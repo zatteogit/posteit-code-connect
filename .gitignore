@@ -167,3 +167,4 @@ tools/.tmp/
 # scatti per campo delle sonde: si rigenerano, restano solo i provini
 scratchpad/campi-boxati/scatti/combo/
 scratchpad/campi-boxati/scatti/vetrina*/
+scratchpad/campi-boxati/scatti/placeholder-*.png

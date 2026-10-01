@@ -11229,12 +11229,14 @@ pubblicabili così: decidere prima i punti a–b.
 - **b. Dove vive**: un asse `appearance=underline|boxed` su `text-field`, `select`, `text-field-otp`
   (una famiglia, regola «assi ortogonali») o set `_boxed` separati come adesso. L'asse tocca le istanze vive
   di `text-field` (224 al 07/09, §6: da ricensire): va provato con la guardia per nodo sulle altezze.
+  ⚠ **Indicazione dell'utente (01/10 sera): «i due set devono poter viaggiare parallelamente»** — i set
+  convivono e si scambiano senza perdite (v. l). Non chiude b: il contratto comune vale per tutte e due le forme.
 - **c. Il guscio di `form-01`**: `abstract-funnel has breadcrumb=false` rende 168 contro 169 del kit a
   lg, e lo stacco stepper → pannello è 1 corto a xs e lg. Non riguarda i campi; da misurare sulla
   banda `form-01` originale prima di attribuirlo.
 - **d. Da provare** — ✓ **chiusa il 01/10** per anello di fuoco (ora sul box, `.input-group:has(:focus-visible)`) e
-  stati warning/valid in Figma (anche su `select_boxed`, che non li aveva). Resta aperto solo il `Focus Ring`
-  come property, come sulle sorelle.
+  stati warning/valid in Figma (anche su `select_boxed`, che non li aveva). ✓ E il `Focus Ring` come property
+  (01/10 sera, v. l).
 - **e. Letterali dichiarati**: padding 7/15 negli stati a bordo 2, `minHeight` 66, i 20 sopra
   l'`hr.separator` portati dal `paddingBottom` della riga precedente; il `paddingTop` 15 che centra il
   bottone xs sul box (09.03).
@@ -11248,9 +11250,19 @@ pubblicabili così: decidere prima i punti a–b.
   `appearance` invece dei set `_boxed`) vanno rigenerate anatomie e guida (`scratchpad/campi-boxati/guida/WIP.json`).
 - **i. (01/10) Decisioni aperte per il gruppo di design**, scritte in testa alla tavola delle differenze e in
   `docs/campi-boxati-adeguamento-kit.md` §8: dove vivono (b), etichetta in attenzione (f), ritmo (g), intero a
-  destra nei centesimi, sola lettura senza box.
+  destra nei centesimi, sola lettura senza box; dal 01/10 sera anche lo stato `focused` della `text-area` a filetto (l).
 - **j. (01/10) Fatti del kit da segnalare a prescindere dal boxed**: `html, body { font-size: 16px }`
   (`core.css:133`) blocca la «dimensione caratteri» del browser su tutto il sito; `prefers-reduced-motion`
   ferma solo lo slider (`core.css:6514`); addon con corpo in px (`core.css:5156`).
 - **k. (01/10) Composizione dei colleghi**: in 05.02 «Provincia di nascita» è un `text-field-otp` a 3 caselle.
   Non è un codice: nella guida è il «da evitare». Lasciato com’era, da segnalare a chi ha fatto la tavola VOL.
+- **l. (01/10 sera) In parallelo coi set a filetto** — ✓ **fatto in WIP**: stessi nomi di property e di varianti
+  di `text-field`, `select`, `text-area`, `text-field-otp`, `.input-otp`; `content` none·placeholder·value come nel
+  kit (`label.stable` + segnaposto, misurato con `sonda-placeholder.mjs`), `Icon Type` = icona in coda (quella in
+  testa è `Prefix Icon Type`), `has-cents-field`/`cents` con virgola fissa, `Focus Ring`, OTP con `valid` e
+  `disabled`. Scambio d'istanza provato nei due versi sulle quattro coppie. ⚠ Resta **aperto**: lo stato `focused`
+  della `text-area` a filetto (gli altri set a filetto dicono `active`) non passa nello scambio — si corregge in
+  libreria, non in WIP. Ciò che non passa per scelta del modello è dichiarato in `INVENTARIO.md` §L9.
+- **m. (01/10 sera) Commenti di Marina**: da elaborare. Sono commenti Figma, e il plugin non li legge: serve la
+  REST (`FIGMA_TOKEN` nell'ambiente, mai su file) oppure il testo dei commenti. Sulla page WIP non ci sono
+  annotazioni Dev Mode né testi che la nominano, e sulla pagina pubblicata non ci sono commenti.
