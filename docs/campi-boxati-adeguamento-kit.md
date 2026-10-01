@@ -329,3 +329,11 @@ Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche
 applicate), un modulo completo di tutti gli elementi (`pills-light-genericform-boxed.html`), la pagina d’esempio
 (`form-boxed.shtml`, stesso guscio di `form-01`), uno script facoltativo e il README con istruzioni, markup nuovo,
 decisioni applicate e verifica (5 larghezze, anello solo da tastiera, axe 0 violazioni).
+
+## 14. JavaScript nuovo (01/10)
+
+Su richiesta dell’utente («se c’è bisogno di JS nuovo, fallo») `form-boxed.js` ha ora i comportamenti che il §11 dava
+come «JavaScript nuovo»: validazione all’invio con riepilogo, contatore, autocomplete (APG Combobox), calendario con date
+chiuse e consigliate (APG Date Picker Dialog), codice a caselle, codice sconto, chiusura del messaggio. Senza
+dipendenze, attivati da attributi, verificati in `consegna/nuova-ui-moduli/verifica-js.mjs` (38/38, axe 0). Da fare
+prima della produzione: prove con lettori di schermo veri e validazione lato server.

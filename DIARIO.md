@@ -26586,3 +26586,13 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - **Interruttore del tema nella pagina di approfondimento** (richiesta dell'utente): «Tema scuro» accanto allo stato, con
   lo switch della nuova UI (pomello 18, binario 28 × 14), ricordato fra le visite se il browser lo permette, e sul sistema
   vince la scelta della persona. Il «campo dal vivo» resta sempre chiaro: il kit non ha un tema scuro.
+
+### 01/10 (18) — Il JavaScript che mancava
+
+- Richiesta dell'utente: «se c'è bisogno di JS nuovo… fallo». `form-boxed.js` senza dipendenze, componenti accesi da
+  attributi: validazione + riepilogo (GOV.UK), contatore (GOV.UK), autocomplete (APG Combobox) con «cancella»,
+  calendario (APG Date Picker Dialog) con giorni chiusi e date consigliate, OTP, codice sconto, chiusura del messaggio.
+  Nel modulo due campi nuovi: «Comune di residenza» (autocomplete) e «Data dell’appuntamento» (calendario).
+- `verifica-js.mjs`: 38/38 a 1024 e 414, axe 0 con riepilogo, elenco e calendario aperti. Trovati nel giro: la
+  validazione cadeva sulle checkbox (cercava un `.form-group` che le `.form-check` non hanno) e, con l'eccezione, il
+  modulo partiva verso `/` — il `formaction="#"` del kit risolve sulla radice; colonne del calendario disuguali a 414.

@@ -10,14 +10,14 @@
 <!-- Riepilogo degli errori: in cima al modulo, ogni voce porta al campo -->
 <div class="row">
     <div class="col-sm-12">
-        <div role="alert" class="box-advice box-messages box-messages-large box-danger mb-4" id="riepilogo-errori" tabindex="-1">
+        <div role="alert" class="box-advice box-messages box-messages-large box-danger mb-4" id="riepilogo-errori" tabindex="-1" data-riepilogo-errori>
             <div class="box-heading">
                 <h2 class="h3 mt-0"><span class="icon icon-round icon-round-danger">
                     <svg focusable="false" aria-hidden="true">
                         <use xlink:href="/assets-da/core/img/iconset/sprite.svg#003a-error-m"
                             href="/assets-da/core/img/iconset/sprite.svg#003a-error-m"></use>
                     </svg>
-                </span> Controlla 2 campi</h2>
+                </span> <span data-riepilogo-titolo>Controlla 2 campi</span></h2>
             </div>
             <div class="box-body">
                 <ul class="mb-0">
@@ -41,13 +41,13 @@
             <div class="col-sm-6">
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="nome">Nome</label>
-                    <input type="text" class="form-control" id="nome" placeholder="" value="Mario" autocomplete="given-name">
+                    <input type="text" class="form-control" id="nome" placeholder="" value="Mario" autocomplete="given-name" required data-errore-richiesto="Inserisci il nome">
                 </div>
             </div>
             <div class="col-sm-6">
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="cognome">Cognome</label>
-                    <input type="text" class="form-control" id="cognome" placeholder="" autocomplete="family-name">
+                    <input type="text" class="form-control" id="cognome" placeholder="" autocomplete="family-name" required data-errore-richiesto="Inserisci il cognome">
                 </div>
             </div>
             <div class="col-sm-6">
@@ -58,7 +58,8 @@
                         </span>
                         Codice fiscale</label>
                     <input type="text" class="form-control" id="codice-fiscale" placeholder="" value="RSSMRA80A01H50"
-                        maxlength="16" autocomplete="off" spellcheck="false" aria-invalid="true" aria-describedby="codice-fiscale-errore">
+                        maxlength="16" autocomplete="off" spellcheck="false" required data-lunghezza="16"
+                        data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri" aria-invalid="true" aria-describedby="codice-fiscale-errore">
                     <span class="help-block" id="codice-fiscale-errore">Il codice fiscale deve avere 16 caratteri</span>
                 </div>
             </div>
@@ -109,6 +110,28 @@
                     </div>
                 </div>
             </div>
+            <div class="col-sm-6">
+                <!-- Autocompletamento: si scrive, l'elenco suggerisce (W3C APG Combobox) -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="comune">Comune di residenza</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="comune" placeholder="" autocomplete="address-level2"
+                            data-autocomplete="comuni-lazio" aria-describedby="comune-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella il comune">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="comune-nota">Scrivi almeno 2 lettere</small>
+                    <script type="application/json" id="comuni-lazio">["Accumoli","Amatrice","Antrodoco","Borgorose","Cantalice","Cittaducale","Cittareale","Contigliano","Fara in Sabina","Greccio","Leonessa","Magliano Sabina","Poggio Mirteto","Rieti","Roma","Fiumicino","Guidonia Montecelio","Tivoli","Viterbo","Civitavecchia","Latina","Frosinone","Terni","Cassino","Formia","Anzio","Pomezia","Velletri","Aprilia","Montefiascone"]</script>
+                </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
@@ -147,7 +170,7 @@
                         </span>
                         Email</label>
                     <input type="email" class="form-control" id="email" placeholder="" value="mario.rossi@esempio.it"
-                        autocomplete="email" spellcheck="false" aria-describedby="email-nota">
+                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-nota">
                     <small class="note" id="email-nota">Indirizzo verificato</small>
                 </div>
             </div>
@@ -170,7 +193,8 @@
                         <div class="form-group form-group-abs form-group-boxed">
                             <label class="control-label" for="cell-numero">Numero</label>
                             <input type="tel" class="form-control" id="cell-numero" placeholder="" value="333 1234567"
-                                autocomplete="tel-national" inputmode="tel">
+                                autocomplete="tel-national" inputmode="tel" required
+                                data-errore-richiesto="Inserisci il numero di cellulare">
                         </div>
                     </div>
                 </fieldset>
@@ -231,7 +255,7 @@
         <div class="row">
             <div class="col-sm-6">
                 <!-- Se servono due campi: euro e centesimi in due box -->
-                <fieldset class="form-fieldset-boxed has-error" aria-describedby="importo-errore">
+                <fieldset class="form-fieldset-boxed has-error" aria-describedby="importo-errore" data-gruppo-richiesto="Inserisci l’importo da versare">
                     <legend>Importo da versare</legend>
                     <div class="form-boxed-row">
                         <div class="form-group form-group-abs form-group-boxed form-group-numeric form-group-w-euro has-error">
@@ -275,11 +299,13 @@
                     <label class="control-label" for="codice-sconto">Codice sconto (facoltativo)</label>
                     <div class="input-group">
                         <input type="text" class="form-control" id="codice-sconto" placeholder="" value="BENVENUTO10"
-                            autocomplete="off" spellcheck="false">
+                            autocomplete="off" spellcheck="false" aria-describedby="codice-sconto-nota">
                         <div class="input-group-addon">
-                            <button type="button" class="btn-addon-text">Applica</button>
+                            <button type="button" class="btn-addon-text" aria-controls="codice-sconto"
+                                data-codice-sconto="codice-sconto-nota" data-codici-validi="BENVENUTO10">Applica</button>
                         </div>
                     </div>
+                    <small class="note" id="codice-sconto-nota" aria-live="polite">Lo trovi nell’email di benvenuto</small>
                 </div>
             </div>
         </div>
@@ -365,10 +391,35 @@
             </div>
         </div>
         <div class="row">
+            <div class="col-sm-6">
+                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto (W3C APG Date Picker Dialog) -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="appuntamento">Data dell’appuntamento</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="appuntamento" placeholder="" inputmode="numeric" required
+                            data-calendario="2026-10-02/2026-11-30" data-esclusi-giorni="0" data-escluse="2026-11-02"
+                            data-consigliate="2026-10-07,2026-10-08,2026-10-14,2026-10-21"
+                            data-errore-richiesto="Scegli la data dell’appuntamento" aria-describedby="appuntamento-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-apri-calendario aria-label="Scegli la data dal calendario">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-sm-12">
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="note-ritiro">Note per l’ufficio (facoltativo)</label>
-                    <textarea class="form-control" rows="4" id="note-ritiro" aria-describedby="note-ritiro-nota"></textarea>
+                    <textarea class="form-control" rows="4" id="note-ritiro" aria-describedby="note-ritiro-nota" data-contatore="200" data-contatore-nota="note-ritiro-nota"></textarea>
                     <small class="note" id="note-ritiro-nota">Al massimo 200 caratteri</small>
                 </div>
             </div>
@@ -426,7 +477,7 @@
                     <fieldset>
                         <div class="form-group">
                             <legend class="label-like stable" id="otp-legenda">Codice ricevuto via SMS</legend>
-                            <div class="input-group input-group-otp" role="group" aria-labelledby="otp-legenda">
+                            <div class="input-group input-group-otp" role="group" aria-labelledby="otp-legenda" data-otp>
                                 <label class="sr-only" for="otp-1">Cifra 1 di 6</label>
                                 <input type="text" class="form-control" id="otp-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
                                 <label class="sr-only" for="otp-2">Cifra 2 di 6</label>
@@ -495,7 +546,7 @@
                 <fieldset class="form-choices">
                     <legend id="consensi-legenda">Consensi</legend>
                     <div class="form-check">
-                        <input id="consenso-condizioni" type="checkbox" required aria-labelledby="consenso-condizioni-etichetta consensi-legenda">
+                        <input id="consenso-condizioni" type="checkbox" required data-errore-richiesto="Accetta le condizioni per continuare" aria-labelledby="consenso-condizioni-etichetta consensi-legenda">
                         <label id="consenso-condizioni-etichetta" class="control-label" for="consenso-condizioni">Accetto le condizioni del servizio</label>
                     </div>
                     <div class="form-check">

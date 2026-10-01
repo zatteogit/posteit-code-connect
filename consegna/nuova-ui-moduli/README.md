@@ -6,10 +6,10 @@ allo stesso percorso, e da lì il modulo è pronto.
 | file | che cosa | dove va nel kit |
 |---|---|---|
 | `assets-da/core/css/form-boxed.css` | il foglio della nuova UI, da caricare **dopo** `core.min.css` | `assets-da/core/css/` |
-| `assets-da/core/js/form-boxed.js` | **facoltativo**: mostra/nascondi password, due decimali all’uscita dal campo importo | `assets-da/core/js/` |
+| `assets-da/core/js/form-boxed.js` | i comportamenti che il kit non ha (v. sotto); senza, il modulo resta compilabile e si invia | `assets-da/core/js/` |
 | `includes-da/object/pills-light-genericform-boxed.html` | il modulo completo, tutti gli elementi | `includes-da/object/` |
 | `pages/posteit-area/form-generic/form-boxed.shtml` | la pagina d’esempio, stesso guscio di `form-01.shtml` | `pages/posteit-area/form-generic/` |
-| `verifica.mjs`, `verifica.json`, `scatti/` | la verifica fatta nel kit (non va copiata) | — |
+| `verifica.mjs`, `verifica-js.mjs`, `*.json`, `scatti/` | le verifiche fatte nel kit (non vanno copiate) | — |
 
 ## Come si innesta
 
@@ -77,11 +77,37 @@ Nel kit vero (file temporanei `__*`, nessun file del kit toccato), `verifica.mjs
 ⚠ A 360 e 414 la pagina scorre di 6 px in orizzontale: lo fa **anche `form-01.shtml` del kit così com’è** (una `.row`
 della struttura di pagina), quindi non viene dal modulo. Da segnalare al kit.
 
+## JavaScript nuovo (form-boxed.js)
+
+Nessuna dipendenza (niente jQuery), nessuna build, convive con `utilita.js`. Ogni comportamento si accende con un
+attributo; senza lo script il modulo funziona lo stesso (il calendario lascia il campo scrivibile, l’autocomplete resta un
+campo di testo, la validazione la fa il server).
+
+| attributo | che cosa fa | riferimento |
+|---|---|---|
+| `form[data-valida]` + `[data-riepilogo-errori]` | all’invio controlla i campi, mette stato e messaggio sotto il box, riempie il riepilogo in cima e ci porta il fuoco; i link del riepilogo portano **al campo**; dopo il primo invio un errore sparisce appena si corregge | GOV.UK «Error summary», «Validation»; WCAG 3.3.1, 3.3.3 |
+| regole dagli attributi del campo | `required`, `data-lunghezza`, `pattern`, `type="email"`, `data-gruppo-richiesto` sul fieldset; messaggi in `data-errore-richiesto` / `-lunghezza` / `-formato` | — |
+| `textarea[data-contatore]` | «Hai ancora N caratteri», annunciato con 1 s di ritardo; oltre il limite diventa errore | GOV.UK «Character count»; WCAG 4.1.3 |
+| `input[data-autocomplete]` | combobox con elenco: frecce, Invio, Esc (due volte svuota), numero di risultati annunciato; voci da un `<script type="application/json">` | W3C APG «Combobox» |
+| `[data-cancella]` | la × che svuota il campo, visibile solo quando c’è un valore | — |
+| `input[data-calendario]` + `[data-apri-calendario]` | calendario in un dialogo; il campo resta scrivibile (gg/mm/aaaa). Giorni chiusi (`data-esclusi-giorni`, `data-escluse`), date consigliate (`data-consigliate`), limiti in `data-calendario="min/max"`. Frecce, Home/Fine, PagSu/PagGiù (Maiusc = anno), Invio/Spazio, Esc; il Tab resta nel dialogo | W3C APG «Date Picker Dialog» |
+| `.input-group[data-otp]` | una cifra per casella, il fuoco avanza, Canc torna indietro, incollare (o l’SMS del telefono) riempie tutto | web.dev «SMS OTP form best practices» |
+| `[data-codice-sconto]` | «Applica» → «Verifica…» → «Rimuovi» col campo in sola lettura, o l’errore; esito annunciato | WCAG 4.1.3 |
+| `.box-messages-dismiss` | chiude il messaggio e porta il fuoco al titolo della sezione | WCAG 2.4.3 |
+| `[data-mostra-password]`, `input[data-decimali]` | mostra/nascondi password con `aria-pressed`; «21» → «21,00» | — |
+
+⚠ La verifica del codice sconto qui è contro `data-codici-validi` (demo): in produzione è una chiamata al servizio.
+⚠ Il calendario di W3C APG è dichiarato dal W3C «non pronto per la produzione» così com’è: questo segue il pattern ed è
+verificato con axe e da tastiera, ma **va provato con i lettori di schermo** (NVDA, VoiceOver iOS e macOS, TalkBack)
+prima di andare in linea.
+
+**Verifica (`verifica-js.mjs`, a 1024 e 414): 38 prove su 38**, fra cui invio con 5 errori e fuoco sul riepilogo, link
+→ campo, correzione che toglie l’errore, autocomplete da tastiera, calendario (fuoco, frecce, PagGiù, giorno chiuso non
+sceglibile, Invio, Esc, Tab intrappolato), OTP, codice sconto valido e sbagliato, contatore, chiusura del messaggio;
+**axe 0 violazioni** con riepilogo, elenco e calendario aperti; nessun errore JavaScript.
+
 ## Che cosa NON c’è (e perché)
 
-- **Calendario con date evidenziate o disabilitate**: chiede JavaScript nuovo e test con i lettori di schermo (pattern
-  W3C APG «Date Picker Dialog», che il W3C stesso non dà per pronto alla produzione). Nel modulo: `type="date"` per un
-  limite, chip per poche date.
-- **Autocompletamento**: nel kit c’è solo un esempio commentato (accessible-autocomplete); va attivato prima di stilarlo.
-- **Contatore di caratteri, verifica in corso, «cancella»**: JavaScript nuovo con messaggi di stato (WCAG 4.1.3).
-- **Validazione**: il modulo mostra gli stati; la logica (validare all’invio, spostare il fuoco sul riepilogo) è dell’applicazione.
+- **Validazione lato server**: lo script aiuta, ma il controllo vero resta del servizio.
+- **Prove con i lettori di schermo veri**: axe e le prove da tastiera non le sostituiscono.
+- **Elenco dei comuni completo**: qui ci sono 30 voci di esempio; in produzione l’elenco ISTAT o un servizio.

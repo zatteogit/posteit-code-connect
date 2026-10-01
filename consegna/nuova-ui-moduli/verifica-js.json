@@ -1,0 +1,222 @@
+{
+ "invio: fuoco sul riepilogo": {
+  "v": "riepilogo-errori",
+  "ok": true
+ },
+ "invio: voci del riepilogo": {
+  "v": [
+   "#cognome Inserisci il cognome",
+   "#codice-fiscale Il codice fiscale deve avere 16 caratteri",
+   "#importo-euro Inserisci l’importo da versare",
+   "#appuntamento Scegli la data dell’appuntamento",
+   "#consenso-condizioni Accetta le condizioni per continuare"
+  ],
+  "ok": true
+ },
+ "invio: titolo": {
+  "v": "Controlla 5 campi",
+  "ok": true
+ },
+ "axe dopo l’invio": {
+  "v": [],
+  "ok": true
+ },
+ "link del riepilogo → campo": {
+  "v": "cognome",
+  "ok": true
+ },
+ "correzione: errore tolto": {
+  "v": true,
+  "ok": true
+ },
+ "1024 autocomplete: elenco aperto con voci": {
+  "v": [
+   "Rieti",
+   "Amatrice",
+   "Velletri",
+   "Aprilia"
+  ],
+  "ok": true
+ },
+ "1024 autocomplete: freccia giù → prima voce attiva": {
+  "v": "Rieti",
+  "ok": true
+ },
+ "axe elenco aperto": {
+  "v": [],
+  "ok": true
+ },
+ "1024 autocomplete: Invio sceglie e chiude": {
+  "v": [
+   "Rieti",
+   "false"
+  ],
+  "ok": true
+ },
+ "1024 autocomplete: «cancella» compare": {
+  "v": true,
+  "ok": true
+ },
+ "1024 calendario: si apre col fuoco su un giorno": {
+  "v": {
+   "aperto": true,
+   "fuoco": "2026-10-02",
+   "modale": "true",
+   "titolo": "Ottobre 2026"
+  },
+  "ok": true
+ },
+ "axe calendario aperto": {
+  "v": [],
+  "ok": true
+ },
+ "1024 calendario: freccia destra = giorno dopo": {
+  "v": "2026-10-02 → 2026-10-03",
+  "ok": true
+ },
+ "1024 calendario: PagGiù cambia mese": {
+  "v": "Novembre 2026",
+  "ok": true
+ },
+ "1024 calendario: giorno chiuso non si sceglie (2026-11-01)": {
+  "v": [
+   "",
+   true
+  ],
+  "ok": true
+ },
+ "1024 calendario: Invio sceglie, chiude, fuoco al bottone": {
+  "v": [
+   "03/11/2026",
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "1024 calendario: Esc chiude": {
+  "v": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "calendario: Tab resta nel dialogo": {
+  "v": true,
+  "ok": true
+ },
+ "OTP: una cifra → casella dopo": {
+  "v": "otp-2",
+  "ok": true
+ },
+ "OTP: Canc su vuota → casella prima": {
+  "v": "otp-1",
+  "ok": true
+ },
+ "OTP: incollare 6 cifre riempie tutto": {
+  "v": "123456",
+  "ok": true
+ },
+ "sconto valido: «Rimuovi», stato valido, sola lettura": {
+  "v": [
+   "Rimuovi",
+   true,
+   true,
+   "Sconto del 10% applicato"
+  ],
+  "ok": true
+ },
+ "sconto sbagliato: errore": {
+  "v": [
+   true,
+   "Il codice non è valido o è scaduto"
+  ],
+  "ok": true
+ },
+ "contatore oltre il limite": {
+  "v": [
+   "Hai 10 caratteri di troppo",
+   true,
+   "Hai 10 caratteri di troppo"
+  ],
+  "ok": true
+ },
+ "×: messaggio tolto, fuoco sul titolo della sezione": {
+  "v": [
+   true,
+   "H2",
+   "Consensi e preferenze"
+  ],
+  "ok": true
+ },
+ "axe fine": {
+  "v": [],
+  "ok": true
+ },
+ "414 autocomplete: elenco aperto con voci": {
+  "v": [
+   "Rieti",
+   "Amatrice",
+   "Velletri",
+   "Aprilia"
+  ],
+  "ok": true
+ },
+ "414 autocomplete: freccia giù → prima voce attiva": {
+  "v": "Rieti",
+  "ok": true
+ },
+ "414 autocomplete: Invio sceglie e chiude": {
+  "v": [
+   "Rieti",
+   "false"
+  ],
+  "ok": true
+ },
+ "414 autocomplete: «cancella» compare": {
+  "v": true,
+  "ok": true
+ },
+ "414 calendario: si apre col fuoco su un giorno": {
+  "v": {
+   "aperto": true,
+   "fuoco": "2026-10-02",
+   "modale": "true",
+   "titolo": "Ottobre 2026"
+  },
+  "ok": true
+ },
+ "414 calendario: freccia destra = giorno dopo": {
+  "v": "2026-10-02 → 2026-10-03",
+  "ok": true
+ },
+ "414 calendario: PagGiù cambia mese": {
+  "v": "Novembre 2026",
+  "ok": true
+ },
+ "414 calendario: giorno chiuso non si sceglie (2026-11-01)": {
+  "v": [
+   "",
+   true
+  ],
+  "ok": true
+ },
+ "414 calendario: Invio sceglie, chiude, fuoco al bottone": {
+  "v": [
+   "03/11/2026",
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "414 calendario: Esc chiude": {
+  "v": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "errori JavaScript": {
+  "v": [],
+  "ok": true
+ }
+}
