@@ -16,6 +16,7 @@
 // Le misure sono ABSOLUTE nello specimen e si chiamano `misura · …`: una seconda corsa le toglie e le rifà.
 // Si incolla con BLOCCHI = [id…] o null (tutti).
 const BLOCCHI = __BLOCCHI__
+const PROVA = __PROVA__   // true: la transazione si annulla alla fine e i conflitti tornano nel messaggio d'errore
 const set = await figma.getNodeByIdAsync('24036:181723')
 const V_BAND = set.children.find(v => v.name === 'kind=band'), V_GAP = set.children.find(v => v.name === 'kind=gap'), V_RAD = set.children.find(v => v.name === 'kind=radius')
 let ARC = null, RESP = null
@@ -87,25 +88,103 @@ const DOCV = {}; for (const c of await figma.variables.getLocalVariableCollectio
 const dpaint = n => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', DOCV[n])
 const dipinge = n => (Array.isArray(n.fills) && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0)) || (Array.isArray(n.strokes) && n.strokes.length > 0 && (n.strokeWeight === figma.mixed || n.strokeWeight > 0)) || (Array.isArray(n.effects) && n.effects.some(e => e.visible !== false))
 const proprio = (n, root) => { if (n !== root && (n.type === 'INSTANCE' || n.type === 'SLOT' || n.type === 'TEXT')) return false; if (n.visible === false) return false; if (dipinge(n)) return true; return (n.children || []).some(c => proprio(c, root)) }
-// una fascia più sottile del suo badge: il badge esce e si posa sopra (fascia verticale) o a destra (orizzontale),
-// o copre il contenuto (rilievo dell'utente, 28/09: il «4» fra «Prima» e ««» della paginazione)
-function strette(sp) {
-  for (const k of sp.children.filter(k => k.name === 'misura · etichetta')) k.remove()
-  for (const m of sp.children.filter(k => k.type === 'INSTANCE' && k.name.startsWith('misura · ') && k.mainComponent && (k.mainComponent.id === V_GAP.id || k.mainComponent.id === V_BAND.id))) {
-    const bg = m.findOne(x => x.name === 'badge'); if (!bg || !bg.visible) continue
-    const verticale = m.width < m.height
-    if (!(verticale ? m.width < bg.width + 2 : m.height < bg.height + 2)) continue
-    const val = Object.values(m.componentProperties).find(v => v.type === 'TEXT').value
-    bg.visible = false
+// LE ETICHETTE DELLE MISURE (01/10, rilievo dell'utente sull'anatomia di text-field_boxed, regola verificata su
+// tutte le 209 anatomie: 14 conflitti su 479 etichette contro 146 su 552 della regola precedente). Come le catene di
+// quote del disegno tecnico:
+// - il valore sta SEMPRE in un'etichetta separata (`misura · etichetta`), mai dentro la fascia;
+// - un valore uguale sui padding esterni si scrive una volta (in alto, poi a sinistra); così le coppie simmetriche di
+//   padding interni (stesso valore, stessa misura, affacciate);
+// - FAMIGLIA: una misura è verticale (padding sopra/sotto, gap fra elementi impilati) o orizzontale (padding
+//   laterali, gap fra elementi affiancati); si legge dal nome dei padding esterni, e per gli altri da quale lato della
+//   fascia è uguale al valore (la forma inganna: «24 + 24» fra due colonne è largo 48 e alto 24);
+// - le verticali stanno sull'ASSE VERTICALE della superficie (il suo centro in x), le orizzontali sull'ASSE
+//   ORIZZONTALE (il centro in y); se l'asse non attraversa la fascia, il centro della fascia;
+// - sui padding esterni l'etichetta sta a cavallo del bordo esterno; sugli altri al centro della fascia;
+// - CONFLITTO = sopra un'altra etichetta, a meno di 1 px dai glifi del testo o sopra il glifo di un'icona (1 px di
+//   tolleranza, l'antialias), sopra un richiamo
+//   numerato, fuori dal campione. In conflitto l'etichetta SCIVOLA lungo la propria fascia (orizzontali: capo alto,
+//   capo basso, poi a passi di 8; verticali: a passi di 8 dall'asse) e, se la fascia è tutta occupata, esce dalla
+//   superficie sul suo prolungamento (verticali a destra o a sinistra, orizzontali sopra o sotto) con un filo che la
+//   collega alla fascia;
+// - quello che resta in conflitto si posa nel primo posto tentato e finisce nell'elenco `conflitti` del risultato,
+//   da sistemare a mano.
+const FAMIGLIA = (nome, v, w, h) => {
+  if (/padding (left|right)$/.test(nome)) return 'H'
+  if (/padding (top|bottom)$/.test(nome)) return 'V'
+  let t = 0, ok = true
+  for (const part of String(v).split('+')) { const m = part.match(/-?\d+(?:\.\d+)?/); if (!m) { ok = false; break } t += parseFloat(m[0]) }
+  if (ok) { const dw = Math.abs(w - t), dh = Math.abs(h - t); if (dw < 1.5 && dh >= 1.5) return 'H'; if (dh < 1.5 && dw >= 1.5) return 'V' }
+  return w < h ? 'H' : 'V'
+}
+function etichette(sp, inst, sup, sb, conflitti, chi) {
+  for (const k of sp.children.filter(k => k.name === 'misura · etichetta' || k.name === 'misura · filo etichetta')) k.remove()
+  const R = n => { const r = n.absoluteBoundingBox; return r && { x: r.x - sb.x, y: r.y - sb.y, w: r.width, h: r.height } }
+  const ov = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m
+  const visibile = n => { let a = n; while (a && a !== inst) { if (a.visible === false) return false; a = a.parent } return true }
+  // l'inchiostro è l'ingombro dei GLIFI (absoluteRenderBounds), non la scatola del testo: un TEXT in FILL copre tutta la riga
+  const RI = n => { const r = n.absoluteRenderBounds || n.absoluteBoundingBox; return r && { x: r.x - sb.x, y: r.y - sb.y, w: r.width, h: r.height } }
+  // per un'icona conta il GLIFO (l'unione dei vettori visibili), non la sua scatola da 24
+  const glifo = n => { const vs = n.findAll(v => ['VECTOR', 'BOOLEAN_OPERATION', 'ELLIPSE', 'STAR', 'POLYGON'].includes(v.type) && v.visible !== false).map(RI).filter(Boolean)
+    if (!vs.length) return RI(n); const x0 = Math.min(...vs.map(r => r.x)), y0 = Math.min(...vs.map(r => r.y)), x1 = Math.max(...vs.map(r => r.x + r.w)), y1 = Math.max(...vs.map(r => r.y + r.h)); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } }
+  const ink = inst.findAll(n => (n.type === 'TEXT' || (n.type === 'INSTANCE' && n.width <= 48 && n.height <= 48)) && n.visible !== false).filter(visibile).map(n => n.type === 'TEXT' ? Object.assign(RI(n) || {}, { m: 1 }) : Object.assign(glifo(n) || {}, { m: -1 })).filter(k => k.w !== undefined)
+  // un richiamo numerato è il CERCHIO più il suo FILO: due ostacoli, non il rettangolo che li contiene
+  const richiami = []
+  for (const k of sp.children.filter(k => k.layoutPositioning === 'ABSOLUTE' && !k.name.startsWith('misura · ') && k.visible !== false)) {
+    const parti = (k.children || []).filter(c => c.visible !== false).map(R).filter(Boolean); richiami.push(...(parti.length ? parti : [R(k)].filter(Boolean))) }
+  // gli assi sono quelli della SUPERFICIE che dipinge (il box), non dell'istanza intera con la nota sotto
+  const S = R(sup || inst), cx = S.x + S.w / 2, cy = S.y + S.h / 2, SW = sp.width, SH = sp.height
+  const fasce = sp.children.filter(k => k.type === 'INSTANCE' && k.name.startsWith('misura · ') && k.name !== 'misura · etichetta' && k.mainComponent && (k.mainComponent.id === V_GAP.id || k.mainComponent.id === V_BAND.id))
+  const val = m => Object.values(m.componentProperties).find(v => v.type === 'TEXT').value
+  const ORD = ['misura · padding top', 'misura · padding bottom', 'misura · padding left', 'misura · padding right']
+  const rango = m => ORD.includes(m.name) ? ORD.indexOf(m.name) : 4
+  fasce.sort((a, b) => rango(a) - rango(b))
+  const visti = new Set(), scelte = []
+  for (const m of fasce) {
+    const bg = m.findOne(x => x.name === 'badge'); if (bg) bg.visible = false
+    const v = val(m), r = { x: m.x, y: m.y, w: m.width, h: m.height }
+    if (ORD.includes(m.name)) { if (visti.has(v)) continue; visti.add(v) }
+    if (m.name === 'misura · padding interno' && scelte.some(o => o.m.name === m.name && o.v === v && Math.abs(o.r.w - r.w) < 1 && Math.abs(o.r.h - r.h) < 1 && (Math.abs(o.r.x - r.x) < 1 || Math.abs(o.r.y - r.y) < 1))) continue
+    scelte.push({ m, v, r })
+  }
+  const posate = sp.children.filter(k => k.name === 'misura · raggio' || k.name === 'misura · contorno nota').map(R).filter(Boolean)
+  for (const { m, v, r } of scelte) {
     const e = m.mainComponent.createInstance(); sp.appendChild(e); e.layoutPositioning = 'ABSOLUTE'; e.name = 'misura · etichetta'
-    const kv = Object.keys(e.componentProperties).find(k => k.startsWith('value')); e.setProperties({ [kv]: val })
+    const kv = Object.keys(e.componentProperties).find(k => k.startsWith('value')); e.setProperties({ [kv]: v })
     const eb = e.findOne(x => x.name === 'badge'); const f = e.findOne(x => x.name === 'fondo'); if (f) f.visible = false
-    e.resize(eb.width, eb.height)
-    // il padding laterale ha il badge DI LATO, fuori dalla fascia: sopra, nell'angolo, si leggeva come il padding in
-    // alto (rilievo dell'utente, 28/09: «il 6 andrebbe messo fuori dal padding laterale»)
-    const lato = /padding (left|right)$/.exec(m.name)
-    if (lato) { e.x = lato[1] === 'left' ? m.x - e.width - 4 : m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
-    else if (verticale) { e.x = m.x + m.width / 2 - e.width / 2; e.y = m.y - e.height - 2 } else { e.x = m.x + m.width + 4; e.y = m.y + m.height / 2 - e.height / 2 }
+    e.resize(eb.width, eb.height); const w = e.width, h = e.height
+    const fam = FAMIGLIA(m.name, v, r.w, r.h), lato = (/padding (top|bottom|left|right)$/.exec(m.name) || [])[1]
+    const cand = []   // [x, y, fuori]
+    if (fam === 'V') {
+      const x0 = (cx - w / 2 >= r.x && cx + w / 2 <= r.x + r.w) ? cx : r.x + r.w / 2
+      const y = lato === 'top' ? r.y : lato === 'bottom' ? r.y + r.h : r.y + r.h / 2
+      cand.push([x0, y])
+      for (let d = 8; d < r.w; d += 8) for (const s of [1, -1]) { const x = x0 + s * d; if (x >= r.x && x <= r.x + r.w) cand.push([x, y]) }
+      cand.push([S.x + S.w + 6 + w / 2, y, 'destra'], [S.x - 6 - w / 2, y, 'sinistra'])
+    } else {
+      const y0 = (cy - h / 2 >= r.y && cy + h / 2 <= r.y + r.h) ? cy : r.y + r.h / 2
+      const x = lato === 'left' ? r.x : lato === 'right' ? r.x + r.w : r.x + r.w / 2
+      cand.push([x, y0], [x, r.y + h / 2], [x, r.y + r.h - h / 2])
+      for (let d = 8; d < r.h; d += 8) for (const s of [1, -1]) cand.push([x, y0 + s * d])
+      cand.push([x, S.y - 6 - h / 2, 'sopra'], [x, S.y + S.h + 6 + h / 2, 'sotto'])
+    }
+    let scelta = null, primo = null
+    for (const [x, y, fuori] of cand) {
+      const L = { x: x - w / 2, y: y - h / 2, w, h }
+      const ko = L.x < 0 || L.y < 0 || L.x + w > SW || L.y + h > SH || posate.some(p => ov(L, p, 1)) || ink.some(k => ov(L, k, k.m)) || richiami.some(k => ov(L, k, 1))
+      if (!primo) primo = { L, fuori }
+      if (!ko) { scelta = { L, fuori }; break }
+    }
+    if (!scelta) { scelta = primo; conflitti.push(chi + ' · ' + m.name.slice(9) + ' ' + v) }
+    e.x = scelta.L.x; e.y = scelta.L.y; posate.push(scelta.L)
+    if (scelta.fuori) {   // il filo che collega l'etichetta portata fuori alla sua fascia
+      const l = figma.createLine(); sp.appendChild(l); l.layoutPositioning = 'ABSOLUTE'; l.name = 'misura · filo etichetta'
+      const tinta = ARC ? [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', ARC)] : []
+      l.strokes = tinta; l.strokeWeight = 1; l.dashPattern = [2, 2]
+      if (scelta.fuori === 'destra') { l.resize(Math.max(1, scelta.L.x - (r.x + r.w)), 0); l.x = r.x + r.w; l.y = scelta.L.y + h / 2 }
+      else if (scelta.fuori === 'sinistra') { l.resize(Math.max(1, r.x - (scelta.L.x + w)), 0); l.x = scelta.L.x + w; l.y = scelta.L.y + h / 2 }
+      else if (scelta.fuori === 'sopra') { l.resize(Math.max(1, r.y - (scelta.L.y + h)), 0); l.rotation = -90; l.x = scelta.L.x + w / 2; l.y = r.y }
+      else { l.resize(Math.max(1, scelta.L.y - (r.y + r.h)), 0); l.rotation = -90; l.x = scelta.L.x + w / 2; l.y = scelta.L.y }
+    }
   }
 }
 // le righe di ogni fascia si agganciano a una griglia GLOBALE di passo 6 (paddingLeft del frame `righe`): due fasce che
@@ -144,7 +223,7 @@ async function contorno(sp, inst) {
 const blocchi = []
 if (BLOCCHI) for (const id of BLOCCHI) blocchi.push(await figma.getNodeByIdAsync(id))
 else for (const p of figma.root.children) { if (p.isPageDivider || ['Cover', 'Indice', 'Foundations', 'Pages'].includes(p.name)) continue; await p.loadAsync(); blocchi.push(...p.findAll(n => n.type === 'FRAME' && /^block — DOCUMENTATION · .* anatomy$/.test(n.name))) }
-const conta = {}
+const conta = {}, conflitti = []
 for (const b of blocchi) {
   if (!b) continue
   const sp = b.findOne(n => n.name === 'specimen'); if (!sp) continue
@@ -275,10 +354,11 @@ for (const b of blocchi) {
     } if (fuse) break }
   }
   n += await raggio(s0)
-  strette(sp)
+  etichette(sp, inst, s0, sb, conflitti, b.name.replace('block — DOCUMENTATION · ', ''))
   if (n) await legenda(sp)
   fase(sp)
   await contorno(sp, inst)
   conta[n ? 'con misure' : 'niente'] = (conta[n ? 'con misure' : 'niente'] || 0) + 1
 }
-return { blocchi: blocchi.length, conta }
+if (PROVA) throw new Error('PROVA ' + JSON.stringify({ blocchi: blocchi.length, conta, conflitti }))
+return { blocchi: blocchi.length, conta, conflitti }

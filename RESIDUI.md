@@ -11278,3 +11278,18 @@ pubblicabili così: decidere prima i punti a–b.
      indicazione dell'utente: calendario in testa nei 4 campi data di 05.02 e 10.02, coda alla «i» e ai comandi sul
      valore; guida, anatomia, esempi di motion e descrizione del set aggiornati (INVENTARIO D3, I.8).
   Le risposte sui thread non sono state pubblicate: si scrivono col nome dell'utente, quindi le decide lui.
+
+## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
+
+La regola «catene di quote» (`tools/gate/anatomia_misure.js`, DIARIO 01/10 (7)) non trova posto a cinque etichette
+sul file principale; restano nella prima posizione candidata, sovrapposte. Da spostare a mano, guardandole:
+
+- `.level-range` · gap 4.5
+- `text-field` · padding interno 8
+- `content-multiwrap` · gap + margin (`28 + 32 + xs 16 · sm 24 · md 32`): etichetta lunga, non sta nella banda
+- `content` · padding bottom (`xs 16 · sm 24 · md 32`)
+- `.grid-row` · padding top (`xs 16 · md 24`)
+
+Le ultime tre hanno la stessa causa: un valore per banda scritto per esteso è più lungo della banda. Se ricorre, la
+leva è nella regola (permettere il ripiego fuori anche alle quote dei padding esterni), non a mano.
+Da guardare anche `card-bg-default` (`23843:38`): due «8» vicini, leggibili ma stretti.

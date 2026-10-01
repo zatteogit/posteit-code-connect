@@ -26364,3 +26364,28 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - **Etichette delle misure** riposizionate a mano dall'utente sull'anatomia di `text-field_boxed`, da portare in
   `tools/gate/anatomia_misure.js` e sul file principale: regola ricavata e simulata (padding esatti al pixel, due gap da
   chiarire con l'utente).
+
+## 01/10 (7) — Etichette delle misure: la regola «catene di quote», su tutte le anatomie
+
+- **Regola** (ricavata dall'anatomia di `text-field_boxed` sistemata a mano dall'utente, poi simulata su tutte le 209
+  anatomie del file principale prima di scrivere), in `tools/gate/anatomia_misure.js`, funzione `etichette()`:
+  - l'etichetta è **sempre un badge separato** (`misura · etichetta`), mai dentro la banda; il badge della banda si spegne;
+  - **una quota per valore**: sui padding esterni (ordine top, bottom, left, right) i valori uguali si scrivono una volta;
+    sui `padding interno` simmetrici pure;
+  - **famiglia V/H** dal nome del padding esterno, altrimenti dal lato della banda che vale la misura; le V stanno
+    sull'asse verticale della SUPERFICIE dipinta (non dell'istanza, che comprende la nota), le H sull'asse orizzontale,
+    sempre dentro la banda; i padding esterni stanno a cavallo del bordo esterno;
+  - **conflitti**: altre etichette; l'inchiostro dei TEXT (`absoluteRenderBounds`, margine 1); l'unione dei vettori delle
+    icone (margine −1: il riquadro dell'icona non conta, il glifo sì); il pallino e il filo dei richiami, presi come
+    parti separate; i bordi dello specimen;
+  - **ripiego**: scivolare lungo la banda a passi di 8, poi fuori dalla superficie con un filo tratteggiato
+    (`misura · filo etichetta`); ciò che non trova posto finisce nell'elenco `conflitti` restituito dallo script.
+  - Modo prova: `__PROVA__ = true` fa sollevare a fine corsa con i conti nel messaggio, quindi `use_figma` annulla tutto
+    (transazione) e la simulazione non scrive niente.
+- **Applicata sul file principale** (eccezione esplicita alla consegna «solo WIP»: l'ha chiesto l'utente): 209 blocchi,
+  **479 etichette** — 315 nella posizione prima, 143 scivolate, 16 fuori col filo, **5 conflitti** (prima della regola
+  erano 146 su 552). Applicata anche alle tre anatomie WIP rimaste (select, text-area, OTP): 11 etichette, zero conflitti.
+- **Fondo delle guide** dei campi boxed in WIP: i 12 stage grigi portati a `component-set/surface` (bianco), perché sul
+  grigio non si leggeva il fondo del campo (rilievo dell'utente).
+- **Stress test**: lo «zoom» non era uno zoom — le colonne strette erano casi a 360, non ingranditi (rilievo dell'utente).
+  Corrette le larghezze, aggiunta la colonna `vista · zoom 400%` (copia con `rescale(4)`), didascalie degli importi a «,00».
