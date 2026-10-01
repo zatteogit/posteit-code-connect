@@ -22,7 +22,7 @@ const OUT = join(QUI, 'scatti')
 mkdirSync(OUT, { recursive: true })
 const KIT = join(QUI, '..', '..', 'kit_posteit_current')
 const LARGHEZZE = [360, 414, 767, 768, 1024, 1440]
-const PAGINE = ['__prova-boxed.html', '__prova-boxed-pieno.html']
+const PAGINE = ['__prova-boxed.html', '__prova-boxed-pieno.html', '__prova-boxed-stati.html']
 
 const browser = await chromium.launch({ executablePath: trovaChromium() })
 const esito = {}
@@ -71,7 +71,7 @@ try {
   }
 } finally {
   await browser.close()
-  for (const f of ['__prova-boxed.html', '__prova-boxed-pieno.html', '__boxed.css', '__form01.html']) rmSync(join(KIT, f), { force: true })
+  for (const f of [...PAGINE, '__boxed.css', '__form01.html']) rmSync(join(KIT, f), { force: true })
 }
 writeFileSync(join(QUI, 'misure-kit.json'), JSON.stringify(esito, null, 1))
 for (const [k, v] of Object.entries(esito)) {

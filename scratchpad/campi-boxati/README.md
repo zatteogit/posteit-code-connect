@@ -115,3 +115,77 @@ NODE_PATH=$(npm root -g) node scratchpad/campi-boxati/sonda.mjs
 ```
 
 La sonda cancella gli artefatti `__*` dal kit nel `finally`.
+
+---
+
+## 5. Secondo giro (01/10): i form dello stress test VOL, a campi boxed
+
+Ricostruiti in WIP, coi componenti locali della library, i form di `provamatteoVOL`
+(page «🧪 Stress test», composizione con la library pubblicata): **05.02 Dati del minore**
+(lg + xs), **10.02 Documento del minore**, **09.03 Codice SMS**, **11.01 QAV genitore**,
+**04.01.02 Password** (solo il pannello con il campo: il secondo è di soli consensi). Guscio
+`content-panel column=narrow` come nello stress test; specifica di partenza serializzata dal
+file VOL (struttura, varianti, testi, override di slot).
+
+### Cosa è cambiato nei componenti
+
+| | |
+|---|---|
+| `text-field_boxed` | stati **warning** e **valid**; riga etichetta con `.input-state` (8 di stacco, come `text-field`); icona **in coda** (`has-trailing-icon` + `Trailing Icon Type`); **prefisso testuale** (`has-prefix` + `prefix`) sulla riga del valore, con l'etichetta che resta a 17 |
+| `select_boxed` | invariato |
+| `.input-otp_boxed` | asse `feedback` (none · warning · error) |
+| `text-field-otp_boxed` | diventa un set: `feedback` × **`digits=6|8`** (era il booleano `show-digits-7-8`: l'angolo tondo va sull'ULTIMA casella visibile, e un booleano non sa quale); caselle **max 48**, che si stringono solo se la colonna non basta; **angoli tondi solo all'esterno** della fila; stacco **4** a ogni banda |
+| nota (tutti) | **14/20 regolare** `#5D5E61` invece di 12/18 corsivo |
+| `avatar-minore` | asset nuovo in `Image assets` (60×60), dalla tavola dei colleghi dove era incollato come vettori: non è in library (cascata, direttiva del 19/08) |
+| variabile | `component/form/boxed/align-offset` (Responsive: 0 · 28 · 28 · 28) |
+
+### Decisioni, con la misura
+
+- **Etichetta lunga → do/don't, NON cambio dell'asset.** Lo stress test (`stress.mjs`,
+  `stress-kit.json`) dà i caratteri visibili prima dei puntini: alzata, campo nudo, 41 a 320
+  (Reflow WCAG 1.4.10, zoom al 400%) e 63 a lg; con icona o freccia **34** a 320 e 38 a sm (la mezza
+  colonna è più stretta di xs). **A riposo, con icona, 30 caratteri entrano interi anche a 320.**
+  Quindi la regola «etichetta ≤ 30 caratteri; la domanda lunga va fuori, come legenda o testo» garantisce
+  zero troncamenti a ogni larghezza e zoom, e l'asset tiene i puntini come rete di sicurezza. Farla andare a
+  capo avrebbe rotto la scatola da 66 e l'allineamento di riga. Il troncamento a una riga è già il
+  comportamento del kit (`white-space: nowrap; text-overflow: ellipsis`, `core.css:4851`).
+- **Il campo riempie la colonna, la colonna si sceglie sul contenuto**: data, CAP, quantità in colonne
+  strette. **L'OTP no**: caselle da 48 al massimo, perché una cifra in 69-138 px si perde e la forma
+  «codice» cambierebbe a ogni larghezza.
+- **In una riga si allineano le scatole, non le etichette**: accanto a un controllo con l'etichetta fuori
+  (OTP) il campo boxed scende di 28 (= `margin-top` di `.form-group-abs`), solo da sm.
+- **Vicinanza** (rilievo dell'utente sulla leggibilità): misurato l'inchiostro su 05.02, gli stacchi erano
+  tutti 25-33 px, dentro i gruppi come fra i gruppi. Ora: domanda → opzioni **15**, campi → domanda **38**,
+  opzioni → campi **34**; blocco PEP stretto (8) con le radio a 16. Nel CSS è limitato ai form con campi boxed.
+- **Prima riga di campi dopo un titolo: 8 sopra** (il `row.mt-2` del kit): senza la banda d'etichetta da 28
+  la scatola attaccava il titolo.
+
+### Accessibilità, misurata
+
+| coppia | contrasto |
+|---|---:|
+| valore `#1A1C1E` su `#F5F5F7` | 15,7 |
+| etichetta / nota `#5D5E61` su `#F5F5F7` · su bianco | 5,95 · 6,48 |
+| errore `#BA1B1B` · successo `#006D36` su `#F5F5F7` | 5,92 · 5,95 |
+| bordo `#909194` sul pannello bianco (1.4.11) | 3,15 |
+| bordo del fuoco `#0047BB` · anello `#E47701` | 8,02 · 3,03 |
+| **etichetta in attenzione `#DF7400`** (kit) | **3,16 — non passa 1.4.3** |
+| disabilitato `#909194` su `#F5F5F7` | 2,89 (esente) |
+
+**Proposta per il kit**: in attenzione l'etichetta resta neutra, l'arancio va su bordo e icona (che
+passano 1.4.11). Fatto così in Figma e nel CSS boxed. Caselle OTP ≥ 36,88 × 66 (2.5.8, minimo 24).
+
+### Difetti trovati dallo stress test nel MIO CSS, corretti
+
+- la larghezza dell'etichetta non sottraeva icone e freccia: un'etichetta lunga finiva sotto l'icona, o
+  fuori dal box con l'icona in testa;
+- la regola più specifica dell'etichetta boxed spegneva i colori di stato del kit (`.has-error .control-label`);
+- `.row:has(.form-otp-boxed)` agganciava la riga che avvolge l'intero form: +28 a ogni campo;
+- l'OTP è anche `.form-inline`: la regola del ritmo dei radio lo spostava di 8.
+
+### Residui nominati
+
+- prefisso testuale: il JS del kit (`labelrePosition`, `utilita.js:738`) scrive un `left` inline; nel
+  boxed lo batte l'`!important`. Da allineare nel JS se il boxed entra nel kit;
+- il `toggle-group` di libreria ha ritmo e stacchi del kit: nelle schermate WIP il ritmo boxed è un
+  override di composizione, da decidere se diventa una variante/densità o una regola di form.

@@ -108,9 +108,23 @@
 /* Con un addon in testa l'etichetta si sposta dopo l'icona: il kit lo fa
    in JS (utilita.js:738 labelrePosition, left = addon + 12). In CSS basta
    il :has(), e il valore è quello della bozza: 1 + 16 + 24 + 16 = 57. */
-.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child) label.control-label {
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
   left: calc(3.5rem + 1px) !important; /* 1 + 16 + 24 + 16 */
 }
+/* Prefisso TESTUALE (+39): sta sulla riga del valore, e l'etichetta resta a
+   sinistra come in tutti gli altri campi. Nel kit quel campo ha già la label
+   .stable (form-01), quindi a riposo non c'è sovrapposizione. Il JS del kit
+   (labelrePosition) scrive un left inline: lo batte l'!important. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child:not(:has(.icon))) label.control-label {
+  left: calc(1rem + 1px) !important;
+}
+.form-group-boxed > .input-group > .input-group-addon:first-child:not(:has(.icon)) {
+  align-items: flex-end;
+  padding: 0 0 0.5rem 1rem;            /* sulla riga del valore: 32 sopra, 8 sotto */
+  line-height: 1.5rem;
+  color: #1a1c1e;
+}
+.form-group-boxed > .input-group > .input-group-addon:first-child:not(:has(.icon)) + .form-control { padding-left: 0.5rem; }
 
 /* --- stati: quelli del kit, portati sul box ------------------------------ */
 .form-group-boxed:not(.has-error, .has-warning, .has-success) > .form-control:focus,
@@ -130,23 +144,28 @@
 .form-group-boxed.has-warning > .form-control,
 .form-group-boxed.has-warning > .input-group { border: 2px solid #df7400 !important; }
 .form-group-boxed.has-success > .form-control,
-.form-group-boxed.has-success > .input-group { border: 2px solid #047b42 !important; }
+.form-group-boxed.has-success > .input-group { border: 2px solid #006d36 !important; }
 .form-group-boxed.disabled > .form-control,
 .form-group-boxed.disabled > .input-group { border-style: dashed; border-color: #c6c6c9; color: #909194; }
 
-/* la nota resta quella del kit (.form-group .note), con 8 di stacco dal box */
-.form-group-boxed .note { margin-top: 0.5rem; }
+/* la nota: 14/20 regolare invece di 12/18 corsivo con 0,6 di spaziatura
+   (.note, core.css:4842). È il testo più piccolo della pagina e porta il
+   formato atteso («gg/mm/aaaa») o i tentativi: leggibilità prima del registro.
+   Stesso grigio del kit, 6,48:1 sul bianco. 8 di stacco dal box. */
+.form-group-boxed .note,
+.form-otp-boxed .note { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; }
 
 /* --- OTP a caselle ------------------------------------------------------- */
 /* Stesso markup del kit (.form-otp .input-group-otp): le caselle si
    dividono la colonna invece di stare a 2rem fisse. */
 .form-otp-boxed .form-group .input-group.input-group-otp {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;                        /* 4 a ogni banda: le caselle hanno il contorno, non serve l'8 del kit a md/lg */
   width: 100%;
 }
 .form-otp-boxed .form-group .input-group.input-group-otp input.form-control {
-  flex: 1 1 0;
+  flex: 0 1 3rem;                      /* 48 al massimo, si stringe solo se la colonna non basta */
+  max-width: 3rem;                     /* una cifra in una casella da 69-138 px si perde (01/10) */
   min-width: 0;
   width: auto;
   height: 4.125rem;
@@ -163,4 +182,67 @@
 /* il gruppo OTP del kit è 24 più stretto della colonna (412 su 436 a lg):
    nel boxed le caselle si dividono la colonna intera, come nella bozza */
 .form-otp-boxed .form-group { width: 100%; }
-.form-otp-boxed .note { margin-top: 0.5rem; }
+
+
+/* --- stati dell'etichetta ------------------------------------------------- */
+/* La regola dell'etichetta boxed (0,3,1) batte .has-error .control-label del
+   kit (0,2,0, core.css:5027): senza queste righe i colori di stato sparirebbero. */
+.form-group-boxed.has-error   label.control-label { color: #ba1b1b; }   /* 6,44:1 */
+.form-group-boxed.has-success label.control-label { color: #006d36; }   /* 6,48:1 */
+/* PROPOSTA per il kit: in attenzione l'etichetta NON prende l'arancio.
+   #df7400 fa 3,16:1 sul bianco e 2,91:1 sul fondo del box, sotto il 4,5:1 del
+   testo (WCAG 1.4.3). Lo stato lo portano bordo e icona (≥ 3:1, 1.4.11). */
+.form-group-boxed.has-warning label.control-label { color: #5d5e61; }
+
+/* l'icona di stato nell'etichetta alzata: 14 px, 8 di stacco (come text-field) */
+.form-group-boxed label .icon { width: auto; height: auto; }
+.form-group-boxed label .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; vertical-align: -0.125rem; }
+
+/* OTP boxed negli stati: bordo a 2 come i campi */
+.form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control { border: 2px solid #df7400 !important; }
+.form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control { border: 2px solid #ba1b1b !important; }
+.form-otp-boxed .has-warning legend { color: #1a1c1e; }
+.form-otp-boxed legend .icon { display: inline-flex; align-items: center; width: auto; height: 1.5rem; vertical-align: top; }  /* la legenda resta 24 */
+.form-otp-boxed legend .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; }
+
+/* --- allineamento fra etichetta esterna e interna ------------------------- */
+/* In una riga si allineano le SCATOLE, non le etichette: accanto a un
+   controllo con l'etichetta fuori (OTP), il campo boxed scende della banda
+   dell'etichetta, che è il margin-top di .form-group-abs (core.css:4820).
+   Solo da sm: a xs le colonne si impilano. In Figma:
+   component/form/boxed/align-offset (0 · 28 · 28 · 28). */
+@media (min-width: 768px) {
+  /* solo la riga DIRETTA: un .row antenato (il form intero sta in una .row)
+     agganciava tutti i campi della pagina, +28 a riga (sonda del 01/10) */
+  .row:has(> [class*="col-"] > .form-otp-boxed) > [class*="col-"] > .form-group.form-group-boxed { margin-top: 1.75rem; }
+}
+
+/* --- larghezza dell'etichetta con icone e freccia -------------------------- */
+/* Lo stress test (stress.mjs) l'ha trovato: con calc(100% - 2rem) un'etichetta
+   lunga passa SOTTO l'icona in coda o la freccia del select, e con l'icona in
+   testa esce dal box. L'etichetta finisce dove finisce la colonna del valore. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 1rem - 1px);   /* parte a 57, 16 + 1 a destra */
+}
+.form-group.form-group-boxed:has(> .input-group > .form-control + .input-group-addon) label.control-label,
+.form-group.form-group-boxed:has(select.form-control) label.control-label {
+  max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);  /* 17 + (16 + 24 + 16 + 1) */
+}
+
+/* --- OTP: un campo solo, diviso in caselle --------------------------------- */
+/* Angoli tondi solo all'esterno della fila (proposta dell'utente, 01/10): si
+   legge come UN valore. Le label .sr-only stanno fra gli input, quindi si
+   contano gli input con :first-of-type / :last-of-type, non i figli. */
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control { border-radius: 0 !important; }
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:first-of-type { border-radius: 1rem 0 0 1rem !important; }
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:last-of-type  { border-radius: 0 1rem 1rem 0 !important; }
+/* il bordo del fuoco (2px) deve stare sopra ai vicini */
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { position: relative; z-index: 2; }
+
+/* --- ritmo del form boxed: vicinanza ---------------------------------------- */
+/* Misura del 01/10 su 05.02: gli stacchi d'inchiostro erano tutti 25-33 px, dentro
+   i gruppi come fra i gruppi. Regola: dentro un gruppo 8-12, fra gruppi >= 32.
+   La domanda di un gruppo di scelte si stringe alle sue opzioni e si stacca da
+   ciò che precede. Vale solo dove il form usa campi boxed. */
+form:has(.form-group-boxed) .form-inline:not(.form-otp) { margin-top: 0.5rem; margin-bottom: 0.5rem; }   /* l'OTP è anche .form-inline: escluso, o si disallinea di 8 */
+form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }

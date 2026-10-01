@@ -105,11 +105,11 @@ def form(pieno):
 </form>'''
 
 
-def pagina(pieno):
+def pagina(pieno, corpo=None):
     s = src
     a = s.index('<form id="form-1"')
     b = s.index("</form>", a) + len("</form>")
-    s = s[:a] + form(pieno) + s[b:]
+    s = s[:a] + (corpo if corpo is not None else form(pieno)) + s[b:]
     # il messaggio d'errore in testa a form-01 non c'è nella bozza
     a = s.index('<div role="alert" class="box-advice')
     b = s.index('<div class="col-sm-12">', a)
@@ -124,7 +124,53 @@ def pagina(pieno):
     return s
 
 
+STATO = lambda nome: f'<span class="icon"><img src="/assets-da/app/generic/img/input-state-{nome}.svg" alt=""></span>'
+
+
+def campo_stato(id_, label, valore, stato, **kw):
+    """Come campo(), con la classe di stato del kit e l'icona nell'etichetta."""
+    h = campo(id_, label, valore, **kw)
+    h = h.replace("form-group form-group-abs form-group-boxed", f"form-group form-group-abs form-group-boxed has-{stato}", 1)
+    icona = {"error": "error", "warning": "warning", "success": "success"}[stato]
+    h = h.replace(f'for="{id_}">', f'for="{id_}">{STATO(icona)}', 1)
+    if kw.get("prima") and "icon" not in kw["prima"]:
+        h = h.replace('class="control-label"', 'class="control-label stable"', 1)   # come Telefono in form-01
+    return h
+
+
+def form_stati():
+    """Gli stati che lo stress test VOL (05.02, 10.02, 09.03) chiede ai campi boxed."""
+    otp = "".join(
+        f'<label class="sr-only" for="s-otp-{i}">Cifra {i} di 8</label>'
+        f'<input type="text" class="form-control" id="s-otp-{i}" placeholder="-" maxlength="1"/>'
+        for i in range(1, 9))
+    return f'''
+<form id="form-1" aria-labelledby="form-label-1">
+ <div class="col-sm-12"><div class="main-pills main-pills-xs-basic"><div class="main-pills-wrap">
+  <div class="row"><div class="col-sm-12"><h2 class="area-heading mt-sm-0">Stati</h2></div></div>
+  <div class="row mt-2">
+   <div class="col-sm-6">{campo_stato("s-cf", "Codice fiscale", "BNCFNC21T51F839O", "error", nota="Testo di supporto")}</div>
+   <div class="col-sm-6">{campo_stato("s-data", "Data di emissione", "20/12/2021", "success", dopo='<div class="input-group-addon"><a href="#" title="Apri il calendario">' + ICON("012a-calendar-month-m", "Calendario") + '</a></div>', nota="gg/mm/aaaa")}</div>
+  </div>
+  <div class="row">
+   <div class="col-sm-6">{campo_stato("s-tel", "Numero cellulare", "1234567", "success", prima='<div class="input-group-addon">+39</div>')}</div>
+   <div class="col-sm-6">{campo("s-nome", "Luogo di emissione", "Orvieto")}</div>
+  </div>
+  <div class="row"><div class="col-sm-6">
+   <div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group has-warning">
+    <legend class="label-like stable">{STATO("warning")}Provincia di nascita</legend>
+    <div class="input-group input-group-otp" role="group">{otp}</div>
+    <small class="note">tentativo 1 di 3</small>
+   </div></fieldset></div>
+  </div>
+  <div class="col-sm-6">{select("s-comune", "Comune di nascita", True)}</div></div>
+ </div></div></div>
+</form>'''
+
+
 shutil.copy(os.path.join(QUI, "boxed.css"), os.path.join(KIT, "__boxed.css"))
+open(os.path.join(KIT, "__prova-boxed-stati.html"), "w", encoding="utf-8").write(pagina(True, form_stati()))
+print("ok __prova-boxed-stati.html")
 for nome, pieno in (("__prova-boxed.html", False), ("__prova-boxed-pieno.html", True)):
     open(os.path.join(KIT, nome), "w", encoding="utf-8").write(pagina(pieno))
     print("ok", nome)

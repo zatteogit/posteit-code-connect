@@ -11236,4 +11236,12 @@ pubblicabili così: decidere prima i punti a–b.
   l'`overflow: hidden` del box lo taglia); stati warning/valid in Figma (nel CSS ci sono); il
   `Focus Ring` come property, come sulle sorelle.
 - **e. Letterali dichiarati**: padding 7/15 negli stati a bordo 2, `minHeight` 66, i 20 sopra
-  l'`hr.separator` portati dal `paddingBottom` della riga precedente.
+  l'`hr.separator` portati dal `paddingBottom` della riga precedente; il `paddingTop` 15 che centra il
+  bottone xs sul box (09.03).
+- **f. (01/10) Etichetta in attenzione `#DF7400` = 3,16:1**: non passa 1.4.3 nel kit. Proposta applicata
+  nel boxed (etichetta neutra, arancio su bordo e icona); da decidere per `.has-warning` di tutto il kit.
+- **g. (01/10) Ritmo del form boxed**: oggi è un override di composizione su `toggle-group` e
+  `form-fieldset` nelle schermate WIP; carrier da decidere (densità del gruppo o regola di form).
+- **h. (01/10) Documentazione**: guida, anatomia, specifiche e do/don't (etichetta ≤ 30 caratteri,
+  colonna scelta sul contenuto, OTP a caselle fisse, scatole allineate in riga) — da fare a decisioni a–b
+  prese, perché il nome del pezzo (set `_boxed` o asse `appearance`) cambia anatomia e cartigli.

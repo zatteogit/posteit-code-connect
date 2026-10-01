@@ -26240,3 +26240,23 @@ fattibilità nel kit. Verbale completo: `scratchpad/campi-boxati/README.md`.
 - ⚠ **Spostare un'istanza fra slot e rileggere l'albero nella stessa chiamata solleva** («node does
   not exist» sui proxy del vecchio slot) e annulla tutto: sposta in una chiamata, togli la riga vuota
   nella successiva.
+
+## 01/10 — Campi boxed sui form dello stress test VOL; ritmo, leggibilità, accessibilità
+
+Ricostruiti in WIP (componenti locali, niente import) i form di `provamatteoVOL`: 05.02 lg+xs, 10.02,
+09.03, 11.01, 04.01.02 (pannello password). Verbale e decisioni: `scratchpad/campi-boxati/README.md` §5.
+
+- **Componenti estesi**: warning e valid, `.input-state` nell'etichetta, icona in coda, prefisso testuale
+  sulla riga del valore; OTP con asse `digits=6|8` (il booleano non sapeva quale casella arrotondare),
+  caselle max 48, angoli solo all'esterno, stacco 4; nota 14/20 regolare.
+- **Asset**: `avatar-minore` in `Image assets`, dalla tavola dei colleghi (vettori incollati, non in library).
+- **Stress test etichette** (`stress.mjs`): a 320 con icona si vedono 34 caratteri alzati e 30 a riposo →
+  **do/don't «≤ 30 caratteri»**, l'asset non cambia.
+- **Ritmo** misurato sull'inchiostro: era piatto (25-33 ovunque). Ora gruppi 8-15, fra gruppi ≥ 32.
+- ⚠ **`.row:has(X)` aggancia ogni riga ANTENATA**, compresa quella che avvolge il form: +28 su ogni campo.
+  Un `:has()` su un contenitore ripetuto si scrive col figlio diretto (`> [class*="col-"] >`).
+- ⚠ **Un selettore più specifico di una regola di stato del kit la spegne**: `.form-group-boxed label`
+  (0,3,1) batteva `.has-error .control-label` (0,2,0). Gli stati vanno riscritti nel perimetro nuovo.
+- ⚠ **`createInstance()` di un componente remoto e `importComponentByKeyAsync` non servono a portare una
+  composizione da un altro file**: si serializza (varianti, property, slot, override) e si ricompone coi
+  componenti locali per nome. La chiave pubblicata di un set non è garantita uguale nel branch.
