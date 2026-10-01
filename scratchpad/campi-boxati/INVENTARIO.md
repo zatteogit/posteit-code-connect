@@ -1,0 +1,162 @@
+# Campi «boxed» — inventario di TUTTE le differenze dal kit (01/10)
+
+**Stato di tutto ciò che sta qui: in prova, da validare dal gruppo di design.** Il kit HTML non è
+stato modificato: le regole proposte vivono in `boxed.css`, un foglio di studio da aggiungere in coda
+a `core.min.css` solo per misurare. In Figma lo stesso vale per i set `*_boxed` e le schermate della
+page WIP.
+
+Ogni voce dice: **com'è il kit oggi** (con la riga di `core.css`), **cosa si propone**, **perché**
+(la misura che lo decide), **dove sta** la proposta nel CSS di studio e in Figma, e se è una
+**proposta** o una **decisione aperta** (cioè una scelta che spetta al gruppo, con le opzioni).
+
+Legenda della colonna «tipo»: **P** proposta motivata · **D** decisione aperta · **K** comportamento
+del kit che resta com'è, documentato perché il boxed ci si appoggia · **A** accessibilità.
+
+Rimandi: `README.md` (verbale dei due giri), `boxed.css` (regole commentate), sonde e stress test
+in questa cartella.
+
+---
+
+## A. La scatola del campo
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| A1 | forma | riga sotto: `border-bottom 1px #909194`, alto **40**, fondo bianco (`core.css:5087-5095`) | scatola chiusa alta **66**, bordo 1 px su 4 lati `#909194`, raggio **16**, fondo `#F5F5F7` | la bozza `test-form`; 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 | `boxed.css` § la scatola · Figma `box` (minHeight 66, `radius/large`, `color/neutral/97`, `color/neutral/60`) | P |
+| A2 | colore del bordo | `#909194` | **lo stesso** (la bozza aveva `#CACCCE`) | `#CACCCE` fa 1,61:1 sul bianco e non passa WCAG 1.4.11; `#909194` fa 3,15:1. Il fondo `#F5F5F7` sul bianco fa 1,1:1, quindi il campo lo delimita solo il bordo | idem | A |
+| A3 | spazio del valore | `padding 0 8` | `32 / 16 / 8 / 16`: valore sulla seconda riga, 33 dalla cima | l'etichetta sta dentro, sopra il valore | `.form-group-boxed > .form-control` · Figma `text` column | P |
+| A4 | banda sopra il campo | `.form-group-abs { margin-top: 1.75rem }` (28, `core.css:4816`): lì sale l'etichetta | **0** | l'etichetta resta dentro il box: la banda diventerebbe aria vuota | `.form-group.form-group-boxed` | P |
+| A5 | spazio sotto il campo | `.form-group { padding-bottom: 1.5rem }` | **invariato** (24) | — | — | K |
+| A6 | larghezza | `width: 100%` della colonna | **invariata**: il campo riempie la colonna, la colonna si sceglie sul contenuto (data, CAP, quantità in colonne strette) | coerenza con la griglia del kit | — | K |
+
+## B. Etichetta, valore, nota
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| B1 | etichetta a riposo | dentro la riga, `left 8`, 16/24 (`core.css:4829, 4848`) | dentro il box, centrata: `top 21`, `left 17` (allineata al valore), 16/24 `#5D5E61` | — | § l'etichetta | P |
+| B2 | etichetta alzata | sale **sopra** il campo, nella banda da 28, `left 0 !important` | resta **dentro**: `top 9`, `left 17`, **14/20** | — | stessi selettori del kit (`core.css:4868, 4896-4910`) | P |
+| B3 | meccanismo | CSS puro, `label:has(+ .form-control:not(:placeholder-shown))` (`core.css:4896-4910`) | **lo stesso**: il boxed è un modificatore, stesso markup, nessun JS nuovo | — | — | K |
+| B4 | etichetta lunga | una riga, puntini (`white-space: nowrap; text-overflow: ellipsis`, `core.css:4851`) | **invariato** + regola d'uso: **etichetta ≤ 30 caratteri**, la domanda lunga va fuori come legenda o testo | stress test: a riposo con icona 30 caratteri entrano interi anche a 320 (zoom 400%); andare a capo romperebbe la scatola da 66 e l'allineamento di riga | do/don't nella guida | P |
+| B5 | larghezza dell'etichetta | `calc(100% - 16px)` | sottrae icone e freccia: icona in testa `100% − 74`, addon o freccia in coda `100% − 74`, **tutte e due** `100% − 114`, centesimi `100% − 78` | senza, un'etichetta lunga passava sotto l'icona in coda o usciva dal box (matrice di 256 combinazioni a 320) | § larghezza dell'etichetta | P |
+| B6 | etichetta sempre alzata | solo con `.stable` o valore | anche quando c'è **contenuto visibile sulla riga del valore**: prefisso testuale (+39, €), prefisso a tendina, centesimi | a riposo l'etichetta ci finiva sopra. Il kit stesso mette `.stable` sui campi importo della vetrina | § prefisso visibile · § centesimi | P |
+| B7 | colore dell'etichetta in **attenzione** | `#DF7400` (`core.css:5040`) | **neutra** `#5D5E61`; lo stato lo portano bordo e icona | `#DF7400` fa 3,16:1 sul bianco e 2,91:1 sul fondo del box: non passa 1.4.3 (testo, 4,5:1). Errore `#BA1B1B` (5,92) e successo `#006D36` (5,95) passano e restano | § stati dell'etichetta | **D** · A |
+| B8 | icona di stato nell'etichetta | `img` 14 con `vertical-align` | centrata sulla riga dell'etichetta (scarto < 0,5 px) | con l'allineamento del kit stava **4,6 px** sotto il centro a riposo e 3,6 da alzata | § icona di stato centrata | P |
+| B9 | valore | `#1A1C1E` 16/24 | **invariato** (la bozza aveva nero Medium) | è la `.form-control` del kit | — | K |
+| B10 | nota sotto il campo | **12/18 corsivo**, spaziatura 0,6, 2 sotto il campo (`core.css:4839`, `.form-group .note`) | **14/20 regolare**, spaziatura 0, **8** sotto il box, stesso grigio `#5D5E61` (6,48:1) | è il testo più piccolo della pagina e porta il formato atteso o i tentativi: leggibilità prima del registro | § la nota · Figma `supporting-text-container` (`body/small/regular`) | P · A |
+
+## C. Stati
+
+| # | stato | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| C1 | fuoco | `border-bottom 2px #0047BB` + anello `outline 3px #E47701` sull'input, solo da tastiera (`core.css:1437`) | bordo **2 px visivi** `#0047BB` su 4 lati + lo **stesso anello**, che segue il raggio | — | § stati | P |
+| C2 | come si fa il bordo a 2 | lo spessore cambia (1 → 2) | bordo 1 colorato **+ ombra interna da 1**: resa identica, **la scatola non cambia misura** | col bordo a 2 valore ed etichetta si spostavano di 1 px su tutti i lati a ogni fuoco (misurato) | § stati | P |
+| C3 | anello di fuoco con addon | sta sull'`<input>` interno | sta sul **box** (`.input-group:has(:focus-visible)`) | dentro il box l'input è un pezzo: l'anello disegnava un rettangolo a metà, e l'`overflow` lo tagliava | § anello di fuoco sul box | P · A |
+| C4 | errore · successo | `border-bottom` rosso / verde | bordo 2 px visivi su 4 lati, etichetta colorata | — | § stati | P |
+| C5 | attenzione | `border-bottom` arancio, etichetta arancio | bordo arancio, etichetta neutra (v. B7) | — | — | **D** |
+| C6 | disabilitato | `border-bottom 2px dashed #C6C6C9`, testo `#909194` (`core.css:5269-5277`) | box **tratteggiato 1 px** `#C6C6C9` su 4 lati, testo `#909194` | il tratteggio dice «non interagibile» anche col box | § stati | P |
+| C7 | JS `focusInputGroup` | aggiunge `.focus-siblings` agli addon e l'addon prende un bordo blu 2 px (`core.css:4950`) | **inerte** nel box: gli addon hanno `border: 0 !important` | verificato con la sonda del fuoco, JS del kit attivo | — | K |
+
+## D. Addon (pezzi accanto al valore)
+
+| # | caso | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| D1 | larghezza degli addon | Bootstrap 3: `width: 1%` (table-cell) | `width: auto`, `flex: 0 0 auto` | in flex l'1% collassa l'addon a 16 px | § la scatola | P |
+| D2 | icona in testa (calendario…) | etichetta spostata **in JS** (`utilita.js:738 labelrePosition`, `left = addon + 12`) | in **CSS** con `:has()`: etichetta a **57** (1 + 16 + 24 + 16) | niente JS; il `left` inline del JS lo batte l'`!important` | § icona in testa | P |
+| D3 | icona o bottone in coda (occhio password, localizzami, calendario, info) | icona 30 sulla riga | icona 24, centrata sul box, 16 dal bordo | — | Figma `has-trailing-icon` | P |
+| D4 | prefisso testuale (+39) | addon sulla riga, etichetta spostata dal JS | sulla **riga del valore**, 8 prima del numero; etichetta **sempre alzata** a 17 | v. B6 | § prefisso testuale · Figma `has-prefix` | P |
+| D5 | prefisso a **tendina** (+39 / +00…) | `select` con la riga sotto, larga 5,725rem | testo sulla riga del valore con freccia 24 e un **filetto** `#C6C6C9` alto 24 che lo separa dal numero | il filetto alto tutto il box tagliava l'etichetta alzata (provino) | § prefisso a tendina | P |
+| D6 | addon testuale **in coda** (€) | centrato verticalmente | sulla **riga del valore** | al centro del box stava a metà fra etichetta e valore | § addon testuale in coda | P |
+| D7 | **centesimi** | secondo input separato da un bordo bianco da 16 usato come spaziatore, virgola in `::before`; l'intero allineato a sinistra («€ 21 ………… ,30») | virgola sulla riga del valore, sotto-input trasparente largo due cifre; **intero allineato a destra** («€ ……… 21,30») | nel box la distanza fra intero e centesimi si vede di più: si legge come un numero solo | § centesimi · § importo con centesimi | **D** |
+| D8 | frecce di `input[type=number]` | visibili al passaggio, occupano spazio | nascoste | riservavano 15 px fra «21» e «,30» | § spin | P |
+| D9 | addon disabilitato | riga tratteggiata propria | solo testo grigio: il tratteggio è il bordo del box | — | § addon disabilitati | P |
+| D10 | corpo del testo degli addon | `font-size: 16px` in **px** (`core.css:5156`) | `1rem` | col testo ingrandito «+39», «€» e la virgola restavano piccoli accanto al valore (prova col root a 32 px). Oggi non morde, v. G6 | § addon in rem | P · A |
+| D11 | bottone accanto a un campo (es. «Verifica», `btn-xs`) | — | colonna del bottone con `paddingTop` = (66 − 36) / 2 = **15**: centrato sulla scatola | allineamento di riga (09.03) | Figma: `form-row` Column 2 `paddingTop 15` | P |
+
+## E. Altri tipi di controllo
+
+| # | tipo | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| E1 | select | freccia 20 a destra (`core.css:5103`) | freccia **24**, rientrata **16**, valore a sinistra a 17 | misura della bozza | § select · Figma `select_boxed` | P |
+| E2 | text area | raggio 8, bordo sotto, altezza da `rows` (`core.css:5538`) | stesso box, **altezza da `rows`** (min 66), etichetta sempre in cima, ridimensionabile in verticale | senza regola dedicata la text area era schiacciata a 66 | § text area | P |
+| E3 | caricamento file (`.input-upload`) | campo di sola lettura con la riga sotto, etichetta con fondo bianco, area di click in `::after` | box con icona cartella in coda; etichetta senza fondo; area di click stesa su **tutto il box** | il fondo bianco dell'etichetta faceva una toppa sul grigio del box | § caricamento file | P |
+| E4 | sola lettura (`.label-like` + `.form-control-static`) | etichetta in alto, valore grigio `#5D5E61` | **nessun box** (un box promette un campo modificabile); etichetta 14/20 e valore `#1A1C1E` rientrati di 17, allineati al testo dei campi boxed | — | § sola lettura | **D** |
+| E5 | file-upload (zona di trascinamento), lista file | componente proprio | **invariati** | non sono campi | — | K |
+| E6 | radio e checkbox | `.form-check` del kit | **invariati nella resa**; cambia solo il ritmo attorno (v. G2) | — | — | K |
+
+## F. OTP
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| F1 | caselle | larghe 2rem, riga sotto, stacco 8 (4 a xs), raggio 0 (`core.css:5700, 6710`) | box alti **66**, larghi **fino a 48** (si stringono solo se la colonna non basta), stacco **4** a ogni banda | una cifra in una casella da 69-138 px si perde; con il contorno lo stacco da 8 non serve | § OTP · Figma `text-field-otp_boxed` | P |
+| F2 | raggio | — | tondo solo all'**esterno** della fila (prima e ultima casella) | si legge come un valore solo | § OTP: un campo solo | P |
+| F3 | numero di caselle | 6 o 8 nel markup | in Figma asse **`digits=6\|8`** | l'angolo tondo va sull'ultima casella **visibile**: un booleano non sa quale | Figma | P |
+| F4 | larghezza del gruppo | `.form-otp .form-group` 24 px più stretto della colonna | il gruppo riempie la colonna; le caselle **non** si allargano oltre 48 | — | § OTP | P |
+| F5 | legenda | `legend` con icona di stato | icona in `inline-flex` alta 24: la legenda resta 24 | con l'icona diventava 145,19 invece di 144 | § OTP | P |
+| F6 | stati | riga colorata | bordo 2 px visivi su ogni casella; in attenzione la legenda resta neutra (v. B7) | — | § OTP negli stati | P · **D** |
+| F7 | area di tocco | — | ≥ 36,88 × 66 a 320 | WCAG 2.5.8 chiede 24 × 24 | — | A |
+
+## G. Layout del form (non campi)
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| G1 | **etichetta esterna accanto a interna** (OTP con legenda + select boxed nella stessa riga) | tutti i campi hanno la banda da 28, quindi le scatole sono già allineate | da sm il campo boxed **scende di 28** quando nella riga c'è un controllo con l'etichetta fuori: si allineano le **scatole**, non le etichette | rilievo dell'utente (screenshot OTP / select disallineati) | `@media (min-width:768px) .row:has(> [class*=col-] > .form-otp-boxed) …` · Figma `component/form/boxed/align-offset` (0 · 28 · 28 · 28) su `paddingTop` della colonna | P |
+| G2 | **ritmo dei gruppi di scelta** (domanda → radio) | `.form-inline .form-check { margin-top: 8 }`; `toggle-group` di libreria: 0 sopra, 24 sotto, stacco 4 | domanda → opzioni **15** d'inchiostro; gruppo → campo successivo ≥ **32**; nel `toggle-group`: `paddingTop 8`, `paddingBottom 32`, stacco 0 | misurato su 05.02: gli stacchi d'inchiostro erano tutti 25-33 px, dentro i gruppi come fra i gruppi. Regola di vicinanza: dentro un gruppo 8-12, fra gruppi ≥ 32 | CSS: `form:has(.form-group-boxed) .form-inline:not(.form-otp)` · Figma: override su 7 `toggle-group` in 4 schermate | **D** (dove vive la regola: variante/densità del `toggle-group` o regola di form) |
+| G3 | prima riga di campi dopo un titolo | il titolo è seguito dalla banda da 28 dell'etichetta | **8** sopra (il `row.mt-2` del kit) | senza la banda la scatola attaccava il titolo | Figma `form-row paddingTop 8` (11.01, 04.01.02) | P |
+| G4 | blocco con titolo + testo + link + scelte (PEP) | — | `form-fieldset`: 24 sopra, stacco 8 fra titolo, testo, link e radio | stesso principio di vicinanza | Figma: override su `form-fieldset` (05.02) | P |
+| G5 | testo di paragrafo dentro il pannello | `p` con i margini del kit | righe di testo dentro `form-row columns=1`, 16 sotto, stacco 8 | per evitare la somma fra la banda del campo (24) e lo stacco dello slot (16) | Figma (10.02, 04.01.02) | P |
+| G6 | stacco fra i blocchi del pannello | `panel` Content: 0 | 16 (09.03, 11.01) · 8 (04.01.02) | messaggio, titolo, testo e campi stavano attaccati | Figma: override dello slot `Content` | P |
+| G7 | riepilogo (`summary-field`) fra i campi | — | 24 sotto, come un campo | ritmo uniforme | Figma (05.02) | P |
+| G8 | **illustrazione del minore** | nessuna (era incollata come vettori nella tavola dei colleghi) | asset **`avatar-minore`** 60×60 nella page `Image assets`, messo nello slot `Media` del `panel` | cascata degli asset: non è in library, quindi si aggiunge alla page `Image assets` | Figma 24479:82 | P |
+| G9 | separatore `hr.separator` | 8 px `#F0F0F3`, 20 di margine sopra (`core.css:4798`) | **invariato** | — | — | K |
+| G10 | bottoni del form | `button-group` | **invariati** | — | — | K |
+
+## H. Accessibilità, misurata (riepilogo)
+
+| coppia | contrasto | esito |
+|---|---:|---|
+| valore `#1A1C1E` su `#F5F5F7` | 15,7 | passa |
+| etichetta / nota `#5D5E61` su `#F5F5F7` · su bianco | 5,95 · 6,48 | passa |
+| errore `#BA1B1B` · successo `#006D36` su `#F5F5F7` | 5,92 · 5,95 | passa |
+| bordo `#909194` sul bianco (1.4.11) | 3,15 | passa |
+| bordo della bozza `#CACCCE` | 1,61 | **non passa**, sostituito |
+| etichetta in attenzione `#DF7400` (kit) | 3,16 | **non passa 1.4.3** → B7 |
+| fuoco `#0047BB` · anello `#E47701` | 8,02 · 3,03 | passa |
+| disabilitato `#909194` su `#F5F5F7` | 2,89 | esente |
+
+**Reflow e zoom (1.4.10, 1.4.4).** Zoom pagina vero (1280 × 1024 al 200% = 640 × 512 a ×2; al
+400% = 320 × 256 a ×4): vetrina 37/37 e matrice 256/256 senza sovrapposizioni.
+
+⚠ **Fatto del kit, non del boxed**: `html, body { font-size: 16px }` (`core.css:133`) blocca
+l'impostazione «dimensione caratteri» del browser su **tutto** il kit, perché il rem non cresce. 1.4.4
+oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxed.
+
+## I. Decisioni aperte (per il gruppo di design)
+
+1. **Dove vivono i campi boxed in libreria**: set separati `*_boxed` (oggi, in WIP) **oppure** un asse
+   `appearance=underline|boxed` sui set esistenti. Set separati: zero rischio sui consumatori attuali,
+   doppia manutenzione. Asse: una famiglia sola, ma tocca tutte le istanze vive.
+2. **Etichetta in attenzione neutra** (B7, C5, F6): la proposta è l'unica che passa 1.4.3. In
+   alternativa un arancio più scuro, che però va aggiunto alla palette.
+3. **Ritmo dei gruppi di scelta** (G2): variante/densità del `toggle-group`, oppure regola del form che
+   vale solo con i campi boxed.
+4. **Intero a destra nei centesimi** (D7).
+5. **Sola lettura senza box** (E4), oppure un box «spento» senza bordo.
+
+## J. Come si rifà la verifica
+
+```
+python3 tools/ssi_inline.py /pages/posteit-area/form-generic/form-01.shtml __form01.html
+python3 tools/ssi_inline.py /pages/ui-elements-form.shtml __uiform.html
+python3 scratchpad/campi-boxati/costruisci.py            # scrive __boxed.css e le tre pagine di prova
+python3 scratchpad/campi-boxati/combinazioni.py          # matrice di 256 campi
+(cd kit_posteit_current && python3 -m http.server 8077 &)
+export NODE_PATH=$(npm root -g)
+node scratchpad/campi-boxati/sonda.mjs                   # form-01: misure di scatole, etichette, blocchi
+node scratchpad/campi-boxati/stress.mjs                  # etichette lunghe 320-1440
+node scratchpad/campi-boxati/stress-vetrina.mjs          # vetrina, 37 campi, 4 larghezze + fuoco da tastiera
+SRC=__combo.html node scratchpad/campi-boxati/stress-vetrina.mjs     # combinazioni
+ZOOM=1 W=320,640 node scratchpad/campi-boxati/stress-vetrina.mjs     # zoom pagina vero
+TESTO=2 W=414,1440 node scratchpad/campi-boxati/stress-vetrina.mjs   # ipotesi: root a 32 px
+python3 scratchpad/campi-boxati/provino.py [vetrina|vetrina-zoom|vetrina-testo2|combo]
+```
+
+I file `__*` nel kit sono temporanei: le sonde li cancellano a fine corsa. Il kit non va committato.
