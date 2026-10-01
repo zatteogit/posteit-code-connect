@@ -64,7 +64,7 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 #css-studio { max-height: 520px; overflow: auto }
 </style>
 <div class="wrap">
-  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
+  <nav aria-label="Indice"><span class="eyebrow">Indice</span><ol><li><a href="#esemplare-t">Il campo, dal vivo</a></li><li><a href="#0-piano-degli-interventi">0. Piano degli interventi</a></li><li><a href="#1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</a></li><li><a href="#2-il-foglio-come-portarlo-nel-kit">2. Il foglio: come portarlo nel kit</a></li><li><a href="#3-javascript-del-kit-che-cosa-fare">3. JavaScript del kit: che cosa fare</a></li><li><a href="#4-stati-e-motion-misurati-nel-browser">4. Stati e motion (misurati nel browser)</a></li><li><a href="#5-accessibilit">5. Accessibilità</a></li><li><a href="#6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</a></li><li><a href="#7-come-si-rif-la-verifica">7. Come si rifà la verifica</a></li><li><a href="#8-decisioni-aperte">8. Decisioni aperte</a></li><li><a href="#9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</a></li><li><a href="#foglio">Il foglio di studio</a></li></ol></nav>
   <main>
     <header>
       <span class="eyebrow">UI Library Poste.it · moduli</span>
@@ -84,6 +84,9 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 </section>
     <p><strong>Stato: in prova, da validare dal gruppo di design.</strong> Questo documento non chiede di cambiare il kit adesso: dice che cosa servirebbe per farlo, quando e se la proposta passa. Il kit non è stato modificato. Tutto ciò che è proposto è stato provato con un foglio di studio caricato in coda a <code>core.min.css</code> e misurato nel browser.</p>
 <div class="scroll"><table><thead><tr><th>che cosa</th><th>dove</th></tr></thead><tbody><tr><td>foglio di studio (la proposta, commentata regola per regola)</td><td><code>scratchpad/campi-boxati/boxed.css</code></td></tr><tr><td>inventario completo delle differenze dal kit (60 voci, con il perché)</td><td><code>scratchpad/campi-boxati/INVENTARIO.md</code></td></tr><tr><td>verbale dei giri di prova</td><td><code>scratchpad/campi-boxati/README.md</code></td></tr><tr><td>componenti e documentazione Figma</td><td>branch <code>ML60V51le35kRiRZKb0O2u</code> della UI Library, page <strong>WIP</strong></td></tr><tr><td>sonde e stress test</td><td><code>scratchpad/campi-boxati/*.mjs</code>, <code>combinazioni.py</code>, <code>provino.py</code></td></tr></tbody></table></div>
+<h2 id="0-piano-degli-interventi">0. Piano degli interventi</h2>
+<div class="scroll"><table><thead><tr><th>gruppo</th><th>che cosa</th><th>voci</th></tr></thead><tbody><tr><td><strong>1 · principale</strong></td><td>sostituire i campi a filetto con i boxed: testo, tendina, area di testo, codice usa e getta, caricamento file; addon dentro la scatola; stati sulla scatola. Un modificatore, stesso markup, nessun JS nuovo</td><td>INVENTARIO A1–A6, B1–B3, C1–C7, D1–D9, E1–E3, F1–F5</td></tr><tr><td><strong>2 · necessariamente correlati</strong></td><td>senza questi il boxed non regge o non passa l’accessibilità: bordo <code>#909194</code> (1.4.11), anello di fuoco sulla scatola con gli addon, altezza minima e spazi in <code>em</code> per il testo ingrandito, larghezza ed etichetta alzata con gli addon, etichetta spostata in CSS e non in JS, ritmo del modulo (allineamento con i controlli a etichetta esterna, gruppi di scelta, prima riga dopo un titolo, stacco 24), nota 14/20; da decidere: etichetta in attenzione neutra e sola lettura senza scatola</td><td>A2, C3, A7, B5, B6, D2, G1–G3, B10, B7, E4</td></tr><tr><td><strong>3 · nice to have</strong></td><td>codice sconto con «Applica / Rimuovi»; selettore boxed (§9); importo in un campo unico come nell’app (cambia markup e JS); messaggio d’errore rosso con <code>.help-block</code>; riga delle scelte a 48; raggio dei messaggi come i campi; colore della «i» e della freccia</td><td>D12, §M dell’inventario</td></tr></tbody></table></div>
+<p>Le voci del gruppo 3 si possono fare dopo, o non fare: nessuna è una condizione per il gruppo 1.</p>
 <h2 id="1-il-principio-un-modificatore-stesso-markup-niente-js-nuovo">1. Il principio: un modificatore, stesso markup, niente JS nuovo</h2>
 <p>Il kit ha già l’etichetta flottante in CSS puro (<code>.form-group.form-group-abs</code>, <code>core.css:4896-4910</code>, <code>label:has(+ .form-control:not(:placeholder-shown))</code>). Il campo boxed è un <strong>modificatore</strong> di quella classe: cambia dove atterra l’etichetta (dentro il box invece che sopra) e la forma del controllo.</p>
 <div class="scroll"><pre><code>&lt;div class=&quot;form-group form-group-abs form-group-boxed&quot;&gt;
@@ -110,7 +113,7 @@ details { margin-top: 16px } summary { cursor: pointer; font-weight: 600 }
 <div class="scroll"><table><thead><tr><th></th><th>durata e curva</th><th>da dove</th></tr></thead><tbody><tr><td>salita dell’etichetta (top 21 → 9, 16 → 14 px)</td><td>200 ms <code>ease-out</code></td><td><code>transition: 0.2s ease-out</code> del kit sull’etichetta (<code>core.css:4865</code>), ereditata</td></tr><tr><td>bordo e ombra al fuoco e agli esiti</td><td>150 ms <code>ease-in-out</code></td><td>Bootstrap su <code>.form-control</code>; aggiunta uguale sul box con addon, che oggi cambia di colpo</td></tr><tr><td>colore dell’etichetta agli esiti</td><td>200 ms</td><td>la stessa transizione dell’etichetta</td></tr><tr><td><code>prefers-reduced-motion: reduce</code></td><td>nessuna animazione</td><td>proposta: il kit oggi ferma solo lo slider (<code>core.css:6514</code>)</td></tr></tbody></table></div>
 <p>Anello di fuoco: è quello del kit, <code>outline: 3px solid #E47701</code>, solo da tastiera (<code>:focus-visible</code>). Nei campi con addon deve stare sul <strong>box</strong> (<code>.input-group:has(.form-control:focus-visible)</code>), non sull’input interno, che è solo un pezzo del box.</p>
 <h2 id="5-accessibilit">5. Accessibilità</h2>
-<div class="scroll"><table><thead><tr><th>verifica</th><th>esito</th></tr></thead><tbody><tr><td>contrasto valore / etichetta / nota / errore / successo sul fondo del box</td><td>15,7 · 5,95 · 5,95 · 5,92 · 5,95 — passano 1.4.3</td></tr><tr><td>contorno del box sul bianco (1.4.11)</td><td>3,15:1 con <code>#909194</code> (la bozza aveva <code>#CACCCE</code>, 1,61:1: sostituito)</td></tr><tr><td>etichetta in attenzione <code>#DF7400</code></td><td>3,16:1 — <strong>non passa 1.4.3</strong>: proposta etichetta neutra, stato su bordo e icona</td></tr><tr><td>area di tocco OTP (2.5.8)</td><td>≥ 36,88 × 66 px a 320</td></tr><tr><td>reflow 1.4.10 e zoom 1.4.4</td><td>nessuna sovrapposizione al 200% e al 400%</td></tr><tr><td>fuoco visibile (2.4.7)</td><td>anello sul box; il valore non si sposta di un pixel al fuoco</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>verifica</th><th>esito</th></tr></thead><tbody><tr><td>contrasto valore / etichetta / nota / errore / successo sul fondo del box</td><td>15,7 · 5,95 · 5,95 · 5,92 · 5,95 — passano 1.4.3</td></tr><tr><td>contorno del box sul bianco (1.4.11)</td><td>3,15:1 con <code>#909194</code> (la bozza aveva <code>#CACCCE</code>, 1,61:1: sostituito)</td></tr><tr><td>etichetta in attenzione <code>#DF7400</code></td><td>3,16:1 — <strong>non passa 1.4.3</strong>: proposta etichetta neutra, stato su bordo e icona</td></tr><tr><td>area di tocco OTP (2.5.8)</td><td>≥ 36,88 × 66 px a 320</td></tr><tr><td>reflow 1.4.10 e zoom 1.4.4</td><td>nessuna sovrapposizione al 200% e al 400% (finestra 1280×800, scatti in <code>scatti/reale/</code>)</td></tr><tr><td>testo ingrandito al 200% (Chrome Android, caratteri ×2 e altezze ferme)</td><td>il boxed regge con <code>min-height</code> e spazi in <code>em</code> (A7); <strong>il campo a filetto del kit di oggi si rompe</strong> (etichetta sulla riga)</td></tr><tr><td>selettore boxed: contorno a riposo</td><td>bordo blu del kit, 8:1; il fondo azzurro senza bordo della bozza dell’app fa 1,05:1 e non passa 1.4.11</td></tr><tr><td>fuoco visibile (2.4.7)</td><td>anello sul box; il valore non si sposta di un pixel al fuoco</td></tr></tbody></table></div>
 <p><strong>Da segnalare al kit, a prescindere dai campi boxed</strong>: <code>html, body { font-size: 16px }</code> (<code>core.css:133</code>) blocca l’impostazione «dimensione caratteri» del browser su tutto il sito, perché il rem non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno il corpo in px (<code>core.css:5156</code>): col testo ingrandito «+39» e «€» resterebbero piccoli accanto al valore.</p>
 <h2 id="6-corrispondenza-figma-kit">6. Corrispondenza Figma ⇄ kit</h2>
 <div class="scroll"><table><thead><tr><th>Figma (page WIP)</th><th>kit</th></tr></thead><tbody><tr><td><code>text-field_boxed</code></td><td><code>.form-group.form-group-abs.form-group-boxed</code> + <code>.form-control</code></td></tr><tr><td>· <code>has-prefix-icon</code> + <code>Prefix Icon Type</code></td><td><code>.input-group-addon:first-child .icon</code></td></tr><tr><td>· <code>has-prefix</code> + <code>prefix</code></td><td><code>.input-group-addon:first-child</code> testuale</td></tr><tr><td>· <code>has-prefix-select</code></td><td><code>.input-group-addon-prefix &gt; select</code></td></tr><tr><td>· <code>has-cents-field</code> + <code>cents</code></td><td><code>.input-group-addon-decimals &gt; input</code> (la virgola è fissa, come nel set a filetto)</td></tr><tr><td>· <code>has-suffix</code> + <code>suffix</code></td><td><code>.input-group-addon:last-child</code> testuale</td></tr><tr><td>· <code>has-trailing-icon</code> + <code>Icon Type</code></td><td><code>.input-group-addon:last-child &gt; a .icon</code></td></tr><tr><td>· <code>has-supporting-text</code></td><td><code>.note</code></td></tr><tr><td>· <code>content=none</code> · <code>placeholder</code> · <code>value</code></td><td>campo vuoto con l’etichetta dentro · <code>label.stable</code> + <code>placeholder</code> vero · valore</td></tr><tr><td>· <code>Focus Ring</code></td><td><code>.input-group:has(.form-control:focus-visible)</code> / <code>.form-control:focus-visible</code> (anello 3 px)</td></tr><tr><td>· <code>feedback=error · warning · valid</code></td><td><code>.has-error</code> · <code>.has-warning</code> · <code>.has-success</code></td></tr><tr><td>· <code>state=disabled</code></td><td><code>.disabled</code> + <code>[disabled]</code></td></tr><tr><td><code>select_boxed</code></td><td><code>.select-wrapper &gt; select.form-control</code></td></tr><tr><td><code>text-area_boxed</code></td><td><code>textarea.form-control</code></td></tr><tr><td><code>text-field-otp_boxed</code> + slot <code>Digits</code></td><td><code>.form-otp.form-otp-boxed .input-group-otp</code></td></tr><tr><td><code>.input-otp_boxed</code> (tutte uguali)</td><td><code>.input-group-otp input.form-control</code></td></tr><tr><td>variabile <code>component/form/boxed/align-offset</code> (0 · 28 · 28 · 28)</td><td>lo scostamento di riga da sm</td></tr></tbody></table></div>
@@ -131,11 +134,30 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 <p>Le pagine <code>__*</code> nel kit sono temporanee: le sonde le cancellano a fine corsa, e non vanno committate.</p>
 <h2 id="8-decisioni-aperte">8. Decisioni aperte</h2>
 <p>Finché il gruppo di design non le prende, vale la proposta indicata.</p>
-<ol><li><strong>Dove vivono in libreria</strong>: set separati <code>*_boxed</code> (oggi) oppure un asse <code>appearance</code> sui set esistenti. Nel kit cambia poco: il modificatore resta lo stesso. Indicazione dell’utente: i due set devono poter viaggiare in parallelo, e oggi lo fanno (stessi nomi di property e di varianti, <code>INVENTARIO.md</code> §L).</li><li><strong>Etichetta in attenzione neutra</strong> (unica soluzione che passa 1.4.3), oppure un arancio più scuro da aggiungere alla palette.</li><li><strong>Ritmo dei gruppi di scelta</strong> (domanda → opzioni 15 px, fra gruppi ≥ 32 px): regola di modulo con i campi boxed (<code>form:has(.form-group-boxed) .form-inline</code>) oppure densità del componente.</li><li><strong>Intero allineato a destra nei centesimi</strong> («€ … 21,00» invece di «€ 21 … ,00»).</li><li><strong>Sola lettura senza box</strong>, oppure un box «spento» senza bordo.</li><li><strong>Stato di fuoco della text area a filetto</strong>: in Figma si chiama <code>focused</code>, negli altri campi <code>active</code>. Rinominarlo in libreria fa passare anche il fuoco nello scambio con la text area boxed. Nel kit non cambia niente.</li><li><strong>Raggio delle caselle OTP</strong>: tutte uguali (applicato) oppure tondo solo all’esterno della fila, che le legge come un valore solo. Nel foglio di studio è una regola sola, <code>border-radius: 1rem</code> sulle caselle.</li><li>~~<strong>Icone in testa o in coda</strong>~~ — <strong>applicata</strong>: come sull’app, il calendario va in testa (<code>.input-group-addon:first-child</code>, etichetta a 57 px) e la coda resta all’icona «i» o a un comando sul valore. Nel kit non serve CSS nuovo.</li></ol>
+<ol><li><strong>Dove vivono in libreria</strong>: set separati <code>*_boxed</code> (oggi) oppure un asse <code>appearance</code> sui set esistenti. Nel kit cambia poco: il modificatore resta lo stesso. I due set devono poter viaggiare in parallelo, e oggi lo fanno (stessi nomi di property e di varianti, <code>INVENTARIO.md</code> §L).</li><li><strong>Etichetta in attenzione neutra</strong> (unica soluzione che passa 1.4.3), oppure un arancio più scuro da aggiungere alla palette.</li><li><strong>Ritmo dei gruppi di scelta</strong> (domanda → opzioni 15 px, fra gruppi ≥ 32 px): regola di modulo con i campi boxed (<code>form:has(.form-group-boxed) .form-inline</code>) oppure densità del componente.</li><li><strong>Intero allineato a destra nei centesimi</strong> («€ … 21,00» invece di «€ 21 … ,00»).</li><li><strong>Sola lettura senza box</strong>, oppure un box «spento» senza bordo.</li><li><strong>Stato di fuoco della text area a filetto</strong>: in Figma si chiama <code>focused</code>, negli altri campi <code>active</code>. Rinominarlo in libreria fa passare anche il fuoco nello scambio con la text area boxed. Nel kit non cambia niente.</li><li><strong>Raggio delle caselle OTP</strong>: tutte uguali (applicato) oppure tondo solo all’esterno della fila, che le legge come un valore solo. Nel foglio di studio è una regola sola, <code>border-radius: 1rem</code> sulle caselle.</li><li>~~<strong>Icone in testa o in coda</strong>~~ — <strong>applicata</strong>: come sull’app, il calendario va in testa (<code>.input-group-addon:first-child</code>, etichetta a 57 px) e la coda resta all’icona «i» o a un comando sul valore. Nel kit non serve CSS nuovo.</li></ol>
+<h2 id="9-selettore-boxed-nice-to-have">9. Selettore boxed (nice to have)</h2>
+<p>Il kit ha già il selettore: le chip <code>.switch</code> dentro <code>.container-switch</code>, con un input radio o checkbox vero. Il disegno dell’app ne cambia la misura; la proposta tiene il markup e aggiunge un modificatore sul contenitore:</p>
+<div class="scroll"><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Qual è la tua professione?&lt;/legend&gt;
+  &lt;div class=&quot;container-switch switch-boxed&quot; role=&quot;radiogroup&quot;&gt;
+    &lt;ul class=&quot;list-inline-basic mt-0&quot;&gt;
+      &lt;li&gt;&lt;label class=&quot;relative switch&quot; for=&quot;p1&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;prof&quot; id=&quot;p1&quot;&gt;&lt;span class=&quot;lever&quot;&gt;Dipendente&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+      …
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<ul><li>Misura: alta 48, raggio 8, testo 16/24, 8 fra le chip e fra le righe (<code>boxed.css</code> § selettore boxed).</li></ul>
+<p>Misurato nel browser su ui-elements-form: 48, 8 e 8 a 360 e 414.</p>
+<ul><li>Colori, stati, spunta della scelta multipla (a sinistra o <code>.switch-right</code>), anello di fuoco: **del kit,</li></ul>
+<p>invariati**.</p>
+<ul><li>L’etichetta resta su una riga (<code>white-space: nowrap</code> del kit): se un’opzione è lunga, la domanda si fa</li></ul>
+<p>con le scelte in box (<code>.box-rack</code> › <code>.form-check.form-boxed</code>), non con le chip.</p>
+<ul><li>Niente X sulla scelta: in un gruppo di radio non si può togliere, e la X dice «elimina».</li><li>Figma: <code>button-group-chip_boxed</code> (Selection single · multiple, slot Items) con</li></ul>
+<p><code>button-group-chip-single_boxed</code> e <code>-multiple_boxed</code>, stessi nomi di property delle chip della libreria.</p>
     <h2 id="foglio">Il foglio di studio</h2>
     <p>Il file intero, così com’è nel repository (<code>scratchpad/campi-boxati/boxed.css</code>). Ogni regola dice in un commento quale difetto chiude.</p>
     <button class="copia" type="button" id="copia">Copia il foglio</button>
-    <details><summary>Mostra il foglio (507 righe)</summary>
+    <details><summary>Mostra il foglio (531 righe)</summary>
       <pre id="css-studio"><code>/* ==========================================================================
    PROTOTIPO — campo «boxed» (form-group-boxed)
    Prova di fattibilità sul kit HTML, 30/09. NON è codice del kit: è un
@@ -164,7 +186,8 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 .form-group-boxed &gt; .form-control,
 .form-group-boxed &gt; .select-wrapper &gt; .form-control,
 .form-group-boxed &gt; .input-group {
-  height: 4.125rem;                    /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
+  height: auto;                        /* cresce col testo: Android ingrandisce i caratteri, non il rem (sonda-zoom-reale.mjs) */
+  min-height: 4.125rem;                /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
   border: 1px solid #909194;           /* color/neutral/60 = bordo della .form-control del kit: 3,15:1 sul bianco (WCAG 1.4.11) */
   border-radius: 1rem !important;      /* radius/large = 16 */
   background-color: #f5f5f7;           /* color/neutral/97 */
@@ -172,8 +195,8 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 .form-group-boxed &gt; .form-control,
 .form-group-boxed &gt; .select-wrapper &gt; .form-control,
 .form-group-boxed &gt; .input-group &gt; .form-control {
-  padding: 2rem 1rem 0.5rem;           /* 32 sopra il valore: 8 + 20 + 4 */
-  line-height: 1.5rem;
+  padding: 2em 1rem 0.5em;             /* 32 sopra il valore: 8 + 20 + 4 — in em, così lo spazio per l&#x27;etichetta cresce col testo */
+  line-height: 1.5em;
   color: #1a1c1e;
 }
 .form-group-boxed &gt; .input-group {
@@ -184,7 +207,7 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 }
 .form-group-boxed &gt; .input-group &gt; .form-control {
   flex: 1 1 auto;
-  height: 100%;
+  height: auto;                        /* stirato dal flex: segue la scatola */
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent;
@@ -216,7 +239,7 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 /* A riposo: dentro il box, centrata, 16/24 grigio. */
 .form-group.form-group-boxed label.control-label,
 .form-group.form-group-boxed .label-like {
-  top: 1.3125rem;                      /* (66 − 24) / 2 */
+  top: 1.3125em;                       /* (66 − 24) / 2 = 21, in em: segue il corpo dell&#x27;etichetta */
   left: calc(1rem + 1px);              /* 16 dal bordo interno: allineata al valore */
   max-width: calc(100% - 2rem);
   font-size: 1rem;
@@ -237,7 +260,7 @@ python3 scratchpad/campi-boxati/provino.py vetrina    # provini degli scatti</co
 .form-group.form-group-boxed label.control-label:has(+ .input-group &gt; .form-control:not(:placeholder-shown)),
 .form-group.form-group-boxed label.control-label:has(+ .form-control:-webkit-autofill),
 .form-group.form-group-boxed label.control-label:has(+ .input-group &gt; .form-control:-webkit-autofill) {
-  top: 0.5625rem;                      /* 9 */
+  top: 0.6429em;                      /* 9 */
   left: calc(1rem + 1px) !important;   /* il kit forza 0 !important: qui 1 + 16 */
   transform: none;
   font-size: 0.875rem;
@@ -407,10 +430,10 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
    la regola intera senza dirlo (così era nata, 01/10): quindi la regola vale
    per OGNI addon in testa, e quella dell&#x27;icona, più specifica, la ribatte. */
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child) label.control-label {
-  top: 0.5625rem; left: calc(1rem + 1px) !important; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; left: calc(1rem + 1px) !important; font-size: 0.875rem; line-height: 1.25rem;
 }
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.control-label {
-  top: 1.3125rem; left: calc(3.5rem + 1px) !important; font-size: 1rem; line-height: 1.5rem;
+  top: 1.3125em; left: calc(3.5rem + 1px) !important; font-size: 1rem; line-height: 1.5rem;
 }
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.active,
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.stable,
@@ -418,7 +441,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.control-label:has(+ .input-group &gt; .form-control:not([placeholder=&quot;&quot;])),
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.control-label:has(+ .input-group &gt; .form-control:not(:placeholder-shown)),
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon) label.control-label:has(+ .input-group &gt; .form-control:-webkit-autofill) {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 
 /* --- prefisso a tendina (+39 / +00 …) dentro l&#x27;addon ------------------------- */
@@ -496,7 +519,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   resize: vertical;
 }
 .form-group.form-group-boxed:has(&gt; textarea.form-control) label.control-label {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 .form-group-boxed.disabled &gt; textarea.form-control,
 .form-group-boxed &gt; textarea.form-control[disabled] { border: 1px dashed #c6c6c9 !important; }
@@ -522,7 +545,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   border: 0 !important; background: transparent; padding: 0 1rem 0 0;
 }
 .form-group.form-group-boxed .input-upload label.control-label {
-  top: 0.5625rem; left: calc(1rem + 1px) !important;
+  top: 0.6429em; left: calc(1rem + 1px) !important;
   width: auto !important;
   max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);
   font-size: 0.875rem; line-height: 1.25rem;
@@ -601,7 +624,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
    per battere la regola dell&#x27;icona, che riporta l&#x27;etichetta a riposo. */
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon-decimals) label.control-label,
 .form-group.form-group-boxed:has(&gt; .input-group &gt; .input-group-addon:first-child .icon):has(&gt; .input-group &gt; .input-group-addon-decimals) label.control-label {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 
 /* --- icona di stato centrata sulla riga dell&#x27;etichetta ------------------------------ */
@@ -643,6 +666,29 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   .form-group-boxed &gt; .input-upload &gt; .input-group,
   .form-otp-boxed .form-control { transition: none; }
 }
+
+/* --- SELETTORE BOXED: le chip del kit (.switch) alla misura dei campi boxed ------------------------
+   Stesso markup del kit (.container-switch › ul › li › label.switch › input radio|checkbox + span.lever):
+   un modificatore sul contenitore. Dal disegno dell&#x27;app la geometria (alta 48, raggio 8, testo 16/24,
+   a capo con 8 fra chip e righe); dal kit colori, stati, spunta della scelta multipla e anello di fuoco.
+   L&#x27;etichetta resta su una riga (nowrap del kit): le opzioni lunghe vanno nelle scelte in box. */
+.container-switch.switch-boxed ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.container-switch.switch-boxed ul li { margin: 0 !important; display: flex; }   /* flex: niente spazio di riga sotto la chip inline */
+.container-switch.switch-boxed ul li label.switch { display: flex; margin: 0; }
+.container-switch.switch-boxed .switch input + span.lever {
+  min-height: 3rem;                    /* 48: area di tocco, alta come una riga di campi boxed */
+  padding: 0.6875rem 0.9375rem;        /* 11 / 15 + 1 di bordo = 12 / 16 */
+  font-size: 1rem; line-height: 1.5rem;
+  border-radius: 0.5rem;               /* radius/default */
+  display: inline-flex; align-items: center;
+}
+.container-switch.switch-boxed .switch input + span.lever:hover { border-radius: 0.5rem; }
+.container-switch.switch-boxed .switch.switch-round input + span.lever { min-width: 3rem; padding: 0.6875rem; justify-content: center; }
+/* la spunta della scelta multipla: 15 + 24 + 8 = 47 prima del testo */
+.container-switch.switch-boxed .switch input[type=checkbox]:checked + .lever { padding-left: 2.9375rem; }
+.container-switch.switch-boxed .switch input[type=checkbox]:checked + .lever:after { left: 0.9375rem; top: 0.6875rem; }
+.container-switch.switch-boxed .switch.switch-right input[type=checkbox]:checked + .lever { padding-left: 0.9375rem; padding-right: 2.9375rem; }
+.container-switch.switch-boxed .switch.switch-right input[type=checkbox]:checked + .lever:after { right: 0.9375rem; left: auto; }
 </code></pre>
     </details>
   </main>
