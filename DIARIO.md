@@ -26451,3 +26451,15 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   `.help-block`); **M16 · disposizione e spaziature** a 414: margini 24 contro 12 (griglia del kit), stacco fra i campi
   16 (e 20 nella stessa schermata) contro 24 (`.form-group`), nota 8 in tutti e due, 1 px di scarto interno per il
   border-box. Sintesi per la chiamata aggiornata.
+
+## 01/10 (12) — Zoom e testo ingrandito: scatti reali, e il boxed corretto per il testo di Android
+
+- Rilievo dell'utente: la vista ×4 della tavola di stress non era realistica, e zoom dell'interfaccia e ingrandimento del
+  testo sono due cose diverse. Nuova sonda `sonda-zoom-reale.mjs` su form-01 di produzione, filetto e boxed: finestra
+  1280×800 al 100/200/400% e telefono 414 col testo al 200% (Android: caratteri ×2, altezze ferme; rem: impostazione del
+  browser, che sul kit oggi non agisce). La colonna «vista · zoom 400%» è sostituita da «vista · zoom e testo reali»
+  con 9 scatti (upload sui riquadri, nessun nodo finito sulla Cover).
+- ⚠ **Col testo di Android si rompevano tutti e due**: il filetto del kit (campo fermo a 40) e il boxed (fermo a 66).
+  Corretto `boxed.css`: `min-height` al posto di `height`, padding del valore e `top` dell'etichetta in `em`. Regressione:
+  vetrina 37 campi × 4 larghezze identica al pixel (confronto con `stress-vetrina.json` di prima). Dopo, il boxed cresce
+  a 130 e regge; il filetto resta rotto (difetto del kit, RESIDUI §134 r).

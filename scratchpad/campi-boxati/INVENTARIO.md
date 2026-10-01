@@ -130,6 +130,22 @@ in questa cartella.
 l'impostazione «dimensione caratteri» del browser su **tutto** il kit, perché il rem non cresce. 1.4.4
 oggi si regge solo sullo zoom pagina. Va segnalato al kit a prescindere dal boxed.
 
+**Scatti reali (01/10, `sonda-zoom-reale.mjs`, form-01 di produzione).** Due prove diverse, filetto e boxed:
+- **zoom dell'interfaccia**, finestra 1280×800 al 100 · 200 · 400% (1280 · 640 · 320 px CSS): tutti e due reggono, nessuna
+  etichetta tagliata; al 400% ci stanno 2 campi in vista. Il pulsante «torna su» del kit copre il secondo campo;
+- **testo ingrandito al 200% come Chrome su Android** (moltiplica i caratteri, px compresi, e lascia le altezze): il
+  **filetto del kit si rompe** (campo fermo a 40, l'etichetta finisce sulla riga, in errore si sovrappone al valore) e
+  **anche il boxed si rompeva** (scatola ferma a 66). Corretto il foglio: `min-height` invece di `height`, spazio sopra il
+  valore e posizione dell'etichetta in `em` (A7). A grandezza normale **niente cambia** (vetrina 37 campi × 4 larghezze,
+  scatole identiche al pixel);
+- **impostazione «dimensione caratteri» del browser**: sul kit oggi non ha effetto (`core.css:133`); se il kit passasse al
+  rem, il boxed crescerebbe a 132 e il filetto a 80.
+- La pagina form-01 a 414 scorre in orizzontale di 6 px per una `.row` più larga del contenitore: difetto del kit.
+
+| # | elemento | kit oggi | proposta boxed | perché | dove | tipo |
+|---|---|---|---|---|---|---|
+| A7 | altezza e spazi del boxed col testo ingrandito | — | `min-height: 66` (non `height`), `padding` del valore e `top` dell'etichetta in `em` | col testo al 200% di Android la scatola fissa tagliava etichetta e valore | `boxed.css` § la scatola, § l'etichetta | A |
+
 ## I. Decisioni aperte (per il gruppo di design)
 
 1. **Dove vivono i campi boxed in libreria**: set separati `*_boxed` (oggi, in WIP) **oppure** un asse

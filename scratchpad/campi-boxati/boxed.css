@@ -26,7 +26,8 @@
 .form-group-boxed > .form-control,
 .form-group-boxed > .select-wrapper > .form-control,
 .form-group-boxed > .input-group {
-  height: 4.125rem;                    /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
+  height: auto;                        /* cresce col testo: Android ingrandisce i caratteri, non il rem (sonda-zoom-reale.mjs) */
+  min-height: 4.125rem;                /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
   border: 1px solid #909194;           /* color/neutral/60 = bordo della .form-control del kit: 3,15:1 sul bianco (WCAG 1.4.11) */
   border-radius: 1rem !important;      /* radius/large = 16 */
   background-color: #f5f5f7;           /* color/neutral/97 */
@@ -34,8 +35,8 @@
 .form-group-boxed > .form-control,
 .form-group-boxed > .select-wrapper > .form-control,
 .form-group-boxed > .input-group > .form-control {
-  padding: 2rem 1rem 0.5rem;           /* 32 sopra il valore: 8 + 20 + 4 */
-  line-height: 1.5rem;
+  padding: 2em 1rem 0.5em;             /* 32 sopra il valore: 8 + 20 + 4 — in em, così lo spazio per l'etichetta cresce col testo */
+  line-height: 1.5em;
   color: #1a1c1e;
 }
 .form-group-boxed > .input-group {
@@ -46,7 +47,7 @@
 }
 .form-group-boxed > .input-group > .form-control {
   flex: 1 1 auto;
-  height: 100%;
+  height: auto;                        /* stirato dal flex: segue la scatola */
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent;
@@ -78,7 +79,7 @@
 /* A riposo: dentro il box, centrata, 16/24 grigio. */
 .form-group.form-group-boxed label.control-label,
 .form-group.form-group-boxed .label-like {
-  top: 1.3125rem;                      /* (66 − 24) / 2 */
+  top: 1.3125em;                       /* (66 − 24) / 2 = 21, in em: segue il corpo dell'etichetta */
   left: calc(1rem + 1px);              /* 16 dal bordo interno: allineata al valore */
   max-width: calc(100% - 2rem);
   font-size: 1rem;
@@ -99,7 +100,7 @@
 .form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:not(:placeholder-shown)),
 .form-group.form-group-boxed label.control-label:has(+ .form-control:-webkit-autofill),
 .form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:-webkit-autofill) {
-  top: 0.5625rem;                      /* 9 */
+  top: 0.6429em;                      /* 9 */
   left: calc(1rem + 1px) !important;   /* il kit forza 0 !important: qui 1 + 16 */
   transform: none;
   font-size: 0.875rem;
@@ -269,10 +270,10 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
    la regola intera senza dirlo (così era nata, 01/10): quindi la regola vale
    per OGNI addon in testa, e quella dell'icona, più specifica, la ribatte. */
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child) label.control-label {
-  top: 0.5625rem; left: calc(1rem + 1px) !important; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; left: calc(1rem + 1px) !important; font-size: 0.875rem; line-height: 1.25rem;
 }
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
-  top: 1.3125rem; left: calc(3.5rem + 1px) !important; font-size: 1rem; line-height: 1.5rem;
+  top: 1.3125em; left: calc(3.5rem + 1px) !important; font-size: 1rem; line-height: 1.5rem;
 }
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.active,
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.stable,
@@ -280,7 +281,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:not([placeholder=""])),
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:not(:placeholder-shown)),
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:-webkit-autofill) {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 
 /* --- prefisso a tendina (+39 / +00 …) dentro l'addon ------------------------- */
@@ -358,7 +359,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   resize: vertical;
 }
 .form-group.form-group-boxed:has(> textarea.form-control) label.control-label {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 .form-group-boxed.disabled > textarea.form-control,
 .form-group-boxed > textarea.form-control[disabled] { border: 1px dashed #c6c6c9 !important; }
@@ -384,7 +385,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
   border: 0 !important; background: transparent; padding: 0 1rem 0 0;
 }
 .form-group.form-group-boxed .input-upload label.control-label {
-  top: 0.5625rem; left: calc(1rem + 1px) !important;
+  top: 0.6429em; left: calc(1rem + 1px) !important;
   width: auto !important;
   max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);
   font-size: 0.875rem; line-height: 1.25rem;
@@ -463,7 +464,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
    per battere la regola dell'icona, che riporta l'etichetta a riposo. */
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon-decimals) label.control-label,
 .form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon):has(> .input-group > .input-group-addon-decimals) label.control-label {
-  top: 0.5625rem; font-size: 0.875rem; line-height: 1.25rem;
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
 }
 
 /* --- icona di stato centrata sulla riga dell'etichetta ------------------------------ */

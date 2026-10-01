@@ -11297,6 +11297,10 @@ pubblicabili così: decidere prima i punti a–b.
   le 21 regole di hover sui link). Fuori dalla page WIP: non toccato. Trovato facendo le casistiche del codice sconto.
   Il `link` non ha nemmeno uno stato disabilitato: nel boxed il grigio dell'azione disabilitata è un override sulle due
   varianti `state=disabled`.
+- **r. (01/10 sera) Zoom e testo ingrandito, scatti reali** — tavola di stress, colonna «vista · zoom e testo reali»
+  (sonda `scratchpad/campi-boxati/sonda-zoom-reale.mjs`). Da segnalare al kit: il campo a filetto si rompe col testo al
+  200% di Android (altezze fisse in px); `form-01` a 414 scorre in orizzontale di 6 px (una `.row` più larga del
+  contenitore); il «torna su» copre i campi al 400%; `html, body { font-size: 16px }` blocca la dimensione caratteri.
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 
