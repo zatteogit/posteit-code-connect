@@ -263,3 +263,30 @@ valori dell'app il campo web non passa 1.4.11 o non contiene i codici da 8 cifre
 
 In Figma: tavola `confronto · campi dei consulenti` nella page WIP (01/10), una sezione per voce con la replica del campo
 dell'app accanto all'istanza boxed, zoom ×4 su bordo e fuoco, OTP a 6 e 8 caselle.
+
+## N. Selettore boxed (01/10, asset dei consulenti «draft_chips»)
+
+| # | elemento | kit oggi | app (consulenti) | proposta boxed | perché | tipo |
+|---|---|---|---|---|---|---|
+| N1 | che cos'è | chip `.switch` in `.container-switch`, input radio o checkbox vero (`core.css:5818-5915`) | `draft_chips`, stessa resa per scelta unica e multipla | le chip del kit con un modificatore `.switch-boxed` | il componente c'è già: cambia la misura, non il controllo | P |
+| N2 | misura | alta 35, pillola, 14/29 semibold, padding 2/20 | alta 48, raggio 8, 16/24, padding 12/16 | **48, raggio 8, 16/24**, padding 11/15 + bordo 1 | area di tocco e ritmo dei campi boxed | P |
+| N3 | a riposo | bianca, bordo e testo `#0047BB` | fondo `#F2F8FF`, **nessun bordo**, testo nero | quella del kit | il fondo azzurro sul bianco fa 1,05:1: la chip non si vede come controllo (1.4.11) | A |
+| N4 | scelta | blu piena, testo bianco; checkbox con la spunta (a sinistra o `.switch-right`) | bordo e testo blu + **X** | quella del kit, spunta sulla multipla | la X dice «elimina»; un radio non si toglie; la spunta dice «se ne prendono più d'una» | A · K |
+| N5 | a capo | `list-inline-basic`: 12,5 fra le chip (4 + 4 + lo spazio inline), 13 fra le righe | 8 e 8 | **8 e 8** (flex con `gap`) | misurato: con `display: flex` sparisce lo spazio di riga sotto la chip | P |
+| N6 | opzione lunga | etichetta mai a capo (`nowrap`) | va su più righe (72 di altezza) | **scelte in box** (`.box-rack` › `.form-check.form-boxed`, `toggle-boxed-group`) per tutta la domanda | una chip su più righe non è più una chip; le scelte in box reggono testo e descrizione | **D** |
+| N7 | fuoco | anello `#E47701` 3 px da tastiera sulla `.lever` | — | invariato; in Figma `Focus Ring` | — | K |
+| N8 | Figma | `button-group-chip` (riga che scorre), `-single`, `-multiple` | — | `button-group-chip_boxed` (Selection, slot Items che va a capo), `-single_boxed`, `-multiple_boxed`: stessi nomi di property | parallelo coi set della libreria | P |
+
+Misure: `sonda-chip.mjs` (kit), verifica del modificatore a 360 e 414: 48 · 8 · 8, spunta a 15 dal bordo.
+
+## O. Altri controlli di modulo, app ⇄ kit (01/10)
+
+| # | controllo | app | kit | consiglio | tipo |
+|---|---|---|---|---|---|
+| O1 | checkbox e radio | icona 24, quadrato grigio `#62656A`, riga 48 | casella 18 blu, riga 28 + 8, etichetta cliccabile | tenere il kit; nice to have: riga a 48 nei moduli boxed | K · nice |
+| O2 | interruttore | binario 34×14 nero / blu, pomello 20 | binario 36×16, pomello 20, stati del kit | tenere il kit; nei moduli checkbox per ciò che si conferma, interruttore per ciò che vale subito | K |
+| O3 | messaggio | raggio 16, padding 16, fondo tinto, X | famiglia `box-message` (piccolo, medio, grande), raggio 6,4 | tenere il kit; da decidere se in un modulo boxed prende il raggio dei campi | K · nice |
+| O4 | bottone in fondo | 48, pillola, barra fissa | `button-solid` 52, pillola, a tutta larghezza a xs | tenere il kit; niente barra fissa (al 400% coprirebbe i campi) | K |
+
+**Piano degli interventi**: principale / necessariamente correlati / nice to have, in testa alla tavola di
+confronto e in `docs/campi-boxati-adeguamento-kit.md` §0.

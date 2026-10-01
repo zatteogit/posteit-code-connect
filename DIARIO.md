@@ -26463,3 +26463,15 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   Corretto `boxed.css`: `min-height` al posto di `height`, padding del valore e `top` dell'etichetta in `em`. Regressione:
   vetrina 37 campi × 4 larghezze identica al pixel (confronto con `stress-vetrina.json` di prima). Dopo, il boxed cresce
   a 130 e regge; il filetto resta rotto (difetto del kit, RESIDUI §134 r).
+
+## 01/10 (13) — Selettore boxed, altri controlli, piano degli interventi
+
+- **Selettore** (asset dei consulenti `draft_chips`): nel kit c'è già, sono le chip `.switch` (radio o checkbox
+  veri). Misurate sul DOM (`sonda-chip.mjs`): 35 di altezza, pillola, 14/29, 12,5 fra le chip e 13 fra le righe,
+  spunta solo sulla multipla, etichetta mai a capo, anello da tastiera. Proposta: misura dell'app (48, raggio 8,
+  16/24, stacco 8), tutto il resto del kit; niente X; opzioni lunghe nelle scelte in box. In Figma tre set clonati
+  dalle chip della libreria (stessi nomi di property) più `Focus Ring`; nel foglio il modificatore `.switch-boxed`,
+  verificato a 360 e 414 (48 · 8 · 8 dopo aver reso flex `li` e `label`: col label inline lo stacco fra righe era 13).
+  ⚠ Il padding 12 non ha un semantico (la scala va da 8 a 16): letterale dichiarato, come i 7/15 dei campi.
+- **Altri controlli** nel confronto: checkbox e radio, interruttore, messaggi, bottoni (M18–M21), tutti con il
+  consiglio; **piano degli interventi** in tre colonne in testa alla tavola e in `docs/…-adeguamento-kit.md` §0.

@@ -11301,6 +11301,10 @@ pubblicabili così: decidere prima i punti a–b.
   (sonda `scratchpad/campi-boxati/sonda-zoom-reale.mjs`). Da segnalare al kit: il campo a filetto si rompe col testo al
   200% di Android (altezze fisse in px); `form-01` a 414 scorre in orizzontale di 6 px (una `.row` più larga del
   contenitore); il «torna su» copre i campi al 400%; `html, body { font-size: 16px }` blocca la dimensione caratteri.
+- **s. (01/10 sera) Selettore boxed e altri controlli** — set in WIP (`block · selettore boxed`: `button-group-chip_boxed`,
+  `-single_boxed`, `-multiple_boxed`), modificatore `.switch-boxed` in `boxed.css`, sezioni M17–M21 e piano degli
+  interventi nel confronto, configurazione nella guida. Aperti: le opzioni lunghe in box invece che chip su più righe
+  (N6, da decidere); il blocco del selettore non ha ancora il cartiglio come gli altri set della page.
 
 ## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — aperta
 

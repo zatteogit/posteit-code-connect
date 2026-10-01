@@ -13,6 +13,17 @@ modificato. Tutto ciò che è proposto è stato provato con un foglio di studio 
 | componenti e documentazione Figma | branch `ML60V51le35kRiRZKb0O2u` della UI Library, page **WIP** |
 | sonde e stress test | `scratchpad/campi-boxati/*.mjs`, `combinazioni.py`, `provino.py` |
 
+
+## 0. Piano degli interventi
+
+| gruppo | che cosa | voci |
+|---|---|---|
+| **1 · principale** | sostituire i campi a filetto con i boxed: testo, tendina, area di testo, codice usa e getta, caricamento file; addon dentro la scatola; stati sulla scatola. Un modificatore, stesso markup, nessun JS nuovo | INVENTARIO A1–A6, B1–B3, C1–C7, D1–D9, E1–E3, F1–F5 |
+| **2 · necessariamente correlati** | senza questi il boxed non regge o non passa l’accessibilità: bordo `#909194` (1.4.11), anello di fuoco sulla scatola con gli addon, altezza minima e spazi in `em` per il testo ingrandito, larghezza ed etichetta alzata con gli addon, etichetta spostata in CSS e non in JS, ritmo del modulo (allineamento con i controlli a etichetta esterna, gruppi di scelta, prima riga dopo un titolo, stacco 24), nota 14/20; da decidere: etichetta in attenzione neutra e sola lettura senza scatola | A2, C3, A7, B5, B6, D2, G1–G3, B10, B7, E4 |
+| **3 · nice to have** | codice sconto con «Applica / Rimuovi»; selettore boxed (§9); importo in un campo unico come nell’app (cambia markup e JS); messaggio d’errore rosso con `.help-block`; riga delle scelte a 48; raggio dei messaggi come i campi; colore della «i» e della freccia | D12, §M dell’inventario |
+
+Le voci del gruppo 3 si possono fare dopo, o non fare: nessuna è una condizione per il gruppo 1.
+
 ---
 
 ## 1. Il principio: un modificatore, stesso markup, niente JS nuovo
@@ -146,7 +157,9 @@ interno, che è solo un pezzo del box.
 | contorno del box sul bianco (1.4.11) | 3,15:1 con `#909194` (la bozza aveva `#CACCCE`, 1,61:1: sostituito) |
 | etichetta in attenzione `#DF7400` | 3,16:1 — **non passa 1.4.3**: proposta etichetta neutra, stato su bordo e icona |
 | area di tocco OTP (2.5.8) | ≥ 36,88 × 66 px a 320 |
-| reflow 1.4.10 e zoom 1.4.4 | nessuna sovrapposizione al 200% e al 400% |
+| reflow 1.4.10 e zoom 1.4.4 | nessuna sovrapposizione al 200% e al 400% (finestra 1280×800, scatti in `scatti/reale/`) |
+| testo ingrandito al 200% (Chrome Android, caratteri ×2 e altezze ferme) | il boxed regge con `min-height` e spazi in `em` (A7); **il campo a filetto del kit di oggi si rompe** (etichetta sulla riga) |
+| selettore boxed: contorno a riposo | bordo blu del kit, 8:1; il fondo azzurro senza bordo della bozza dell’app fa 1,05:1 e non passa 1.4.11 |
 | fuoco visibile (2.4.7) | anello sul box; il valore non si sposta di un pixel al fuoco |
 
 **Da segnalare al kit, a prescindere dai campi boxed**: `html, body { font-size: 16px }`
@@ -211,7 +224,7 @@ Le pagine `__*` nel kit sono temporanee: le sonde le cancellano a fine corsa, e 
 Finché il gruppo di design non le prende, vale la proposta indicata.
 
 1. **Dove vivono in libreria**: set separati `*_boxed` (oggi) oppure un asse `appearance` sui set
-   esistenti. Nel kit cambia poco: il modificatore resta lo stesso. Indicazione dell’utente: i due set devono poter
+   esistenti. Nel kit cambia poco: il modificatore resta lo stesso. I due set devono poter
    viaggiare in parallelo, e oggi lo fanno (stessi nomi di property e di varianti, `INVENTARIO.md` §L).
 2. **Etichetta in attenzione neutra** (unica soluzione che passa 1.4.3), oppure un arancio più scuro da
    aggiungere alla palette.
@@ -225,3 +238,33 @@ Finché il gruppo di design non le prende, vale la proposta indicata.
    legge come un valore solo. Nel foglio di studio è una regola sola, `border-radius: 1rem` sulle caselle.
 8. ~~**Icone in testa o in coda**~~ — **applicata**: come sull’app, il calendario va in testa (`.input-group-addon:first-child`,
    etichetta a 57 px) e la coda resta all’icona «i» o a un comando sul valore. Nel kit non serve CSS nuovo.
+
+---
+
+## 9. Selettore boxed (nice to have)
+
+Il kit ha già il selettore: le chip `.switch` dentro `.container-switch`, con un input radio o checkbox
+vero. Il disegno dell’app ne cambia la misura; la proposta tiene il markup e aggiunge un modificatore sul
+contenitore:
+
+```html
+<fieldset>
+  <legend>Qual è la tua professione?</legend>
+  <div class="container-switch switch-boxed" role="radiogroup">
+    <ul class="list-inline-basic mt-0">
+      <li><label class="relative switch" for="p1"><input type="radio" name="prof" id="p1"><span class="lever">Dipendente</span></label></li>
+      …
+    </ul>
+  </div>
+</fieldset>
+```
+
+- Misura: alta 48, raggio 8, testo 16/24, 8 fra le chip e fra le righe (`boxed.css` § selettore boxed).
+  Misurato nel browser su ui-elements-form: 48, 8 e 8 a 360 e 414.
+- Colori, stati, spunta della scelta multipla (a sinistra o `.switch-right`), anello di fuoco: **del kit,
+  invariati**.
+- L’etichetta resta su una riga (`white-space: nowrap` del kit): se un’opzione è lunga, la domanda si fa
+  con le scelte in box (`.box-rack` › `.form-check.form-boxed`), non con le chip.
+- Niente X sulla scelta: in un gruppo di radio non si può togliere, e la X dice «elimina».
+- Figma: `button-group-chip_boxed` (Selection single · multiple, slot Items) con
+  `button-group-chip-single_boxed` e `-multiple_boxed`, stessi nomi di property delle chip della libreria.
