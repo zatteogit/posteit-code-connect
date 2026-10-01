@@ -189,3 +189,17 @@ passano 1.4.11). Fatto così in Figma e nel CSS boxed. Caselle OTP ≥ 36,88 × 
   boxed lo batte l'`!important`. Da allineare nel JS se il boxed entra nel kit;
 - il `toggle-group` di libreria ha ritmo e stacchi del kit: nelle schermate WIP il ritmo boxed è un
   override di composizione, da decidere se diventa una variante/densità o una regola di form.
+
+---
+
+## 6. Terzo giro (01/10, sera): stress completo, motion, documentazione
+
+- **Il kit non si tocca** (direttiva dell’utente): `boxed.css` resta un foglio di studio, le pagine `__*` sono
+  temporanee. Indicazioni per chi adeguerà il kit: `docs/campi-boxati-adeguamento-kit.md`, pubblicate anche come
+  pagina (`pagina.py` → `pagina.html`).
+- **Inventario di tutte le differenze** (campi, addon, OTP, layout del modulo, motion, accessibilità, decisioni
+  aperte): `INVENTARIO.md`, 60 voci con riferimento al kit, proposta, misura e carrier.
+- **Strumenti nuovi**: `stress-vetrina.mjs` (vetrina o matrice, `SRC`, `W`, `ZOOM`, `TESTO`), `combinazioni.py`
+  (256 campi), `provino.py` (provini), `sonda-motion.mjs` (transizioni campionate, con e senza riduci movimento).
+- **Figma, page WIP**: casi nuovi sui set, `text-area_boxed`, OTP a slot, descrizioni, anatomie, guida e tavola
+  delle differenze. Gli id sono in `DIARIO.md` (01/10 (2)).

@@ -11232,9 +11232,9 @@ pubblicabili così: decidere prima i punti a–b.
 - **c. Il guscio di `form-01`**: `abstract-funnel has breadcrumb=false` rende 168 contro 169 del kit a
   lg, e lo stacco stepper → pannello è 1 corto a xs e lg. Non riguarda i campi; da misurare sulla
   banda `form-01` originale prima di attribuirlo.
-- **d. Da provare**: il ring di focus del kit dentro un `.input-group` boxed (sta sull'`<input>`,
-  l'`overflow: hidden` del box lo taglia); stati warning/valid in Figma (nel CSS ci sono); il
-  `Focus Ring` come property, come sulle sorelle.
+- **d. Da provare** — ✓ **chiusa il 01/10** per anello di fuoco (ora sul box, `.input-group:has(:focus-visible)`) e
+  stati warning/valid in Figma (anche su `select_boxed`, che non li aveva). Resta aperto solo il `Focus Ring`
+  come property, come sulle sorelle.
 - **e. Letterali dichiarati**: padding 7/15 negli stati a bordo 2, `minHeight` 66, i 20 sopra
   l'`hr.separator` portati dal `paddingBottom` della riga precedente; il `paddingTop` 15 che centra il
   bottone xs sul box (09.03).
@@ -11242,6 +11242,15 @@ pubblicabili così: decidere prima i punti a–b.
   nel boxed (etichetta neutra, arancio su bordo e icona); da decidere per `.has-warning` di tutto il kit.
 - **g. (01/10) Ritmo del form boxed**: oggi è un override di composizione su `toggle-group` e
   `form-fieldset` nelle schermate WIP; carrier da decidere (densità del gruppo o regola di form).
-- **h. (01/10) Documentazione**: guida, anatomia, specifiche e do/don't (etichetta ≤ 30 caratteri,
-  colonna scelta sul contenuto, OTP a caselle fisse, scatole allineate in riga) — da fare a decisioni a–b
-  prese, perché il nome del pezzo (set `_boxed` o asse `appearance`) cambia anatomia e cartigli.
+- **h. (01/10) Documentazione** — ✓ **fatta in WIP il 01/10 senza prendere le decisioni a–b** (direttiva
+  dell’utente): descrizioni dei 5 set, 4 anatomie con quote e «Comportamento e motion», `guide · campi boxed`,
+  tavola `differenze · campi boxed` (60 voci in 10 sezioni). Se a–b cambiano il nome dei pezzi (asse
+  `appearance` invece dei set `_boxed`) vanno rigenerate anatomie e guida (`scratchpad/campi-boxati/guida/WIP.json`).
+- **i. (01/10) Decisioni aperte per il gruppo di design**, scritte in testa alla tavola delle differenze e in
+  `docs/campi-boxati-adeguamento-kit.md` §8: dove vivono (b), etichetta in attenzione (f), ritmo (g), intero a
+  destra nei centesimi, sola lettura senza box.
+- **j. (01/10) Fatti del kit da segnalare a prescindere dal boxed**: `html, body { font-size: 16px }`
+  (`core.css:133`) blocca la «dimensione caratteri» del browser su tutto il sito; `prefers-reduced-motion`
+  ferma solo lo slider (`core.css:6514`); addon con corpo in px (`core.css:5156`).
+- **k. (01/10) Composizione dei colleghi**: in 05.02 «Provincia di nascita» è un `text-field-otp` a 3 caselle.
+  Non è un codice: nella guida è il «da evitare». Lasciato com’era, da segnalare a chi ha fatto la tavola VOL.

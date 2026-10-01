@@ -1136,6 +1136,12 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   c'era, ed era **lui** a legare un primitivo. *Il discriminante costa un campo: `textStyleId`* — e
   il censimento onesto sui token di tipografia si fa sugli STILI, dove `getLocalTextStylesAsync()`
   dà i legami veri, e sui nodi solo per quelli senza stile.
+- ⚠⚠ **Un COMPONENT_SET in stato d’errore («Component set has existing errors») risponde con
+  `componentPropertyDefinitions` INCOMPLETO, e i nodi con `componentPropertyReferences` vuoti** (01/10): dopo un
+  `combineAsVariants` fallito, il set di `text-field-otp_boxed` leggeva la sola `feedback`, e la «riparazione» ha
+  creato tre property doppione e spento la nota su cinque consumatori. Le property vere erano intatte. *Su un set
+  che ha appena dato errore non si ripara niente: prima si rilegge in una chiamata pulita, e se la lettura
+  cambia, la prima era la cache dell’errore.*
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
@@ -1347,6 +1353,10 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   variante d'origine (`flat → nested → flat` restituisce il nodo, non lo distrugge). *La
   prova costa quattro chiamate su nodi usa-e-getta e dice quale delle due cose sta per
   succedere: senza, è una scommessa su centinaia di consumatori.*
+  ⚠ **Ma vale per slot NATI omonimi, non per slot già esistenti con property diverse** (01/10, OTP boxed):
+  tre varianti con `Digits`, `Digits2`, `Digits3` rinominate a `Digits` e ricombinate mandano il set **in errore**
+  e la chiamata si annulla. La leva che regge è la voce «✓ Come si aggiunge uno SLOT»: una variante per chiamata,
+  slot NUOVO con lo stesso nome, figli spostati, slot vecchio tolto, riappensione.
   ⚠ **`deleteComponentProperty` si chiama sul SET, non sulla variante**: su un `COMPONENT`
   dentro un `COMPONENT_SET` solleva «Can only delete component property definitions on a
   product component». Stessa famiglia della regola 18 di `figma-use` — `componentPropertyDefinitions`

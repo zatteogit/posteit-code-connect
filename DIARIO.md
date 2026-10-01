@@ -26261,3 +26261,42 @@ Ricostruiti in WIP (componenti locali, niente import) i form di `provamatteoVOL`
   composizione da un altro file**: si serializza (varianti, property, slot, override) e si ricompone coi
   componenti locali per nome. (Se la chiave pubblicata di un set coincida con quella del branch non è
   stato verificato: la prova è stata fermata.)
+
+## 01/10 (2) — Campi boxed: stress su tutta la vetrina, motion, documentazione in WIP
+
+Direttive dell’utente nel giro: il kit **non si cambia** («solo studio e indicazioni»); le decisioni di design
+restano aperte per il gruppo; documentare **tutte** le differenze dal kit, anche di layout e delle parti non di
+input; specifiche anche del **motion**; OTP senza varianti per numero di caselle («slot con regole»); **lavorare
+solo nella page WIP**. Verbale: `scratchpad/campi-boxati/README.md` §6; inventario: `INVENTARIO.md`; indicazioni
+per il kit: `docs/campi-boxati-adeguamento-kit.md` (pubblicate anche come pagina).
+
+- **Stress**: vetrina del kit (37 campi) e matrice di 256 combinazioni a 320 · 414 · 640 · 1440, zoom pagina vero
+  (640×512 a ×2, 320×256 a ×4), fuoco da tastiera su ogni campo: zero anomalie non nominate. Casi chiusi nel
+  foglio di studio: text area, prefisso a tendina, centesimi, upload, addon disabilitati e in coda, sola lettura.
+- ⚠ **`:has()` dentro `:has()` non è CSS valido e il browser scarta la regola intera senza dirlo**: due regole del
+  primo giro non erano mai state applicate, e l’etichetta del «+39» stava dove la mette il JS del kit (58 e 120 px).
+  Lo ha trovato la sonda col controllo «etichetta a 17», non la verifica visiva.
+- ⚠ **`.form-group .form-control:focus { box-shadow: none !important }` (`core.css:4945`)** spegneva l’ombra del
+  secondo pixel: il fuoco sul campo nudo era a 1 px da due giri. Lo ha trovato solo la sonda motion, che campiona il
+  `box-shadow`; le sonde precedenti misuravano l’anello e la geometria.
+- ⚠ **La prima corsa «di zoom» misurava la larghezza, non lo zoom** (rilievo dell’utente): viewport 320/640 con
+  altezza 900 e numeri senza guardare. Rifatta con viewport e densità di un 1280×1024 zoomato, e provini guardati.
+  E il kit fissa `html, body { font-size: 16px }`: la «dimensione caratteri» del browser non agisce sul rem.
+- **Figma (solo WIP)**: `text-field_boxed` con prefisso a tendina, centesimi, unità sulla riga del valore;
+  `select_boxed` con `feedback`; nuovo `text-area_boxed`; OTP a slot `Digits` + asse `position` della casella,
+  asse `digits` tolto; descrizioni, 4 anatomie con quote e «Comportamento e motion», `guide · campi boxed`,
+  tavola `differenze · campi boxed`.
+- ⚠ **Un COMPONENT_SET in stato d’errore risponde con `componentPropertyDefinitions` incompleto**: dopo un
+  `combineAsVariants` fallito il set leggeva una sola property, e la «riparazione» ha creato doppioni e spento la
+  nota su cinque istanze. Riparato e verificato in chiamata pulita sui consumatori. *Una lettura su un set con
+  errori non è una misura.*
+- ⚠ **`combineAsVariants` con slot omonimi ma di property DIVERSE non li fonde: è un conflitto** (il set va in
+  errore e la chiamata si annulla). La fusione per nome vale per slot creati in quel momento; per tre slot già
+  esistenti la leva è estrarre la variante, crearle uno slot nuovo con lo stesso nome, spostarci i figli e
+  riappenderla — una variante per chiamata.
+- ⚠ **Una chiamata `use_figma` rifiutata dall’utente era già applicata** (seconda volta, la prima il 27/09).
+- **Id (branch `ML60V51le35kRiRZKb0O2u`, page WIP `24459:1303`)**: `text-area_boxed` 24502:180066 (coppia
+  24502:180056); anatomie 24513:38 (text-field, con comportamento) · 24513:337 (select) · 24513:595 (text area) ·
+  24514:38 (OTP); `guide · campi boxed` 24519:138839; `differenze · campi boxed` 24521:46. Proprietà nuove su
+  `text-field_boxed`: `has-prefix-select#24502:0`, `has-decimals#24502:8`, `decimals#24502:16`; OTP: slot
+  `Digits#24505:9`, testi `label#24509:6` · `has-supporting-text#24509:10` · `supporting-text#24509:14`.
