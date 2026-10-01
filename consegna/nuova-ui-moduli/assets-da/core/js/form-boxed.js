@@ -19,10 +19,18 @@
 (function () {
   'use strict';
 
+  // Le risorse si cercano accanto a QUESTO file (…/assets-da/core/js/form-boxed.js → …/assets-da/), non alla radice
+  // del sito: un percorso assoluto «/assets-da/…» si rompe appena la pagina vive sotto un'altra cartella o su un
+  // altro dominio (è successo nella pagina di prova: icone di stato rotte su iOS dopo l'invio).
+  var BASE = (function () {
+    var s = document.currentScript || Array.prototype.filter.call(document.scripts, function (x) { return /form-boxed\.js/.test(x.src); })[0];
+    return s && /core\/js\/form-boxed\.js/.test(s.src) ? s.src.replace(/core\/js\/form-boxed\.js.*$/, '') : '/assets-da/';
+  })();
   var ICONE = {
-    errore: '/assets-da/app/generic/img/input-state-error.svg',
-    valido: '/assets-da/app/generic/img/input-state-success.svg'
+    errore: BASE + 'app/generic/img/input-state-error.svg',
+    valido: BASE + 'app/generic/img/input-state-success.svg'
   };
+  var SPRITE = BASE + 'core/img/iconset/sprite.svg';
   var uid = 0;
   function id(prefisso) { uid += 1; return prefisso + '-' + uid; }
   // Il fuoco che sposta lo script dopo che la persona ha SCRITTO (OTP che avanza) non è navigazione da tastiera:
@@ -334,9 +342,9 @@
     dlg.setAttribute('aria-labelledby', titoloId);
     dlg.innerHTML =
       '<div class="calendario-testa">' +
-        '<button type="button" class="calendario-nav" data-mese="-1" aria-label="Mese precedente"><svg aria-hidden="true" focusable="false"><use href="/assets-da/core/img/iconset/sprite.svg#008b-navigate-before-m"></use></svg></button>' +
+        '<button type="button" class="calendario-nav" data-mese="-1" aria-label="Mese precedente"><svg aria-hidden="true" focusable="false"><use href="' + SPRITE + '#008b-navigate-before-m"></use></svg></button>' +
         '<h2 class="calendario-titolo" id="' + titoloId + '" aria-live="polite"></h2>' +
-        '<button type="button" class="calendario-nav" data-mese="1" aria-label="Mese successivo"><svg aria-hidden="true" focusable="false"><use href="/assets-da/core/img/iconset/sprite.svg#008a-navigate-next-m"></use></svg></button>' +
+        '<button type="button" class="calendario-nav" data-mese="1" aria-label="Mese successivo"><svg aria-hidden="true" focusable="false"><use href="' + SPRITE + '#008a-navigate-next-m"></use></svg></button>' +
       '</div>' +
       '<table class="calendario-griglia" role="grid" aria-labelledby="' + titoloId + '"><thead><tr>' +
         GIORNI.map(function (g) { return '<th scope="col" abbr="' + g + '">' + g.slice(0, 2) + '</th>'; }).join('') +

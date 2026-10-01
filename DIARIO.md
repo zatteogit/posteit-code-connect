@@ -26639,3 +26639,16 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   dell'etichetta), che conserva la decisione sulla tendina e la estende; icone di stato a 20; hint ed errori a 17, come
   Material (`tokens/_md-comp-filled-field.scss`: `supporting-text-leading-space` 16 = `leading-space` 16). Misure dopo:
   33/45 su tutti i campi, hint a 17 su tutti, 38/38, axe 0.
+- Rilievo dell'utente (scatto da iPhone, pagina pubblicata): **icone di stato rotte** («?») sui campi segnati dopo
+  l'invio. Causa: `form-boxed.js` scriveva le risorse con percorso assoluto `/assets-da/…` — giusto nel kit, rotto appena
+  la pagina vive sotto un'altra cartella o un altro dominio; lo stesso valeva per le frecce del calendario. Ora il JS
+  ricava la base dal proprio `src` (`…/assets-da/core/js/form-boxed.js` → `…/assets-da/`). Prova: modulo servito da una
+  sottocartella (`:8092/modulo/`), invio con campi vuoti e calendario aperto: zero immagini rotte, zero 404, zero `use`
+  assoluti. ⚠ *La prova locale servita dalla radice non poteva vederlo: lì il percorso assoluto coincide con quello giusto.*
+- **Figma (WIP)**: icone di stato già a 20 × 14,4; aggiunto il contenitore `trailing` (alto quanto il box, allinea in
+  fondo o al centro) all'icona in coda delle 16 varianti di `text-field_boxed`, e l'azione allungata in altezza con lo
+  stesso allineamento; hint a 17 su 41 contenitori di quattro set; descrizioni aggiornate; richiami 4 e 5
+  dell'anatomia e quello dell'hint della tendina spostati sulla geometria nuova. 140 istanze: scelte d'icona, visibilità
+  ed etichette conservate, icona e azione a 45 col valore; due istanze strette crescono di 20 (l'hint va a capo, come
+  nell'HTML); due tavole dell'azione (hover, premuto) avevano perso l'allineamento al cambio di stato del bottone e sono
+  state riscritte.
