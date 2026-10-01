@@ -49,7 +49,7 @@ in questa cartella.
 |---|---|---|---|---|---|---|
 | C1 | fuoco | `border-bottom 2px #0047BB` + anello `outline 3px #E47701` sull'input, solo da tastiera (`core.css:1437`) | bordo **2 px visivi** `#0047BB` su 4 lati + lo **stesso anello**, che segue il raggio | — | § stati | P |
 | C2 | come si fa il bordo a 2 | lo spessore cambia (1 → 2) | bordo 1 colorato **+ ombra interna da 1**: resa identica, **la scatola non cambia misura** | col bordo a 2 valore ed etichetta si spostavano di 1 px su tutti i lati a ogni fuoco (misurato) | § stati | P |
-| C3 | anello di fuoco con addon | sta sull'`<input>` interno | sta sul **box** (`.input-group:has(:focus-visible)`) | dentro il box l'input è un pezzo: l'anello disegnava un rettangolo a metà, e l'`overflow` lo tagliava | § anello di fuoco sul box | P · A |
+| C3 | anello di fuoco con addon | sta sull'`<input>` interno | sta sul **box** (`.input-group:has(.form-control:focus-visible:not(.focus-mouse))`) | dentro il box l'input è un pezzo: l'anello disegnava un rettangolo a metà, e l'`overflow` lo tagliava | § anello di fuoco sul box | P · A |
 | C4 | errore · successo | `border-bottom` rosso / verde | bordo 2 px visivi su 4 lati, etichetta colorata | — | § stati | P |
 | C5 | attenzione | `border-bottom` arancio, etichetta arancio | bordo arancio, etichetta neutra (v. B7) | — | — | **D** |
 | C6 | disabilitato | `border-bottom 2px dashed #C6C6C9`, testo `#909194` (`core.css:5269-5277`) | box **tratteggiato 1 px** `#C6C6C9` su 4 lati, testo `#909194` | il tratteggio dice «non interagibile» anche col box | § stati | P |

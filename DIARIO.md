@@ -26570,3 +26570,16 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - **Glifi** (rilievo dell'utente): la checkbox ha la spunta in CSS da 2 px, lo switch l'icona sottile `010a-check-m`;
   variante C nella prova con un glifo solo per la famiglia. Colonna «kit oggi» nella prova e pannello «kit oggi» in M19
   (regola dell'utente: ogni cambiamento si confronta col kit così com'è).
+
+### 01/10 (17) — Anello al clic nella pagina, e il modulo pronto per il kit
+
+- **L'anello compariva al clic nella demo dal vivo della pagina di approfondimento** (rilievo dell'utente): la demo usava
+  `.fc:focus-visible` senza il JavaScript del kit, e per un campo di testo il browser considera `:focus-visible` anche il
+  clic. Aggiunta la stessa logica di `focusFormMouse` (`utilita.js:690`) e `:not(.focus-mouse)`; verificato (clic: niente,
+  Tab: anello). Corretti anche tre selettori stantii nel documento e nell'inventario, senza `:not(.focus-mouse)`.
+- **Pacchetto `consegna/nuova-ui-moduli/`** (richiesta dell'utente: «un form completo di tutti gli elementi, pronto per
+  essere innestato nel kit»): CSS di produzione, include, pagina, JS facoltativo, README, `verifica.mjs`. Verifica nel kit
+  vero con file `__*` temporanei: 24 campi × 5 larghezze, axe-core 0 violazioni. Trovati e corretti nel giro: lo switch a
+  −5 usciva dalla colonna a xs (ora a 0); la data nativa alta 78; il margine del messaggio d'errore di gruppo annullato da
+  una regola più tarda; l'hover `#4270E4` di «Applica» a 4,2:1 sul fondo del box; la scelta in box non selezionata senza
+  contorno. ⚠ Lo scroll orizzontale di 6 px a xs è del kit: lo fa anche `form-01.shtml` così com'è.

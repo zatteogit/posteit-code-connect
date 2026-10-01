@@ -142,7 +142,9 @@ a {{ color: var(--accent) }}
             max-width: calc(100% - 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 8px; align-items: center }}
 .fc:focus + label, .fc:not(:placeholder-shown) + label, .pre label {{ top: 9px; font-size: 14px; line-height: 20px }}
 .fc:focus {{ border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }}
-.fc:focus-visible {{ outline: 3px solid #e47701; outline-offset: 0 }}
+/* come il kit (utilita.js:690 focusFormMouse + core.css:1437): l'anello solo da tastiera. Per un campo di testo il
+   browser considera :focus-visible anche il clic, quindi serve la classe .focus-mouse messa al mousedown */
+.fc:focus-visible:not(.focus-mouse) {{ outline: 3px solid #e47701; outline-offset: 0 }}
 .fg small {{ display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted) }}
 .err .fc {{ border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err) }} .err label {{ color: var(--err) }}
 .ico {{ display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--err); color: var(--bg); font: 700 10px/1 var(--font) }}
@@ -173,6 +175,12 @@ details {{ margin-top: 16px }} summary {{ cursor: pointer; font-weight: 600 }}
   </main>
 </div>
 <script>
+// stessa logica di focusFormMouse del kit (utilita.js:690)
+let daMouse = false
+document.addEventListener('mousedown', () => {{ daMouse = true }}, true)
+document.addEventListener('keydown', () => {{ daMouse = false }}, true)
+document.addEventListener('focusin', e => {{ if (daMouse) e.target.classList.add('focus-mouse') }})
+document.addEventListener('focusout', e => {{ e.target.classList.remove('focus-mouse') }})
 document.getElementById('copia').addEventListener('click', async (e) => {{
   const testo = document.querySelector('#css-studio code').textContent, b = e.currentTarget
   try {{ await navigator.clipboard.writeText(testo); b.textContent = 'Copiato' }}

@@ -144,7 +144,7 @@ conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole
 | `prefers-reduced-motion: reduce` | nessuna animazione | proposta: il kit oggi ferma solo lo slider (`core.css:6514`) |
 
 Anello di fuoco: è quello del kit, `outline: 3px solid #E47701`, solo da tastiera (`:focus-visible`). Nei
-campi con addon deve stare sul **box** (`.input-group:has(.form-control:focus-visible)`), non sull’input
+campi con addon deve stare sul **box** (`.input-group:has(.form-control:focus-visible:not(.focus-mouse))`), non sull’input
 interno, che è solo un pezzo del box.
 
 ---
@@ -182,7 +182,7 @@ non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno i
 | · `has-trailing-icon` + `Icon Type` | `.input-group-addon:last-child > a .icon` |
 | · `has-supporting-text` | `.note` |
 | · `content=none` · `placeholder` · `value` | campo vuoto con l’etichetta dentro · `label.stable` + `placeholder` vero · valore |
-| · `Focus Ring` | `.input-group:has(.form-control:focus-visible)` / `.form-control:focus-visible` (anello 3 px) |
+| · `Focus Ring` | `.input-group:has(.form-control:focus-visible:not(.focus-mouse))` / `.form-control:focus-visible:not(.focus-mouse)` (anello 3 px, solo da tastiera) |
 | · `feedback=error · warning · valid` | `.has-error` · `.has-warning` · `.has-success` |
 | · `state=disabled` | `.disabled` + `[disabled]` |
 | `select_boxed` | `.select-wrapper > select.form-control` |
@@ -322,3 +322,10 @@ Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche
 `:focus-visible` è vero anche col mouse. La regola del box ora è
 `.input-group:has(.form-control:focus-visible:not(.focus-mouse))`, come quella del kit sul campo nudo: la classe
 `.focus-mouse` la mette già il JavaScript del kit al `mousedown`.
+
+## 13. Il pacchetto pronto da innestare (01/10)
+
+`consegna/nuova-ui-moduli/`: il foglio di produzione (`form-boxed.css`, il foglio di studio con le decisioni consigliate
+applicate), un modulo completo di tutti gli elementi (`pills-light-genericform-boxed.html`), la pagina d’esempio
+(`form-boxed.shtml`, stesso guscio di `form-01`), uno script facoltativo e il README con istruzioni, markup nuovo,
+decisioni applicate e verifica (5 larghezze, anello solo da tastiera, axe 0 violazioni).
