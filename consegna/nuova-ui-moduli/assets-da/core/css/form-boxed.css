@@ -1742,3 +1742,15 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 @media (min-width: 768px) {
   .selezione-sezione .row:has(> [class*="col-"] > .form-otp-boxed) > [class*="col-"] > .prova-titolo + .form-group-otp-unico { margin-top: 2.5rem; }
 }
+
+/* --- niente hover su ciò che è disabilitato (02/10 notte, rilievo dell'utente su «Elenco») ----------------------
+   Un controllo spento non deve reagire al puntatore: niente sottolineatura, niente disco, niente cursore a mano. */
+@media (hover: hover) {
+  :is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) .btn-addon:hover,
+  .form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]):hover,
+  :is(.form-group-boxed.disabled, fieldset:disabled) .aiuto-icona:hover { background: none !important; box-shadow: none !important; }
+  :is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) .btn-addon:hover .apri-elenco-testo,
+  .form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]):hover .apri-elenco-testo { text-decoration: none !important; }
+}
+:is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) :is(.btn-addon, .aiuto-icona),
+.form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]) { cursor: default; }
