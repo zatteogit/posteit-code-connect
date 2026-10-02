@@ -5,7 +5,7 @@
 // elementsFromPoint al centro del testo (le etichette dei box stanno sopra il box, non dentro: l'antenato DOM mentirebbe),
 // componendo i fondi semitrasparenti. Per i bordi dei controlli (box, chip, caselle, radio, interruttori, scelte in box)
 // confronta il colore del bordo col fondo su cui il controllo sta. Soglie WCAG 2.2: testo 4,5 (3 se ≥ 24px o ≥ 18,66 bold),
-// elementi grafici 3. Esclusi: i disabilitati (WCAG 1.4.3 li esenta), la fascia della pagina di prova, gli sr-only.
+// elementi grafici 3. Esclusi: i testi trasparenti, i disabilitati (WCAG 1.4.3 li esenta), la fascia della pagina di prova, gli sr-only.
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
@@ -58,7 +58,8 @@ try {
           const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 1) continue
           window.scrollTo(0, Math.max(0, rr.top + scrollY - 300)); await new Promise(q => requestAnimationFrame(q))
           const r2 = rg.getBoundingClientRect(), cx = r2.left + Math.min(r2.width / 2, 6), cy = r2.top + r2.height / 2
-          const cs = getComputedStyle(e); let fg = parse(cs.color); const { col, img } = fondo(cx, cy)
+          const cs = getComputedStyle(e); let fg = parse(cs.color); if (fg[3] === 0) continue   // testo trasparente di proposito (la scritta dentro la .progress-bar del kit)
+          const { col, img } = fondo(cx, cy)
           if (fg[3] < 1) fg = mix(fg, col)
           const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700)
           const c = cr(fg, col), soglia = big ? 3 : 4.5
