@@ -33,7 +33,7 @@
   display: flex; flex: 0 0 3.5rem; align-items: flex-end;
   margin: 0; padding: 0 0 0.5rem 1rem;
   border: 0; border-radius: 0; background: none;
-  color: #0047bb;                      /* colore d'interazione: 7,4:1 sul fondo del box */
+  color: #0047bb;                      /* colore d’interazione: 7,49:1 sul fondo del box */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }

@@ -64,7 +64,7 @@ residenza» con l'autocomplete e «Provincia di residenza» a tendina.
 - **Ricerca**: «Cerca l'indirizzo», lente in testa, × in coda, nota «Scrivi la via, il numero civico o il CAP e
   scegli l'indirizzo». Voci ricche: titolo «Via Garibaldi 12», dettaglio «02100 Rieti RI». La riga «Cerco
   l'indirizzo…» con l'anello simula il servizio (600 ms). Lo stesso titolo può stare in due comuni (Rieti e Fara in
-  Sabina): lo script distingue la voce con titolo **e** dettaglio.
+  Sabina): la voce scelta arriva intera dall'evento `autocomplete:scelta`, quindi non c'è ambiguità.
 - **La scelta** compila Via e numero civico, CAP, Comune, Provincia, li mostra, toglie gli errori che avevano e
   annuncia «Indirizzo inserito nei campi qui sotto: … Controllalo prima di continuare». Il focus **resta nella
   ricerca**: chi ha scelto la voce sbagliata ne sceglie un'altra senza tornare indietro; chi vuole correggere scende
@@ -147,17 +147,17 @@ radio non si spunta) e il lettore di schermo sente nove gruppi da un'opzione.
 | filtri attivi | non si vedono a pannello chiuso | chip applicate rimovibili, numero, «Azzera filtri» |
 | applicazione dei filtri | all'invio («Applica e cerca») | subito, con il conteggio annunciato |
 
-## Da segnalare (fuori da questa cartella)
+## Aggancio all'autocomplete del modulo
 
-- Nel modulo «Provincia di residenza» porta `autocomplete="address-level2"`: per la provincia è `address-level1`
-  (`address-level2` è il comune, giusto su «Comune di residenza»).
-- Lo script si aggancia all'autocomplete di `form-boxed.js` in due punti fragili: riconosce la scelta di una voce dal
-  `change` **sintetico** (`isTrusted === false`) e legge titolo e dettaglio dalle classi `.tendina-titolo` /
-  `.tendina-dettaglio` dell'opzione; per chiudere l'elenco dopo Invio manda un Esc sintetico. Meglio un evento
-  dell'autocomplete con la voce scelta (per esempio `autocomplete:scelta` con `detail`): va aggiunto in
-  `form-boxed.js`, che qui non si tocca.
+La scelta di un suggerimento arriva dall'evento `autocomplete:scelta` di `form-boxed.js` (sul campo, dopo il `change`
+e dopo la chiusura dell'elenco), con `detail.voce` così come sta nei dati e `detail.indice`. Per l'indirizzo la voce
+porta già `via`, `cap`, `comune`, `provincia`: lo script li legge da lì, senza guardare il markup dell'elenco. La
+Provincia del modulo è passata ad `address-level1` (02/10).
 
 ## Che cosa resta aperto
+
+- Invio nella barra con un testo scritto e nessuna voce attiva avvia la ricerca ma lascia aperto l'elenco dei
+  suggerimenti (si chiude con Esc, Tab o uscendo dal campo): l'autocomplete non espone un modo per chiuderlo.
 
 - Ricerca dell'indirizzo su un servizio vero (normalizzazione, ricerca su più parole come «garibaldi rieti»: qui il
   filtro dell'autocomplete cerca una sola sequenza) e controllo di coerenza fra CAP, comune e provincia.

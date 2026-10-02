@@ -127,7 +127,6 @@
 
   function iniziaIndirizzo(fs) {
     if (!una(fs)) return;
-    var voci = leggiJson(fs.getAttribute('data-indirizzo'));
     var gruppoCerca = fs.querySelector('.indirizzo-cerca');
     var cerca = gruppoCerca && gruppoCerca.querySelector('input.form-control');
     var aMano = fs.querySelector('.indirizzo-a-mano');

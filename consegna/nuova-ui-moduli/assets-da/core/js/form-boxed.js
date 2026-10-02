@@ -354,7 +354,7 @@
         if (n) evidenzia(attiva < n - 1 ? attiva + 1 : 0);
       }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) evidenzia(attiva > 0 ? attiva - 1 : n - 1); }
-      else if (e.key === 'Enter') { if (!lista.hidden && attiva >= 0) { e.preventDefault(); scegli(attiva); } }
+      else if (e.key === 'Enter') { if (!lista.hidden && attiva >= 0) { e.preventDefault(); scegli(attiva); } else if (!lista.hidden) chiudi(); }   // Invio senza voce scelta: l'elenco si chiude e il modulo fa il suo
       else if (e.key === 'Escape') { if (!lista.hidden) { e.preventDefault(); chiudi(); } else if (c.value) { e.preventDefault(); c.value = ''; mostraCancella(); } }
       else if (e.key === 'Tab') { chiudi(); }
     });

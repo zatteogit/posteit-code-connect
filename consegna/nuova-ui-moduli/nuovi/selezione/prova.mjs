@@ -82,8 +82,10 @@ try {
     ok('multipla: etichetta e nome dell’elenco dalla legenda', [s.etichetta, s.nomeLista], ['Servizi che ti interessano', 'Servizi che ti interessano'])
     ok('multipla: le chip a checkbox restano nascoste per l’invio', s.fsNascosto, true)
     ok('multipla: descrizione = nota + contatore', s.desc, 'sel-m1-nota sel-m1-conta')
-    // da tastiera: Tab nel campo, Freccia giù apre e attiva la prima voce
-    await pg.focus('#sel-m1'); await pg.keyboard.press('ArrowDown')
+    // da tastiera: Tab nel campo (focus ring sul box), Freccia giù apre e attiva la prima voce
+    await pg.focus('#sel-m1'); await pg.keyboard.press('Shift+Tab'); await pg.keyboard.press('Tab')
+    ok('tastiera: Tab nel campo, focus ring sul box', await pg.evaluate(() => { const st = getComputedStyle(document.getElementById('sel-m1').closest('.input-group')); return [document.activeElement.id, st.outlineStyle, st.outlineWidth] }), ['sel-m1', 'solid', '3px'])
+    await pg.keyboard.press('ArrowDown')
     let r = await pg.evaluate(() => { const c = document.getElementById('sel-m1'); return [c.getAttribute('aria-expanded'), document.querySelectorAll('#sel-m1-elenco [role=option]').length, c.getAttribute('aria-activedescendant'), document.querySelector('#sel-m1-elenco .is-attiva').textContent] })
     ok('tastiera: Freccia giù apre l’elenco intero sulla prima voce', r, ['true', 16, 'sel-m1-elenco-0', 'Conto BancoPosta'])
     await pg.keyboard.press('Enter'); await pg.waitForTimeout(150)
@@ -219,6 +221,17 @@ try {
     await axe(pg, 'chiaro, codici')
     ok('nessun errore JavaScript (codice)', pg.errori, [])
     await pg.context().close()
+  }
+
+  // ======================== 2-bis. SENZA JAVASCRIPT ========================
+  {
+    const ctx = await browser.newContext({ viewport: { width: 414, height: 900 }, javaScriptEnabled: false })
+    const pg = await ctx.newPage(); await pg.goto(URL0, { waitUntil: 'load' })
+    const r = await pg.evaluate(() => { const fs = document.querySelector('[data-scelta-id=sel-m1] fieldset'); const b = document.querySelector('#sel-o2-domanda ~ .otp-reinvio-invia')
+      return [!fs.hidden && fs.getBoundingClientRect().height > 0, fs.querySelectorAll('input[type=checkbox]').length, document.querySelectorAll('.form-group-scelta').length, b.type, b.name + '=' + b.value, b.hasAttribute('formnovalidate')] })
+    ok('senza JavaScript: si sceglie dalle chip a checkbox, «Invialo di nuovo» invia il modulo', r, [true, 16, 0, 'submit', 'azione=reinvia-codice', true])
+    await pg.locator('.selezione-sezione').screenshot({ path: join(SCATTI, 'senza-js-414.png') })
+    await ctx.close()
   }
 
   // ======================== 3. SCURO E SCATTI A 414 E 1024 ========================

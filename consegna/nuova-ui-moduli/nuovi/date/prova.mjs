@@ -360,6 +360,11 @@ for (const scuro of [false, true]) {
       const sez = await p.evaluate(() => { const h = [...document.querySelectorAll('h2.area-heading')].find((x) => /Date: periodo e scadenza/.test(x.textContent)); h.closest('.main-pills').id = 'sez-date'; return true })
       const res = await p.evaluate(async () => { const r = await window.axe.run('#sez-date', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }); return r.violations.map((v) => v.id + ' (' + v.nodes.length + '): ' + v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')) })
       esito(res.length === 0, `${tema} ${w}: axe pulito sulla sezione, calendario aperto con l’anteprima`, res)
+      if (!scuro && w === 1024) {   // controllo positivo: axe vede davvero la sezione (un'etichetta tolta è un errore)
+        const ctl = await p.evaluate(async () => { const l = document.querySelector('label[for=scadenza-m]'), t = l.cloneNode(true); l.remove();
+          const r = await window.axe.run('#sez-date', { runOnly: ['wcag2a'] }); document.querySelector('#scadenza-m').before(t); return r.violations.map((v) => v.id) })
+        esito(ctl.includes('label'), 'controllo positivo: axe trova un’etichetta tolta nella sezione', ctl)
+      }
     } else esito(false, 'axe-core non trovato: ' + AXE)
     await p.close()
   }
