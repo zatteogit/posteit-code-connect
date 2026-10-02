@@ -26695,3 +26695,13 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   il primo figlio è la didascalia). Tavola nuova «interazione · misure, anello di fuoco, hover» con gli scatti dal
   browser e i campioni riposo/hover; descrizioni dei cinque set aggiornate. Sistemate due sovrapposizioni di tavole di
   primo livello che risalivano a giri precedenti.
+- Rilievo dell'utente: «le check dentro i toggle hanno un aspetto strano». Era vero solo nell'HTML, e il motivo era un
+  raggio ereditato: il kit dà `border-radius: 50%` al `::before` della leva (lì *è* il pomello); nel boxed il `::before`
+  è il segno, e la spunta usciva come una virgola curva, piccola e decentrata. Ridisegnata come la spunta della checkbox
+  (scala 0,86) e centrata sull'inchiostro misurato a 8× (`centro.py`): ⚠ la posizione si aggancia al pixel intero, quindi
+  la correzione per frazioni non si muove o salta di 1 — si prova per valori interi. Disabilitato-spento: bordo del pomello
+  grigio (era blu, nell'HTML e in Figma).
+- ⚠ **Figma e HTML non coincidevano**: il componente dell'interruttore era ancora la proposta A (16 / 28 × 12, spunta
+  sottile da icona) mentre l'HTML applicava C. Allineato a C clonando i glifi dal disegno C della tavola di prova (che
+  porta i legami di colore); le 5 istanze restano alte 28. Rigenerati e ricaricati i due scatti della tavola «interazione»
+  che contenevano l'interruttore.

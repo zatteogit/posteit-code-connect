@@ -644,11 +644,17 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before,
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::after { left: 0.625rem; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before {
-  /* la spunta della checkbox del kit: bordi da 2 su due lati, ruotati */
-  background: none; width: 0.3125rem; height: 0.5625rem; margin: 0.25rem 0 0 0.40625rem;
-  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); box-sizing: border-box;
+  /* la spunta della checkbox del kit (6,39 × 11,19, tratto 2, raggio 1, ruotata di 40°) in scala 0,86, perché il
+     pomello tondo ha meno spazio della casella quadrata. Il raggio va riscritto: il kit dà 50% al ::before (è il
+     pomello nell'interruttore del kit), e con il 50% le due gambette diventavano una virgola curva.
+     Centrata sull'inchiostro, non sulla scatola: la spunta è una L ruotata, il suo centro visivo non è quello del box. */
+  background: none; width: 0.34375rem; height: 0.6rem; margin: 0;
+  left: 16px; top: 1px;   /* misurati sull’inchiostro a 8× (centro.py): −0,25 e +0,19 dal centro del pomello; il browser aggancia al pixel intero */
+  border: solid #fff; border-width: 0 2px 2px 0; border-radius: 1px; transform: rotate(40deg); box-sizing: border-box;
 }
 .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox] + .lever::before { background-image: linear-gradient(#909194, #909194); }
+/* disabilitato e spento: anche il bordo del pomello in grigio, come il «−» — col bordo blu del kit sembrava attivo */
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:not(:checked) + .lever::after { border-color: #909194; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever { outline: 3px solid #E47701; outline-offset: 4px; }
 .container-toggles.toggles-boxed .toggles .toggles-description { display: block; position: static; height: auto; color: #5d5e61; font-size: 0.875rem; line-height: 1.25rem; }
 @media (prefers-reduced-motion: reduce) {

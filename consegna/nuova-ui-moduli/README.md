@@ -106,6 +106,16 @@ Fonti (verificate il 02/10):
 - Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
   e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
 
+## Segno sul pomello dell’interruttore (02/10)
+
+Rilievo dell’utente: «le check dentro i toggle hanno un aspetto strano». Misurato a 8×: la spunta ereditava dal kit il
+`border-radius: 50%` del pomello (nel kit il `::before` *è* il pomello), e le due gambette diventavano una virgola curva;
+era anche più piccola di quella della checkbox e spostata in basso a sinistra. Ora è la spunta della checkbox (6,39 × 11,19,
+tratto 2, raggio 1, ruotata di 40°) in scala 0,86, centrata **sull’inchiostro** (−0,25 e +0,19 px dal centro del pomello;
+il browser aggancia la posizione al pixel intero, meglio non si può). Da disabilitato e spento anche il bordo del pomello è
+grigio come il «−»: col bordo blu sembrava attivo. In Figma il componente dell’interruttore è passato alla proposta C della
+tavola di prova (binario 28 × 14, pomello 18, stessi glifi della checkbox), come l’HTML.
+
 ## Hover (02/10)
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
