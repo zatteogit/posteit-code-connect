@@ -46,7 +46,7 @@ Tutto il resto è il markup che il kit usa oggi.
   («,» ed «€») sono `.form-boxed-sep` con `aria-hidden`.
 - **Numeri e importi**: `.form-group-numeric` (cifre a destra) **con** `.form-group-short` (200 px). Mai cifre a destra
   in un campo largo. `type="text"` con `inputmode`, non `type="number"`.
-- **Centesimi fissi**: `<span class="input-group-decimals-fixed">,00</span>€` nell’addon in coda, e la nota «Solo euro interi».
+- **Centesimi fissi**: `<span class="input-group-decimals-fixed">,00</span>€` nell’addon in coda.
 - **Azione nel campo**: `<button type="button" class="btn-addon-text">` nell’addon in coda.
 - **Interruttore**: `.container-toggles.toggles-boxed`; la descrizione è `.toggles-description` dentro la `label`.
 - **Gruppi di scelte**: `<fieldset class="form-choices">` con la legenda visibile.
@@ -359,7 +359,7 @@ l'anello gira più piano e lo skeleton sta fermo.
 |---|---|---|
 | interruttore che salva subito (notifiche) | **ottimista**: scatta al tocco, nel pomello l'anello, la nota dice «Salvataggio…»; riuscito, «Salvato» in verde per 2,5 s; fallito, torna indietro e sotto «Non siamo riusciti a salvare: riprova» | `aria-busy` durante, annuncio «Salvato» o l'errore, `aria-invalid` sull'interruttore |
 | autocomplete su un servizio (ufficio) | la lista si apre subito con la riga «Cerco gli uffici…» e l'anello, poi arrivano le voci | «Ricerca in corso», poi il numero di risultati |
-| dati dal profilo (conto da addebitare) | skeleton nel box: etichetta vera, barra al posto del valore, niente freccia; non si apre finché non arrivano; la nota dice «Carichiamo i tuoi conti» | `aria-busy` e `aria-disabled` finché non arrivano |
+| dati dal profilo (conto da addebitare) | skeleton nel box: etichetta vera, barra al posto del valore, niente freccia; non si apre finché non arrivano; sotto compare la nota «Carichiamo i tuoi conti», che sparisce quando arrivano (il campo non ha una nota sua) | `aria-busy` e `aria-disabled` finché non arrivano |
 | caricamento file | con un file scelto compare a destra il **cestino** «Togli il file» (comando sul valore) | annuncio «File tolto», il focus torna alla scelta del file |
 | codice sconto | «Verifica…» sul comando e nella nota (c'era già) | `aria-busy` sul gruppo |
 

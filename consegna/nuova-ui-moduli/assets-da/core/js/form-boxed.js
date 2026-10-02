@@ -1072,15 +1072,25 @@
   }
 
   /* Dati che arrivano dal profilo [data-carica="ms"]: skeleton nel box (etichetta vera, barra grigia che pulsa piano),
-     aria-busy e aria-disabled finché non arrivano; la nota dice che cosa si sta caricando. */
+     aria-busy e aria-disabled finché non arrivano; la nota dice che cosa si sta caricando. Se il campo non ha una nota
+     sua, se ne crea una per l'attesa e si toglie all'arrivo dei dati (le note stanno solo dove servono). */
   function iniziaCarica(t) {
     var g = t.closest('.form-group'), nota = document.getElementById((t.getAttribute('aria-describedby') || '').split(' ')[0]);
-    var base = nota ? nota.textContent : '';
+    var base = nota ? nota.textContent : '', temporanea = false;
+    if (!nota && t.dataset.caricaTesto) {
+      nota = document.createElement('small'); nota.className = 'note'; nota.id = t.id + '-attesa'; temporanea = true;
+      var dopo = g.querySelector(':scope > input[type=hidden]') || t; dopo.insertAdjacentElement('afterend', nota);
+      t.setAttribute('aria-describedby', ((t.getAttribute('aria-describedby') || '') + ' ' + nota.id).trim());
+    }
     g.classList.add('is-caricamento'); t.setAttribute('aria-busy', 'true'); t.setAttribute('aria-disabled', 'true');
     if (nota && t.dataset.caricaTesto) nota.textContent = t.dataset.caricaTesto;
     setTimeout(function () {
       g.classList.remove('is-caricamento'); t.removeAttribute('aria-busy'); t.removeAttribute('aria-disabled');
-      if (nota) nota.textContent = base;
+      if (temporanea) {
+        var resto = (t.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== nota.id; }).join(' ');
+        if (resto) t.setAttribute('aria-describedby', resto); else t.removeAttribute('aria-describedby');
+        nota.remove();
+      } else if (nota) nota.textContent = base;
     }, +t.dataset.carica || 1000);
   }
 
