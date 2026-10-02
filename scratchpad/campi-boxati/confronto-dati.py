@@ -142,7 +142,7 @@ SEZIONI = [
   "Esito del salvataggio annunciato senza spostare il focus (" + A('https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html', 'WCAG 4.1.3') + ")."]),
  dict(titolo='Prove da decidere · la «i» dentro o fuori dal box', kit=True, comune=[
   "<strong>A</strong>: la «i» dentro il campo con il popover grigio scuro del kit."], cambia=[
-  "<strong>A · «i» dentro il box</strong>: è la forma del KIT HTML: la «i» nera a destra nel campo, al clic un popover grigio scuro sopra il campo → stessa posizione e stesso popover; la «i» è blu perché si clicca, con il disco in hover; Esc e un clic fuori chiudono il popover.",
+  "<strong>A · «i» dentro il box</strong>: è la forma del KIT HTML: la «i» nera a destra nel campo, al clic un popover grigio scuro sopra il campo → stessa posizione e stesso popover; la «i» resta nera come nel KIT HTML (tutti i comandi nel box sono neri, in scuro bianchi) e si riconosce come comando dal disco in hover, dal cursore e dal focus ring; Esc e un clic fuori chiudono il popover.",
   "<strong>B · «i» fuori dal box</strong> (stesso popover) e <strong>C · link sotto la nota</strong> (la spiegazione si apre sotto il campo): nel KIT HTML non ci sono; sono le alternative da decidere."], consiglio=[
   "Da decidere col gruppo di design. Il contenuto che si apre deve chiudersi con Esc e restare finché serve (" + A('https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html', 'WCAG 1.4.13') + "); per C, la spiegazione che si apre sotto il campo (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/', 'W3C APG, Disclosure') + ")."]),
  dict(titolo='Stati dei campi', kit=True, comune=[

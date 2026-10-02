@@ -1141,15 +1141,16 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 
 /* --- prove della «i» (02/10 sera) e regola delle icone ---------------------------------------------
    Icona INDICATIVA (di tipo: calendario, orologio, lente, bandiera): neutra #5D5E61, niente hover, niente focus, aria-hidden.
-   Icona COMANDO (cliccabile: «i», occhio, ×, freccia): colore d'interazione #0047BB, hover a disco, focus ring, area 48,
-   nome accessibile. Il colore è il segnale principale: blu = si tocca. */
+   Icona COMANDO (cliccabile: «i», occhio, ×, cestino, − e +, freccia): #1A1C1E come nel KIT HTML attuale (decisione del
+   02/10: tutte nere, in scuro tutte bianche). Il comando lo dicono area 48, disco all'hover, cursore, focus ring e nome
+   accessibile; il blu, dentro il box, resta alle parole d'azione («Elenco», «Usa») e al focus. */
 .prove-da-decidere .prova-titolo { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #0047bb; }
 .aiuto-icona { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
-  padding: 0; border: 0; background: none; color: #0047bb; cursor: pointer; border-radius: 50%; }
+  padding: 0; border: 0; background: none; color: #1a1c1e; cursor: pointer; border-radius: 50%; }
 .aiuto-icona svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .aiuto-icona::after { content: ""; position: absolute; inset: -0.75rem; }   /* 48 di tocco */
-.aiuto-icona[aria-expanded=true] { background-color: rgba(0, 71, 187, 0.12); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.12); }
-@media (hover: hover) { .aiuto-icona:hover { background-color: rgba(0, 71, 187, 0.12); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.12); } }
+.aiuto-icona[aria-expanded=true] { background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12); }
+@media (hover: hover) { .aiuto-icona:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); } }
 .aiuto-icona:focus-visible { outline: 3px solid #0047bb; outline-offset: 0.625rem; }
 .form-group-boxed .input-group-addon:has(> .aiuto-icona) { padding-right: 1rem; }
 /* B: la «i» sta fuori dal box, a destra, centrata sul box; la nota e la spiegazione restano sotto il box */
@@ -1229,7 +1230,8 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 @media (hover: hover) {
   .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
   .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(26, 28, 30, 0.1); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.1); }
-  .aiuto-icona:hover, .aiuto-icona[aria-expanded=true] { background-color: rgba(0, 71, 187, 0.1); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.1); }
+  .aiuto-icona:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); }
+  .aiuto-icona[aria-expanded=true] { background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12); }
   .form-ui-boxed .box-messages-dismiss:hover { background-color: color-mix(in srgb, var(--tinta) 10%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 10%, transparent); }
   .form-otp-boxed:not(.has-error, .has-warning) .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61 !important; }
   td:not([aria-selected=true]) > .calendario-giorno:hover:not([aria-disabled=true]) { background: #f5f5f7; }   /* lo scelto (aria-selected sta sulla cella) resta pieno */
@@ -1453,7 +1455,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   display: flex; flex: 0 0 3.5rem; align-items: flex-end;
   margin: 0; padding: 0 0 0.5rem 1rem;
   border: 0; border-radius: 0; background: none;
-  color: #0047bb;                      /* colore d’interazione: 7,49:1 sul fondo del box */
+  color: #1a1c1e;                      /* come ×, occhio e cestino (decisione del 02/10: comandi nel box neri) */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1469,14 +1471,14 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group.form-group-stepper .stepper-comando:focus-visible:not(.focus-mouse) .icon {
   outline: 3px solid var(--focus-ring, #0047bb); outline-offset: 0.625rem;
 }
-/* hover: disco di 40 nel colore dell'icona al 10%, come gli altri comandi a icona del modulo; premuto al 16% */
+/* hover: disco di 40 nel colore dell'icona all'8%, come gli altri comandi a icona del modulo; premuto al 12% */
 @media (hover: hover) {
   .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
-    background-color: rgba(0, 71, 187, 0.1); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.1);
+    background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08);
   }
 }
 .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
-  background-color: rgba(0, 71, 187, 0.16); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.16);
+  background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12);
 }
 /* disabilitato: il valore prende il grigio del campo disabilitato */
 .form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #909194; -webkit-text-fill-color: #909194; }

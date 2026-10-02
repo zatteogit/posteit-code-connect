@@ -160,7 +160,7 @@ sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
 |---|---|---|
 | che cosa dice | che cosa si scrive: calendario, orologio, lente, bandiera, carta, cartella del caricamento | che cosa succede se la tocchi: «i» (apre l'aiuto), occhio, ×, freccia dell'elenco |
 | dove | in testa al box | in coda al box, o fuori dal box |
-| colore | neutro `#5D5E61` / `#1A1C1E` | colore d'interazione `#0047BB` (prova A, B; nel kit oggi i comandi del box sono neutri) |
+| colore | neutro `#5D5E61` / `#1A1C1E` | `#1A1C1E`, come nel KIT HTML attuale (decisione del 02/10: tutti i comandi nel box neri, in scuro bianchi; il comando lo dicono area 48, disco all'hover, cursore e focus ring) |
 | hover | nessuno | disco al 12% del colore, 40 di diametro, centrato sull'icona |
 | focus | non lo prende | focus ring della proposta |
 | area di tocco | — (il tocco su tutto il box fa la cosa giusta) | 48 × 48 |

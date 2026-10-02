@@ -1071,13 +1071,13 @@
   },
   "ok": true
  },
- "nuovi colori chiaro (misura, da decidere): «i» e −/+ blu; ×, occhio, cestino, × dei filtri neutri come le indicative": {
+ "nuovi colori chiaro: comandi nel box tutti #1A1C1E (×, occhio, cestino, «i», −/+, × dei filtri), come il KIT HTML attuale": {
   "v": {
    "cancella": "rgb(26, 28, 30)",
    "occhio": "rgb(26, 28, 30)",
    "cestino": "rgb(26, 28, 30)",
-   "i": "rgb(0, 71, 187)",
-   "piu": "rgb(0, 71, 187)",
+   "i": "rgb(26, 28, 30)",
+   "piu": "rgb(26, 28, 30)",
    "xchip": "rgb(26, 28, 30)",
    "lente": "rgb(26, 28, 30)",
    "calendario": "rgb(26, 28, 30)",
@@ -1100,13 +1100,13 @@
   ],
   "ok": true
  },
- "nuovi colori scuro: icone comando gialle (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche": {
+ "nuovi colori scuro: comandi nel box tutti bianchi (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche": {
   "v": {
    "cancella": "rgb(255, 255, 255)",
    "occhio": "rgb(255, 255, 255)",
    "cestino": "rgb(255, 255, 255)",
-   "i": "rgb(238, 220, 0)",
-   "piu": "rgb(238, 220, 0)",
+   "i": "rgb(255, 255, 255)",
+   "piu": "rgb(255, 255, 255)",
    "xchip": "rgb(255, 255, 255)",
    "lente": "rgb(255, 255, 255)",
    "calendario": "rgb(255, 255, 255)",

@@ -186,9 +186,9 @@
   :scope .form-group-boxed > .select-wrapper > .form-control:focus-visible { outline-color: #eedc00 !important; }
 
   /* «i» e popover del campo */
-  :scope .aiuto-icona { color: #eedc00; }
-  :scope .aiuto-icona[aria-expanded=true] { background-color: rgba(238, 220, 0, 0.14); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.14); }
-  @media (hover: hover) { :scope .aiuto-icona:hover { background-color: rgba(238, 220, 0, 0.14); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.14); } }
+  :scope .aiuto-icona { color: #ffffff; }   /* comandi nel box: neri in chiaro, bianchi qui */
+  :scope .aiuto-icona[aria-expanded=true] { background-color: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.16); }
+  @media (hover: hover) { :scope .aiuto-icona:hover { background-color: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.12); } }
   :scope .form-group-boxed > .aiuto-testo { background: #313335; border-left-color: #eedc00; color: #ffffff; }
   :scope .form-group-boxed > .aiuto-campo { color: #eedc00; }
 
@@ -414,19 +414,18 @@
   }
 
   /* --- Quantità e scelte brevi (02/10, nuovi/numeri) ------------------------------------------------------------------- */
-  /* stepper: comandi gialli come l'interazione dell'app, disco giallo al 10% */
-  .form-group-stepper .stepper-comando { color: #eedc00; }                                   /* 8,98:1 sul box */
-  /* le icone nel box sono bianche (:scope .form-group-boxed .icon svg): − e + sono comandi, gialli */
+  /* stepper: − e + bianchi come gli altri comandi nel box (in chiaro neri), disco bianco al 12% */
+  .form-group-stepper .stepper-comando { color: #ffffff; }
   .form-group.form-group-stepper .stepper-comando .icon svg { fill: currentColor; color: inherit; }
   .form-group-stepper .stepper-comando[aria-disabled="true"],
   .form-group-stepper .stepper-comando:disabled { color: #6f7175; }                           /* spento: non è un controllo */
   @media (hover: hover) {
     .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
-      background-color: rgba(238, 220, 0, 0.1); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.1);
+      background-color: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.12);
     }
   }
   .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
-    background-color: rgba(238, 220, 0, 0.16); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.16);
+    background-color: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.16);
   }
   .form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #989b9f; -webkit-text-fill-color: #989b9f; }
 
