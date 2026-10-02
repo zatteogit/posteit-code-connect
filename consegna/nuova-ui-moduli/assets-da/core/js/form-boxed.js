@@ -19,6 +19,7 @@
      controlli del 02/10 (in coda al file): [data-ricerca-pagina], fieldset[data-indirizzo], [data-filtri],
      [data-stepper], [data-cursore], [data-segmentato], fieldset[data-intervallo], fieldset[data-scadenza],
      [data-scelta-multipla], .otp-reinvio, input[data-otp-unico]
+     prove da decidere: fieldset[data-prova-stacco], [data-svuota-campo]
    ========================================================================== */
 (function () {
   'use strict';
@@ -2451,6 +2452,35 @@
     return { sceltaMultipla: iniziaSceltaMultipla, reinvio: iniziaReinvio, unico: iniziaUnico };
   })();
 
+  /* ------------------------------------------------------------------------
+     Prove da decidere (02/10 notte). Non vanno nel modulo vero.
+     fieldset[data-prova-stacco="<id>"]: le radio scrivono data-stacco (24 · 16 · 16-24) sul pezzo <id>; un <output>
+       [data-prova-stacco-misura] dice l'altezza del pezzo alla larghezza della finestra.
+     [data-svuota-campo]: la × di un campo semplice (non ricerca né autocomplete): compare col valore, svuota, torna al campo.
+     ------------------------------------------------------------------------ */
+  function iniziaProvaStacco(fs) {
+    var pezzo = document.getElementById(fs.getAttribute('data-prova-stacco'));
+    if (!pezzo) return;
+    var misura = document.querySelector('[data-prova-stacco-misura="' + pezzo.id + '"]');
+    var NOMI = { '24': '24 ovunque', '16': '16 ovunque', '16-24': '16 a xs, 24 da sm' };
+    function scrivi() {
+      var r = fs.querySelector('input[type=radio]:checked'); if (!r) return;
+      pezzo.setAttribute('data-stacco', r.value);
+      if (misura) misura.textContent = 'Stacco ' + NOMI[r.value] + ': il pezzo è alto ' + Math.round(pezzo.getBoundingClientRect().height) + ' px a questa larghezza';
+    }
+    $$('input[type=radio]', fs).forEach(function (r) { r.addEventListener('change', scrivi); });
+    window.addEventListener('resize', scrivi);
+    scrivi();
+  }
+  function iniziaSvuotaCampo(b) {
+    var g = b.closest('.form-group'), c = g && g.querySelector('.form-control');
+    if (!c) return;
+    function mostra() { b.hidden = !c.value; }
+    c.addEventListener('input', mostra);
+    b.addEventListener('click', function () { c.value = ''; mostra(); c.focus(); annuncia('Campo svuotato'); });
+    mostra();
+  }
+
   function avvia() {
     iniziaPopover();
     $$('form[data-valida]').forEach(iniziaValidazione);
@@ -2481,6 +2511,8 @@
     $$('[data-scelta-multipla]').forEach(Selezione.sceltaMultipla);
     $$('input[data-otp-unico]').forEach(Selezione.unico);
     $$('.otp-reinvio').forEach(Selezione.reinvio);
+    $$('fieldset[data-prova-stacco]').forEach(iniziaProvaStacco);
+    $$('[data-svuota-campo]').forEach(iniziaSvuotaCampo);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();

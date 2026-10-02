@@ -207,7 +207,10 @@
 .form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control { border-color: #006d36 !important; box-shadow: inset 0 0 0 1px #006d36; }
 .form-otp-boxed .has-warning legend { color: #1a1c1e; }
 .form-otp-boxed legend .icon { display: inline-flex; align-items: center; width: auto; height: 1.5rem; vertical-align: top; }  /* la legenda resta 24 */
-.form-otp-boxed legend .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; }
+.form-otp-boxed .form-group legend.label-like .icon img { width: 1.25rem; height: auto; padding: 0; margin-right: 0.5rem; }   /* come l'icona nell'etichetta dei campi (20 × 14,4): la regola del kit aggiungeva 2 di padding sotto e la pillola usciva 14 × 12, schiacciata */
+/* la legenda prende la tinta dello stato come l'etichetta dei campi (attenzione resta neutra, sopra) */
+.form-otp-boxed .form-group.has-success legend.label-like { color: #006d36; }   /* 6,48:1 */
+.form-otp-boxed .form-group.has-error legend.label-like { color: #ba1b1b; }   /* 6,44:1 */
 
 /* --- allineamento fra etichetta esterna e interna ------------------------- */
 /* In una riga si allineano le SCATOLE, non le etichette: accanto a un
@@ -838,10 +841,12 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
    sotto i gruppi di box (data, importo, prefisso + numero, OTP), allineati al testo del primo box. */
 .form-group-boxed > .note, .form-group-boxed > .help-block,
 .form-group-boxed > .input-upload ~ .note, .form-group-boxed > .input-upload ~ .help-block,
-.form-fieldset-boxed > .note, .form-fieldset-boxed > .help-block,
-.form-otp-boxed .note, .form-otp-boxed .help-block {
+.form-fieldset-boxed > .note, .form-fieldset-boxed > .help-block {
   padding-left: calc(1rem + 1px); padding-right: calc(1rem + 1px);
 }
+/* OTP: le cifre sono centrate nelle caselle, quindi non c'è un «testo del primo box» a cui allinearsi: esito e nota
+   stanno a filo della legenda e delle caselle */
+.form-otp-boxed .note, .form-otp-boxed .help-block { padding-left: 0; padding-right: 0; }
 
 /* --- aree di tocco a 48 (02/10) ------------------------------------------------- */
 /* Lo standard più severo fra quelli verificati: 48 × 48 (Material / Android: «touch targets at least 48 dp, even if
@@ -1159,6 +1164,45 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group.form-group-boxed.aiuto-fuori > .aiuto-icona { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
 .form-group.form-group-boxed.aiuto-fuori > .note,
 .form-group.form-group-boxed.aiuto-fuori > .aiuto-testo { grid-column: 1; }
+
+/* --- prove: stacco fra i campi, 16 o 24 (02/10 notte) ---------------------------------------------------------
+   Oggi lo stacco fra un campo e il successivo è 24 e sta nel CAMPO: padding-bottom del .form-group (come il KIT HTML
+   attuale, core.css .form-group), margin-bottom del fieldset.form-choices, e sotto i gruppi di box la nota rientra di 16
+   nei 24 (margin -16 0 24) per stare a 8 dal box. La prova cambia i tre portatori insieme; lo stacco interno resta 8.
+   Default del modulo invariato: vale solo dentro .prova-stacco-pezzo[data-stacco]. */
+.prova-intro { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.prova-stacco-misura { margin: -0.5rem 0 1.5rem; font-size: 0.875rem; line-height: 1.25rem; color: #1a1c1e; font-variant-numeric: tabular-nums; }
+.prova-stacco-pezzo { padding: 1rem 0 0; border-top: 1px dashed #c6c6c9; }
+.prova-stacco-pezzo[data-stacco="16"] .form-group.form-group-boxed { padding-bottom: 1rem; }
+.prova-stacco-pezzo[data-stacco="16"] .form-fieldset-boxed > :is(.note, .help-block) { margin: -0.5rem 0 1rem; }
+.form-ui-boxed .prova-stacco-pezzo[data-stacco="16"] fieldset.form-choices { margin-bottom: 1rem; }
+@media (max-width: 767px) {
+  .prova-stacco-pezzo[data-stacco="16-24"] .form-group.form-group-boxed { padding-bottom: 1rem; }
+  .prova-stacco-pezzo[data-stacco="16-24"] .form-fieldset-boxed > :is(.note, .help-block) { margin: -0.5rem 0 1rem; }
+  .form-ui-boxed .prova-stacco-pezzo[data-stacco="16-24"] fieldset.form-choices { margin-bottom: 1rem; }
+}
+
+/* --- prove: l'icona dell'errore (02/10 notte) -----------------------------------------------------------------
+   Tinte sul box (#F7F7F9): errore #BA1B1B 6,0:1; attenzione a triangolo #A85700 (il testo d'attenzione del modulo) 4,9:1 —
+   l'arancio #E47701 della pillola del kit sul box fa 2,8:1, sotto il 3:1 delle forme; valido #047B42 5,0:1. Segno bianco
+   sulla pillola rossa 6,4:1. Pillola 20 × 14,4 come quella del kit (core.css «label .icon img»); icone dell'iconset a 20;
+   ottagono 16. In scuro le tinte sono in tema-scuro-proposta.css. */
+.prove-da-decidere .esito-forma-errore { fill: #ba1b1b; }
+.prove-da-decidere .esito-segno { fill: #ffffff; }
+/* .prove-da-decidere davanti: core.css «.icon svg» (24 × 24) e il nero delle icone nel box vincerebbero */
+.prove-da-decidere .icon > svg.esito-icona, .prove-da-decidere .prova-esiti-icona > svg.esito-icona { display: block; width: 1.25rem; height: 1.25rem; }
+.prove-da-decidere svg.esito-tinta-errore { fill: #ba1b1b; }
+.prove-da-decidere svg.esito-tinta-attenzione { fill: #a85700; }
+.prove-da-decidere svg.esito-tinta-valido { fill: #047b42; }
+.prove-da-decidere .icon > svg.esito-pillola, .prove-da-decidere .prova-esiti-icona > svg.esito-pillola { display: block; width: 1.25rem; height: 0.9028rem; }
+.prove-da-decidere .icon > svg.esito-ottagono, .prove-da-decidere .prova-esiti-icona > svg.esito-ottagono { display: block; width: 1rem; height: 1rem; }
+.form-group-boxed label .icon > svg:is(.esito-icona, .esito-pillola) { margin-right: 0.5rem; }
+.form-group-boxed label .icon > svg.esito-ottagono { margin-right: 0.625rem; margin-left: 0.125rem; }   /* 20 di posto, come le altre */
+.prova-esiti { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: -0.75rem 0 0.5rem; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; color: #1a1c1e; }
+.prova-esiti li { display: inline-flex; align-items: center; gap: 0.375rem; }
+.prova-esiti-icona { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; }
+.prova-esiti-icona img { width: 1.25rem; height: auto; }
+.prova-spiegazione { margin: 0 0 1.5rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
 
 /* --- caricamento file: la cartella in testa (02/10 sera) --------------------------------------------
    Icona di tipo come il calendario: non si clicca, il tocco su tutto il box apre la scelta del file. L'etichetta e il

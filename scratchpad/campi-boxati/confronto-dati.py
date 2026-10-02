@@ -145,6 +145,8 @@ SEZIONI = [
   "<strong>A · «i» dentro il box</strong>: è la forma del KIT HTML: la «i» nera a destra nel campo, al clic un popover grigio scuro sopra il campo → stessa posizione e stesso popover; la «i» resta nera come nel KIT HTML (tutti i comandi nel box sono neri, in scuro bianchi) e si riconosce come comando dal disco in hover, dal cursore e dal focus ring; Esc e un clic fuori chiudono il popover.",
   "<strong>B · «i» fuori dal box</strong> (stesso popover) e <strong>C · link sotto la nota</strong> (la spiegazione si apre sotto il campo): nel KIT HTML non ci sono; sono le alternative da decidere."], consiglio=[
   "Da decidere col gruppo di design. Il contenuto che si apre deve chiudersi con Esc e restare finché serve (" + A('https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html', 'WCAG 1.4.13') + "); per C, la spiegazione che si apre sotto il campo (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/', 'W3C APG, Disclosure') + ")."]),
+ dict(titolo='Prove da decidere · stacco fra i campi, 16 o 24', kit=True, comune=["SEGNAPOSTO"], cambia=["SEGNAPOSTO"], consiglio=["SEGNAPOSTO"]),
+ dict(titolo='Prove da decidere · l’icona dell’errore', kit=True, comune=["SEGNAPOSTO"], cambia=["SEGNAPOSTO"], consiglio=["SEGNAPOSTO"]),
  dict(titolo='Stati dei campi', kit=True, comune=[
   "<strong>Classi di stato</strong>: errore, attenzione e valido del kit, con le stesse icone nell’etichetta."], cambia=[
   "<strong>Esiti</strong>: nel KIT HTML errore, attenzione e valido li dicono solo l’etichetta colorata con l’icona e la riga da 2; non c’è un messaggio sotto il campo → bordo colorato su tutto il box, messaggio colorato sotto e poi la nota.",

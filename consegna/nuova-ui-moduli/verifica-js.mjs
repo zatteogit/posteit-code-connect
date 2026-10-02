@@ -237,6 +237,27 @@ try {
       // 10. focus ring: clic su un giorno del calendario no, tastiera sì
       await axe(pg, 'fine')
     }
+    // 11. prove da decidere (02/10 notte): interruttore dello stacco 16/24, × della prova dell'icona, id unici, axe chiaro e scuro
+    ok(w + ' prove: nessun id doppio nella pagina', await pg.evaluate(() => { const c = {}; document.querySelectorAll('[id]').forEach(e => { c[e.id] = (c[e.id] || 0) + 1 }); return Object.keys(c).filter(k => c[k] > 1) }), [])
+    const stacco = async v => { await pg.click(`#${v}`); await pg.waitForTimeout(80); return pg.evaluate(() => { const p = document.getElementById('pst-pezzo'); return [p.getAttribute('data-stacco'), getComputedStyle(document.getElementById('pst-nome').closest('.form-group')).paddingBottom, getComputedStyle(p.querySelector('fieldset.form-choices')).marginBottom, /\d+ px/.test(document.querySelector('[data-prova-stacco-misura]').textContent)] }) }
+    ok(w + ' prova stacco: 16', await stacco('pst-16'), ['16', '16px', '16px', true])
+    ok(w + ' prova stacco: 16 a xs, 24 da sm', await stacco('pst-1624'), w < 768 ? ['16-24', '16px', '16px', true] : ['16-24', '24px', '24px', true])
+    ok(w + ' prova stacco: 24 torna come il modulo', await stacco('pst-24'), ['24', '24px', '24px', true])
+    ok(w + ' prova stacco: lo stacco interno box → messaggio resta 8', await pg.evaluate(() => { const e = document.getElementById('pst-cf-esito'); return Math.round(e.getBoundingClientRect().top - document.getElementById('pst-cf').getBoundingClientRect().bottom) }), 8)
+    ok(w + ' prova icona: × visibile in tutte e quattro le varianti', await pg.evaluate(() => [...document.querySelectorAll('.prova-icona-errore [data-svuota-campo]')].map(b => !b.hidden && b.offsetWidth > 0)), [true, true, true, true])
+    await pg.click('#pie-a ~ .input-group-addon [data-svuota-campo]')
+    ok(w + ' prova icona: la × svuota, sparisce e torna al campo', await pg.evaluate(() => { const c = document.getElementById('pie-a'); return [c.value, c.closest('.form-group').querySelector('[data-svuota-campo]').hidden, document.activeElement.id] }), ['', true, 'pie-a'])
+    await pg.fill('#pie-a', 'RSSMRA80A01H50')
+    ok(w + ' prova icona: col valore la × ricompare', await pg.evaluate(() => document.querySelector('#pie-a ~ .input-group-addon [data-svuota-campo]').hidden), false)
+    ok(w + ' prova icona: ogni icona d’errore ha il nome «Errore:»', await pg.evaluate(() => [...document.querySelectorAll('.prova-icona-errore label .icon > *')].map(i => i.getAttribute('alt') || i.getAttribute('aria-label'))), ['Errore:', 'Errore:', 'Errore:', 'Errore:'])
+    for (const scuro of [false, true]) {
+      await pg.evaluate(s => document.documentElement.classList.toggle('tema-scuro', s), scuro)
+      if (process.env.AXE && existsSync(process.env.AXE)) {
+        if (!(await pg.evaluate(() => !!window.axe))) await pg.addScriptTag({ path: process.env.AXE })
+        ok('axe prove ' + w + ' ' + (scuro ? 'scuro' : 'chiaro'), await pg.evaluate(async () => (await axe.run([...document.querySelectorAll('.prove-da-decidere')], { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
+      }
+    }
+    await pg.evaluate(() => document.documentElement.classList.remove('tema-scuro'))
     await pg.close()
   }
   // ======================================================================================================

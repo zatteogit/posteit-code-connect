@@ -751,3 +751,18 @@ grafico, WCAG 1.4.11). **Si chiedono le varianti per fondo scuro**: pillola nell
 #7DD9A0, #FFB95C) e segno #1A1C1E. Ripiego nel modulo di prova (`tema-scuro-proposta.css`): lo stesso disegno in data
 URI con quei colori (pillola sul box 6,51 · 7,43 · 7,46). Il kit non ha un tema scuro: la richiesta vale se la proposta
 passa.
+
+## §26 — Icona d'errore dei campi senza la × (02/10 notte) — da chiedere SOLO se il gruppo sceglie A o C
+
+Commento in Figma sul riquadro M5 · errore: la pillola d'errore del kit (`input-state-error.svg`, × bianca su rosso) nel box
+sta accanto alla × che svuota il campo (`009a-close-m`), e si legge come un comando o come «cancella». Prova nel modulo
+(«Prove da decidere · l’icona dell’errore», `consegna/nuova-ui-moduli/`), tre alternative:
+
+- **A** — la pillola del kit col segno «!» in rosso (`#BA1B1B`, segno bianco), cioè `input-state-warning.svg` ricolorata;
+  l'attenzione passa al triangolo `004a-warning-m` dell'iconset. **Asset nuovo**: `input-state-error` con «!» (e la sua
+  variante per fondo scuro, v. §25).
+- **B** — solo icone che il kit ha già (`003a-error-m`, `004a-warning-m`, `010a-check-m`): **nessuna richiesta**.
+- **C** — un ottagono pieno rosso con «!», disegnato come le pillole (16 × 16, segno 1,5 come la pillola d'attenzione).
+  **Forma nuova** da chiedere.
+
+Nel modulo le forme nuove sono SVG in linea, segnaposto della proposta. Consiglio della prova: B, quindi oggi niente da chiedere.
