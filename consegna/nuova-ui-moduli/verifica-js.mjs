@@ -438,6 +438,11 @@ try {
         await p.click('#estero-prefisso'); await p.keyboard.press('Escape')   // la tendina custom con la voce scelta (icona nel box)
         ok('nuovi colori scuro: nessuna svg del modulo scura su fondo scuro (bandiere escluse; controllo positivo trovato)', [positivo.length === 1 && /svg-prova|form-group/.test(positivo[0]), await svgScure()], [true, []])
       }
+      // attenzione (decisione del 02/10, M6·M7): etichetta e legenda nel colore del messaggio
+      ok('nuovi attenzione ' + tema + ': etichetta, legenda OTP e messaggio nel colore del messaggio (#A85700, in scuro #FFB95C)', await ev(p, () => {
+        const c = e => e ? getComputedStyle(e).color : null, g = document.getElementById('telefono-fisso').closest('.form-group')
+        return [c(g.querySelector('label.control-label')), c(g.querySelector('.help-block')), c(document.querySelector('.form-otp-boxed .form-group.has-warning legend'))]
+      }), Array(3).fill(scuro ? 'rgb(255, 185, 92)' : 'rgb(168, 87, 0)'))
       const chip = p.locator('label[for=filtro-bonifici] .lever'); await chip.hover(); await p.waitForTimeout(250)
       ok('nuovi hover ' + tema + ': chip scelta', await chip.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
       const seg = p.locator('label[for=cliente-privato] .lever'); await seg.hover(); await p.waitForTimeout(250)
@@ -448,7 +453,19 @@ try {
       await p.click('#movimenti [data-mese="-1"]'); await p.waitForTimeout(150)   // giugno: fuori dalla fascia
       const g = p.locator('#movimenti td:not(.is-banda):not([aria-selected=true]) .calendario-giorno:not(.is-chiusa)').nth(3); await g.hover(); await p.waitForTimeout(200)
       const giorno = await g.evaluate(e => getComputedStyle(e).backgroundColor)
-      ok('nuovi hover ' + tema + ': giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno', [giorno, scelto], scuro ? ['rgb(61, 63, 66)', 'rgb(238, 220, 0)'] : ['rgb(245, 245, 247)', 'rgb(0, 71, 187)'])
+      ok('nuovi hover ' + tema + ': giorno del calendario del periodo nel cerchio della fascia (azzurro, non grigio); l’estremo scelto resta pieno', [giorno, scelto], scuro ? ['rgb(61, 63, 66)', 'rgb(238, 220, 0)'] : ['rgb(242, 248, 255)', 'rgb(0, 71, 187)'])
+      await p.click('#movimenti [data-mese="1"]'); await p.waitForTimeout(150)   // luglio: la fascia
+      // fascia del periodo percepibile (WCAG 1.4.11): il filo sopra e sotto fa almeno 3:1 sul calendario e sulla fascia
+      ok('nuovi calendario ' + tema + ': la fascia ha il filo sopra e sotto, ≥ 3:1 sul calendario e sulla fascia', await ev(p, () => {
+        const rgb = c => { c = c.trim(); if (c[0] === '#') return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number) }
+        const L = v => { const t = v.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }); return 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2] }
+        const cr = (a, b) => { const x = L(rgb(a)), y = L(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+        const td = document.querySelector('#movimenti td.is-banda'), cs = getComputedStyle(td)
+        const filo = cs.getPropertyValue('--banda-filo'), fondo = cs.getPropertyValue('--banda-fondo'), cal = getComputedStyle(td.closest('.calendario')).backgroundColor
+        return [(cs.backgroundImage.match(/linear-gradient/g) || []).length, cr(filo, cal) >= 3, cr(filo, fondo) >= 3, cr(fondo, cal) < 3]
+      }), [3, true, true, true])
+      const gb = p.locator('#movimenti td.is-banda .calendario-giorno:not(.is-chiusa)').nth(4); await gb.hover(); await p.waitForTimeout(200)
+      ok('nuovi hover ' + tema + ': giorno nella fascia: cerchio azzurro col contorno', await gb.evaluate(e => [getComputedStyle(e).backgroundColor, /inset/.test(getComputedStyle(e).boxShadow)]), [scuro ? 'rgb(61, 63, 66)' : 'rgb(242, 248, 255)', true])
       await p.keyboard.press('Escape')
       await p.close()
     }

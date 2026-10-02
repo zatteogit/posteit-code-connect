@@ -61,7 +61,7 @@ Tutto il resto è il markup che il kit usa oggi.
 | scelte in box non selezionate | bordo `#909194` come i campi | contorno del pannello, come oggi |
 | € | sempre dopo la cifra | — |
 | freccia della tendina | sulla riga del valore | al centro del box |
-| attenzione | etichetta grigia, lo stato lo portano bordo e icona (l’arancio su testo fa 3,16:1) | etichetta arancio come oggi |
+| attenzione | etichetta (e legenda di gruppi, OTP e fieldset) nel colore del messaggio, `#A85700` (4,9:1 sul box), in scuro `#FFB95C`; bordo e icona restano `#DF7400` (decisione del 02/10, M6·M7) | etichetta `#DF7400` come oggi (2,9:1 sul box, sotto il 4,5:1); etichetta grigia (la proposta prima del 02/10) |
 | focus ring | solo da tastiera, sul box intero quando ci sono addon | — |
 | icone e testi a destra (×, calendario, cartella, «Applica», occhio della password) | stanno col testo su cui agiscono: sulla riga del valore quando c’è un valore (come la freccia della tendina), al centro col campo vuoto; si spostano insieme all’etichetta | al centro del box |
 | icona di stato nell’etichetta | 20 × 14,4, la misura del kit | 20 nel kit; nella prima versione boxed era scesa a 14 |
@@ -211,6 +211,38 @@ JavaScript (solo per le prove): `fieldset[data-prova-stacco]` e `[data-svuota-ca
 
 Larghezze minime dei campi (stress sulla larghezza del campo, 120–560 px): campo con comando testuale 160; gruppi a più box
 200 (data 208, prefisso + numero 184); data e ora di sistema 140. Sotto, i box escono dal contenitore: non si usano.
+
+## Calendario del periodo: la fascia e i cerchi (02/10 sera, commenti su Figma)
+
+Due commenti: «il fondo del cerchio dovrebbe essere azzurro» e «diamo un’evidenza accessibile della fascia colorata che
+indica il periodo». Misure sul calendario di «Date: periodo e scadenza», a 414 e 1024, chiaro e scuro.
+
+- **Il cerchio grigio** era la **fine in anteprima** (il giorno sotto il puntatore dopo il primo tocco): prendeva il
+  grigio `#F5F5F7` dell’hover del calendario del modulo. Ora, nel calendario del periodo, ogni cerchio d’hover e
+  d’anteprima ha il fondo della fascia: `#F2F8FF` col contorno blu `#0047BB` da 2 (in scuro `#3D3F42` col contorno
+  `#EEDC00`). Fuori dalla fascia l’hover è lo stesso cerchio azzurro senza contorno: anticipa il periodo. Il calendario a
+  data singola del modulo resta col grigio delle voci selezionabili.
+- **La fascia** `#F2F8FF` sul bianco fa **1,07:1**: la forma del periodo non si vede (WCAG 1.4.11 chiede 3:1 per gli
+  oggetti grafici che servono a capire). Provate tre strade: (a) fondo più saturo (`#D2E2FB` è 1,31:1, e per arrivare a
+  3:1 il fondo diventa un blu medio che spegne i giorni barrati); (b) un segno sui giorni interni (punto o sottolineatura:
+  ventotto segni in un mese, rumore); (c) **fondo chiaro e un filo sopra e sotto**. Scelta (c): è la più leggera e l’unica
+  che dà il 3:1 senza toccare la leggibilità dei numeri.
+
+| | chiaro | scuro |
+|---|---|---|
+| fascia (fondo) | `#F2F8FF` | `#3D3F42` |
+| filo sopra e sotto, 1 px | `#4270E4`: **4,50:1** sul bianco del calendario, 4,21:1 sulla fascia | `#DAC900`: **7,45:1** sul calendario `#313335`, 6,20:1 sulla fascia |
+| altezza della fascia | cella meno 4 sopra e 4 sotto: 36 nelle celle da 44, 32 in quelle da 40 (xs); fra due settimane 8 di vuoto | uguale |
+| numeri nella fascia | `#1A1C1E` 15,99:1 | `#FFFFFF` 10,56:1 |
+| giorni barrati nella fascia | `#909194` 2,95:1 (comando spento, come fuori: 3,2:1) | `#989B9F` 3,78:1 |
+| estremi (inizio, fine) | cerchio pieno `#0047BB` 44, testo bianco; mezza fascia verso l’interno | cerchio `#EEDC00`, testo `#1A1C1E` |
+| hover e fine in anteprima | cerchio 44 `#F2F8FF` + contorno 2 `#0047BB` (sborda dalla fascia da 36) | cerchio `#3D3F42` + contorno 2 `#EEDC00` |
+
+**Per Figma** (da riportare così): *nel calendario del periodo la fascia è una barra per settimana alta 36 (32 a xs),
+centrata nella riga da 44, riempita `#F2F8FF` (token `color/interaction/default/surface/hover`), con un filo da 1 px
+`#4270E4` sul lato alto e su quello basso (stroke solo top e bottom, INSIDE); sotto inizio e fine la barra è metà cella,
+verso l’interno; il cerchio d’hover e quello della fine in anteprima sono 44, riempiti `#F2F8FF` con stroke 2 INSIDE
+`#0047BB`. In scuro: fascia `#3D3F42`, filo `#DAC900`, cerchio `#3D3F42` con stroke `#EEDC00`.*
 
 ## Hover (02/10)
 
@@ -374,6 +406,7 @@ Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover
 | comandi testuali nel box | «Applica», «Elenco» | compare la sottolineatura (a riposo non c'è, come nel kit) |
 | link fuori dal box | link d'aiuto, link del riepilogo errori, «Rimuovi» | la sottolineatura si ispessisce (proposta hover dei link) |
 | voci selezionabili | opzioni delle liste, giorni del calendario | fondo grigio `#F5F5F7`; l'azzurro `#F2F8FF` resta a ciò che è attivo o scelto |
+| giorni del calendario del periodo | hover e fine in anteprima | cerchio azzurro `#F2F8FF` (in scuro `#3D3F42`), il fondo della fascia: l’hover anticipa il periodo; dentro la fascia anche il contorno blu da 2 (sezione «Calendario del periodo») |
 | bottoni | primario, secondario, chip | primario `#1456C0`; secondario e chip non scelto: fondo `#F2F8FF`, bordo e testo blu |
 | interruttore | spento / acceso | spento: binario e pomello scuriscono; acceso: binario `#1456C0` |
 

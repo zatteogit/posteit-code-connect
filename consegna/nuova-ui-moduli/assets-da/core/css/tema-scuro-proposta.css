@@ -157,10 +157,11 @@
   :scope .form-group-boxed.has-success .help-block, :scope .form-group-boxed .help-block.help-block-success,
   :scope .form-otp-boxed .form-group.has-success > .help-block,
   :scope .container-toggles.toggles-boxed .toggles.is-salvato .toggles-description { color: #7dd9a0; }
-  :scope .form-group-boxed.has-warning label.control-label { color: #989b9f; }   /* come in chiaro: l'etichetta resta neutra, il messaggio porta la tinta */
+  :scope .form-group-boxed.has-warning label.control-label, :scope .form-fieldset-boxed.has-warning > legend,
+  :scope .scelta-multipla.has-warning label.control-label { color: #ffb95c; }   /* come in chiaro: l'etichetta prende la tinta del messaggio */
   :scope .form-group-boxed.has-warning .help-block, :scope .form-fieldset-boxed.has-warning .help-block,
   :scope .form-otp-boxed .form-group.has-warning > .help-block { color: #ffb95c; }
-  :scope .form-otp-boxed .has-warning legend { color: #ffffff; }
+  :scope .form-otp-boxed .has-warning legend { color: #ffb95c; }
   :scope .form-otp-boxed .form-group.has-success legend.label-like { color: #7dd9a0; }
   :scope .form-otp-boxed .form-group.has-error legend.label-like { color: #f2a6a6; }
 
@@ -464,13 +465,12 @@
 
   /* --- Date: periodo e scadenza (02/10, nuovi/date) -------------------------------------------------------------------- */
   :scope .calendario-intervallo .intervallo-stato { color: #c6c6c9; }   /* come la legenda del calendario: 7,6:1 sul box */
-  /* fascia: la voce attiva dell'app (#3D3F42); inizio e fine gialli col testo scuro (regola del modulo) */
-  :scope .calendario-intervallo td.is-banda { background: #3d3f42; }
-  :scope .calendario-intervallo td.is-banda-inizio { background: linear-gradient(to right, transparent 50%, #3d3f42 50%); }
-  :scope .calendario-intervallo td.is-banda-fine { background: linear-gradient(to left, transparent 50%, #3d3f42 50%); }
+  /* fascia: la voce attiva dell'app (#3D3F42) col filo #DAC900 sopra e sotto (7,4:1 sul calendario #313335, 6,2:1 sulla
+     fascia); inizio e fine gialli col testo scuro (regola del modulo); hover e anteprima: cerchio #3D3F42 */
+  :scope .calendario-intervallo { --banda-fondo: #3d3f42; --banda-filo: #dac900; }
   :scope .calendario-intervallo .calendario-giorno.is-anteprima-fine { box-shadow: inset 0 0 0 2px #eedc00; }
-  @media (hover: hover) {   /* l'hover dei giorni fuori dalla fascia è quello del calendario del modulo */
-    :scope .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: none; box-shadow: inset 0 0 0 2px #eedc00; }
+  @media (hover: hover) {
+    :scope .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { box-shadow: inset 0 0 0 2px #eedc00; }
   }
 
   /* --- Più scelte e codice (02/10, nuovi/selezione) -------------------------------------------------------------------- */

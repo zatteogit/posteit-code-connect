@@ -192,10 +192,13 @@
    kit (0,2,0, core.css:5027): senza queste righe i colori di stato sparirebbero. */
 .form-group-boxed.has-error   label.control-label { color: #ba1b1b; }   /* 6,44:1 */
 .form-group-boxed.has-success label.control-label { color: #006d36; }   /* 6,48:1 */
-/* PROPOSTA per il kit: in attenzione l'etichetta NON prende l'arancio.
-   #df7400 fa 3,16:1 sul bianco e 2,91:1 sul fondo del box, sotto il 4,5:1 del
-   testo (WCAG 1.4.3). Lo stato lo portano bordo e icona (≥ 3:1, 1.4.11). */
-.form-group-boxed.has-warning label.control-label { color: #5d5e61; }
+/* PROPOSTA per il kit (decisione del 02/10, M6·M7): in attenzione l'etichetta prende
+   la tinta del MESSAGGIO, #A85700 (4,9:1 sul fondo del box #F7F7F9, 5,3:1 sul
+   bianco), come l'errore e il valido prendono la loro. Non l'arancio del bordo del
+   kit, #DF7400, che come testo fa 2,9:1 sul box (sotto il 4,5:1 di WCAG 1.4.3):
+   era il motivo per cui prima l'etichetta restava neutra. Vale per l'etichetta,
+   la legenda dei gruppi e dell'OTP e la legenda del fieldset. */
+.form-group-boxed.has-warning label.control-label { color: #a85700; }
 
 /* l'icona di stato nell'etichetta alzata: 14 px, 8 di stacco (come text-field) */
 .form-group-boxed label .icon { width: auto; height: auto; }
@@ -205,10 +208,10 @@
 .form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control { border-color: #df7400 !important; box-shadow: inset 0 0 0 1px #df7400; }
 .form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control { border-color: #ba1b1b !important; box-shadow: inset 0 0 0 1px #ba1b1b; }
 .form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control { border-color: #006d36 !important; box-shadow: inset 0 0 0 1px #006d36; }
-.form-otp-boxed .has-warning legend { color: #1a1c1e; }
+.form-otp-boxed .has-warning legend { color: #a85700; }   /* 4,9:1 sul box, come il messaggio */
 .form-otp-boxed legend .icon { display: inline-flex; align-items: center; width: auto; height: 1.5rem; vertical-align: top; }  /* la legenda resta 24 */
 .form-otp-boxed .form-group legend.label-like .icon img { width: 1.25rem; height: auto; padding: 0; margin-right: 0.5rem; }   /* come l'icona nell'etichetta dei campi (20 × 14,4): la regola del kit aggiungeva 2 di padding sotto e la pillola usciva 14 × 12, schiacciata */
-/* la legenda prende la tinta dello stato come l'etichetta dei campi (attenzione resta neutra, sopra) */
+/* la legenda prende la tinta dello stato come l'etichetta dei campi (attenzione #A85700, sopra) */
 .form-otp-boxed .form-group.has-success legend.label-like { color: #006d36; }   /* 6,48:1 */
 .form-otp-boxed .form-group.has-error legend.label-like { color: #ba1b1b; }   /* 6,44:1 */
 
@@ -588,6 +591,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-fieldset-boxed > .help-block { display: block; margin: -1rem 0 1.5rem; }
 /* l'errore del gruppo colora tutti i box del gruppo */
 .form-fieldset-boxed.has-error > legend { color: #ba1b1b; }
+.form-fieldset-boxed.has-warning > legend, .scelta-multipla.has-warning label.control-label { color: #a85700; }   /* attenzione: la tinta del messaggio */
 
 /* --- messaggio d'errore sotto il campo: quello del kit (.help-block) ------------ */
 .form-group-boxed .help-block { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; }
@@ -1623,20 +1627,37 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   margin: 0 0 0.5rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;
 }
 /* la fascia: i giorni in mezzo su #F2F8FF, inizio e fine pieni #0047BB (la regola del modulo su aria-selected) con
-   mezza fascia verso l'interno, così il periodo si legge come un pezzo solo */
-.calendario-intervallo td.is-banda { background: #f2f8ff; }
-.calendario-intervallo td.is-banda-inizio { background: linear-gradient(to right, transparent 50%, #f2f8ff 50%); }
-.calendario-intervallo td.is-banda-fine { background: linear-gradient(to left, transparent 50%, #f2f8ff 50%); }
+   mezza fascia verso l'interno, così il periodo si legge come un pezzo solo.
+   Fascia percepibile (commento su Figma del 02/10, WCAG 1.4.11): il fondo #F2F8FF fa 1,07:1 sul bianco, quindi da solo
+   la forma del periodo non si vede. La fascia è una barra per settimana, alta quanto la cella meno 4 sopra e 4 sotto
+   (36 nelle celle da 44, 32 in quelle da 40 a xs), con un filo da 1 px sopra e sotto in #4270E4: 4,5:1 sul bianco del
+   calendario e 4,2:1 sul fondo della fascia. Il fondo resta chiaro: i numeri fanno 16:1, i giorni barrati restano
+   #909194 (2,95:1, testo di un comando spento) e gli estremi pieni 7,5:1. Fra due settimane restano 8 px di bianco:
+   le settimane non si fondono in una tabella a righe. */
+.calendario-intervallo { --banda-fondo: #f2f8ff; --banda-filo: #4270e4; --banda-margine: 0.25rem; }
+.calendario-intervallo td.is-banda,
+.calendario-intervallo td.is-banda-inizio,
+.calendario-intervallo td.is-banda-fine {
+  --banda-x: 0; --banda-w: 100%;
+  background:
+    linear-gradient(var(--banda-filo), var(--banda-filo)) var(--banda-x) var(--banda-margine) / var(--banda-w) 1px no-repeat,
+    linear-gradient(var(--banda-filo), var(--banda-filo)) var(--banda-x) calc(100% - var(--banda-margine)) / var(--banda-w) 1px no-repeat,
+    linear-gradient(var(--banda-fondo), var(--banda-fondo)) var(--banda-x) 50% / var(--banda-w) calc(100% - 2 * var(--banda-margine)) no-repeat;
+}
+.calendario-intervallo td.is-banda-inizio { --banda-x: 100%; --banda-w: 51%; }   /* 51: il pixel in più sta sotto il cerchio e copre l’arrotondamento delle celle frazionarie a xs */
+.calendario-intervallo td.is-banda-fine { --banda-x: 0; --banda-w: 51%; }
 .calendario-intervallo .calendario-giorno.is-inizio,
 .calendario-intervallo .calendario-giorno.is-fine { font-weight: 600; }
-/* anteprima dopo il primo tocco: la fascia segue il puntatore o il focus, la fine possibile ha solo il contorno */
-.calendario-intervallo .calendario-giorno.is-anteprima-fine { box-shadow: inset 0 0 0 2px #0047bb; }
+/* anteprima dopo il primo tocco: la fascia segue il puntatore o il focus; la fine possibile è un cerchio azzurro (il
+   fondo della fascia) col contorno blu da 2. Prima il cerchio prendeva il grigio dell'hover del modulo (#F5F5F7). */
+.calendario-intervallo .calendario-giorno.is-anteprima-fine { background: var(--banda-fondo); box-shadow: inset 0 0 0 2px #0047bb; }
 /* un giorno barrato dentro il periodo resta barrato: la fascia passa sotto */
 .calendario-intervallo td.is-banda .calendario-giorno.is-chiusa { background: none; }
 @media (hover: hover) {
-  /* hover dei giorni: quello del calendario del modulo (sezione hover sopra); dentro la fascia il fondo sparirebbe:
-     lì il contorno */
-  .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: none; box-shadow: inset 0 0 0 2px #0047bb; }
+  /* hover dei giorni nel calendario del periodo: cerchio azzurro (il fondo della fascia), non il grigio del calendario
+     del modulo; dentro la fascia il cerchio azzurro sborda dalla barra e prende anche il contorno blu da 2 */
+  .calendario-intervallo td:not([aria-selected=true]) > .calendario-giorno:not(.is-chiusa):hover { background: var(--banda-fondo); }
+  .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: var(--banda-fondo); box-shadow: inset 0 0 0 2px #0047bb; }
 }
 
 /* --- messaggi sotto la riga dei box (intervallo e scadenza): le regole di «Altro periodo» (.periodo-errore, sopra);

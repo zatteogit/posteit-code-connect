@@ -32,7 +32,7 @@ SEZIONI = [
   "<strong>Prefisso a tendina</strong>: nel KIT HTML il prefisso e il numero stanno sulla stessa riga, sotto un’unica etichetta → due box affiancati, Prefisso e Numero, sotto la domanda «Numero di cellulare».",
   "<strong>Prefisso con la bandiera</strong>: nel KIT HTML non c’è → tendina con la bandiera del paese e il prefisso, in un box largo 160 che tiene anche i prefissi a quattro cifre («+353», «+1268»).",
   "<strong>Prefisso fisso</strong> (+39): grigio prima del valore, sulla riga → dentro il box, sulla riga del valore.",
-  "<strong>Attenzione</strong>: etichetta arancio con l’icona e riga arancio da 2; quell’arancio sul bianco fa 3,2:1 → bordo arancio e icona arancio, etichetta grigia; il messaggio sotto è in un arancio più scuro, a 5,2:1."], consiglio=[
+  "<strong>Attenzione</strong>: etichetta arancio con l’icona e riga arancio da 2; quell’arancio sul bianco fa 3,2:1 → bordo arancio e icona arancio; l’etichetta e il messaggio sotto prendono un arancio più scuro, #A85700, a 4,9:1 sul box."], consiglio=[
   "Numero di telefono in un campo solo, con il prefisso a parte se serve l’estero (" + A('https://design-system.service.gov.uk/patterns/telephone-numbers/', 'GOV.UK, Telephone numbers') + ").",
   "Testo dell’attenzione almeno 4,5:1 (" + A('https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html', 'WCAG 1.4.3') + "): da qui l’arancio più scuro del messaggio."]),
  dict(titolo='Ricerca e indirizzo', kit=True, comune=[
@@ -102,7 +102,7 @@ SEZIONI = [
   "<strong>Dal e Al</strong>: due campi affiancati con la nota «gg/mm/aaaa», come nel filtro di bacheca.",
   "<strong>Calendario</strong>: quello del modulo (stessi giorni, stessa tastiera), con in più la fascia del periodo."], cambia=[
   "<strong>Apertura del calendario</strong>: in bacheca l’icona a destra è un link «Apri il calendario» che non apre niente → l’icona sta a sinistra e indica; toccando il box (o con Freccia giù) si apre un calendario solo per i due campi.",
-  "<strong>Due tocchi</strong>: nel KIT HTML non ci sono → il primo tocco fissa l’inizio, il secondo la fine; la fascia mostra il periodo e segue il puntatore; Esc o «Annulla» rimettono le date di prima.",
+  "<strong>Due tocchi</strong>: nel KIT HTML non ci sono → il primo tocco fissa l’inizio, il secondo la fine; la fascia mostra il periodo e segue il puntatore; Esc o «Annulla» rimettono le date di prima. La fascia è azzurra con un filo blu da 1 sopra e sotto (#4270E4, 4,5:1 sul bianco): il solo azzurro fa 1,07:1 e la forma del periodo non si vedrebbe; il cerchio sotto il puntatore è azzurro, come la fascia.",
   "<strong>Limiti ed errori</strong>: nel KIT HTML non ci sono → i giorni fuori dai limiti sono barrati e non si scelgono; il messaggio va sul campo che sbaglia (data che non esiste, dopo oggi, più di 12 mesi indietro, «Al» prima di «Dal») ed entra nel riepilogo in cima al modulo.",
   "<strong>Rispetto ad «Altro periodo»</strong>: quello resta senza calendario (chi sceglie un periodo suo sa già le date); questo serve quando ci sono giorni non disponibili.",
   "<strong>Scadenza della carta</strong>: nel KIT HTML non c’è un campo (la scadenza compare solo disegnata sull’illustrazione della carta) → due box Mese e Anno, come la data di nascita, con il completamento automatico del browser per le carte; l’errore va sul pezzo sbagliato, la carta scaduta su tutti e due."], consiglio=[
