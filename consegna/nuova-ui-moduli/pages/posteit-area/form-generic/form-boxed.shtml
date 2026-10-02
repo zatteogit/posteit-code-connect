@@ -9,6 +9,9 @@
     <link type="text/css" rel="stylesheet" href="/assets-da/core/css/focus-ring-proposta.css">
     <link type="text/css" rel="stylesheet" href="/assets-da/core/css/hover-proposta.css">
     <link type="text/css" rel="stylesheet" href="/assets-da/core/css/fondi-proposta.css">
+    <!-- proposta di tema scuro (il kit non ne ha uno): si attiva con la classe «tema-scuro» su <html>, oppure su un
+         contenitore per scurire solo quello (riquadro scuro della sezione «Campi su fondi diversi») -->
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/tema-scuro-proposta.css">
 </head>
 
 <body>

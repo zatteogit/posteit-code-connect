@@ -49,8 +49,8 @@ def sezione():
     for k, tit, desc, pannello in FONDI:
         corpo = campi('fo-' + k)
         if pannello: corpo = f'<div class="fondo-pannello">\n{corpo}\n</div>'
-        out.append(f'<div class="col-sm-6 col-lg-4">\n<p class="prova-titolo">{tit}</p>\n<p class="fondo-desc">{desc}</p>\n<div class="fondo-prova fondo-{k}">\n{corpo}\n</div>\n</div>')
-    out.append(f'<div class="col-sm-6 col-lg-4">\n<p class="prova-titolo">Tema scuro · proposta</p>\n<p class="fondo-desc">Nel kit il tema scuro non esiste. Proposta: superficie #1A1C1E, box #2F3134 col bordo #909194 (5,4:1), testo #F3F3F3, note #C6C6C9, errore #FFB4AB, focus ring #9FC0FF.</p>\n<div class="fondo-prova fondo-scuro tema-scuro">\n{campi("fo-scuro")}\n</div>\n</div>')
+        out.append(f'<div class="col-sm-6 col-lg-4">\n<p class="prova-titolo">{tit}</p>\n<p class="fondo-desc">{desc}</p>\n<div class="fondo-prova fondo-{k} tema-chiaro">\n{corpo}\n</div>\n</div>')
+    out.append(f'<div class="col-sm-6 col-lg-4">\n<p class="prova-titolo">Tema scuro · proposta</p>\n<p class="fondo-desc">Nel kit il tema scuro non esiste. Proposta sui colori del kit dell’app: superficie #252628, box #313335 col bordo #989B9F (4,5:1 sul box), testo #FFFFFF, etichette e note #989B9F, errore #F2A6A6, scelte e focus #EEDC00. Vale anche per tutta la pagina: classe «tema-scuro» su html.</p>\n<div class="fondo-prova fondo-scuro tema-scuro">\n{campi("fo-scuro")}\n</div>\n</div>')
     out += ['</div>', '</div>', '</div>', '<!-- FONDI:FINE -->']
     return '\n'.join(out)
 

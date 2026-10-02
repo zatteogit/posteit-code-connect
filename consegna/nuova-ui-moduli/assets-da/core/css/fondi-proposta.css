@@ -8,13 +8,28 @@
 /* --- vetrina: i fondi -------------------------------------------------------- */
 .fondi-campi .fondo-desc { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0 0 0.75rem; }
 .fondi-campi .fondo-prova { padding: 1.5rem 1rem 0.5rem; border-radius: 1rem; margin-bottom: 1.5rem; }
+/* riquadri della stessa riga allineati in alto anche quando le descrizioni vanno a capo su un numero di righe diverso:
+   la griglia ha una riga per titolo, descrizione e riquadro, e ogni colonna la condivide (subgrid). Colonne come la
+   griglia del kit: 1 a xs, 2 da sm (col-sm-6), 3 da lg (col-lg-4). */
+.fondi-campi .fondi-griglia { display: grid; grid-template-columns: minmax(0, 1fr); }
+.fondi-campi .fondi-griglia::before, .fondi-campi .fondi-griglia::after { content: none; }
+.fondi-campi .fondi-griglia > [class*="col-"] { float: none; width: auto; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.fondi-campi .fondi-griglia > [class*="col-"] > .fondo-prova { align-self: start; }
+@media (min-width: 768px) { .fondi-campi .fondi-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .fondi-campi .fondi-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* i riquadri dei fondi chiari restano chiari anche a pagina scura (tema-scuro-proposta.css si ferma a .tema-chiaro):
+   qui si ripristina ciò che si eredita dalla pagina (colore del testo, focus ring, controlli nativi) */
+.tema-chiaro { color: #1a1c1e; color-scheme: light; --focus-ring: #0047BB; --focus-ring-alone: #FFFFFF; }
+/* la descrizione della vetrina segue il tema della pagina */
+.tema-scuro .fondi-campi .fondo-desc { color: #989b9f; }
 .fondo-bianco { background: #ffffff; box-shadow: inset 0 0 0 1px #e2e2e6; }
 .fondo-pagina { background: #fdfdfd; box-shadow: inset 0 0 0 1px #e2e2e6; }
 .fondo-motivo { background: #fdfdfd url(/assets-da/core/img/bg/bg-poste-simple-01.svg) center top / cover; box-shadow: inset 0 0 0 1px #e2e2e6; }
 .fondo-azzurro { background: #f2f8ff; }
 .fondo-giallo { background: #eedc00; }
 .fondo-blu { background: #0047bb; }
-.fondo-scuro { background: #1a1c1e; }
+.fondo-scuro { background: #252628; }   /* surfaces/base del kit dell'app, come il tema scuro */
+.tema-scuro .fondo-scuro, .fondo-scuro.tema-scuro { box-shadow: inset 0 0 0 1px #3d3f42; }   /* a pagina scura il riquadro ha lo stesso fondo del pannello: il filetto lo stacca */
 /* sui fondi saturi i campi stanno nel pannello bianco del kit (fondo bianco, raggio 16, padding 24 → qui 16 per stare nella vetrina) */
 .fondo-pannello { background: #fff; border-radius: 1rem; padding: 1.5rem 1rem 0.5rem; }
 
@@ -24,40 +39,5 @@
 .fondo-azzurro .form-group-boxed > .input-group { border-color: #8a8b8e; }
 
 /* --- tema scuro: PROPOSTA --------------------------------------------------- */
-/* Superficie #1A1C1E; box #2F3134 (1,3:1 sulla superficie: a dire «qui si scrive» è il bordo #909194, 5,4:1 sulla
-   superficie e 4,1:1 sul box); valore #F3F3F3 (11,8:1 sul box); etichetta e note #C6C6C9 (7,7:1); errore #FFB4AB (7,7:1);
-   valido #7DD9A0; attenzione #FFB95C; focus ring e bordo attivo #9FC0FF (7,1:1). Le tinte di esito sono le stesse dei
-   chiari, schiarite finché il testo da 14 supera 4,5:1 sul box (qui tutte sopra 7). */
-.tema-scuro { color: #f3f3f3; }
-.tema-scuro .form-group-boxed > .form-control,
-.tema-scuro .form-group-boxed > .select-wrapper > .form-control,
-.tema-scuro .form-group-boxed > .input-group { background-color: #2f3134; border-color: #909194; color: #f3f3f3; }
-.tema-scuro .form-group-boxed select.form-control { background-color: #2f3134; background-image: url(/assets-da/core/img/iconset/007a-expand-more-m-neutral60.svg); }
-.tema-scuro .form-group.form-group-boxed label.control-label,
-.tema-scuro .form-group.form-group-boxed .label-like { color: #c6c6c9; }
-.tema-scuro .form-group-boxed .note, .tema-scuro .form-group-boxed > .note { color: #c6c6c9; }
-.tema-scuro .form-group-boxed.has-error > .form-control,
-.tema-scuro .form-group-boxed.has-error > .input-group { border-color: #ffb4ab !important; box-shadow: inset 0 0 0 1px #ffb4ab; }
-.tema-scuro .form-group-boxed.has-error .help-block { color: #ffb4ab; }
-.tema-scuro .form-group-boxed.has-error label.control-label { color: #c6c6c9; }
-.tema-scuro .form-group-boxed.has-success .help-block { color: #7dd9a0; }
-.tema-scuro .form-group-boxed.has-warning .help-block { color: #ffb95c; }
-.tema-scuro .form-group-boxed > .form-control:focus,
-.tema-scuro .form-group-boxed > .select-wrapper > .form-control:focus { border-color: #9fc0ff !important; box-shadow: inset 0 0 0 1px #9fc0ff !important; }
-.tema-scuro .form-group-boxed > .form-control:focus-visible,
-.tema-scuro .form-group-boxed > .select-wrapper > .form-control:focus-visible { outline-color: #9fc0ff !important; }
-.tema-scuro fieldset.form-choices > legend { color: #f3f3f3; }
-.tema-scuro .form-check label.control-label { color: #f3f3f3; }
-@media (hover: hover) {
-  .tema-scuro .form-group-boxed:not(.has-error) > .form-control:hover:not(:focus),
-  .tema-scuro .form-group-boxed:not(.has-error) > .select-wrapper > .form-control:hover:not(:focus) { border-color: #c6c6c9; }
-}
-/* legenda e casella: le regole del modulo sono più specifiche, quindi qui si risale fino al form */
-.form-ui-boxed .tema-scuro fieldset.form-choices > legend { color: #f3f3f3; }
-/* casella: nel kit il quadrato è il label::after (blu #0047BB, 2,1:1 sul fondo scuro: non regge) e la spunta il label::before.
-   Proposta: contorno #C6C6C9, scelta piena #9FC0FF (9,3:1) con la spunta scura. */
-.form-ui-boxed .tema-scuro .form-check input[type=checkbox] + label::after { border-color: #c6c6c9; background-color: transparent; }
-.form-ui-boxed .tema-scuro .form-check input[type=checkbox]:checked + label::after { border-color: #9fc0ff; background-color: #9fc0ff; }
-.form-ui-boxed .tema-scuro .form-check input[type=checkbox]:checked + label::before { border-right-color: #1a1c1e; border-bottom-color: #1a1c1e; }
-/* l'icona d'errore nell'etichetta è l'immagine del kit (rosso #BA1B1B, 2,3:1 sul box scuro): serve una variante chiara
-   in libreria (SEGNALAZIONE-LIBRARY.md); intanto il significato resta nella parola «Errore» e nel messaggio. */
+/* Le regole del tema scuro stanno in tema-scuro-proposta.css (02/10), scritte sotto `.tema-scuro`: valgono per tutta la
+   pagina (html.tema-scuro) e per questo riquadro (.fondo-scuro.tema-scuro), anche a pagina chiara. */

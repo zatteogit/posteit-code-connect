@@ -1,0 +1,366 @@
+/* ==========================================================================
+   PROPOSTA — tema scuro della pagina del modulo (02/10). In prova, da validare dal gruppo di design.
+
+   IL KIT NON HA UN TEMA SCURO: core.css non ha nessun prefers-color-scheme, e le sue fasce `.mode-dark` sono fondi blu
+   di Concept B (bottoni bianchi, link bianchi), non un tema. Questo file è una proposta, limitata alla pagina del modulo.
+
+   Come si attiva: classe `tema-scuro` su <html> (tutta la pagina) oppure su un contenitore (solo quel riquadro: è come
+   la usa la sezione «Campi su fondi diversi»). Le regole stanno in un @scope (.tema-scuro) to (.tema-chiaro): valgono nei
+   due casi, e un contenitore `tema-chiaro` dentro la pagina scura resta chiaro (i riquadri dei fondi chiari della
+   vetrina). @scope: Chrome/Edge 118, Safari 17.4, Firefox 146; dove manca, la pagina resta chiara. Il file si carica DOPO core.css, form-boxed.css e le altre proposte (focus ring, hover, fondi).
+
+   Palette: la base è il kit dell'APP (Figma «UI - POLO - Nuovo Conto», page input & chips, frame «esempi dark»
+   481:3483, variabili del modo scuro). Accanto a ogni scelta: «come l'app» o «diverso dall'app: perché».
+   Contrasti WCAG 2.2 misurati (testo ≥ 4,5:1, bordi e controlli ≥ 3:1):
+
+     superficie      #252628  surfaces/base                      come l'app (pagina e pannelli)
+     box             #313335  surface/secondary/default          come l'app
+     bordo dei box   #989B9F  border/neutral/strong              come l'app · 5,43 sulla superficie, 4,54 sul box
+     valore, testi   #FFFFFF  text-icon/base/default             come l'app · 12,68 sul box, 15,15 sulla superficie
+     etichette, note #989B9F  text-icon/secondary/default        come l'app · 4,54 sul box, 5,43 sulla superficie
+     interattivo     #EEDC00  text-icon/interactive, border/interactive   come l'app: bordo attivo, link, scelte, focus
+                                                                 8,98 sul box, 10,73 sulla superficie
+     errore          #F2A6A6  text-icon/feedback/error           come l'app · 6,51 sul box, 7,78 sulla superficie
+     valido          #7DD9A0  — l'app non ha l'esempio: derivato come l'errore (tinta del kit schiarita) · 7,43 / 8,87
+     attenzione      #FFB95C  — idem · 7,46 / 8,90
+     informazione    #9FC0FF  — idem, per i messaggi informativi del kit (bordo blu #0047BB) · 6,92 / 8,26
+     fascia          #1A1C1E  — l'app non ha fasce: il colore del testo del kit, per l'intestazione e il fondo del footer
+     filetto         #3D3F42  — bordo decorativo dei pannelli (il #F3F3F3 del kit): non porta informazione
+
+   ========================================================================== */
+
+@scope (.tema-scuro) to (.tema-chiaro) {
+
+  :scope {
+    color-scheme: dark;              /* controlli nativi (data, ora, barre di scorrimento, elenco del select) in scuro */
+    color: #ffffff;
+    --focus-ring: #EEDC00;           /* come l'app: il bordo attivo è giallo; il focus ring del kit (blu) sul fondo scuro fa 2,0:1 */
+    --focus-ring-alone: #1A1C1E;
+  }
+
+  /* --- pagina, pannelli, titoli ------------------------------------------------------------------------------------- */
+  :scope body { background-color: #252628; color: #ffffff; }   /* come l'app: surfaces/base */
+  :scope :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, legend) { color: #ffffff; }
+  :scope .main-pills,
+  :scope .row-group .main-pills { background-color: #252628; border-color: #3d3f42; box-shadow: none; color: #ffffff; }
+  @media (max-width: 767px) {
+    /* a xs il kit toglie fondo e bordo ai pannelli xs-basic: resta la superficie della pagina, come in chiaro */
+    :scope .main-pills.main-pills-xs-basic { background-color: transparent; border-color: transparent; }
+  }
+  :scope .main-pills.separator { border-bottom-color: #3d3f42; }
+  :scope .stati-campi .stati-intro,
+  :scope .stati-intro { color: #989b9f; }
+  :scope .prova-titolo,
+  :scope .prove-da-decidere .prova-titolo { color: #ffffff; }
+  :scope a { color: #eedc00; }                              /* come l'app: text-icon/interactive */
+  :scope a:hover, :scope a:focus { color: #eedc00; }  /* la proposta di hover tiene il colore: qui il giallo */
+  :scope a svg { fill: currentColor; }
+
+  /* intestazione e piede del kit: la barra gialla del marchio resta (è il giallo dell'app e regge il logo blu); le
+     fasce chiare (sommario, stepper, fondo del footer) passano allo scuro */
+  :scope #content-abstract.concept-app { background-color: #1a1c1e; }   /* diverso dall'app: l'app non ha la fascia azzurra; qui la fascia resta un fondo «altro» */
+  :scope #content-abstract :is(h1, .abstract-subtitle) { color: #ffffff; }
+  :scope .breadcrumb li a, :scope .breadcrumb > li + li::before, :scope .breadcrumb > li.active span { color: #ffffff; }
+  :scope .stepper p, :scope .stepper p span { color: #ffffff; }
+  :scope .progress { background-color: #3d3f42; }   /* binario dello stepper (#EEF0FF nel kit); il riempimento giallo resta */
+  :scope footer .content-footer-extra { background-color: #1a1c1e; color: #ffffff; }
+  :scope footer .content-footer-extra :is(p, span, li, div) { color: #ffffff; }
+  :scope footer .content-footer-extra a { color: #eedc00; }
+
+  /* --- campi in box --------------------------------------------------------------------------------------------------- */
+  :scope .form-group-boxed > .form-control,
+  :scope .form-group-boxed > .select-wrapper > .form-control,
+  :scope .form-group-boxed > .input-group,
+  :scope .form-group-boxed > .input-upload > .input-group,
+  :scope .form-otp-boxed .input-group-otp > .form-control,
+  :scope .form-otp-boxed .form-group .input-group.input-group-otp input.form-control {
+    background-color: #313335; border-color: #989b9f; color: #ffffff;          /* come l'app */
+  }
+  :scope .form-group-boxed .form-control { color: #ffffff; -webkit-text-fill-color: #ffffff; }
+  :scope .form-group-boxed .form-control::placeholder { color: #989b9f; -webkit-text-fill-color: #989b9f; opacity: 1; }
+  :scope .form-group-boxed > .input-group > .form-control { background-color: transparent; }
+  :scope .form-group.form-group-boxed label.control-label,
+  :scope .form-group.form-group-boxed .label-like,
+  :scope .form-group-boxed .note,
+  :scope .form-group-boxed > .note,
+  :scope .form-fieldset-boxed > .note,
+  :scope .form-group-boxed .input-group-decimals-fixed,
+  :scope .form-group-boxed > .tendina-custom .tendina-segnaposto { color: #989b9f; }   /* come l'app: text-icon/secondary */
+  :scope .form-group.form-group-boxed > .label-like,
+  :scope .form-group.form-group-boxed > .label-like.control-label,
+  :scope .form-group.form-group-boxed > .label-like.control-label.stable,
+  :scope .note, :scope small.note { color: #989b9f; }   /* sola lettura e note fuori dai box (OTP, gruppi): come l'app */
+  :scope .form-otp-boxed legend.label-like,
+  :scope .form-fieldset-boxed .form-boxed-row > .form-boxed-sep,
+  :scope .form-group.form-group-boxed > .form-control-static,
+  :scope .form-group-boxed .form-control-static,
+  :scope .form-group-boxed > .input-group > .input-group-addon,
+  :scope .form-group-boxed > .input-group > .input-group-addon-decimals::before { color: #ffffff; }
+  :scope .form-group-boxed > .input-group > .input-group-addon:not(:has(.btn, .icon)) { color: #989b9f; }  /* prefisso, €: testo fisso secondario */
+  :scope .form-group-boxed > .input-group > .input-group-addon { border-color: #5d5e61; }   /* separatore decorativo */
+  :scope .form-group-boxed .icon svg,
+  :scope .form-group-boxed .btn.btn-addon .icon,
+  :scope .form-group-boxed .btn-addon-elenco .icon svg,
+  :scope .form-group-boxed .tendina-icona { fill: #ffffff; color: #ffffff; }
+  :scope .form-group-boxed .btn-addon-text,
+  :scope .form-group-boxed .btn-addon-text:hover,
+  :scope .form-group-boxed .btn.btn-addon.btn-addon-elenco,
+  :scope .form-group-boxed .apri-elenco-testo { color: #eedc00; }   /* come l'app: l'azione dentro il box è interattiva */
+  :scope .form-group-boxed input[type=date].form-control::-webkit-datetime-edit,
+  :scope .form-group-boxed input[type=date].form-control::-webkit-datetime-edit-text,
+  :scope .form-group-boxed input[type=time].form-control::-webkit-datetime-edit,
+  :scope .form-group-boxed input[type=time].form-control::-webkit-datetime-edit-text { color: #ffffff; }
+  /* frecce delle tendine: le varianti bianche dell'iconset del kit */
+  :scope .form-group-boxed select.form-control,
+  :scope .form-group-boxed > .tendina-custom.form-control { background-color: #313335; background-image: url("/assets-da/core/img/iconset/007a-expand-more-m-neutral100.svg"); }
+  :scope .form-group-boxed > .tendina-custom[aria-expanded=true] { background-image: url("/assets-da/core/img/iconset/007b-expand-less-m-neutral100.svg"); }
+  :scope .form-group-boxed > textarea.form-control { background-color: #313335; }
+
+  /* hover: in chiaro il bordo scurisce, qui schiarisce (#C6C6C9, 7,4:1 sul box) — diverso dall'app: l'app non ha l'hover */
+  @media (hover: hover) {
+    :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .form-control:hover:not(:focus),
+    :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:hover:not(:focus),
+    :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-group:hover:not(:focus-within),
+    :scope .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #c6c6c9 !important; }
+    :scope .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.12); }
+  }
+
+  /* focus: come l'app, bordo e etichetta gialli */
+  :scope .form-group-boxed > .form-control:focus,
+  :scope .form-group-boxed > .select-wrapper > .form-control:focus,
+  :scope .form-group-boxed > .input-group:focus-within,
+  :scope .form-group-boxed > .tendina-custom.form-control:focus,
+  :scope .form-group-boxed > .input-upload:has(input[type=file]:focus) > .input-group,
+  :scope .form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { border-color: #eedc00 !important; box-shadow: inset 0 0 0 1px #eedc00 !important; }
+  :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .form-control:focus,
+  :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:focus { box-shadow: inset 0 0 0 1px #eedc00 !important; }
+  :scope .form-group.form-group-boxed:not(.has-error, .has-warning, .has-success):focus-within label.control-label { color: #eedc00; }
+
+  /* esiti: bordo e messaggio nella tinta dello stato (errore come l'app; valido e attenzione derivati) */
+  :scope .form-group-boxed.has-error > .form-control,   :scope .form-group-boxed.has-error > .select-wrapper > .form-control,   :scope .form-group-boxed.has-error > .input-group,   :scope .form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control,   :scope .form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control:focus   { border-color: #f2a6a6 !important; box-shadow: inset 0 0 0 1px #f2a6a6 !important; }
+  :scope .form-group-boxed.has-warning > .form-control, :scope .form-group-boxed.has-warning > .select-wrapper > .form-control, :scope .form-group-boxed.has-warning > .input-group, :scope .form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control, :scope .form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control:focus { border-color: #ffb95c !important; box-shadow: inset 0 0 0 1px #ffb95c !important; }
+  :scope .form-group-boxed.has-success > .form-control, :scope .form-group-boxed.has-success > .select-wrapper > .form-control, :scope .form-group-boxed.has-success > .input-group, :scope .form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control, :scope .form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control:focus { border-color: #7dd9a0 !important; box-shadow: inset 0 0 0 1px #7dd9a0 !important; }
+  :scope .form-group-boxed.has-error label.control-label, :scope .form-fieldset-boxed > legend.ha-errore,
+  :scope .form-group-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error > legend,
+  :scope .form-otp-boxed .form-group.has-error > .help-block, :scope .form-group-boxed .note.note-errore,
+  :scope .form-ui-boxed .form-check > .help-block, :scope .form-fieldset-boxed > .help-block.periodo-errore,
+  :scope .container-toggles.toggles-boxed .toggles > .toggles-errore { color: #f2a6a6; }   /* come l'app: anche l'etichetta prende la tinta dell'errore */
+  :scope .form-group-boxed.has-success label.control-label, :scope .form-group.form-group-boxed.has-success > .label-like,
+  :scope .form-group-boxed.has-success .help-block, :scope .form-group-boxed .help-block.help-block-success,
+  :scope .form-otp-boxed .form-group.has-success > .help-block,
+  :scope .container-toggles.toggles-boxed .toggles.is-salvato .toggles-description { color: #7dd9a0; }
+  :scope .form-group-boxed.has-warning label.control-label { color: #989b9f; }   /* come in chiaro: l'etichetta resta neutra, il messaggio porta la tinta */
+  :scope .form-group-boxed.has-warning .help-block, :scope .form-fieldset-boxed.has-warning .help-block,
+  :scope .form-otp-boxed .form-group.has-warning > .help-block { color: #ffb95c; }
+  :scope .form-otp-boxed .has-warning legend { color: #ffffff; }
+
+  /* errore del gruppo (fieldset .has-error): il kit colora di rosso, con !important, ogni campo del gruppo (core.css .has-error .form-control) */
+  :scope .has-error .form-group-boxed > .form-control { border-color: #f2a6a6 !important; }
+  :scope .form-group.form-group-boxed.has-success > .label-like { color: #7dd9a0; }
+
+  /* disabilitato: fondo pieno, niente contorno (come in chiaro). WCAG 1.4.3 esenta i controlli disabilitati. */
+  :scope .form-group-boxed.disabled > .form-control,
+  :scope .form-group-boxed.disabled > .select-wrapper > .form-control,
+  :scope .form-group-boxed.disabled > .input-group,
+  :scope .form-group-boxed > textarea.form-control[disabled] { background-color: #3d3f42 !important; border-color: transparent !important; box-shadow: none !important; color: #989b9f; -webkit-text-fill-color: #989b9f; }
+  :scope .form-group-boxed.disabled label.control-label,
+  :scope .form-group-boxed.disabled .btn-addon-text,
+  :scope .form-group-boxed > .input-group > .input-group-addon-disabled { color: #989b9f; }
+
+  /* «i» e popover del campo */
+  :scope .aiuto-icona { color: #eedc00; }
+  :scope .aiuto-icona[aria-expanded=true] { background-color: rgba(238, 220, 0, 0.14); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.14); }
+  @media (hover: hover) { :scope .aiuto-icona:hover { background-color: rgba(238, 220, 0, 0.14); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.14); } }
+  :scope .form-group-boxed > .aiuto-testo { background: #313335; border-left-color: #eedc00; color: #ffffff; }
+  :scope .form-group-boxed > .aiuto-campo { color: #eedc00; }
+
+  /* requisiti della password (i box rack small del kit: box-grey da fare, box-green fatto) */
+  :scope .requisiti .box-grey { background-color: #313335; }
+  :scope .requisiti .box-green { background-color: #2a3830; }   /* il verde #7DD9A0 al 12% sulla superficie */
+  :scope .requisiti .box-rack, :scope .requisiti .fs-small { color: #ffffff; }
+  :scope .object-state.state-success::after, :scope .object-state.state-warning::after, :scope .object-state.state-error::after { filter: invert(1) hue-rotate(180deg); }   /* v. icone d'esito in fondo */
+
+  /* attesa e scheletro */
+  :scope .attesa-anello { border-color: #5d5e61; border-top-color: #eedc00; }
+  :scope .form-group-boxed.is-caricamento > .tendina-custom.form-control::after { background: linear-gradient(90deg, #3d3f42 0%, #4a4c50 50%, #3d3f42 100%); background-size: 200% 100%; }
+  @media (prefers-reduced-motion: reduce) { :scope .form-group-boxed.is-caricamento > .tendina-custom.form-control::after { background: #3d3f42; } }
+
+  /* --- elenchi a comparsa: suggerimenti, tendine custom, calendario, orari ----------------------------------------------- */
+  /* il pannello è un box (come l'app: surface/secondary + bordo strong); voce sotto il puntatore e voce attiva su #3D3F42,
+     con il filetto giallo a sinistra. Il testo secondario sale a #C6C6C9: il #989B9F dell'app sul #3D3F42 fa 3,8:1. */
+  :scope .autocomplete-elenco,
+  :scope .tendina-elenco,
+  :scope .calendario,
+  :scope .orario { background: #313335; border-color: #989b9f; color: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
+  :scope .autocomplete-elenco [role=option],
+  :scope .tendina-elenco [role=option] { color: #ffffff; }
+  :scope .autocomplete-elenco [role=option]:hover,
+  :scope .tendina-elenco [role=option]:hover { background: #3d3f42; }
+  :scope .autocomplete-elenco [role=option][aria-selected=true],
+  :scope .tendina-elenco [role=option].is-attiva { background: #3d3f42; box-shadow: inset 3px 0 0 #eedc00; }
+  :scope .autocomplete-elenco .autocomplete-vuoto,
+  :scope .tendina-elenco .tendina-codice,
+  :scope .tendina-elenco .tendina-dettaglio,
+  :scope .autocomplete-elenco .autocomplete-ricca .tendina-dettaglio { color: #c6c6c9; }
+  :scope .tendina-elenco .tendina-icona { fill: #ffffff; color: #ffffff; }
+  :scope .calendario-titolo, :scope .calendario-giorno, :scope .orario-ora { color: #ffffff; }
+  :scope .calendario-griglia th, :scope .calendario-legenda, :scope .orario-gruppo { color: #c6c6c9; }
+  :scope .calendario-nav { color: #eedc00; }
+  :scope .calendario-nav:hover, :scope .calendario-giorno:hover { background: #3d3f42; }
+  :scope .calendario-nav:disabled { color: #5d5e61; background: none; }
+  :scope .calendario-giorno.is-oggi { box-shadow: inset 0 0 0 1px #989b9f; }
+  :scope .calendario-punto, :scope .calendario-giorno.is-consigliata::after { background: #eedc00; }
+  :scope .calendario-giorno.is-chiusa, :scope .orario-ora.is-chiusa { color: #989b9f; background: none; }
+  :scope td[aria-selected=true] .calendario-giorno,
+  :scope .orario-ora[aria-pressed=true] { background: #eedc00; color: #1a1c1e; }   /* come l'app: la scelta è gialla, il testo scuro (12,1:1) */
+  :scope td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #1a1c1e; }
+  :scope .orario-ora:focus-visible:not(.focus-mouse) { outline-color: #eedc00; }
+  @media (hover: hover) {
+    :scope .orario-ora:not(.is-chiusa):not([aria-pressed=true]):hover,
+    :scope .calendario-giorno:hover:not([aria-selected=true], [aria-disabled=true]) { background: #3d3f42; }
+  }
+
+  /* --- caricamento di file ------------------------------------------------------------------------------------------- */
+  :scope .dragging-upload-boxed .dragging-upload-percentage { background: #313335; }
+  :scope .dragging-upload-boxed .dragging-upload-percentage,
+  :scope .dragging-upload-boxed .dragging-upload-bordered { border-color: #eedc00; }      /* come l'app: il tratteggio è interattivo */
+  :scope .dragging-upload-boxed .caricamento-testo { color: #ffffff; }
+  :scope .dragging-upload-boxed .dragging-upload-percentage.is-sopra { background: #3d3f42; }
+  :scope .dragging-upload-boxed img, :scope .dragging-upload-boxed .icon svg { filter: none; fill: #c6c6c9; }
+  @media (hover: hover) { :scope .dragging-upload-boxed .dragging-upload-percentage:hover:not(.is-sopra) { background: #3d3f42; } }
+  :scope .lista-allegati .allegato { background: #313335; border-color: #989b9f; }
+  :scope .allegato-nome { color: #ffffff; }
+  :scope .allegato-info, :scope .allegato-tipo { color: #989b9f; }
+  :scope .allegato.is-fatto .allegato-info { color: #7dd9a0; }
+  :scope .allegato.is-errore { border-color: #f2a6a6; }
+  :scope .allegato.is-errore .allegato-info, :scope .allegato.is-errore .allegato-tipo { color: #f2a6a6; }
+  :scope .allegato-barra { background: #3d3f42; }
+  :scope .allegato-barra > span { background: #eedc00; }
+  :scope .allegato .allegato-togli { color: #ffffff; }
+  @media (hover: hover) { :scope .allegato .allegato-togli:hover { background: rgba(255, 255, 255, 0.12); } }
+
+  /* --- scelte: caselle, radio, scelte in box, chip, interruttori --------------------------------------------------------- */
+  /* caselle e radio del kit: contorno #989B9F (come il bordo dei box dell'app, 5,43:1), scelta gialla con la spunta scura
+     (come l'app: la scelta è interattiva). Il blu del kit #0047BB sul fondo scuro fa 2,0:1. */
+  :scope .form-check label.control-label, :scope .form-check > label { color: #ffffff; }
+  :scope .form-check [type=checkbox]:not(:checked) + label::after { border-color: #989b9f; background-color: transparent; }
+  :scope .form-check [type=checkbox]:checked + label::after { border-color: #eedc00; background-color: #eedc00; }
+  :scope .form-check [type=checkbox]:checked + label::before { border-color: transparent #1a1c1e #1a1c1e transparent; }
+  :scope .form-check [type=radio]:not(:checked) + label::before,
+  :scope .form-check [type=radio]:not(:checked) + label::after { border-color: #989b9f; }
+  :scope .form-check [type=radio]:checked + label::before { border-color: #eedc00; }
+  :scope .form-check [type=radio]:checked + label::after { border-color: #eedc00; background-color: #eedc00; }
+  :scope .form-check.has-error [type=checkbox]:not(:checked) + label::after,
+  :scope .form-check.has-error [type=radio] + label::before { border-color: #f2a6a6; }
+  :scope .form-check [type=checkbox]:disabled + label::after,
+  :scope .form-check [type=radio]:disabled + label::before,
+  :scope .form-check [type=radio]:disabled + label::after { border-color: #5d5e61; background-color: #3d3f42; }
+  /* le regole del modulo per le caselle sono più specifiche (.form-ui-boxed …): qui si risale fino al form, nei due sensi */
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .form-check input[type=checkbox]:not(:checked) + label::after { border-color: #989b9f; background-color: transparent; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .form-check input[type=checkbox]:checked + label::after { border-color: #eedc00; background-color: #eedc00; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .form-check input[type=checkbox]:checked + label::before { border-right-color: #1a1c1e; border-bottom-color: #1a1c1e; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) fieldset.form-choices > legend { color: #ffffff; }
+
+  /* scelte in box: contorno come i box; scelta con il bordo giallo da 2 e un velo giallo (in chiaro: azzurro e blu) */
+  :scope .box-rack { color: #ffffff; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack:not(.box-recommended):has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):not(:checked)) .box-wrap::before { border-color: #989b9f; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) { background-color: #3a3a2c; }   /* #EEDC00 all'8% sulla superficie */
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) .box-wrap::before { border-color: #eedc00; }
+  :scope .box-rack:has(.form-check.form-boxed) .control-label { color: #ffffff; }
+  @media (hover: hover) {
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack:not(.box-recommended):has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):not(:checked, :disabled)):hover .box-wrap::before { border-color: #c6c6c9; }
+  }
+
+  /* chip: contorno e testo gialli (come i bottoni secondari), scelto pieno giallo con il testo e la spunta scuri */
+  :scope .switch input + span.lever { background-color: transparent; border-color: #eedc00; color: #eedc00; }
+  :scope .switch input:checked + span.lever { background-color: #eedc00; border-color: #eedc00; color: #1a1c1e; }
+  :scope .switch input[type=checkbox]:checked + .lever::after { background-image: url("/assets-da/core/img/iconset/010a-check-m.svg"); }   /* la spunta scura dell'iconset */
+  :scope .lever .icon svg { fill: #eedc00; }
+  :scope .switch input:checked + .lever .icon svg { fill: #1a1c1e; }
+  @media (hover: hover) {
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever,
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever { background-color: rgba(238, 220, 0, 0.14); color: #eedc00; border-color: #eedc00; }
+    :scope .switch input:checked + span.lever:hover { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }   /* yellow/80 del kit */
+  }
+  @media (hover: none) { :scope .switch input:not(:checked) + span.lever:hover { background-color: transparent; color: #eedc00; } }
+
+  /* interruttori: spento binario e pomello #989B9F; acceso binario giallo, pomello scuro con la spunta gialla */
+  :scope .container-toggles .toggles label, :scope .container-toggles .toggles label span:not(.lever) { color: #ffffff; }
+  :scope .container-toggles.toggles-boxed .toggles .toggles-description { color: #989b9f; }
+  :scope .container-toggles.toggles-boxed .toggles.is-informato .toggles-description { color: #ffffff; }
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever { background: transparent; box-shadow: inset 0 0 0 2px #989b9f; }
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever::after { background: #989b9f; }
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever { background: #eedc00; box-shadow: none; }
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::after { background: #1a1c1e; }
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before { border-color: #eedc00; }
+  :scope .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox] + .lever { box-shadow: inset 0 0 0 2px #5d5e61; }
+  :scope .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox] + .lever::after { background: #5d5e61; }
+  :scope .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever { background: #5d5e61; }
+  :scope .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever::after { background: #252628; }
+  :scope .container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever::before { border-color: #989b9f; }
+  :scope .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after { border-color: #c6c6c9; border-top-color: transparent; background: transparent; }
+  :scope .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::after { border-color: #1a1c1e; border-top-color: transparent; }
+  @media (hover: hover) {
+    :scope .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever { box-shadow: inset 0 0 0 2px #ffffff; }
+    :scope .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever::after { background: #ffffff; }
+    :scope .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:checked + .lever { background: #dac900; }
+  }
+
+  /* --- messaggi del kit dentro il modulo -------------------------------------------------------------------------------- */
+  /* fondo: la tinta dello stato al 12% sulla superficie; bordo e icona nella tinta chiara; testo bianco (≥ 11:1) */
+  :scope .box-messages { background-color: #313335; border-color: #5d5e61; color: #ffffff; }
+  :scope .box-messages :is(p, li, span, h2, h3, .h3, .area-heading) { color: #ffffff; }
+  :scope .box-messages.box-info    { background-color: #2f3644; border-color: #9fc0ff; }
+  :scope .box-messages.box-danger  { background-color: #3d3233; border-color: #f2a6a6; }
+  :scope .box-messages.box-success { background-color: #2a3830; border-color: #7dd9a0; }
+  :scope .box-messages.box-warning { background-color: #3d3529; border-color: #ffb95c; }
+  :scope .box-messages.box-info .icon-round-info, :scope .box-info .icon svg       { color: #9fc0ff; fill: #9fc0ff; }
+  :scope .box-messages.box-danger .icon-round-danger, :scope .box-danger .icon svg { color: #f2a6a6; fill: #f2a6a6; }
+  :scope .box-messages.box-success .icon-round-success, :scope .box-success .icon svg { color: #7dd9a0; fill: #7dd9a0; }
+  :scope .box-messages.box-warning .icon-round-warning, :scope .box-warning .icon svg { color: #ffb95c; fill: #ffb95c; }
+  :scope .box-messages a, :scope .box-messages-large.box-messages a:hover, :scope .box-messages-medium.box-messages a:hover { color: #ffffff; }
+  :scope .box-messages .box-messages-dismiss, :scope .box-messages .box-messages-dismiss svg { color: #ffffff; fill: #ffffff; }
+  @media (hover: hover) {
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-messages-dismiss:hover { --tinta: #ffffff; }
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-info > .box-messages-dismiss:hover { --tinta: #9fc0ff; }
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-success > .box-messages-dismiss:hover { --tinta: #7dd9a0; }
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-warning > .box-messages-dismiss:hover { --tinta: #ffb95c; }
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-danger > .box-messages-dismiss:hover { --tinta: #f2a6a6; }
+  }
+  /* riepilogo degli errori */
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) [data-riepilogo-errori] .box-body li > a { color: #ffffff; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) [data-riepilogo-errori] .riepilogo-freccia { fill: #f2a6a6; }
+  /* risposta salvata (toast blu del modulo): resta blu col testo bianco, 8:1 */
+
+  /* --- bottoni del kit dentro la pagina ---------------------------------------------------------------------------------- */
+  /* come l'app: il colore d'azione è il giallo. Primario pieno giallo col testo scuro (12,1:1), secondario a contorno giallo.
+     Diverso dalle fasce .mode-dark del kit (bottoni bianchi): quelle stanno sul blu, dove il giallo non è il colore d'azione. */
+  :scope .btn-primary,
+  :scope .btn-primary:focus:not(:hover),
+  :scope .btn-primary.focus:not(:hover) { background-color: #eedc00; border-color: #eedc00; color: #1a1c1e; }
+  :scope .btn-primary svg { fill: #1a1c1e; color: #1a1c1e; }
+  :scope .btn-secondary,
+  :scope .btn-secondary:focus:not(:hover),
+  :scope .btn-secondary.focus:not(:hover) { background-color: transparent; border-color: #eedc00; color: #eedc00; }
+  :scope .btn-secondary svg { fill: #eedc00; color: #eedc00; }
+  @media (hover: hover) {
+    :scope .btn-primary:hover:not(:active, .active) { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }
+    :scope .btn-secondary:hover:not(:active, .active) { background-color: rgba(238, 220, 0, 0.14); border-color: #eedc00; color: #eedc00; }
+    :scope .btn-secondary:hover:not(:active, .active) svg { fill: #eedc00; color: #eedc00; }
+  }
+  @media (hover: none) {
+    :scope .btn-primary:hover:not(:active, .active) { background-color: #eedc00; border-color: #eedc00; color: #1a1c1e; }
+    :scope .btn-secondary:hover:not(:active, .active) { background-color: transparent; border-color: #eedc00; color: #eedc00; }
+  }
+  :scope .btn-primary:active, :scope .btn-primary.active { background-color: #c7b800; border-color: #c7b800; color: #1a1c1e; }
+  :scope .btn-secondary:active, :scope .btn-secondary.active { background-color: rgba(238, 220, 0, 0.24); border-color: #eedc00; color: #eedc00; }
+
+  /* --- icone d'esito nell'etichetta (immagini del kit input-state-*.svg) --------------------------------------------------- */
+  /* Sul box scuro la pillola rossa #BA1B1B fa 1,97:1 e la verde #047B42 2,37:1 (sotto il 3:1 degli elementi grafici);
+     l'arancio #E47701 regge (4,19). Ripiego: invert + hue-rotate, che schiarisce la pillola nella sua tinta e scurisce il
+     segno bianco. Resta un buco della libreria: servono le varianti per fondo scuro (SEGNALAZIONE-LIBRARY.md). */
+  :scope img[src*="input-state-error"],
+  :scope img[src*="input-state-success"],
+  :scope img[src*="input-state-warning"] { filter: invert(1) hue-rotate(180deg); }
+
+}
