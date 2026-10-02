@@ -1114,6 +1114,13 @@
   },
   "ok": true
  },
+ "nuovi colori scuro: nessuna svg del modulo scura su fondo scuro (bandiere escluse; controllo positivo trovato)": {
+  "v": [
+   true,
+   []
+  ],
+  "ok": true
+ },
  "nuovi hover scuro: chip scelta": {
   "v": "rgb(218, 201, 0)",
   "ok": true
