@@ -205,9 +205,9 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 66 | 01/10 | Alternative al tratteggio per il disabled | ✓ | D |
 | 67 | 01/10 | L'euro sempre dopo la cifra | ✓ | — |
 | 68 | 01/10 | Niente campi lunghi per gli importi | ✓ | — |
-| 69a | 01/10 | Prefisso fisso e suffisso (variabile e fisso); compilabili in un campo separato | ◐ manca il suffisso/unità compilabile in un box a parte | P2 (§6) |
+| 69a | 01/10 | Prefisso fisso e suffisso (variabile e fisso); compilabili in un campo separato | ✓ HTML (peso + unità) · ○ Figma | D |
 | 69b | 01/10 | Autocomplete | ✓ | — |
-| 69c | 01/10 | Date/time picker: **periodo**, date evidenziate o disabilitate | ◐ manca il periodo (dal–al) | P2 (§6) |
+| 69c | 01/10 | Date/time picker: **periodo**, date evidenziate o disabilitate | ✓ HTML periodo libero (chip + Dal/Al); ○ periodo con disponibilità (calendario con intervallo) · ○ Figma | P2 · D |
 | 69d | 01/10 | «Altre idee»: casistiche non coperte | ◐ | P3 |
 | 70 | 01/10 | Togliere da Figma i riferimenti al CSS del kit, segnandoli | ✓ | regola |
 | 71 | 01/10 | Allineamento a sinistra o a destra nel campo, con fonti | ✓ | — |

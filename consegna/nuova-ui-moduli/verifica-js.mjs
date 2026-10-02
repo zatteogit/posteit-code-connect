@@ -162,6 +162,17 @@ try {
       ok('ricca: scrivendo le cifre dell’IBAN trova il conto', await pg.evaluate(() => [...document.getElementById(document.getElementById('st-r1').getAttribute('aria-controls')).querySelectorAll('[role=option] .tendina-titolo')].map(t => t.textContent)), ['Conto BancoPosta Più'])
       await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Enter')
       ok('ricca: la scelta scrive il titolo nel campo', await pg.evaluate(() => document.getElementById('st-r1').value), 'Conto BancoPosta Più')
+      // periodo: «Altro periodo» apre le due date; Al prima di Dal → errore solo su Al
+      ok('periodo: a riposo le date non ci sono', await pg.evaluate(() => document.getElementById('periodo-altro').hidden), true)
+      await pg.click('label[for=periodo-altro-scelta]')
+      ok('periodo: «Altro periodo» apre Dal e Al', await pg.evaluate(() => [document.getElementById('periodo-altro').hidden, document.getElementById('periodo-al').min]), [false, '2026-07-01'])
+      await pg.fill('#periodo-al', '2026-06-01'); await pg.dispatchEvent('#periodo-al', 'change')
+      ok('periodo: Al prima di Dal → errore solo su Al, il gruppo non diventa rosso', await pg.evaluate(() => [document.getElementById('periodo-al').closest('.form-group').classList.contains('has-error'), document.getElementById('periodo-dal').closest('.form-group').classList.contains('has-error'), document.getElementById('periodo-altro').querySelector('fieldset').classList.contains('has-error'), document.getElementById('periodo-al').getAttribute('aria-invalid')]), [true, false, false, 'true'])
+      await pg.fill('#periodo-al', '2026-09-30'); await pg.dispatchEvent('#periodo-al', 'change')
+      ok('periodo: data giusta → errore tolto', await pg.evaluate(() => [document.getElementById('periodo-al').closest('.form-group').classList.contains('has-error'), !!document.querySelector('.periodo-errore')]), [false, false])
+      await pg.click('label[for=periodo-30]')
+      ok('periodo: tornando a un periodo pronto le date si chiudono', await pg.evaluate(() => document.getElementById('periodo-altro').hidden), true)
+      ok('suffisso compilabile: unità in un box suo nella stessa riga del valore', await pg.evaluate(() => { const v = document.getElementById('peso-valore').closest('.form-group').getBoundingClientRect(), u = document.getElementById('peso-unita').closest('.form-group').getBoundingClientRect(); return [Math.round(v.top) === Math.round(u.top), u.left > v.right] }), [true, true])
       // caricamento asincrono
       ok('skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); return [t.closest('.form-group').classList.contains('is-caricamento'), t.getAttribute('aria-busy')] }), [false, null])
       await pg.fill('#ufficio', ''); await pg.click('#ufficio'); await pg.keyboard.type('ri'); await pg.waitForTimeout(100)

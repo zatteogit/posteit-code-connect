@@ -384,6 +384,44 @@
   "v": "Conto BancoPosta Più",
   "ok": true
  },
+ "periodo: a riposo le date non ci sono": {
+  "v": true,
+  "ok": true
+ },
+ "periodo: «Altro periodo» apre Dal e Al": {
+  "v": [
+   false,
+   "2026-07-01"
+  ],
+  "ok": true
+ },
+ "periodo: Al prima di Dal → errore solo su Al, il gruppo non diventa rosso": {
+  "v": [
+   true,
+   false,
+   false,
+   "true"
+  ],
+  "ok": true
+ },
+ "periodo: data giusta → errore tolto": {
+  "v": [
+   false,
+   false
+  ],
+  "ok": true
+ },
+ "periodo: tornando a un periodo pronto le date si chiudono": {
+  "v": true,
+  "ok": true
+ },
+ "suffisso compilabile: unità in un box suo nella stessa riga del valore": {
+  "v": [
+   true,
+   true
+  ],
+  "ok": true
+ },
  "skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura": {
   "v": [
    false,

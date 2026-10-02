@@ -610,6 +610,31 @@
             </div>
         </div>
         <div class="row">
+            <div class="col-sm-6">
+                <!-- Suffisso COMPILABILE (unità di misura): un box suo a destra, come il prefisso compilabile a sinistra.
+                     Il suffisso fisso (€, %) resta dentro il box del valore. -->
+                <fieldset class="form-fieldset-boxed">
+                    <legend>Peso del pacco</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="peso-valore">Peso</label>
+                            <input type="text" class="form-control" id="peso-valore" placeholder="" value="2,5" inputmode="decimal" autocomplete="off" aria-describedby="peso-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-prefix">
+                            <div class="select-wrapper">
+                                <label for="peso-unita" class="control-label stable">Unità</label>
+                                <select class="form-control" id="peso-unita">
+                                    <option value="kg" selected>kg</option>
+                                    <option value="g">g</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="peso-nota">Al massimo 30 kg</small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-sm-12">
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="note-ritiro">Note per l’ufficio (facoltativo)</label>
@@ -764,6 +789,58 @@
                             </div>
                         </div>
                     </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 4-ter. Periodo (date: periodi pronti + «Altro periodo») ===================== -->
+<!-- Regola delle date (C3b): per un periodo libero, prima i periodi pronti a chip; «Altro periodo» apre due date di sistema
+     Dal e Al. Il minimo di Al è Dal; se Al viene prima di Dal, l'errore è su Al. -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Movimenti da scaricare</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices" data-periodo="periodo-altro">
+                    <legend id="periodo-legenda">Periodo</legend>
+                    <div class="container-switch switch-boxed">
+                        <ul class="list-inline-basic mt-0">
+                            <li><label class="relative switch" for="periodo-30"><input type="radio" name="periodo" id="periodo-30" value="30" checked><span class="lever">Ultimi 30 giorni</span></label></li>
+                            <li><label class="relative switch" for="periodo-3m"><input type="radio" name="periodo" id="periodo-3m" value="3m"><span class="lever">Ultimi 3 mesi</span></label></li>
+                            <li><label class="relative switch" for="periodo-12m"><input type="radio" name="periodo" id="periodo-12m" value="12m"><span class="lever">Ultimi 12 mesi</span></label></li>
+                            <li><label class="relative switch" for="periodo-altro-scelta"><input type="radio" name="periodo" id="periodo-altro-scelta" value="altro" aria-controls="periodo-altro"><span class="lever">Altro periodo</span></label></li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row" id="periodo-altro" hidden>
+            <div class="col-sm-6">
+                <fieldset class="form-fieldset-boxed">
+                    <legend>Altro periodo</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label stable" for="periodo-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
+                                <input type="date" class="form-control" id="periodo-dal" value="2026-07-01" min="2025-10-02" max="2026-10-02" aria-describedby="periodo-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label stable" for="periodo-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
+                                <input type="date" class="form-control" id="periodo-al" value="2026-09-30" min="2026-07-01" max="2026-10-02" aria-describedby="periodo-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="periodo-nota">Al massimo 12 mesi indietro</small>
                 </fieldset>
             </div>
         </div>
@@ -1266,7 +1343,7 @@
 <h3 class="stati-titolo">Tendina ricca con autocomplete</h3>
 <div class="row">
 <div class="col-sm-6 col-lg-4">
-<p class="prova-titolo">vuota · scrivendo si filtra su nome e IBAN</p>
+<p class="prova-titolo">vuota · filtra su nome e IBAN</p>
 <div class="form-group form-group-abs form-group-boxed">
 <label class="control-label" for="st-r1">Conto da accreditare</label>
 <div class="input-group">
@@ -1414,7 +1491,7 @@
 </div>
 </div>
 <div class="col-sm-6 col-lg-4">
-<p class="prova-titolo">con il file · il cestino lo toglie</p>
+<p class="prova-titolo">con il file · cestino per toglierlo</p>
 <div class="form-group form-group-abs form-group-boxed is-pieno">
 <div class="input-upload">
 <label class="control-label stable" for="st-f2"><span>Documento d’identità</span></label>

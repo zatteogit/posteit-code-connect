@@ -123,7 +123,7 @@ RIGHE = [
         ('compilata', tendina_carta('st-c2', 'Come vuoi pagare', 'visa')),
     ]),
     ('Tendina ricca con autocomplete', [
-        ('vuota · scrivendo si filtra su nome e IBAN', ricca('st-r1', 'Conto da accreditare')),
+        ('vuota · filtra su nome e IBAN', ricca('st-r1', 'Conto da accreditare')),
         ('compilata', ricca('st-r2', 'Conto da accreditare', 'Conto BancoPosta Più')),
     ]),
     ('Campo misto (scrivi o scegli)', [
@@ -145,7 +145,7 @@ RIGHE = [
     ]),
     ('Caricamento file', [
         ('vuoto', file_('st-f1', 'Documento d’identità')),
-        ('con il file · il cestino lo toglie', file_('st-f2', 'Documento d’identità', 'carta-identita.pdf')),
+        ('con il file · cestino per toglierlo', file_('st-f2', 'Documento d’identità', 'carta-identita.pdf')),
     ]),
     ('Codice usa e getta', [
         ('vuoto', otp('st-o1')),

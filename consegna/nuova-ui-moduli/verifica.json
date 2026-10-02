@@ -1,52 +1,65 @@
 {
  "360": {
-  "campi": 64,
+  "campi": 68,
   "prob": [
-   "scroll orizzontale 366"
+   "scroll orizzontale 366",
+   "periodo-dal box alto 0.0",
+   "periodo-al box alto 0.0"
   ],
   "allin": {
    "switch": 48,
    "checkbox": 48
   },
-  "h": 13724.59375
+  "h": 14166.59375
  },
  "414": {
-  "campi": 64,
+  "campi": 68,
   "prob": [
-   "scroll orizzontale 420"
+   "scroll orizzontale 420",
+   "periodo-dal box alto 0.0",
+   "periodo-al box alto 0.0"
   ],
   "allin": {
    "switch": 48,
    "checkbox": 48
   },
-  "h": 13556.59375
+  "h": 13998.59375
  },
  "768": {
-  "campi": 64,
-  "prob": [],
+  "campi": 68,
+  "prob": [
+   "periodo-dal box alto 0.0",
+   "periodo-al box alto 0.0"
+  ],
   "allin": {
    "switch": 85,
    "checkbox": 85
   },
-  "h": 9660.59375
+  "h": 10032.59375
  },
  "1024": {
-  "campi": 64,
-  "prob": [],
+  "campi": 68,
+  "prob": [
+   "periodo-dal box alto 0.0",
+   "periodo-al box alto 0.0"
+  ],
   "allin": {
    "switch": 103,
    "checkbox": 103
   },
-  "h": 9568.59375
+  "h": 9948.59375
  },
  "1440": {
-  "campi": 64,
-  "prob": [],
+  "campi": 68,
+  "prob": [
+   "periodo-dal box alto 0.0",
+   "periodo-al box alto 0.0"
+  ],
   "allin": {
    "switch": 308,
    "checkbox": 308
   },
-  "h": 9056.59375
+  "h": 9436.59375
  },
  "fuoco": [
   "clic nome nessun focus ring",

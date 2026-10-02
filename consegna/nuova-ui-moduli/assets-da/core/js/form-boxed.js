@@ -944,6 +944,35 @@
     });
   }
 
+  /* Periodo [data-periodo="id del blocco «Altro periodo»"]: i chip coi periodi pronti; «Altro periodo» apre due date di
+     sistema Dal e Al. Al ha per minimo Dal; se viene prima, l'errore è su Al (non su Dal, che la persona ha appena scelto). */
+  function iniziaPeriodo(fs) {
+    var altro = document.getElementById(fs.dataset.periodo); if (!altro) return;
+    var dal = altro.querySelector('#periodo-dal'), al = altro.querySelector('#periodo-al');
+    function aggiorna() {
+      var aperto = !!fs.querySelector('input[value=altro]:checked');
+      if (aperto !== !altro.hidden) { altro.hidden = !aperto; annuncia(aperto ? 'Scegli le date del periodo' : ''); }
+    }
+    fs.addEventListener('change', aggiorna); aggiorna();
+    // errore solo sul box di Al: mettiErrore dentro un fieldset segnerebbe tutto il gruppo (è la regola della data in tre box)
+    var gAl = al.closest('.form-group'), msg = null, nota = altro.querySelector('.note');
+    function controlla() {
+      if (dal.value) al.min = dal.value;
+      var sbagliato = dal.value && al.value && al.value < dal.value;
+      if (sbagliato && !msg) {
+        msg = document.createElement('span'); msg.className = 'help-block periodo-errore'; msg.id = id('periodo-errore');
+        msg.textContent = 'La data di fine viene prima di quella di inizio'; nota.parentNode.insertBefore(msg, nota);
+        gAl.classList.add('has-error'); al.setAttribute('aria-invalid', 'true'); iconaEtichetta(etichetta(al), 'errore');
+        al.setAttribute('aria-describedby', msg.id + ' ' + (al.getAttribute('aria-describedby') || ''));
+        annuncia(msg.textContent);
+      } else if (!sbagliato && msg) {
+        msg.remove(); msg = null; gAl.classList.remove('has-error'); al.removeAttribute('aria-invalid'); iconaEtichetta(etichetta(al), null);
+        al.setAttribute('aria-describedby', (al.getAttribute('aria-describedby') || '').replace(/\S*periodo-errore\S*\s*/, '').trim());
+      }
+    }
+    dal.addEventListener('change', controlla); al.addEventListener('change', controlla);
+  }
+
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);
     $$('textarea[data-contatore]').forEach(iniziaContatore);
@@ -953,6 +982,7 @@
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
     $$('[data-carica]').forEach(iniziaCarica);
+    $$('fieldset[data-periodo]').forEach(iniziaPeriodo);
     $$('input[data-salva-subito]').forEach(iniziaSalvaSubito);
     $$('[data-togli-file]').forEach(iniziaTogliFile);
     $$('[data-tendina]').forEach(iniziaTendina);

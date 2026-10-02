@@ -1200,3 +1200,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   .form-otp-boxed:not(.has-error, .has-warning) .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61 !important; }
   .calendario-giorno:hover:not([aria-selected=true], [aria-disabled=true]) { background: #f5f5f7; }
 }
+
+/* periodo: l'errore di «Al» sotto la riga, rosso come gli altri messaggi d'errore; la legenda resta nera */
+.form-fieldset-boxed > .help-block.periodo-errore { color: #ba1b1b; margin-bottom: 0; }   /* stessa posizione della nota del gruppo */
+.form-fieldset-boxed > .periodo-errore + .note { margin-top: 0.25rem; }
