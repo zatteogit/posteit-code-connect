@@ -17,6 +17,10 @@
   "v": "Controlla 5 campi",
   "ok": true
  },
+ "axe dopo l’invio": {
+  "v": [],
+  "ok": true
+ },
  "link del riepilogo → campo": {
   "v": "cognome",
   "ok": true
@@ -38,6 +42,10 @@
   "v": "Rieti",
   "ok": true
  },
+ "axe elenco aperto": {
+  "v": [],
+  "ok": true
+ },
  "1024 autocomplete: Invio sceglie e chiude": {
   "v": [
    "Rieti",
@@ -56,6 +64,10 @@
    "modale": "true",
    "titolo": "Ottobre 2026"
   },
+  "ok": true
+ },
+ "axe calendario aperto": {
+  "v": [],
   "ok": true
  },
  "1024 calendario: freccia destra = giorno dopo": {
@@ -262,12 +274,52 @@
   ],
   "ok": true
  },
+ "IBAN: maiuscolo mentre si scrive, la nota conta, nessun errore a metà": {
+  "v": [
+   "60X0542811",
+   "10 di 25 caratteri dopo IT",
+   false
+  ],
+  "ok": true
+ },
+ "IBAN: completo e giusto → verde (spazi tolti)": {
+  "v": [
+   "60X0542811101000000123456",
+   true,
+   "IBAN valido"
+  ],
+  "ok": true
+ },
+ "IBAN: completo ma con una cifra sbagliata → rosso subito": {
+  "v": [
+   true,
+   false,
+   "L’IBAN non torna: controlla le cifre"
+  ],
+  "ok": true
+ },
+ "password: requisiti che si spuntano mentre si scrive": {
+  "v": [
+   true,
+   false,
+   true
+  ],
+  "ok": true
+ },
+ "password: tutti i requisiti": {
+  "v": true,
+  "ok": true
+ },
  "valido: cambiando il valore si tolgono conferma e icona": {
   "v": [
    false,
    false,
    false
   ],
+  "ok": true
+ },
+ "axe fine": {
+  "v": [],
   "ok": true
  },
  "414 autocomplete: elenco aperto con voci": {

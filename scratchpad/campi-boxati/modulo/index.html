@@ -219,7 +219,7 @@ header, .content { overflow-x: clip; }
                         </span>
                         Codice fiscale</label>
                     <input type="text" class="form-control" id="codice-fiscale" placeholder="" value="RSSMRA80A01H50"
-                        maxlength="16" autocomplete="off" spellcheck="false" required data-lunghezza="16"
+                        maxlength="16" autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo required data-lunghezza="16"
                         data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri" aria-invalid="true" aria-describedby="codice-fiscale-errore">
                     <span class="help-block" id="codice-fiscale-errore">Il codice fiscale deve avere 16 caratteri</span>
                 </div>
@@ -503,10 +503,13 @@ header, .content { overflow-x: clip; }
                     <label class="control-label" for="iban">IBAN</label>
                     <div class="input-group">
                         <div class="input-group-addon">IT</div>
-                        <input type="text" class="form-control" id="iban" placeholder="" maxlength="25"
-                            autocomplete="off" spellcheck="false" aria-describedby="iban-nota">
+                        <input type="text" class="form-control" id="iban" placeholder="" maxlength="31"
+                            autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo data-iban="IT"
+                            aria-describedby="iban-nota">
                     </div>
-                    <small class="note" id="iban-nota">25 caratteri dopo IT, senza spazi</small>
+                    <!-- Feedback mentre si scrive: la nota conta i caratteri; a IBAN completo il controllo delle cifre (mod 97) dice
+                         subito se torna (verde) o no (rosso). Prima di completarlo, nessun errore. Maiuscolo automatico; gli spazi si tolgono. -->
+                    <small class="note" id="iban-nota">25 caratteri dopo IT</small>
                     <!-- Aiuto fuori dal box (consiglio del 02/10): nota sempre visibile e, se serve di più, un link sotto il campo che
                          apre la spiegazione (W3C APG Disclosure). Niente «i» cliccabile dentro il box. -->
                     <button type="button" class="aiuto-campo" aria-expanded="false" aria-controls="iban-aiuto">Dove trovo l’IBAN?</button>
@@ -518,7 +521,7 @@ header, .content { overflow-x: clip; }
                     <label class="control-label" for="codice-sconto">Codice sconto (facoltativo)</label>
                     <div class="input-group">
                         <input type="text" class="form-control" id="codice-sconto" placeholder="" value="BENVENUTO10"
-                            autocomplete="off" spellcheck="false" aria-describedby="codice-sconto-nota">
+                            autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo aria-describedby="codice-sconto-nota">
                         <div class="input-group-addon">
                             <button type="button" class="btn-addon-text" aria-controls="codice-sconto"
                                 data-codice-sconto="codice-sconto-nota" data-codici-validi="BENVENUTO10">Applica</button>
@@ -981,12 +984,18 @@ header, .content { overflow-x: clip; }
                     <label for="password" class="control-label">Crea una password</label>
                     <div class="input-group">
                         <input type="password" class="form-control" id="password" placeholder=""
-                            autocomplete="new-password" aria-describedby="password-nota">
+                            autocomplete="new-password" aria-describedby="password-nota password-requisiti" data-requisiti="password-requisiti">
                         <div class="input-group-addon">
                             <button type="button" class="btn-addon-text" data-mostra-password="password" aria-controls="password" aria-pressed="false">Mostra</button>
                         </div>
                     </div>
-                    <small class="note" id="password-nota">Almeno 8 caratteri, con una maiuscola e un numero</small>
+                    <small class="note" id="password-nota">Deve avere:</small>
+                    <!-- Feedback mentre si scrive: i requisiti si spuntano uno alla volta (testo e segno, non solo colore). -->
+                    <ul class="requisiti" id="password-requisiti">
+                        <li data-regola="lunghezza:8">almeno 8 caratteri</li>
+                        <li data-regola="maiuscola">una lettera maiuscola</li>
+                        <li data-regola="numero">un numero</li>
+                    </ul>
                 </div>
             </div>
         </div>

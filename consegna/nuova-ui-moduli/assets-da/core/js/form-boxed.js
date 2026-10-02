@@ -598,7 +598,7 @@
   // Un esito valido vale per il valore verificato: se il valore cambia, conferma verde e icona si tolgono.
   document.addEventListener('input', function (e) {
     var c = e.target;
-    if (!c.matches || !c.matches('.form-group-boxed .form-control') || c.readOnly) return;
+    if (!c.matches || !c.matches('.form-group-boxed .form-control') || c.readOnly || c.hasAttribute('data-iban')) return;   // l'IBAN governa da sé il proprio esito
     var g = c.closest('.form-group');
     if (g && g.classList.contains('has-success')) togliValido(c);
   });
@@ -751,6 +751,69 @@
     b.setAttribute('aria-expanded', apri ? 'true' : 'false'); t.hidden = !apri;
   });
 
+  /* ------------------------------------------------------------------------
+     Maiuscolo sui codici (IBAN, codice fiscale, codici sconto): [data-maiuscolo]
+     converte mentre si scrive, senza spostare il cursore. Il CSS da solo non basta:
+     il valore inviato resterebbe minuscolo. autocapitalize="characters" nel markup
+     fa partire in maiuscolo la tastiera del telefono.
+     ------------------------------------------------------------------------ */
+  document.addEventListener('input', function (e) {
+    var c = e.target; if (!c.matches || !c.matches('input[data-maiuscolo]')) return;
+    var v = c.value.toUpperCase(); if (v === c.value) return;
+    var a = c.selectionStart, b = c.selectionEnd; c.value = v;
+    try { c.setSelectionRange(a, b); } catch (x) { /* type che non lo consentono */ }
+  }, true);
+
+  /* ------------------------------------------------------------------------
+     Feedback mentre si scrive (02/10, linea GOV.UK): aiuti sì, errori solo su un
+     valore finito.
+     IBAN [data-iban="IT"]: gli spazi si tolgono; la nota conta i caratteri; a IBAN
+     completo il controllo delle cifre (mod 97, ISO 13616) dà subito verde o rosso.
+     ------------------------------------------------------------------------ */
+  var IBAN_LUNGHEZZE = { IT: 25 };   // caratteri dopo il codice del paese
+  function ibanTorna(paese, resto) {
+    var s = (resto.slice(2) + paese + resto.slice(0, 2)).replace(/[A-Z]/g, function (l) { return String(l.charCodeAt(0) - 55); });
+    var r = 0; for (var i = 0; i < s.length; i += 7) r = parseInt(String(r) + s.slice(i, i + 7), 10) % 97;
+    return r === 1;
+  }
+  function iniziaIban(c) {
+    var paese = c.dataset.iban, L = IBAN_LUNGHEZZE[paese] || 25;
+    var nota = document.getElementById((c.getAttribute('aria-describedby') || '').split(' ')[0]);
+    var base = nota ? nota.textContent : '', esito = '';
+    c.addEventListener('input', function () {
+      var p = c.selectionStart, v = c.value, senza = v.replace(/\s+/g, '');
+      if (senza !== v) { var tolti = v.slice(0, p).length - v.slice(0, p).replace(/\s+/g, '').length; c.value = senza; try { c.setSelectionRange(p - tolti, p - tolti); } catch (x) {} }
+      var n = c.value.length;
+      if (nota) nota.textContent = n ? n + ' di ' + L + ' caratteri dopo ' + paese : base;
+      if (n < L) { if (esito) { togliErrore(c); togliValido(c); esito = ''; } return; }
+      var e2 = n > L ? 'lungo' : (/^\d{2}[A-Z]\d{10}[0-9A-Z]{12}$/.test(c.value) && ibanTorna(paese, c.value) ? 'ok' : 'no');
+      if (e2 === esito) return; esito = e2;
+      if (e2 === 'ok') { togliErrore(c); mettiValido(c, 'IBAN valido'); annuncia('IBAN valido'); }
+      else { togliValido(c); mettiErrore(c, e2 === 'lungo' ? 'Dopo ' + paese + ' l’IBAN ha ' + L + ' caratteri: ne hai scritti ' + n : 'L’IBAN non torna: controlla le cifre'); }
+    });
+  }
+
+  /* Requisiti della password [data-requisiti]: ogni voce si spunta quando è
+     rispettata (segno + testo nascosto «fatto»/«da fare»); quando lo sono tutti, si
+     annuncia una volta. Nessun errore mentre si scrive. */
+  function iniziaRequisiti(c) {
+    var lista = document.getElementById(c.dataset.requisiti); if (!lista) return;
+    var voci = $$('li[data-regola]', lista), tutti = false;
+    voci.forEach(function (li) { var s = document.createElement('span'); s.className = 'sr-only stato'; s.textContent = ': da fare'; li.appendChild(s); });
+    function prova(regola, v) {
+      var p = regola.split(':');
+      if (p[0] === 'lunghezza') return v.length >= +p[1];
+      if (p[0] === 'maiuscola') return /[A-ZÀ-Ý]/.test(v);
+      if (p[0] === 'numero') return /\d/.test(v);
+      return false;
+    }
+    c.addEventListener('input', function () {
+      var ok = 0;
+      voci.forEach(function (li) { var f = prova(li.dataset.regola, c.value); li.classList.toggle('is-fatto', f); li.querySelector('.stato').textContent = f ? ': fatto' : ': da fare'; if (f) ok++; });
+      var ora = ok === voci.length; if (ora && !tutti) annuncia('La password rispetta tutti i requisiti'); tutti = ora;
+    });
+  }
+
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);
     $$('textarea[data-contatore]').forEach(iniziaContatore);
@@ -760,6 +823,8 @@
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
     $$('[data-tendina]').forEach(iniziaTendina);
+    $$('input[data-iban]').forEach(iniziaIban);
+    $$('input[data-requisiti]').forEach(iniziaRequisiti);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();
