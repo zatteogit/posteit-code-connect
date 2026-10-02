@@ -15,6 +15,10 @@
      input[data-decimali]           due decimali all'uscita dal campo
      .box-messages-dismiss          chiude il messaggio e sposta il focus
      [data-cancella]                svuota il campo
+     [data-validazione-propria]     controllo che si valida da sé (v. registraValidazione)
+     controlli del 02/10 (in coda al file): [data-ricerca-pagina], fieldset[data-indirizzo], [data-filtri],
+     [data-stepper], [data-cursore], [data-segmentato], fieldset[data-intervallo], fieldset[data-scadenza],
+     [data-scelta-multipla], .otp-reinvio, input[data-otp-unico]
    ========================================================================== */
 (function () {
   'use strict';
@@ -28,7 +32,8 @@
   })();
   var ICONE = {
     errore: BASE + 'app/generic/img/input-state-error.svg',
-    valido: BASE + 'app/generic/img/input-state-success.svg'
+    valido: BASE + 'app/generic/img/input-state-success.svg',
+    attenzione: BASE + 'app/generic/img/input-state-warning.svg'
   };
   var SPRITE = BASE + 'core/img/iconset/sprite.svg';
   var uid = 0;
@@ -75,7 +80,7 @@
     $$('.icon', l).forEach(function (ic) { if (ic.hasAttribute('data-stato') || ic.querySelector('img[src*="input-state-"]')) ic.remove(); });
     if (!tipo) return;
     var s = document.createElement('span'); s.className = 'icon'; s.setAttribute('data-stato', tipo);
-    var i = document.createElement('img'); i.src = ICONE[tipo]; i.alt = tipo === 'errore' ? 'Errore:' : 'Valido:';
+    var i = document.createElement('img'); i.src = ICONE[tipo]; i.alt = { errore: 'Errore:', valido: 'Valido:', attenzione: 'Attenzione:' }[tipo];
     s.appendChild(i); l.insertBefore(s, l.firstChild);
   }
   function mettiErrore(campo, messaggio) {
@@ -137,6 +142,36 @@
      Si valida all'INVIO; dopo il primo invio, ogni campo sbagliato si
      ricontrolla quando si esce, così l'errore sparisce appena è corretto.
      ------------------------------------------------------------------------ */
+  /* Controlli che si validano da sé [data-validazione-propria] (intervallo, scadenza, «Altro periodo», stepper,
+     cursore, selezione multipla): hanno regole e messaggi loro, quindi la validazione del modulo NON li ricontrolla
+     (all'uscita dal campo li considererebbe corretti e cancellerebbe i loro errori). All'invio chiede al controllo
+     i suoi errori con la funzione registrata qui: function (invio) → [{ campo, testo }], e li mette nel riepilogo
+     nell'ordine della pagina; il controllo, mentre si corregge, aggiorna o toglie la sua voce con riepilogoCampo(). */
+  var validatori = new Map();
+  function propria(c) { return c.closest && c.closest('[data-validazione-propria]'); }
+  function registraValidazione(contenitore, fn) { contenitore.setAttribute('data-validazione-propria', ''); validatori.set(contenitore, fn); }
+  function riepilogoDi(el) { var f = el && el.closest && el.closest('form'); return f && f.querySelector('[data-riepilogo-errori]'); }
+  function contaRiepilogo(riepilogo) {
+    var titolo = riepilogo.querySelector('[data-riepilogo-titolo]'), n = $$('li', riepilogo).length;
+    if (titolo) titolo.textContent = n === 1 ? 'Controlla 1 campo' : 'Controlla ' + n + ' campi';
+    return n;
+  }
+  // Corretto un campo, la sua voce esce dal riepilogo e il conteggio scende; all'ultima il riepilogo si chiude.
+  function togliDalRiepilogo(c) {
+    var riepilogo = riepilogoDi(c);
+    if (!riepilogo || riepilogo.hidden || !c || !c.id) return;
+    var a = riepilogo.querySelector('a[href="#' + c.id + '"]'); if (!a) return;
+    var li = a.closest('li'), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (li.classList.contains('esce')) return;
+    function via() { li.remove(); if (!contaRiepilogo(riepilogo)) { riepilogo.hidden = true; annuncia('Tutti i campi sono a posto'); } }
+    if (fermo) via(); else { li.classList.add('esce'); setTimeout(via, 150); }   // la voce sfuma prima di uscire
+  }
+  // per i controlli che si validano da sé: testo → aggiorna la voce del campo (se c'è); vuoto → la toglie
+  function riepilogoCampo(c, testo) {
+    if (!testo) { togliDalRiepilogo(c); return; }
+    var r = riepilogoDi(c), a = r && !r.hidden && c.id && r.querySelector('a[href="#' + c.id + '"]');
+    if (a && a.textContent !== testo) a.textContent = testo;
+  }
   function nomeCampo(c) {
     var l = etichetta(c), fs = c.closest('.form-fieldset-boxed, fieldset.form-choices');
     var lg = fs && fs.querySelector('legend');
@@ -182,23 +217,16 @@
       li.innerHTML = '<svg class="riepilogo-freccia" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#001b-arrow-forward-m"></use></svg>';
       li.appendChild(a); return li;
     }
-    function contaRiepilogo() {
-      var titolo = riepilogo.querySelector('[data-riepilogo-titolo]'), n = $$('li', riepilogo).length;
-      if (titolo) titolo.textContent = n === 1 ? 'Controlla 1 campo' : 'Controlla ' + n + ' campi';
-      return n;
-    }
-    // Corretto un campo, la sua voce esce dal riepilogo e il conteggio scende; all'ultima il riepilogo si chiude.
-    function togliDalRiepilogo(c) {
-      if (!riepilogo || riepilogo.hidden || !c || !c.id) return;
-      var a = riepilogo.querySelector('a[href="#' + c.id + '"]'); if (!a) return;
-      var li = a.closest('li'), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function via() { li.remove(); if (!contaRiepilogo()) { riepilogo.hidden = true; annuncia('Tutti i campi sono a posto'); } }
-      if (fermo) via(); else { li.classList.add('esce'); setTimeout(via, 150); }   // la voce sfuma prima di uscire
-    }
     form.addEventListener('submit', function (e) {
       inviato = true;
       var errori = [], visti = [];
       $$('input, select, textarea', form).forEach(function (c) {
+        var p = propria(c);
+        if (p) {   // controllo che si valida da sé: una domanda sola, al suo primo campo (l'ordine resta quello della pagina)
+          if (visti.indexOf(p) >= 0) return; visti.push(p);
+          var fn = validatori.get(p); if (fn) (fn(true) || []).forEach(function (x) { errori.push(x); });
+          return;
+        }
         if (c.disabled || c.type === 'hidden' || c.type === 'file' || c.tabIndex === -1) return;
         var fs = c.closest('.form-fieldset-boxed');
         if (fs && visti.indexOf(fs) >= 0) return;
@@ -214,7 +242,7 @@
       if (!errori.length) { riepilogo.hidden = true; return; }        // nessun errore: il modulo si invia
       e.preventDefault();
       errori.forEach(function (x) { lista.appendChild(voceRiepilogo(x.campo.id, x.testo)); });
-      contaRiepilogo();
+      contaRiepilogo(riepilogo);
       riepilogo.hidden = false;
       riepilogo.focus();
       riepilogo.scrollIntoView({ block: 'start' });
@@ -227,11 +255,11 @@
     });
     form.addEventListener('focusout', function (e) {
       var c = e.target;
-      if (!inviato || !c.matches || !c.matches('input, select, textarea')) return;
+      if (!inviato || !c.matches || !c.matches('input, select, textarea') || propria(c)) return;
       if (c.getAttribute('aria-invalid') === 'true' || c.closest('.has-error')) valuta(c);
     });
     form.addEventListener('change', function (e) {
-      if (inviato && e.target.type === 'checkbox' && e.target.getAttribute('aria-invalid') === 'true') valuta(e.target);
+      if (inviato && e.target.type === 'checkbox' && e.target.getAttribute('aria-invalid') === 'true' && !propria(e.target)) valuta(e.target);
     });
   }
 
@@ -1128,6 +1156,7 @@
         c.setAttribute('aria-describedby', m.id + ' ' + (c.getAttribute('aria-describedby') || ''));
       }
       if (testo && m.textContent !== testo) { m.textContent = testo; annuncia(testo); }
+      riepilogoCampo(c, testo);
       if (!testo && m) {
         m.remove(); msg.delete(c); g.classList.remove('has-error'); c.removeAttribute('aria-invalid'); iconaEtichetta(etichetta(c), null);
         c.setAttribute('aria-describedby', (c.getAttribute('aria-describedby') || '').replace(/\S*periodo-errore\S*\s*/, '').trim());
@@ -1152,6 +1181,12 @@
     [dal, al].forEach(function (c) {
       c.addEventListener('change', controlla);
       c.addEventListener('input', function () { if (msg.size) controlla(); });   // l'errore sparisce appena la data torna giusta
+    });
+    // si valida da sé: la validazione del modulo non tocca Dal e Al; all'invio (con «Altro periodo» aperto) chiede qui
+    registraValidazione(dal.closest('fieldset') || altro, function () {
+      if (altro.hidden) return [];
+      controlla();
+      return [dal, al].filter(function (c) { return msg.has(c); }).map(function (c) { return { campo: c, testo: msg.get(c).textContent }; });
     });
   }
 
@@ -1190,6 +1225,1232 @@
     });
   }
 
+  /* ========================================================================
+     RICERCA E INDIRIZZO (02/10, integrato da nuovi/ricerca). IN PROVA. Riusa l'autocomplete (data-autocomplete,
+     evento autocomplete:scelta), la × [data-cancella] e la validazione all'invio (required, pattern, data-errore-*).
+       [data-ricerca-pagina]    barra di ricerca della pagina: «Cerca», Invio e la scelta di un suggerimento avviano la
+                                ricerca; dentro un <form role="search"> il form si invia, altrimenti l'esito si scrive
+                                sotto la barra (pagina di prova)
+       fieldset[data-indirizzo] indirizzo: ricerca + campi (GOV.UK «Addresses»); la scelta compila Via e civico, CAP,
+                                Comune, Provincia; «Inseriscilo a mano» apre i campi vuoti
+       [data-filtri]            filtri a chip: conteggio dei risultati, filtri applicati rimovibili, «Azzera filtri»
+     Ogni blocco si accende una volta sola (data-ricerca-pronto).
+     ======================================================================== */
+  var Ricerca = (function () {
+    function normalizzaR(s) { return normalizza(String(s || '')).trim(); }
+    function leggiJson(chi) {
+      var el = chi && document.getElementById(chi);
+      if (!el) return [];
+      try { return JSON.parse(el.textContent); } catch (e) { return []; }
+    }
+    function una(el) {   // idempotente: un blocco già acceso non si riaccende
+      if (el.hasAttribute('data-ricerca-pronto')) return false;
+      el.setAttribute('data-ricerca-pronto', ''); return true;
+    }
+    // l'annuncio passa da vuoto a pieno, così due annunci uguali di fila si sentono tutti e due
+    function annunciaIn(regione, testo) {
+      if (!regione) return;
+      regione.textContent = '';
+      setTimeout(function () { regione.textContent = testo; }, 60);
+    }
+
+    /* La scelta di un suggerimento: l'autocomplete di form-boxed.js emette sul campo «autocomplete:scelta» con
+       detail.voce (la voce così come sta nei dati: qui {testo, dettaglio, via, cap, comune, provincia}) e detail.indice,
+       dopo aver scritto il titolo nel campo e chiuso l'elenco. */
+    var SCELTA = 'autocomplete:scelta';
+
+    /* ------------------------------------------------------------------------
+       1. Barra di ricerca della pagina
+       ------------------------------------------------------------------------ */
+    function iniziaRicercaPagina(r) {
+      if (!una(r)) return;
+      var c = r.querySelector('input[type=search], input.form-control');
+      var avvia = r.querySelector('[data-ricerca-avvia]');
+      var esito = r.querySelector('.ricerca-esito');
+      var indice = leggiJson(r.getAttribute('data-ricerca-pagina'));
+      var form = r.tagName === 'FORM' ? r : null;   // nella pagina vera: <form role="search" action="…">
+
+      function cerca() {
+        var q = c.value.trim();
+        if (form) { if (q) form.requestSubmit ? form.requestSubmit() : form.submit(); else c.focus(); return; }
+        if (!esito) return;
+        if (!q) { esito.textContent = 'Scrivi che cosa cerchi'; c.focus(); return; }
+        // pagina di prova: si conta sull'indice dei suggerimenti, che fa da elenco dei contenuti
+        var n = normalizzaR(q), parole = n.split(/\s+/);
+        var trovati = indice.filter(function (v) {
+          var t = normalizzaR(v.testo + ' ' + (v.dettaglio || ''));
+          return parole.every(function (p) { return t.indexOf(p) >= 0; });
+        }).length;
+        annunciaIn(esito, trovati
+          ? (trovati === 1 ? '1 risultato' : trovati + ' risultati') + ' per «' + q + '»'
+          : 'Nessun risultato per «' + q + '». Controlla come l’hai scritto o prova con altre parole');
+      }
+      if (avvia) avvia.addEventListener('click', cerca);
+      // Invio: se l'autocomplete l'ha già usato (opzione attiva) non si fa niente qui; altrimenti si cerca il testo
+      // scritto. Dentro il modulo Invio non deve inviare il modulo intero.
+      c.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.defaultPrevented) return;
+        e.preventDefault(); cerca();
+      });
+      // la scelta di un suggerimento avvia subito la ricerca: il suggerimento è già una domanda completa
+      c.addEventListener(SCELTA, cerca);
+      // svuotato il campo, l'esito di prima non vale più
+      c.addEventListener('input', function () { if (!c.value && esito) esito.textContent = ''; });
+      var canc = r.querySelector('[data-cancella]');
+      if (canc) canc.addEventListener('click', function () { if (esito) esito.textContent = ''; });
+    }
+
+    /* ------------------------------------------------------------------------
+       2. Indirizzo: ricerca + campi
+       ------------------------------------------------------------------------ */
+    var PROVINCE = {
+      AG: 'Agrigento', AL: 'Alessandria', AN: 'Ancona', AO: 'Aosta', AP: 'Ascoli Piceno', AQ: 'L’Aquila', AR: 'Arezzo', AT: 'Asti',
+      AV: 'Avellino', BA: 'Bari', BG: 'Bergamo', BI: 'Biella', BL: 'Belluno', BN: 'Benevento', BO: 'Bologna', BR: 'Brindisi',
+      BS: 'Brescia', BT: 'Barletta-Andria-Trani', BZ: 'Bolzano', CA: 'Cagliari', CB: 'Campobasso', CE: 'Caserta', CH: 'Chieti',
+      CL: 'Caltanissetta', CN: 'Cuneo', CO: 'Como', CR: 'Cremona', CS: 'Cosenza', CT: 'Catania', CZ: 'Catanzaro', EN: 'Enna',
+      FC: 'Forlì-Cesena', FE: 'Ferrara', FG: 'Foggia', FI: 'Firenze', FM: 'Fermo', FR: 'Frosinone', GE: 'Genova', GO: 'Gorizia',
+      GR: 'Grosseto', IM: 'Imperia', IS: 'Isernia', KR: 'Crotone', LC: 'Lecco', LE: 'Lecce', LI: 'Livorno', LO: 'Lodi', LT: 'Latina',
+      LU: 'Lucca', MB: 'Monza e Brianza', MC: 'Macerata', ME: 'Messina', MI: 'Milano', MN: 'Mantova', MO: 'Modena', MS: 'Massa-Carrara',
+      MT: 'Matera', NA: 'Napoli', NO: 'Novara', NU: 'Nuoro', OR: 'Oristano', PA: 'Palermo', PC: 'Piacenza', PD: 'Padova',
+      PE: 'Pescara', PG: 'Perugia', PI: 'Pisa', PN: 'Pordenone', PO: 'Prato', PR: 'Parma', PT: 'Pistoia', PU: 'Pesaro e Urbino',
+      PV: 'Pavia', PZ: 'Potenza', RA: 'Ravenna', RC: 'Reggio Calabria', RE: 'Reggio Emilia', RG: 'Ragusa', RI: 'Rieti', RM: 'Roma',
+      RN: 'Rimini', RO: 'Rovigo', SA: 'Salerno', SI: 'Siena', SO: 'Sondrio', SP: 'La Spezia', SR: 'Siracusa', SS: 'Sassari',
+      SU: 'Sud Sardegna', SV: 'Savona', TA: 'Taranto', TE: 'Teramo', TN: 'Trento', TO: 'Torino', TP: 'Trapani', TR: 'Terni',
+      TS: 'Trieste', TV: 'Treviso', UD: 'Udine', VA: 'Varese', VB: 'Verbano-Cusio-Ossola', VC: 'Vercelli', VE: 'Venezia',
+      VI: 'Vicenza', VR: 'Verona', VT: 'Viterbo', VV: 'Vibo Valentia'
+    };
+    var SIGLE = Object.keys(PROVINCE);
+    // il browser può compilare la provincia col nome intero («Rieti», «RIETI» dopo data-maiuscolo): si porta alla sigla
+    function siglaProvincia(v) {
+      var n = normalizzaR(v).replace(/[’']/g, '');
+      if (!n) return '';
+      if (n.length === 2 && PROVINCE[n.toUpperCase()]) return n.toUpperCase();
+      for (var i = 0; i < SIGLE.length; i++) if (normalizzaR(PROVINCE[SIGLE[i]]).replace(/[’']/g, '') === n) return SIGLE[i];
+      return String(v).trim();
+    }
+
+    // Toglie lo stato d'errore messo dalla validazione del modulo su un campo, e la sua voce nel riepilogo
+    function pulisciErrore(campo) {
+      if (!campo.closest('.form-group').classList.contains('has-error')) return;
+      togliErrore(campo); togliDalRiepilogo(campo);
+    }
+
+    function iniziaIndirizzo(fs) {
+      if (!una(fs)) return;
+      var gruppoCerca = fs.querySelector('.indirizzo-cerca');
+      var cerca = gruppoCerca && gruppoCerca.querySelector('input.form-control');
+      var aMano = fs.querySelector('.indirizzo-a-mano');
+      var blocco = fs.querySelector('.indirizzo-campi');
+      var campi = {};
+      $$('[data-indirizzo-campo]', fs).forEach(function (c) { campi[c.getAttribute('data-indirizzo-campo')] = c; });
+      var tutti = Object.keys(campi).map(function (k) { return campi[k]; });
+      var stato = document.createElement('span'); stato.className = 'sr-only'; stato.setAttribute('role', 'status');
+      fs.appendChild(stato);
+
+      // regole che il markup non porta (l'elenco delle sigle sarebbe lungo da scrivere in ogni pagina)
+      if (campi.provincia) {
+        campi.provincia.setAttribute('pattern', SIGLE.join('|'));
+        campi.provincia.addEventListener('change', function () { campi.provincia.value = siglaProvincia(campi.provincia.value); });
+      }
+      if (campi.cap) campi.cap.addEventListener('change', function () { campi.cap.value = campi.cap.value.replace(/\s/g, ''); });
+
+      if (!gruppoCerca || !cerca || !blocco) return;   // solo campi (es. la risposta del server con un errore)
+
+      function apriCampi() {
+        blocco.hidden = false;
+        tutti.forEach(function (c) { c.disabled = false; });
+        cerca.required = false;
+        pulisciErrore(cerca);
+        if (aMano) { aMano.setAttribute('aria-expanded', 'true'); aMano.hidden = true; }
+      }
+      function chiudiCampi() {
+        blocco.hidden = true;
+        tutti.forEach(function (c) { c.disabled = true; });   // nascosti: non si inviano e la validazione li salta
+        cerca.required = true;                                 // finché non c'è un indirizzo, serve la ricerca
+        if (aMano) { aMano.setAttribute('aria-expanded', 'false'); aMano.hidden = false; }
+      }
+      function compila(v) {
+        ['via', 'cap', 'comune', 'provincia'].forEach(function (k) {
+          if (!campi[k]) return;
+          campi[k].value = v[k] || '';
+          pulisciErrore(campi[k]);
+          campi[k].dispatchEvent(new Event('input', { bubbles: true }));   // l'etichetta del kit sale col valore
+        });
+      }
+
+      gruppoCerca.hidden = false;
+      var pieni = tutti.some(function (c) { return c.value.trim(); }) || fs.querySelector('.indirizzo-campi .has-error');
+      if (pieni) apriCampi(); else chiudiCampi();
+
+      cerca.addEventListener(SCELTA, function (e) {
+        var v = e.detail && e.detail.voce;
+        if (!v || typeof v !== 'object') return;
+        apriCampi(); compila(v);
+        // il focus resta nella ricerca (si può cambiare idea); il lettore di schermo sente dove sono andati i dati
+        annunciaIn(stato, 'Indirizzo inserito nei campi qui sotto: ' + v.via + ', ' + v.cap + ' ' + v.comune + ' ' + v.provincia + '. Controllalo prima di continuare');
+      });
+      // Invio senza un'opzione attiva: dentro il modulo non deve inviare tutto, e non c'è niente da scegliere
+      cerca.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.defaultPrevented) return;
+        e.preventDefault();
+        if (cerca.value.trim()) annunciaIn(stato, 'Scegli un indirizzo dall’elenco con le frecce, oppure inseriscilo a mano');
+      });
+      if (aMano) aMano.addEventListener('click', function () {
+        apriCampi(); compila({});
+        (campi.via || tutti[0]).focus();
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       3. Filtri a chip
+       ------------------------------------------------------------------------ */
+    var GIORNO = 86400000;
+    function daIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+    function euro(n) {
+      var s = Math.abs(n).toFixed(2).split('.'), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return (n < 0 ? '−' : '+') + i + ',' + s[1] + ' €';
+    }
+    function dataBreve(s) { var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+    function iniziaFiltri(sez) {
+      if (!una(sez)) return;
+      var dati = leggiJson(sez.getAttribute('data-filtri'));
+      var oggi = sez.getAttribute('data-filtri-oggi') ? daIso(sez.getAttribute('data-filtri-oggi')) : new Date();
+      var tipi = $$('input[type=checkbox]', sez), periodi = $$('input[type=radio]', sez);
+      var partenza = periodi.filter(function (r) { return r.hasAttribute('data-filtro-partenza'); })[0] || periodi[0];
+      var applicati = sez.querySelector('.filtri-applicati'), elenco = sez.querySelector('.filtri-applicati-elenco');
+      var quanti = sez.querySelector('[data-filtri-quanti]'), azzera = sez.querySelector('.filtri-azzera');
+      var conteggio = sez.querySelector('[data-filtri-conteggio]'), annuncio = sez.querySelector('[data-filtri-annuncio]');
+      var risultati = sez.querySelector('.filtri-risultati');
+      var timer;
+      function etichettaDi(i) { var l = i.closest('label'); return l ? l.querySelector('.lever').textContent.trim() : i.value; }
+
+      function filtrati() {
+        var scelti = tipi.filter(function (t) { return t.checked; }).map(function (t) { return t.value; });
+        var p = periodi.filter(function (r) { return r.checked; })[0], giorni = p ? +p.value : 0;
+        var dal = giorni ? new Date(oggi.getTime() - giorni * GIORNO) : null;
+        return dati.filter(function (m) {
+          return (!scelti.length || scelti.indexOf(m.tipo) >= 0) && (!dal || daIso(m.data) >= dal);
+        });
+      }
+      function testoConteggio(n) { return n ? (n === 1 ? '1 movimento' : n + ' movimenti') : 'Nessun movimento con questi filtri'; }
+      function attivi() {
+        var a = tipi.filter(function (t) { return t.checked; });
+        periodi.forEach(function (r) { if (r.checked && r !== partenza) a.push(r); });
+        return a;
+      }
+      function disegna() {
+        var lista = filtrati();
+        // risultati
+        risultati.innerHTML = '';
+        lista.forEach(function (m) {
+          var li = document.createElement('li');
+          li.innerHTML = '<span class="filtri-risultato-data"></span><span class="filtri-risultato-testo"></span><span class="filtri-risultato-importo"></span>';
+          li.children[0].textContent = dataBreve(m.data);
+          li.children[1].textContent = m.testo;
+          li.children[2].textContent = euro(m.importo);
+          if (m.importo > 0) li.children[2].classList.add('is-entrata');
+          risultati.appendChild(li);
+        });
+        conteggio.textContent = testoConteggio(lista.length);
+        // filtri applicati: una chip per filtro, la × lo toglie
+        var a = attivi();
+        elenco.innerHTML = '';
+        a.forEach(function (i) {
+          var li = document.createElement('li'), b = document.createElement('button');
+          b.type = 'button'; b.className = 'filtro-applicato'; b.setAttribute('data-per', i.id);
+          b.setAttribute('aria-label', 'Togli il filtro ' + etichettaDi(i));   // il nome contiene il testo visibile (WCAG 2.5.3)
+          b.innerHTML = '<span class="filtro-applicato-testo"></span><svg class="filtro-applicato-x" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#009a-close-m"></use></svg>';
+          b.firstChild.textContent = etichettaDi(i);
+          li.appendChild(b); elenco.appendChild(li);
+        });
+        quanti.textContent = a.length;
+        applicati.hidden = !a.length;
+        return lista.length;
+      }
+      function annunciaDopo(prima) {
+        clearTimeout(timer);
+        timer = setTimeout(function () { annunciaIn(annuncio, (prima ? prima + '. ' : '') + testoConteggio(filtrati().length)); }, prima ? 0 : 500);
+      }
+
+      sez.addEventListener('change', function (e) {
+        if (!e.target.matches('input[type=checkbox], input[type=radio]')) return;
+        disegna(); annunciaDopo('');
+      });
+      elenco.addEventListener('click', function (e) {
+        var b = e.target.closest('.filtro-applicato'); if (!b) return;
+        var i = document.getElementById(b.getAttribute('data-per')); if (!i) return;
+        var chips = $$('.filtro-applicato', elenco), pos = chips.indexOf(b), nome = etichettaDi(i);
+        if (i.type === 'radio') partenza.checked = true; else i.checked = false;
+        disegna();
+        // il focus va sulla chip che ha preso il posto di quella tolta, o sulla precedente; se non ne restano, sul primo filtro
+        var resto = $$('.filtro-applicato', elenco);
+        (resto[Math.min(pos, resto.length - 1)] || tipi[0]).focus();
+        annunciaDopo('Filtro ' + nome + ' tolto');
+      });
+      azzera.addEventListener('click', function () {
+        tipi.forEach(function (t) { t.checked = false; });
+        if (partenza) partenza.checked = true;
+        disegna();
+        tipi[0].focus();   // «Azzera filtri» sparisce: il focus va all'inizio dei filtri
+        annunciaDopo('Filtri azzerati');
+      });
+      disegna();
+    }
+    return { pagina: iniziaRicercaPagina, indirizzo: iniziaIndirizzo, filtri: iniziaFiltri };
+  })();
+
+  /* ========================================================================
+     QUANTITÀ E SCELTE BREVI (02/10, integrato da nuovi/numeri). IN PROVA.
+       [data-stepper]     .form-group con input[role=spinbutton] e i due bottoni [data-stepper-meno] / [data-stepper-piu]
+       [data-cursore]     fieldset con input[type=range] e un campo di testo collegato
+       [data-segmentato]  fieldset di radio; ogni radio con data-mostra="<id>" mostra quel blocco e nasconde gli altri
+     Stepper e cursore si validano da sé (data-validazione-propria): intervallo, passo e cifre, coi messaggi
+     data-errore-max / -min / -cifre / -passo / -richiesto; all'invio entrano nel riepilogo. Idempotente
+     (data-numeri-pronto).
+     ======================================================================== */
+  var Numeri = (function () {
+    function num(x, d) { var n = parseFloat(x); return isNaN(n) ? d : n; }
+    // il valore scritto: cifre, al più con «€» e gli spazi; «150,00» vale 150. Altrimenti NaN.
+    function leggi(testo) {
+      var t = String(testo).replace(/[\s €]/g, '').replace(/,0{1,2}$/, '');
+      return /^-?\d+$/.test(t) ? parseInt(t, 10) : NaN;
+    }
+    // un messaggio per caso, scritto come chiede GOV.UK: che cosa fare
+    function messaggio(c, v, min, max, passo, unita) {
+      var d = c.dataset, testo = (c.value || '').trim();
+      if (!testo) return c.required ? (d.erroreRichiesto || 'Inserisci un numero da ' + min + ' a ' + max) : '';
+      if (isNaN(v)) return d.erroreCifre || 'Scrivi solo cifre, per esempio ' + Math.min(max, min + passo);
+      if (v > max) return d.erroreMax || 'Al massimo ' + max + unita;
+      if (v < min) return d.erroreMin || 'Almeno ' + min + unita;
+      if ((v - min) % passo) return d.errorePasso || 'Scegli un valore a passi di ' + passo + unita;
+      return '';
+    }
+    // mostra = mettere l'errore se c'è (uscita dal campo, invio); altrimenti si toglie solo quello che non vale più
+    function esito(c, m, mostra) {
+      if (m && mostra) { mettiErrore(c, m); riepilogoCampo(c, m); }
+      else if (!m && (c.getAttribute('aria-invalid') === 'true' || c.closest('.form-group').classList.contains('has-error'))) { togliErrore(c); riepilogoCampo(c, ''); }
+      else if (m && c.getAttribute('aria-invalid') === 'true') { mettiErrore(c, m); riepilogoCampo(c, m); }   // cambia solo il testo
+      return m;
+    }
+    // annuncio del valore cambiato con − e +: l'output si svuota dopo 2 s, come nell'esempio APG
+    function annunciaValore(out, testo) {
+      if (!out) return;
+      clearTimeout(out._numeriTimer);
+      out.textContent = '';
+      setTimeout(function () { out.textContent = testo; }, 30);
+      out._numeriTimer = setTimeout(function () { out.textContent = ''; }, 2000);
+    }
+
+    /* --- 1. STEPPER (W3C APG Spinbutton, esempio «Quantity Spin Button») --- */
+    function iniziaStepper(g) {
+      if (g.hasAttribute('data-numeri-pronto')) return; g.setAttribute('data-numeri-pronto', '');
+      var c = g.querySelector('input[role="spinbutton"]');
+      var meno = g.querySelector('[data-stepper-meno]'), piu = g.querySelector('[data-stepper-piu]');
+      var out = g.querySelector('[data-stepper-annuncio]');
+      if (!c || !meno || !piu) return;
+      var min = num(c.getAttribute('aria-valuemin'), 0), max = num(c.getAttribute('aria-valuemax'), 99);
+      var passo = num(g.getAttribute('data-passo'), 1);
+      var grande = num(g.getAttribute('data-passo-grande'), Math.max(passo, Math.round((max - min) / 5 / passo) * passo || passo));
+      function aggiorna() {
+        var v = leggi(c.value), ok = !isNaN(v) && v >= min && v <= max;
+        if (ok) { c.setAttribute('aria-valuenow', v); c.removeAttribute('aria-valuetext'); }
+        else { c.removeAttribute('aria-valuenow'); c.setAttribute('aria-valuetext', (c.value || '').trim() || 'vuoto'); }
+        if (!c.disabled) {
+          meno.setAttribute('aria-disabled', !isNaN(v) && v <= min ? 'true' : 'false');
+          piu.setAttribute('aria-disabled', !isNaN(v) && v >= max ? 'true' : 'false');
+        }
+        return v;
+      }
+      function valida(mostra) { return esito(c, messaggio(c, leggi(c.value), min, max, passo, g.getAttribute('data-unita') || ''), mostra); }
+      function imposta(v, daBottone) {
+        v = Math.min(max, Math.max(min, v));
+        if (String(v) === c.value) { aggiorna(); return; }
+        c.value = String(v);
+        aggiorna();
+        valida(false);   // un valore messo dai comandi è sempre nell'intervallo: se c'era un errore, sparisce
+        c.dispatchEvent(new Event('input', { bubbles: true }));
+        c.dispatchEvent(new Event('change', { bubbles: true }));
+        if (daBottone) annunciaValore(out, String(v));
+      }
+      function passa(delta, daBottone) { var b = leggi(c.value); imposta(isNaN(b) ? min : b + delta, daBottone); }
+      c.addEventListener('keydown', function (e) {
+        if (c.disabled || c.readOnly) return;
+        var k = e.key;
+        if (k === 'ArrowUp') passa(passo);
+        else if (k === 'ArrowDown') passa(-passo);
+        else if (k === 'PageUp') passa(grande);
+        else if (k === 'PageDown') passa(-grande);
+        else if (k === 'Home' && !e.shiftKey) imposta(min);
+        else if (k === 'End' && !e.shiftKey) imposta(max);
+        else return;
+        e.preventDefault();
+      });
+      // mentre si scrive l'errore si toglie appena il valore torna giusto; si mostra all'uscita dal campo (GOV.UK)
+      c.addEventListener('input', function () { aggiorna(); valida(false); });
+      c.addEventListener('change', function () { aggiorna(); valida(true); });
+      [meno, piu].forEach(function (b) {
+        // il focus resta dov'era: niente tastiera che si apre su mobile toccando − o +
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        b.addEventListener('click', function () {
+          if (c.disabled || b.getAttribute('aria-disabled') === 'true') return;
+          passa(b === piu ? passo : -passo, true);
+        });
+      });
+      registraValidazione(g, function () { if (c.disabled) return []; var m = valida(true); return m ? [{ campo: c, testo: m }] : []; });
+      aggiorna();
+      valida(g.classList.contains('has-error'));
+    }
+
+    /* --- 2. CURSORE CON CAMPO COLLEGATO (W3C APG Slider) --- */
+    function iniziaCursore(fs) {
+      if (fs.hasAttribute('data-numeri-pronto')) return; fs.setAttribute('data-numeri-pronto', '');
+      var r = fs.querySelector('input[type="range"]');
+      var c = fs.querySelector('.form-group input.form-control');
+      if (!r || !c) return;
+      var min = num(r.min, 0), max = num(r.max, 100), passo = num(r.step, 1);
+      var grande = num(r.getAttribute('data-passo-grande'), passo * Math.max(1, Math.round((max - min) / 10 / passo)));
+      var unita = r.getAttribute('data-unita') || ' €', parola = r.getAttribute('data-unita-lettura') || 'euro';
+      function pieno() {
+        var p = ((num(r.value, min) - min) / (max - min)) * 100;
+        r.style.setProperty('--pieno', p + '%');
+        r.setAttribute('aria-valuetext', r.value + ' ' + parola);
+      }
+      function valida(mostra) { return esito(c, messaggio(c, leggi(c.value), min, max, passo, unita), mostra); }
+      // cursore → campo
+      r.addEventListener('input', function () { c.value = r.value; pieno(); valida(false); });
+      r.addEventListener('keydown', function (e) {
+        if (e.key !== 'PageUp' && e.key !== 'PageDown') return;   // frecce, Home e Fine: li fa già l'input nativo
+        e.preventDefault();
+        var v = Math.min(max, Math.max(min, num(r.value, min) + (e.key === 'PageUp' ? grande : -grande)));
+        if (String(v) === r.value) return;
+        r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      // campo → cursore: solo con un valore ammesso; uno sbagliato lascia il cursore dov'era e lo dice all'uscita
+      c.addEventListener('input', function () {
+        var v = leggi(c.value), m = valida(false);
+        if (!m && !isNaN(v)) { r.value = v; pieno(); }
+      });
+      c.addEventListener('change', function () { valida(true); });
+      registraValidazione(fs, function () { if (c.disabled) return []; var m = valida(true); return m ? [{ campo: c, testo: m }] : []; });
+      pieno();
+      valida(false);
+    }
+
+    /* --- 3. SEGMENTATO (W3C APG Radio Group) ---
+       I radio nativi fanno già tutto: Tab entra sullo scelto, le frecce scelgono. Qui solo i campi che cambiano:
+       il campo nascosto è anche disabilitato (non si compila, non si invia, non si valida). */
+    function iniziaSegmentato(fs) {
+      if (fs.hasAttribute('data-numeri-pronto')) return; fs.setAttribute('data-numeri-pronto', '');
+      var radio = $$('input[type="radio"][data-mostra]', fs);
+      if (!radio.length) return;
+      function mostra() {
+        radio.forEach(function (x) {
+          var p = document.getElementById(x.getAttribute('data-mostra')); if (!p) return;
+          p.hidden = !x.checked;
+          $$('input, select, textarea', p).forEach(function (c) { c.disabled = !x.checked; });
+        });
+      }
+      radio.forEach(function (x) { x.addEventListener('change', mostra); });
+      mostra();
+    }
+    return { stepper: iniziaStepper, cursore: iniziaCursore, segmentato: iniziaSegmentato };
+  })();
+
+  /* ========================================================================
+     DATE: PERIODO E SCADENZA (02/10, integrato da nuovi/date). IN PROVA.
+     1. Intervallo di date con UN calendario, due tocchi
+          <fieldset class="form-fieldset-boxed" data-intervallo="oggi-12m/oggi" data-validazione-propria>
+            … input[data-intervallo-inizio] … input[data-intervallo-fine] …
+        Limiti: AAAA-MM-GG oppure «oggi», «oggi-12m», «oggi+30g». Facoltativi: data-esclusi-giorni="0,6",
+        data-escluse="AAAA-MM-GG,…", data-errore-min, data-errore-max (sul fieldset), required e
+        data-errore-richiesto (sui campi). Il calendario è quello del modulo (W3C APG «Date Picker Dialog»): frecce,
+        Home/Fine, PagSu/PagGiù (mese), Maiusc+PagSu/PagGiù (anno), Invio o Spazio sceglie, Esc annulla. Il primo tocco
+        fissa l'inizio, il secondo la fine; se il secondo viene prima del primo diventa il nuovo inizio.
+     2. Mese e anno (scadenza della carta)
+          <fieldset class="form-fieldset-boxed" data-scadenza data-validazione-propria>
+            … input[data-scadenza-mese] … input[data-scadenza-anno] …
+     Si validano da sé (data-validazione-propria): all'uscita dal campo cambiato e all'invio, un messaggio per errore
+     sotto la riga dei box, nell'ordine dei campi; all'invio gli errori entrano nel riepilogo in cima al modulo.
+     ======================================================================== */
+  var Date_ = (function () {
+    var lastMouse = false;      // l'ultima interazione è stata col puntatore?
+    function oggi() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+    function giorniMese(a, m) { return new Date(a, m + 1, 0).getDate(); }
+    function leggi(v) {   // gg/mm/aaaa → Date; null se la data non esiste (31/02, anno 0001…)
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((v || '').trim()); if (!m) return null;
+      var g = +m[1], me = +m[2], a = +m[3], d = new Date(a, me - 1, g);
+      return a >= 1900 && d.getFullYear() === a && d.getMonth() === me - 1 && d.getDate() === g ? d : null;
+    }
+    function media(d) { return d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
+    function breve(d) { return d.getDate() + ' ' + MESI[d.getMonth()]; }
+    function spostaMesi(d, n) {
+      var r = new Date(d), g = r.getDate(); r.setDate(1); r.setMonth(r.getMonth() + n);
+      r.setDate(Math.min(g, giorniMese(r.getFullYear(), r.getMonth()))); return r;
+    }
+    function limite(s) {
+      s = (s || '').trim(); if (!s) return null;
+      var m = /^oggi(?:([+-])(\d+)([gm]))?$/.exec(s);
+      if (m) {
+        var d = oggi(); if (!m[1]) return d;
+        var n = +m[2] * (m[1] === '-' ? -1 : 1);
+        if (m[3] === 'g') { d.setDate(d.getDate() + n); return d; }
+        return spostaMesi(d, n);
+      }
+      return /^\d{4}-\d{2}-\d{2}$/.test(s) ? daIso(s) : null;
+    }
+    function fuoco(el) {   // il focus rimesso dopo un clic non accende il focus ring (logica del kit, utilita.js:690)
+      if (lastMouse) el.classList.add('focus-mouse');
+      el.focus();
+    }
+    document.addEventListener('mousedown', function () { lastMouse = true; }, true);
+    document.addEventListener('keydown', function () { lastMouse = false; }, true);
+
+    /* Esiti: sotto la riga dei box, un messaggio per errore, nell'ordine dei campi. Riconcilia il DOM con l'elenco
+       calcolato; la voce del riepilogo di ogni campo segue (testo aggiornato, o tolta quando il campo è corretto). */
+    function applica(st, lista, annunciaNuovi) {
+      var fs = st.fs, nota = fs.querySelector(':scope > .note');
+      var ids = lista.map(function (e) { return st.id + '-errore-' + e.chiave; });
+      $$(':scope > .date-errore', fs).forEach(function (m) { if (ids.indexOf(m.id) < 0) m.remove(); });
+      lista.forEach(function (e, i) {
+        var m = document.getElementById(ids[i]);
+        if (!m) { m = document.createElement('span'); m.className = 'help-block date-errore'; m.id = ids[i]; }
+        if (m.textContent !== e.testo) m.textContent = e.testo;
+        fs.insertBefore(m, nota);   // nell'ordine dell'elenco, prima della nota
+      });
+      st.campi.forEach(function (c) {
+        var mie = lista.map(function (e, i) { return e.campi.indexOf(c) >= 0 ? ids[i] : null; }).filter(Boolean);
+        var g = c.closest('.form-group'), on = mie.length > 0;
+        g.classList.toggle('has-error', on);
+        if (on) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+        var desc = mie.concat(st.descr.get(c)).filter(Boolean).join(' ');
+        if (desc) c.setAttribute('aria-describedby', desc); else c.removeAttribute('aria-describedby');
+        iconaEtichetta(etichetta(c), on ? 'errore' : null);
+        var suo = lista.filter(function (e) { return e.campi[0] === c; })[0];
+        riepilogoCampo(c, suo ? suo.testo : '');
+      });
+      var testi = lista.map(function (e) { return e.testo; });
+      if (annunciaNuovi) {
+        var nuovi = testi.filter(function (t) { return st.ultimi.indexOf(t) < 0; });
+        if (nuovi.length) annuncia(nuovi.join('. '));
+      }
+      st.ultimi = testi; st.correnti = lista;
+    }
+    /* che cosa mostrare: un errore si mostra quando la persona ha già cambiato tutti i suoi campi, o all'invio;
+       mentre si scrive, solo gli errori che c'erano già (cambiano testo o spariscono, non ne nascono di nuovi) */
+    function valuta(st, modo) {
+      var tutti = st.controlla(modo === 'invio');
+      var lista = tutti.filter(function (e) {
+        if (modo === 'invio') return true;
+        if (modo === 'scrivo') return st.correnti.some(function (x) { return x.chiave === e.chiave || x.campi.some(function (c) { return e.campi.indexOf(c) >= 0; }); });
+        return e.campi.every(function (c) { return st.toccati.indexOf(c) >= 0; });
+      });
+      applica(st, lista, modo !== 'scrivo');
+      return lista;
+    }
+    function nuovoStato(fs, campi, controlla) {
+      if (!fs.id) fs.id = id('date');
+      var st = { fs: fs, id: fs.id, campi: campi, controlla: controlla, toccati: [], ultimi: [], correnti: [], descr: new Map() };
+      campi.forEach(function (c) {
+        st.descr.set(c, (c.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x.indexOf(st.id + '-errore-') !== 0; }).join(' '));
+        if (c.value.trim()) st.toccati.push(c);   // un valore che arriva dal server conta come scritto
+      });
+      // si valida da sé: all'invio il modulo chiede qui gli errori (un campo spento non si valida)
+      registraValidazione(fs, function () {
+        if (campi.every(function (c) { return c.disabled; })) return [];
+        return valuta(st, 'invio').map(function (e) { return { campo: e.campi[0], testo: e.testo }; });
+      });
+      campi.forEach(function (c) {
+        c.addEventListener('change', function () { if (st.toccati.indexOf(c) < 0) st.toccati.push(c); valuta(st, 'esco'); });
+        c.addEventListener('input', function () { if (st.correnti.length) valuta(st, 'scrivo'); });
+      });
+      // un errore già scritto nel markup (risposta del server) si rilegge dai valori, con gli id di questo blocco
+      if (fs.querySelector('.has-error, [aria-invalid="true"]')) {
+        $$(':scope > .help-block', fs).forEach(function (m) { m.remove(); });
+        campi.forEach(function (c) { if (st.toccati.indexOf(c) < 0) st.toccati.push(c); });
+        st.ultimi = st.controlla(false).map(function (e) { return e.testo; });   // già sullo schermo: non si riannunciano
+        valuta(st, 'esco');
+      }
+      return st;
+    }
+
+    /* --- 1. Intervallo di date ------------------------------------------------ */
+    function iniziaIntervallo(fs) {
+      if (fs.hasAttribute('data-intervallo-pronto')) return;
+      var dal = fs.querySelector('input[data-intervallo-inizio]'), al = fs.querySelector('input[data-intervallo-fine]');
+      if (!dal || !al) return;
+      fs.setAttribute('data-intervallo-pronto', '');
+      var lim = (fs.getAttribute('data-intervallo') || '').split('/');
+      var r = {
+        min: limite(lim[0]), max: limite(lim[1]),
+        giorni: (fs.dataset.esclusiGiorni || '').split(',').filter(Boolean).map(Number),
+        escluse: (fs.dataset.escluse || '').split(',').filter(Boolean)
+      };
+      function chiusa(d) { return !!((r.min && d < r.min) || (r.max && d > r.max) || r.giorni.indexOf(d.getDay()) >= 0 || r.escluse.indexOf(iso(d)) >= 0); }
+      function errData(c) {
+        var v = c.value.trim(); if (!v) return '';
+        var d = leggi(v);
+        if (!d) return /^\d{2}\/\d{2}\/\d{4}$/.test(v) ? 'Scrivi una data che esiste, come 01/07/2026' : 'Scrivi la data per intero: gg/mm/aaaa';
+        if (r.max && d > r.max) return fs.dataset.erroreMax || 'Scegli una data entro il ' + media(r.max);
+        if (r.min && d < r.min) return fs.dataset.erroreMin || 'Scegli una data dal ' + media(r.min);
+        if (chiusa(d)) return 'Il ' + media(d) + ' non è disponibile: scegli un altro giorno';
+        return '';
+      }
+      function controlla(invio) {
+        var lista = [], eDal = errData(dal), eAl = errData(al);
+        if (invio && !dal.value.trim() && (dal.required || al.value.trim())) eDal = dal.dataset.erroreRichiesto || 'Inserisci la data di inizio';
+        if (invio && !al.value.trim() && (al.required || dal.value.trim())) eAl = al.dataset.erroreRichiesto || 'Inserisci la data di fine';
+        if (!eDal && !eAl && leggi(dal.value) && leggi(al.value) && leggi(al.value) < leggi(dal.value)) {
+          lista.push({ chiave: 'ordine', campi: [al], testo: 'La data di fine viene prima di quella di inizio' });
+          return lista;
+        }
+        if (eDal) lista.push({ chiave: 'dal', campi: [dal], testo: eDal });
+        if (eAl) lista.push({ chiave: 'al', campi: [al], testo: eAl });
+        return lista;
+      }
+      var st = nuovoStato(fs, [dal, al], controlla);
+
+      // il calendario: lo stesso del modulo (.calendario), sotto la riga dei due box
+      var riga = dal.closest('.form-boxed-row');
+      riga.classList.add('intervallo-riga');
+      var legenda = fs.querySelector('legend');
+      if (legenda && !legenda.id) legenda.id = id('date-legenda');
+      var titoloId = id('date-titolo'), statoId = id('date-stato');
+      var dlg = document.createElement('div');
+      dlg.className = 'calendario calendario-intervallo';
+      dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.hidden = true;
+      dlg.setAttribute('aria-labelledby', (legenda ? legenda.id + ' ' : '') + titoloId);
+      dlg.innerHTML =
+        '<div class="calendario-testa">' +
+          '<button type="button" class="calendario-nav" data-mese="-1" aria-label="Mese precedente"><svg aria-hidden="true" focusable="false"><use href="' + SPRITE + '#008b-navigate-before-m"></use></svg></button>' +
+          '<h2 class="calendario-titolo" id="' + titoloId + '" aria-live="polite"></h2>' +
+          '<button type="button" class="calendario-nav" data-mese="1" aria-label="Mese successivo"><svg aria-hidden="true" focusable="false"><use href="' + SPRITE + '#008a-navigate-next-m"></use></svg></button>' +
+        '</div>' +
+        '<p class="intervallo-stato" id="' + statoId + '" role="status" aria-live="polite"></p>' +
+        '<table class="calendario-griglia" role="grid" aria-multiselectable="true" aria-labelledby="' + titoloId + '"><thead><tr>' +
+          GIORNI.map(function (g) { return '<th scope="col" abbr="' + g + '">' + g.slice(0, 2) + '</th>'; }).join('') +
+        '</tr></thead><tbody></tbody></table>' +
+        '<div class="calendario-piede"><button type="button" class="btn btn-xs btn-secondary" data-chiudi>Annulla</button></div>';
+      riga.appendChild(dlg);
+      var corpo = dlg.querySelector('tbody'), titolo = dlg.querySelector('.calendario-titolo'), rigaStato = dlg.querySelector('.intervallo-stato');
+
+      var inizio = null, fine = null, fase = 'inizio', fuocoData = null, anteprima = null, prima = null, origine = dal;
+      function stato(t) { rigaStato.textContent = t; }
+      function scriviCampo(c, d) { c.value = d ? scriviData(d) : ''; }
+      function fineEffettiva() {
+        if (fine) return fine;
+        return fase === 'fine' && inizio && anteprima && anteprima >= inizio ? anteprima : null;
+      }
+      function giorniTra(a, b) { return Math.round((b - a) / 86400000) + 1; }
+      function segna() {   // classi e nomi dei giorni, senza ridisegnare (il focus resta dov'è)
+        var fe = fineEffettiva();
+        $$('td[role=gridcell]', corpo).forEach(function (td) {
+          var b = td.firstChild, s = b.dataset.data, d = daIso(s);
+          var isI = !!(inizio && s === iso(inizio)), isF = !!(fine && s === iso(fine));
+          var isA = !fine && !!fe && s === iso(fe) && !isI;
+          var mezzo = !!(inizio && fe && d > inizio && d < fe);
+          td.classList.toggle('is-banda', mezzo);
+          td.classList.toggle('is-banda-inizio', isI && !!fe && fe > inizio);
+          td.classList.toggle('is-banda-fine', (isF || isA) && !!inizio && d > inizio);
+          td.classList.toggle('is-anteprima', !fine && (mezzo || isA));
+          b.classList.toggle('is-inizio', isI); b.classList.toggle('is-fine', isF); b.classList.toggle('is-anteprima-fine', isA);
+          td.setAttribute('aria-selected', isI || isF ? 'true' : 'false');
+          var nome = lunga(d);
+          if (isI && isF) nome += ', inizio e fine del periodo';
+          else if (isI) nome += ', inizio del periodo';
+          else if (isF) nome += ', fine del periodo, ' + giorniTra(inizio, fine) + ' giorni';
+          else if (mezzo && fine) nome += ', nel periodo';
+          else if (isA) nome += ', periodo di ' + giorniTra(inizio, d) + ' giorni';
+          if (b.classList.contains('is-chiusa')) nome += ', non disponibile';
+          b.setAttribute('aria-label', nome);
+        });
+      }
+      function disegna() {
+        var a = fuocoData.getFullYear(), m = fuocoData.getMonth();
+        titolo.textContent = MESI[m].charAt(0).toUpperCase() + MESI[m].slice(1) + ' ' + a;
+        var primo = new Date(a, m, 1), vuote = (primo.getDay() + 6) % 7, n = giorniMese(a, m), k = 0, html = '', ogg = iso(oggi());
+        for (var rg = 0; rg < 6 && k < vuote + n; rg++) {
+          html += '<tr>';
+          for (var col = 0; col < 7; col++, k++) {
+            var g = k - vuote + 1;
+            if (g < 1 || g > n) { html += '<td></td>'; continue; }
+            var d = new Date(a, m, g), s = iso(d), cl = ['calendario-giorno'], extra = '';
+            if (chiusa(d)) { cl.push('is-chiusa'); extra += ' aria-disabled="true"'; }
+            if (s === ogg) { cl.push('is-oggi'); extra += ' aria-current="date"'; }
+            html += '<td role="gridcell" aria-selected="false"><button type="button" class="' + cl.join(' ') + '" data-data="' + s + '" tabindex="' + (s === iso(fuocoData) ? '0' : '-1') + '"' + extra + '>' + g + '</button></td>';
+          }
+          html += '</tr>';
+        }
+        corpo.innerHTML = html;
+        dlg.querySelector('[data-mese="-1"]').disabled = !!(r.min && new Date(a, m, 0) < r.min);
+        dlg.querySelector('[data-mese="1"]').disabled = !!(r.max && new Date(a, m + 1, 1) > r.max);
+        segna();
+      }
+      function limita(d) { d = new Date(d); if (r.min && d < r.min) d = new Date(r.min); if (r.max && d > r.max) d = new Date(r.max); return d; }
+      function vai(d) {
+        d = limita(d);
+        var cambia = d.getMonth() !== fuocoData.getMonth() || d.getFullYear() !== fuocoData.getFullYear();
+        fuocoData = d;
+        if (cambia) disegna(); else $$('[data-data]', corpo).forEach(function (b) { b.tabIndex = b.dataset.data === iso(d) ? 0 : -1; });
+        var b = corpo.querySelector('[data-data="' + iso(d) + '"]'); if (b) b.focus();
+      }
+      function leggiCampi() { inizio = leggi(dal.value); fine = leggi(al.value); if (inizio && fine && fine < inizio) fine = null; }
+      function apri(da) {
+        if (!dlg.hidden) return;
+        origine = da; prima = { dal: dal.value, al: al.value };
+        leggiCampi(); fase = 'inizio'; anteprima = null;
+        fuocoData = limita(leggi(da.value) || inizio || fine || oggi());
+        disegna(); dlg.hidden = false;
+        stato(inizio && fine ? 'Periodo dal ' + breve(inizio) + ' al ' + media(fine) + '. Scegli il giorno di inizio per cambiarlo' : 'Scegli il giorno di inizio');
+        var b = corpo.querySelector('[data-data="' + iso(fuocoData) + '"]'); if (b) b.focus();
+        document.addEventListener('mousedown', fuori, true);
+      }
+      function chiudi(modo) {   // 'fatto' | 'annulla' | 'fuori'
+        if (dlg.hidden) return;
+        dlg.hidden = true;
+        document.removeEventListener('mousedown', fuori, true);
+        if (modo !== 'fatto') { dal.value = prima.dal; al.value = prima.al; leggiCampi(); }
+        if (modo === 'fatto') {
+          [dal, al].forEach(function (c, i) {
+            if (c.value !== (i ? prima.al : prima.dal)) c.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          if (st.toccati.indexOf(dal) < 0) st.toccati.push(dal);
+          if (st.toccati.indexOf(al) < 0) st.toccati.push(al);
+          valuta(st, 'esco');
+          fuoco(al);
+          annuncia('Periodo scelto: dal ' + media(inizio) + ' al ' + media(fine));
+        } else if (modo === 'annulla') fuoco(origine);
+      }
+      function fuori(e) { if (!dlg.contains(e.target) && !riga.contains(e.target)) { lastMouse = true; chiudi('fuori'); } }
+      function scegli(s) {
+        var d = daIso(s);
+        if (chiusa(d)) { stato('Il ' + media(d) + ' non è disponibile: scegli un altro giorno'); return; }
+        if (fase === 'inizio' || !inizio || d < inizio) {
+          inizio = d; fine = null; fase = 'fine'; anteprima = d;
+          scriviCampo(dal, d); scriviCampo(al, null);
+          segna(); vai(d);
+          stato('Inizio ' + breve(d) + ', scegli la fine');
+          return;
+        }
+        fine = d; scriviCampo(al, d); segna();
+        chiudi('fatto');
+      }
+      // apertura: il tocco su tutto il box (l'icona in testa indica, non si clicca) o Freccia giù dal campo
+      [dal, al].forEach(function (c) {
+        var box = c.closest('.input-group');
+        box.addEventListener('click', function () { if (c.disabled || c.readOnly) return; lastMouse = true; apri(c); });
+        c.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown' && dlg.hidden && !c.disabled && !c.readOnly) { e.preventDefault(); lastMouse = false; apri(c); }
+        });
+        c.addEventListener('input', function () {   // scrivendo col calendario aperto, il calendario segue
+          if (dlg.hidden) return;
+          var d = leggi(c.value); if (!d) return;
+          leggiCampi(); fase = inizio && !fine ? 'fine' : 'inizio'; fuocoData = limita(d); disegna();
+        });
+      });
+      dlg.addEventListener('mousedown', function () { lastMouse = true; });
+      dlg.addEventListener('click', function (e) {
+        var g = e.target.closest('[data-data]'), n = e.target.closest('[data-mese]');
+        if (g) scegli(g.dataset.data);
+        else if (n && !n.disabled) { fuocoData = limita(new Date(fuocoData.getFullYear(), fuocoData.getMonth() + +n.dataset.mese, 1)); disegna(); n.focus(); }
+        else if (e.target.closest('[data-chiudi]')) chiudi('annulla');
+      });
+      // anteprima del periodo: col puntatore sul giorno o col focus da tastiera, dopo il primo tocco
+      dlg.addEventListener('mouseover', function (e) {
+        var g = e.target.closest('[data-data]'); if (!g || fase !== 'fine') return;
+        var d = daIso(g.dataset.data); if (!anteprima || iso(anteprima) !== iso(d)) { anteprima = d; segna(); }
+      });
+      corpo.addEventListener('mouseleave', function () { if (fase === 'fine') { anteprima = fuocoData; segna(); } });
+      dlg.addEventListener('focusin', function (e) {
+        var g = e.target.closest && e.target.closest('[data-data]'); if (!g || fase !== 'fine') return;
+        anteprima = daIso(g.dataset.data); segna();
+      });
+      dlg.addEventListener('keydown', function (e) {
+        lastMouse = false;
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); chiudi('annulla'); return; }
+        if (e.key === 'Tab') {   // il focus resta nel dialogo
+          var f = $$('button:not([disabled])', dlg).filter(function (b) { return b.tabIndex !== -1; });
+          var i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+          return;
+        }
+        if (!e.target.dataset || !e.target.dataset.data) return;
+        var d = new Date(fuocoData), k = e.key;
+        if (k === 'ArrowLeft') d.setDate(d.getDate() - 1);
+        else if (k === 'ArrowRight') d.setDate(d.getDate() + 1);
+        else if (k === 'ArrowUp') d.setDate(d.getDate() - 7);
+        else if (k === 'ArrowDown') d.setDate(d.getDate() + 7);
+        else if (k === 'Home') d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+        else if (k === 'End') d.setDate(d.getDate() + 6 - (d.getDay() + 6) % 7);
+        else if (k === 'PageUp') d = spostaMesi(d, e.shiftKey ? -12 : -1);
+        else if (k === 'PageDown') d = spostaMesi(d, e.shiftKey ? 12 : 1);
+        else if (k === 'Enter' || k === ' ') { e.preventDefault(); scegli(e.target.dataset.data); return; }
+        else return;
+        e.preventDefault(); vai(d);
+      });
+    }
+
+    /* --- 2. Mese e anno (scadenza della carta): due box, come la data di nascita --- */
+    function iniziaScadenza(fs) {
+      if (fs.hasAttribute('data-scadenza-pronto')) return;
+      var mese = fs.querySelector('input[data-scadenza-mese]'), anno = fs.querySelector('input[data-scadenza-anno]');
+      if (!mese || !anno) return;
+      fs.setAttribute('data-scadenza-pronto', '');
+      function controlla(invio) {
+        var m = mese.value.trim(), a = anno.value.trim(), lista = [];
+        if (!m && !a) {
+          if (invio && mese.required) lista.push({ chiave: 'vuota', campi: [mese, anno], testo: mese.dataset.erroreRichiesto || 'Inserisci la data di scadenza della carta' });
+          return lista;
+        }
+        var mOk = /^\d{1,2}$/.test(m) && +m >= 1 && +m <= 12, aOk = /^(\d{2}|\d{4})$/.test(a);
+        if (m && !mOk) lista.push({ chiave: 'mese', campi: [mese], testo: 'Il mese deve essere un numero da 1 a 12' });
+        if (!m) lista.push({ chiave: 'mese-manca', campi: [mese], testo: 'La scadenza deve indicare il mese' });
+        if (a && !aOk) lista.push({ chiave: 'anno', campi: [anno], testo: 'Scrivi l’anno con 2 cifre, come sulla carta' });
+        if (!a) lista.push({ chiave: 'anno-manca', campi: [anno], testo: 'La scadenza deve indicare l’anno' });
+        if (lista.length || !mOk || !aOk) return lista;
+        var Y = a.length === 2 ? 2000 + +a : +a, M = +m, ora = oggi();
+        if (Y < ora.getFullYear() || (Y === ora.getFullYear() && M < ora.getMonth() + 1)) {
+          lista.push({ chiave: 'scaduta', campi: [mese, anno], testo: 'La carta è scaduta a ' + MESI[M - 1] + ' ' + Y + ': usa un’altra carta' });
+        } else if (Y > ora.getFullYear() + 20) {
+          lista.push({ chiave: 'lontana', campi: [anno], testo: 'Controlla l’anno: è troppo lontano per una carta' });
+        }
+        return lista;
+      }
+      [mese, anno].forEach(function (c) {   // solo cifre; il mese a una cifra prende lo zero, come è scritto sulla carta
+        c.addEventListener('input', function () { var v = c.value.replace(/\D/g, ''); if (v !== c.value) c.value = v; });
+      });
+      mese.addEventListener('change', function () { if (/^[1-9]$/.test(mese.value)) mese.value = '0' + mese.value; }, true);
+      nuovoStato(fs, [mese, anno], controlla);
+    }
+    return { intervallo: iniziaIntervallo, scadenza: iniziaScadenza };
+  })();
+
+  /* ========================================================================
+     PIÙ SCELTE E CODICE (02/10, integrato da nuovi/selezione). IN PROVA.
+       [data-scelta-multipla]   chip a checkbox → campo con elenco e scelte come chip (W3C APG Combobox, listbox
+                                aria-multiselectable). data-scelta-id (id del campo che nasce), data-scelta-max (quante
+                                al massimo, 0 = senza limite), data-scelta-richiesta (obbligatorio: il messaggio),
+                                data-scelta-nessuna (contatore a zero), data-scelta-elenco (complemento del nome di «Elenco»).
+                                Si valida da sé (data-validazione-propria).
+       .otp-reinvio             «Non hai ricevuto il codice? Invialo di nuovo» con l'attesa (data-otp-attesa, secondi),
+                                la scadenza (data-otp-scadenza) e lo stato scritto dal server (data-otp-stato="scaduto")
+       input[data-otp-unico]    codice in un campo unico: solo cifre, incolla «482 913»
+     Senza questo blocco le scelte restano chip a checkbox e «Invialo di nuovo» invia il modulo.
+     ======================================================================== */
+  var Selezione = (function () {
+    var STATO = { errore: { classe: 'has-error' }, attenzione: { classe: 'has-warning' } };
+    function svg(nome) {
+      return '<svg focusable="false" aria-hidden="true"><use xlink:href="' + SPRITE + '#' + nome + '" href="' + SPRITE + '#' + nome + '"></use></svg>';
+    }
+    // Il focus spostato dallo script dopo un clic non accende il focus ring (come fuocoSenzaAnello)
+    function metti(el, daMouse) { if (daMouse) el.classList.add('focus-mouse'); el.focus(); }
+    // Un'area di annuncio per componente, «polite»: si svuota e si riscrive, così lo stesso testo si annuncia di nuovo.
+    function areaAnnunci(dove) {
+      var a = document.createElement('span');
+      a.className = 'sr-only'; a.setAttribute('role', 'status'); a.setAttribute('aria-live', 'polite');
+      dove.appendChild(a);
+      var t;
+      return function (testo) { clearTimeout(t); a.textContent = ''; t = setTimeout(function () { a.textContent = testo; }, 60); };
+    }
+
+    /* ------------------------------------------------------------------------
+       1. SELEZIONE MULTIPLA DA ELENCO, LE SCELTE COME CHIP
+       Partenza: <div data-scelta-multipla><fieldset class="form-choices"> con la legenda, le chip a checkbox del
+       modulo, eventuale .help-block (esito del server) e la .note. Le checkbox restano nel DOM, nascoste: sono loro a
+       portare i valori all'invio, e lo stato vero sta lì (checked). Nasce un .form-group-boxed con:
+         input role=combobox (aria-controls, aria-expanded, aria-activedescendant)
+         ul role=listbox aria-multiselectable=true, opzioni con aria-selected = scelta, la voce attiva è .is-attiva
+         sotto: esito, nota, contatore («3 scelti») e le chip, ognuna con la × «Togli <voce>».
+       Tastiera (APG): Freccia giù apre / scende, Freccia su sale, Invio sceglie o toglie la voce attiva (l'elenco resta
+       aperto), Esc chiude (una seconda Esc svuota il testo), Backspace nel campo vuoto toglie l'ultima scelta, Tab esce.
+       ------------------------------------------------------------------------ */
+    function iniziaSceltaMultipla(w) {
+      if (w.hasAttribute('data-scelta-pronta')) return;
+      var fs = w.querySelector('fieldset'); if (!fs) return;
+      w.setAttribute('data-scelta-pronta', '');
+      var legenda = fs.querySelector('legend');
+      var nomeCampo = legenda ? legenda.textContent.trim() : 'Scelte';
+      var caselle = $$('input[type=checkbox]', fs);
+      var voci = caselle.map(function (c, k) {
+        var l = c.closest('label'), t = l ? (l.querySelector('.lever') || l).textContent.trim() : c.value;
+        return { k: k, c: c, testo: t };
+      });
+      var max = +(w.getAttribute('data-scelta-max') || 0);
+      var spento = fs.disabled;
+      var nessuna = w.getAttribute('data-scelta-nessuna') || 'Nessuna scelta';
+      var idCampo = w.getAttribute('data-scelta-id') || id('scelta');
+      var esitoServer = fs.querySelector('.help-block'), notaServer = fs.querySelector('.note');
+      var stato = w.classList.contains('has-error') ? 'errore' : (w.classList.contains('has-warning') ? 'attenzione' : null);
+      // l'ordine delle scelte è quello in cui si fanno: la «ultima» del Backspace è l'ultima chip
+      var scelti = voci.filter(function (v) { return v.c.checked; }).map(function (v) { return v.k; });
+
+      var g = document.createElement('div');
+      g.className = 'form-group form-group-abs form-group-boxed form-group-autocomplete form-group-scelta' + (spento ? ' disabled' : '');
+      var idElenco = idCampo + '-elenco', idNota = idCampo + '-nota', idConta = idCampo + '-conta', idEsito = idCampo + '-esito';
+      g.innerHTML =
+        '<label class="control-label" for="' + idCampo + '"></label>' +
+        '<div class="input-group">' +
+          '<input type="text" class="form-control" id="' + idCampo + '" placeholder="" autocomplete="off" spellcheck="false" role="combobox"' +
+          ' aria-autocomplete="list" aria-expanded="false" aria-controls="' + idElenco + '"' + (spento ? ' disabled' : '') + '>' +
+          '<div class="input-group-addon">' +
+            '<button type="button" class="btn btn-addon btn-addon-elenco" tabindex="-1" aria-controls="' + idElenco + '" aria-expanded="false"' + (spento ? ' disabled' : '') + '>' +
+              '<span class="apri-elenco-testo">Elenco</span><span class="sr-only"> ' + (w.getAttribute('data-scelta-elenco') || '') + '</span>' +
+              '<span class="icon" aria-hidden="true">' + svg('007a-expand-more-m') + '</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<ul class="autocomplete-elenco scelta-elenco" id="' + idElenco + '" role="listbox" aria-multiselectable="true" hidden></ul>' +
+        '<div class="scelta-scelte">' +
+          '<p class="scelta-conta" id="' + idConta + '"></p>' +
+          '<ul class="scelta-chip"></ul>' +
+        '</div>';
+      var etichetta = g.querySelector('label'); etichetta.textContent = nomeCampo;
+      var campo = g.querySelector('input'), freccia = g.querySelector('.btn-addon-elenco');
+      var lista = g.querySelector('[role=listbox]'); lista.setAttribute('aria-label', nomeCampo);
+      var blocco = g.querySelector('.scelta-scelte'), conta = g.querySelector('.scelta-conta'), chip = g.querySelector('.scelta-chip');
+      chip.setAttribute('aria-label', nomeCampo + ': scelti');
+      // nota del server: si sposta sotto il box (8), resta l'aiuto del campo
+      var nota = document.createElement('small'); nota.className = 'note'; nota.id = idNota;
+      nota.textContent = notaServer ? notaServer.textContent.trim() : '';
+      g.insertBefore(nota, blocco);
+      var annuncia = areaAnnunci(g);
+      fs.hidden = true;
+      fs.parentNode.insertBefore(g, fs);
+
+      var esito = null;
+      function descrizione() {
+        campo.setAttribute('aria-describedby', (esito ? idEsito + ' ' : '') + idNota + ' ' + idConta);
+      }
+      function mettiStato(nuovo, testo) {
+        ['has-error', 'has-warning'].forEach(function (c) { g.classList.remove(c); w.classList.remove(c); });
+        if (esito) { esito.remove(); esito = null; }
+        campo.removeAttribute('aria-invalid');
+        iconaEtichetta(etichetta, nuovo);
+        stato = nuovo;
+        if (nuovo) {
+          g.classList.add(STATO[nuovo].classe);
+          esito = document.createElement('span'); esito.className = 'help-block'; esito.id = idEsito; esito.textContent = testo;
+          g.insertBefore(esito, nota);
+          if (nuovo === 'errore') campo.setAttribute('aria-invalid', 'true');
+        }
+        descrizione();
+      }
+      if (stato) mettiStato(stato, esitoServer ? esitoServer.textContent.trim() : ''); else descrizione();
+
+      function quanti(n) { return n + (n === 1 ? ' scelto' : ' scelti'); }
+      function testoConta() {
+        var n = scelti.length;
+        if (!n) return nessuna;
+        return quanti(n) + (max && n >= max ? ', il massimo' : (max ? ' su ' + max : ''));
+      }
+      function pieno() { return max && scelti.length >= max; }
+
+      // --- le chip ---
+      function disegnaChip() {
+        chip.innerHTML = '';
+        scelti.forEach(function (k) {
+          var v = voci[k], li = document.createElement('li');
+          var c = document.createElement('span'); c.className = 'risposta-chiusa scelta-chip-voce' + (spento ? ' is-spenta' : '');
+          var t = document.createElement('span'); t.className = 'scelta-chip-testo'; t.textContent = v.testo; c.appendChild(t);
+          if (!spento) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'risposta-annulla scelta-togli';
+            b.setAttribute('aria-label', 'Togli ' + v.testo); b.setAttribute('data-voce', k); b.innerHTML = svg('009a-close-m');
+            c.appendChild(b);
+          }
+          li.appendChild(c); chip.appendChild(li);
+        });
+        conta.textContent = testoConta();
+        blocco.hidden = !scelti.length;
+        // a scelte finite le voci non ancora scelte si spengono (restano raggiungibili: Invio spiega perché non si può)
+        $$('[role=option]', lista).forEach(function (o) {
+          var k = +o.id.slice(idElenco.length + 1), sc = scelti.indexOf(k) >= 0;
+          o.setAttribute('aria-selected', sc ? 'true' : 'false');
+          if (!sc && pieno()) o.setAttribute('aria-disabled', 'true'); else o.removeAttribute('aria-disabled');
+        });
+      }
+
+      // --- l'elenco ---
+      var trovate = [], attiva = -1, timerConta;
+      function apri() { lista.hidden = false; campo.setAttribute('aria-expanded', 'true'); freccia.setAttribute('aria-expanded', 'true'); }
+      function chiudi() {
+        lista.hidden = true; campo.setAttribute('aria-expanded', 'false'); freccia.setAttribute('aria-expanded', 'false');
+        campo.removeAttribute('aria-activedescendant'); attiva = -1;
+      }
+      function filtra() {
+        var q = normalizza(campo.value.trim());
+        if (!q) return voci.map(function (v) { return v.k; });
+        var inizio = voci.filter(function (v) { return normalizza(v.testo).indexOf(q) === 0; });
+        var dentro = voci.filter(function (v) { return normalizza(v.testo).indexOf(q) > 0; });
+        return inizio.concat(dentro).map(function (v) { return v.k; });
+      }
+      // conserva = ridisegna senza rifiltrare né spostare la voce attiva (cambio di scelta)
+      function disegnaElenco(conserva) {
+        var prima = attiva >= 0 ? trovate[attiva] : -1;
+        if (!conserva) trovate = filtra();
+        var q = normalizza(campo.value.trim());
+        lista.innerHTML = '';
+        trovate.forEach(function (k, i) {
+          var v = voci[k], li = document.createElement('li');
+          var sc = scelti.indexOf(k) >= 0;
+          li.id = idElenco + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', sc ? 'true' : 'false');
+          if (!sc && pieno()) li.setAttribute('aria-disabled', 'true');
+          var segno = document.createElement('span'); segno.className = 'scelta-segno'; segno.setAttribute('aria-hidden', 'true'); li.appendChild(segno);
+          var t = document.createElement('span'); t.className = 'scelta-voce-testo';
+          var n = normalizza(v.testo), p = q ? n.indexOf(q) : -1;
+          if (p >= 0) {
+            t.appendChild(document.createTextNode(v.testo.slice(0, p)));
+            var m = document.createElement('mark'); m.textContent = v.testo.slice(p, p + q.length); t.appendChild(m);
+            t.appendChild(document.createTextNode(v.testo.slice(p + q.length)));
+          } else t.textContent = v.testo;
+          li.appendChild(t);
+          li.addEventListener('mousedown', function (e) { e.preventDefault(); });   // il focus resta nel campo
+          li.addEventListener('click', function () { evidenzia(i); alterna(k, true); });
+          lista.appendChild(li);
+        });
+        if (!trovate.length) {
+          var vuoto = document.createElement('li'); vuoto.className = 'autocomplete-vuoto'; vuoto.setAttribute('role', 'presentation');
+          vuoto.textContent = 'Nessun risultato'; lista.appendChild(vuoto);
+        }
+        attiva = -1; campo.removeAttribute('aria-activedescendant');
+        if (prima >= 0 && trovate.indexOf(prima) >= 0) evidenzia(trovate.indexOf(prima));
+        apri();
+      }
+      function evidenzia(i) {
+        var opz = $$('[role=option]', lista);
+        opz.forEach(function (o, j) { o.classList.toggle('is-attiva', j === i); });
+        attiva = i;
+        if (i >= 0 && opz[i]) { campo.setAttribute('aria-activedescendant', opz[i].id); opz[i].scrollIntoView({ block: 'nearest' }); }
+        else campo.removeAttribute('aria-activedescendant');
+      }
+      function annunciaRisultati() {
+        clearTimeout(timerConta);
+        timerConta = setTimeout(function () {
+          annuncia(trovate.length ? trovate.length + (trovate.length === 1 ? ' risultato' : ' risultati') + ', usa le frecce per sceglierli' : 'Nessun risultato');
+        }, 500);
+      }
+
+      // --- scegliere e togliere ---
+      function sincronizza() {
+        voci.forEach(function (v) { v.c.checked = scelti.indexOf(v.k) >= 0; });
+        w.dispatchEvent(new CustomEvent('scelta-cambiata', { bubbles: true, detail: { valori: scelti.map(function (k) { return voci[k].c.value; }) } }));
+      }
+      function dopoCambio() {
+        if (stato === 'errore' && scelti.length) { mettiStato(null); riepilogoCampo(campo, ''); }   // «scegline almeno uno» si chiude scegliendo
+        if (stato === 'attenzione' && !pieno()) mettiStato(null);               // «il massimo è raggiunto» si chiude togliendo
+        sincronizza(); disegnaChip();
+      }
+      function alterna(k, daElenco) {
+        var i = scelti.indexOf(k), v = voci[k];
+        if (i >= 0) {
+          scelti.splice(i, 1); dopoCambio();
+          annuncia('Tolto: ' + v.testo + '. ' + testoConta());
+        } else if (pieno()) {
+          var msg = 'Ne hai già scelti ' + max + ', il massimo: per aggiungere ' + v.testo + ', togline uno';
+          mettiStato('attenzione', msg); annuncia(msg);
+        } else {
+          scelti.push(k); dopoCambio();
+          annuncia('Aggiunto: ' + v.testo + '. ' + testoConta());
+        }
+        // scelta dall'elenco filtrato: il testo scritto si svuota e l'elenco torna intero, sulla stessa voce
+        if (daElenco && campo.value) { campo.value = ''; disegnaElenco(); evidenzia(trovate.indexOf(k)); }
+      }
+      function togli(k, daMouse) {
+        var pos = scelti.indexOf(k); if (pos < 0) return;
+        var v = voci[k];
+        scelti.splice(pos, 1); dopoCambio();
+        annuncia('Tolto: ' + v.testo + '. ' + testoConta());
+        // il focus va sulla × che ha preso il suo posto, o sulla precedente, o torna nel campo
+        var bottoni = $$('.scelta-togli', chip);
+        var dopo = bottoni[pos] || bottoni[pos - 1];
+        metti(dopo || campo, daMouse);
+      }
+
+      chip.addEventListener('click', function (e) {
+        var b = e.target.closest('.scelta-togli'); if (!b) return;
+        togli(+b.getAttribute('data-voce'), e.detail > 0);
+      });
+      campo.addEventListener('input', function () { disegnaElenco(); if (trovate.length) evidenzia(0); annunciaRisultati(); });
+      campo.addEventListener('click', function () { if (lista.hidden && !campo.disabled) disegnaElenco(); });
+      campo.addEventListener('keydown', function (e) {
+        var n = trovate.length;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (lista.hidden) { disegnaElenco(); if (e.altKey) return; n = trovate.length; }
+          if (n) evidenzia(attiva < n - 1 ? attiva + 1 : 0);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (lista.hidden) { disegnaElenco(); n = trovate.length; }
+          if (n) evidenzia(attiva > 0 ? attiva - 1 : n - 1);
+        } else if (e.key === 'Enter') {
+          if (!lista.hidden && attiva >= 0) { e.preventDefault(); alterna(trovate[attiva], true); }
+          else if (!lista.hidden) e.preventDefault();   // Invio a elenco aperto non invia il modulo
+        } else if (e.key === 'Escape') {
+          if (!lista.hidden) { e.preventDefault(); chiudi(); }
+          else if (campo.value) { e.preventDefault(); campo.value = ''; }
+        } else if (e.key === 'Backspace') {
+          if (!campo.value && campo.selectionStart === 0 && scelti.length) {
+            e.preventDefault();
+            var k = scelti[scelti.length - 1];
+            scelti.pop(); dopoCambio();
+            annuncia('Tolto: ' + voci[k].testo + '. ' + testoConta());
+          }
+        } else if (e.key === 'Tab') chiudi();
+      });
+      campo.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== campo) chiudi(); }, 150); });
+      freccia.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      freccia.addEventListener('click', function () {
+        if (lista.hidden) { campo.value = ''; disegnaElenco(); } else chiudi();
+        metti(campo, true);
+      });
+      // si valida da sé: obbligatorio se porta data-scelta-richiesta (il messaggio); all'invio la voce va nel riepilogo
+      // e porta al campo con l'elenco (le checkbox sono nascoste)
+      registraValidazione(w, function () {
+        var msg = w.getAttribute('data-scelta-richiesta');
+        if (spento || !msg || scelti.length) return [];
+        mettiStato('errore', msg);
+        return [{ campo: campo, testo: msg }];
+      });
+      disegnaChip();
+    }
+
+    /* ------------------------------------------------------------------------
+       2. CODICE VIA SMS: REINVIO E SCADENZA
+       .otp-reinvio dentro il gruppo del codice (caselle .form-otp-boxed o campo unico .form-group-boxed), dopo la nota.
+       In attesa: «Non hai ricevuto il codice?» e sotto «Puoi chiederne un altro tra 0:30» che scende ogni secondo.
+       Il conto alla rovescia NON è una regione live (parlerebbe ogni secondo): chi lo raggiunge legge il valore di quel
+       momento; si annuncia una volta sola la fine dell'attesa («Ora puoi chiedere un nuovo codice»). Poi «Invialo di
+       nuovo» (bottone). Il codice scaduto è uno stato di attenzione del gruppo, col messaggio e il bottone subito attivo.
+       Il tempo si legge da Date.now() (un timer rallentato in una scheda in secondo piano non sposta la scadenza).
+       ------------------------------------------------------------------------ */
+    function mmss(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function iniziaReinvio(r) {
+      if (r.hasAttribute('data-otp-pronto')) return;
+      r.setAttribute('data-otp-pronto', '');
+      var g = r.closest('.form-group'); if (!g) return;
+      var etichetta = g.querySelector(':scope > legend, :scope > label.control-label');
+      var caselle = $$('.input-group-otp input', g), unico = g.querySelector('input[data-otp-unico]');
+      var campi = unico ? [unico] : caselle;
+      var nota = g.querySelector(':scope > .note');
+      var attesaS = +(r.getAttribute('data-otp-attesa') || 0), scadenzaS = +(r.getAttribute('data-otp-scadenza') || 0);
+      var domanda = r.querySelector('.otp-reinvio-domanda'), invia = r.querySelector('.otp-reinvio-invia');
+      invia.type = 'button';                                       // con lo script non invia il modulo
+      var testoInvia = invia.textContent.trim();
+      var attesa = document.createElement('p'); attesa.className = 'otp-reinvio-attesa';
+      attesa.innerHTML = 'Puoi chiederne un altro tra <span class="otp-reinvio-conto"></span>';
+      var contoEl = attesa.querySelector('.otp-reinvio-conto');
+      r.insertBefore(attesa, invia);
+      var annuncia = areaAnnunci(r);
+      var testoDomanda = domanda.textContent;
+      var fineAttesa = 0, fineCodice = 0, tic = null, esito = null, scaduto = false, invio = false;
+
+      function descrizione() {
+        var d = (esito ? esito.id + ' ' : '') + (nota ? nota.id : '');
+        campi.forEach(function (c) { if (d.trim()) c.setAttribute('aria-describedby', d.trim()); });
+      }
+      function mostra() {
+        var resta = Math.max(0, Math.ceil((fineAttesa - Date.now()) / 1000));
+        var aspetta = resta > 0 && !scaduto;
+        attesa.hidden = !aspetta; invia.hidden = aspetta;
+        if (aspetta) contoEl.textContent = mmss(resta);
+        r.classList.toggle('is-attesa', aspetta);
+        return aspetta;
+      }
+      function ciclo() {
+        var prima = !attesa.hidden;
+        var ora = mostra();
+        if (prima && !ora && !scaduto) {
+          domanda.textContent = testoDomanda;
+          annuncia('Ora puoi chiedere un nuovo codice');
+        }
+        if (fineCodice && !scaduto && Date.now() >= fineCodice) scadi(true);
+        if (!ora && !fineCodice) { clearInterval(tic); tic = null; }
+      }
+      function avvia() { clearInterval(tic); tic = setInterval(ciclo, 250); ciclo(); }
+      function scadi(annuncio) {
+        scaduto = true; fineCodice = 0;
+        g.classList.remove('has-error', 'has-success'); g.classList.add('has-warning');
+        campi.forEach(function (c) { c.removeAttribute('aria-invalid'); });
+        if (etichetta) iconaEtichetta(etichetta, 'attenzione');
+        $$(':scope > .help-block', g).forEach(function (h) { h.remove(); });
+        esito = document.createElement('span'); esito.className = 'help-block'; esito.id = (nota && nota.id ? nota.id.replace(/-nota$/, '') : id('otp')) + '-scaduto';
+        esito.textContent = 'Il codice è scaduto: chiedine uno nuovo';
+        g.insertBefore(esito, nota || r);
+        descrizione();
+        domanda.hidden = true;
+        invia.textContent = 'Invia un nuovo codice'; invia.removeAttribute('aria-describedby');
+        mostra();
+        if (annuncio) annuncia('Il codice è scaduto: chiedine uno nuovo con il bottone sotto il campo');
+      }
+      function torna() {   // via lo stato di scaduto o di errore: il nuovo codice è un'altra prova
+        scaduto = false;
+        g.classList.remove('has-warning', 'has-error');
+        campi.forEach(function (c) { c.removeAttribute('aria-invalid'); c.value = ''; c.dispatchEvent(new Event('input', { bubbles: true })); });
+        if (etichetta) iconaEtichetta(etichetta, null);
+        $$(':scope > .help-block', g).forEach(function (h) { h.remove(); });
+        esito = null; descrizione();
+        domanda.hidden = false;
+        invia.textContent = testoInvia; invia.setAttribute('aria-describedby', domanda.id);
+      }
+      invia.addEventListener('click', function (e) {
+        if (invio) return;
+        invio = true;
+        var daMouse = e.detail > 0;
+        // in produzione è una chiamata al servizio; qui un'attesa breve. Il bottone resta dov'è (il focus non si perde).
+        invia.setAttribute('aria-disabled', 'true'); invia.classList.add('is-invio');
+        invia.innerHTML = '<span class="attesa-anello" aria-hidden="true"></span>Invio in corso…';
+        annuncia('Invio in corso');
+        setTimeout(function () {
+          invio = false;
+          invia.removeAttribute('aria-disabled'); invia.classList.remove('is-invio');
+          torna();
+          domanda.textContent = 'Ti abbiamo mandato un nuovo codice.';
+          fineAttesa = Date.now() + attesaS * 1000;
+          if (scadenzaS) fineCodice = Date.now() + scadenzaS * 1000;
+          avvia();
+          metti(campi[0], daMouse);     // il passo dopo è scrivere il codice nuovo
+          annuncia('Nuovo codice inviato.' + (attesaS ? ' Puoi chiederne un altro tra ' + attesaS + ' secondi' : ''));
+        }, +(r.getAttribute('data-otp-invio-ms') || 800));
+      });
+
+      if (r.getAttribute('data-otp-stato') === 'scaduto') {
+        // stato scritto dal server: l'esito c'è già, lo si adotta
+        scaduto = true;
+        esito = g.querySelector(':scope > .help-block');
+        domanda.hidden = true; invia.textContent = 'Invia un nuovo codice'; invia.removeAttribute('aria-describedby');
+        mostra();
+      } else {
+        fineAttesa = Date.now() + attesaS * 1000;
+        if (scadenzaS) fineCodice = Date.now() + scadenzaS * 1000;
+        if (attesaS || scadenzaS) avvia(); else mostra();
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       3. CODICE IN UN CAMPO UNICO (prova): restano solo le cifre. Incollare «482 913» o «482-913» dà «482913». Niente
+       maxlength (senza script taglierebbe «482 913» a «482 91»): la lunghezza la controlla la validazione del modulo
+       (data-lunghezza, data-errore-lunghezza) e il messaggio dice che cosa fare.
+       ------------------------------------------------------------------------ */
+    function iniziaUnico(c) {
+      if (c.hasAttribute('data-otp-unico-pronto')) return;
+      c.setAttribute('data-otp-unico-pronto', '');
+      c.addEventListener('paste', function (e) {
+        var t = (e.clipboardData || window.clipboardData).getData('text'); if (!t) return;
+        e.preventDefault();
+        var cifre = t.replace(/\D/g, '');
+        var a = c.selectionStart, b = c.selectionEnd;
+        var v = (c.value.slice(0, a) + cifre + c.value.slice(b)).replace(/\D/g, '');
+        c.value = v; c.setSelectionRange(v.length, v.length);
+        c.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      c.addEventListener('input', function () {
+        var v = c.value.replace(/\D/g, '');
+        if (v !== c.value) { var p = Math.min(v.length, c.selectionStart || v.length); c.value = v; c.setSelectionRange(p, p); }
+      });
+    }
+    return { sceltaMultipla: iniziaSceltaMultipla, reinvio: iniziaReinvio, unico: iniziaUnico };
+  })();
+
   function avvia() {
     iniziaPopover();
     $$('form[data-valida]').forEach(iniziaValidazione);
@@ -1208,6 +2469,18 @@
     $$('[data-tendina]').forEach(iniziaTendina);
     $$('input[data-iban]').forEach(iniziaIban);
     $$('input[data-requisiti]').forEach(iniziaRequisiti);
+    // controlli nuovi del 02/10 (ricerca e indirizzo, quantità, date, più scelte e codice)
+    $$('[data-ricerca-pagina]').forEach(Ricerca.pagina);
+    $$('fieldset[data-indirizzo]').forEach(Ricerca.indirizzo);
+    $$('[data-filtri]').forEach(Ricerca.filtri);
+    $$('[data-stepper]').forEach(Numeri.stepper);
+    $$('[data-cursore]').forEach(Numeri.cursore);
+    $$('[data-segmentato]').forEach(Numeri.segmentato);
+    $$('fieldset[data-intervallo]').forEach(Date_.intervallo);
+    $$('fieldset[data-scadenza]').forEach(Date_.scadenza);
+    $$('[data-scelta-multipla]').forEach(Selezione.sceltaMultipla);
+    $$('input[data-otp-unico]').forEach(Selezione.unico);
+    $$('.otp-reinvio').forEach(Selezione.reinvio);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();
