@@ -16,18 +16,18 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 | 7 | stress a tutte le larghezze | ✓ finestra 320–1440 e campo 120–560 | ✗ | scatti dello stress sulla larghezza del campo nella tavola «stress» |
 | 8 | fondo dei campi | ✓ `#F7F7F9` | ✓ token `…/surface/field` | — |
 | 9 | campo valido: due hint | ✓ | ✓ set e istanze | — |
-| 10 | password sull'artefatto | script pronto (`proteggi.py`) | — | pubblicare (passo A) |
+| 10 | password sull'artefatto | ✓ pubblicato protetto; dal 02/10 sera la chiede una volta sola | — | — |
 | 11 | box allineati accanto ai gruppi | ✓ sonda verde | ✗ | controllare le schermate Figma con gruppi affiancati |
 | 12 | autocomplete sulla ricerca + nota | ✓ | ✓ C8 | — |
 | 13 | mostra password con l'icona | ✓ | ✓ C11 | — |
 | 14 | scelte in box: checkbox, evidenziate e no | ✓ | ✓ C13 | asse `control=radio|checkbox` sul set; tag che esce col titolo lungo |
 | 15 | orario | ✓ | ✓ C10 | — |
 | 16 | M17 + M22 uniti e in HTML | ✓ | ✓ | — |
-| 17 | messaggi medi e piccoli con la × | ✓ | ✓ C14 (piccolo come composizione) | property `has-closing-btn` sul piccolo |
+| 17 | messaggi medi e piccoli con la × | ✓ solo grande e medio | ✓ C14 | il piccolo resta senza × (decisione del 02/10 sera) |
 | 18 | tendina custom con bandiere, campi misti | ✓ | ✓ C9, C15 | bandiere che la libreria non ha (segnalate) |
 | 19 | icone nel campo: scenari e consiglio | ✓ link d'aiuto sotto l'IBAN | ✓ C12 | regola nella guida (passo C) |
 | 20 | tendina con icona e dati ricchi | ✓ | ✓ C15 | — |
-| 21 | maiuscolo automatico e feedback durante la compilazione | ✗ | ✗ | passo B |
+| 21 | maiuscolo automatico e feedback durante la compilazione | ✓ | ✓ C16, `requirement_boxed` | — |
 
 ## 2. Che cosa manca davvero, per strato
 
@@ -46,7 +46,6 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
   voce in quattro forme: testo, bandiera, icona, dati ricchi.
 - Tendina custom: un componente `select_boxed` con icona o bandiera in testa, invece del campo di testo con la freccia.
 - `toggle-boxed-group`: asse `control=radio|checkbox` e titolo che va a capo col tag.
-- `box-message-default-small`: `has-closing-btn`.
 - `text-field_boxed`: maiuscolo e feedback progressivo da rappresentare (nota che conta, requisiti della password).
 
 **Figma: tavole**
@@ -76,11 +75,9 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 
 ## 4. Decisioni aperte (servono a te o al gruppo)
 
-1. **Password dell'artefatto**: va bene una password generata da me e scritta solo in chat, o ne vuoi una tua?
-   Chi la conosce vede la pagina; i file CSS e JS restano pubblici (non contengono il modulo).
-2. **Feedback mentre si scrive**: lo limitiamo a contatori, requisiti e controlli su un valore completo (IBAN a 27
-   caratteri), senza mai un errore prima che la persona abbia finito? È la linea di GOV.UK e la consiglio.
-3. **Maiuscolo**: solo sui codici (IBAN, codice fiscale, codici sconto, targhe) o anche altrove? Consiglio solo sui codici.
+Prese il 02/10: password scelta da Matteo; feedback mentre si scrive = solo aiuti, errori a valore completo; maiuscolo
+solo sui codici; in Figma componenti veri.
+
 4. Già aperte da prima, per il gruppo di design: focus ring blu, hover, raggio 16, fondo dei campi, interruttore 28 × 18,
    piccolo con la ×.
 
@@ -113,3 +110,20 @@ state default|hover|active|empty × selected), `listbox_boxed` (slot Items), `se
 
 Ordine: prima i P1 (sono correzioni a cose già visibili), poi i P2 in quest’ordine (errori/warning → congelati → caricamento →
 matrice stati → microinterazioni, che si fanno sull’insieme completo degli stati), poi D, E, F. Ogni giro aggiorna questa tabella.
+
+
+## 6. Rilettura dell'intera conversazione (02/10 sera): che cosa mancava dal piano
+
+| prio | voce dimenticata | che cosa faccio |
+|---|---|---|
+| P1 | regole di processo | link all'artefatto a ogni giro; piano aggiornato a ogni richiesta; nelle tavole IN COMUNE / DIFFERENZE / CONSIGLIO, fonti con link, niente sigle, «box» e non «scatola», niente nomi di persone |
+| P2 | periodo di date (intervallo) e date evidenziate/disabilitate nel calendario | in HTML manca l'intervallo (dal–al): calendario con selezione di periodo, stati del giorno nel periodo; in Figma il caso |
+| P2 | suffisso variabile compilabile in un box a parte (unità di misura) | esempio HTML + Figma, accanto al prefisso a tendina |
+| P2 | accessibilità dei pezzi custom con lettori di schermo veri | prova con NVDA/VoiceOver/TalkBack non fattibile da qui: preparo il protocollo di prova (passi e atteso) per chi la fa |
+| P2 | aree di tocco a 48 portate nei componenti Figma | comandi nel campo 48 × 64, × del messaggio 48, stacco titolo → opzioni 8: nei set boxed |
+| P2 | stress della larghezza del campo in Figma | scatti di `audit/stress-campi-*.png` nella tavola stress (era §1 riga 7) |
+| P3 | etichette delle misure delle anatomie: regola raffinata per i gap, 5 conflitti residui | censimento dei casi e regola, sul main (RESIDUI §135) |
+| P3 | residui del branch | etichette del `link` in hover allo stile `.component/link/medium-hover`; gate Code Connect rosso per `focused` → `active` della text-area |
+| P3 | segnalazioni al kit | focus ring #E47701 sotto 3:1 su #FDFDFD; scroll orizzontale di 6 px su form-01 a 360/414: voci in CENSIMENTO.md |
+| P3 | difetti dei centesimi in `text-field_boxed` e cartiglio del «selettore boxed» (aperti il 01/10) | verifica se sono chiusi; se no, si chiudono |
+| — | in attesa di Matteo | risposte ai commenti di Marina (bozze pronte, non pubblicate); via libera a toccare page di libreria fuori dal WIP (asse `control` su `toggle-boxed-group`); conferma delle modifiche già fatte sul main (etichette senza righine, regola dei callout) |

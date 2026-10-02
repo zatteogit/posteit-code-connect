@@ -567,3 +567,19 @@ Slot Items: le chip si aggiungono, tolgono e riordinano; la fila va a capo, con 
 
 Kit: .container-switch con input radio o checkbox (proposta: modificatore boxed)
 ```
+
+## 02/10 sera — tolto dalle casistiche (decisione: in tavola solo ciò che serve al gruppo di design; l'HTML va nell'artefatto)
+
+Blocchi «FATTIBILITÀ» tolti dai casi (testo integrale dove era «HTML pronto»):
+- C8 ricerca: form-boxed.js, `data-autocomplete` su `input type=search`; stesso codice del comune.
+- C9 campi misti: `data-autocomplete-tutte` e `data-autocomplete-filtro="no"` sull'input, `[data-apri-elenco]` sul bottone (tabindex -1, nome «Mostra tutti i paesi»); con filtro `aria-autocomplete="list"`, senza `"none"`.
+- C10 orario: `input type=time` nel box, come la data di sistema; min, max, step.
+- C11 password con l'icona: `data-mostra-password` su un bottone con l'icona; il JS cambia l'occhio e `aria-pressed`.
+- C12 icone nel campo: icone di tipo in testa con `aria-hidden`; link «Dove trovo l'IBAN?» = bottone con `aria-expanded` che apre la spiegazione sotto il campo.
+- C13 scelte in box: `.box-rack.box-recommended` per l'evidenza; checkbox con gli stessi stati dei radio (form-boxed.css).
+- C14 messaggi: `.box-messages-medium` con `.box-messages-dismiss`, stesso JS del grande; il piccolo senza ×.
+- C15 tendina custom: `[data-tendina]` con le voci in JSON e un input nascosto che porta il valore; `role=combobox`.
+- C16 feedback mentre si scrive: `data-maiuscolo`, `data-iban="IT"` (conteggio e mod 97), `data-requisiti` con la lista `.requisiti`.
+- C5 autocomplete: il kit ha già l'accessible-autocomplete di GOV.UK, commentato in ui-elements-form; parte da una select vera (miglioramento progressivo).
+- Colonne FATTIBILITÀ delle tabelle C3b (date) e C6 (casistiche), fra cui: calendario nostro = JavaScript dedicato, l'esempio W3C non è pronto per la produzione; cancella valore = un bottone e una riga di JS; contatore = JS, riferimento GOV.UK; `type="number"` da togliere (rotella).
+- Riformulate in linguaggio da progettista: `type="date"/"time"/"search"/"month"/"number"/"range"`, `inputmode`, token `autocomplete` (`bday-*`, `cc-exp-*`, `email`, `tel`, `postal-code`), `spellcheck="false"`, `fieldset`/`legend`, `aria-hidden`, `aria-pressed`, `role=combobox`; nei confronti «JS focusInputGroup», «left inline del JS», «stesso markup».
