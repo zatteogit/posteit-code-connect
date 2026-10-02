@@ -26685,3 +26685,13 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   sui campi, cursori. Per il kit: `hover-proposta.css`, acceso insieme all'anello dall'interruttore della pagina di prova.
 - ⚠ Con il colore che non cambia più, il link del footer sarebbe rimasto **muto**: il kit gli toglie la sottolineatura
   anche in hover. Visto solo leggendo `text-decoration` prima/dopo, non dal colore.
+- **Figma (WIP), richiesta dell'utente «va tutto messo anche su Figma»**: nuovo token
+  `color/interaction/default/surface/hover` (→ `ice-blue/97`, `#F2F8FF`): l'hover del chip non scelto (3 varianti in due
+  set) passa dal riempimento `#4270E4` al fondo azzurro con bordo e testo blu. L'HTML si allinea (`#EBF0FA` → `#F2F8FF`,
+  lo stesso azzurro dell'hover del calendario: un colore in meno). Stato `hover` nuovo su `text-field_boxed` (3),
+  `select_boxed` (1), `text-area_boxed` (3), bordo `color/gray/40`; ⚠ `clone()` ha perso **tutti** i legami alle property
+  (14 su 14), rimessi per percorso dopo il rientro nel set e verificati con un'istanza usa-e-getta; numero di property
+  invariato. Passo 48 sulla pila «NUOVA UI» (colonne «KIT OGGI» invariate, colonne di prova del pomello tornate a 8 perché
+  il primo figlio è la didascalia). Tavola nuova «interazione · misure, anello di fuoco, hover» con gli scatti dal
+  browser e i campioni riposo/hover; descrizioni dei cinque set aggiornate. Sistemate due sovrapposizioni di tavole di
+  primo livello che risalivano a giri precedenti.

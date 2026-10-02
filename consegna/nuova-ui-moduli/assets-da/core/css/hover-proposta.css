@@ -23,7 +23,7 @@
      la regola del footer, più specifica).
    - bottoni: strato di stato all'8% del colore del contenuto (Material,
      hover-state-layer-opacity 0.08): primario #0047BB → #1456C0 (bianco 6,73:1),
-     secondario bianco → #EBF0FA con testo e bordo blu (7,02:1): resta secondario.
+     secondario bianco → #F2F8FF (surface/hover, l’azzurro già usato per l’hover del calendario) con testo e bordo blu (7,5:1): resta secondario.
    - fuoco: il fondo non cambia (lo segnala l'anello).
    - touch: l'hover si applica solo dove il puntatore sa stare sopra.
    ========================================================================== */
@@ -45,7 +45,7 @@ a:focus { color: #0047BB; }
 /* bottoni: hover solo col mouse, strato di stato all'8% (fuori dalle fasce scure, che hanno regole loro) */
 @media (hover: hover) {
   .btn-primary:hover:not(:active, .active):not(.mode-dark .btn-primary) { background-color: #1456C0; border-color: #1456C0; }
-  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary) { background-color: #EBF0FA; border-color: #0047BB; color: #0047BB; }
+  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary) { background-color: #F2F8FF; border-color: #0047BB; color: #0047BB; }
   .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary) svg { fill: #0047BB; color: #0047BB; }
 }
 /* sui touch l'hover del kit si annulla: torna l'aspetto a riposo */

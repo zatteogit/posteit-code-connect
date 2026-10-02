@@ -876,9 +876,9 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61; }
   .form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=radio]:not(:checked, :disabled)):hover .box-wrap::before { border-color: #5D5E61; }
   /* chip non scelto: nel kit si riempiva di #4270E4, quasi il blu del chip scelto (#0047BB) — un hover che sembra una
-     selezione. Ora strato di stato all'8% del blu (#EBF0FA), bordo e testo blu: resta un chip non scelto. */
+     selezione. Ora fondo azzurro chiaro #F2F8FF (color/interaction/default/surface/hover → ice-blue/97, lo stesso dell’hover dei giorni del calendario), bordo e testo blu: resta un chip non scelto. */
   .form-ui-boxed label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever,
-  .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #EBF0FA; color: #0047BB; border-color: #0047BB; }
+  .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #F2F8FF; color: #0047BB; border-color: #0047BB; }
   /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
      Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
   .form-group-boxed .input-group-addon > .btn-addon:hover,

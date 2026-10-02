@@ -117,7 +117,7 @@ contrasto al componente né confondere gli altri stati**, fuoco e selezione. Mod
 
 | elemento | kit oggi | ora |
 |---|---|---|
-| chip non scelto | si riempie di `#4270E4`, quasi il blu del chip **scelto**: un hover che sembra una selezione | fondo `#EBF0FA`, bordo e testo blu: resta non scelto |
+| chip non scelto | si riempie di `#4270E4`, quasi il blu del chip **scelto**: un hover che sembra una selezione | fondo `#F2F8FF` (token `color/interaction/default/surface/hover`, lo stesso azzurro dell’hover del calendario), bordo e testo blu: resta non scelto |
 | ×, calendario, × del messaggio | **nessun cambiamento** (l’icona ha un colore suo) | strato tondo da 40 all’8% |
 | campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non a fuoco, senza esito) |
 | cursore sul caricamento file | **barra del testo**, ma tutto il box apre la scelta del file | manina |
@@ -131,7 +131,7 @@ contrasto al componente né confondere gli altri stati**, fuoco e selezione. Mod
 |---|---|---|
 | link in hover | `#4270E4`: **4,21:1** sul fondo `#F2F8FF` (footer, messaggi) — sotto il 4,5:1 del testo (WCAG 1.4.3) | colore invariato (7,5–8:1), sottolineatura a 3 px (GOV.UK `max(3px, .1875rem, .12em)`); nel footer, dove il kit la toglie, la rimette |
 | bottone primario in hover | `#4270E4`, testo bianco **4,50:1** (al limite) | `#1456C0` (+8% di bianco), 6,73:1 |
-| bottone secondario in hover | si riempie di `#4270E4`: **uguale al primario in hover** | fondo `#EBF0FA`, testo e bordo blu (7,02:1): resta secondario |
+| bottone secondario in hover | si riempie di `#4270E4`: **uguale al primario in hover** | fondo `#F2F8FF`, testo e bordo blu (7,5:1): resta secondario |
 | bottone dopo un clic | resta schiarito (`.btn:focus` → `#4270E4`) finché non si clicca altrove | il fondo non cambia al fuoco: lo dice l’anello |
 | telefono | l’hover resta «incollato» dopo il tocco (nessuna regola del kit è in `@media (hover: hover)`) | annullato sui dispositivi senza puntatore |
 
