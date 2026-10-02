@@ -36,7 +36,7 @@ try {
         n++; const id = (g.querySelector('[id]') || {}).id
         const lab = g.querySelector(':scope > label.control-label, :scope > .select-wrapper > label, :scope > .input-upload > label')
         const box = g.querySelector(':scope > .input-group, :scope > .form-control, :scope > .select-wrapper > .form-control, :scope > .input-upload > .input-group')
-        if (!box) continue
+        if (!box || !box.getClientRects().length) continue   // campo nascosto (indirizzo chiuso, «Altro periodo», campo del segmentato): non si misura
         const b = R(box)
         if (!g.querySelector('textarea') && Math.abs(b.height - 66) > 0.6) prob.push(id + ' box alto ' + b.height.toFixed(1))
         // il valore e gli addon non escono dal box
