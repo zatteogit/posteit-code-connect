@@ -267,9 +267,11 @@
                     <div class="input-group">
                         <div class="input-group-addon">+39</div>
                         <input type="tel" class="form-control" id="telefono-fisso" placeholder="" value="0746 12"
-                            autocomplete="tel-national" inputmode="tel" aria-describedby="telefono-fisso-nota">
+                            autocomplete="tel-national" inputmode="tel" aria-describedby="telefono-fisso-attenzione telefono-fisso-nota">
                     </div>
-                    <small class="note" id="telefono-fisso-nota">Il numero sembra incompleto</small>
+                    <!-- Due testi come per il valido e l'errore: il messaggio dell'esito (.help-block del kit) e sotto la nota grigia -->
+                    <span class="help-block" id="telefono-fisso-attenzione">Il numero sembra incompleto: controllalo</span>
+                    <small class="note" id="telefono-fisso-nota">Con il prefisso della città, senza spazi</small>
                 </div>
             </div>
         </div>

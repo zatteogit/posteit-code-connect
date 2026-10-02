@@ -588,6 +588,9 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-fieldset-boxed > .note { font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; }
 .form-fieldset-boxed > .note { color: #5d5e61; }
 .form-group-boxed.has-error .help-block, .form-fieldset-boxed.has-error .help-block { color: #ba1b1b; }
+/* attenzione: il kit colora il messaggio #DF7400 (core.css:5039), che come testo da 14 px fa 3,1:1 (WCAG 1.4.3 chiede
+   4,5). Il bordo e l'icona restano #DF7400; il testo scende a #A85700 (5,1:1), la stessa tinta più scura (proposta). */
+.form-group-boxed.has-warning .help-block, .form-fieldset-boxed.has-warning .help-block { color: #a85700; }
 
 /* --- azione testuale nel campo («Applica», «Mostra») ------------------------- */
 .form-group-boxed > .input-group > .input-group-addon:last-child:has(> .btn-addon-text) { align-items: center; padding: 0 1rem 0 0.5rem; }
@@ -835,6 +838,11 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
 /* 2. La × del messaggio: 24 di disegno, 48 di area. */
 .form-ui-boxed .box-messages-dismiss::after { content: ""; position: absolute; inset: -0.75rem; }
 .form-ui-boxed .box-messages-dismiss:not([style*="position"]) { position: absolute; }
+/* hover centrato sulla × (02/10 sera): il kit spinge l'icona giù di 4 con .pt-1 dentro un bottone alto 24, quindi il
+   disco dell'hover (centrato sul bottone) stava 4 px sopra la ×. Si toglie lo spostamento all'icona e lo si dà al
+   bottone: la × resta esattamente dov'era, il disco le sta attorno. */
+.form-ui-boxed .box-messages-dismiss > .icon { padding-top: 0 !important; display: block; }
+.form-ui-boxed .box-messages-dismiss { margin-top: 0.25rem; }
 /* 3. Checkbox, radio e interruttori: la riga è 28, l'area 48 (10 sopra e 10 sotto), larga quanto l'etichetta. L'input,
    già invisibile nel kit, si stende sull'area; glifi e focus ring restano sull'etichetta. */
 .form-ui-boxed .form-check:not(.form-boxed) { width: fit-content; }

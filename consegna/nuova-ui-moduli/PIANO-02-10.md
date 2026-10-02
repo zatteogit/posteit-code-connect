@@ -116,7 +116,7 @@ matrice stati → microinterazioni, che si fanno sull’insieme completo degli s
 
 | prio | voce dimenticata | che cosa faccio |
 |---|---|---|
-| P1 | regole di processo | link all'artefatto a ogni giro; piano aggiornato a ogni richiesta; nelle tavole IN COMUNE / DIFFERENZE / CONSIGLIO, fonti con link, niente sigle, «box» e non «scatola», niente nomi di persone |
+| P1 | regole di processo | **grammatica del kit as-is il più possibile** (classi, componenti, misure, testi del kit), deviando solo dove la qualità ne soffre e dicendo perché; link all'artefatto a ogni giro; piano aggiornato a ogni richiesta; nelle tavole IN COMUNE / DIFFERENZE / CONSIGLIO, fonti con link, niente sigle, «box» e non «scatola», niente nomi di persone |
 | P2 | periodo di date (intervallo) e date evidenziate/disabilitate nel calendario | in HTML manca l'intervallo (dal–al): calendario con selezione di periodo, stati del giorno nel periodo; in Figma il caso |
 | P2 | suffisso variabile compilabile in un box a parte (unità di misura) | esempio HTML + Figma, accanto al prefisso a tendina |
 | P2 | accessibilità dei pezzi custom con lettori di schermo veri | prova con NVDA/VoiceOver/TalkBack non fattibile da qui: preparo il protocollo di prova (passi e atteso) per chi la fa |
@@ -126,4 +126,4 @@ matrice stati → microinterazioni, che si fanno sull’insieme completo degli s
 | P3 | residui del branch | etichette del `link` in hover allo stile `.component/link/medium-hover`; gate Code Connect rosso per `focused` → `active` della text-area |
 | P3 | segnalazioni al kit | focus ring #E47701 sotto 3:1 su #FDFDFD; scroll orizzontale di 6 px su form-01 a 360/414: voci in CENSIMENTO.md |
 | P3 | difetti dei centesimi in `text-field_boxed` e cartiglio del «selettore boxed» (aperti il 01/10) | verifica se sono chiusi; se no, si chiudono |
-| — | in attesa di Matteo | risposte ai commenti di Marina (bozze pronte, non pubblicate); via libera a toccare page di libreria fuori dal WIP (asse `control` su `toggle-boxed-group`); conferma delle modifiche già fatte sul main (etichette senza righine, regola dei callout) |
+| — | risposte di Matteo (02/10 sera) | page di libreria fuori dal WIP: **non ancora** (l'asse `control` resta fermo); modifiche sul main (etichette senza righine, callout): **confermate**; risposte ai commenti di Marina: **non servono**, le bozze si archiviano |
