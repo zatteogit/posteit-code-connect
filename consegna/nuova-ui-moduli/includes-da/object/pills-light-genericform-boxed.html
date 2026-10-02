@@ -2699,6 +2699,65 @@
     </div>
 </div>
 
+<!-- ===================== 7-sexies. Prove da decidere: il calendario del periodo, con conferma ===================== -->
+<!-- Richiesta del 02/10: «fare versione con conferma per chiudere». Default (sezione «Date: periodo e scadenza»): A, il
+     secondo tocco fissa la fine e chiude. Qui B (data-intervallo-conferma sul fieldset): il secondo tocco fissa la fine e il
+     calendario resta aperto col periodo in vista; «Conferma» (spento con aria-disabled finché mancano inizio o fine) scrive
+     Dal e Al e chiude; «Annulla», Esc e il tocco fuori lasciano le date di prima. Comportamento in form-boxed.js (blocco
+     «Date»). -->
+<div class="main-pills main-pills-xs-basic separator prove-da-decidere prova-conferma">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Prove da decidere · calendario del periodo, con conferma</h2>
+                <p class="prova-intro">A è nel modulo, nella sezione «Date: periodo e scadenza»: il secondo tocco fissa la fine e chiude il calendario. B, qui sotto: il secondo tocco fissa la fine, il periodo resta in vista e si applica con «Conferma».</p>
+                <p class="prova-titolo">B · il periodo si applica con «Conferma»</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <fieldset class="form-fieldset-boxed form-intervallo" id="pcc" data-intervallo="oggi-12m/oggi" data-intervallo-conferma data-validazione-propria
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo dei pagamenti</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="pcc-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="pcc-dal" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-describedby="pcc-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="pcc-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="pcc-al" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-describedby="pcc-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="pcc-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- STATI:INIZIO — generato da scratchpad/campi-boxati/genera-stati.py, non modificare a mano -->
 <!-- ===================== 8. Stati dei campi: prima e dopo la compilazione ===================== -->
 <div class="main-pills main-pills-xs-basic separator stati-campi">

@@ -506,6 +506,115 @@ try {
     }
   }
   {
+    // --- calendario del periodo (02/10 sera): la fascia non esce mai dalla griglia e non lascia mezze barre nel vuoto
+    //     (inizio la domenica, fine il lunedì, un giorno solo, più settimane, fine il 1° del mese dopo), e la PROVA «con
+    //     conferma» (#pcc): resta aperto dopo il secondo tocco, «Conferma» scrive e chiude, Annulla/Esc/fuori ripristinano,
+    //     aria-disabled finché manca un estremo, Tab intrappolato coi due bottoni. Data fissa: 2 ottobre 2026.
+    const fascia = (p, sel) => ev(p, sel => {
+      const d = document.querySelector(sel + ' .calendario-intervallo'), g = d.querySelector('.calendario-griglia').getBoundingClientRect()
+      const cs = getComputedStyle(d), dr = d.getBoundingClientRect()
+      const dentro = { l: dr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), r: dr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight) }
+      const out = []
+      d.querySelectorAll('td.is-banda, td.is-banda-inizio, td.is-banda-fine').forEach(td => {
+        const r = td.getBoundingClientRect(), b = td.firstChild.dataset.data
+        let l = r.left, rr = r.right
+        if (td.classList.contains('is-banda-inizio')) l = r.left + r.width * 0.49
+        if (td.classList.contains('is-banda-fine')) rr = r.left + r.width * 0.51
+        if (l < g.left - 0.5 || rr > g.right + 0.5 || l < dentro.l - 0.5 || rr > dentro.r + 0.5) out.push(b + ' fuori dalla griglia')
+        const banda = x => x && x.matches('td.is-banda, td.is-banda-inizio, td.is-banda-fine')
+        if (td.classList.contains('is-banda-inizio') && !banda(td.nextElementSibling)) out.push(b + ': mezza barra dopo l’inizio nel vuoto')
+        if (td.classList.contains('is-banda-fine') && !banda(td.previousElementSibling)) out.push(b + ': mezza barra prima della fine nel vuoto')
+      })
+      return out
+    }, sel)
+    const giorno = (p, sel, iso) => p.click(sel + ' [data-data="' + iso + '"]')
+    const stato = (p, sel) => ev(p, sel => document.querySelector(sel + ' .intervallo-stato').textContent, sel)
+    for (const w of [320, 414, 1024]) {
+      const p = await browser.newPage({ viewport: { width: w, height: 900 } })
+      p.on('pageerror', e => errori.push('periodo ' + w + ' ' + e.message))
+      await p.clock.setFixedTime(new Date('2026-10-02T10:00:00')); await p.goto(URLP, { waitUntil: 'networkidle' })
+      await p.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+      const casi = {}
+      // A (estratto): inizio domenica 6 settembre, anteprima su venerdì 11
+      await p.click('#estratto .form-group:first-child .input-group'); await p.click('#estratto [data-mese="-1"]')
+      await giorno(p, '#estratto', '2026-09-06'); await p.hover('#estratto [data-data="2026-09-11"]')
+      casi['A inizio domenica (anteprima)'] = [await fascia(p, '#estratto'), await ev(p, () => document.querySelector('#estratto [data-data="2026-09-06"]').parentElement.classList.contains('is-banda-inizio'))]
+      await p.keyboard.press('Escape')
+      // B (prova): gli stessi casi, col calendario che resta aperto
+      const B = '#pcc'
+      await p.click(B + ' .form-group:first-child .input-group'); await p.click(B + ' [data-mese="-1"]')
+      for (const [nome, a, z] of [['inizio domenica', '2026-09-06', '2026-09-11'], ['fine lunedì', '2026-09-02', '2026-09-07'], ['un giorno solo', '2026-09-10', '2026-09-10'], ['più settimane', '2026-09-03', '2026-09-24']]) {
+        await giorno(p, B, a); await giorno(p, B, z); await p.mouse.move(0, 0)
+        casi['B ' + nome] = [await fascia(p, B), await ev(p, ([a, z]) => [document.querySelector('#pcc [data-data="' + a + '"]').parentElement.className, document.querySelector('#pcc [data-data="' + z + '"]').parentElement.className], [a, z])]
+      }
+      await giorno(p, B, '2026-09-28'); await p.click(B + ' [data-mese="1"]'); await giorno(p, B, '2026-10-01'); await p.mouse.move(0, 0)
+      casi['B fine il 1° del mese dopo (ottobre)'] = [await fascia(p, B), await ev(p, () => document.querySelector('#pcc [data-data="2026-10-01"]').parentElement.className)]
+      await p.click(B + ' [data-mese="-1"]')
+      casi['B fine il 1° del mese dopo (settembre)'] = [await fascia(p, B), await ev(p, () => document.querySelector('#pcc [data-data="2026-09-30"]').parentElement.className)]
+      ok(w + ' periodo: la fascia resta nella griglia, nessuna mezza barra nel vuoto (classi degli estremi)', casi, {
+        'A inizio domenica (anteprima)': [[], false],
+        'B inizio domenica': [[], ['', 'is-banda-fine']], 'B fine lunedì': [[], ['is-banda-inizio', '']], 'B un giorno solo': [[], ['', '']],
+        'B più settimane': [[], ['is-banda-inizio', 'is-banda-fine']], 'B fine il 1° del mese dopo (ottobre)': [[], ''], 'B fine il 1° del mese dopo (settembre)': [[], 'is-banda'] })
+      await p.keyboard.press('Escape'); await p.close()
+    }
+    for (const w of [1024, 414]) for (const scuro of [false, true]) {
+      const tema = scuro ? 'scuro' : 'chiaro'
+      const p = await browser.newPage({ viewport: { width: w, height: 900 } })
+      p.on('pageerror', e => errori.push('conferma ' + w + ' ' + e.message))
+      await p.clock.setFixedTime(new Date('2026-10-02T10:00:00')); await p.goto(URLP, { waitUntil: 'networkidle' })
+      if (scuro) await p.evaluate(() => document.documentElement.classList.add('tema-scuro'))
+      await p.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+      const B = '#pcc', k = w + ' ' + tema + ' conferma: '
+      const vals = () => ev(p, () => [document.getElementById('pcc-dal').value, document.getElementById('pcc-al').value, document.querySelector('#pcc .calendario-intervallo').hidden])
+      const conf = () => ev(p, () => { const b = document.querySelector('#pcc [data-conferma]'); return [b.getAttribute('aria-disabled'), b.disabled, b.textContent, document.getElementById(b.getAttribute('aria-describedby')).classList.contains('intervallo-stato')] })
+      await p.locator(B).scrollIntoViewIfNeeded()
+      await p.click(B + ' .form-group:first-child .input-group')
+      ok(k + 'all’apertura «Annulla» secondario e «Conferma» primario, Conferma spento con aria-disabled (non disabled) e descritto dalla riga di stato', await ev(p, () => [...document.querySelectorAll('#pcc .calendario-piede .btn')].map(b => b.textContent + ' ' + (b.classList.contains('btn-primary') ? 'primario' : 'secondario'))).then(async v => [v, await conf()]), [['Annulla secondario', 'Conferma primario'], ['true', false, 'Conferma', true]])
+      await p.click(B + ' [data-conferma]', { force: true })   // aria-disabled: Playwright lo dà per spento, il tocco vero arriva
+      ok(k + 'Conferma spento: al tocco resta aperto e la riga di stato spiega che cosa manca', [await stato(p, B), (await vals())[2]], ['Per confermare scegli il giorno di inizio e quello di fine', false])
+      await p.click(B + ' [data-mese="-1"]'); await giorno(p, B, '2026-09-06')
+      ok(k + 'primo tocco: inizio, campi non ancora scritti, Conferma spento', [await stato(p, B), ...(await vals()), (await conf())[0]], ['Inizio 6 settembre, scegli la fine', '', '', false, 'true'])
+      await giorno(p, B, '2026-09-11'); await p.mouse.move(0, 0)
+      ok(k + 'secondo tocco: il calendario RESTA APERTO, la riga di stato chiede la conferma, Conferma acceso, campi non scritti', [await stato(p, B), ...(await vals()), (await conf())[0]], ['Dal 6 settembre all’11 settembre 2026: conferma per applicare', '', '', false, 'false'])
+      ok(k + 'la fascia del periodo resta nella griglia (inizio la domenica)', await fascia(p, B), [])
+      const clip = await ev(p, () => { const f = document.getElementById('pcc').getBoundingClientRect(), d = document.querySelector('#pcc .calendario-intervallo').getBoundingClientRect(); return { x: Math.max(0, Math.min(f.left, d.left) - 16), y: f.top + scrollY - 16, width: Math.min(innerWidth, Math.max(f.right, d.right) + 16) - Math.max(0, Math.min(f.left, d.left) - 16), height: d.bottom - f.top + 32 } })
+      await p.screenshot({ path: join(OUT, `calendario-conferma-${w}-${tema}.png`), fullPage: true, clip })
+      // Tab intrappolato: i due bottoni del piede fanno parte del giro
+      const giro = await ev(p, () => [...document.querySelectorAll('#pcc .calendario-intervallo button:not([disabled])')].filter(b => b.tabIndex !== -1).map(b => b.textContent || b.getAttribute('aria-label')))
+      await p.locator(B + ' [data-conferma]').focus(); await p.keyboard.press('Tab')
+      const dopoConferma = await ev(p, () => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent)
+      await p.keyboard.press('Shift+Tab'); const indietro = await ev(p, () => document.activeElement.textContent)
+      ok(k + 'Tab intrappolato: il giro comprende Annulla e Conferma, da Conferma si torna in testa e indietro', [giro.includes('Annulla'), giro.includes('Conferma'), dopoConferma === giro[0], indietro], [true, true, true, 'Conferma'])
+      // un nuovo tocco ricomincia dall'inizio
+      await giorno(p, B, '2026-09-15')
+      ok(k + 'dopo il secondo tocco un nuovo tocco ricomincia: nuovo inizio, Conferma di nuovo spento', [await stato(p, B), (await conf())[0]], ['Inizio 15 settembre, scegli la fine', 'true'])
+      await giorno(p, B, '2026-09-20'); await p.click(B + ' [data-conferma]')
+      ok(k + 'Conferma scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto', [...(await vals()), await ev(p, () => document.activeElement.id)], ['15/09/2026', '20/09/2026', true, 'pcc-dal'])
+      // Annulla, Esc, tocco fuori: i valori di prima
+      for (const [nome, chiudi] of [['Annulla', () => p.click(B + ' [data-chiudi]')], ['Esc', () => p.keyboard.press('Escape')], ['tocco fuori', () => p.mouse.click(2, 2)]]) {
+        await p.click(B + ' .form-group:has(#pcc-al) > .input-group'); await giorno(p, B, '2026-09-01'); await giorno(p, B, '2026-09-03')
+        await chiudi()
+        ok(k + nome + ' chiude e lascia le date di prima', await vals(), ['15/09/2026', '20/09/2026', true])
+      }
+      // tastiera APG: Freccia giù apre, Invio sceglie due volte, Tab fino a Conferma, Invio applica
+      if (!scuro) {
+        await p.locator('#pcc-al').focus(); await p.keyboard.press('ArrowDown')
+        await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter')
+        const aperto = !(await vals())[2]
+        for (let i = 0; i < 6 && (await ev(p, () => document.activeElement.textContent)) !== 'Conferma'; i++) await p.keyboard.press('Tab')
+        await p.keyboard.press('Enter')
+        ok(k + 'da tastiera: Invio, frecce, Invio; il calendario resta aperto; Tab fino a Conferma e Invio applica, focus su «Al»', [aperto, ...(await vals()), await ev(p, () => document.activeElement.id)], [true, '15/09/2026', '17/09/2026', true, 'pcc-al'])
+      }
+      if (process.env.AXE && existsSync(process.env.AXE)) {
+        await p.click(B + ' .form-group:first-child .input-group'); await giorno(p, B, '2026-09-08')
+        await p.addScriptTag({ path: process.env.AXE })
+        ok(k + 'axe col calendario aperto e Conferma spento', await ev(p, async () => (await axe.run(document.getElementById('pcc'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
+        await p.keyboard.press('Escape')
+      }
+      await p.close()
+    }
+  }
+  {
     // --- axe sulla pagina intera, chiaro e scuro, 414 e 1024; nessuno sbordo nel contenuto; box allineati nelle righe
     for (const w of [1024, 414]) for (const scuro of [false, true]) {
       const p = await nuova(w, { scuro })

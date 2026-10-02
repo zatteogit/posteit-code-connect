@@ -116,7 +116,10 @@ const PEZZI = [
   /* 16 Prova filtri in pagina o in un pannello */ [
     ['Filtri dei movimenti, pannello aperto', 'conti', '#collapseFilter', { prep: apri('collapseFilter') }],
   ],
-  /* 17 Stati dei campi */ [
+  /* 17 Prova calendario del periodo con conferma: nel kit un calendario per il periodo non c'è */ [
+    ['Dal e Al con l’icona del calendario, filtro aperto', 'bacheca', '#collapseExample .row', { prep: apri('collapseExample') }],
+  ],
+  /* 18 Stati dei campi */ [
     ['Campo di testo: vuoto, errore, attenzione, valido, sola lettura', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
     ['Disabilitato', ui, '.form-group-abs:has(#\\30 07)'],
     ['Tendina: vuota, disabilitata, errore', ui, '.form-group-abs:has(#select-010)', { riga: true }],
@@ -126,7 +129,7 @@ const PEZZI = [
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Codice usa e getta: vuoto, valido', ui, '.form-otp', { riga: true }],
   ],
-  /* 18 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
+  /* 19 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
 ]
 
 const slug = new Set(PEZZI.flat().map(p => p[1]))

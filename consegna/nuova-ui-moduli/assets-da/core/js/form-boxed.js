@@ -1690,6 +1690,10 @@
         data-errore-richiesto (sui campi). Il calendario è quello del modulo (W3C APG «Date Picker Dialog»): frecce,
         Home/Fine, PagSu/PagGiù (mese), Maiusc+PagSu/PagGiù (anno), Invio o Spazio sceglie, Esc annulla. Il primo tocco
         fissa l'inizio, il secondo la fine; se il secondo viene prima del primo diventa il nuovo inizio.
+        PROVA DA DECIDERE (02/10): con data-intervallo-conferma sul fieldset il secondo tocco fissa la fine ma il
+        calendario resta aperto; in fondo «Annulla» e «Conferma» (aria-disabled, con la spiegazione nella riga di stato,
+        finché inizio e fine non ci sono). «Conferma» scrive Dal e Al, chiude e rimette il focus sul campo da cui si è
+        aperto; Annulla, Esc e il tocco fuori lasciano i valori di prima. Un nuovo tocco ricomincia dall'inizio.
      2. Mese e anno (scadenza della carta)
           <fieldset class="form-fieldset-boxed" data-scadenza data-validazione-propria>
             … input[data-scadenza-mese] … input[data-scadenza-anno] …
@@ -1707,6 +1711,7 @@
     }
     function media(d) { return d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
     function breve(d) { return d.getDate() + ' ' + MESI[d.getMonth()]; }
+    function da_(p, t) { return /^(8|11)\b/.test(t) ? p + 'l’' + t : p + ' ' + t; }   // «dal 6», «dall’8», «all’11»
     function spostaMesi(d, n) {
       var r = new Date(d), g = r.getDate(); r.setDate(1); r.setMonth(r.getMonth() + n);
       r.setDate(Math.min(g, giorniMese(r.getFullYear(), r.getMonth()))); return r;
@@ -1803,6 +1808,7 @@
       var dal = fs.querySelector('input[data-intervallo-inizio]'), al = fs.querySelector('input[data-intervallo-fine]');
       if (!dal || !al) return;
       fs.setAttribute('data-intervallo-pronto', '');
+      var conferma = fs.hasAttribute('data-intervallo-conferma');   // prova: il periodo si applica con «Conferma»
       var lim = (fs.getAttribute('data-intervallo') || '').split('/');
       var r = {
         min: limite(lim[0]), max: limite(lim[1]),
@@ -1853,12 +1859,18 @@
         '<table class="calendario-griglia" role="grid" aria-multiselectable="true" aria-labelledby="' + titoloId + '"><thead><tr>' +
           GIORNI.map(function (g) { return '<th scope="col" abbr="' + g + '">' + g.slice(0, 2) + '</th>'; }).join('') +
         '</tr></thead><tbody></tbody></table>' +
-        '<div class="calendario-piede"><button type="button" class="btn btn-xs btn-secondary" data-chiudi>Annulla</button></div>';
+        '<div class="calendario-piede"><button type="button" class="btn btn-xs btn-secondary" data-chiudi>Annulla</button>' +
+        (conferma ? '<button type="button" class="btn btn-xs btn-primary" data-conferma aria-disabled="true" aria-describedby="' + statoId + '">Conferma</button>' : '') +
+        '</div>';
       riga.appendChild(dlg);
       var corpo = dlg.querySelector('tbody'), titolo = dlg.querySelector('.calendario-titolo'), rigaStato = dlg.querySelector('.intervallo-stato');
 
       var inizio = null, fine = null, fase = 'inizio', fuocoData = null, anteprima = null, prima = null, origine = dal;
+      var bConferma = dlg.querySelector('[data-conferma]');
       function stato(t) { rigaStato.textContent = t; }
+      function aggiornaConferma() {   // spento (ma raggiungibile) finché inizio e fine non ci sono
+        if (bConferma) bConferma.setAttribute('aria-disabled', inizio && fine ? 'false' : 'true');
+      }
       function scriviCampo(c, d) { c.value = d ? scriviData(d) : ''; }
       function fineEffettiva() {
         if (fine) return fine;
@@ -1873,8 +1885,11 @@
           var isA = !fine && !!fe && s === iso(fe) && !isI;
           var mezzo = !!(inizio && fe && d > inizio && d < fe);
           td.classList.toggle('is-banda', mezzo);
-          td.classList.toggle('is-banda-inizio', isI && !!fe && fe > inizio);
-          td.classList.toggle('is-banda-fine', (isF || isA) && !!inizio && d > inizio);
+          // mezza fascia verso l'interno solo se nella stessa riga c'è il giorno accanto: un inizio la domenica (o
+          // l'ultimo del mese) e una fine il lunedì (o il primo del mese) non hanno una mezza barra che finisce nel vuoto
+          var dopo = td.nextElementSibling, avanti = td.previousElementSibling;
+          td.classList.toggle('is-banda-inizio', isI && !!fe && fe > inizio && !!dopo && dopo.getAttribute('role') === 'gridcell');
+          td.classList.toggle('is-banda-fine', (isF || isA) && !!inizio && d > inizio && !!avanti && avanti.getAttribute('role') === 'gridcell');
           td.classList.toggle('is-anteprima', !fine && (mezzo || isA));
           b.classList.toggle('is-inizio', isI); b.classList.toggle('is-fine', isF); b.classList.toggle('is-anteprima-fine', isA);
           td.setAttribute('aria-selected', isI || isF ? 'true' : 'false');
@@ -1907,7 +1922,7 @@
         corpo.innerHTML = html;
         dlg.querySelector('[data-mese="-1"]').disabled = !!(r.min && new Date(a, m, 0) < r.min);
         dlg.querySelector('[data-mese="1"]').disabled = !!(r.max && new Date(a, m + 1, 1) > r.max);
-        segna();
+        segna(); aggiornaConferma();
       }
       function limita(d) { d = new Date(d); if (r.min && d < r.min) d = new Date(r.min); if (r.max && d > r.max) d = new Date(r.max); return d; }
       function vai(d) {
@@ -1924,7 +1939,7 @@
         leggiCampi(); fase = 'inizio'; anteprima = null;
         fuocoData = limita(leggi(da.value) || inizio || fine || oggi());
         disegna(); dlg.hidden = false;
-        stato(inizio && fine ? 'Periodo dal ' + breve(inizio) + ' al ' + media(fine) + '. Scegli il giorno di inizio per cambiarlo' : 'Scegli il giorno di inizio');
+        stato(inizio && fine ? 'Periodo ' + da_('dal', breve(inizio)) + ' ' + da_('al', media(fine)) + '. Scegli il giorno di inizio per cambiarlo' : 'Scegli il giorno di inizio');
         var b = corpo.querySelector('[data-data="' + iso(fuocoData) + '"]'); if (b) b.focus();
         document.addEventListener('mousedown', fuori, true);
       }
@@ -1933,6 +1948,7 @@
         dlg.hidden = true;
         document.removeEventListener('mousedown', fuori, true);
         if (modo !== 'fatto') { dal.value = prima.dal; al.value = prima.al; leggiCampi(); }
+        if (modo === 'fatto' && conferma) { scriviCampo(dal, inizio); scriviCampo(al, fine); }
         if (modo === 'fatto') {
           [dal, al].forEach(function (c, i) {
             if (c.value !== (i ? prima.al : prima.dal)) c.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1940,8 +1956,8 @@
           if (st.toccati.indexOf(dal) < 0) st.toccati.push(dal);
           if (st.toccati.indexOf(al) < 0) st.toccati.push(al);
           valuta(st, 'esco');
-          fuoco(al);
-          annuncia('Periodo scelto: dal ' + media(inizio) + ' al ' + media(fine));
+          fuoco(conferma ? origine : al);
+          annuncia('Periodo scelto: ' + da_('dal', media(inizio)) + ' ' + da_('al', media(fine)));
         } else if (modo === 'annulla') fuoco(origine);
       }
       function fuori(e) { if (!dlg.contains(e.target) && !riga.contains(e.target)) { lastMouse = true; chiudi('fuori'); } }
@@ -1950,12 +1966,19 @@
         if (chiusa(d)) { stato('Il ' + media(d) + ' non è disponibile: scegli un altro giorno'); return; }
         if (fase === 'inizio' || !inizio || d < inizio) {
           inizio = d; fine = null; fase = 'fine'; anteprima = d;
-          scriviCampo(dal, d); scriviCampo(al, null);
-          segna(); vai(d);
+          if (!conferma) { scriviCampo(dal, d); scriviCampo(al, null); }   // con la conferma i campi si scrivono alla fine
+          segna(); aggiornaConferma(); vai(d);
           stato('Inizio ' + breve(d) + ', scegli la fine');
           return;
         }
-        fine = d; scriviCampo(al, d); segna();
+        fine = d;
+        if (!conferma) { scriviCampo(al, d); segna(); chiudi('fatto'); return; }
+        // con la conferma: il calendario resta aperto col periodo in vista; un nuovo tocco ricomincia dall'inizio
+        fase = 'inizio'; anteprima = null; segna(); aggiornaConferma();
+        stato(da_('Dal', breve(inizio)) + ' ' + da_('al', media(fine)) + ': conferma per applicare');
+      }
+      function confermaPeriodo() {
+        if (!(inizio && fine)) { stato(inizio ? 'Per confermare scegli anche il giorno di fine' : 'Per confermare scegli il giorno di inizio e quello di fine'); return; }
         chiudi('fatto');
       }
       // apertura: il tocco su tutto il box (l'icona in testa indica, non si clicca) o Freccia giù dal campo
@@ -1977,6 +2000,7 @@
         if (g) scegli(g.dataset.data);
         else if (n && !n.disabled) { fuocoData = limita(new Date(fuocoData.getFullYear(), fuocoData.getMonth() + +n.dataset.mese, 1)); disegna(); n.focus(); }
         else if (e.target.closest('[data-chiudi]')) chiudi('annulla');
+        else if (e.target.closest('[data-conferma]')) confermaPeriodo();
       });
       // anteprima del periodo: col puntatore sul giorno o col focus da tastiera, dopo il primo tocco
       dlg.addEventListener('mouseover', function (e) {
