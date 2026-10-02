@@ -1828,3 +1828,65 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* chip scelta di una scelta singola: il clic non cambia niente, quindi il cursore non promette un'azione */
 .form-ui-boxed label.switch:has(> input[type=radio]:checked:not(:disabled)),
 .form-ui-boxed label.switch > input[type=radio]:checked:not(:disabled) + .lever { cursor: default; }
+
+/* ==========================================================================
+   PATTERN DALLA LIBRERIA APP ZENIT (02/10) — relazione in ZENIT-PATTERN.md. IN PROVA.
+   ========================================================================== */
+/* --- 1. scelta NON disponibile col motivo scritto (P1) -----------------------------------------------------------
+   Il motivo è un tag del kit (.tag: 12 semibold, raggio pieno) neutro: fondo bianco, bordo #909194, testo #1A1C1E (16:1).
+   Non è un errore (niente rosso) e non è solo grigio (WCAG 1.4.1): lo dice la parola. */
+.tag.tag-non-disponibile { background: #fff; color: #1a1c1e; border: 1px solid #909194; height: auto; min-height: 1.5rem; padding: 2px 9px;
+  white-space: normal; text-align: left; align-items: center; letter-spacing: 0; }
+/* nella tendina custom: la voce resta nell'elenco, titolo leggibile (#5D5E61, 6,5:1), icona spenta, il motivo sotto */
+.tendina-elenco [role=option].is-non-disponibile { cursor: default; }
+.tendina-elenco [role=option].is-non-disponibile .tendina-titolo { color: #5d5e61; }
+.tendina-elenco [role=option].is-non-disponibile .tendina-icona { fill: #909194; color: #909194; }
+.tendina-elenco [role=option].is-non-disponibile .tag-non-disponibile { align-self: flex-start; margin-top: 0.25rem; }
+@media (hover: hover) { .autocomplete-elenco [role=option][aria-disabled=true]:not(.is-attiva):hover { background: none; } }
+/* nelle scelte in box: il box spento del modulo (fondo #E8E8EB, niente bordo), testi #5D5E61 (5,6:1), radio grigio */
+.form-ui-boxed .box-rack.box-non-disponibile { background-color: #e8e8eb; }
+.form-ui-boxed .box-rack.box-non-disponibile .box-wrap::before { border: 1px solid transparent !important; }
+.form-ui-boxed .box-rack.box-non-disponibile .control-label,
+.form-ui-boxed .box-rack.box-non-disponibile .box-body .ms-5 { color: #5d5e61; }
+.form-ui-boxed .box-rack.box-non-disponibile .control-label::after { border-color: #909194 !important; background: #fff; }
+.form-ui-boxed .box-rack .form-check.form-boxed > input[aria-disabled=true] { cursor: default; }
+.form-ui-boxed .box-rack.box-non-disponibile .motivo-riga { margin-top: 0.5rem; }
+@media (hover: hover) {
+  .form-ui-boxed .box-rack.box-non-disponibile:hover .box-wrap::before { border-color: transparent !important; }
+}
+
+/* --- 2. indirizzi salvati con «Un altro indirizzo» (P1) -----------------------------------------------------------
+   Badge testuali nell'etichetta dell'opzione, coi colori dei tag del kit: «Preferito» (scelta della persona) azzurro
+   come .tag-info, «Consigliato» (scelta del servizio) giallo come .tag-recommended. La domanda rivelata sta sotto
+   l'ultima scelta, rientrata e col filetto a sinistra che la lega al radio (GOV.UK, «conditional reveal»). */
+.tag.tag-preferito, .tag.tag-consigliato { margin-left: 0.5rem; vertical-align: 2px; letter-spacing: 0; height: auto; padding: 0 8px; line-height: 1.25rem; }
+.tag.tag-preferito { background: #dae2ff; color: #1a1c1e; }
+.tag.tag-consigliato { background: #eedc00; color: #1a1c1e; }
+.indirizzi-salvati .indirizzi-altro { margin: 0 0 0 1.25rem; padding: 0.5rem 0 0 1.25rem; border-left: 4px solid #c6c6c9; }
+.indirizzi-salvati .indirizzi-altro[hidden] { display: none; }
+.indirizzi-salvati .indirizzi-altro > .form-indirizzo { margin-bottom: 0; }
+
+/* --- 3. importo «Da» / «A» (P2) -----------------------------------------------------------------------------------
+   Due box importo affiancati (cifre a destra, € dopo la cifra), larghi 200 al massimo come gli importi corti; sotto i
+   144 a testa (320 px di pagina) vanno a capo uno sotto l'altro. */
+.form-fieldset-boxed.form-importo-intervallo { margin: 0; }
+.form-fieldset-boxed.form-importo-intervallo .form-boxed-row { flex-wrap: wrap; max-width: 25.5rem; }
+.form-fieldset-boxed.form-importo-intervallo .form-boxed-row > .form-group-boxed { flex: 1 1 9rem; min-width: 9rem; max-width: 12.5rem; }
+/* il messaggio del campo che sbaglia sta dove sta la nota del gruppo, sopra di lei (come «Dal» e «Al») */
+.form-fieldset-boxed.form-importo-intervallo > .help-block.importo-errore { color: #ba1b1b; margin-bottom: 0; }
+.form-fieldset-boxed.form-importo-intervallo > .importo-errore + .importo-errore { margin-top: 0.25rem; }
+.form-fieldset-boxed.form-importo-intervallo > .importo-errore + .note { margin-top: 0.25rem; }
+
+/* --- 4. tessere a icona come primo livello dei filtri (P2) -------------------------------------------------------
+   Scelte in box a checkbox in griglia: due per riga, tre da 768. L'icona di tipo sta in alto (indica: neutra, non si
+   clicca), il nome sotto, la casella in alto a destra: la spunta c'è sempre a fianco del colore (WCAG 1.4.1). Risponde
+   tutto il box, come le altre scelte in box. */
+.filtri-tessere .tessere { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 768px) { .filtri-tessere .tessere { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.form-ui-boxed .filtri-tessere .box-tessera { margin: 0; height: 100%; }
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; width: 100%; padding: 0 1.75rem 0 0 !important; }   /* il kit mette 36 a sinistra con !important */
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::after { left: calc(100% - 27.92px); }
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::before { left: calc(100% - 26.72px); }
+.box-tessera .tessera-icona { width: 1.5rem; height: 1.5rem; fill: #5d5e61; color: #5d5e61; flex: 0 0 auto; }
+.box-tessera .tessera-testo { overflow-wrap: anywhere; }

@@ -19,6 +19,8 @@
      controlli del 02/10 (in coda al file): [data-ricerca-pagina], fieldset[data-indirizzo], [data-filtri],
      [data-stepper], [data-cursore], [data-segmentato], fieldset[data-intervallo], fieldset[data-scadenza],
      [data-scelta-multipla], .otp-reinvio, input[data-otp-unico]
+     pattern Zenit (blocco «Zenit»): input[aria-disabled=true] col motivo, voci {non} della tendina custom,
+     fieldset[data-indirizzi-salvati], fieldset[data-importo-intervallo], tessere input[data-filtro-prodotto] in [data-filtri]
      prove da decidere: fieldset[data-prova-stacco], [data-svuota-campo]
    ========================================================================== */
 (function () {
@@ -937,11 +939,20 @@
     }
     voci.forEach(function (v, k) {
       var li = document.createElement('li'); li.id = lista.id + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
-      li.innerHTML = media(v) + '<span class="tendina-testo"><span class="tendina-titolo">' + v.testo + '</span>' +
-        (v.dettaglio ? '<span class="tendina-dettaglio">' + v.dettaglio + '</span>' : '') + '</span>' +
+      li.innerHTML = media(v) + '<span class="tendina-testo"><span class="tendina-titolo" id="' + li.id + '-t">' + v.testo + '</span>' +
+        (v.dettaglio ? '<span class="tendina-dettaglio" id="' + li.id + '-d">' + v.dettaglio + '</span>' : '') +
+        // Zenit P1: voce NON disponibile col motivo scritto (v.non: «Bloccata», «Sospesa», «Da abilitare»…). Resta
+        // nell'elenco e le frecce ci passano (W3C APG: le opzioni disabilitate di un listbox restano raggiungibili),
+        // aria-disabled, il motivo è un testo visibile collegato con aria-describedby; non si sceglie.
+        (v.non ? '<span class="tag tag-non-disponibile" id="' + li.id + '-m">' + v.non + '</span>' : '') + '</span>' +
         (mostraValore ? '<span class="tendina-codice">' + v.v + '</span>' : (v.extra ? '<span class="tendina-codice">' + v.extra + '</span>' : ''));
+      if (v.non) {
+        li.setAttribute('aria-disabled', 'true'); li.classList.add('is-non-disponibile');
+        li.setAttribute('aria-labelledby', li.id + '-t' + (v.dettaglio ? ' ' + li.id + '-d' : ''));
+        li.setAttribute('aria-describedby', li.id + '-m');
+      }
       li.addEventListener('mousedown', function (e) { e.preventDefault(); });
-      li.addEventListener('click', function () { scegli(k); chiudi(); fuocoSenzaAnello(t); });
+      li.addEventListener('click', function () { if (v.non) { evidenzia(k); nonDisponibile(k); return; } scegli(k); chiudi(); fuocoSenzaAnello(t); });
       lista.appendChild(li);
     });
     g.classList.add('form-group-autocomplete'); t.insertAdjacentElement('afterend', lista); t.setAttribute('aria-controls', lista.id);
@@ -964,6 +975,9 @@
     function apri() { lista.hidden = false; t.setAttribute('aria-expanded', 'true'); evidenzia(Math.max(0, scelta)); }
     function chiudi() { lista.hidden = true; t.setAttribute('aria-expanded', 'false'); t.removeAttribute('aria-activedescendant'); }
     function scegli(k) { scelta = k; mostra(); t.dispatchEvent(new Event('change', { bubbles: true })); }
+    // una voce non disponibile non si sceglie: l'elenco resta aperto e si annuncia il motivo
+    function nonDisponibile(k) { annuncia(voci[k].testo + ': non disponibile, ' + voci[k].non.charAt(0).toLowerCase() + voci[k].non.slice(1)); }
+    function puoi(k) { return !voci[k].non; }
     t.addEventListener('click', function () { if (t.getAttribute('aria-disabled') === 'true') return; if (lista.hidden) apri(); else chiudi(); });
     t.addEventListener('keydown', function (e) {
       if (t.getAttribute('aria-disabled') === 'true' && e.key !== 'Tab') { e.preventDefault(); return; }
@@ -971,12 +985,12 @@
       if (!aperta && (k === 'Enter' || k === ' ' || k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); apri(); return; }
       if (aperta) {
         if (k === 'ArrowDown') { e.preventDefault(); evidenzia(attiva + 1); }
-        else if (k === 'ArrowUp') { e.preventDefault(); if (e.altKey) { scegli(attiva); chiudi(); } else evidenzia(attiva - 1); }
+        else if (k === 'ArrowUp') { e.preventDefault(); if (e.altKey) { if (puoi(attiva)) scegli(attiva); chiudi(); } else evidenzia(attiva - 1); }
         else if (k === 'Home') { e.preventDefault(); evidenzia(0); }
         else if (k === 'End') { e.preventDefault(); evidenzia(voci.length - 1); }
-        else if (k === 'Enter' || k === ' ') { e.preventDefault(); scegli(attiva); chiudi(); }
+        else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (puoi(attiva)) { scegli(attiva); chiudi(); } else nonDisponibile(attiva); }
         else if (k === 'Escape') { e.preventDefault(); chiudi(); }
-        else if (k === 'Tab') { scegli(attiva); chiudi(); }
+        else if (k === 'Tab') { if (puoi(attiva)) scegli(attiva); chiudi(); }   // su una voce non disponibile Tab esce senza cambiare
       }
       if (k.length === 1 && k !== ' ') {   // scrivere salta alla voce che comincia così
         cerca += normalizza(k); clearTimeout(timer); timer = setTimeout(function () { cerca = ''; }, 600);
@@ -1428,7 +1442,9 @@
       if (!una(sez)) return;
       var dati = leggiJson(sez.getAttribute('data-filtri'));
       var oggi = sez.getAttribute('data-filtri-oggi') ? daIso(sez.getAttribute('data-filtri-oggi')) : new Date();
-      var tipi = $$('input[type=checkbox]', sez), periodi = $$('input[type=radio]', sez);
+      var tipi = $$('input[type=checkbox]:not([data-filtro-prodotto])', sez), periodi = $$('input[type=radio]', sez);
+      // Zenit (02/10): tessere del prodotto (primo livello) e intervallo d'importo, se ci sono
+      var prodotti = $$('input[data-filtro-prodotto]', sez), importo = sez.querySelector('fieldset[data-importo-intervallo]');
       var partenza = periodi.filter(function (r) { return r.hasAttribute('data-filtro-partenza'); })[0] || periodi[0];
       var applicati = sez.querySelector('.filtri-applicati'), elenco = sez.querySelector('.filtri-applicati-elenco');
       var quanti = sez.querySelector('[data-filtri-quanti]'), azzera = sez.querySelector('.filtri-azzera');
@@ -1438,20 +1454,31 @@
       var apri = sez.querySelector('[data-filtri-apri]'), quantiBottone = sez.querySelector('[data-filtri-quanti-bottone]');
       var pannello = apri ? document.getElementById(apri.getAttribute('aria-controls')) : null;
       var timer;
-      function etichettaDi(i) { var l = i.closest('label'); return l ? l.querySelector('.lever').textContent.trim() : i.value; }
+      function etichettaDi(i) {
+        var l = i.closest('label') || sez.querySelector('label[for="' + i.id + '"]');
+        return l ? (l.querySelector('.lever, .tessera-testo') || l).textContent.trim() : i.value;
+      }
 
       function filtrati() {
         var scelti = tipi.filter(function (t) { return t.checked; }).map(function (t) { return t.value; });
+        var pr = prodotti.filter(function (t) { return t.checked; }).map(function (t) { return t.value; });
         var p = periodi.filter(function (r) { return r.checked; })[0], giorni = p ? +p.value : 0;
         var dal = giorni ? new Date(oggi.getTime() - giorni * GIORNO) : null;
+        var lim = importo ? limitiImporto(importo) : {};
         return dati.filter(function (m) {
-          return (!scelti.length || scelti.indexOf(m.tipo) >= 0) && (!dal || daIso(m.data) >= dal);
+          var v = Math.abs(m.importo);
+          return (!scelti.length || scelti.indexOf(m.tipo) >= 0) && (!pr.length || pr.indexOf(m.prodotto) >= 0) && (!dal || daIso(m.data) >= dal) &&
+            (lim.da == null || v >= lim.da) && (lim.a == null || v <= lim.a);
         });
       }
       function testoConteggio(n) { return n ? (n === 1 ? '1 movimento' : n + ' movimenti') : 'Nessun movimento con questi filtri'; }
+      // i filtri attivi: { id, nome, togli } — una chip, un periodo diverso da quello di partenza, l'intervallo d'importo
       function attivi() {
-        var a = tipi.filter(function (t) { return t.checked; });
-        periodi.forEach(function (r) { if (r.checked && r !== partenza) a.push(r); });
+        var a = prodotti.concat(tipi).filter(function (t) { return t.checked; }).map(function (t) { return { id: t.id, nome: etichettaDi(t), togli: function () { t.checked = false; } }; });
+        periodi.forEach(function (r) { if (r.checked && r !== partenza) a.push({ id: r.id, nome: etichettaDi(r), togli: function () { partenza.checked = true; } }); });
+        var lim = importo ? limitiImporto(importo) : {};
+        if (lim.da != null || lim.a != null) a.push({ id: importo.querySelector('[data-importo-da]').id, togli: function () { azzeraImporto(importo); },
+          nome: 'Importo ' + (lim.da != null ? 'da ' + euroBreve(lim.da) + (lim.a != null ? ' a ' + euroBreve(lim.a) : '') : 'fino a ' + euroBreve(lim.a)) });
         return a;
       }
       function disegna() {
@@ -1477,10 +1504,10 @@
         elenco.innerHTML = '';
         a.forEach(function (i) {
           var li = document.createElement('li'), b = document.createElement('button');
-          b.type = 'button'; b.className = 'filtro-applicato'; b.setAttribute('data-per', i.id);
-          b.setAttribute('aria-label', 'Togli il filtro ' + etichettaDi(i));   // il nome contiene il testo visibile (WCAG 2.5.3)
+          b.type = 'button'; b.className = 'filtro-applicato'; b.setAttribute('data-per', i.id); b._filtro = i;
+          b.setAttribute('aria-label', 'Togli il filtro ' + i.nome);   // il nome contiene il testo visibile (WCAG 2.5.3)
           b.innerHTML = '<span class="filtro-applicato-testo"></span><svg class="filtro-applicato-x" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#009a-close-m"></use></svg>';
-          b.firstChild.textContent = etichettaDi(i);
+          b.firstChild.textContent = i.nome;
           li.appendChild(b); elenco.appendChild(li);
         });
         quanti.textContent = a.length;
@@ -1493,7 +1520,7 @@
       }
 
       sez.addEventListener('change', function (e) {
-        if (!e.target.matches('input[type=checkbox], input[type=radio]')) return;
+        if (!e.target.matches('input[type=checkbox], input[type=radio], input[data-importo-da], input[data-importo-a]')) return;
         disegna(); annunciaDopo('');
       });
       if (apri && pannello) apri.addEventListener('click', function () {
@@ -1501,21 +1528,21 @@
         apri.setAttribute('aria-expanded', String(!aperto)); pannello.hidden = aperto;
       });
       if (elenco) elenco.addEventListener('click', function (e) {
-        var b = e.target.closest('.filtro-applicato'); if (!b) return;
-        var i = document.getElementById(b.getAttribute('data-per')); if (!i) return;
-        var chips = $$('.filtro-applicato', elenco), pos = chips.indexOf(b), nome = etichettaDi(i);
-        if (i.type === 'radio') partenza.checked = true; else i.checked = false;
+        var b = e.target.closest('.filtro-applicato'); if (!b || !b._filtro) return;
+        var chips = $$('.filtro-applicato', elenco), pos = chips.indexOf(b), nome = b._filtro.nome;
+        b._filtro.togli();
         disegna();
         // il focus va sulla chip che ha preso il posto di quella tolta, o sulla precedente; se non ne restano, sul primo filtro
         var resto = $$('.filtro-applicato', elenco);
-        (resto[Math.min(pos, resto.length - 1)] || (pannello && pannello.hidden ? apri : tipi[0])).focus();
+        (resto[Math.min(pos, resto.length - 1)] || (pannello && pannello.hidden ? apri : (prodotti[0] || tipi[0]))).focus();
         annunciaDopo('Filtro ' + nome + ' tolto');
       });
       azzera.addEventListener('click', function () {
-        tipi.forEach(function (t) { t.checked = false; });
+        prodotti.concat(tipi).forEach(function (t) { t.checked = false; });
         if (partenza) partenza.checked = true;
+        if (importo) azzeraImporto(importo);
         disegna();
-        (pannello && pannello.hidden ? apri : tipi[0]).focus();   // «Azzera filtri» sparisce: il focus va all'inizio dei filtri (in B, chiusi, sul comando «Filtri»)
+        (pannello && pannello.hidden ? apri : (prodotti[0] || tipi[0])).focus();   // «Azzera filtri» sparisce: il focus va all'inizio dei filtri (in B, chiusi, sul comando «Filtri»)
         annunciaDopo('Filtri azzerati');
       });
       disegna();
@@ -2527,6 +2554,121 @@
     mostra();
   }
 
+  /* ========================================================================
+     ZENIT (02/10): quattro pattern della libreria app Zenit portati nel modulo. IN PROVA.
+     (relazione: consegna/nuova-ui-moduli/ZENIT-PATTERN.md)
+       input[aria-disabled=true] (radio, checkbox)   scelta NON disponibile col motivo scritto: resta raggiungibile e
+                                 leggibile (aria-describedby sul motivo), ma il clic, lo Spazio e le frecce non la
+                                 scelgono; si annuncia il motivo. La tendina custom fa lo stesso con v.non (iniziaTendina).
+       fieldset[data-indirizzi-salvati]   indirizzi salvati a radio; il radio con aria-controls («Un altro indirizzo»)
+                                 rivela il blocco della ricerca e dei campi; chiuso, i suoi campi sono spenti (non si
+                                 validano e non si inviano)
+       fieldset[data-importo-intervallo]  importo «Da» / «A»: cifre, A non sotto Da, errore sul campo che sbaglia e nel
+                                 riepilogo; i filtri lo leggono con limitiImporto()
+     ======================================================================== */
+  // importo scritto all'italiana: «50», «50,5», «1.250,00», con o senza «€». Vuoto → null, sbagliato → NaN
+  function leggiImporto(testo) {
+    var t = String(testo || '').replace(/[\s€]/g, '');
+    if (!t) return null;
+    if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/.test(t)) return NaN;
+    return parseFloat(t.replace(/\./g, '').replace(',', '.'));
+  }
+  function euroBreve(n) {
+    var p = (n % 1 ? n.toFixed(2) : String(n)).split('.');
+    return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (p[1] ? ',' + p[1] : '') + ' €';
+  }
+  // i limiti validi dell'intervallo (un «A» sotto «Da» non vale finché non si corregge)
+  function limitiImporto(fs) {
+    var da = leggiImporto(fs.querySelector('[data-importo-da]').value), a = leggiImporto(fs.querySelector('[data-importo-a]').value);
+    if (isNaN(da)) da = null;
+    if (isNaN(a)) a = null;
+    if (da != null && a != null && a < da) a = null;
+    return { da: da, a: a };
+  }
+  function azzeraImporto(fs) { if (fs._azzera) fs._azzera(); }
+
+  function iniziaImportoIntervallo(fs) {
+    if (fs.hasAttribute('data-zenit-pronto')) return;
+    fs.setAttribute('data-zenit-pronto', '');
+    var da = fs.querySelector('[data-importo-da]'), a = fs.querySelector('[data-importo-a]'), nota = fs.querySelector('.note');
+    var msg = new Map();
+    // errore sul campo che sbaglia, sopra la nota del gruppo (come «Dal» e «Al» dell'altro periodo)
+    function errore(c, testo) {
+      var g = c.closest('.form-group'), m = msg.get(c);
+      if (testo && !m) {
+        m = document.createElement('span'); m.className = 'help-block importo-errore'; m.id = id('importo-errore');
+        nota.parentNode.insertBefore(m, nota); msg.set(c, m);
+        g.classList.add('has-error'); c.setAttribute('aria-invalid', 'true'); iconaEtichetta(etichetta(c), 'errore');
+        aggiungiDescrizione(c, m.id);
+      }
+      if (testo && m.textContent !== testo) { m.textContent = testo; annuncia(testo); }
+      riepilogoCampo(c, testo);
+      if (!testo && m) {
+        togliDescrizione(c, m.id); m.remove(); msg.delete(c);
+        g.classList.remove('has-error'); c.removeAttribute('aria-invalid'); iconaEtichetta(etichetta(c), null);
+      }
+      var mD = msg.get(da), mA = msg.get(a);   // l'ordine dei messaggi segue quello dei campi
+      if (mD && mA && (mD.compareDocumentPosition(mA) & Node.DOCUMENT_POSITION_PRECEDING)) nota.parentNode.insertBefore(mD, mA);
+    }
+    function controlla() {
+      var vD = leggiImporto(da.value), vA = leggiImporto(a.value), cifre = 'Scrivi l’importo in cifre, per esempio 50 o 50,50';
+      var eD = isNaN(vD) ? cifre : '', eA = isNaN(vA) ? cifre : '';
+      if (!eD && !eA && vD != null && vA != null && vA < vD) eA = 'L’importo massimo deve essere almeno ' + euroBreve(vD);
+      errore(da, eD); errore(a, eA);
+    }
+    [da, a].forEach(function (c) {
+      c.addEventListener('change', controlla);
+      c.addEventListener('input', function () { if (msg.size) controlla(); });   // l'errore sparisce appena l'importo torna giusto
+    });
+    fs._azzera = function () {
+      da.value = ''; a.value = ''; controlla();
+      [da, a].forEach(function (c) { c.dispatchEvent(new Event('input', { bubbles: true })); });   // l'etichetta del kit torna giù
+    };
+    registraValidazione(fs, function () {
+      if (fs.closest('[hidden]') || da.disabled) return [];
+      controlla();
+      return [da, a].filter(function (c) { return msg.has(c); }).map(function (c) { return { campo: c, testo: msg.get(c).textContent }; });
+    });
+  }
+
+  function iniziaIndirizziSalvati(fs) {
+    if (fs.hasAttribute('data-zenit-pronto')) return;
+    fs.setAttribute('data-zenit-pronto', '');
+    var radio = $$('input[type=radio]', fs).filter(function (r) { return r.closest('fieldset') === fs; });
+    function aggiorna() {
+      radio.forEach(function (r) {
+        var b = r.getAttribute('aria-controls') && document.getElementById(r.getAttribute('aria-controls'));
+        if (!b) return;
+        var aperto = r.checked, campi = b.querySelector('.indirizzo-campi'), cerca = b.querySelector('.indirizzo-cerca input.form-control');
+        b.hidden = !aperto;
+        $$('input, select, textarea', b).forEach(function (c) {
+          // chiuso: tutto spento (non si valida, non si invia). Aperto: la ricerca sì; i campi seguono il loro blocco
+          // (iniziaIndirizzo li apre con una scelta o con «Inseriscilo a mano») e sono richiesti solo adesso: senza
+          // script il blocco resta in vista e facoltativo
+          c.disabled = !aperto || !!(campi && campi.contains(c) && campi.hidden);
+          if (c.hasAttribute('data-richiesto-se-scelto')) c.required = aperto;
+          if (!aperto && c.closest('.form-group') && c.closest('.form-group').classList.contains('has-error')) { togliErrore(c); togliDalRiepilogo(c); }
+        });
+        if (cerca) cerca.required = aperto && !!campi && campi.hidden;
+      });
+    }
+    fs.addEventListener('change', function (e) { if (radio.indexOf(e.target) >= 0) aggiorna(); });
+    aggiorna();
+  }
+
+  // scelta non disponibile (radio o checkbox con aria-disabled): niente scelta, si dice perché
+  function motivoDi(i) {
+    return (i.getAttribute('aria-describedby') || '').split(/\s+/).map(function (x) { return x && document.getElementById(x); })
+      .filter(function (x) { return x && x.classList.contains('tag-non-disponibile'); }).map(function (x) { return x.textContent.trim(); })[0] || '';
+  }
+  document.addEventListener('click', function (e) {
+    var i = e.target;
+    if (!i.matches || !i.matches('input[aria-disabled=true]:is([type=radio], [type=checkbox])')) return;
+    e.preventDefault();   // il browser rimette la scelta di prima
+    var l = document.getElementById((i.getAttribute('aria-labelledby') || '').split(/\s+/)[0]), m = motivoDi(i);
+    annuncia((l ? l.textContent.trim() + ': ' : '') + 'non disponibile' + (m ? ', ' + m.charAt(0).toLowerCase() + m.slice(1) : ''));
+  }, true);
+
   function avvia() {
     iniziaPopover();
     $$('form[data-valida]').forEach(iniziaValidazione);
@@ -2559,6 +2701,9 @@
     $$('.otp-reinvio').forEach(Selezione.reinvio);
     $$('fieldset[data-prova-stacco]').forEach(iniziaProvaStacco);
     $$('[data-svuota-campo]').forEach(iniziaSvuotaCampo);
+    // pattern Zenit (02/10)
+    $$('fieldset[data-importo-intervallo]').forEach(iniziaImportoIntervallo);
+    $$('fieldset[data-indirizzi-salvati]').forEach(iniziaIndirizziSalvati);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();

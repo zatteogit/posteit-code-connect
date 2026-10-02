@@ -667,6 +667,141 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                 ]</script>
             </div>
         </div>
+        <!-- Zenit P1 (card/address/selectable): indirizzi salvati come scelte in box a radio, coi badge testuali «Preferito»
+             (scelta della persona) e «Consigliato» (scelta del servizio), e l'ultima scelta «Un altro indirizzo», che rivela
+             la ricerca dell'indirizzo e i campi (GOV.UK «Radios», domanda rivelata: aria-controls sul radio, il blocco subito
+             sotto). Niente bottone «Seleziona» nel box: risponde tutto il box. Senza script il blocco resta in vista e si
+             compila solo se si sceglie «Un altro indirizzo». Comportamento: form-boxed.js, blocco «Zenit». -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices indirizzi-salvati" data-indirizzi-salvati>
+                    <legend id="consegna-ind-legenda">Dove consegniamo il pacco</legend>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna-indirizzo" type="radio" id="consegna-ind-casa" value="casa" checked
+                                        aria-labelledby="consegna-ind-casa-etichetta consegna-ind-legenda" aria-describedby="consegna-ind-casa-nota">
+                                    <label id="consegna-ind-casa-etichetta" class="control-label" for="consegna-ind-casa">Casa <span class="tag tag-preferito">Preferito</span></label>
+                                    <div class="ms-5 ps-1" id="consegna-ind-casa-nota">Via Garibaldi 12, 02100 Rieti RI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna-indirizzo" type="radio" id="consegna-ind-lavoro" value="lavoro"
+                                        aria-labelledby="consegna-ind-lavoro-etichetta consegna-ind-legenda" aria-describedby="consegna-ind-lavoro-nota">
+                                    <label id="consegna-ind-lavoro-etichetta" class="control-label" for="consegna-ind-lavoro">Ufficio</label>
+                                    <div class="ms-5 ps-1" id="consegna-ind-lavoro-nota">Viale Maraini 12, 02100 Rieti RI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna-indirizzo" type="radio" id="consegna-ind-up" value="up"
+                                        aria-labelledby="consegna-ind-up-etichetta consegna-ind-legenda" aria-describedby="consegna-ind-up-nota">
+                                    <label id="consegna-ind-up-etichetta" class="control-label" for="consegna-ind-up">Ufficio Postale Rieti Centro <span class="tag tag-consigliato">Consigliato</span></label>
+                                    <div class="ms-5 ps-1" id="consegna-ind-up-nota">Piazza Mazzini 4, 02100 Rieti RI · ritiro entro 10 giorni</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna-indirizzo" type="radio" id="consegna-ind-altro" value="altro" aria-controls="consegna-altro"
+                                        aria-labelledby="consegna-ind-altro-etichetta consegna-ind-legenda">
+                                    <label id="consegna-ind-altro-etichetta" class="control-label" for="consegna-ind-altro">Un altro indirizzo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="indirizzi-altro" id="consegna-altro">
+                        <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                            <legend>Il nuovo indirizzo</legend>
+                            <div class="form-group form-group-abs form-group-boxed indirizzo-cerca" hidden>
+                                <label class="control-label" for="consegna-altro-cerca">Cerca l’indirizzo</label>
+                                <div class="input-group">
+                                    <div class="input-group-addon" aria-hidden="true">
+                                        <span class="icon">
+                                            <svg focusable="false">
+                                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                                    href="assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <input type="search" class="form-control" id="consegna-altro-cerca" placeholder="" enterkeyhint="search"
+                                        data-autocomplete="indirizzi-esempio" data-autocomplete-attesa="600" data-autocomplete-attesa-testo="Cerco l’indirizzo…"
+                                        data-errore-richiesto="Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano"
+                                        aria-describedby="consegna-altro-cerca-nota">
+                                    <div class="input-group-addon">
+                                        <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca dell’indirizzo">
+                                            <span class="icon" aria-hidden="true">
+                                                <svg focusable="false">
+                                                    <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                        href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <small class="note" id="consegna-altro-cerca-nota">Scrivi la via, il numero civico o il CAP e scegli l’indirizzo</small>
+                                <button type="button" class="indirizzo-a-mano" aria-expanded="false" aria-controls="consegna-altro-campi" hidden>Inseriscilo a mano</button>
+                            </div>
+                            <div class="indirizzo-campi" id="consegna-altro-campi">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group form-group-abs form-group-boxed">
+                                            <label class="control-label" for="consegna-altro-via">Via e numero civico</label>
+                                            <input type="text" class="form-control" id="consegna-altro-via" name="consegna-altro-via" placeholder=""
+                                                autocomplete="shipping address-line1" data-indirizzo-campo="via" data-richiesto-se-scelto
+                                                data-errore-richiesto="Inserisci via e numero civico">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                            <label class="control-label" for="consegna-altro-cap">CAP</label>
+                                            <input type="text" class="form-control" id="consegna-altro-cap" name="consegna-altro-cap" placeholder=""
+                                                inputmode="numeric" maxlength="5" autocomplete="shipping postal-code" data-indirizzo-campo="cap"
+                                                data-richiesto-se-scelto pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                                data-errore-formato="Il CAP deve avere 5 cifre" aria-describedby="consegna-altro-cap-nota">
+                                            <small class="note" id="consegna-altro-cap-nota">5 cifre, per esempio 02100</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <div class="form-group form-group-abs form-group-boxed">
+                                            <label class="control-label" for="consegna-altro-comune">Comune</label>
+                                            <input type="text" class="form-control" id="consegna-altro-comune" name="consegna-altro-comune" placeholder=""
+                                                autocomplete="shipping address-level2" data-indirizzo-campo="comune" data-richiesto-se-scelto
+                                                data-errore-richiesto="Inserisci il comune">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                            <label class="control-label" for="consegna-altro-provincia">Provincia</label>
+                                            <input type="text" class="form-control" id="consegna-altro-provincia" name="consegna-altro-provincia" placeholder=""
+                                                autocomplete="shipping address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                                data-indirizzo-campo="provincia" data-richiesto-se-scelto data-errore-richiesto="Inserisci la sigla della provincia"
+                                                data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="consegna-altro-provincia-nota">
+                                            <small class="note" id="consegna-altro-provincia-nota">Sigla, per esempio RI</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <!-- stato: compilato (i campi si vedono già: l'indirizzo viene dal profilo o da una scelta precedente) -->
         <div class="row">
             <div class="col-sm-12">
@@ -833,6 +968,31 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                             </ul>
                         </div>
                     </fieldset>
+                    <!-- Zenit P2 (Range block «Importo»): intervallo di importo con due box affiancati, «Da» e «A», € fisso dopo la cifra.
+                         È l'alternativa accessibile al cursore a due maniglie. Regola: «A» non sotto «Da», l'errore sta sul campo che
+                         sbaglia (A) e va nel riepilogo all'invio. Si applica all'uscita dal campo (evento change), non a ogni tasto. -->
+                    <fieldset class="form-fieldset-boxed form-importo-intervallo" data-importo-intervallo data-validazione-propria>
+                        <legend>Importo</legend>
+                        <div class="form-boxed-row">
+                            <div class="form-group form-group-abs form-group-boxed form-group-numeric">
+                                <label class="control-label" for="filtri-importo-da">Da</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="filtri-importo-da" name="filtri-importo-da" placeholder="" inputmode="decimal"
+                                        autocomplete="off" spellcheck="false" data-importo-da aria-describedby="filtri-importo-nota">
+                                    <div class="input-group-addon">€</div>
+                                </div>
+                            </div>
+                            <div class="form-group form-group-abs form-group-boxed form-group-numeric">
+                                <label class="control-label" for="filtri-importo-a">A</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="filtri-importo-a" name="filtri-importo-a" placeholder="" inputmode="decimal"
+                                        autocomplete="off" spellcheck="false" data-importo-a aria-describedby="filtri-importo-nota">
+                                    <div class="input-group-addon">€</div>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="note" id="filtri-importo-nota">In euro, per entrate e uscite</small>
+                    </fieldset>
                     <div class="filtri-riepilogo">
                         <p class="filtri-conteggio" data-filtri-conteggio></p>
                         <button type="button" class="filtri-azzera" hidden>Azzera filtri</button>
@@ -840,20 +1000,20 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                     <p class="sr-only" role="status" data-filtri-annuncio></p>
                     <ul class="filtri-risultati" aria-labelledby="filtri-titolo"></ul>
                     <script type="application/json" id="movimenti-esempio">[
-                        {"data": "2026-10-01", "tipo": "carta", "testo": "Pagamento con carta · Supermercato, Rieti", "importo": -46.30},
-                        {"data": "2026-09-30", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di settembre", "importo": 1850.00},
-                        {"data": "2026-09-29", "tipo": "bollettino", "testo": "Bollettino · TARI Comune di Rieti", "importo": -128.00},
-                        {"data": "2026-09-27", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -50.00},
-                        {"data": "2026-09-24", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Rieti Centro", "importo": -100.00},
-                        {"data": "2026-09-18", "tipo": "carta", "testo": "Pagamento con carta · Farmacia, Rieti", "importo": -12.90},
-                        {"data": "2026-09-10", "tipo": "bonifico", "testo": "Bonifico in uscita · Affitto di ottobre", "importo": -550.00},
-                        {"data": "2026-09-03", "tipo": "bollettino", "testo": "Bollettino · Fornitura luce", "importo": -64.20},
-                        {"data": "2026-08-25", "tipo": "carta", "testo": "Pagamento con carta · Carburante", "importo": -60.00},
-                        {"data": "2026-08-12", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -25.00},
-                        {"data": "2026-07-31", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di luglio", "importo": 1850.00},
-                        {"data": "2026-07-15", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Cittaducale", "importo": -200.00},
-                        {"data": "2026-07-04", "tipo": "bollettino", "testo": "Bollettino · Fornitura gas", "importo": -88.40},
-                        {"data": "2026-06-05", "tipo": "bollettino", "testo": "Bollettino · Tassa automobilistica", "importo": -214.60}
+                        {"data": "2026-10-01", "prodotto": "postepay", "tipo": "carta", "testo": "Pagamento con carta · Supermercato, Rieti", "importo": -46.30},
+                        {"data": "2026-09-30", "prodotto": "conto", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di settembre", "importo": 1850.00},
+                        {"data": "2026-09-29", "prodotto": "conto", "tipo": "bollettino", "testo": "Bollettino · TARI Comune di Rieti", "importo": -128.00},
+                        {"data": "2026-09-27", "prodotto": "postepay", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -50.00},
+                        {"data": "2026-09-24", "prodotto": "conto", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Rieti Centro", "importo": -100.00},
+                        {"data": "2026-09-18", "prodotto": "postepay", "tipo": "carta", "testo": "Pagamento con carta · Farmacia, Rieti", "importo": -12.90},
+                        {"data": "2026-09-10", "prodotto": "conto", "tipo": "bonifico", "testo": "Bonifico in uscita · Affitto di ottobre", "importo": -550.00},
+                        {"data": "2026-09-03", "prodotto": "conto", "tipo": "bollettino", "testo": "Bollettino · Fornitura luce", "importo": -64.20},
+                        {"data": "2026-08-25", "prodotto": "postepay", "tipo": "carta", "testo": "Pagamento con carta · Carburante", "importo": -60.00},
+                        {"data": "2026-08-12", "prodotto": "postepay", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -25.00},
+                        {"data": "2026-07-31", "prodotto": "conto", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di luglio", "importo": 1850.00},
+                        {"data": "2026-07-15", "prodotto": "libretto", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Cittaducale", "importo": -200.00},
+                        {"data": "2026-07-04", "prodotto": "conto", "tipo": "bollettino", "testo": "Bollettino · Fornitura gas", "importo": -88.40},
+                        {"data": "2026-06-05", "prodotto": "conto", "tipo": "bollettino", "testo": "Bollettino · Tassa automobilistica", "importo": -214.60}
                     ]</script>
                 </section>
             </div>
@@ -985,6 +1145,22 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                             </div>
                         </div>
                     </div>
+                    <!-- Zenit P1 (card/selection/payments, status=blocked): scelta NON disponibile col motivo scritto. aria-disabled e
+                         non disabled: resta nel giro delle frecce del gruppo e il lettore di schermo la legge col motivo
+                         (aria-describedby); form-boxed.js non la lascia scegliere (blocco «Zenit»). Niente hover. -->
+                    <div class="box-rack box-non-disponibile">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="consegna" type="radio" id="consegna-espresso" value="espresso" aria-disabled="true"
+                                        aria-labelledby="consegna-espresso-etichetta consegna-legenda" aria-describedby="consegna-espresso-motivo consegna-espresso-nota">
+                                    <label id="consegna-espresso-etichetta" class="control-label" for="consegna-espresso">Corriere espresso</label>
+                                    <div class="ms-5 ps-1" id="consegna-espresso-nota">9,90 &euro;, il giorno lavorativo dopo</div>
+                                    <div class="ms-5 ps-1 motivo-riga"><span class="tag tag-non-disponibile" id="consegna-espresso-motivo">Non disponibile per questo indirizzo</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>
@@ -1010,7 +1186,7 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                         aria-labelledby="conto-addebito-etichetta conto-addebito" aria-haspopup="listbox" aria-expanded="false"
                         data-tendina="conto-addebito-voci" data-valore="IT60X0542811101000000123456" data-carica="1500" data-carica-testo="Carichiamo i tuoi conti"></div>
                     <input type="hidden" name="conto-addebito" value="IT60X0542811101000000123456">
-                    <script type="application/json" id="conto-addebito-voci">[{"v": "IT60X0542811101000000123456", "testo": "Conto BancoPosta Click", "breve": "BancoPosta Click · •••• 3456", "dettaglio": "IT60 X054 2811 1010 0000 0123 456", "extra": "1.250,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "IT02L0760103200001010987812", "testo": "Conto BancoPosta Più", "breve": "BancoPosta Più · •••• 7812", "dettaglio": "IT02 L076 0103 2000 0101 0987 812", "extra": "3.400,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "LIB0045", "testo": "Libretto Smart", "breve": "Libretto Smart · •••• 0045", "dettaglio": "Libretto nominativo ordinario", "extra": "860,00 €", "icona": "048a-savings-m"}]</script>
+                    <script type="application/json" id="conto-addebito-voci">[{"v": "IT60X0542811101000000123456", "testo": "Conto BancoPosta Click", "breve": "BancoPosta Click · •••• 3456", "dettaglio": "IT60 X054 2811 1010 0000 0123 456", "extra": "1.250,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "IT02L0760103200001010987812", "testo": "Conto BancoPosta Più", "breve": "BancoPosta Più · •••• 7812", "dettaglio": "IT02 L076 0103 2000 0101 0987 812", "extra": "3.400,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "LIB0045", "testo": "Libretto Smart", "breve": "Libretto Smart · •••• 0045", "dettaglio": "Libretto nominativo ordinario", "extra": "860,00 €", "icona": "048a-savings-m"}, {"v": "PPEVO1234", "testo": "Postepay Evolution", "breve": "Postepay Evolution · •••• 1234", "dettaglio": "•••• •••• •••• 1234", "icona": "066a-credit-card-m", "non": "Bloccata"}, {"v": "PPSTD5678", "testo": "Postepay Standard", "breve": "Postepay Standard · •••• 5678", "dettaglio": "•••• •••• •••• 5678", "icona": "066a-credit-card-m", "non": "Da abilitare ai pagamenti online"}]</script>
                 </div>
             </div>
         </div>
@@ -2845,11 +3021,50 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
             <div class="col-sm-12">
                 <h2 class="area-heading mt-sm-0">Prove da decidere · filtri in pagina o in un pannello</h2>
                 <p class="prova-intro">A è nel modulo, nella sezione «Ricerca e indirizzo»: le chip restano in vista e dicono da sole che cosa è scelto. B, qui sotto: i filtri si aprono con «Filtri»; fuori restano le chip dei filtri applicati, da togliere con la ×.</p>
+                <p class="prova-intro">Dentro il pannello i filtri vanno dal più importante al dettaglio, come nella libreria app Zenit: prima le tessere del prodotto, poi le chip, poi l’importo. Qui si applicano subito, perché i movimenti sono già nella pagina: per questo in fondo non ci sono «Azzera filtri» e «Applica». Quella coppia serve solo quando i filtri vanno al server, dove una richiesta a ogni tocco sarebbe lenta.</p>
                 <p class="prova-titolo">B · filtri dietro un comando, fuori le chip applicate</p>
                 <section class="filtri filtri-a-pannello" data-filtri="movimenti-esempio" data-filtri-oggi="2026-10-02" aria-labelledby="pfb-titolo">
                     <h3 class="filtri-titolo" id="pfb-titolo">Movimenti del conto</h3>
                     <button type="button" class="btn btn-secondary filtri-apri" aria-expanded="false" aria-controls="pfb-pannello" data-filtri-apri>Filtri <span data-filtri-quanti-bottone>(2)</span></button>
                     <div class="filtri-pannello" id="pfb-pannello" hidden>
+                        <!-- Zenit P2 (guida Filtri, «Cards block»): primo livello a tessere, cioè scelte in box a checkbox in griglia,
+                             con l'icona di tipo (indica, non si clicca: aria-hidden) e la spunta in alto a destra. Poi le chip
+                             (secondo livello), poi l'intervallo d'importo (dettaglio). -->
+                        <fieldset class="form-choices filtri-tessere">
+                            <legend>Prodotto <span class="legenda-quante">· anche più di uno</span></legend>
+                            <div class="tessere">
+                                <div class="box-rack box-tessera">
+                                    <div class="box-wrap">
+                                        <div class="box-body">
+                                            <div class="form-check form-boxed">
+                                                <input name="pfb-prodotto" type="checkbox" id="pfb-prodotto-conto" value="conto" data-filtro-prodotto>
+                                                <label class="control-label" for="pfb-prodotto-conto"><svg class="tessera-icona" aria-hidden="true" focusable="false"><use xlink:href="assets-da/core/img/iconset/sprite.svg#015a-account-balance-wallet-m" href="assets-da/core/img/iconset/sprite.svg#015a-account-balance-wallet-m"></use></svg><span class="tessera-testo">Conto BancoPosta</span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="box-rack box-tessera">
+                                    <div class="box-wrap">
+                                        <div class="box-body">
+                                            <div class="form-check form-boxed">
+                                                <input name="pfb-prodotto" type="checkbox" id="pfb-prodotto-postepay" value="postepay" data-filtro-prodotto>
+                                                <label class="control-label" for="pfb-prodotto-postepay"><svg class="tessera-icona" aria-hidden="true" focusable="false"><use xlink:href="assets-da/core/img/iconset/sprite.svg#066a-credit-card-m" href="assets-da/core/img/iconset/sprite.svg#066a-credit-card-m"></use></svg><span class="tessera-testo">Postepay Evolution</span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="box-rack box-tessera">
+                                    <div class="box-wrap">
+                                        <div class="box-body">
+                                            <div class="form-check form-boxed">
+                                                <input name="pfb-prodotto" type="checkbox" id="pfb-prodotto-libretto" value="libretto" data-filtro-prodotto>
+                                                <label class="control-label" for="pfb-prodotto-libretto"><svg class="tessera-icona" aria-hidden="true" focusable="false"><use xlink:href="assets-da/core/img/iconset/sprite.svg#048a-savings-m" href="assets-da/core/img/iconset/sprite.svg#048a-savings-m"></use></svg><span class="tessera-testo">Libretto Smart</span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
                         <fieldset class="form-choices">
                             <legend>Tipo di movimento <span class="legenda-quante">· anche più di uno</span></legend>
                             <div class="container-switch switch-boxed">
@@ -2871,6 +3086,31 @@ html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
                                     <li><label class="relative switch" for="pfb-periodo-90"><input type="radio" name="pfb-periodo" value="90" id="pfb-periodo-90" checked data-filtro-partenza><span class="lever">Ultimi 3 mesi</span></label></li>
                                 </ul>
                             </div>
+                        </fieldset>
+                        <!-- Zenit P2 (Range block «Importo»): intervallo di importo con due box affiancati, «Da» e «A», € fisso dopo la cifra.
+                             È l'alternativa accessibile al cursore a due maniglie. Regola: «A» non sotto «Da», l'errore sta sul campo che
+                             sbaglia (A) e va nel riepilogo all'invio. Si applica all'uscita dal campo (evento change), non a ogni tasto. -->
+                        <fieldset class="form-fieldset-boxed form-importo-intervallo" data-importo-intervallo data-validazione-propria>
+                            <legend>Importo</legend>
+                            <div class="form-boxed-row">
+                                <div class="form-group form-group-abs form-group-boxed form-group-numeric">
+                                    <label class="control-label" for="pfb-importo-da">Da</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="pfb-importo-da" name="pfb-importo-da" placeholder="" inputmode="decimal"
+                                            autocomplete="off" spellcheck="false" data-importo-da aria-describedby="pfb-importo-nota">
+                                        <div class="input-group-addon">€</div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-abs form-group-boxed form-group-numeric">
+                                    <label class="control-label" for="pfb-importo-a">A</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="pfb-importo-a" name="pfb-importo-a" placeholder="" inputmode="decimal"
+                                            autocomplete="off" spellcheck="false" data-importo-a aria-describedby="pfb-importo-nota">
+                                        <div class="input-group-addon">€</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <small class="note" id="pfb-importo-nota">In euro, per entrate e uscite</small>
                         </fieldset>
                     </div>
                     <div class="filtri-applicati" hidden>

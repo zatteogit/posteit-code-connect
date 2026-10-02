@@ -151,7 +151,7 @@
   :scope .form-group-boxed.has-error label.control-label, :scope .form-fieldset-boxed > legend.ha-errore,
   :scope .form-group-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error > legend,
   :scope .form-otp-boxed .form-group.has-error > .help-block, :scope .form-group-boxed .note.note-errore,
-  :scope .form-ui-boxed .form-check > .help-block, :scope .form-fieldset-boxed > .help-block:is(.periodo-errore, .date-errore),
+  :scope .form-ui-boxed .form-check > .help-block, :scope .form-fieldset-boxed > .help-block:is(.periodo-errore, .date-errore, .importo-errore),
   :scope .container-toggles.toggles-boxed .toggles > .toggles-errore { color: #f2a6a6; }   /* come l'app: anche l'etichetta prende la tinta dell'errore */
   :scope .form-group-boxed.has-success label.control-label, :scope .form-group.form-group-boxed.has-success > .label-like,
   :scope .form-group-boxed.has-success .help-block, :scope .form-group-boxed .help-block.help-block-success,
@@ -511,4 +511,19 @@
   :scope .otp-reinvio-invia { color: #eedc00; }
   :scope .otp-reinvio-invia[aria-disabled=true] { color: #989b9f; }
   :scope .otp-reinvio-invia:focus-visible:not(.focus-mouse) { outline-color: #eedc00; }
+
+  /* pattern Zenit (02/10): motivo, voce e scelta non disponibili, badge degli indirizzi, tessere */
+  :scope .tag.tag-non-disponibile { background: #252628; color: #ffffff; border-color: #989b9f; }
+  :scope .tendina-elenco [role=option].is-non-disponibile .tendina-titolo { color: #c6c6c9; }
+  :scope .tendina-elenco [role=option].is-non-disponibile .tendina-icona { fill: #989b9f; color: #989b9f; }
+  @media (hover: hover) { :scope .autocomplete-elenco [role=option][aria-disabled=true]:not(.is-attiva):hover { background: none; } }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack.box-non-disponibile { background-color: #3d3f42; }
+  :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack.box-non-disponibile .box-wrap::before { border-color: transparent !important; }
+  :scope .box-rack.box-non-disponibile .control-label,
+  :scope .box-rack.box-non-disponibile .box-body .ms-5 { color: #c6c6c9; }
+  :scope .box-rack.box-non-disponibile .control-label::after { border-color: #989b9f !important; background: #313335; }
+  :scope .tag.tag-preferito { background: #dae2ff; color: #1a1c1e; }
+  :scope .tag.tag-consigliato { background: #eedc00; color: #1a1c1e; }
+  :scope .indirizzi-salvati .indirizzi-altro { border-left-color: #5d5e61; }
+  :scope .box-tessera .tessera-icona { fill: #c6c6c9; color: #c6c6c9; }
 }
