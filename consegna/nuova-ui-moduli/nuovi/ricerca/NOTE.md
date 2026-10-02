@@ -1,5 +1,7 @@
 # Ricerca e indirizzo — note (02/10)
 
+> **Integrato nel modulo (02/10).** Frammento, CSS e JS di questa cartella sono stati fusi in `includes-da/object/pills-light-genericform-boxed.html`, `assets-da/core/css/form-boxed.css`, `tema-scuro-proposta.css` e `assets-da/core/js/form-boxed.js`: questa cartella resta come consegna e **non va più caricata**. Decisioni prese dopo, che valgono sul modulo e non qui: comandi nel box tutti `#1A1C1E` (in scuro bianchi); chip scelta di una scelta singola senza hover, multipla con la sottolineatura; validazione propria segnalata con `data-validazione-propria` (la validazione generica non cancella più questi errori); codice in campo unico senza `maxlength`; fascia del periodo con il filo a ≥ 3:1. Le prove con i lettori di schermo veri restano da fare.
+
 Tre controlli nella sezione «Ricerca e indirizzo» del modulo: la barra di ricerca della pagina nel box dei campi,
 l'indirizzo cercato e poi scritto nei campi, i filtri a chip. In prova, da validare dal gruppo di design.
 
