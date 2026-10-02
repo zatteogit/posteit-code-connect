@@ -1848,7 +1848,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-ui-boxed .box-rack.box-non-disponibile .box-wrap::before { border: 1px solid transparent !important; }
 .form-ui-boxed .box-rack.box-non-disponibile .control-label,
 .form-ui-boxed .box-rack.box-non-disponibile .box-body .ms-5 { color: #5d5e61; }
-.form-ui-boxed .box-rack.box-non-disponibile .control-label::after { border-color: #909194 !important; background: #fff; }
+.form-ui-boxed .box-rack.box-non-disponibile .control-label::before { border-color: #909194 !important; background: #fff !important; }   /* il cerchio visibile è il ::before: blu sembrava una scelta possibile */
 .form-ui-boxed .box-rack .form-check.form-boxed > input[aria-disabled=true] { cursor: default; }
 .form-ui-boxed .box-rack.box-non-disponibile .motivo-riga { margin-top: 0.5rem; }
 @media (hover: hover) {

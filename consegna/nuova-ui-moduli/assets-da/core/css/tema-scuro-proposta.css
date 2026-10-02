@@ -521,7 +521,7 @@
   :is(:scope .form-ui-boxed, .form-ui-boxed :scope) .box-rack.box-non-disponibile .box-wrap::before { border-color: transparent !important; }
   :scope .box-rack.box-non-disponibile .control-label,
   :scope .box-rack.box-non-disponibile .box-body .ms-5 { color: #c6c6c9; }
-  :scope .box-rack.box-non-disponibile .control-label::after { border-color: #989b9f !important; background: #313335; }
+  :scope .box-rack.box-non-disponibile .control-label::before { border-color: #989b9f !important; background: #313335 !important; }
   :scope .tag.tag-preferito { background: #dae2ff; color: #1a1c1e; }
   :scope .tag.tag-consigliato { background: #eedc00; color: #1a1c1e; }
   :scope .indirizzi-salvati .indirizzi-altro { border-left-color: #5d5e61; }
