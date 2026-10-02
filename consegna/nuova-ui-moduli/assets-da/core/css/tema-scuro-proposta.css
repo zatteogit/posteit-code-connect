@@ -167,6 +167,16 @@
   :scope .form-group-boxed.disabled .btn-addon-text,
   :scope .form-group-boxed > .input-group > .input-group-addon-disabled { color: #989b9f; }
 
+  /* focus ring: dove il modulo lo scrive in arancione (#E47701: 4,19 sul box, ma un colore di focus in più) o in blu
+     (2,0:1 sul fondo scuro), qui il giallo dell'app (8,98 sul box, 10,73 sulla superficie). Solo il colore: forma e
+     distacco restano quelli del modulo e della proposta di focus ring. */
+  :scope :is(.calendario-giorno, .calendario-nav, .orario-ora, .aiuto-icona, .tendina-custom, .allegato-togli):focus-visible,
+  :scope .form-group-boxed > .input-group:has(input:is([type=date], [type=time]).form-control:focus:not(.focus-mouse)),
+  :scope .form-group-boxed > .input-upload:has(input[type=file]:focus-visible:not(.focus-mouse)) > .input-group,
+  :scope .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever,
+  :scope .form-group-boxed > .form-control:focus-visible,
+  :scope .form-group-boxed > .select-wrapper > .form-control:focus-visible { outline-color: #eedc00 !important; }
+
   /* «i» e popover del campo */
   :scope .aiuto-icona { color: #eedc00; }
   :scope .aiuto-icona[aria-expanded=true] { background-color: rgba(238, 220, 0, 0.14); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.14); }
