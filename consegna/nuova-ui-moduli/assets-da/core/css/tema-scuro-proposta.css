@@ -48,6 +48,10 @@
     :scope .main-pills.main-pills-xs-basic { background-color: transparent; border-color: transparent; }
   }
   :scope .main-pills.separator { border-bottom-color: #3d3f42; }
+  @media (max-width: 767px) {
+    /* a xs il kit separa le sezioni con una banda da 8 #F0F0F3 (!important): qui la banda è il fondo più scuro */
+    :scope :is(.main-pills-basic, .main-pills-xs-basic).separator { border-bottom-color: #1a1c1e !important; }
+  }
   :scope .stati-campi .stati-intro,
   :scope .stati-intro { color: #989b9f; }
   :scope .prova-titolo,
