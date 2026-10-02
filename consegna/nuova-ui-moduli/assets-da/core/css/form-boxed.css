@@ -80,6 +80,9 @@
   background-position: right 1rem bottom 0.5rem;   /* sulla riga del valore, non al centro del box */
   padding-right: 3.5rem;
 }
+/* il padding qui sopra perdeva contro «.form-group-boxed > .select-wrapper > .form-control» (più specifica, padding 16):
+   un valore lungo passava sotto la freccia. Stessa specificità più il tag, e i puntini. */
+.form-group-boxed > .select-wrapper > select.form-control { padding-right: 3.5rem; text-overflow: ellipsis; }
 
 /* --- l'etichetta --------------------------------------------------------- */
 /* A riposo: dentro il box, centrata, 16/24 grigio. */
