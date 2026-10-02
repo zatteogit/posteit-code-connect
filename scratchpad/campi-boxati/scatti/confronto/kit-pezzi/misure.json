@@ -2649,13 +2649,176 @@
   ]
  },
  "15-0": {
+  "didascalia": "Barra di ricerca",
+  "pagina": "cerca-mappa",
+  "selettore": ".form-searchbar",
+  "opz": {},
+  "file": "15-0.png",
+  "immaginiVuote": [],
+  "campi": [
+   {
+    "tag": "INPUT",
+    "wh": [
+     645.4,
+     60
+    ],
+    "borderTopWidth": "1px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "30px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   }
+  ],
+  "etichette": [
+   {
+    "t": "Cerca in Poste Italiane",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   }
+  ],
+  "note": [],
+  "chip": [],
+  "box": [],
+  "intero": [
+   645.4,
+   84
+  ]
+ },
+ "16-0": {
+  "didascalia": "Filtri dei movimenti, pannello aperto",
+  "pagina": "conti",
+  "selettore": "#collapseFilter",
+  "opz": {
+   "prep": "document.getElementById('collapseFilter').classList.add('in')"
+  },
+  "file": "16-0.png",
+  "immaginiVuote": [],
+  "campi": [
+   {
+    "tag": "INPUT",
+    "wh": [
+     280.7,
+     60
+    ],
+    "borderTopWidth": "1px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "30px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "SELECT",
+    "wh": [
+     280.7,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     254,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     254,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   }
+  ],
+  "etichette": [
+   {
+    "t": "Filtra tra le operazioni",
+    "fontSize": "21px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(51, 51, 51)"
+   },
+   {
+    "t": "Cerca tra le operazioni",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   },
+   {
+    "t": "Movimenti",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   }
+  ],
+  "note": [],
+  "chip": [
+   {
+    "t": "Ultimi\n             ",
+    "wh": [
+     134.9,
+     35
+    ],
+    "borderRadius": "30px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "color": "rgb(0, 71, 187)",
+    "fontSize": "14px",
+    "borderTopColor": "rgb(0, 71, 187)"
+   },
+   {
+    "t": "Ultimo\n             ",
+    "wh": [
+     126.3,
+     35
+    ],
+    "borderRadius": "30px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "color": "rgb(0, 71, 187)",
+    "fontSize": "14px",
+    "borderTopColor": "rgb(0, 71, 187)"
+   }
+  ],
+  "box": [],
+  "intero": [
+   940,
+   325
+  ]
+ },
+ "17-0": {
   "didascalia": "Campo di testo: vuoto, errore, attenzione, valido, sola lettura",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 01b)",
   "opz": {
    "riga": true
   },
-  "file": "15-0.png",
+  "file": "17-0.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2746,12 +2909,12 @@
    276
   ]
  },
- "15-1": {
+ "17-1": {
   "didascalia": "Disabilitato",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 07)",
   "opz": {},
-  "file": "15-1.png",
+  "file": "17-1.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2786,14 +2949,14 @@
    64
   ]
  },
- "15-2": {
+ "17-2": {
   "didascalia": "Tendina: vuota, disabilitata, errore",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#select-010)",
   "opz": {
    "riga": true
   },
-  "file": "15-2.png",
+  "file": "17-2.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2870,12 +3033,12 @@
    184
   ]
  },
- "15-3": {
+ "17-3": {
   "didascalia": "Data disabilitata",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 05)",
   "opz": {},
-  "file": "15-3.png",
+  "file": "17-3.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2917,12 +3080,12 @@
    84
   ]
  },
- "15-4": {
+ "17-4": {
   "didascalia": "Area di testo in errore",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#campo-textarea-02)",
   "opz": {},
-  "file": "15-4.png",
+  "file": "17-4.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2957,14 +3120,14 @@
    177.1
   ]
  },
- "15-5": {
+ "17-5": {
   "didascalia": "Caricamento file col bottone",
   "pagina": "ui-elements-form",
   "selettore": ".input-upload",
   "opz": {
    "riga": true
   },
-  "file": "15-5.png",
+  "file": "17-5.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2999,12 +3162,12 @@
    92
   ]
  },
- "15-6": {
+ "17-6": {
   "didascalia": "File caricati, con «elimina»",
   "pagina": "ui-elements-form",
   "selettore": ".list-file:has(.box-cyan)",
   "opz": {},
-  "file": "15-6.png",
+  "file": "17-6.png",
   "immaginiVuote": [],
   "campi": [],
   "etichette": [],
@@ -3016,14 +3179,14 @@
    144.9
   ]
  },
- "15-7": {
+ "17-7": {
   "didascalia": "Codice usa e getta: vuoto, valido",
   "pagina": "ui-elements-form",
   "selettore": ".form-otp",
   "opz": {
    "riga": true
   },
-  "file": "15-7.png",
+  "file": "17-7.png",
   "immaginiVuote": [],
   "campi": [
    {

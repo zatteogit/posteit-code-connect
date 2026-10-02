@@ -161,7 +161,7 @@
   :scope .scelta-multipla.has-warning label.control-label { color: #ffb95c; }   /* come in chiaro: l'etichetta prende la tinta del messaggio */
   :scope .form-group-boxed.has-warning .help-block, :scope .form-fieldset-boxed.has-warning .help-block,
   :scope .form-otp-boxed .form-group.has-warning > .help-block { color: #ffb95c; }
-  :scope .form-otp-boxed .has-warning legend { color: #ffb95c; }
+  :scope .form-otp-boxed .has-warning legend, :scope .form-otp-boxed .form-group.has-warning legend.label-like { color: #ffb95c; }
   :scope .form-otp-boxed .form-group.has-success legend.label-like { color: #7dd9a0; }
   :scope .form-otp-boxed .form-group.has-error legend.label-like { color: #f2a6a6; }
 
@@ -214,8 +214,10 @@
   :scope .orario { background: #313335; border-color: #989b9f; color: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
   :scope .autocomplete-elenco [role=option],
   :scope .tendina-elenco [role=option] { color: #ffffff; }
-  :scope .autocomplete-elenco [role=option]:hover,
-  :scope .tendina-elenco [role=option]:hover { background: #3d3f42; }
+  @media (hover: hover) {   /* solo col puntatore (censimento hover del 02/10 sera) */
+    :scope .autocomplete-elenco [role=option]:hover,
+    :scope .tendina-elenco [role=option]:hover { background: #3d3f42; }
+  }
   :scope .autocomplete-elenco [role=option][aria-selected=true],
   :scope .tendina-elenco [role=option].is-attiva { background: #3d3f42; box-shadow: inset 3px 0 0 #eedc00; }
   :scope .autocomplete-elenco .autocomplete-vuoto,
@@ -226,7 +228,7 @@
   :scope .calendario-titolo, :scope .calendario-giorno, :scope .orario-ora { color: #ffffff; }
   :scope .calendario-griglia th, :scope .calendario-legenda, :scope .orario-gruppo { color: #c6c6c9; }
   :scope .calendario-nav { color: #eedc00; }
-  :scope .calendario-nav:hover, :scope .calendario-giorno:hover { background: #3d3f42; }
+  @media (hover: hover) { :scope .calendario-nav:hover, :scope .calendario-giorno:hover { background: #3d3f42; } }
   :scope .calendario-nav:disabled { color: #5d5e61; background: none; }
   :scope .calendario-giorno.is-oggi { box-shadow: inset 0 0 0 1px #989b9f; }
   :scope .calendario-punto, :scope .calendario-giorno.is-consigliata::after { background: #eedc00; }

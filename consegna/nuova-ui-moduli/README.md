@@ -271,6 +271,91 @@ il bottone primario «Cerca» fuori dal box, alto 66 come il box (`.ricerca-con-
 al campo), **A** nei moduli e nelle testate; B e D da scartare (B toglie l’indicazione prima di scrivere, D è il comando
 meno riconoscibile e non ha parola visibile). Fonti e motivi nella voce di confronto della sezione.
 
+## Hover accessibili: censimento (02/10 sera)
+
+Richiesta dell’utente: «controlla che gli hover siano accessibili». Sonda `scratchpad/campi-boxati/sonda-hover-accessibili.mjs`
+(uscita in `misure-hover-accessibili.json`): pagina del modulo a 1024, puntatore fine, mouse vero, chiaro e scuro;
+**51 elementi × 2 temi = 102 prove**, più un controllo statico su tutte le regole `:hover` dei fogli del modulo. Criteri:
+(a) testo in hover ≥ 4,5:1 sul fondo in hover, dischi e strati semitrasparenti composti, icone ≥ 3:1 (i comandi spenti
+esclusi, come in WCAG); (b) indicatore ≥ 3:1 dove l’hover è l’unico segno che il pezzo si tocca — nessun caso: ogni
+elemento a riposo ha già un bordo, un fondo, un’icona o un testo di comando ≥ 3:1; (c) l’hover non cambia solo il colore;
+(d) niente contenuto che compare solo in hover; (e) area attiva ≥ 24 × 24 (misurata con `elementFromPoint` su una griglia
+di 2 px) e coerente con l’area che l’hover dipinge; (f) tutto dentro `@media (hover: hover)` e un segno anche al focus da
+tastiera. Disabilitati: nessuna reazione (anche `sonda-hover-disabilitati.mjs`).
+
+**Corretti** (5 difetti, 6 regole):
+
+- **etichetta che fermava il puntatore**: col campo vuoto l’etichetta sta al centro del box, e sopra di lei il bordo non
+  scuriva (data, ora e ogni campo quando il puntatore stava sulle parole). Ora `pointer-events: none` sull’etichetta
+  dentro il box: il clic arriva al campo, che è ciò che il `for` faceva già;
+- **link del riepilogo errori** con l’area alta 20: ora `inline-block` con 2 sopra e 2 sotto, 24; il passo fra le voci resta 28;
+- **hover fuori da `@media (hover: hover)`** che sul telefono restavano incollati: voci dell’elenco, giorni e frecce del
+  calendario (chiaro e scuro), sottolineatura di «Applica», «Cerca», «Elenco». Restano fuori 10 regole che non aggiungono
+  un hover: annullano quello del kit (che nel kit sta fuori dal media) o ripetono la forma a riposo; la sonda le elenca col motivo;
+- **chip e segmenti scelti** (rilievo sui filtri): il fondo non cambia più in hover, si sottolinea il testo;
+- **cerchio dei giorni del periodo** grigio in hover e in anteprima: azzurro (sezione «Calendario del periodo»).
+
+Checkbox, radio e cursore non hanno un hover, per scelta (sezione «Hover»): basta il puntatore; il cursore ha il focus
+ring sul pomello (`::-webkit-slider-thumb`, che `getComputedStyle` non legge). Le «voci» (opzioni, giorni, ore) hanno il
+focus come cursore attivo dell’elenco o della griglia; − e + dello stepper stanno fuori dalla sequenza del Tab (W3C APG).
+
+| elemento | segnale in hover | contrasto in hover, chiaro | scuro | area attiva | esito |
+|---|---|---|---|---|---|
+| campo di testo | bordo | testo 6,48 | testo 5,43 | 434 × 66 | ok |
+| campo con suggerimenti (box con addon) | bordo | testo 6,48 | testo 5,43 | 434 × 66 | ok |
+| tendina di sistema | bordo | testo 6,48 | testo 5,43 | 434 × 66 | ok |
+| tendina custom | bordo | testo 6,48 | testo 5,43 | 434 × 66 | ok |
+| data con calendario | bordo | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 434 × 66 | ok |
+| ora | bordo | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 434 × 66 | ok |
+| area di testo | bordo | testo 6,48 | testo 5,43 | 890 × 138 | ok |
+| caricamento file | bordo | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 434 × 66 | ok |
+| OTP | bordo | testo 6,48 | testo 5,43 | 48 × 66 | ok |
+| stepper (box) | bordo | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 200 × 66 | ok |
+| × che svuota | fondo, disco o bordo, borderTopColor::after | icona 13,09 | icona 8,69 | 48 × 32 | ok |
+| occhio della password | fondo, disco o bordo, borderTopColor::after | icona 13,09 | icona 8,69 | 50 × 64 | ok |
+| «i» d’aiuto | fondo, disco o bordo | icona 13,64 | icona 8,69 | 56 × 64 | ok |
+| × che svuota (prova icona) | fondo, disco o bordo, borderTopColor::after | icona 13,09 | icona 8,69 | 50 × 64 | ok |
+| × del messaggio grande | fondo, disco o bordo, borderTopColor::after | icona 5,99 | icona 13,11 | 48 × 48 | ok |
+| × del messaggio medio | fondo, disco o bordo, borderTopColor::after | icona 5,99 | icona 13,11 | 48 × 48 | ok |
+| + dello stepper | fondo, disco o bordo | icona 13,64 | icona 8,69 | 56 × 64 | ok |
+| cestino dell’allegato | fondo | icona 13,98 | icona 8,69 | 40 × 40 | ok |
+| ricerca D: lente come comando | fondo, disco o bordo, borderTopColor::after | icona 13,09 | icona 8,69 | 50 × 64 | ok |
+| «Applica» | bordo, sottolineatura | testo 6,48 | testo 5,43 | 92 × 62 | ok |
+| «Elenco» | sottolineatura | testo 7,49 · icona 15,97 | testo 8,98 · icona 12,68 | 106 × 64 | ok |
+| «Cerca» (A, nel box) | bordo, sottolineatura | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 78 × 64 | ok |
+| ricerca B: lente + «Cerca» | bordo, sottolineatura | testo 6,48 · icona 7,49 | testo 5,43 · icona 8,98 | 106 × 64 | ok |
+| link d’aiuto | sottolineatura | testo 6,06 | testo 4,54 | 160 × 44 | ok |
+| «Azzera filtri» | sottolineatura | testo 6,48 · icona 17,09 | testo 5,43 · icona 15,15 | 106 × 48 | ok |
+| «Inseriscilo a mano» | sottolineatura | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 174 × 48 | ok |
+| bottone primario | fondo, bordo | testo 6,73 | testo 10,04 | 128 × 52 | ok |
+| ricerca C: bottone «Cerca» | fondo, bordo | testo 6,48 · icona 15,97 | testo 5,43 · icona 12,68 | 96 × 66 | ok |
+| bottone secondario «Scegli i file» | fondo | testo 7,5 | testo 5,41 | 116 × 36 | ok |
+| «Filtri (n)» | fondo | testo 6,48 · icona 17,09 | testo 5,43 · icona 15,15 | 112 × 52 | ok |
+| chip non scelta | fondo | testo 7,5 | testo 7,55 | 192 × 48 | ok |
+| chip scelta (multipla) | sottolineatura | testo 8,02 | testo 12,1 | 122 × 48 | ok |
+| chip scelta (singola) | sottolineatura | testo 8,02 | testo 12,1 | 132 × 48 | ok |
+| segmento non scelto | fondo | testo 7,5 | testo 7,55 | 216 × 48 | ok |
+| segmento scelto | sottolineatura | testo 8,02 | testo 12,1 | 218 × 48 | ok |
+| chip applicata con la × | fondo, bordo | testo 6,48 · icona 15,99 | testo 5,43 · icona 10,56 | 114 × 48 | ok |
+| chip della scelta multipla con la × | fondo | icona 5,6 | icona 9,6 | 48 × 48 | ok |
+| scelta in box non scelta | bordo | testo 17,09 | testo 15,15 | 890 × 94 | ok |
+| checkbox | nessuno (per scelta) | testo 17,09 | testo 15,15 | 286 × 48 | ok |
+| radio | nessuno (per scelta) | testo 17,09 | testo 15,15 | 112 × 48 | ok |
+| interruttore spento | disco o bordo, backgroundColor::after | testo 17,09 | testo 15,15 | 176 × 48 | ok |
+| interruttore acceso | fondo | testo 6,48 | testo 5,43 | 166 × 68 | ok |
+| cursore | nessuno (per scelta) | — | — | 362 × 48 | ok |
+| voce dell’elenco (autocomplete) | fondo | testo 15,7 | testo 10,56 | 432 × 48 | ok |
+| voce della tendina custom | fondo | testo 15,7 | testo 10,56 | 432 × 48 | ok |
+| giorno del calendario | fondo | testo 15,7 | testo 10,56 | 44 × 44 | ok |
+| mese successivo del calendario | fondo | icona 7,5 | icona 7,48 | 44 × 44 | ok |
+| ora del pannello orari | fondo | testo 15,7 | testo 10,56 | 74 × 44 | ok |
+| giorno del periodo fuori dalla fascia | fondo | testo 15,99 | testo 10,56 | 44 × 44 | ok |
+| giorno del periodo nella fascia | fondo, disco o bordo | testo 15,99 | testo 10,56 | 44 × 44 | ok |
+| link del riepilogo errori | sottolineatura | testo 14,68 · icona 5,53 | testo 12,34 · icona 6,33 | 154 × 28 | ok |
+
+Contrasto in hover: il minimo fra i testi (e le icone) del pezzo, sul fondo composto; i testi più bassi sono le etichette
+grigie dei box (`#5D5E61` sul box, 6,48:1; in scuro `#989B9F`, 5,43:1), che l’hover non tocca.
+
 ## Hover (02/10)
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,

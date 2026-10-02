@@ -38,6 +38,7 @@ try {
       const r = await pg.evaluate(() => ({ titolo: document.querySelector('[data-riepilogo-titolo]').textContent, voci: [...document.querySelectorAll('#riepilogo-errori li a')].map(a => a.getAttribute('href') + ' ' + a.textContent), fuoco: document.activeElement.id }))
       ok('invio: fuoco sul riepilogo', r.fuoco, 'riepilogo-errori'); ok('invio: voci del riepilogo', r.voci)
       ok('invio: titolo', r.titolo)
+      ok('hover accessibili: i link del riepilogo hanno l’area attiva alta almeno 24', await pg.evaluate(() => [...document.querySelectorAll('#riepilogo-errori li > a')].every(a => a.getBoundingClientRect().height >= 24)), true)
       await pg.screenshot({ path: join(OUT, 'js-riepilogo.png') })
       await axe(pg, 'dopo l’invio')
       // 2. il link porta al campo
@@ -307,10 +308,10 @@ try {
     ok('nuovi filtri B: «Azzera filtri» a pannello chiuso: tutto via e il focus torna a «Filtri»', await ev(p, B_ => [document.querySelector(B_ + ' .filtri-applicati').hidden, document.activeElement.hasAttribute('data-filtri-apri')], B_), [true, true])
     // --- prova della barra di ricerca: quattro forme, tutte cercano con Invio e col comando, la × svuota
     for (const k of ['a', 'b', 'c', 'd']) {
-      await p.locator('#prb-' + k).fill('pacco'); await p.locator('#prb-' + k).press('Escape')
+      await p.locator('#prb-' + k).fill('pacco')
       await p.click(`.ricerca-pagina:has(#prb-${k}) [data-ricerca-avvia]`); await p.waitForTimeout(80)
       const col = await ev(p, k => document.querySelector(`.ricerca-pagina:has(#prb-${k}) .ricerca-esito`).textContent, k)
-      await p.locator('#prb-' + k).fill('bollettino'); await p.locator('#prb-' + k).press('Escape'); await p.locator('#prb-' + k).press('Enter'); await p.waitForTimeout(80)
+      await p.locator('#prb-' + k).fill('bollettino'); await p.locator('#prb-' + k).press('Enter'); await p.waitForTimeout(80)
       const inv = await ev(p, k => document.querySelector(`.ricerca-pagina:has(#prb-${k}) .ricerca-esito`).textContent, k)
       await p.click(`.ricerca-pagina:has(#prb-${k}) [data-cancella]`)
       ok('nuovi prova ricerca ' + k.toUpperCase() + ': il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome', [/pacco/.test(col), /bollettino/.test(inv), await ev(p, k => [document.getElementById('prb-' + k).value, document.activeElement.id, (b => (b.getAttribute('aria-label') || b.textContent).trim())(document.querySelector(`.ricerca-pagina:has(#prb-${k}) [data-ricerca-avvia]`))], k)], [true, true, ['', 'prb-' + k, 'Cerca']])
@@ -462,6 +463,18 @@ try {
         const c = e => e ? getComputedStyle(e).color : null, g = document.getElementById('telefono-fisso').closest('.form-group')
         return [c(g.querySelector('label.control-label')), c(g.querySelector('.help-block')), c(document.querySelector('.form-otp-boxed .form-group.has-warning legend'))]
       }), Array(3).fill(scuro ? 'rgb(255, 185, 92)' : 'rgb(168, 87, 0)'))
+      // hover accessibili (censimento del 02/10 sera, sonda-hover-accessibili.mjs): il bordo scurisce anche col puntatore
+      // sull'etichetta (prima l'etichetta fermava il puntatore); nessuna regola :hover che aggiunge un effetto fuori dal media
+      const app = p.locator('.form-group:has(#appuntamento) > .input-group'); await app.scrollIntoViewIfNeeded()
+      const lab = await p.locator('label[for=appuntamento]').boundingBox(); await p.mouse.move(lab.x + 8, lab.y + lab.height / 2); await p.waitForTimeout(200)
+      ok('nuovi hover accessibili ' + tema + ': col puntatore sull’etichetta il bordo del box scurisce', await app.evaluate(e => getComputedStyle(e).borderTopColor), scuro ? 'rgb(198, 198, 201)' : 'rgb(93, 94, 97)')
+      await p.mouse.move(2, 2)
+      ok('nuovi hover accessibili ' + tema + ': ogni :hover che aggiunge un effetto sta dentro @media (hover: hover)', await ev(p, () => {
+        const fuori = [], NEUTRE = /lever:hover \{ border-radius|switch-segmentato|dragging-upload-percentage|^a:hover, a:focus|btn-addon-text:hover \{ color|:scope a:hover|box-messages a|:scope \.form-group-boxed \.btn-addon-text|:scope \.switch input:not\(:checked\)|:scope \.btn-(primary|secondary):hover/
+        const giu = (R, m) => { for (const r of R) { if (r.conditionText !== undefined && r.media) giu(r.cssRules, m || /hover:\s*(hover|none)/.test(r.conditionText)); else if (r.cssRules && r.cssRules.length && !r.selectorText) giu(r.cssRules, m)
+          else if (r.selectorText && /:hover/.test(r.selectorText.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '')) && !m) { const t = r.selectorText + ' { ' + r.style.cssText; if (!NEUTRE.test(t)) fuori.push(t.slice(0, 90)) } } }
+        for (const f of document.styleSheets) if (/form-boxed|tema-scuro-proposta|hover-proposta/.test(f.href || '')) giu(f.cssRules, false)
+        return fuori }), [])
       const scelta = scuro ? 'rgb(238, 220, 0)' : 'rgb(0, 71, 187)'
       const fondoChip = e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).textDecorationLine]
       const chip = p.locator('label[for=filtro-bonifici] .lever'), chip2 = p.locator('label[for=filtri-periodo-90] .lever')

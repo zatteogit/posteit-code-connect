@@ -41,7 +41,7 @@ const PEZZI = [
   ['× che svuota (prova icona)', '.prova-icona-errore [data-svuota-campo]', { famiglia: 'icona' }],
   ['× del messaggio grande', '.box-messages-large .box-messages-dismiss', { famiglia: 'icona' }],
   ['× del messaggio medio', '.box-messages-medium .box-messages-dismiss', { famiglia: 'icona' }],
-  ['− dello stepper', '.form-group:has(#quantita-buste) [data-stepper-piu]', { famiglia: 'icona', ctrl: '#quantita-buste' }],
+  ['+ dello stepper', '.form-group:has(#quantita-buste) [data-stepper-piu]', { famiglia: 'icona', ctrl: null, fNota: 'n/a (− e + fuori dalla sequenza del Tab, come APG: le frecce del campo fanno lo stesso; il focus ring è sul box)' }],
   ['cestino dell’allegato', '.allegato-togli', { famiglia: 'icona', prep: p => p.setInputFiles('#allegati', { name: 'ricevuta.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') }) }],
   ['ricerca D: lente come comando', '.ricerca-avvia-sola-lente', { famiglia: 'icona' }],
   ['«Applica»', '[data-codice-sconto]', { famiglia: 'testo' }],
@@ -101,12 +101,14 @@ try {
       const PROPS = ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'borderTopWidth', 'boxShadow', 'textDecorationLine', 'textDecorationThickness', 'outlineStyle', 'outlineWidth', 'fill', 'opacity']
       window.__ha = {
         rgb, cr, fondo, sopra, visibile,
-        ambito: e => e.closest('label.switch, .form-check, .box-rack, .toggles, td, li[role=option], [role=option], .form-group, .filtri, .ricerca-pagina, .box-messages, .riepilogo-errori, #riepilogo-errori') || e,
-        foto: e => { const s = __ha.ambito(e); const nodi = [s, ...s.querySelectorAll('*')].slice(0, 80); return nodi.map((n, i) => { const c = getComputedStyle(n); const o = { i, tag: n.tagName.toLowerCase(), cl: (n.getAttribute('class') || '').slice(0, 40) }; for (const k of PROPS) o[k] = c[k]; o.vis = __ha.visibile(n); return o }) },
+        ambito: e => e.matches('.calendario-giorno, .calendario-nav, .orario-ora, [role=option], .btn-addon, .aiuto-icona, .box-messages-dismiss, .allegato-togli, .scelta-togli, [data-stepper-meno], [data-stepper-piu]') ? e : e.closest('label.switch, .form-check, .box-rack, .toggles, td, li[role=option], [role=option], .form-group, .filtri, .ricerca-pagina, .box-messages, .riepilogo-errori, #riepilogo-errori') || e,
+        foto: e => { const s = __ha.ambito(e); const nodi = [s, ...s.querySelectorAll('*')].slice(0, 80); return nodi.map((n, i) => { const c = getComputedStyle(n); const o = { i, tag: n.tagName.toLowerCase(), cl: (n.getAttribute('class') || '').slice(0, 40) }; for (const k of PROPS) o[k] = c[k]
+          for (const ps of ['::before', '::after']) { const q = getComputedStyle(n, ps); if (q.content && q.content !== 'none' && q.content !== 'normal') { o['borderTopColor' + ps] = q.borderTopColor; o['backgroundColor' + ps] = q.backgroundColor; o['boxShadow' + ps] = q.boxShadow } }
+          o.vis = __ha.visibile(n); return o }) },
         nVisibili: () => [...document.body.querySelectorAll('*')].filter(__ha.visibile).length,
         // testi e icone in vista nell'ambito: contrasto col fondo composto
         contrasti: e => { const s = __ha.ambito(e), t = [], ic = []
-          for (const n of [s, ...s.querySelectorAll('*')]) { if (!__ha.visibile(n)) continue
+          for (const n of [s, ...s.querySelectorAll('*')]) { if (!__ha.visibile(n) || n.closest('[aria-disabled=true], :disabled, .is-chiusa, .disabled')) continue   // i comandi spenti non contano (WCAG 1.4.3 e 1.4.11 li escludono)
             const testo = [...n.childNodes].some(x => x.nodeType === 3 && x.textContent.trim()) && !n.closest('.sr-only')
             if (testo) t.push(__ha.cr(rgb(getComputedStyle(n).color), __ha.fondo(n)))
             if (n.tagName.toLowerCase() === 'svg' && !n.closest('svg.bandiera')) { const f = rgb(getComputedStyle(n).fill); if (f && f.a > 0) ic.push(__ha.cr(f, __ha.fondo(n, false))) } }
@@ -135,9 +137,10 @@ try {
         for (let i = 0; i < Math.min(a.length, h.length); i++) for (const k of Object.keys(a[i])) if (!['i', 'tag', 'cl'].includes(k) && a[i][k] !== h[i][k]) diff.push({ nodo: h[i].tag + (h[i].cl ? '.' + h[i].cl.split(' ')[0] : ''), prop: k, da: a[i][k], a: h[i][k] })
         // c: che cosa cambia; un cambio di solo colore del testo o dell'icona non basta
         const forma = diff.filter(d => !['color', 'fill', 'opacity'].includes(d.prop) && !(d.prop === 'borderTopColor' || d.prop === 'borderBottomColor') || ((d.prop === 'borderTopColor' || d.prop === 'borderBottomColor') && h.find(x => x.tag + (x.cl ? '.' + x.cl.split(' ')[0] : '') === d.nodo && parseFloat(x.borderTopWidth) > 0)))
+        const perScelta = diff.length === 0 && opz.famiglia === 'scelta'   // checkbox, radio, cursore: nessun hover per scelta (README «Hover»)
         riga.cambia = [...new Set(diff.map(d => d.nodo + ' ' + d.prop + ': ' + d.da + ' → ' + d.a))].slice(0, 6)
-        riga.segnale = [...new Set(forma.map(d => ({ backgroundColor: 'fondo', boxShadow: 'disco o bordo', textDecorationLine: 'sottolineatura', textDecorationThickness: 'sottolineatura', borderTopColor: 'bordo', borderBottomColor: 'bordo', borderTopWidth: 'bordo', outlineStyle: 'contorno', outlineWidth: 'contorno' }[d.prop] || d.prop)))]
-        riga.c = diff.length === 0 ? 'nessun cambio' : forma.length ? 'ok' : 'SOLO COLORE'
+        riga.segnale = [...new Set(forma.map(d => ({ 'borderTopColor::before': 'bordo', 'backgroundColor::before': 'fondo', 'boxShadow::before': 'bordo', backgroundColor: 'fondo', boxShadow: 'disco o bordo', textDecorationLine: 'sottolineatura', textDecorationThickness: 'sottolineatura', borderTopColor: 'bordo', borderBottomColor: 'bordo', borderTopWidth: 'bordo', outlineStyle: 'contorno', outlineWidth: 'contorno' }[d.prop] || d.prop)))]
+        riga.c = perScelta ? 'ok (nessun hover, per scelta: basta il puntatore)' : diff.length === 0 ? 'nessun cambio' : forma.length ? 'ok' : 'SOLO COLORE'
         // a
         riga.testoHover = con.testo; riga.iconaHover = con.icona
         riga.a = (con.testo === null || con.testo >= 4.5) && (con.icona === null || con.icona >= 3) ? 'ok' : 'NO'
@@ -174,9 +177,10 @@ try {
           await p.keyboard.press('Shift'); await p.evaluate(s => { const e = document.querySelector(s); e.classList.remove('focus-mouse'); e.focus({ focusVisible: true }) }, ctrlSel); await p.waitForTimeout(120)
           const f1 = await el.evaluate(e => __ha.foto(e))
           const anello = f0.some((x, i) => f1[i] && (x.outlineStyle !== f1[i].outlineStyle || x.boxShadow !== f1[i].boxShadow || x.outlineWidth !== f1[i].outlineWidth))
-          riga.f = (await p.evaluate(s => document.activeElement === document.querySelector(s), ctrlSel)) ? (anello ? 'ok' : 'NO (nessun segno al focus)') : 'non focalizzabile da qui'
+          const range = await p.evaluate(s => document.querySelector(s).type === 'range', ctrlSel)
+          riga.f = (await p.evaluate(s => document.activeElement === document.querySelector(s), ctrlSel)) ? (anello ? 'ok' : range ? 'ok (anello sul pomello, ::-webkit-slider-thumb: non si legge da getComputedStyle; scatto in audit)' : 'NO (nessun segno al focus)') : 'non focalizzabile da qui'
           await p.evaluate(() => document.activeElement && document.activeElement.blur())
-        } else riga.f = 'n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)'
+        } else riga.f = opz.fNota || 'n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)'
       } catch (err) { riga.esito = 'ERRORE ' + err.message.slice(0, 120) }
       righe.push(riga)
     }
@@ -194,11 +198,17 @@ try {
       risultato.cssFuoriMedia = await p.evaluate(() => {
         const fuori = []
         const giu = (regole, media, foglio) => { for (const r of regole) {
-          if (r.media && r.conditionText !== undefined) giu(r.cssRules, media || /hover:\s*hover/.test(r.conditionText), foglio)
+          if (r.media && r.conditionText !== undefined) giu(r.cssRules, media || /hover:\s*(hover|none)/.test(r.conditionText), foglio)
           else if (r.cssRules && r.cssRules.length && !r.selectorText) giu(r.cssRules, media, foglio)
           else if (r.selectorText) { const s = r.selectorText.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, ''); if (/:hover/.test(s) && !media) fuori.push(foglio + ' · ' + r.selectorText.slice(0, 140) + ' { ' + r.style.cssText.slice(0, 80) + ' }') } } }
         for (const f of document.styleSheets) { const h = f.href || ''; if (!/form-boxed|tema-scuro-proposta|hover-proposta/.test(h)) continue; try { giu(f.cssRules, false, h.split('/').pop()) } catch (e) {} }
-        return fuori
+        // fuori dal media restano solo le regole che NON aggiungono un hover: annullano un hover del kit che nel kit sta
+        // fuori dal media (così sul telefono non resta incollato nemmeno quello) o ripetono la forma a riposo
+        const NEUTRE = [[/lever:hover \{ border-radius|switch-segmentato/, 'ripete la forma a riposo (raggio)'], [/dragging-upload-percentage:hover/, 'annulla l’hover del kit'],
+          [/^hover-proposta.css · a:hover, a:focus/, 'tiene il colore a riposo (annulla il #4270E4 del kit)'], [/btn-addon-text:hover \{ color/, 'tiene il colore a riposo (annulla il #4270E4 del kit)'],
+          [/:scope a:hover|box-messages a:hover|:scope \.form-group-boxed \.btn-addon-text/, 'tema scuro: tiene il colore a riposo contro l’hover del kit'],
+          [/:scope \.switch input:not\(:checked\) \+ span\.lever:hover|:scope \.btn-(primary|secondary):hover/, 'tema scuro: annulla l’hover chiaro del kit (che sta fuori dal media)']]
+        return fuori.map(r => { const n = NEUTRE.find(([re]) => re.test(r)); return n ? 'neutra (' + n[1] + ') · ' + r : 'AGGIUNGE UN HOVER · ' + r })
       })
     }
     await p.close()
@@ -211,5 +221,5 @@ for (const [t, { righe, disabilitati }] of Object.entries(risultato.temi)) {
     console.log((male ? '✗ ' : '  ') + t + ' · ' + r.nome + (r.esito ? ' · ' + r.esito : ` · segnale ${r.segnale.join('+') || '—'} · testo ${r.testoHover} icona ${r.iconaHover} · a ${r.a} b ${r.b} c ${r.c} d ${r.d} e ${r.e} (${r.area} / ${r.areaHover}) f ${r.f}`)) }
   console.log(t, 'disabilitati che reagiscono:', disabilitati.filter(d => d.reagisce).map(d => d.sel))
 }
-console.log('regole :hover fuori da @media (hover: hover):', risultato.cssFuoriMedia.length); for (const x of risultato.cssFuoriMedia) console.log('   ' + x)
+console.log('regole :hover fuori da @media (hover: hover):', risultato.cssFuoriMedia.length, '· che aggiungono un hover:', risultato.cssFuoriMedia.filter(x => /^AGGIUNGE/.test(x)).length); for (const x of risultato.cssFuoriMedia) console.log('   ' + x)
 console.log('provati', tot, 'da guardare', no)

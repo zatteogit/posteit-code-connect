@@ -28,6 +28,10 @@
   "v": "Controlla 16 campi",
   "ok": true
  },
+ "hover accessibili: i link del riepilogo hanno l’area attiva alta almeno 24": {
+  "v": true,
+  "ok": true
+ },
  "axe dopo l’invio": {
   "v": [],
   "ok": true
@@ -882,15 +886,48 @@
   "v": "RI",
   "ok": true
  },
- "nuovi filtri: scegliere una chip aggiorna conteggio e filtri applicati": {
+ "nuovi filtri A: niente riga di chip applicate; scegliere una chip aggiorna il conteggio, «Azzera filtri» in vista": {
   "v": [
-   "2",
-   "3",
-   true
+   false,
+   false,
+   true,
+   false
   ],
   "ok": true
  },
- "nuovi filtri: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio": {
+ "nuovi filtri A: la legenda dice quante se ne scelgono (spunta solo sulla scelta multipla)": {
+  "v": [
+   "Tipo di movimento · anche più di uno",
+   "Periodo · uno solo"
+  ],
+  "ok": true
+ },
+ "nuovi filtri A: «Azzera filtri» toglie tutto, sparisce e il focus va al primo filtro": {
+  "v": [
+   true,
+   "filtro-bonifici",
+   1
+  ],
+  "ok": true
+ },
+ "nuovi filtri B: «Filtri (2)» chiuso, il pannello nascosto, fuori le 2 chip applicate": {
+  "v": [
+   "Filtri (2)",
+   "false",
+   true,
+   2
+  ],
+  "ok": true
+ },
+ "nuovi filtri B: il comando apre il pannello; scegliere una chip aggiorna conteggio, chip applicate e comando": {
+  "v": [
+   "true",
+   "3",
+   "(3)"
+  ],
+  "ok": true
+ },
+ "nuovi filtri B: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio": {
   "v": [
    false,
    true,
@@ -898,10 +935,68 @@
   ],
   "ok": true
  },
- "nuovi filtri: «Azzera filtri» toglie tutto e il focus torna al primo filtro": {
+ "nuovi filtri B: «Azzera filtri» a pannello chiuso: tutto via e il focus torna a «Filtri»": {
   "v": [
    true,
-   "filtro-bonifici"
+   true
+  ],
+  "ok": true
+ },
+ "nuovi prova ricerca A: il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome": {
+  "v": [
+   true,
+   true,
+   [
+    "",
+    "prb-a",
+    "Cerca"
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi prova ricerca B: il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome": {
+  "v": [
+   true,
+   true,
+   [
+    "",
+    "prb-b",
+    "Cerca"
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi prova ricerca C: il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome": {
+  "v": [
+   true,
+   true,
+   [
+    "",
+    "prb-c",
+    "Cerca"
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi prova ricerca D: il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome": {
+  "v": [
+   true,
+   true,
+   [
+    "",
+    "prb-d",
+    "Cerca"
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi prova ricerca: la lente in testa solo in A e C; in C il bottone è alto come il box": {
+  "v": [
+   true,
+   false,
+   true,
+   false,
+   true
   ],
   "ok": true
  },
@@ -1231,18 +1326,62 @@
   },
   "ok": true
  },
- "nuovi hover chiaro: chip scelta": {
-  "v": "rgb(20, 86, 192)",
+ "nuovi attenzione chiaro: etichetta, legenda OTP e messaggio nel colore del messaggio (#A85700, in scuro #FFB95C)": {
+  "v": [
+   "rgb(168, 87, 0)",
+   "rgb(168, 87, 0)",
+   "rgb(168, 87, 0)"
+  ],
+  "ok": true
+ },
+ "nuovi hover accessibili chiaro: col puntatore sull’etichetta il bordo del box scurisce": {
+  "v": "rgb(93, 94, 97)",
+  "ok": true
+ },
+ "nuovi hover accessibili chiaro: ogni :hover che aggiunge un effetto sta dentro @media (hover: hover)": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi hover chiaro: chip scelta, il fondo resta quello della scelta a riposo e il testo si sottolinea": {
+  "v": [
+   [
+    "rgb(0, 71, 187)",
+    "underline"
+   ],
+   [
+    "rgb(0, 71, 187)",
+    "none"
+   ]
+  ],
   "ok": true
  },
  "nuovi hover chiaro: segmento scelto come la chip": {
-  "v": "rgb(20, 86, 192)",
+  "v": [
+   "rgb(0, 71, 187)",
+   "underline"
+  ],
   "ok": true
  },
- "nuovi hover chiaro: giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno": {
+ "nuovi hover chiaro: giorno del calendario del periodo nel cerchio della fascia (azzurro, non grigio); l’estremo scelto resta pieno": {
   "v": [
-   "rgb(245, 245, 247)",
+   "rgb(242, 248, 255)",
    "rgb(0, 71, 187)"
+  ],
+  "ok": true
+ },
+ "nuovi calendario chiaro: la fascia ha il filo sopra e sotto, ≥ 3:1 sul calendario e sulla fascia": {
+  "v": [
+   3,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi hover chiaro: giorno nella fascia: cerchio azzurro col contorno": {
+  "v": [
+   "rgb(242, 248, 255)",
+   true
   ],
   "ok": true
  },
@@ -1267,18 +1406,62 @@
   ],
   "ok": true
  },
- "nuovi hover scuro: chip scelta": {
-  "v": "rgb(218, 201, 0)",
+ "nuovi attenzione scuro: etichetta, legenda OTP e messaggio nel colore del messaggio (#A85700, in scuro #FFB95C)": {
+  "v": [
+   "rgb(255, 185, 92)",
+   "rgb(255, 185, 92)",
+   "rgb(255, 185, 92)"
+  ],
+  "ok": true
+ },
+ "nuovi hover accessibili scuro: col puntatore sull’etichetta il bordo del box scurisce": {
+  "v": "rgb(198, 198, 201)",
+  "ok": true
+ },
+ "nuovi hover accessibili scuro: ogni :hover che aggiunge un effetto sta dentro @media (hover: hover)": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi hover scuro: chip scelta, il fondo resta quello della scelta a riposo e il testo si sottolinea": {
+  "v": [
+   [
+    "rgb(238, 220, 0)",
+    "underline"
+   ],
+   [
+    "rgb(238, 220, 0)",
+    "none"
+   ]
+  ],
   "ok": true
  },
  "nuovi hover scuro: segmento scelto come la chip": {
-  "v": "rgb(218, 201, 0)",
+  "v": [
+   "rgb(238, 220, 0)",
+   "underline"
+  ],
   "ok": true
  },
- "nuovi hover scuro: giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno": {
+ "nuovi hover scuro: giorno del calendario del periodo nel cerchio della fascia (azzurro, non grigio); l’estremo scelto resta pieno": {
   "v": [
    "rgb(61, 63, 66)",
    "rgb(238, 220, 0)"
+  ],
+  "ok": true
+ },
+ "nuovi calendario scuro: la fascia ha il filo sopra e sotto, ≥ 3:1 sul calendario e sulla fascia": {
+  "v": [
+   3,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi hover scuro: giorno nella fascia: cerchio azzurro col contorno": {
+  "v": [
+   "rgb(61, 63, 66)",
+   true
   ],
   "ok": true
  },
