@@ -1189,6 +1189,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
    ottagono 16. In scuro le tinte sono in tema-scuro-proposta.css. */
 .prove-da-decidere .esito-forma-errore { fill: #ba1b1b; }
 .prove-da-decidere .esito-segno { fill: #ffffff; }
+.prove-da-decidere svg:is(.esito-pillola, .esito-ottagono) { fill: #ba1b1b; }   /* la radice prende la tinta della forma (i figli la ridicono) */
 /* .prove-da-decidere davanti: core.css «.icon svg» (24 × 24) e il nero delle icone nel box vincerebbero */
 .prove-da-decidere .icon > svg.esito-icona, .prove-da-decidere .prova-esiti-icona > svg.esito-icona { display: block; width: 1.25rem; height: 1.25rem; }
 .prove-da-decidere svg.esito-tinta-errore { fill: #ba1b1b; }

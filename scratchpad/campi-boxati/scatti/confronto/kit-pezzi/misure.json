@@ -2446,13 +2446,118 @@
   ]
  },
  "13-0": {
-  "didascalia": "Campo di testo: vuoto, errore, attenzione, valido, sola lettura",
+  "didascalia": "Campi uno sotto l’altro: 24 sotto ogni .form-group",
+  "pagina": "form-01",
+  "selettore": "#form-1",
+  "opz": {
+   "prep": "document.getElementById('form-1').style.display = 'flow-root'"
+  },
+  "file": "13-0.png",
+  "immaginiVuote": [],
+  "campi": [
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "2px solid rgb(186, 27, 27)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   }
+  ],
+  "etichette": [
+   {
+    "t": "Dati anagrafici",
+    "fontSize": "21px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(51, 51, 51)"
+   },
+   {
+    "t": "Nome",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   },
+   {
+    "t": "Cognome",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   }
+  ],
+  "note": [
+   {
+    "t": "Lorem ipsum dolor sit",
+    "fontSize": "12px",
+    "fontStyle": "italic",
+    "color": "rgb(93, 94, 97)"
+   }
+  ],
+  "chip": [],
+  "box": [],
+  "intero": [
+   964,
+   1143.2
+  ]
+ },
+ "14-0": {
+  "didascalia": "Campo in errore, attenzione e valido: le pillole d’esito nell’etichetta",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 01b)",
   "opz": {
    "riga": true
   },
-  "file": "13-0.png",
+  "file": "14-0.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2543,12 +2648,110 @@
    276
   ]
  },
- "13-1": {
+ "15-0": {
+  "didascalia": "Campo di testo: vuoto, errore, attenzione, valido, sola lettura",
+  "pagina": "ui-elements-form",
+  "selettore": ".form-group-abs:has(#\\30 01b)",
+  "opz": {
+   "riga": true
+  },
+  "file": "15-0.png",
+  "immaginiVuote": [],
+  "campi": [
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "1px solid rgb(144, 145, 148)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "2px solid rgb(186, 27, 27)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "wh": [
+     433,
+     40
+    ],
+    "borderTopWidth": "0px",
+    "borderBottom": "2px solid rgb(223, 116, 0)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "fontSize": "16px",
+    "color": "rgb(26, 28, 30)",
+    "borderBottomStyle": "solid"
+   }
+  ],
+  "etichette": [
+   {
+    "t": "Nome",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   },
+   {
+    "t": "Cognome",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)"
+   },
+   {
+    "t": "Errore - Codice fiscale",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(186, 27, 27)"
+   }
+  ],
+  "note": [],
+  "chip": [],
+  "box": [],
+  "intero": [
+   914,
+   276
+  ]
+ },
+ "15-1": {
   "didascalia": "Disabilitato",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 07)",
   "opz": {},
-  "file": "13-1.png",
+  "file": "15-1.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2583,14 +2786,14 @@
    64
   ]
  },
- "13-2": {
+ "15-2": {
   "didascalia": "Tendina: vuota, disabilitata, errore",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#select-010)",
   "opz": {
    "riga": true
   },
-  "file": "13-2.png",
+  "file": "15-2.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2667,12 +2870,12 @@
    184
   ]
  },
- "13-3": {
+ "15-3": {
   "didascalia": "Data disabilitata",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#\\30 05)",
   "opz": {},
-  "file": "13-3.png",
+  "file": "15-3.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2714,12 +2917,12 @@
    84
   ]
  },
- "13-4": {
+ "15-4": {
   "didascalia": "Area di testo in errore",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs:has(#campo-textarea-02)",
   "opz": {},
-  "file": "13-4.png",
+  "file": "15-4.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2754,14 +2957,14 @@
    177.1
   ]
  },
- "13-5": {
+ "15-5": {
   "didascalia": "Caricamento file col bottone",
   "pagina": "ui-elements-form",
   "selettore": ".input-upload",
   "opz": {
    "riga": true
   },
-  "file": "13-5.png",
+  "file": "15-5.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -2796,12 +2999,12 @@
    92
   ]
  },
- "13-6": {
+ "15-6": {
   "didascalia": "File caricati, con «elimina»",
   "pagina": "ui-elements-form",
   "selettore": ".list-file:has(.box-cyan)",
   "opz": {},
-  "file": "13-6.png",
+  "file": "15-6.png",
   "immaginiVuote": [],
   "campi": [],
   "etichette": [],
@@ -2813,14 +3016,14 @@
    144.9
   ]
  },
- "13-7": {
+ "15-7": {
   "didascalia": "Codice usa e getta: vuoto, valido",
   "pagina": "ui-elements-form",
   "selettore": ".form-otp",
   "opz": {
    "riga": true
   },
-  "file": "13-7.png",
+  "file": "15-7.png",
   "immaginiVuote": [],
   "campi": [
    {

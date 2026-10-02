@@ -104,7 +104,13 @@ const PEZZI = [
     ['Campo con la «i»', ui, '.form-group-abs:has(#datex-01-02)'],
     ['Campo con la «i», popover aperto', ui, '.form-group-abs:has(#datex-01-02)', { clic: '#datex-01-02 ~ .input-group-addon button', popover: true }],
   ],
-  /* 13 Stati dei campi */ [
+  /* 13 Prova stacco fra i campi */ [
+    ['Campi uno sotto l’altro: 24 sotto ogni .form-group', 'form-01', '#form-1', { prep: "document.getElementById('form-1').style.display = 'flow-root'" }],
+  ],
+  /* 14 Prova icona dell’errore */ [
+    ['Campo in errore, attenzione e valido: le pillole d’esito nell’etichetta', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
+  ],
+  /* 15 Stati dei campi */ [
     ['Campo di testo: vuoto, errore, attenzione, valido, sola lettura', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
     ['Disabilitato', ui, '.form-group-abs:has(#\\30 07)'],
     ['Tendina: vuota, disabilitata, errore', ui, '.form-group-abs:has(#select-010)', { riga: true }],
@@ -114,7 +120,7 @@ const PEZZI = [
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Codice usa e getta: vuoto, valido', ui, '.form-otp', { riga: true }],
   ],
-  /* 14 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
+  /* 16 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
 ]
 
 const slug = new Set(PEZZI.flat().map(p => p[1]))

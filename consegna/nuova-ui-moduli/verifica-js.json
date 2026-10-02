@@ -622,6 +622,79 @@
   "v": [],
   "ok": true
  },
+ "1024 prove: nessun id doppio nella pagina": {
+  "v": [],
+  "ok": true
+ },
+ "1024 prova stacco: 16": {
+  "v": [
+   "16",
+   "16px",
+   "16px",
+   true
+  ],
+  "ok": true
+ },
+ "1024 prova stacco: 16 a xs, 24 da sm": {
+  "v": [
+   "16-24",
+   "24px",
+   "24px",
+   true
+  ],
+  "ok": true
+ },
+ "1024 prova stacco: 24 torna come il modulo": {
+  "v": [
+   "24",
+   "24px",
+   "24px",
+   true
+  ],
+  "ok": true
+ },
+ "1024 prova stacco: lo stacco interno box → messaggio resta 8": {
+  "v": 8,
+  "ok": true
+ },
+ "1024 prova icona: × visibile in tutte e quattro le varianti": {
+  "v": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "1024 prova icona: la × svuota, sparisce e torna al campo": {
+  "v": [
+   "",
+   true,
+   "pie-a"
+  ],
+  "ok": true
+ },
+ "1024 prova icona: col valore la × ricompare": {
+  "v": false,
+  "ok": true
+ },
+ "1024 prova icona: ogni icona d’errore ha il nome «Errore:»": {
+  "v": [
+   "Errore:",
+   "Errore:",
+   "Errore:",
+   "Errore:"
+  ],
+  "ok": true
+ },
+ "axe prove 1024 chiaro": {
+  "v": [],
+  "ok": true
+ },
+ "axe prove 1024 scuro": {
+  "v": [],
+  "ok": true
+ },
  "414 autocomplete: elenco aperto con voci": {
   "v": [
    "Rieti",
@@ -695,6 +768,79 @@
    true,
    true
   ],
+  "ok": true
+ },
+ "414 prove: nessun id doppio nella pagina": {
+  "v": [],
+  "ok": true
+ },
+ "414 prova stacco: 16": {
+  "v": [
+   "16",
+   "16px",
+   "16px",
+   true
+  ],
+  "ok": true
+ },
+ "414 prova stacco: 16 a xs, 24 da sm": {
+  "v": [
+   "16-24",
+   "16px",
+   "16px",
+   true
+  ],
+  "ok": true
+ },
+ "414 prova stacco: 24 torna come il modulo": {
+  "v": [
+   "24",
+   "24px",
+   "24px",
+   true
+  ],
+  "ok": true
+ },
+ "414 prova stacco: lo stacco interno box → messaggio resta 8": {
+  "v": 8,
+  "ok": true
+ },
+ "414 prova icona: × visibile in tutte e quattro le varianti": {
+  "v": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "414 prova icona: la × svuota, sparisce e torna al campo": {
+  "v": [
+   "",
+   true,
+   "pie-a"
+  ],
+  "ok": true
+ },
+ "414 prova icona: col valore la × ricompare": {
+  "v": false,
+  "ok": true
+ },
+ "414 prova icona: ogni icona d’errore ha il nome «Errore:»": {
+  "v": [
+   "Errore:",
+   "Errore:",
+   "Errore:",
+   "Errore:"
+  ],
+  "ok": true
+ },
+ "axe prove 414 chiaro": {
+  "v": [],
+  "ok": true
+ },
+ "axe prove 414 scuro": {
+  "v": [],
   "ok": true
  },
  "nuovi ricerca: Invio cerca, l’esito sotto la barra, il modulo non si invia": {

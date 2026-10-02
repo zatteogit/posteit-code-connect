@@ -252,6 +252,7 @@ try {
     ok(w + ' prova icona: ogni icona d’errore ha il nome «Errore:»', await pg.evaluate(() => [...document.querySelectorAll('.prova-icona-errore label .icon > *')].map(i => i.getAttribute('alt') || i.getAttribute('aria-label'))), ['Errore:', 'Errore:', 'Errore:', 'Errore:'])
     for (const scuro of [false, true]) {
       await pg.evaluate(s => document.documentElement.classList.toggle('tema-scuro', s), scuro)
+      await pg.waitForTimeout(400)   // i colori del tema passano con una transizione: axe a metà legge colori intermedi
       if (process.env.AXE && existsSync(process.env.AXE)) {
         if (!(await pg.evaluate(() => !!window.axe))) await pg.addScriptTag({ path: process.env.AXE })
         ok('axe prove ' + w + ' ' + (scuro ? 'scuro' : 'chiaro'), await pg.evaluate(async () => (await axe.run([...document.querySelectorAll('.prove-da-decidere')], { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])

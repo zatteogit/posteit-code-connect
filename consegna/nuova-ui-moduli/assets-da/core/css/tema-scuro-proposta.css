@@ -401,6 +401,7 @@
      valido 7,43; segno sulla forma 8,77) */
   :scope .prove-da-decidere .esito-forma-errore, :scope .prove-da-decidere svg.esito-tinta-errore { fill: #f2a6a6; }
   :scope .prove-da-decidere .esito-segno { fill: #1a1c1e; }
+  :scope .prove-da-decidere svg:is(.esito-pillola, .esito-ottagono) { fill: #f2a6a6; }
   :scope .prove-da-decidere svg.esito-tinta-attenzione { fill: #ffb95c; }
   :scope .prove-da-decidere svg.esito-tinta-valido { fill: #7dd9a0; }
 

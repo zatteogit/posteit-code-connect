@@ -169,6 +169,30 @@ sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
 | casi limite | l'icona di stato nell'etichetta (✓ ! ×) è indicativa, ha il testo alternativo «Valido:», «Errore:»; le icone nelle voci di una lista e nei messaggi sono indicative | un'icona che è insieme tipo e comando non esiste: se il calendario si apre, si apre dal box, non dall'icona |
 
 
+## Prove da decidere: stacco fra i campi e icona dell’errore (02/10 notte)
+
+Due commenti in Figma diventati prove in fondo al modulo, accanto a quella della «i». **Il default non cambia** finché
+il gruppo di design non decide.
+
+**Stacco fra i campi, 16 o 24.** Oggi è 24 e sta nel campo (padding-bottom del `.form-group`, come nel KIT HTML attuale),
+più il margin-bottom del `fieldset.form-choices` e la nota sotto i gruppi di box (`margin: -16 0 24`). Misurato sul
+modulo (`scratchpad/campi-boxati/sonda-stacchi.mjs`): 24 fra due campi in colonna a 360, 414, 768, 1024 e 1440; 8 fra box
+e messaggio o nota. Nella prova un interruttore (24 · 16 · 16 a xs e 24 da sm) cambia i tre portatori insieme sul pezzo
+`#pst-pezzo` (`data-stacco`). Pezzo di 6 campi: 707 → 659 a xs, 499 → 467 da sm; tutto il modulo −588 a 414 e −387 a
+1024. A 414 × 748 (con le barre di Safari) entrano 3 campi con 24 e 4 con 16. Consiglio: **16 a xs, 24 da sm**, con
+il valore deciso dal modulo e portato dal campo: `.form-ui-boxed { --stacco-campi: 1rem }` (da 768 `1.5rem`) e
+`.form-group-boxed { padding-bottom: var(--stacco-campi, 1.5rem) }`. Scatti: `scatti/prove-stacco-<larghezza>.png`.
+
+**Icona dell’errore.** La pillola d’errore del kit ha una × e nel box c’è la × che svuota. Quattro varianti sullo stesso
+campo in errore con la × visibile: attuale, **A** pillola rossa con «!» e attenzione a triangolo (`004a-warning-m`),
+**B** solo icone del kit (`003a-error-m`, `004a-warning-m`, `010a-check-m`), **C** ottagono rosso con «!» (forma nuova).
+Le forme nuove sono SVG in linea (`.esito-*` in `form-boxed.css`, tinte scure in `tema-scuro-proposta.css`); A e C
+chiederebbero un asset alla library (`SEGNALAZIONE-LIBRARY.md` §26). Consiglio: **B**. Nota: la pillola d’attenzione
+del kit (#E47701) sul box #F7F7F9 fa 2,8:1, sotto il 3:1 delle forme; A e B usano il triangolo #A85700 (4,9:1).
+Scatti: `scatti/prove-icona-errore-<414|1024>-<chiaro|scuro>.png`.
+
+JavaScript (solo per le prove): `fieldset[data-prova-stacco]` e `[data-svuota-campo]` in coda a `form-boxed.js`.
+
 ## Pezzi aggiunti il 02/10
 
 | pezzo | markup | JS |
