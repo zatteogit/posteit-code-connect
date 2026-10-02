@@ -124,6 +124,23 @@ il browser aggancia la posizione al pixel intero, meglio non si può). Da disabi
 grigio come il «−»: col bordo blu sembrava attivo. In Figma il componente dell’interruttore è passato alla proposta C della
 tavola di prova (binario 28 × 14, pomello 18, stessi glifi della checkbox), come l’HTML.
 
+## Fondo dei campi (02/10)
+
+Rilievo dell’utente: `#FDFDFD` è troppo chiaro (il campo sparisce sul fondo pagina). Confrontati quattro fondi sul fondo
+pagina e sulla card (`scatti/prova-fondo-campi-414.png`, `-1024.png`), misurando la differenza percepita (CIEDE2000; sotto
+~1 non si vede) e il contrasto del bordo `#909194` col fondo interno:
+
+| fondo | ΔE sul fondo pagina / sulla card | bordo / fondo interno | dal disabilitato `#E8E8EB` |
+|---|---:|---:|---:|
+| `#F5F5F7` (prima) | 1,9 / 2,3 | 2,89:1 | 2,8 |
+| **`#F7F7F9` (scelto)** | **1,6 / 1,9** | **2,95:1** | **3,2** |
+| `#F9F9FB` | 1,3 / 1,6 | 3,00:1 | 3,6 |
+| `#FDFDFD` | 0 / 0,4 | 3,10:1 | 4,6 |
+
+`#F7F7F9` è il punto in cui il box resta pieno su tutti e due i fondi (ΔE ≥ 1,6) ed è più leggero di prima; il disabilitato
+se ne stacca di più. WCAG 1.4.11 chiede il 3:1 al bordo verso l’esterno (3,10 sul fondo pagina, 3,15 sulla card), che non
+cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fra 97 e 99.
+
 ## Hover (02/10)
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
@@ -169,7 +186,7 @@ Nella pagina di prova si accende col bottone «Focus ring e hover» nella fascia
 | colore | arancione `#E47701` | blu del focus `#0047BB` (lo stesso del bordo del campo con il focus) |
 | spessore / distacco | 3 / 0 (attaccato) | 3 / **2** (come Material: `width 3px`, `outward-offset 2px`) |
 | contrasto sul fondo pagina `#FDFDFD` | **2,98:1** ✗ | 7,88:1 ✓ |
-| sul grigio del campo `#F5F5F7` | 2,78:1 ✗ | 7,36:1 ✓ |
+| sul grigio del campo `#F7F7F9` | 2,8:1 ✗ | 7,5:1 ✓ |
 | sul giallo della navbar `#EEDC00` | 2,14:1 ✗ | 5,68:1 ✓ |
 | sul blu dei bottoni `#0047BB` | 2,65:1 ✗ | 1:1 → lo regge l’**alone bianco** di 2 px nel distacco (8,02:1) |
 | caselle OTP | 4 px fra l’una e l’altra | 8 px: il focus ring sporge di 5 e altrimenti invade la casella vicina |
