@@ -454,6 +454,48 @@
   "v": true,
   "ok": true
  },
+ "allegati: esempi (uno caricato, uno scartato col motivo)": {
+  "v": [
+   [
+    "is-fatto",
+    "1,2 MB · caricato"
+   ],
+   [
+    "is-errore",
+    "Formato non accettato: usa PDF, JPG o PNG"
+   ]
+  ],
+  "ok": true
+ },
+ "allegati: il valido carica (barra, poi «caricato»), il pesante è scartato col peso": {
+  "v": [
+   [
+    "is-fatto",
+    "200 kB · caricato"
+   ],
+   [
+    "is-errore",
+    "Pesa 6,0 MB: il massimo è 5 MB"
+   ]
+  ],
+  "ok": true
+ },
+ "allegati: il cestino toglie il file e il focus va al cestino accanto": {
+  "v": [
+   3,
+   "Togli bolletta.pdf"
+  ],
+  "ok": true
+ },
+ "allegati: «Scegli i file» è un bottone raggiungibile, il campo file no": {
+  "v": [
+   "BUTTON",
+   0,
+   -1,
+   true
+  ],
+  "ok": true
+ },
  "orario: Freccia giù apre gli orari, focus sull’orario scelto": {
   "v": [
    false,

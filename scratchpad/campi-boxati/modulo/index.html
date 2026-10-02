@@ -1154,6 +1154,30 @@ header, .content { overflow-x: clip; }
             </div>
         </div>
         <div class="row">
+            <div class="col-sm-12">
+                <!-- Caricamento di più file con l'area di trascinamento. Grammatica del kit (.dragging-upload: fondo grigio, bordo
+                     tratteggiato blu, «Trascina qui … oppure» e un bottone) portata nella nuova UI: raggio 16 dei box, l'area si
+                     accende quando ci si trascinano sopra i file, «Scegli i file» è un bottone vero (nel kit il campo file ha
+                     tabindex -1 e il bottone non lo apre da tastiera). Sotto, un box per file: nome, peso, barra durante il
+                     caricamento, esito, cestino per toglierlo. Sul telefono non si trascina: resta «Scegli i file». -->
+                <fieldset class="form-fieldset-boxed caricamento-multiplo" data-carica-multiplo data-max-file="5" data-max-mb="5" aria-describedby="allegati-nota">
+                    <legend>Documenti da allegare (facoltativo)</legend>
+                    <div class="dragging-upload dragging-upload-boxed">
+                        <div class="dragging-upload-percentage">
+                            <div class="dragging-upload-bordered">
+                                <img src="assets-da/core/img/ico/ico-upload.png" srcset="assets-da/core/img/ico/ico-upload@2x.png 2x" alt="" width="48" height="48">
+                                <p class="caricamento-testo"><span class="solo-trascina">Trascina qui i file oppure</span></p>
+                                <input type="file" id="allegati" name="allegati" multiple accept=".pdf,.jpg,.jpeg,.png" class="sr-only" tabindex="-1" aria-hidden="true">
+                                <button type="button" class="btn btn-xs btn-secondary" data-scegli-file="allegati">Scegli i file</button>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="allegati-nota">PDF, JPG o PNG, al massimo 5 MB ciascuno, fino a 5 file</small>
+                    <ul class="lista-allegati" aria-label="File allegati" data-file-demo='[{"nome":"carta-identita-fronte.pdf","kb":1240},{"nome":"foto-retro.heic","kb":2310,"errore":"Formato non accettato: usa PDF, JPG o PNG"}]'></ul>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-sm-6">
                 <div class="form-inline form-otp form-otp-boxed">
                     <fieldset>
