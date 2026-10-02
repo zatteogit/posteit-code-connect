@@ -522,6 +522,88 @@
   }
 
   /* ------------------------------------------------------------------------
+     Orario [data-orario="08:30-19:00/15"], come il calendario: il campo apre un pannello con gli orari (mattina e
+     pomeriggio, a passo fisso), [data-orari-esclusi] barrati e non sceglibili. Frecce fra gli orari (su e giù di una
+     riga da 4), Home/Fine, Invio o Spazio sceglie, Esc chiude e torna al campo. Il campo resta scrivibile in 24 ore:
+     i due punti li mette il campo; all'uscita si controlla che l'orario esista, stia nell'apertura e sul passo.
+     ------------------------------------------------------------------------ */
+  function iniziaOrario(c) {
+    var box = c.closest('.input-group'), daMouse = false;
+    var m = /^(\d{2}):(\d{2})-(\d{2}):(\d{2})\/(\d+)$/.exec(c.dataset.orario); if (!m) return;
+    var da = +m[1] * 60 + +m[2], a = +m[3] * 60 + +m[4], passo = +m[5];
+    var esclusi = (c.dataset.orariEsclusi || '').split(',').filter(Boolean);
+    var hhmm = function (t) { return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+    var orari = []; for (var t = da; t <= a; t += passo) orari.push(hhmm(t));
+    var pieno = function (o) { return esclusi.indexOf(o) >= 0; };
+    var dlg = document.createElement('div'), titoloId = id('orario-titolo');
+    dlg.className = 'calendario orario'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', titoloId); dlg.hidden = true;
+    var gruppo = function (nome, lista) {
+      return '<p class="orario-gruppo">' + nome + '</p><div class="orario-griglia" role="group" aria-label="' + nome + '">' + lista.map(function (o) {
+        return '<button type="button" class="orario-ora' + (pieno(o) ? ' is-chiusa' : '') + '" data-ora="' + o + '" tabindex="-1"' +
+          (pieno(o) ? ' aria-disabled="true" aria-label="' + o + ', non disponibile"' : '') + '>' + o + '</button>';
+      }).join('') + '</div>';
+    };
+    dlg.innerHTML = '<h2 class="calendario-titolo" id="' + titoloId + '">Orari disponibili</h2>' +
+      gruppo('Mattina', orari.filter(function (o) { return o < '13:00'; })) + gruppo('Pomeriggio', orari.filter(function (o) { return o >= '13:00'; })) +
+      '<div class="calendario-piede"><button type="button" class="btn btn-xs btn-secondary" data-chiudi>Annulla</button></div>';
+    c.closest('.form-group').appendChild(dlg); c.closest('.form-group').classList.add('form-group-calendario');
+    var bottoni = $$('[data-ora]', dlg);
+    function segna() { bottoni.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ora === c.value ? 'true' : 'false'); }); }
+    function vai(i) { i = Math.max(0, Math.min(bottoni.length - 1, i)); bottoni.forEach(function (b, k) { b.tabIndex = k === i ? 0 : -1; }); bottoni[i].focus(); }
+    function apri() {
+      segna(); dlg.hidden = false;
+      var i = orari.indexOf(c.value); if (i < 0) i = orari.findIndex(function (o) { return !pieno(o); });
+      vai(i); document.addEventListener('mousedown', fuori, true);
+    }
+    function chiudi(rimetti) {
+      dlg.hidden = true; document.removeEventListener('mousedown', fuori, true);
+      if (rimetti !== false) { if (daMouse) fuocoSenzaAnello(c); else c.focus(); }
+    }
+    function fuori(e) { if (!dlg.contains(e.target) && !box.contains(e.target)) chiudi(false); }
+    function scegli(o) {
+      if (pieno(o)) { annuncia(o + ' non è disponibile'); return; }
+      c.value = o; togliErrore(c); c.dispatchEvent(new Event('change', { bubbles: true })); chiudi(); annuncia('Scelto ' + o);
+    }
+    box.addEventListener('click', function () { if (c.disabled || c.readOnly) return; daMouse = true; if (dlg.hidden) apri(); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' && dlg.hidden && !c.disabled && !c.readOnly) { e.preventDefault(); daMouse = false; apri(); } });
+    dlg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ora]'); if (b) scegli(b.dataset.ora); else if (e.target.closest('[data-chiudi]')) chiudi();
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); chiudi(); return; }
+      if (e.key === 'Tab') {   // il focus resta nel pannello: orario attivo e «Annulla»
+        var f = [bottoni.filter(function (b) { return b.tabIndex === 0; })[0], dlg.querySelector('[data-chiudi]')];
+        e.preventDefault(); f[f.indexOf(document.activeElement) === 0 ? 1 : 0].focus(); return;
+      }
+      var i = bottoni.indexOf(e.target); if (i < 0) return;
+      var k = e.key;
+      if (k === 'ArrowRight') vai(i + 1); else if (k === 'ArrowLeft') vai(i - 1);
+      else if (k === 'ArrowDown') vai(i + 4); else if (k === 'ArrowUp') vai(i - 4);
+      else if (k === 'Home') vai(0); else if (k === 'End') vai(bottoni.length - 1);
+      else if (k === 'Enter' || k === ' ') scegli(e.target.dataset.ora);
+      else return;
+      e.preventDefault();
+    });
+    // scrittura: i due punti li mette il campo; il controllo all'uscita
+    c.addEventListener('input', function (e) {
+      if (e.inputType && e.inputType.indexOf('delete') === 0) return;
+      var n = c.value.replace(/\D/g, '').slice(0, 4), v = n.length > 2 ? n.slice(0, 2) + ':' + n.slice(2) : n;
+      if (n.length === 2) v += ':';
+      if (v !== c.value) c.value = v;
+      if (c.getAttribute('aria-invalid')) togliErrore(c);
+    });
+    c.addEventListener('change', function () {
+      if (!c.value) return;
+      var mm = /^(\d{2}):(\d{2})$/.exec(c.value), t2 = mm ? +mm[1] * 60 + +mm[2] : -1;
+      var msg = !mm || +mm[1] > 23 || +mm[2] > 59 ? 'Scrivi un orario come 10:30'
+        : t2 < da || t2 > a ? 'Scegli un orario fra le ' + hhmm(da) + ' e le ' + hhmm(a)
+        : (t2 - da) % passo ? 'Scegli un orario ogni ' + passo + ' minuti, come ' + hhmm(t2 - (t2 - da) % passo)
+        : pieno(c.value) ? 'Alle ' + c.value + ' è già pieno: scegli un altro orario' : null;
+      if (msg) mettiErrore(c, msg); else togliErrore(c);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Codice a caselle: una cifra per casella, il focus avanza da solo, Canc
      torna indietro, le frecce si muovono, incollare 6 cifre riempie tutto.
      L'SMS del telefono arriva sulla prima casella (autocomplete one-time-code)
@@ -954,30 +1036,68 @@
      sistema Dal e Al. Al ha per minimo Dal; se viene prima, l'errore è su Al (non su Dal, che la persona ha appena scelto). */
   function iniziaPeriodo(fs) {
     var altro = document.getElementById(fs.dataset.periodo); if (!altro) return;
-    var dal = altro.querySelector('#periodo-dal'), al = altro.querySelector('#periodo-al');
+    var dal = altro.querySelector('#periodo-dal'), al = altro.querySelector('#periodo-al'), nota = altro.querySelector('.note');
     function aggiorna() {
       var aperto = !!fs.querySelector('input[value=altro]:checked');
-      if (aperto !== !altro.hidden) { altro.hidden = !aperto; annuncia(aperto ? 'Scegli le date del periodo' : ''); }
+      if (aperto !== !altro.hidden) { altro.hidden = !aperto; annuncia(aperto ? 'Scrivi le date del periodo' : ''); }
     }
     fs.addEventListener('change', aggiorna); aggiorna();
-    // errore solo sul box di Al: mettiErrore dentro un fieldset segnerebbe tutto il gruppo (è la regola della data in tre box)
-    var gAl = al.closest('.form-group'), msg = null, nota = altro.querySelector('.note');
-    function controlla() {
-      if (dal.value) al.min = dal.value;
-      var sbagliato = dal.value && al.value && al.value < dal.value;
-      if (sbagliato && !msg) {
-        msg = document.createElement('span'); msg.className = 'help-block periodo-errore'; msg.id = id('periodo-errore');
-        msg.textContent = 'La data di fine viene prima di quella di inizio'; nota.parentNode.insertBefore(msg, nota);
-        gAl.classList.add('has-error'); al.setAttribute('aria-invalid', 'true'); iconaEtichetta(etichetta(al), 'errore');
-        al.setAttribute('aria-describedby', msg.id + ' ' + (al.getAttribute('aria-describedby') || ''));
-        annuncia(msg.textContent);
-      } else if (!sbagliato && msg) {
-        msg.remove(); msg = null; gAl.classList.remove('has-error'); al.removeAttribute('aria-invalid'); iconaEtichetta(etichetta(al), null);
-        al.setAttribute('aria-describedby', (al.getAttribute('aria-describedby') || '').replace(/\S*periodo-errore\S*\s*/, '').trim());
-      }
+    // gg/mm/aaaa → Date (null se la data non esiste: 31/02, anno 0001…)
+    function leggi(v) {
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return null;
+      var g = +m[1], me = +m[2], a = +m[3], d = new Date(a, me - 1, g);
+      return a >= 1900 && d.getFullYear() === a && d.getMonth() === me - 1 && d.getDate() === g ? d : null;
     }
-    dal.addEventListener('change', controlla); al.addEventListener('change', controlla);
+    var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    var minimo = new Date(oggi); minimo.setFullYear(minimo.getFullYear() - 1);
+    // errore sul campo che sbaglia (mettiErrore dentro un fieldset segnerebbe tutto il gruppo, come la data in tre box)
+    var msg = new Map();
+    function errore(c, testo) {
+      var g = c.closest('.form-group'), m = msg.get(c);
+      if (testo && !m) {
+        m = document.createElement('span'); m.className = 'help-block periodo-errore'; m.id = id('periodo-errore');
+        nota.parentNode.insertBefore(m, nota); msg.set(c, m);
+        g.classList.add('has-error'); c.setAttribute('aria-invalid', 'true'); iconaEtichetta(etichetta(c), 'errore');
+        c.setAttribute('aria-describedby', m.id + ' ' + (c.getAttribute('aria-describedby') || ''));
+      }
+      if (testo && m.textContent !== testo) { m.textContent = testo; annuncia(testo); }
+      if (!testo && m) {
+        m.remove(); msg.delete(c); g.classList.remove('has-error'); c.removeAttribute('aria-invalid'); iconaEtichetta(etichetta(c), null);
+        c.setAttribute('aria-describedby', (c.getAttribute('aria-describedby') || '').replace(/\S*periodo-errore\S*\s*/, '').trim());
+      }
+      // il primo errore sta sopra: l'ordine dei messaggi segue l'ordine dei campi
+      var mD = msg.get(dal), mA = msg.get(al);
+      if (mD && mA && mA.parentNode === nota.parentNode && mD.compareDocumentPosition(mA) & Node.DOCUMENT_POSITION_PRECEDING) nota.parentNode.insertBefore(mD, mA);
+    }
+    function controllaUno(c) {
+      if (!c.value) return null;
+      var d = leggi(c.value);
+      if (!d) return 'Scrivi una data che esiste, come 01/07/2026';
+      if (d > oggi) return 'La data non può essere dopo oggi';
+      if (d < minimo) return 'Puoi andare indietro al massimo di 12 mesi';
+      return null;
+    }
+    function controlla() {
+      var eDal = controllaUno(dal), eAl = controllaUno(al), d1 = leggi(dal.value), d2 = leggi(al.value);
+      if (!eDal && !eAl && d1 && d2 && d2 < d1) eAl = 'La data di fine viene prima di quella di inizio';
+      errore(dal, eDal); errore(al, eAl);
+    }
+    [dal, al].forEach(function (c) {
+      c.addEventListener('change', controlla);
+      c.addEventListener('input', function () { if (msg.size) controlla(); });   // l'errore sparisce appena la data torna giusta
+    });
   }
+
+  // Data scritta in cifre [data-data-testo]: le barre le mette il campo (gg/mm/aaaa) mentre si scrive; si cancella senza
+  // inciampare nelle barre. Tastiera numerica dal markup (inputmode="numeric").
+  document.addEventListener('input', function (e) {
+    var c = e.target; if (!c.matches || !c.matches('input[data-data-testo]')) return;
+    if (e.inputType && e.inputType.indexOf('delete') === 0) return;
+    var n = c.value.replace(/\D/g, '').slice(0, 8), v = n.slice(0, 2);
+    if (n.length > 2) v += '/' + n.slice(2, 4); if (n.length > 4) v += '/' + n.slice(4);
+    if (n.length === 2 || n.length === 4) v += '/';
+    if (v !== c.value) c.value = v;
+  });
 
   /* ------------------------------------------------------------------------
      «i» d'aiuto: il popover del kit (Bootstrap 3, data-toggle="popover", al clic), inizializzato come nelle pagine
@@ -1009,6 +1129,7 @@
     $$('textarea[data-contatore]').forEach(iniziaContatore);
     $$('input[data-autocomplete]').forEach(iniziaAutocomplete);
     $$('input[data-calendario]').forEach(iniziaCalendario);
+    $$('input[data-orario]').forEach(iniziaOrario);
     $$('.input-group[data-otp]').forEach(iniziaOtp);
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);

@@ -44,6 +44,7 @@ const PEZZI = [
     ['Importo con l’euro in coda', ui, '.form-group-abs:has(#\\30 04a)'],
     ['Importo con i centesimi', ui, '.form-group-abs:has(#\\30 05a)'],
     ['Campo con la «i»', ui, '.form-group-abs:has(#datex-01-02)'],
+    ['Campo con un bottone accanto', ui, '.input-upload', { riga: true }],
     ['Scelte in box', ui, '.form-group:has(.form-boxed)'],
     ['Scelte quadrate', ui, '.row.gx-3:has(.square-control)'],
     ['Tendina', ui, '.form-group-abs:has(#select-010)'],
@@ -69,7 +70,8 @@ const PEZZI = [
   ],
   /* 6 Documenti e accesso */ [
     ['Tendina', ui, '.form-group-abs:has(#select-010)'],
-    ['Caricamento file', ui, '.form-group-abs:has(.input-upload)'],
+    ['Caricamento file col bottone', ui, '.input-upload', { riga: true }],
+    ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Password', 'login', '.form-group-abs:has(input[type=password])'],
     ['Codice usa e getta', ui, '.form-otp'],
     ['Disabilitato', ui, '.form-group-abs.disabled:has(#\\30 07)'],
@@ -91,7 +93,8 @@ const PEZZI = [
     ['Tendina: vuota, disabilitata, errore', ui, '.form-group-abs:has(#select-010)', { riga: true }],
     ['Data disabilitata', ui, '.form-group-abs:has(#\\30 05)'],
     ['Area di testo in errore', ui, '.form-group-abs:has(#campo-textarea-02)'],
-    ['Caricamento file', ui, '.form-group-abs:has(.input-upload)'],
+    ['Caricamento file col bottone', ui, '.input-upload', { riga: true }],
+    ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Codice usa e getta: vuoto, valido', ui, '.form-otp', { riga: true }],
   ],
   /* 10 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
@@ -121,22 +124,23 @@ try {
     let el = pg.locator(sel).filter({ visible: true }).first()
     if (!(await el.count())) throw new Error(`pezzo ${i}-${k} «${did}»: ${sel} non trovato su ${s}`)
     if (opz.riga) el = el.locator('xpath=ancestor::div[contains(concat(" ",normalize-space(@class)," ")," row ")][1]')
-    await el.scrollIntoViewIfNeeded()
+    await el.evaluate(e => e.scrollIntoView({ block: 'center' }))
     if (opz.clic) { await pg.locator(opz.clic).first().click(); await pg.waitForTimeout(400) }
     // la scatola dello scatto: l'elemento più tutto ciò che dipinge fuori (etichetta alzata nella banda da 28,
-    // popover aperto), più 8 di margine; coordinate di pagina
+    // popover aperto), più 8 di margine; coordinate della finestra (l'elemento è al centro: uno scatto a pagina intera
+    // ridimensiona la finestra e il kit chiude il popover)
     const { clip, mis } = await el.evaluate((e, popover) => {
-      const vis = n => { const r = n.getBoundingClientRect(), cs = getComputedStyle(n); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' }
+      const vis = n => { const r = n.getBoundingClientRect(), cs = getComputedStyle(n); return r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && cs.visibility !== 'hidden' && cs.display !== 'none' }
       // solo le foglie che dipingono (testo, controlli, immagini, icone): il padding di coda del contenitore
       // (24 sotto ogni .form-group) e il testo che lo segue restano fuori
-      const foglia = n => !n.children.length || n.matches('input, select, textarea, img, svg, button, .form-control, .lever, .input-group-addon, .box-messages, .toggles, .square-control-button, .form-boxed')
+      const foglia = n => !n.children.length || n.matches('input, select, textarea, img, svg, button, .form-control, .lever, .input-group-addon, .box-messages, .toggles, .square-control-button, .form-boxed, .box-rack')
       const dentroFoglia = n => { for (let p = n.parentElement; p && p !== e; p = p.parentElement) if (foglia(p) && p.children.length) return true; return false }
       let nodi = [...e.querySelectorAll('*')].filter(n => vis(n) && foglia(n) && !dentroFoglia(n))
       if (!nodi.length) nodi = [e]
       if (popover) nodi.push(...[...document.querySelectorAll('.popover')].filter(vis))
       const rs = nodi.map(n => n.getBoundingClientRect())
       const x0 = Math.min(...rs.map(r => r.left)), y0 = Math.min(...rs.map(r => r.top)), x1 = Math.max(...rs.map(r => r.right)), y1 = Math.max(...rs.map(r => r.bottom))
-      const P = 8, clip = { x: Math.max(0, x0 - P + scrollX), y: Math.max(0, y0 - P + scrollY), width: Math.min(document.documentElement.clientWidth, x1 + P) - Math.max(0, x0 - P), height: y1 - y0 + 2 * P }
+      const P = 8, clip = { x: Math.max(0, x0 - P), y: Math.max(0, y0 - P), width: Math.min(document.documentElement.clientWidth, x1 + P) - Math.max(0, x0 - P), height: y1 - y0 + 2 * P }
       // misure dichiarabili: campi, etichette, note, chip, interruttori, box
       const cs = (n, ...p) => n ? Object.fromEntries(p.map(k => [k, getComputedStyle(n)[k]])) : null
       const R = n => { const r = n.getBoundingClientRect(); return [+r.width.toFixed(1), +r.height.toFixed(1)] }
@@ -152,7 +156,7 @@ try {
     }, !!opz.popover)
     if (!(clip.width > 0 && clip.height > 0)) throw new Error(`pezzo ${i}-${k}: scatola vuota ${JSON.stringify(clip)}`)
     const file = `${i}-${k}.png`
-    try { await pg.screenshot({ path: join(OUT, file), clip, fullPage: true }) } catch (x) { throw new Error(`pezzo ${i}-${k}: ${JSON.stringify(clip)} pagina ${JSON.stringify(await pg.evaluate(() => [scrollX, scrollY, document.documentElement.scrollWidth, document.documentElement.scrollHeight]))}`) }
+    try { await pg.screenshot({ path: join(OUT, file), clip }) } catch (x) { throw new Error(`pezzo ${i}-${k}: ${JSON.stringify(clip)} pagina ${JSON.stringify(await pg.evaluate(() => [scrollX, scrollY, document.documentElement.scrollWidth, document.documentElement.scrollHeight]))}`) }
     misure[`${i}-${k}`] = { didascalia: did, pagina: s, selettore: sel, opz, file, immaginiVuote: vuote, ...mis }
     console.log(i, k, did, '—', s, clip.width + '×' + Math.round(clip.height))
     await pg.close()

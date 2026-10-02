@@ -589,8 +589,10 @@
                 </div>
             </div>
             <div class="col-sm-6">
-                <!-- Orario: il selettore di sistema, con l'orologio in testa come icona di tipo (non si clicca: si apre toccando
-                     il campo). Passo di 15 minuti dentro l'orario di apertura. -->
+                <!-- Orario: come il calendario. L'orologio in testa dice che è un orario e non si clicca; il campo apre il pannello
+                     degli orari (mattina e pomeriggio, ogni 15 minuti dentro l'apertura), quelli pieni barrati. Il campo resta
+                     scrivibile in 24 ore (i due punti li mette il campo): l'orario di sistema mostrava «AM/PM» e un selettore
+                     diverso per ogni browser. -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label stable" for="ora-appuntamento">Ora dell’appuntamento</label>
                     <div class="input-group">
@@ -602,10 +604,11 @@
                                 </svg>
                             </span>
                         </div>
-                        <input type="time" class="form-control" id="ora-appuntamento" value="10:30" min="08:30" max="19:00" step="900"
-                            aria-describedby="ora-appuntamento-nota">
+                        <input type="text" class="form-control" id="ora-appuntamento" value="10:30" inputmode="numeric" autocomplete="off" maxlength="5"
+                            data-orario="08:30-19:00/15" data-orari-esclusi="12:00,12:15,13:00,13:15,13:30,13:45,16:30"
+                            aria-haspopup="dialog" aria-describedby="ora-appuntamento-nota">
                     </div>
-                    <small class="note" id="ora-appuntamento-nota">Dalle 8:30 alle 19:00, ogni 15 minuti</small>
+                    <small class="note" id="ora-appuntamento-nota">hh:mm, dalle 8:30 alle 19:00, ogni 15 minuti<span class="sr-only">. Freccia giù apre gli orari</span></small>
                 </div>
             </div>
         </div>
@@ -796,8 +799,10 @@
 </div>
 
 <!-- ===================== 4-ter. Periodo (date: periodi pronti + «Altro periodo») ===================== -->
-<!-- Regola delle date (C3b): per un periodo libero, prima i periodi pronti a chip; «Altro periodo» apre due date di sistema
-     Dal e Al. Il minimo di Al è Dal; se Al viene prima di Dal, l'errore è su Al. -->
+<!-- Regola delle date (C3b): per un periodo libero, prima i periodi pronti a chip; «Altro periodo» apre due campi Dal e Al
+     da scrivere in cifre (gg/mm/aaaa, le barre le mette il campo), senza calendario: chi sceglie un periodo suo sa già le
+     date, e la data di sistema accettava anni impossibili (0001). Errori sul campo che sbaglia: data che non esiste, oltre
+     i 12 mesi o dopo oggi; Al prima di Dal → errore su Al. -->
 <div class="main-pills main-pills-xs-basic separator">
     <div class="main-pills-wrap">
         <div class="row">
@@ -827,20 +832,14 @@
                     <div class="form-boxed-row">
                         <div class="form-group form-group-abs form-group-boxed">
                             <label class="control-label stable" for="periodo-dal">Dal</label>
-                            <div class="input-group">
-                                <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
-                                <input type="date" class="form-control" id="periodo-dal" value="2026-07-01" min="2025-10-02" max="2026-10-02" aria-describedby="periodo-nota">
-                            </div>
+                            <input type="text" class="form-control" id="periodo-dal" value="01/07/2026" inputmode="numeric" autocomplete="off" maxlength="10" data-data-testo aria-describedby="periodo-nota">
                         </div>
                         <div class="form-group form-group-abs form-group-boxed">
                             <label class="control-label stable" for="periodo-al">Al</label>
-                            <div class="input-group">
-                                <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
-                                <input type="date" class="form-control" id="periodo-al" value="2026-09-30" min="2026-07-01" max="2026-10-02" aria-describedby="periodo-nota">
-                            </div>
+                            <input type="text" class="form-control" id="periodo-al" value="30/09/2026" inputmode="numeric" autocomplete="off" maxlength="10" data-data-testo aria-describedby="periodo-nota">
                         </div>
                     </div>
-                    <small class="note" id="periodo-nota">Al massimo 12 mesi indietro</small>
+                    <small class="note" id="periodo-nota">gg/mm/aaaa, al massimo 12 mesi indietro</small>
                 </fieldset>
             </div>
         </div>

@@ -15,4 +15,3 @@ document.addEventListener('DOMContentLoaded', function () {
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
-});

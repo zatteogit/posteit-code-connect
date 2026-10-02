@@ -310,8 +310,10 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 151 | 02/10 | A che punto il piano? Dov'è il tema scuro, dove i campi su fondo colorato? | ✓ HTML (127b) · ○ Figma | P2 |
 | 152 | 02/10 | Togliere l'interruttore focus ring nuovi/vecchi, solo nuovi | ✓ | — |
 | 153 | 02/10 | «Confronto con il KIT HTML» → «… attuale» | ✓ | — |
-| 154 | 02/10 | I contenuti del confronto non sono la fotografia attuale: rivederli uno per uno | ◐ in corso: scatti dai pezzi veri delle pagine del kit, testi riscritti voce per voce | P2 |
+| 154 | 02/10 | I contenuti del confronto non sono la fotografia attuale: rivederli uno per uno | ✓ scatti dai pezzi veri delle pagine del kit (`confronto-kit-vero.mjs` + `compone-kit-vero.py`), voci riscritte una per una su misure lette dal DOM, abbinamento per titolo di sezione | — |
 | 155 | 02/10 | Codice via SMS con doppio messaggio (123j) | ✓ HTML: stati valido, attenzione ed errore con esito + nota · ○ Figma | D |
+| 156 | 02/10 | Dal/Al del periodo senza calendario | ✓ campi in cifre gg/mm/aaaa, barre automatiche, errori sul campo che sbaglia (data che non esiste, dopo oggi, oltre 12 mesi, Al prima di Dal) · ○ Figma | D |
+| 157 | 02/10 | Il time picker non c'era davvero | ✓ HTML: pannello degli orari come il calendario (mattina/pomeriggio, passo 15, pieni barrati, frecce/Invio/Esc), campo scrivibile in 24 ore con i due punti automatici e controllo di apertura, passo e disponibilità · ○ Figma | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

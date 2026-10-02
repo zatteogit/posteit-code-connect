@@ -412,11 +412,17 @@
   "v": true,
   "ok": true
  },
- "periodo: «Altro periodo» apre Dal e Al": {
+ "periodo: «Altro periodo» apre Dal e Al, campi di testo senza calendario": {
   "v": [
    false,
-   "2026-07-01"
+   "text",
+   "numeric",
+   false
   ],
+  "ok": true
+ },
+ "periodo: le barre le mette il campo": {
+  "v": "01/06/2026",
   "ok": true
  },
  "periodo: Al prima di Dal → errore solo su Al, il gruppo non diventa rosso": {
@@ -424,12 +430,21 @@
    true,
    false,
    false,
-   "true"
+   "true",
+   "La data di fine viene prima di quella di inizio"
   ],
   "ok": true
  },
- "periodo: data giusta → errore tolto": {
+ "periodo: data che non esiste → errore su Dal": {
   "v": [
+   "true",
+   "Scrivi una data che esiste, come 01/07/2026"
+  ],
+  "ok": true
+ },
+ "periodo: date giuste → errori tolti": {
+  "v": [
+   false,
    false,
    false
   ],
@@ -437,6 +452,38 @@
  },
  "periodo: tornando a un periodo pronto le date si chiudono": {
   "v": true,
+  "ok": true
+ },
+ "orario: Freccia giù apre gli orari, focus sull’orario scelto": {
+  "v": [
+   false,
+   "10:30",
+   7
+  ],
+  "ok": true
+ },
+ "orario: frecce e Invio scelgono, il pannello si chiude e il focus torna al campo": {
+  "v": [
+   "11:45",
+   true,
+   "ora-appuntamento"
+  ],
+  "ok": true
+ },
+ "orario: scritto a mano, i due punti li mette il campo; orario pieno → errore": {
+  "v": [
+   "12:00",
+   "true",
+   "Alle 12:00 è già pieno: scegli un altro orario"
+  ],
+  "ok": true
+ },
+ "orario: fuori dal passo → propone l’orario giusto": {
+  "v": "Scegli un orario ogni 15 minuti, come 10:15",
+  "ok": true
+ },
+ "orario: orario giusto → errore tolto": {
+  "v": null,
   "ok": true
  },
  "suffisso compilabile: unità in un box suo nella stessa riga del valore": {

@@ -50,7 +50,8 @@ header, .content { overflow-x: clip; }
 .confronto-nota { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0.5rem 0 0; }
 </style>'''
 demo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modulo-invio-demo.js')).read()
-# Confronto con il KIT HTML in fondo a ogni sezione (scatti di confronto-sezioni.mjs, testi di confronto-dati.py):
+# Confronto con il KIT HTML in fondo a ogni sezione (scatti «nuova» di confronto-sezioni.mjs, scatti «kit» di
+# confronto-kit-vero.mjs + compone-kit-vero.py dalle pagine vere del kit, testi di confronto-dati.py):
 # immagini webp in data URI, quindi dentro il contenuto cifrato. Si aggiunge solo all'artefatto, mai al pacchetto.
 import base64, io, json, importlib.util
 from PIL import Image
@@ -61,18 +62,25 @@ def webp(f):
 conf = []
 for i, sz in enumerate(cd.SEZIONI):
     k = os.path.join(QUI_, 'scatti/confronto/kit-1024-%d.png' % i); n = os.path.join(QUI_, 'scatti/confronto/nuova-1024-%d.png' % i)
-    conf.append({'kit': webp(k) if sz['kit'] and os.path.exists(k) else '', 'nuova': webp(n) if os.path.exists(n) else '', 'cambia': sz['cambia']})
+    conf.append({'titolo': sz['titolo'], 'kit': webp(k) if sz['kit'] and os.path.exists(k) else '', 'nuova': webp(n) if os.path.exists(n) else '', 'cambia': sz['cambia']})
+# gli scatti sono numerati con la posizione della sezione (confronto-sezioni.mjs, confronto-kit-vero.mjs): si controlla
+# che la sezione i-esima del modulo abbia il titolo della voce i-esima, o gli scatti finirebbero sotto un'altra sezione
+titoli = [re.sub(r'<[^>]+>', '', t).strip() for t in re.findall(r'<div class="main-pills[^"]*">\s*<div class="main-pills-wrap">.*?<h2[^>]*>(.*?)</h2>', body, re.S)]
+fuori = [(i, sz['titolo'], titoli[i] if i < len(titoli) else None) for i, sz in enumerate(cd.SEZIONI) if i >= len(titoli) or titoli[i] != sz['titolo']]
+if fuori: raise SystemExit('confronto: sezioni non allineate (indice, voce, titolo nel modulo): %r' % fuori)
 demo += """
 // Confronto con il KIT HTML: un blocco richiudibile in fondo a ogni sezione
 (function () {
   var C = """ + json.dumps(conf) + """;
-  document.querySelectorAll('.main-pills').forEach(function (s, i) {
-    var c = C[i]; if (!c || !s.offsetHeight) return;
+  // abbinamento per titolo della sezione, non per posizione (le .main-pills nascoste non contano)
+  document.querySelectorAll('.main-pills').forEach(function (s) {
+    var h = s.querySelector('h2'), t = h ? h.textContent.trim() : '';
+    var c = C.filter(function (x) { return x.titolo === t; })[0]; if (!c || !s.offsetHeight) return;
     var d = document.createElement('details'); d.className = 'confronto-sez';
     d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
+      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · i pezzi equivalenti, dalle pagine del kit</figcaption><img alt="I pezzi equivalenti presi dalle pagine del KIT HTML" src="' + c.kit + '"></figure>' : '') +
       (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
-      '<p class="confronto-nota">Scatti a 1024 px. Dove un pezzo nel KIT HTML non esiste, lo scatto lo mostra senza stile.</p></div>';
+      '<p class="confronto-nota">Scatti a 1024 px. Lo scatto del KIT HTML mette in fila i pezzi equivalenti presi dalle pagine del kit, ognuno con la sua didascalia; i pezzi che il kit non ha sono nell’elenco, non nello scatto.</p></div>';
     s.parentNode.insertBefore(d, s.nextSibling);
   });
 })();
