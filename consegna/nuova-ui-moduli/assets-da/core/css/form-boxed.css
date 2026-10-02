@@ -1886,7 +1886,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-ui-boxed .filtri-tessere .box-tessera { margin: 0; height: 100%; }
 .form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; width: 100%; padding: 0 1.75rem 0 0 !important; }   /* il kit mette 36 a sinistra con !important */
-.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::after { left: calc(100% - 27.92px); }
-.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::before { left: calc(100% - 26.72px); }
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::after { left: calc(100% - 27.92px); top: -4.2px; }   /* centrata sull'icona: 19 dall'alto del box, 21 dal bordo destro */
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::before { left: calc(100% - 26.72px); top: 3.24px; }
 .box-tessera .tessera-icona { width: 1.5rem; height: 1.5rem; fill: #5d5e61; color: #5d5e61; flex: 0 0 auto; }
 .box-tessera .tessera-testo { overflow-wrap: anywhere; }

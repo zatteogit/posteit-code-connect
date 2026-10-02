@@ -30,7 +30,8 @@ JavaScript del kit così com’è (`utilita.js`: `focusFormMouse`, `labelrePosit
 | in cima | riepilogo degli errori, ogni voce porta al campo |
 | Dati personali | campo compilato e vuoto · errore col messaggio sotto (`.help-block`, `aria-invalid`, `aria-describedby`) · sola lettura · data che si conosce in tre campi (`bday-*`) · tendina · radio in riga |
 | Contatti | stato valido · prefisso a tendina in un **box suo** + numero · prefisso fisso (+39) con stato di attenzione |
-| Pagamento | importo con **«,00» fisso** · importo con i centesimi in **un campo solo** · euro e centesimi in **due box** (con errore di gruppo) · suffisso fisso (%) · prefisso fisso (IT) · azione nel campo («Applica») · scelte in box |
+| Ricerca e indirizzo | barra di ricerca · indirizzo cercato e scritto nei campi · **indirizzi salvati con «Un altro indirizzo»** (Zenit) · filtri a chip con **importo «Da» / «A»** (Zenit) |
+| Pagamento | importo con **«,00» fisso** · importo con i centesimi in **un campo solo** · euro e centesimi in **due box** (con errore di gruppo) · suffisso fisso (%) · prefisso fisso (IT) · azione nel campo («Applica») · scelte in box, una **non disponibile col motivo** · tendina del conto con una **carta bloccata** (Zenit) |
 | Ritiro | data con un limite (`type="date"` con `min`/`max`) · selettore a chip · area di testo |
 | Documenti e accesso | caricamento file · password con l’occhio (solo icona) · codice a 6 caselle (`one-time-code`) · campo disabilitato |
 | Consensi e preferenze | messaggio grande con la × · checkbox · interruttore nella colonna delle checkbox |
@@ -314,6 +315,52 @@ il bottone primario «Cerca» fuori dal box, alto 66 come il box (`.ricerca-con-
 (`.ricerca-avvia-sola-lente`). Consiglio: **C** dove la ricerca è il compito della pagina (GOV.UK, USWDS: bottone accanto
 al campo), **A** nei moduli e nelle testate; B e D da scartare (B toglie l’indicazione prima di scrivere, D è il comando
 meno riconoscibile e non ha parola visibile). Fonti e motivi nella voce di confronto della sezione.
+
+## Pattern dalla libreria app Zenit (02/10)
+
+Quattro pattern scelti dall’utente dalla relazione `ZENIT-PATTERN.md` (libreria Figma «Zenit · Libreria · Esperienza App»,
+letta in sola lettura), costruiti coi pezzi che il modulo ha già e messi nelle sezioni affini, non in coda. Chiaro e scuro,
+414 e 1024: `scatti/zenit-<pattern>-<414|1024>-<chiaro|scuro>.png` (script `scratchpad/campi-boxati/scatti-zenit.mjs`).
+JavaScript nel blocco «Zenit» di `form-boxed.js`, CSS in coda a `form-boxed.css` e nel `@scope` di `tema-scuro-proposta.css`.
+
+| # | pattern (nodo Zenit) | dove | come | KIT HTML attuale |
+|---|---|---|---|---|
+| 1 | **scelta non disponibile col motivo** (`card/selection/payments`, `6250:4993`), P1 | «Pagamento»: tendina custom «Conto da addebitare» (Postepay Evolution «Bloccata», Postepay Standard «Da abilitare ai pagamenti online») e scelte in box «Come vuoi ricevere la carta» (Corriere espresso «Non disponibile per questo indirizzo») | `aria-disabled="true"` e non `disabled`; il motivo è un `.tag` del kit, neutro (bianco, bordo `#909194`, testo `#1A1C1E`), collegato con `aria-describedby`. Nell’elenco le frecce ci passano (W3C APG: le opzioni spente di un listbox restano raggiungibili), Invio e il clic non la scelgono e l’elenco resta aperto, Tab esce senza cambiare; nelle scelte in box il clic, lo Spazio e le frecce non la scelgono (torna la scelta di prima). In tutti e due i casi si annuncia «non disponibile» col motivo. Testi `#5D5E61` (non il grigio del disabilitato), box a fondo pieno `#E8E8EB` senza bordo. Niente hover | radio `disabled` grigia senza motivo (vetrina: «Radio di esempio 3 - Disabled»); nessuna voce spenta nelle tendine |
+| 2 | **indirizzi salvati con «Un altro indirizzo»** (`card/address/selectable`, `6846:5089`), P1 | «Ricerca e indirizzo», dopo l’indirizzo di residenza: «Dove consegniamo il pacco» | scelte in box a radio; badge testuali nell’etichetta (quindi nel nome accessibile): «Preferito» `.tag-info` azzurro, «Consigliato» `.tag-recommended` giallo. L’ultima scelta, «Un altro indirizzo», ha `aria-controls` e rivela subito sotto (filetto a sinistra, GOV.UK) la ricerca dell’indirizzo e i campi, gli stessi della residenza; chiusa, i suoi campi sono spenti (non si validano né si inviano) e diventano richiesti solo quando si apre (senza script restano in vista e facoltativi). Niente bottone «Seleziona»: risponde tutto il box | non c’è: l’indirizzo si scrive sempre da capo |
+| 3 | **importo «Da» / «A»** (Range block, `1546:3684`), P2 | «Ricerca e indirizzo», filtri dei movimenti, dopo il periodo; e nel pannello B (terzo livello) | `fieldset.form-fieldset-boxed.form-importo-intervallo[data-importo-intervallo]`: due box importo affiancati (cifre a destra, € dopo, larghi al massimo 200; sotto 144 a testa vanno a capo), si applica all’uscita dal campo. Regole: cifre all’italiana («50», «1.250,50»); «A» non sotto «Da», errore sul solo «A» («L’importo massimo deve essere almeno 100 €»), sopra la nota del gruppo, e nel riepilogo all’invio; finché è sbagliato il filtro tiene solo «Da». «Azzera filtri» li svuota. È l’alternativa al cursore a due maniglie | nel pannello «Filtra» di conti e carte: «Importo minimo» e «Importo massimo», € prima del numero, `type="number"` con «540.00», nessuna regola fra i due, si applicano con «Applica e cerca» |
+| 4 | **tessere a icona, primo livello dei filtri** (guida Filtri, `1596:1459`), P2 | «Prove da decidere · filtri…», pannello B: «Prodotto» (Conto BancoPosta, Postepay Evolution, Libretto Smart), poi le chip, poi l’importo | scelte in box a checkbox (`.box-rack.box-tessera`) in griglia, due per riga e tre da 768; icona di tipo in alto (neutra, `aria-hidden`), nome sotto, casella in alto a destra piena con la spunta quando è scelta (non solo il colore); ogni tessera scelta diventa una chip applicata. Niente piede «Azzera filtri / Applica» nel pannello, e la prova lo dice: i dati sono già nella pagina e i filtri si applicano subito; la coppia serve solo quando i filtri vanno al server | tessere quadrate con l’icona (`.square-control`) solo nella vetrina `ui-elements-form`; in conti i filtri sono tutti allo stesso livello |
+
+**Per Figma** (da riportare così):
+
+1. *Scelta non disponibile: variante `state=unavailable` di `option_boxed` e della voce della tendina custom: box a fondo pieno
+   `#E8E8EB` senza stroke, titolo e testo 16/24 `#5D5E61`, radio con stroke `#909194`; sotto il testo, 8 di stacco, un tag
+   (12/18 semibold, padding 2/9, raggio pieno, fondo bianco, stroke 1 `#909194`, testo `#1A1C1E`) con la property TEXT `reason`
+   («Bloccata», «Sospesa», «Da abilitare», «Non disponibile per questo indirizzo»); nella voce della tendina il tag sta sotto
+   il dettaglio, 4 di stacco, e l’icona passa a `#909194`. In scuro: box `#3D3F42`, testi `#C6C6C9`, tag `#252628` con stroke
+   `#989B9F` e testo bianco. Nessuno stato hover.*
+2. *Indirizzi salvati: `toggle-boxed-group` a radio con una property TEXT `badge` e una VARIANT `badge-type = none | preferred |
+   recommended` sull’opzione: tag 12/20 semibold, padding 0/8, raggio pieno, 8 dopo il titolo; `preferred` fondo `#DAE2FF`,
+   `recommended` fondo `#EEDC00`, testo `#1A1C1E` in tutti e due (anche in scuro). L’ultima opzione «Un altro indirizzo» senza
+   riga di testo; sotto, quando è scelta, uno slot rientrato di 20 con un filetto a sinistra da 4 `#C6C6C9` (scuro `#5D5E61`) e
+   20 di padding a sinistra, che contiene la ricerca dell’indirizzo.*
+3. *Importo da/a: componente `amount-range` = legenda 16/24 semibold, riga di due `text-field_boxed` importo (cifre a destra,
+   suffisso «€»), ognuno `FILL` con max 200 e min 144, gap 8, `WRAP`; sotto la riga, 8, la nota 14/20 `#5D5E61`; in errore il
+   solo box «A» passa allo stato `error` e il messaggio 14/20 `#BA1B1B` sta sopra la nota, 4 di stacco.*
+4. *Tessere: `option_boxed` con la VARIANT `layout = row | tile`; `tile` = icona 24 `#5D5E61` in alto a sinistra, nome 16/24
+   semibold sotto (8 di gap), casella 18 in alto a destra, centrata sull’icona (19 dall’alto, 21 dal bordo destro; il nome finisce a 44 dal bordo destro),
+   altezza minima 48; griglia di 2 colonne (3 da sm), gap 8. Scelta: stroke 2 `#0047BB`, fondo `#F2F8FF`, casella piena con la
+   spunta bianca; scuro: stroke `#EEDC00`, fondo `#3A3A2C`, icona `#C6C6C9`.*
+
+Fonti (verificate il 02/10): W3C APG, *Developing a Keyboard Interface — Focusability of disabled controls* («Options in a
+Listbox») — https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols · W3C, *Understanding
+1.4.1 Use of Color* · GOV.UK, *Radios — conditionally revealing a related question* (con l’avvertimento: tenerla semplice; chi
+usa il lettore di schermo non sempre sente che si è aperta) — https://design-system.service.gov.uk/components/radios/ ·
+GOV.UK, *Addresses* e *Date input* (errore sul solo campo che sbaglia) · Baymard, *Slider interfaces* (i campi di testo
+accanto al cursore, per i valori precisi) — https://baymard.com/blog/slider-interfaces · Ministry of Justice, *Filter a list*
+(«Apply filters» quando i filtri si inviano) · GOV.UK, *Checkboxes*. Le voci di confronto sono nelle sezioni «Pagamento»,
+«Ricerca e indirizzo» e «Prove da decidere · filtri in pagina o in un pannello».
+
+Verifica: `verifica-js.mjs` **321 OK su 321** (56 controlli nuovi «zenit …» a 1024 e 414: voce non disponibile raggiunta dalle frecce col motivo letto, Invio, clic e Tab che non la scelgono, radio non disponibile che il clic e le frecce non scelgono, «Un altro indirizzo» che apre e chiude e accende e spegne i campi, regola Da/A con l’errore sul solo «A» e nel riepilogo, tessere con la spunta e lo Spazio, chip applicate di tessere e importo, axe chiaro e scuro coi pezzi aperti); axe 0 sulla pagina intera in chiaro e scuro a 414 e 1024; nessuno sbordo da 320 a 1440; righe allineate (`allineamento-righe.mjs`); nessun caso nuovo nelle sonde degli hover (`sonda-hover-accessibili.mjs`, `sonda-hover-disabilitati.mjs`: la scelta non disponibile non reagisce).
 
 ## Hover accessibili: censimento (02/10 sera)
 

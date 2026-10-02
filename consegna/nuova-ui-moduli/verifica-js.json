@@ -310,13 +310,13 @@
   ],
   "ok": true
  },
- "tendina con dati ricchi: titolo e dettaglio nell’elenco, titolo corto nel box, valore al modulo": {
+ "tendina con dati ricchi: titolo e dettaglio nell’elenco (anche sulle due carte non disponibili), titolo corto nel box, valore al modulo": {
   "v": [
    5,
    "BancoPosta Più · •••• 7812",
    "IT02L0760103200001010987812"
   ],
-  "ok": false
+  "ok": true
  },
  "tendina con le carte: illustrazione caricata per voce e nel box": {
   "v": [
