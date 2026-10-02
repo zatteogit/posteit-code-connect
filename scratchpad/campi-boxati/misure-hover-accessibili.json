@@ -708,13 +708,9 @@
      "nome": "«Azzera filtri»",
      "famiglia": "link",
      "tema": "chiaro",
-     "cambia": [
-      "button.filtri-azzera textDecorationThickness: 1px → 3px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 6.48,
      "iconaHover": 17.09,
      "a": "ok",
@@ -725,7 +721,7 @@
      "area": "106×48",
      "areaHover": "105×48",
      "e": "ok",
-     "f": "ok"
+     "f": "NO (nessun segno al focus)"
     },
     {
      "nome": "«Inseriscilo a mano»",
@@ -984,31 +980,20 @@
      "nome": "chip applicata con la ×",
      "famiglia": "chip",
      "tema": "chiaro",
-     "cambia": [
-      "button.filtro-applicato backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)",
-      "button.filtro-applicato borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
-      "button.filtro-applicato borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
-     ],
-     "segnale": [
-      "fondo",
-      "bordo"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 6.48,
      "iconaHover": 15.99,
      "a": "ok",
-     "indicatore": {
-      "prop": "borderTopColor",
-      "controRiposo": 2.06,
-      "controFondo": 6.48
-     },
+     "indicatore": null,
      "unicoSegnale": false,
      "b": "ok (non è l’unico segno)",
      "d": "ok",
      "area": "114×48",
      "areaHover": "114×48",
      "e": "ok",
-     "f": "ok"
+     "f": "NO (nessun segno al focus)"
     },
     {
      "nome": "chip della scelta multipla con la ×",
@@ -2095,13 +2080,9 @@
      "nome": "«Azzera filtri»",
      "famiglia": "link",
      "tema": "scuro",
-     "cambia": [
-      "button.filtri-azzera textDecorationThickness: 1px → 3px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 5.43,
      "iconaHover": 15.15,
      "a": "ok",
@@ -2112,7 +2093,7 @@
      "area": "106×48",
      "areaHover": "105×48",
      "e": "ok",
-     "f": "ok"
+     "f": "NO (nessun segno al focus)"
     },
     {
      "nome": "«Inseriscilo a mano»",
@@ -2371,31 +2352,20 @@
      "nome": "chip applicata con la ×",
      "famiglia": "chip",
      "tema": "scuro",
-     "cambia": [
-      "button.filtro-applicato backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)",
-      "button.filtro-applicato borderTopColor: rgb(152, 155, 159) → rgb(255, 255, 255)",
-      "button.filtro-applicato borderBottomColor: rgb(152, 155, 159) → rgb(255, 255, 255)"
-     ],
-     "segnale": [
-      "fondo",
-      "bordo"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 5.43,
      "iconaHover": 10.56,
      "a": "ok",
-     "indicatore": {
-      "prop": "borderTopColor",
-      "controRiposo": 2.79,
-      "controFondo": 15.15
-     },
+     "indicatore": null,
      "unicoSegnale": false,
      "b": "ok (non è l’unico segno)",
      "d": "ok",
      "area": "114×48",
      "areaHover": "114×48",
      "e": "ok",
-     "f": "ok"
+     "f": "NO (nessun segno al focus)"
     },
     {
      "nome": "chip della scelta multipla con la ×",

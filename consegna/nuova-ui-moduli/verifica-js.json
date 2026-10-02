@@ -312,11 +312,11 @@
  },
  "tendina con dati ricchi: titolo e dettaglio nell’elenco, titolo corto nel box, valore al modulo": {
   "v": [
-   3,
+   5,
    "BancoPosta Più · •••• 7812",
    "IT02L0760103200001010987812"
   ],
-  "ok": true
+  "ok": false
  },
  "tendina con le carte: illustrazione caricata per voce e nel box": {
   "v": [
@@ -898,7 +898,8 @@
  "nuovi filtri A: la legenda dice quante se ne scelgono (spunta solo sulla scelta multipla)": {
   "v": [
    "Tipo di movimento · anche più di uno",
-   "Periodo · uno solo"
+   "Periodo · uno solo",
+   "Importo"
   ],
   "ok": true
  },
@@ -2015,6 +2016,508 @@
   "ok": true
  },
  "414 scuro conferma: axe col calendario aperto e Conferma spento": {
+  "v": [],
+  "ok": true
+ },
+ "zenit 1024 tendina: le frecce raggiungono la carta bloccata (APG listbox), aria-disabled, il motivo è un testo visibile collegato con aria-describedby": {
+  "v": [
+   "true",
+   "Postepay Evolution •••• •••• •••• 1234",
+   "Bloccata",
+   true,
+   "rgb(26, 28, 30)"
+  ],
+  "ok": true
+ },
+ "zenit 1024 tendina: Invio sulla voce non disponibile non la sceglie, l’elenco resta aperto e si annuncia il motivo": {
+  "v": [
+   [
+    "true",
+    "IT60X0542811101000000123456"
+   ],
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 axe con la tendina aperta sulla voce non disponibile": {
+  "v": [],
+  "ok": true
+ },
+ "zenit 1024 tendina: Tab su una voce non disponibile chiude senza cambiare il conto": {
+  "v": [
+   "false",
+   "IT60X0542811101000000123456"
+  ],
+  "ok": true
+ },
+ "zenit 1024 tendina: il clic sulla voce non disponibile non la sceglie e non chiude": {
+  "v": [
+   "true",
+   "IT60X0542811101000000123456"
+  ],
+  "ok": true
+ },
+ "zenit 1024 scelta in box non disponibile: aria-disabled (non disabled), motivo collegato, testi leggibili (non solo grigio)": {
+  "v": [
+   "true",
+   false,
+   true,
+   "Non disponibile per questo indirizzo",
+   "rgb(93, 94, 97)"
+  ],
+  "ok": true
+ },
+ "zenit 1024 scelta in box non disponibile: il clic non la sceglie (resta la scelta di prima) e si annuncia il motivo": {
+  "v": [
+   [
+    false,
+    true
+   ],
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 scelta in box non disponibile: la freccia ci arriva (il lettore di schermo la legge) ma non la sceglie": {
+  "v": [
+   "consegna-espresso",
+   false,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 indirizzi salvati: Casa (Preferito) scelta; «Un altro indirizzo» chiuso, i suoi campi spenti": {
+  "v": [
+   [
+    true,
+    "consegna-altro",
+    true
+   ],
+   [
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  ],
+  "ok": true
+ },
+ "zenit 1024 indirizzi salvati: badge testuali nell’etichetta (nel nome accessibile) e distinti": {
+  "v": [
+   "Preferito",
+   "Consigliato",
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 1024 indirizzi salvati: «Un altro indirizzo» apre la ricerca (richiesta); i campi restano chiusi (spenti) finché non si cerca o si sceglie «a mano»": {
+  "v": [
+   false,
+   false,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 indirizzi salvati: «Inseriscilo a mano» accende i campi, richiesti, col focus su Via": {
+  "v": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   "consegna-altro-via"
+  ],
+  "ok": true
+ },
+ "zenit 1024 indirizzi salvati: scegliere un indirizzo salvato richiude e spegne i campi (non si inviano né si validano)": {
+  "v": [
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: «Da 100» filtra subito (all’uscita dal campo) e accende «Azzera filtri»": {
+  "v": [
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: «A» sotto «Da» → errore sul campo che sbaglia (A), non su Da": {
+  "v": [
+   [
+    false,
+    null,
+    null
+   ],
+   [
+    true,
+    "true",
+    "L’importo massimo deve essere almeno 100 €"
+   ]
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: con «A» sbagliato il filtro tiene solo «Da» (il conteggio non cambia)": {
+  "v": "4 movimenti",
+  "ok": true
+ },
+ "zenit 1024 importo: all’invio l’errore è nel riepilogo e porta al campo «A»": {
+  "v": "L’importo massimo deve essere almeno 100 €",
+  "ok": true
+ },
+ "zenit 1024 importo: corretto «A», l’errore sparisce (anche dal riepilogo) e il filtro usa tutti e due": {
+  "v": [
+   [
+    [
+     false,
+     null,
+     null
+    ],
+    [
+     false,
+     null,
+     null
+    ]
+   ],
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: lettere al posto delle cifre → errore su «Da» con l’esempio": {
+  "v": [
+   true,
+   "true",
+   "Scrivi l’importo in cifre, per esempio 50 o 50,50"
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: «Azzera filtri» svuota anche Da e A e toglie l’errore": {
+  "v": [
+   "",
+   "",
+   false
+  ],
+  "ok": true
+ },
+ "zenit 1024 importo: Da e A affiancati, alti 66, larghi al massimo 200": {
+  "v": [
+   true,
+   66,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 tessere: primo livello del pannello (prima delle chip e dell’importo), tre per riga, alte almeno 48, icona di tipo nascosta al lettore": {
+  "v": [
+   [
+    "Prodotto",
+    "Tipo di movimento",
+    "Periodo",
+    "Importo"
+   ],
+   1,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 tessere: Spazio da tastiera la sceglie; casella piena blu con la spunta bianca, in alto a destra": {
+  "v": [
+   true,
+   "rgb(0, 71, 187)",
+   "rgb(255, 255, 255)",
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 1024 tessere: la scelta filtra e diventa una chip applicata («Conto BancoPosta» con la ×), il comando conta 3": {
+  "v": [
+   [
+    "Conto BancoPosta",
+    "Bonifici",
+    "Bollettini"
+   ],
+   "(3)"
+  ],
+  "ok": true
+ },
+ "zenit 1024 tessere: di nuovo Spazio la toglie": {
+  "v": false,
+  "ok": true
+ },
+ "zenit 1024 tessere e importo nel pannello: l’intervallo diventa una chip applicata («Importo da 1.000 €»)": {
+  "v": [
+   "Bonifici",
+   "Bollettini",
+   "Importo da 1.000 €"
+  ],
+  "ok": true
+ },
+ "zenit 1024 la × della chip «Importo» svuota Da e A": {
+  "v": "",
+  "ok": true
+ },
+ "zenit 1024 axe chiaro coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)": {
+  "v": [],
+  "ok": true
+ },
+ "zenit 1024 axe scuro coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)": {
+  "v": [],
+  "ok": true
+ },
+ "zenit 414 tendina: le frecce raggiungono la carta bloccata (APG listbox), aria-disabled, il motivo è un testo visibile collegato con aria-describedby": {
+  "v": [
+   "true",
+   "Postepay Evolution •••• •••• •••• 1234",
+   "Bloccata",
+   true,
+   "rgb(26, 28, 30)"
+  ],
+  "ok": true
+ },
+ "zenit 414 tendina: Invio sulla voce non disponibile non la sceglie, l’elenco resta aperto e si annuncia il motivo": {
+  "v": [
+   [
+    "true",
+    "IT60X0542811101000000123456"
+   ],
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 tendina: Tab su una voce non disponibile chiude senza cambiare il conto": {
+  "v": [
+   "false",
+   "IT60X0542811101000000123456"
+  ],
+  "ok": true
+ },
+ "zenit 414 tendina: il clic sulla voce non disponibile non la sceglie e non chiude": {
+  "v": [
+   "true",
+   "IT60X0542811101000000123456"
+  ],
+  "ok": true
+ },
+ "zenit 414 scelta in box non disponibile: aria-disabled (non disabled), motivo collegato, testi leggibili (non solo grigio)": {
+  "v": [
+   "true",
+   false,
+   true,
+   "Non disponibile per questo indirizzo",
+   "rgb(93, 94, 97)"
+  ],
+  "ok": true
+ },
+ "zenit 414 scelta in box non disponibile: il clic non la sceglie (resta la scelta di prima) e si annuncia il motivo": {
+  "v": [
+   [
+    false,
+    true
+   ],
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 scelta in box non disponibile: la freccia ci arriva (il lettore di schermo la legge) ma non la sceglie": {
+  "v": [
+   "consegna-espresso",
+   false,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 indirizzi salvati: Casa (Preferito) scelta; «Un altro indirizzo» chiuso, i suoi campi spenti": {
+  "v": [
+   [
+    true,
+    "consegna-altro",
+    true
+   ],
+   [
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  ],
+  "ok": true
+ },
+ "zenit 414 indirizzi salvati: badge testuali nell’etichetta (nel nome accessibile) e distinti": {
+  "v": [
+   "Preferito",
+   "Consigliato",
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 414 indirizzi salvati: «Un altro indirizzo» apre la ricerca (richiesta); i campi restano chiusi (spenti) finché non si cerca o si sceglie «a mano»": {
+  "v": [
+   false,
+   false,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 indirizzi salvati: «Inseriscilo a mano» accende i campi, richiesti, col focus su Via": {
+  "v": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   "consegna-altro-via"
+  ],
+  "ok": true
+ },
+ "zenit 414 indirizzi salvati: scegliere un indirizzo salvato richiude e spegne i campi (non si inviano né si validano)": {
+  "v": [
+   true,
+   true,
+   false,
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: «Da 100» filtra subito (all’uscita dal campo) e accende «Azzera filtri»": {
+  "v": [
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: «A» sotto «Da» → errore sul campo che sbaglia (A), non su Da": {
+  "v": [
+   [
+    false,
+    null,
+    null
+   ],
+   [
+    true,
+    "true",
+    "L’importo massimo deve essere almeno 100 €"
+   ]
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: con «A» sbagliato il filtro tiene solo «Da» (il conteggio non cambia)": {
+  "v": "4 movimenti",
+  "ok": true
+ },
+ "zenit 414 importo: corretto «A», l’errore sparisce (anche dal riepilogo) e il filtro usa tutti e due": {
+  "v": [
+   [
+    [
+     false,
+     null,
+     null
+    ],
+    [
+     false,
+     null,
+     null
+    ]
+   ],
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: lettere al posto delle cifre → errore su «Da» con l’esempio": {
+  "v": [
+   true,
+   "true",
+   "Scrivi l’importo in cifre, per esempio 50 o 50,50"
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: «Azzera filtri» svuota anche Da e A e toglie l’errore": {
+  "v": [
+   "",
+   "",
+   false
+  ],
+  "ok": true
+ },
+ "zenit 414 importo: Da e A affiancati, alti 66, larghi al massimo 200": {
+  "v": [
+   true,
+   66,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 tessere: primo livello del pannello (prima delle chip e dell’importo), due per riga, alte almeno 48, icona di tipo nascosta al lettore": {
+  "v": [
+   [
+    "Prodotto",
+    "Tipo di movimento",
+    "Periodo",
+    "Importo"
+   ],
+   2,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 tessere: Spazio da tastiera la sceglie; casella piena blu con la spunta bianca, in alto a destra": {
+  "v": [
+   true,
+   "rgb(0, 71, 187)",
+   "rgb(255, 255, 255)",
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "zenit 414 tessere: la scelta filtra e diventa una chip applicata («Conto BancoPosta» con la ×), il comando conta 3": {
+  "v": [
+   [
+    "Conto BancoPosta",
+    "Bonifici",
+    "Bollettini"
+   ],
+   "(3)"
+  ],
+  "ok": true
+ },
+ "zenit 414 tessere: di nuovo Spazio la toglie": {
+  "v": false,
+  "ok": true
+ },
+ "zenit 414 tessere e importo nel pannello: l’intervallo diventa una chip applicata («Importo da 1.000 €»)": {
+  "v": [
+   "Bonifici",
+   "Bollettini",
+   "Importo da 1.000 €"
+  ],
+  "ok": true
+ },
+ "zenit 414 la × della chip «Importo» svuota Da e A": {
+  "v": "",
+  "ok": true
+ },
+ "zenit 414 axe chiaro coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)": {
+  "v": [],
+  "ok": true
+ },
+ "zenit 414 axe scuro coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)": {
   "v": [],
   "ok": true
  },

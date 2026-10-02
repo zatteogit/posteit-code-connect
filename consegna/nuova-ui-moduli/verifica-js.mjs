@@ -148,7 +148,7 @@ try {
       await pg.click('.aiuto-campo')
       ok('aiuto sotto il campo: il link apre la spiegazione', await pg.evaluate(() => [document.querySelector('.aiuto-campo').getAttribute('aria-expanded'), document.getElementById('iban-aiuto').hidden]), ['true', false])
       await pg.locator('#conto-addebito').focus(); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Enter')
-      ok('tendina con dati ricchi: titolo e dettaglio nell’elenco, titolo corto nel box, valore al modulo', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); const l = document.getElementById(t.getAttribute('aria-controls')); return [l.querySelectorAll('.tendina-dettaglio').length, t.querySelector('.tendina-valore').textContent, document.querySelector('input[name=conto-addebito]').value] }), [3, 'BancoPosta Più · •••• 7812', 'IT02L0760103200001010987812'])
+      ok('tendina con dati ricchi: titolo e dettaglio nell’elenco (anche sulle due carte non disponibili), titolo corto nel box, valore al modulo', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); const l = document.getElementById(t.getAttribute('aria-controls')); return [l.querySelectorAll('.tendina-dettaglio').length, t.querySelector('.tendina-valore').textContent, document.querySelector('input[name=conto-addebito]').value] }), [5, 'BancoPosta Più · •••• 7812', 'IT02L0760103200001010987812'])
       ok('tendina con le carte: illustrazione caricata per voce e nel box', await pg.evaluate(() => { const t = document.getElementById('pagamento'); const im = [...document.getElementById(t.getAttribute('aria-controls')).querySelectorAll('img.tendina-carta')]; return [im.length, im.every(i => i.complete && i.naturalWidth > 0 && i.alt === ''), !!t.querySelector('img.tendina-carta')] }), [6, true, true])
       // 9-quinquies. maiuscolo e feedback mentre si scrive
       await pg.fill('#iban', ''); await pg.locator('#iban').type('60x0542811')
@@ -642,18 +642,18 @@ try {
       ok(k + 'scelta in box non disponibile: aria-disabled (non disabled), motivo collegato, testi leggibili (non solo grigio)', await ev(p, () => { const i = document.getElementById('consegna-espresso'), m = document.getElementById('consegna-espresso-motivo'); return [i.getAttribute('aria-disabled'), i.disabled, i.getAttribute('aria-describedby').split(' ').includes(m.id), m.textContent, getComputedStyle(document.getElementById('consegna-espresso-etichetta')).color] }), ['true', false, true, 'Non disponibile per questo indirizzo', 'rgb(93, 94, 97)'])
       await p.locator('#consegna-espresso').click({ force: true }); await p.waitForTimeout(150)
       ok(k + 'scelta in box non disponibile: il clic non la sceglie (resta la scelta di prima) e si annuncia il motivo', [await ev(p, () => [document.getElementById('consegna-espresso').checked, document.getElementById('consegna-ufficio').checked]), /Corriere espresso: non disponibile, non disponibile per questo indirizzo/.test(await annuncio(p))], [[false, true], true])
-      await p.click('label[for=consegna-casa]'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(100)
+      await p.locator('#consegna-casa').click({ force: true }); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(100)
       ok(k + 'scelta in box non disponibile: la freccia ci arriva (il lettore di schermo la legge) ma non la sceglie', await ev(p, () => [document.activeElement.id, document.getElementById('consegna-espresso').checked, document.getElementById('consegna-casa').checked]), ['consegna-espresso', false, true])
       // 2. indirizzi salvati con «Un altro indirizzo»
       const ind = () => ev(p, () => { const b = document.getElementById('consegna-altro'); return [b.hidden, document.getElementById('consegna-altro-cerca').disabled, document.getElementById('consegna-altro-cerca').required, document.getElementById('consegna-altro-via').disabled, document.getElementById('consegna-altro-via').required] })
       ok(k + 'indirizzi salvati: Casa (Preferito) scelta; «Un altro indirizzo» chiuso, i suoi campi spenti', [await ev(p, () => [document.getElementById('consegna-ind-casa').checked, document.getElementById('consegna-ind-altro').getAttribute('aria-controls'), document.querySelector('.indirizzi-salvati button, .indirizzi-salvati a.btn') === null || !!document.querySelector('.indirizzi-salvati .box-rack button') === false]), await ind()], [[true, 'consegna-altro', true], [true, true, false, true, false]])
       ok(k + 'indirizzi salvati: badge testuali nell’etichetta (nel nome accessibile) e distinti', await ev(p, () => { const a = document.querySelector('#consegna-ind-casa-etichetta .tag'), b = document.querySelector('#consegna-ind-up-etichetta .tag'); return [a.textContent, b.textContent, getComputedStyle(a).backgroundColor !== getComputedStyle(b).backgroundColor, !!document.querySelector('.indirizzi-salvati .box-rack button')] }), ['Preferito', 'Consigliato', true, false])
-      await p.click('label[for=consegna-ind-altro]')
-      ok(k + 'indirizzi salvati: «Un altro indirizzo» apre la ricerca (richiesta); i campi restano chiusi finché non si cerca o si sceglie «a mano»', await ind(), [false, false, true, true, false])
+      await p.locator('#consegna-ind-altro').click({ force: true })
+      ok(k + 'indirizzi salvati: «Un altro indirizzo» apre la ricerca (richiesta); i campi restano chiusi (spenti) finché non si cerca o si sceglie «a mano»', await ind(), [false, false, true, true, true])
       await p.click('#consegna-altro .indirizzo-a-mano')
       ok(k + 'indirizzi salvati: «Inseriscilo a mano» accende i campi, richiesti, col focus su Via', [...(await ind()), await ev(p, () => document.activeElement.id)], [false, false, false, false, true, 'consegna-altro-via'])
-      await p.click('label[for=consegna-ind-lavoro]')
-      ok(k + 'indirizzi salvati: scegliere un indirizzo salvato richiude e spegne i campi (non si inviano né si validano)', await ind(), [true, true, false, true, true])
+      await p.locator('#consegna-ind-lavoro').click({ force: true })
+      ok(k + 'indirizzi salvati: scegliere un indirizzo salvato richiude e spegne i campi (non si inviano né si validano)', await ind(), [true, true, false, true, false])
       // 3. importo Da / A nei filtri
       const A_ = 'section.filtri:not(.filtri-a-pannello)'
       const conta = () => ev(p, A_ => document.querySelector(A_ + ' [data-filtri-conteggio]').textContent, A_)
@@ -681,8 +681,8 @@ try {
       await p.click(B_ + ' [data-filtri-apri]')
       ok(k + 'tessere: primo livello del pannello (prima delle chip e dell’importo), ' + (w < 768 ? 'due' : 'tre') + ' per riga, alte almeno 48, icona di tipo nascosta al lettore', await ev(p, () => { const pn = document.getElementById('pfb-pannello'), fs = [...pn.querySelectorAll(':scope > fieldset')].map(f => f.querySelector('legend').firstChild.textContent.trim()); const t = [...pn.querySelectorAll('.box-tessera')].map(x => x.getBoundingClientRect()); return [fs, new Set(t.map(r => Math.round(r.top))).size, t.every(r => r.height >= 48), [...pn.querySelectorAll('.tessera-icona')].every(s => s.getAttribute('aria-hidden') === 'true')] }), [['Prodotto', 'Tipo di movimento', 'Periodo', 'Importo'], w < 768 ? 2 : 1, true, true])
       await p.locator('#pfb-prodotto-conto').focus(); await p.keyboard.press('Space')
-      const sp = () => ev(p, () => { const l = document.querySelector('label[for=pfb-prodotto-conto]'), a = getComputedStyle(l, '::after'), b = getComputedStyle(l, '::before'), r = l.getBoundingClientRect(), box = l.closest('.box-rack').getBoundingClientRect(); return [document.getElementById('pfb-prodotto-conto').checked, a.backgroundColor, b.borderRightColor, Math.round(box.right - (r.left + parseFloat(a.left) + 18)) <= 20] })
-      ok(k + 'tessere: Spazio da tastiera la sceglie; casella piena blu con la spunta bianca, in alto a destra', await sp(), [true, 'rgb(0, 71, 187)', 'rgb(255, 255, 255)', true])
+      const sp = () => ev(p, () => { const l = document.querySelector('label[for=pfb-prodotto-conto]'), a = getComputedStyle(l, '::after'), b = getComputedStyle(l, '::before'), r = l.getBoundingClientRect(), box = l.closest('.box-rack').getBoundingClientRect(); return [document.getElementById('pfb-prodotto-conto').checked, a.backgroundColor, b.borderRightColor, parseFloat(a.left) > r.width / 2, parseFloat(a.top) < 12] })
+      ok(k + 'tessere: Spazio da tastiera la sceglie; casella piena blu con la spunta bianca, in alto a destra', await sp(), [true, 'rgb(0, 71, 187)', 'rgb(255, 255, 255)', true, true])
       ok(k + 'tessere: la scelta filtra e diventa una chip applicata («Conto BancoPosta» con la ×), il comando conta 3', await ev(p, B_ => [[...document.querySelectorAll(B_ + ' .filtro-applicato')].map(b => b.textContent.trim()), document.querySelector(B_ + ' [data-filtri-quanti-bottone]').textContent], B_), [['Conto BancoPosta', 'Bonifici', 'Bollettini'], '(3)'])
       await p.keyboard.press('Space')
       ok(k + 'tessere: di nuovo Spazio la toglie', await ev(p, () => document.getElementById('pfb-prodotto-conto').checked), false)
@@ -691,7 +691,7 @@ try {
       await p.click(B_ + ' .filtro-applicato[data-per=pfb-importo-da]')
       ok(k + 'la × della chip «Importo» svuota Da e A', await ev(p, () => document.getElementById('pfb-importo-da').value), '')
       if (process.env.AXE && existsSync(process.env.AXE)) for (const scuro of [false, true]) {
-        await ev(p, s => document.documentElement.classList.toggle('tema-scuro', s), scuro)
+        await ev(p, s => document.documentElement.classList.toggle('tema-scuro', s), scuro); await p.waitForTimeout(600)
         if (!(await ev(p, () => !!window.axe))) await p.addScriptTag({ path: process.env.AXE })
         ok(k + 'axe ' + (scuro ? 'scuro' : 'chiaro') + ' coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)', await ev(p, async () => {
           document.querySelector('label[for=consegna-ind-altro]').click()
