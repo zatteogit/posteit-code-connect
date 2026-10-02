@@ -7,8 +7,7 @@
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/form-boxed.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/focus-ring-proposta.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/hover-proposta.css">
-<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css">
-<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css">
+<link type="text/css" rel="stylesheet" href="assets-da/core/css/fondi-proposta.css">
 <style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -21,9 +20,6 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
-.fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
-.fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
-.fascia-anello:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .confronto-sez { margin: 0 0 2rem; border: 1px solid #c6c6c9; border-radius: 1rem; background: #fff; font: 400 1rem/1.5rem Inter, system-ui, sans-serif; color: #1a1c1e; }
 .confronto-sez > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; color: #0047bb; min-height: 3rem; display: flex; align-items: center; }
 .confronto-sez > summary:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 1rem; }
@@ -37,7 +33,7 @@ header, .content { overflow-x: clip; }
 .confronto-scatti img { width: 100%; height: auto; border: 1px solid #e2e2e6; border-radius: 0.5rem; display: block; }
 .confronto-nota { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0.5rem 0 0; }
 </style>
-<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a><button type="button" class="fascia-anello" aria-pressed="true">Focus ring e hover: <span>nuovi</span></button></div>
+<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>
 <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
         <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
         principale</a></li>
@@ -1697,8 +1693,7 @@ header, .content { overflow-x: clip; }
 <label class="sr-only" for="st-o1-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o1-5" placeholder="" maxlength="1" inputmode="numeric" value="">
 <label class="sr-only" for="st-o1-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o1-6" placeholder="" maxlength="1" inputmode="numeric" value="">
 </div>
-
-<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+<small class="note" id="st-o1-nota">Ti è arrivato un SMS con 6 cifre</small>
 </div></fieldset></div>
 </div>
 <div class="col-sm-6 col-lg-4">
@@ -1713,14 +1708,45 @@ header, .content { overflow-x: clip; }
 <label class="sr-only" for="st-o2-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o2-5" placeholder="" maxlength="1" inputmode="numeric" value="1">
 <label class="sr-only" for="st-o2-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o2-6" placeholder="" maxlength="1" inputmode="numeric" value="3">
 </div>
-
-<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+<small class="note" id="st-o2-nota">Ti è arrivato un SMS con 6 cifre</small>
 </div></fieldset></div>
 </div>
 <div class="col-sm-6 col-lg-4">
-<p class="prova-titolo">errore</p>
-<div class="form-inline form-otp form-otp-boxed has-error"><fieldset><div class="form-group">
-<legend class="label-like stable" id="st-o3-legenda">Codice ricevuto via SMS</legend>
+<p class="prova-titolo">valido · conferma + nota</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group has-success">
+<legend class="label-like stable" id="st-o4-legenda"><span class="icon"><img src="assets-da/app/generic/img/input-state-success.svg" alt="Valido:"></span>Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="st-o4-legenda" data-otp>
+<label class="sr-only" for="st-o4-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o4-1" placeholder="" maxlength="1" inputmode="numeric" value="4">
+<label class="sr-only" for="st-o4-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o4-2" placeholder="" maxlength="1" inputmode="numeric" value="8">
+<label class="sr-only" for="st-o4-3">Cifra 3 di 6</label><input type="text" class="form-control" id="st-o4-3" placeholder="" maxlength="1" inputmode="numeric" value="2">
+<label class="sr-only" for="st-o4-4">Cifra 4 di 6</label><input type="text" class="form-control" id="st-o4-4" placeholder="" maxlength="1" inputmode="numeric" value="9">
+<label class="sr-only" for="st-o4-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o4-5" placeholder="" maxlength="1" inputmode="numeric" value="1">
+<label class="sr-only" for="st-o4-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o4-6" placeholder="" maxlength="1" inputmode="numeric" value="3">
+</div>
+<span class="help-block help-block-success" id="st-o4-esito">Codice verificato</span>
+<small class="note" id="st-o4-nota">Ti è arrivato un SMS con 6 cifre</small>
+</div></fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">attenzione · ultimo tentativo</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group has-warning">
+<legend class="label-like stable" id="st-o5-legenda"><span class="icon"><img src="assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="st-o5-legenda" data-otp>
+<label class="sr-only" for="st-o5-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o5-1" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o5-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o5-2" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o5-3">Cifra 3 di 6</label><input type="text" class="form-control" id="st-o5-3" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o5-4">Cifra 4 di 6</label><input type="text" class="form-control" id="st-o5-4" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o5-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o5-5" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o5-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o5-6" placeholder="" maxlength="1" inputmode="numeric" value="">
+</div>
+<span class="help-block" id="st-o5-esito">Ti resta un ultimo tentativo</span>
+<small class="note" id="st-o5-nota">Se sbagli ancora, ti mandiamo un nuovo codice</small>
+</div></fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">errore · esito + nota</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group has-error">
+<legend class="label-like stable" id="st-o3-legenda"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Codice ricevuto via SMS</legend>
 <div class="input-group input-group-otp" role="group" aria-labelledby="st-o3-legenda" data-otp>
 <label class="sr-only" for="st-o3-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o3-1" placeholder="" maxlength="1" inputmode="numeric" value="4" aria-invalid="true">
 <label class="sr-only" for="st-o3-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o3-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-invalid="true">
@@ -1730,13 +1756,218 @@ header, .content { overflow-x: clip; }
 <label class="sr-only" for="st-o3-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o3-6" placeholder="" maxlength="1" inputmode="numeric" value="0" aria-invalid="true">
 </div>
 <span class="help-block" id="st-o3-esito">Il codice non è corretto: controlla l’SMS</span>
-<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+<small class="note" id="st-o3-nota">Tentativo 2 di 3</small>
 </div></fieldset></div>
 </div>
 </div>
 </div>
 </div>
 <!-- STATI:FINE -->
+
+<!-- FONDI:INIZIO — generato da scratchpad/campi-boxati/genera-fondi.py, non modificare a mano -->
+<!-- ===================== 9. Campi su fondi diversi (chiaro, fondi colorati, scuro) ===================== -->
+<div class="main-pills main-pills-xs-basic separator fondi-campi">
+<div class="main-pills-wrap">
+<div class="row"><div class="col-sm-12"><h2 class="area-heading mt-sm-0">Campi su fondi diversi</h2>
+<p class="stati-intro">Prima i fondi su cui il kit mette davvero i campi (censimento di 51 pagine), poi i fondi saturi del kit, dove i campi vanno nel pannello bianco, e infine una proposta di tema scuro, che nel kit non esiste.</p></div></div>
+<div class="row fondi-griglia">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Pannello bianco · #FFFFFF</p>
+<p class="fondo-desc">Nel kit: 128 campi su 5 pagine. Bordo dei box 3,15:1 sul bianco.</p>
+<div class="fondo-prova fondo-bianco">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-bianco-nome">Nome</label>
+<input type="text" class="form-control" id="fo-bianco-nome" placeholder="" value="Mario" aria-describedby="fo-bianco-nome-nota">
+<small class="note" id="fo-bianco-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-bianco-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-bianco-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-bianco-cf-esito fo-bianco-cf-nota">
+<span class="help-block" id="fo-bianco-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-bianco-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-bianco-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-bianco-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-bianco-ok" checked><label class="control-label" for="fo-bianco-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Fondo pagina · #FDFDFD</p>
+<p class="fondo-desc">Nel kit: 26 campi su 9 pagine (bacheca, conti, carte…). Bordo 3,1:1.</p>
+<div class="fondo-prova fondo-pagina">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-pagina-nome">Nome</label>
+<input type="text" class="form-control" id="fo-pagina-nome" placeholder="" value="Mario" aria-describedby="fo-pagina-nome-nota">
+<small class="note" id="fo-pagina-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-pagina-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-pagina-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-pagina-cf-esito fo-pagina-cf-nota">
+<span class="help-block" id="fo-pagina-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-pagina-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-pagina-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-pagina-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-pagina-ok" checked><label class="control-label" for="fo-pagina-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Fondo a motivo</p>
+<p class="fondo-desc">Nel kit: la ricerca di documentale, glossario e cerca. Il motivo è chiaro: valgono i numeri del fondo pagina.</p>
+<div class="fondo-prova fondo-motivo">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-motivo-nome">Nome</label>
+<input type="text" class="form-control" id="fo-motivo-nome" placeholder="" value="Mario" aria-describedby="fo-motivo-nome-nota">
+<small class="note" id="fo-motivo-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-motivo-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-motivo-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-motivo-cf-esito fo-motivo-cf-nota">
+<span class="help-block" id="fo-motivo-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-motivo-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-motivo-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-motivo-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-motivo-ok" checked><label class="control-label" for="fo-motivo-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Azzurro · #F2F8FF</p>
+<p class="fondo-desc">Nel kit: la scelta consigliata. Il bordo #909194 qui fa 2,95:1, sotto il 3:1: proposta, bordo #8A8B8E (3,2:1).</p>
+<div class="fondo-prova fondo-azzurro">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-azzurro-nome">Nome</label>
+<input type="text" class="form-control" id="fo-azzurro-nome" placeholder="" value="Mario" aria-describedby="fo-azzurro-nome-nota">
+<small class="note" id="fo-azzurro-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-azzurro-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-azzurro-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-azzurro-cf-esito fo-azzurro-cf-nota">
+<span class="help-block" id="fo-azzurro-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-azzurro-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-azzurro-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-azzurro-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-azzurro-ok" checked><label class="control-label" for="fo-azzurro-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Giallo · #EEDC00</p>
+<p class="fondo-desc">Nel kit non ci sono campi su questo fondo. Diretto, il bordo farebbe 2,2:1: i campi stanno nel pannello bianco.</p>
+<div class="fondo-prova fondo-giallo">
+<div class="fondo-pannello">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-giallo-nome">Nome</label>
+<input type="text" class="form-control" id="fo-giallo-nome" placeholder="" value="Mario" aria-describedby="fo-giallo-nome-nota">
+<small class="note" id="fo-giallo-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-giallo-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-giallo-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-giallo-cf-esito fo-giallo-cf-nota">
+<span class="help-block" id="fo-giallo-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-giallo-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-giallo-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-giallo-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-giallo-ok" checked><label class="control-label" for="fo-giallo-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Blu · #0047BB</p>
+<p class="fondo-desc">Nel kit non ci sono campi su questo fondo. Il box si legge (7,5:1), legenda e note grigie no (1,2:1): i campi stanno nel pannello bianco.</p>
+<div class="fondo-prova fondo-blu">
+<div class="fondo-pannello">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-blu-nome">Nome</label>
+<input type="text" class="form-control" id="fo-blu-nome" placeholder="" value="Mario" aria-describedby="fo-blu-nome-nota">
+<small class="note" id="fo-blu-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-blu-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-blu-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-blu-cf-esito fo-blu-cf-nota">
+<span class="help-block" id="fo-blu-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-blu-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-blu-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-blu-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-blu-ok" checked><label class="control-label" for="fo-blu-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">Tema scuro · proposta</p>
+<p class="fondo-desc">Nel kit il tema scuro non esiste. Proposta: superficie #1A1C1E, box #2F3134 col bordo #909194 (5,4:1), testo #F3F3F3, note #C6C6C9, errore #FFB4AB, focus ring #9FC0FF.</p>
+<div class="fondo-prova fondo-scuro tema-scuro">
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="fo-scuro-nome">Nome</label>
+<input type="text" class="form-control" id="fo-scuro-nome" placeholder="" value="Mario" aria-describedby="fo-scuro-nome-nota">
+<small class="note" id="fo-scuro-nome-nota">Come sul documento</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="fo-scuro-cf"><span class="icon"><img src="assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="fo-scuro-cf" placeholder="" value="RSSMRA80A01" aria-invalid="true" aria-describedby="fo-scuro-cf-esito fo-scuro-cf-nota">
+<span class="help-block" id="fo-scuro-cf-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="fo-scuro-cf-nota">Lo trovi sulla tessera sanitaria</small>
+</div>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label for="fo-scuro-prov" class="control-label stable">Provincia</label>
+<select class="form-control" id="fo-scuro-prov"><option value="">Scegli</option><option value="RI" selected>Rieti</option><option value="RM">Roma</option></select>
+</div>
+</div>
+<fieldset class="form-choices">
+<legend>Consensi</legend>
+<div class="form-check"><input type="checkbox" id="fo-scuro-ok" checked><label class="control-label" for="fo-scuro-ok">Accetto le condizioni</label></div>
+</fieldset>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FONDI:FINE -->
 
                                                 </div>
                                                 <div class="col-sm-12">
@@ -2281,14 +2512,6 @@ document.addEventListener('DOMContentLoaded', function () {
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
-// Interruttore della fascia: focus ring e hover nuovi (blu con distacco, hover di link e bottoni) oppure quelli precedenti, per confronto.
-document.addEventListener('DOMContentLoaded', function () {
-  var b = document.querySelector('.fascia-anello'), ls = document.querySelectorAll('link[data-proposta]'); if (!b || !ls.length) return;
-  b.addEventListener('click', function () {
-    var on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', on); ls.forEach(function (l) { l.media = on ? 'all' : 'not all'; });
-    b.querySelector('span').textContent = on ? 'nuovi' : 'precedenti';
-  });
 });
 
 // Confronto con il KIT HTML: un blocco richiudibile in fondo a ogni sezione
@@ -2297,8 +2520,8 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.main-pills').forEach(function (s, i) {
     var c = C[i]; if (!c || !s.offsetHeight) return;
     var d = document.createElement('details'); d.className = 'confronto-sez';
-    d.innerHTML = '<summary>Confronto con il KIT HTML</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
+    d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
       (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
       '<p class="confronto-nota">Scatti a 1024 px. Dove un pezzo nel KIT HTML non esiste, lo scatto lo mostra senza stile.</p></div>';
     s.parentNode.insertBefore(d, s.nextSibling);
