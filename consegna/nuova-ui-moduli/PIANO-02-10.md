@@ -129,3 +129,181 @@ matrice stati → microinterazioni, che si fanno sull’insieme completo degli s
 | P3 | segnalazioni al kit | focus ring #E47701 sotto 3:1 su #FDFDFD; scroll orizzontale di 6 px su form-01 a 360/414: voci in CENSIMENTO.md |
 | P3 | difetti dei centesimi in `text-field_boxed` e cartiglio del «selettore boxed» (aperti il 01/10) | verifica se sono chiusi; se no, si chiudono |
 | — | risposte di Matteo (02/10 sera) | page di libreria fuori dal WIP: **non ancora** (l'asse `control` resta fermo); modifiche sul main (etichette senza righine, callout): **confermate**; risposte ai commenti di Marina: **non servono**, le bozze si archiviano |
+
+## 7. Ogni messaggio di Matteo, con stato e fase (rilettura del 02/10 notte)
+
+Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di design · ? da ricontrollare. Fase: A–F (§3), P1/P2/P3
+(§5–§6), «regola» = regola di lavoro permanente.
+
+| # | quando | messaggio (in breve) | stato | fase |
+|---:|---|---|:---:|---|
+| 1 | 30/09 | Ricostruire in WIP la bozza dei campi boxati e testarli per fattibilità nel kit | ✓ | — |
+| 2 | 30/09 | Token Figma se serve | ✓ (va revocato) | regola |
+| 3 | 01/10 | Stressarli su form più complessi (provamatteoVOL) | ✓ | — |
+| 4 | 01/10 | Quei form come esempio in WIP | ✓ | — |
+| 5 | 01/10 | Illustrazione del minore dal file, distanziata bene; piccoli miglioramenti | ✓ | — |
+| 6 | 01/10 | Documentazione minuziosa: specifiche e anatomia | ◐ anatomia senza `validation-text`/`feedback-text`, componenti nuovi senza anatomia | D |
+| 7 | 01/10 | Verifica visiva e correzione delle brutture | ✓ (si ripete a ogni giro) | regola |
+| 8 | 01/10 | Allineare campi con label esterna e interna | ✓ | — |
+| 9 | 01/10 | Spaziature e leggibilità, anche a11y | ✓ | — |
+| 10 | 01/10 | Casi estremi (label lunghe): cambiare l'asset o do/don't | ? | P3 |
+| 11 | 01/10 | Blocchi OTP più ravvicinati | ✓ | — |
+| 12 | 01/10 | Leggibilità del form, spaziature | ✓ | — |
+| 13 | 01/10 | OTP: togliere lo stondo ai blocchi in mezzo? | ✓ | — |
+| 14 | 01/10 | Campi (soprattutto OTP) in fill della colonna? | ✓ | — |
+| 15 | 01/10 | Nessuna decisione: documentazione completa + approfondimento per chi adegua il kit | ✓ (si aggiorna) | E |
+| 16 | 01/10 | Mancano casistiche di input e combinazioni | ✓ | — |
+| 17 | 01/10 | Gli stress test di zoom sono fatti bene? | ✓ | — |
+| 18 | 01/10 | Documentare TUTTE le modifiche rispetto al kit, anche layout e non-input | ◐ INVENTARIO va aggiornato coi pezzi del 02/10 | E |
+| 19 | 01/10 | Su che file lavori? | ✓ | — |
+| 20 | 01/10 | Non cambiare il kit: solo studio e indicazioni | ✓ | regola |
+| 21 | 01/10 | Il branch è giusto, procedi | ✓ | — |
+| 22 | 01/10 | OTP: niente varianti per cifre, uno slot con regole | ✓ | — |
+| 23 | 01/10 | Motion e animazioni nelle specifiche | ◐ fatto il 01/10; i pezzi del 02/10 no | P2 microinterazioni |
+| 24 | 01/10 | Non vedo modifiche sul branch | ✓ | — |
+| 25 | 01/10 | Lavora solo nella page WIP | ✓ | regola |
+| 26 | 01/10 | Tieni le 8 caselle | ✓ | — |
+| 27 | 01/10 | I due set viaggiano in parallelo; commenti di Marina | ✓ | — |
+| 28 | 01/10 | Token per i commenti | ✓ | — |
+| 29 | 01/10 | Spaziatura OTP a 4 | ✓ | — |
+| 30 | 01/10 | La 4 va fatta | ✓ | — |
+| 31 | 01/10 | Etichette delle misure: stessa logica sul main | ◐ 5 conflitti | P3 |
+| 32 | 01/10 | Centesimi fissi = «,00» | ✓ | — |
+| 33 | 01/10 | Regola raffinata per le etichette dei gap | ○ | P3 |
+| 34 | 01/10 | Cambiare il grigio di fondo dei box | ✓ | — |
+| 35 | 01/10 | Lo zoom non sembra zoomato | ✓ | — |
+| 36 | 01/10 | Commento di Marina; campi dei consulenti nel file POLO | ✓ | — |
+| 37 | 01/10 | Confronto grafico diretto e dettagliato | ✓ | — |
+| 38 | 01/10 | Main: regole per i callout | ✓ (confermato 02/10) | — |
+| 39 | 01/10 | Numero fuori striscia senza righine | ✓ (confermato 02/10) | — |
+| 40 | 01/10 | Codice sconto con Applica/Rimuovi | ✓ (congelato dal 02/10) | — |
+| 41 | 01/10 | Tutte le casistiche che il kit ha, disabled compreso | ✓ | — |
+| 42 | 01/10 | Guide e confronto; focus da tastiera vs da clic; soluzione migliore | ✓ | — |
+| 43 | 01/10 | Asset «selettore» con razionali per il web | ✓ | — |
+| 44 | 01/10 | Niente «come vuole Marina» | ✓ | regola |
+| 45 | 01/10 | Confronto altri elementi: principali / correlati / nice to have | ✓ | — |
+| 46 | 01/10 | Zoom realistico: interfaccia e solo testo | ✓ | — |
+| 47 | 01/10 | «Cos'è sta roba?» (cerchio con freccia) | ✓ | — |
+| 48 | 01/10 | Rigore sulla selezione con la × (Sì/No) | ✓ (M17) | — |
+| 49 | 01/10 | Resa dei componenti app non corretta | ✓ | — |
+| 50 | 01/10 | Scrivere per intero, niente sigle | ✓ | regola |
+| 51 | 01/10 | Descrizioni: IN COMUNE / DIFFERENZE | ✓ | regola |
+| 52 | 01/10 | Rinominare «nuova UI elementi form» | ✓ | — |
+| 53 | 01/10 | Ancora casino, controllare tutto | ✓ | — |
+| 54 | 01/10 | IN COMUNE / DIFFERENZE / CONSIGLIO | ✓ | regola |
+| 55 | 01/10 | Formato netto (DIFFERENZE in blu, tema in grassetto) | ✓ | regola |
+| 56 | 01/10 | «scatola» → box | ✓ | regola |
+| 57 | 01/10 | Residui; «,00€» fisso non si capisce; fonti ai consigli; altri miglioramenti | ✓ | — |
+| 58 | 01/10 | Animazione al focus e durante la digitazione | ◐ | P2 microinterazioni |
+| 59 | 01/10 | Due casi: «,00€» forzato e centesimi separati | ✓ | — |
+| 60 | 01/10 | Il tratteggio funziona per il disabled? | ✓ | D |
+| 61 | 01/10 | Oggi non ci sono i boxed: la soluzione che convince di più; «,00» in altro colore? | ✓ | — |
+| 62 | 01/10 | Link nelle fonti | ✓ | regola |
+| 63 | 01/10 | «,00» più piccolo? | ✓ | — |
+| 64 | 01/10 | Perché è un radio? | ✓ | — |
+| 65 | 01/10 | «,00» che segue la cifra in HTML? | ✓ | — |
+| 66 | 01/10 | Alternative al tratteggio per il disabled | ✓ | D |
+| 67 | 01/10 | L'euro sempre dopo la cifra | ✓ | — |
+| 68 | 01/10 | Niente campi lunghi per gli importi | ✓ | — |
+| 69a | 01/10 | Prefisso fisso e suffisso (variabile e fisso); compilabili in un campo separato | ◐ manca il suffisso/unità compilabile in un box a parte | P2 (§6) |
+| 69b | 01/10 | Autocomplete | ✓ | — |
+| 69c | 01/10 | Date/time picker: **periodo**, date evidenziate o disabilitate | ◐ manca il periodo (dal–al) | P2 (§6) |
+| 69d | 01/10 | «Altre idee»: casistiche non coperte | ◐ | P3 |
+| 70 | 01/10 | Togliere da Figma i riferimenti al CSS del kit, segnandoli | ✓ | regola |
+| 71 | 01/10 | Allineamento a sinistra o a destra nel campo, con fonti | ✓ | — |
+| 72 | 01/10 | Titoletti A B C in blu, distanziati | ✓ | — |
+| 73 | 01/10 | Date/time picker: tutte le casistiche, quando quello di sistema | ✓ (C3b) | — |
+| 74 | 01/10 | Verificare a fondo a11y e fattibilità dei picker | ◐ manca la prova con lettori di schermo veri | P2 (§6) |
+| 75 | 01/10 | Switch modificato, più pratico sul web | ✓ | — |
+| 76 | 01/10 | Accanto a check e radio | ✓ | — |
+| 77 | 01/10 | Nel kit ci sono messaggi con la × | ✓ | — |
+| 78 | 01/10 | Recuperare tutti i messaggi | ✓ | — |
+| 79 | 01/10 | Freccia della tendina disallineata | ✓ | — |
+| 80 | 01/10 | Vedi se puoi fare di meglio (switch) | ✓ | — |
+| 81 | 01/10 | Anche gli altri switch e checkbox | ✓ | — |
+| 82 | 01/10 | Colori e proporzioni | ✓ | — |
+| 83 | 01/10 | Manopola proporzionata a check e radio | ✓ (28 × 18) | D |
+| 84 | 01/10 | Il titoletto nel kit? | ✓ | — |
+| 85 | 01/10 | Raggio 8 → 16 | ✓ | D |
+| 86 | 01/10 | Glifo di checkbox e toggle | ✓ | — |
+| 87 | 01/10 | Stiamo qui per migliorare | ✓ | regola |
+| 88 | 01/10 | Confronto visivo col kit as-is per ciò che cambia | ◐ | P2 confronto nell'artefatto |
+| 89 | 01/10 | Perché il ring senza tastiera? Form completo per il kit | ✓ | — |
+| 90 | 01/10 | Uno switch per il light mode? | ◐ solo nella pagina d'approfondimento | P2 chiaro/scuro |
+| 91 | 01/10 | JS nuovo se serve | ✓ | regola |
+| 92 | 01/10 | Separare il form dallo «spiegone», tutti i campi | ✓ | — |
+| 93 | 01/10 | Calendario, file, ring inatteso sull'OTP | ✓ | — |
+| 94 | 01/10 | Tap su tutto il box dei radio | ✓ | — |
+| 95 | 01/10 | Dimensione icone, hint allineati | ✓ | — |
+| 96 | 01/10 | Correggi e adegua Figma | ✓ | — |
+| 97 | 02/10 | Dimensioni perfette (altezze, spaziature) | ◐ aree di tocco 48 non portate nei componenti Figma | P2 (§6) |
+| 98 | 02/10 | Focus ring stesso colore del focus, con distacco | ✓ | D |
+| 99 | 02/10 | Hover di link e bottoni | ✓ HTML · ○ Figma | D |
+| 100 | 02/10 | Tutto anche su Figma | ◐ continuo | C, D |
+| 101 | 02/10 | Spunta dei toggle strana | ✓ | — |
+| 102 | 02/10 | OTP selected con bordo più spesso | ✓ | — |
+| 103 | 02/10 | Non «kit oggi»; calendario a sinistra non cliccabile; ordine in Figma | ✓ (INVENTARIO e pagina.html ancora da ripulire) | E |
+| 104 | 02/10 | Toggle leggibile su mobile; vecchio focus ring nell'HTML | ✓ | — |
+| 105 | 02/10 | «focus ring», non «anello di fuoco» | ✓ (INVENTARIO, pagina.html da ripulire) | E |
+| 106 | 02/10 | Campi a tutte le larghezze | ✓ HTML · ○ scatti in Figma | P2 (§6) |
+| 107 | 02/10 | Password sull'artefatto | ✓ | — |
+| 108 | 02/10 | Larghezza del campo, non breakpoint | ✓ HTML · ○ Figma | P2 (§6) |
+| 109 | 02/10 | Valido con due hint | ✓ | — |
+| 110 | 02/10 | Fondo #FDFDFD (degli input) | ✓ | — |
+| 111 | 02/10 | Troppo chiaro: l'ottimale | ✓ #F7F7F9 | D |
+| 112 | 02/10 | Vada per la tua proposta | ✓ | — |
+| 113a | 02/10 | Evitare disallineamenti (email vs prefisso) | ✓ | — |
+| 113b | 02/10 | Autocomplete sulla ricerca + hint | ✓ | — |
+| 113c | 02/10 | Mostra/nascondi con l'icona | ✓ (dal 02/10 sera solo icona) | — |
+| 113d | 02/10 | Radio boxed con check, evidenziate e no | ✓ HTML · ○ asse `control` sul set (page di libreria: «non ancora») | bloccato |
+| 113e | 02/10 | Time picker e HTML dei campi | ✓ | — |
+| 113f | 02/10 | M17 + M22 in HTML | ✓ | — |
+| 113g | 02/10 | Messaggi medi/piccoli con la × | ✓ (piccolo poi senza) | — |
+| 114 | 02/10 | Label allineate accanto a check e radio | ✓ | — |
+| 115 | 02/10 | Tendine custom (bandiere) e miste con/senza autocomplete | ✓ | — |
+| 116 | 02/10 | «i» o calendario cliccabili: fuori dal box? entrambi i casi? | ✓ prove A/B/C | D (M9) |
+| 117 | 02/10 | Link dell'artefatto | ✓ | regola |
+| 118 | 02/10 | Scenari e consiglio | ✓ | — |
+| 119 | 02/10 | Tendina con icona e dati ricchi | ✓ | — |
+| 120 | 02/10 | Maiuscolo e feedback durante la compilazione | ✓ | — |
+| 121 | 02/10 | Fermarsi, piano | ✓ | — |
+| 122 | 02/10 | Domande con alternative | ✓ | — |
+| 123a | 02/10 | Ogni richiesta nel piano, con priorità; aggiornarmi | ✓ | regola |
+| 123b | 02/10 | Check aspetto toggle in HTML | ✓ | — |
+| 123c | 02/10 | Password solo la prima volta | ✓ | — |
+| 123d | 02/10 | Tutti gli stati/varianti in HTML, pre e post compilazione | ○ | P2 matrice stati |
+| 123e | 02/10 | Mini illustrazioni delle carte in tendina | ✓ | — |
+| 123f | 02/10 | «Deve avere» come oggi | ✓ | — |
+| 123g | 02/10 | Via la × dai piccoli | ✓ | — |
+| 123h | 02/10 | Nota sul text-transform | ✓ | — |
+| 123i | 02/10 | Stati di caricamento asincrono (toggle, autocomplete, skeleton) | ○ | P2 (prossimo) |
+| 123j | 02/10 | Errori e warning: hint singolo o doppio | ✓ (OTP ancora no) | P2 |
+| 123k | 02/10 | UX/UI dei campi congelati | ✓ HTML · ○ Figma | D |
+| 124 | 02/10 | Microinterazioni curate maniacalmente | ○ | P2 |
+| 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ | — |
+| 126 | 02/10 | In tavola solo ciò che serve al gruppo; HTML nell'artefatto | ◐ casistiche e confronti asciugati; testo HTML ancora da portare nell'artefatto | P1 → P2 artefatto |
+| 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ○ | P2 |
+| 127b | 02/10 | Chiaro, scuro e chiaro su fondi colorati | ○ | P2 |
+| 128 | 02/10 | Link all'artefatto più spesso | ✓ | regola |
+| 129 | 02/10 | Link agli errori nel riepilogo più eleganti | ✓ HTML · ○ Figma | D |
+| 130 | 02/10 | Rileggi la conversazione | ✓ (§6) | — |
+| 131 | 02/10 | 1. libreria non ancora 2. main sì 3. Marina non serve | ✓ | — |
+| 132 | 02/10 | Hover centrati sulle × | ✓ HTML · ○ Figma (stati hover) | D |
+| 133 | 02/10 | Grammatica del kit as-is il più possibile | ✓ | regola |
+| 134 | 02/10 | Tutta la storia della «i» | ✓ | — |
+| 135 | 02/10 | Procedi | ✓ | — |
+| 136 | 02/10 | Le prove «i» dentro/fuori vanno fatte | ✓ HTML e C12 | D (M9) |
+| 137 | 02/10 | Icona cliccabile o indicativa, con l'aspetto | ✓ README · ○ guida Figma | D |
+| 138 | 02/10 | Etichetta «Elenco» sulla freccia dei campi misti (facoltativa) | ✓ (sul Paese; da estendere al Motivo?) | — |
+| 139 | 02/10 | Togliere mostra/nascondi con la parola | ✓ | — |
+| 140 | 02/10 | Cartella a destra? A sinistra indica, a destra si clicca | ✓ | — |
+| 141 | 02/10 | Tabella dei messaggi con le fasi | ✓ questa | — |
+
+**Cose che questa tabella ha fatto emergere e che il piano non aveva**
+- **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.
+- **INVENTARIO di tutte le differenze** (18): non ha i pezzi del 02/10 (tendina custom, campi misti, congelato, cartella in testa, «i», requisiti come box rack, attenzione #A85700, riepilogo errori) → E.
+- **Stati hover in Figma** (99, 132): le varianti hover dei componenti nuovi e dei comandi nel box non ci sono → D.
+- **OTP con doppio messaggio** (123j) → P2.
+- **Campo congelato, riepilogo errori e prove «i» nelle tavole Figma** (123k, 129, 136, 137) → D.
+- **Testo per l'HTML tolto da Figma da portare nell'artefatto** (126) → P2 artefatto.
+- **Casi estremi e «altre idee»** (10, 69d): ricontrollare che i do/don't delle label lunghe ci siano e fare il giro delle casistiche mancanti → P3.
