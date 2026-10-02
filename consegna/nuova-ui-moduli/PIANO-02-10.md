@@ -283,7 +283,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ HTML: censimento di 31 pezzi, regola per famiglia (README) · ○ Figma | D |
 | 126 | 02/10 | In tavola solo ciò che serve al gruppo; HTML nell'artefatto | ◐ casistiche e confronti asciugati; testo HTML ancora da portare nell'artefatto | P1 → P2 artefatto |
 | 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ✓ blocco «Confronto con il KIT HTML» in fondo a ogni sezione: che cosa cambia + scatti affiancati KIT HTML / nuova UI a 1024 (`confronto-sezioni.mjs`, testi in `confronto-dati.py`) | — |
-| 127b | 02/10 | Chiaro, scuro e chiaro su fondi colorati | ○ | P2 |
+| 127b | 02/10 | Chiaro, scuro e chiaro su fondi colorati | ✓ HTML: sezione 9 «Campi su fondi diversi» (censimento: nel kit i campi stanno su bianco 128, pagina 26, motivo 3, grigio 2, azzurro 1; zero su scuro o saturo). Azzurro: bordo 2,95:1 → proposta #8A8B8E 3,2:1; giallo e blu: campi nel pannello bianco; tema scuro: proposta (#1A1C1E, box #2F3134, bordo #909194 5,4:1, casella #9FC0FF). Icona d'errore chiara da chiedere alla libreria · ○ Figma | D |
 | 128 | 02/10 | Link all'artefatto più spesso | ✓ | regola |
 | 129 | 02/10 | Link agli errori nel riepilogo più eleganti | ✓ HTML · ○ Figma | D |
 | 130 | 02/10 | Rileggi la conversazione | ✓ (§6) | — |
@@ -307,6 +307,11 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 148 | 02/10 | Freccia di «Elenco»: giù da chiusa, nera | ✓ HTML (la freccia segue l'elenco anche dopo la scelta) · ◐ Figma | D |
 | 149 | 02/10 | Colore del messaggio d'attenzione: accessibilità | ✓ verificato: testo #A85700 5,13:1 sul fondo pagina (AA); bordo e icona #DF7400 del kit 3,11:1 (sopra il 3:1 degli elementi grafici, di poco) | — |
 | 150 | 02/10 | Esiti dell'interruttore che salva: positivo, negativo e neutro | ✓ HTML («Notifiche via SMS»: neutro, testo scuro che resta) · ◐ Figma (C18, M26) | D |
+| 151 | 02/10 | A che punto il piano? Dov'è il tema scuro, dove i campi su fondo colorato? | ✓ HTML (127b) · ○ Figma | P2 |
+| 152 | 02/10 | Togliere l'interruttore focus ring nuovi/vecchi, solo nuovi | ✓ | — |
+| 153 | 02/10 | «Confronto con il KIT HTML» → «… attuale» | ✓ | — |
+| 154 | 02/10 | I contenuti del confronto non sono la fotografia attuale: rivederli uno per uno | ◐ in corso: scatti dai pezzi veri delle pagine del kit, testi riscritti voce per voce | P2 |
+| 155 | 02/10 | Codice via SMS con doppio messaggio (123j) | ✓ HTML: stati valido, attenzione ed errore con esito + nota · ○ Figma | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

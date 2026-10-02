@@ -1,0 +1,157 @@
+{
+ "larghezza": 1024,
+ "pagine": 51,
+ "saltate": [],
+ "righe": [
+  {
+   "firma": "#FFFFFF | div.main-pills",
+   "n": 128,
+   "pagine": [
+    "cerca-spedizioni",
+    "landing",
+    "premium",
+    "login",
+    "ui-elements-form"
+   ],
+   "tipi": [
+    "input:text",
+    "input:email",
+    "input:password",
+    "input:checkbox",
+    "input:tel",
+    "select:select-one",
+    "input:number",
+    "input:radio",
+    "input:file",
+    "textarea:textarea",
+    "input:range"
+   ]
+  },
+  {
+   "firma": "#FDFDFD | body.",
+   "n": 26,
+   "pagine": [
+    "bacheca",
+    "conti",
+    "carte",
+    "assistenza-home",
+    "cerca-mappa",
+    "cerca-mappa-risultati",
+    "cerca-risultati",
+    "cerca-risultati-luoghi",
+    "cerca-spedizioni"
+   ],
+   "tipi": [
+    "input:text",
+    "input:checkbox",
+    "input:radio"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.main-pills.main-pills-xs-basic.mode-light",
+   "n": 13,
+   "pagine": [
+    "form-privacy"
+   ],
+   "tipi": [
+    "input:checkbox",
+    "input:radio"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.main-pills.main-pills-xs-basic",
+   "n": 7,
+   "pagine": [
+    "form-01",
+    "form-02"
+   ],
+   "tipi": [
+    "input:text",
+    "input:email"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.panel.panel-pills",
+   "n": 5,
+   "pagine": [
+    "vol-01"
+   ],
+   "tipi": [
+    "input:text",
+    "input:email"
+   ]
+  },
+  {
+   "firma": "immagine | body.pattern-simple-01",
+   "n": 3,
+   "pagine": [
+    "documentale",
+    "glossario",
+    "cerca"
+   ],
+   "tipi": [
+    "input:text"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.main-pills.main-pills-xs-basic.separator",
+   "n": 2,
+   "pagine": [
+    "form-01"
+   ],
+   "tipi": [
+    "input:text"
+   ]
+  },
+  {
+   "firma": "#F6F6F6 | div.dragging-upload-percentage.p-3",
+   "n": 2,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "tipi": [
+    "input:file"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.main-pills.obj-wrap.height-sm-auto",
+   "n": 1,
+   "pagine": [
+    "home"
+   ],
+   "tipi": [
+    "input:text"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.panel.panel-tile.border-xs-bottom-not",
+   "n": 1,
+   "pagine": [
+    "bacheca"
+   ],
+   "tipi": [
+    "input:checkbox"
+   ]
+  },
+  {
+   "firma": "#FFFFFF | div.panel.panel-tile",
+   "n": 1,
+   "pagine": [
+    "bacheca"
+   ],
+   "tipi": [
+    "input:checkbox"
+   ]
+  },
+  {
+   "firma": "#F2F8FF | div.box-rack.box-recommended",
+   "n": 1,
+   "pagine": [
+    "ui-elements-form"
+   ],
+   "tipi": [
+    "input:radio"
+   ]
+  }
+ ]
+}

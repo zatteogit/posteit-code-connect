@@ -88,14 +88,18 @@ def file_(id_, lab, nome=''):
                   f'<div class="input-group-addon input-upload-togli"><button type="button" class="btn btn-addon" data-togli-file="{id_}" aria-label="Togli il file">{icona("036a-delete-m")}</button></div>\n</div>\n'
                   f'<input type="file" class="form-control" id="{id_}" accept=".pdf,.jpg,.png" aria-describedby="{id_}-nota">\n</div>\n<small class="note" id="{id_}-nota">PDF, JPG o PNG, al massimo 5 MB</small>')
 
-def otp(id_, cifre='', esito=None):
+def otp(id_, cifre='', esito=None, msg='', nota='Ti è arrivato un SMS con 6 cifre'):
+    # doppio messaggio come gli altri campi: esito colorato sopra, nota grigia che resta sotto; l'esito va sulla .form-group, come nel kit
     ins = []
     for i in range(6):
         v = cifre[i] if i < len(cifre) else ''
         ins.append(f'<label class="sr-only" for="{id_}-{i+1}">Cifra {i+1} di 6</label><input type="text" class="form-control" id="{id_}-{i+1}" placeholder="" maxlength="1" inputmode="numeric" value="{v}"' + (' aria-invalid="true"' if esito == 'errore' else '') + '>')
-    err = f'<span class="help-block" id="{id_}-esito">Il codice non è corretto: controlla l’SMS</span>' if esito == 'errore' else ''
-    return (f'<div class="form-inline form-otp form-otp-boxed{CLS[esito]}"><fieldset><div class="form-group">\n<legend class="label-like stable" id="{id_}-legenda">Codice ricevuto via SMS</legend>\n'
-            f'<div class="input-group input-group-otp" role="group" aria-labelledby="{id_}-legenda" data-otp>\n' + '\n'.join(ins) + f'\n</div>\n{err}\n<small class="note">Ti è arrivato un SMS con 6 cifre</small>\n</div></fieldset></div>')
+    ico = ''
+    if esito:
+        f, alt = ICO[esito]; ico = f'<span class="icon"><img src="{ST}{f}.svg" alt="{alt}"></span>'
+    sot, _ = sotto(id_, esito, msg, nota)
+    return (f'<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group{CLS[esito]}">\n<legend class="label-like stable" id="{id_}-legenda">{ico}Codice ricevuto via SMS</legend>\n'
+            f'<div class="input-group input-group-otp" role="group" aria-labelledby="{id_}-legenda" data-otp>\n' + '\n'.join(ins) + f'\n</div>\n{sot}\n</div></fieldset></div>')
 
 CONTI = [{"testo": "Conto BancoPosta Click", "dettaglio": "IT60 X054 2811 1010 0000 0123 456"},
          {"testo": "Conto BancoPosta Più", "dettaglio": "IT02 L076 0103 2000 0101 0987 812"},
@@ -150,7 +154,9 @@ RIGHE = [
     ('Codice usa e getta', [
         ('vuoto', otp('st-o1')),
         ('compilato', otp('st-o2', '482913')),
-        ('errore', otp('st-o3', '482910', 'errore')),
+        ('valido · conferma + nota', otp('st-o4', '482913', 'valido', 'Codice verificato')),
+        ('attenzione · ultimo tentativo', otp('st-o5', '', 'attenzione', 'Ti resta un ultimo tentativo', 'Se sbagli ancora, ti mandiamo un nuovo codice')),
+        ('errore · esito + nota', otp('st-o3', '482910', 'errore', 'Il codice non è corretto: controlla l’SMS', 'Tentativo 2 di 3')),
     ]),
 ]
 

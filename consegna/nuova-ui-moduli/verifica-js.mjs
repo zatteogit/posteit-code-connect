@@ -8,13 +8,13 @@ import { trovaChromium } from '../../tools/gate/chromium.mjs'
 const require = createRequire(join(process.env.NODE_PATH || '', 'x')); const { chromium } = require('playwright')
 const QUI = dirname(new URL(import.meta.url).pathname), REPO = join(QUI, '..', '..'), KIT = join(REPO, 'kit_posteit_current')
 const OUT = join(QUI, 'scatti'); mkdirSync(OUT, { recursive: true })
-const tmp = ['__focus-ring-proposta.css', '__hover-proposta.css', '__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
+const tmp = ['__focus-ring-proposta.css', '__hover-proposta.css', '__fondi-proposta.css', '__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
 writeFileSync(join(KIT, '__form-boxed.css'), readFileSync(join(QUI, 'assets-da/core/css/form-boxed.css')))
-for (const p of ['focus-ring-proposta', 'hover-proposta']) writeFileSync(join(KIT, '__' + p + '.css'), readFileSync(join(QUI, 'assets-da/core/css/' + p + '.css')))
+for (const p of ['focus-ring-proposta', 'hover-proposta', 'fondi-proposta']) writeFileSync(join(KIT, '__' + p + '.css'), readFileSync(join(QUI, 'assets-da/core/css/' + p + '.css')))
 writeFileSync(join(KIT, '__form-boxed.js'), readFileSync(join(QUI, 'assets-da/core/js/form-boxed.js')))
 writeFileSync(join(KIT, '__genericform-boxed.html'), readFileSync(join(QUI, 'includes-da/object/pills-light-genericform-boxed.html')))
 writeFileSync(join(KIT, '__form-boxed.shtml'), readFileSync(join(QUI, 'pages/posteit-area/form-generic/form-boxed.shtml'), 'utf8')
-  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/css/focus-ring-proposta.css', '/__focus-ring-proposta.css').replace('/assets-da/core/css/hover-proposta.css', '/__hover-proposta.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
+  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/css/focus-ring-proposta.css', '/__focus-ring-proposta.css').replace('/assets-da/core/css/hover-proposta.css', '/__hover-proposta.css').replace('/assets-da/core/css/fondi-proposta.css', '/__fondi-proposta.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
   .replace('/includes-da/object/pills-light-genericform-boxed.html', '/__genericform-boxed.html'))
 const esito = {}, ok = (k, v, atteso) => { esito[k] = { v, ok: atteso === undefined ? !!v : JSON.stringify(v) === JSON.stringify(atteso) } }
 const browser = await chromium.launch({ executablePath: trovaChromium() })

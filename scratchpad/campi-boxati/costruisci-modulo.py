@@ -21,12 +21,9 @@ body = body.replace('<script src="/data/js/kit.js"></script>', '').replace('<!--
 rel = lambda s: re.sub(r'(?<=["\'(\s,])/(assets-da|includes-da)/', r'\1/', s)
 links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
 body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
-# proposte per il kit (02/10: anello di fuoco, hover di link e bottoni): caricata DOPO i CSS del kit, spenta di default, accesa dal bottone nella fascia
-links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css">')
-links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css">')
+# focus ring e hover nuovi: sempre attivi (li carica la pagina del pacchetto; il 02/10 tolto l'interruttore nuovi/precedenti)
 fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
-          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>'
-          '<button type="button" class="fascia-anello" aria-pressed="true">Focus ring e hover: <span>nuovi</span></button></div>')
+          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>''</div>')
 stile = '''<style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -39,9 +36,6 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
-.fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
-.fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
-.fascia-anello:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .confronto-sez { margin: 0 0 2rem; border: 1px solid #c6c6c9; border-radius: 1rem; background: #fff; font: 400 1rem/1.5rem Inter, system-ui, sans-serif; color: #1a1c1e; }
 .confronto-sez > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; color: #0047bb; min-height: 3rem; display: flex; align-items: center; }
 .confronto-sez > summary:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 1rem; }
@@ -75,8 +69,8 @@ demo += """
   document.querySelectorAll('.main-pills').forEach(function (s, i) {
     var c = C[i]; if (!c || !s.offsetHeight) return;
     var d = document.createElement('details'); d.className = 'confronto-sez';
-    d.innerHTML = '<summary>Confronto con il KIT HTML</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
+    d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
       (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
       '<p class="confronto-nota">Scatti a 1024 px. Dove un pezzo nel KIT HTML non esiste, lo scatto lo mostra senza stile.</p></div>';
     s.parentNode.insertBefore(d, s.nextSibling);

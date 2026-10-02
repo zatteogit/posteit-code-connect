@@ -201,6 +201,7 @@
 /* OTP boxed negli stati: bordo a 2 come i campi */
 .form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control { border-color: #df7400 !important; box-shadow: inset 0 0 0 1px #df7400; }
 .form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control { border-color: #ba1b1b !important; box-shadow: inset 0 0 0 1px #ba1b1b; }
+.form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control { border-color: #006d36 !important; box-shadow: inset 0 0 0 1px #006d36; }
 .form-otp-boxed .has-warning legend { color: #1a1c1e; }
 .form-otp-boxed legend .icon { display: inline-flex; align-items: center; width: auto; height: 1.5rem; vertical-align: top; }  /* la legenda resta 24 */
 .form-otp-boxed legend .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; }
@@ -949,6 +950,12 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group-boxed .help-block.help-block-success { color: #006d36; }   /* 6,48:1 sul fondo pagina */
 .form-group-boxed > .help-block + .note,
 .form-group-boxed > .help-block-success + .note { margin-top: 0.25rem; }
+/* codice via SMS: stesso doppio messaggio degli altri campi (esito sopra, nota sotto, 4 fra i due) e stessi colori dell'esito */
+.form-otp-boxed .form-group > .help-block { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; }
+.form-otp-boxed .form-group > .help-block + .note { margin-top: 0.25rem; }
+.form-otp-boxed .form-group.has-error > .help-block { color: #ba1b1b; }
+.form-otp-boxed .form-group.has-warning > .help-block { color: #a85700; }
+.form-otp-boxed .form-group.has-success > .help-block { color: #006d36; }
 
 /* --- allineamento nelle righe a due colonne (02/10, rilievo dell'utente) --------------- */
 /* Un gruppo con la domanda come legenda (data in tre box, prefisso + numero, euro + centesimi, chip, OTP) ha il box

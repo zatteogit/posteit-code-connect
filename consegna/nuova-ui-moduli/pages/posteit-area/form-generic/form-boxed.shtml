@@ -8,6 +8,7 @@
     <!-- proposte per tutto il kit (focus ring blu con distacco, hover di link e bottoni): attive in questa pagina -->
     <link type="text/css" rel="stylesheet" href="/assets-da/core/css/focus-ring-proposta.css">
     <link type="text/css" rel="stylesheet" href="/assets-da/core/css/hover-proposta.css">
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/fondi-proposta.css">
 </head>
 
 <body>
