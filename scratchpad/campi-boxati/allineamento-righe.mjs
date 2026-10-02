@@ -9,7 +9,10 @@ for (const w of [768, 1024, 1440]) {
   const pg = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage()
   await pg.goto('http://localhost:8091/prova.html', { waitUntil: 'load' }); await pg.waitForTimeout(400)
   const r = await pg.evaluate(() => [...document.querySelectorAll('form.form-ui-boxed .row')].map(row => {
-    const cols = [...row.children].filter(c => /col-/.test(c.className) && c.getClientRects().length)
+    // solo le colonne AFFIANCATE alla prima: una colonna andata a capo (col-sm-6 di tre) non è disallineata
+    const tutte = [...row.children].filter(c => /col-/.test(c.className) && c.getClientRects().length)
+    const t0 = tutte.length ? tutte[0].getBoundingClientRect().top : 0
+    const cols = tutte.filter(c => Math.abs(c.getBoundingClientRect().top - t0) < 2)
     if (cols.length < 2) return null
     const tops = cols.map(c => { const box = c.querySelector('.form-group-boxed > .form-control, .form-group-boxed > .input-group, .form-group-boxed > .select-wrapper > .form-control, .form-group-boxed > .input-upload > .input-group, .input-group-otp, .form-boxed-row, .container-switch, .box-rack'); return box ? Math.round(box.getBoundingClientRect().top) : null })
     const ids = cols.map(c => (c.querySelector('input,select,textarea') || {}).id)

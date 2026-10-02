@@ -810,8 +810,8 @@
                     <div class="input-upload">
                         <label class="control-label stable" for="documento"><span>Documento d’identità</span></label>
                         <div class="input-group">
-                            <input type="text" value="" aria-label="Seleziona il file" placeholder="Seleziona il file" id="documento-nome"
-                                class="form-control" tabindex="-1" aria-hidden="true">
+                            <!-- cartella IN TESTA (02/10 sera): è un’icona di tipo, non un comando — apre la scelta tutto il box.
+                                 Il kit la mette in coda; la regola «a sinistra il tipo, a destra i comandi» la vuole qui. -->
                             <div class="input-group-addon" aria-hidden="true">
                                 <span class="icon">
                                     <svg focusable="false">
@@ -820,6 +820,8 @@
                                     </svg>
                                 </span>
                             </div>
+                            <input type="text" value="" aria-label="Seleziona il file" placeholder="Seleziona il file" id="documento-nome"
+                                class="form-control" tabindex="-1" aria-hidden="true">
                         </div>
                         <input type="file" class="form-control" id="documento" accept=".pdf,.jpg,.png" aria-describedby="documento-nota">
                     </div>
@@ -833,7 +835,16 @@
                         <input type="password" class="form-control" id="password" placeholder=""
                             autocomplete="new-password" aria-describedby="password-nota password-requisiti" data-requisiti="password-requisiti">
                         <div class="input-group-addon">
-                            <button type="button" class="btn-addon-text" data-mostra-password="password" aria-controls="password" aria-pressed="false">Mostra</button>
+                            <!-- Mostra/nascondi solo con l'occhio (02/10 sera: la versione con la parola «Mostra» è tolta) -->
+                            <button type="button" class="btn btn-addon" data-mostra-password="password" aria-controls="password"
+                                aria-pressed="false" aria-label="Mostra la password">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#016b-visibility-on-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#016b-visibility-on-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
                         </div>
                     </div>
                     <small class="note" id="password-nota">Deve avere:</small>

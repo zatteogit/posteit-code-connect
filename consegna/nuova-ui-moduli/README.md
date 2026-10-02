@@ -32,7 +32,7 @@ JavaScript del kit così com’è (`utilita.js`: `focusFormMouse`, `labelrePosit
 | Contatti | stato valido · prefisso a tendina in un **box suo** + numero · prefisso fisso (+39) con stato di attenzione |
 | Pagamento | importo con **«,00» fisso** · importo con i centesimi in **un campo solo** · euro e centesimi in **due box** (con errore di gruppo) · suffisso fisso (%) · prefisso fisso (IT) · azione nel campo («Applica») · scelte in box |
 | Ritiro | data con un limite (`type="date"` con `min`/`max`) · selettore a chip · area di testo |
-| Documenti e accesso | caricamento file · password con «Mostra» · codice a 6 caselle (`one-time-code`) · campo disabilitato |
+| Documenti e accesso | caricamento file · password con l’occhio (solo icona) · codice a 6 caselle (`one-time-code`) · campo disabilitato |
 | Consensi e preferenze | messaggio grande con la × · checkbox · interruttore nella colonna delle checkbox |
 | in fondo | bottoni del kit; quello d’invio non è mai disabilitato |
 
@@ -63,7 +63,7 @@ Tutto il resto è il markup che il kit usa oggi.
 | freccia della tendina | sulla riga del valore | al centro del box |
 | attenzione | etichetta grigia, lo stato lo portano bordo e icona (l’arancio su testo fa 3,16:1) | etichetta arancio come oggi |
 | focus ring | solo da tastiera, sul box intero quando ci sono addon | — |
-| icone e testi a destra (×, calendario, cartella, «Applica», «Mostra») | stanno col testo su cui agiscono: sulla riga del valore quando c’è un valore (come la freccia della tendina), al centro col campo vuoto; si spostano insieme all’etichetta | al centro del box |
+| icone e testi a destra (×, calendario, cartella, «Applica», occhio della password) | stanno col testo su cui agiscono: sulla riga del valore quando c’è un valore (come la freccia della tendina), al centro col campo vuoto; si spostano insieme all’etichetta | al centro del box |
 | icona di stato nell’etichetta | 20 × 14,4, la misura del kit | 20 nel kit; nella prima versione boxed era scesa a 14 |
 | hint ed errori sotto il campo | a 17 dal bordo, allineati a etichetta e valore (Material: `supporting-text-leading-space` = `leading-space` = 16) | a filo del bordo |
 
@@ -78,7 +78,7 @@ Area di tocco: **48 × 48** (Material/Android), sopra i 44 di WCAG 2.2 AAA e di 
 | valore nel campo | 16/24 | sotto 16 Safari su iOS ingrandisce la pagina al focus (fonte secondaria: Apple non lo documenta) | invariato |
 | box → hint | 8 | Material usa 4; 8 tiene l’hint col suo campo (8 contro i 24 dal campo dopo: 1 a 3) | invariato |
 | campo → campo | 24 | GOV.UK 20 mobile / 30 desktop; il kit HTML ~26; 24 è il gradino della scala più vicino | invariato |
-| comandi nel campo (×, calendario, «Applica», «Mostra») | area **48 × 64** | erano 24 × 24: AA sì, AAA e Apple no | **corretto** (area invisibile, disegno uguale) |
+| comandi nel campo (×, calendario, «Applica», occhio della password) | area **48 × 64** | erano 24 × 24: AA sì, AAA e Apple no | **corretto** (area invisibile, disegno uguale) |
 | × del messaggio | area **48 × 48** | era 24 × 24 | **corretto** |
 | checkbox, radio, interruttori | area **48** di altezza, larga quanto l’etichetta | erano 28 | **corretto** |
 | passo fra le righe di scelta | **48** (28 di riga + 20) | con aree da 48 un passo minore le sovrappone; era 38 | **corretto** (visibile) |
@@ -145,8 +145,8 @@ cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fr
 
 | posizione | che cosa | cliccabile |
 |---|---|---|
-| in testa | icona di **tipo**: calendario, orologio, lente, bandiera, icona della voce scelta | **no** (`aria-hidden`); il tocco su tutto il box fa la cosa giusta (apre calendario, ora, tendina) |
-| in coda | **comandi sul valore**: ×, «Mostra», «Applica», la freccia dei campi misti, la cartella del caricamento | sì, ognuno col suo nome e un'area di 48 |
+| in testa | icona di **tipo**: calendario, orologio, lente, bandiera, cartella del caricamento, icona della voce scelta | **no** (`aria-hidden`); il tocco su tutto il box fa la cosa giusta (apre calendario, ora, tendina) |
+| in coda | **comandi sul valore**: ×, l’occhio della password, «Applica», la freccia dei campi misti | sì, ognuno col suo nome e un'area di 48 |
 | fuori dal box | **aiuto**: la nota sotto il campo, sempre visibile; se serve di più, un link sotto la nota che apre la spiegazione (disclosure) | sì |
 
 **La «i»: prove aperte (02/10 sera).** Il consiglio resta l'aiuto fuori dal box, ma la decisione la prende il gruppo
@@ -158,13 +158,14 @@ sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
 
 | | icona **indicativa** (di tipo) | icona **comando** (cliccabile) |
 |---|---|---|
-| che cosa dice | che cosa si scrive: calendario, orologio, lente, bandiera, carta | che cosa succede se la tocchi: «i» (apre l'aiuto), occhio, ×, freccia dell'elenco |
+| che cosa dice | che cosa si scrive: calendario, orologio, lente, bandiera, carta, cartella del caricamento | che cosa succede se la tocchi: «i» (apre l'aiuto), occhio, ×, freccia dell'elenco |
 | dove | in testa al box | in coda al box, o fuori dal box |
 | colore | neutro `#5D5E61` / `#1A1C1E` | colore d'interazione `#0047BB` (prova A, B; nel kit oggi i comandi del box sono neutri) |
 | hover | nessuno | disco al 12% del colore, 40 di diametro, centrato sull'icona |
 | focus | non lo prende | focus ring della proposta |
 | area di tocco | — (il tocco su tutto il box fa la cosa giusta) | 48 × 48 |
 | per il lettore di schermo | nascosta (`aria-hidden`) | bottone col nome dell'azione («Aiuto: dove trovo il codice cliente», «Mostra la password») e lo stato se ce l'ha |
+| criterio in una riga | **a sinistra indica, a destra si clicca.** La cartella del caricamento è passata in testa per questo (02/10 sera): il kit la mette in coda, ma lì sembra un comando e non lo è — la scelta del file la apre tutto il box | |
 | casi limite | l'icona di stato nell'etichetta (✓ ! ×) è indicativa, ha il testo alternativo «Valido:», «Errore:»; le icone nelle voci di una lista e nei messaggi sono indicative | un'icona che è insieme tipo e comando non esiste: se il calendario si apre, si apre dal box, non dall'icona |
 
 
@@ -203,7 +204,7 @@ contrasto al componente né confondere gli altri stati**, focus e selezione. Mod
 | campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non con il focus, senza esito) |
 | cursore sul caricamento file | **barra del testo**, ma tutto il box apre la scelta del file | manina |
 | cursore sulla tendina | freccia | manina |
-| «Applica», «Mostra», voci dell’autocomplete, giorni del calendario | già a posto | invariato |
+| «Applica», occhio della password, voci dell’autocomplete, giorni del calendario | già a posto | invariato |
 | checkbox, radio, interruttori | nessun cambiamento | invariato: basta il puntatore (WCAG), e un effetto in più qui sarebbe rumore |
 
 **Proposta per il kit (`hover-proposta.css`, con `focus-ring-proposta.css`):**
@@ -267,7 +268,7 @@ Nel kit vero (file temporanei `__*`, nessun file del kit toccato), `verifica.mjs
   contenuto che esce dal box, nessuna etichetta sopra il valore o sopra un prefisso. Scatti in `scatti/`.
 - **Focus ring**: al clic nessun focus ring su 4 campi (nudo, con prefisso, importo, numero); con Tab il focus ring c’è.
 - **axe-core 4** (WCAG 2.0/2.1/2.2 A e AA) sul modulo: **0 violazioni**.
-- **Script facoltativo**: «21» → «21,00»; «Mostra» cambia tipo del campo e `aria-pressed`.
+- **Script facoltativo**: «21» → «21,00»; l’occhio cambia tipo del campo e `aria-pressed` (solo icona dal 02/10 sera).
 - **Interruttore e checkbox**: il testo parte alla stessa x a tutte le larghezze.
 
 ⚠ A 360 e 414 la pagina scorre di 6 px in orizzontale: lo fa **anche `form-01.shtml` del kit così com’è** (una `.row`

@@ -1128,3 +1128,10 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group.form-group-boxed.aiuto-fuori > .aiuto-icona { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
 .form-group.form-group-boxed.aiuto-fuori > .note,
 .form-group.form-group-boxed.aiuto-fuori > .aiuto-testo { grid-column: 1; }
+
+/* --- caricamento file: la cartella in testa (02/10 sera) --------------------------------------------
+   Icona di tipo come il calendario: non si clicca, il tocco su tutto il box apre la scelta del file. L'etichetta e il
+   nome del file partono dopo l'icona (1 + 16 + 24 + 16 = 57), come nei campi con l'icona in testa. */
+.form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label { left: calc(3.5rem + 1px) !important; }
+.form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label::after { left: calc(-3.5rem - 1px); }
+.form-group-boxed > .input-upload > .input-group > .input-group-addon:first-child { padding: 0 0 0 1rem; align-items: center; }
