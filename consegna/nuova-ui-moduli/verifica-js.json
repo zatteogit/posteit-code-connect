@@ -1355,10 +1355,11 @@
   ],
   "ok": true
  },
- "nuovi hover chiaro: segmento scelto come la chip": {
+ "nuovi hover chiaro: segmento già scelto (scelta singola) senza hover e col cursore normale": {
   "v": [
    "rgb(0, 71, 187)",
-   "underline"
+   "none",
+   "default"
   ],
   "ok": true
  },
@@ -1435,10 +1436,11 @@
   ],
   "ok": true
  },
- "nuovi hover scuro: segmento scelto come la chip": {
+ "nuovi hover scuro: segmento già scelto (scelta singola) senza hover e col cursore normale": {
   "v": [
    "rgb(238, 220, 0)",
-   "underline"
+   "none",
+   "default"
   ],
   "ok": true
  },

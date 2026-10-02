@@ -292,7 +292,7 @@ tastiera. Disabilitati: nessuna reazione (anche `sonda-hover-disabilitati.mjs`).
 - **hover fuori da `@media (hover: hover)`** che sul telefono restavano incollati: voci dell’elenco, giorni e frecce del
   calendario (chiaro e scuro), sottolineatura di «Applica», «Cerca», «Elenco». Restano fuori 10 regole che non aggiungono
   un hover: annullano quello del kit (che nel kit sta fuori dal media) o ripetono la forma a riposo; la sonda le elenca col motivo;
-- **chip e segmenti scelti** (rilievo sui filtri): il fondo non cambia più in hover, si sottolinea il testo;
+- **chip e segmenti scelti** (rilievi sui filtri): il fondo non cambia più in hover. A scelta multipla il testo si sottolinea, perché il clic toglie la scelta; a scelta singola (radio, segmentato) niente hover e cursore normale, perché il clic non fa niente;
 - **cerchio dei giorni del periodo** grigio in hover e in anteprima: azzurro (sezione «Calendario del periodo»).
 
 Checkbox, radio e cursore non hanno un hover, per scelta (sezione «Hover»): basta il puntatore; il cursore ha il focus
@@ -333,7 +333,7 @@ focus come cursore attivo dell’elenco o della griglia; − e + dello stepper s
 | «Filtri (n)» | fondo | testo 6,48 · icona 17,09 | testo 5,43 · icona 15,15 | 112 × 52 | ok |
 | chip non scelta | fondo | testo 7,5 | testo 7,55 | 192 × 48 | ok |
 | chip scelta (multipla) | sottolineatura | testo 8,02 | testo 12,1 | 122 × 48 | ok |
-| chip scelta (singola) | sottolineatura | testo 8,02 | testo 12,1 | 132 × 48 | ok |
+| chip scelta (singola) | nessuno: il clic non fa niente, cursore normale | testo 8,02 | testo 12,1 | 132 × 48 | ok |
 | segmento non scelto | fondo | testo 7,5 | testo 7,55 | 216 × 48 | ok |
 | segmento scelto | sottolineatura | testo 8,02 | testo 12,1 | 218 × 48 | ok |
 | chip applicata con la × | fondo, bordo | testo 6,48 · icona 15,99 | testo 5,43 · icona 10,56 | 114 × 48 | ok |
@@ -520,7 +520,7 @@ Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover
 | voci selezionabili | opzioni delle liste, giorni del calendario | fondo grigio `#F5F5F7`; l'azzurro `#F2F8FF` resta a ciò che è attivo o scelto |
 | giorni del calendario del periodo | hover e fine in anteprima | cerchio azzurro `#F2F8FF` (in scuro `#3D3F42`), il fondo della fascia: l’hover anticipa il periodo; dentro la fascia anche il contorno blu da 2 (sezione «Calendario del periodo») |
 | bottoni | primario, secondario, chip | primario `#1456C0`; secondario e chip non scelto: fondo `#F2F8FF`, bordo e testo blu |
-| chip e segmenti scelti | chip a scelta singola e multipla, segmentato | il fondo **resta** `#0047BB` (in scuro `#EEDC00`) e il testo si sottolinea (2 px): fino al 02/10 sera il fondo passava a `#1456C0`, e accanto a una chip scelta a riposo sembrava un secondo stato («due blu diversi», rilievo sui filtri) |
+| chip e segmenti scelti | chip a scelta multipla | il fondo **resta** `#0047BB` (in scuro `#EEDC00`) e il testo si sottolinea (2 px), perché il clic toglie la scelta. A scelta singola (radio, segmentato) **nessun hover** e cursore normale: il clic non cambia niente (rilievo dell'utente). Fino al 02/10 sera il fondo passava a `#1456C0` e sembrava un secondo stato |
 | interruttore | spento / acceso | spento: binario e pomello scuriscono; acceso: binario `#1456C0` |
 
 Difetti trovati dal censimento e corretti: «Elenco» tagliato dal `overflow: hidden` del `.btn` del kit; OTP senza hover;

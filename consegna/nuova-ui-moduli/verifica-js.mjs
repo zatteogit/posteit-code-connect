@@ -481,7 +481,7 @@ try {
       const riposo = await chip2.evaluate(fondoChip); await chip.hover(); await p.waitForTimeout(250)
       ok('nuovi hover ' + tema + ': chip scelta, il fondo resta quello della scelta a riposo e il testo si sottolinea', [await chip.evaluate(fondoChip), riposo], [[scelta, 'underline'], [scelta, 'none']])
       const seg = p.locator('label[for=cliente-privato] .lever'); await seg.hover(); await p.waitForTimeout(250)
-      ok('nuovi hover ' + tema + ': segmento scelto come la chip', await seg.evaluate(fondoChip), [scelta, 'underline'])
+      ok('nuovi hover ' + tema + ': segmento già scelto (scelta singola) senza hover e col cursore normale', [...await seg.evaluate(fondoChip), await seg.evaluate(e => getComputedStyle(e).cursor)], [scelta, 'none', 'default'])
       await p.click('#movimenti .form-group:first-child .input-group'); await p.waitForTimeout(200)   // si apre su luglio: il 1° è l'inizio
       const gs = p.locator('#movimenti td[aria-selected=true] .calendario-giorno').first(); await gs.hover(); await p.waitForTimeout(200)
       const scelto = await gs.evaluate(e => getComputedStyle(e).backgroundColor)

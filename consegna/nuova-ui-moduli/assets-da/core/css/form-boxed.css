@@ -916,9 +916,13 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   /* chip scelto: nel kit schiariva a #4270E4. Fino al 02/10 sera #1456C0 (lo strato del bottone primario), ma accanto a
      una chip scelta a riposo (#0047BB) sembrava un secondo stato (rilievo dell'utente sui filtri: «due blu diversi»).
      Ora il fondo resta #0047BB e il segno dell'hover è la sottolineatura del testo (2 px, scostata 3): non è solo un
-     colore e non si scambia per una scelta diversa. Vale anche per il segmentato. */
-  .form-ui-boxed label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff;
+     colore e non si scambia per una scelta diversa.
+     Solo sulle chip a scelta MULTIPLA (checkbox): lì il clic toglie la scelta, quindi l'hover annuncia un'azione. Sulla
+     chip scelta di una scelta SINGOLA (radio, segmentato compreso) il clic non fa niente: niente hover e cursore normale
+     (rilievo dell'utente, 02/10). */
+  .form-ui-boxed label.switch:hover > input[type=checkbox]:checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff;
     text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1875rem; }
+  .form-ui-boxed label.switch:hover > input[type=radio]:checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff; text-decoration: none; }
   /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
      Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
   .form-group-boxed .input-group-addon > .btn-addon:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
@@ -1808,3 +1812,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 }
 :is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) :is(.btn-addon, .aiuto-icona),
 .form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]) { cursor: default; }
+
+/* chip scelta di una scelta singola: il clic non cambia niente, quindi il cursore non promette un'azione */
+.form-ui-boxed label.switch:has(> input[type=radio]:checked:not(:disabled)),
+.form-ui-boxed label.switch > input[type=radio]:checked:not(:disabled) + .lever { cursor: default; }
