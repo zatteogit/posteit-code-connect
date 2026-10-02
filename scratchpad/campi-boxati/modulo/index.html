@@ -21,6 +21,21 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+/* interruttore del tema: un bottone a contorno nella fascia, col segno dello stato (cerchio vuoto / pieno) */
+.tema-interruttore { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2rem; padding: 0 0.75rem; border: 1px solid var(--fascia-testo);
+  border-radius: 1rem; background: none; color: var(--fascia-testo); font: 600 0.875rem/1.25rem Inter, system-ui, sans-serif; cursor: pointer; }
+.tema-interruttore::after { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.tema-interruttore[aria-pressed=true]::after { background: currentColor; }
+.tema-interruttore:focus-visible { outline: 3px solid #EEDC00; outline-offset: 2px; }
+@media (hover: hover) { .tema-interruttore:hover { background: rgba(255, 255, 255, 0.12); } }
+.fascia-prova { align-items: center; }
+/* a pagina scura: il confronto col kit (solo artefatto) segue il tema; gli scatti restano quelli che sono */
+html.tema-scuro { color-scheme: dark; }
+html.tema-scuro .confronto-sez { background: #252628; border-color: #3d3f42; color: #ffffff; }
+html.tema-scuro .confronto-sez > summary { color: #eedc00; }
+html.tema-scuro .confronto-sez > summary:focus-visible { outline-color: #eedc00; }
+html.tema-scuro .confronto-scatti figcaption, html.tema-scuro .confronto-nota { color: #c6c6c9; }
+html.tema-scuro .confronto-scatti img { border-color: #3d3f42; }
 .confronto-sez { margin: 0 0 2rem; border: 1px solid #c6c6c9; border-radius: 1rem; background: #fff; font: 400 1rem/1.5rem Inter, system-ui, sans-serif; color: #1a1c1e; }
 .confronto-sez > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; color: #0047bb; min-height: 3rem; display: flex; align-items: center; }
 .confronto-sez > summary:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 1rem; }
@@ -34,7 +49,7 @@ header, .content { overflow-x: clip; }
 .confronto-scatti img { width: 100%; height: auto; border: 1px solid #e2e2e6; border-radius: 0.5rem; display: block; }
 .confronto-nota { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0.5rem 0 0; }
 </style>
-<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>
+<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a><button type="button" id="tema-interruttore" class="tema-interruttore" aria-pressed="false">Tema scuro</button></div>
 <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
         <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
         principale</a></li>
@@ -2521,6 +2536,28 @@ header, .content { overflow-x: clip; }
 <script>
 // In questa pagina il modulo non ha un servizio a cui arrivare: se è tutto corretto lo diciamo qui, senza inviare.
 document.documentElement.lang = 'it';
+
+// Interruttore del tema scuro (PROPOSTA, tema-scuro-proposta.css): mette o toglie «tema-scuro» su <html>, ricorda la
+// scelta in localStorage e, finché non c'è una scelta, segue l'impostazione del sistema (prefers-color-scheme).
+(function () {
+  var CHIAVE = 'modulo-prova-tema', radice = document.documentElement, b = document.getElementById('tema-interruttore');
+  var leggi = function () { try { return localStorage.getItem(CHIAVE); } catch (e) { return null; } };
+  var scrivi = function (v) { try { localStorage.setItem(CHIAVE, v); } catch (e) { /* senza memoria: vale per questa visita */ } };
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var applica = function (scuro) {
+    radice.classList.toggle('tema-scuro', scuro);
+    if (b) b.setAttribute('aria-pressed', scuro ? 'true' : 'false');
+  };
+  var salvato = leggi();
+  applica(salvato ? salvato === 'scuro' : !!(sistema && sistema.matches));
+  if (sistema) {
+    var segui = function (e) { if (!leggi()) applica(e.matches); };
+    if (sistema.addEventListener) sistema.addEventListener('change', segui); else if (sistema.addListener) sistema.addListener(segui);
+  }
+  if (b) b.addEventListener('click', function () {
+    var scuro = !radice.classList.contains('tema-scuro'); applica(scuro); scrivi(scuro ? 'scuro' : 'chiaro');
+  });
+})();
 document.addEventListener('DOMContentLoaded', function () {
   var f = document.getElementById('form-1'); if (!f) return;
   f.addEventListener('submit', function (e) {

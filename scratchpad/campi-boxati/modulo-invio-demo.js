@@ -1,5 +1,27 @@
 // In questa pagina il modulo non ha un servizio a cui arrivare: se è tutto corretto lo diciamo qui, senza inviare.
 document.documentElement.lang = 'it';
+
+// Interruttore del tema scuro (PROPOSTA, tema-scuro-proposta.css): mette o toglie «tema-scuro» su <html>, ricorda la
+// scelta in localStorage e, finché non c'è una scelta, segue l'impostazione del sistema (prefers-color-scheme).
+(function () {
+  var CHIAVE = 'modulo-prova-tema', radice = document.documentElement, b = document.getElementById('tema-interruttore');
+  var leggi = function () { try { return localStorage.getItem(CHIAVE); } catch (e) { return null; } };
+  var scrivi = function (v) { try { localStorage.setItem(CHIAVE, v); } catch (e) { /* senza memoria: vale per questa visita */ } };
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var applica = function (scuro) {
+    radice.classList.toggle('tema-scuro', scuro);
+    if (b) b.setAttribute('aria-pressed', scuro ? 'true' : 'false');
+  };
+  var salvato = leggi();
+  applica(salvato ? salvato === 'scuro' : !!(sistema && sistema.matches));
+  if (sistema) {
+    var segui = function (e) { if (!leggi()) applica(e.matches); };
+    if (sistema.addEventListener) sistema.addEventListener('change', segui); else if (sistema.addListener) sistema.addListener(segui);
+  }
+  if (b) b.addEventListener('click', function () {
+    var scuro = !radice.classList.contains('tema-scuro'); applica(scuro); scrivi(scuro ? 'scuro' : 'chiaro');
+  });
+})();
 document.addEventListener('DOMContentLoaded', function () {
   var f = document.getElementById('form-1'); if (!f) return;
   f.addEventListener('submit', function (e) {

@@ -23,7 +23,9 @@ links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
 body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
 # focus ring e hover nuovi: sempre attivi (li carica la pagina del pacchetto; il 02/10 tolto l'interruttore nuovi/precedenti)
 fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
-          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>''</div>')
+          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>'
+          # interruttore del tema scuro (proposta): il nome resta fisso, lo stato lo dice aria-pressed (e il segno a destra)
+          '<button type="button" id="tema-interruttore" class="tema-interruttore" aria-pressed="false">Tema scuro</button></div>')
 stile = '''<style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -36,6 +38,21 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+/* interruttore del tema: un bottone a contorno nella fascia, col segno dello stato (cerchio vuoto / pieno) */
+.tema-interruttore { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2rem; padding: 0 0.75rem; border: 1px solid var(--fascia-testo);
+  border-radius: 1rem; background: none; color: var(--fascia-testo); font: 600 0.875rem/1.25rem Inter, system-ui, sans-serif; cursor: pointer; }
+.tema-interruttore::after { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.tema-interruttore[aria-pressed=true]::after { background: currentColor; }
+.tema-interruttore:focus-visible { outline: 3px solid #EEDC00; outline-offset: 2px; }
+@media (hover: hover) { .tema-interruttore:hover { background: rgba(255, 255, 255, 0.12); } }
+.fascia-prova { align-items: center; }
+/* a pagina scura: il confronto col kit (solo artefatto) segue il tema; gli scatti restano quelli che sono */
+html.tema-scuro { color-scheme: dark; }
+html.tema-scuro .confronto-sez { background: #252628; border-color: #3d3f42; color: #ffffff; }
+html.tema-scuro .confronto-sez > summary { color: #eedc00; }
+html.tema-scuro .confronto-sez > summary:focus-visible { outline-color: #eedc00; }
+html.tema-scuro .confronto-scatti figcaption, html.tema-scuro .confronto-nota { color: #c6c6c9; }
+html.tema-scuro .confronto-scatti img { border-color: #3d3f42; }
 .confronto-sez { margin: 0 0 2rem; border: 1px solid #c6c6c9; border-radius: 1rem; background: #fff; font: 400 1rem/1.5rem Inter, system-ui, sans-serif; color: #1a1c1e; }
 .confronto-sez > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; color: #0047bb; min-height: 3rem; display: flex; align-items: center; }
 .confronto-sez > summary:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 1rem; }
