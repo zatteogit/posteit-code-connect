@@ -282,7 +282,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 124 | 02/10 | Microinterazioni curate maniacalmente | ◐ HTML ✓: apertura elenchi e calendario, aiuto, messaggi, campo congelato, transizioni di hover e di stato, uscita delle voci del riepilogo; tutto ≤ 0,2 s ease-out, fermo con `prefers-reduced-motion` · ○ specifica motion Figma | P2 |
 | 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ HTML: censimento di 31 pezzi, regola per famiglia (README) · ○ Figma | D |
 | 126 | 02/10 | In tavola solo ciò che serve al gruppo; HTML nell'artefatto | ◐ casistiche e confronti asciugati; testo HTML ancora da portare nell'artefatto | P1 → P2 artefatto |
-| 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ○ | P2 |
+| 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ✓ blocco «Confronto con il KIT HTML» in fondo a ogni sezione: che cosa cambia + scatti affiancati KIT HTML / nuova UI a 1024 (`confronto-sezioni.mjs`, testi in `confronto-dati.py`) | — |
 | 127b | 02/10 | Chiaro, scuro e chiaro su fondi colorati | ○ | P2 |
 | 128 | 02/10 | Link all'artefatto più spesso | ✓ | regola |
 | 129 | 02/10 | Link agli errori nel riepilogo più eleganti | ✓ HTML · ○ Figma | D |
@@ -301,7 +301,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 142 | 02/10 | Domande con le opzioni dove serve | ✓ | regola |
 | 144 | 02/10 | Alla fine verifica di allineamento fra quanto fatto e scritto, Figma e kit | ○ | F |
 | 143 | 02/10 | Risposte: interruttore ottimista, «Cerco…», skeleton, «Elenco» anche sul Motivo, **cestino** (non la ×) per togliere il file | ✓ HTML · ○ Figma | D |
-| 145 | 02/10 | Aggiorna anche i contenuti del confronto | ◐ tavola di confronto: M6·M7, M9, M10, M11, M14, M20 aggiornate, M24–M29 nuove, sintesi; in corso pulizia termini tecnici e colonna «piano» · ○ confronto nelle sezioni dell'artefatto | D, P2 |
+| 145 | 02/10 | Aggiorna anche i contenuti del confronto | ◐ tavola di confronto: M6·M7, M9, M10, M11, M14, M20 aggiornate, M24–M29 nuove, sintesi; in corso pulizia termini tecnici e colonna «piano» · ✓ confronto nelle sezioni dell'artefatto | D, P2 |
 | 146 | 02/10 | Spunta dell'interruttore minuscola e decentrata | ✓ HTML (4 × 7,5, inchiostro centrato a 0,2 px) · ○ Figma (pomello) | D |
 | 147 | 02/10 | Clic sulla «i» → tip come da kit | ✓ HTML: prove A e B col popover del kit (sopra la «i»), Esc e clic fuori lo chiudono; C resta sotto il campo · ◐ Figma (M9, C12) | D |
 | 148 | 02/10 | Freccia di «Elenco»: giù da chiusa, nera | ✓ HTML (la freccia segue l'elenco anche dopo la scelta) · ◐ Figma | D |

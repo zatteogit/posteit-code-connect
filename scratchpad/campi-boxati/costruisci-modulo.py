@@ -42,8 +42,47 @@ header, .content { overflow-x: clip; }
 .fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
 .fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
 .fascia-anello:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.confronto-sez { margin: 0 0 2rem; border: 1px solid #c6c6c9; border-radius: 1rem; background: #fff; font: 400 1rem/1.5rem Inter, system-ui, sans-serif; color: #1a1c1e; }
+.confronto-sez > summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; color: #0047bb; min-height: 3rem; display: flex; align-items: center; }
+.confronto-sez > summary:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 1rem; }
+.confronto-corpo { padding: 0 1rem 1rem; }
+.confronto-corpo h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; margin: 0 0 0.5rem; }
+.confronto-corpo ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+.confronto-corpo li { margin-bottom: 0.25rem; }
+.confronto-scatti { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+.confronto-scatti figure { margin: 0; }
+.confronto-scatti figcaption { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #5d5e61; margin-bottom: 0.25rem; }
+.confronto-scatti img { width: 100%; height: auto; border: 1px solid #e2e2e6; border-radius: 0.5rem; display: block; }
+.confronto-nota { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0.5rem 0 0; }
 </style>'''
 demo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modulo-invio-demo.js')).read()
+# Confronto con il KIT HTML in fondo a ogni sezione (scatti di confronto-sezioni.mjs, testi di confronto-dati.py):
+# immagini webp in data URI, quindi dentro il contenuto cifrato. Si aggiunge solo all'artefatto, mai al pacchetto.
+import base64, io, json, importlib.util
+from PIL import Image
+QUI_ = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('cd', os.path.join(QUI_, 'confronto-dati.py')); cd = importlib.util.module_from_spec(spec); spec.loader.exec_module(cd)
+def webp(f):
+    b = io.BytesIO(); Image.open(f).convert('RGB').save(b, 'WEBP', quality=72); return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+conf = []
+for i, sz in enumerate(cd.SEZIONI):
+    k = os.path.join(QUI_, 'scatti/confronto/kit-1024-%d.png' % i); n = os.path.join(QUI_, 'scatti/confronto/nuova-1024-%d.png' % i)
+    conf.append({'kit': webp(k) if sz['kit'] and os.path.exists(k) else '', 'nuova': webp(n) if os.path.exists(n) else '', 'cambia': sz['cambia']})
+demo += """
+// Confronto con il KIT HTML: un blocco richiudibile in fondo a ogni sezione
+(function () {
+  var C = """ + json.dumps(conf) + """;
+  document.querySelectorAll('.main-pills').forEach(function (s, i) {
+    var c = C[i]; if (!c || !s.offsetHeight) return;
+    var d = document.createElement('details'); d.className = 'confronto-sez';
+    d.innerHTML = '<summary>Confronto con il KIT HTML</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML · stessa sezione senza la nuova UI</figcaption><img alt="La sezione col KIT HTML" src="' + c.kit + '"></figure>' : '') +
+      (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
+      '<p class="confronto-nota">Scatti a 1024 px. Dove un pezzo nel KIT HTML non esiste, lo scatto lo mostra senza stile.</p></div>';
+    s.parentNode.insertBefore(d, s.nextSibling);
+  });
+})();
+"""
 os.makedirs(D, exist_ok=True)
 open(D + '/index.html', 'w', encoding='utf8').write('\n'.join(['<title>Modulo di prova Poste.it</title>',
     '<meta name="description" content="Il modulo completo nella nuova UI degli elementi di modulo, con il CSS e il JavaScript del kit.">']

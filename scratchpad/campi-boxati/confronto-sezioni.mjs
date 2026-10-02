@@ -17,15 +17,16 @@ try {
   for (const [nome, file] of [['kit', '__kit.html'], ['nuova', 'prova.html']]) {
     const pg = await b.newPage({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 })
     await pg.goto('http://localhost:8091/' + file, { waitUntil: 'networkidle' })
-    await pg.addStyleTag({ content: '.fascia-prova{display:none!important} *{animation:none!important;transition:none!important}' })
+    await pg.addStyleTag({ content: '.fascia-prova,.back-to-top{display:none!important} *{animation:none!important;transition:none!important}' })
     await pg.waitForTimeout(400)
-    const n = await pg.$$eval('.main-pills', l => l.length)
-    for (let i = 0; i < n; i++) {
+    const sez = await pg.$$eval('.main-pills', l => l.map((e, i) => [i, e.offsetHeight > 0, (e.querySelector('h2') || {}).textContent]))
+    for (const [i, vis, t] of sez) {
+      if (!vis) continue
       const el = (await pg.$$('.main-pills'))[i]
       await el.scrollIntoViewIfNeeded()
       await el.screenshot({ path: `${OUT}${nome}-${W}-${i}.png` })
     }
-    console.log(nome, n)
+    console.log(nome, JSON.stringify(sez))
     await pg.close()
   }
 } finally { await b.close(); fs.unlinkSync(new URL('./modulo/__kit.html', import.meta.url)) }
