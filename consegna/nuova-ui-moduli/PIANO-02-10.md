@@ -316,9 +316,10 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 157 | 02/10 | Il time picker non c'era davvero | ✓ HTML: pannello degli orari come il calendario (mattina/pomeriggio, passo 15, pieni barrati, frecce/Invio/Esc), campo scrivibile in 24 ore con i due punti automatici e controllo di apertura, passo e disponibilità · ○ Figma | D |
 | 158 | 02/10 | La spunta dei chip appare dopo un po' | ✓ era l'immagine del kit scaricata al primo clic: ora si carica con la pagina | — |
 | 159 | 02/10 | Caricamento di più file con l'area di trascinamento | ✓ HTML: area del kit col raggio dei box, «Scegli i file» vero bottone, un box per file (nome, peso, barra, esito, cestino), controlli di formato, peso e numero · ○ Figma | D |
-| 160 | 02/10 | Tema scuro: switch globale, ispirato al kit app | ◐ in corso (agente): interruttore nella fascia, tutta la pagina in scuro, palette dagli esempi scuri dell'app dei consulenti | P2 |
+| 160 | 02/10 | Tema scuro: switch globale, ispirato al kit app | ✓ HTML: «Tema scuro» nella fascia (ricorda la scelta, segue il sistema), tutta la pagina; palette dell'app (#252628, box #313335, bordo #989B9F, giallo #EEDC00 per l'interazione, errore #F2A6A6), axe e sonda dei contrasti puliti; icone d'esito chiare in attesa della libreria (SEGNALAZIONE §25) · ○ Figma | D |
 | 161 | 02/10 | Prefisso tagliato («+3…») | ✓ box del prefisso con bandiera a 160: «+353» e «+1268» stanno interi | — |
 | 162 | 02/10 | Prosegui col piano | ✓ in corso: Figma (orario, periodo, fondi, codice via SMS; matrice degli stati, stress di larghezza, tocco 48) | D |
+| 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ◐ in corso (agente): KIT HTML, Figma, app, GOV.UK, USWDS, Material 3, Carbon, Atlassian, WAI-ARIA → `CENSIMENTO-CONTROLLI.md` | P1 |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

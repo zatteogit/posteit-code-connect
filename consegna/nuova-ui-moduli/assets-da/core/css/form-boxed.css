@@ -1288,11 +1288,11 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .dragging-upload-boxed .dragging-upload-percentage:hover { background: #f7f7f9; border: 0; cursor: default; }
 @media (hover: none), (pointer: coarse) { .dragging-upload-boxed .solo-trascina { display: none; } .dragging-upload-boxed .caricamento-testo { display: none; } }
 .caricamento-multiplo > .note { display: block; margin: 0.5rem 0 0; padding: 0 calc(1rem + 1px); }
-/* un box per file: stile del box rack piccolo (bordo #C6C6C9, raggio 8), nome, peso e stato, cestino a destra */
+/* un box per file: bordo dei box (#909194), raggio 8, nome, peso e stato, cestino a destra */
 .lista-allegati { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
 .lista-allegati:empty { display: none; }
 .allegato { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem;
-  background: #fff; border: 1px solid #c6c6c9; border-radius: 0.5rem; }
+  background: #fff; border: 1px solid #909194; border-radius: 0.5rem; }   /* bordo dei box: 3,15:1 sul bianco (era #C6C6C9, 1,7:1) */
 .allegato-tipo { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; color: #5d5e61; }
 .allegato-tipo svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .allegato-testi { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }

@@ -741,3 +741,13 @@ In Figma (WIP, caso C15) stanno come `dettaglio/000a-placeholder-c` 36 × 24 col
 Nei campi misti e nelle tendine custom la freccia si gira quando l'elenco è aperto (HTML: rotazione di 180°). In Figma la
 rotazione non si può sovrascrivere dentro un'istanza, e la freccia «su» (`007b-expand-less-m`, che il kit ha in
 `iconset/`) in libreria non risulta: il caso C9 aperto mostra quindi la freccia «giù». Si chiede di aggiungerla.
+
+## §25 — Icone d'esito per fondo scuro (02/10 sera)
+
+Le icone di stato dei campi (`input-state-error.svg`, `-success.svg`, `-warning.svg`, e lo stato dei requisiti) sono
+pillole piene nei colori chiari del kit: sul box del tema scuro proposto (#313335) non reggono — errore #BA1B1B 1,97:1,
+valido #047B42 2,37:1, attenzione #E47701 4,19:1 ma il segno bianco sopra fa 3,03:1 (servono 3:1 per un elemento
+grafico, WCAG 1.4.11). **Si chiedono le varianti per fondo scuro**: pillola nella tinta chiara dello stato (#F2A6A6,
+#7DD9A0, #FFB95C) e segno #1A1C1E. Ripiego nel modulo di prova (`tema-scuro-proposta.css`): lo stesso disegno in data
+URI con quei colori (pillola sul box 6,51 · 7,43 · 7,46). Il kit non ha un tema scuro: la richiesta vale se la proposta
+passa.
